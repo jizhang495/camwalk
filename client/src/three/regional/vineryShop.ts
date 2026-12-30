@@ -1,6 +1,6 @@
 import type { Feature, Vec2 } from '../../geo'
 import { region } from '../../geo/region'
-import { postOffice } from '../blocks/vineryDisplays'
+import { postOffice, barber } from '../blocks/vineryDisplays'
 import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
 import { holes, pane, pipe, shopFront, type Pane, type Shop } from './cromwellShops'
@@ -219,6 +219,7 @@ function steelStair(k: Kit) {
 }
 
 const parlour: Shop = {
+  room: barber,
   from: salon.from + 0.08,
   to: -0.1,
   pier: '#5a2630',

@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Cubitts",
@@ -15,10 +18,14 @@
   ],
   "issues": [
     "Magnus Manske, 27 August 2016, https://commons.wikimedia.org/wiki/File:Blue_Boar_Hotel.jpg shows four stacks of white sashes with black louvred shutters, scroll and diamond guards on the lowest tier, small attic windows and a bracketed cornice. https://commons.wikimedia.org/wiki/File:16_And_16A,_Trinity_Street.jpg and https://commons.wikimedia.org/wiki/File:19,_Trinity_Street.jpg show both ends.",
-    "Anthony and Strada in the 2016 photograph predate the current shops. The names and addresses follow the documented shop arrivals n2379150456 and n12303137621. The projecting Strada sign and temporary boards are omitted. The display cases and doors are shallow and remain closed. The TOAST setback and the overlapping Blue Boar accommodation have separate geometry."
+    "Anthony and Strada in the 2016 photograph predate the current shops. The names and addresses follow the documented shop arrivals n2379150456 and n12303137621. The projecting Strada sign and temporary boards are omitted. The display cases and doors are shallow and remain closed. The TOAST setback and the overlapping Blue Boar accommodation have separate geometry.",
+    "Cubitts — Three spectacle trays face Trinity Street, with lit walnut cases, a fitting counter and brass-framed mirrors above the upholstered bench inside. The 2016 photograph shows an earlier tenant. The pink frontage follows Cubitts’ description and the furniture is estimated.",
+    "Permit Room — The closed mustard doors and arched fanlight frame the pendant-lit tables, brass taps and bottle shelves. The restaurant confirms the door colour. The historic photograph predates Permit Room, so the menu cases, bar and seating are estimates."
   ],
   "photoViews": [
     "commons-50916333#highstreets/hu-tr17",
-    "commons-50916333#highstreets/hu-tr17-4x"
+    "commons-50916333#highstreets/hu-tr17-4x",
+    "commons-50916333#shop-windows-05/cubitts-577",
+    "commons-50916333#shop-windows-05/permit-room-578"
   ]
 }

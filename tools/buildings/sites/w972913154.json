@@ -1,14 +1,24 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "75 Burleigh Street",
       "address": "75 Burleigh Street, Cambridge",
       "source": "https://www.geograph.org.uk/photo/921355",
       "windows": "Curved brick corner over a flat splay, upright windows in brown frames and a leaning lead roof with rooflights, photographed on 14 August 2008 and 29 June 2021. https://www.geograph.org.uk/photo/6883299"
+    },
+    {
+      "name": "Starbucks",
+      "address": "75 Burleigh Street",
+      "source": "https://www.geograph.org.uk/photo/921355"
     }
   ],
   "issues": [
     "The former bank has a new tenant, which no photograph here shows, so there is no lettering.",
-    "The low yard buildings on City Road are estimates."
-  ]
+    "The low yard buildings on City Road are estimates.",
+    "Starbucks — The photograph shows the former bank. The timber lower door panels, brass pulls and clear upper glazing are estimates, as are the café seating, cake case and espresso bench."
+  ],
+  "photoViews": ["commons-13620114#shop-windows-05/starbucks-118"]
 }

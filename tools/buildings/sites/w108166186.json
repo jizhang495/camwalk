@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "The Cambridge Blue",
@@ -8,6 +11,8 @@
     }
   ],
   "issues": [
-    "The small words at the right end of the fascia are read from an undated photograph. The flat roofs and the rear wing follow the 2019 survey. The garden side is not on a photograph, so its doors and windows are estimates. Flags, bunting and the texts of the blackboards are left out."
-  ]
+    "The small words at the right end of the fascia are read from an undated photograph. The flat roofs and the rear wing follow the 2019 survey. The garden side is not on a photograph, so its doors and windows are estimates. Flags, bunting and the texts of the blackboards are left out.",
+    "The Cambridge Blue — A mirror recalling the former Dewdrop Inn name hangs between two lamps over the rear bench. Brewery plaques and hand pumps line opposite sides of the bar behind the four maroon sashes. The furnishings and positions are inferred."
+  ],
+  "photoViews": ["commons-158389731#shop-windows-05/the-cambridge-blue-386"]
 }

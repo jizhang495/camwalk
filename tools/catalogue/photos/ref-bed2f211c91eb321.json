@@ -1,0 +1,44 @@
+{
+  "id": "ref-bed2f211c91eb321",
+  "url": "https://www.twkeil.com/wp-content/uploads/2024/05/cambridge-7-8-market-street-image.png",
+  "views": {
+    "shop-windows-05/fatface-232": {
+      "name": "FatFace, 7–8 Market Street",
+      "targets": [
+        "w1288730361"
+      ],
+      "cameraBlock": "B516",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [181.848,-228.749],
+        "view": [178.805,-234.315],
+        "heading": 331.33403515510065,
+        "pitch": 0.165,
+        "vfov": 60.2571622318964,
+        "zoom": 1.3221879579829774,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 4.868450003623963
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "df5e568046667b2dedb05d66a192c2eeaba8afcb1ba4768c2f9cd712332d6144",
+          "elevation": 3.188450003623963,
+          "at": "2026-12-30T22:39:24.543Z"
+        },
+        {
+          "version": "after",
+          "sha256": "934b3287169910dad8fa3b243bcc0dc4c3b9f236c81b1390441a7e201dc411ef",
+          "elevation": 3.188450003623963,
+          "at": "2026-12-30T22:46:51.335Z"
+        }
+      ],
+      "review": {
+        "observation": "Both levels of glass reveal the clothes rails. Window mannequins frame staggered wooden tables of denim and folded tops, a plank-faced till and a chalkboard after the letting particulars. Display depth and stock are estimates."
+      }
+    }
+  }
+}

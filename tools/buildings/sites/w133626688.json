@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "The Empress",
@@ -10,9 +11,11 @@
   "issues": [
     "Widths and heights of the openings are measured in the picture of 2021 against the mapped fronts, to about 0.2 m. Eaves, ridges and the rooms behind follow the 2019 height survey.",
     "The walls to the yard, the places of the two stacks and the length of the red fence are estimates. The low end stands 2 m beyond the mapped outline, in line with the front as in the photographs.",
-    "The head on the sign is a plain drawing. Badges and signs of breweries and the text of the certificates are left out."
+    "The head on the sign is a plain drawing. Badges and signs of breweries and the text of the certificates are left out.",
+    "The Empress — The existing red pub has a servery, green lamps, pool table and dartboards behind the two sets of sashes. Internal dimensions inferred. The 2008 catalogue view predates the red paint seen in 2018."
   ],
   "photoViews": [
-    "commons-13509284#architecture/a11"
+    "commons-13509284#architecture/a11",
+    "commons-13509284#shop-windows-05/the-empress-525"
   ]
 }

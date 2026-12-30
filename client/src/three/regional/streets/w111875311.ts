@@ -169,7 +169,7 @@ export default {
     },
   ],
   // 33 Kingston Street. The black frontage, arched lights, fascia and
-  // lantern continue in blocks/w134125339.ts. The bar steps in at the back.
+  // lanterns continue in blocks/w134125339.ts. The bar steps in at the back.
   blocks: [
     [
       'w134125339',
@@ -182,18 +182,22 @@ export default {
         ground: 3.34,
         roof: 'gable',
         ridges: 'along',
-        wall: 'painted:#2c2b2c',
+        wall: 'painted:#242428',
+        upper: 'painted:#f1ebdc',
         cover: 'slate:#53565b',
         frame: '#eee6d4',
         door: '#2c302f',
-        bands: [[3.41, 0.11, 'render:#e5ddc6']],
+        bands: [],
         sill: '#ede5cd',
         lintel: 'render:#e6decb',
         trim: '#e6dec9',
         overhang: 0.15,
         canopy: 'none',
-        glazing: 'bars',
-        walls: { 2: ['wwww', '.D..'], 4: ['ww', 'wd'] },
+        glazing: 'plain',
+        head: 2.39,
+        walls: { 2: ['.www.', 'WWWWW'], 4: ['ww', 'wd'] },
+        sizes: { W: [1.2, 2.69, 1], w: [0.87, 1.98, 1] },
+        displayWindows: { 2: [0.03, 2.72] },
         usual: ['.'],
         paths: false,
         stacks: [[6.9, 3.5, 4]],

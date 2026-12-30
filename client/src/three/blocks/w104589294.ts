@@ -21,6 +21,9 @@ import {
   type Deck,
 } from '../regional/fitzroySouthParts'
 import { pitch, plate } from '../regional/magdaleneRiver'
+import { aromi } from './fitzSouthDining'
+import { returns } from './fitzSouthRooms'
+import { amplifon } from './fitzSouthRetail'
 import { showcase } from './w104589293'
 import type { BuildingDetail } from './types'
 
@@ -87,8 +90,11 @@ const model: BuildingDetail = {
       const [a, b] = [toward(r[1], r[0], 1.7), toward(r[1], r[2], 1.7)]
       wall(k, r[0], r[1], head, top, brick)
       piers(k, [[0, 0.5], [4.1, 5], [9.4, w - 1.7]], base, head, brick, 0.55)
-      shop(k, { l: 0.5, r: 4.1, goods: 'shelves', trim: black, door: [3.5, 1.1] }, grade, head - 0.02, 3)
-      shop(k, { l: 5, r: 9.4, goods: 'home', trim: black }, grade, head - 0.02, 8)
+      shop(k, { l: 0.5, r: 4.1, goods: 'clear', clearDoor: true, trim: black, door: [3.5, 1.1] }, grade, head - 0.02, 3)
+      shop(k, { l: 5, r: 9.4, goods: 'clear', trim: black }, grade, head - 0.02, 8)
+      amplifon(k, p)
+      const cafeFloor = grade(w) + 0.124
+      aromi(k, p, a, b, cafeFloor)
       k.box(2.3, 3.08, -0.09, 3.6, 0.62, 0.1, black)
       k.box(7.2, 3.12, 0.05, 4.7, 0.62, 0.12, wood)
       letters(k, 7.2, 3.13, 0.12, 1.9, 0.42, 'AROMI', '#efe2c4', 'Georgia,serif', 0.08)
@@ -100,10 +106,14 @@ const model: BuildingDetail = {
       const e1 = Math.hypot(r[2][0] - r[1][0], r[2][1] - r[1][1]),
         foot = grade(w) + 0.45
       wall(k, r[1], r[2], head, top, brick)
-      wall(k, b, r[2], base, head, brick, [{ l: 0.45, r: 4.1, b: foot, t: head - 0.32, paint: showcase(pale, pale, 6) }])
+      const first = { l: 0.45, r: 4.1, b: foot, t: head - 0.32, paint: showcase(pale, pale, 6, 'clear') }
+      const second = { l: 3.4, r: 7.4, b: foot - 0.1, t: head - 0.32, paint: showcase(black, black, 7, 'clear') }
+      wall(k, b, r[2], base, head, brick, [first])
+      side(k, b, r[2], (q) => returns(k, q, [first], cafeFloor, head, '#d9bc92'))
+      side(k, r[2], r[3], () => returns(k, 8.013, [second], cafeFloor, head, '#d9bc92'))
       side(k, r[1], r[2], (q) => k.box((q + 1.7) / 2, 3.86, 0.02, q - 1.75, 0.24, 0.06, band))
       wall(k, r[2], r[3], base, top, brick, [
-        { l: 3.4, r: 7.4, b: foot - 0.1, t: head - 0.32, paint: showcase(black, black, 7) },
+        second,
         { l: 8.3, r: 9.3, b: base + 0.3, t: grade(w) + 2.1, paint: doorway },
         { l: 11.4, r: 13.4, b: foot + 0.8, t: 2.6, paint: light({ cols: 3 }) },
       ])
@@ -120,7 +130,7 @@ const model: BuildingDetail = {
       box([1.1, 0], [2.7, 0])
       box(toward(r[1], r[2], e1 - 1.9), toward(r[1], r[2], e1 - 0.3))
       box(toward(r[2], r[3], 8), toward(r[2], r[3], 9.6))
-      splay(k, p, [a, r[1], b], head, { trim: 'enamel:#cfd2d0', board: pale, lights: [0.4, 0.4], ceiling: band })
+      splay(k, p, [a, r[1], b], head, { trim: 'enamel:#cfd2d0', board: pale, lights: [0.4, 0.4], ceiling: band, clearDoor: true })
       side(k, a, b, (q) => plate(k, rect(0, head - 0.02, q, head), [], band))
 
       otherWalls(k, p, [0, 1, 2], top, brick, undefined, {

@@ -4,6 +4,8 @@ import { foundationLevel } from '../foundations'
 import { walkHeight } from '../walkHeight'
 import { length, yawOf } from '../streetPlan'
 import { displayCase, glazedEntrance } from './shopDisplays'
+import { sheet } from '../regional/homeFinish'
+import { primarkBay, primarkRoom } from './burleighPrimarkDisplays'
 
 // 62–74 Burleigh Street, south side. The Environment Agency metre survey
 // puts the low leading edge near 11.2 m. The deeper roofs alternate in
@@ -15,7 +17,7 @@ import { displayCase, glazedEntrance } from './shopDisplays'
 // https://www.geograph.org.uk/photo/1569107
 // https://democracy.cambridge.gov.uk/Data/Planning/20081008/Agenda/Item%204.2%20-%2062-74%20Burleigh%20Street%20Cambridge%20Cambridgeshire.pdf#page=3
 // The brick piers, light panels, sign positions and visible goods are
-// approximations. No panorama, photographed sign or interior is required.
+// approximations. The display and sales-floor layouts are estimates.
 const brick = 'brick:#dba693',
   seam = 'metal:#51595b',
   silver = 'metal:#c8cac3'
@@ -81,15 +83,19 @@ function entry(k: Kit, step: number) {
     for (let j = 0; j <= 5; j++) k.box(0, 5.73 + j * 1.803, 0.24, 6.11, 0.102, 0.192, seam)
     k.box(0, 14.96, -2.84, 6.39, 0.24, 6.48, silver)
     for (const s of [-1, 1]) {
+      k.box(s * 3.335, 1.621, 0.013, 0.089, 3.518, 0.125, dark)
       k.box(s * 3.162, 7.32, 0.063, 0.312, 14.91, 0.542, lintel)
       k.box(s * 3.162, 14.79, 0.091, 0.364, 0.42, 0.604, silver)
     }
     // Level access with paired automatic leaves and sidelights.
     k.at(0, step, 0, 0, () => {
-      k.box(0, 1.708, 0.046, 6.073, 3.46, 0.104, 'glass:#304850')
+      const pane = 'plateGlass:#a7bec3'
+      sheet(k, -3.036, 3.036, 2.754, 3.383, 0.131, pane)
+      k.box(0, 2.703, 0.136, 3.024, 0.066, 0.111, dark)
       for (const s of [-1, 1]) {
-        k.at(s * 0.77, 0, 0.041, 0, () => glazedEntrance(k, 1.45, 2.68, dark, true))
-        k.box(s * 2.244, 1.393, 0.131, 1.318, 2.768, 0.035, 'glass:#44585f')
+        k.at(s * 0.77, 0, 0.041, 0, () => glazedEntrance(k, 1.45, 2.68, dark, true, true))
+        sheet(k, s * 2.244 - 0.759, s * 2.244 + 0.759, 0.048, 2.754, 0.131, pane)
+        k.box(s * 2.244, 0.026, 0.151, 1.486, 0.123, 0.118, dark)
         k.box(s * 2.244, 1.174, 0.159, 1.321, 0.087, 0.025, '#c3d0c8')
       }
       for (let j = -2; j <= 2; j++) k.box(j * 1.48, 1.68, 0.175, 0.086, 3.432, 0.127, dark)
@@ -97,7 +103,6 @@ function entry(k: Kit, step: number) {
     })
     k.box(0, 3.57, 0.905, 7.044, 0.18, 2.073, silver)
     k.box(0, 3.634, 1.921, 7.053, 0.23, 0.112, dark)
-    for (const x of [-2.67, 2.67]) k.rod(x, 5.25, 0.253, x, 3.701, 1.78, 0.042, silver, 6)
     k.box(0, 4.703, 0.305, 5.96, 1.396, 0.162, '#233840')
     k.sign(0, 4.708, 0.397, 5.91, 1.224, 'PRIMARK', 'transparent', letters, 0, {
       raised: true,
@@ -113,6 +118,8 @@ function entry(k: Kit, step: number) {
 
 function front(k: Kit, w: number, step: number) {
   const edges = [-w / 2, -30.57, -23.21, -15.93, -8.73, -1.99, 5.43, 12.79, 20.14, 27.48, 34.35, w / 2]
+  k.at(0, step, 0, 0, () => primarkRoom(k, w, tower))
+  k.box(0, 3.461, 0.014, w, 0.252, 0.168, seam)
   for (let i = 0; i < edges.length - 1; i++) {
     if (i === 4) continue
     const x = (edges[i] + edges[i + 1]) / 2
@@ -125,7 +132,10 @@ function front(k: Kit, w: number, step: number) {
       k.box(0, top, -0.381, span, 0.18, 1.32, silver)
       for (const s of [-1, 1]) {
         const u = s * (span / 2 - 0.214)
-        k.box(u, top / 2 - 0.071, 0.099, 0.425, top + 0.175, 0.38, brick)
+        // Pale stone carries the continuous metal lip over the display windows.
+        k.box(u, (top + 3.55) / 2, 0.099, 0.425, top - 3.55, 0.38, brick)
+        k.box(u, 2.018, 0.099, 0.425, 3.064, 0.38, lintel)
+        k.box(u, 1.827, -0.062, 0.466, 3.351, 0.068, dark)
         k.box(u, 3.62, 0.16, 0.46, 0.25, 0.47, lintel)
         k.box(u, 0.191, 0.137, 0.451, 0.695, 0.39, 'stone:#736d61')
       }
@@ -140,9 +150,14 @@ function front(k: Kit, w: number, step: number) {
       if (tall)
         for (let j = -2; j <= 2; j++) k.box(j * 1.163, 11.033, 0.132, 0.811, 0.688, 0.167, 'grate:#867266')
       k.box(0, 3.786, 0.143, span, 0.54, 0.401, seam)
+      k.box(0, 3.584, 0.489, span, 0.131, 0.636, silver)
+      k.box(0, 3.635, 0.807, span, 0.177, 0.072, seam)
       k.box(0, 4.101, 0.174, span, 0.116, 0.447, silver)
       k.box(0, step - 0.171, 0.146, width, 0.356, 0.29, dark)
-      k.at(0, step, 0, 0, () => displayCase(k, width, 3.392, dark, tall ? 'fashion' : 'folds', i))
+      k.at(0, step, 0, 0, () => {
+        displayCase(k, width, 3.392, dark, 'clear', i)
+        primarkBay(k, width, i)
+      })
     })
   }
   entry(k, step)
@@ -159,6 +174,7 @@ const model: BuildingDetail = {
   eaves: 11.2,
   roofRise: 0,
   roof: 'metal:#90918b',
+  shopOpenings: [{ from: [1027.5, -233.2], to: [973, -285.9], head: 3.42 }],
   extra(k, site) {
     const a = site.points[5],
       b = site.points[6]

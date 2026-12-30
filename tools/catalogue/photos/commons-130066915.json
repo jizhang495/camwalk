@@ -1,0 +1,62 @@
+{
+  "id": "commons-130066915",
+  "url": "https://commons.wikimedia.org/wiki/File:Aromi,_Benet_Street_-_geograph.org.uk_-_4565549.jpg",
+  "page": 130066915,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4565549"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2015-07-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "5bd4c6d651278db5aeeaa7a9e6b4a24403b903b4065afad176f2fb9443e9e368",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Aromi%2C_Benet_Street_-_geograph.org.uk_-_4565549.jpg/960px-Aromi%2C_Benet_Street_-_geograph.org.uk_-_4565549.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-05/aromi-27": {
+      "name": "Aromi, 1–2 Bene’t Street",
+      "targets": [
+        "w134519982"
+      ],
+      "cameraBlock": "B544",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [85.85,-14.25],
+        "view": [86.53,-17.1],
+        "heading": 13.419673615514,
+        "pitch": 0.063,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 6.376250063180923
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "565017a347c3dfdd6d2fc0a90f0d18983f451f3b3c04db6f711eeacd2b12a6de",
+          "elevation": 4.696250063180924,
+          "at": "2026-12-30T22:40:09.932Z"
+        },
+        {
+          "version": "after",
+          "sha256": "61330006f33f223d073b6c0b94c8e5a5850e0987f8a86d1c87a006fad31b961a",
+          "elevation": 4.696250063180924,
+          "at": "2026-12-30T22:47:42.948Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "1f4b95f4806afbf409239ae324ebd9c585ba6a6fc924491a9f7f588d3d563ec2",
+          "elevation": 4.696250063180924,
+          "at": "2026-12-30T23:46:32.362Z"
+        }
+      ],
+      "review": {
+        "observation": "Green caffè wrapping the Bene’t Street bend. Pizza trays, filled breads and cannoli face the long bay. Tables and shelves of tins occupy the return. Door position, joinery and interior layout are estimated."
+      }
+    }
+  }
+}

@@ -1,3 +1,5 @@
+import { masonry, opening } from './botolphMasonry'
+import { bistro, counter, lining } from './displayJoinery'
 import type { Kit } from '../kit'
 import { panel } from '../wallPanel'
 import {
@@ -76,15 +78,30 @@ function mansard(k: Kit, w: number, h: number) {
 }
 
 function tickets(k: Kit, face: Elevation) {
-  k.box(0, 1.409, 0.014, 6.49, 3.411, 0.072, black)
-  // Mirrored glazed entrance on the mapped centreline. The two fixed
-  // lights have different, non-figurative display graphics.
+  // November 2024. A single graphic fills the left bay, with a low
+  // handrail in the right light. https://www.geograph.org.uk/photo/7939615
   const floor = step(k, id, face, 0, 1.946)
+  k.at(0, 0, 0.05, 0, () =>
+    masonry(
+      k,
+      6.49,
+      -0.64,
+      3.115,
+      black,
+      [
+        opening(0, 1.909, floor, 2.306, 0.07),
+        ...both.map((s) => opening(s * 2.01, 1.963, 0.339, 2.315, 0.07)),
+        ...both.map((s) => opening(s * 2.01, 1.976, 2.344, 2.68, 0.07)),
+      ],
+      black
+    )
+  )
+  k.at(0, floor, 0, 0, () => boxOffice(k, 2.82 - floor))
   for (const s of both) {
-    shopDoor(k, s * 0.478, 0.953, floor, 2.306, black, -s)
+    shopDoor(k, s * 0.478, 0.953, floor, 2.306, black, -s, true)
     const axis = s * 2.01
-    display(k, axis, 0.339, 1.963, 1.976, black, 1)
-    panel(k, axis, 2.512, 0.107, 1.976, 0.336, 'glass:#423d48')
+    display(k, axis, 0.339, 1.963, 1.976, black, 1, true)
+    panel(k, axis, 2.512, 0.107, 1.976, 0.336, 'plateGlass:#7d868f')
     const x = s * 3.111
     k.box(x, 1.463, 0.115, 0.229, 3.224, 0.19, '#1e2020')
     for (const [y, h] of [
@@ -93,23 +110,42 @@ function tickets(k: Kit, face: Elevation) {
       [2.669, 0.168],
     ])
       k.box(x, y, 0.124, 0.336, h, 0.239, iron)
-    k.box(s * 0.465, 1.743, 0.151, 0.781, 0.893, 0.037, '#232227')
+    k.box(s * 0.465, 1.746, 0.117, 0.429, 0.468, 0.021, '#232227')
     for (let i = 0; i < 6; i++)
-      panel(k, s * 0.465, 1.538 + i * 0.084, 0.177, i % 2 ? 0.416 : 0.618, 0.026, i ? '#ded8c7' : '#dc8545')
+      panel(k, s * 0.465, 1.615 + i * 0.053, 0.13, i % 2 ? 0.235 : 0.347, 0.019, i ? '#ded8c7' : '#dc8545')
+  }
+  const x = -2.01
+  k.box(x, 1.332, -0.259, 1.923, 1.988, 0.045, iron)
+  panel(k, x, 1.332, -0.231, 1.883, 1.956, '#ac2d28')
+  for (let i = 0; i < 8; i++) {
+    const u = x + 0.932 * Math.cos((i * Math.PI) / 4)
+    const v = 1.343 + 0.963 * Math.sin((i * Math.PI) / 4)
+    const a = ((i + 1) * Math.PI) / 4
+    k.tri(
+      [x - 0.089, 1.172, -0.211],
+      [u, v, -0.21],
+      [x + 0.932 * Math.cos(a), 1.343 + 0.963 * Math.sin(a), -0.21],
+      ['#de7330', '#b7412b', '#e6b34d', '#c62831'][i % 4]
+    )
   }
   for (const s of both) {
-    const x = 2.022 * s
-    panel(k, x, 1.321, 0.089, 1.864, 1.846, s > 0 ? '#47506a' : '#a95a42')
-    k.tri(
-      [x - 0.915, 0.415, 0.111],
-      [x + 0.915, 0.415, 0.111],
-      [x + 0.915 * s, 1.949, 0.111],
-      s > 0 ? '#95a2a5' : '#e6a333'
-    )
-    k.cyl(x - 0.131 * s, 1.618, 0.116, 0.382, 0.382, 0.032, s > 0 ? '#877b9e' : '#ac2f29', 12, Math.PI / 2)
-    for (const v of [0.7, 0.794, 0.921]) panel(k, x, v, 0.147, v > 0.9 ? 0.674 : 1.136, 0.033, '#ece4ca')
-    k.box(s * 2.681, 2.967, 0.166, 0.139, 0.244, 0.077, '#c7a533', 0, 0, s * 0.489)
+    k.box(2.01 + 0.499 * s, 0.615, -0.426, 0.035, 0.878, 0.037, 'metal:#b0afab')
+    k.box(0.087 * s, 1.033 + floor, 0.224, 0.033, 0.963, 0.061, black)
+    for (let j = -1; j <= 1; j++)
+      k.box(
+        s * 2.682 + j * 0.057,
+        2.967 + j * 0.076,
+        0.204,
+        0.106,
+        0.112,
+        0.038,
+        ['#d58c3d', '#d74333', '#efb537'][j + 1],
+        0,
+        0,
+        s * 0.534
+      )
   }
+  k.box(2.01, 1.061, -0.426, 1.032, 0.035, 0.037, 'metal:#b0afab')
   k.box(0, 2.942, 0.058, 6.471, 0.514, 0.211, '#343338')
   k.box(0, 3.194, 0.109, 6.496, 0.087, 0.381, iron)
   const label = { font: 'Arial', weight: 800, border: false, raised: true }
@@ -121,6 +157,70 @@ function tickets(k: Kit, face: Elevation) {
     k.at(2.823 + s * 0.064, 3.791, 0.739, (s * Math.PI) / 2, () => {
       k.sign(0, 0, 0, 0.379, 0.211, 'LIVE', 'transparent', ivory, 0, { font: 'Arial', border: false })
     })
+}
+
+function boxOffice(k: Kit, height: number) {
+  lining(k, 6.279, height, 4.06, '#77767d', '#61595c')
+  k.box(0, 0.012, -1.038, 1.964, 0.024, 1.548, '#29282b')
+  for (const s of both) {
+    k.at(s * 0.985, 0, -2.604, 0, () => counter(k, 1.965, '#503c4e', '#ddd3bd'))
+    k.box(s * 0.985, 0.572, -2.297, 1.87, 0.115, 0.032, '#db703c')
+    k.box(s * 0.985, 1.776, -3.973, 1.831, 0.942, 0.068, black)
+    for (let i = 0; i < 6; i++) {
+      const y = 2.097 - i * 0.133
+      panel(k, s * 0.985 - 0.298, y, -3.931, i % 2 ? 0.75 : 1.002, 0.041, i ? '#f1e6d1' : '#ec8f42')
+      panel(k, s * 0.985 + 0.606, y, -3.931, 0.347, 0.05, i ? '#a4beb8' : '#ec8f42')
+    }
+    k.box(s * 2.776, 0.617, -1.781, 0.548, 1.234, 0.346, '#373536')
+    for (let j = 0; j < 3; j++) {
+      const y = 0.768 + j * 0.246
+      k.box(s * 2.776, y, -1.561, 0.57, 0.029, 0.231, iron)
+      for (const t of both)
+        k.box(
+          s * 2.776 + t * 0.124,
+          y + 0.119,
+          -1.517,
+          0.216,
+          0.224,
+          0.045,
+          ['#c28941', '#915978', '#408195'][(j + t + 3) % 3],
+          -0.187
+        )
+    }
+  }
+}
+
+function noodles(k: Kit) {
+  const wood = 'weatheredOak:#9d6744'
+  lining(k, 5.257, 2.744, 5.176, 'brick:#ac6f54', '#73635a')
+  k.at(-0.54, 0, -3.696, 0, () => counter(k, 3.76, '#653f2b', wood))
+  k.box(-0.499, 1.687, -5.042, 3.968, 1.282, 0.102, '#362c29')
+  for (const s of both) {
+    k.at(s * 2.519, 0, -2.317, (-s * Math.PI) / 2, () => {
+      k.box(0, 0.519, 0, 4.452, 1.038, 0.071, wood)
+      for (let i = -5; i <= 5; i++) k.box(i * 0.386, 0.523, 0.058, 0.053, 1.047, 0.058, '#563628')
+      k.box(0, 1.049, 0.064, 4.452, 0.078, 0.117, wood)
+    })
+    const x = -0.54 + s * 1.011
+    k.at(x, 0, -1.219, 0, () => bistro(k, wood, '#aa332c'))
+    k.cyl(x, 0.803, -1.232, 0.119, 0.059, 0.108, ivory, 10)
+    k.cyl(x, 0.856, -1.232, 0.111, 0.111, 0.007, '#b16e38', 10)
+    for (const t of both)
+      k.box(x + 0.095 + t * 0.018, 0.958, -1.232, 0.011, 0.292, 0.011, '#e3b072', 0, 0, -0.421)
+    for (const z of [-1.827, -3.218]) {
+      k.cyl(x, 2.472, z, 0.011, 0.011, 0.54, iron, 5)
+      k.ball(x, 2.021, z, 0.21, 0.278, 0.21, '!#d65c3a')
+      for (const t of both) k.cyl(x, 2.022 + t * 0.26, z, 0.103, 0.103, 0.047, iron, 8)
+    }
+    for (let i = -2; i <= 2; i++) {
+      const u = x + i * 0.284
+      k.cyl(u, 1.44, -4.766, 0.091, 0.075, 0.428, i % 2 ? '#b3452a' : '#6a844b', 7)
+      k.cyl(u, 1.682, -4.766, 0.029, 0.039, 0.071, ivory, 7)
+      panel(k, u, 1.436, -4.671, 0.117, 0.133, '#e9b663')
+    }
+  }
+  k.box(-0.54, 1.204, -4.749, 3.866, 0.059, 0.411, wood)
+  k.sign(-0.54, 2.039, -4.973, 1.338, 0.36, 'PHỞ', 'transparent', '#ed9a77', 0, { border: false })
 }
 
 function corner(k: Kit) {
@@ -169,6 +269,10 @@ function parsons(k: Kit, face: Elevation) {
 export default {
   id,
   name: 'Wheeler Street mansard row',
+  shopOpenings: [
+    { from: [133.67, -40.26], to: [118.38, -31.97], span: [0.326, 0.674], head: 2.69 },
+    { from: [133.67, -40.26], to: [118.38, -31.97], span: [0.701, 0.985], head: 2.53 },
+  ],
   // The cycle shop tag belongs to a different site on Corn Exchange Street.
   tenantUnverified: true,
   view: [128.1, -45.21, 127.349, -36.76, 4.076],
@@ -191,7 +295,8 @@ export default {
       })
       corner(k)
       tickets(k, face)
-      pho(k, id, face, 3.248, w / 2)
+      pho(k, id, face, 3.248, w / 2, true)
+      k.at((3.248 + w / 2) / 2, 0.09, 0, 0, () => noodles(k))
       mansard(k, w, h)
       for (const u of [-3.246, 8.536]) k.cyl(u, 4.849, 0.118, 0.048, 0.048, 3.259, 'enamel:#c5c1b5', 8)
     }

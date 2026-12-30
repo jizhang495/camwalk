@@ -1,0 +1,113 @@
+{
+  "id": "commons-163849818",
+  "url": "https://commons.wikimedia.org/wiki/File:Sahara_-_St_Mary%27s_Passage_-_geograph.org.uk_-_7561311.jpg",
+  "page": 163849818,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7561311"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2023-07-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "28637cf304cbea74b5f4020ded2ead1c6cfb34be6d6b3d218729ec2b07267d97",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Sahara_-_St_Mary%27s_Passage_-_geograph.org.uk_-_7561311.jpg/960px-Sahara_-_St_Mary%27s_Passage_-_geograph.org.uk_-_7561311.jpg",
+  "width": 960,
+  "height": 1216,
+  "views": {
+    "shop-windows-05/iris-violet-383": {
+      "name": "Iris & Violet, 4 St Mary’s Passage",
+      "targets": [
+        "r2196957"
+      ],
+      "cameraBlock": "B544",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The adjacent shop is cropped by the edge of the Sahara photograph.",
+      "camera": {
+        "pos": [57.55,-125.13],
+        "view": [57.64,-120.58],
+        "heading": 178.86682466096613,
+        "pitch": 0.029,
+        "vfov": 76.08058785119131,
+        "zoom": 0.9807113539998848,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.996124910116195
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8a0d671a5905aeb5cfd7aae5d3487fec33591a354f8cc407cc462c817ef65634",
+          "elevation": 4.316124910116195,
+          "at": "2026-12-30T22:39:54.955Z"
+        },
+        {
+          "version": "after",
+          "sha256": "a7bd490ff60d5d4be7619ae5f1e7f59aec538a229517ed5358896ea51df36498",
+          "elevation": 4.316124910116195,
+          "at": "2026-12-30T22:53:17.869Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "fb2a32268c6c9f0bbda647412c3761d227c3c970ec69997bd59b98a97a087236",
+          "elevation": 4.316124910116195,
+          "at": "2026-12-30T23:46:19.684Z"
+        }
+      ],
+      "review": {
+        "observation": "The neighbouring Sahara photograph shows the violet eye, long floral sprays and potted greenery at Iris & Violet. The brass door pulls, knitwear, clothing rails and rose-coloured till desk behind the glass are estimates."
+      }
+    },
+    "shop-windows-05/sahara-384": {
+      "name": "Sahara, 3 St Mary’s Passage",
+      "targets": [
+        "w1080560696"
+      ],
+      "cameraBlock": "B544",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [49.52,-123.44],
+        "view": [50.08,-119.22],
+        "heading": 172.44093301895884,
+        "pitch": 0.088,
+        "vfov": 55.665746906965666,
+        "zoom": 1.4533433318311548,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.989000091552734
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "10faf3f6a055d83aaf36f654905841ba9c81ea127f360b2d27b06236c836ca2e",
+          "elevation": 4.3090000915527344,
+          "at": "2026-12-30T22:39:54.087Z"
+        },
+        {
+          "version": "satchel-first",
+          "sha256": "a7e82cab78d8be1b1fba83b7b52ceb290cfd5d3b8f3a039673d891b14b246bfb",
+          "elevation": 4.3090000915527344,
+          "at": "2026-12-30T22:53:18.714Z"
+        },
+        {
+          "version": "after",
+          "sha256": "217693e58d578510acc0893485010363df308afc67c9d63e086a72f8a667a0cb",
+          "elevation": 4.3090000915527344,
+          "at": "2026-12-30T23:17:43.514Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "199ea3ba36b9b3b075ec2206bc5a0d885337fd4b260f8e606993b31ab7965f69",
+          "elevation": 4.3090000915527344,
+          "at": "2026-12-30T23:46:18.904Z"
+        }
+      ],
+      "review": {
+        "observation": "The six leaded lights have short crossbars in two bays. Red and dark garments, the lime panel, striped top and fascia lettering follow the July 2023 photograph. The rear rails, trestle and till are inferred. The timber door stays closed."
+      }
+    }
+  }
+}

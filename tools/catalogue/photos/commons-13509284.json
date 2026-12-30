@@ -59,6 +59,42 @@
         }
       ],
       "review": "a11"
+    },
+    "shop-windows-05/the-empress-525": {
+      "name": "The Empress, 72 Thoday Street",
+      "targets": [
+        "w133626688"
+      ],
+      "cameraBlock": "B637",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [2013.53,551.06],
+        "view": [2024.0179958955089,547.7430824406105],
+        "heading": 72.4499999999997,
+        "pitch": 0.087,
+        "vfov": 44.85,
+        "zoom": 1.8593716365926982,
+        "viewSize": [640,480],
+        "eyeY": 11.842065249681472
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "75a67bda82d84f3fd654226179b8ef5b5755a7fdb3b0b33d03df547eba56c5ea",
+          "absoluteEye": 11.842065249681472,
+          "at": "2026-12-30T22:43:17.042Z"
+        },
+        {
+          "version": "after",
+          "sha256": "3d817c26af3da3deb9d98a3a1ef2a221c7b9173c15490dd1d91d720e644df8e6",
+          "absoluteEye": 11.842065249681472,
+          "at": "2026-12-30T22:51:04.793Z"
+        }
+      ],
+      "review": {
+        "observation": "The existing red pub has a servery, green lamps, pool table and dartboards behind the two sets of sashes. Internal dimensions inferred. The 2008 catalogue view predates the red paint seen in 2018."
+      }
     }
   }
 }

@@ -1,0 +1,63 @@
+{
+  "id": "commons-141891118",
+  "url": "https://commons.wikimedia.org/wiki/File:Devonshire_Arms_-_geograph.org.uk_-_5889687.jpg",
+  "page": 141891118,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5889687"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2018-04-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "67c10bd562512af2c8f9f9ee595e6a78110beec9615356c2860f97803447e6ff",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/8/81/Devonshire_Arms_-_geograph.org.uk_-_5889687.jpg",
+  "width": 681,
+  "height": 1024,
+  "views": {
+    "shop-windows-05/the-devonshire-arms-96": {
+      "name": "The Devonshire Arms, 1 Devonshire Road",
+      "targets": [
+        "w134666172"
+      ],
+      "cameraBlock": "B651",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The oblique photograph shows the projecting pub sign and part of the street elevation.",
+      "camera": {
+        "pos": [1482.2,563],
+        "view": [1477,565.3],
+        "heading": 246.13982480865826,
+        "pitch": 0.101,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 11.902499895095824
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f769a12fec62a7e540e9eb7efa9742e8961794fa2402a8a82a0666084c278a95",
+          "elevation": 10.222499895095824,
+          "at": "2026-12-30T22:43:04.719Z"
+        },
+        {
+          "version": "after",
+          "sha256": "743d2c4749906ab58fd0418903ef33ceab3d75236f846cb0d3c59207c778db05",
+          "elevation": 10.222499895095824,
+          "at": "2026-12-30T22:50:51.862Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "cd0d54368e8fa8ffd523032cb29a2ea1cbcf1a09ce1cbb5a83dedcf212be140a",
+          "elevation": 10.222499895095824,
+          "at": "2026-12-30T23:44:29.278Z"
+        }
+      ],
+      "review": {
+        "observation": "The existing chamfered shell retains its corner entrance. A green shade and Milton mirror above the upholstered settle are visible through the front light, with hand pumps farther along the bar. The frontage and arrangement are estimated."
+      }
+    }
+  }
+}

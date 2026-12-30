@@ -1,0 +1,105 @@
+{
+  "id": "commons-124219127",
+  "url": "https://commons.wikimedia.org/wiki/File:19-21_Market_Street,_Cambridge.jpg",
+  "page": 124219127,
+  "photographer": "Smb1001",
+  "date": "2022-10-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "b8e47e33515dc1c63f79b5aebad72169d482d013565f921f4853885e4e1379a4",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/19-21_Market_Street%2C_Cambridge.jpg/960px-19-21_Market_Street%2C_Cambridge.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-05/bens-cookies-223": {
+      "name": "Ben’s Cookies, 21 Market Street",
+      "targets": [
+        "w1211951046"
+      ],
+      "cameraBlock": "B495",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The edge of the photograph shows the curved shop windows beside the mobile phone shop.",
+      "camera": {
+        "pos": [140.187,-209.902],
+        "view": [141.621,-205.498],
+        "heading": 161.96407309622828,
+        "pitch": 0.053,
+        "vfov": 56.05286221422311,
+        "zoom": 1.441527532385373,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.2550000476837155
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a765ac65ee4507053baf572d3c237ee5737b6a6d65397189ce21b0c7fbeda836",
+          "elevation": 3.575000047683716,
+          "at": "2026-12-30T22:39:16.948Z"
+        },
+        {
+          "version": "after",
+          "sha256": "526dbe9515e996d23ed6563521360c366000fd97be059e4f83eeb7245743e948",
+          "elevation": 3.575000047683716,
+          "at": "2026-12-30T22:46:43.290Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "1b9933c668756ef7c50110fd17832ad0dd52257a4db120ba3429f76795b84c3b",
+          "elevation": 3.575000047683716,
+          "at": "2026-12-30T23:45:42.173Z"
+        }
+      ],
+      "review": {
+        "observation": "The carved stallrisers and curved windows frame cookie trays, red boxes below the counter and two ovens under a lit shelf. The base follows the pavement. The layout and room depth are estimates."
+      }
+    },
+    "shop-windows-05/pret-a-manger-224": {
+      "name": "Pret A Manger, 22 Market Street",
+      "targets": [
+        "w1211951046"
+      ],
+      "cameraBlock": "B495",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The 2022 photograph of Nos. 19–21 records the adjoining corner. It supplies street context only.",
+      "camera": {
+        "pos": [144.3,-213.929],
+        "view": [148.068,-208.726],
+        "heading": 144.08803505826836,
+        "pitch": 0.048,
+        "vfov": 62.03726630278294,
+        "zoom": 1.2761063401444288,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.2031250882148745
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8282c16bc11b937ed1f139eab5d087165ccb98825693d054ae766e210efe2b07",
+          "elevation": 3.523125088214875,
+          "at": "2026-12-30T22:39:17.920Z"
+        },
+        {
+          "version": "after",
+          "sha256": "19fce912204df4dc1a7ef8e230e92bc5c37b4f451423b0721017d15663970d07",
+          "elevation": 3.523125088214875,
+          "at": "2026-12-30T22:46:44.109Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "40a537f32fe69ae0575cc294fb85755a0eb690e41d77cb6bb2d10da1ebcf7267",
+          "elevation": 3.523125088214875,
+          "at": "2026-12-30T23:45:43.079Z"
+        }
+      ],
+      "review": {
+        "observation": "The window bars and pedestal stools now look onto a timber floor, chilled sandwiches and juices, and an espresso counter beneath two menu boards. The stall base extends below the sloping pavement. Stock and fittings are estimated."
+      }
+    }
+  }
+}

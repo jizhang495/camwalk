@@ -1,10 +1,12 @@
 import { useEffect, useMemo } from 'react'
 import * as T from 'three'
 import type { Vec2 } from '../geo'
-import { build, disposeGroup, paintedSheet, type Kit } from './kit'
+import { build, disposeGroup, type Kit } from './kit'
 import { buildingLevel } from './foundations'
 import { Panels } from './MarketPhoto'
-import { passageLane } from './marketPassageLane'
+import { frameCabinet, opticianReturnLength, passageLane } from './marketPassageLane'
+import { counter, lining, shelves } from './blocks/displayJoinery'
+import { panel, sheet } from './blocks/botolphMasonry'
 import { nightGlow } from './materials'
 import { sidneyPhotos } from './sidneyPhotos'
 import { trackReflection } from './textureDetail'
@@ -185,106 +187,51 @@ function passage(k: Kit, w: number) {
   passageLane(k, w, 4.76)
 }
 
-// The storefront reference shows the shelves but does not resolve individual
-// packaging. Make one deterministic strip of stock and light it in the recess.
-function shelves(c: CanvasRenderingContext2D) {
-  const palette = [
-    '#bba47d',
-    '#f8efe0',
-    '#af5371',
-    '#518686',
-    '#dad5c4',
-    '#423e4e',
-    '#d9b4b3',
-    '#a36247',
-    '#88a478',
-    '#eee9d6',
-  ]
-  c.fillStyle = '#242126'
-  c.fillRect(0, 0, 1536, 768)
-  for (let row = 0; row < 6; row++) {
-    const y = 764 - row * 116
-    for (let j = 0; j < 48; j++) {
-      const t = Math.floor(j / 4) * 31 + row * 7
-      const h = 58 + (t % 34)
-      const x = j * 32 + 3
-      const tint = palette[(t + Math.floor(j / 2)) % palette.length]
-      const wash = c.createLinearGradient(x, 0, x + 26, 0)
-      wash.addColorStop(0, '#615458')
-      wash.addColorStop(0.17, tint)
-      wash.addColorStop(0.74, tint)
-      wash.addColorStop(1, '#3f3a42')
-      c.fillStyle = wash
-      c.beginPath()
-      c.roundRect(x, y - h, 26, h, t % 3 === 1 ? 7 : 1)
-      c.fill()
-      c.fillStyle = t % 3 ? '#353031' : '#ece1c9'
-      c.fillRect(x + 4, y - h - 7, 18, 8)
-      c.fillStyle = 'rgba(255,245,227,.83)'
-      c.fillRect(x + 4, y - h * 0.68, 17, h * 0.41)
-      c.fillStyle = '#67434e'
-      for (let n = 0; n < 3; n++) c.fillRect(x + 6, y - h * 0.61 + 4 * n, n === 2 ? 7 : 12, 2)
+// The two window runs meet at an acute angle. Trace the actual lane
+// edge so the sales room reaches the last timber case without crossing it.
+function opticalRoom(k: Kit, w: number, turn: number) {
+  const rear = -Math.sin(turn) * opticianReturnLength
+  const width = w + Math.cos(turn) * opticianReturnLength
+  const oak = '#75543d'
+  const y = 0.067
+  sheet(k, [0, y, 0], [w, y, 0], [width, y, rear], [0, y, rear], '#887566')
+  sheet(k, [0, 3.001, rear], [width, 3.001, rear], [w, 3.001, 0], [0, 3.001, 0], alabaster)
+  k.box(0.026, 1.529, rear / 2, 0.052, 2.981, -rear, oak)
+  k.box(width / 2, 1.529, rear + 0.026, width, 2.981, 0.052, oak)
+  for (const x of [1.15, 3.183]) {
+    k.box(x, 2.952, rear / 2, 0.096, 0.07, 6.94, bronze)
+    k.box(x, 2.912, rear / 2, 0.067, 0.017, 6.886, 'light:#ffedc7')
+  }
+  k.box(0.194, 0.253, -2.69, 0.201, 0.374, 3.597, oak)
+  k.box(2.212, 0.253, rear + 0.161, 3.593, 0.374, 0.201, oak)
+  for (let i = 0; i < 3; i++) {
+    k.at(0.079, 0, -1.48 - i * 1.21, Math.PI / 2, () => frameCabinet(k, 0, i))
+    k.at(0.989 + i * 1.223, 0, rear + 0.064, 0, () => frameCabinet(k, 0, i + 3))
+  }
+  k.at(2.153, y, -6.695, 0, () => counter(k, 2.941, paint, '#e0c697'))
+  for (const x of [1.469, 3.866]) {
+    k.box(x, 0.462, -2.532, 0.783, 0.79, 1.754, oak)
+    k.box(x, 0.852, -2.532, 0.821, 0.057, 1.796, bronze)
+    for (let j = 0; j < 3; j++) {
+      const z = -1.983 - j * 0.557
+      k.box(x, 0.895, z, 0.642, 0.029, 0.476, '#e7dbcb')
+      for (const s of [-1, 1]) {
+        k.box(x + s * 0.142, 0.955, z, 0.197, 0.093, 0.267, j % 2 ? '#604532' : paint)
+        k.box(x + s * 0.142, 0.977, z + 0.138, 0.166, 0.008, 0.009, bronze)
+      }
     }
-    c.fillStyle = '#b9b5af'
-    c.fillRect(0, y, 1536, 9)
-    c.fillStyle = '#f3eddb'
-    for (let n = 0; n < 24; n++) c.fillRect(64 * n + 8, y, 22, 8)
-    const shade = c.createLinearGradient(0, y - 106, 0, y)
-    shade.addColorStop(0, 'rgba(255,229,194,.26)')
-    shade.addColorStop(1, 'rgba(0,0,0,.41)')
-    c.fillStyle = shade
-    c.fillRect(0, y - 107, 1536, 107)
+    for (const s of [-1, 1]) {
+      k.box(x + s * 0.327, 1.002, -2.532, 0.024, 0.245, 0.025, bronze)
+    }
+    k.box(x, 1.128, -2.532, 0.823, 0.017, 1.739, 'plateGlass:#cad8dc')
   }
-  for (let n = 0; n < 5; n++) {
-    c.fillStyle = '#423a40'
-    c.fillRect(n * 384 - 4, 0, 9, 768)
-    c.fillStyle = '#f9e4cc'
-    c.fillRect(n * 384 + 9, 54, 366, 7)
-  }
-}
-
-// Trace the view through the glass to a shelf, ceiling or floor behind
-// the door. The building collision surface can remain at the shop entrance.
-function interior(geometry: T.BufferGeometry) {
-  const { map, onBeforeRender } = paintedSheet(1536, 768, shelves)
-  map.wrapS = T.RepeatWrapping
-  const material = new T.MeshBasicMaterial({ map })
-  material.onBeforeRender = onBeforeRender
-  material.onBeforeCompile = (shader) => {
-    shader.vertexShader =
-      'varying vec3 pos,wall,eyeRay;\n' +
-      shader.vertexShader.replace(
-        '#include <begin_vertex>',
-        '#include <begin_vertex>\npos=position;wall=normal;eyeRay=(modelMatrix*vec4(position,1.)).xyz-cameraPosition;'
-      )
-    shader.fragmentShader =
-      'varying vec3 pos,wall,eyeRay;\n' +
-      shader.fragmentShader.replace(
-        '#include <map_fragment>',
-        `
-       vec3 ray=normalize(eyeRay);
-       float shelf=2.95/max(.23,dot(-ray,wall));
-       float floorOrCeiling=(ray.y<0.?pos.y:2.94-pos.y)/max(.0001,abs(ray.y));
-       float dist=min(shelf,floorOrCeiling);
-       vec3 q=pos+dist*ray;
-       float across=dot(q.xz,wall.zx*vec2(1.,-1.));
-       vec3 merchandise=texture2D(map,vec2(across*.155,q.y/2.94)).rgb;
-       vec2 tiles=fract(vec2(across,dist)*1.53);
-       float bulb=step(.17,tiles.x)*step(tiles.x,.86)*step(.38,tiles.y)*step(tiles.y,.58);
-       vec3 ceiling=vec3(.24,.233,.21)+vec3(.82,.83,.78)*bulb;
-       vec3 floorColor=vec3(.19,.17,.15)*(.68+.32*smoothstep(.0,.027,min(tiles.x,tiles.y)));
-       vec3 room=mix(merchandise,ray.y>0.?ceiling:floorColor,step(floorOrCeiling,shelf));
-       diffuseColor.rgb*=room*vec3(.78,.84,.94);
-    `
-      )
-  }
-  return new T.Mesh(geometry, material)
 }
 
 // The brass rims, bridge and velvet display steps sit just behind the
 // reflective surface. Keep the small components in the existing batches.
 function eyewear(k: Kit, x: number, w: number) {
   const span = w - 0.32
+  for (const s of [-1, 1]) k.box(x + s * (span / 2 - 0.012), 0.664, 0.158, 0.021, 0.382, 0.022, bronze)
   for (let r = 0; r < 2; r++) {
     const y = 0.61 + r * 0.236
     k.box(x, y, 0.201, span, 0.059, 0.163, '#47372f')
@@ -318,7 +265,65 @@ function eyewear(k: Kit, x: number, w: number) {
 }
 
 const shopBays = [0, 0.208, 0.393, 0.584, 0.785, 1]
+// Keep the aisles visible between Superdrug's two sets of doors. The
+// front cases still carry the individually labelled packs and bottles.
+function pharmacyFloor(k: Kit, w: number) {
+  const white = '#ece9e4'
+  const pink = '#bf3871'
+  const stock = ['#e5bcce', '#95846c', '#477786', '#b35478', '#c0ced6', '#4e5352', '#ceb770']
+  k.at(w / 2, 0.085, 0.066, 0, () => lining(k, w - 0.066, 2.628, 6.351, white, '#bcb4a6'))
+  k.at(2.357, 0.085, -4.732, 0, () => counter(k, 4.013, '#659849', white))
+  k.sign(2.339, 2.103, -6.221, 3.236, 0.552, '✚ pharmacy', white, '#528144')
+  for (const [i, x] of [5.995, 8.765, 11.535, 14.305].entries()) {
+    k.at(x, 0.085, -6.021, 0, () => shelves(k, 2.742, i % 2 ? paint : white, stock, 5))
+    k.box(x, 2.279, -5.971, 2.742, 0.195, 0.417, i % 2 ? paint : pink)
+    k.box(x, 2.173, -5.78, 2.621, 0.027, 0.064, 'light:#fff8df')
+  }
+  // The optician end is visible obliquely through the right-hand
+  // doors. Face the makeup testers into the aisle along that wall.
+  k.at(w - 0.297, 0.085, -2.764, -Math.PI / 2, () => {
+    for (const u of [-1.476, 0, 1.476]) {
+      k.box(u, 1.003, -0.149, 1.438, 2.006, 0.107, paint)
+      k.box(u, 0.333, 0.023, 1.438, 0.666, 0.441, paint)
+      k.box(u, 1.952, 0.016, 1.438, 0.121, 0.348, pink)
+      panel(k, u, 1.904, 0.193, 1.357, 0.021, 'light:#fff8df')
+      for (let r = 0; r < 4; r++) {
+        const y = 0.663 + r * 0.312
+        k.box(u, y, 0.04, 1.424, 0.045, 0.336, white)
+        for (let j = 0; j < 7; j++) {
+          const x = u + (j - 3) * 0.192
+          const tint = stock[(j + 2 * r) % stock.length]
+          const h = r < 2 ? 0.156 : 0.204
+          k.box(x, y + h / 2 + 0.023, 0.075, 0.164, h, 0.141, tint)
+          panel(k, x, y + h, 0.148, 0.136, 0.032, white)
+          panel(k, x, y, 0.211, 0.076, 0.031, pink)
+        }
+      }
+    }
+  })
+  for (const [i, x] of [1.829, 6.858, 9.175, 11.517].entries()) {
+    const z = -2.538 - (i % 2) * 0.379
+    k.box(x, 0.18, z, 1.14, 0.19, 2.639, paint)
+    k.box(x, 0.851, z, 0.067, 1.209, 2.577, white)
+    for (let r = 0; r < 4; r++) {
+      const y = 0.285 + r * 0.308
+      k.box(x, y, z, 1.093, 0.035, 2.633, white)
+      k.box(x, y, z + 1.309, 1.086, 0.046, 0.036, i % 2 ? pink : paint)
+      for (let j = 0; j < 4; j++) {
+        const u = x + (j - 1.5) * 0.248
+        const c = stock[(j + 2 * r + i) % stock.length]
+        const h = 0.164 + ((i + r + j) % 3) * 0.028
+        k.box(u, y + h / 2 + 0.018, z + 1.132, 0.198, h, 0.236, c)
+        k.box(u, y + 0.118, z + 1.253, 0.151, 0.049, 0.011, white)
+        k.box(x, y + h / 2 + 0.018, z + 0.674 - j * 0.533, 0.987, h, 0.476, c)
+      }
+    }
+    k.box(x, 1.446, z, 1.157, 0.128, 2.649, i % 2 ? pink : paint)
+  }
+}
+
 function pharmacy(k: Kit, w: number) {
+  pharmacyFloor(k, w)
   k.box(w / 2, 3.409, 0.113, w, 0.627, 0.387, '#201e21')
   for (const y of [3.065, 3.75, 3.832]) k.box(w / 2, y, 0.209, w, 0.085, 0.347, '#29282a')
   k.box(w / 2, 2.834, 0.118, w, 0.44, 0.317, '#e6ded1')
@@ -328,9 +333,10 @@ function pharmacy(k: Kit, w: number) {
       x = (x0 + x1) / 2,
       s = x1 - x0
     const door = i === 1 || i === 4
-    k.box(x, 1.475, 0.051, s, 2.8, 0.092, '#383433')
     if (!door) {
       k.box(x, 0.181, 0.167, s, 0.327, 0.321, '#28282b')
+      for (const side of [-1, 1])
+        k.box(x + side * (s / 2 - 0.136), 1.176, 0.159, 0.036, 1.714, 0.123, alabaster)
       // Street-facing display cases with product and shelf edges at different depths.
       for (let shelf = 0; shelf < 5; shelf++) {
         const y = 0.405 + shelf * 0.312
@@ -341,8 +347,8 @@ function pharmacy(k: Kit, w: number) {
           const u = x + ((j - 5.5) * (s - 0.42)) / 12
           const h = 0.167 + 0.031 * (t % 4)
           k.box(u, y + h / 2 + 0.019, 0.212, 0.112, h, 0.11, c)
-          k.box(u, y + 0.074, 0.272, 0.104, 0.046, 0.012, '#f0eadd')
-          for (const v of [0.068, 0.08]) k.box(u, y + v, 0.279, 0.058, 0.004, 0.003, '#6e6570')
+          panel(k, u, y + 0.074, 0.272, 0.104, 0.046, '#f0eadd')
+          for (const v of [0.068, 0.08]) panel(k, u, y + v, 0.279, 0.058, 0.004, '#6e6570')
           if (t % 2) k.box(u, y + h + 0.034, 0.218, 0.086, 0.034, 0.074, '#303336')
         }
       }
@@ -362,6 +368,11 @@ function pharmacy(k: Kit, w: number) {
     k.box(x, 1.537, 0.174, 0.237, 3.052, 0.321, alabaster)
     k.box(x, 0.208, 0.169, 0.26, 0.412, 0.397, '#2f2c2d')
   }
+  // The narrow green pharmacy panel stands immediately beside the
+  // optician on Sidney Street (John Sutton, Geograph 7939466).
+  k.box(w - 0.414, 1.455, 0.227, 0.542, 2.157, 0.056, '#78ae41')
+  k.box(w - 0.414, 2.061, 0.262, 0.344, 0.103, 0.014, '#f8f6dd')
+  k.box(w - 0.414, 2.061, 0.263, 0.103, 0.344, 0.016, '#f8f6dd')
   const x = w * 0.752
   k.rod(x, 4.68, 0.1, x, 4.68, 1.207, 0.032, paint)
   k.rod(x, 4.39, 0.16, x, 4.68, 1.122, 0.022, paint)
@@ -530,7 +541,10 @@ function street(start: Vec2, corner: Vec2) {
     k.at(start[0], 0, start[1], yawOf(...front), () => {
       upperFloors(k, W)
       pharmacy(k, g)
-      k.at(g, 0, 0, 0, () => optician(k, widthOfOptician))
+      k.at(g, 0, 0, 0, () => {
+        opticalRoom(k, widthOfOptician, yawOf(...lane) - yawOf(...front))
+        optician(k, widthOfOptician)
+      })
     })
     k.at(corner[0], 0, corner[1], yawOf(...lane), () => passage(k, L))
   })
@@ -586,30 +600,7 @@ function street(start: Vec2, corner: Vec2) {
   signs.onBeforeRender = onBeforeRender
   root.add(new T.Mesh(boards.geometry(), signs))
 
-  // Rectify only portions unobstructed by the bicycle and pedestrians.
-  // The entrance image sits behind the plane of the two display bays.
-  const p = new Panels(960, 720) // Landmarks measured on a 960 px proof of the 1024 px original.
   const f = (u: number) => (g + u * widthOfOptician) / W
-  p.patch(front, f(0.334), f(0.668), 0.229, 2.999, [435, 222, 706, 260, 712, 446, 437, 482], 0.041)
-  p.patch(front, f(0.007), f(0.341), 0.417, 2.998, [438, 252, 620, 279, 617, 462, 441, 482], 0.151)
-  p.patch(front, f(0.658), f(0.994), 0.418, 2.998, [682, 283, 896, 306, 900, 493, 685, 493], 0.152)
-  const stock = sidneyPhotos.get('/sidney-south/59.jpg')
-  root.add(
-    new T.Mesh(
-      p.geometry(),
-      new T.MeshStandardMaterial({
-        map: stock,
-        emissiveMap: stock,
-        emissive: 0xffead6,
-        emissiveIntensity: 0.94,
-        roughness: 0.43,
-      })
-    )
-  )
-
-  const cases = new Panels(1, 1)
-  cases.patch(front, 0, g / W, 0.046, 2.583, [...rect], 0.119)
-  root.add(interior(cases.geometry()))
   const glass = new Panels(1, 1)
   for (let i = 0; i < shopBays.length - 1; i++) {
     const door = i === 1 || i === 4
@@ -623,7 +614,9 @@ function street(start: Vec2, corner: Vec2) {
       door ? 0.195 : 0.304
     )
   }
-  glass.patch(front, f(0.011), f(0.989), 0.455, 2.965, [...rect], 0.301)
+  glass.patch(front, f(0.011), f(0.342), 0.455, 2.965, [...rect], 0.301)
+  glass.patch(front, f(0.342), f(0.658), 0.214, 2.965, [...rect], 0.123)
+  glass.patch(front, f(0.658), f(0.989), 0.455, 2.965, [...rect], 0.301)
   const side = new Panels(1, 1)
   side.patch(lane, 0.106 / L, 8.69 / L, 0.44, 2.946, [...rect], 0.265)
   root.add(glazing(glass.geometry(), false), glazing(side.geometry(), true))

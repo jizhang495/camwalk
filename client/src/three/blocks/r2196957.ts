@@ -213,7 +213,13 @@ function hostelReturn(k: Kit, w: number, h: number, east: boolean) {
 
 export default {
   id: 'r2196957',
-  shopOpenings: [{ from: [57.24, -89.46], to: [64.69, -91.21], head: 2.8 }],
+  shopOpenings: [
+    { from: [57.24, -89.46], to: [64.69, -91.21], head: 2.8 },
+    { from: [81.81, -93.79], to: [80.16, -109.78], span: [0.008, 0.992], head: 3.3 },
+    { from: [84.58, -110.46], to: [82.93, -125.2], span: [0.004, 1], head: 2.8 },
+    { from: [82.93, -125.2], to: [52.24, -119.59], span: [0, 0.48], head: 2.8 },
+    { from: [82.93, -125.2], to: [52.24, -119.59], span: [0.66, 0.997], head: 2.8 },
+  ],
   name: 'G. David Bookseller · 16 St Edward’s Passage',
   view: [61.23, -86.551, 60.71, -90.239, 2.285],
   facade(k, face) {

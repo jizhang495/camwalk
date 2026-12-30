@@ -1,0 +1,56 @@
+{
+  "id": "commons-127990061",
+  "url": "https://commons.wikimedia.org/wiki/File:Burleigh_St_-_geograph.org.uk_-_4312687.jpg",
+  "page": 127990061,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4312687"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2014-10-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "2a395dcf80b5e4dcc4a7963171742cd56d32d7416c41768e426a18680a0c75f7",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Burleigh_St_-_geograph.org.uk_-_4312687.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "shop-windows-05/coral-53-ref": {
+      "name": "Coral, 13–14 Burleigh Street",
+      "targets": [
+        "w1037950896"
+      ],
+      "cameraBlock": "B507",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "At right, Coral’s recessed left entry beneath the blue fascia and projecting sign, row of narrow blue-framed panes and long upper ribbon window. The July 2023 planning report, section 7.11, provides a second view.",
+      "camera": {
+        "pos": [1037.298,-225.552],
+        "view": [1031.728,-233.857],
+        "heading": 326.151020720873,
+        "pitch": 0.0351,
+        "vfov": 29.430647646901694,
+        "zoom": 2.9216927289584524,
+        "viewSize": [640,430],
+        "eyeHeight": 1.68,
+        "eyeY": 9.708262654066084
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b6b026e567baef6f21767e28aea643e814fcbd473b86283280f5070164fd6389",
+          "elevation": 8.028262654066085,
+          "at": "2026-12-30T23:39:26.588Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "6989cecc99f45060c02bbdd64b4ec58bebf6a96e03345a1982acd6e2c2619477",
+          "elevation": 8.028262654066085,
+          "at": "2026-12-30T23:48:26.486Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2014 photograph and July 2023 planning report show the blue frontage and recessed entrance. The schedules, clock, terminals and writing ledge are inferred. The second blue door remains separate."
+      }
+    }
+  }
+}

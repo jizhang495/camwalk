@@ -137,6 +137,8 @@ export const benetShopOpenings: Record<string, ShopOpening[]> = {
   w149032883: [{ from: bath[0], to: bath[1], span: [0.13, 0.84], head: 2.7, districtOnly: true }],
   w134519866: [
     ...benetOpenings,
+    // The hostel runs through Jack's just behind the projecting blue shopfront.
+    { from: [13.92, 15.54], to: [53.48, -0.43], head: 3.04, span: [0.783, 0.85], districtOnly: true },
     // The hostel crosses the salon 1.13 m behind its windows.
     { from: [13.92, 15.54], to: [53.48, -0.43], head: 3.34, span: [0.292, 0.477], districtOnly: true },
     // The Eagle's two front rooms end at the west jamb of the coaching passage.

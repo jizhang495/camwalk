@@ -1,0 +1,50 @@
+{
+  "id": "ref-320fac7ed8bd67cd",
+  "url": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/3bac6ab307085cf7ce37910e8700bc15-letting340212.pdf",
+  "views": {
+    "shop-windows-05/revolution-6": {
+      "name": "Revolution, Downing Street",
+      "targets": [
+        "w227825136"
+      ],
+      "cameraBlock": "B548",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [386.3,55.32],
+        "view": [389.761,65.37],
+        "heading": 160.99741348863006,
+        "pitch": 0.089,
+        "vfov": 62.03726630278294,
+        "zoom": 1.2761063401444288,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 7.742712479342369
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "62d679e2c67f7eae200298e2f39d2a65dd9d897ba05032cf216e236d905d2a2f",
+          "elevation": 6.06271247934237,
+          "at": "2026-12-30T22:40:57.281Z"
+        },
+        {
+          "version": "after",
+          "sha256": "78ead9cfaa0fd40c1ba5eb2a9cd3462ddfd8291faf1f695bbe88fa0a40b7f3c1",
+          "elevation": 6.06271247934237,
+          "at": "2026-12-30T22:48:32.653Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "4ca5afaa1e2e417f77319f3ca0b5d1cc95029dbe5aa1057976e0cdf098014cac",
+          "elevation": 6.06271247934237,
+          "at": "2026-12-30T23:50:34.265Z"
+        }
+      ],
+      "review": {
+        "observation": "The two teal ranges share one long room with a lit host stand, menu boards, brass taps, bottle shelves and russet banquettes. The 2025 particulars establish the exterior. The floor height and fittings are estimated."
+      }
+    }
+  }
+}

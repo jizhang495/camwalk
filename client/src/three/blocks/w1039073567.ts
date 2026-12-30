@@ -1,7 +1,7 @@
 import type { Kit } from '../kit'
 import { panel } from '../wallPanel'
 import { foldedPane } from './collegeGlazing'
-import { santanderHall } from './andrewHouseRooms'
+import { hsbcHall, postalHall, santanderHall, wendys } from './andrewHouseRooms'
 import type { BuildingDetail } from './types'
 
 // St Andrew’s House, 56–64 St Andrew’s Street. 18 windows above nine
@@ -165,8 +165,7 @@ function plinth(k: Kit, x: number, w: number) {
   k.box(x, 0.291, 0.137, w, 0.548, 0.305, footing)
 }
 
-function bay(k: Kit, w: number, colour: string, room?: string, depth = 0.073) {
-  if (room) k.box(0, 1.559, depth, w - 0.388, 3.091, 0.086, room)
+function bay(k: Kit, w: number, colour: string) {
   k.box(0, 3.551, 0.155, w - 0.401, 0.981, 0.183, colour)
   k.box(0, 3.016, 0.208, w - 0.366, 0.107, 0.201, dark)
   k.box(0, 4.103, 0.126, w, 0.156, 0.203, cream)
@@ -197,8 +196,16 @@ function atm(k: Kit, x: number, trim: string) {
   k.box(x, 2.357, 0.261, 0.63, 0.109, 0.021, trim)
   k.box(x, 2.176, 0.261, 0.484, 0.059, 0.021, white)
 }
+
+// The lower pavement is up to 46 cm below the foundation line along
+// these bays. Continue the stall riser down behind the existing sill.
+function stallRiser(k: Kit, w: number) {
+  k.box(0, -0.277, 0.097, w, 0.612, 0.281, footing)
+}
+
 function hsbc(k: Kit, w: number, entrance: boolean) {
-  bay(k, w, white, '#615f57', entrance ? 0.085 : 0.055)
+  stallRiser(k, w - 0.427)
+  bay(k, w, white)
   // Full-width reflective doors beside the recessed pair of cash machines.
   k.box(0, 1.536, 0.139, w - 0.51, 2.893, 0.008, 'plateGlass:#838b84')
   if (entrance) {
@@ -214,9 +221,13 @@ function hsbc(k: Kit, w: number, entrance: boolean) {
       k.box(s * 0.531, 1.236, 0.154, 0.231, 0.151, 0.012, white)
     }
   } else {
+    // The pair of cash machines sit in a single pale surround. A fine
+    // joint separates their individual brushed metal panels.
+    k.box(-1.219, 1.353, 0.069, 2.47, 2.546, 0.095, '#bdcaca')
     for (const x of [-1.793, -0.642]) atm(k, x, red)
     k.box(0, 2.753, 0.213, w - 0.412, 0.369, 0.116, red)
-    k.sign(1.049, 2.753, 0.277, 1.541, 0.241, 'HSBC Premier', '#24243c', white, 0, sans)
+    k.box(1.217, 2.753, 0.277, 2.47, 0.347, 0.014, '#24243c')
+    k.sign(1.217, 2.753, 0.292, 1.88, 0.208, 'HSBC PREMIER', 'transparent', white, 0, sans)
     k.box(0.022, 1.348, 0.185, 0.106, 2.582, 0.179, steel)
     k.box(w / 2 - 0.368, 1.348, 0.191, 0.225, 2.582, 0.185, steel)
     for (const y of [0.942, 1.034]) k.box(1.219, y, 0.154, 2.255, 0.026, 0.019, white)
@@ -239,7 +250,8 @@ function projecting(k: Kit, x: number, colour: string, text: string) {
     })
 }
 function milano(k: Kit, w: number) {
-  bay(k, w, '#202326', 'glass:#5c5043')
+  bay(k, w, '#202326')
+  k.box(0, 1.559, 0.073, w - 0.388, 3.091, 0.086, 'glass:#5c5043')
   doors(k, -1.244, 1.734, dark)
   k.sign(0, 3.521, 0.254, 3.519, 0.814, 'milano', 'transparent', white, 0, { height: 0.967, weight: 600 })
   k.box(0, 2.844, 0.734, w - 0.406, 0.07, 1.302, '#202326', 0.226)
@@ -355,13 +367,13 @@ function office(k: Kit, w: number) {
   }
 }
 function postOffice(k: Kit, w: number, entrance: boolean) {
-  // The display arches have their own outer pane. Only the doorway
-  // looks straight into the darker shop beyond the shallow counter.
+  stallRiser(k, w - 0.427)
+  // Arched displays and a separately framed doorway to the postal hall.
   const span = (w - 0.466) / 4
-  bay(k, w, white, '#625c53', 0.033)
+  bay(k, w, white)
   k.box(0, 3.209, 0.265, w - 0.823, 0.104, 0.063, red)
   if (entrance) {
-    k.box(-span, 1.508, 0.103, 2 * span - 0.062, 2.909, 0.031, 'glass:#4c5556')
+    panel(k, -span, 1.508, 0.139, 2 * span - 0.032, 2.911, 'plateGlass:#778387')
     doors(k, -0.951, 1.727, frame)
     k.ball(0, 3.691, 0.258, 0.452, 0.291, 0.022, red)
     k.sign(0, 3.688, 0.287, 0.766, 0.216, 'POST OFFICE', 'transparent', white, 0, sans)
@@ -372,10 +384,11 @@ function postOffice(k: Kit, w: number, entrance: boolean) {
   // lights. The clips and front pane sit forward of the displays.
   const x0 = entrance ? span : 0
   const run = (entrance ? 2 : 4) * span - 0.032
-  k.box(x0, 0.91, 0.128, run, 0.315, 0.047, '#b9afa2')
+  k.box(x0, 0.514, -0.128, run, 0.846, 0.464, '#b9afa2')
+  k.box(x0, 1.004, -0.138, run, 0.135, 0.598, '#b9afa2')
   k.box(x0, 1.052, 0.161, run, 0.057, 0.104, red)
   k.box(x0, 2.568, 0.122, run, 0.176, 0.044, red)
-  k.box(x0, 1.816, 0.213, run, 2.199, 0.008, 'plateGlass:#778387')
+  k.box(x0, 1.844, 0.213, run, 2.255, 0.008, 'plateGlass:#778387')
   for (let j = entrance ? 2 : 0; j < 4; j++) {
     const x = (j - 1.5) * span
     const service = entrance ? 'Post & Parcels' : j === 0 ? 'Travel Money' : 'Banking'
@@ -388,12 +401,26 @@ function postOffice(k: Kit, w: number, entrance: boolean) {
       k.box(x, 1.651, 0.186, 0.539, 0.24, 0.016, '#2f5965')
       for (const y of [1.417, 1.459]) k.box(x - 0.061, y, 0.186, 0.383, 0.011, 0.012, rail)
     } else {
-      for (let i = 0; i < 3; i++) {
-        const u = x + (i === 2 ? -0.155 : 0.082 * i)
-        const y = 1.191 + 0.215 * i
-        k.box(u, y, 0.148, i === 2 ? 0.403 : 0.622, 0.207, 0.087, i === 1 ? '#9e754f' : '#c49868')
-        k.box(u + 0.078, y, 0.198, 0.073, 0.208, 0.006, '#906436')
+      // A bundle of mailing tubes and two different sizes of postal boxes.
+      const tubes = !entrance && j === 1
+      const count = entrance ? 3 : 2
+      let base = 1.082
+      for (let i = 0; i < count; i++) {
+        const height = i ? 0.173 : 0.236
+        const u = x + (tubes ? 0.156 : i === 1 ? 0.09 : -0.071)
+        const y = base + height / 2
+        const width = i === 0 ? 0.711 : 0.551 - i * 0.07
+        k.box(u, y, 0.011, width, height, 0.362, i === 1 ? '#9e754f' : '#c49868')
+        k.box(u + 0.078, y, 0.198, 0.073, height, 0.006, '#906436')
         k.box(u - 0.103, y, 0.198, 0.142, 0.084, 0.007, white)
+        base += height
+      }
+      if (tubes) {
+        for (const [i, h] of [0.493, 0.631, 0.554].entries()) {
+          const u = x - 0.462 + 0.093 * i
+          k.cyl(u, 1.082 + h / 2, 0.079, 0.044, 0.044, h, '#b98d62', 8)
+          k.cyl(u, 1.082 + h, 0.079, 0.046, 0.046, 0.022, white, 8)
+        }
       }
     }
     k.box(x - span / 2, 1.429, 0.238, 0.061, 2.904, 0.133, frame)
@@ -417,23 +444,39 @@ function postOffice(k: Kit, w: number, entrance: boolean) {
 }
 
 function cornerShop(k: Kit, w: number, corner: boolean) {
-  plinth(k, 0, w)
   const span = corner ? 4.729 : w - 0.707
-  k.box(0, 1.946, 0.271, span, 3.586, 0.056, '#58453b')
+  for (const s of [-1, 1]) plinth(k, (s * (w + span)) / 4, (w - span) / 2)
+  k.box(0, 4.016, 0.113, span, 0.608, 0.289, cream)
+  stallRiser(k, span)
+  k.box(0, 0.068, 0.193, span, 0.136, 0.524, footing)
+  // Deep reveals connect the projected panes to the shared dining room.
+  for (const s of [-1, 1]) k.box(s * (span / 2 - 0.018), 1.944, 0.231, 0.044, 3.579, 0.444, frame)
+  k.box(0, 3.729, 0.233, span, 0.042, 0.459, frame)
   k.box(0, 1.943, 0.468, span, 3.562, 0.008, 'plateGlass:#767b7b')
   for (let i = -2; i <= 2; i++) k.box((i * span) / 4, 1.93, 0.396, 0.077, 3.664, 0.225, frame)
   k.box(0, 3.187, 0.417, span, 0.082, 0.149, white)
-  k.box(0, 0.286, 0.426, span, 0.48, 0.163, dark)
   if (corner) {
+    wendys(k)
+    for (const s of [-1, 1]) k.box(s * span * 0.375, 0.286, 0.426, span / 4, 0.48, 0.163, dark)
     k.at(0, 0, 0.292, 0, () => doors(k, 0, span * 0.5, frame))
     k.sign(0, 3.992, 0.322, 2.923, 0.52, 'Wendy’s', 'transparent', red, 0, { height: 1, weight: 800 })
   } else {
-    k.box(0, 1.096, 0.383, span, 0.098, 0.147, '#985534')
+    k.box(0, 0.286, 0.426, span, 0.48, 0.163, dark)
+    k.box(0, 1.096, 0.109, span, 0.098, 0.649, '#985534')
     for (let j = 0; j < 4; j++) {
       const x = ((j - 1.5) * span) / 4
-      k.box(x, 0.721, 0.351, 0.457, 0.354, 0.073, '#982625')
-      k.cyl(x, 2.434, 0.345, 0.089, 0.042, 0.281, '!#ffdaad', 8)
-      k.rod(x, 2.568, 0.348, x, 3.192, 0.348, 0.009, dark, 5)
+      k.cyl(x, 0.157, -0.594, 0.172, 0.205, 0.042, rail, 8)
+      k.cyl(x, 0.472, -0.594, 0.029, 0.029, 0.589, rail, 8)
+      k.box(x, 0.797, -0.594, 0.457, 0.078, 0.41, '#982625')
+      k.box(x, 0.978, -0.776, 0.455, 0.327, 0.072, '#982625')
+      if (j === 1 || j === 3) {
+        k.cyl(x, 1.248, 0.066, 0.071, 0.048, 0.206, white, 8)
+        k.cyl(x, 1.246, 0.066, 0.066, 0.058, 0.081, red, 8)
+        k.cyl(x, 1.357, 0.066, 0.075, 0.075, 0.016, white, 8)
+        k.rod(x, 1.363, 0.066, x + 0.029, 1.491, 0.073, 0.008, red, 5)
+      }
+      k.cyl(x, 2.434, 0.119, 0.089, 0.042, 0.281, '!#ffdaad', 8)
+      k.rod(x, 2.568, 0.119, x, 3.728, 0.119, 0.009, dark, 5)
     }
     k.sign(0, 3.988, 0.318, 3.504, 0.29, 'QUALITY IS OUR RECIPE', 'transparent', dark, 0, {
       ...sans,
@@ -451,13 +494,23 @@ export default {
   // Eaves are at the soffit beneath the leaded dormers, below the
   // survey reading which includes the slopes of the mansard.
   eaves: 11.934,
-  // Santander spans two bays on the straightened façade and three
-  // original wall segments. Keep the pier between the two bays.
+  // The nine-bay elevation is straightened for the façade, but the
+  // original wall follows five shorter edges. Keep every intermediate
+  // pier, the café and the office entrance backed by their own masonry.
   shopOpenings: [
+    { from: [352.23, -68.26], to: [361.4, -51.89], head: 3.005, span: [0.013, 0.2812] },
+    { from: [352.23, -68.26], to: [361.4, -51.89], head: 3.005, span: [0.3072, 0.5754] },
     { from: [352.23, -68.26], to: [361.4, -51.89], head: 3.005, span: [0.8956, 1] },
     { from: [361.4, -51.89], to: [365.06, -45.35], head: 3.005, span: [0, 0.41] },
     { from: [361.4, -51.89], to: [365.06, -45.35], head: 3.005, span: [0.4753, 1] },
     { from: [365.06, -45.35], to: [370.08, -36.39], head: 3.005, span: [0, 0.107] },
+    { from: [365.06, -45.35], to: [370.08, -36.39], head: 3.005, span: [0.6921, 1] },
+    { from: [370.08, -36.39], to: [370.83, -35.02], head: 3.005 },
+    { from: [370.83, -35.02], to: [376.34, -24.82], head: 3.005, span: [0, 0.0265] },
+    { from: [370.83, -35.02], to: [376.34, -24.82], head: 3.005, span: [0.0687, 0.5027] },
+    { from: [370.83, -35.02], to: [376.34, -24.82], head: 3.729, span: [0.5532, 0.9706] },
+    { from: [376.34, -24.82], to: [380.66, -24.15], head: 3.729, span: [0.4743, 1] },
+    { from: [380.66, -24.15], to: [385.14, -23.44], head: 3.729, span: [0, 0.5428] },
   ],
   facade(k, { x, z, w, h, yaw }) {
     if (x > 376 && x < 384 && z > -26 && z < -22 && Math.cos(yaw) > 0.96) {
@@ -469,7 +522,9 @@ export default {
     house(k, w, h, false)
     const pitch = w / 9
     const width = 2 * pitch - 0.442
+    k.at(-3.5 * pitch, 0.144, 0.124, 0, () => hsbcHall(k, width))
     k.at(-0.5 * pitch, 0.144, 0.124, 0, () => santanderHall(k, width))
+    k.at(2.5 * pitch, 0.144, 0.124, 0, () => postalHall(k, width))
     for (let i = 0; i < 9; i++) {
       k.at((i - 4) * pitch, 0, 0, 0, () => {
         if (i < 2) hsbc(k, pitch, i === 1)

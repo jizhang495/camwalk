@@ -17,6 +17,7 @@ import {
   masonry,
   opening,
   panel,
+  pendant,
   pointedConsole,
   quad,
   room,
@@ -27,6 +28,7 @@ import {
   type Point,
   type Quad,
 } from '../regional/millTenisonShops'
+import { planter } from '../regional/millTenisonDisplays'
 import type { BuildingDetail } from './types'
 
 // 84 Mill Road. A square boxed oriel with coloured top lights over the best
@@ -115,38 +117,81 @@ function boxOriel(k: Kit) {
   k.tri([l, 6.5, -0.42], [l, 6.5, front], [l, 7.05, -0.42], '#3a3b3e')
 }
 
+// Unsigned filter bar. Coffee equipment interpreted from the café
+// account, keeping the display well behind the splayed doorway.
+// https://caffeinehunter.com/shop/cambridge-rubiaceae-doms-coffee/
+function coffeeBar(k: Kit) {
+  const steel = 'metal:#b9b9ab'
+  const iron = '#302d2c'
+  const oak = '#ad8151'
+  const bean = '#503327'
+  k.box(0.06, 0.501, -3.22, 3.27, 0.952, 0.624, '#644632')
+  k.box(0.06, 1.014, -3.22, 3.34, 0.074, 0.696, oak)
+  for (const x of [-1.488, -0.452, 0.585, 1.621]) k.box(x, 0.528, -2.892, 0.046, 0.867, 0.032, oak)
+  // Open cake stand, with a lower tray of loaf slices.
+  for (const x of [-1.411, -0.609]) k.box(x, 1.267, -3.184, 0.026, 0.432, 0.386, steel)
+  for (const [i, y] of [1.067, 1.273, 1.479].entries()) {
+    k.box(-1.01, y, -3.184, 0.776, 0.032, 0.39, cream)
+    if (i === 2) continue
+    for (const x of [-1.252, -1.01, -0.768]) {
+      k.box(x, y + 0.06, -3.153, 0.177, 0.088, 0.156, i ? bean : '#c68b46')
+      k.box(x, y + 0.116, -3.153, 0.181, 0.024, 0.159, i ? '#dca789' : bean)
+    }
+  }
+  // Espresso group heads, handles and cups.
+  k.box(0.119, 1.136, -3.25, 0.691, 0.17, 0.434, steel)
+  k.box(0.119, 1.314, -3.392, 0.681, 0.186, 0.146, iron)
+  k.box(0.119, 1.478, -3.25, 0.748, 0.142, 0.434, steel)
+  panel(k, 0.119, 1.478, -3.029, 0.275, 0.068, '#79412b')
+  for (const side of [-1, 1]) {
+    const x = 0.119 + side * 0.143
+    k.cyl(x, 1.37, -3.17, 0.064, 0.047, 0.074, iron, 8)
+    k.rod(x, 1.346, -3.151, x + side * 0.087, 1.334, -2.97, 0.015, iron, 5)
+    for (let i = 0; i < 2; i++) k.cyl(x, 1.609 + i * 0.083, -3.244, 0.066, 0.043, 0.12, cream, 8)
+  }
+  // A black gooseneck kettle and a porcelain filter over a pot.
+  k.cyl(0.777, 1.173, -3.158, 0.079, 0.118, 0.244, iron, 10)
+  k.cyl(0.777, 1.303, -3.158, 0.095, 0.095, 0.016, iron, 10)
+  k.rod(0.85, 1.104, -3.158, 0.96, 1.113, -3.158, 0.013, iron)
+  k.rod(0.96, 1.113, -3.158, 1.02, 1.329, -3.158, 0.013, iron)
+  k.rod(1.02, 1.329, -3.158, 1.08, 1.35, -3.158, 0.013, iron)
+  k.cyl(1.302, 1.137, -3.158, 0.065, 0.099, 0.172, bean, 9)
+  k.cyl(1.302, 1.291, -3.158, 0.107, 0.042, 0.136, cream, 9)
+  for (const y of [1.48, 2.043]) {
+    k.box(0, y, -4.303, 3.51, 0.045, 0.275, oak)
+    for (let i = -4; i <= 4; i++) {
+      const x = i * 0.39
+      if (Math.abs(i) === 4) planter(k, x, y + 0.023, -4.298, 0.104, i + 6)
+      else {
+        k.box(x, y + 0.151, -4.29, 0.201, 0.256, 0.118, '#bb8156')
+        k.box(x, y + 0.289, -4.29, 0.207, 0.037, 0.049, bean)
+        panel(k, x, y + 0.163, -4.226, 0.114, 0.127, i % 2 ? '#789253' : cream)
+      }
+    }
+  }
+}
+
 function shop(k: Kit, w: number) {
   const l = -w / 2 + 0.24,
     r = w / 2 - 0.24
-  room(k, { l, r, depth: 2.8, head: 3.02, tint: '#77736a', floor: '#7b6852' })
-  table(k, -1.5, -1.6)
-  k.box(1.1, 0.55, -2.4, 1.6, 1.06, 0.5, '#5b4a3c')
-  k.box(1.1, 1.1, -2.4, 1.7, 0.05, 0.56, '#b08a5a')
-  // Broad-leaved plants fill the window bottom.
-  for (const [i, x] of [-1.85, -1.25, -0.7, -0.25].entries()) {
-    k.cyl(x, 0.68, -0.42, 0.13, 0.1, 0.25, ['#8d5a42', '#c9c4b7'][i % 2], 10)
-    for (let j = 0; j < 16; j++) {
-      const a = j * 2.4 + i,
-        h = 0.95 + 0.043 * j,
-        out = 0.2 - 0.009 * j
-      k.ball(
-        x + out * Math.cos(a),
-        h,
-        -0.42 + out * Math.sin(a),
-        0.11,
-        0.085,
-        0.09,
-        ['grass:#4d6b38', 'grass:#5c7a43'][j % 2]
-      )
-    }
-    k.rod(x, 0.8, -0.42, x, 1.5, -0.42, 0.014, '#6b5a3c', 5)
-  }
+  room(k, { l, r, depth: 4.47, head: 3.02, tint: '#aa9f84', floor: '#7b6852' })
+  coffeeBar(k)
+  table(k, -1.113, -1.677)
+  k.cyl(-1.14, 0.787, -1.65, 0.111, 0.091, 0.034, cream, 10)
+  k.cyl(-1.14, 0.854, -1.65, 0.078, 0.049, 0.1, cream, 10)
+  k.cyl(-1.14, 0.904, -1.65, 0.064, 0.064, 0.007, '#573427', 10)
+  for (const x of [-1.073, 0.874]) pendant(k, x, -2.598, 3.02, 0.748, '#426558')
+  // The 2020 photo shows broad leaves almost up to the transom.
+  // Reserve that height for the plant on the left, clear of the bar.
+  k.box(-0.977, 0.53, -0.329, 2.186, 0.06, 0.588, '#9b784b')
+  for (const [i, x] of [-1.743, -1.25, -0.717, -0.21].entries())
+    planter(k, x, 0.56, -0.329, [0.164, 0.112, 0.196, 0.114][i], [1, 3, 6, 7][i], [1.34, 0, 0.475, 0][i])
   const light = (s: number) => {
     k.box(0, 0.22, 0, s, 0.46, 0.13, '#d5d2c7')
     k.box(0, 0.06, 0.01, s, 0.12, 0.14, '#2f2f2e')
     glazing(k, s, 0.46, 2.5, cream, { stile: 0.055, rail: 0.06 })
     // Rows of small leaded panes over the plate glass.
-    k.box(0, 2.76, -0.01, s, 0.48, 0.03, 'glass:#4d565a')
+    panel(k, 0, 2.76, -0.01, s, 0.48, 'plateGlass:#83969b')
     for (const y of [2.52, 3.0]) k.box(0, y, 0, s, 0.05, 0.1, cream)
     const n = Math.max(2, Math.round(s / 0.13))
     for (let i = 1; i < n; i++) panel(k, (i / n - 0.5) * s, 2.76, 0.007, 0.014, 0.46, '#a3a69f')

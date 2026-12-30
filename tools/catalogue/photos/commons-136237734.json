@@ -55,6 +55,48 @@
         }
       ],
       "review": "fr-next"
+    },
+    "shop-windows-05/next-533": {
+      "name": "Next, 13–15 Sidney Street",
+      "targets": [
+        "w1047150807"
+      ],
+      "cameraBlock": "B498",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [206.73,-240.21],
+        "view": [216.0989962755735,-234.44615503432914],
+        "heading": 121.60000000000002,
+        "pitch": -0.01,
+        "vfov": 23.58,
+        "zoom": 3.676192291922906,
+        "viewSize": [500,375],
+        "eyeY": 4.833538592293631
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bbbf35800acb0887cc7dded663ef5da16e4bdfb88a7bcf3512a9500c39ed28b4",
+          "absoluteEye": 4.833538592293631,
+          "at": "2026-12-30T22:39:26.279Z"
+        },
+        {
+          "version": "after",
+          "sha256": "44eaa2a698de305345a74a8a9eb19a7a4a7b7fec54b62acf2e3b78052372e861",
+          "absoluteEye": 4.833538592293631,
+          "at": "2026-12-30T22:46:54.115Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "dc895de4bf33512f4b10be8b1c78d06028c4569496c2d51e76e325beebe23dbf",
+          "absoluteEye": 4.833538592293631,
+          "at": "2026-12-30T23:45:51.500Z"
+        }
+      ],
+      "review": {
+        "observation": "The three Next case windows have warm coves above the mannequins and low accessory stands. Suspended strips lead through the closed entrance towards the till. The nine-metre floor depth and stock layout are estimated."
+      }
     }
   }
 }

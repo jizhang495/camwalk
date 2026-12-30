@@ -100,6 +100,48 @@
         }
       ],
       "review": "fr04"
+    },
+    "shop-windows-05/scruffs-511": {
+      "name": "Scruffs, 68–69 Bridge Street",
+      "targets": [
+        "w263621281"
+      ],
+      "cameraBlock": "B465",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [96.36,-461.14],
+        "view": [94.50661682478497,-450.2972618400226],
+        "heading": 189.70000000000002,
+        "pitch": 0.25,
+        "vfov": 65.50000000000001,
+        "zoom": 1.1929434136860944,
+        "viewSize": [960,1280],
+        "eyeY": 5.31917586392498
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "deac8c08cf318b154475cd3570faf720f90dc1668e25420904eca9e3c894f494",
+          "absoluteEye": 5.31917586392498,
+          "at": "2026-12-30T22:39:45.397Z"
+        },
+        {
+          "version": "after",
+          "sha256": "7562ef55fd26f4ba9b1e8122b0743c0fbfb1b7a31b6adb0f23c3d6c206ea3958",
+          "absoluteEye": 5.31917586392498,
+          "at": "2026-12-30T22:47:16.920Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "3f903099fb8774f9df32670372d835cb1a9268551c70f00231ec0fab62d975a0",
+          "absoluteEye": 5.31917586392498,
+          "at": "2026-12-30T23:46:10.865Z"
+        }
+      ],
+      "review": {
+        "observation": "Short red blinds and two small notices follow the August 2022 photograph of No. 69. Darker walls distinguish the blinds from the salon beyond. Chair positions, mirrors, product ledges and the reception desk are estimates."
+      }
     }
   }
 }

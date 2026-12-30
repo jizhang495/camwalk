@@ -425,6 +425,51 @@
           }
         }
       }
+    },
+    "shop-windows-05/anthropologie-382": {
+      "name": "Anthropologie, 31–33 Market Hill",
+      "targets": [
+        "r2196957"
+      ],
+      "cameraBlock": "B539",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "Street furniture partly hides the shop to the right.",
+      "camera": {
+        "pos": [91.32,-114.69],
+        "view": [84.134,-114.2],
+        "heading": 266.0991455142967,
+        "pitch": 0.052,
+        "vfov": 58.90703028802593,
+        "zoom": 1.3588169362649007,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 6.376360763404144
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "aadcced342a7d025ea5914e377762cb32c9bebb78c548a76eb3a75074b7423e1",
+          "elevation": 4.696360763404145,
+          "at": "2026-12-30T22:39:57.196Z"
+        },
+        {
+          "version": "after",
+          "sha256": "439a3d2e9a78c72d9bc32859b721e72e7efb1991c8eba4dc54e63efc795e5846",
+          "elevation": 4.696360763404145,
+          "at": "2026-12-30T22:47:30.892Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "7e19aed21f59ea824db7f366e1e372b527db9e5d9434c4b7bc09de6428eef693",
+          "elevation": 4.696360763404145,
+          "at": "2026-12-30T23:46:21.493Z"
+        }
+      ],
+      "review": {
+        "observation": "Paired glazed leaves open the view towards pottery, hanging shades, dresses, round mirrors and wall rails on Market Hill. The 2024 reference covers the Peas Hill return. The Market Hill fittings, stock and depth of both rooms are estimates."
+      }
     }
   }
 }

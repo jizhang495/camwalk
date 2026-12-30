@@ -282,6 +282,51 @@
       "review": {
         "observation": "The overlapping footprint must leave the glazing visible through both wall layers. The room belongs to w149032866."
       }
+    },
+    "shop-windows-05/jacks-gelato-26": {
+      "name": "Jack's Gelato, 6 Bene’t Street",
+      "targets": [
+        "w134519866"
+      ],
+      "cameraBlock": "B565",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The angled street photograph includes the shop beside the college entrance.",
+      "camera": {
+        "pos": [48.1,7.24],
+        "view": [46.53,3.42],
+        "heading": 337.6575942850821,
+        "pitch": 0.063,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 6.547124891281126
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "170ab27f500373c06eed9b6d38eb63e4bbb6d6d6f9ae3e62c9d43f8f619d4663",
+          "elevation": 4.867124891281127,
+          "at": "2026-12-30T22:40:13.324Z"
+        },
+        {
+          "version": "after",
+          "sha256": "b4ebab9a13f29d9a5cc371a3cbb88b9c844afafd1ff43e9532a9b62c90c28283",
+          "elevation": 4.867124891281127,
+          "at": "2026-12-30T22:47:45.937Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "477bf67273d4167b5d4437f0a6f2a8e203039664f7ff73516c64eccb393f7fac",
+          "elevation": 4.867124891281127,
+          "at": "2026-12-30T23:46:33.336Z"
+        }
+      ],
+      "review": {
+        "observation": "Blue projecting shopfront with a cone sign, dark script transom, doorway planter and folded leaf. The fixed closure, gelato case, waffle cones and two menus are fitted to the taper of the hostel wall. Interior dimensions are estimated."
+      }
     }
   }
 }

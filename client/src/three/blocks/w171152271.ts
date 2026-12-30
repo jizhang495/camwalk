@@ -16,6 +16,7 @@ import {
 import type { Point } from '../regional/magdaleneRiver'
 import { axes } from '../regional/quaysidePlan'
 import { box, crest, doors, eachWall, gutter, iron, slopes, walling } from '../regional/tramYardParts'
+import { gustoCafe } from './eastRoadMarket'
 import type { BuildingDetail } from './types'
 
 // 172 East Road at the corner of Burleigh Street. White painted brick with tall
@@ -64,8 +65,16 @@ function burleigh(k: Kit, w: number, base: number, ground: (x: number) => number
     pane(3.8, 1.2),
     pane(8.2, 1.18),
     pane(12.75, 1.16),
-    shopHole({ l: 0.12, foot: foot(0.5), top: head, paint: frame, bays: [{ w: 0.86, kind: 'door' }] }),
     shopHole({
+      glass: 'plateGlass:#b6cccb',
+      l: 0.12,
+      foot: foot(0.5),
+      top: head,
+      paint: frame,
+      bays: [{ w: 0.86, kind: 'door' }],
+    }),
+    shopHole({
+      glass: 'plateGlass:#b6cccb',
       l: 2.1,
       foot: foot(3.8),
       top: head,
@@ -73,6 +82,7 @@ function burleigh(k: Kit, w: number, base: number, ground: (x: number) => number
       bays: [{ w: 3.35, stall: 0.22, frost: 0.95 }],
     }),
     shopHole({
+      glass: 'plateGlass:#b6cccb',
       l: 6.65,
       foot: foot(8),
       top: head,
@@ -90,6 +100,8 @@ function burleigh(k: Kit, w: number, base: number, ground: (x: number) => number
       bays: [{ w: 3.3, stall: 0.04, transom: 1.62 }],
     }),
   ])
+  k.at(0, foot(0.5) + 0.045, 0, 0, () => gustoCafe(k))
+  k.box(5.065, head + 0.345, -0.093, 10.12, 0.69, 0.146, '#dcc89a')
   // Shutter behind the glass of the music shop.
   for (let j = 0; j < 9; j++) k.box(12.6, foot(12.5) + 1.0 + j * 0.13, -0.152, 3.1, 0.035, 0.012, '#6d6f74')
   pier(k, 0.98, 2.1, g, green)
@@ -148,6 +160,7 @@ function eastRoad(k: Kit, w: number, base: number, ground: (x: number) => number
     pane(5.6),
     pane(9.7),
     shopHole({
+      glass: 'plateGlass:#b6cccb',
       l: 0.5,
       foot: foot(2.4),
       top: head,
@@ -158,6 +171,7 @@ function eastRoad(k: Kit, w: number, base: number, ground: (x: number) => number
       ],
     }),
     shopHole({
+      glass: 'plateGlass:#b6cccb',
       l: 5.3,
       foot: foot(6.4),
       top: head,
@@ -165,6 +179,7 @@ function eastRoad(k: Kit, w: number, base: number, ground: (x: number) => number
       bays: [{ w: 2.3, stall: 0.32, frost: 0.98, lights: 2 }],
     }),
     shopHole({
+      glass: 'plateGlass:#b6cccb',
       l: 8.55,
       foot: foot(9.6),
       top: head,
@@ -172,6 +187,7 @@ function eastRoad(k: Kit, w: number, base: number, ground: (x: number) => number
       bays: [{ w: 2.15, stall: 0.32, frost: 0.98, lights: 2 }],
     }),
   ])
+  k.box(w / 2, head + 0.345, -0.093, w, 0.69, 0.146, '#dcc89a')
   pier(k, 4.45, 5.3, g, green)
   pier(k, 7.6, 8.55, g, green)
   pier(k, 10.7, w + 0.06, ground(11.2), green)

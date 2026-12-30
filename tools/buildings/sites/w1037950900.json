@@ -1,13 +1,48 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "39b to 43 Burleigh Street",
       "address": "39b–43 Burleigh Street, Cambridge CB1 1DJ",
       "source": "https://www.geograph.org.uk/photo/1681864",
       "windows": "Keith Edkins’ view of 28 January 2010 shows the white painted upper floors of 40a and 40. A view of 2026 shows the grey front of 39b with the letters of the snooker club. Views of 22 February 2008 and 16 July 2023 show the low houses at the far end, the later one with a blue wall. https://capturingcambridge.org/the-kite/east-road/171-174-east-road/ https://www.geograph.org.uk/photo/710661 https://www.geograph.org.uk/photo/7826233"
+    },
+    {
+      "name": "Oscar",
+      "address": "40A Burleigh Street",
+      "source": "https://cms.capturingcambridge.org/wp-content/uploads/2023/08/Screenshot-2026-05-20-at-20.04.17.jpg"
+    },
+    {
+      "name": "Munchbox",
+      "address": "40 Burleigh Street",
+      "source": "https://capturingcambridge.org/the-kite/burleigh-street/40-burleigh-street/"
+    },
+    {
+      "name": "Vapeology",
+      "address": "41 Burleigh Street",
+      "source": "https://capturingcambridge.org/the-kite/burleigh-street/42-burleigh-street/"
+    },
+    {
+      "name": "Urban Hair",
+      "address": "42 Burleigh Street",
+      "source": "https://cms.capturingcambridge.org/wp-content/uploads/2023/08/Screenshot-2026-05-20-at-20.04.48.jpg"
     }
   ],
   "issues": [
-    "The shopfronts below the first floor are estimates and their boards are blank. The upper windows of 41 to 43, the widths of the last two shops and the backs are not verified. The open yard behind is drawn as low sheds."
+    "The May 2026 views guide the lower shopfronts. The lettering for Oscar, Munchbox, Vapeology and Urban Hair is estimated. The green frontage predates Munchbox. The upper windows of 41 to 43, the widths of the last two shops and the backs are not verified. The open yard behind is drawn as low sheds.",
+    "Oscar — The 2026 Oscar photograph shows a red side door with smoked panes, twin barber emblems, a striped pole and haircut cards along the sill. The checked chairs and high product shelf follow the visible salon. Depth, stock and fittings are estimated.",
+    "Munchbox — The earlier takeaway at No. 40 had green joinery, a pale counter, a sloping hot cabinet and a small table. These inform the estimated Munchbox fit-out, with service menus, a drinks fridge and a pendant over the window table. Current signs and stock are estimates.",
+    "Vapeology — The 2026 view beside Urban Hair shows a yellow sign with pale lettering and a narrow silver-framed pane filled with snacks above drinks. The stepped product display and rear counter are estimates.",
+    "Urban Hair — The 2026 Urban Hair photograph guides the dark upper wall, stacked sign, striped glazing, chair notice and handrail behind the mirrors. The salon layout and fittings are estimates."
+  ],
+  "photoViews": [
+    "commons-156200179#shop-windows-05/munchbox-75-ref",
+    "commons-156200179#shop-windows-05/oscar-74-ref",
+    "commons-168465579#shop-windows-05/vapeology-76",
+    "commons-173941065#shop-windows-05/munchbox-75",
+    "ref-2fb582239d70db80#shop-windows-05/urban-hair-77",
+    "ref-bf01ff68b7a4843f#shop-windows-05/oscar-74"
   ]
 }

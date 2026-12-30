@@ -1,16 +1,23 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Hilton Cambridge City Centre",
       "address": "20 Downing Street",
       "source": "https://www.myhotelbreak.com/hilton-cambridge-city-centre",
       "windows": "Three pairs of glazed doors sit below the pediment and the three curved drop-off vaults. The flanking arches share a stone course and their sills follow the pavement."
+    },
+    {
+      "name": "Bar -OH",
+      "address": "20 Downing Street · Bar entrance",
+      "source": "https://bar-oh.com/"
     }
   ],
   "issues": [
-    "The vault rises, thresholds and railing heights are estimates fitted to the street grade. The separate roof outline is w1366626353."
+    "The vault rises, thresholds and railing heights are estimates fitted to the street grade. The separate roof outline is w1366626353.",
+    "Bar -OH — Three arches east of the Hilton portico frame a brass-trimmed cocktail counter, high-backed booths and pink pendant globes. The choice of arches, rail-mounted sign and layout are estimates without a matched photo."
   ],
-  "photoViews": [
-    "commons-168889861#courts/ct02"
-  ]
+  "photoViews": ["commons-168358270#shop-windows-05/bar-oh-7", "commons-168889861#courts/ct02"]
 }

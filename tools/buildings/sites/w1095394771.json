@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Pho",
@@ -21,7 +24,19 @@
   ],
   "issues": [
     "The corner tenant has moved. The shop is unsigned and the colours on its return are estimates. The stray Primo Cycles tag is excluded from the camera aliases. The original three exterior arrivals, sign and dark service doors in the court are unchanged.",
-    "The 8.9 m survey value appears to be on the mansard. Street eaves are estimated at 6.52 m. Side window infill, attic cheeks, exact division of shop widths and display graphics are interpretations."
+    "The 8.9 m survey value appears to be on the mansard. Street eaves are estimated at 6.52 m. Side window infill, attic cheeks, exact division of shop widths and display graphics are interpretations.",
+    "Pho — Wheeler Street’s three lights and right-hand door sit beneath a bowl emblem and red lettering. The condiment ledges, timber panelling, noodle bowls, pendant lanterns and rear pass are inferred.",
+    "Cambridge Live Tickets — The November 2024 view places a warm red graphic in the left bay and a low steel rail on the right. The graphic is simplified, with inferred counters, schedule boards and leaflet racks beyond the paired doors."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-26",
+  "photoViews": [
+    "commons-123086171#shop-windows-05/cambridge-live-tickets-36",
+    "commons-123086171#shop-windows-05/pho-35"
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7939615",
+      "description": "Pho’s doorway, three display windows and red sign on Wheeler Street."
+    }
+  ]
 }

@@ -1,0 +1,62 @@
+{
+  "id": "commons-159595305",
+  "url": "https://commons.wikimedia.org/wiki/File:Vacant_units_-_Sidney_Street_-_geograph.org.uk_-_7373046.jpg",
+  "page": 159595305,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7373046"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2022-12-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "26a104b2e927198a7665a1fe5d79689b908056f11927b55c537dbcb1c9770c56",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Vacant_units_-_Sidney_Street_-_geograph.org.uk_-_7373046.jpg/960px-Vacant_units_-_Sidney_Street_-_geograph.org.uk_-_7373046.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-05/no33-542": {
+      "name": "No33, 35 Sidney Street",
+      "targets": [
+        "w13864475"
+      ],
+      "cameraBlock": "B473",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The street photograph shows a vacant unit.",
+      "camera": {
+        "pos": [144.304,-393.563],
+        "view": [140.582,-382.393],
+        "heading": 198.42879328152833,
+        "pitch": 0.048,
+        "vfov": 50.40196370134736,
+        "zoom": 1.6305803235178808,
+        "viewSize": [960,720],
+        "eyeHeight": 1.68,
+        "eyeY": 5.980368779838084
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b142c2cad3a05447628625b77069be66e9bbedddc9ae4ac9efcdfa5e9b384ebd",
+          "elevation": 4.3003687798380845,
+          "at": "2026-12-30T22:39:43.113Z"
+        },
+        {
+          "version": "after",
+          "sha256": "0e954091f680f223855b1d256ba6b20439413fafbc5091fc8302c3497f4e9100",
+          "elevation": 4.3003687798380845,
+          "at": "2026-12-30T22:47:14.447Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "600a112a09886944606f8b26c0754d4d3229e2f8635a8647c63ed9db24ee4149",
+          "elevation": 4.3003687798380845,
+          "at": "2026-12-30T23:46:08.527Z"
+        }
+      ],
+      "review": {
+        "observation": "The December 2022 former bank photograph fixes the separate timber door, framed café entrance, transom, stone piers and pair of windows. The café refit, green wall panelling, table settings, espresso machine and cake cabinet are estimated."
+      }
+    }
+  }
+}

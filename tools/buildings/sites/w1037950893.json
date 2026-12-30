@@ -1,15 +1,41 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "24–26 Burleigh Street",
       "address": "24–26 Burleigh Street, Cambridge",
       "source": "https://www.geograph.org.uk/photo/1558146",
       "windows": "Orange brick between black piers with high windows, photographed on 28 October 2009. New windows in the middle shop on 29 October 2021. https://www.geograph.org.uk/photo/7036340"
+    },
+    {
+      "name": "Deluna Café",
+      "address": "24 Burleigh Street",
+      "source": "https://www.geograph.org.uk/photo/1558146"
+    },
+    {
+      "name": "Helen’s Hair & Nails",
+      "address": "25 Burleigh Street",
+      "source": "https://www.geograph.org.uk/photo/7036340"
+    },
+    {
+      "name": "British Red Cross",
+      "address": "26 Burleigh Street",
+      "source": "https://www.geograph.org.uk/photo/7036340"
     }
   ],
   "issues": [
     "The survey of 2019 shows one storey more over the two left shops than the photograph of 2009. No photograph of it was found, so its brick and windows are estimates.",
-    "British Red Cross is on the photograph of 29 October 2021. The other boards are blank.",
-    "The rear is an estimate."
+    "British Red Cross is on the photograph of 29 October 2021. The signs for Deluna Café and Helen’s Hair & Nails are estimated.",
+    "The rear is an estimate.",
+    "Deluna Café — Deluna’s floral wall, teal chairs and pale tables follow café photographs at https://deluna-cafe.wheree.com/. The front table has fruit pancakes as advertised at https://www.restaurants10.com/GB/Cambridge/103477232433585/Deluna-cafe. The signage, pendants and positions of the cake case and espresso counter are estimates.",
+    "Helen’s Hair & Nails — Helen’s Hair & Nails occupies the middle bay in the 2021 photograph. The manicure tables with brushes and polish samples, task lights, illuminated mirrors and hair products are estimated from the treatments at https://helenshairnails.setmore.com/.",
+    "British Red Cross — The 2021 photograph shows the British Red Cross fascia at No. 26. The window outfits, scarf, notices, handbags, hanging stock and counter layout are estimates for this clothing branch."
+  ],
+  "photoViews": [
+    "commons-14299770#shop-windows-05/deluna-cafe-65",
+    "commons-156200522#shop-windows-05/british-red-cross-67",
+    "commons-156200522#shop-windows-05/helens-hair-nails-66"
   ]
 }

@@ -153,6 +153,51 @@
       "review": {
         "observation": "The photograph shows suspended cards between two stepped displays and wrapping paper by the central spinner. Room depth, stock designs and door closure are estimates."
       }
+    },
+    "shop-windows-05/cambridge-gift-shop-227": {
+      "name": "Cambridge Gift Shop, 3–6 Market Street",
+      "targets": [
+        "w1288730355"
+      ],
+      "cameraBlock": "B498",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The street view shows an earlier shop in the same bay.",
+      "camera": {
+        "pos": [192.231,-234.307],
+        "view": [190.932,-239.65],
+        "heading": 346.3352602838298,
+        "pitch": 0.07,
+        "vfov": 57.24441939693522,
+        "zoom": 1.4060801340480278,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 4.831443837106228
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a79224d25bfab04e44da3b914661ae6c472210112c0bf67538975b3c5af080a2",
+          "elevation": 3.1514438371062283,
+          "at": "2026-12-30T22:39:25.413Z"
+        },
+        {
+          "version": "after",
+          "sha256": "fdcc19640469df142cc0d332d29c783eb880270d753b57156c6aa3380d534164",
+          "elevation": 3.1514438371062283,
+          "at": "2026-12-30T22:46:52.292Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "799ed89d798188d6f5b4d2594860e0758031ef68d12e1c1b8c5d3f560867fc3d",
+          "elevation": 3.1514438371062283,
+          "at": "2026-12-30T23:45:50.467Z"
+        }
+      ],
+      "review": {
+        "observation": "The right-hand unit retains its mug shelves, hanging sweatshirts and separate stair door. Through the glass are folded tops, striped scarves, college colours and a navy till. Fixtures are estimated from the souvenir trade. The adjacent shutter is unchanged."
+      }
     }
   }
 }

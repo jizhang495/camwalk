@@ -14,6 +14,8 @@ import {
   type Hole,
 } from '../regional/fitzroySouthParts'
 import { panel, stroke } from './botolphMasonry'
+import { counter, shelves } from './displayJoinery'
+import { room, stripLight } from './fitzSouthRooms'
 import { glazedEntrance } from './shopDisplays'
 import type { BuildingDetail } from './types'
 
@@ -153,7 +155,6 @@ function shopWindow(k: Kit, l: number, r: number, base: number, count: number) {
 function stock(k: Kit, l: number, r: number, seed: number) {
   const w = r - l,
     x = (l + r) / 2
-  panel(k, x, 1.451, -0.411, w, 2.638, 'light:#796454', 0.335, 0.88)
   const colours = ['#b95973', '#ecd4a0', '#80b9c8', '#f5eae1', '#795b88', '#abccba']
   for (const s of [-1, 1]) {
     k.box(x + s * (w / 2 - 0.09), 1.215, -0.282, 0.051, 1.964, 0.16, dark)
@@ -200,6 +201,62 @@ function posters(k: Kit, width: number) {
   }
 }
 
+// The first row of cosmetics sits directly behind the existing street
+// shelving. Preserve the printed City Road panels and the office doorway.
+function pharmacyFloor(k: Kit, door: number, end: number, y: number) {
+  const pink = '#c23973',
+    white = '#eee4d8'
+  const goods = ['#ab5774', '#dba8b8', '#abccc0', '#906d8c', '#bd9178', '#c1a9a3']
+  k.at(0, y, 0, 0, () => {
+    const h = 3.132 - y
+    room(
+      k,
+      [
+        [0.488, 0.049],
+        [end, 0.049],
+        [end + 0.448, 13.047],
+        [0.489, 13.047],
+      ],
+      1,
+      h,
+      '#dfdad2',
+      '#aea89d'
+    )
+    k.box((end + 0.485) / 2, h - 0.105, -0.131, end - 0.485, 0.544, 0.136, white)
+    for (const x of [1.831, 4.021, 6.244, 8.229]) stripLight(k, x, h, 6.371, 11.111)
+    k.at(3.081, 0, -2.089, Math.PI, () => counter(k, 3.214, dark, pink))
+    // Boxed cosmetics continue along the side wall seen through the doors.
+    k.at(0.813, 0, -4.459, Math.PI / 2, () => {
+      shelves(k, 5.284, dark, goods, 5)
+      k.box(0, 2.18, 0, 5.268, 0.177, 0.323, pink)
+      k.box(0, 2.095, 0.162, 5.209, 0.035, 0.051, 'light:#fee6e9')
+    })
+    k.at(2.949, 0, -12.633, 0, () => shelves(k, 4.235, white, goods))
+    k.at(7.516, 0, -11.22, 0, () => counter(k, 3.981, white, '#99c94b'))
+    k.box(7.519, 1.802, -12.842, 4.415, 1.967, 0.083, lime)
+    k.sign(7.536, 2.3, -12.788, 2.571, 0.448, 'Pharmacy', 'transparent', '#ffffff', 0, { border: false })
+    k.at(5.855, 0, -12.697, 0, () => pharmacy(k, 2.335, 0, 0.586))
+    // Stagger the displays to keep an uninterrupted view to the dispensary.
+    for (const [i, x] of [1.904, 3.987, door + 1.232, 8.91].entries()) {
+      const d = 5.953 + (i % 2) * 0.715
+      k.box(x, 0.545, -d, 0.928, 1.09, 4.187, i % 2 ? dark : white)
+      k.box(x, 1.094, -d, 0.994, 0.079, 4.262, pink)
+      for (let row = 0; row < 3; row++) {
+        const height = 0.313 + 0.311 * row
+        k.box(x, height, 2.207 - d, 0.964, 0.033, 0.232, white)
+        for (let j = 0; j < 6; j++) {
+          const u = x + (j - 2.5) * 0.145
+          k.box(u, height + 0.105, 2.213 - d, 0.119, 0.18, 0.127, goods[(row + i + Math.floor(j / 2)) % 6])
+          k.box(u, height + 0.211, 2.213 - d, 0.078, 0.04, 0.079, dark)
+        }
+      }
+      for (let j = 0; j < 8; j++) {
+        k.box(x, 1.251, 1.799 - d - 0.505 * j, 0.442, 0.236, 0.413, goods[(i + j) % 6])
+      }
+    }
+  })
+}
+
 function storefront(k: Kit, p: Plot) {
   const { w, base, grade, ring: r } = p
   const door = w / 2,
@@ -215,8 +272,9 @@ function storefront(k: Kit, p: Plot) {
   // Retain the existing double doors and walking line. The smaller dark
   // opening beside No. 36 has a separate white lintel in the photograph.
   const sill = grade(door)
-  k.at(door, sill, -0.205, 0, () => glazedEntrance(k, 2, 2.75 - sill, trim, true))
+  k.at(door, sill, -0.205, 0, () => glazedEntrance(k, 2, 2.75 - sill, trim, true, true))
   for (const s of [-1, 1]) k.box(door + s * 0.988, 1.396, -0.095, 0.05, 2.697, 0.232, trim)
+  pharmacyFloor(k, door, end, sill + 0.076)
   const service = w - 1.25
   pier(k, service - 0.985, service + 0.985, base, 2.68, -0.345, -0.47, brick)
   for (const s of [-1, 1]) k.box(service + s * 0.93, 1.324, -0.19, 0.082, 2.78, 0.347, dark)

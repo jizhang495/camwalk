@@ -1,0 +1,50 @@
+{
+  "id": "geograph-8438685",
+  "url": "https://www.geograph.org.uk/photo/8438685",
+  "views": {
+    "shop-windows-05/greggs-97": {
+      "name": "Greggs, 5 Fitzroy Street",
+      "targets": [
+        "w972913151"
+      ],
+      "cameraBlock": "B483",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [832.27,-302.72],
+        "view": [836.55,-308.62],
+        "heading": 35.95802206188557,
+        "pitch": 0.074,
+        "vfov": 53.44289763133599,
+        "zoom": 1.5242381285058453,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 7.094531346559526
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "36f5b5163c9a83c6393970424db0a5494c930421f2f7c57fd12e0ee67c84678d",
+          "elevation": 5.414531346559526,
+          "at": "2026-12-30T22:42:33.864Z"
+        },
+        {
+          "version": "after",
+          "sha256": "bbe1c8a882d1aadcffeb958ece8fa8cd953887d4d4e5feec6a811083b97cba93",
+          "elevation": 5.414531346559526,
+          "at": "2026-12-30T22:50:19.605Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "e695ca0dd2dcd4b069ea8691b15fa8c73875df08c0e458b85c6214c7e05ba61c",
+          "elevation": 5.414531346559526,
+          "at": "2026-12-30T23:49:16.911Z"
+        }
+      ],
+      "review": {
+        "observation": "The Greggs frontage follows the October 2026 street photograph. Three pendant-lit tables face a drinks and sandwich chiller. The shelves of bakes, coffee machine, ovens and positions are estimated."
+      }
+    }
+  }
+}

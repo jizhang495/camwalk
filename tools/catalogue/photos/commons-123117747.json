@@ -1,0 +1,144 @@
+{
+  "id": "commons-123117747",
+  "url": "https://commons.wikimedia.org/wiki/File:Fitzroy_Street_-_geograph.org.uk_-_3815342.jpg",
+  "page": 123117747,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3815342"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2013-10-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "1e281d371c37512d9df3c2e7ef948fee1cab2239346a0d50de1b980fc2c6cace",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Fitzroy_Street_-_geograph.org.uk_-_3815342.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "shop-windows-05/cambridge-computers-107": {
+      "name": "Cambridge Computers, 2 Fitzroy Street",
+      "targets": [
+        "w266532309"
+      ],
+      "cameraBlock": "B505",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [819.731,-295.215],
+        "view": [821.913,-289.437],
+        "heading": 159.31149177782584,
+        "pitch": 0,
+        "vfov": 58.864393947719364,
+        "zoom": 1.359998516209479,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 7.04733757460117
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "aae4edb695fcbbfa17d0e02c7d9d842edcccef3c6d8b74e24f965fc1bf5ae32f",
+          "elevation": 5.36733757460117,
+          "at": "2026-12-30T22:42:35.429Z"
+        },
+        {
+          "version": "after",
+          "sha256": "99888dfddb47cb3a761a69f0257da9653315838297c4656a4982d88c1dfc1ba7",
+          "elevation": 5.36733757460117,
+          "at": "2026-12-30T22:50:21.340Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "8e2fc76450f2bc9b929578bfaba17fcc4b0d7f4791a98db397568d71bea2e294",
+          "elevation": 5.36733757460117,
+          "at": "2026-12-30T23:49:17.693Z"
+        }
+      ],
+      "review": {
+        "observation": "Only the kiosk edge is visible in the photograph. Laptop benches, a pedestal monitor and keyboard, boxed cables and a repair station are estimated."
+      }
+    },
+    "shop-windows-05/best-one-express-108": {
+      "name": "Best One Express, 4 Fitzroy Street",
+      "targets": [
+        "w1037979573"
+      ],
+      "cameraBlock": "B505",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [827.985,-297.796],
+        "view": [829.434,-291.651],
+        "heading": 166.73193928543424,
+        "pitch": 0,
+        "vfov": 58.864393947719364,
+        "zoom": 1.359998516209479,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 7.100521983414886
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "118f9d95db43fb887d71948d61226518c20f943bb9be63ddd7ce5f708d2a387b",
+          "elevation": 5.420521983414886,
+          "at": "2026-12-30T22:42:34.633Z"
+        },
+        {
+          "version": "after",
+          "sha256": "4ba423795b8684360c2266a5240b8f018dcefa72db4c03b2ea7177fd1ec9e77e",
+          "elevation": 5.420521983414886,
+          "at": "2026-12-30T22:50:20.514Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "02d2bf7d4aa1e28868e2c5c83a7a9ffb140000f61357531b6da8e63418be3503",
+          "elevation": 5.420521983414886,
+          "at": "2026-12-30T23:43:27.547Z"
+        }
+      ],
+      "review": {
+        "observation": "The blue cash machine on the corner return, small projecting sign and upright news displays follow the 2013 and 2017 street views. The postcard stand, red baskets, street-facing drinks coolers and angled pantry shelves are estimated."
+      }
+    },
+    "shop-windows-05/best-one-express-108-ref": {
+      "name": "Best One Express, 4 Fitzroy Street",
+      "targets": [
+        "w1037979573"
+      ],
+      "cameraBlock": "B483",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "2013 view east down Fitzroy Street. The blue lottery sign and glazed corner at No. 4 are at the far right. The tenant name and shelf arrangement cannot be verified from this photo.",
+      "camera": {
+        "pos": [816.45,-299.75],
+        "view": [831.2,-300.3],
+        "heading": 87.8645365576233,
+        "pitch": 0.088,
+        "vfov": 59.37976511127947,
+        "zoom": 1.345819556874541,
+        "viewSize": [900,605],
+        "eyeHeight": 1.68,
+        "eyeY": 6.974062528014182
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c3905b1df1b7780435ade6f23eca8bc7aad863b2bdbb1a837c7a9b2e0a046723",
+          "elevation": 5.294062528014182,
+          "at": "2026-12-30T23:39:19.477Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "c86782dfb2928a1a77679bb2f5746ba2c476fb0a90123c9fdd22ffc5c6798513",
+          "elevation": 5.294062528014182,
+          "at": "2026-12-30T23:43:26.756Z"
+        }
+      ],
+      "review": {
+        "observation": "The blue cash machine on the corner return, small projecting sign and upright news displays follow the 2013 and 2017 street views. The postcard stand, red baskets, street-facing drinks coolers and angled pantry shelves are estimated."
+      }
+    }
+  }
+}

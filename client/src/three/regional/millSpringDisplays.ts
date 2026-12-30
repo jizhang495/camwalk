@@ -1,6 +1,8 @@
+import { counter, lining } from '../blocks/displayJoinery'
 import type { Kit } from '../kit'
 import { bar, bevel, jamb, oval, panel, quad, strip } from './millPanels'
 import { bulb, taper } from './millSpiceWindows'
+import { menuPanel } from './millTenisonDisplays'
 import { letters, plate } from './romseyShopParts'
 
 // 68 and 64 either side of Spring Restaurant. N Chadwick, 16 February 2019.
@@ -113,7 +115,7 @@ function pastryCase(k: Kit) {
     const y = 0.661 + j * 0.25
     k.box(x, y, -0.626, 0.728, 0.029, 0.586, steel)
     if (j === 3) break
-    panel(k, x, y + 0.216, -0.404, 0.686, 0.024, 'light:#ffd078')
+    panel(k, x, y + 0.216, -0.404, 0.686, 0.031, 'light:#ffb948')
     for (let i = 0; i < 4; i++) {
       const u = x - 0.253 + i * 0.169,
         z = -0.51 - (i % 2) * 0.049
@@ -132,6 +134,10 @@ function pastryCase(k: Kit) {
 }
 
 export function cafe(k: Kit, width: number) {
+  // The blue frontage and window case follow 2019. Carry a narrower
+  // lining behind them to clear the party wall as it slopes towards 66.
+  k.at(width / 2, 0, 0, 0, () => lining(k, width - 0.34, 3.25, 3.92, '#cdab81', '#76563d'))
+  k.box(width / 2, -0.2, -0.11, width - 0.03, 0.36, 0.22, '#84786a')
   joinery(k, width, true)
   // The photograph crops the left door. Keep a single guessed leaf there.
   const end = width - pier
@@ -154,22 +160,36 @@ export function cafe(k: Kit, width: number) {
   )
   oval(k, x, 2.902, 0.056, 0.372, 0.032, white)
   for (const u of [x - 0.055, x + 0.016]) strip(k, u, 3.101, u + 0.03, 3.161, 0.055, 0.017, white)
-  // A reflective strip behind the counter gives a glimpse of the opposite row.
-  quad(
-    k,
-    [0.17, 0.25, -1.476],
-    [3.86, 0.25, -1.476],
-    [3.86, 2.633, -1.476],
-    [0.17, 2.633, -1.476],
-    'streetWindow:#73736f',
-    ([u]) => [u - 1.2, 14.3]
-  )
-  pendant(k, 2.752, 2.212, -0.464)
+  // Estimated Mr Taco prep counter and griddle. Retain the two warm
+  // opal lamps and the coffee machine in the foreground.
+  k.at(1.9, 0, -2.49, 0, () => counter(k, 2.69, '#9a4536', '#f7dcb1'))
+  for (const u of [2.16, 3.19]) menuPanel(k, u, 1.88, -3.84, 0.96, 'light:#d96242')
+  k.box(0.94, 0.466, -3.57, 1.24, 0.932, 0.58, steel)
+  k.box(0.94, 0.955, -3.57, 1.26, 0.046, 0.61, black)
+  k.box(0.94, 2.792, -3.587, 0.604, 0.916, 0.475, '#86837a')
+  k.box(0.94, 2.21, -3.57, 1.38, 0.25, 0.61, steel)
+  for (const u of [0.428, 0.672, 0.916, 1.16, 1.404]) panel(k, u, 2.204, -3.26, 0.139, 0.041, '#776954')
+  k.box(0.94, 2.071, -3.4, 1.16, 0.028, 0.09, 'light:#ffdda4')
+  for (const u of [0.68, 1.17]) k.cyl(u, 1.033, -3.52, 0.154, 0.15, 0.11, '#edc981', 10)
+  for (const [i, u] of [0.87, 1.18, 1.49].entries()) {
+    k.box(u, 0.994, -2.49, 0.295, 0.108, 0.37, steel)
+    k.box(u, 1.055, -2.49, 0.262, 0.014, 0.338, ['#ab4532', '#92a346', '#eac55a'][i])
+  }
+  pendant(k, 2.752, 2.303, -0.464)
   pendant(k, 3.094, 1.873, -1.087)
   pastryCase(k)
 
-  // A low table and chair sit behind the left window.
-  k.cyl(1.396, 0.742, -0.73, 0.258, 0.258, 0.036, '#ada18b', 8)
+  // Red cloth, folded tacos and a bottled drink in the left window.
+  k.cyl(1.396, 0.742, -0.73, 0.258, 0.258, 0.036, '#b54239', 10)
+  k.cyl(1.351, 0.777, -0.73, 0.15, 0.116, 0.034, white, 10)
+  for (const u of [1.27, 1.35, 1.43]) {
+    k.box(u, 0.817, -0.73, 0.056, 0.046, 0.14, '#9c422a')
+    for (const side of [-1, 1])
+      k.box(u + side * 0.027, 0.829, -0.73, 0.01, 0.07, 0.15, '#f3c866', 0, 0, -0.19 * side)
+    k.box(u, 0.848, -0.719, 0.04, 0.016, 0.097, '#80a14d')
+  }
+  k.cyl(1.57, 0.841, -0.7, 0.033, 0.039, 0.162, '#387443', 7)
+  k.cyl(1.57, 0.963, -0.7, 0.015, 0.025, 0.082, '#387443', 7)
   k.box(1.396, 0.366, -0.73, 0.049, 0.732, 0.049, steel)
   for (const u of [1.237, 1.558]) {
     k.box(u, 0.495, -1.156, 0.032, 0.99, 0.044, '#745030')
@@ -179,6 +199,7 @@ export function cafe(k: Kit, width: number) {
   k.box(1.395, 0.488, -1.024, 0.33, 0.036, 0.286, '#76503a')
 
   // Service shelf and coffee machine set back from the foreground plates.
+  k.box(3.028, 0.626, -1.282, 1.236, 1.252, 0.384, '#775437')
   k.box(3.028, 1.27, -1.283, 1.305, 0.036, 0.449, '#c8baa5')
   k.box(2.877, 1.502, -1.376, 0.735, 0.436, 0.118, '#ab9f8b')
   panel(k, 2.877, 1.459, -1.293, 0.592, 0.257, '#3a302b')
@@ -188,10 +209,10 @@ export function cafe(k: Kit, width: number) {
     taper(k, u, 1.352, -1.181, 0.074, 0.053, 0.129, '#dacdbc')
   }
 
-  const counter = 3.11
-  k.box(counter, 0.425, -0.751, 1.294, 0.85, 0.501, 'matte:#6e4a31')
-  bar(k, counter, 0.865, -0.24, 1.309, 0.054, 0.788, '#dfcbb1')
-  panel(k, counter, 0.815, -0.486, 1.268, 0.052, '#30251d')
+  const counterX = 3.11
+  k.box(counterX, 0.425, -0.751, 1.294, 0.85, 0.501, 'matte:#6e4a31')
+  bar(k, counterX, 0.865, -0.24, 1.309, 0.054, 0.788, '#dfcbb1')
+  panel(k, counterX, 0.815, -0.486, 1.268, 0.052, '#30251d')
   for (let j = 0; j < 3; j++) {
     const y = 0.915 + j * 0.038
     taper(k, 2.67, y, -0.434, 0.175, 0.128, 0.047, j % 2 ? '#426456' : '#62907b')

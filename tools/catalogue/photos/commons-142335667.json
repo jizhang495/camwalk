@@ -1,0 +1,108 @@
+{
+  "id": "commons-142335667",
+  "url": "https://commons.wikimedia.org/wiki/File:Sussex_Street_-_geograph.org.uk_-_5945377.jpg",
+  "page": 142335667,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5945377"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2018-05-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "57b6f14116945ace5e02c15335b53f197dc0dad188f2d4a4fa3eaef9bb2bc59b",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Sussex_Street_-_geograph.org.uk_-_5945377.jpg/960px-Sussex_Street_-_geograph.org.uk_-_5945377.jpg",
+  "width": 960,
+  "height": 638,
+  "views": {
+    "shop-windows-05/robert-graham-173": {
+      "name": "Robert Graham, 9 Sussex Street",
+      "targets": [
+        "w147456536"
+      ],
+      "cameraBlock": "B500",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The view locates the Sussex Street bridge and corner. The shop itself is largely hidden.",
+      "camera": {
+        "pos": [247.31,-313.78],
+        "view": [251.16,-312.86],
+        "heading": 103.43943401669674,
+        "pitch": 0.012,
+        "vfov": 57.89905954691955,
+        "zoom": 1.387174854934777,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 4.645187427699565
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "064262e60ad60b4d88409b4d04e45d39fa062027233a41a37da4024879e19737",
+          "elevation": 2.965187427699565,
+          "at": "2026-12-30T22:40:35.857Z"
+        },
+        {
+          "version": "after",
+          "sha256": "c83155b7ca923b641c70315468ae5db09177d691d5281fac7a65ff210c9c6eb8",
+          "elevation": 2.965187427699565,
+          "at": "2026-12-30T22:48:07.282Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "e57685f376a19540358ddff8c0cf633a23b51a3b601007de81c04cff66d22be7",
+          "elevation": 2.965187427699565,
+          "at": "2026-12-30T23:50:14.700Z"
+        }
+      ],
+      "review": {
+        "observation": "Stepped displays of labelled whisky bottles face the short Sussex House return, with boxed stock and a walnut till behind. The address is documented. Shop width, threshold and fittings are estimates."
+      }
+    },
+    "shop-windows-05/tatties-cafe-174": {
+      "name": "Tatties Café, 10–11 Sussex Street",
+      "targets": [
+        "w147456536"
+      ],
+      "cameraBlock": "B473",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The photograph shows the corner café under its earlier name.",
+      "camera": {
+        "pos": [248.25,-327.67],
+        "view": [251.78,-326.25],
+        "heading": 111.9132605487805,
+        "pitch": 0.023,
+        "vfov": 64.16236987103193,
+        "zoom": 1.224116822582989,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 4.6343749561905865
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1828e0aedc8982900e07b9a1c9346c2fafb4e396041fe7fd72aa1407b55ff9df",
+          "elevation": 2.9543749561905868,
+          "at": "2026-12-30T22:40:36.833Z"
+        },
+        {
+          "version": "after",
+          "sha256": "d3a3463f65e526d6f7cf29c70e9d842789061d1f6828d53074c2a7f4fb2f56d5",
+          "elevation": 2.9543749561905868,
+          "at": "2026-12-30T22:48:08.117Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "a3fe5ecfcc1b7056891784cc6c9b645933f7170d7c58eb8b66d8aab2b613332e",
+          "elevation": 2.9543749561905868,
+          "at": "2026-12-30T23:50:19.947Z"
+        }
+      ],
+      "review": {
+        "observation": "The bridge photograph locates Tatties and shows warm globe lighting. The cake case, tiered stand, espresso machine, menu headings and window tables are inferred."
+      }
+    }
+  }
+}

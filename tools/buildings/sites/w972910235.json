@@ -1,20 +1,36 @@
 {
-  "assessment": { "interior": "partial" },
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "9–15 Fitzroy Street",
       "address": "9–15 Fitzroy Street, Cambridge",
       "source": "https://www.geograph.org.uk/photo/8159979",
       "windows": "Four bays of metal glazing in a pale frame over four shops, photographed on 25 August 2020, 8 December 2015 and 6 June 2015. https://www.geograph.org.uk/photo/4825722 https://www.geograph.org.uk/photo/4512671"
+    },
+    {
+      "name": "Angel Beauty Parlour",
+      "address": "11 Fitzroy Street",
+      "source": "https://www.geograph.org.uk/photo/8159979"
+    },
+    {
+      "name": "Specsavers",
+      "address": "13 Fitzroy Street",
+      "source": "https://www.geograph.org.uk/photo/8159979"
     }
   ],
   "issues": [
-    "The date of the building is unknown. No. 9 keeps the lettering seen in 2015 and 2020. The address also appears at https://towncentre.app/cambridge/cex. Other boards retain their colours without lettering, since tenants may have changed.",
+    "The date of the building is unknown. No. 9 keeps the lettering seen in 2015 and 2020. The address also appears at https://towncentre.app/cambridge/cex. No. 13 follows the 2020 Specsavers photograph. The fascia boards at Nos. 11 and 15 remain unlettered.",
     "Keith Edkins’ 6 June 2015 photograph shows four rows of devices with pale tickets at No. 9. The 18.58 m sales room follows the first concrete bay. Product mix, opposed wall shelving, central media runs, rear trade-in counter and stockroom partition are estimates.",
     "AccessAble records an open double entrance, stairs with two handrails and first-floor stock. The doors stay closed in the game. The stair position, riser count, floor height and upstairs plan are estimates. https://www.accessable.co.uk/cambridgeshire/cambridgeshire-county-council/access-guides/cex",
-    "The rear elevation, roof plant and goods are estimates."
+    "The rear elevation, roof plant and goods are estimates.",
+    "Angel Beauty Parlour — The 2020 photograph predates Angel Beauty Parlour. The polish display, manicure desks, salon services board, mirrored threading chairs and greenery behind reception are inferred from the services offered.",
+    "Specsavers — Paired green discs, service lettering and the vertical contact lens panel follow the August 2020 Specsavers photograph. The frame stands, reception, fitting desks and eye test rooms are estimates."
   ],
   "photoViews": [
-    "commons-129528250#shop-windows/cex"
+    "commons-129528250#shop-windows/cex",
+    "commons-177649347#shop-windows-05/angel-beauty-parlour-99",
+    "commons-177649347#shop-windows-05/specsavers-100"
   ]
 }

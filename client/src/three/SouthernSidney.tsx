@@ -9,6 +9,7 @@ import { SidneyBoots, bootsFront } from './SidneyBoots'
 import { WasabiCorner } from './WasabiCorner'
 import { TrinityChambers } from './TrinityChambers'
 import { MarketPassage } from './MarketPassage'
+import { opticianReturnLength } from './marketPassageLane'
 import { Model } from './Model'
 import { usePrepareShader } from './Optics'
 import { sidneyDisplayDelay } from './districtPlan'
@@ -71,6 +72,7 @@ const taylor: Wall = [
   [209.38, -246.77],
   [200.3, -276.66],
 ]
+const lane: Wall = [taylor[1], [179.55, -266.92]]
 const unitEnd = 0.294 // Unit A ends where the Market Passage frontage begins.
 const market: Wall = [
   [199.85, -243.49],
@@ -110,14 +112,38 @@ const walls: Record<string, Wall[]> = {
   w229676053: [bank, annexe, returnWall],
   w229676051: [bootsFront],
   w1211951045: [modo, chambers],
-  w1099846442: [taylor, market, [taylor[1], [179.55, -266.92]]],
+  w1099846442: [taylor, market, lane],
   w1288730363: [scribbler],
   w26269190: nave,
 }
 // The street district supplies these closed shopfronts and their rooms.
 // Retain the survey wall when the building is exported on its own.
 export const southSidneyOpenings: Record<string, ShopOpening[]> = {
+  w1047150807: [
+    { from: next[0], to: next[1], span: [0.105, 0.312], head: 3.47, districtOnly: true },
+    { from: next[0], to: next[1], span: [0.335, 0.517], head: 3.12, districtOnly: true },
+    { from: next[0], to: next[1], span: [0.54, 0.789], head: 3.47, districtOnly: true },
+    { from: next[0], to: next[1], span: [0.797, 0.996], head: 3.47, districtOnly: true },
+  ],
   w1047150808: [{ from: no16[0], to: no16[1], span: [0.069, 0.936], head: 3.2, districtOnly: true }],
+  w1211951045: [{ from: modo[0], to: modo[1], span: [0.087, 0.913], head: 3.13, districtOnly: true }],
+  w229676052: [
+    { from: marks[0], to: marks[1], span: [0.009, 0.294], head: 3.045, districtOnly: true },
+    { from: marks[0], to: marks[1], span: [0.36, 0.839], head: 3.045, districtOnly: true },
+  ],
+  w229676053: [{ from: bank[0], to: bank[1], span: [0.063, 0.74], head: 3.59, districtOnly: true }],
+  w1099846442: [
+    { from: market[0], to: market[1], span: [0.016, 0.984], head: 3.38, districtOnly: true },
+    { from: taylor[0], to: taylor[1], span: [0.005, unitEnd - 0.005], head: 3.38, districtOnly: true },
+    { from: taylor[0], to: taylor[1], span: [unitEnd, 0.997], head: 2.986, districtOnly: true },
+    {
+      from: lane[0],
+      to: lane[1],
+      span: [0.004, opticianReturnLength / w(lane)],
+      head: 2.986,
+      districtOnly: true,
+    },
+  ],
 }
 const railing: Wall = [
   [206.203, -231.44],
@@ -137,7 +163,9 @@ export function southSidneyFront(id: string, x: number, z: number, yaw: number) 
     ) ?? false
   )
 }
-const w = ([[x, z], [a, b]]: Wall) => Math.hypot(a - x, b - z)
+function w([[x, z], [a, b]]: Wall) {
+  return Math.hypot(a - x, b - z)
+}
 function point(edge: Wall, u: number, d = 0): Vec2 {
   const [[x, z], [a, b]] = edge
   return [x + (a - x) * u + ((z - b) * d) / w(edge), z + (b - z) * u + ((a - x) * d) / w(edge)]
@@ -352,7 +380,7 @@ function shops(k: Kit) {
   })
   local(k, no18, (width) => sidney18(k, width))
   local(k, scribbler, (width) => market2(k, width))
-  local(k, market, (width) => unitMarket(k, width))
+  local(k, market, (width) => unitMarket(k, width, w(taylor) * unitEnd))
   local(k, taylor, (width) => unitSidney(k, width * unitEnd))
   local(k, next, (W) => sidneyNext(k, W))
   local(k, marks, (W) => sidneyMarks(k, W))

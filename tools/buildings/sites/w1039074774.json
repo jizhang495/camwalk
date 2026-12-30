@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Rudy’s Pizza Napoletana",
@@ -10,5 +13,13 @@
       "address": "7 St Andrew’s Street",
       "source": "https://www.clampoptometrists.com/contact-us"
     }
+  ],
+  "issues": [
+    "Rudy’s Pizza Napoletana — The street photograph predates Rudy’s. The estimated fit-out includes a domed oven, split logs beneath the hearth, a pizza peel, stacked takeaway boxes and a window bar under orange pendants.",
+    "Clamp Optometrists — Round and rectangular spectacles in varied finishes sit on suspended oak trays beneath the amber fanlights. The dispensing desk, mirror, illuminated cases and stock arrangement are estimates."
+  ],
+  "photoViews": [
+    "commons-173039977#shop-windows-05/clamp-optometrists-15",
+    "ref-fb2048b8d70bb3e5#shop-windows-05/rudys-pizza-napoletana-14"
   ]
 }

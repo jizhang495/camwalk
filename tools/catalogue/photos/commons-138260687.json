@@ -1,0 +1,62 @@
+{
+  "id": "commons-138260687",
+  "url": "https://commons.wikimedia.org/wiki/File:Trotter_%5E_Deane_-_geograph.org.uk_-_5503368.jpg",
+  "page": 138260687,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5503368"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2017-08-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "eea547d48f797a8bf80443ca0e7f055e3102dc71ae3dd2612624b6596dc90ccf",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Trotter_%5E_Deane_-_geograph.org.uk_-_5503368.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "shop-windows-05/trotter-deane-171": {
+      "name": "Trotter & Deane, 15–16 Sussex Street",
+      "targets": [
+        "w147456534"
+      ],
+      "cameraBlock": "B500",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [239.742,-310.101],
+        "view": [233.84,-313.241],
+        "heading": 298.01400644209565,
+        "pitch": 0.019,
+        "vfov": 66,
+        "zoom": 1.1815799445781747,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 4.574025023818018
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "76a2f3b1be9a94d8f1d52063e9dea472507eee3f4972e10331dba024ba7d7bf3",
+          "elevation": 2.894025023818018,
+          "at": "2026-12-30T22:40:34.081Z"
+        },
+        {
+          "version": "after",
+          "sha256": "cf1ebfe1cfebe6e189e15a637f720ce58dae6d8cbf03cb19b1ef1c791c81b4dc",
+          "elevation": 2.894025023818018,
+          "at": "2026-12-30T22:48:05.015Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "cd0e1b5b5d745abea32b496411a2087cfeef45be7e44a07f1a7868ea4cd8bd8f",
+          "elevation": 2.894025023818018,
+          "at": "2026-12-30T23:50:17.347Z"
+        }
+      ],
+      "review": {
+        "observation": "The dark joinery and circular initials sign follow the Sussex Street photograph. Collared shirts, suited forms, folded garments and a neckwear wall interpret the tailor’s range. Fit-out and dimensions are estimated."
+      }
+    }
+  }
+}

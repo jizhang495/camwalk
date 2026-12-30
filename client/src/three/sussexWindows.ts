@@ -1,4 +1,5 @@
 import type { Kit } from './kit'
+import { framedPrint } from './blocks/shopDisplays'
 
 // Sussex Street from Sidney Street, John Sutton, 2 April 2024.
 // https://www.geograph.org.uk/photo/7739795
@@ -233,40 +234,129 @@ function pane(k: Kit, x: number, w: number) {
   k.box(x, 1.211, 0.178, w - 0.06, 1.872, 0.005, 'plateGlass:#9faeb4')
 }
 
-// Behind the first columns are the mounted prints already hung in
-// EastFrontages. The other fittings are estimates based on the shop uses.
-// The last bay by the bridge has no confirmed current display.
-export function courtDisplay(k: Kit, w: number, index: number) {
+// John Sutton's December 2025 Sussex Street view, right edge.
+// https://www.geograph.org.uk/photo/8222292
+// Keep the arch and the large gilt roundel at the Sidney Street end.
+// An inner silver fillet follows the curved timber frame.
+function archedMirror(k: Kit, x: number, y: number, r: number, rim: string) {
+  const mirror = 'glass:#919c9e'
+  const z = -0.342
+  k.box(x, (y + 0.494) / 2, z, r * 2, y - 0.494, 0.035, mirror)
+  for (const s of [-1, 1]) {
+    k.box(x + s * r, (y + 0.494) / 2, z, 0.084, y - 0.494, 0.09, rim)
+    k.box(x + s * (r - 0.043), (y + 0.494) / 2, z + 0.032, 0.016, y - 0.494, 0.035, 'metal:#dbd7c6')
+  }
+  const n = 14
+  for (let i = 0; i < n; i++) {
+    const a = (Math.PI * i) / n,
+      b = (Math.PI * (i + 1)) / n,
+      t = (a + b) / 2
+    k.tri(
+      [x, y, z + 0.0175],
+      [x + r * Math.cos(a), y + r * Math.sin(a), z + 0.0175],
+      [x + r * Math.cos(b), y + r * Math.sin(b), z + 0.0175],
+      mirror
+    )
+    const chord = 2 * r * Math.sin(Math.PI / (2 * n))
+    k.box(x + r * Math.cos(t), y + r * Math.sin(t), z, chord + 0.012, 0.084, 0.09, rim, 0, 0, t - Math.PI / 2)
+    k.box(
+      x + (r - 0.044) * Math.cos(t),
+      y + (r - 0.044) * Math.sin(t),
+      z + 0.032,
+      chord,
+      0.018,
+      0.035,
+      'metal:#dbd7c6',
+      0,
+      0,
+      t - Math.PI / 2
+    )
+  }
+  k.box(x, 0.508, z, 2 * r + 0.056, 0.054, 0.098, rim)
+}
+
+function framingWindow(k: Kit, x: number, step: number, i: number) {
+  const slate = '#425363'
+  k.box(x, 0.181, 0.179, step - 0.028, 0.542, 0.063, slate)
+  k.box(x, 0.161, 0.216, step - 0.201, 0.322, 0.018, '#1f2224')
+  for (const s of [-1, 1]) {
+    k.box(x + s * 0.209, 0.161, 0.234, 0.021, 0.326, 0.022, 'metal:#434543')
+    k.box(x, 0.161 + s * 0.064, 0.234, step - 0.212, 0.021, 0.018, 'metal:#635f58')
+  }
+  k.box(x, 0.461, -0.114, step - 0.043, 0.069, 0.743, slate)
+  k.box(x, 0.326, -0.428, step - 0.062, 0.298, 0.076, oak)
+  if (i === 0 || i === 5) {
+    archedMirror(k, x, i === 0 ? 1.287 : 1.204, i === 0 ? 0.514 : 0.428, i === 0 ? 'metal:#c5c6c6' : brass)
+    for (const s of [-1, 1]) framedPrint(k, x + s * 0.413, 0.656, -0.095, 0.29, 0.321, i + (s > 0 ? 1 : 0))
+  } else if (i === 1) {
+    k.box(x, 1.914, -0.313, 0.014, 0.445, 0.017, brass)
+    k.cyl(x, 1.433, -0.284, 0.386, 0.386, 0.066, brass, 22, Math.PI / 2)
+    k.cyl(x, 1.433, -0.247, 0.342, 0.342, 0.017, 'glass:#9a9d99', 22, Math.PI / 2)
+    for (let j = -1; j <= 1; j++) framedPrint(k, x + 0.397 * j, 0.675, -0.156, 0.328, 0.358, j + 1)
+  } else {
+    const h = i === 2 ? 0.829 : 0.65
+    framedPrint(k, x - 0.216, 0.496 + h / 2, -0.317, 0.814, h, i)
+    framedPrint(k, x + 0.342, 0.742, -0.163, 0.493, 0.492, i + 1)
+  }
+}
+
+// The active shop bays have one continuous clear pane in EastFrontages.
+// Set the former shallow ledges back behind it, between the uprights.
+export function courtDisplay(k: Kit, w: number, index: number, leaf = 3) {
   const step = w / 6
+  if (index < 3) {
+    // Carry the doorstep down the same slope as the column bases.
+    k.box((leaf - 2.5) * step, -0.198, 0.167, step - 0.099, 0.436, 0.327, 'stone:#97877a')
+  }
+  if (index === 0) {
+    const u = -w / 2 + 1.989
+    k.box(u, 3.079, 0.238, 3.436, 0.381, 0.056, '#cfdee0')
+    k.sign(u, 3.079, 0.272, 3.212, 0.321, 'cambridge framing centre', 'transparent', '#19202a', 0, {
+      border: false,
+      font: 'Arial, sans-serif',
+      weight: 500,
+      height: 0.83,
+      tracking: 0.011,
+      pixelsPerMetre: 370,
+    })
+  }
   for (let i = 0; i < 6; i++) {
     const x = (i - 2.5) * step
-    pane(k, x, step)
-    k.box(x, 2.463, 0.137, step - 0.057, 0.522, 0.028, 'glass:#494748')
-    if (i === 3 || index === 3) continue
-    k.box(x, 2.079, 0.132, step * 0.69, 0.023, 0.059, 'light:#ffedc0')
-    const shelf = !index ? 0.58 : 0.779
-    k.box(x, shelf, 0.133, step - 0.058, 0.036, 0.074, '#aa8563')
-    if (!index) {
-      // The larger prints towards Sidney Street have individual bronze mounts.
-      if (i < 3) continue
-      const h = i === 4 ? 0.77 : 0.96
-      k.box(x, 0.598 + h / 2, 0.117, 0.873, h, 0.039, oak)
-      k.box(x, 0.598 + h / 2, 0.139, 0.803, h - 0.07, 0.016, '#f2e9d8')
-      k.box(x, 0.598 + h / 2, 0.148, 0.616, h - 0.27, 0.01, i === 4 ? '#73969a' : '#b08664')
-      k.box(x, 0.514 + h / 2, 0.155, 0.616, 0.104, 0.008, '#42535d')
-    } else {
-      const cloth = index === 1 ? ['#9a5366', '#dbbba7', '#6e5463'] : ['#4f6170', '#dfd1bf', '#645247']
-      // Folded stacks, with a higher hanging rail in the tailor's bays.
-      for (let j = 0; j < 3 + (i % 2); j++)
-        k.box(x + (j % 2) * 0.026, shelf + 0.053 + j * 0.072, 0.136, 0.53, 0.07, 0.064, cloth[(i + j) % 3])
-      if (index === 2) {
-        k.box(x, 1.983, 0.139, step - 0.08, 0.018, 0.022, brass)
-        for (const side of [-1, 1]) {
-          const u = x + side * 0.29
-          k.box(u, 1.923, 0.135, 0.018, 0.126, 0.02, brass)
-          k.box(u, 1.5, 0.128, 0.47, 0.746, 0.058, cloth[(i + side + 3) % 3])
-          k.tri([u - 0.074, 1.871, 0.159], [u, 1.637, 0.165], [u + 0.074, 1.871, 0.159], '#f9edda')
+    if (index === 3) {
+      pane(k, x, step)
+      k.box(x, 2.463, 0.137, step - 0.057, 0.522, 0.028, 'glass:#494748')
+      continue
+    }
+    if (i === leaf) continue
+    k.box(x, 2.111, 0.074, step * 0.698, 0.056, 0.064, bronze)
+    k.box(x, 2.079, 0.074, step * 0.69, 0.012, 0.059, 'light:#ffedc0')
+    if (index === 0) {
+      framingWindow(k, x, step, i)
+      continue
+    }
+    if (i === 0 || i === 4) continue // Floor-mounted window forms.
+    const shelf = 0.779
+    k.box(x, shelf, -0.201, step - 0.087, 0.036, 0.541, '#aa8563')
+    for (const s of [-1, 1])
+      k.box(x + s * step * 0.39, (shelf + 0.176) / 2, -0.201, 0.043, shelf - 0.176, 0.387, oak)
+    const cloth = index === 1 ? ['#9a5366', '#dbbba7', '#6e5463'] : ['#4f6170', '#dfd1bf', '#645247']
+    // Folded stacks, with a higher hanging rail in the tailor's bays.
+    for (let j = 0; j < 3 + (i % 2); j++)
+      k.box(x + (j % 2) * 0.026, shelf + 0.053 + j * 0.072, -0.169, 0.53, 0.07, 0.332, cloth[(i + j) % 3])
+    if (index === 2) {
+      k.box(x, 1.983, -0.21, step - 0.08, 0.018, 0.022, brass)
+      for (const side of [-1, 1]) {
+        k.box(x + side * (step / 2 - 0.061), 1.384, -0.21, 0.021, 1.2, 0.022, brass)
+        const u = x + side * 0.29
+        k.box(u, 1.923, -0.206, 0.018, 0.126, 0.02, brass)
+        const colour = cloth[(i + side + 3) % 3]
+        k.box(u, 1.5, -0.199, 0.388, 0.746, 0.125, colour)
+        for (const s of [-1, 1]) {
+          k.box(u + s * 0.205, 1.54, -0.189, 0.094, 0.641, 0.136, colour, 0, 0, s * 0.102)
+          k.box(u + s * 0.081, 1.773, -0.123, 0.061, 0.219, 0.021, '#ecdfc8', 0, 0, -s * 0.47)
         }
+        k.tri([u - 0.074, 1.871, -0.134], [u, 1.637, -0.13], [u + 0.074, 1.871, -0.134], '#f9edda')
+        k.box(u, 1.627, -0.114, 0.047, 0.406, 0.012, side === 1 ? '#783545' : '#30303a')
       }
     }
   }

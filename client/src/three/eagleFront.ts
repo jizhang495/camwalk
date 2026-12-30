@@ -1,4 +1,5 @@
 import { masonry, opening, type Opening, panel, sash, sheet, stroke, trim } from './blocks/botolphMasonry'
+import { jacks } from './blocks/benetCounters'
 import { eagleDoor, eaglePassage, gelatoDoor } from './eaglePlan'
 import { eagleRooms, pubDoor, pubGlass, shieldLights } from './eagleRooms'
 import type { Kit } from './kit'
@@ -241,7 +242,7 @@ export function gelatoFront(k: Kit, w: number, base: number) {
   for (const o of [door, display]) {
     const h = o.head - o.sill,
       y = (o.head + o.sill) / 2
-    panel(k, o.x, y, -o.depth, o.w, h, '#191811', 0.64, 0.29)
+    if (o === door) panel(k, o.x, y, -o.depth, o.w, h, 'plateGlass:#9aafbb')
     for (const s of [-1, 1]) {
       k.box(o.x + s * (o.w / 2 - 0.045), y, -0.088, 0.09, h, 0.099, blue)
       const bead = o === door ? door.jamb + 0.016 : o.w / 2 - 0.093
@@ -255,27 +256,38 @@ export function gelatoFront(k: Kit, w: number, base: number) {
   }
   k.box(door.x, 0.062, -0.297, door.w, 0.122, 0.839, stone)
   k.box(door.x, 2.304, -0.113, 0.864, 0.117, 0.166, blue)
-  panel(k, door.x, 2.608, -0.141, 0.86, 0.501, 'glass:#202428')
-  k.sign(door.x, 2.608, -0.12, 0.735, 0.485, 'Jack’s Gelato', 'transparent', '#aa9975', 0, {
+  panel(k, door.x, 2.608, -0.141, 0.86, 0.501, dark)
+  k.sign(door.x, 2.608, -0.12, 0.812, 0.391, 'Jack’s Gelato', 'transparent', '#e6d8b9', 0, {
     font: 'Segoe Print, cursive',
     weight: 300,
     border: false,
     height: 0.265,
     pixelsPerMetre: 460,
   })
+  k.cyl(1.445, 0.192, 0.156, 0.147, 0.113, 0.391, '#a37d52', 9)
+  for (let j = -4; j <= 4; j++) {
+    const x = 1.445 + j * 0.061
+    const y = 1.139 - Math.abs(j) * 0.117
+    k.tri([1.387, 0.383, 0.162], [1.513, 0.383, 0.158], [x, y, 0.232], j % 2 ? '#648242' : '#415332')
+    k.tri([1.404, 0.435, 0.181], [x, y, 0.232], [x - 0.089, y - 0.128, 0.223], '#72894d')
+  }
   const leaf = door.leaf
   k.at(door.x + leaf.x, 0, leaf.z, leaf.yaw, () => {
-    k.box(leaf.width / 2, 1.174, 0, leaf.width, 2.072, 0.072, 'enamel:#172f51')
-    panel(k, leaf.width / 2, 1.36, 0.04, leaf.width - 0.121, 1.516, 'glass:#252628')
+    k.at(leaf.width / 2, 0, 0.036, 0, () =>
+      masonry(k, leaf.width, 0.138, 2.21, blue, [opening(0, leaf.width - 0.121, 0.602, 2.118, 0.072)], blue)
+    )
+    panel(k, leaf.width / 2, 1.36, 0.04, leaf.width - 0.121, 1.516, 'plateGlass:#758b9b')
     k.box(leaf.width - 0.052, 1.12, leaf.face - 0.0365, 0.036, 0.228, 0.073, brass)
   })
+  jacks(k)
   const x = display.x
   k.box(x, 0.448, -0.034, display.w + 0.097, 0.085, 0.321, stone)
+  panel(k, x, 0.868, -0.157, 1.231, 0.567, 'plateGlass:#647984')
   k.box(x, 0.703, -0.276, 1.215, 0.288, 0.183, '#497474')
   k.box(x, 0.869, -0.33, 1.244, 0.056, 0.408, '#c3a57e')
   for (const y of [1.154, 1.737, 2.296]) k.box(x, y, -0.117, 1.246, 0.052, 0.078, blue)
   for (const s of [-1, 1]) k.box(x + s * 0.207, 2.293, -0.114, 0.027, 1.106, 0.058, blue)
-  panel(k, x, 2.292, -0.157, 1.235, 1.145, 'glass:#242b32', 0.74, 0.41)
+  panel(k, x, 2.292, -0.157, 1.235, 1.145, 'plateGlass:#768c99')
   panel(k, x, 1.429, -0.157, 1.231, 0.558, 'plateGlass:#647984')
   k.sign(x + 0.03, 1.251, -0.184, 0.297, 0.142, 'OPEN', '#e5e3d8', '#202631', 0, { border: false })
   k.cyl(x - 0.409, 0.975, -0.245, 0.084, 0.063, 0.156, '#e6e3da', 8)

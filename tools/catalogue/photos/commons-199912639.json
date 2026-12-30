@@ -1,0 +1,59 @@
+{
+  "id": "commons-199912639",
+  "url": "https://commons.wikimedia.org/wiki/File:1068562_II_7,_PEAS_HILL_Cambridge_20260523_0001.jpg",
+  "page": 199912639,
+  "photographer": "Tilman2007",
+  "date": "2026-05-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "d379d1a3bc1dd0ed12c4802a9b0946a01677fff473d4c37f2f9bb3e62f853bba",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/1068562_II_7%2C_PEAS_HILL_Cambridge_20260523_0001.jpg/960px-1068562_II_7%2C_PEAS_HILL_Cambridge_20260523_0001.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "shop-windows-05/the-shopkeepers-daughter-31": {
+      "name": "The Shopkeeper’s Daughter, 7 Peas Hill",
+      "targets": [
+        "w1410529028"
+      ],
+      "cameraBlock": "B544",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [99.26,-31.21],
+        "view": [93.87,-29.88],
+        "heading": 256.1389724369788,
+        "pitch": 0.063,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 6.205312596559525
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7b0861e0ca7bc4137aa966df981122b833573fe40f42c081678133c7fdd05763",
+          "elevation": 4.525312596559525,
+          "at": "2026-12-30T22:40:05.200Z"
+        },
+        {
+          "version": "after",
+          "sha256": "0aecc437f2f36a97c0a38cc2818e000ce773b595a42479aee02a6a9a8ff5489d",
+          "elevation": 4.525312596559525,
+          "at": "2026-12-30T22:47:38.796Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "4bf07d99266b3abd9925540aa8bf61a9ffa4be1cc4362f26c76e7397a5f816db",
+          "elevation": 4.525312596559525,
+          "at": "2026-12-30T23:46:28.333Z"
+        }
+      ],
+      "review": {
+        "observation": "Two plant windows and a central door beside the separate blue arched passage follow the May 2026 view. Inferred trestle displays, pot shelves, coffee packets and espresso counter sit behind the glass."
+      }
+    }
+  }
+}

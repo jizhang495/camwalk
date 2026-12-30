@@ -1,6 +1,7 @@
 import { Mesh, MeshStandardMaterial, PlaneGeometry } from 'three'
 import { paintedSheet, type Kit } from './kit'
-import { marketBlind } from './blocks/marketJoinery'
+import { bistro, counter } from './blocks/displayJoinery'
+import { sheet, type Point } from './blocks/botolphMasonry'
 import { ellipse, panel } from './regional/millPanels'
 
 // 54 Sidney Street at Market Passage. Hugh Venables, Geograph 7393569 and
@@ -71,28 +72,7 @@ function lettering(k: Kit, x: number, y: number, z: number, w: number, h: number
   k.mountSign(mesh)
 }
 
-// The pools of warm light belong to the timber backing itself. Fall off
-// towards the shadow under the cabinet, without a cut-out halo round each shade.
-function litCase(k: Kit, left: number, right: number, base: number, lamps: number[]) {
-  const rows = [base, base + 0.146, 1.453, 1.763, 2.066]
-  const level = (x: number, y: number) => {
-    const dx = Math.min(...lamps.map((u) => Math.abs(x - u)))
-    return 0.063 + 0.795 / (1 + dx * dx * 10 + (y - 1.682) ** 2 * 9)
-  }
-  for (let i = 0; i < 12; i++) {
-    const l = left + ((right - left) * i) / 12,
-      r = left + ((right - left) * (i + 1)) / 12
-    for (let j = 1; j < rows.length; j++) {
-      const a = rows[j - 1],
-        b = rows[j]
-      const ll = level(l, a),
-        lr = level(r, a),
-        ul = level(l, b),
-        ur = level(r, b)
-      k.tri([l, a, 0.018], [r, a, 0.018], [r, b, 0.018], 'light:#80401b', undefined, [ll, lr, ur])
-      k.tri([l, a, 0.018], [r, b, 0.018], [l, b, 0.018], 'light:#80401b', undefined, [ll, ur, ul])
-    }
-  }
+function litCase(k: Kit, left: number, right: number) {
   const x = (left + right) / 2,
     width = right - left
   k.box(x, 2.098, 0.054, width, 0.068, 0.073, '#503224')
@@ -113,8 +93,7 @@ function pendant(k: Kit, x: number, y: number) {
   k.ball(x, y + 0.005, 0.134, 0.072, 0.035, 0.072, 'light:#fff1bd')
 }
 
-// The existing building is solid at z=0. Shelves fit between the wall and
-// the single reflective outer pane. Change stock and height along the lane.
+// Packs of coffee or chilled drinks on the return of the counter.
 function shelves(k: Kit, x: number, y: number, w: number, chilled: boolean) {
   const frame = chilled ? 'metal:#a7a09a' : '#66402a'
   k.box(x, y + 0.275, 0.049, w, 0.55, 0.035, chilled ? 'light:#968570' : '#311e18')
@@ -173,12 +152,71 @@ function machine(k: Kit, x: number, y: number) {
   }
 }
 
-// Uprights, open slats and raked top rails leave the table visible.
-function chair(k: Kit, x: number, side: number) {
-  for (const u of [x - 0.185, x + 0.185]) k.rod(u, 0.31, 0.149, u, 0.94, 0.204, 0.015, iron, 6)
-  for (let i = 0; i < 3; i++) k.box(x, 0.806 + i * 0.065, 0.19 + i * 0.006, 0.39, 0.04, 0.02, '#343838', 0.088)
-  k.box(x, 0.483, 0.166, 0.411, 0.053, 0.086, '#343838')
-  cup(k, x + side * 0.289, 0.765, 0.117)
+// Market Passage is the long axis. Join the chamfered entrance to a
+// single floor across both sides, stopping short of Ryman’s left wall.
+export function marketCafe(k: Kit, w: number) {
+  const oak = '#b88b60',
+    walnut = '#674932'
+  // The four surveyed vertices on the corner in passage coordinates.
+  const boundary = [
+    [0.23, 0.04],
+    [w, 0.04],
+    [21.285, -0.496],
+    [22.101, -1.376],
+    [22.54, -6.49],
+  ]
+  for (const y of [0.13, 2.328]) {
+    const anchor: Point = [0.23, y, -6.49]
+    for (let i = 1; i < boundary.length; i++) {
+      const a: Point = [boundary[i - 1][0], y, boundary[i - 1][1]]
+      const b: Point = [boundary[i][0], y, boundary[i][1]]
+      if (y < 1) k.tri(anchor, a, b, '#ab8c70')
+      else k.tri(anchor, b, a, paper)
+    }
+  }
+  k.box(0.23, 1.22, -3.232, 0.044, 2.242, 6.552, mint)
+  k.box(11.367, 1.22, -6.49, 22.278, 2.242, 0.074, '#cad7c3')
+  k.box(11.367, 0.584, -6.436, 22.278, 0.91, 0.061, walnut)
+  for (const x of [1.78, 5.32, 8.86, 12.4, 15.94, 19.48])
+    k.box(x, 2.304, -3.197, 0.102, 0.045, 4.033, 'light:#ffe9be')
+  for (const x of [1.949, 5.321, 8.693, 12.065]) {
+    k.at(x, 0.13, -2.193, 0, () => bistro(k, oak, '#495d4f'))
+    k.at(x, 0.13, -4.953, 0, () => bistro(k, oak, '#495d4f'))
+    k.box(x, 1.571, -6.379, 1.219, 0.731, 0.064, oak)
+    panel(k, x, 1.571, -6.343, 1.16, 0.666, paper)
+    ellipse(k, x, 1.561, -6.334, 0.267, 0.245, '#788b62', 14)
+  }
+  // A clear diagonal from the entrance leads to the service end.
+  k.at(16.559, 0.13, -3.703, 0, () => counter(k, 4.91, green, oak))
+  k.at(15.521, 1.07, -3.671, 0, () => machine(k, 0, 0))
+  k.at(16.547, 1.07, -3.612, 0, () => shelves(k, 0, 0, 0.911, true))
+  // Keep the cake case on the diagonal sightline from the corner,
+  // clear of the register and separate from the chilled drinks.
+  k.at(18.442, 1.07, -3.681, 0, () => {
+    k.box(0, 0.27, 0.215, 0.954, 0.541, 0.013, glass)
+    for (const s of [-1, 1]) k.box(0.474 * s, 0.27, 0.014, 0.025, 0.54, 0.417, green)
+    k.box(0, 0.553, 0.014, 0.983, 0.041, 0.447, walnut)
+    for (const y of [0.02, 0.281]) {
+      k.box(0, y, 0.012, 0.924, 0.031, 0.383, oak)
+      k.box(0, y + 0.234, 0.158, 0.921, 0.016, 0.043, 'light:#ffdc9a')
+      for (let i = 0; i < 4; i++) {
+        const x = (i - 1.5) * 0.211
+        k.ball(x, y + 0.069, 0.062, 0.092, 0.059, 0.069, y < 0.2 ? '#ad6938' : '#db9f56')
+        panel(k, x, y + 0.017, 0.206, 0.082, 0.041, paper)
+      }
+    }
+  })
+  k.box(16.685, 0.612, -6.085, 4.816, 0.964, 0.608, walnut)
+  // Cups and saucers above the back bar, below the menu boards.
+  for (const x of [15.048, 15.216, 17.953, 18.121, 18.289]) cup(k, x, 1.094, -5.922)
+  for (const x of [15.093, 16.685, 18.277]) {
+    k.box(x, 1.716, -6.271, 1.437, 0.834, 0.064, '#385446')
+    for (let i = 0; i < 6; i++) {
+      panel(k, x - 0.135, 2.009 - 0.11 * i, -6.233, i % 2 ? 0.698 : 0.882, 0.021, paper)
+      panel(k, x + 0.483, 2.009 - 0.11 * i, -6.233, 0.157, 0.021, paper)
+    }
+  }
+  k.at(20.647, 0.13, -5.293, -Math.PI / 2, () => bistro(k, oak, '#495d4f'))
 }
 
 function entry(k: Kit, w: number) {
@@ -194,21 +232,6 @@ function entry(k: Kit, w: number) {
   k.box(x, 2.33, 0.164, w - 0.388, 0.101, 0.334, green)
   k.box(x, 0.199, 0.106, w - 0.406, 0.191, 0.15, green)
   k.box(x - 0.148, 0.196, 0.185, 0.284, 0.049, 0.012, iron)
-  marketBlind(k, x, 0.29, 2.29, w - 0.419, 0.016, 'light:#3e2416')
-  k.box(x, 2.079, 0.068, w - 0.431, 0.137, 0.084, '#302018')
-  k.box(0.541, 1.991, 0.089, 0.439, 0.012, 0.031, 'light:#bb7f43')
-  k.box(0.579, 0.65, 0.073, 0.58, 0.529, 0.098, '#452e20')
-  for (const y of [0.437, 0.787]) k.box(0.579, y, 0.126, 0.57, 0.034, 0.021, '#6c4830')
-  k.box(0.579, 0.918, 0.094, 0.598, 0.056, 0.138, '#b3875a')
-  k.box(w - 0.583, 0.707, 0.061, 0.62, 0.532, 0.095, '#292621')
-  for (const y of [0.592, 0.787, 0.964]) k.box(w - 0.583, y, 0.103, 0.626, 0.021, 0.102, 'metal:#aea695')
-  panel(k, w - 0.583, 1.715, 0.052, 0.605, 0.305, 'glass:#36291e')
-  k.box(w - 0.583, 1.56, 0.084, 0.623, 0.041, 0.119, 'metal:#8e8270')
-  shelves(k, w - 0.583, 0.98, 0.61, true)
-  k.box(0.58, 1.062, 0.096, 0.529, 0.032, 0.11, '#af7844')
-  for (let i = 0; i < 3; i++) k.ball(0.409 + i * 0.169, 1.112, 0.106, 0.073, 0.036, 0.039, 'light:#ca8a4b')
-  k.box(0.58, 1.219, 0.114, 0.544, 0.017, 0.08, 'light:#ffd492')
-  for (const u of [0.312, 0.848]) k.box(u, 1.084, 0.136, 0.018, 0.29, 0.032, iron)
   panel(k, x, 1.286, 0.173, w - 0.44, 2, glass)
   for (const u of [0.267, w - 0.545, w - 0.26]) k.box(u, 1.287, 0.163, 0.098, 2.009, 0.078, green)
   k.rod(0.272, 0.831, 0.277, 0.272, 1.248, 0.277, 0.016, 'metal:#b5996c')
@@ -258,12 +281,14 @@ export function sidneyCafe(k: Kit, w: number, face: 'entry' | 'turn' | 'lane' | 
   const bar = face === 'lane' || face === 1
   const height = bar ? 0.98 : 0.741
   const lamps = face === 2 ? [left + 0.915] : [left + (bar ? 0.718 : 0.959), x + (bar ? 0.273 : 1.147)]
-  litCase(k, left, right, height, lamps)
+  litCase(k, left, right)
   k.box(x, (height + 0.288) / 2, 0.062, width, height - 0.288, 0.079, '#30251f')
   k.box(x, height, 0.108, width, 0.049, bar ? 0.199 : 0.148, '#724a2d')
   k.box(x, height - 0.041, 0.112, width, 0.021, 0.053, '#221c19')
   for (const u of [x - width * 0.35, x, x + width * 0.35])
     k.box(u, (height + 0.288) / 2, 0.119, 0.057, height - 0.339, 0.04, '#563a25')
+  // Return the narrow window counter behind the existing timber apron.
+  k.box(x, height, -0.194, width, 0.05, 0.552, '#724a2d')
   if (bar) {
     if (face === 'lane') machine(k, left + 0.703, height + 0.024)
     else shelves(k, left + 0.862, height + 0.028, 0.954, false)
@@ -271,8 +296,12 @@ export function sidneyCafe(k: Kit, w: number, face: 'entry' | 'turn' | 'lane' | 
     k.box(x + 1.176, 1.92, 0.071, 1.069, 0.061, 0.112, '#583523')
     panel(k, x + 1.176, 1.73, 0.038, 1.051, 0.295, 'glass:#312922')
   } else {
-    chair(k, left + 0.733, 1)
-    chair(k, right - 0.823, -1)
+    for (const u of [left + 0.733, right - 0.823]) {
+      cup(k, u, height + 0.025, -0.134)
+      k.cyl(u, 0.171, -0.655, 0.169, 0.19, 0.082, iron, 10)
+      k.cyl(u, 0.359, -0.655, 0.037, 0.037, 0.325, iron, 8)
+      k.cyl(u, 0.545, -0.655, 0.191, 0.189, 0.076, '#624f41', 12)
+    }
     if (face === 2) {
       // A raised shelf and reflective splashback behind the lane seats.
       // Keep the lower gap open so the sill and cups separate at an angle.

@@ -275,6 +275,51 @@
       "review": {
         "observation": "The 2018 street view shows the chequered tiles and timber shopfront. The closer Flip Flops Included photos show the curved windows, glazed door pairs and New & Reviewed display. Recess depth, fittings and extent of the sales floor are estimates."
       }
+    },
+    "shop-windows-05/vinyl-541": {
+      "name": "Vinyl, 22A Sidney Street",
+      "targets": [
+        "w135595983"
+      ],
+      "cameraBlock": "B498",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The earlier entrance is beside Waterstones.",
+      "camera": {
+        "pos": [208.052,-265.222],
+        "view": [212.732,-265.881],
+        "heading": 81.9847667946554,
+        "pitch": 0.09,
+        "vfov": 53.8018889003304,
+        "zoom": 1.5124223290600634,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 4.900037450220435
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "62e4de7458caaaeed33244a47009b96f43a21f3e2965781f978b14b5f6cdc69b",
+          "elevation": 3.2200374502204356,
+          "at": "2026-12-30T22:39:29.892Z"
+        },
+        {
+          "version": "after",
+          "sha256": "53bb9fc7a39e8814e4acda25be364c587dcb9eed3fc069c73c45b68c512fa7ee",
+          "elevation": 3.2200374502204356,
+          "at": "2026-12-30T22:46:58.446Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "41d3da2ab2fa2c1e4f094dc6d1efd4c253cd5a568ce0e50ab9fb80e6cfe975b7",
+          "elevation": 3.2200374502204356,
+          "at": "2026-12-30T23:45:55.011Z"
+        }
+      ],
+      "review": {
+        "observation": "Small posters on the left echo the former Kuda entrance in the 2018 photograph. The record graphics, dark acoustic ceiling, rope queue and check-in desk are estimated for Vinyl. Only the lobby is shown."
+      }
     }
   }
 }

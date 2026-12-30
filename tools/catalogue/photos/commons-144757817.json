@@ -1,0 +1,105 @@
+{
+  "id": "commons-144757817",
+  "url": "https://commons.wikimedia.org/wiki/File:Grand_Arcade_entrance_-_geograph.org.uk_-_6221774.jpg",
+  "page": 144757817,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6221774"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2019-05-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "7da3f680207e60e5df6a2e1c3f434a8959237f8fffa9ddba4b23b5f2576f4f61",
+  "width": 1600,
+  "height": 1067,
+  "views": {
+    "shop-windows-05/caffe-nero-17": {
+      "name": "Caffè Nero, 19–20 St Andrew’s Street",
+      "targets": [
+        "w1212210960"
+      ],
+      "cameraBlock": "B531",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [366.232,-33.028],
+        "view": [361.622,-17.446],
+        "heading": 196.48107214631378,
+        "pitch": 0.127,
+        "vfov": 54.27529986009085,
+        "zoom": 1.497061789780547,
+        "viewSize": [960,640],
+        "eyeHeight": 1.68,
+        "eyeY": 6.653199897766113
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "18fbdb3582172e81625d51c71b56bc2f029ed3d7f63fad4eaa57d4ea31167ca5",
+          "elevation": 4.973199897766113,
+          "at": "2026-12-30T22:40:52.902Z"
+        },
+        {
+          "version": "after",
+          "sha256": "9f85dfc9266b39b8dcccf62b7743270310861cf3a52f6790461c52ea1d4ec06d",
+          "elevation": 4.973199897766113,
+          "at": "2026-12-30T22:48:28.299Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "f2b835e4bd09c19e12e269a90d0a4a9472af7f4d61fdcd827b6b904bd75e4820",
+          "elevation": 4.973199897766113,
+          "at": "2026-12-30T23:43:23.359Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2019 photograph predates Caffè Nero and fixes the two frontage widths and arched door. The window tables, coffee packets, lit dresser and menu boards at No. 19 and the espresso bar and pastry case at No. 20 are estimates."
+      }
+    },
+    "shop-windows-05/moana-poke-19": {
+      "name": "Moana Poké, 21 St Andrew’s Street",
+      "targets": [
+        "w1212210964"
+      ],
+      "cameraBlock": "B548",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The 2019 view shows the row beside Grand Arcade, before the current café.",
+      "camera": {
+        "pos": [374.756,-4.649],
+        "view": [369.177,-2.518],
+        "heading": 249.0947383810613,
+        "pitch": 0.083,
+        "vfov": 53.300540982359,
+        "zoom": 1.5289644482841578,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 7.14989993482828
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a8c601d0109aa02c9bd6cb24b78b4d87b2ebbf53d60075e19b0bac145f256751",
+          "elevation": 5.46989993482828,
+          "at": "2026-12-30T22:40:55.387Z"
+        },
+        {
+          "version": "after",
+          "sha256": "a6897d20e6efb85920b61959134fa6551631925b25da5d361f29bf591e42dcdf",
+          "elevation": 5.46989993482828,
+          "at": "2026-12-30T22:48:30.737Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "ded116570858fa24093e92e3b3e38d899db7331b03f8a2fba744d441bcb7201b",
+          "elevation": 5.46989993482828,
+          "at": "2026-12-30T23:50:32.449Z"
+        }
+      ],
+      "review": {
+        "observation": "The timber servery, hanging shades, greenery and tropical decoration follow the 2024 review. The painted leaves, ingredient trays, takeaway bowls and seating layout are estimates."
+      }
+    }
+  }
+}

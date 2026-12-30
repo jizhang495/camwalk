@@ -1,0 +1,62 @@
+{
+  "id": "commons-156200597",
+  "url": "https://commons.wikimedia.org/wiki/File:RSPCA_shop_-_Burleigh_Street_-_geograph.org.uk_-_7036346.jpg",
+  "page": 156200597,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7036346"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2021-10-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "08c16069863eb70bad071e88447c266af32fb24a96c0ac7a046e07085e054730",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/64/RSPCA_shop_-_Burleigh_Street_-_geograph.org.uk_-_7036346.jpg/960px-RSPCA_shop_-_Burleigh_Street_-_geograph.org.uk_-_7036346.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-05/rspca-72": {
+      "name": "RSPCA, 61 Burleigh Street",
+      "targets": [
+        "w972913152"
+      ],
+      "cameraBlock": "B507",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1031.725,-235.028],
+        "view": [1029.423,-231.389],
+        "heading": 212.31709219207687,
+        "pitch": 0.031,
+        "vfov": 57.52915034230605,
+        "zoom": 1.3978090744359806,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 9.66102517423034
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c14001374e944ca30dd2edf3896802fd948ab71f5bfd834500a006442bbce813",
+          "elevation": 7.981025174230341,
+          "at": "2026-12-30T22:41:43.761Z"
+        },
+        {
+          "version": "after",
+          "sha256": "b39877e68c083e350a9d4c178d5ec5f8dc6d89c9726a60c72322325f9153683a",
+          "elevation": 7.981025174230341,
+          "at": "2026-12-30T22:49:26.384Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "714979a77d5261730595bf33e956f9d0b3df84b2b89e64064c83e44da13e944c",
+          "elevation": 7.981025174230341,
+          "at": "2026-12-30T23:48:29.866Z"
+        }
+      ],
+      "review": {
+        "observation": "The RSPCA branch has a pair of blue signs on a pale fascia as in the 2021 view. Shoe stands, books, donated clothes and the toy dog are estimates. The side door keeps the existing street clearance."
+      }
+    }
+  }
+}

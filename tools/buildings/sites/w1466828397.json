@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "The Regal",
@@ -15,7 +18,9 @@
   ],
   "issues": [
     "Exterior palette from the Historic Core Appraisal (2016), page 7. https://www.greatercambridgeplanning.org/media/l5ffwrjg/st-andrew-s-street.pdf#page=7",
-    "The 1999 conversion preserved the cinema upstairs. Sign layout, blade spacing, glazing divisions, service exits and auditorium roof step are estimates."
+    "The 1999 conversion preserved the cinema upstairs. Sign layout, blade spacing, glazing divisions, service exits and auditorium roof step are estimates.",
+    "The Regal — The central doors look across the carpeted stalls to booths, a stepped mirror and a bar on the right. The layout, brass-banded piers, mirrored panels and lamps are estimated. The cinema has its own entrances."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-26",
+  "photoViews": ["ref-711cc132b13d5c1a#shop-windows-05/the-regal-414"]
 }

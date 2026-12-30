@@ -1,0 +1,62 @@
+{
+  "id": "commons-133072699",
+  "url": "https://commons.wikimedia.org/wiki/File:Novi_-_geograph.org.uk_-_4926395.jpg",
+  "page": 133072699,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4926395"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2015-11-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "f7255a67e5c3b21e98cc2876b6b3d2a54e867301c17cb4180047bbf44ba89a39",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/1/13/Novi_-_geograph.org.uk_-_4926395.jpg",
+  "width": 426,
+  "height": 640,
+  "views": {
+    "shop-windows-05/novi-500": {
+      "name": "Novi, 12 Regent Street",
+      "targets": [
+        "w191546292"
+      ],
+      "cameraBlock": "B600-03",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [500.36,212.757],
+        "view": [494.335,215.965],
+        "heading": 241.96701410806205,
+        "pitch": 0.026,
+        "vfov": 62.50905215356006,
+        "zoom": 1.2642905406986469,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.516374982595442
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6ec3f06ab7792d3696d247dfd3c7962d70796a2f0e383b549ed6c2a1f53d2b71",
+          "elevation": 6.8363749825954425,
+          "at": "2026-12-30T22:41:04.079Z"
+        },
+        {
+          "version": "after",
+          "sha256": "e619f26b81c6b4c787e05b09b4b4664690fb840bb4fce38f193584314a44064d",
+          "elevation": 6.8363749825954425,
+          "at": "2026-12-30T22:48:40.151Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "3fd2a14c1b7bbe7042c3cd09edfe3545b7fbaa9516b1a3e8d96b2a3562acfd26",
+          "elevation": 6.8363749825954425,
+          "at": "2026-12-30T23:50:40.641Z"
+        }
+      ],
+      "review": {
+        "observation": "Gold lettering follows the 2015 frontage. The folding window looks onto a drinks ledge, left-hand communal table and cocktail bar, following the 2016 Coffee Spot account. The brass mirror, plants and furniture spacing are estimates."
+      }
+    }
+  }
+}

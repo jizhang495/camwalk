@@ -1,0 +1,16 @@
+{
+  "assessment": {
+    "interior": "partial"
+  },
+  "frontages": [
+    {
+      "name": "size?",
+      "address": "24 Market Street",
+      "source": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/817189a37f197c2cce57094ff272a5a1-cambridge-24-market-street-brochure.pdf#page=4"
+    }
+  ],
+  "issues": [
+    "size? — The flint arch and side window show a trainer wall, hanging tops and pale timber till following the letting brochure. Mannequins wear jackets and trainers above a base extended below pavement level. Clothing, distances and shoe styles are estimates."
+  ],
+  "photoViews": ["ref-fa9989ab567bdee8#shop-windows-05/size-234"]
+}

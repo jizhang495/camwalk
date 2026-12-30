@@ -1,13 +1,39 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Gibson House",
       "address": "57–61 Burleigh Street, Cambridge CB1 1DJ",
       "source": "https://democracy.cambridge.gov.uk/documents/s13538/11-1442-FUL%2057-61%20Burleigh%20St.pdf#page=2",
       "windows": "The September 2012 report describes four ground-floor shops, offices on the upper three levels and the rear terrace. The 2018 acquisition account places this mixed-use building beside Primark. A commercial listing shows the name at the central door and red window frames. https://www.commercialnewsmedia.com/archives/82044 https://www.loopnet.com/Listing/57-61-Burleigh-St-Cambridge/31734949/"
+    },
+    {
+      "name": "Sharps",
+      "address": "59 Burleigh Street",
+      "source": "https://www.loopnet.com/Listing/57-61-Burleigh-St-Cambridge/31734949/"
+    },
+    {
+      "name": "Sense",
+      "address": "60 Burleigh Street",
+      "source": "https://www.geograph.org.uk/photo/7036344"
+    },
+    {
+      "name": "RSPCA",
+      "address": "61 Burleigh Street",
+      "source": "https://www.geograph.org.uk/photo/7036346"
     }
   ],
   "issues": [
-    "The main eaves and higher roof return follow the 2022 composite. The extent of the set-back plant enclosure, upper bay divisions and rear walls are estimates. The shop colours, divisions and goods are illustrative. Occupants have not been identified."
+    "The main eaves and higher roof return follow the 2022 composite. The extent of the set-back plant enclosure, upper bay divisions and rear walls are estimates. The shop colours, divisions and goods are illustrative. Occupants have not been identified.",
+    "Sharps — The neighbouring Sense photograph shows part of Sharps’ dark fascia. The brass mirror, dresser, lamp, fitted wardrobes and showroom layout are estimates.",
+    "Sense — Sense’s white fascia and dark and red dresses follow the 2021 photo. The bag shelves, folded stock and shoes are estimates. The side door keeps the existing street clearance.",
+    "RSPCA — The RSPCA branch has a pair of blue signs on a pale fascia as in the 2021 view. Shoe stands, books, donated clothes and the toy dog are estimates. The side door keeps the existing street clearance."
+  ],
+  "photoViews": [
+    "commons-156200572#shop-windows-05/sense-71",
+    "commons-156200572#shop-windows-05/sharps-70",
+    "commons-156200597#shop-windows-05/rspca-72"
   ]
 }

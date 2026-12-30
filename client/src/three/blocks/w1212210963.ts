@@ -1,4 +1,5 @@
 import { arcadeHouse, arch, dormer, fan, ivory, pale, shopDoor, shopGlass, sides } from './andrewArcadeRow'
+import { counter, lining } from './displayJoinery'
 import type { Kit } from '../kit'
 
 // The 2022 picture shows the full elevation under the earlier tenancy.
@@ -65,7 +66,6 @@ export default arcadeHouse({
   view: [382.1, -1.568, 367.241, 7.294, 8.513],
   shopTop: 4.29,
   threshold: 1.511,
-  inside: 'plaster:#e3c8a3',
   wall: 'stock:#f2e1ba',
   eaves: 11.174,
   roof: slate,
@@ -118,9 +118,12 @@ export default arcadeHouse({
     })
     doorcase(k, 1.511)
 
+    // The party wall angles across the back of the juice bar.
+    k.at(0.13, 0.015, 0, 0, () => lining(k, 5.055, 3.411, 3.21, 'plaster:#e3c8a3', '#b68b67'))
+    k.box(-2.495, 1.714, -0.05, 0.218, 3.428, 0.118, navy)
     // The bar faces the street. Four high stools, hanging menus and
     // coloured drinks can be seen together through the large left light.
-    k.box(-0.861, 1.168, -0.344, 3.241, 0.063, 0.468, '#d2a676')
+    k.box(-0.801, 1.168, -0.344, 3.04, 0.063, 0.468, '#d2a676')
     for (const x of [-2.017, -1.243, -0.465, 0.311]) {
       k.box(x, 0.756, -0.855, 0.428, 0.092, 0.451, '#795043')
       k.box(x, 0.948, -1.029, 0.436, 0.327, 0.07, '#805444', -0.094)
@@ -130,12 +133,12 @@ export default arcadeHouse({
       }
       k.box(x, 0.31, -0.612, 0.396, 0.027, 0.032, 'metal:#bc966c')
     }
-    k.box(-0.832, 1.985, -1.732, 2.601, 1.112, 0.073, '#715e4d')
+    k.box(-0.832, 1.985, -3.121, 2.601, 1.112, 0.073, '#715e4d')
     for (let i = 0; i < 3; i++) {
       const x = -1.677 + i * 0.832
-      k.box(x, 1.985, -1.672, 0.778, 1.012, 0.045, '#e3ded2')
-      k.box(x, 2.321, -1.641, 0.593, 0.101, 0.023, ['#59805a', '#de8262', '#ba7e9c'][i])
-      for (let j = 0; j < 5; j++) k.box(x, 2.14 - j * 0.121, -1.643, 0.565, 0.034, 0.03, '#8f8272')
+      k.box(x, 1.985, -3.061, 0.778, 1.012, 0.045, '#e3ded2')
+      k.box(x, 2.321, -3.03, 0.593, 0.101, 0.023, ['#59805a', '#de8262', '#ba7e9c'][i])
+      for (let j = 0; j < 5; j++) k.box(x, 2.14 - j * 0.121, -3.032, 0.565, 0.034, 0.03, '#8f8272')
     }
     for (const s of sides) {
       const x = -0.86 + s * 0.854
@@ -145,8 +148,35 @@ export default arcadeHouse({
       k.rod(x, 2.872, -0.83, x, 3.465, -0.83, 0.011, navy)
     }
     k.box(-0.86, 2.867, -0.83, 1.96, 0.085, 0.15, '!#ffdeb2')
-    k.box(1.3, 1.261, -1.669, 1.031, 2.514, 0.122, '#584032')
-    k.box(2.177, 0.513, -1.514, 0.689, 0.975, 0.44, '#c09464')
-    k.box(2.177, 1.031, -1.509, 0.706, 0.072, 0.49, ivory)
+    k.at(-0.782, 0.015, -2.178, 0, () => counter(k, 3.09, '#cea572', ivory))
+    // Soft fruit in trays, blender jugs and a chilled juice cabinet.
+    for (const x of [-2.063, -1.688]) {
+      k.box(x, 1.032, -2.095, 0.246, 0.156, 0.265, navy)
+      k.cyl(x, 1.249, -2.095, 0.121, 0.083, 0.282, x < -2 ? '#d97a49' : '#a4bb6d', 8)
+      k.cyl(x, 1.411, -2.095, 0.124, 0.124, 0.041, navy, 8)
+    }
+    k.box(-0.946, 1.023, -2.111, 0.855, 0.133, 0.368, '#9b6037')
+    for (let j = 0; j < 5; j++)
+      k.ball(-1.274 + j * 0.161, 1.122, -2.085, 0.089, 0.092, 0.081, j % 2 ? '#e68b31' : '#9bac4c')
+    k.box(1.636, 1.097, -2.916, 1.337, 2.167, 0.473, navy)
+    for (let j = 0; j < 4; j++) {
+      const y = 0.369 + 0.404 * j
+      k.box(1.636, y, -2.524, 1.271, 0.04, 0.32, ivory)
+      for (let i = 0; i < 6; i++) {
+        const x = 1.142 + i * 0.198
+        k.cyl(
+          x,
+          y + 0.133,
+          -2.507,
+          0.063,
+          0.066,
+          0.23,
+          ['#ec9738', '#c4465b', '#8fb456'][(j + (i >> 1)) % 3],
+          7
+        )
+        k.cyl(x, y + 0.266, -2.507, 0.038, 0.038, 0.048, ivory, 7)
+      }
+    }
+    k.box(1.636, 2.049, -2.563, 1.263, 0.115, 0.29, 'light:#fff4c8')
   },
 })

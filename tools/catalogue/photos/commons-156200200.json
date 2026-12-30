@@ -1,0 +1,104 @@
+{
+  "id": "commons-156200200",
+  "url": "https://commons.wikimedia.org/wiki/File:British_Red_Cross_-_Burleigh_Street_-_geograph.org.uk_-_7036314.jpg",
+  "page": 156200200,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7036314"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2021-10-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "7ccc5d120bf2b815df521f04e29a7e96c837ca29a68e24135a78eb04942eb5bd",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/British_Red_Cross_-_Burleigh_Street_-_geograph.org.uk_-_7036314.jpg/960px-British_Red_Cross_-_Burleigh_Street_-_geograph.org.uk_-_7036314.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-05/british-red-cross-furniture-and-electrical-79": {
+      "name": "British Red Cross Furniture and Electrical, 46–47 Burleigh Street",
+      "targets": [
+        "w1037936462"
+      ],
+      "cameraBlock": "B483",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1088.865,-183.048],
+        "view": [1082.905,-180.604],
+        "heading": 247.70307894428427,
+        "pitch": 0.038,
+        "vfov": 58.90703028802593,
+        "zoom": 1.3588169362649007,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 10.010678381204604
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7e43bed00bd8562f65029ac18d13aeae1fb48710c1913b58ef9bf0a7b196a255",
+          "elevation": 8.330678381204605,
+          "at": "2026-12-30T22:41:58.514Z"
+        },
+        {
+          "version": "after",
+          "sha256": "3c2c1ab5da0caeb436b112026df7df39201cd3d367de7aebebcaeecbf3a7f56e",
+          "elevation": 8.330678381204605,
+          "at": "2026-12-30T22:49:42.957Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "c8277a75cc1d3b6cd2f7d700fdae7a80a724cb2bf48fb2d271ee3e6da12d981f",
+          "elevation": 8.330678381204605,
+          "at": "2026-12-30T23:48:43.001Z"
+        }
+      ],
+      "review": {
+        "observation": "The British Red Cross furniture shop retains the green corner doors and windows from the 2021 photograph. The picture ledges, landscape prints, sofa, armchair, appliances and dining furniture are an estimated selection of donated stock across both street frontages."
+      }
+    },
+    "shop-windows-05/tokoko-80": {
+      "name": "Tokoko, 48 Burleigh Street",
+      "targets": [
+        "w1037936461"
+      ],
+      "cameraBlock": "B483",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1091.985,-185.026],
+        "view": [1083.284,-180.097],
+        "heading": 240.46902725900716,
+        "pitch": 0.16873,
+        "vfov": 66.96764540680006,
+        "zoom": 1.160016110589623,
+        "viewSize": [960,720],
+        "eyeY": 9.987246958851815
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "44150875df70f2cb0951830b6f6a208ae061cc865766a7ee7e696355abe2040b",
+          "absoluteEye": 9.987246958851815,
+          "at": "2026-12-30T22:52:35.105Z"
+        },
+        {
+          "version": "after",
+          "sha256": "2f9d0581011dca291163829f3945d47ea98baf99240b4c2a42de854d304ff2f4",
+          "absoluteEye": 9.987246958851815,
+          "at": "2026-12-30T22:54:03.434Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "6fd52ac210db16244bbe6ef545176c1aec87d94fe1dc4073843c33cd16081840",
+          "absoluteEye": 9.987246958851815,
+          "at": "2026-12-30T23:48:44.780Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2021 view guides the orange Tokoko lettering, secondary line and menu cases. The timber dado, bowl shelf, hanging shades and noodle counter behind the glass are estimates."
+      }
+    }
+  }
+}

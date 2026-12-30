@@ -17,7 +17,8 @@ type House = Pick<BuildingDetail, 'id' | 'name' | 'view'> & {
   frontEnd?: number
   shopTop: number
   threshold: number
-  inside: string
+  /** Backing for shallow displays. Deeper shops supply their own fitted room. */
+  inside?: string
   passage?: { floor: number; head: number }
   street: (k: Kit, w: number) => void
 } & ({ hipped: true; roofRise: number } | { hipped?: false; profile: [depthFraction: number, rise: number][] })
@@ -175,7 +176,7 @@ export function arcadeHouse(house: House): BuildingDetail {
       roof(k, site, house, top)
       k.at(x, floor, z, yaw, () => {
         k.box(0, (shopTop + eaves) / 2, -0.13, w, eaves - shopTop, 0.26, wall)
-        if (!house.passage) {
+        if (!house.passage && house.inside) {
           k.box(0, shopTop / 2, -1.84, w - 0.46, shopTop, 0.12, house.inside)
           k.box(0, shopTop - 0.06, -0.9, w - 0.23, 0.12, 1.8, '#9b9283')
           k.box(0, -0.126, -0.88, w - 0.23, 0.28, 1.84, 'stone:#856f59')

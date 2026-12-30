@@ -1,9 +1,16 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Caffè Nero",
       "source": "https://chelsham-garage.co.uk/nero%20tour%20197.html",
       "windows": "The model places three sash bays below the jettied upper storey and three dormers above."
     }
-  ]
+  ],
+  "issues": [
+    "Caffè Nero — Two window counters with stools and copper pendants overlook the street. The café tables, timber panelling, framed streetscapes and coffee bar are estimated."
+  ],
+  "photoViews": ["geograph-7058834#shop-windows-05/caffe-nero-373"]
 }

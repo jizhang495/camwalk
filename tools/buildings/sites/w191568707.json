@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Cambridge Tap",
@@ -11,6 +14,16 @@
       "source": "https://www.geograph.org.uk/photo/6768249"
     }
   ],
-  "issues": ["The number and size of the windows and the north side are estimated."],
-  "lastVerified": "2026-12-25"
+  "issues": [
+    "The number and size of the windows and the north side are estimated.",
+    "Cambridge Tap — The 2021 photograph shows whitewashed brick, framed menus, gold plant motifs and garlands. Their placement around the chamfer is estimated. The yellow draught bar, barrel table and patterned seating draw on the brewery gallery."
+  ],
+  "lastVerified": "2026-12-25",
+  "photoViews": ["commons-155529008#shop-windows-05/cambridge-tap-408"],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Cambridge_Tap_-_geograph.org.uk_-_7003596.jpg",
+      "description": "The 2021 photograph shows the framed menus and gold decoration around the Cambridge Tap corner."
+    }
+  ]
 }

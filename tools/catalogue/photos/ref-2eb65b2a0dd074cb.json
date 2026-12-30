@@ -1,0 +1,51 @@
+{
+  "id": "ref-2eb65b2a0dd074cb",
+  "url": "https://greatercambridgeplanning.org/media/1507/historic-core-appraisal-2016-hobson-street.pdf#page=1",
+  "views": {
+    "shop-windows-05/tattoo-crazy-152": {
+      "name": "Tattoo Crazy, 31 Hobson Street",
+      "targets": [
+        "w147456536"
+      ],
+      "cameraBlock": "B492",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The planning appraisal records the shopfronts of Sussex House on Hobson Street. It gives street context only.",
+      "camera": {
+        "pos": [270.97,-297.95],
+        "view": [266.225,-296.358],
+        "heading": 251.45282732584081,
+        "pitch": 0.02,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 4.786437429189681
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "73e1af9b6f2a87e257981bbbe2b5635eb67ffbe0f303d9a9d0a3a2060d3b0aa0",
+          "elevation": 3.1064374291896817,
+          "at": "2026-12-30T22:40:39.057Z"
+        },
+        {
+          "version": "after",
+          "sha256": "f2e0da565fb2fcdc2ea3beacea5e581da672c491e02b0390d761fa7957f5643c",
+          "elevation": 3.1064374291896817,
+          "at": "2026-12-30T22:53:44.837Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "b97115da5a9a30313564ab4353d0fcbd605a75a3f3c98560c26f9bb1e32f8af6",
+          "elevation": 3.1064374291896817,
+          "at": "2026-12-30T23:50:13.897Z"
+        }
+      ],
+      "review": {
+        "observation": "Tattoo Crazy’s contact page confirms the address. Heart and compass flash, ink bottles, adjustable chairs and task lamps are illustrative. The bay, lettering and studio layout are estimated."
+      }
+    }
+  }
+}

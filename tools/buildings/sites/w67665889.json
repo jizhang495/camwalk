@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "The Geldart",
@@ -8,6 +9,10 @@
     }
   ],
   "issues": [
-    "Sizes are scaled from the photographs. The door in the corner is 1.8 m wide with its piers there and 2.5 m on the map, so the model runs on past the mapped corner. The drawing of the pub on the hanging sign and the sunflowers are simplified. The walls to the yard, the low wing's window, the gate and the yard are estimates."
+    "Sizes are scaled from the photographs. The door in the corner is 1.8 m wide with its piers there and 2.5 m on the map, so the model runs on past the mapped corner. The drawing of the pub on the hanging sign and the sunflowers are simplified. The walls to the yard, the low wing's window, the gate and the yard are estimates.",
+    "The Geldart — The glazed corner leaves and gathered nets reveal a glass piano, handpumps, dining tables and record sleeves. The room follows the modelled splay. Placement and furnishings are estimates."
+  ],
+  "photoViews": [
+    "ref-0e73dfeb40de188f#shop-windows-05/the-geldart-389"
   ]
 }

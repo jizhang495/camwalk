@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "The Edinburgh Woollen Mill",
@@ -9,7 +12,8 @@
   ],
   "lastVerified": "2026-12-29",
   "issues": [
-    "The shopfront extends onto w1288648579 at No. 48. The mapped shop n1937767001 and the Green Street return belong to No. 47. The corner radius, rear roofline and depth of the partly obscured displays are estimates."
+    "The shopfront extends onto w1288648579 at No. 48. The mapped shop n1937767001 and the Green Street return belong to No. 47. The corner radius, rear roofline and depth of the partly obscured displays are estimates.",
+    "The Edinburgh Woollen Mill — A flag and bunting behind the left pullover and a postcard stand follow the Sidney Street photograph. The stand sits inside the closed doors. The knitwear rails, shared room behind Green Street and till are estimated."
   ],
   "photoViews": [
     "commons-109638305#finishes/fr-wool",
@@ -17,6 +21,7 @@
     "commons-125542010#entrances/en-green-4x",
     "commons-125542010#entrances/en03",
     "commons-125542010#frontages/fr-green",
-    "commons-125542010#frontages/fr-green-4x"
+    "commons-125542010#frontages/fr-green-4x",
+    "ref-5a6b158b66ff3b46#shop-windows-05/the-edinburgh-woollen-mill-538"
   ]
 }

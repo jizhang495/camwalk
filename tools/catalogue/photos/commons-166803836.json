@@ -103,6 +103,43 @@
         }
       ],
       "review": "fr02"
+    },
+    "shop-windows-05/the-salisbury-arms-94": {
+      "name": "The Salisbury Arms, 76 Tenison Road",
+      "targets": [
+        "w134707033"
+      ],
+      "cameraBlock": "B627",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The Wilkin Street photograph is a side elevation.",
+      "camera": {
+        "pos": [1192.66,608.37],
+        "view": [1201.2254949573023,615.2716154729475],
+        "heading": 128.86,
+        "pitch": 0.046,
+        "vfov": 47.35,
+        "zoom": 1.7500940601188621,
+        "viewSize": [960,960],
+        "eyeY": 11.347060858011247
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d3d091cc5811c52358a10122d0ac01b63c2c77668a3c8ab6a10959bb853f8524",
+          "absoluteEye": 11.347060858011247,
+          "at": "2026-12-30T22:43:01.588Z"
+        },
+        {
+          "version": "after",
+          "sha256": "aecb1e2cb4a42e2e67214cecaaf3582903557d1d6ab46bd8dd0452116d5ab116",
+          "absoluteEye": 11.347060858011247,
+          "at": "2026-12-30T22:54:08.307Z"
+        }
+      ],
+      "review": {
+        "observation": "The canted entrance and Wilkin Street lights share a long room with a run of hand pumps, banquettes, fireplace and pizza oven. The service kitchen and domestic door remain separate. Room layout and the ground-floor windows along Wilkin Street are estimates."
+      }
     }
   }
 }

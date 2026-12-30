@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "69 Bridge Street",
@@ -28,11 +31,13 @@
   "issues": [
     "The split between the two houses and parapet height are estimated against the neighbouring 6.55 m gutter. The higher ridge follows the 12.2 m survey. The low service roof, passage openings and dormer depths are estimates.",
     "The basement guards and court railing stay close to the wall in the absence of surveyed light wells.",
-    "No. 69 uses estimates for the old brick mix and pointing, glazing tones, sign lettering, ironwork and tread depths. The two partly raised lower sashes and the red above the right-hand salon panes follow the August 2022 view. The actual opening heights and interior colours will vary. Temporary bunting and window notices are omitted."
+    "No. 69 uses estimates for the old brick mix and pointing, glazing tones, sign lettering, ironwork and tread depths. The two partly raised lower sashes and the red above the right-hand salon panes follow the August 2022 view. The actual opening heights and interior colours will vary. Temporary bunting and window notices are omitted.",
+    "Scruffs — Short red blinds and two small notices follow the August 2022 photograph of No. 69. Darker walls distinguish the blinds from the salon beyond. Chair positions, mirrors, product ledges and the reception desk are estimates."
   ],
   "lastVerified": "2026-12-29",
   "photoViews": [
     "commons-122127649#frontages/fr-bridge-4x",
-    "commons-122127649#frontages/fr04"
+    "commons-122127649#frontages/fr04",
+    "commons-122127649#shop-windows-05/scruffs-511"
   ]
 }

@@ -1,0 +1,62 @@
+{
+  "id": "commons-133545307",
+  "url": "https://commons.wikimedia.org/wiki/File:Ryder_%5E_Amies,_King%27s_Parade_-_geograph.org.uk_-_4994983.jpg",
+  "page": 133545307,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4994983"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2016-06-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "4e97aa30ccc73a6b5f999bdc789b878bd651b587930b00dce5c38d24f8311d11",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Ryder_%5E_Amies%2C_King%27s_Parade_-_geograph.org.uk_-_4994983.jpg/960px-Ryder_%5E_Amies%2C_King%27s_Parade_-_geograph.org.uk_-_4994983.jpg",
+  "width": 960,
+  "height": 692,
+  "views": {
+    "shop-windows-05/ryder-amies-379": {
+      "name": "Ryder & Amies, 22 King’s Parade",
+      "targets": [
+        "w134387872"
+      ],
+      "cameraBlock": "B544",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [18.67,-117.74],
+        "view": [23.61,-115.13],
+        "heading": 117.84928909226045,
+        "pitch": 0.052,
+        "vfov": 56.05286221422311,
+        "zoom": 1.441527532385373,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 6.116562465429306
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0e6de92787ae9c6286fc965dd7b04553a65d6e434b988754c37dfe0052ad6681",
+          "elevation": 4.436562465429306,
+          "at": "2026-12-30T22:40:21.370Z"
+        },
+        {
+          "version": "after",
+          "sha256": "871db6fbf1bf029078eccf01b31325fee34a97a5b293af2ff0bf1867c4e49a3a",
+          "elevation": 4.436562465429306,
+          "at": "2026-12-30T22:47:54.341Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "8fc7f87730391cb18f1d62247a4f3369509219c7a3bda93c756c3e61606365e0",
+          "elevation": 4.436562465429306,
+          "at": "2026-12-30T23:49:59.193Z"
+        }
+      ],
+      "review": {
+        "observation": "The June 2016 photo guides the gilt signs, straw hats and enamel shields. The coloured garments and scarf tables are estimated inside the shared corner room."
+      }
+    }
+  }
+}

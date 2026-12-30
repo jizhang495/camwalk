@@ -243,6 +243,12 @@ export function cafe(k: Kit, p: Plot, e: Vec2, f: Vec2) {
 // Colour-coded media and console cases along each wall, with browsable
 // runs down the centre. https://www.mapquest.com/gb/cambridgeshire/cex-506886075
 const stock = ['#be5c45', '#c88e34', '#8a9396', '#273c54', '#678856', '#743943', '#9d9393', '#45759a']
+// The shelf bands and price tickets are printed on the face of each case.
+function sticker(k: Kit, x: number, y: number, z: number, w: number, h: number, tint: string) {
+  const l = x - w / 2, r = x + w / 2, b = y - h / 2, t = y + h / 2
+  k.tri([l, b, z], [r, b, z], [r, t, z], tint)
+  k.tri([r, t, z], [l, t, z], [l, b, z], tint)
+}
 function media(k: Kit, w: number, tall: boolean, section: number) {
   const paint = ['#3c7142', '#30528c', cherry, ink][section]
   const h = tall ? 2.16 : 1.33
@@ -254,8 +260,8 @@ function media(k: Kit, w: number, tall: boolean, section: number) {
       const x = ((j - 3) * w) / 7
       const tint = stock[(j * 5 + i + section) % stock.length]
       k.box(x, y + 0.17, 0.195, w / 7 - 0.019, 0.284, 0.208, tint)
-      k.box(x, y + 0.25, 0.303, w / 7 - 0.023, 0.065, 0.015, paint)
-      if (j % 2) k.box(x, y + 0.071, 0.314, 0.11, 0.064, 0.014, ivory)
+      sticker(k, x, y + 0.25, 0.3105, w / 7 - 0.023, 0.065, paint)
+      if (j % 2) sticker(k, x, y + 0.071, 0.321, 0.11, 0.064, ivory)
     }
   }
   k.box(0, h - 0.077, 0.168, w, 0.158, 0.349, paint)

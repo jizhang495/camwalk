@@ -1,4 +1,6 @@
 import type { Kit } from '../kit'
+import { counter } from './displayJoinery'
+import { taperedRoom } from './marketStreetDisplays'
 import type { BuildingDetail } from './types'
 
 // 16 Market Street between Radcliffe Court and the former WHSmith.
@@ -70,35 +72,71 @@ function fascia(k: Kit, w: number) {
   }
 }
 
-// Cambridge entrance and counter, January 2026. Compress the room into
-// the depth of the window recess, keeping the stools left of the entrance.
+// Cambridge entrance and counter, January 2026. The stools stay on the
+// left and the cream display case sits opposite the hanging foliage.
 // https://desktop.sociability.app/venuedetails/hefaure-cambridge-market-passage-cambridge
 function interior(k: Kit, w: number) {
-  k.box(0, 1.213, 0.031, w, 2.426, 0.087, 'cafeWindow:#efe0c9')
-  k.box(-1.664, 1.019, 0.159, 2.045, 0.066, 0.158, oak)
-  for (const x of [-2.244, -1.57, -0.889]) {
-    k.box(x, 0.746, 0.173, 0.354, 0.061, 0.131, oak)
-    k.box(x, 0.944, 0.219, 0.342, 0.072, 0.041, oak)
-    for (const side of sides) k.box(x + side * 0.166, 0.491, 0.21, 0.035, 0.963, 0.041, oak, 0, 0, side * 0.043)
+  k.at(0, 0.074, 0.15, 0, () => taperedRoom(k, w - 0.624, 2.64, 5.05, 0.819, '#efd7be', '#c2a382'))
+  // Line the reveals inside the sloping party wall and the next shop's pier.
+  for (const side of sides) k.box(side * (w / 2 - 0.232), 1.395, 0.11, 0.246, 2.64, 0.273, '#efd7be')
+  k.box(0.409, 1.931, -4.829, 4.178, 1.057, 0.047, pink)
+  k.at(0.636, 0.074, -3.393, 0, () => {
+    counter(k, 3.505, cream, oak)
+    // Pale tea, fruit syrups and tapioca pearls under domed lids.
+    for (let j = 0; j < 8; j++) {
+      const x = -1.476 + j * 0.221
+      k.cyl(x, 1.059, 0.061, 0.081, 0.061, 0.238, [pink, '#b57b55', '#99b979', '#f6cf75'][j % 4], 10)
+      k.cyl(x, 0.964, 0.061, 0.068, 0.064, 0.044, black, 10)
+      k.ball(x, 1.171, 0.061, 0.082, 0.055, 0.082, paint)
+      k.rod(x, 1.199, 0.061, x + 0.047, 1.351, 0.061, 0.011, black)
+    }
+  })
+  for (const x of [-1.294, -0.063, 1.16, 2.133]) {
+    k.cyl(x, 2.417, -1.762, 0.011, 0.011, 0.594, gold, 8)
+    k.ball(x, 2.07, -1.762, 0.126, 0.132, 0.126, '!#ffe4b5')
   }
-  for (let i = 0; i < 18; i++) {
-    const x = -2.574 + i * 0.108
-    const y = 1.668 + Math.sin(i * 0.493) * 0.132
-    k.ball(x, y, 0.139, 0.107, 0.171, 0.055, i % 2 ? '#35643a' : '#487d38')
-    k.ball(x, y + 0.161, 0.135, 0.041, 0.019, 0.015, '!#77ebed')
+  k.box(-1.806, 1.019, 0.041, 1.411, 0.066, 0.328, oak)
+  for (const x of [-2.389, -1.229]) k.box(x, 0.529, 0.039, 0.071, 0.914, 0.164, oak)
+  for (const x of [-2.235, -1.772, -1.309]) {
+    k.box(x, 0.746, -0.449, 0.354, 0.061, 0.339, oak)
+    k.box(x, 0.944, -0.607, 0.342, 0.072, 0.041, oak)
+    for (const side of sides) {
+      k.box(x + side * 0.166, 0.514, -0.607, 0.035, 0.882, 0.041, oak, 0, 0, side * 0.043)
+      k.box(x + side * 0.153, 0.394, -0.305, 0.035, 0.644, 0.041, oak)
+    }
   }
-  k.box(1.53, 0.528, 0.124, 2.262, 0.936, 0.088, '#e8cda2')
-  k.box(1.53, 1.023, 0.154, 2.29, 0.058, 0.154, oak)
-  k.box(1.53, 0.082, 0.175, 2.247, 0.039, 0.051, '!#ffdc9d')
-  k.box(1.53, 1.378, 0.157, 2.285, 0.024, 0.166, 'metal:#c8c5b7')
-  for (const x of [0.406, 1.552, 2.654]) k.box(x, 1.21, 0.226, 0.026, 0.32, 0.024, 'metal:#c8c5b7')
-  for (let i = 0; i < 8; i++) {
-    const x = 0.564 + i * 0.273
-    const topping = ['#71422a', '#c34748', '#92b050', '#dda037'][i % 4]
-    k.box(x, 1.071, 0.147, 0.219, 0.036, 0.116, paint)
-    k.ball(x, 1.138, 0.164, 0.098, 0.076, 0.063, '#ffe2a0')
-    k.ball(x, 1.184, 0.17, 0.084, 0.042, 0.062, topping)
+  // Fine trailing foliage above the window bar, clear of both door leaves.
+  k.box(-1.806, 2.042, 0.106, 1.411, 0.021, 0.038, gold)
+  for (const x of [-2.441, -1.171]) k.cyl(x, 2.354, 0.106, 0.009, 0.009, 0.624, gold, 8)
+  for (let i = 0; i < 11; i++) {
+    const x = -2.441 + i * 0.126
+    const length = 0.146 + ((i * 7) % 5) * 0.064
+    k.box(x, 2.042 - length / 2, 0.108, 0.008, length, 0.009, '#59773d')
+    for (let j = 0; j < 5; j++) {
+      const y = 2.043 - (j * length) / 5
+      const tip = x + ((j + i) % 2 ? 0.077 : -0.077)
+      k.tri([x, y, 0.112], [tip, y - 0.034, 0.158], [x, y - 0.091, 0.134], j % 2 ? '#487a3f' : '#74914a')
+    }
+    if (i % 3 === 0) k.ball(x, 2.042 - length, 0.108, 0.033, 0.035, 0.032, '!#ffdf96')
   }
+  // Low glazed case, with pairs of soufflé pancakes on individual plates.
+  k.box(1.809, 0.528, -0.127, 1.368, 0.936, 0.589, '#e8cda2')
+  k.box(1.809, 1.023, -0.106, 1.4, 0.058, 0.674, oak)
+  k.box(1.809, 0.082, 0.175, 1.368, 0.039, 0.051, '!#ffdc9d')
+  k.box(1.809, 1.378, 0.086, 1.395, 0.024, 0.309, 'metal:#c8c5b7')
+  for (const x of [1.13, 2.488]) k.box(x, 1.21, 0.226, 0.026, 0.32, 0.024, 'metal:#c8c5b7')
+  for (let i = 0; i < 5; i++) {
+    const x = 1.269 + i * 0.27
+    const topping = ['#71422a', '#c34748', '#92b050', '#dda037', '#f9efe3'][i]
+    k.cyl(x, 1.063, 0.107, 0.114, 0.097, 0.022, paint, 10)
+    for (const y of [1.105, 1.168]) k.cyl(x, y, 0.107, 0.081, 0.091, 0.063, '#f1ba61', 10)
+    k.ball(x, 1.203, 0.107, 0.086, 0.036, 0.083, topping)
+    k.box(x, 1.077, 0.224, 0.079, 0.05, 0.007, paint, -0.33)
+  }
+  k.at(-0.961, 0.167, -4.877, 0, () => menus(k))
+}
+
+function menus(k: Kit) {
   for (const x of [0.614, 1.506, 2.398]) {
     k.box(x, 1.946, 0.108, 0.774, 0.426, 0.063, black)
     k.box(x, 1.946, 0.146, 0.719, 0.374, 0.022, '#ffefd9')
@@ -113,10 +151,11 @@ function interior(k: Kit, w: number) {
 function shop(k: Kit, w: number) {
   interior(k, w)
   fascia(k, w)
-  k.box(0, 2.537, 0.109, w, 0.396, 0.136, 'glass:#786a6a')
+  k.box(0, 1.395, 0.262, w - 0.302, 2.64, 0.009, 'plateGlass:#b5aaa4')
   for (const y of [2.318, 2.714]) k.box(0, y, 0.182, w, 0.091, 0.332, cream)
   k.box(0, 2.52, 0.205, 0.083, 0.354, 0.136, cream)
   k.box(0, 2.334, 0.367, 0.304, 0.093, 0.075, black)
+  k.box(0, -0.125, 0.157, w, 0.255, 0.314, '#847666')
   k.box(0, 0.038, 0.181, 2.119, 0.071, 0.417, 'metal:#acaca8')
   for (const side of sides) {
     const span = w / 2 - 1.242
@@ -142,6 +181,7 @@ export default {
   id: 'w1288730356',
   name: 'Héfaure · 16 Market Street',
   view: [135.73, -206.41, 132.86, -212.135, 3.18],
+  shopOpenings: [{ from: [130.3, -210.85], to: [135.42, -213.42], span: [0.025, 0.975], head: 2.72 }],
   wall: brick,
   roof: 'slate:#88878b',
   facade(k, { yaw, w, h }) {

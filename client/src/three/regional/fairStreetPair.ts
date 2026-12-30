@@ -4,9 +4,11 @@ import type { Kit } from '../kit'
 import { back } from './dollsVillas'
 import { dark, eavesLine, sash } from './dollsCloseParts'
 import { chimney, ridgeTiles, roof, type Section } from './earlStreetParts'
-import { flatArch, panelledDoor, roundHead } from './jesusLaneHouses'
+import { glazedLeaf, kiteGlass } from './kiteJoinery'
+import { match, harmony } from './kiteSalons'
+import { flatArch, roundHead } from './jesusLaneHouses'
 import { red, white } from './maidsRowParts'
-import { brick, downpipe, groove, onFront, reveal } from './parkerParts'
+import { brick, downpipe, onFront, reveal } from './parkerParts'
 
 // 13 and 14 Fair Street, two small early 19th century houses with shops, of local interest.
 // https://capturingcambridge.org/the-kite/fair-street/fair-street/ has an old photograph from
@@ -25,7 +27,7 @@ function shop(k: Kit, x: number, g: number, tint: string) {
   const w = 1.46,
     low = g + 0.72,
     head = g + 2.42
-  panel(k, x, (low + head) / 2, 0.02, w, head - low, 'glass:#39454b', 0.95, 0.65)
+  panel(k, x, (low + head) / 2, 0.02, w, head - low, kiteGlass, 0.95, 0.65)
   for (let i = 0; i <= 3; i++) k.box(x + (i / 3 - 0.5) * w, (low + head) / 2, 0.05, i % 3 ? 0.045 : 0.1, head - low, 0.09, tint)
   k.box(x, head - 0.42, 0.045, w, 0.035, 0.07, tint)
   k.box(x, low - 0.03, 0.09, w + 0.2, 0.09, 0.22, tint)
@@ -43,12 +45,11 @@ function entrance(k: Kit, o: Opening, tint: string) {
   reveal(k, o, brickwork)
   for (let i = 0; i < 12; i++) {
     const [t, u] = [(i * Math.PI) / 12, ((i + 1) * Math.PI) / 12]
-    k.tri([x, spring, 0.03 - depth], [x + a * Math.cos(t), spring + a * Math.sin(t), 0.03 - depth], [x + a * Math.cos(u), spring + a * Math.sin(u), 0.03 - depth], 'glass:#2c3337')
+    k.tri([x, spring, 0.03 - depth], [x + a * Math.cos(t), spring + a * Math.sin(t), 0.03 - depth], [x + a * Math.cos(u), spring + a * Math.sin(u), 0.03 - depth], kiteGlass)
   }
   k.box(x, spring - 0.03, 0.05 - depth, w, 0.08, 0.1, white)
   for (const s of both) k.box(x + s * (a - 0.035), (foot + spring) / 2, 0.04 - depth, 0.07, spring - foot, 0.09, white)
-  panelledDoor(k, x, foot + 0.02, w - 0.14, spring - foot - 0.09, -depth, 'enamel:' + tint, [[0.06, 0.42]], groove(tint))
-  for (const s of both) panel(k, x + s * 0.17, foot + (spring - foot) * 0.72, 0.045 - depth, 0.24, 0.72, 'glass:#3a464b', 1, 0.7)
+  glazedLeaf(k, x, foot + 0.02, -depth, w - 0.14, spring - foot - 0.09, 'enamel:' + tint, 0.58, 1.02, 0.72, true)
   k.box(x, foot - 0.04, 0.05, w + 0.14, 0.12, 0.34, 'stone:#b9b1a0')
 }
 
@@ -63,14 +64,16 @@ function half(k: Kit, site: Feature, n: 13 | 14) {
       paintwork = n === 14 ? '#3f5a52' : '#5c2a2c',
       foot = grade(door, 0.25) + 0.1
     brick(k, [0, 0], [w, 0], base, top, brickwork, [
+      opening(window, 1.46, g + 0.72, g + 2.42, 0.12),
       opening(light, 0.98, g + 3.42, g + 4.92, 0.12),
       { ...opening(door, 0.9, foot, foot + 2.42, 0.2) },
     ], (o) => {
+      if (o.sill === g + 0.72) return shop(k, o.x, g, tint)
       if (o.sill < g + 1) return entrance(k, o, paintwork)
       sash(k, o, n)
       flatArch(k, o, 0.24, 0.1, rubbed, 0.007)
     })
-    shop(k, window, g, tint)
+    k.at(0, foot, 0, 0, () => n === 13 ? match(k) : harmony(k))
     const section: Section = [
       [0, top],
       [deep / 2, ridge],

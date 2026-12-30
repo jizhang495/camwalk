@@ -148,7 +148,7 @@ export function archRing(
 }
 
 /** Half an ellipse of dark glass with an optional iron or painted fan. */
-export function fanlight(k: Kit, x: number, spring: number, a: number, b: number, z: number, ribs: number) {
+export function fanlight(k: Kit, x: number, spring: number, a: number, b: number, z: number, ribs: number, glass = 'glass:#2c3337') {
   const n = 14
   const at = (i: number, r = 1): Point => [
     x + r * a * Math.cos((i * Math.PI) / n),
@@ -156,7 +156,7 @@ export function fanlight(k: Kit, x: number, spring: number, a: number, b: number
     z,
   ]
   for (let i = 0; i < n; i++) {
-    k.tri([x, spring, z], at(i), at(i + 1), 'glass:#2c3337')
+    k.tri([x, spring, z], at(i), at(i + 1), glass)
     const [p, q] = [at(i, 0.95), at(i + 1, 0.95)]
     stroke(k, p[0], p[1], q[0], q[1], z + 0.02, 0.06, paint)
   }

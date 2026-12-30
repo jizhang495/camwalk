@@ -1,4 +1,5 @@
 import type { Kit } from '../kit'
+import { revolution } from './downingBars'
 import { pane } from './downingPlaceParts'
 import type { BuildingDetail } from './types'
 
@@ -12,15 +13,21 @@ const edge = '#24585b'
 const bronze = 'metal:#746555'
 const frame = 'metal:#586261'
 const glass = 'glass:#304045'
+const clear = 'plateGlass:#96b8bb'
 const canopy = 'metal:#646f73'
 const letter = 'RƎVOLUTION'
 
 function doors(k: Kit, x: number) {
-  k.box(x, 1.253, 0.055, 2.478, 2.507, 0.096, '#242b2b')
+  k.box(x, 0.136, 0.055, 2.478, 0.333, 0.096, '#242b2b')
+  k.box(x, 2.448, 0.055, 2.478, 0.118, 0.096, '#242b2b')
+  k.box(x, 1.351, 0.055, 0.042, 2.133, 0.096, '#242b2b')
   for (const s of [-1, 1]) {
     const u = x + s * 0.582
-    k.box(u, 1.252, 0.095, 1.143, 2.456, 0.064, edge)
-    pane(k, u, 1.351, 0.135, 1.036, 2.081, glass)
+    k.box(x + s * 1.173, 1.253, 0.055, 0.134, 2.507, 0.096, '#242b2b')
+    k.box(u, 0.169, 0.095, 1.143, 0.292, 0.064, edge)
+    k.box(u, 2.435, 0.095, 1.143, 0.094, 0.064, edge)
+    for (const j of [-1, 1]) k.box(u + j * 0.544, 1.351, 0.095, 0.057, 2.081, 0.064, edge)
+    pane(k, u, 1.351, 0.106, 1.036, 2.081, clear)
     k.box(u, 1.048, 0.147, 1.026, 0.074, 0.053, bronze)
     k.box(x + s * 0.125, 1.195, 0.172, 0.044, 0.647, 0.089, 'metal:#d4c6aa')
   }
@@ -29,26 +36,47 @@ function doors(k: Kit, x: number) {
 function shopLight(k: Kit, x: number, w: number, lit: boolean) {
   // Broad panes, deep painted rails and small individual lamps over the
   // bar. Keep bottles and shelves behind a single layer of clear glass.
-  k.box(x, 1.572, 0.053, w, 1.739, 0.064, edge)
-  pane(k, x, 1.561, 0.093, w - 0.146, 1.567, lit ? '#302623' : glass)
+  for (const s of [-1, 1]) {
+    k.box(x + s * (w / 2 - 0.035), 1.572, 0.053, 0.076, 1.739, 0.064, edge)
+    k.box(x, 1.561 + s * 0.826, 0.053, w, 0.103, 0.064, edge)
+  }
+  pane(k, x, 1.561, 0.176, w - 0.146, 1.567, clear)
   if (lit) {
-    k.box(x, 0.976, 0.128, w - 0.171, 0.049, 0.052, '#89593c')
+    k.box(x, 0.976, 0.092, w - 0.105, 0.049, 0.153, '#89593c')
     for (const [i, tint] of ['#90612b', '#385544', '#734238', '#907737'].entries()) {
       const u = x + (i - 1.5) * (x > 10 ? -0.173 : 0.164)
-      k.box(u, 1.115, 0.123, 0.106, 0.243, 0.088, tint)
-      pane(k, u, 1.108, 0.171, 0.078, 0.086, i % 2 ? '#e3bb87' : '#eddec4')
-      k.box(u, 1.276, 0.118, 0.057, 0.1, 0.059, tint)
+      k.box(u, 1.119, 0.073, 0.106, 0.243, 0.088, tint)
+      pane(k, u, 1.108, 0.121, 0.078, 0.086, i % 2 ? '#e3bb87' : '#eddec4')
+      k.box(u, 1.276, 0.073, 0.057, 0.1, 0.059, tint)
     }
     k.box(x, 2.243, 0.119, 0.065, 0.164, 0.069, bronze)
     k.box(x, 2.135, 0.123, 0.245, 0.121, 0.071, '#ffd193')
-    pane(k, x, 1.561, 0.176, w - 0.146, 1.567, 'plateGlass:#a6c6ca')
   }
   k.box(x, 1.566, 0.165, w, 0.112, 0.091, edge)
   k.box(x, 0.706, 0.154, w + 0.105, 0.068, 0.108, bronze)
 }
 
 function groundFloor(k: Kit, w: number) {
-  k.box(w / 2, 1.729, 0.012, w, 3.507, 0.08, teal)
+  revolution(k)
+  k.box(w / 2, 2.986, 0.012, w, 1.014, 0.08, teal)
+  for (const [a, b] of [
+    [0, 0.292],
+    [2.77, 2.818],
+    [5.296, 6.684],
+    [12.264, 12.54],
+    [16.592, 16.78],
+    [18.1, 18.672],
+    [31.233, w],
+  ])
+    k.box((a + b) / 2, 1.218, 0.012, b - a, 2.534, 0.08, teal)
+  for (const [a, b] of [
+    [6.684, 12.264],
+    [12.54, 16.592],
+    [18.672, 31.233],
+  ]) {
+    k.box((a + b) / 2, 0.331, 0.012, b - a, 0.78, 0.08, teal)
+    k.box((a + b) / 2, 2.448, 0.012, b - a, 0.118, 0.08, teal)
+  }
   k.box(w / 2, 3.561, 0.057, w + 0.022, 0.085, 0.228, edge)
   k.box(3.064, 2.841, 0.101, 5.766, 0.613, 0.137, '#10908a')
   k.sign(3.064, 2.841, 0.181, 4.17, 0.547, letter, 'transparent', '#f6f0dc', 0, {
@@ -69,7 +97,7 @@ function groundFloor(k: Kit, w: number) {
     [14.566, 4.053, 3],
   ]) {
     const pitch = width / count
-    for (let i = 0; i < count; i++) shopLight(k, x - width / 2 + pitch * (i + 0.5), pitch - 0.047, i === 1)
+    for (let i = 0; i < count; i++) shopLight(k, x - width / 2 + pitch * (i + 0.5), pitch, i === 1)
     k.box(x, 2.98, 0.229, width + 0.227, 0.159, 0.274, '#0b494a')
     k.cyl(x, 3.017, 0.326, 0.072, 0.072, width + 0.127, '#208882', 8, 0, 0, Math.PI / 2)
     for (const s of [-1, 1]) {
@@ -77,8 +105,10 @@ function groundFloor(k: Kit, w: number) {
       k.box(x + (s * width) / 2, 2.779, 0.237, 0.049, 0.449, 0.051, bronze, -0.463)
     }
   }
-  k.box(17.437, 1.227, 0.057, 1.342, 2.457, 0.075, edge)
-  pane(k, 17.437, 1.283, 0.109, 1.094, 2.239, glass)
+  k.box(17.437, 0.059, 0.057, 1.342, 0.211, 0.075, edge)
+  k.box(17.437, 2.446, 0.057, 1.342, 0.094, 0.075, edge)
+  for (const s of [-1, 1]) k.box(17.437 + s * 0.607, 1.283, 0.057, 0.126, 2.239, 0.075, edge)
+  pane(k, 17.437, 1.283, 0.083, 1.094, 2.239, clear)
   k.box(17.89, 1.134, 0.143, 0.062, 0.299, 0.083, bronze)
 
   // Broader, deeper bays on the higher range, with the return and
@@ -186,6 +216,7 @@ export default {
   eaves: 6.994,
   roof: 'metal:#757676',
   roofRise: 0,
+  shopOpenings: [{ from: [394.46, 63.3], to: [362.62, 77.38], span: [0.007, 0.9], head: 2.53 }],
   facade(k, { x, z, w, h }) {
     if (w > 30) {
       k.at(-w / 2, 0, 0, 0, () => {

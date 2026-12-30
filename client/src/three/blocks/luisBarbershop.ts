@@ -27,7 +27,7 @@ function chair(k: Kit) {
 }
 
 // Local +Z points away from the mirror.
-function station(k: Kit, turn: number) {
+export function station(k: Kit, turn: number) {
   k.box(0, 1.532, 0.034, 1.204, 1.301, 0.072, chrome)
   panel(k, 0, 1.537, 0.072, 1.075, 1.173, 'glass:#a2abae')
   k.box(0, 0.42, 0.18, 1.173, 0.84, 0.363, linen)
@@ -44,6 +44,8 @@ function station(k: Kit, turn: number) {
   k.rod(0.46, 0.786, 0.46, 0.509, 0.617, 0.46, 0.026, vinyl)
   k.at(0, 0, 1.366, turn, () => chair(k))
 }
+
+export { chair as hydraulicChair, station as hairStation }
 
 function prints(k: Kit) {
   for (const [i, colour] of ['#924032', '#4c6873', '#956b42'].entries()) {

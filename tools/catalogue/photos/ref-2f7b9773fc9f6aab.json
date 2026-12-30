@@ -1,0 +1,50 @@
+{
+  "id": "ref-2f7b9773fc9f6aab",
+  "url": "https://www.varsity.co.uk/interviews/25674",
+  "views": {
+    "shop-windows-05/trockel-ulmann-freunde-515": {
+      "name": "Trockel Ulmann & Freunde, 13 Pembroke Street",
+      "targets": [
+        "w149032864"
+      ],
+      "cameraBlock": "B590-01",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [121.25,187.62],
+        "view": [117.6,182.56],
+        "heading": 324.19543491009404,
+        "pitch": 0.057,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 6.359030362123594
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b900bf6f29962fa938de56351b156f32ce21e0d34cb548cd5faf5e17fafce73e",
+          "elevation": 4.679030362123594,
+          "at": "2026-12-30T22:41:12.770Z"
+        },
+        {
+          "version": "after",
+          "sha256": "c5479db22136af6e1b3118f59b482a54eefee9735c122ffb776839599b8d3fdc",
+          "elevation": 4.679030362123594,
+          "at": "2026-12-30T22:48:49.577Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "116b6f11a65c47fd7ee9f9c837574aec5eebcf2206ca1f99c2bb27afe3851cfe",
+          "elevation": 4.679030362123594,
+          "at": "2026-12-30T23:50:50.099Z"
+        }
+      ],
+      "review": {
+        "observation": "The blue entrance, chalkboards, string lights and window plants follow the June 2023 café frontage. The tea shelf, hanging cups, botanical prints and tables are inferred within the tapering room opposite the cake counter."
+      }
+    }
+  }
+}

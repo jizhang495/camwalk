@@ -132,6 +132,7 @@ export default {
         ],
         walls: { 0: ['...', 'www'], 1: ['.....', 'w.D..'], 2: ['.....', 'w.w.w'], 3: ['.'] },
         usual: ['.'],
+        displayWindows: { 0: 'clear', 1: 'clear', 2: 'clear' },
         widths: { 1: [1.2, 1, 1.1, 1.6, 1.6] },
         sizes: { w: [1.15, 1.3, 1], D: [1, 2.1, 1] },
         door: '#33493d',

@@ -2,7 +2,16 @@ import type { Feature, Vec2 } from '../../../geo'
 import { opening, panel, sheet as quad, stroke, type Opening } from '../../blocks/botolphMasonry'
 import { spray } from '../../blocks/planting'
 import { sashWindow } from '../../blocks/sashWindow'
-import { displayCase, shallowDisplay, type Display } from '../../blocks/shopDisplays'
+import {
+  arthurRank,
+  cafe24,
+  charlieChan,
+  futonCompany,
+  novi,
+  pizzaExpress,
+  tiffinTruck,
+} from '../../blocks/regentShopRooms'
+import { displayCase } from '../../blocks/shopDisplays'
 import type { Kit } from '../../kit'
 import type { Place } from '../placePainters'
 import { sheet, stack, type P3 } from '../placeParts'
@@ -44,7 +53,9 @@ import { railings } from './plans/regentShops'
 // The shutter and roof railings behind Mandela House: planning report 18/1877/LBC,
 // 17 June 2019. The Combined Facility: Geograph 5212918, about 2015.
 // Estimated: shop interiors, all rear walls, the stores and the exact window sizes.
-// Fascias are blank, because no source from 2025 or later names the tenants.
+// Lettering follows the dated views for the mapped shops. Hugh Venables' 2020
+// view of No. 22 also shows the adjoining café, pizza restaurant and charity shop.
+// https://commons.wikimedia.org/wiki/File:The_Tiffin_Truck,_Regent_Street_-_geograph.org.uk_-_7431474.jpg
 const white = '#f1f0ea',
   paleStone = 'portland:#e2d8bf',
   red = 'brick:#cdb7b9',
@@ -52,16 +63,16 @@ const white = '#f1f0ea',
   slate = 'slate:#a4aab2',
   charcoal = '#363e47'
 
-/** Stock, bars and sill in a shop window that was cut out of the wall. */
-function display(k: Kit, o: Opening, paint: string, across: number, up: number, stock: number, kind?: Display) {
-  // A deep case brings its own frame. Its plinth stays behind the stallriser.
-  if (kind)
-    return k.at(o.x, o.sill - 0.4, -0.36, 0, () =>
-      displayCase(k, o.w, o.head - o.sill + 0.4, paint, kind, stock)
-    )
-  k.at(o.x, o.sill, -o.depth, 0, () => shallowDisplay(k, o.w, o.head - o.sill, stock))
-  const { x, w, sill, head } = o,
-    z = 0.13 - o.depth
+const pane = 'plateGlass:#a1b7be'
+const lettering = { border: false, weight: 500, height: 0.86 }
+
+/** Retain the deep cases and the finer glazing bars of the shallow windows. */
+function display(k: Kit, o: Opening, paint: string, across = 0, up = 1) {
+  const { x, w, sill, head, depth } = o
+  if (!across)
+    return k.at(x, sill - 0.4, -depth, 0, () => displayCase(k, w, head - sill + 0.4, paint, 'clear', 0))
+  const z = 0.13 - depth
+  panel(k, x, (sill + head) / 2, z - 0.03, w, head - sill, pane)
   for (const s of [-1, 1]) k.box(x + s * (w / 2 - 0.035), (sill + head) / 2, z, 0.07, head - sill, 0.09, paint)
   for (const y of [sill + 0.04, head - 0.04]) k.box(x, y, z, w, 0.08, 0.09, paint)
   for (let i = 1; i < across; i++)
@@ -70,14 +81,19 @@ function display(k: Kit, o: Opening, paint: string, across: number, up: number, 
 }
 
 /** Half-glazed shop door at the back of its recess. */
-function shopDoor(k: Kit, { x, w, head, depth }: Opening, paint: string, top = 2.15) {
-  const z = -depth
-  panel(k, x, (head - 0.3) / 2, z, w, head + 0.3, paint)
-  if (head - top > 0.3) panel(k, x, (head + top) / 2 + 0.03, z + 0.03, w - 0.16, head - top - 0.14, glass)
-  k.box(x, top / 2 - 0.06, z + 0.03, w - 0.08, top + 0.12, 0.05, paint)
-  panel(k, x, 1.42, z + 0.065, w - 0.34, 1.2, 'glass:#5a666c')
-  k.box(x, 0.45, z + 0.06, w - 0.34, 0.44, 0.03, paint)
-  k.box(x + w / 2 - 0.13, 1.05, z + 0.1, 0.04, 0.26, 0.06, 'metal:#b9a77d')
+function shopDoor(k: Kit, { x, w, head, depth, sill }: Opening, paint: string) {
+  const z = 0.03 - depth
+  k.box(x, (sill + 0.82) / 2, z, w, 0.82 - sill, 0.05, paint)
+  for (const s of [-1, 1]) {
+    k.box(x + s * (w / 2 - 0.085), 1.42, z, 0.17, 1.2, 0.05, paint)
+    k.box(x + s * (w / 2 - 0.04), (head + 2.25) / 2, z - 0.03, 0.08, head - 2.25, 0.06, paint)
+  }
+  k.box(x, 2.135, z, w, 0.23, 0.06, paint)
+  k.box(x, head - 0.02, z - 0.03, w - 0.16, 0.04, 0.06, paint)
+  panel(k, x, 1.42, z, w - 0.34, 1.2, pane)
+  panel(k, x, (head + 2.21) / 2, z - 0.03, w - 0.16, head - 2.29, pane)
+  k.box(x, 0.45, z + 0.04, w - 0.34, 0.44, 0.03, paint)
+  k.box(x + w / 2 - 0.13, 1.05, z + 0.07, 0.04, 0.26, 0.06, 'metal:#b9a77d')
 }
 
 /** Paving in the recess of each door, level with the pavement. */
@@ -303,11 +319,10 @@ function mockTudor(k: Kit, site: Feature) {
       0,
       charcoal
     )
-    panel(k, low.x, 2.07, -0.5, low.w, 2.26, '#2f2823')
-    k.box(low.x, 1.35, -0.42, low.w, 0.5, 0.12, '#6d4a31')
+    k.at(5.3, 0.1, -0.55, 0, () => novi(k))
     for (let i = 0; i < 6; i++) {
       const u = 2.25 + i * 1.06
-      k.box(u, 2.95, -0.32, 0.015, 0.46, 0.015, black)
+      k.box(u, 3.04, -0.32, 0.015, 0.64, 0.015, black)
       k.cyl(u, 2.66, -0.32, 0.05, 0.12, 0.16, 'light:#e9c78a', 6)
     }
     k.box(low.x, 2.07, -0.12, low.w, 2.26, 0.008, 'plateGlass:#a1b7be')
@@ -317,6 +332,11 @@ function mockTudor(k: Kit, site: Feature) {
     porches(k, lift, doors)
     for (const u of [1.6, 8.72]) k.box(u, 1.5, 0.05, 0.28, 3.4, 0.12, '#3d464f')
     k.box(end / 2, 3.76, 0.14, end - 0.1, 0.62, 0.28, charcoal)
+    k.sign(end / 2, 3.76, 0.294, 1.54, 0.44, 'NOVI', 'transparent', '#d7b677', 0, {
+      ...lettering,
+      tracking: 0.12,
+      weight: 400,
+    })
     for (const y of [3.43, 4.08]) k.box(end / 2, y, 0.18, end, 0.08, 0.38, '#424c55')
     quad(k, [0, 4.12, 0.38], [end, 4.12, 0.38], [end, 4.75, 0.02], [0, 4.75, 0.02], '#858b90')
     k.tri([0, 4.12, 0.02], [0, 4.12, 0.38], [0, 4.75, 0.02], '#757b80')
@@ -367,7 +387,13 @@ function griphon(k: Kit, site: Feature) {
     const panes = [opening(3, 4.1, 0.55, 3.05, 0.36), opening(9.25, 4.5, 0.55, 3.05, 0.36)],
       door = opening(6.05, 1.25, foot, 2.9, 0.9)
     wall(k, r[10], r[11], [foot, 3.7], slateBlue, { holes: [...panes, door], lining: '#42535f' })
-    panes.forEach((o, i) => display(k, o, slateBlue, 3, 1, 3 + i * 2, i ? 'shelves' : 'home'))
+    // The former showroom next door keeps its own display.
+    const leftCase = panes[0]
+    k.at(leftCase.x, leftCase.sill - 0.4, -leftCase.depth, 0, () =>
+      displayCase(k, leftCase.w, leftCase.head - leftCase.sill + 0.4, slateBlue, 'home', 3)
+    )
+    display(k, panes[1], slateBlue)
+    k.at(8.5, 0.1, -door.depth, 0, () => charlieChan(k))
     shopDoor(k, door, slateBlue)
     porches(k, lift, [door])
     k.box(6.3, 3.52, 0.07, w - 0.75, 0.66, 0.14, slateBlue)
@@ -505,8 +531,19 @@ function townhouses(k: Kit, site: Feature) {
       ].map(([u, w]) => opening(u, w, 0.72, 3.05, 0.36)),
       entry = opening(4.9, 1.05, foot, 3.05, 0.3)
     wall(k, [0, 0], [start, 0], [foot, 4.2], wood, { holes: [...panes, entry], lining: wood })
-    panes.forEach((o, i) => display(k, o, wood, 2, 3, i * 3 + 1, i % 2 ? undefined : 'home'))
+    panes.forEach((o) => display(k, o, wood, 2, 3))
+    k.at(4.3, 0.1, -entry.depth, 0, () => futonCompany(k))
     shopDoor(k, entry, wood)
+    // The name is on the little panel over the door, below the plain cornice.
+    k.box(entry.x, 2.624, -0.265, 0.88, 0.724, 0.028, '#39434e')
+    k.sign(entry.x, 2.681, -0.245, 0.81, 0.214, 'FUTON', 'transparent', white, 0, {
+      ...lettering,
+      tracking: 0.07,
+    })
+    k.sign(entry.x, 2.52, -0.245, 0.753, 0.094, 'COMPANY', 'transparent', white, 0, {
+      ...lettering,
+      tracking: 0.1,
+    })
     porches(k, lift, [entry, hall])
     for (const u of [0.28, 2.1, 4.12, 5.7, 7.1, 8.38]) {
       k.cyl(u, 1.72, 0.26, 0.085, 0.105, 2.84, wood, 10)
@@ -648,21 +685,21 @@ function lowShops(k: Kit, site: Feature) {
       wall(k, [l, 0], [h, 0], [low, top], finish, { holes: holes.map((o) => ({ ...o, x: o.x - l })), lining })
     const upper = (xs: number[], w: number, sill: number, head: number) =>
       xs.map((x) => opening(x, w, sill, head, 0.11))
-    // Nos 24 to 30
+    // Nos 26 to 30
     const five = upper([1.7, 4.6, 7.4, 10.1, 12.4], 1.05, 3.95, 5.7)
     front(0, a, 3.4, 6.4, dark, five, '#4b535b')
     for (const o of five) {
       sashWindow(k, o.x, (o.sill + o.head) / 2, -0.11, o.w, o.head - o.sill, 3, soot)
       ledge(k, o.x, o.sill, o.w, soot)
     }
-    // No. 22
+    // No. 24
     const pair = upper([14.75, 16.7], 0.95, 3.95, 5.65)
     front(a, b, 3.4, 6.4, snow, pair, '#dcdad2')
     for (const o of pair) {
       sashWindow(k, o.x, (o.sill + o.head) / 2, -0.11, o.w, o.head - o.sill, 3, soot)
       ledge(k, o.x, o.sill, o.w, '#e4e2da')
     }
-    // No. 20
+    // No. 22
     const three = upper([19.7, 22.3, 24.9], 1, 4.35, 6.05)
     front(b, end, 3.4, 7.5, grey, three, '#8d9498')
     for (const o of three) {
@@ -677,18 +714,41 @@ function lowShops(k: Kit, site: Feature) {
       entry = opening(3.02, 0.98, foot, 2.85, 0.8),
       passage = opening(6.05, 1.15, foot, 2.9, 1.1)
     front(0, 5.35, foot, 3.4, '#eceae2', [...south, entry], '#dedcd4')
-    south.forEach((o, i) => display(k, o, '#eceae2', 2, 2, i + 4, i ? 'home' : 'folds'))
+    south.forEach((o) => display(k, o, '#eceae2', 2, 2))
+    k.at(2.7, 0.1, -entry.depth, 0, () => arthurRank(k))
     shopDoor(k, entry, '#e6e3da')
-    for (const u of [2.46, 3.6]) k.cyl(u, 1.3, 0.07, 0.05, 0.06, 3.1, '#2e8ba0', 8)
+    for (const u of [2.46, 3.6]) {
+      k.cyl(u, 1.55, 0.07, 0.05, 0.06, 2.48, '#2e8ba0', 8)
+      k.box(u, 0.14, 0.074, 0.15, 0.38, 0.16, white)
+      for (const y of [0.37, 2.808]) k.cyl(u, y, 0.07, 0.101, 0.095, 0.097, '#2e8ba0', 8)
+    }
+    for (const s of [-1, 1]) {
+      stroke(k, 3.02 + s * 0.396, 2.282, 3.02, 2.752, -0.749, 0.035, '#557982')
+      stroke(k, 3.02 + s * 0.396, 2.752, 3.02, 2.282, -0.749, 0.035, '#557982')
+    }
     for (const u of [0.22, 5.2]) k.box(u, 1.55, 0.06, 0.26, 3.3, 0.14, '#eceae2')
     k.box(2.7, 3.12, 0.1, 5.3, 0.46, 0.2, '#eceae2')
     for (const y of [2.94, 3.3]) k.box(2.7, y, 0.207, 5.1, 0.025, 0.012, '#3d6fae')
+    k.sign(1.57, 3.12, 0.216, 2.33, 0.26, 'The Hospice Shop', 'transparent', '#29415a', 0, lettering)
+    k.sign(
+      3.977,
+      3.109,
+      0.216,
+      2.286,
+      0.164,
+      'Arthur Rank Hospice Charity',
+      'transparent',
+      '#29415a',
+      0,
+      lettering
+    )
     // Charcoal shop beside the dark passage door
     const north = [opening(8.35, 2.45, 0.65, 2.85, 0.2), opening(12.05, 2, 0.65, 2.85, 0.2)],
       mid = opening(10.3, 1, foot, 2.85, 0.6)
     front(5.35, a, foot, 3.4, soot, [passage, ...north, mid], '#3a4147')
     k.box(6.05, 1.35, -1.05, 1.15, 3.1, 0.06, '#15181a')
-    north.forEach((o, i) => display(k, o, soot, 4, 3, i + 7))
+    north.forEach((o) => display(k, o, soot, 4, 2))
+    k.at(10.1, 0.1, -mid.depth, 0, () => pizzaExpress(k))
     shopDoor(k, mid, soot)
     for (const u of [5.44, 6.85, 9.72, 10.92, 13.3]) {
       k.box(u, 1.6, 0.07, 0.24, 3.4, 0.16, '#434b52')
@@ -696,28 +756,79 @@ function lowShops(k: Kit, site: Feature) {
       k.box(u, 3.12, 0.13, 0.28, 0.5, 0.28, '#434b52')
     }
     k.box((5.35 + a) / 2, 3.14, 0.09, a - 5.4, 0.42, 0.18, soot)
+    k.box(mid.x, 3.14, 0.231, 3.21, 0.398, 0.123, soot)
+    k.sign(mid.x, 3.14, 0.305, 2.84, 0.305, 'PIZZAEXPRESS', 'transparent', white, 0, {
+      ...lettering,
+      font: 'Georgia,serif',
+      tracking: 0.018,
+    })
     k.box(a / 2, 3.42, 0.17, a, 0.07, 0.36, lead)
-    // Black shop at No. 22
+    // The double-sided round sign hangs from the pier between the upper lights.
+    k.box(8.72, 5.43, 0.608, 0.053, 0.058, 1.234, soot)
+    k.rod(8.72, 5.088, 0.015, 8.72, 5.433, 0.56, 0.023, soot, 5)
+    k.box(8.72, 5.288, 0.74, 0.041, 0.27, 0.042, soot)
+    k.cyl(8.72, 4.74, 0.74, 0.452, 0.452, 0.075, soot, 20, 0, 0, Math.PI / 2)
+    for (const s of [-1, 1]) {
+      k.cyl(8.72 + s * 0.041, 4.74, 0.74, 0.408, 0.408, 0.012, white, 20, 0, 0, Math.PI / 2)
+      k.cyl(8.72 + s * 0.051, 4.74, 0.74, 0.38, 0.38, 0.012, soot, 20, 0, 0, Math.PI / 2)
+      k.sign(
+        8.72 + s * 0.063,
+        4.74,
+        0.74,
+        0.646,
+        0.088,
+        'PIZZAEXPRESS',
+        'transparent',
+        white,
+        (s * Math.PI) / 2,
+        { ...lettering, font: 'Georgia,serif' }
+      )
+    }
+    // Cafe24 beside the restaurant.
     const small = opening(15.05, 2.4, 0.6, 2.75, 0.36),
       side = opening(16.95, 0.95, foot, 2.75, 0.4)
-    front(a, b, foot, 3.4, '#1d1e20', [small, side], '#2a2b2d')
-    display(k, small, '#1d1e20', 2, 1, 2, 'home')
-    shopDoor(k, side, '#1d1e20')
-    k.box((a + b) / 2, 3.1, 0.1, b - a - 0.1, 0.56, 0.2, '#1d1e20')
+    const crimson = '#983339'
+    front(a, b, foot, 3.4, crimson, [small, side], '#722b30')
+    display(k, small, crimson)
+    k.at(15.7, 0.1, -side.depth, 0, () => cafe24(k))
+    shopDoor(k, side, crimson)
+    k.box((a + b) / 2, 3.1, 0.1, b - a - 0.42, 0.56, 0.2, '#8d5a39')
+    for (const y of [3.012, 3.197]) k.box((a + b) / 2, y, 0.203, b - a - 0.42, 0.014, 0.012, '#714328')
+    k.sign(a + 0.843, 3.114, 0.218, 0.67, 0.445, '24', 'transparent', '#f5bc4c', 0, {
+      ...lettering,
+      font: 'Georgia,serif',
+    })
+    k.box((a + b) / 2, 2.806, 0.176, b - a - 0.16, 0.099, 0.371, white)
+    for (const s of [-1, 1])
+      for (let j = 0; j < 5; j++)
+        k.box(small.x + s * 0.481, 0.209 + j * 0.057, 0.009, 0.411, 0.025, 0.028, '#6c252a')
     k.box((a + b) / 2, 3.41, 0.13, b - a, 0.06, 0.3, lead)
-    // Wide modern shop at No. 20, with its awning folded away
+    // The dark canvas slopes down from the fascia to a pale leading rail.
     const wide = [opening(20.05, 3.3, 0.45, 2.9, 0.2), opening(24.85, 2.6, 0.45, 2.9, 0.36)],
       way = opening(22.65, 1.4, foot, 2.9, 0.5)
-    front(b, end, foot, 3.8, '#8f979b', [...wide, way], '#7f878b')
-    wide.forEach((o, i) => display(k, o, '#5c6468', 3, 1, i * 2 + 6, i ? 'shelves' : undefined))
-    shopDoor(k, way, '#5c6468')
+    front(b, end, foot, 3.8, '#cbc9bf', [...wide, way], '#989995')
+    wide.forEach((o, i) => display(k, o, '#dedcd4', i ? 0 : 2))
+    k.at(22.17, 0.1, -way.depth, 0, () => tiffinTruck(k))
+    shopDoor(k, way, '#dedcd4')
     porches(k, lift, [entry, passage, mid, side, way])
-    k.box((b + end) / 2, 3.42, 0.1, end - b - 0.12, 0.72, 0.2, '#6f2227')
-    k.box((b + end) / 2, 3.02, 0.26, end - b - 0.3, 0.18, 0.3, '#7b2c30')
+    const centre = (b + end) / 2,
+      canvas = '#28282b',
+      gold = '#f4b647'
+    k.box(centre, 3.42, 0.1, end - b - 0.12, 0.72, 0.2, '#25262a')
+    k.sign(centre, 3.52, 0.216, 5.4, 0.456, 'The Tiffin Truck', 'transparent', gold, 0, {
+      ...lettering,
+      font: 'Georgia,serif',
+      weight: 700,
+    })
+    k.sign(centre, 3.212, 0.216, 3.18, 0.153, 'BAR & INDIAN MARKET FOOD', 'transparent', gold, 0, lettering)
+    k.box(centre, 2.913, 0.679, end - b - 0.3, 0.055, 1.21, canvas, 0.21)
+    k.box(centre, 2.737, 1.268, end - b - 0.3, 0.122, 0.045, canvas)
+    k.box(centre, 2.808, 1.273, end - b - 0.294, 0.035, 0.065, white)
+    for (const x of [b + 0.259, end - 0.259]) k.rod(x, 2.678, 0.02, x, 2.78, 1.267, 0.027, soot, 5)
     downpipe(k, a, 3.6, 6.2)
     downpipe(k, b - 0.08, 3.6, 6.2)
 
-    // Slate roofs, ridge along the street. The parapet of No. 20 hides its eaves.
+    // Slate roofs, ridge along the street. The parapet of No. 22 hides its eaves.
     const roof = (l: number, h: number, [z, eave]: Vec2, [mid, ridge]: Vec2, [back, rear]: Vec2) => {
       const p = (u: number, y: number, v: number): P3 => [u, y, v]
       sheet(k, [p(l, eave, z), p(h, eave, z), p(h, ridge, mid), p(l, ridge, mid)], slate)

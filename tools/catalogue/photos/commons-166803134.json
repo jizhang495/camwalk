@@ -60,6 +60,49 @@
           "status": "local"
         }
       ]
+    },
+    "shop-windows-05/the-tram-depot-187": {
+      "name": "The Tram Depot, 5 Dover Street",
+      "targets": [
+        "w148827006"
+      ],
+      "cameraBlock": "B555",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "A narrow strip of the opposite wall enters the game view at far left.",
+      "camera": {
+        "pos": [1034.09,-47.47],
+        "view": [1039.3556104373465,-57.127812729707784],
+        "heading": 28.599999999999625,
+        "pitch": 0.056,
+        "vfov": 52.24,
+        "zoom": 1.564926350404293,
+        "viewSize": [1280,1024],
+        "eyeY": 8.977044429779056
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f51e039c67eaee160b9ee5b09d2c821cb3da07a3936262f2a41e91167bbd957e",
+          "absoluteEye": 8.977044429779056,
+          "at": "2026-12-30T22:42:15.748Z"
+        },
+        {
+          "version": "after",
+          "sha256": "3a9adf5cb6cc12ad0408e45a9f6160428c890cd30a760d2016081b8645717333",
+          "absoluteEye": 8.977044429779056,
+          "at": "2026-12-30T22:50:01.537Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "30a43e162b5b4fefc05092a3b8fdc0687f30eafd420d2fb86ba290d10b440931",
+          "absoluteEye": 8.977044429779056,
+          "at": "2026-12-30T23:48:52.239Z"
+        }
+      ],
+      "review": {
+        "observation": "A brass letterplate and notices sit on the red Dover Street door with a pendant visible through its overlight. The yard doors reveal the long bar, brass pulls, booths and upright piano. Beam and furniture positions are estimated."
+      }
     }
   }
 }

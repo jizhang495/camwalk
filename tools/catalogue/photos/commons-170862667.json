@@ -50,6 +50,150 @@
       "review": {
         "observation": "A freestanding newspaper rack with folded papers, confectionery shelves and blue till counter. Keep the left-hand parcel lockers. Merchandise and aisle plan inferred."
       }
+    },
+    "shop-windows-05/wardrobe-523": {
+      "name": "Wardrobe, 27 Cromwell Road",
+      "targets": [
+        "w132620052"
+      ],
+      "cameraBlock": "B576",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1994.5,240.35],
+        "view": [1991.73,238.13],
+        "heading": 308.71022247734294,
+        "pitch": 0.026,
+        "vfov": 64.4622729380787,
+        "zoom": 1.21702734291552,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.287031309604643
+      },
+      "captures": [
+        {
+          "version": "initial-angle",
+          "sha256": "69768cc8060586d9331b28574bcc6dc7b63e1cb62a95b336cef00ea1ee8d0924",
+          "at": "2026-12-30T22:43:13.775Z",
+          "absoluteEye": 8.27212508261203,
+          "view": {
+            "pos": [1995.44,239.95],
+            "view": [1991.73,238.13],
+            "pitch": 0.026,
+            "zoom": 1.2997379390359922
+          }
+        },
+        {
+          "version": "after",
+          "sha256": "ba8a5f4d553c0fdbfec9425190d84996e70e346ae36d2cfe1cc146bd6d7259e3",
+          "at": "2026-12-30T22:51:00.235Z",
+          "absoluteEye": 8.27212508261203,
+          "view": {
+            "pos": [1995.44,239.95],
+            "view": [1991.73,238.13],
+            "pitch": 0.026,
+            "zoom": 1.2997379390359922
+          }
+        },
+        {
+          "version": "before",
+          "sha256": "af0704c35bd7be51e573cfe08d80618b2efdb8722e04d99e48f56028313bdde9",
+          "elevation": 6.607031309604643,
+          "at": "2026-12-30T23:39:46.348Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "774436c96aebb75659c296a8273a1092d04f3ccc2613ba5c5e23974d5f7ae504",
+          "elevation": 6.607031309604643,
+          "at": "2026-12-30T23:44:02.626Z"
+        }
+      ],
+      "review": {
+        "observation": "Pennants and balloons recall the January 2025 frontage. The feathered costume, top hat and garment rail suggest the historic fancy-dress shop. Stock is estimated and present trading status unconfirmed."
+      }
+    },
+    "shop-windows-05/cromwell-takeaway-524": {
+      "name": "Cromwell Takeaway, 29 Cromwell Road",
+      "targets": [
+        "w132620052"
+      ],
+      "cameraBlock": "B576",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1997.49,235.01],
+        "view": [1993.77,233.02],
+        "heading": 298.1443862310203,
+        "pitch": 0.026,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.198906396031383
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cf9a9defaab2bf44b4e9da068253ed0506df944ca2e7c8c463f5cf111fcf74fc",
+          "elevation": 6.518906396031383,
+          "at": "2026-12-30T22:43:12.986Z"
+        },
+        {
+          "version": "after",
+          "sha256": "18f763b2d0c0d1dfbb9c93feb5df0056c44dd9c5164e5dca8ad49c09c065a0b8",
+          "elevation": 6.518906396031383,
+          "at": "2026-12-30T22:50:59.434Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "643a0e9d66458a98133152b44b6d686c7c0892156c43baaa4169289129e02112",
+          "elevation": 6.518906396031383,
+          "at": "2026-12-30T23:44:01.863Z"
+        }
+      ],
+      "review": {
+        "observation": "The January 2025 photograph shows the divided window, posted menu and red decorations above a parked car. The warmer, drinks fridge, seats and menu boards are inferred. The private door stays separate."
+      }
+    },
+    "shop-windows-05/cromwell-takeaway-524-ref": {
+      "name": "Cromwell Takeaway, 29 Cromwell Road",
+      "targets": [
+        "w132620052"
+      ],
+      "cameraBlock": "B602",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "Cromwell Takeaway, the red sign at the right of the row of four shops. The black car obscures part of the window. The image also shows the white-framed door, grey tiles and separate dark door on the right.",
+      "camera": {
+        "pos": [2005.331,259.44],
+        "view": [1989.553,243.567],
+        "heading": 315.1719719032061,
+        "pitch": 0.0608,
+        "vfov": 45.90880334473699,
+        "zoom": 1.8117165290217152,
+        "viewSize": [960,652],
+        "eyeHeight": 1.68,
+        "eyeY": 8.599318929463626
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "70a658df7e53c4f11af71dc0a644c209601e8bd47d7d8b30030bd3cb8ff9d886",
+          "elevation": 6.919318929463627,
+          "at": "2026-12-30T23:39:47.158Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "5f2ac71b35e1a0638df0244abcfaf0d78660c1e148785eb1a6a6c8e2dd1e5ea5",
+          "elevation": 6.919318929463627,
+          "at": "2026-12-30T23:44:01.077Z"
+        }
+      ],
+      "review": {
+        "observation": "The January 2025 photograph shows the divided window, posted menu and red decorations above a parked car. The warmer, drinks fridge, seats and menu boards are inferred. The private door stays separate."
+      }
     }
   }
 }

@@ -1,0 +1,96 @@
+{
+  "id": "ref-616398a1d6a2661d",
+  "url": "https://capturingcambridge.org/the-kite/fair-street/fair-street/",
+  "views": {
+    "shop-windows-05/match-hair-183": {
+      "name": "Match Hair, 13 Fair Street",
+      "targets": [
+        "w171900529"
+      ],
+      "cameraBlock": "B483",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The photograph records the earlier pair of shops on Fair Street.",
+      "camera": {
+        "pos": [801.383,-390.668],
+        "view": [805.677,-389.429],
+        "heading": 106.09508025606567,
+        "pitch": 0.094,
+        "vfov": 54.16536899830028,
+        "zoom": 1.5006065296142816,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.443418757811184
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f562dccfe20dd49779df9f3081dacd6e0a69c7b30e9b89d8cef52c6615fce032",
+          "elevation": 3.763418757811184,
+          "at": "2026-12-30T22:42:36.453Z"
+        },
+        {
+          "version": "after",
+          "sha256": "5979e6542a4447cbcba04b90665883f0d179d3125811dc9fb074996fa1b38777",
+          "elevation": 3.763418757811184,
+          "at": "2026-12-30T22:50:22.426Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "b5c928326836e8bd6b18d612889ac213ffa20bd3d8145e4f5b7eb4998b41e41c",
+          "elevation": 3.763418757811184,
+          "at": "2026-12-30T23:49:18.748Z"
+        }
+      ],
+      "review": {
+        "observation": "The timber window looks across pump bottles and towels to a single styling chair, lit mirror and wash station. The door panes show a shallow product rack. The frontage follows the historical photo and the room layout is estimated."
+      }
+    },
+    "shop-windows-05/holistic-harmony-184": {
+      "name": "Holistic Harmony, 14 Fair Street",
+      "targets": [
+        "w408936770"
+      ],
+      "cameraBlock": "B476",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The photograph records the earlier pair of shops on Fair Street.",
+      "camera": {
+        "pos": [800.595,-394.496],
+        "view": [805.341,-393.216],
+        "heading": 105.09359586144006,
+        "pitch": 0.097,
+        "vfov": 51.37907895426518,
+        "zoom": 1.5951329251805357,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.392756294384603
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bcf52f67e41ad83c4c90feaf64d9c4c201f83405c1a288c492365aad16ea574b",
+          "elevation": 3.7127562943846035,
+          "at": "2026-12-30T22:42:37.272Z"
+        },
+        {
+          "version": "after",
+          "sha256": "5362ca21f69526732c95d08afca307dd74a0dade50aa88cf60e1cf5a0bed4b2a",
+          "elevation": 3.7127562943846035,
+          "at": "2026-12-30T22:50:23.280Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "03fb4b9e2b9393c6cddf830b62874bdac8fea0f0615a6b0c8a386e50f3859e5a",
+          "elevation": 3.7127562943846035,
+          "at": "2026-12-30T23:51:09.164Z"
+        }
+      ],
+      "review": {
+        "observation": "Reed diffusers on a sage reception desk face the street. A manicure table, folded towels, botanical panel and lit product shelves suggest the reception area. The window shape and furnishings are estimates."
+      }
+    }
+  }
+}

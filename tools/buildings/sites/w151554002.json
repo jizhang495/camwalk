@@ -1,9 +1,21 @@
 {
+  "assessment": { "interior": "partial" },
   "photoViews": [
     "commons-141513280#architecture/p054",
     "commons-141513280#landmarks/p054",
     "commons-141513280#landmarks/p054-1x",
     "commons-141513280#landmarks/p054-4x",
-    "commons-141513280#landmarks/p054-corner"
+    "commons-141513280#landmarks/p054-corner",
+    "commons-141513280#shop-windows-05/fitzwilliam-pharmacy-481"
+  ],
+  "frontages": [
+    {
+      "name": "Fitzwilliam Pharmacy",
+      "address": "30 Trumpington Street",
+      "source": "https://commons.wikimedia.org/wiki/File:Fitzwilliam_Street,_Cambridge_-_geograph.org.uk_-_5824437.jpg"
+    }
+  ],
+  "issues": [
+    "Fitzwilliam Pharmacy — Both window displays and the chamfered door now share one dispensary. The retained promotional cards frame a prescription counter, cartons and a wheeled walking frame. Product placement and interior finishes are estimates."
   ]
 }

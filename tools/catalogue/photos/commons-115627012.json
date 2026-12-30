@@ -175,6 +175,49 @@
           "status": "local"
         }
       ]
+    },
+    "shop-windows-05/cafe24-505": {
+      "name": "Cafe24, 24 Regent Street",
+      "targets": [
+        "w191546281"
+      ],
+      "cameraBlock": "B604",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The 2012 street photograph shows an earlier shop on the restaurant terrace.",
+      "camera": {
+        "pos": [537.14,267.84],
+        "view": [526.5995492876712,264.6937484555479],
+        "heading": 286.6199999999999,
+        "pitch": 0.116,
+        "vfov": 43.42,
+        "zoom": 1.927228401941128,
+        "viewSize": [1180,885],
+        "eyeY": 8.462869542241098
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4377a73c07a26ed5f5765a550e4d9389a8a05fde0ebb5d0ad5a2dfaa0cb59df9",
+          "absoluteEye": 8.462869542241098,
+          "at": "2026-12-30T22:41:08.240Z"
+        },
+        {
+          "version": "after",
+          "sha256": "aab0e25e2cc8c361be36ad0c75a285847a2bc461d9b8e868b62663a403afe4f0",
+          "absoluteEye": 8.462869542241098,
+          "at": "2026-12-30T22:48:44.892Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "c11e19b2cf7f239a66d8d42920ce8f3a6b8d366467ef8463ac85aafd126a1921",
+          "absoluteEye": 8.462869542241098,
+          "at": "2026-12-30T23:50:45.065Z"
+        }
+      ],
+      "review": {
+        "observation": "Red joinery, vented stallriser and timber number board follow the neighbouring restaurant’s 2020 photograph. The model retains the right-hand doorway. Cake tiers, espresso machine, menu and wall counter positions are estimates."
+      }
     }
   }
 }

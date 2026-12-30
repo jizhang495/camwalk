@@ -2,7 +2,9 @@ import { streetThreshold } from '../coreFrontage'
 import type { Kit } from '../kit'
 import { panel } from '../wallPanel'
 import type { Elevation } from './types'
-import { marketBlind, marketSash } from './marketJoinery'
+import { marketSash } from './marketJoinery'
+import { boss, marketAnthropologie, knitwear, rail } from './marketHillDisplays'
+import { counter, lining } from './displayJoinery'
 import { mannequin } from './shopDisplays'
 
 // The four-storey Gault brick range at no. 4 continues round the corner
@@ -95,7 +97,7 @@ function turret(k: Kit, step: number) {
     const band = (bottom: number, top: number, radius: number, color: string) =>
       k.cyl(0, (bottom + top) / 2, 0, radius, radius, top - bottom, color, 8, 0, Math.PI / 8)
     band(step - skirt(k), 0.4, 1.32, black)
-    band(0.4, 2.91, 1.09, '#6e4a35')
+    k.at(0, 0, -0.037, 0, () => mannequin(k, 0, '#3a3634', false, 0.4))
     band(2.91, 3.48, 1.43, cream)
     band(3.48, 3.65, 1.51, black)
     for (const level of [6.75, 9.89, 13.04, 14.76]) band(level, level + 0.12, 1.34, '#c5b294')
@@ -112,7 +114,6 @@ function turret(k: Kit, step: number) {
           [half, Math.hypot(2.18, depth)],
         ])
         if (i > 1) return
-        k.box(0, 1.65, 1.021, 0.861, 2.51, 0.027, 'plaster:#caa278')
         for (const s of sides) {
           k.box(s * 0.37, 1.65, 1.048, 0.018, 2.51, 0.02, '!#ebbf81')
           k.box(s * 0.494, 1.63, 1.18, 0.056, 2.59, 0.098, black)
@@ -140,11 +141,9 @@ function fascia(k: Kit, from: number, to: number, paint: string, trim: string) {
   k.box(x, 2.78, 0.242, w, 0.028, 0.419, '#4a4039')
 }
 
-function display(k: Kit, from: number, to: number, paint: string, room: string | null, step: number) {
+function display(k: Kit, from: number, to: number, paint: string, step: number) {
   const x = (from + to) / 2,
     w = to - from
-  if (room) k.box(x, 1.59, 0.021, w, 2.46, 0.041, room)
-  else marketBlind(k, x, 0.36, 2.82, w, 0.041, 'render:#ae987c')
   const base = step - skirt(k)
   k.box(x, 0.201 + base / 2, 0.205, w, 0.402 - base, 0.439, paint)
   k.box(x, 0.401, 0.213, w, 0.048, 0.455, paint)
@@ -155,15 +154,23 @@ function display(k: Kit, from: number, to: number, paint: string, room: string |
   }
 }
 
-function entrance(k: Kit, x: number, w: number, paint: string, step: number, back = 'shopWindow:#baa382') {
+function entrance(k: Kit, x: number, w: number, paint: string, step: number) {
   const foot = skirt(k)
-  k.box(x, 1.395 + step / 2, 0.032, w, 2.788 - step, 0.058, back)
+  k.box(x, 2.751, 0.114, w, 0.083, 0.079, paint)
   k.box(x, 0.044 + step - foot / 2, 0.216, w, 0.059 + foot, 0.476, 'stone:#b7a994')
   k.box(x, 1.395 + step / 2, 0.105, w, 2.639 - step, 0.014, pane)
   k.box(x, 2.35 + step, 0.132, w, 0.059, 0.07, paint)
-  for (const s of sides) {
-    k.box(x + s * (w / 2 - 0.04), 1.43 + step / 2, 0.129, 0.08, 2.713 - step, 0.087, paint)
-    k.box(x + s * (w / 2 - 0.132), 1.14 + step, 0.206, 0.033, 0.621, 0.046, brass)
+  k.box(x, 0.152 + step, 0.121, w, 0.157, 0.056, paint)
+  k.box(x, 0.125 + step, 0.152, w - 0.187, 0.074, 0.01, brass)
+  for (const s of sides) k.box(x + s * (w / 2 - 0.04), 1.43 + step / 2, 0.129, 0.08, 2.713 - step, 0.087, paint)
+  // Meeting stiles and paired pulls on the wider doors. The single
+  // BOSS leaf has its pull at the latch edge.
+  const pair = w > 1.4
+  if (pair) k.box(x, 1.224 + step, 0.127, 0.056, 2.235, 0.059, paint)
+  for (const s of pair ? sides : [-1]) {
+    const u = x + s * (pair ? 0.12 : w / 2 - 0.184)
+    k.box(u, 1.14 + step, 0.206, 0.033, 0.621, 0.046, brass)
+    for (const y of [0.87, 1.41]) k.box(u, y + step, 0.157, 0.033, 0.033, 0.103, brass)
   }
 }
 
@@ -189,13 +196,18 @@ function garland(k: Kit, w: number) {
         )
     }
     if (i % 3 === 0) continue
-    const count = 4 + Math.round(2 * Math.sin(i * 4.68))
+    const count = 6 + Math.round(3 * Math.sin(i * 4.68))
     for (let j = 0; j < count; j++) {
       const r = 0.054 - (0.024 * j) / count,
         u = x + 0.014 * j * Math.sin(i),
-        v = y - 0.078 - j * 0.064
+        v = y - 0.078 - j * 0.062
       for (const s of sides)
-        k.tri([u, v, 0.539], [u + s * r, v - 0.078, 0.565], [u, v - 0.108, 0.613], flower[(i + j + s) % 3])
+        k.tri(
+          [u, v, 0.52],
+          [u + s * r, v - 0.078, 0.554],
+          [u, v - 0.108, 0.587],
+          j < count / 2 && i % 4 ? leaves[(i + j) % 4] : flower[(i + j + s) % 3]
+        )
     }
   }
 }
@@ -208,40 +220,60 @@ function boutique(k: Kit, w: number, step: number) {
     [0, door - 0.77],
     [door + 0.77, w],
   ]) {
-    display(k, l, r, brick, null, step)
+    display(k, l, r, brick, step)
     for (const x of [l + 0.067, (l + r) / 2, r - 0.067]) k.box(x, 1.59, 0.393, 0.066, 2.449, 0.067, ink)
     k.box((l + r) / 2, 0.419, 0.228, r - l, 0.061, 0.471, ink)
   }
-  entrance(k, door, 1.54, ink, step, 'render:#584139')
-  // A shallow rail behind the mannequins and a darker aisle behind the
-  // door. The folded shoulders face out beneath the hooks.
+  entrance(k, door, 1.54, ink, step)
   const fabric = ['#785950', '#d6ad87', '#817264', '#e3cebd', '#678586']
-  for (const x of [0.982, 3.341, w - 3.15]) {
-    k.box(x, 2.169, 0.085, 1.62, 0.032, 0.045, brass)
-    for (let i = 0; i < 7; i++) {
-      const u = x + (i - 3) * 0.211,
-        hem = 1.036 - 0.069 * (i % 4),
-        tint = fabric[(i * 3 + Math.floor(x)) % fabric.length]
-      k.box(u, 2.088, 0.085, 0.011, 0.161, 0.016, brass)
-      for (const s of sides) {
-        const edge = u + s * 0.078
-        const mid = 0.116 + (i % 3) * 0.013
-        k.tri([u, 2.021, 0.084], [edge, 1.952, 0.061], [u, hem, mid], tint)
-        k.tri([u, hem, mid], [edge, 1.952, 0.061], [u + s * 0.099, hem, 0.053], tint)
-      }
+  k.at(door, step + 0.073, 0, 0, () => {
+    lining(k, w - 0.112, 2.736 - step, 6.09, '#e6d4c4', 'wood:#be956f')
+    for (const x of [-4.084, -2.049, 2.146, 4.129]) k.at(x, 0, -5.587, 0, () => rail(k, fabric))
+    k.at(0, 0, -4.512, 0, () => counter(k, 2.02, '#865360', '#e4ccb4'))
+    k.at(-2.061, 0, -2.193, 0.22, () => knitwear(k, fabric))
+    k.at(2.868, 0, -1.41, -0.309, () => rail(k, fabric))
+    for (const x of [-1.08, 0, 1.08]) {
+      k.box(x, 2.384, -4.541, 0.017, 0.643, 0.017, brass)
+      k.ball(x, 2.031, -4.541, 0.148, 0.148, 0.148, '!#fdddb2')
+    }
+  })
+  k.box(door, 3.388, 0.467, w, 0.014, 0.011, brass)
+  // Violet iris and potted greenery visible in Mr Ignavy's July 2023 view.
+  // https://www.geograph.org.uk/photo/7561311
+  for (const [dx, span, word] of [
+    [-1.201, 1.154, 'IRIS'],
+    [0.878, 1.802, 'VIOLET'],
+  ] as const)
+    k.sign(door + dx, 3.153, 0.47, span, 0.362, word, 'transparent', '#ebce94', 0, {
+      font: 'Arial',
+      weight: 400,
+      tracking: 0.16,
+      border: false,
+    })
+  k.at(door - 0.301, 3.153, 0.481, 0, () => {
+    k.cyl(0, 0, 0, 0.18, 0.18, 0.02, '#9276bc', 16, Math.PI / 2)
+    k.cyl(0, 0, 0.014, 0.098, 0.098, 0.017, ink, 12, Math.PI / 2)
+    k.sign(0, 0, 0.026, 0.113, 0.156, '&', 'transparent', '#ebce94', 0, { border: false })
+    for (let i = -4; i <= 4; i++) {
+      const a = i * 0.314
+      k.box(0.208 * Math.sin(a), 0.208 * Math.cos(a), 0, 0.009, 0.049, 0.009, brass, 0, 0, -a)
+    }
+  })
+  for (const x of [0.401, door - 1.192, door + 1.189]) {
+    k.cyl(x, 0.563, 0.201, 0.136, 0.099, 0.226, '#607e72', 8)
+    for (let i = 0; i < 9; i++) {
+      const u = Math.sin(i * 2.39) * 0.212,
+        v = Math.cos(i * 2.39) * 0.106
+      const y = 0.803 + i * 0.029
+      for (const s of sides)
+        k.tri(
+          [x, 0.665, 0.201],
+          [x + u * 0.67 + s * 0.055, 0.283 + y / 2, 0.221 + v],
+          [x + u, y, 0.201 + v],
+          s < 0 ? '#395e42' : '#648854'
+        )
     }
   }
-  for (const s of sides) {
-    k.box(door + s * 0.525, 1.214, 0.075, 0.303, 2.101, 0.026, '#805d41')
-    for (const y of [0.71, 1.16, 1.61, 2.06]) k.box(door + s * 0.516, y, 0.092, 0.34, 0.029, 0.012, brass)
-  }
-  k.box(door, 2.17, 0.082, 0.17, 0.043, 0.017, 'light:#fac993')
-  k.box(door, 3.388, 0.467, w, 0.014, 0.011, brass)
-  k.sign(door, 3.153, 0.47, 3.623, 0.362, 'IRIS & VIOLET', 'transparent', '#ebce94', 0, {
-    font: 'Arial',
-    weight: 400,
-    tracking: 0.16,
-  })
   mannequin(k, 0.992, '#af536b', true)
   mannequin(k, 2.91, '#667b6e', true)
   const cloth = ['#b47e88', '#f3dec2', '#a7b18d', '#71718c']
@@ -263,7 +295,7 @@ function boutique(k: Kit, w: number, step: number) {
   garland(k, w)
 }
 
-// Tailored jackets hang in front of inset linen panels. The solid
+// Tailored jackets hang from the window head. The solid
 // shoulders and open lapels give a profile as the player turns the corner.
 function suit(k: Kit, x: number, cloth: string) {
   k.at(x, 0, 0.207, 0.17 * Math.sin(5 * x), () => {
@@ -281,19 +313,10 @@ function suit(k: Kit, x: number, cloth: string) {
   })
 }
 
-function menswear(
-  k: Kit,
-  from: number,
-  to: number,
-  fabric: string,
-  step: number,
-  standing = false,
-  back = 'shopWindow:#ad906f'
-) {
+function menswear(k: Kit, from: number, to: number, fabric: string, step: number, standing = false) {
   const w = to - from,
     x = (to + from) / 2
-  display(k, from, to, black, back, step)
-  k.box(x, 1.583, 0.065, w * 0.71, 2.348, 0.035, 'plaster:#d8bc97')
+  display(k, from, to, black, step)
   for (const s of sides) {
     k.box(x + s * w * 0.348, 1.583, 0.091, 0.019, 2.348, 0.023, '!#ffdea2')
     k.box(x + s * w * 0.236, 0.193 + step / 2, 0.428, w * 0.438, 0.222 - step, 0.022, '#373437')
@@ -425,13 +448,14 @@ export function passageSide(k: Kit, face: Elevation) {
     for (let j = 0; j < 5; j++) dormer(k, 4.331 + j * 5.877)
     hip(k, width)
     turret(k, corner)
+    boss(k)
     k.box(width + 0.015, 10.02, 0.024, 0.282, 6.24, 0.279, brick)
     for (const x of [9.27, 20.56, width - 0.119]) k.cyl(x, 8.33, 0.242, 0.054, 0.054, 9.54, iron, 8)
     fascia(k, 1.233, 20.56, cream, black)
     const bay = (displayEnd - 1.233) / 5
     const coats = ['#454435', '#555568', '#7f5b41', '#434b61', '#395052']
     for (let i = 0; i < coats.length; i++)
-      menswear(k, 1.233 + i * bay, 1.233 + (i + 1) * bay, coats[i], corner, i === 1, 'render:#826247')
+      menswear(k, 1.233 + i * bay, 1.233 + (i + 1) * bay, coats[i], corner, i === 1)
     k.sign(8.84, 3.181, 0.47, 1.222, 0.433, 'BOSS', 'transparent', black, 0, { height: 0.8 })
     passageFittings(k)
     const step = street(leaf)
@@ -453,7 +477,21 @@ export function marketSide(k: Kit, face: Elevation) {
     menswear(k, -7.26, -5.48, '#3c464e', street(-6.37))
     entrance(k, -4.85, 1.26, black, street(-4.85))
     menswear(k, -4.22, -1.234, '#434b61', street(-2.727), true)
-    k.sign(-4.85, 3.181, 0.47, 1.222, 0.433, 'BOSS', 'transparent', black, 0, { height: 0.8 })
+    for (const s of sides) mannequin(k, -2.727 + s * 0.883, s < 0 ? '#444039' : '#776755')
+    // Market Square, February 2017. A second projecting blade faces
+    // the square beside the narrow bay. https://www.geograph.org.uk/photo/5293045
+    k.sign(-5.084, 3.218, 0.47, 1.222, 0.376, 'BOSS', 'transparent', black, 0, { height: 0.8 })
+    k.sign(-5.084, 3.038, 0.47, 0.879, 0.098, 'HUGO BOSS', 'transparent', black, 0, {
+      font: 'Arial',
+      border: false,
+      tracking: 0.17,
+    })
+    k.box(-6.987, 3.329, 0.793, 0.036, 0.031, 0.686, iron)
+    k.box(-6.987, 3.062, 0.816, 0.058, 0.5, 0.517, black)
+    for (const s of sides)
+      k.sign(-6.987 + s * 0.033, 3.072, 0.816, 0.462, 0.192, 'BOSS', 'transparent', cream, (s * Math.PI) / 2, {
+        border: false,
+      })
     const w = width - 7.26
     k.at(-width, 0, 0, 0, () => {
       k.box(w / 2, (h + 3.59) / 2, -0.018, w, h - 3.59, 0.087, 'plaster:#fff8e9')
@@ -463,9 +501,10 @@ export function marketSide(k: Kit, face: Elevation) {
       fascia(k, 0, w, cream, '#e7dec9')
       const x = w * 0.564
       const step = street(x - width)
-      display(k, 0, x - 0.946, cream, 'shopWindow:#e6dfbd', step)
+      marketAnthropologie(k, w, step)
+      display(k, 0, x - 0.946, cream, step)
       entrance(k, x, 1.892, cream, step)
-      display(k, x + 0.946, w, cream, 'shopWindow:#ddd1bd', step)
+      display(k, x + 0.946, w, cream, step)
       k.sign(w / 2, 3.151, 0.473, 5.858, 0.489, 'ANTHROPOLOGIE', 'transparent', '#3c3934', 0, {
         tracking: 0.158,
         border: false,

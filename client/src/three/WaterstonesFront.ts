@@ -5,6 +5,7 @@ import type { Kit } from './kit'
 import { panel, sheet, stroke, type Point } from './blocks/botolphMasonry'
 import type { ShopOpening } from './blocks/shopBacking'
 import { waterstonesFloor } from './waterstonesFloor'
+import { counter, lining } from './blocks/displayJoinery'
 import { BookPrints } from './blocks/pressPrints'
 import { windowGlass } from './wallPanel'
 
@@ -39,6 +40,7 @@ const shortEdge = length(from, to) / length(from, passageJamb)
 // Hobson's Passage runs under the south bay. The same jambs therefore
 // fall at different fractions of the lower wall and upper transom wall.
 export const waterstonesOpenings: ShopOpening[] = [
+  { from, to: passageJamb, head: 2.39, span: [0.031 * shortEdge, 0.211 * shortEdge], districtOnly: true },
   {
     from,
     to: passageJamb,
@@ -401,13 +403,66 @@ function upperFront(k: Kit, w: number) {
 function clubBay(k: Kit, w: number) {
   const x = w * 0.121,
     width = w * 0.202 - 0.32
-  k.box((w * leftJamb) / 2, 1.984, 0.019, w * leftJamb, 3.968, 0.051, ashlar)
-  k.box(x, 1.19, 0.061, width, 2.38, 0.041, '#262327')
+  k.box((w * leftJamb) / 2, 3.164, 0.019, w * leftJamb, 1.608, 0.051, ashlar)
+  for (const [a, b] of [
+    [0, x - width / 2],
+    [x + width / 2, w * leftJamb],
+  ])
+    k.box((a + b) / 2, 1.186, 0.019, b - a, 2.372, 0.051, ashlar)
+  k.box(x, 0.232, 0.061, width, 0.465, 0.041, frame)
+  k.box(x, 2.317, 0.061, width, 0.138, 0.041, frame)
+  k.box(x, 1.364, 0.089, 0.1, 1.801, 0.073, frame)
+  // Only the door lobby is visible from Sidney Street. Keep the club
+  // below out of sight beyond the purple-lit ticket desk and queue rail.
+  k.at(x, 0.095, 0.06, 0, () => {
+    lining(k, width, 2.281, 5.88, '#362a39', '#30272f')
+    // Black acoustic soffit hides the white strip above the queue.
+    k.box(0, 2.243, -2.916, width - 0.072, 0.062, 5.795, '#2a2232')
+    k.at(0.406, 0, -3.464, 0, () => counter(k, 1.526, '#3e2634', '#74626a'))
+    panel(k, 0.406, 0.829, -3.148, 1.434, 0.016, 'light:#a45988')
+    for (let i = -4; i <= 4; i++) k.box(0.406 + i * 0.164, 0.47, -3.151, 0.026, 0.636, 0.034, '#563849')
+    for (let i = 0; i < 5; i++) {
+      const z = -1.097 - 0.907 * i
+      k.box(0, 2.179, z, width - 0.085, 0.039, 0.042, i % 2 ? 'light:#b75d92' : 'light:#9677cb')
+    }
+    for (const s of [-1, 1]) {
+      const u = s * 0.754
+      k.cyl(u, 0.474, -1.074, 0.028, 0.028, 0.948, 'metal:#b9ad92', 8)
+      k.cyl(u, 0.02, -1.074, 0.133, 0.148, 0.04, frame, 9)
+      k.ball(u, 0.949, -1.074, 0.061, 0.061, 0.061, 'metal:#b9ad92')
+      k.rod(u, 0.887, -1.074, u, 0.681, -1.916, 0.029, '#912343')
+      k.rod(u, 0.681, -1.916, u, 0.887, -2.765, 0.029, '#912343')
+      k.cyl(u, 0.463, -2.765, 0.027, 0.027, 0.926, 'metal:#b9ad92', 8)
+    }
+    k.box(-0.596, 1.011, -5.8, 1.031, 2.022, 0.051, '#17161f')
+    for (let i = 0; i < 3; i++)
+      k.cyl(
+        0.598,
+        1.356,
+        -5.79 + i * 0.016,
+        [0.49, 0.431, 0.109][i],
+        [0.49, 0.431, 0.109][i],
+        0.014,
+        ['light:#a45988', '#1d1525', 'light:#e1a290'][i],
+        24,
+        Math.PI / 2
+      )
+  })
   for (const side of [-1, 1]) {
     const centre = x + side * width * 0.25
-    panel(k, centre, 1.36, 0.085, width * 0.46, 1.793, 'glass:#292730')
+    panel(k, centre, 1.36, 0.085, width * 0.46, 1.793, 'plateGlass:#796e88')
     k.box(x + side * (width / 2 - 0.056), 1.196, 0.127, 0.116, 2.392, 0.163, frame)
     k.box(x + side * 0.109, 1.121, 0.111, 0.027, 0.45, 0.039, 'metal:#9c938d')
+  }
+  // The previous tenant had a cluster of posters on the left.
+  // Suggest their scale without advertising an event or an opening time.
+  for (let i = 0; i < 3; i++) {
+    const u = x - width * 0.362 + i * 0.283
+    const y = i === 0 ? 1.363 : 1.704
+    panel(k, u, y, 0.074, 0.258, 0.347, i === 1 ? '#e5d3c9' : '#573b61')
+    panel(k, u, y + 0.043, 0.076, 0.218, 0.216, '#2a2232')
+    k.cyl(u, y + 0.046, 0.079, 0.076, 0.076, 0.005, i === 1 ? '#c3915c' : '#ca6294', 12, Math.PI / 2)
+    panel(k, u, y - 0.113, 0.077, 0.181, 0.016, i === 1 ? frame : cream)
   }
   k.box(x, 2.778, 0.133, width, 0.834, 0.169, frame)
   k.sign(x, 2.778, 0.223, width * 0.48, 0.424, 'VINYL', 'transparent', '#f5ebe0', 0, lettering)

@@ -6,6 +6,8 @@ import { glazed, pitched, stack } from '../regional/placeParts'
 import { yawOf } from '../streetPlan'
 import { sashWindow } from './sashWindow'
 import { near } from './regionalDetails'
+import { bistro, counter, lining } from './displayJoinery'
+import { pendant, settle } from './petersfieldBars'
 import type { BuildingDetail } from './types'
 
 // YHA Cambridge, 97 Tenison Road, on the corner of Devonshire Road: a red brick house with stone bays,
@@ -129,6 +131,60 @@ function dormer(k: Kit, u: number, v: number) {
   })
 }
 
+// The hostel entrance and café share a room. Stop at the private
+// wing. Reception, the hot drinks station and seating are estimates.
+function scholars(k: Kit) {
+  const lime = '#a3ba4c',
+    oak = '#ba8d63',
+    cream = '#f8eede'
+  k.at(5.45, 0, 0, 0, () => lining(k, 9.67, 2.73, 6.14, '#d6cebc', '#9d8d79'))
+  k.at(1, 0, -1.98, Math.PI / 2, () => settle(k, 2.9, '#819554'))
+  k.at(3.53, 0, -3.32, 0.15, () => counter(k, 2.72, '#818e47', oak))
+  k.box(3.8, 1.52, -6, 3.06, 1.2, 0.052, '#5c5447')
+  for (let i = 0; i < 6; i++) {
+    const x = 2.7 + 0.42 * i
+    k.box(x, 1.6 - (i % 3) * 0.11, -5.963, 0.33, 0.51, 0.021, [lime, '#c68f5e', '#a1b8c4'][i % 3])
+  }
+  k.sign(3.8, 2.38, -5.94, 2.83, 0.33, 'RECEPTION', '#70883c', cream, 0, { border: false })
+  k.at(7.72, 0, -4.26, 0, () => {
+    counter(k, 3.64, '#735743', oak)
+    // Espresso machine, cup stacks and cakes on raised dishes.
+    k.box(-0.64, 1.164, -0.07, 0.79, 0.445, 0.408, 'metal:#9c9c93')
+    k.box(-0.64, 1.381, 0.088, 0.86, 0.106, 0.22, dark)
+    for (const x of [-0.88, -0.59]) {
+      k.cyl(x, 1.288, 0.173, 0.038, 0.02, 0.088, dark, 6)
+      k.box(x, 0.98, 0.193, 0.21, 0.08, 0.154, 'metal:#8c8b84')
+      k.cyl(x, 1.081, 0.204, 0.069, 0.045, 0.121, cream, 8)
+    }
+    for (const x of [-1.49, -1.27])
+      for (let i = 0; i < 4; i++) k.cyl(x, 0.997 + i * 0.076, 0.05, 0.075, 0.052, 0.11, cream, 8)
+    for (const x of [0.012, 1.41]) {
+      k.cyl(x, 1.03, 0.1, 0.047, 0.074, 0.18, cream, 8)
+      k.cyl(x, 1.128, 0.1, 0.195, 0.181, 0.026, cream, 10)
+      k.cyl(x, 1.235, 0.1, 0.16, 0.16, 0.186, x > 1 ? '#7f462f' : '#de9849', 10)
+      k.cyl(x, 1.335, 0.1, 0.164, 0.164, 0.017, '#eecfa7', 10)
+    }
+  })
+  for (const [x, text] of [
+    [6.57, 'COFFEE'],
+    [7.9, 'LUNCH'],
+    [9.23, 'CAKES'],
+  ] as const) {
+    k.box(x, 1.84, -5.98, 1.19, 0.86, 0.088, dark)
+    k.sign(x, 2.097, -5.928, 0.98, 0.179, text, 'transparent', cream, 0, { border: false })
+    for (let j = 0; j < 4; j++) k.box(x, 1.909 - j * 0.115, -5.927, 0.78 - j * 0.078, 0.025, 0.013, cream)
+  }
+  for (const [x, z, yaw] of [
+    [2.28, -1.65, 1.57],
+    [8.84, -1.25, 0.06],
+    [7.76, -2.65, 0],
+    [5.75, -2.1, 0.19],
+  ]) {
+    k.at(x, 0, z, yaw, () => bistro(k, oak, lime))
+    pendant(k, x, z, 2.73, lime)
+  }
+}
+
 export default {
   id: 'w134666183',
   name: 'YHA Cambridge',
@@ -147,7 +203,18 @@ export default {
     // X runs along Tenison Road from the north end and -Z into the plot.
     k.at(p[4][0], 0, p[4][1], yawOf(p[4], p[5]), () => {
       // Rendered block with the entrance, then the low rooms behind it.
-      cream(k, [0.3, 10.4], [foot, 6], [0, 6.8], 'front left back')
+      cream(k, [0.3, 10.4], [foot, 6], [0, 6.8], 'left back')
+      // Preserve the pier and stall riser between the existing glazed bays.
+      panel(k, 0.3, 10.4, 2.35, 6, 0, render)
+      for (const [l, r, top] of [
+        [0.3, 5, 2.35],
+        [5, 7.4, 0],
+        [7.4, 7.75, 2.35],
+        [7.75, 10.1, 0.35],
+        [10.1, 10.4, 2.35],
+      ])
+        panel(k, l, r, foot, top, 0, render)
+      k.at(0, 0.056, -0.021, 0, () => scholars(k))
       // It stands a little forward of the brick house.
       cream(k, [0.3, 10.4], [foot, 6], [0, 0.95], 'right')
       block(k, [0.3, 10.4], [5.98, 6.02], [-6.8, 0], felt, 't')
@@ -171,13 +238,13 @@ export default {
         glazed(k, (x + X) / 2, 3.75, X - x, 1.3, { frame: '#3d4347', lights: 2, sill: '' })
       }
       // Entrance and cafe window under a flat canopy on steel posts.
-      rect(k, 5, 7.4, 0, 2.35, 0.02, glass)
+      rect(k, 5, 7.4, 0, 2.35, 0.02, 'plateGlass:#a1b7be')
       rect(k, 5, 7.4, 2.35, 2.95, 0.03, '#a7bd3c')
       k.sign(6.2, 2.65, 0.045, 2.3, 0.44, 'YHA Cambridge', '#a7bd3c', '#25331f', 0, {
         border: false,
         weight: 600,
       })
-      rect(k, 7.75, 10.1, 0.35, 2.35, 0.02, glass)
+      rect(k, 7.75, 10.1, 0.35, 2.35, 0.02, 'plateGlass:#a1b7be')
       rect(k, 7.75, 10.1, 2.35, 2.95, 0.03, dark)
       for (const x of [5, 5.8, 6.6, 7.4, 7.75, 8.95, 10.1]) k.box(x, 1.5, 0.045, 0.07, 2.95, 0.07, dark)
       for (const x of [6.12, 6.28]) k.box(x, 1.05, 0.08, 0.03, 0.5, 0.03, '#c9cccb')

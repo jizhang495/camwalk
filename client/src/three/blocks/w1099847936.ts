@@ -2,6 +2,8 @@ import type { BuildingDetail } from './types'
 import type { Kit } from '../kit'
 import { shopReveal } from '../trinityReveal'
 import { panel } from '../wallPanel'
+import { counter } from './displayJoinery'
+import { taperedRoom, knitwear, rail } from './marketHillDisplays'
 // Separate premises in the 4–6 Trinity Street footprint. Facing these
 // from Tree Court, no.6 is on the left, no.4 on the right.
 // https://jacksontrinity.co.uk/
@@ -11,7 +13,7 @@ const sides = [-1, 1]
 const pane = 'plateGlass:#b2c0c9',
   iron = 'metal:#393739',
   cream = '#efe5d3',
-  sage = '#94ae98',
+  sage = '#a9c7b4',
   blue = '#13294a'
 const paint = ['#283345', '#964633', '#9c9c78', '#406e70', '#e3c38c', '#bca791']
 function frame(k: Kit, x: number, y: number, w: number, h: number, tone: string) {
@@ -310,13 +312,59 @@ function gallery(k: Kit, w: number) {
   for (let j = 0; j <= 20; j++)
     k.box((j / 20 - 0.5) * w, 3.483, 0.264, 0.024, 0.043, 0.69, 'metal:#8c8c8d', 0.47)
 }
+// Smb1001, 17 September 2022. The recessed door and cornice share
+// the pale mint finish, with a projecting crest above the north console.
+// https://commons.wikimedia.org/wiki/File:4-6_Trinity_Street,_Cambridge.jpg
+function hoodie(k: Kit, x: number, dye: string) {
+  k.at(x, 0.512, 0.146, 0, () => {
+    k.box(0, 0.264, 0, 0.407, 0.528, 0.104, dye)
+    k.box(0, 0.112, 0.058, 0.255, 0.149, 0.022, dye)
+    k.box(0, 0.534, -0.027, 0.248, 0.13, 0.094, dye)
+    k.box(0, 0.551, 0.01, 0.193, 0.047, 0.063, '#41363a')
+    for (const s of sides) {
+      k.box(s * 0.247, 0.278, 0, 0.111, 0.463, 0.103, dye, 0, 0, s * 0.169)
+      k.box(s * 0.061, 0.465, 0.066, 0.009, 0.15, 0.011, cream, 0, 0, s * 0.089)
+    }
+    k.sign(0, 0.342, 0.062, 0.371, 0.076, 'CAMBRIDGE', 'transparent', cream, 0, { weight: 700, border: false })
+    panel(k, 0, 0.259, 0.065, 0.079, 0.084, '#ac3437')
+    panel(k, 0, 0.259, 0.068, 0.079, 0.016, cream)
+    panel(k, 0, 0.259, 0.068, 0.014, 0.084, cream)
+  })
+}
 function giles(k: Kit, w: number) {
-  k.box(0, 1.485, 0.019, w, 2.964, 0.046, 'shopWindow:#c7b495')
-  shopReveal(k, 0, [0.583, 0.112], [0.724, 0.378], 2.762, '#9c9081', 0.21)
+  // The chamber entrance and gallery remain separate to the north.
+  k.at(0, 0.102, 0, 0, () => {
+    taperedRoom(k, 2.751, 2.672, 6.541, -0.885, '#e6d6be', '#ba9167')
+    k.at(-0.427, 0, -4.957, 0, () => counter(k, 2.551, sage, '#b18d62'))
+    k.at(1.328, 0, -1.785, -0.215, () => knitwear(k, paint))
+    k.at(-2.097, 0, -2.608, Math.PI / 2, () => rail(k, paint))
+    // Collegiate jerseys above shelves of souvenir mugs.
+    for (let i = 0; i < 7; i++) {
+      const x = -2.196 + i * 0.584
+      const dye = paint[i % paint.length]
+      k.box(x, 1.86, -6.391, 0.407, 0.598, 0.066, dye)
+      for (const s of sides) k.box(x + s * 0.223, 1.984, -6.389, 0.105, 0.287, 0.068, dye, 0, 0, s * 0.323)
+      k.box(x, 1.992, -6.354, 0.082, 0.109, 0.015, '#ac3437')
+      k.box(x, 1.992, -6.34, 0.082, 0.016, 0.015, cream)
+      k.box(x, 1.992, -6.34, 0.014, 0.11, 0.014, cream)
+    }
+    for (const y of [0.593, 0.878, 1.163]) {
+      k.box(-0.427, y, -6.354, 4.24, 0.037, 0.338, '#805333')
+      for (let i = 0; i < 15; i++) {
+        const x = -2.318 + i * 0.264
+        const c = paint[(i + Math.round(y * 4)) % paint.length]
+        k.cyl(x, y + 0.096, -6.327, 0.074, 0.067, 0.154, c, 8)
+        k.box(x + 0.071, y + 0.09, -6.327, 0.058, 0.075, 0.043, c)
+        k.box(x, y + 0.093, -6.253, 0.041, 0.06, 0.012, cream)
+      }
+    }
+  })
+  k.box(0, 2.509, 0.089, 0.962, 0.395, 0.012, pane)
+  shopReveal(k, 0, [0.583, 0.112], [0.724, 0.378], 2.762, sage, 0.63)
   k.box(0, 1.319, 0.094, 0.982, 1.834, 0.008, pane)
-  for (const y of [0.264, 2.279, 2.738]) k.box(0, y, 0.103, 1.138, y < 1 ? 0.284 : 0.092, 0.061, 'wood:#98582d')
+  for (const y of [0.264, 2.279, 2.738]) k.box(0, y, 0.103, 1.138, y < 1 ? 0.284 : 0.092, 0.061, sage)
   for (const s of sides) {
-    k.box(s * 0.527, 1.437, 0.104, 0.094, 2.625, 0.086, 'wood:#7e492c')
+    k.box(s * 0.527, 1.437, 0.104, 0.094, 2.625, 0.086, sage)
     k.box(s * 0.641, 1.427, 0.251, 0.008, 2.692, 0.31, pane, 0, 0.487 * s)
     k.box(s * 0.719, 1.44, 0.366, 0.071, 2.745, 0.067, sage)
   }
@@ -328,12 +376,18 @@ function giles(k: Kit, w: number) {
     k.box(centre, 0.205, 0.21, span, 0.425, 0.371, sage)
     frame(k, centre, 1.568, span, 2.372, sage)
     k.box(centre, 1.504, 0.298, span, 2.099, 0.008, pane)
+    const jerseys = s < 0 ? ['#c4c9cd', '#4b9681', '#d6dbcd'] : ['#663041', '#e1dbcb', '#275349']
     for (let j = 0; j <= 2; j++) {
       const y = 0.491 + j * 0.714
       k.box(centre, y, 0.177, span, 0.04, 0.22, '#b39266')
+      if (j === 0) {
+        const tones = s < 0 ? ['#203044', '#93b5c4', '#e89a97'] : ['#29364e', '#693443', '#60ac93']
+        for (const [i, dye] of tones.entries()) hoodie(k, centre + span * (i - 1) * 0.31, dye)
+        continue
+      }
       for (let i = 0; i < 5; i++) {
         const u = centre + span * ((i + 0.5) / 5 - 0.5)
-        const c = paint[(i + j + (s === 1 ? 3 : 1)) % 6]
+        const c = (i + j) % 3 === 1 ? jerseys[j] : paint[(i + j + (s === 1 ? 3 : 1)) % 6]
         if ((i + j) % 3 === 1) {
           k.box(u, y + 0.244, 0.182, 0.277, 0.427, 0.045, c)
           for (const t of sides) k.box(u + t * 0.173, y + 0.381, 0.182, 0.122, 0.174, 0.046, c, 0, 0, t * 0.31)
@@ -346,15 +400,12 @@ function giles(k: Kit, w: number) {
           k.box(u, y + 0.246, 0.226, 0.049, 0.012, 0.01, cream)
           k.box(u, y + 0.246, 0.226, 0.011, 0.064, 0.009, cream)
           k.cyl(u, y + 0.455, 0.186, 0.076, 0.076, 0.029, '#393334', 10)
-        } else if (j === 0) {
-          k.cyl(u, y + 0.125, 0.184, 0.089, 0.082, 0.198, c, 8)
-          k.cyl(u, y + 0.193, 0.184, 0.09, 0.09, 0.024, cream, 8)
         } else
           for (let r = 0; r < 4; r++)
             k.box(u, y + 0.066 + r * 0.091, 0.17, 0.265, 0.079, 0.145, paint[(i + r + j) % 6])
       }
     }
-    k.box(centre, 2.674, 0.155, span, 0.209, 0.186, 'glass:#afb9bc')
+    k.box(centre, 2.674, 0.298, span, 0.209, 0.008, pane)
     for (const y of [0.402, 0.462, 2.561]) k.box(centre, y, 0.334, span + 0.082, 0.044, 0.085, '#819c89')
     for (const r of [-1, 1]) {
       const p = centre + r * span * 0.244
@@ -377,19 +428,35 @@ function giles(k: Kit, w: number) {
       k.cyl(x, 3.289, 0.548, 0.079, 0.079, 0.112, '#afbf9e', 10, 0, 0, Math.PI / 2)
     }
   k.box(0, 3.1, 0.199, w, 0.664, 0.365, sage)
-  k.sign(0, 3.061, 0.394, 3.21, 0.328, 'GILES & Cº', 'transparent', '#f7f2df', 0, {
+  k.sign(0, 3.089, 0.394, 2.619, 0.312, 'GILES & Cº', 'transparent', '#fff7e7', 0, {
     border: false,
-    tracking: 0.08,
+    font: 'Arial',
+    tracking: 0.15,
     weight: 500,
   })
-  for (const s of sides) k.sign(s * (w / 2 - 0.476), 3.084, 0.393, 0.194, 0.161, '4', sage, cream)
+  for (const s of sides) {
+    const number = s * (w / 2 - 0.741)
+    k.cyl(number, 3.084, 0.394, 0.071, 0.071, 0.018, cream, 12, Math.PI / 2)
+    k.sign(number, 3.084, 0.406, 0.071, 0.106, '4', 'transparent', '#5f796c', 0, { border: false })
+  }
   for (const y of [2.787, 3.398, 3.469]) k.box(0, y, 0.233, w + 0.026, 0.067, 0.485, sage)
   k.box(0, 3.418, 0.472, w, 0.128, 0.307, sage)
   k.box(0, 3.495, 0.482, w + 0.053, 0.047, 0.335, '#c0c9af')
-  k.box(w / 2 - 0.242, 4.529, 0.597, 0.075, 0.08, 1.228, iron)
-  k.box(w / 2 - 0.242, 4.023, 0.953, 0.069, 0.782, 0.609, sage)
-  for (const s of sides)
-    k.sign(w / 2 - 0.242 + s * 0.041, 4.01, 0.953, 0.53, 0.139, 'GILES', sage, cream, (s * Math.PI) / 2)
+  const bracket = -w / 2 + 0.407
+  const teal = '#418c84'
+  k.box(bracket, 4.529, 0.597, 0.046, 0.046, 1.228, iron)
+  for (const z of [0.749, 1.119]) k.box(bracket, 4.433, z, 0.014, 0.171, 0.014, iron)
+  k.box(bracket, 4.048, 0.938, 0.069, 0.614, 0.526, teal)
+  for (const s of sides) {
+    const yaw = (s * Math.PI) / 2
+    k.at(bracket + s * 0.036, 4.048, 0.938, yaw, () => {
+      k.box(0, 0.143, 0, 0.136, 0.161, 0.012, '#a24136')
+      k.box(0, 0.143, 0.009, 0.134, 0.023, 0.009, cream)
+      k.box(0, 0.143, 0.011, 0.025, 0.163, 0.008, cream)
+      k.sign(0, -0.025, 0.012, 0.428, 0.084, 'CAMBRIDGE', 'transparent', cream, 0, { border: false })
+      k.sign(0, -0.143, 0.012, 0.312, 0.124, 'Official Apparel', 'transparent', cream, 0, { border: false })
+    })
+  }
 }
 // Historic England 1268349. Six pairs below the three gables, only the
 // first-floor lights have transoms. The right-hand three open onto ironwork.
@@ -460,7 +527,10 @@ function chambers(k: Kit, w: number, h: number) {
 }
 export default {
   id: 'w1099847936',
-  shopOpenings: [{ from: [37.73, -208.44], to: [35.54, -192.55], span: [0.022, 0.519], head: 2.76 }],
+  shopOpenings: [
+    { from: [37.73, -208.44], to: [35.54, -192.55], span: [0.022, 0.519], head: 2.76 },
+    { from: [37.73, -208.44], to: [35.54, -192.55], span: [0.646, 0.99], head: 2.77 },
+  ],
   name: 'Giles & Co · 4 Trinity Street',
   aliases: ['Giles and Co'],
   wall: brick,

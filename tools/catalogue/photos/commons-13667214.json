@@ -67,6 +67,50 @@
           }
         }
       }
+    },
+    "shop-windows-05/carluccios-8": {
+      "name": "Carluccio's, 1 Fisher Square",
+      "targets": [
+        "w5236376"
+      ],
+      "cameraBlock": "B548",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [185.47,-45.19],
+        "view": [191.12,-39.31],
+        "heading": 136.1427824602099,
+        "pitch": 0.113,
+        "vfov": 60.65969785035037,
+        "zoom": 1.311553738481774,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.988249905109406
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d4b584bda75b4e9d6557873e716cae728901701390ce6e5bf0c291bc037c079b",
+          "elevation": 4.308249905109406,
+          "at": "2026-12-30T22:40:23.299Z"
+        },
+        {
+          "version": "after",
+          "sha256": "9dbea510e59a5ce63f98246137709a3a302ea4c10d72146b849fbac4be573c30",
+          "elevation": 4.308249905109406,
+          "at": "2026-12-30T22:47:56.192Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "36385b5671cf6c3b95a415279855754ef54b1c6ca9f9ea618a6c0ac4123a7626",
+          "elevation": 4.308249905109406,
+          "at": "2026-12-30T23:50:04.702Z"
+        }
+      ],
+      "review": {
+        "observation": "White frames, pendant shades and deli shelves follow the restaurant photograph. Oil bottles and packets fill the curved display. The blue banquette, landscape prints and depth of the dining room behind the 1.8 m door pair are estimates."
+      }
     }
   }
 }

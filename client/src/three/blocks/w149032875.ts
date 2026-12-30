@@ -1,7 +1,9 @@
 import type { Kit } from '../kit'
 import { bakes, espresso } from './botolphCoffee'
 import { counter, lining, shelves } from './displayJoinery'
+import { bookcase } from './pressDisplay'
 import { drain } from './garretWindows'
+import type { ShopOpening } from './shopBacking'
 import { sash } from './trumpingtonSashes'
 import type { BuildingDetail } from './types'
 
@@ -9,8 +11,10 @@ const blue = '#2e4959',
   black = '#302925',
   ivory = 'enamel:#f2eee6',
   glass = 'plateGlass:#b1c5c3'
-const cafeX = 4.081,
-  cafeWidth = 4.366
+const shops = [
+  [-2.077, 6.793, blue],
+  [4.081, 4.366, black],
+] as const
 
 function coffee(k: Kit) {
   lining(k, 4.32, 2.71, 4.78, '#dbbf97', 'weatheredOak:#9c7855')
@@ -44,6 +48,42 @@ function coffee(k: Kit) {
   }
 }
 
+function mysteries(k: Kit) {
+  lining(k, 6.753, 2.77, 5.357, '#c5a16d', 'weatheredOak:#93694a')
+  // Keep the aisle open behind the face-out window stock and the stock table.
+  for (const [i, x] of [-2.41, -0.82, 0.77, 2.36].entries()) {
+    bookcase(k, { x, w: 1.59, sill: 0, head: 2.282, depth: 5.31 }, i, 5)
+    for (let j = 0; j < 6; j++) k.box(x, 0.355 + 0.362 * j, -5.19, 1.59, 0.041, 0.234, '#905330')
+    k.box(x - 0.792, 1.146, -5.176, 0.052, 2.292, 0.276, blue)
+  }
+  k.box(3.15, 1.146, -5.176, 0.052, 2.292, 0.276, blue)
+  // Run the cases round the return, clear of the island and the display.
+  k.at(3.325, 0, -2.973, -Math.PI / 2, () => {
+    for (const [i, x] of [-0.87, 0.87].entries())
+      bookcase(k, { x, w: 1.74, sill: 0, head: 2.282, depth: 0 }, i + 4, 5)
+    for (let j = 0; j < 6; j++) k.box(0, 0.355 + 0.362 * j, 0.12, 3.48, 0.041, 0.234, '#905330')
+    for (const x of [-1.74, 0, 1.74]) k.box(x, 1.146, 0.135, 0.052, 2.292, 0.276, blue)
+    k.box(0, 2.283, 0.135, 3.55, 0.081, 0.293, blue)
+  })
+  k.at(-1.809, 0, -3.43, 0, () => counter(k, 2.073, blue, '#b57946'))
+  k.box(1.18, 0.37, -2.16, 1.598, 0.74, 0.734, blue)
+  k.box(1.18, 0.768, -2.16, 1.731, 0.056, 0.855, '#bf864b')
+  for (let i = 0; i < 6; i++)
+    for (let j = 0; j <= 2 + (i % 3); j++)
+      k.box(
+        0.529 + i * 0.26,
+        0.818 + j * 0.044,
+        -1.99,
+        0.226,
+        0.043,
+        0.305,
+        ['#ae4841', '#dbcb9f', '#223a3a', '#657284'][(i + j) % 4],
+        0,
+        Math.sin(i + j) * 0.072
+      )
+  for (const x of [-1.892, -0.268, 1.357, 3.084]) k.box(x, 0.684, -0.209, 0.038, 1.368, 0.108, blue)
+}
+
 // White joinery below the café’s brown sign. The narrow house door
 // immediately beside it fits the pier left between the two shops.
 function cafeTrim(k: Kit, left: number, w: number) {
@@ -73,28 +113,6 @@ function cafeTrim(k: Kit, left: number, w: number) {
       k.box(u + 0.05 * side - 0.01 * i, 2.759 + 0.065 * i, 0.376, 0.099, 0.033, 0.017, ink, 0, 0, side * 0.531)
 }
 
-function cafeFront(k: Kit, u: number, s: number) {
-  const left = u - s / 2
-  k.at(u, 0.08, 0.027, 0, () => coffee(k))
-  k.box(u + 0.635, 0.202, 0.096, s - 1.27, 0.616, 0.224, ivory)
-  k.box(left + 0.092, 0.202, 0.096, 0.184, 0.616, 0.224, ivory)
-  k.box(left + 0.725, 0.068, 0.162, 1.083, 0.168, 0.154, ivory)
-  k.box(u + 0.612, 0.551, 0.083, s - 1.638, 0.095, 0.215, ivory)
-  k.box(u, 2.507, 0.108, s, 0.084, 0.248, ivory)
-  for (const [offset, width] of [
-    [0.092, 0.184],
-    [1.348, 0.164],
-    [s - 0.104, 0.208],
-  ])
-    k.box(left + offset, 1.49, 0.117, width, 1.962, 0.267, ivory)
-  k.box(left + 0.725, 2.456, 0.128, 1.083, 0.041, 0.249, ivory)
-  k.box(left + 0.725, 1.293, 0.239, 1.083, 2.286, 0.012, glass)
-  for (const y of [0.932, 1.35]) k.box(left + 1.151, y, 0.299, 0.04, 0.038, 0.116, 'metal:#b5985a')
-  k.box(u + 0.612, 0.836, 0.212, s - 1.638, 0.477, 0.012, 'plateGlass:#e6f7f6')
-  k.box(u + 0.612, 1.775, 0.212, s - 1.638, 1.4, 0.012, glass)
-  cafeTrim(k, left, s)
-}
-
 // Both shop entrances share a footprint. Bookshop paint and sign from its
 // own site. The café follows the 2020 view, before its darker repaint.
 // https://www.geograph.org.uk/photo/6714536
@@ -105,33 +123,53 @@ export default {
   name: 'Bodies in the Bookshop · Botolph Lane',
   view: [49.55, 187.17, 44.94, 194.79, 2.382],
   wall: 'plaster:#ebe8dc',
-  shopOpenings: [
-    {
-      from: [50.84, 191.4],
-      to: [38.55, 195.57],
-      head: 2.5,
-      span: [0.5 + (cafeX - cafeWidth / 2) / 12.978, 0.5 + (cafeX + cafeWidth / 2) / 12.978],
-    },
-  ],
+  shopOpenings: shops.map<ShopOpening>(([u, s]) => ({
+    from: [50.84, 191.4],
+    to: [38.55, 195.57],
+    head: 2.5,
+    span: [0.5 + (u - s / 2) / 12.978, 0.5 + (u + s / 2) / 12.978],
+  })),
   facade(k, { w, x, z, h }) {
     if (x < 43 || x > 46 || z < 193 || z > 194) return false
     drain(k, -w / 2 + 0.11, h)
     for (const x of [-4.65, -1.015, 3.978]) sash(k, x, 4.338, 1.357, 1.948)
     k.box(0, h - 0.12, 0.178, w, 0.172, 0.411, '#393933')
-    for (const [u, s, fascia] of [
-      [-2.077, 6.793, blue],
-      [cafeX, cafeWidth, black],
-    ] as const) {
+    for (const [u, s, fascia] of shops) {
       const color = fascia === blue ? blue : ivory
-      if (fascia === black) cafeFront(k, u, s)
-      else {
-        k.box(u, 1.516, 0.096, s, 3.022, 0.224, blue)
-        k.box(u - s / 2 + 0.725, 1.473, 0.239, 1.083, 1.926, 0.102, 'glass:#4f4532')
-        k.box(u + 0.612, 1.536, 0.212, s - 1.638, 1.877, 0.091, 'shopWindow:#a8926a')
-      }
+      const left = u - s / 2
+      k.at(u, 0.08, 0.027, 0, () => (color === blue ? mysteries(k) : coffee(k)))
+      if (fascia === black) {
+        k.box(u + 0.635, 0.202, 0.096, s - 1.27, 0.616, 0.224, color)
+        k.box(left + 0.092, 0.202, 0.096, 0.184, 0.616, 0.224, color)
+        k.box(left + 0.725, 0.068, 0.162, 1.083, 0.168, 0.154, color)
+      } else k.box(u, 0.202, 0.096, s, 0.616, 0.224, color)
+      k.box(u + 0.612, 0.551, 0.083, s - 1.638, 0.095, 0.215, color)
+      k.box(u, 2.507, 0.108, s, 0.084, 0.248, color)
+      for (const [offset, width] of [
+        [0.092, 0.184],
+        [1.348, 0.164],
+        [s - 0.104, 0.208],
+      ])
+        k.box(left + offset, 1.49, 0.117, width, 1.962, 0.267, color)
+      k.box(left + 0.725, 2.456, 0.128, 1.083, 0.041, 0.249, color)
       k.box(u, 2.833, 0.221, s, 0.594, 0.236, fascia)
+      if (fascia === black) cafeTrim(k, left, s)
       k.box(u, 3.136, 0.238, s + 0.133, 0.087, 0.395, '#252426')
-      k.rod(u - s / 2 + 1.151, 0.921, 0.354, u - s / 2 + 1.151, 1.361, 0.354, 0.021, 'metal:#b5985a')
+      k.box(
+        left + 0.725,
+        color === blue ? 1.473 : 1.293,
+        0.239,
+        1.083,
+        color === blue ? 1.926 : 2.286,
+        0.012,
+        glass
+      )
+      k.rod(left + 1.151, 0.921, 0.354, left + 1.151, 1.361, 0.354, 0.021, 'metal:#b5985a')
+      for (const y of [0.932, 1.35]) k.box(left + 1.151, y, 0.299, 0.04, 0.038, 0.116, 'metal:#b5985a')
+      if (fascia === black) {
+        k.box(u + 0.612, 0.836, 0.212, s - 1.638, 0.477, 0.012, 'plateGlass:#e6f7f6')
+        k.box(u + 0.612, 1.775, 0.212, s - 1.638, 1.4, 0.012, glass)
+      } else k.box(u + 0.612, 1.536, 0.212, s - 1.638, 1.877, 0.012, glass)
       k.box(u + 0.591, 0.523, 0.231, s - 1.327, 0.087, 0.374, color)
       const cols = Math.round((s - 1.65) / 1.194)
       for (let i = 0; i < cols; i++)
@@ -158,15 +196,20 @@ export default {
       )
     }
     for (let j = 0; j < 3; j++) {
-      k.box(-1.485, 0.642 + j * 0.32, 0.318, 5.067, 0.051, 0.116, blue)
+      k.box(-1.485, 0.642 + j * 0.32, -0.102, 5.067, 0.051, 0.313, blue)
       for (let i = 0; i < 24; i++) {
         const cover = ['#a5482a', '#e0d7bb', '#255568', '#c78834', '#243735', '#733342'][
           (i * 7 + j * 5 + Math.floor(i / 4)) % 6
         ]
-        const x = -3.804 + i * 0.202,
-          y = 0.795 + j * 0.32
-        k.box(x, y, 0.323, 0.181, 0.256, 0.067, cover, -0.16)
-        k.box(x, y + 0.069, 0.359, 0.126, 0.021, 0.016, i % 3 ? '#e9daae' : '#342e26')
+        const x = -3.804 + i * 0.202
+        const h = 0.236 + Math.sin(2.1 * i + j) * 0.031
+        const y = 0.669 + j * 0.32 + h / 2
+        const ink = cover === '#e0d7bb' || cover === '#c78834' ? '#342e26' : '#e9daae'
+        k.box(x, y, -0.052, 0.181, h, 0.067, cover, -0.16)
+        const title = (i + j) % 3 ? 0.05 : -0.05
+        k.box(x, y + title, -0.015 - title * 0.16, 0.126, 0.021, 0.012, ink, -0.16)
+        if ((i + 2 * j) % 4 === 0)
+          k.box(x, y - title, -0.015 + title * 0.16, 0.066, 0.066, 0.012, ink, -0.16, 0, Math.PI / 4)
       }
     }
     return true

@@ -1,0 +1,62 @@
+{
+  "id": "commons-143123445",
+  "url": "https://commons.wikimedia.org/wiki/File:Zizzi_-_geograph.org.uk_-_6025095.jpg",
+  "page": 143123445,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6025095"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2018-08-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "9b91dcca1e06f146eaf998142441419eecb64c610101706781878f81b02b778b",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Zizzi_-_geograph.org.uk_-_6025095.jpg/960px-Zizzi_-_geograph.org.uk_-_6025095.jpg",
+  "width": 960,
+  "height": 638,
+  "views": {
+    "shop-windows-05/zizzi-25": {
+      "name": "Zizzi, 16 Bene’t Street",
+      "targets": [
+        "w1095395396"
+      ],
+      "cameraBlock": "B557",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [91.3,-15.96],
+        "view": [94.26,-12.97],
+        "heading": 135.28888383528056,
+        "pitch": 0.063,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 6.351625173091889
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4be7a121bfe41d1888e1ddfee6746d6da94e2a3d53b679aed5d3513ed87839fc",
+          "elevation": 4.671625173091889,
+          "at": "2026-12-30T22:40:08.926Z"
+        },
+        {
+          "version": "after",
+          "sha256": "1bb82e38844fdf005b8ce646f184b60c08d71d9fc8fa4f3848e18a28a375c754",
+          "elevation": 4.671625173091889,
+          "at": "2026-12-30T22:47:42.076Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "6bb14f41459d8ac8d73bd720d77f7823acf8f2963eb1038331dae65ee43aeaa0",
+          "elevation": 4.671625173091889,
+          "at": "2026-12-30T23:46:31.510Z"
+        }
+      ],
+      "review": {
+        "observation": "Green double doors under the former bank pediment and four flanking bays reveal a pizza oven, wine racks and set tables with oil bottles. Bay spacing, timber panelling, seating and kitchen position are estimates."
+      }
+    }
+  }
+}

@@ -2,6 +2,7 @@ import { streetThreshold } from '../coreFrontage'
 import type { Kit } from '../kit'
 import { coat, face } from '../regional/homeFinish'
 import { panel, sheet, type Point } from './botolphMasonry'
+import { peasAnthropologie } from './marketHillDisplays'
 import { glazedEntrance, mannequin } from './shopDisplays'
 import type { Elevation } from './types'
 
@@ -192,11 +193,11 @@ function shop(k: Kit, face: Elevation) {
     span = half - jamb,
     plinth = 0.307,
     foot = k.scope === 'district' ? -0.13 : 0
-  k.at(0, step, -0.03, 0, () => glazedEntrance(k, 2 * jamb, 2.56 - step, steel, true))
+  peasAnthropologie(k, face.w, step)
+  k.at(0, step, -0.03, 0, () => glazedEntrance(k, 2 * jamb, 2.56 - step, steel, true, true))
   k.box(0, (soffit + 2.56) / 2, 0.135, jamb * 2, soffit - 2.56, 0.283, ivory)
   for (const s of sides) {
     const x = (s * (half + jamb)) / 2
-    panel(k, x, 1.68, 0.008, span, 3.4, '#c69659', 0.4, 1.14)
     k.box(x, (plinth + foot) / 2, 0.114, span, plinth - foot, 0.25, '#282729')
     k.box(x, plinth + 0.018, 0.119, span, 0.036, 0.258, ivory)
     k.box(x, 3.367, 0.18, span, 0.145, 0.387, '#9d8866')
@@ -221,7 +222,8 @@ function shop(k: Kit, face: Elevation) {
     panel(k, x, 1.571, 0.235, span, 2.48, pane)
     sheet(k, [l, 2.811, 0.235], [r, 2.811, 0.235], [r, 3.3, 0.135], [l, 3.3, 0.135], pane)
   }
-  flower(k, -4.305)
+  k.box(-4.11, 0.169, -0.752, 2.94, 0.37, 0.103, '#24635b')
+  k.at(0, 0, -0.777, 0, () => flower(k, -4.305))
   for (const x of [-1.948, 3.275]) shelves(k, x)
   for (const [x, cloth, dress] of [
     [-4.87, '#e2d6bf', false],

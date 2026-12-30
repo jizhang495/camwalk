@@ -404,6 +404,7 @@ function dining(k: Kit, width: number) {
 }
 
 function shop(k: Kit, width: number, unit: Unit) {
+  if (unit === 68) return cafe(k, width)
   const mid = width / 2
   k.box(mid, -0.184, -0.751, width - 0.122, 0.368, 1.55, '#655c54')
   k.box(mid, 3.282, -0.758, width - 0.121, 0.064, 1.51, '#c7c3b8')
@@ -412,7 +413,6 @@ function shop(k: Kit, width: number, unit: Unit) {
     k.box(side, 1.625, -0.77, 0.06, 3.25, 1.5, '#bdb5a5')
     k.box(side, -0.18, -0.081, 0.084, 0.36, 0.187, '#84786a')
   }
-  if (unit === 68) return cafe(k, width)
   if (unit === 64) return clothing(k, width)
   for (const side of [0.05, width - 0.05]) {
     k.box(side, 1.296, 0.018, 0.102, 2.605, 0.148, white)

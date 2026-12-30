@@ -10,15 +10,53 @@
       "windows": "Two flat-roofed storeys with five shops below tall narrow windows, seen from the north-west on 28 August 2018."
     },
     {
+      "name": "Jiamart",
+      "address": "31 Burleigh Street",
+      "source": "https://www.geograph.org.uk/photo/7036341"
+    },
+    {
       "name": "Scope",
       "address": "33 Burleigh Street",
       "source": "https://commons.wikimedia.org/wiki/File:Scope_-_Burleigh_Street_-_geograph.org.uk_-_7036341.jpg"
+    },
+    {
+      "name": "Burleigh Phone & Vape Shop",
+      "address": "34 Burleigh Street",
+      "source": "https://www.geograph.org.uk/photo/7036341"
+    },
+    {
+      "name": "CB1 Cambridge Nails",
+      "address": "36 Burleigh Street",
+      "source": "https://www.treatwell.co.uk/place/cb1-cambridge-nails/"
+    },
+    {
+      "name": "Mind",
+      "address": "38 Burleigh Street",
+      "source": "https://www.geograph.org.uk/photo/7036320"
+    },
+    {
+      "name": "Hanami",
+      "address": "39 Burleigh Street",
+      "source": "https://www.loopnet.com/Listing/39-Burleigh-St-Cambridge/23747193/"
     }
   ],
   "issues": [
-    "The Scope sign follows the October 2021 photograph. Its lettering is approximate. The other fascia boards remain plain. The colours are those of 2014 to 2018.",
+    "October 2021 photographs show the signs for Jiamart, Scope, CB1 Cambridge Nails and Mind. Lettering is approximate. Earlier views from 2014 to 2018 inform the remaining colours.",
     "The widths of the third to fifth shops and the windows above them are estimates from an oblique view.",
-    "Scope — The purple fascia, hanging sign, full-width window, three dress forms and handbags follow the 2021 photograph. The counter and rear bookcase are estimates."
+    "Jiamart — Jiamart’s bilingual sign, green canopy and red blade sign follow the 2021 photograph. Tiered fruit crates, noodle pots, the till and the drinks chiller are estimates.",
+    "Scope — The purple fascia, hanging sign, full-width window, three dress forms and handbags follow the 2021 photograph. The counter and rear bookcase are estimates.",
+    "Burleigh Phone & Vape Shop — The telephone shop is partly visible at the far right of the photograph. Two slatted stands carry boxed phone cases around individual handsets on a low pedestal. The repair bench and rear stock are estimates. The earlier model’s awning and off-centre door remain.",
+    "CB1 Cambridge Nails — Black-framed double doors, gold lettering, frosted side panes, white benches and dark red chairs follow the October 2021 view. The curing lamps, polish racks and reception layout are estimates.",
+    "Mind — Mind’s right-hand door, blue frame, white fascia and red dress follow the 2021 view. The lamp, books, pottery, clothes rail and division from the adjoining café are estimates.",
+    "Hanami — Bistro tables, pendant shades and paired botanical prints face the angled corner glazing. The seating plan, prints and café counter are estimates. The green frames continue onto Burleigh Street."
   ],
-  "photoViews": ["commons-156200537#shop-windows-05/scope-57"]
+  "photoViews": [
+    "commons-156200267#shop-windows-05/cb1-cambridge-nails-59",
+    "commons-156200267#shop-windows-05/cb1-cambridge-nails-59-ref",
+    "commons-156200267#shop-windows-05/hanami-61",
+    "commons-156200267#shop-windows-05/mind-60",
+    "commons-156200537#shop-windows-05/burleigh-phone-vape-shop-58",
+    "commons-156200537#shop-windows-05/jiamart-56",
+    "commons-156200537#shop-windows-05/scope-57"
+  ]
 }

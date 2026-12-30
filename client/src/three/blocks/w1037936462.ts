@@ -5,6 +5,7 @@ import { cover, facing, floor, level, light, masonry, outside, pier, Roof, wall,
 import { hanging, iron, letters, opening, pane, rail, slates, solid } from '../regional/burleighParts'
 import { pitch } from '../regional/magdaleneRiver'
 import { strip } from '../regional/wallFrame'
+import { electrical, furniture } from './burleighCorners'
 import { displayCase } from './shopDisplays'
 import type { BuildingDetail } from './types'
 
@@ -64,9 +65,9 @@ const model: BuildingDetail = {
       const top = cover(roofs)
       for (const q of roofs) q.paint(k, iron, 'matte:#5b5048')
       const window = (rows = 1) => light({ rows, paint: green, deep: 0.1, jamb: brick, sill: course, glass: pane, stile: 0.07 })
-      const show = (goods: 'home' | 'shelves', i: number) => (q: typeof k, o: Hole) =>
+      const show = (q: typeof k, o: Hole) =>
         q.at((o.l + o.r) / 2, o.b, -0.36, 0, () => {
-          displayCase(q, o.r - o.l, o.t - o.b, green, goods, i)
+          displayCase(q, o.r - o.l, o.t - o.b, green, 'clear', 0)
           for (const s of sides) q.box((s * (o.r - o.l - 0.06)) / 2, (o.t - o.b) / 2, 0.3, 0.06, o.t - o.b, 0.12, green)
         })
 
@@ -75,7 +76,9 @@ const model: BuildingDetail = {
       const shop: Hole = { l: 3.2, r: 7.2, b: y + 0.12, t: 2.72 }
       const over = [3.7, 5.35].map((x) => opening(x, 0.72, 4.28, 5.72, window()))
       masonry(k, [[b[0], base], [w, base], [w, tray], [turn, tray], [turn, eaves + 0.02], [b[0], eaves + 0.02]], [shop, ...over].map((o) => rect(o.l, o.b, o.r, o.t)), brick)
-      show('home', 3)(k, shop)
+      show(k, shop)
+      const foot = y + 0.074
+      k.at(0, foot, 0, 0, () => furniture(k, [a, b, [7.702, 0], [7.221, 9.183], toward(c, r[3], 9.119)], head - foot))
       for (const o of over) {
         o.paint!(k, o)
         k.box((o.l + o.r) / 2, o.t + 0.12, 0.002, o.r - o.l + 0.3, 0.23, 0.012, course)
@@ -93,8 +96,8 @@ const model: BuildingDetail = {
       // Adam and Eve Street: the gable with its box window.
       const long = Math.hypot(...r[3]),
         at = (t: number) => long - t
-      const wide: Hole = { l: at(7.3), r: at(2.9), b: y + 0.5, t: 2.66, paint: show('shelves', 6) },
-        small: Hole = { l: at(8.9), r: at(7.75), b: y + 0.6, t: 2.45, paint: show('home', 9) }
+      const wide: Hole = { l: at(7.3), r: at(2.9), b: y + 0.5, t: 2.66, paint: show },
+        small: Hole = { l: at(8.9), r: at(7.75), b: y + 0.6, t: 2.45, paint: show }
       wall(k, r[3], a, base, top, brick, [
         wide,
         small,
@@ -103,6 +106,7 @@ const model: BuildingDetail = {
         opening(at(8.4), 0.5, 4.1, 5.6, window()),
       ])
       side(k, r[3], a, () => {
+        k.at((wide.l + wide.r) / 2, foot, 0, 0, () => electrical(k))
         k.box((wide.l + wide.r) / 2, 3.06, 0.02, wide.r - wide.l + 0.1, 0.78, 0.1, pearl)
         const x = at(3.6)
         k.box(x, 7.05, 0.06, 0.95, 1.75, 0.3, cream)
@@ -147,7 +151,7 @@ const model: BuildingDetail = {
           z = -0.24
         pier(k, 0, l, base, head, 0, -0.4, brick)
         pier(k, s, q, base, head, 0, -0.4, brick)
-        k.box(q / 2, (foot + head) / 2, z - 0.06, s - l, head - foot, 0.04, 'glass:#46535a')
+        k.box(q / 2, (foot + head) / 2, z - 0.051, s - l, head - foot, 0.008, 'plateGlass:#a4bec1')
         k.box(q / 2, 2.52, z, s - l, 0.4, 0.12, green)
         k.box(q / 2, foot + 0.02, z + 0.12, s - l, 0.1, 0.34, 'pavers:#a8654c')
         for (const [m, n] of [[l, q / 2], [q / 2, s]]) {

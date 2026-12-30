@@ -22,6 +22,7 @@ test('The central entrance of 62–74 Burleigh Street faces the pedestrian way a
     const k = new Kit(scope)
     let offset = 0,
       doors = 0,
+      glazedDoors = 0,
       displays = 0,
       high = 0,
       peak = 0
@@ -38,7 +39,11 @@ test('The central entrance of 62–74 Burleigh Street faces the pedestrian way a
     k.box = (_x, y, _z, w, h, d, tint) => {
       assert.ok(w > 0 && h > 0 && d > 0 && Number.isFinite(y), tint)
       peak = Math.max(peak, y + h / 2 + offset)
-      if (tint.startsWith('plateGlass:')) displays++
+      if (tint.startsWith('plateGlass:')) {
+        // The door glass reaches the threshold. Display windows have a raised sill.
+        if (y - h / 2 < 0.1) glazedDoors++
+        else displays++
+      }
       if (tint.startsWith('shopWindow:')) assert.fail('Missing physical display')
       if (tint === 'stone:#ac9d83') {
         doors++
@@ -51,6 +56,7 @@ test('The central entrance of 62–74 Burleigh Street faces the pedestrian way a
     }
     model.extra!(k, site, model.eaves!)
     assert.equal(doors, 2)
+    assert.equal(glazedDoors, doors)
     assert.equal(displays, 10)
     assert.equal(high, 8)
     assert.equal(levels.size, 2)

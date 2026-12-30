@@ -112,6 +112,96 @@
         }
       ],
       "review": "jx11"
+    },
+    "shop-windows-05/post-office-12": {
+      "name": "Post Office, 57–58 St Andrew’s Street",
+      "targets": [
+        "w1039073567"
+      ],
+      "cameraBlock": "B548",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The Post Office lettering is visible below scaffolding.",
+      "camera": {
+        "pos": [364.71,-30.97],
+        "view": [370.98,-34.47],
+        "heading": 60.829146000561366,
+        "pitch": 0.055,
+        "vfov": 60.2127346673136,
+        "zoom": 1.3233695379275556,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 6.697312481403351
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "56abf04ae1ba8a8ddc58dbff11048e67d86feda1d2de7eaed4cd5ca9fbff053c",
+          "elevation": 5.017312481403351,
+          "at": "2026-12-30T22:40:53.756Z"
+        },
+        {
+          "version": "after",
+          "sha256": "86cd1143cf4c730dc25df7457841f4f5f0a89038adc052a0cbba6cc4d88a3692",
+          "elevation": 5.017312481403351,
+          "at": "2026-12-30T22:48:29.139Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "229a473ac6c2c9d6b345114b62e7ec3a16caebe3abb39ce9d21540d59ba97849",
+          "elevation": 5.017312481403351,
+          "at": "2026-12-30T23:50:30.828Z"
+        }
+      ],
+      "review": {
+        "observation": "Mailing tubes and taped cartons sit behind the arches, with numbered service positions, scales and a queue belt farther inside. The plinth follows the pavement drop. Parcel displays and hall layout are inferred."
+      }
+    },
+    "shop-windows-05/wendys-13": {
+      "name": "Wendy’s, 56 St Andrew’s Street",
+      "targets": [
+        "w1039073567"
+      ],
+      "cameraBlock": "B531",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The Post Office and adjacent bays are partly covered by scaffolding. The street view predates the restaurant fit-out.",
+      "camera": {
+        "pos": [371.46,-19.33],
+        "view": [378.36,-24.52],
+        "heading": 53.05046963334934,
+        "pitch": 0.063,
+        "vfov": 54.533415194194305,
+        "zoom": 1.4887907301685,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 6.949062572717667
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b41ce0cec481a056ac25d2415f7552ce6382de49ca252d140a1b8f99762373ef",
+          "elevation": 5.269062572717667,
+          "at": "2026-12-30T22:40:54.596Z"
+        },
+        {
+          "version": "after",
+          "sha256": "473a3d406093da81787cdccf6ff25a94edb3b11ce196071d0b85bbcf01b91b84",
+          "elevation": 5.269062572717667,
+          "at": "2026-12-30T22:48:29.945Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "af06f5d23c1ceb10bfdefb5d9aa7df4353ec26f655a3da042c684b71f9f27c20",
+          "elevation": 5.269062572717667,
+          "at": "2026-12-30T23:50:31.672Z"
+        }
+      ],
+      "review": {
+        "observation": "A single dining room connects the corner entrance and side window. Estimated details include timber panelling, pendant lighting, a drinks dispenser and a bar with red stools. The floor and ceiling stop inside the splayed pier."
+      }
     }
   }
 }

@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Tenison Road front",
@@ -11,17 +12,24 @@
       "source": "https://www.geograph.org.uk/photo/7784268",
       "windows": "John Sutton, Geograph, 28 May 2024 (CC BY-SA 2.0). Narrow lights flank the blue and gold name board under an aerial on the west gable. The white upper wall has moulded dormers and continues onto the low kitchen. Two curtained lights sit below a short parapet and slate slope above the gate. A double-sided hanging sign, lanterns on curved brackets and blue arch mouldings face Wilkin Street.",
       "address": "Wilkin Street"
+    },
+    {
+      "name": "The Salisbury Arms",
+      "address": "76 Tenison Road",
+      "source": "https://www.geograph.org.uk/photo/7784268"
     }
   ],
   "issues": [
     "The Tenison Road front keeps its white paint of 2023. No later photograph of it was found.",
     "The number and order of the ground-floor openings on Wilkin Street are estimates.",
     "The low west end stands outside the mapped outline. The 11 December 2019 Environment Agency 1 m returns suggest a shallow upper roof near 3.6–3.7 m with a steeper fall at the gate. The break in pitch, slate courses and curtains are estimates.",
-    "Both main ridges retain the December 2019 Environment Agency survey. The aerial, dormer surrounds, kitchen parapet and sign heights are scaled from an oblique view. The crest and lettering are simplified."
+    "Both main ridges retain the December 2019 Environment Agency survey. The aerial, dormer surrounds, kitchen parapet and sign heights are scaled from an oblique view. The crest and lettering are simplified.",
+    "The Salisbury Arms — The canted entrance and Wilkin Street lights share a long room with a run of hand pumps, banquettes, fireplace and pizza oven. The service kitchen and domestic door remain separate. Room layout and the ground-floor windows along Wilkin Street are estimates."
   ],
   "lastVerified": "2026-12-29",
   "photoViews": [
     "commons-166803836#frontages/fr-salisbury-4x",
-    "commons-166803836#frontages/fr02"
+    "commons-166803836#frontages/fr02",
+    "commons-166803836#shop-windows-05/the-salisbury-arms-94"
   ]
 }

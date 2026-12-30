@@ -1,7 +1,8 @@
 import type { Vec2 } from '../../geo'
 import { backFront, plot, side } from '../regional/fitzroyParts'
 import { light, wall, type Hole } from '../regional/fitzroySouthParts'
-import { brown, cream, fronts, hanging, iron, opening, orange, pane, range } from '../regional/burleighParts'
+import { brown, cream, fronts, hanging, iron, letters, opening, orange, pane, range } from '../regional/burleighParts'
+import { coral, converters } from './burleighDisplays'
 import type { BuildingDetail } from './types'
 
 // 13–14 and 15 Burleigh Street: two shops of about 1960 with flat roofs. The left
@@ -56,7 +57,7 @@ const model: BuildingDetail = {
         k,
         p,
         [
-          { l: 0.75, r: 5.95, goods: 'prints', trim: blue, door: [1.35, 1.05], board: { low: 2.6, high: 3.6, tint: blue, text: 'CORAL', ink: '#f5f6f8', at: [3.5, 3.12, 2.9, 0.66] }, over: [0.45, 7.25] },
+          { l: 0.75, r: 5.95, goods: 'clear', clearDoor: true, trim: blue, door: [1.35, 1.05], board: { low: 2.6, high: 3.6, tint: blue, text: 'CORAL', ink: '#f5f6f8', at: [3.5, 3.12, 2.9, 0.66] }, over: [0.45, 7.25] },
           { l: 5.95, r: 7.05, goods: 'prints', trim: blue, door: [6.5, 1], board: { low: 2.62, high: 3.58, tint: blue }, over: [5.95, 7.04] },
         ],
         head,
@@ -64,20 +65,30 @@ const model: BuildingDetail = {
         0,
         split
       )
-      for (const [i, tint] of ['#e2b63c', '#3c9b52', '#c8332d'].entries()) k.box(5.45, 3.27 - i * 0.15, 0.128, 0.72 - i * 0.12, 0.13, 0.012, 'enamel:' + tint, 0, 0, 0.12)
+      const colours = ['enamel:#e2b63c', 'enamel:#3c9b52', 'enamel:#c8332d']
+      for (const [i, tint] of colours.entries()) k.box(5.45, 3.27 - i * 0.15, 0.128, 0.72 - i * 0.12, 0.13, 0.012, tint, 0, 0, 0.12)
+      // The smaller sign faces both approaches along Burleigh Street.
+      hanging(k, 0.3, 2.96, 0.66, 0.78, blue)
+      for (const s of [-1, 1]) {
+        k.at(0.3 + s * 0.04, 0, 0.49, (s * Math.PI) / 2, () => {
+          letters(k, 0, 2.73, 0, 0.59, 0.17, 'CORAL', '#f5f6f8')
+          for (const [i, tint] of colours.entries()) k.box(0.05 - i * 0.05, 3.17 - i * 0.11, 0, 0.33 - i * 0.035, 0.1, 0.012, tint, 0, 0, 0.24)
+        })
+      }
       fronts(
         k,
         p,
         [
-          { l: 8, r: 12.2, goods: 'home', trim: 'enamel:#3a3a3c', door: [11.5, 1.1], board: { low: 2.7, high: 3.65, tint: '#e6e2da' }, over: [7.8, 14.2] },
-          { l: 12.2, r: 14, goods: 'fashion', trim: 'enamel:#3a3a3c', board: { low: 2.72, high: 3.63, tint: '#e6e2da' } },
+          { l: 8, r: 12.2, goods: 'clear', clearDoor: true, trim: 'enamel:#3a3a3c', door: [11.5, 1.1], board: { low: 2.7, high: 3.65, tint: '#e6e2da' }, over: [7.8, 14.2] },
+          { l: 12.2, r: 14, goods: 'clear', trim: 'enamel:#3a3a3c', board: { low: 2.72, high: 3.63, tint: '#e6e2da' } },
         ],
         head,
         orange,
         split,
         w
       )
-      hanging(k, 0.3, 3.05, 0.56, 0.62, blue)
+      coral(k, p)
+      converters(k, p)
     })
     return true
   },

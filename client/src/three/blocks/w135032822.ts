@@ -27,6 +27,7 @@ import {
   wing,
   type Quad,
 } from '../regional/millTenisonShops'
+import { hairCare, planter, stylingChair, trailingVine } from '../regional/millTenisonDisplays'
 import type { BuildingDetail } from './types'
 
 // 76 Mill Road. Three storeys of dark gault between two-storey neighbours,
@@ -44,31 +45,49 @@ const datum = 9.97
 function shop(k: Kit, w: number) {
   const l = -w / 2 + 0.36,
     r = w / 2 - 0.36
-  room(k, { l, r, depth: 2.5, head: 2.86, tint: '#4b4a49', floor: '#7f7669' })
-  // Barber's chairs, lit mirrors and one tall plant.
-  for (const x of [-1.5, 0.4, 1.5]) {
-    k.box(x, 1.6, -2.44, 0.7, 1.05, 0.03, 'glass:#9fb0b8')
-    k.box(x, 2.2, -2.42, 0.74, 0.04, 0.05, 'light:#fff2d2')
-    k.box(x, 0.84, -2.28, 0.9, 0.05, 0.3, '#77583d')
-    k.cyl(x, 0.24, -1.5, 0.05, 0.05, 0.42, 'metal:#b8b8b6', 8)
-    k.cyl(x, 0.05, -1.5, 0.26, 0.28, 0.05, 'metal:#b8b8b6', 12)
-    k.box(x, 0.54, -1.5, 0.54, 0.14, 0.5, '#5a2f25')
-    k.box(x, 0.9, -1.25, 0.5, 0.6, 0.11, '#5a2f25')
-  }
-  k.cyl(-1.75, 0.8, -0.35, 0.15, 0.11, 0.28, '#d8d5cc', 10)
-  for (let i = 0; i < 11; i++) {
-    const a = i * 2.4
-    k.rod(
-      -1.75,
-      0.92,
-      -0.35,
-      -1.75 + 0.27 * Math.cos(a),
-      1.35 + 0.06 * (i % 5),
-      -0.35 + 0.2 * Math.sin(a),
-      0.018,
-      'grass:#4f6d3a',
-      5
-    )
+  room(k, { l, r, depth: 4.16, head: 2.86, tint: '#554e46', floor: '#968674' })
+  // Two full stations along the rear wall and a third facing across
+  // the room. The chair in profile is visible through the left window.
+  k.at(l, 0, -1.37, Math.PI / 2, () => stylingChair(k, true, 0.28))
+  for (const x of [-1.37, 0.23]) k.at(x, 0, -4.16, 0, () => stylingChair(k, true, x * 0.22))
+  k.at(1.57, 0, -4.02, 0, () => hairCare(k, true))
+  // The 2020 window has an old wooden wheel against an open
+  // shelving unit. Keep it entirely behind the later black frame.
+  k.at(1.646, 0, -0.456, 0, () => {
+    hairCare(k, true)
+    for (const dx of [-0.456, 0.456]) k.box(dx, 1.21, 0, 0.032, 1.24, 0.272, joinery)
+    for (const y of [1.13, 1.493, 1.84]) k.box(0, y, 0.139, 0.922, 0.026, 0.013, joinery)
+    k.box(0, 1.83, 0, 0.892, 0.036, 0.263, joinery)
+    for (let i = 0; i < 3; i++) {
+      const x = i * 0.162 - 0.239
+      k.cyl(x, 1.968, 0, 0.053, 0.057, 0.24, ['#b24631', '#df9247', '#b24631'][i], 7)
+      k.cyl(x, 2.104, 0, 0.033, 0.033, 0.032, black, 6)
+    }
+  })
+  k.at(0.584, 1.051, -0.287, 0, () => {
+    k.box(0, -0.776, 0, 0.74, 0.5, 0.21, '#513826')
+    k.box(0, -0.496, 0, 0.74, 0.048, 0.21, '#805938')
+    k.cyl(0, 0, 0, 0.071, 0.071, 0.129, '#9d6e43', 8, Math.PI / 2)
+    for (let j = 0; j < 24; j++) {
+      const angle = (j * Math.PI) / 12
+      const x = 0.452 * Math.cos(angle),
+        y = 0.452 * Math.sin(angle)
+      k.box(x, y, 0, 0.046, 0.123, 0.064, j % 2 ? '#9a704c' : '#805938', 0, 0, angle)
+      if (j % 3 === 0) k.rod(0, 0, 0, x, y, 0, 0.014, '#805938', 5)
+    }
+  })
+  // The front plant sits on a timber plinth. Two baskets hang against
+  // the darker wall, clear of the lamps and the barbers' workstations.
+  k.box(-1.68, 0.338, -0.392, 0.58, 0.626, 0.491, '#8f674a')
+  planter(k, -1.68, 0.651, -0.392, 0.214, 1)
+  for (const [x, drop] of [
+    [0.39, 0.99],
+    [1.96, 0.81],
+  ]) {
+    const y = 2.86 - drop
+    for (const s of [-1, 1]) k.rod(x, 2.86, -1.56, x + s * 0.127, y + 0.14, -1.56, 0.008, '#c8ac76', 5)
+    planter(k, x, y, -1.56, 0.154, 3)
+    trailingVine(k, x, y + 0.245, -1.418, x > 1 ? -1 : 1)
   }
   for (const x of [-0.9, 0.9]) pendant(k, x, -1.1, 2.86, 0.55)
   const light = (s: number) => {
@@ -92,6 +111,7 @@ function shop(k: Kit, w: number) {
   for (const s of [-1, 1]) {
     const x = s * (w / 2 - 0.18)
     k.box(x, 1.4, 0.03, 0.3, 2.8, 0.16, joinery)
+    k.box(x - s * 0.165, 1.43, 0, 0.03, 2.86, 0.092, black)
     k.box(x, 0.24, 0.05, 0.34, 0.5, 0.2, black)
     for (const d of [-0.09, -0.03, 0.03, 0.09]) panel(k, x + d, 1.62, 0.112, 0.03, 2.05, '#2a2a2b')
     k.box(x, 2.79, 0.05, 0.34, 0.07, 0.22, joinery)

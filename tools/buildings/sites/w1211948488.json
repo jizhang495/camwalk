@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Lululemon",
@@ -9,7 +10,8 @@
   ],
   "issues": [
     "Two outlines have the same number. The approach uses the northern outline containing n2382470244.",
-    "The display and dormer layout follows Smb1001’s 27 October 2021 photograph of 1–3 Market Hill. The gable peak is cropped. Its profile and the depth of the doorway are estimates."
+    "The display and dormer layout follows Smb1001’s 27 October 2021 photograph of 1–3 Market Hill. The gable peak is cropped. Its profile and the depth of the doorway are estimates.",
+    "lululemon — The 2021 view shows the white doors open between two figures on the left and one on the right. The model closes those glazed leaves, with a stair behind the left display, hanging sportswear, folded stock and a dark entrance mat. The till and far wall are estimated."
   ],
   "lastVerified": "2026-12-28",
   "photoViews": [
@@ -17,6 +19,7 @@
     "commons-111849472#landmarks/market13-1x",
     "commons-111849472#landmarks/market13-4x",
     "commons-111849472#landmarks/market13-arms",
-    "commons-111849472#landmarks/market13-bays"
+    "commons-111849472#landmarks/market13-bays",
+    "commons-111849472#shop-windows-05/lululemon-211"
   ]
 }

@@ -1,0 +1,50 @@
+{
+  "id": "ref-8314d0a596ccf85d",
+  "url": "https://www.squaremeal.co.uk/restaurants/heavenly-desserts-cambridge_23762",
+  "views": {
+    "shop-windows-05/heavenly-desserts-3": {
+      "name": "Heavenly Desserts, 8 Christ’s Lane",
+      "targets": [
+        "w4273290"
+      ],
+      "cameraBlock": "B492",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [382.33,-157.99],
+        "view": [386.44,-153.42],
+        "heading": 138.0335744591958,
+        "pitch": 0.046,
+        "vfov": 59.33650441600494,
+        "zoom": 1.347001136819119,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 6.600625014752146
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9e9a02a71ddd0f44fbcc2b8264e5776903c67b773e69f47eb07617ad82af1e1c",
+          "elevation": 4.920625014752146,
+          "at": "2026-12-30T22:40:41.666Z"
+        },
+        {
+          "version": "after",
+          "sha256": "7cf2173ccd06f59e3993ed12a216b09410ae475a7c8de02a8890b0dd579cb4e1",
+          "elevation": 4.920625014752146,
+          "at": "2026-12-30T22:48:12.959Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "f8eea6d7e05c3e5d80c7ee1aee2a857d60cd77915d07864a26baf97feabbb86b",
+          "elevation": 4.920625014752146,
+          "at": "2026-12-30T23:50:22.566Z"
+        }
+      ],
+      "review": {
+        "observation": "Blue seating, a floral wall, sundaes and a gold-edged case of cakes fill the three wider bays. The entrance bench, coffee counter and partition are estimates informed by the tenant references."
+      }
+    }
+  }
+}

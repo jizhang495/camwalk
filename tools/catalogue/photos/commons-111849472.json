@@ -334,6 +334,92 @@
           "when": "2026-12-27T18:45:04.175Z"
         }
       ]
+    },
+    "shop-windows-05/stazione-210": {
+      "name": "Stazione, 1 Market Hill",
+      "targets": [
+        "w1211948487"
+      ],
+      "cameraBlock": "B521",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [129.62,-141.44],
+        "view": [139.36200584611586,-136.33183769891318],
+        "heading": 117.66999999999996,
+        "pitch": 0.2373,
+        "vfov": 69.75,
+        "zoom": 1.1009608672827447,
+        "viewSize": [720,960],
+        "eyeHeight": 1.68,
+        "eyeY": 5.632750002145767
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a1ac621ff5e2467fb3a2d0fe5e3e7a5e215fbed3ac4a5f80458461b2efc9562e",
+          "elevation": 3.952750002145767,
+          "at": "2026-12-30T22:39:58.074Z"
+        },
+        {
+          "version": "after",
+          "sha256": "ba845460c2945ff8b665e43dfc1562dc3293ce12764a16aa97851cb9216bc8b9",
+          "elevation": 3.952750002145767,
+          "at": "2026-12-30T22:47:31.770Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "7e4390c5898617c3fccbf77b093757ba95c0e4f1e9e586320107a69d5f1aa465",
+          "elevation": 3.952750002145767,
+          "at": "2026-12-30T23:46:22.691Z"
+        }
+      ],
+      "review": {
+        "observation": "The navy entrance keeps its five fanlights and brass pulls. Glazing the upper door panels is an interpretation of the photographed panelled doors. A lit menu hangs above a host desk beside the handrail to the downstairs restaurant. The lobby layout is estimated."
+      }
+    },
+    "shop-windows-05/lululemon-211": {
+      "name": "lululemon, 2 Market Hill",
+      "targets": [
+        "w1211948488"
+      ],
+      "cameraBlock": "B521",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [129.62,-141.44],
+        "view": [139.36200584611586,-136.33183769891318],
+        "heading": 117.66999999999996,
+        "pitch": 0.2373,
+        "vfov": 69.75,
+        "zoom": 1.1009608672827447,
+        "viewSize": [720,960],
+        "eyeHeight": 1.68,
+        "eyeY": 5.632750002145767
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a1ac621ff5e2467fb3a2d0fe5e3e7a5e215fbed3ac4a5f80458461b2efc9562e",
+          "elevation": 3.952750002145767,
+          "at": "2026-12-30T22:39:58.075Z"
+        },
+        {
+          "version": "after",
+          "sha256": "ba845460c2945ff8b665e43dfc1562dc3293ce12764a16aa97851cb9216bc8b9",
+          "elevation": 3.952750002145767,
+          "at": "2026-12-30T22:47:31.773Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "7e4390c5898617c3fccbf77b093757ba95c0e4f1e9e586320107a69d5f1aa465",
+          "elevation": 3.952750002145767,
+          "at": "2026-12-30T23:46:22.692Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2021 view shows the white doors open between two figures on the left and one on the right. The model closes those glazed leaves, with a stair behind the left display, hanging sportswear, folded stock and a dark entrance mat. The till and far wall are estimated."
+      }
     }
   }
 }

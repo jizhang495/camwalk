@@ -23,6 +23,7 @@ import {
   type Site,
 } from '../regional/gwydirParts'
 import { soffit } from '../regional/sturtonParts'
+import { bar, breweryMirror, cornerRoom, glass, hearth, pendant, roundTable, settle } from './petersfieldBars'
 import type { BuildingDetail } from './types'
 
 // The Petersfield at 2 Sturton Street, on the corner of Hooper Street. White
@@ -114,12 +115,12 @@ function garland(k: Kit, from: number, to: number, seed: number) {
 }
 /** Upper or lower sash with its painted sill. */
 function hung(k: Kit, o: Opening) {
-  sash(k, o, { frame: paint, lights: 2 })
+  sash(k, o, { frame: paint, lights: 2, glass: o.low < floor ? glass : undefined })
   sill(k, o, paint, 0.07, 0.08, 0.05)
 }
 /** Wide window between two dark posts. */
 function shopWindow(k: Kit, o: Opening, foot: number) {
-  lights(k, o, { frame: paint, parts: 1, transom: o.low + 0.78, glass: 'glass:#263036' })
+  lights(k, o, { frame: paint, parts: 1, transom: o.low + 0.78, glass })
   k.box(o.x, o.low - 0.05, -0.02, o.w, 0.1, 0.3, paint)
   for (const t of [-1, 1]) {
     const x = o.x + t * (o.w / 2 + 0.11)
@@ -161,7 +162,7 @@ function sturtonFront(k: Kit, s: Site, p: Vec2, q: Vec2) {
   wall(k, s, p, q, { tops: eaves, bands: band, ops: [...upper, shop, way, lower, side] }, () => {
     for (const o of [...upper, lower]) hung(k, o)
     shopWindow(k, shop, foot)
-    door(k, way, { paint, frame: paint, over: 0.48, kind: 'glazed', step: '#6c6a64' })
+    door(k, way, { paint, frame: paint, over: 0.48, kind: 'glazed', glass, step: '#6c6a64' })
     door(k, side, { paint, frame: paint, over: 0.3, step: '#6c6a64' })
     pipe(k, at(5.2), foot + 0.05, eaves - 0.2, 0.08, iron, 0.05)
     name(k, at(2.02), 3.1, 2.06, 0.34, '#2a2f33', 0.012)
@@ -270,7 +271,7 @@ function corner(k: Kit, s: Site, [a, d]: [Vec2, Vec2]) {
   wall(k, s, a, d, { tops: floor, bands: band, ops: [way] }, () => {
     k.box(way.x, 2.63, -0.3, way.w, 0.46, 0.2, iron)
     name(k, way.x, 2.64, 0.98, 0.22, '#e4e2d8', -0.194)
-    door(k, { ...way, top: 2.4 }, { paint: '#1f2826', frame: paint, kind: 'glazed', step: false })
+    door(k, { ...way, top: 2.4 }, { paint: '#1f2826', frame: paint, kind: 'glazed', glass, step: false })
     k.box(way.x, foot + 0.02, -0.15, way.w, 0.07, 0.62, '#a98550')
   })
   const at = round([a, d])
@@ -329,6 +330,58 @@ const model: BuildingDetail = {
       sturtonFront(k, s, NW, a)
       hooperFront(k, s, d, E)
       corner(k, s, [a, d])
+      // A single room behind the two shop windows and the corner
+      // door. The rear partition steps back along Sturton Street.
+      k.at(0, 0.075, 0, 0, () => {
+        cornerRoom(
+          k,
+          [
+            [0.19, -10.48],
+            [a[0] + 0.035, a[1]],
+            [cut, -0.04],
+            [16.42, -0.04],
+            [16.42, -4.38],
+            [8.45, -4.38],
+            [8.45, -10.48],
+          ],
+          3,
+          2.83,
+          '#777565',
+          '#866c51'
+        )
+        k.at(5.1, 0, -10.32, 0, () => bar(k, 4.8, paint, 7, 'DRAUGHT'))
+        k.box(2.98, 0.456, -9.42, 0.66, 0.91, 1.35, paint)
+        k.box(2.98, 0.927, -9.42, 0.7, 0.055, 1.35, '#835334')
+        k.at(0.35, 0, -7.1, Math.PI / 2, () => settle(k, 3.96, '#9a6745'))
+        k.at(12.44, 0, -4.22, 0, () => settle(k, 4.82, '#456056'))
+        k.at(8.394, 1.806, -6.113, -Math.PI / 2, () => breweryMirror(k, 2.431, 'THE PETERSFIELD'))
+        // Brass sconces and framed prints follow the long Hooper Street bench.
+        for (const [i, tint] of ['#798892', '#a87c4f', '#8d5748'].entries()) {
+          const x = 10.79 + i * 1.647
+          k.box(x, 1.806, -4.301, 1.133, 0.873, 0.055, paint)
+          k.box(x, 1.806, -4.267, 1.037, 0.777, 0.019, '#e0d2b3')
+          k.box(x, 1.806, -4.251, 0.85, 0.597, 0.017, tint)
+          k.cyl(x + 0.201, 1.904, -4.237, 0.127, 0.127, 0.022, '#eac888', 9, Math.PI / 2)
+          k.tri([x - 0.421, 1.517, -4.228], [x + 0.421, 1.517, -4.228], [x - 0.135, 1.867, -4.228], paint)
+        }
+        for (const x of [9.19, 15.55]) {
+          k.box(x, 1.671, -4.176, 0.067, 0.073, 0.337, 'metal:#bc8844')
+          k.cyl(x, 1.809, -4.043, 0.105, 0.157, 0.286, 'light:#efcf91', 8)
+        }
+        k.at(16.25, 0, -2.38, -Math.PI / 2, () => hearth(k, 2.83, '#895742'))
+        for (const [x, z, yaw] of [
+          [1.83, -2.35, 0.32],
+          [1.62, -6.14, 1.57],
+          [1.62, -8.32, 1.57],
+          [5.86, -1.65, 0.27],
+          [8.52, -2.37, 1.57],
+          [11.2, -2.9, 0],
+          [13.68, -2.9, 0],
+        ]) {
+          k.at(x, 0, z, yaw, () => roundTable(k, '#6b3f32'))
+          pendant(k, x, z, 2.83, 'metal:#bc8844')
+        }
+      })
       const rear: Bands = [[99, gault]]
       wall(k, s, E, NE, { tops: eaves, bands: rear })
       const back = opening(3.2, 0.9, 3.6, 5.1),

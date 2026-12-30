@@ -3,6 +3,8 @@ import { streetThreshold } from '../coreFrontage'
 import { walks } from '../coveredWalks'
 import type { Kit } from '../kit'
 import type { BuildingDetail, Elevation } from './types'
+import { counter, lining } from './displayJoinery'
+import { espresso } from './marketStreetDisplays'
 import { marketBlind, marketSash } from './marketJoinery'
 
 // https://www.amorino.com/en/stores/amorino-cambridge
@@ -29,7 +31,61 @@ function medallion(k: Kit) {
 function shop(k: Kit, w: number) {
   const edge = w / 2 - 0.335
   const pane = edge - 0.337
-  k.box(0, 1.36, 0.033, w, 2.72, 0.084, 'cafeWindow:#946d51')
+  // The passage takes the west strip of the lower footprint. The
+  // worktop behind this opening stops short of the passage wall.
+  k.at(0, 0.135, 0.056, 0, () => {
+    lining(k, w - 1.193, 2.554, 4.089, '#c39c73', '#b2906c')
+    k.at(0.061, 0, -2.831, 0, () => {
+      counter(k, 3.178, '#825537', marble)
+      k.at(-0.794, 0.94, 0, 0, () => espresso(k, ink, marble))
+    })
+    for (const x of [-1.18, 0, 1.18]) {
+      k.box(x, 1.832, -3.958, 1.072, 0.941, 0.073, ink)
+      k.box(x, 2.166, -3.911, 0.572, 0.035, 0.029, caramel)
+      for (let j = 0; j < 6; j++) {
+        const y = 2.031 - j * 0.091
+        k.box(x - 0.112, y, -3.912, j % 2 ? 0.527 : 0.651, 0.018, 0.024, marble)
+        k.box(x + 0.353, y, -3.912, 0.126, 0.018, 0.024, caramel)
+      }
+    }
+    // A stepped macaron cabinet against the passage wall. Both display
+    // rows face the queue and remain below the sightline to the back bar.
+    k.at(-1.876, 0, -1.327, Math.PI / 2, () => {
+      k.box(0, 0.439, 0, 1.584, 0.878, 0.414, '#895635')
+      for (let i = -6; i <= 6; i++) k.box(i * 0.119, 0.477, 0.209, 0.072, 0.776, 0.024, bronze)
+      k.box(0, 0.903, 0, 1.611, 0.05, 0.464, marble)
+      k.box(0, 1.222, 0, 1.61, 0.028, 0.465, bronze)
+      k.box(0, 1.197, 0.167, 1.533, 0.018, 0.064, '!#ffe3ae')
+      for (const s of sides) k.box(s * 0.784, 1.068, 0.202, 0.024, 0.288, 0.026, bronze)
+      const flavours = ['#ae6644', '#ce7085', '#97ad50', '#deb141', '#6d4833']
+      for (let row = 0; row < 2; row++) {
+        const z = 0.1 - row * 0.18
+        const height = 0.032 + row * 0.103
+        k.box(0, 0.928 + height / 2, z, 1.508, height, 0.171, ink)
+        for (let i = -6; i <= 6; i++) {
+          const x = i * 0.111
+          const shell = flavours[(Math.floor((i + 6) / 3) + row * 2) % flavours.length]
+          const y = 0.96 + height
+          k.cyl(x, y, z, 0.048, 0.048, 0.064, shell, 8)
+          k.cyl(x, y, z, 0.05, 0.05, 0.018, marble, 8)
+        }
+      }
+    })
+    // Set the cone rack and additional pans behind the fluted cabinet.
+    k.box(1.064, 0.41, -0.396, 1.942, 0.82, 0.84, '#a17146')
+    k.box(1.064, 0.836, -0.396, 1.982, 0.032, 0.85, marble)
+    for (let j = 0; j < 6; j++) {
+      const x = 0.293 + j * 0.305
+      k.box(x, 0.884, -0.276, 0.295, 0.064, 0.419, 'metal:#cbc3aa')
+      k.ball(x, 0.917, -0.276, 0.13, 0.079, 0.181, ['#a4ad62', '#b75956', '#f4d69d'][j % 3])
+    }
+    k.box(1.039, 1.04, -0.679, 1.772, 0.381, 0.149, bronze)
+    for (let i = -4; i <= 4; i++) {
+      const x = 1.039 + i * 0.189
+      k.cyl(x, 1.417, -0.681, 0.073, 0.015, 0.374, '#ce8746', 9)
+      for (const y of [1.56, 1.602]) k.cyl(x, y, -0.681, 0.078, 0.077, 0.021, '#efbb6e', 9)
+    }
+  })
   k.box(0, 0.067, 0.163, w, 0.135, 0.354, 'metal:#a2a2a2')
   for (const s of sides) {
     const x = s * edge
@@ -61,7 +117,14 @@ function shop(k: Kit, w: number) {
   k.rod(-edge, 3.612, 0.358, -edge, 3.612, 0.956, 0.033, ink)
   for (const s of sides) k.at(-edge, 3.321, 0.898, (s * Math.PI) / 2, () => medallion(k))
 
-  // Open left leaf, fluted oak counter behind the two right glazed panels.
+  // Keep the left leaf closed in the same opening, opposite the
+  // fluted oak counter behind the two right glazed panels.
+  for (const s of sides) {
+    k.box((s * pane) / 2, 1.389, 0.333, pane, 2.526, 0.009, 'plateGlass:#ab9f91')
+    k.box(-pane / 2, 1.39 + s * 1.233, 0.314, pane, 0.089, 0.101, ink)
+  }
+  k.cyl(-0.182, 1.195, 0.408, 0.023, 0.023, 0.686, bronze, 8)
+  for (const y of [0.9, 1.49]) k.box(-0.182, y, 0.376, 0.042, 0.04, 0.074, bronze)
   k.box(pane / 2, 0.547, 0.139, pane, 0.847, 0.117, '#a17146')
   for (let i = 0; i < 5; i++) k.box(pane / 2, 0.243 + 0.156 * i, 0.213, pane, 0.138, 0.05, '#d2a97a')
   k.box(pane / 2, 0.944, 0.178, pane, 0.056, 0.214, marble)
@@ -179,6 +242,7 @@ export default {
   id: 'w1288730354',
   name: 'Amorino · 9 Market Street',
   view: [175.4, -225.28, 172.27, -231.615, 3.11],
+  shopOpenings: [{ from: [175.28, -232.92], to: [170.25, -230.74], head: 2.695, span: [0.105, 0.895] }],
   wall: 'stock:#d5c7a7',
   roof: 'slate:#827d7a',
   extra(k, building, h) {
@@ -192,8 +256,8 @@ export default {
     }
     if (a[0] !== 168.14 || b[0] !== 175.28) return false
     // The short western section of the survey sits over the passage.
-    const passage = 2.30
-    k.box((passage - w) / 2, 3.635, 0.032, passage, .54, 0.083, 'stock:#d5c7a7')
+    const passage = 2.3
+    k.box((passage - w) / 2, 3.635, 0.032, passage, 0.54, 0.083, 'stock:#d5c7a7')
     k.at(passage / 2, 0, 0, 0, () => shop(k, w - passage))
     for (let bay = -1; bay <= 1; bay++) {
       const x = (bay * w) / 3

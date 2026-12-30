@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Lloyds Bank",
@@ -9,12 +12,14 @@
   ],
   "issues": [
     "Verbcatcher’s photograph of 7 February 2020 at https://commons.wikimedia.org/wiki/File:Lloyds_Bank,_Sidney_Street,_Cambridge.jpg shows the door open, the upper lights, roof and clock face. The model retains the existing Lloyds identification and uses the closed-door state.",
-    "Only the main Sidney Street wall has been remodelled. Portal depth, timber panels, stone carvings, figure, clock hands, curtains, brick and stone courses are estimates from these views. The three dials use the same fixed time. The adjoining annexe and side return retain separate photographic surfaces."
+    "Only the main Sidney Street wall has been remodelled. Portal depth, timber panels, stone carvings, figure, clock hands, curtains, brick and stone courses are estimates from these views. The three dials use the same fixed time. The adjoining annexe and side return retain separate photographic surfaces.",
+    "Lloyds Bank — The timber portal stays closed and the arched windows retain partial privacy blinds. The shallow room behind them has estimated walnut panelling, wall lights, suspended brass fittings and green consultation chairs. The main banking hall lies beyond the display."
   ],
   "photoViews": [
     "geograph-7209853#courts/ct-foster",
     "geograph-7209853#courts/ct-foster-4x",
     "geograph-7209853#courts/ct-foster-clock",
-    "geograph-7209853#courts/ct-foster-side"
+    "geograph-7209853#courts/ct-foster-side",
+    "geograph-7209853#shop-windows-05/lloyds-bank-551"
   ]
 }

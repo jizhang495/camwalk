@@ -2,6 +2,7 @@ import type { Vec2 } from '../../geo'
 import { pipe, plot } from '../regional/fitzroyParts'
 import { cover, light, Roof, wall } from '../regional/fitzroySouthParts'
 import { framed, fronts, iron, opening, pane, range, sash, slates, solid, sooty, white } from '../regional/burleighParts'
+import { arthurRank, cambridgeNails } from './burleighWestDisplays'
 import type { BuildingDetail } from './types'
 
 // 54 to 56 Burleigh Street: old two-storey houses with a row of later shops built
@@ -73,13 +74,18 @@ const model: BuildingDetail = {
         k,
         p,
         [
-          { l: 0.3, r: 5.15, goods: 'prints', trim: 'enamel:#d9d9d4', door: [2.7, 1.1], board: { low: 2.62, high: 3.5, tint: '#1f2123' } },
-          { l: 5.45, r: 10.8, goods: 'shelves', trim: 'enamel:#cfd3cb', door: [9.8, 1.2], board: { low: 2.62, high: 3.5, tint: '#3d6b50' } },
+          { l: 0.3, r: 5.15, goods: 'clear', trim: 'enamel:#d9d9d4', clearDoor: true, door: [2.7, 1.1], board: { low: 2.62, high: 3.5, tint: '#1f2123', text: 'CAMBRIDGE NAILS & SPA', ink: '#f2ebe7', at: [2.73, 3.06, 4.15, 0.42] } },
+          { l: 5.45, r: 10.8, goods: 'clear', trim: 'enamel:#cfd3cb', clearDoor: true, door: [9.8, 1.2], board: { low: 2.62, high: 3.5, tint: '#3d6b50', text: 'Arthur Rank Hospice Charity', ink: '#f8f7e8', at: [8.12, 3.06, 4.68, 0.43] } },
           { l: 11.25, r: 16.15, goods: 'home', trim: grey, door: [14.45, 1.15], board: { low: 2.55, high: 3.72, tint: '#26304a', text: 'BARHAM & SONS', ink: '#eef0f2', at: [13.7, 3.2, 3, 0.42], font: 'Georgia,serif' }, over: [11.05, 16.35] },
         ],
         head,
         grey
       )
+      // The left party wall tapers in behind No. 54. Line the return
+      // beside the frame, keeping the rear of the room within it.
+      k.box(0.382, 1.3, -0.412, 0.164, 2.7, 0.12, '#efece6')
+      k.at(2.81, p.grade(2.7) + 0.044, -0.36, 0, () => cambridgeNails(k))
+      k.at(8.12, p.grade(9.8) + 0.057, -0.36, 0, () => arthurRank(k))
       for (const [x, y] of [[11.55, 3.35], [11.75, 3.5], [11.9, 3.3]]) k.box(x, y, 0.126, 0.24, 0.1, 0.012, 'enamel:#5f9a63', 0, 0, 0.7)
       for (const x of [15.65, 16.05]) for (const y of [2.93, 3.34]) k.box(x, y, 0.126, 0.34, 0.34, 0.012, 'enamel:#e6e8ea')
       // Stacks of the old houses.

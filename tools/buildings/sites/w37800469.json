@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "The Petersfield",
@@ -8,6 +11,8 @@
     }
   ],
   "issues": [
-    "Keith Edkins’s view of 12 May 2008, https://www.geograph.org.uk/photo/798127, shows the hipped roof and the brown brick of the east end when the house was the Backstreet Bistro. The walls to the yard are not on a photograph. Their windows are estimates. The low front beside the house closes a gap of the map and follows the photographs. Eaves and ridges come from the 2019 height survey, to about 0.2 m."
-  ]
+    "Keith Edkins’s view of 12 May 2008, https://www.geograph.org.uk/photo/798127, shows the hipped roof and the brown brick of the east end when the house was the Backstreet Bistro. The walls to the yard are not on a photograph. Their windows are estimates. The low front beside the house closes a gap of the map and follows the photographs. Eaves and ridges come from the 2019 height survey, to about 0.2 m.",
+    "The Petersfield — The corner door and both glazed fronts share an L-shaped dining room. A pub mirror, brass sconces and framed prints follow the stepped return above the Hooper Street settle. Furnishings and wall colours are inferred."
+  ],
+  "photoViews": ["commons-136710635#shop-windows-05/the-petersfield-388"]
 }

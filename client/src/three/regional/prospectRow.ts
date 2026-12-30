@@ -4,8 +4,10 @@ import type { Kit } from '../kit'
 import { areaRail, stoop } from './clarendonParts'
 import { chimney, gutter, ridgeTiles } from './earlStreetParts'
 import { streetPlate } from './emmanuelRoadParts'
+import { glazedLeaf, kiteGlass } from './kiteJoinery'
+import { company } from './kiteSalons'
 import { roundHead } from './jesusLaneHouses'
-import { both, brick, door, downpipe, floor as paving, gable, onFront, strip, wall, type Grade } from './parkerParts'
+import { both, brick, downpipe, floor as paving, gable, onFront, strip, wall, type Grade } from './parkerParts'
 import {
   buff,
   coat,
@@ -18,6 +20,7 @@ import {
   letters,
   lid,
   neck,
+  pane,
   red,
   slates,
   type Entry,
@@ -59,13 +62,18 @@ export function cornerShop(k: Kit, site: Feature) {
       // The recess with its glazed side, a door on the left and two thin iron posts in front.
       const mid = (l + r) / 2,
         step = grade(mid, z - 0.2) + 0.06
-      k.box(mid, y + 1.4, -deep - 0.03, r - l, 2.9, 0.05, '#17191b')
+      const side = r - 0.5
+      k.box(side, y + 0.32, -deep, 1, 0.66, 0.06, dark)
+      k.box(mid, y + 2.7, -deep, r - l, 0.3, 0.06, dark)
+      for (const x of [l + 0.09, r - 0.08]) k.box(x, y + 1.29, -deep, 0.17, 2.58, 0.08, dark)
+      k.box(l + 1.082, y + 1.29, -deep, 0.16, 2.58, 0.066, dark)
       for (const x of [l + 0.02, r - 0.02]) k.box(x, y + 1.4, -deep / 2, 0.05, 2.9, deep, dark)
       k.box(mid, y + 2.82, -deep / 2, r - l, 0.05, deep, dark)
       k.box(mid, step - 0.08, -deep / 2, r - l, 0.16, deep, 'stone:#9d9a92')
-      door(k, opening(l + 0.6, 0.94, step, y + 2.55, deep - 0.06), 'enamel:#202327', { light: 0.36, bars: 1, frame: dark })
-      panel(k, l + 0.6, step + 1.2, 0.06 - deep, 0.56, 1.3, 'glass:#4a4a46')
-      panel(k, r - 0.5, y + 1.6, 0.012 - deep, 0.72, 1.9, 'glass:#5c5348')
+      glazedLeaf(k, l + 0.6, step, 0.06 - deep, 0.856, y + 2.15 - step, dark, 0.56, 0.55, 1.3)
+      panel(k, l + 0.6, y + 2.35, 0.06 - deep, 0.86, 0.4, kiteGlass)
+      k.box(l + 0.6, y + 2.15, 0.077 - deep, 0.88, 0.08, 0.08, dark)
+      panel(k, side, y + 1.6, 0.012 - deep, 0.72, 1.9, kiteGlass)
       for (const v of [1.25, 1.95]) panel(k, r - 0.5, y + v, 0.02 - deep, 0.36, 0.5, '#d9dfdd')
       for (const x of [l + 0.12, r - 0.12]) k.cyl(x, y + 1.38, -0.05, 0.035, 0.035, 2.9, '#1b1d20', 8)
       pilaster(k, 0.2, y, base)
@@ -78,7 +86,11 @@ export function cornerShop(k: Kit, site: Feature) {
         for (let i = 0; i < 9; i++) {
           const a = (s > 0 ? 0 : Math.PI) + 0.7 + (i / 9) * 4.9,
             b = a + 4.9 / 9,
-            at = (t: number, q: number): Point => [mid + s * 0.98 + q * Math.cos(t), y + 3.01 + q * Math.sin(t), 0.143]
+            at = (t: number, q: number): Point => [
+              mid + s * 0.98 + q * Math.cos(t),
+              y + 3.01 + q * Math.sin(t),
+              0.143,
+            ]
           k.tri(at(a, 0.06), at(a, 0.13), at(b, 0.13), '#c6353b')
           k.tri(at(a, 0.06), at(b, 0.13), at(b, 0.06), '#c6353b')
         }
@@ -87,13 +99,24 @@ export function cornerShop(k: Kit, site: Feature) {
 
     // The corner: an arched doorway between two grey pilasters over a half round step.
     const across: [Vec2, Vec2] = [corner, [0, z]]
-    brick(k, ...across, base, high - 0.05, steel, [opening(1.06, 1.06, y + 0.12, y + 2.66, 0.55)], (o) => {
-      roundHead(k, o.x, o.head - 0.53, 0.53, 0.53, 0.55, steel, steel)
-      k.box(o.x, y + 1.4, -0.535, 1.03, 2.7, 0.05, '#17191b')
-      for (const s of both) k.box(o.x + s * 0.22, y + 1.14, -0.49, 0.42, 2, 0.05, 'enamel:#22262b')
-      for (const s of both) panel(k, o.x + s * 0.22, y + 1.5, -0.46, 0.26, 1.05, 'glass:#3b4147')
-      k.cyl(o.x, y + 0.03, 0.02, 0.72, 0.74, 0.17, 'stone:#aaa495', 20)
-    }, steel)
+    brick(
+      k,
+      ...across,
+      base,
+      high - 0.05,
+      steel,
+      [opening(1.06, 1.06, y + 0.12, y + 2.66, 0.55)],
+      (o) => {
+        roundHead(k, o.x, o.head - 0.53, 0.53, 0.53, 0.55, steel, steel)
+        k.box(o.x, y + 2.395, -0.535, 1.06, 0.53, 0.05, '#17191b')
+        for (const s of both) {
+          k.box(o.x + s * 0.485, y + 1.13, -0.51, 0.09, 2.02, 0.07, dark)
+          glazedLeaf(k, o.x + s * 0.22, y + 0.12, -0.49, 0.44, 2.01, 'enamel:#22262b', 0.26, 0.855, 1.05)
+        }
+        k.cyl(o.x, y + 0.03, 0.02, 0.72, 0.74, 0.17, 'stone:#aaa495', 20)
+      },
+      steel
+    )
     wall(k, ...across, (w) => {
       for (const s of both) pilaster(k, s * (w / 2 - 0.19), y, base)
       cornice(k, 0, w + 0.02, y)
@@ -104,12 +127,27 @@ export function cornerShop(k: Kit, site: Feature) {
     const west: [Vec2, Vec2] = [[-1.97, -8.87], corner],
       w = 5.79
     const latch = grade(-2.2, -8.1) + 0.06
-    face(k, ...west, base, high - 0.12, taupe, [
-      { x: 2.6, w: 1.3, sill: y + 0.92, head: y + 2.72, cols: 2, rows: 1, rise: 0.16, trim: '#3b4148', ledge: '#33383d' },
-    ], [])
+    brick(
+      k,
+      ...west,
+      base,
+      high - 0.12,
+      taupe,
+      [opening(2.6, 1.3, y + 0.92, y + 2.72, 0.13), opening(4.575, 1.65, y + 0.85, y + 2.75, 0.11)],
+      (o) => {
+        if (o.w === 1.3)
+          pane(
+            k,
+            o,
+            { ...o, cols: 2, rows: 1, rise: 0.16, trim: '#3b4148', ledge: '#33383d', glass: kiteGlass },
+            taupe
+          )
+      }
+    )
     wall(k, ...west, () => {
       k.box(0.72 - w / 2, (latch + y + 2.3) / 2, 0.005, 0.94, y + 2.3 - latch, 0.05, '#2a2423')
-      for (let i = -2; i <= 2; i++) k.box(0.72 - w / 2 + i * 0.17, (latch + y + 2.3) / 2, 0.033, 0.014, y + 2.2 - latch, 0.01, '#191515')
+      for (let i = -2; i <= 2; i++)
+        k.box(0.72 - w / 2 + i * 0.17, (latch + y + 2.3) / 2, 0.033, 0.014, y + 2.2 - latch, 0.01, '#191515')
       k.at(0, 0, 0.02, 0, () => {
         window(k, 3.72 - w / 2, w / 2 - 0.36, y, base)
         pilaster(k, 3.62 - w / 2, y, base)
@@ -123,6 +161,11 @@ export function cornerShop(k: Kit, site: Feature) {
     brick(k, [8.55, -9.4], [8.81, -9.93], base, high - 0.12, taupe)
     const ring: Vec2[] = [[0, z], [right, z], [8.55, -9.4], [8.81, -9.93], [-1.97, -8.87], corner]
     lid(k, ring, high - 0.3, lead)
+    const inside: Vec2[] = [[0, z], [l, z], [l, z - deep], [r, z - deep], [r, z], ...ring.slice(1)]
+    lid(k, inside, y + 0.055, '#b3977a')
+    lid(k, inside, y + 3.0, '#e8e1d5')
+    k.box(3.46, y + 1.5, -8.354, 9.98, 2.96, 0.08, '#e6dfd5')
+    k.at(0, y + 0.055, 0, 0, () => company(k))
     coping(k, ...west, high - 0.13, 'stone:#a39d91', 0.26, 0.07)
     coping(k, [8.81, -9.93], [-1.97, -8.87], high - 0.13, 'stone:#a39d91', 0.26, 0.07)
     // Red tiles end the parapet over both corners of the front.
@@ -144,15 +187,16 @@ function window(k: Kit, a: number, b: number, y: number, base: number) {
   k.box(mid, (base + y + 0.78) / 2, -0.06, w, y + 0.78 - base, 0.12, dark)
   for (const v of [0.2, 0.42, 0.64]) k.box(mid, y + v, 0.012, w - 0.16, 0.035, 0.04, '#33373d')
   k.box(mid, y + 0.82, 0.05, w, 0.1, 0.2, dark)
-  k.box(mid, y + 1.8, -0.09, w, 1.96, 0.04, '#2c2f31')
-  panel(k, mid, y + 1.8, -0.06, w - 0.06, 1.9, 'glass:#76807f', 1, 0.8)
+  panel(k, mid, y + 1.8, -0.06, w - 0.06, 1.9, kiteGlass, 1, 0.8)
   const n = Math.max(1, Math.round(w / 1.25)),
     step = w / n
   for (let i = 0; i < n; i++) {
     const x = a + (i + 0.5) * step
-    panel(k, x, y + 1.45, -0.053, step - 0.12, 1.12, '#8fa3a1', 0.95, 0.8)
-    panel(k, x, y + 2.18, -0.053, step - 0.12, 0.3, '#8b9390', 0.9, 0.8)
-    for (let j = 0; j < 5; j++) panel(k, x, y + 2.07 + j * 0.055, -0.05, step - 0.12, 0.012, '#6c7472')
+    // Privacy film below eye level, narrow slats inside the upper glass.
+    panel(k, x, y + 1.132, -0.068, step - 0.09, 0.494, '#a8b7b4', 0.95, 0.8)
+    panel(k, x, y + 1.415, -0.068, step - 0.09, 0.029, '#a8b7b4')
+    for (let j = 0; j < 9; j++)
+      panel(k, x, y + 1.932 + j * 0.047, -0.095, step - 0.09, 0.027, '#d7d6c9', 0.67, 1)
   }
   for (let i = 0; i <= n; i++) k.box(a + i * step, y + 1.82, -0.02, 0.055, 1.95, 0.08, dark)
   for (const v of [2.36, 2.76]) k.box(mid, y + v, -0.02, w, 0.06, 0.09, dark)
@@ -188,10 +232,34 @@ const slate = '#8a939d',
   leaf = '#bccab6'
 /** Middles of the openings, from the west end of the row. */
 const raised: House[] = [
-  { trim: '#e7e6e0', cap: '#3e4247', ledge: '#2d3034', windows: [1.75], door: { x: 4.95, w: 0.95, tint: 'enamel:#24272a', cap: '#3e4247', light: 0.36 } },
-  { trim: '#ece9e0', cap: leaf, ledge: leaf, windows: [7.9, 14.3], door: { x: 10.95, w: 0.95, tint: 'enamel:#cbd3c4', cap: leaf, light: 0.36 } },
-  { trim: slate, cap: slate, ledge: slate, windows: [20.75], door: { x: 17.75, w: 0.95, tint: 'enamel:#ecebe6', light: 0.02 } },
-  { trim: slate, cap: slate, ledge: slate, windows: [28.1], door: { x: 24.1, w: 0.95, tint: 'enamel:#eceef0', light: 0.02 } },
+  {
+    trim: '#e7e6e0',
+    cap: '#3e4247',
+    ledge: '#2d3034',
+    windows: [1.75],
+    door: { x: 4.95, w: 0.95, tint: 'enamel:#24272a', cap: '#3e4247', light: 0.36 },
+  },
+  {
+    trim: '#ece9e0',
+    cap: leaf,
+    ledge: leaf,
+    windows: [7.9, 14.3],
+    door: { x: 10.95, w: 0.95, tint: 'enamel:#cbd3c4', cap: leaf, light: 0.36 },
+  },
+  {
+    trim: slate,
+    cap: slate,
+    ledge: slate,
+    windows: [20.75],
+    door: { x: 17.75, w: 0.95, tint: 'enamel:#ecebe6', light: 0.02 },
+  },
+  {
+    trim: slate,
+    cap: slate,
+    ledge: slate,
+    windows: [28.1],
+    door: { x: 24.1, w: 0.95, tint: 'enamel:#eceef0', light: 0.02 },
+  },
 ]
 
 export function prospectTerrace(k: Kit, site: Feature) {
@@ -229,7 +297,8 @@ export function prospectTerrace(k: Kit, site: Feature) {
       }
       face(k, [0, 0], [west, 0], base, eaves, coat, lights, doors)
       for (const x of [rowLines[1], rowLines[2]]) strip(k, x, 0.42, 0.09, base, eaves - 0.1, coat)
-      for (const x of [12.45, rowLines[3], west - 0.2]) downpipe(k, x, 0, grade(x, 1) + 0.05, eaves - 0.1, '#dcdad3')
+      for (const x of [12.45, rowLines[3], west - 0.2])
+        downpipe(k, x, 0, grade(x, 1) + 0.05, eaves - 0.1, '#dcdad3')
       downpipe(k, west - 0.42, 0, grade(west, 1) + 0.05, eaves - 0.1, '#7d8a97')
       hood(k, 17.75, y + 3.72)
       streetPlate(k, 0.95, y + 4.42, 1.3, 'PROSPECT ROW')
@@ -278,7 +347,12 @@ export function prospectTerrace(k: Kit, site: Feature) {
         base,
         cottage,
         coat,
-        [plastic(2.7, 0.9, 3.5, 4.95), plastic(2.8, 1.05, 0.95, 2.5), plastic(6.9, 1, 3.5, 4.95), plastic(7, 1.2, 0.95, 2.55)],
+        [
+          plastic(2.7, 0.9, 3.5, 4.95),
+          plastic(2.8, 1.05, 0.95, 2.5),
+          plastic(6.9, 1, 3.5, 4.95),
+          plastic(7, 1.2, 0.95, 2.55),
+        ],
         [
           { x: 1.05, w: 0.92, floor: q, head: q + 2.3, tint: 'enamel:#e8e6e0', light: 0.28 },
           { x: 5.1, w: 0.92, floor: s, head: s + 2.3, tint: 'enamel:#3a4650', light: 0.28 },
@@ -295,7 +369,14 @@ export function prospectTerrace(k: Kit, site: Feature) {
           drop = (b - d) / (deep - mid),
           c = b - drop * (back - mid)
         slope(k, slates, [l, a - 0.18 * rise, 0.18], [r, a - 0.18 * rise, 0.18], [r, b, -mid], [l, b, -mid])
-        slope(k, slates, [r, c - 0.15 * drop, -back - 0.15], [l, c - 0.15 * drop, -back - 0.15], [l, b, -mid], [r, b, -mid])
+        slope(
+          k,
+          slates,
+          [r, c - 0.15 * drop, -back - 0.15],
+          [l, c - 0.15 * drop, -back - 0.15],
+          [l, b, -mid],
+          [r, b, -mid]
+        )
         ridgeTiles(k, l, r, mid, b)
         const line: [number, number][] = [
           [0, a - 0.05],
@@ -303,7 +384,14 @@ export function prospectTerrace(k: Kit, site: Feature) {
           [back, c - 0.05],
         ]
         gable(k, [r, 0], [r, -back], base, line, ends[1])
-        gable(k, [l, -back], [l, 0], base, line.map(([d, v]): [number, number] => [back - d, v]).reverse(), ends[0])
+        gable(
+          k,
+          [l, -back],
+          [l, 0],
+          base,
+          line.map(([d, v]): [number, number] => [back - d, v]).reverse(),
+          ends[0]
+        )
       }
       const render = 'plaster:#c9c2b2'
       roof(0, three, [eaves + 0.04, y + 8.32, y + 6.5], deep, [coat, gault])
@@ -353,9 +441,11 @@ function hood(k: Kit, x: number, y: number) {
   slope(k, zinc, d, a, p)
   k.tri(a, b, c, '#8f938f')
   k.tri(a, c, d, '#8f938f')
-  for (let i = 0; i < 9; i++) k.cyl(x - w + ((i + 0.5) / 9) * 2 * w, y - 0.02, out, 0.094, 0.094, 0.02, '#8d959b', 10, Math.PI / 2)
+  for (let i = 0; i < 9; i++)
+    k.cyl(x - w + ((i + 0.5) / 9) * 2 * w, y - 0.02, out, 0.094, 0.094, 0.02, '#8d959b', 10, Math.PI / 2)
   for (const s of both)
-    for (let i = 0; i < 4; i++) k.cyl(x + s * w, y - 0.02, ((i + 0.5) / 4) * out, 0.1, 0.1, 0.02, '#8d959b', 10, 0, 0, Math.PI / 2)
+    for (let i = 0; i < 4; i++)
+      k.cyl(x + s * w, y - 0.02, ((i + 0.5) / 4) * out, 0.1, 0.1, 0.02, '#8d959b', 10, 0, 0, Math.PI / 2)
   for (const s of both) {
     k.box(x + s * 0.66, y - 0.3, 0.05, 0.07, 0.62, 0.09, '#6b737b')
     k.rod(x + s * 0.66, y - 0.55, 0.08, x + s * 0.66, y - 0.06, 0.6, 0.026, '#6b737b', 6)
@@ -389,19 +479,26 @@ function rears(k: Kit, base: number, y: number, grade: Grade) {
       base,
       y + top,
       tint,
-      Array.from({ length: n }, (_, i): Light => ({
-        x: ((i + 0.5) / n) * (r - l),
-        w: 0.92,
-        sill: y + top - 1.75,
-        head: y + top - 0.25,
-        cols: 3,
-        rows: 2,
-      })).filter(({ x, sill }) => !wings.some(([a, b, , h, v]) => r - x > a - 0.5 && r - x < b + 0.5 && sill < y + (v ?? h) + 0.2))
+      Array.from(
+        { length: n },
+        (_, i): Light => ({
+          x: ((i + 0.5) / n) * (r - l),
+          w: 0.92,
+          sill: y + top - 1.75,
+          head: y + top - 0.25,
+          cols: 3,
+          rows: 2,
+        })
+      ).filter(
+        ({ x, sill }) =>
+          !wings.some(([a, b, , h, v]) => r - x > a - 0.5 && r - x < b + 0.5 && sill < y + (v ?? h) + 0.2)
+      )
     )
   }
   for (const [l, r, to, low, ridge, tint] of wings) {
     // The last low room fills the corner behind No. 5.
-    const near = r === 37.75 ? row.short[1] : l === 27.36 ? back(11.65) : l > 22 && l < 27 ? row.short[0] : deep,
+    const near =
+        r === 37.75 ? row.short[1] : l === 27.36 ? back(11.65) : l > 22 && l < 27 ? row.short[0] : deep,
       top = y + low,
       w = r - l,
       mid = (l + r) / 2,
@@ -421,11 +518,36 @@ function rears(k: Kit, base: number, y: number, grade: Grade) {
       const drop = ((ridge - low) / (w / 2)) * 0.12
       for (const s of both) {
         const u = s < 0 ? l - 0.12 : r + 0.12
-        slope(k, slates, [u, top - drop + 0.03, -near], [u, top - drop + 0.03, -to - 0.1], [mid, y + ridge + 0.03, -to - 0.1], [mid, y + ridge + 0.03, -near])
+        slope(
+          k,
+          slates,
+          [u, top - drop + 0.03, -near],
+          [u, top - drop + 0.03, -to - 0.1],
+          [mid, y + ridge + 0.03, -to - 0.1],
+          [mid, y + ridge + 0.03, -near]
+        )
       }
-      gable(k, [r, -to], [l, -to], top - 0.02, [[0, top], [w / 2, y + ridge], [w, top]], tint)
+      gable(
+        k,
+        [r, -to],
+        [l, -to],
+        top - 0.02,
+        [
+          [0, top],
+          [w / 2, y + ridge],
+          [w, top],
+        ],
+        tint
+      )
     } else
-      slope(k, lead, [l - o, top + 0.02, -to - o], [r + o, top + 0.02, -to - o], [r + o, top + 0.2, -near], [l - o, top + 0.2, -near])
+      slope(
+        k,
+        lead,
+        [l - o, top + 0.02, -to - o],
+        [r + o, top + 0.02, -to - o],
+        [r + o, top + 0.2, -near],
+        [l - o, top + 0.2, -near]
+      )
   }
 
   // The two-storey wing behind 6, with a plain gable to the north.
@@ -441,15 +563,40 @@ function rears(k: Kit, base: number, y: number, grade: Grade) {
     { x: 1.8, w: 0.95, sill: y + 3.4, head: y + 4.7, cols: 1, rows: 1 },
     { x: 1.8, w: 1, sill: y + 1, head: y + 2.3, cols: 1, rows: 1 },
   ])
-  face(k, [l, -to], [l, -row.short[1]], base, top, coat, [{ x: 2.4, w: 0.9, sill: y + 3.5, head: y + 4.7, cols: 1, rows: 1 }], [
-    { x: 4.2, w: 0.9, floor: grade(41.5, -9) + 0.08, head: y + 2.2, tint: 'enamel:#4d564f', light: 0.02 },
-  ])
-  gable(k, [r, -to], [l, -to], top - 0.02, [[0, top], [(r - l) / 2, peak], [r - l, top]], coat)
+  face(
+    k,
+    [l, -to],
+    [l, -row.short[1]],
+    base,
+    top,
+    coat,
+    [{ x: 2.4, w: 0.9, sill: y + 3.5, head: y + 4.7, cols: 1, rows: 1 }],
+    [{ x: 4.2, w: 0.9, floor: grade(41.5, -9) + 0.08, head: y + 2.2, tint: 'enamel:#4d564f', light: 0.02 }]
+  )
+  gable(
+    k,
+    [r, -to],
+    [l, -to],
+    top - 0.02,
+    [
+      [0, top],
+      [(r - l) / 2, peak],
+      [r - l, top],
+    ],
+    coat
+  )
   face(k, [l, -deep], [r, -deep], y + 4.9, y + 5.5, coat)
   const drop = ((peak - top) / ((r - l) / 2)) * 0.14
   for (const s of both) {
     const u = s < 0 ? l - 0.14 : r + 0.14
-    slope(k, slates, [u, top - drop + 0.03, 0.6 - deep], [u, top - drop + 0.03, -to - 0.12], [mid, peak + 0.03, -to - 0.12], [mid, peak + 0.03, 0.6 - deep])
+    slope(
+      k,
+      slates,
+      [u, top - drop + 0.03, 0.6 - deep],
+      [u, top - drop + 0.03, -to - 0.12],
+      [mid, peak + 0.03, -to - 0.12],
+      [mid, peak + 0.03, 0.6 - deep]
+    )
   }
   k.box(mid, peak + 0.05, -(deep - 0.6 + to) / 2, 0.2, 0.09, to - deep + 0.7, 'slate:#6d6b69')
   k.at(r, 0, -to, Math.PI / 2, () => {

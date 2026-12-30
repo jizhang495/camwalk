@@ -198,6 +198,8 @@ function elevation(k: Kit, w: number, base: number, front: boolean) {
 export default {
   id: 'w5094872',
   name: 'Cambridge Guildhall',
+  // The eastern wing already supplies its own brick backing.
+  shopOpenings: [{ from: [115.91, -39.06], to: [135.14, -50.29], span: [0.173, 0.686], head: 2.98 }],
   aliases: ['guildhall', 'guild hall', 'cambridge guild hall'],
   view: [91, -120, 121, -107, 9.275],
   wall: brick,

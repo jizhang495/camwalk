@@ -16,7 +16,9 @@ import { joinery } from './regional/streetStudies'
 import { paintOtherHome } from './regional/otherHomes'
 import { paintCivic } from './regional/civic'
 import { paintWorkplace } from './regional/workplaces'
-import { arcadeReturn, paintRow } from './regional/parade'
+import { arcadeReturn, paintRow, type ShopRoom } from './regional/parade'
+import { cambsAntiques, hiveAntiques } from './blocks/dalesAntiques'
+import { paintCastle, periLeft, periRight, yori } from './regional/stAndrewDisplays'
 import { paintStructure } from './regional/structures'
 import { garageRoof, paintGarage } from './regional/garages'
 import { pavedFront, shopPaving } from './regional/shopPaving'
@@ -26,6 +28,14 @@ import { suburbanHomes } from './regional/suburbanHome'
 import { flatBlocks } from './regional/homeBlockPaint'
 import { estate } from './regional/estatePlan'
 import { scenery } from './regional/scenery'
+
+// Keep drawing code out of the street surveys used by navigation.
+const paradeRooms: Record<string, ShopRoom[]> = {
+  w134415814: [hiveAntiques],
+  w134415817: [cambsAntiques],
+  w191568704: [yori],
+  w191568710: [periLeft, periRight],
+}
 
 const duplicates = duplicateOutlines(region.buildings)
 // No front opens on to a neighbour. Towards a model a wall keeps its windows,
@@ -107,10 +117,15 @@ export function regionalBuilding(k: Kit, footprint: Feature, front?: Vec2, pavem
       k.at(x, 0, z, yaw, () => {
         const profile = k.scope === 'building' || bottom > 0 ? undefined : wallProfile(a, v, level, bottom)
         const base = profile?.base ?? bottom
-        if (!model?.shopOpenings || !shopBacking(k, model.shopOpenings, a, v, base, h, tint))
+        const start = ring === loop ? a : v
+        const shops = parade && start === b.points[parade.edge]
+        const rooms = shops ? paradeRooms[b.id] : undefined
+        // The Castle faces the adjoining wall of its parade.
+        const castle = b.id === 'w1429763147' && start === b.points[3]
+        const openings = rooms || castle ? [{ from: a, to: v, head: 2.755 }] : model?.shopOpenings
+        if (!openings || !shopBacking(k, openings, a, v, base, h, tint))
           k.box(0, (h + base) / 2, -0.1, w + 0.04, h - base, 0.2, tint)
         const face: StreetElevation = { a, b: v, w, h, x, z, yaw, joinery: windows }
-        const start = ring === loop ? a : v
         if (start === paved) terrain(k, () => shopPaving(k, b.id, face))
         if (model?.facade?.(k, face)) return
         if (sharedWalls.has(start)) return
@@ -119,9 +134,10 @@ export function regionalBuilding(k: Kit, footprint: Feature, front?: Vec2, pavem
         const facade = start === front
         // Even a level road can have a raised pavement at the door.
         // Allow one masonry course of variation on secondary walls.
-        const shops = parade && start === b.points[parade.edge]
-        if (profile && !model) face.ground = groundFloor(face, level, profile, facade || shops ? 0 : 0.075)
-        if (shops) return paintRow(k, face, parade, floors, id, parade.frontGable && cap ? rise : 0)
+        if (profile && !model)
+          face.ground = groundFloor(face, level, profile, facade || shops || castle ? 0 : 0.075)
+        if (castle) return paintCastle(k, face, floors)
+        if (shops) return paintRow(k, face, parade, floors, id, parade.frontGable && cap ? rise : 0, rooms)
         if (!model && b.id === 'w172147515' && loop === b.points) {
           const edge = loop.indexOf(start)
           if (edge >= 2 && edge <= 6) return arcadeReturn(k, face, edge === 4)

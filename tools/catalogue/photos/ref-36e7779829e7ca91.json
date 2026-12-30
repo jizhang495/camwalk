@@ -1,0 +1,138 @@
+{
+  "id": "ref-36e7779829e7ca91",
+  "url": "https://forge-cp.com/wp-content/uploads/2025/03/Forge-Caffe-Nero-Cambridge-Brochure.pdf#page=6",
+  "views": {
+    "shop-windows-05/tk-maxx-229": {
+      "name": "TK Maxx, 12–13 Market Street",
+      "targets": [
+        "w1288730358"
+      ],
+      "cameraBlock": "B516",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [152.463,-215.05],
+        "view": [150.5,-220.978],
+        "heading": 341.6782092515047,
+        "pitch": 0.17,
+        "vfov": 63.96381588969621,
+        "zoom": 1.2288431423613018,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.145825995627213
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "070791462692bdd014f7abbb97f7e4faa37c1274caf8834a2846608b7cf04726",
+          "elevation": 3.4658259956272133,
+          "at": "2026-12-30T22:39:18.875Z"
+        },
+        {
+          "version": "after",
+          "sha256": "6b2e277cbde96071875580dbeeeefc9bfd18de42cc034e106cb38020933ee8d4",
+          "elevation": 3.4658259956272133,
+          "at": "2026-12-30T22:46:45.037Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "9ca5d1387ce842683dc9ba5a19384810d8a6ac8f4b75c9ed7add52b879ca78c5",
+          "elevation": 3.4658259956272133,
+          "at": "2026-12-30T23:45:43.981Z"
+        }
+      ],
+      "review": {
+        "observation": "The entrance posts frame stepped handbag and beauty counters. Timber flooring leads to rails, boxed stock and a curtained fitting area, with another rail above the balcony. Internal layout and stock are illustrative. The adjacent stationer remains unchanged."
+      }
+    },
+    "shop-windows-05/caffe-nero-230": {
+      "name": "Caffè Nero, 11 Market Street",
+      "targets": [
+        "w1288730358"
+      ],
+      "cameraBlock": "B495",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [161.516,-219.833],
+        "view": [158.047,-224.761],
+        "heading": 324.8568799896171,
+        "pitch": 0.063,
+        "vfov": 62.1311099460931,
+        "zoom": 1.2737431802552723,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.023656210839749
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "92fd009485f9a03710f6ef5c4b527983ef2df4ca15131a116886d1fa425e58f8",
+          "elevation": 3.3436562108397494,
+          "at": "2026-12-30T22:39:20.721Z"
+        },
+        {
+          "version": "after",
+          "sha256": "72b0129b052efe5294164f9670081d43fc5c3c8e11ff484122e01e8fa9dc6f6e",
+          "elevation": 3.3436562108397494,
+          "at": "2026-12-30T22:46:46.935Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "2ee4907645a8f7d111a178f87f5ff0a1d48a292ea69e87478ab52976dfe4ddee",
+          "elevation": 3.3436562108397494,
+          "at": "2026-12-30T23:45:45.858Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2025 brochure establishes the frontage. The pastry case and window bar flank a view into a timber café with framed landscapes, grinder, espresso machine and menu boards. Seating, pictures and equipment are estimates."
+      }
+    },
+    "shop-windows-05/taco-bell-231": {
+      "name": "Taco Bell, 10 Market Street",
+      "targets": [
+        "w1288730358"
+      ],
+      "cameraBlock": "B495",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [167.254,-222.944],
+        "view": [164.962,-228.227],
+        "heading": 336.54665874232984,
+        "pitch": 0.066,
+        "vfov": 60.2127346673136,
+        "zoom": 1.3233695379275556,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 4.96626253092289
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0d3c7da9f5a96c631443848e5b594eeb0941256afc9d5c398e9380abd5c5d21c",
+          "elevation": 3.2862625309228903,
+          "at": "2026-12-30T22:39:22.745Z"
+        },
+        {
+          "version": "after",
+          "sha256": "8cb327d5cf00bbea1bd411e41a7a6df4996faa3de8e541cd86110e3501af59f6",
+          "elevation": 3.2862625309228903,
+          "at": "2026-12-30T22:46:49.022Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "217ab9124aa350afe20f2a43f8a4863664773bb43dc14565d16d7a51542647fd",
+          "elevation": 3.2862625309228903,
+          "at": "2026-12-30T23:45:47.799Z"
+        }
+      ],
+      "review": {
+        "observation": "The poster and offset doors frame violet booths with timber tables, staggered order screens and a collection counter with paper bags. The 2025 particulars establish the row. The seating, graphics and fitting positions are estimates."
+      }
+    }
+  }
+}

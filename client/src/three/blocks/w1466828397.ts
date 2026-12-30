@@ -1,3 +1,8 @@
+import type { Kit } from '../kit'
+import { lattice } from '../regional/regentShopParts'
+import { opening } from './botolphMasonry'
+import { bistro, lining as room } from './displayJoinery'
+import { brassPendant, pubBar } from './stAndrewBar'
 import type { BuildingDetail } from './types'
 import { glazedEntrance } from './shopDisplays'
 import { type Hole, band, lining, panel, pierced } from '../regional/libraryParts'
@@ -12,6 +17,54 @@ const brick = 'brick:#a45c44',
   metal = 'metal:#3c4240'
 const brass = 'metal:#b29255',
   enamel = '#293c37'
+// The stalls bar is on the right beyond the front tables. The cinema
+// stairs on either side have independent entrances outside this room.
+// https://www.pubsgalore.co.uk/pubreviews/54614/
+function stalls(k: Kit, ceiling: number) {
+  room(k, 15.194, ceiling, 6.39, '#dabb86', '#764837')
+  k.at(4.854, 0, -4.861, 0, () => pubBar(k, 4.917, '#633628'))
+  k.sign(4.853, 2.693, -6.331, 2.44, 0.41, 'REAL ALES', enamel, '#e4c690')
+  // Stepped mirrored panel between booths and bar, on the axis of
+  // the cinema entrance. Return dado rails along both side walls.
+  k.box(0.137, 0.566, -6.299, 4.011, 1.132, 0.106, '#603f33')
+  k.box(0.137, 1.145, -6.237, 4.011, 0.054, 0.133, brass)
+  for (let i = -2; i <= 2; i++) {
+    const x = 0.137 + i * 0.478
+    const h = 1.564 - Math.abs(i) * 0.237
+    k.box(x, 1.292 + h / 2, -6.297, 0.478, h, 0.116, enamel)
+    k.box(x, 1.292 + h / 2, -6.228, 0.407, h - 0.126, 0.034, 'glass:#786e62')
+    k.box(x, 1.292 + h, -6.216, 0.481, 0.055, 0.07, brass)
+  }
+  for (const s of [-1, 1]) {
+    k.box(7.528 * s, 0.549, -3.147, 0.077, 1.098, 6.254, '#603f33')
+    k.box(7.469 * s, 1.113, -3.147, 0.093, 0.061, 6.254, brass)
+    const u = 0.137 + s * 1.639
+    k.box(u, 1.96, -6.274, 0.214, 0.808, 0.138, enamel)
+    k.box(u, 2.044, -6.157, 0.137, 0.465, 0.123, 'light:#ffdf9e')
+    for (const x of [3.05, 6.1]) {
+      k.at(s * x, 0, -1.53, 0, () => {
+        bistro(k, '#824b36', '#883932')
+        brassPendant(k, ceiling, enamel)
+      })
+    }
+    // Brass bands on the paired columns between the seating bays.
+    k.box(4.588 * s, ceiling / 2, -2.436, 0.384, ceiling, 0.394, enamel)
+    for (const y of [0.177, 2.943, 3.061]) k.box(4.588 * s, y, -2.436, 0.437, 0.061, 0.447, brass)
+    k.box(s * 1.466, 0.004, -3.488, 0.041, 0.008, 5.479, '#d3a357')
+  }
+  for (const x of [-5.968, -3.153]) {
+    k.box(x, 0.831, -6.061, 2.451, 1.662, 0.411, '#742f32')
+    k.box(x, 0.249, -5.572, 2.452, 0.498, 0.603, '#ad6e4d')
+    k.box(x, 0.386, -4.824, 0.149, 0.772, 0.142, metal)
+    k.box(x, 0.777, -4.824, 1.634, 0.072, 0.757, '#8c4d33')
+    k.box(x, 2.434, -6.291, 2.313, 1.182, 0.087, enamel)
+    for (const s of [-1, 1]) {
+      k.box(x + s * 0.587, 2.434, -6.235, 0.736, 0.736, 0.037, brass, 0, 0, 0.785)
+      k.box(x + s * 0.587, 2.434, -6.203, 0.605, 0.605, 0.034, '#924535', 0, 0, 0.785)
+    }
+  }
+}
+
 const regal: BuildingDetail = {
   id: 'w1466828397',
   name: 'The Regal',
@@ -27,6 +80,8 @@ const regal: BuildingDetail = {
       const { w } = face,
         holes: Hole[] = []
       if (i === 9) {
+        const floor = threshold(k, site, face, 0) + 0.017
+        k.at(0, floor, -0.187, 0, () => stalls(k, 3.561 - floor))
         // The paired limestone blades double up near the outer bays.
         for (let j = -2; j <= 2; j++) {
           const x = j * 2.62
@@ -55,10 +110,13 @@ const regal: BuildingDetail = {
             const opening: Hole = [x - 1.31, x + 1.31, y, 3.5]
             holes.push(opening)
             lining(k, opening, 0, -0.56, side ? stone : enamel)
-            k.at(x, y, -0.56, 0, () => glazedEntrance(k, 2.62, 3.5 - y, side ? metal : enamel, true))
+            k.at(x, y, -0.56, 0, () => glazedEntrance(k, 2.62, 3.5 - y, side ? metal : enamel, true, !side))
             k.box(x, y - 0.022, -0.143, 2.66, 0.065, 0.84, stone)
           } else {
-            grid(k, holes, [x - 1.35, x + 1.35, 0.52, 3.48], 3, 3, enamel, enamel, 'glass:#4c5353', 0.2)
+            const light: Hole = [x - 1.35, x + 1.35, 0.52, 3.48]
+            holes.push(light)
+            lining(k, light, 0, -0.2, enamel)
+            lattice(k, opening(x, 2.7, 0.52, 3.48, 0.2), 3, 3, enamel, 'plateGlass:#a1b7be')
             band(k, x - 1.39, x + 1.39, 0.11, 0.5, 0.07, enamel)
             band(k, x - 1.41, x + 1.41, 0.48, 0.55, 0.12, brass)
           }

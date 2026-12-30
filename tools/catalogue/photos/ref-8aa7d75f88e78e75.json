@@ -1,0 +1,51 @@
+{
+  "id": "ref-8aa7d75f88e78e75",
+  "url": "https://www.slievemore.com/kiltane-retail/cambridge-20-kings-parade",
+  "views": {
+    "shop-windows-05/kiltane-378": {
+      "name": "Kiltane, 20 King’s Parade",
+      "targets": [
+        "w134387870"
+      ],
+      "cameraBlock": "B544",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The operator distinguishes the two Cambridge shops and shows this branch at No. 20.",
+      "camera": {
+        "pos": [18.12,-105.39],
+        "view": [22.45,-104.915],
+        "heading": 96.2603016247034,
+        "pitch": 0.052,
+        "vfov": 56.05286221422311,
+        "zoom": 1.441527532385373,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 6.2595624923706055
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "03f42a01462b01b718385fbc4bef561124b6cbfe3782bd2bff32d210c803475b",
+          "elevation": 4.579562492370606,
+          "at": "2026-12-30T22:40:19.205Z"
+        },
+        {
+          "version": "after",
+          "sha256": "b725ac4325e9e56748a6d89df4bfd7827514ab7da078a9a30b961d6639e8e1a2",
+          "elevation": 4.579562492370606,
+          "at": "2026-12-30T22:47:52.272Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "5ee74f2832d86e473568ab7daa6aec2a3070978cdadddf6629838434d2cec488",
+          "elevation": 4.579562492370606,
+          "at": "2026-12-30T23:50:01.292Z"
+        }
+      ],
+      "review": {
+        "observation": "The April 2026 photograph of No. 19 also shows pale joinery and Harris Tweed lettering at No. 20. The tartan scarves, throws and knitwear display are estimated."
+      }
+    }
+  }
+}

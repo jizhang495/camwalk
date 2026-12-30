@@ -1,7 +1,7 @@
 import type { Kit } from './kit'
 import { masonry, opening, panel, sheet, type Opening } from './blocks/botolphMasonry'
 import { dressForm } from './blocks/displayForms'
-import { marketBlind } from './blocks/marketJoinery'
+import { counter, lining } from './blocks/displayJoinery'
 import { marksShop } from './sidneyShopPlan'
 import { windowGlass } from './wallPanel'
 
@@ -149,28 +149,44 @@ function upper(k: Kit, w: number, bankEnd: boolean) {
 // and staggered hems remain visible through the moving glass reflections.
 function rail(k: Kit, x: number, y: number, w: number, colours: string[]) {
   k.box(x, y, 0.169, w, 0.036, 0.041, metal)
-  for (const s of [-1, 1]) k.box(x + s * (w / 2 - 0.035), y, 0.091, 0.036, 0.042, 0.184, metal)
+  for (const s of [-1, 1]) {
+    const u = x + s * (w / 2 - 0.035)
+    k.box(u, y, 0.091, 0.036, 0.042, 0.184, metal)
+    k.box(u, y / 2, 0.014, 0.033, y, 0.035, metal)
+  }
   const step = (w - 0.12) / colours.length
   for (const [i, fabric] of colours.entries()) {
     const cx = x + (i + 0.5 - colours.length / 2) * step
-    const drop = 0.872 + ((i * 3) % 4) * 0.087
-    k.box(cx, y - 0.08, 0.169, 0.017, 0.168, 0.017, metal)
-    k.box(cx, y - 0.135 - drop / 2, 0.169, step * 0.933, drop, 0.218, fabric, 0, -0.216)
-    k.box(cx, y - 0.2, 0.191, step * 0.965, 0.153, 0.289, fabric, 0.329, -0.216)
-    panel(k, cx, y - 0.173, 0.348, step * 0.51, 0.025, '#d8cfbd')
+    const drop = 0.824 + ((i * 3) % 4) * 0.091
+    const shoulder = y - 0.218
+    const hem = shoulder - drop
+    // Face each sleeve towards the street, with a darker fold under
+    // the shoulder and the cuff ending short of the garment's hem.
+    panel(k, cx, y - 0.064, 0.176, 0.014, 0.128, metal)
+    k.box(cx, shoulder - drop / 2, 0.158, step * 0.9, drop, 0.237, fabric, 0, -0.216)
+    k.box(cx, y - 0.199, 0.17, step * 0.904, 0.135, 0.306, fabric, 0.284, -0.216)
+    sheet(
+      k,
+      [cx - step * 0.44, hem + 0.11, 0.296],
+      [cx + step * 0.18, hem + 0.114, 0.31],
+      [cx + step * 0.39, shoulder, 0.331],
+      [cx - step * 0.25, shoulder, 0.315],
+      fabric,
+      0.55,
+      1.17
+    )
+    panel(k, cx - 0.018, hem + 0.138, 0.316, step * 0.46, 0.021, fabric, 0.57, 0.88)
+    if (i % 3 === 1) panel(k, cx, shoulder - 0.104, 0.332, 0.041, 0.074, '#e0d5c5')
   }
 }
 
 function display(k: Kit, w: number, small: boolean) {
-  // The dark side bays frame an illuminated centre. Borrow the deep red
-  // from the main window in 5410307 without its seasonal graphics.
+  // Retain the lit dividers from 5410307 and leave a sightline behind
+  // the forms to the rest of the department.
   const width = small ? w * 0.515 : w * 0.442
   const centre = small ? -0.757 : 0
-  marketBlind(k, centre, 0.36, 3.04, width, 0.035, small ? '!#596977' : '!#802d32')
   for (const s of [-1, 1]) {
     const x = centre + (s * width) / 2
-    const flank = w / 2 - s * x
-    marketBlind(k, x + (s * flank) / 2, 0.36, 3.04, flank, 0.035, small ? '!#353f46' : '!#37353c')
     k.box(x, 1.693, 0.091, 0.041, 2.669, 0.113, iron)
     panel(k, x, 1.682, 0.159, 0.019, 2.578, small ? '!#dfebef' : '!#f1c5a1')
   }
@@ -203,7 +219,7 @@ function display(k: Kit, w: number, small: boolean) {
   } else {
     const knit = ['#557675', '#e0d5c5', '#344962', '#ccb781', '#983347']
     rail(k, -w * 0.364, 2.35, 1.219, knit)
-    rail(k, w * 0.364, 2.23, 1.227, ['#9f2a3e', '#d79333', '#e4dece', '#375465'])
+    rail(k, w * 0.364, 2.338, 1.227, ['#9f2a3e', '#d79333', '#e4dece', '#375465'])
     for (const s of [-1, 1]) {
       const x = w * 0.364 * s
       k.box(x, 0.51, 0.241, 1.251, 0.302, 0.431, '#43444a')
@@ -213,6 +229,12 @@ function display(k: Kit, w: number, small: boolean) {
           k.box(x + t * 0.289, 0.736 + i * 0.079, 0.27, 0.475 - i * 0.019, 0.076, 0.303, knit[i + t + 1])
     }
     k.box(0, 0.439, 0.29, 2.773, 0.165, 0.487, '#a5a5a3')
+    // The central window has a pair of low red panels as in Geograph
+    // 4162153. Stop below the stock so the long sightline stays clear.
+    for (const s of [-1, 1]) {
+      k.box(s * 0.686, 0.44, 0.544, 1.326, 0.182, 0.021, '#a22a36')
+      panel(k, s * 0.686, 0.503, 0.556, 1.246, 0.009, '#eed6af')
+    }
     k.at(0, 0.52, 0.114, 0, () => {
       dressForm(k, -0.562, 0, '#365b70', 'breton')
       dressForm(k, 0.547, 0, '#e2ab39', 'skirt')
@@ -227,39 +249,26 @@ function display(k: Kit, w: number, small: boolean) {
 }
 
 function entrance(k: Kit, x: number, w: number, bay: 0 | 1 | 2) {
-  // Dark inner glazing behind the clear leaves picks up the moving sky.
-  // Keep the two side lights and the shallower centre distinct at street level.
-  const tint = ['glass:#303846', 'glass:#41464b', 'glass:#293238'][bay]
   panel(k, x, 3.462, 0.027, w, 1.164, 'glass:#313a44', 1.04, 0.55)
   k.box(x, 0.016, 0.213, w, 0.195, 0.408, coping)
   k.box(x, 3.717, 0.118, w - 0.25, 0.034, 0.085, '!#b9b7a6')
   for (const s of [-1, 1]) {
     const leaf = x + s * w * 0.121
-    panel(k, x + s * w * 0.371, 1.477, 0.027, w * 0.258, 2.806, '#282931', 0.58, 1.17)
-    windowGlass(k, leaf, 1.477, 0.027, w * 0.242, 2.806, 0, true, tint)
-    panel(k, leaf, 0.282, 0.049, w * 0.241, 0.29, '#2e3035', 0.76, 1.31)
+    panel(k, leaf, 0.267, 0.197, w * 0.241, 0.174, '#58585a', 0.76, 1.31)
     panel(k, leaf, 2.291, 0.052, w * 0.105, 0.028, bay === 1 ? '!#c4d0d6' : '!#efe2c6')
   }
-  // A short rack visible through the southern entry in Geograph 7375663.
-  // Recess it behind the safety strip, leaving the pull handles unobstructed.
+  // The short rack seen through the south door in Geograph 7375663
+  // stands off the entrance mat, behind the right sidelight.
   if (bay === 2) {
-    const rack = x + w * 0.143
-    k.box(rack, 2.048, 0.082, 0.874, 0.028, 0.114, metal)
-    for (const [i, fabric] of ['#aa8854', '#6d4a45', '#373e4c', '#b39870', '#663530'].entries()) {
-      const cx = rack + (i - 2) * 0.164
-      const low = 0.897 + (i % 3) * 0.116
-      panel(k, cx, 1.959, 0.087, 0.018, 0.162, metal)
-      sheet(
-        k,
-        [cx - 0.088, low, 0.138],
-        [cx + 0.075, low, 0.138],
-        [cx + 0.063, 1.911, 0.086],
-        [cx - 0.046, 1.911, 0.086],
-        fabric,
-        0.54,
-        1.26
-      )
-    }
+    k.at(x + w * 0.329, 0.112, -1.738, 1.047, () =>
+      rail(k, 0, 1.841, 1.418, ['#aa8854', '#6d4a45', '#373e4c', '#b39870', '#663530'])
+    )
+  }
+  k.box(x, 0.119, -0.742, w * 0.557, 0.014, 1.53, '#484645')
+  for (const s of [-1, 1]) {
+    const jamb = x + s * w * 0.243
+    k.box(jamb, 1.524, 0.193, 0.078, 2.812, 0.077, metal)
+    for (const y of [0.353, 2.327]) k.box(x + s * w * 0.121, y, 0.207, w * 0.242, 0.069, 0.054, metal)
   }
   // Keep the shallow shelves behind the sidelights, clear of the doors.
   for (const t of [-1, 0, 1]) {
@@ -268,7 +277,7 @@ function entrance(k: Kit, x: number, w: number, bay: 0 | 1 | 2) {
   }
   for (const s of [-1, 1]) {
     const side = x + s * w * 0.333
-    panel(k, side, 1.322, 0.038, w * 0.161, 2.162, '#41414a', 0.84, 0.49)
+    for (const t of [-1, 1]) k.box(side + t * w * 0.08, 1.18, 0.048, 0.024, 2.14, 0.034, metal)
     for (let j = 0; j < 4; j++) {
       const y = 0.43 + j * 0.472
       k.box(side, y, 0.106, w * 0.164, 0.046, 0.14, '#9e9e98')
@@ -287,10 +296,10 @@ function entrance(k: Kit, x: number, w: number, bay: 0 | 1 | 2) {
     k.box(x + s * (w / 2 - 0.06), 2.018, 0.21, 0.12, 4.036, 0.402, iron)
     k.box(x + s * (w / 2 - 0.287), 1.44, 0.085, 0.058, 2.715, 0.077, '#73747b')
     k.box(x + s * (w / 2 - 0.238), 1.443, 0.098, 0.024, 2.373, 0.088, '!#ffe0a5')
-    for (const u of [0.243, 0.476]) k.box(x + s * w * u, 1.512, 0.209, 0.062, 2.82, 0.073, metal)
+    k.box(x + s * w * 0.476, 1.512, 0.209, 0.062, 2.82, 0.073, metal)
     k.box(x + s * 0.153, 1.318, 0.329, 0.034, 0.864, 0.052, metal)
     for (const y of [0.901, 1.735]) k.box(x + s * 0.153, y, 0.266, 0.044, 0.041, 0.154, metal)
-    panel(k, x + s * w * 0.265, 1.429, 0.201, w * 0.428, 0.081, '#c4c6bf')
+    for (const y of [1.216, 1.418]) panel(k, x + s * w * 0.245, y, 0.201, w * 0.44, 0.027, '#c4c6bf')
   }
   panel(k, x, 2.068, 0.192, w - 0.161, 3.895, 'plateGlass:#a4b6c0')
   k.box(x, 2.037, 0.213, 0.061, 3.867, 0.079, metal)
@@ -298,7 +307,8 @@ function entrance(k: Kit, x: number, w: number, bay: 0 | 1 | 2) {
 }
 
 function service(k: Kit, x: number, w: number, greyDoors: boolean) {
-  panel(k, x, 2.029, 0.024, w, 4.079, '#332f32')
+  if (greyDoors) panel(k, x, 2.029, 0.024, w, 4.079, '#332f32')
+  else panel(k, x, 3.539, 0.024, w, 1.059, '#332f32')
   for (const s of [-1, 1]) {
     k.box(x + s * (w / 2 - 0.065), 2.024, 0.205, 0.13, 4.093, 0.421, iron)
     if (greyDoors) {
@@ -353,7 +363,68 @@ function fascia(k: Kit, w: number, redWidth: number) {
   k.ball(lightX, 9.681, 0.737, 0.157, 0.101, 0.157, '#d9e0df')
 }
 
+// One sales floor behind all three door sets. Keep the cash point as
+// a solid pier, and finish the room short of the grey service doors.
+function clothingFloor(k: Kit, w: number) {
+  const cream = '#eee8d8'
+  const oak = '#ad845a'
+  const knit = ['#353d52', '#b84747', '#e3c78e', '#647c7e', '#736475', '#d7cebd', '#757f91']
+  k.at(0.422 * w, 0.112, 0.031, 0, () => lining(k, 0.833 * w, 2.982, 6.41, cream, '#b3a18c'))
+  for (const [i, x] of [1.85, 5.35, 8.85, 12.35, 15.85, 19.35, 22.85, 26.35].entries()) {
+    const clothes = [...knit.slice(i), ...knit.slice(0, i)]
+    // Group hanging sizes by colour, leaving the lower central aisle
+    // open to the tills and the illuminated rear rails.
+    const sizes = clothes.flatMap((fabric) => [fabric, fabric])
+    k.at(x, 0.112, -6.161, 0, () => {
+      k.box(0, 1.277, -0.122, 3.267, 2.554, 0.063, i % 2 ? '#b6a896' : '#938b83')
+      rail(k, 0, 1.96, 3.175, sizes)
+      k.box(0, 2.154, 0.117, 3.276, 0.116, 0.506, oak)
+      k.box(0, 2.085, 0.345, 3.107, 0.018, 0.037, 'light:#ffe7bd')
+    })
+    if (i !== 1 && i !== 5)
+      k.at(x, 0.112, -3.496, i % 2 ? 0.387 : -0.238, () => rail(k, 0, 1.636, 2.236, clothes))
+  }
+  for (const [i, x] of [2.391, 11.066, 16.026, 24.73].entries()) {
+    k.box(x, 0.474, -1.579, 2.214, 0.72, 0.971, oak)
+    k.box(x, 0.858, -1.579, 2.32, 0.069, 1.044, cream)
+    for (let j = 0; j < 4; j++) {
+      panel(k, x + (j - 1.5) * 0.528, 0.73, -1.087, 0.393, 0.135, '#89684b')
+      panel(k, x + (j - 1.5) * 0.528, 0.76, -1.082, 0.124, 0.023, metal)
+      for (let n = 0; n < 3 + ((i + j) % 3); n++) {
+        k.box(
+          x + (j - 1.5) * 0.528,
+          0.932 + n * 0.08,
+          -1.481,
+          0.471 - n * 0.012,
+          0.078,
+          0.494,
+          knit[(i + j) % knit.length]
+        )
+      }
+    }
+  }
+  for (const x of [5.35, 19.35]) {
+    k.at(x, 0.112, -4.583, 0, () => counter(k, 3.41, iron, cream))
+    // A suspended marker identifies each till from the entrances.
+    for (const s of [-1, 1]) k.box(x + s * 0.489, 2.89, -4.584, 0.013, 0.424, 0.013, metal)
+    k.box(x, 2.48, -4.584, 1.314, 0.408, 0.059, '#263934')
+    k.sign(x, 2.48, -4.55, 0.78, 0.293, 'PAY HERE', 'transparent', cream, 0, {
+      font: 'Arial',
+      weight: 400,
+      border: false,
+    })
+  }
+  k.box(15.44, 2.615, -2.399, 2.445, 0.597, 0.044, '#812f39')
+  for (const s of [-1, 1]) k.box(15.44 + s * 0.98, 3.006, -2.399, 0.012, 0.201, 0.012, metal)
+  k.sign(15.44, 2.615, -2.367, 1.669, 0.476, 'M&S', 'transparent', cream, 0, {
+    font: 'Arial',
+    weight: 400,
+    border: false,
+  })
+}
+
 export function sidneyMarks(k: Kit, w: number) {
+  clothingFloor(k, w)
   const { slim, north, second, cash, main, south, small, service: greyEnd } = marksShop(w)
   const end = small.left
   k.at(end / 2, 0, 0, 0, () => upper(k, end, false))

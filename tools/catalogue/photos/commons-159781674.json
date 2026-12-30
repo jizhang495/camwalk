@@ -205,6 +205,49 @@
         }
       ],
       "review": "fr-eating"
+    },
+    "shop-windows-05/blank-street-540": {
+      "name": "Blank Street, 54 Sidney Street",
+      "targets": [
+        "w1288648590"
+      ],
+      "cameraBlock": "B498",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The Real Eating Co. occupied the corner at the time of the photograph.",
+      "camera": {
+        "pos": [201.61,-276.9],
+        "view": [194.47045207140013,-285.2682050270787],
+        "heading": 319.53,
+        "pitch": 0.1161,
+        "vfov": 65.32,
+        "zoom": 1.197072072960456,
+        "viewSize": [1200,800],
+        "eyeY": 4.948241027911318
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b2c4cc2b9894824a9c407d26be9c8c0c3719aec6a9fadb60ff13a7d276966669",
+          "absoluteEye": 4.948241027911318,
+          "at": "2026-12-30T22:39:30.930Z"
+        },
+        {
+          "version": "after",
+          "sha256": "2ea584eb97c417cf9226dc0bf71d1bfab366ff23b6eacab0532247e402d07cd9",
+          "absoluteEye": 4.948241027911318,
+          "at": "2026-12-30T22:46:59.424Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "c96619b96fa1395ddcac8c618c416d8e6379a56ba91222f22bf46880f5fa44e5",
+          "absoluteEye": 4.948241027911318,
+          "at": "2026-12-30T23:45:56.014Z"
+        }
+      ],
+      "review": {
+        "observation": "The diagonal entry looks past a warm pastry case towards cold drinks and the back bar. The previous café photograph establishes the corner entrance and seating. Counter layout and selection after the refit are estimates."
+      }
     }
   }
 }

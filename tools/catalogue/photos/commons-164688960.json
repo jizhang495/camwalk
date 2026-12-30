@@ -1,0 +1,63 @@
+{
+  "id": "commons-164688960",
+  "url": "https://commons.wikimedia.org/wiki/File:Fitzroy_Street,_Cambridge_-_geograph.org.uk_-_7643877.jpg",
+  "page": 164688960,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7643877"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2023-08-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "e01b885e5bf812d6947f731d0f83265ea05e945625f7ddb1ea4386f3e0b782f4",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Fitzroy_Street%2C_Cambridge_-_geograph.org.uk_-_7643877.jpg/960px-Fitzroy_Street%2C_Cambridge_-_geograph.org.uk_-_7643877.jpg",
+  "width": 960,
+  "height": 676,
+  "views": {
+    "shop-windows-05/aromi-112": {
+      "name": "Aromi, 30 Fitzroy Street",
+      "targets": [
+        "w104589294"
+      ],
+      "cameraBlock": "B483",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "Only the edge of the café is visible on the left.",
+      "camera": {
+        "pos": [908.075,-304.055],
+        "view": [912.068,-298.062],
+        "heading": 146.32537905391177,
+        "pitch": 0,
+        "vfov": 58.864393947719364,
+        "zoom": 1.359998516209479,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.519781106710427
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0f96aa57372f4348a99e280a6f8c79b0f0c444da67ea4824071805506c5ec6ee",
+          "elevation": 6.8397811067104275,
+          "at": "2026-12-30T22:42:25.424Z"
+        },
+        {
+          "version": "after",
+          "sha256": "9775750e2ef578e26ab3e37af4d089abed2f590c38b7bca9f8831cd3b8a4a89a",
+          "elevation": 6.8397811067104275,
+          "at": "2026-12-30T22:50:11.606Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "10f9ac557a86b13cc0d3fdefba02444a4b67e68c864d266fdeee8632f0fc2b09",
+          "elevation": 6.8397811067104275,
+          "at": "2026-12-30T23:49:09.234Z"
+        }
+      ],
+      "review": {
+        "observation": "The splayed entrance and both Eden Street windows look into one café. The pastry case, front tables, espresso machine and open shelves of jars and cups are estimated."
+      }
+    }
+  }
+}

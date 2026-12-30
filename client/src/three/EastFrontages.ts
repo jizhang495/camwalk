@@ -7,6 +7,23 @@ import { christsLane } from './ChristsLane'
 import { christsGable, christsRange } from './ChristsRange'
 import { passageReturn } from './marketPassageArches'
 import { courtDisplay, leatherFront, leatherHeads } from './sussexWindows'
+import {
+  arthan,
+  tattooCrazy,
+  robertGraham,
+  tatties,
+  clinica,
+  ricciRizzo,
+  sussexHead,
+} from './blocks/sussexShops'
+import {
+  dogfish,
+  framingCentre,
+  bravissimo,
+  trotterDeane,
+  lucyYak,
+  lucyYakFront,
+} from './blocks/sussexOutfitters'
 import { yusufHamied } from './YusufHamied'
 
 // Front walls in the eastern street survey (tools/streets/east.json).
@@ -17,8 +34,7 @@ const bath = 'portland:#e2cea8',
   cut = 'portland:#ebdaba',
   buff = 'stock:#efdeb8'
 const trim = '#eadfc7',
-  iron = 'metal:#333136',
-  bronze = 'metal:#806446'
+  iron = 'metal:#333136'
 const pane = 'glass:#475361',
   black = '#222427',
   white = '#f8f2e5'
@@ -27,8 +43,12 @@ const brick = 'brick:#cfaca0',
 const serif = { border: false, height: 0.64, tracking: 0.08 }
 const sans = { ...serif, font: 'Arial, sans-serif', tracking: 0.025 }
 
-function cover(k: Kit, w: number, h: number, material: string) {
-  k.box(0, h / 2, 0.019, w + 0.015, h, 0.054, material)
+// Like the masonry openings, the Sussex shop run starts at the left
+// end of each elevation. Leave the painted brick skin over the other bays.
+function cover(k: Kit, w: number, h: number, material: string, shopRun = 0) {
+  const head = shopRun ? sussexHead : 0
+  k.box(0, (h + head) / 2, 0.019, w + 0.015, h - head, 0.054, material)
+  if (shopRun && shopRun < w) k.box(shopRun / 2, head / 2, 0.019, w - shopRun, head, 0.054, material)
   k.box(0, h - 0.1, 0.072, w, 0.17, 0.19, cut)
 }
 function sash(k: Kit, x: number, y: number, w: number, h: number, frame = trim, n = 2) {
@@ -44,21 +64,28 @@ function row(k: Kit, w: number, y: number, n: number, h = 1.65, frame = trim, pa
     sash(k, w * ((i + 0.5) / n - 0.5), y, Math.min(1.23, (w / n) * 0.54), h, frame, panes)
 }
 
-// Physical joinery around parallax glazing. One continuous room per shop
-// so the view through consecutive panes shifts consistently when walking.
+// The same timberwork can front either a shallow display or a fitted
+// room behind one clear window, with a framed leaf at the threshold.
 function shop(
   k: Kit,
   x: number,
   w: number,
   paint: string,
-  room: string,
+  room: string | ((k: Kit, w: number) => void),
   label = '',
   ink = white,
-  style = serif
+  style = serif,
+  leaf?: number
 ) {
   const bays = Math.max(3, Math.round(w / 1.52)),
     step = w / bays
-  k.box(x, 1.49, 0.075, w - 0.08, 2.78, 0.041, room)
+  if (typeof room === 'string') k.box(x, 1.49, 0.075, w - 0.08, 2.78, 0.041, room)
+  else {
+    k.at(x, 0.176, 0.089, 0, () => room(k, w))
+    k.box(x, 1.49, 0.174, w - 0.09, 2.47, 0.005, 'plateGlass:#cad5cf')
+    k.box(x, 0.016, -0.037, w, 0.318, 0.205, 'stone:#97877a')
+    for (const s of [-1, 1]) k.box(x + s * (w / 2 + 0.031), 1.34, -0.018, 0.178, 2.82, 0.182, paint)
+  }
   k.box(x, 0.147, 0.117, w - 0.03, 0.26, 0.124, paint)
   k.box(x, 3.13, 0.114, w, 0.61, 0.21, paint)
   k.box(x, 3.462, 0.171, w, 0.065, 0.275, paint)
@@ -71,7 +98,12 @@ function shop(
     k.box(u, 1.39, 0.121, pier ? 0.175 : 0.067, 2.735, pier ? 0.211 : 0.131, paint)
     if (pier) k.box(u, 0.26, 0.143, 0.243, 0.49, 0.237, paint)
   }
-  const door = x - w / 2 + step * (Math.floor(bays / 2) + 0.5)
+  const door = x - w / 2 + step * ((leaf ?? Math.floor(bays / 2)) + 0.5)
+  if (typeof room !== 'string') {
+    for (const s of [-1, 1]) k.box(door + s * (step / 2 - 0.061), 1.181, 0.166, 0.057, 1.968, 0.072, paint)
+    k.box(door, 0.304, 0.164, step - 0.068, 0.078, 0.085, paint)
+    k.box(door, 0.973, 0.17, step - 0.086, 0.059, 0.072, paint)
+  }
   k.box(door, 0.096, 0.199, step - 0.06, 0.161, 0.346, 'stone:#aba094')
   k.rod(door - step * 0.33, 0.77, 0.248, door - step * 0.33, 1.31, 0.248, 0.024, brass)
   for (const y of [0.79, 1.29]) k.rod(door - step * 0.33, y, 0.175, door - step * 0.33, y, 0.25, 0.018, brass)
@@ -308,8 +340,8 @@ function hanging(k: Kit, x: number, text: string, paint: string, round = false) 
   })
 }
 
-function georgian(k: Kit, w: number, h: number, material: string, n: number) {
-  cover(k, w, h, material)
+function georgian(k: Kit, w: number, h: number, material: string, n: number, shopRun = 0) {
+  cover(k, w, h, material, shopRun)
   const top = h > 11.5 ? 3 : 2
   for (let l = 0; l < top; l++)
     row(k, w, 3.54 + ((h - 3.54) * (l + 0.51)) / top, n, l === top - 1 ? 1.366 : 1.775, trim, 3)
@@ -346,7 +378,7 @@ function galleryDoor(k: Kit, x: number) {
 }
 
 function galleryFront(k: Kit, w: number, h: number, end: boolean) {
-  cover(k, w, h, brick)
+  cover(k, w, h, brick, end ? 0 : w)
   const n = end ? 3 : 8
   for (let i = 0; i < n; i++) {
     const u = w * ((i + 0.5) / n - 0.5)
@@ -361,7 +393,8 @@ function galleryFront(k: Kit, w: number, h: number, end: boolean) {
 // The council's view south along Hobson Street shows the brick Sussex
 // House range, with recessed shops below long rows of white casements.
 function sussexHouse(k: Kit, w: number, h: number) {
-  cover(k, w, h, 'brick:#d2a291')
+  const units = Math.ceil(w / 8.76)
+  cover(k, w, h, 'brick:#d2a291', (2 * w) / units)
   const n = Math.max(3, Math.round(w / 3.336))
   const step = (w - 0.67) / n
   for (const y of [3.51, h - 0.34]) {
@@ -378,10 +411,27 @@ function sussexHouse(k: Kit, w: number, h: number) {
       for (const s of [-1, 1]) k.box(u + step * 0.309 * s, mid, 0.118, 0.081, storey * 0.627, 0.148, trim)
     }
   }
-  for (let i = 0, n = Math.ceil(w / 8.76); i < n; i++) {
+  for (let i = 0, n = units; i < n; i++) {
     const x = w * ((i + 0.5) / n - 0.5)
-    shop(k, x, w / n - 0.119, i % 2 ? '#282e2d' : '#53362e', i ? 'retailWindow:#bcb6a8' : 'cafeWindow:#b2afa0')
+    const room = [arthan, tattooCrazy][i] ?? 'retailWindow:#bcb6a8'
+    const paint = i % 2 ? '#282e2d' : '#53362e'
+    shop(k, x, w / n - 0.119, paint, room)
     k.box(x, 3.012, 0.483, w / n - 0.146, 0.105, 0.741, '#51433b')
+    if (i < 2) {
+      k.box(x, 3.08, 0.844, w / n - 0.146, 0.398, 0.055, paint)
+      k.sign(
+        x,
+        3.08,
+        0.879,
+        4.23,
+        0.359,
+        i ? 'TATTOO CRAZY' : 'ARTHAN FURNITURE',
+        'transparent',
+        trim,
+        0,
+        serif
+      )
+    }
     for (const s of [-1, 1]) k.box(x + (s * (w / n - 0.172)) / 2, 1.747, 0.211, 0.157, 3.431, 0.291, cut)
   }
   for (const u of [-w / 2 + 0.23, w / 2 - 0.23]) k.cyl(u, h / 2, 0.282, 0.053, 0.055, h, iron, 8)
@@ -555,35 +605,36 @@ export function eastFacade(
     shop(k, w * 0.245, w * 0.49, '#373231', 'restaurantWindow:#cfc1b4', 'Lei Yue Mun', trim)
     shop(k, -w * 0.244, w * 0.481, '#434144', 'shopWindow:#d1bda2', 'REEDS')
   } else if (id === 'w147456534' && nx > 0.68 && nz > 0.47 && w > 11) {
-    georgian(k, w, h, brick, Math.round(w / 3))
-    if (x > 245) shop(k, 0, w - 0.24, '#323131', 'shopWindow:#c1aa91', 'Millers Music')
-    else {
+    georgian(k, w, h, brick, Math.round(w / 3), x > 245 ? w : w * 0.75)
+    if (x > 245) {
+      // The bridge pier masks the centre of this frontage and of Tatties.
+      shop(k, 0, w - 0.24, '#cf7792', lucyYak, '', trim, sans, 6)
+      lucyYakFront(k, w - 0.24)
+    } else {
       for (let i = 0; i < 4; i++) {
-        const label = ['CAMBRIDGE FRAMING CENTRE', 'Bravissimo', 'Trotter & Deane', ''][i]
-        // South Court faces the curving gallery. Its north end continues
-        // past the bridge as the music shop's street window.
+        const label = ['', 'Bravissimo', 'Trotter & Deane', ''][i]
+        // The fourth bay is the old Millers showroom beside the bridge.
+        // Keep the centre of Bravissimo clear of the projecting column.
         const u = w * ((i + 0.5) / 4 - 0.5)
-        const paint = ['#374441', '#4c3345', '#353537', '#393b3b'][i]
+        const paint = ['#425363', '#4c3345', '#364252', '#393b3b'][i]
         const span = w / 4 - 0.19
-        shop(k, u, span, paint, ['#564b40', '#5b454a', '#413c39', '#37383a'][i], label, trim)
-        k.at(u, 0, 0, 0, () => courtDisplay(k, span, i))
-        if (i < 3) hanging(k, u + 1.877, ['FRAMING', 'Bravissimo', 'T & D'][i], paint, i === 1)
-        if (!i)
-          for (const [x, y, a, b] of [
-            [-0.72, 1.14, 0.544, 0.738],
-            [-1.457, 1.368, 0.64, 0.759],
-            [-2.389, 0.947, 0.869, 0.581],
-          ]) {
-            k.box(u + x, y, 0.136, a, b, 0.023, bronze)
-            k.box(u + x, y, 0.152, a - 0.063, b - 0.064, 0.017, trim)
-            k.box(u + x, y, 0.164, a - 0.212, b - 0.224, 0.015, '#677977')
-          }
+        const room = [framingCentre, bravissimo, trotterDeane][i] ?? '#37383a'
+        const leaf = i === 1 ? 2 : 3
+        shop(k, u, span, paint, room, label, trim, serif, leaf)
+        k.at(u, 0, 0, 0, () => courtDisplay(k, span, i, leaf))
+        if (i === 1 || i === 2) hanging(k, u + 1.877, i === 1 ? 'Bravissimo' : 'T & D', paint, true)
       }
     }
     for (let i = 0, n = Math.round(w / 4); i <= n; i++) {
       k.box(w * (i / n - 0.5), 1.777, 0.232, 0.26, 3.539, 0.354, cut)
       if (x < 245) {
         const u = w * (i / n - 0.5)
+        // The stone squares run down to the sloping pavement below the
+        // level floor. The first columns otherwise hang above the setts.
+        if (i <= 7) {
+          k.box(u, -0.123, 0.387, 0.53, 0.617, 0.514, 'portland:#baa789')
+          k.box(u, 0.194, 0.387, 0.554, 0.052, 0.538, bath)
+        }
         k.cyl(u, 1.717, 0.414, 0.161, 0.183, 2.963, cut, 18)
         for (const [y, h, r] of [
           [0.143, 0.227, 0.24],
@@ -594,7 +645,10 @@ export function eastFacade(
           k.cyl(u, y, 0.414, r, r, h, bath, 18)
       }
     }
-    if (x < 245) k.box(0, 3.472, 0.374, w, 0.183, 0.724, bath)
+    if (x < 245) {
+      k.box(-w / 8, -0.2, -0.044, w * 0.75, 0.479, 0.186, 'stone:#97877a')
+      k.box(0, 3.472, 0.374, w, 0.183, 0.724, bath)
+    }
   } else if (id === 'w135595261' && nx > 0.59 && nz < -0.78 && z < -287 && w > 5) {
     // Stair return on Sussex Street. The half landing is backed by red
     // brick and a small dark plaque, not a ground-floor shop window.
@@ -618,19 +672,21 @@ export function eastFacade(
     galleryDoor(k, -1.097)
     sash(k, 1.137, 4.96, 1.142, 1.646, white, 3)
     for (const y of [7.899, 10.641]) row(k, w, y, 2, 1.546, white, 3)
-  } else if ((id === 'w13863738' || id === 'w147456536') && nx < -0.71 && nz < -0.48 && w > 6) {
-    if (id === 'w13863738') galleryFront(k, w, h, false)
-    else georgian(k, w, h, brick, Math.round(w / 2.772))
-    const cafe = z < -320
-    shop(
-      k,
-      0,
-      w - 0.14,
-      cafe ? '#6e352e' : '#333537',
-      cafe ? 'cafeWindow:#cab6a9' : 'retailWindow:#cdb89f',
-      cafe ? 'Tatties' : x > 244 ? 'DOGFISH' : '',
-      trim
-    )
+  } else if (id === 'w13863738' && nx < -0.71 && nz < -0.48 && w > 6) {
+    galleryFront(k, w, h, false)
+    // The fifteen-light run has one door on each five-light axis.
+    const span = (w - 0.14) / 3
+    shop(k, -span, span - 0.06, '#333537', ricciRizzo, 'Ricci Rizzo', trim)
+    shop(k, 0, span - 0.06, '#333537', dogfish, 'DOGFISH', trim)
+    shop(k, span, span - 0.06, '#333537', clinica, 'CLINICA', trim)
+  } else if (id === 'w147456536' && nx < -0.71 && nz < -0.48 && w > 6) {
+    georgian(k, w, h, brick, Math.round(w / 2.772), w)
+    shop(k, 0, w - 0.14, '#6e352e', tatties, '', trim, serif, 3)
+    k.sign(2.081, 3.132, 0.226, 2.894, 0.497, 'Tatties', 'transparent', trim, 0, serif)
+  } else if (id === 'w147456536' && nx < -0.96 && z > -314 && z < -313) {
+    // Short Sussex House return beside the private stairs.
+    georgian(k, w, h, brick, 1, w)
+    shop(k, 0, w - 0.18, '#53362e', robertGraham, 'ROBERT GRAHAM', trim)
   } else if (id === 'w147456510' && nz < -0.89 && w > 3.5) {
     galleryFront(k, w, h, true)
     shop(k, 0, w - 0.12, '#303939', 'shopWindow:#cec7b8')

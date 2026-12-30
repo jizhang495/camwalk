@@ -1,0 +1,16 @@
+{
+  "assessment": {
+    "interior": "partial"
+  },
+  "frontages": [
+    {
+      "name": "King’s College Visitor Centre",
+      "address": "13 King’s Parade",
+      "source": "https://www.kings.cam.ac.uk/accessibility-guide"
+    }
+  ],
+  "issues": [
+    "King’s College Visitor Centre — Printed guides, bunting and a miniature chapel frame the view of the box office. The chapel model, aisle position and rear shelves are estimates."
+  ],
+  "photoViews": ["geograph-7058834#shop-windows-05/kings-college-visitor-centre-372"]
+}

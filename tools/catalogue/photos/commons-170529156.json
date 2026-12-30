@@ -1,0 +1,61 @@
+{
+  "id": "commons-170529156",
+  "url": "https://commons.wikimedia.org/wiki/File:Sidney_Street_shoppers_-_geograph.org.uk_-_7939466.jpg",
+  "page": 170529156,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7939466"
+  ],
+  "photographer": "John Sutton",
+  "date": "2024-12-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "61f4ac1e0bf5c25cbee8dc99bfd35a8f749d6d51d60946c46e92dea07f057cb1",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "shop-windows-05/superdrug-553": {
+      "name": "Superdrug, Unit B, 59 Sidney Street",
+      "targets": [
+        "w1099846442"
+      ],
+      "cameraBlock": "B500",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The photograph includes the frontage on the left of the street.",
+      "camera": {
+        "pos": [213.561,-254.538],
+        "view": [196.162,-290.281],
+        "heading": 334.0440782793289,
+        "pitch": 0.01,
+        "vfov": 46.48727580777151,
+        "zoom": 1.7865488762022002,
+        "viewSize": [960,960],
+        "eyeHeight": 1.68,
+        "eyeY": 4.854481306791306
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "de74829cfead5e9efa71852176a7a48aaf80a414a5403d767b4d71fcded28d00",
+          "elevation": 3.1744813067913062,
+          "at": "2026-12-30T22:39:28.988Z"
+        },
+        {
+          "version": "after",
+          "sha256": "b4d55f8e648378a44267ae3d8dafc0b88e3fdfbc117c04a14713f20750894001",
+          "elevation": 3.1744813067913062,
+          "at": "2026-12-30T22:46:57.492Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "9d7f0bb01975abff69d19de4b0399dce63474367ab4da522b2d4928e9547f6da",
+          "elevation": 3.1744813067913062,
+          "at": "2026-12-30T23:45:54.076Z"
+        }
+      ],
+      "review": {
+        "observation": "The white piers, twin black fascias, pharmacy cross and green panel by the optician follow the December 2024 photograph. The makeup displays on the return wall, product colours, aisle layout and dispensary counter behind the shut doors are estimates."
+      }
+    }
+  }
+}

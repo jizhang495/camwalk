@@ -1,9 +1,16 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Xing Fu Tang",
       "address": "8 St Andrew’s Street",
       "source": "https://ratings.food.gov.uk/business/1545268/xing-fu-tang-cambridge"
     }
-  ]
+  ],
+  "issues": [
+    "Xing Fu Tang — The white frontage has a framed glazed entrance beside the sample drinks. Suspended menus, stacked cups, syrup pumps, brass-banded urns and a copper pan are illustrative."
+  ],
+  "photoViews": ["commons-162666061#shop-windows-05/xing-fu-tang-20"]
 }

@@ -1,0 +1,16 @@
+{
+  "assessment": {
+    "interior": "partial"
+  },
+  "frontages": [
+    {
+      "name": "Michaelhouse Café",
+      "address": "Michaelhouse Café · Trinity Street",
+      "source": "https://commons.wikimedia.org/wiki/File:Michaelhouse_Caf%C3%A9_-_Cambridge.jpg"
+    }
+  ],
+  "issues": [
+    "Michaelhouse Café — Blue planters and clipped shrubs flank the pointed arch as in the 2015 photograph. The closed timber doors look through to tables, stone piers and a cake counter with chalkboards below the gallery. The narrow view compresses the café and the interior fittings are estimated."
+  ],
+  "photoViews": ["commons-38302552#shop-windows-05/michaelhouse-cafe-574"]
+}

@@ -1,0 +1,22 @@
+{
+  "assessment": {
+    "interior": "partial"
+  },
+  "frontages": [
+    {
+      "name": "Ark",
+      "address": "1–2 Peas Hill",
+      "source": "https://www.visiteastangliaguide.co.uk/directory/ark/"
+    },
+    {
+      "name": "Aromi",
+      "address": "3 Peas Hill",
+      "source": "https://www.aromi.co.uk/peas-hill"
+    }
+  ],
+  "issues": [
+    "Ark — Charcoal joinery with pink Ark lettering beneath the hostel. Ribbon-wrapped and labelled gift bags, hanging scarves and shelves of boxed gifts face Peas Hill. Opening dimensions and stock placement are estimated.",
+    "Aromi — Navy gelateria with yellow awnings, a two-row chilled case, stacked cones, cup shelves and raised macaron trays. Bay dimensions, stock and the position of the side counter are estimates."
+  ],
+  "photoViews": ["commons-123086166#shop-windows-05/ark-33", "commons-170531001#shop-windows-05/aromi-34"]
+}

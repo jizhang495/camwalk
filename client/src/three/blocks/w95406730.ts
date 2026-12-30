@@ -1,4 +1,6 @@
 import type { Kit } from '../kit'
+import { panel } from '../wallPanel'
+import { bistro, counter, lining } from './displayJoinery'
 import type { BuildingDetail } from './types'
 
 // St Michael, Trinity Street. The nave and low north aisle share a long
@@ -15,9 +17,20 @@ const glass = 'leaded:#52636b'
 const sides = [-1, 1]
 
 // A pointed opening, with hood mould and a darker chamfer inside the arch.
-function opening(k: Kit, x: number, base: number, spring: number, r: number, rise: number, fill: string) {
+function opening(
+  k: Kit,
+  x: number,
+  base: number,
+  spring: number,
+  r: number,
+  rise: number,
+  fill: string,
+  glazed = false
+) {
   const steps = r > 1.5 ? 10 : 6
-  k.box(x, (base + spring) / 2, 0.025, 2 * r, spring - base, 0.05, fill)
+  if (glazed) {
+    for (const s of sides) k.box(x + s * 0.91, spring / 2, 0.025, 0.107, spring, 0.05, fill)
+  } else k.box(x, (base + spring) / 2, 0.025, 2 * r, spring - base, 0.05, fill)
   for (const s of sides) {
     k.box(x + s * (r + 0.066), (base + spring) / 2, 0.084, 0.17, spring - base, 0.22, limestone)
     k.box(x + s * (r - 0.017), (base + spring) / 2, 0.086, 0.067, spring - base, 0.114, trim)
@@ -117,11 +130,77 @@ function buttress(k: Kit, x: number, tall = false) {
   }
 }
 
-function door(k: Kit, x: number) {
-  opening(k, x, 0, 2.2, 0.963, 1.076, '#312820')
+// The tower stair occupies the right-hand return. Look through the closed
+// pair towards a stone arch, the western tables and the cake counter.
+function cafe(k: Kit) {
+  const timber = 'wood:#8e6548'
+  k.at(-0.512, 0, 0, 0, () => lining(k, 3.94, 4.93, 8.81, '#d3c5ae', 'flags:#b9a590'))
+  // Small chalkboards hung beneath the gallery.
+  for (const u of [-1.441, -0.332, 0.778]) {
+    k.box(u, 1.951, -8.701, 0.92, 1.078, 0.069, timber)
+    k.box(u, 1.951, -8.659, 0.849, 0.998, 0.026, '#344341')
+    for (let i = 0; i < 6; i++)
+      panel(k, u, 2.311 - i * 0.139, -8.638, i ? 0.644 - (i % 3) * 0.041 : 0.427, i ? 0.016 : 0.042, '#ebe0bc')
+  }
+  for (const z of [-2.491, -4.893]) {
+    k.at(-1.536, 0, z, 0.12, () => bistro(k, timber, '#894f39'))
+    k.box(-0.171, 3.636, z, 0.021, 2.582, 0.021, iron)
+    k.ball(-0.171, 2.271, z, 0.175, 0.175, 0.175, '!#ffe7bd')
+  }
   for (const s of sides) {
-    k.box(x + s * 0.45, 1.13, 0.087, 0.866, 2.175, 0.062, '#74503b')
-    k.box(x + s * 0.45, 1.34, 0.131, 0.723, 1.555, 0.037, 'glass:#424445')
+    const u = -0.43 + s * 1.544
+    k.cyl(u, 1.196, -3.73, 0.229, 0.229, 2.392, limestone, 8)
+    k.cyl(u, 2.37, -3.73, 0.319, 0.272, 0.168, trim, 8)
+    k.rod(u, 2.4, -3.73, u - s * 0.33, 3.523, -3.73, 0.192, limestone)
+    k.rod(u - s * 0.33, 3.523, -3.73, -0.43, 4.569, -3.73, 0.192, limestone)
+  }
+  k.box(-0.512, 2.838, -8.442, 3.86, 0.293, 0.544, timber)
+  for (let i = 0; i < 13; i++) k.box(-2.312 + i * 0.3, 3.445, -8.212, 0.038, 0.921, 0.047, iron)
+  k.box(-0.512, 3.91, -8.215, 3.86, 0.059, 0.074, timber)
+  k.at(-0.52, 0, -6.977, 0, () => counter(k, 3.064, timber, '#deb47f'))
+  for (const s of sides) k.box(-1.01 + s * 0.839, 1.175, -6.958, 0.028, 0.47, 0.412, iron)
+  k.box(-1.01, 1.417, -6.958, 1.714, 0.031, 0.47, iron)
+  k.box(-1.01, 1.176, -6.726, 1.685, 0.447, 0.011, 'plateGlass:#9aa9a6')
+  for (const [i, icing] of ['#d89356', '#e4c996', '#8e4c34'].entries()) {
+    const x = -1.563 + i * 0.561
+    k.cyl(x, 0.972, -6.948, 0.223, 0.2, 0.064, '#e7ddc8', 10)
+    k.cyl(x, 1.091, -6.948, 0.177, 0.178, 0.179, '#955734', 10)
+    k.cyl(x, 1.201, -6.948, 0.185, 0.181, 0.042, icing, 10)
+  }
+}
+
+// Oxfordian Kissuth, 9 February 2015. Keep the clipped shrubs
+// and cobalt pots inside the projection of the entrance step.
+// https://commons.wikimedia.org/wiki/File:Michaelhouse_Caf%C3%A9_-_Cambridge.jpg
+function topiary(k: Kit, u: number) {
+  const blue = '#243f77'
+  k.box(u, 0.214, 0.341, 0.366, 0.428, 0.295, blue)
+  for (const y of [0.043, 0.423]) k.box(u, y, 0.341, 0.393, 0.046, 0.333, '#2e4c89')
+  k.box(u, 0.447, 0.341, 0.341, 0.018, 0.287, '#4a3525')
+  k.cyl(u, 0.938, 0.312, 0.035, 0.044, 0.97, '#694431', 6)
+  for (let i = 0; i < 6; i++) {
+    const r = 0.184 - i * 0.022
+    k.cyl(u, 0.618 + i * 0.158, 0.312, r * 0.56, r, 0.197, i % 2 ? '#486431' : '#324a29', 9, 0, 0, -0.159)
+  }
+}
+
+function door(k: Kit, x: number, glazed: boolean) {
+  opening(k, x, 0, 2.2, 0.963, 1.076, '#312820', glazed)
+  if (glazed) k.at(x, 0.122, 0.003, 0, () => cafe(k))
+  for (const s of sides) {
+    const u = x + s * 0.45
+    if (glazed) {
+      topiary(k, x + s * 1.397)
+      k.cyl(x + s * 1.069, 1.422, 0.197, 0.052, 0.052, 1.568, limestone, 8)
+      k.box(u, 0.307, 0.087, 0.866, 0.536, 0.062, '#74503b')
+      k.box(u, 2.166, 0.087, 0.866, 0.11, 0.062, '#74503b')
+      for (const side of sides) k.box(u + side * 0.396, 1.34, 0.087, 0.074, 1.555, 0.062, '#74503b')
+      k.box(u, 1.34, 0.111, 0.723, 1.555, 0.014, 'plateGlass:#b4bfbd')
+      for (const y of [0.785, 1.255]) k.box(x + s * 0.16, y, 0.164, 0.031, 0.033, 0.104, 'metal:#b59a68')
+    } else {
+      k.box(u, 1.13, 0.087, 0.866, 2.175, 0.062, '#74503b')
+      k.box(u, 1.34, 0.131, 0.723, 1.555, 0.037, 'glass:#424445')
+    }
     k.box(x + s * 0.16, 1.02, 0.211, 0.034, 0.557, 0.077, 'metal:#b59a68')
   }
   k.box(x, 0.061, 0.198, 2.31, 0.122, 0.64, limestone)
@@ -186,6 +265,7 @@ function endWall(k: Kit, w: number, h: number, west: boolean) {
 
 export default {
   id: 'w95406730',
+  shopOpenings: [{ from: [41.62, -214.78], to: [46.91, -214.29], span: [0.494, 0.81], head: 2.16 }],
   name: 'Michaelhouse',
   view: [35.1, -211.2, 42.53, -222.1, 5.15],
   wall: rubble,
@@ -204,7 +284,7 @@ export default {
     else {
       plinth(k, -w / 2, entrance - 1.051)
       plinth(k, entrance + 1.051, w / 2)
-      door(k, entrance)
+      door(k, entrance, towerBay)
     }
     k.box(0, h - 0.108, 0.042, w + 0.09, 0.202, 0.254, limestone)
     if (z < -232) {

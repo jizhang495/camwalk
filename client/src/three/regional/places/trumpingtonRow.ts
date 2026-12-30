@@ -1,5 +1,6 @@
 import type { Feature, Vec2 } from '../../../geo'
 import { panel, sheet, type Opening } from '../../blocks/botolphMasonry'
+import { counter, shelves } from '../../blocks/displayJoinery'
 import { spray } from '../../blocks/planting'
 import { rigid, terrain, type Kit } from '../../kit'
 import { yawOf } from '../../streetPlan'
@@ -86,9 +87,8 @@ function pharmacyBoard(k: Kit, x: number, w: number) {
 
 // Pale and blue display cards behind a single pane. Sizes and product shapes
 // are estimates. The temporary advertising is left unlettered.
-function pharmacyWindow(k: Kit, { x, w, sill, head, depth }: Opening) {
+function pharmacyWindow(k: Kit, { x, w, sill, head }: Opening) {
   const y = (sill + head) / 2
-  panel(k, x, y, -depth, w, head - sill, '#26322e', 0.63, 0.34)
   // Warm tall cosmetics board on the left. The smaller promotion hangs
   // in front, leaving the corner of the display free for a few loose bottles.
   const cream = '#f0e5cc',
@@ -101,6 +101,7 @@ function pharmacyWindow(k: Kit, { x, w, sill, head, depth }: Opening) {
   k.tri([x - 0.72, sill, -0.237], [x - 0.252, sill, -0.237], [x - 0.252, sill + 0.84, -0.237], berry)
   k.cyl(x - 0.801, sill + 0.476, -0.172, 0.08, 0.096, 0.928, cream, 8)
   k.cyl(x - 0.801, sill + 0.077, -0.172, 0.098, 0.102, 0.154, '#a97843', 8)
+  k.box(x - 1.13, sill + 1.705, -0.107, 0.008, 0.39, 0.008, '#7e7773')
   k.box(x - 1.13, sill + 1.22, -0.107, 0.354, 0.58, 0.014, '#dfebe9')
   panel(k, x - 1.13, sill + 1.232, -0.094, 0.257, 0.043, berry)
   for (let j = 0; j < 5; j++) {
@@ -111,12 +112,12 @@ function pharmacyWindow(k: Kit, { x, w, sill, head, depth }: Opening) {
     k.cyl(u, sill + 0.167, -0.118, 0.016, 0.016, 0.042, cream, 8)
   }
   // Smaller cards on the right pane, above dark counter stock.
-  panel(k, x + 0.87, sill + 0.642, -0.29, 1, 1.284, '#b3a282', 0.74, 0.53)
   for (const [offset, ink, accent] of [
     [0.72, '#184e78', '#96ccce'],
     [1.126, '#762b53', '#e6ba7b'],
   ] as const) {
     const u = x + offset
+    k.box(u, sill + 1.695, -0.143, 0.008, 0.41, 0.008, '#7e7773')
     k.box(u, sill + 1.12, -0.143, 0.372, 0.74, 0.012, ink)
     panel(k, u, sill + 1.385, -0.131, 0.335, 0.158, cream)
     panel(k, u, sill + 1.41, -0.126, 0.236, 0.032, ink)
@@ -130,6 +131,7 @@ function pharmacyWindow(k: Kit, { x, w, sill, head, depth }: Opening) {
     k.box(u, sill + 0.109, -0.16, 0.179, 0.218, 0.11, ink)
     k.box(u, sill + 0.18, -0.16, 0.183, 0.036, 0.117, accent)
   }
+  k.box(x + 0.734, sill + 0.568, -0.147, 0.014, 0.369, 0.014, '#7e7773')
   panel(k, x + 0.734, sill + 0.55, -0.136, 0.269, 0.333, cream)
   panel(k, x + 0.734, sill + 0.59, -0.13, 0.185, 0.064, '#bc8443')
   panel(k, x, y, -0.05, w, head - sill, 'plateGlass:#b1c1bf')
@@ -145,7 +147,7 @@ function pharmacyWindow(k: Kit, { x, w, sill, head, depth }: Opening) {
 
 // A single large glazed panel above the letter plate and two short fields.
 function pharmacyDoor(k: Kit, x: number) {
-  panel(k, x, 1.49, -0.21, 0.98, 2.86, 'glass:#192421', 0.78, 0.56)
+  panel(k, x, 1.49, -0.21, 0.98, 2.86, 'plateGlass:#b1c1bf')
   for (const s of [-1, 1]) k.box(x + s * 0.449, 1.19, -0.154, 0.084, 2.14, 0.1, paint)
   k.box(x, 2.29, -0.14, 0.98, 0.12, 0.13, paint)
   k.box(x, 2.34, -0.09, 0.98, 0.035, 0.075, white)
@@ -216,6 +218,54 @@ function pharmacyLight(k: Kit, o: Opening) {
   }
 }
 
+// One dispensary around the chamfer, visible from both streets.
+// https://www.mobility2you.com/pages/fitzwilliam-pharmacy-cambridge
+function dispensary(k: Kit, plan: Vec2[]) {
+  plane(
+    k,
+    plan.map(([x, z]): P3 => [x, 0, z]),
+    'flags:#dadbd2'
+  )
+  plane(
+    k,
+    plan.map(([x, z]): P3 => [x, 2.9, z]),
+    white,
+    true
+  )
+  const teal = '#367377'
+  const packs = ['#4f7f8c', '#e3e4dc', '#ad5946', '#7c9554', '#dbc066', '#f1e7d1']
+  k.box(0.18, 1.45, -2.375, 0.08, 2.9, 4.71, '#d3e3de')
+  k.box(3.108, 1.45, -4.69, 5.776, 2.9, 0.08, '#d3e3de')
+  for (const x of [1.531, 4.369]) {
+    k.at(x, 0, -4.463, 0, () => shelves(k, 2.59, white, packs, 5))
+    k.box(x, 2.86, -2.56, 0.177, 0.08, 3.254, 'light:#f5f9f2')
+  }
+  k.box(2.897, 2.426, -4.606, 0.581, 0.175, 0.088, teal)
+  k.box(2.897, 2.426, -4.602, 0.175, 0.581, 0.096, teal)
+  k.at(2.816, 0, -3.126, 0, () => counter(k, 3.471, teal, white))
+  k.at(0.42, 0, -1.673, Math.PI / 2, () => shelves(k, 2.265, '#c9b892', packs))
+  // Walking frame with rubber handgrips and paired front wheels.
+  for (const s of [-1, 1]) {
+    const x = 5.312 + 0.269 * s
+    for (const t of [-1, 1])
+      k.rod(
+        x,
+        t > 0 ? 0.081 : 0.012,
+        -2.416 + t * 0.296,
+        x,
+        0.916,
+        -2.416 + t * 0.173,
+        0.018,
+        'metal:#b0b5b7',
+        6
+      )
+    k.box(x, 0.914, -2.416, 0.049, 0.047, 0.38, black)
+    k.cyl(x, 0.081, -2.122, 0.081, 0.081, 0.043, black, 8, 0, 0, Math.PI / 2)
+  }
+  k.box(5.312, 0.694, -2.207, 0.572, 0.037, 0.046, teal)
+  k.box(5.312, 0.531, -2.424, 0.543, 0.067, 0.476, '#3e4e5f')
+}
+
 /** The corner shop, No 30, and its flank to Fitzwilliam Street. */
 function pharmacy(k: Kit, site: Feature) {
   const red = 'brick:#ba815b:#995935:0.77',
@@ -236,6 +286,7 @@ function pharmacy(k: Kit, site: Feature) {
       [[w - cut, 0], from(cut)],
       [from(cut), back],
     ]
+    k.at(0, 0.12, 0, 0, () => dispensary(k, [[0.14, 0], shop[1][0], shop[1][1], from(4.73), [0.14, -4.73]]))
     shop.forEach(([p, q], i) =>
       face(k, p, q, (n) => {
         // Mouldings run on to meet each other at the two blunt corners.
@@ -286,7 +337,9 @@ function pharmacy(k: Kit, site: Feature) {
         } else {
           const o = hole(1.62, 1.35, 0.68, 2.58, 0.08)
           wall(k, [0, n], [-0.25, 3.1], paint, [o], white)
-          panel(k, o.x, 1.63, -0.06, o.w, 1.9, '#dfdcd2', 0.97, 0.74)
+          panel(k, o.x, 1.63, -0.06, o.w, 1.9, 'plateGlass:#b1c1bf')
+          panel(k, o.x, 2.362, -0.071, o.w, 0.436, '#dfdcd2')
+          for (const s of [-1, 1]) k.box(o.x + s * 0.644, 1.63, -0.039, 0.062, 1.9, 0.054, paint)
           band(k, [0.9, 2.34], [0.61, 0.68], 0.07, paint)
           pharmacyBoard(k, o.x, o.w)
         }

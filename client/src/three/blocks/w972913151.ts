@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../geo'
 import { backFront, buff, deck, flatsOverShops, over, plot, profile, ridged, side, tile, type Unit } from '../regional/fitzroyParts'
 import { pitch } from '../regional/magdaleneRiver'
+import { behindFitzroy, greggs, ryman } from './fitzroyNorthShops'
 import type { BuildingDetail } from './types'
 
 // 5 and 7 Fitzroy Street with flats 10 to 13 Fitzroy Lane, early 1980s, the
@@ -33,10 +34,12 @@ const model: BuildingDetail = {
       const { w, ring, base } = p,
         half = w / 2
       const shops: Unit[] = [
-        { l: 0.5, r: half - 0.25, goods: 'home', trim: blue, door: [half - 1.6, 1.8] },
-        { l: half + 0.25, r: w - 0.5, goods: 'prints', trim: red, door: [half + 1.6, 1.8] },
+        { l: 0.5, r: half - 0.25, goods: 'clear', trim: blue, clearDoor: true, door: [half - 1.6, 1.8] },
+        { l: half + 0.25, r: w - 0.5, goods: 'clear', trim: red, clearDoor: true, door: [half + 1.6, 1.8] },
       ]
       flatsOverShops(k, p, { count, eaves, slope, shops })
+      behindFitzroy(k, shops[0].l, shops[0].r, p.grade(half - 1.6), 3.5, greggs)
+      behindFitzroy(k, shops[1].l, shops[1].r, p.grade(half + 1.6), 3.5, ryman)
       k.box((0.5 + half - 0.25) / 2, 3.18, -0.08, half - 0.75, 0.66, 0.1, blue)
       k.box((half + 0.25 + w - 0.5) / 2, 3.18, -0.08, half - 0.75, 0.66, 0.1, red)
       k.sign(2.2, 3.18, -0.02, 2.1, 0.42, 'GREGGS', 'transparent', '#f4f5f6', 0, {

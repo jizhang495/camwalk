@@ -1,7 +1,5 @@
 {
-  "assessment": {
-    "interior": "partial"
-  },
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Janus House",
@@ -25,22 +23,31 @@
       "windows": "A change of registered office on 6 January 2022 records the former office address here."
     },
     {
+      "name": "Savers",
+      "address": "46–48 St Andrew’s Street",
+      "source": "https://commons.wikimedia.org/wiki/File:St_Andrew%27s_Street_-_geograph.org.uk_-_7061696.jpg"
+    },
+    {
       "name": "Sainsbury’s Local",
       "address": "52–54 St Andrew’s Street",
       "source": "https://commons.wikimedia.org/wiki/File:St_Andrew%27s_Street_-_geograph.org.uk_-_7061696.jpg"
     }
   ],
   "issues": [
-    "The central entrance at No. 50 serves the offices. The Sainsbury’s Local sign follows the April 2025 particulars. Its lettering and the entrance recesses are approximate. The other fascias stay blank.",
+    "The central entrance at No. 50 serves the offices. The Savers and Sainsbury’s Local signs follow the April 2025 particulars. The lettering and entrance recesses are approximate.",
     "The rear wall, the podium and the split of each shopfront are estimates.",
+    "Savers — The 2021 street view and the 2025 Janus House letting particulars place Savers in the two northern bays. Shampoo shelves, a fragrance counter, baskets and a reduced window graphic are estimates. The middle office door stays separate.",
     "Sainsbury’s Local — The right-hand cash machine follows the June 2021 photo. The darker fascia follows April 2025 Janus House letting particulars. The grocery kiosk, fresh produce and self-checkout are estimated. Low window graphics retain the view into both bays."
   ],
   "lastVerified": "2026-12-26",
   "references": [
     {
       "url": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/83b7f96297bcf65c7f75d64cb2088fd9-50-st-andrews-street-april-2025.pdf#page=1",
-      "description": "The cover photograph of the April 2025 office particulars shows Sainsbury’s Local on the right corner by the passage."
+      "description": "The cover photograph of the April 2025 office particulars shows the Savers signs on the left two bays and Sainsbury’s Local on the right corner by the passage."
     }
   ],
-  "photoViews": ["commons-156495866#shop-windows-05/sainsburys-local-417"]
+  "photoViews": [
+    "commons-156495866#shop-windows-05/sainsburys-local-417",
+    "commons-156495866#shop-windows-05/savers-416"
+  ]
 }

@@ -1,6 +1,18 @@
 {
+  "assessment": { "interior": "partial" },
   "photoViews": [
     "commons-166183733#collegelanes/ix-sussex",
-    "commons-166183733#collegelanes/ix-sussex-4x"
+    "commons-166183733#collegelanes/ix-sussex-4x",
+    "commons-71488565#shop-windows-05/finisterre-164"
+  ],
+  "frontages": [
+    {
+      "name": "Finisterre",
+      "address": "23–24 Sidney Street",
+      "source": "https://commons.wikimedia.org/wiki/File:Cambridge_-_Sidney_Street_-_Sussex_Street_-_View_WSW_on_Sidney_House_1939_by_E.R.Barrow_-_Neo_Georgian_Style.jpg"
+    }
+  ],
+  "issues": [
+    "Finisterre — The older Britannia photograph shows the paired doorway, stone jambs, Sidney House inscription and subdivided return windows. One splayed showroom connects both streets. The Finisterre fascia, jackets, folded knitwear, benches and till under blue-green shades are estimates for the later tenant."
   ]
 }

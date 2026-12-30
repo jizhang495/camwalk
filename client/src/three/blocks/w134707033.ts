@@ -5,6 +5,7 @@ import { fill, lining, outline, type Arch } from '../regional/mawsonWestParts'
 import { threshold, type P3 } from '../regional/placeParts'
 import { yawOf } from '../streetPlan'
 import { westBoard, wilkinSign } from './salisburySigns'
+import { bar, cornerRoom, glass as clear, hearth, pendant, roundTable, settle } from './petersfieldBars'
 import type { BuildingDetail } from './types'
 
 // The Salisbury Arms, 76 Tenison Road, a corner public house of the 1880s with
@@ -64,12 +65,13 @@ const flat = (x: number, sill: number, w: number, h: number): Arch => ({
 /** Recess, sash and painted surround of one window. */
 function sash(k: Kit, o: Arch, paint: string, wall: string, surround = '', back = -0.13) {
   const { x, sill, spring, w, rise } = o,
-    top = spring + rise
+    top = spring + rise,
+    pane = sill < 3 ? clear : 'glass:#46525a'
   if (rise) {
     lining(k, o, o, 0, back, wall)
-    fill(k, o, back, 'glass:#46525a')
+    fill(k, o, back, pane)
   } else {
-    k.box(x, (sill + spring) / 2, back - 0.01, w, spring - sill, 0.02, 'glass:#46525a')
+    k.box(x, (sill + spring) / 2, back - 0.01, w, spring - sill, 0.02, pane)
     for (const s of [-1, 1])
       k.box(x + s * (w / 2 + 0.01), (sill + spring) / 2, back / 2, 0.02, spring - sill, -back, wall)
     k.box(x, spring + 0.01, back / 2, w, 0.02, -back, wall)
@@ -103,7 +105,7 @@ function door(k: Kit, o: Arch, paint: string, step: number, wall: string) {
       [1.35, 0.85],
     ])
       k.box(x + s * w * 0.22, step + v, back + 0.03, w * 0.3, h, 0.02, paint, 0)
-  fill(k, { ...o, sill: head }, back, 'glass:#4d5960')
+  fill(k, { ...o, sill: head }, back, wall === white ? 'glass:#4d5960' : clear)
   k.box(x, head, back + 0.03, w, 0.07, 0.06, paint)
   k.box(x + w * 0.36, step + 1.02, back + 0.05, 0.05, 0.12, 0.05, 'metal:#c9b26a')
   k.box(x, step - 0.1, 0.08, w + 0.24, 0.2, 0.46, 'stone:#bdb5a6')
@@ -459,11 +461,14 @@ function bay(k: Kit, step: number) {
       else {
         const z = -0.14
         for (const s of [-1, 1]) {
-          k.box(x + s * 0.31, step + 1.05, z, 0.6, 2.1, 0.05, red)
-          k.box(x + s * 0.31, step + 1.42, z + 0.03, 0.38, 1.05, 0.02, 'glass:#46525a')
+          const leaf = x + s * 0.31
+          k.box(leaf, step + 0.4475, z, 0.62, 0.895, 0.05, red)
+          k.box(leaf, step + 2.0225, z, 0.62, 0.155, 0.05, red)
+          for (const edge of [-1, 1]) k.box(leaf + edge * 0.25, step + 1.42, z, 0.12, 1.05, 0.05, red)
+          k.box(leaf, step + 1.42, z + 0.012, 0.38, 1.05, 0.009, clear)
           k.box(x + s * 0.63, (2.75 + foot) / 2, z / 2, 0.02, 2.75 - foot, -z, white)
         }
-        k.box(x, (step + 2.1 + 2.75) / 2, z, 1.25, 0.65 - step, 0.05, 'glass:#46525a')
+        k.box(x, (step + 2.1 + 2.75) / 2, z, 1.25, 0.65 - step, 0.01, clear)
         k.box(x, step + 2.13, z + 0.03, 1.25, 0.08, 0.06, red)
         k.box(x, step - 0.1, 0.1, 1.5, 0.2, 0.5, 'stone:#bdb5a6')
       }
@@ -495,7 +500,8 @@ function front(k: Kit, step: number) {
       [deep, 6.2],
       [0, 6.2],
     ],
-    [ring(way)],
+    // The canted bay opens into the bar below its inter-storey panels.
+    [ring(way), ring(flat(3.35, 0, 2.98, 2.84))],
     white
   )
   door(k, way, red, step, white)
@@ -514,6 +520,59 @@ function front(k: Kit, step: number) {
   hanging(k, 5.5, 4.5)
 }
 
+// Public rooms along Wilkin Street. Set the oven into a tiled
+// surround in the last bay, inside the gable before the low kitchen.
+function saloon(k: Kit) {
+  cornerRoom(
+    k,
+    [
+      [0.04, -6.08],
+      [0.04, -4.35],
+      [-0.56, -3.68],
+      [-0.56, -2.02],
+      [0.04, -1.35],
+      [0.04, -0.04],
+      [26.76, -0.04],
+      [26.76, -6.08],
+    ],
+    6,
+    2.88,
+    '#dcd3bb',
+    '#855942'
+  )
+  k.at(9.93, 0, -5.931, 0, () => bar(k, 5.8, '#364b5b', 9, 'CASK & KEG'))
+  k.at(3.14, 0, -5.93, 0, () => settle(k, 3.68, red))
+  k.at(5.91, 0, -5.93, 0, () => hearth(k, 2.88, '#a76847'))
+  k.at(18.46, 0, -5.93, 0, () => settle(k, 7.26, navy))
+  k.at(3.86, 0, -0.29, Math.PI, () => settle(k, 1.38, red))
+  for (const [x, z] of [
+    [1.58, -1.56],
+    [2.21, -4.43],
+    [4.33, -4.43],
+    [8.02, -1.62],
+    [10.78, -1.62],
+    [15.2, -4.42],
+    [17.72, -4.42],
+    [21.55, -4.42],
+    [22.59, -1.82],
+  ]) {
+    k.at(x, 0, z, 0, () => roundTable(k, x < 13 ? red : navy))
+    pendant(k, x, z, 2.88, 'metal:#9b6444')
+  }
+  k.at(25.54, 0, -3.53, -Math.PI / 2, () => {
+    k.box(0, 0.51, 0, 2.59, 1.02, 1.52, '#714431')
+    k.box(0, 1.069, 0.49, 2.67, 0.098, 2.28, 'stone:#d5c4a8')
+    k.cyl(0, 1.54, 0, 0.48, 0.94, 0.85, '#b96648', 12)
+    k.cyl(0, 2.42, 0, 0.24, 0.26, 0.92, black, 8)
+    k.box(0, 1.38, 0.81, 1.04, 0.51, 0.23, black)
+    k.box(0, 1.31, 0.931, 0.89, 0.34, 0.022, 'light:#ef8032')
+    for (const x of [-0.37, 0.33]) {
+      k.cyl(x, 1.13, 1.27, 0.221, 0.22, 0.023, '#deb578', 10)
+      k.cyl(x, 1.145, 1.27, 0.18, 0.18, 0.013, '#cb5836', 10)
+    }
+  })
+}
+
 const model: BuildingDetail = {
   id: 'w134707033',
   name: 'The Salisbury Arms',
@@ -530,6 +589,7 @@ const model: BuildingDetail = {
     const side = { a, b, w: long, h: eaves, x: a[0], z: a[1], yaw }
     const step = (x: number) => threshold(k, site, side, x)
     k.at(a[0], 0, a[1], yaw, () => {
+      k.at(0, 0.07, 0, 0, () => saloon(k))
       flank(k, step(5.2))
       range(k, step)
       face(k, [0, -deep], [0, 0], () => {

@@ -1,0 +1,61 @@
+{
+  "id": "commons-14448246",
+  "url": "https://commons.wikimedia.org/wiki/File:Oxfam_bookshop_in_Cambridge_-_geograph.org.uk_-_1727370.jpg",
+  "page": 14448246,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/1727370"
+  ],
+  "photographer": "Peter Smyly",
+  "date": "2010-02-15",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "52e833b501fba1e487a7c3208d9a177612f4b9858de507ecbe963bde8e1f72df",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-05/oxfam-bookshop-549": {
+      "name": "Oxfam Bookshop, 28 Sidney Street",
+      "targets": [
+        "w147456518"
+      ],
+      "cameraBlock": "B495",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [194.371,-299.114],
+        "view": [198.306,-301.588],
+        "heading": 57.84174130058318,
+        "pitch": 0.079,
+        "vfov": 60.65969785035037,
+        "zoom": 1.311553738481774,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.133006253447384
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "22b62463687b4e120c325f8bce8f6585a1310925687e76cbf6e928e37c96beb7",
+          "elevation": 3.453006253447384,
+          "at": "2026-12-30T22:39:34.821Z"
+        },
+        {
+          "version": "after",
+          "sha256": "02b7d2a136d0f6d38d0ac1f7a3dfbb899af6a8a6dc54586a352bb711be620a54",
+          "elevation": 3.453006253447384,
+          "at": "2026-12-30T22:53:45.866Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "0484157cf67b52bbcf4673fe4c2a91d4b7994310f93d864dafa75a74ee76cce1",
+          "elevation": 3.453006253447384,
+          "at": "2026-12-30T23:45:59.927Z"
+        }
+      ],
+      "review": {
+        "observation": "The white divided door, rounded right window, red appeal notice and face-out books follow the photograph. The adjacent office entrance is separate. The covers, central bookcase, side ranges, checkout and shop depth are inferred."
+      }
+    }
+  }
+}

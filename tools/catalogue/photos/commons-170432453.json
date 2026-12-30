@@ -1,0 +1,233 @@
+{
+  "id": "commons-170432453",
+  "url": "https://commons.wikimedia.org/wiki/File:Burleigh_Street,_Cambridge_-_geograph.org.uk_-_7928875.jpg",
+  "page": 170432453,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7928875"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2024-08-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "9965bfa014ea45b7ff0bc13acfe5ae0bf14ac246d194e782b06b956a3bb52608",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Burleigh_Street%2C_Cambridge_-_geograph.org.uk_-_7928875.jpg/960px-Burleigh_Street%2C_Cambridge_-_geograph.org.uk_-_7928875.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "shop-windows-05/shang-wei-63": {
+      "name": "Shang Wei, 21 Burleigh Street",
+      "targets": [
+        "w1037950895"
+      ],
+      "cameraBlock": "B483",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The blue hanging sign is on the far right, across the street from the foreground shops.",
+      "camera": {
+        "pos": [1050.297,-218.736],
+        "view": [1053.349,-220.896],
+        "heading": 54.71171154003321,
+        "pitch": 0.038,
+        "vfov": 58.90703028802593,
+        "zoom": 1.3588169362649007,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 9.826534320235256
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "20857a3ba0d82df337192820efbd16602a7ad46d374fc5bbe0757507ab286c58",
+          "elevation": 8.146534320235256,
+          "at": "2026-12-30T22:41:47.822Z"
+        },
+        {
+          "version": "after",
+          "sha256": "461e5a005720d4490b93b5f6a387ee84913445730478c8e20eb54833e0b04bdb",
+          "elevation": 8.146534320235256,
+          "at": "2026-12-30T22:49:31.200Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "4eef0ed6791032099a544655a402c62485080a9c9169443d36e86a1aa1e4ee8e",
+          "elevation": 8.146534320235256,
+          "at": "2026-12-30T23:43:38.025Z"
+        }
+      ],
+      "review": {
+        "observation": "Shang Wei’s recessed glazing, side door and four-pane sashes follow the former Peking Restaurant at https://www.geograph.org.uk/photo/919173. The round blue sign follows the 2024 view. The menu, cash notice and grilled fish draw on https://cambridgefoodies.me.uk/2026/03/20/xiao-spots-shang-wei-burleigh-street/. Sign lettering, recess depth and dining room layout are estimates."
+      }
+    },
+    "shop-windows-05/big-dog-land-83": {
+      "name": "Big Dog Land, 51 Burleigh Street",
+      "targets": [
+        "w172019945"
+      ],
+      "cameraBlock": "B507",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1073.8,-195.173],
+        "view": [1064.707,-199.334],
+        "heading": 294.58905749707594,
+        "pitch": -0.01912,
+        "vfov": 44.12638758614842,
+        "zoom": 1.8931864662003801,
+        "viewSize": [960,640],
+        "eyeY": 9.883625021457673
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3d37b7ab8cd6c6ffe63ffb1a4202b8486fd5c0c8f9b9fcabc5f8b82db1e90011",
+          "absoluteEye": 9.883625021457673,
+          "at": "2026-12-30T22:52:36.988Z"
+        },
+        {
+          "version": "after",
+          "sha256": "f6a0cff245c369cde1c9aecbb3092e4b7ba4239572eeeec7f5e0bbd67acde0a5",
+          "absoluteEye": 9.883625021457673,
+          "at": "2026-12-30T22:53:57.320Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "934c61bf9b4b9e5e89ee4b0152ad54174118938b9eb4437cbd14b5c638071e48",
+          "absoluteEye": 9.883625021457673,
+          "at": "2026-12-30T23:48:39.024Z"
+        }
+      ],
+      "review": {
+        "observation": "The former Vacuum Cleaner Centre appears in the 2024 view. The later tenant is shown with window toys, perfume, phone cases and side-wall accessory packs. Stock and the entrance on the old shutter axis are estimates."
+      }
+    },
+    "shop-windows-05/cancer-research-uk-84": {
+      "name": "Cancer Research UK, 52 Burleigh Street",
+      "targets": [
+        "w1037936463"
+      ],
+      "cameraBlock": "B507",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1073.8,-195.173],
+        "view": [1064.707,-199.334],
+        "heading": 294.58905749707594,
+        "pitch": -0.01912,
+        "vfov": 44.12638758614842,
+        "zoom": 1.8931864662003801,
+        "viewSize": [960,640],
+        "eyeY": 9.883625021457673
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3d37b7ab8cd6c6ffe63ffb1a4202b8486fd5c0c8f9b9fcabc5f8b82db1e90011",
+          "absoluteEye": 9.883625021457673,
+          "at": "2026-12-30T22:52:36.988Z"
+        },
+        {
+          "version": "after",
+          "sha256": "f6a0cff245c369cde1c9aecbb3092e4b7ba4239572eeeec7f5e0bbd67acde0a5",
+          "absoluteEye": 9.883625021457673,
+          "at": "2026-12-30T22:53:57.322Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "934c61bf9b4b9e5e89ee4b0152ad54174118938b9eb4437cbd14b5c638071e48",
+          "absoluteEye": 9.883625021457673,
+          "at": "2026-12-30T23:48:39.030Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2024 photograph shows clothing in the left window and a separate right display. An estimated low handbag stand, dressed mannequins, rails and shoes frame the recessed entrance."
+      }
+    },
+    "shop-windows-05/cambridge-nails-spa-85": {
+      "name": "Cambridge Nails & Spa, 54 Burleigh Street",
+      "targets": [
+        "w1037950897"
+      ],
+      "cameraBlock": "B507",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The salon is beyond the two foreground shops.",
+      "camera": {
+        "pos": [1073.8,-195.173],
+        "view": [1064.707,-199.334],
+        "heading": 294.58905749707594,
+        "pitch": -0.01912,
+        "vfov": 44.12638758614842,
+        "zoom": 1.8931864662003801,
+        "viewSize": [960,640],
+        "eyeY": 9.883625021457673
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3d37b7ab8cd6c6ffe63ffb1a4202b8486fd5c0c8f9b9fcabc5f8b82db1e90011",
+          "absoluteEye": 9.883625021457673,
+          "at": "2026-12-30T22:52:36.989Z"
+        },
+        {
+          "version": "after",
+          "sha256": "f6a0cff245c369cde1c9aecbb3092e4b7ba4239572eeeec7f5e0bbd67acde0a5",
+          "absoluteEye": 9.883625021457673,
+          "at": "2026-12-30T22:53:57.328Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "934c61bf9b4b9e5e89ee4b0152ad54174118938b9eb4437cbd14b5c638071e48",
+          "absoluteEye": 9.883625021457673,
+          "at": "2026-12-30T23:48:39.036Z"
+        }
+      ],
+      "review": {
+        "observation": "The salon gallery informs the circular polish racks, manicure desks and pedicure chairs. Two smaller racks behind the counter echo the window display. Colours, spacing and depth are estimates."
+      }
+    },
+    "shop-windows-05/arthur-rank-hospice-charity-86": {
+      "name": "Arthur Rank Hospice Charity, 55 Burleigh Street",
+      "targets": [
+        "w1037950897"
+      ],
+      "cameraBlock": "B507",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The green sign is at the far end of the row. The products are indistinct.",
+      "camera": {
+        "pos": [1073.8,-195.173],
+        "view": [1064.707,-199.334],
+        "heading": 294.58905749707594,
+        "pitch": -0.01912,
+        "vfov": 44.12638758614842,
+        "zoom": 1.8931864662003801,
+        "viewSize": [960,640],
+        "eyeY": 9.883625021457673
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3d37b7ab8cd6c6ffe63ffb1a4202b8486fd5c0c8f9b9fcabc5f8b82db1e90011",
+          "absoluteEye": 9.883625021457673,
+          "at": "2026-12-30T22:52:36.990Z"
+        },
+        {
+          "version": "after",
+          "sha256": "f6a0cff245c369cde1c9aecbb3092e4b7ba4239572eeeec7f5e0bbd67acde0a5",
+          "absoluteEye": 9.883625021457673,
+          "at": "2026-12-30T22:53:57.329Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "934c61bf9b4b9e5e89ee4b0152ad54174118938b9eb4437cbd14b5c638071e48",
+          "absoluteEye": 9.883625021457673,
+          "at": "2026-12-30T23:48:39.039Z"
+        }
+      ],
+      "review": {
+        "observation": "The charity’s branch view shows clothing and bunting beside the entrance. The donation stock behind the front rail includes a bookcase with varied binding heights. Interior layout and stock mix estimated."
+      }
+    }
+  }
+}

@@ -5,6 +5,7 @@ import { length, yawOf } from '../streetPlan'
 import { foundationLevel, wallProfile } from '../foundations'
 import { walkHeight } from '../walkHeight'
 import { glazedEntrance } from './shopDisplays'
+import { gibsonFront } from './burleighGibsonDisplays'
 import { casement } from './kingStreet'
 import { shopUnit } from '../regional/parade'
 
@@ -86,7 +87,15 @@ const model: BuildingDetail = {
       })
     })
     k.at(x, 0, z, yaw, () => {
-      k.box(0, eaves / 2 - 0.063, -depth / 2, w, eaves + 0.126, depth, stock)
+      // Leave the lobby and the first shop solid. The three lined shops
+      // sit wholly within the high block, ahead of the rear terrace wall.
+      const lobby = 2.36,
+        unit = (w - lobby) / 4,
+        head = 2.755
+      k.box(0, (eaves + head) / 2, -depth / 2, w, eaves - head, depth, stock)
+      k.box(0, (head - 0.126) / 2, -(depth + 6) / 2, w, head + 0.126, depth - 6, stock)
+      k.box(0, (head - 0.126) / 2, -3, lobby, head + 0.126, 6, stock)
+      k.box((unit - w) / 2, (head - 0.126) / 2, -3, unit, head + 0.126, 6, stock)
       k.box(0, eaves, -depth / 2, w + 0.042, 0.128, depth + 0.12, trim)
       // The high return around 15.6 m is set back from the public wall.
       k.box(0, 13.63, -6.21, w - 0.78, 2.32, 6.31, 'metal:#706b62')
@@ -94,12 +103,13 @@ const model: BuildingDetail = {
       k.box(0, 15.245, -6.39, 5.61, 0.763, 3.51, 'grate:#838077')
       upper(k, w, true)
       k.at(0, 0, -depth, Math.PI, () => upper(k, w, false))
-      const lobby = 2.36,
-        unit = (w - lobby) / 4
-      const styles = ['pine', 'pearl', 'slate', 'plum'] as const
-      for (const [i, style] of styles.entries()) {
+      for (let i = 0; i < 4; i++) {
         const u = (i - 1.5) * unit + (Math.sign(i - 1.5) * lobby) / 2
-        k.at(u, 0, 0, 0, () => shopUnit(k, unit, style, i, (dx) => threshold(u + dx)))
+        const grade = (dx: number) => threshold(u + dx)
+        k.at(u, 0, 0, 0, () => {
+          if (i === 0) shopUnit(k, unit, 'pine', i, grade)
+          else gibsonFront(k, unit, i, grade)
+        })
       }
       const step = threshold(0)
       k.at(0, step, 0, 0, () => glazedEntrance(k, lobby - 0.34, 2.796 - step, trim, true))

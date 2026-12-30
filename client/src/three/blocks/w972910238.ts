@@ -4,6 +4,7 @@ import { backFront, deck, over, panes, pipe, plot, profile, rect, shop, side, si
 import { pitch, plate, type Point } from '../regional/magdaleneRiver'
 import { outline, pierced, type Hole } from '../regional/quaysideParts'
 import { strip } from '../regional/wallFrame'
+import { behindFitzroy, sportsDirect } from './fitzroyNorthShops'
 import type { BuildingDetail } from './types'
 
 // 17 Fitzroy Street, the department store of Laurie & McConnal, 1903 by
@@ -226,9 +227,10 @@ const model: BuildingDetail = {
       }
       k.box(w / 2, 4.72, -0.22, w, 0.78, 0.7, granite)
       mould(k, 0, w, 0.1, [[5.02, 0.12, 0.22], [5.14, 0.14, 0.42], [5.28, 0.09, 0.5]], granite)
-      shop(k, { l: 0.8, r: 5.2, goods: 'fashion', trim: grey }, grade, 3.75, 0)
-      shop(k, { l: 13.1, r: w - 0.8, goods: 'fashion', trim: grey }, grade, 3.75, 3)
-      shop(k, { l: 6, r: 12.3, goods: 'folds', trim: grey, door: [middle, 2.7] }, grade, 3.2, 5)
+      shop(k, { l: 0.8, r: 5.2, goods: 'clear', trim: grey }, grade, 3.75, 0)
+      shop(k, { l: 13.1, r: w - 0.8, goods: 'clear', trim: grey }, grade, 3.75, 3)
+      shop(k, { l: 6, r: 12.3, goods: 'clear', trim: grey, clearDoor: true, door: [middle, 2.7] }, grade, 3.2, 5)
+      behindFitzroy(k, 0.8, w - 0.8, grade(middle), 3.75, sportsDirect)
       for (const [l, r] of [[0.8, 5.2], [13.1, w - 0.8]]) k.box((l + r) / 2, 4.05, -0.3, r - l, 0.62, 0.3, 'enamel:#d9dbd8')
       k.box(middle, 3.77, -0.18, 6.3, 1.18, 0.4, 'enamel:#d5d8d6')
       k.box(middle, 3.77, 0.03, 6.1, 0.98, 0.03, 'enamel:#c6cac9')

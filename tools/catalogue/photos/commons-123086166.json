@@ -1,0 +1,60 @@
+{
+  "id": "commons-123086166",
+  "url": "https://commons.wikimedia.org/wiki/File:1-2_Peas_Hill,_Cambridge.jpg",
+  "page": 123086166,
+  "photographer": "Smb1001",
+  "date": "2022-09-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "e23a42cb475d92a166bcb9e57343fe531232cc6ea82a98adcb576f1a9ca2322e",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/1-2_Peas_Hill%2C_Cambridge.jpg/960px-1-2_Peas_Hill%2C_Cambridge.jpg",
+  "width": 960,
+  "height": 1280,
+  "views": {
+    "shop-windows-05/ark-33": {
+      "name": "Ark, 1–2 Peas Hill",
+      "targets": [
+        "w164853890"
+      ],
+      "cameraBlock": "B544",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The 2022 photograph shows the Ark shopfront beside the vacant unit at No. 3.",
+      "camera": {
+        "pos": [91.41,-58.24],
+        "view": [87.21,-57.23],
+        "heading": 256.47847175448146,
+        "pitch": 0.063,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 6.122687491178512
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1e80f668d75f9e58ce081549bdde05495bc3292eb5e9fe7cb4620d31029ff638",
+          "elevation": 4.442687491178512,
+          "at": "2026-12-30T22:40:08.026Z"
+        },
+        {
+          "version": "after",
+          "sha256": "8c0dcf18fb4e60f3616f6e451c4fc08fb631fbb5ef3156a2951977944920b719",
+          "elevation": 4.442687491178512,
+          "at": "2026-12-30T22:47:41.286Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "56d790c2faa120022eb2f0592f27d2e6baead10672cd1fadbba6dcbcc66c6916",
+          "elevation": 4.442687491178512,
+          "at": "2026-12-30T23:46:30.725Z"
+        }
+      ],
+      "review": {
+        "observation": "Charcoal joinery with pink Ark lettering beneath the hostel. Ribbon-wrapped and labelled gift bags, hanging scarves and shelves of boxed gifts face Peas Hill. Opening dimensions and stock placement are estimated."
+      }
+    }
+  }
+}

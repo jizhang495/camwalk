@@ -1,14 +1,24 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "50 Burleigh Street",
       "address": "50 Burleigh Street, Cambridge",
       "source": "https://www.geograph.org.uk/photo/5997111",
       "windows": "Sashes with stone sills in sooty brick, photographed on 28 August 2018 and 30 October 2014. https://www.geograph.org.uk/photo/4312679"
+    },
+    {
+      "name": "Admiral",
+      "address": "50 Burleigh Street",
+      "source": "https://commons.wikimedia.org/wiki/File:Burleigh_Street_-_geograph.org.uk_-_6221764.jpg"
     }
   ],
   "issues": [
     "Admiral is on photographs of 2018, 2019 and 21 August 2024.",
-    "The rear is an estimate."
-  ]
+    "The rear is an estimate.",
+    "Admiral — The navy fascia and double doors follow the 2019 photograph. Static machines and seats suggest the gaming floor. A coffee dispenser and cups on the side counter illustrate the venue’s refreshments. Layout estimated."
+  ],
+  "photoViews": ["commons-144757785#shop-windows-05/admiral-82"]
 }

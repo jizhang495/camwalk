@@ -1,0 +1,107 @@
+{
+  "id": "commons-162666061",
+  "url": "https://commons.wikimedia.org/wiki/File:St_Andrew%27s_Street,_Cambridge_-_geograph.org.uk_-_7481457.jpg",
+  "page": 162666061,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7481457"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2023-05-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "7631643df69c98d98d0098d8d8092ed406c7d2455f2642d00201ed9eb352af82",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/St_Andrew%27s_Street%2C_Cambridge_-_geograph.org.uk_-_7481457.jpg/960px-St_Andrew%27s_Street%2C_Cambridge_-_geograph.org.uk_-_7481457.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "shop-windows-05/xing-fu-tang-20": {
+      "name": "Xing Fu Tang, 8 St Andrew’s Street",
+      "targets": [
+        "w1300594468"
+      ],
+      "cameraBlock": "B548",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The 2023 photograph covers the left edge of KFC and adjacent shopfronts.",
+      "camera": {
+        "pos": [335,-73.71],
+        "view": [333.66,-69.78],
+        "heading": 198.8276784038714,
+        "pitch": 0.072,
+        "vfov": 59.77170504466436,
+        "zoom": 1.3351853373733371,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 6.1658749321103095
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ec2de5419dd872542cb921ee454adfc74c30a103d45761d9b911e365c18e5463",
+          "elevation": 4.48587493211031,
+          "at": "2026-12-30T22:40:47.530Z"
+        },
+        {
+          "version": "after",
+          "sha256": "9f00b563cef56ed1b8960a9b6ef70bc55bc256cd88ceaa108a796bc91c1bfd2b",
+          "elevation": 4.48587493211031,
+          "at": "2026-12-30T22:48:20.160Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "16a04a796634a3fe79b0221d0a0fce5673baf776084f7a0d0b43a7dd5bca28df",
+          "elevation": 4.48587493211031,
+          "at": "2026-12-30T23:50:28.833Z"
+        }
+      ],
+      "review": {
+        "observation": "The white frontage has a framed glazed entrance beside the sample drinks. Suspended menus, stacked cups, syrup pumps, brass-banded urns and a copper pan are illustrative."
+      }
+    },
+    "shop-windows-05/kfc-22": {
+      "name": "KFC, 5 St Andrew’s Street",
+      "targets": [
+        "w274090660"
+      ],
+      "cameraBlock": "B548",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [330.42,-90.01],
+        "view": [325.07,-87.33],
+        "heading": 243.39212687311266,
+        "pitch": 0.052,
+        "vfov": 57.24441939693522,
+        "zoom": 1.4060801340480278,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.987812432050706
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "494be192933122b041d1136788604e91e8af5178bd22afb1b632e7e09a9f2baf",
+          "elevation": 4.3078124320507065,
+          "at": "2026-12-30T22:40:45.157Z"
+        },
+        {
+          "version": "after",
+          "sha256": "5e2cebaa0ec3f4530381e436af5a0fc514ffc1fa5ff29d2a1344662f1ef34c7f",
+          "elevation": 4.3078124320507065,
+          "at": "2026-12-30T22:48:16.814Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "5f66a15dac691c79fefaeb10e7906ed27da3e5c50a49f2b3f268b39afcb19701",
+          "elevation": 4.3078124320507065,
+          "at": "2026-12-30T23:50:26.142Z"
+        }
+      ],
+      "review": {
+        "observation": "The red glazed doors, checked safety strip, separate side door and posters follow the 2023 street photographs. Inside, the raised floor, ordering kiosk, chicken menus and pendant-lit seating are estimated."
+      }
+    }
+  }
+}

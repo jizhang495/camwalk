@@ -10,6 +10,26 @@
       "windows": "West side of Sidney Street. Seven tall white arched sashes have recessed brick heads, shield keystones and low sill guards. The upper row has smaller segmental arches under a corbelled cornice. Three white louvred dormers rise above it. The short red brick range towards Green Street has two pairs of square-headed sashes."
     },
     {
+      "name": "No33",
+      "address": "35 Sidney Street",
+      "source": "https://commons.wikimedia.org/wiki/File:Vacant_units_-_Sidney_Street_-_geograph.org.uk_-_7373046.jpg"
+    },
+    {
+      "name": "Trespass",
+      "address": "36 Sidney Street",
+      "source": "https://commons.wikimedia.org/wiki/File:Sidney_Street,_Cambridge_-_geograph.org.uk_-_7935787.jpg"
+    },
+    {
+      "name": "Fopp",
+      "address": "37 Sidney Street",
+      "source": "https://commons.wikimedia.org/wiki/File:Sidney_Street,_Cambridge_-_geograph.org.uk_-_7935787.jpg"
+    },
+    {
+      "name": "House of Cavani",
+      "address": "38 Sidney Street",
+      "source": "https://commons.wikimedia.org/wiki/File:The_journey_stops_here_-_geograph.org.uk_-_7366459.jpg"
+    },
+    {
       "name": "Socktopus",
       "address": "41 Sidney Street",
       "source": "https://socktopus.com/pages/socktopus-cambridge",
@@ -21,6 +41,10 @@
     "Barry Lawson, 9 June 2013, https://www.geograph.org.uk/photo/3524777 shows the arched range, dormers and white shop piers. Hugh Venables, https://www.geograph.org.uk/photo/3363338 shows the return towards Green Street. The corner building is w166139209. A wall behind the self-checkouts screens the aisles from the corner. The exact checkout positions and the route around that wall are estimates.",
     "John Sutton, https://www.geograph.org.uk/photo/7135365 shows the raised orange lettering, fruit panel and glazed entrance. The splay, 1.26 m recess, shop contents and level of the upper windows are estimates. The displays and signs may have changed.",
     "A single modelled sales room continues into w166139209 behind the Sidney and Green Street glass. The aisle rhythm draws on the historical drawing at https://theses.gla.ac.uk/74211/1/10800603.pdf#page=31. The seven runs are shortened to fit the two street buildings, about 318 square metres. The much larger area beneath Blue Boar Court is outside these shells. Today's layout, tills, lighting and stock are estimates. Both doors stay shut.",
+    "No33 — The December 2022 former bank photograph fixes the separate timber door, framed café entrance, transom, stone piers and pair of windows. The café refit, green wall panelling, table settings, espresso machine and cake cabinet are estimated.",
+    "Trespass — The cobalt surround, projecting sign, recessed entrance and track lights follow the November 2024 view. The two jacket displays, rucksacks, side shelves of folded fleece and boot boxes, rails and counter positions are estimated.",
+    "Fopp — The red badge, granite façade, left entrance and large hanging release posters follow the November 2024 photograph. The doors are shut. Original geometric sleeve designs, stepped record bins and rear CD shelves approximate the display.",
+    "House of Cavani — The 2022 photograph shows the former travel agency beside the shoe shop. The entrance follows that opening. The dark fascia, tailored jackets on brass stands, illuminated timber rails and shirt boxes are estimated for the tenant listed at https://cavani.co.uk/pages/cambridge.",
     "Socktopus — The 2022 view shows the former shoe shop. The retailer’s Christmas photograph guides the blue joinery, script sign and lit window display. The inherited shop bay is narrower than it appears in that view. The aisle, rack spacing and punt position are estimates."
   ],
   "lastVerified": "2026-12-29",
@@ -30,7 +54,11 @@
     "commons-118039977#landmarks/grocer-1x",
     "commons-118039977#landmarks/grocer-4x",
     "commons-118039977#landmarks/grocer-door",
+    "commons-159526649#shop-windows-05/house-of-cavani-545",
     "commons-159526649#shop-windows-05/soctopus-546",
+    "commons-159595305#shop-windows-05/no33-542",
+    "commons-170491357#shop-windows-05/fopp-544",
+    "commons-170491357#shop-windows-05/trespass-543",
     "ref-e29a55dba889a757#shop-windows-05/socktopus-546-christmas"
   ]
 }

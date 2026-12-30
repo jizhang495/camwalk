@@ -1,0 +1,191 @@
+{
+  "id": "commons-156200267",
+  "url": "https://commons.wikimedia.org/wiki/File:Mind_-_Burleigh_Street_-_geograph.org.uk_-_7036320.jpg",
+  "page": 156200267,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7036320"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2021-10-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "4fe80d4ffed8b2385dcee8d8f0aec9f690126342069078b807096227d18dbd87",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Mind_-_Burleigh_Street_-_geograph.org.uk_-_7036320.jpg/960px-Mind_-_Burleigh_Street_-_geograph.org.uk_-_7036320.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-05/cb1-cambridge-nails-59": {
+      "name": "CB1 Cambridge Nails, 36 Burleigh Street",
+      "targets": [
+        "w1037936460"
+      ],
+      "cameraBlock": "B483",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The October 2021 photograph shows the salon to the left of Mind.",
+      "camera": {
+        "pos": [1093.958,-177.374],
+        "view": [1096.714,-181.318],
+        "heading": 34.94519399130536,
+        "pitch": 0.015,
+        "vfov": 57.65197229176575,
+        "zoom": 1.394264334602246,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 10.044325080990793
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a4631cfd2ef1fe09af378c97f31470a7301a9e6cb2a263223fd882f8008f74b7",
+          "elevation": 8.364325080990794,
+          "at": "2026-12-30T22:42:01.782Z"
+        },
+        {
+          "version": "after",
+          "sha256": "4d90bcef00b069075145c875ae9dd9f1f35c4f3f7f36a4a6036ef30e08828a8d",
+          "elevation": 8.364325080990794,
+          "at": "2026-12-30T22:49:47.255Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "cb1cbe030abf70ba1f74680fa99e36e14dbee1cfa9582dbe84b08e73a4ebf0ff",
+          "elevation": 8.364325080990794,
+          "at": "2026-12-30T23:43:40.293Z"
+        }
+      ],
+      "review": {
+        "observation": "Black-framed double doors, gold lettering, frosted side panes, white benches and dark red chairs follow the October 2021 view. The curing lamps, polish racks and reception layout are estimates."
+      }
+    },
+    "shop-windows-05/mind-60": {
+      "name": "Mind, 38 Burleigh Street",
+      "targets": [
+        "w1037936460"
+      ],
+      "cameraBlock": "B483",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The October 2021 photograph shows the Mind sign and display beside the salon.",
+      "camera": {
+        "pos": [1097.321,-175.376],
+        "view": [1100.674,-177.34],
+        "heading": 59.64061224682234,
+        "pitch": 0.016,
+        "vfov": 56.36613356437564,
+        "zoom": 1.4320748928287474,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 10.06107806944847
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8f09eee4a609f21eb9a8bb1007c4b5201c1a52991e94ec183c12fadc88f8e2fa",
+          "elevation": 8.38107806944847,
+          "at": "2026-12-30T22:42:02.697Z"
+        },
+        {
+          "version": "after",
+          "sha256": "296fbf2bb17387eeb39610e04d0e6ff67f74bf358fcbff7e42362352822c35b8",
+          "elevation": 8.38107806944847,
+          "at": "2026-12-30T22:49:48.168Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "98e37289532796786261e1bbdbcb929c33c7ccef805325846555c7014f908c00",
+          "elevation": 8.38107806944847,
+          "at": "2026-12-30T23:48:45.599Z"
+        }
+      ],
+      "review": {
+        "observation": "Mind’s right-hand door, blue frame, white fascia and red dress follow the 2021 view. The lamp, books, pottery, clothes rail and division from the adjoining café are estimates."
+      }
+    },
+    "shop-windows-05/hanami-61": {
+      "name": "Hanami, 39 Burleigh Street",
+      "targets": [
+        "w1037936460"
+      ],
+      "cameraBlock": "B483",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The right edge of the view shows the earlier corner unit beyond Mind.",
+      "camera": {
+        "pos": [1105.47,-170.036],
+        "view": [1105.929,-174.541],
+        "heading": 5.817607916893564,
+        "pitch": 0.036,
+        "vfov": 63.277455093859956,
+        "zoom": 1.2453852615853962,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 10.107824724674225
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7ab8e4aaaf6b7550ec6ea23c956ff31b82092398f6ffed718fb7e3eb62990b80",
+          "elevation": 8.427824724674226,
+          "at": "2026-12-30T22:42:03.439Z"
+        },
+        {
+          "version": "after",
+          "sha256": "9090cd34667c1a167e941943ca1d73f7db7fdae624fef69204f1b60c0b17865c",
+          "elevation": 8.427824724674226,
+          "at": "2026-12-30T22:49:48.940Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "ccf31fd9ead86cc9ef82c91f3ab62d59526ac28774ac4e04500e61d5eed0f1c2",
+          "elevation": 8.427824724674226,
+          "at": "2026-12-30T23:48:46.374Z"
+        }
+      ],
+      "review": {
+        "observation": "Bistro tables, pendant shades and paired botanical prints face the angled corner glazing. The seating plan, prints and café counter are estimates. The green frames continue onto Burleigh Street."
+      }
+    },
+    "shop-windows-05/cb1-cambridge-nails-59-ref": {
+      "name": "CB1 Cambridge Nails, 36 Burleigh Street",
+      "targets": [
+        "w1037936460"
+      ],
+      "cameraBlock": "B529",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The left half clearly shows No. 36 CB1 Cambridge Nails. Gold letters on a black fascia, two broad frosted side panes, paired black-framed glazed doors, white manicure benches and dark red chairs. Mind is next door.",
+      "camera": {
+        "pos": [1091.276,-174.592],
+        "view": [1099.666,-180.033],
+        "heading": 57.03618258247968,
+        "pitch": 0.1102,
+        "vfov": 60.876379021002,
+        "zoom": 1.3058821547477986,
+        "viewSize": [960,720],
+        "eyeHeight": 1.68,
+        "eyeY": 10.060935086236823
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8549f91612c5b8a5fbd2d0126e4190021fca3f40554098229256f2d4b9deff68",
+          "elevation": 8.380935086236823,
+          "at": "2026-12-30T23:39:30.088Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "47e4734ebcd0fde867b11a90a3b30ede7508730644a45aa3aa5ec14f93ab1f40",
+          "elevation": 8.380935086236823,
+          "at": "2026-12-30T23:43:41.149Z"
+        }
+      ],
+      "review": {
+        "observation": "Black-framed double doors, gold lettering, frosted side panes, white benches and dark red chairs follow the October 2021 view. The curing lamps, polish racks and reception layout are estimates."
+      }
+    }
+  }
+}

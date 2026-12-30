@@ -1,9 +1,16 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Fitzbillies",
       "source": "https://www.fitzbillies.com/pages/kings-parade",
       "windows": "Arched shopfront beneath a pair of iron window guards."
     }
-  ]
+  ],
+  "issues": [
+    "Fitzbillies — The arched windows display iced cakes, boxed buns and bread. The wall panels, cake stands and turquoise counter are estimates within the tapering plot."
+  ],
+  "photoViews": ["geograph-7058834#shop-windows-05/fitzbillies-375"]
 }

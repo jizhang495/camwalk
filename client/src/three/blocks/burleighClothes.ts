@@ -1,7 +1,8 @@
 import type { Kit } from '../kit'
 import { mannequin } from './shopDisplays'
 
-// Clothing and accessories for Burleigh Street. The fittings face +Z.
+// Clothing and accessories seen through the windows on either side of
+// Burleigh Street. The front of each fitting faces +Z.
 const chrome = 'metal:#a9aaac'
 const brass = 'metal:#bd915c'
 const pale = '#ede5d5'
@@ -45,6 +46,22 @@ export function clothesRail(k: Kit, w: number, cloth: string[], coats = false) {
       )
     k.box(x, 1.567, 0.253, 0.118, 0.04, 0.012, '#433d3a')
     if (coats) k.box(x, 1.551 - h * 0.46, 0.254, 0.012, h * 0.92, 0.01, brass)
+  }
+}
+
+export function foldingTable(k: Kit, w: number, cloth: string[], wood: string) {
+  k.box(0, 0.811, 0, w, 0.058, 0.755, wood)
+  for (const s of sides) k.box(s * (w / 2 - 0.084), 0.391, 0, 0.056, 0.782, 0.676, wood)
+  k.box(0, 0.311, 0, w - 0.224, 0.038, 0.642, wood)
+  const n = Math.floor(w / 0.45)
+  for (let i = 0; i < n; i++) {
+    const x = ((i + 0.5) / n - 0.5) * (w - 0.209)
+    const tone = cloth[i % cloth.length]
+    k.box(x, 0.426, 0, 0.349, 0.192, 0.497, cloth[(i + 1) % cloth.length])
+    const layers = 3 + (i % 3)
+    for (let j = 0; j < layers; j++)
+      k.box(x + (j % 2) * 0.019, 0.869 + j * 0.058, 0.065, 0.359, 0.058, 0.439, tone)
+    k.box(x + 0.083, 0.81 + layers * 0.058, 0.286, 0.061, 0.037, 0.005, pale)
   }
 }
 

@@ -1,0 +1,108 @@
+{
+  "id": "commons-154549112",
+  "url": "https://commons.wikimedia.org/wiki/File:Fitzroy_Street_outside_Grafton_Centre_-_geograph.org.uk_-_6912178.jpg",
+  "page": 154549112,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6912178"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2021-07-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "b38c224a76c5d9e4ca315c7c3f778f5e76e1081c138e2badb5ab1cc53747c4fc",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Fitzroy_Street_outside_Grafton_Centre_-_geograph.org.uk_-_6912178.jpg/960px-Fitzroy_Street_outside_Grafton_Centre_-_geograph.org.uk_-_6912178.jpg",
+  "width": 960,
+  "height": 670,
+  "views": {
+    "shop-windows-05/the-works-105": {
+      "name": "The Works, 31–33 Fitzroy Street",
+      "targets": [
+        "w972910237"
+      ],
+      "cameraBlock": "B483",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The Works is on the left beside the former Patisserie Valerie.",
+      "camera": {
+        "pos": [938.18,-306.93],
+        "view": [936.43,-313.45],
+        "heading": 344.97564127630955,
+        "pitch": 0.106,
+        "vfov": 57.98185238783245,
+        "zoom": 1.3848116950456204,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 9.24353114634753
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8c4a62b6c3ff53c248976c9a63371c0fd98efb1358824b34f148dd6ec43d8f0c",
+          "elevation": 7.563531146347531,
+          "at": "2026-12-30T22:42:19.763Z"
+        },
+        {
+          "version": "after",
+          "sha256": "9c36611317618895a8f4964f8b38bde295f1acee3f318f97e963352e2676347e",
+          "elevation": 7.563531146347531,
+          "at": "2026-12-30T22:50:05.535Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "559d1dd691d7c1f22c0881b58ab364d5bc664329e6599e2756b16959a290fae6",
+          "elevation": 7.563531146347531,
+          "at": "2026-12-30T23:49:03.739Z"
+        }
+      ],
+      "review": {
+        "observation": "The yellow TheWorks.co.uk fascia and blue dotted ends follow the July 2021 street photograph. The illustrated book covers, stacked copies, pots of brushes and shelving layout are estimates."
+      }
+    },
+    "shop-windows-05/collections-london-106": {
+      "name": "Collections London, 35–37 Fitzroy Street",
+      "targets": [
+        "w972910237"
+      ],
+      "cameraBlock": "B483",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The photograph shows the former Patisserie Valerie between The Works and Starbucks.",
+      "camera": {
+        "pos": [946.64,-308.53],
+        "view": [945.23,-314.16],
+        "heading": 345.9398134580339,
+        "pitch": 0.102,
+        "vfov": 50.36999106985891,
+        "zoom": 1.631761903462459,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 9.41299985647202
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5c4b2fd92cb73c53bcbabd528b0c3899bd4fdde4b3133a16f77b578e58cd6be6",
+          "elevation": 7.73299985647202,
+          "at": "2026-12-30T22:42:19.052Z"
+        },
+        {
+          "version": "after",
+          "sha256": "456fa5ebe6661edbe32580ef01b46346ab70d405cd607350ec0628f5f3c06f01",
+          "elevation": 7.73299985647202,
+          "at": "2026-12-30T22:50:04.799Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "ae07b2a319d87a182f211803989708517be18018e95e260b1228ffbc683a7124",
+          "elevation": 7.73299985647202,
+          "at": "2026-12-30T23:49:02.988Z"
+        }
+      ],
+      "review": {
+        "observation": "The July 2021 photograph predates Collections London. Dress forms stand in separate panes with folded knitwear and a handbag in the third. The clothing rails and curtained cubicles are estimated."
+      }
+    }
+  }
+}

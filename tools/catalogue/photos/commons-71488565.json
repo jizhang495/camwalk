@@ -1,0 +1,57 @@
+{
+  "id": "commons-71488565",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_-_Sidney_Street_-_Sussex_Street_-_View_WSW_on_Sidney_House_1939_by_E.R.Barrow_-_Neo_Georgian_Style.jpg",
+  "page": 71488565,
+  "photographer": "Txllxt TxllxT",
+  "date": "2010-09-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "c61d8fb333fbd7c75c59b8789cc9041e0daf245dfbaa5c0a06e06944e77b4b69",
+  "width": 960,
+  "height": 1440,
+  "views": {
+    "shop-windows-05/finisterre-164": {
+      "name": "Finisterre, 23–24 Sidney Street",
+      "targets": [
+        "w135595261"
+      ],
+      "cameraBlock": "B473",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [203.592,-281.294],
+        "view": [209.551,-278.017],
+        "heading": 118.80747175636611,
+        "pitch": 0.4,
+        "vfov": 94.33904464965187,
+        "zoom": 0.7113111266360611,
+        "viewSize": [768,1152],
+        "eyeHeight": 1.68,
+        "eyeY": 4.92118743064627
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "77f841f4d9f2e50fc2f7456e357103a677440a0f84056f8e8ddea96b6ec39fb6",
+          "elevation": 3.2411874306462707,
+          "at": "2026-12-30T22:39:31.925Z"
+        },
+        {
+          "version": "after",
+          "sha256": "545a634b5ac5d9faa4d91cd48bba19c5c6022d2770f691ffbf81f5546d18f757",
+          "elevation": 3.2411874306462707,
+          "at": "2026-12-30T22:47:00.399Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "408205d02e5af3980ebc89f558e241c77c945889687144c1828d6196ec09d09c",
+          "elevation": 3.2411874306462707,
+          "at": "2026-12-30T23:45:56.979Z"
+        }
+      ],
+      "review": {
+        "observation": "The older Britannia photograph shows the paired doorway, stone jambs, Sidney House inscription and subdivided return windows. One splayed showroom connects both streets. The Finisterre fascia, jackets, folded knitwear, benches and till under blue-green shades are estimates for the later tenant."
+      }
+    }
+  }
+}

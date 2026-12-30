@@ -1,0 +1,97 @@
+{
+  "id": "commons-191925102",
+  "url": "https://commons.wikimedia.org/wiki/File:19_King%27s_Parade_Cambridge_CB2_1SP.jpg",
+  "page": 191925102,
+  "photographer": "Spudgun67",
+  "date": "2026-04-06",
+  "licence": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "licenceName": "CC0",
+  "sha256": "1803380a2c2d14f5519d4e6393fc42ec7a3a21a65a06a951fc09544d87064cb4",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/19_King%27s_Parade_Cambridge_CB2_1SP.jpg/960px-19_King%27s_Parade_Cambridge_CB2_1SP.jpg",
+  "width": 960,
+  "height": 1280,
+  "views": {
+    "shop-windows-05/parade-gifts-376": {
+      "name": "Parade Gifts, 19 King’s Parade",
+      "targets": [
+        "w134387864"
+      ],
+      "cameraBlock": "B544",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [18.25,-100.66],
+        "view": [22.555,-100.065],
+        "heading": 97.8690755517905,
+        "pitch": 0.052,
+        "vfov": 56.05286221422311,
+        "zoom": 1.441527532385373,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 6.303562494516373
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f7ccc6b99833344ca6cafd2e8badb580d76324a6740bcec53cd3a39d74fca50e",
+          "elevation": 4.623562494516373,
+          "at": "2026-12-30T22:40:18.357Z"
+        },
+        {
+          "version": "after",
+          "sha256": "9591119df08737923bc3b10be051a5f51a64fe85c4ce01d840358f1f0b8600d2",
+          "elevation": 4.623562494516373,
+          "at": "2026-12-30T22:47:51.363Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "8f7ca539c411f3512f5e3331b273f33b453e5c6f51149cb7082f67684e2a4c87",
+          "elevation": 4.623562494516373,
+          "at": "2026-12-30T23:43:04.924Z"
+        }
+      ],
+      "review": {
+        "observation": "The April 2026 photo shows gilt window lettering, greenery and a recessed door on the right with a checked threshold. The placement of bears, cards, mugs and interior fittings is estimated."
+      }
+    },
+    "shop-windows-05/parade-gifts-376-ref": {
+      "name": "Parade Gifts, 19 King’s Parade",
+      "targets": [
+        "w134387864"
+      ],
+      "cameraBlock": "B544",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "No. 19 in April 2026. The blue shopfront, hanging greenery and gold “Parade The Gift Shop” lettering are clear. Passers-by obscure part of the display.",
+      "camera": {
+        "pos": [14.29,-101.545],
+        "view": [22.555,-100.065],
+        "heading": 100.15226153118181,
+        "pitch": 0.29,
+        "vfov": 68.37627240007775,
+        "zoom": 1.129590427016735,
+        "viewSize": [720,960],
+        "eyeHeight": 1.68,
+        "eyeY": 6.321375062465667
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d9f7fe673fea286e1f7c1c0a7ba03f4ba3ddf087d5020aa440d7b6f3503527dd",
+          "elevation": 4.641375062465667,
+          "at": "2026-12-30T23:39:03.329Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "0cb9f3bad2b6b63e032359b6c9b957bfbc36ed56ba40131450c34f4fc5fd29e6",
+          "elevation": 4.641375062465667,
+          "at": "2026-12-30T23:43:05.879Z"
+        }
+      ],
+      "review": {
+        "observation": "The April 2026 photo shows gilt window lettering, greenery and a recessed door on the right with a checked threshold. The placement of bears, cards, mugs and interior fittings is estimated."
+      }
+    }
+  }
+}

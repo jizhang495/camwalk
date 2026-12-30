@@ -239,6 +239,10 @@ export function lowerLight(k: Kit, x: number, w: number, head: number, seed: num
 export function upperBay(k: Kit, x: number, pitch: number, seed: number, trim: boolean, wing = false) {
   const w = wing ? 1.298 : Math.min(pitch * 0.57, 1.916)
   casement(k, x, wing ? 4.965 : 4.202, 7.663, w, seed, trim)
+  topBays(k, x, w, seed)
+}
+
+export function topBays(k: Kit, x: number, w: number, seed: number) {
   casement(k, x, 9.308, 11.688, w, seed + 1, false)
   casement(k, x, 13.355, 15.376, w, seed + 2, false)
 }

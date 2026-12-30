@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Sally Ann’s",
@@ -8,6 +11,17 @@
     }
   ],
   "issues": [
-    "Heights and the depth of the two-storey part are scaled from the 2020 oblique photograph. The rear windows, the doors under the entrance board and the display stock are estimates. The occupant was last checked against the 2020 photograph."
+    "Heights and the depth of the two-storey part are scaled from the 2020 oblique photograph. The rear windows, the doors under the entrance board and the display stock are estimates. The occupant was last checked against the 2020 photograph.",
+    "Sally Ann’s — Two broad display panes follow the 2019 photograph. A coat rail, mannequins, shaded lamps and a low shelf of donations stand in front of the shop floor shared with the yard entrance. The individual garments, accessories and rear layout are estimated."
+  ],
+  "photoViews": [
+    "commons-148163802#shop-windows-05/sally-anns-92-ref",
+    "ref-431d87a7c5c7d1a6#shop-windows-05/sally-anns-92"
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Salvation_Army_church_in_Tenison_Road_-_geograph.org.uk_-_6309235.jpg",
+      "description": "Sally Ann’s broad display windows beside the Tenison Road Citadel in May 2019."
+    }
   ]
 }

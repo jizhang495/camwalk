@@ -1,0 +1,62 @@
+{
+  "id": "commons-152690905",
+  "url": "https://commons.wikimedia.org/wiki/File:Mill_Road_revisited_(23)_-_geograph.org.uk_-_6713675.jpg",
+  "page": 152690905,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6713675"
+  ],
+  "photographer": "Keith Edkins",
+  "date": "2020-12-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "4bafd60cde522744a3b6cfe34baa3a12ea511d89c3ad16a18f1aa1ce7914c8f3",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Mill_Road_revisited_%2823%29_-_geograph.org.uk_-_6713675.jpg/960px-Mill_Road_revisited_%2823%29_-_geograph.org.uk_-_6713675.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-05/layali-beirut-324": {
+      "name": "Layali Beirut, 74 Mill Road",
+      "targets": [
+        "w135032814"
+      ],
+      "cameraBlock": "B586",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1289,398.55],
+        "view": [1284.9,404.85],
+        "heading": 213.05582281155304,
+        "pitch": 0.087,
+        "vfov": 45.99753285615156,
+        "zoom": 1.807817315204607,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 11.675468732714654
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "abd1bee4eec21395a94075f5f899f56c764d3222be67b70c67e0b15e4be8536d",
+          "elevation": 9.995468732714654,
+          "at": "2026-12-30T22:42:54.635Z"
+        },
+        {
+          "version": "after",
+          "sha256": "b2dd14e64fe02544c62e2a07ca969a770c8a55eeed9cb14b58d328ae763b790a",
+          "elevation": 9.995468732714654,
+          "at": "2026-12-30T22:50:41.836Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "67b79a6d723cc86d5237f6914d79f94f9ad5a134b0eba59f9d6573aaa16f58a7",
+          "elevation": 9.995468732714654,
+          "at": "2026-12-30T23:44:19.258Z"
+        }
+      ],
+      "review": {
+        "observation": "The Samaan fascia and a pierced brass drum lamp follow the December 2020 photograph. The later Layali Beirut fit-out is estimated, with a skewer grill, banquette, bottles and mezze."
+      }
+    }
+  }
+}

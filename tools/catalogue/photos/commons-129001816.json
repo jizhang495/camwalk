@@ -1,0 +1,62 @@
+{
+  "id": "commons-129001816",
+  "url": "https://commons.wikimedia.org/wiki/File:Dale%27s_Brewery,_Cambridge_-_geograph.org.uk_-_4454144.jpg",
+  "page": 129001816,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4454144"
+  ],
+  "photographer": "Jim Osley",
+  "date": "2015-04-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "a7cb8f039290833595941b3f7568c5f63629dfbbb672232df64db3083c3adb19",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/9/95/Dale%27s_Brewery%2C_Cambridge_-_geograph.org.uk_-_4454144.jpg",
+  "width": 454,
+  "height": 600,
+  "views": {
+    "shop-windows-05/hot-numbers-coffee-391": {
+      "name": "Hot Numbers Coffee, 5–6 Dale’s Brewery, Gwydir Street",
+      "targets": [
+        "w134415820"
+      ],
+      "cameraBlock": "B606",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1440.7,437.17],
+        "view": [1434.95,434.8],
+        "heading": 292.4001790530706,
+        "pitch": 0.062,
+        "vfov": 64.96770402176044,
+        "zoom": 1.2052115434697381,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 11.657937415838243
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a67c2b0b78d7db88f1c89ce41447e9eecec578e5d6614f9a8c1eac5934eb6418",
+          "elevation": 9.977937415838243,
+          "at": "2026-12-30T22:45:50.795Z"
+        },
+        {
+          "version": "after",
+          "sha256": "451957359b8aea53bbd82b7d97c20ba1014d444c098795e136445cf6b4b87146",
+          "elevation": 9.977937415838243,
+          "at": "2026-12-30T22:50:31.887Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "6fd71e5026211aafdbaac1ea0c599ee8387fc569af7b3a1e627cee7f55691443",
+          "elevation": 9.977937415838243,
+          "at": "2026-12-30T23:44:12.312Z"
+        }
+      ],
+      "review": {
+        "observation": "The red roundel and chalkboard follow the 2015 street photograph. Behind the glazed arches, racks of coffee bags face the café tables, piano and espresso counter. Room depth and shelving are estimated."
+      }
+    }
+  }
+}

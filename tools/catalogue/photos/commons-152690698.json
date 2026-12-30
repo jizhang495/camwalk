@@ -1,0 +1,107 @@
+{
+  "id": "commons-152690698",
+  "url": "https://commons.wikimedia.org/wiki/File:Mill_Road_revisited_(25)_-_geograph.org.uk_-_6713646.jpg",
+  "page": 152690698,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6713646"
+  ],
+  "photographer": "Keith Edkins",
+  "date": "2020-12-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "4274287398b2b784c7ef49091c4d3a2a17df739e92067de5f3dbd4ef772028ea",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Mill_Road_revisited_%2825%29_-_geograph.org.uk_-_6713646.jpg/960px-Mill_Road_revisited_%2825%29_-_geograph.org.uk_-_6713646.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-05/small-green-327": {
+      "name": "Small & Green, 82 Mill Road",
+      "targets": [
+        "w135032813"
+      ],
+      "cameraBlock": "B586",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The December 2020 photograph shows The Garden Kitchen at No. 82, before the later plant display.",
+      "camera": {
+        "pos": [1308.9,411.45],
+        "view": [1305.31,418.1],
+        "heading": 208.36237515022302,
+        "pitch": 0.087,
+        "vfov": 37.556474797115555,
+        "zoom": 2.2568176941443134,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 11.715781386494637
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a015d3b7b369d061fd5051e059c51b4969bf630bb886fa71cb30b32fe7d3b4a0",
+          "elevation": 10.035781386494637,
+          "at": "2026-12-30T22:42:52.311Z"
+        },
+        {
+          "version": "after",
+          "sha256": "68286c93a55e0fa3375e30f037549948ff48b2c3def53f0b116bbcd2bad85ace",
+          "elevation": 10.035781386494637,
+          "at": "2026-12-30T22:50:39.609Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "e7e988be36bfc65e55287b0466bf584ecbf5c44bfa4a224882173415d316a0cd",
+          "elevation": 10.035781386494637,
+          "at": "2026-12-30T23:44:17.062Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2023 number roundel remains beside the separate house door. The earlier plant shop informs the white cubbies, trailing vines, nested ceramic pots and cactus terrarium. The stock and present occupancy are uncertain."
+      }
+    },
+    "shop-windows-05/rubiaceae-coffee-328": {
+      "name": "Rubiaceae Coffee, 84 Mill Road",
+      "targets": [
+        "w135032820"
+      ],
+      "cameraBlock": "B586",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1312.95,414.1],
+        "view": [1309,420.4],
+        "heading": 212.08705924614944,
+        "pitch": 0.087,
+        "vfov": 36.317287574529374,
+        "zoom": 2.3395282902647856,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 11.724062668085097
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ccbd3cdb340897928a0c92472c77b03b9f3abf5801088fd02b8dbc855a1ec880",
+          "elevation": 10.044062668085097,
+          "at": "2026-12-30T22:42:51.563Z"
+        },
+        {
+          "version": "after",
+          "sha256": "4ceda7d7dd12e34d1e1ea13fd8ab827edf559405b22e514a042cb97a5b419b07",
+          "elevation": 10.044062668085097,
+          "at": "2026-12-30T22:50:38.871Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "b83a6a154fe26ef505e7275b3f5ec74517241b5c159f52a7dced4b9c1db976e1",
+          "elevation": 10.044062668085097,
+          "at": "2026-12-30T23:44:16.313Z"
+        }
+      ],
+      "review": {
+        "observation": "The chequered lobby, leaded panes and tall broad-leaved plant follow the December 2020 frontage. The later coffee equipment, cake trays, roast bags and table layout are inferred."
+      }
+    }
+  }
+}

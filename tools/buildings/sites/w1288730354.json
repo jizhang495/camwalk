@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Amorino",
@@ -13,7 +16,9 @@
     }
   ],
   "issues": [
-    "The 2010 view shows the frontage painted white. The model follows the 2016 appraisal’s darker panels under the pale lintel. The printed panels are abstracted and the room is illustrative. Current colours, openings and the service door position remain uncertain."
+    "The 2010 view shows the frontage painted white. The model follows the 2016 appraisal’s darker panels under the pale lintel. The printed panels are abstracted and the room is illustrative. Current colours, openings and the service door position remain uncertain.",
+    "Amorino — The closed left door looks past a low stepped macaron cabinet to the espresso machine. Extra gelato pans and a cone rack sit behind the fluted counter. Fitting positions are estimates and the passage remains clear."
   ],
-  "lastVerified": "2026-12-20"
+  "lastVerified": "2026-12-20",
+  "photoViews": ["ref-9e34755f4af1b468#shop-windows-05/amorino-226"]
 }

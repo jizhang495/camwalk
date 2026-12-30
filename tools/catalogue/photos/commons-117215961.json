@@ -1,0 +1,60 @@
+{
+  "id": "commons-117215961",
+  "url": "https://commons.wikimedia.org/wiki/File:35_St_Andrew%27s_Street,_Cambridge.jpg",
+  "page": 117215961,
+  "photographer": "Smb1001",
+  "date": "2022-04-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "033b815c3e87b980e36e57a622a56c02e73e5a8b04832ac10f24d0b4c61d764f",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/35_St_Andrew%27s_Street%2C_Cambridge.jpg/960px-35_St_Andrew%27s_Street%2C_Cambridge.jpg",
+  "width": 960,
+  "height": 1280,
+  "views": {
+    "shop-windows-05/yori-410": {
+      "name": "YORI, 35 St Andrew’s Street",
+      "targets": [
+        "w191568704"
+      ],
+      "cameraBlock": "B600-03-U6",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The April 2022 photograph shows the restaurant at No. 35. The branch review records the dining room in 2023.",
+      "camera": {
+        "pos": [424.067,78.721],
+        "view": [419.55,80.4],
+        "heading": 249.6095530797112,
+        "pitch": 0.056,
+        "vfov": 55.781364059342366,
+        "zoom": 1.4497985919974203,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.013593744516372
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c2aaf56d5eed2d556ab600588865752933d4c13c3abd11398817868a1766d5b2",
+          "elevation": 6.333593744516373,
+          "at": "2026-12-30T22:40:59.583Z"
+        },
+        {
+          "version": "after",
+          "sha256": "7b2b842fba1c9f0d022ba233a782ef6ef0c970997c9c2b4f1c11210ac7f476b0",
+          "elevation": 6.333593744516373,
+          "at": "2026-12-30T22:48:35.168Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "4448cbf6b48c74e9a59636b271160decb366a8adcd197ae061650bfb52a65c9e",
+          "elevation": 6.333593744516373,
+          "at": "2026-12-30T23:50:36.698Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2022 photograph shows the deep green fascia, two doors, window cards and brass-edged menu. The pale barbecue tables and caramel banquettes follow the 2023 review. Their placement and the slatted rear wall are estimated."
+      }
+    }
+  }
+}

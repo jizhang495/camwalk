@@ -1,5 +1,8 @@
 import { buildingLevel } from '../foundations'
 import type { Kit } from '../kit'
+import { lining } from './displayJoinery'
+import { station } from './luisBarbershop'
+import { checkout, coatStand, knitTable, pendant } from './trinityOutfitters'
 import type { BuildingDetail } from './types'
 
 // 1 Silver Street and 71–72 Trumpington Street. The dated nameboard,
@@ -18,6 +21,10 @@ const fired = 'brick:#de9d7d',
   slate = 'slate:#7d7464'
 const both = [-1, 1]
 const id = 'w157588880'
+const clear = 'plateGlass:#bcc7c8'
+const silverWidth = 40.1015,
+  shopWidth = 12.254
+const barberCentre = (silverWidth - shopWidth) / 3 + 0.17
 
 // Sample in the current bay, including the diagonal shop entrance.
 // The loose building keeps its original flat floor and plinth.
@@ -34,9 +41,123 @@ function sash(k: Kit, x: number, y: number, w: number, h: number, n = 3) {
   k.box(x, y - h * 0.5 - 0.06, 0.115, w + 0.221, 0.121, 0.184, 'portland:#e3d8c2')
 }
 
+// 4 Silver Street, Smb1001, 19 March 2022. The narrower light to the
+// right of the two lettered panes ends before the separate red house door.
+// https://commons.wikimedia.org/wiki/File:4_Silver_Street,_Cambridge.jpg
+function politos(k: Kit) {
+  const green = 'wood:#172e2c',
+    gilt = '#e2b762',
+    paint = 'enamel:#f4f0e7'
+  lining(k, 6.21, 3.184, 3.86, '#695340', 'weatheredOak:#875735')
+  for (const s of both) {
+    const x = s * 1.614
+    k.at(x, 0, -3.812, 0, () => station(k, s * 0.421))
+    k.box(x, 2.292, -3.747, 1.247, 0.071, 0.143, 'light:#ffebce')
+    for (const z of [-1.18, -2.389]) k.box(x, 3.139, z, 1.243, 0.063, 0.127, 'light:#fff6e1')
+  }
+  k.box(0, 0.469, -3.523, 1.557, 0.938, 0.511, '#4e3327')
+  for (let i = 0; i < 5; i++) k.box(0, 0.138 + 0.174 * i, -3.248, 0.259, 0.031, 0.053, brass)
+  k.ball(0, 0.979, -3.511, 0.369, 0.115, 0.22, milk)
+  k.rod(0, 0.99, -3.727, 0, 1.267, -3.727, 0.021, brass)
+  k.rod(0, 1.267, -3.727, 0, 1.267, -3.553, 0.021, brass)
+  // Glass shelves above the washbasin, between the cutting stations.
+  for (const y of [1.548, 1.963]) {
+    k.box(0, y, -3.702, 1.413, 0.025, 0.214, clear)
+    for (const s of both) k.box(0.594 * s, y - 0.036, -3.725, 0.03, 0.047, 0.174, brass)
+    for (let i = -3; i <= 3; i++) {
+      const x = 0.174 * i
+      const h = i % 2 ? 0.172 : 0.233
+      k.cyl(x, y + 0.013 + h / 2, -3.701, 0.06, 0.06, h, i % 2 ? green : '#904f29', 6)
+      k.cyl(x, y + h + 0.033, -3.701, 0.038, 0.038, 0.04, black, 6)
+      k.box(x, y + 0.102, -3.647, 0.085, 0.062, 0.013, milk)
+    }
+  }
+
+  // Recessed dark green door with a brass letter plate and a projecting sill.
+  k.box(-2.258, 0.56, 0.101, 1.008, 1.13, 0.111, green)
+  k.box(-2.258, 1.844, 0.087, 0.754, 1.448, 0.013, clear)
+  for (const s of both) k.box(-2.258 + 0.439 * s, 1.848, 0.101, 0.13, 1.454, 0.111, green)
+  k.box(-2.258, 2.818, 0.103, 1.008, 0.5, 0.113, green)
+  k.box(-2.258, 0.857, 0.171, 0.402, 0.114, 0.048, brass)
+  k.box(-2.258, 0.867, 0.197, 0.331, 0.027, 0.011, '#67472f')
+  k.box(-2.258, -0.043, 0.141, 1.132, 0.102, 0.338, '#494941')
+  k.box(0, -0.169, 0.047, 6.445, 0.236, 0.119, green)
+
+  k.box(0.739, 0.431, 0.082, 4.963, 0.943, 0.158, paint)
+  k.box(0.739, 0.94, -0.093, 4.979, 0.091, 0.641, paint)
+  // A small notice on the sill and the dark hoop visible through the right light.
+  k.box(0.141, 1.161, -0.087, 0.253, 0.35, 0.027, milk, -0.092)
+  for (let i = 0; i < 6; i++)
+    k.box(0.141, 1.27 - i * 0.041, -0.08 + i * 0.0038, 0.176, i ? 0.008 : 0.024, 0.008, green)
+  k.box(2.299, 1.005, -0.221, 0.379, 0.041, 0.284, black)
+  k.box(2.299, 1.501, -0.221, 0.034, 1.017, 0.038, black)
+  for (let j = 0; j < 16; j++) {
+    const a = (j * Math.PI) / 8
+    k.box(2.299 + 0.289 * Math.cos(a), 2.282 + 0.289 * Math.sin(a), -0.221, 0.049, 0.128, 0.047, black, 0, 0, a)
+  }
+  for (const [x, width] of [
+    [-2.99, 0.46],
+    [-1.685, 0.154],
+    [1.582, 0.383],
+    [3.018, 0.406],
+  ])
+    k.box(x, 1.52, 0.105, width, 3.128, 0.227, paint)
+  for (const [x, width] of [
+    [-0.109, 3.023],
+    [2.296, 1.071],
+  ]) {
+    k.box(x, 2.019, 0.126, width, 2.083, 0.012, clear)
+    k.box(x, 2.801, 0.163, width, 0.054, 0.103, paint)
+  }
+  k.box(-0.109, 2.019, 0.166, 0.079, 2.102, 0.119, paint)
+  for (const x of [-0.87, 0.657]) {
+    k.sign(x, 1.79, 0.139, 1.134, 0.192, "MR POLITO'S", 'transparent', gilt, 0, {
+      font: 'Georgia',
+      border: false,
+      weight: 500,
+    })
+    k.sign(x, 1.636, 0.139, 0.926, 0.096, 'BARBER SHOP', 'transparent', gilt, 0, {
+      border: false,
+      tracking: 0.071,
+    })
+    for (const s of both) {
+      k.ball(x + s * 0.102, 1.991, 0.145, 0.122, 0.062, 0.009, gilt)
+      k.box(x + s * 0.206, 1.957, 0.145, 0.153, 0.052, 0.016, gilt, 0, 0, -s * 0.266)
+    }
+  }
+  // Gold lettering between the two house numbers, below a slim black cornice.
+  k.box(0, 3.323, 0.123, 6.449, 0.562, 0.27, green)
+  k.box(0, 3.625, 0.137, 6.519, 0.084, 0.349, black)
+  k.sign(0, 3.326, 0.267, 4.98, 0.402, "MR. POLITO'S BARBER SHOP", 'transparent', gilt, 0, {
+    font: 'Arial',
+    weight: 800,
+    height: 0.83,
+    border: false,
+  })
+  for (const s of both)
+    k.sign(2.914 * s, 3.326, 0.267, 0.273, 0.399, '4', 'transparent', gilt, 0, { border: false, weight: 800 })
+}
+
 function residence(k: Kit, w: number) {
   const pitch = w / 9
+  const centre = barberCentre - w / 2
+  const floor = pavement(k, centre - 2.258) + 0.131
+  k.at(centre, 0, 0, 0, () => {
+    k.at(0, floor, 0, 0, () => politos(k))
+    // Pale rendered upper bays and two small dormers within the shared roofline.
+    const foot = floor + 3.577
+    k.box(0, (foot + 9.25) / 2, 0.061, 6.404, 9.25 - foot, 0.146, 'plaster:#eee8d7')
+    k.box(0, 9.941, 0.067, 6.396, 1.474, 0.133, slate, -0.083)
+    for (const s of both) {
+      const x = 1.511 * s
+      for (const y of [5.044, 7.886]) k.at(x, y, 0.113, 0, () => sash(k, 0, 0, 1.286, 2.135))
+      k.box(x, 9.992, 0.156, 1.154, 1.407, 0.276, milk)
+      k.at(x, 9.984, 0.289, 0, () => sash(k, 0, 0, 0.983, 1.199, 2))
+      k.box(x, 10.693, 0.23, 1.238, 0.077, 0.456, slate)
+    }
+  })
   for (let i = 0; i < 9; i++) {
+    if (i === 2 || i === 3) continue
     const x = (i - 4) * pitch
     for (const [y, h] of [
       [2.08, 1.873],
@@ -102,11 +223,16 @@ function residence(k: Kit, w: number) {
   for (const y of [0.387, 4.355, 10.662]) {
     // Keep the low brick course behind the two door leaves.
     const z = y < 1 && k.scope === 'district' ? 0.015 : 0.057
-    k.box(0, y, z, w, 0.136, 0.157, 'stock:#c1b297')
+    for (const [l, r] of [
+      [-w / 2, centre - 3.2],
+      [centre + 3.2, w / 2],
+    ])
+      k.box((l + r) / 2, y, z, r - l, 0.136, 0.157, 'stock:#c1b297')
   }
 }
 
 function jacket(k: Kit, x: number, cloth: string) {
+  k.cyl(x, 0.544, 0.116, 0.144, 0.157, 0.028, brass, 8)
   k.cyl(x, 1.306, 0.116, 0.022, 0.024, 1.552, brass, 8)
   k.ball(x, 1.651, 0.127, 0.251, 0.446, 0.109, cloth)
   k.box(x, 1.485, 0.122, 0.428, 0.592, 0.126, cloth)
@@ -115,6 +241,13 @@ function jacket(k: Kit, x: number, cloth: string) {
     k.box(x + s * 0.054, 1.917, 0.223, 0.073, 0.328, 0.027, '#e3dbcd', 0, 0, -s * 0.344)
   }
   k.box(x, 1.853, 0.253, 0.051, 0.377, 0.018, '#7e462e')
+  // Tailored lapels and a folded pocket square on each window stand.
+  for (const s of both) {
+    k.tri([x + s * 0.123, 2.069, 0.251], [x + s * 0.182, 1.917, 0.258], [x, 1.618, 0.261], cloth)
+    k.box(x + s * 0.139, 1.43, 0.195, 0.116, 0.03, 0.024, cloth)
+  }
+  k.tri([x + 0.121, 1.782, 0.228], [x + 0.193, 1.79, 0.228], [x + 0.176, 1.824, 0.228], milk)
+  for (const y of [1.438, 1.539]) k.box(x, y, 0.223, 0.025, 0.025, 0.031, brass)
 }
 
 function storefront(k: Kit, w: number, south: boolean) {
@@ -126,7 +259,11 @@ function storefront(k: Kit, w: number, south: boolean) {
   // Stop each end pier and the projecting rails behind the diagonal door.
   // Trumpington Street meets its jamb at the shallower angle.
   const bevel = k.scope === 'district' ? (south ? 0.16 : 0.44) : 0
-  k.box(0, 1.898 + foot / 2, 0.042, w, 3.8 - foot, 0.127, black)
+  const plinth = sill + 0.601
+  k.box(0, (plinth + foot) / 2, 0.042, w, plinth - foot, 0.127, black)
+  k.box(0, 3.395, 0.042, w, 0.809, 0.127, black)
+  if (south) k.box(((posts[1] - 1) * w) / 2, 1.793 + sill / 2, 0.042, posts[1] * w, 2.391 - sill, 0.127, black)
+  else k.box(w * 0.468, 1.793 + sill / 2, 0.042, w * 0.064, 2.391 - sill, 0.127, black)
   for (const y of [0.149, 0.564, 3.048, 3.692, 3.787]) {
     const skip = y < 1 && south && k.scope === 'district' ? posts[1] * w : 0
     const cut = y < 3.2 ? bevel : 0
@@ -173,13 +310,17 @@ function storefront(k: Kit, w: number, south: boolean) {
       k.ball(mid, 1.286 + sill, 0.188, 0.061, 0.061, 0.052, brass)
       continue
     }
-    k.box(mid, 1.736 + sill / 2, 0.111, wide, 2.256 - sill, 0.018, 'glass:#625a55')
+    k.box(mid, 1.584 + sill / 2, 0.273, wide, 1.967 - sill, 0.012, clear)
+    k.box(mid, 0.568 + sill, -0.198, wide, 0.072, 0.667, '#845330')
     k.box(mid, 0.372 + sill, 0.211, wide, 0.391, 0.11, black)
-    k.at(0, sill, 0, 0, () => {
-      for (let i = 0; i < Math.floor(wide / 0.687); i++)
-        jacket(k, x + 0.611 + 0.687 * i, ['#3e4352', '#9d4239', '#a39984', '#544d42'][i % 4])
-    })
-    k.box(mid, 2.811, 0.283, wide, 0.439, 0.041, 'glass:#574b4a')
+    const count = Math.max(1, Math.floor(wide / 0.934))
+    for (let i = 0; i < count; i++) {
+      const u = mid + wide * ((i + 0.5) / count - 0.5)
+      k.at(u, sill + 0.074, -0.384, (i % 2 ? -1 : 1) * 0.193, () =>
+        jacket(k, 0, ['#3e4352', '#9d4239', '#a39984', '#544d42'][(i + j) % 4])
+      )
+    }
+    k.box(mid, 2.811, 0.283, wide, 0.439, 0.012, clear)
     for (let i = 0; i < Math.round(wide / 0.314); i++)
       k.box(x + 0.307 + i * 0.314, 2.797, 0.315, 0.023, 0.482, 0.022, black)
     k.box(mid, 2.559, 0.338, wide, 0.074, 0.081, black)
@@ -222,6 +363,33 @@ function oriel(k: Kit, w: number, south: boolean) {
   if (south) k.at(0, 0, 0.066, 0, () => sash(k, 0, 11.794, 1.273, 1.348))
 }
 
+// One sales floor wraps round the two oriels. The Trumpington wall turns
+// slightly past square, reaching 0.88 m east of the canted corner.
+function outfitter(k: Kit) {
+  const floor = 0.22,
+    top = 3.194,
+    back = -9.103
+  const shades = ['#2f374a', '#423b35', '#805349', '#8d836e', '#34353b']
+  for (const [y, tint] of [
+    [floor, 'weatheredOak:#916443'],
+    [top, '#e8d2b6'],
+  ] as const) {
+    k.tri([-9.763, y, 0], [0, y, 0], [0.858, y, back], tint)
+    k.tri([-9.763, y, 0], [0.858, y, back], [-9.763, y, back], tint)
+  }
+  k.box(-9.751, 1.61, back / 2, 0.126, 3.22, -back, '#614232')
+  k.box(-4.43, 1.61, back, 10.58, 3.22, 0.1, '#d9bf93')
+  for (const x of [-8.317, -6.339, -1.262]) coatStand(k, x, -8.591, 0, shades)
+  for (const z of [-5.759, -3.698]) coatStand(k, -9.278, z, Math.PI / 2, shades)
+  checkout(k, -4.031, -6.792, 0, '#563b2c')
+  knitTable(k, -5.459, -2.641, 0, shades)
+  knitTable(k, -2.314, -4.479, Math.PI / 2, [...shades].reverse())
+  for (const x of [-7.93, -5.92, -3.91, -1.9]) {
+    pendant(k, x, -1.37, top, '#795043')
+    pendant(k, x, -5.85, top, '#355044')
+  }
+}
+
 function tailors(k: Kit, w: number, south: boolean) {
   k.box(0, 7.256, 0.021, w, 6.948, 0.082, fired)
   storefront(k, w, south)
@@ -241,9 +409,20 @@ export default {
   view: [6.46, 182.37, 5.38, 176.42, 3.381],
   wall: gault,
   eaves: 10.762,
+  shopOpenings: [
+    {
+      from: [-27.41, 185.06],
+      to: [11.37, 174.85],
+      head: 3.55,
+      span: [(barberCentre - 3.13) / silverWidth, (barberCentre + 3.13) / silverWidth],
+    },
+    { from: [-27.41, 185.06], to: [11.37, 174.85], head: 3, span: [1 - (0.794 * shopWidth) / silverWidth, 1] },
+    { from: [11.37, 174.85], to: [9.84, 165.57], head: 3, span: [0, 0.936] },
+  ],
   facade(k, { w, yaw, x, z }) {
     if (w > 39 && Math.cos(yaw) > 0.94) {
-      const width = 12.254
+      const width = shopWidth
+      k.at(w / 2, 0, 0, 0, () => outfitter(k))
       k.at(-width / 2, 0, 0, 0, () => residence(k, w - width))
       k.at((w - width) / 2, 0, 0, 0, () => tailors(k, width, true))
       return true

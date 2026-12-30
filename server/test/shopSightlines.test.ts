@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
-import { terrainHeight } from '@camwalk/shared'
 import { test, type TestContext } from 'node:test'
+import { terrainHeight } from '@camwalk/shared'
 import { DataTexture, Mesh, Raycaster, Texture, TextureLoader, Vector3 } from 'three'
 import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js'
 import { city, type Vec2 } from '../../client/src/geo'
@@ -10,12 +10,16 @@ import mill from '../../client/src/three/blocks/w129695128'
 import { surveyHeight } from '../../client/src/geo/heights'
 import { clearLanding } from '../../client/src/three/navigation'
 import { shopBacking, type ShopOpening } from '../../client/src/three/blocks/shopBacking'
-import satchel from '../../client/src/three/blocks/w119881004'
 import type { BuildingDetail } from '../../client/src/three/blocks/types'
+import satchel from '../../client/src/three/blocks/w119881004'
+import marketStreet from '../../client/src/three/blocks/w1211951046'
 import iolla from '../../client/src/three/blocks/w1288648578'
+import amorino from '../../client/src/three/blocks/w1288730354'
 import aesop from '../../client/src/three/blocks/w1288738592'
 import fudge from '../../client/src/three/blocks/w134519862'
+import spalding from '../../client/src/three/blocks/w134519982'
 import alAmin from '../../client/src/three/blocks/w134995429'
+import shopkeepersDaughter from '../../client/src/three/blocks/w1410529028'
 import angel from '../../client/src/three/blocks/w680923107'
 import indigo from '../../client/src/three/blocks/w1095394772'
 import lui from '../../client/src/three/blocks/w149032876'
@@ -89,6 +93,7 @@ const site = (id: string) => region.buildings.find((f) => f.id === id)!
 
 const glazedShops: {
   shop: BuildingDetail
+  sharedWall?: BuildingDetail
   // Distances along the signed elevation, measured from the left jamb
   // of the building rather than the centre of the shop.
   windows: number[]
@@ -99,9 +104,27 @@ const glazedShops: {
   // Rohan, Up & Running and Aesop share this wall with Angel Court.
   {
     shop: aesop,
+    sharedWall: angel,
     windows: [3.079, 7.809, 13.54, 13.93, 14.52, 15.54],
     doors: [5.442, 10.713, 12.57],
     depth: 1.4,
+  },
+  // Look above the cookie trays and between the phone shelves at nos. 19–22.
+  {
+    shop: marketStreet,
+    windows: [2.31, 6.86, 10.62, 12.96, 16.03, 20.21],
+    doors: [4.06, 11.78, 17.98],
+    depth: 2.25,
+    eye: 1.55,
+  },
+  // The plant shop at 7 Peas Hill sits inside both mapped footprints.
+  {
+    shop: shopkeepersDaughter,
+    sharedWall: spalding,
+    windows: [1.12, 4.03],
+    doors: [3.08],
+    depth: 2.7,
+    eye: 1.81,
   },
   { shop: iolla, windows: [0.78, 1.08, 2.34, 5.45, 6.02, 7.46], doors: [3.88], depth: 1.8 },
   { shop: fudge, windows: [1.43, 3.25], doors: [2.38], depth: 0.69 },
@@ -183,6 +206,36 @@ test('Waterstones has a shared window through the lower wall and leaves Hobson�
   assert.ok(streetClear((mouth[0] + exit[0]) / 2, (mouth[1] + exit[1]) / 2, 0.33))
 })
 
+test('Amorino closes its glazed door beside the unobstructed Market Passage', (t) => {
+  const { id, shopOpenings } = amorino
+  const site = city.buildings.find((b) => b.id === id)!
+  const { mouth, exit } = walks[id]
+  // The shop sits against the shortened lower wall, while its elevation
+  // spans both the room and the passage beneath the upper storey.
+  const a = site.points[6],
+    b = site.points[4]
+  const { w, map } = axes(a, b)
+  const [x, z] = map([w / 2, 0])
+  const yaw = yawOf(a, b)
+  const h = surveyHeight(id)!.eaves
+  const floor = buildingLevel(id)
+  const through = sightlines(t, (k) => {
+    k.place(floor, () => {
+      coveredWalk(k, id, amorino.wall, shopOpenings)
+      amorino.extra(k, site, h)
+      k.at(x, 0, z, yaw, () => assert.ok(amorino.facade(k, { a, b, w, h, x, z, yaw })))
+    })
+  })
+  // Left door and the nearer of the two lights above the ice cream counter.
+  for (const u of [4, 5.63]) through(map([u, -1]), map([u, 2.2]), floor + 1.84)
+  through(mouth, exit, floor + 1.6, 'clear')
+  assert.ok(streetClear(...map([1.15, 2]), 0.33))
+  assert.ok(streetClear(...map([4, -0.75]), 0.33))
+  assert.ok(!streetClear(...map([4, 0.45]), 0.33))
+  assert.ok(!streetClear(...map([4, 0.45]), 0.12, true))
+  assert.ok(!clearLanding(map([4, 2]), undefined, floor))
+})
+
 test('Cambridge Satchel’s three windows and double doors stay glazed and meet the sloping pavement', (t) => {
   const { id, shopOpenings, eaves: h } = satchel
   const floor = buildingLevel(id)
@@ -248,7 +301,7 @@ test('Two shops on one wall retain their dividing pier and separate lintels', (t
   }
 })
 
-for (const { shop, windows, doors, depth, eye = 1.68 } of glazedShops) {
+for (const { shop, sharedWall, windows, doors, depth, eye = 1.68 } of glazedShops) {
   test(`${shop.name} shares each pane with the street and stays closed to walking and Blink`, (t) => {
     const { from, to } = shop.shopOpenings![0]
     const { w, map } = axes(from, to)
@@ -256,8 +309,7 @@ for (const { shop, windows, doors, depth, eye = 1.68 } of glazedShops) {
     const yaw = yawOf(from, to)
     const floor = buildingLevel(shop.id)
     const through = sightlines(t, (k) => {
-      // Angel Court has its own copy of the wall behind No. 35.
-      const models: BuildingDetail[] = shop === aesop ? [shop, angel] : [shop]
+      const models = sharedWall ? [shop, sharedWall] : [shop]
       for (const model of models) {
         const b = city.buildings.find((b) => b.id === model.id) ?? site(model.id)
         const a = b.points.find(([u, v]) => u === from[0] && v === from[1])!

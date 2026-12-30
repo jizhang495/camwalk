@@ -26,30 +26,54 @@ const foot = -0.6,
   loft = 16
 // Fascia and door position of each bay, from north to south
 const bays: [fascia: string, door: number][] = [
-  ['matte:#2f3337', 3.6],
-  ['matte:#1f5f66', 0.9],
+  ['matte:#efeee7', 3.6],
+  ['matte:#efeee7', 0.9],
   ['matte:#2f3337', 3.4],
   ['matte:#343638', 1.7],
   ['matte:#343638', 3.5],
 ]
+const turquoise = '#177e98'
 const orange = '#ec8029'
 const clear = 'plateGlass:#a1b7be'
 
 // The sawtooth runs back between bays. Fit each section to its own
 // survey edge to avoid carrying a window or cabinet into a neighbour.
-function salesFloor(k: Kit, w: number, checkout: boolean) {
-  const stock = checkout
-    ? ['#bd5c39', '#eae2cc', '#839d5c', '#b38142']
-    : ['#7a9848', '#bc5542', '#9cbc7a', '#e1a949']
-  room(k, w - 0.613, 2.97, 4.363, '#d9cbb8', '#ad9889')
-  k.at(0, 0, -4.129, 0, () => shelves(k, w - 1.041, '#413d3f', stock, 4))
-  k.sign(0, 2.324, -4.016, 2.73, 0.367, checkout ? 'Meal deal' : 'Fresh food', '#503546', '#fffbe3')
+function salesFloor(k: Kit, w: number, i: number) {
+  const beauty = i < 2
+  const checkout = i === 1 || i === 3
+  const label = ['Hair care', 'Fragrance', '', 'Meal deal', 'Fresh food'][i]
+  const stock = [
+    ['#2b8097', '#f1ebd7', '#e9b1b0', '#405cb1', '#7c5189'],
+    ['#e1b18c', '#282d53', '#c1a1b4', '#b86348'],
+    [],
+    ['#bd5c39', '#eae2cc', '#839d5c', '#b38142'],
+    ['#7a9848', '#bc5542', '#9cbc7a', '#e1a949'],
+  ][i]
+  const colour = beauty ? turquoise : '#503546'
+  room(k, w - 0.613, 2.97, 4.363, beauty ? '#ecedeb' : '#d9cbb8', beauty ? '#b1ae9d' : '#ad9889')
+  k.at(0, 0, -4.129, 0, () => shelves(k, w - 1.041, beauty ? '#e6e7e4' : '#413d3f', stock, 4))
+  k.sign(0, 2.324, -4.016, 2.73, 0.367, label, colour, '#fffbe3')
   if (checkout) {
-    k.at(0.655, 0, -1.756, 0, () => counter(k, 2.482, '#494447', dark))
-    k.box(0.655, 0.732, -1.432, 2.437, 0.124, 0.021, orange)
+    k.at(0.655, 0, -1.756, 0, () => counter(k, 2.482, beauty ? '#e6e5df' : '#494447', dark))
+    k.box(0.655, 0.732, -1.432, 2.437, 0.124, 0.021, beauty ? '#b82a39' : orange)
     // Stack of hand baskets beside the till.
-    for (let j = 0; j < 7; j++) k.box(-1.53, 0.047 + 0.09 * j, -1.596, 0.598, 0.079, 0.458, orange)
+    for (let j = 0; j < 7; j++)
+      k.box(-1.53, 0.047 + 0.09 * j, -1.596, 0.598, 0.079, 0.458, beauty ? turquoise : orange)
     k.box(-1.53, 0.637, -1.596, 0.498, 0.037, 0.364, dark)
+  } else if (beauty) {
+    // Shampoo bottles with contrasting caps above a red ticket strip.
+    k.box(-0.724, 0.334, -1.007, 1.921, 0.668, 0.727, '#f1e8dc')
+    for (let j = 0; j < 2; j++) {
+      const y = 0.686 + j * 0.391
+      k.box(-0.724, y, -1.007, 1.945, 0.048, 0.751, '#d54143')
+      for (let n = 0; n < 9; n++) {
+        const x = -1.524 + 0.2 * n
+        k.cyl(x, y + 0.158, -0.827, 0.065, 0.076, 0.269, stock[Math.floor(n / 3) + j], 7)
+        k.cyl(x, y + 0.309, -0.827, 0.043, 0.043, 0.043, '#deb94a', 7)
+        k.box(x, y + 0.152, -0.758, 0.089, 0.107, 0.013, '#f4ecda')
+      }
+    }
+    for (const x of [-1.628, 0.18]) k.box(x, 0.853, -1.302, 0.056, 0.418, 0.069, dark)
   } else {
     // Sloping wooden crates of fruit beside the grocery entrance.
     k.box(-0.774, 0.292, -1.451, 1.963, 0.584, 1.257, '#503e2b')
@@ -96,16 +120,20 @@ function tooth(k: Kit, w: number, i: number) {
   k.box(w / 2, shop - 0.04, 0.02, w + 0.02, 0.22, 0.4, dark)
 
   const [fascia, door] = bays[i]
-  const grocery = i === 3 || i === 4
-  if (!grocery) k.box(w / 2, (foot + 3) / 2, -0.6, w, 3 - foot, 0.1, 'matte:#514f4c')
-  else k.at(w / 2, 0.028, -0.055, 0, () => salesFloor(k, w, i === 3))
+  const office = i === 2
+  if (office) k.box(w / 2, (foot + 3) / 2, -0.6, w, 3 - foot, 0.1, 'matte:#514f4c')
+  else k.at(w / 2, 0.028, -0.055, 0, () => salesFloor(k, w, i))
   for (const x of [0.2, w - 0.2]) k.box(x, (foot + 3) / 2, -0.25, 0.4, 3 - foot, 0.6, dark)
   k.box(w / 2, 3.44, -0.02, w, 0.9, 0.24, fascia)
-  if (i === 4) {
-    const lettering = { font: 'Arial,sans-serif', weight: 700, border: false }
+  const lettering = { font: 'Arial,sans-serif', weight: 700, border: false }
+  if (i < 2) {
+    k.sign(w / 2, 3.48, 0.111, 2.842, 0.672, 'savers', 'transparent', turquoise, 0, lettering)
+    k.box(w / 2, 3.165, 0.11, 1.76, 0.038, 0.02, '#ba4243')
+  } else if (i === 4) {
     k.sign(w * 0.382, 3.44, 0.111, w * 0.687, 0.643, 'Sainsbury’s', 'transparent', orange, 0, lettering)
     k.sign(w * 0.847, 3.44, 0.111, w * 0.217, 0.625, 'Local', 'transparent', '#fcf2de', 0, lettering)
-
+  }
+  if (i === 4) {
     // N Chadwick, 5 June 2021. The cash machine is immediately right of
     // the door, inset in the end panel beneath a small projecting sign.
     const x = w - 0.489
@@ -132,28 +160,31 @@ function tooth(k: Kit, w: number, i: number) {
   spans.forEach(([l, r], j) => {
     if (r - l < 0.3) return
     k.box((l + r) / 2, (foot + 0.35) / 2, -0.12, r - l, 0.35 - foot, 0.2, dark)
-    k.at(0, 0, -0.06, 0, () => pierced(k, [l, r], [0.35, 2.98], [], grocery ? clear : 'glass:#5c6a70'))
+    k.at(0, 0, -0.06, 0, () => pierced(k, [l, r], [0.35, 2.98], [], office ? 'glass:#5c6a70' : clear))
     for (const x of [l, (l + r) / 2, r]) k.box(x, 1.65, -0.03, 0.06, 2.7, 0.09, dark)
     // Retain the colour blocks of the photographed window graphics as
     // low bands so the sales areas can be seen through the glass.
-    if (j && i === 3) {
-      k.box((l + r) / 2, 0.721, -0.098, r - l, 0.744, 0.012, '#59445b')
-      for (let n = 0; n < 5; n++)
-        k.cyl(
-          l + 0.352 + 0.516 * n,
-          n % 2 ? 0.789 : 0.656,
-          -0.084,
-          0.215,
-          0.215,
-          0.016,
-          ['#b66e31', '#c9a348', '#924439', '#6e8b44', '#d48236'][n],
-          10,
-          Math.PI / 2
-        )
+    if (j && (i === 1 || i === 3)) {
+      k.box((l + r) / 2, 0.721, -0.098, r - l, 0.744, 0.012, i === 1 ? turquoise : '#59445b')
+      if (i === 1)
+        k.sign((l + r) / 2, 0.724, -0.085, 2.83, 0.494, 'savers', 'transparent', '#fffcef', 0, lettering)
+      else
+        for (let n = 0; n < 5; n++)
+          k.cyl(
+            l + 0.352 + 0.516 * n,
+            n % 2 ? 0.789 : 0.656,
+            -0.084,
+            0.215,
+            0.215,
+            0.016,
+            ['#b66e31', '#c9a348', '#924439', '#6e8b44', '#d48236'][n],
+            10,
+            Math.PI / 2
+          )
     }
     k.box((l + r) / 2, 2.6, -0.03, r - l, 0.05, 0.07, dark)
   })
-  if (!grocery) k.box(door, 1.4, -0.5, 1.1, 3.1, 0.06, 'glass:#4a565c')
+  if (office) k.box(door, 1.4, -0.5, 1.1, 3.1, 0.06, 'glass:#4a565c')
   else {
     k.box(door, 1.504, -0.476, 1.1, 2.965, 0.012, clear)
     for (const s of [-1, 1]) k.box(door + 0.517 * s, 1.497, -0.261, 0.067, 2.994, 0.491, dark)

@@ -1,5 +1,6 @@
 import type { Kit } from '../kit'
 import { panel } from '../wallPanel'
+import { counter } from './displayJoinery'
 
 // St Andrew’s Street. Furniture dimensions in metres, measured from the
 // finished floor. Visitors at the desks face into the branch (negative Z).
@@ -50,4 +51,52 @@ export function terminal(k: Kit, casing: string, accent: string) {
   k.box(-0.023, 1.154, 0.261, 0.443, 0.051, 0.105, chrome)
   k.box(0, 0.949, 0.303, 0.774, 0.062, 0.21, charcoal)
   k.box(-0.043, 0.991, 0.314, 0.191, 0.028, 0.143, chrome)
+}
+
+// Menu panels above the pass. Each shows the meal beside the price list.
+export function takeaway(k: Kit, chicken: boolean) {
+  const red = chicken ? '#a62529' : '#bc2935'
+  counter(k, 3.55, chicken ? '#b3845f' : red, '#ded2be')
+  k.box(0, 1.239, -1.013, 3.633, 2.478, 0.166, charcoal)
+  // A tray waiting at the pickup end of the counter.
+  k.box(-0.999, 0.951, 0.051, 0.578, 0.022, 0.384, charcoal)
+  k.cyl(-0.811, 1.055, 0.063, 0.068, 0.052, 0.186, red, 8)
+  k.cyl(-0.811, 1.154, 0.063, 0.072, 0.072, 0.014, paper, 8)
+  if (chicken) {
+    k.cyl(-1.089, 1.093, 0.035, 0.148, 0.108, 0.262, paper, 12)
+    k.cyl(-1.089, 1.146, 0.035, 0.141, 0.127, 0.073, red, 12)
+    for (const s of [-1, 1]) k.ball(-1.089 + s * 0.052, 1.241, 0.038, 0.073, 0.051, 0.086, '#cf8a46')
+  } else {
+    k.box(-1.088, 1.018, 0.064, 0.202, 0.112, 0.201, paper)
+    k.box(-1.088, 1.057, 0.064, 0.204, 0.042, 0.204, red)
+    k.box(-1.192, 1.041, -0.082, 0.127, 0.158, 0.067, red)
+    for (const s of [-1, 0, 1])
+      k.box(-1.192 + s * 0.033, 1.13, -0.083, 0.019, 0.096, 0.029, '#f2be5b', 0, 0, -s * 0.127)
+  }
+  for (const y of [1.029, 1.333]) k.box(0, y, -0.818, 3.548, 0.037, 0.242, chrome)
+  for (let j = 0; j < 5; j++)
+    k.box((j - 2) * 0.442, 1.452, -0.824, 0.374, 0.208, 0.167, j % 2 ? '#c7a279' : paper)
+  for (let i = -1; i <= 1; i++) {
+    const x = i * 1.196
+    k.box(x, 2.127, -0.884, 1.176, 0.727, 0.11, charcoal)
+    panel(k, x, 2.127, -0.824, 1.111, 0.661, i ? paper : red)
+    const ink = i ? red : paper
+    for (let j = 0; j < 4; j++) {
+      const y = 2.289 - j * 0.106
+      panel(k, x + 0.178, y, -0.816, j % 2 ? 0.296 : 0.364, 0.036, ink)
+      panel(k, x + 0.441, y, -0.816, 0.073, 0.036, ink)
+    }
+    const u = x - 0.269
+    if (chicken) {
+      for (let j = -1; j <= 1; j++)
+        k.ball(u + j * 0.104, 2.241 - Math.abs(j) * 0.03, -0.815, 0.091, 0.084, 0.004, '#d9994e')
+      const bucket = i ? red : paper
+      k.tri([u - 0.138, 1.925, -0.807], [u + 0.138, 1.925, -0.807], [u + 0.192, 2.194, -0.807], bucket)
+      k.tri([u - 0.138, 1.925, -0.807], [u + 0.192, 2.194, -0.807], [u - 0.192, 2.194, -0.807], bucket)
+    } else {
+      k.ball(u, 2.252, -0.815, 0.201, 0.115, 0.004, '#e9ae58')
+      for (const [j, tint] of ['#78904f', '#693521', '#efc05c', '#74351f', '#d99649'].entries())
+        k.box(u, 2.197 - j * 0.05, -0.806, 0.412 - j * 0.009, 0.05, 0.005, tint)
+    }
+  }
 }

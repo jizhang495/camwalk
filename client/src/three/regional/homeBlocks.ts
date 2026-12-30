@@ -128,6 +128,8 @@ export type BlockOptions = RoofOptions & {
   lintel?: Finish
   sill?: string
   frame?: string
+  /** Ground-floor display glazing by edge. A sill/head pair leaves the joinery to the building model. */
+  displayWindows?: Record<number, 'clear' | [sill: number, head: number]>
   glazing?: 'plain' | 'top' | 'bars'
   /** A continuous frame behind the panes with applied bars in front. */
   sheetFrames?: boolean

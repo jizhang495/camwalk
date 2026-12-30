@@ -1,5 +1,10 @@
 {
-  "assessment": { "exterior": "detailed", "materials": "customised", "priority": "landmark" },
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "priority": "landmark",
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "The Guildhall",
@@ -43,20 +48,45 @@
       "name": "The Guildhall",
       "source": "https://www.geograph.org.uk/photo/7789883",
       "windows": "John Sutton, 5 June 2024. The longer view shows pale buff brick, dark strings through the window heads, a metal coping and the high arched clerestory beyond the curve."
+    },
+    {
+      "name": "Sticks’n’Sushi",
+      "address": "2 Wheeler Street · Sticks’n’Sushi",
+      "source": "https://www.sticksnsushi.com/gb/en/restaurants/cambridge/"
+    },
+    {
+      "name": "Giggling Squid",
+      "address": "2 Wheeler Street · The Old Library",
+      "source": "https://restaurantandbardesignawards.com/entry/10319"
     }
   ],
   "issues": [
     "Sill levels, colours, joints, scrolled brackets and the clock face are estimates. Window divisions on the partly hidden sides follow the better recorded elevations. Existing service-door positions and their street thresholds are retained. The flag and clock hands are static.",
-    "On Wheeler Street the low parapet falls below the recorded roof survey range. The height of the parapet, hidden bays, high hall curve and hip are estimates from the two street views and the measured roof setback."
+    "On Wheeler Street the low parapet falls below the recorded roof survey range. The height of the parapet, hidden bays, high hall curve and hip are estimates from the two street views and the measured roof setback.",
+    "Sticks’n’Sushi — The July 2020 view shows a black leaf with thin sidelights, a brass pull, red diamond fanlight and two planted trellises. The bar, sake display, timber screen and pendant lights are compressed estimates.",
+    "Giggling Squid — The June 2012 view of Jamie’s Italian shows the Free Library’s arched entrance, paired columns and 1884 inscription. The current glazed doors, crest and flower boxes are estimates. The flowered dining cage, lantern and mint panelling follow the design photographs in a compressed room."
   ],
   "lastVerified": "2026-12-28",
   "photoViews": [
+    "commons-114231141#shop-windows-05/giggling-squid-38-ref",
     "commons-14017092#landmarks/guildhallse",
     "commons-14017092#landmarks/guildhallse-1x",
     "commons-14017092#landmarks/guildhallse-4x",
     "commons-157704760#landmarks/guildhall",
     "commons-157704760#landmarks/guildhall-1x",
     "commons-157704760#landmarks/guildhall-4x",
-    "commons-157704760#landmarks/guildhall-plinth"
+    "commons-157704760#landmarks/guildhall-plinth",
+    "ref-426976a5469f8e93#shop-windows-05/giggling-squid-38",
+    "ref-5b9c360bb105a210#shop-windows-05/sticksnsushi-37"
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6714523",
+      "description": "Sticks’n’Sushi’s entrance with its dark door, patterned fanlight and trellises in July 2020."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/3044678",
+      "description": "The arched entrance, columns and inscription on the Free Library in 2012, before Giggling Squid."
+    }
   ]
 }

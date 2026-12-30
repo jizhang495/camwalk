@@ -1,7 +1,8 @@
-import type { Feature } from '../../geo'
+import type { Feature, Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { length, yawOf } from '../streetPlan'
 import { panel as bar } from '../wallPanel'
+import { barbour, gails, mappin } from './stMichaelsShops'
 import type { BuildingDetail } from './types'
 
 // The 1930s range has a Portland stone arcade to the square and a higher
@@ -11,6 +12,7 @@ import type { BuildingDetail } from './types'
 // https://www.cai.cam.ac.uk/discover/buildings/st-michaels-court
 // https://www.geograph.org.uk/photo/5030770
 // https://www.geograph.org.uk/photo/8005736
+// https://commons.wikimedia.org/wiki/File:16_Market_Hill_Cambridge_CB2_3NR.jpg
 const portland = 'portland:#e8d9bf',
   shade = 'portland:#bcb098',
   dress = 'stone:#dac39e',
@@ -140,17 +142,31 @@ function bakery(k: Kit, x: number, w: number, loaves: boolean) {
   const oak = '#a26a41'
   k.box(x, 0.592, -0.557, w - 0.3, 0.511, 0.361, loaves ? oak : '#795442')
   k.box(x, 0.854, -0.526, w - 0.25, 0.057, 0.419, '#d5af81')
-  for (const s of [-1, 1]) {
-    const u = x + s * w * 0.193
-    k.box(u, 2.366, -0.564, 0.021, 0.703, 0.021, '#413327')
-    k.cyl(u, 1.998, -0.564, 0.074, 0.16, 0.137, '#efe4d3', 8)
-    bar(k, u, 1.926, -0.45, 0.217, 0.017, '!#ffe1a4')
+  k.box(x, 2.366, -0.564, 0.021, 0.703, 0.021, '#413327')
+  k.cyl(x, 1.998, -0.564, 0.074, 0.16, 0.137, '#efe4d3', 8)
+  bar(k, x, 1.926, -0.45, 0.217, 0.017, '!#ffe1a4')
+  if (!loaves) {
+    // Paper cups and a small planter next to the glazed side of the door.
+    for (const s of [-1, 1]) {
+      const u = x + s * w * 0.179
+      k.cyl(u, 0.973, -0.518, 0.057, 0.046, 0.175, '#faf4de', 7)
+      k.cyl(u, 1.064, -0.518, 0.06, 0.06, 0.011, black, 7)
+      bar(k, u, 0.968, -0.459, 0.075, 0.034, '#842626')
+    }
+    k.cyl(x, 0.979, -0.551, 0.115, 0.08, 0.199, '#9a5138', 8)
+    for (let i = -2; i <= 2; i++) {
+      const u = x + i * 0.08
+      const y = 1.42 - i * i * 0.034
+      k.tri([x, 1.056, -0.541], [u + 0.063, y - 0.125, -0.462], [u, y, -0.526], i % 2 ? '#496243' : '#78904d')
+      k.tri([x, 1.056, -0.541], [u, y, -0.526], [u - 0.064, y - 0.11, -0.55], i % 2 ? '#77905b' : '#486446')
+    }
+    return
   }
-  if (!loaves) return
   for (const y of [0.891, 1.188]) {
     k.box(x, y, -0.53, w - 0.39, 0.036, 0.34, '#d5af81')
-    for (let j = 0; j < 6; j++) {
-      const u = x + ((j - 2.5) * (w - 0.48)) / 6
+    const count = Math.floor((w - 0.32) / 0.35)
+    for (let j = 0; j < count; j++) {
+      const u = x + ((j + 0.5 - count / 2) * (w - 0.38)) / count
       k.cyl(u, y + 0.094, -0.534, 0.108, 0.108, 0.28, j % 2 ? '#af5c20' : '#c2792a', 8, 0, 0, Math.PI / 2)
       for (const s of [-1, 1]) {
         const a = u + s * 0.042
@@ -200,7 +216,8 @@ function basket(k: Kit, x: number) {
 function watches(k: Kit, x: number, w: number, dark: boolean) {
   const width = w - 0.52
   const lining = dark ? '#244138' : '#ddd1b0'
-  k.box(x, 1.372, -0.768, width, 1.74, 0.067, lining)
+  // Open-backed watch shelves retain the coloured velvet behind each row.
+  for (let row = 0; row < 3; row++) k.box(x, 0.684 + 0.556 * row, -0.768, width, 0.304, 0.067, lining)
   for (const s of [-1, 1]) k.box(x + (s * width) / 2, 1.373, -0.568, 0.042, 1.74, 0.397, brass)
   for (let row = 0; row < 4; row++) {
     const y = 0.53 + row * 0.556
@@ -233,82 +250,158 @@ function watches(k: Kit, x: number, w: number, dark: boolean) {
 function outfitter(k: Kit, x: number, w: number, side: number) {
   for (const s of [-1, 1]) {
     const u = x + s * w * 0.2
-    const coat = s === side ? '#374237' : '#786447'
-    k.box(u, 1.464, -0.563, 0.475, 0.836, 0.196, coat)
-    for (const a of [-1, 1]) {
-      k.box(u + a * 0.101, 0.709, -0.557, 0.169, 0.773, 0.153, s > 0 ? '#584c42' : '#ad9e80', 0, 0, a * 0.031)
-      k.box(u + a * 0.268, 1.501, -0.565, 0.117, 0.733, 0.133, coat, 0, 0, a * 0.147)
-      k.box(u + a * 0.083, 1.851, -0.451, 0.139, 0.059, 0.042, '#4b3020', 0, 0, a * 0.644)
-      bar(k, u + a * 0.139, 1.358, -0.446, 0.163, 0.053, '#283226')
-      bar(k, u + a * 0.139, 1.322, -0.452, 0.163, 0.11, s === side ? '#354038' : '#79674a')
-    }
-    k.ball(u, 2.026, -0.556, 0.115, 0.168, 0.119, '#c7b596')
-    bar(k, u, 1.421, -0.451, 0.021, 0.747, '#bea66a')
+    const wax = s === side,
+      coat = wax ? '#384838' : '#896d48'
+    const trousers = s > 0 ? '#584c42' : '#ad9e80'
+    // Taper the waist and shoulder rather than letting the sleeves run
+    // straight down from the neck. All cuffs sit behind the front glass.
+    k.at(u, 0, -0.58, -s * 0.126, () => {
+      const cut = (y: number, r: number): [number, number, number][] => [
+        [-r, y, -0.094],
+        [-r * 0.78, y, 0.082],
+        [0, y, 0.117],
+        [r * 0.78, y, 0.082],
+        [r, y, -0.094],
+      ]
+      let seam = cut(1.877, 0.086)
+      for (const hem of [cut(1.806, 0.213), cut(1.39, 0.18), cut(1.059, 0.233)]) {
+        for (let i = 0; i < 4; i++) {
+          k.tri(seam[i], hem[i], hem[i + 1], coat)
+          k.tri(seam[i], hem[i + 1], seam[i + 1], coat)
+        }
+        seam = hem
+      }
+      for (const a of [-1, 1]) {
+        const foot = a === s ? 0.15 : 0.083
+        k.rod(a * 0.085, 1.139, 0, a * foot, 0.427, 0, 0.076, trousers, 6)
+        k.rod(a * foot, 0.427, -0.036, a * (foot + 0.016), 0.427, 0.097, 0.063, '#3c2e23', 6)
+        k.rod(a * 0.18, 1.77, 0, a * 0.255, 1.448, -0.02, 0.074, coat, 7)
+        k.rod(a * 0.255, 1.469, -0.02, a * 0.234, 1.137, 0.068, 0.059, coat, 7)
+        k.rod(a * 0.234, 1.15, 0.066, a * 0.227, 1.045, 0.079, 0.042, '#c7b596', 6)
+        k.box(a * 0.086, 1.856, 0.121, 0.141, 0.079, 0.04, '#4b3020', 0, 0, a * 0.651)
+        k.box(a * 0.107, 1.253, 0.105, 0.146, 0.144, 0.032, coat, 0, a * 0.192)
+        bar(k, a * 0.107, 1.309, 0.141, 0.146, 0.038, wax ? '#293528' : '#664f31')
+        bar(k, a * 0.095, 1.541, 0.118, 0.099, 0.024, '#41382b')
+      }
+      k.ball(0, 2.019, 0, 0.115, 0.168, 0.119, '#c7b596')
+      bar(k, 0, 1.431, 0.124, 0.026, 0.741, '#423c2e')
+      for (let i = 0; i < 5; i++) disc(k, 0, 1.161 + i * 0.146, 0.132, 0.014, 6, '#b39262')
+      if (wax) {
+        k.cyl(0, 2.129, 0, 0.093, 0.127, 0.105, '#363526', 8)
+        k.box(0, 2.087, 0.118, 0.195, 0.023, 0.117, '#423c2e', 0.144)
+      } else {
+        k.cyl(0, 1.876, 0, 0.114, 0.136, 0.081, '#8d4135', 8)
+        k.box(-0.074, 1.685, 0.146, 0.097, 0.408, 0.038, '#8d4135', 0, 0, -0.106)
+        for (const y of [1.513, 1.547, 1.714]) bar(k, -0.081, y, 0.168, 0.094, 0.011, '#d6b983')
+      }
+    })
   }
 }
 
 function arcade(k: Kit, section: number, w: number) {
   const cafe = section === 0,
     jeweller = section === 1
-  const count = [5, 4, 3, 1][section]
-  const door = [2, 1, 1, -1][section]
+  const count = [3, 4, 3, 1][section]
   const bay = w / count
-  const wood = cafe ? '#683932' : jeweller ? '#23302d' : '#362e27'
-  const room = cafe ? 'cafeWindow:#ead3ab' : 'shopWindow:#cebea2'
+  const wood = cafe ? '#6e482e' : jeweller ? '#23302d' : '#29272a'
   const trim = section === 3 ? dress : portland
   // Recessed room, soffit and pavement stay behind the mapped arcade line.
   k.box(w / 2, 0.016, -0.435, w + 0.029, 0.083, 1.014, 'stone:#a09383')
   k.box(w / 2, 3.602, -0.492, w + 0.038, 0.22, 1.258, trim)
   k.box(w / 2, 3.762, -0.036, w + 0.026, 0.102, 0.47, trim)
-  k.box(w / 2, 3.077, -0.484, w + 0.006, 0.841, 0.432, wood)
-  k.box(w / 2, 2.674, -0.414, w + 0.018, 0.054, 0.463, brass)
+  // Dark letters on the stone band, with a black strip under the soffit.
+  k.box(w / 2, 3.077, -0.484, w + 0.006, 0.841, 0.432, trim)
+  for (const y of [2.682, 3.441]) k.box(w / 2, y, -0.414, w + 0.018, 0.054, 0.463, black)
   for (let j = 0; j < count; j++) {
     const x = bay * (j + 0.5)
-    k.box(x, 1.382, -0.869, bay, 2.722, 0.037, room)
     k.box(x - bay / 2 + 0.03, 1.355, -0.566, 0.088, 2.697, 0.6, wood)
-    if (j === door) {
+    if (cafe) {
+      // June 2023 shows two doorways centred on adjacent stone bays.
+      // Keep the mapped address in the middle of the three bays.
+      if (j < 2) {
+        entrance(k, x, bay, wood)
+        k.sign(x, 3.065, -0.245, 1.691, 0.436, 'GAIL’S', 'transparent', black, 0, {
+          font: 'Arial',
+          height: 0.827,
+          weight: 500,
+          tracking: 0.148,
+          border: false,
+          raised: true,
+        })
+        const width = (bay - 1.94) / 2
+        for (const side of [-1, 1]) {
+          const u = x + (side * (1.94 + width)) / 2
+          k.box(u, 0.195, -0.531, width, 0.33, 0.574, trim)
+          k.box(u, 2.456, -0.383, width, 0.383, 0.087, '#781b23')
+          for (let r = 0; r < 3; r++) bar(k, u, 0.136 + r * 0.066, -0.236, width - 0.336, 0.044, black)
+          bakery(k, u, width, j === 1 && side === -1)
+        }
+      } else {
+        k.box(x, 1.488, -0.302, bay - 0.109, 2.314, 0.011, 'plateGlass:#9cadaf')
+        k.box(x, 0.191, -0.542, bay, 0.341, 0.571, trim)
+        k.box(x, 2.454, -0.399, bay, 0.382, 0.127, '#751d29')
+        k.box(x, 1.362, -0.313, 0.082, 2.626, 0.134, wood)
+      }
+    } else if (j === (section === 3 ? 0 : 1)) {
       entrance(k, x, bay, wood)
     } else {
       k.box(x, 0.183, -0.556, bay, 0.318, 0.636, wood)
       k.box(x, 0.349, -0.557, bay, 0.04, 0.655, brass)
       k.box(x, 1.5, -0.278, bay - 0.084, 2.289, 0.012, 'plateGlass:#a4b4b5')
-      if (cafe) bakery(k, x, bay, j === 1)
-      else if (jeweller) watches(k, x, bay, j === 3)
+      if (jeweller) watches(k, x, bay, j === 3)
       else outfitter(k, x, bay, j === 0 ? 1 : -1)
     }
-    if (cafe && (j === 1 || j === 4)) continue
     // Return the end piers to the backing wall so the shop interiors
     // close at both ends of the row when seen from the side streets.
     const pier = j === 0 ? 0.169 : j * bay
     const depth = cafe && j === 0 ? 1.16 : 0.378
     k.box(pier, 1.768, 0.121 - depth / 2, 0.346, 3.546, depth, trim)
     k.box(pier, 0.227, -0.068, 0.396, 0.447, 0.418, shade)
-    if (cafe && j) basket(k, pier)
+    if (cafe) basket(k, pier)
   }
   if (section === 3) {
     k.box(w - 0.144, 1.746, -0.458, 0.324, 3.508, 1.16, dress)
+    k.sign(w / 2, 3.052, -0.248, 1.33, 0.394, 'Barbour', 'transparent', black, 0, {
+      height: 0.903,
+      raised: true,
+      border: false,
+    })
+    // Shallow carved panel above the corner entrance.
+    k.box(w / 2, 3.923, 0.062, 1.832, 0.368, 0.084, dress)
+    k.box(w / 2, 3.923, 0.124, 0.224, 0.212, 0.076, shade, 0, 0, Math.PI / 4)
+    for (const s of [-1, 1]) {
+      k.rod(w / 2 + s * 0.156, 3.816, 0.122, w / 2 + s * 0.729, 4.053, 0.122, 0.038, shade, 5)
+      for (let i = 0; i < 3; i++)
+        k.box(
+          w / 2 + s * (0.356 + i * 0.178),
+          3.861 + i * 0.064,
+          0.119,
+          0.072,
+          0.183,
+          0.075,
+          shade,
+          0,
+          0,
+          s * 0.418
+        )
+    }
     return
   }
-  if (cafe)
-    k.sign(w / 2, 3.091, -0.249, 2.313, 0.561, 'GAIL’S', 'transparent', '#fff5e5', 0, {
-      font: 'Arial',
-      height: 0.888,
-      tracking: 0.145,
+  const interior = cafe ? gails : jeweller ? mappin : barbour
+  k.at(0, 0.101, 0, 0, () => interior(k, w))
+  if (section === 2)
+    k.sign(w / 2, 3.047, -0.248, 1.786, 0.473, 'Barbour', 'transparent', black, 0, {
+      height: 0.903,
       raised: true,
+      border: false,
     })
-  else if (jeweller) {
-    k.box(bay * 1.5, 3.083, -0.029, bay * 2.693, 0.784, 0.39, wood)
-    for (const y of [2.722, 3.442]) bar(k, bay * 1.5, y, 0.17, bay * 2.68, 0.018, brass)
-    k.sign(bay * 1.5, 3.09, 0.176, 5.602, 0.535, 'MAPPIN & WEBB', 'transparent', pale, 0, {
+  if (jeweller)
+    k.sign(bay * 1.5, 3.068, -0.249, 2.971, 0.362, 'MAPPIN & WEBB', 'transparent', black, 0, {
       weight: 500,
-      tracking: 0.135,
-      height: 0.82,
+      tracking: 0.101,
+      height: 0.83,
       raised: true,
-    })
-  } else
-    k.sign(w / 2, 3.04, -0.25, 2.587, 0.663, 'Barbour', 'transparent', pale, 0, {
-      height: 0.886,
-      raised: true,
+      border: false,
     })
 }
 
@@ -328,11 +421,30 @@ function marketHill(k: Kit, building: Feature) {
   }
 }
 
+// Keep the shop cuts on exactly the same coordinates as the recessed shell.
+function recessed(x: number, z: number): Vec2 {
+  return [x - 0.37, z - 0.94]
+}
+
+const arcadeLine = [
+  recessed(64.49, -175.81),
+  recessed(79.11, -179.47),
+  recessed(92.38, -184.97),
+  recessed(97.79, -187.95),
+  recessed(100.98, -189.63),
+  recessed(103.45, -191.2),
+]
+
 // Rose Crescent return and recessed corner window.
 // https://unsplash.com/photos/R5P1haqb7YU
 // https://www.linkedin.com/posts/j-barbour-%26-sons-ltd_new-store-opening-cambridge-meet-barbour-activity-7270779808358227969-n96o
 export default {
   id: 'w13864148',
+  shopOpenings: [
+    ...arcadeLine.slice(1).map((to, i) => ({ from: arcadeLine[i], to, head: 2.68 })),
+    { from: arcadeLine[5], to: [98.18, -204.62], span: [0.023, 0.243], head: 2.942 },
+    { from: arcadeLine[5], to: [98.18, -204.62], span: [0.263, 0.483], head: 2.942 },
+  ],
   name: 'Barbour · 16 Market Hill',
   view: [105.42, -200.68, 101.937, -195.097, 2.22],
   // Move only the backing wall about a metre behind the colonnade. The
@@ -340,13 +452,20 @@ export default {
   shell(b) {
     return {
       ...b,
-      points: b.points.map(([x, z], i) => (i >= 1 && i <= 6 ? [x - 0.37, z - 0.94] : [x, z])),
+      points: b.points.map(([x, z], i) => (i >= 1 && i <= 6 ? recessed(x, z) : [x, z])),
     }
   },
   extra: marketHill,
   facade(k, { x, w, h, yaw }) {
     if (x < 100 || Math.sin(yaw) < 0.8) return false
-    k.box(0, h / 2, 0.041, w, h, 0.087, 'stone:#d7c4a2')
+    const limestone = 'stone:#d7c4a2'
+    k.box(0, (h + 2.942) / 2, 0.041, w, h - 2.942, 0.087, limestone)
+    for (const [a, b] of [
+      [0, 0.318],
+      [3.248, 3.535],
+      [6.465, w],
+    ])
+      k.box((a + b - w) / 2, 1.471, 0.041, b - a, 2.942, 0.087, limestone)
     k.box(0, 0.204, 0.078, w, 0.408, 0.176, 'stone:#a18d73')
     const start = -w / 2
     for (const y of [3.94, 6.878, h - 0.417]) k.box(0, y, 0.109, w + 0.067, 0.1, 0.243, dress)
@@ -361,19 +480,13 @@ export default {
     for (let j = 0; j < 2; j++) {
       const u = start + 1.783 + j * 3.217
       // Set the same wax jackets behind glass on the Rose Crescent return.
-      k.box(u, 1.614, 0.103, 2.931, 2.655, 0.017, 'shopWindow:#c7af8b')
-      k.at(u, 0, 0.793, 0, () => outfitter(k, 0, 2.931, j ? -1 : 1))
+      k.at(u, 0, 0.703, 0, () => outfitter(k, 0, 2.931, j ? -1 : 1))
       k.box(u, 1.614, 0.369, 2.931, 2.655, 0.012, 'plateGlass:#a4b4b5')
       for (const s of [-1, 1]) k.box(u + s * 1.508, 1.551, 0.226, 0.094, 3.076, 0.325, black)
       k.box(u, 0.182, 0.226, 3.107, 0.347, 0.327, black)
       k.box(u, 0.352, 0.226, 3.107, 0.037, 0.332, brass)
       k.box(u, 3.021, 0.226, 3.107, 0.169, 0.327, black)
     }
-    k.box(start + 1.782, 3.344, 0.2, 3.107, 0.517, 0.265, black)
-    k.sign(start + 1.782, 3.344, 0.345, 2.893, 0.492, 'Barbour', 'transparent', pale, 0, {
-      height: 0.836,
-      raised: true,
-    })
     const door = start + 8.77
     k.box(door, 1.524, 0.169, 2.442, 3.058, 0.193, dress)
     k.box(door, 1.39, 0.274, 1.993, 2.776, 0.048, '#504031')

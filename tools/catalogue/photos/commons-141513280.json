@@ -373,6 +373,44 @@
         "changed": true,
         "fit": "close"
       }
+    },
+    "shop-windows-05/fitzwilliam-pharmacy-481": {
+      "name": "Fitzwilliam Pharmacy, 30 Trumpington Street",
+      "targets": [
+        "w151554002"
+      ],
+      "cameraBlock": "B623",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The game camera takes in a wider view of the pharmacy corner and street.",
+      "camera": {
+        "pos": [179.1,426.2],
+        "view": [183.8182864674346,416.2633117785037],
+        "heading": 25.400000000000034,
+        "pitch": 0.133,
+        "vfov": 75.00000000000001,
+        "zoom": 0.9999999999999997,
+        "viewSize": [960,640],
+        "eyeY": 6.585608386696968
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c3962e4bd9ede2a7f0eafbe16f9485a31ee444dcbf02d667a9669c98c42012d6",
+          "absoluteEye": 6.585608386696968,
+          "at": "2026-12-30T22:41:27.782Z"
+        },
+        {
+          "version": "after",
+          "sha256": "41eced71d6d224b35378e5cad18bbe1efc3246e6f1c2faa06faf249ee56e8bbc",
+          "absoluteEye": 6.585608386696968,
+          "at": "2026-12-30T22:53:31.164Z"
+        }
+      ],
+      "review": {
+        "observation": "Both window displays and the chamfered door now share one dispensary. The retained promotional cards frame a prescription counter, cartons and a wheeled walking frame. Product placement and interior finishes are estimates."
+      }
     }
   }
 }

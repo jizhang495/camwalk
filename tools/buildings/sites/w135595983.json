@@ -1,5 +1,7 @@
 {
-  "assessment": { "interior": "partial" },
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Waterstones",
@@ -12,16 +14,23 @@
       "address": "22 Sidney Street",
       "source": "https://flipflopsincluded.com/best-bookshops-in-cambridge/",
       "windows": "The close exterior view shows bowed display windows turning back towards two angled pairs of timber doors with glazed leaves, raised lower panels and long handles. The interior view shows pale timber shelving, white lettering on the New & Reviewed display, staff recommendation slips and a matching table sign."
+    },
+    {
+      "name": "Vinyl",
+      "address": "22A Sidney Street",
+      "source": "https://www.geograph.org.uk/photo/5737489"
     }
   ],
   "issues": [
     "The curves of the glass, depth of the recess, sales floor dimensions, shelf positions and till location are estimated. Both door pairs are shown closed. The stock and cover designs are illustrative.",
-    "Only the first 18 m of the ground floor from Sidney Street are modelled. The rear café, route through to Hobson Street and upper floors remain outside this view."
+    "Only the first 18 m of the ground floor from Sidney Street are modelled. The rear café, route through to Hobson Street and upper floors remain outside this view.",
+    "Vinyl — Small posters on the left echo the former Kuda entrance in the 2018 photograph. The record graphics, dark acoustic ceiling, rope queue and check-in desk are estimated for Vinyl. Only the lobby is shown."
   ],
   "photoViews": [
     "commons-140836960#architecture/s-waterstones",
     "commons-140836960#architecture/s-waterstones-side",
     "commons-140836960#shop-windows-04/waterstones",
+    "commons-140836960#shop-windows-05/vinyl-541",
     "commons-140836960#streets-k/s-waterstones",
     "commons-140836960#streets-k/s-waterstones-side",
     "commons-140836960#streets-k/s-waterstones-upper-4x"

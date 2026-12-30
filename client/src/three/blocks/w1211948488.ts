@@ -1,5 +1,6 @@
 import type { Kit } from '../kit'
 import { marketCourses, marketLights, scroll } from './marketHillCorner'
+import { counter, lining } from './displayJoinery'
 import { mannequin } from './shopDisplays'
 import type { BuildingDetail } from './types'
 
@@ -77,24 +78,25 @@ function jacket(k: Kit, x: number, cloth: string, shirt: string) {
 }
 
 // The dated view shows folded kit and dark hanging rails behind the display.
-// Keep the stock in the rear 120 mm so the figures are free of the rails.
+// Use the same garment colours in the wall bays and on the island rails.
 const cloth = ['#363236', '#4e4741', '#87432a', '#2e2827', '#797667', '#302f35', '#5d4b38', '#b7a488']
 
 function clothesRail(k: Kit, x: number, y: number, width: number, drop: number, seed: number) {
   const count = Math.round(width / 0.123)
   const pitch = width / count
   k.box(x, y, 0.08, width + 0.038, 0.036, 0.06, dark)
+  for (const s of sides) k.box(x + (s * width) / 2, y / 2, 0.08, 0.031, y, 0.041, dark)
   for (let i = 0; i < count; i++) {
     const u = x + (i + 0.5 - count / 2) * pitch
     const colour = cloth[(i * 3 + seed) % cloth.length]
     const h = drop * (0.84 + ((i + seed) % 3) * 0.074)
     const lean = i % 2 ? 1 : -1
     k.box(u, y - 0.048, 0.082, 0.013, 0.068, 0.013, '#99764e')
-    k.box(u, y - 0.077 - h / 2, 0.077, pitch * 0.94, h, 0.042, colour, 0, 0.133 * lean)
+    k.box(u, y - 0.077 - h / 2, 0.077, pitch * 0.94, h, 0.325, colour, 0, 0.033 * lean)
     k.box(
       u + 0.014 * lean,
       y - 0.124 - h * 0.34,
-      0.108,
+      0.245,
       pitch * 0.43,
       h * 0.694,
       0.022,
@@ -106,8 +108,8 @@ function clothesRail(k: Kit, x: number, y: number, width: number, drop: number, 
   }
 }
 
-function folded(k: Kit, x: number, y: number, width: number, seed: number, z = 0.131) {
-  k.box(x, y, z, width, 0.037, 0.169, '#93694b')
+function folded(k: Kit, x: number, y: number, width: number, seed: number, z: number) {
+  k.box(x, y, z, width, 0.037, 0.381, '#93694b')
   for (let i = 0; i < 3; i++)
     k.box(
       x + (i % 2) * 0.017,
@@ -115,31 +117,51 @@ function folded(k: Kit, x: number, y: number, width: number, seed: number, z = 0
       z - 0.006,
       width - 0.087 - i * 0.029,
       0.054,
-      0.131,
+      0.312,
       cloth[(seed + i) % cloth.length]
     )
 }
 
-function entrance(k: Kit, door: number) {
-  // Two racks flank the view inside. Leave the centre aisle and mat clear.
-  k.box(door, 1.161, 0.031, 2.124, 2.305, 0.021, '#715039')
-  k.box(door, 1.957, 0.049, 1.661, 0.598, 0.014, '#bf9067')
-  k.box(door, 0.851, 0.067, 0.338, 1.541, 0.041, '#50382e')
-  for (const s of sides) {
-    const x = door + s * 0.491
-    k.box(x, 2.142, 0.188, 0.171, 0.05, 0.086, '!#ffdfad')
-    k.box(x, 1.919, 0.118, 0.633, 0.036, 0.105, '#593f32')
-    clothesRail(k, x, 1.789, 0.581, 0.708, s + 3)
+// Follow the visible pale stair stringers and two tiers of hanging kit in
+// the October 2021 view. Room depth, till position and stock are estimates.
+function sportsRoom(k: Kit, door: number) {
+  const wood = 'weatheredOak:#b88c63'
+  lining(k, 6.72, 2.643, 5.61, 'plaster:#edd2ab', wood)
+  k.box(door, 0.008, -0.405, 1.945, 0.016, 0.803, '#3b3430')
+  // The stair runs away from the left display towards the back wall.
+  for (let j = 0; j < 14; j++) {
+    const z = -1.657 - 0.261 * j
+    k.box(-2.449, 0.18 * j + 0.09, z, 1.235, 0.18, 0.269, '#855e42')
+    k.box(-2.449, 0.18 * j + 0.181, z + 0.109, 1.249, 0.031, 0.063, '#e2c79e')
   }
-  clothesRail(k, door + 0.491, 0.976, 0.569, 0.639, 6)
-  k.box(door, 0.094, 0.238, 1.431, 0.011, 0.272, '#3d342f')
-  k.box(door - 0.469, 0.35, 0.185, 0.454, 0.498, 0.136, '#815833')
-  folded(k, door - 0.469, 0.614, 0.46, 4, 0.185)
+  for (const s of sides) {
+    const x = -2.449 + s * 0.649
+    k.box(x, 1.256, -3.354, 0.098, 0.221, 4.431, cream, 0.604)
+    k.rod(x, 0.988, -1.648, x, 2.637, -4.031, 0.035, cream)
+    for (let i = 0; i < 3; i++) k.box(x, 0.591 + i * 0.543, -1.657 - i * 0.783, 0.033, 0.808, 0.033, cream)
+  }
+  k.at(-0.909, 0, -2.049, 0, () => clothesRail(k, 0, 1.619, 1.125, 1.137, 1))
+  k.at(2.858, 0, -2.477, -Math.PI / 2, () => {
+    clothesRail(k, 0, 1.995, 3.109, 0.881, 4)
+    clothesRail(k, 0, 0.967, 2.998, 0.692, 2)
+    for (let i = -2; i <= 2; i++) folded(k, i * 0.566, 2.107, 0.564, i + 2, -0.027)
+    for (const s of sides) k.box(s * 1.312, 2.087, -0.22, 0.046, 0.05, 0.49, dark)
+  })
+  k.at(1.844, 0, -5.137, 0, () => {
+    clothesRail(k, 0, 2.063, 2.296, 0.856, 3)
+    clothesRail(k, 0, 0.978, 2.198, 0.656, 6)
+  })
+  k.at(-0.482, 0, -4.074, 0, () => counter(k, 1.827, wood, cream))
+  k.at(-0.456, 1.787, -5.517, 0, () => roundel(k, 0.293))
+  k.box(1.809, 0.362, -1.825, 1.062, 0.724, 0.857, '#694b38')
+  for (const s of sides) {
+    folded(k, 1.809 + s * 0.25, 0.742, 0.499, s + 4, -1.625)
+    folded(k, 1.809 + s * 0.25, 0.742, 0.499, s + 2, -2.024)
+  }
 }
 
 function display(k: Kit, mid: number, width: number) {
   const left = mid < 0
-  k.box(mid, 1.32, 0.034, width, 1.938, 0.021, left ? '#493c32' : '#685344')
   const returnWidth = width * (left ? 0.174 : 0.368)
   const outer = left ? -1 : 1
   k.box(mid + (outer * (width - returnWidth)) / 2, 1.318, 0.071, returnWidth, 1.93, 0.073, '#e7b984')
@@ -151,25 +173,14 @@ function display(k: Kit, mid: number, width: number) {
     k.box(lamp, 2.132, 0.187, 0.088, 0.019, 0.073, '!#ffdfad')
   }
   if (left) {
-    // The stock table and stair with two pale stringers sit behind the pair.
-    clothesRail(k, mid, 1.209, 1.596, 0.677, 1)
-    for (let i = 0; i < 8; i++)
-      k.box(mid + 0.253 - i * 0.073, 1.313 + i * 0.103, 0.075, 0.633, 0.038, 0.053, '#926e53')
-    for (const s of sides) k.box(mid + s * 0.324, 1.674, 0.092, 0.074, 0.959, 0.058, '#d3ae85', 0, 0, 0.618)
-    k.box(mid - 0.04, 0.57, 0.206, 0.532, 0.424, 0.108, '#473831')
-    folded(k, mid - 0.04, 0.797, 0.584, 3, 0.212)
-    folded(k, mid + 0.917, 1.119, 0.471, 7)
-    clothesRail(k, mid + 0.936, 1.966, 0.534, 0.546, 4)
+    k.box(mid - 0.04, 0.434, -0.669, 1.096, 0.685, 0.513, '#473831')
+    for (const s of sides) folded(k, mid - 0.04 + s * 0.256, 0.795, 0.501, s + 3, -0.669)
     jacket(k, mid - 0.528, '#2f3031', '#999a77')
     const figure = mid + 0.441
     jacket(k, figure, '#f2e9dc', '#674739')
     k.ball(figure, 2.061, 0.215, 0.113, 0.101, 0.117, '#2f3031')
     k.box(figure + 0.024, 1.534, 0.388, 0.029, 0.529, 0.016, '#543e2d', 0, 0, 0.407)
   } else {
-    const rail = mid - 0.172 * width
-    clothesRail(k, rail, 1.872, width * 0.492, 0.727, 3)
-    clothesRail(k, rail, 0.997, width * 0.511, 0.529, 6)
-    folded(k, mid - 0.57, 1.911, 0.432, 6)
     jacket(k, mid, '#6b5541', '#333331')
   }
 }
@@ -188,7 +199,13 @@ function sportswear(k: Kit, w: number) {
     half = 1.062
   const left = -w / 2 + 0.235,
     right = w / 2 - 0.34
-  k.box(0, 1.737, 0.0045, w, 3.456, 0.035, stone)
+  k.box(0, 2.862, 0.0045, w, 1.206, 0.035, stone)
+  for (const [a, b] of [
+    [-w / 2, left],
+    [right, w / 2],
+  ])
+    k.box((a + b) / 2, 1.135, 0.0045, b - a, 2.27, 0.035, stone)
+  k.at(-0.124, 0.09, 0.081, 0, () => sportsRoom(k, door + 0.124))
   for (const [a, b] of [
     [left, door - half],
     [door + half, right],
@@ -202,20 +219,19 @@ function sportswear(k: Kit, w: number) {
     for (let i = 1; i < 6; i++) k.box(a + (i * width) / 6, 2.508, 0.401, 0.034, 0.445, 0.066, cream)
     for (const x of [a, b]) k.box(x, 1.371, 0.24, 0.083, 2.74, 0.375, cream)
   }
-  // A shallow, lit recess between the two leaves. No change to the threshold.
-  entrance(k, door)
+  // Close the glazed leaves between the same jambs, with both pulls facing the pavement.
   k.box(door, 0.045, 0.232, half * 2, 0.09, 0.373, '#c7b7a7')
   k.box(door, 2.499, 0.25, half * 2, 0.464, 0.293, '#e2dfd8')
   for (let j = -2; j <= 2; j++) k.box(door + j * 0.351, 2.499, 0.404, 0.028, 0.44, 0.038, cream)
   for (const s of sides) {
     k.box(door + s * 0.985, 1.175, 0.213, 0.073, 2.16, 0.22, '#907b5d')
-    k.at(door + s * 0.879, 0, 0.253, -s * 0.82, () => {
-      k.box(0, 1.182, 0, 0.343, 2.108, 0.013, 'plateGlass:#bbb5a7')
-      for (const edge of sides) k.box(0.181 * edge, 1.182, 0, 0.048, 2.143, 0.056, cream)
-      k.box(0, 0.212, 0, 0.362, 0.203, 0.053, cream)
-      k.box(0, 2.209, 0, 0.362, 0.099, 0.053, cream)
-      for (const y of [0.779, 1.365]) k.box(-s * 0.141, y, 0.05, 0.056, 0.025, 0.084, dark)
-      k.box(-s * 0.141, 1.072, 0.101, 0.028, 0.613, 0.029, 'metal:#aaa69c')
+    k.at(door + s * 0.481, 0, 0.219, 0, () => {
+      k.box(0, 1.182, 0, 0.94, 2.108, 0.013, 'plateGlass:#bbb5a7')
+      for (const edge of sides) k.box(0.457 * edge, 1.182, 0, 0.048, 2.143, 0.056, cream)
+      k.box(0, 0.212, 0, 0.953, 0.203, 0.053, cream)
+      k.box(0, 2.209, 0, 0.953, 0.099, 0.053, cream)
+      for (const y of [0.779, 1.365]) k.box(-s * 0.347, y, 0.05, 0.056, 0.025, 0.084, dark)
+      k.box(-s * 0.347, 1.072, 0.101, 0.028, 0.613, 0.029, 'metal:#aaa69c')
     })
   }
   for (const y of [2.282, 2.742]) k.box((left + right) / 2, y, 0.397, right - left, 0.059, 0.067, cream)
@@ -244,6 +260,7 @@ function sportswear(k: Kit, w: number) {
 
 export default {
   id: 'w1211948488',
+  shopOpenings: [{ from: [139.07, -142.49], to: [140.04, -135.09], span: [0.034, 0.953], head: 2.29 }],
   name: 'Lululemon',
   aliases: ['2 Market Hill', 'No. 2 Market Hill', 'Lulu Lemon', 'Lululemon Market Hill'],
   view: [135.33, -137.94, 139.54, -138.49, 2.278],

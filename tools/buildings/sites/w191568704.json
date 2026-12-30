@@ -1,0 +1,22 @@
+{
+  "assessment": {
+    "interior": "partial"
+  },
+  "frontages": [
+    {
+      "name": "YORI",
+      "address": "35 St Andrew’s Street",
+      "source": "https://cambridgefoodies.me.uk/2023/03/09/yori-st-andrews-street/"
+    }
+  ],
+  "issues": [
+    "YORI — The 2022 photograph shows the deep green fascia, two doors, window cards and brass-edged menu. The pale barbecue tables and caramel banquettes follow the 2023 review. Their placement and the slatted rear wall are estimated."
+  ],
+  "photoViews": ["commons-117215961#shop-windows-05/yori-410"],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:35_St_Andrew%27s_Street,_Cambridge.jpg",
+      "description": "The 2022 photograph shows the dark green sign and two entrances at No. 35."
+    }
+  ]
+}

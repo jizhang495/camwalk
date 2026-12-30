@@ -66,6 +66,45 @@
         }
       ],
       "review": "ix-tr30"
+    },
+    "shop-windows-05/seasalt-580": {
+      "name": "Seasalt, 29–30 Trinity Street",
+      "targets": [
+        "w1288738585"
+      ],
+      "cameraBlock": "B484",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The 1983 view records the earlier shopfront and arched lights.",
+      "camera": {
+        "pos": [52.78,-308.07],
+        "view": [47.81,-307.34],
+        "heading": 261.64407085544985,
+        "pitch": 0.063,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.7919418274493335
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6857b5affc358bfad737ebd89213b8b8381bee6b07199bf86d92f3340c4f3352",
+          "elevation": 4.111941827449334,
+          "at": "2026-12-30T22:39:49.232Z"
+        },
+        {
+          "version": "after",
+          "sha256": "eb38763d23b1c8833649a3581a0f99af08380804b9017042e2fc7f8f225eb54a",
+          "elevation": 4.111941827449334,
+          "at": "2026-12-30T22:47:21.084Z"
+        }
+      ],
+      "review": {
+        "observation": "The corner between Nos. 29 and 30 has two distinct bearings and floor levels. The closed glazed doors and display windows look through to rails of coats, folded knitwear and the till at No. 29. The historic photo covers No. 30 only. No. 29 and the present stock are estimates."
+      }
     }
   }
 }

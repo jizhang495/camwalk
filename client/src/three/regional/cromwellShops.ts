@@ -89,7 +89,15 @@ export type Shop = {
   frame: string
   riser: string
   room?: (k: Kit) => void
-  parts: { kind: 'case' | 'door' | 'pane' | 'solid'; from: number; to: number; stock?: Display; paint?: string; double?: boolean }[]
+  parts: {
+    kind: 'case' | 'door' | 'pane' | 'solid'
+    from: number
+    to: number
+    stock?: Display
+    paint?: string
+    double?: boolean
+    privateDoor?: boolean
+  }[]
 }
 const inset = 0.36
 export function shopFront(k: Kit, shop: Shop, index: number) {
@@ -97,7 +105,7 @@ export function shopFront(k: Kit, shop: Shop, index: number) {
   const [low, high] = sign,
     head = low - 0.02,
     x = (from + to) / 2
-  // Keep the dark backing unless the shop has a furnished room.
+  // The architect’s office retains its original frosted panes and backing.
   const glass = 'plateGlass:#aec3c5'
   if (shop.room) shop.room(k)
   else sheet(k, from, to, -0.1, low + 0.1, -inset - 0.02, '#3b3734')
@@ -120,15 +128,14 @@ export function shopFront(k: Kit, shop: Shop, index: number) {
       else if (part.kind === 'solid') k.box(0, head / 2, 0.2, w, head, 0.3, part.paint ?? frame)
       else if (part.kind === 'pane') {
         k.box(0, 0.2, 0.17, w, 0.4, 0.28, riser)
-        k.box(0, head / 2 + 0.2, 0.2, w, head - 0.4, 0.02, 'glass:#9fb0ae')
-        // Frosted up to the transom.
-        k.box(0, 1.24, 0.214, w - 0.1, 1.66, 0.006, '#b7c8c4')
+        k.box(0, head / 2 + 0.2, 0.2, w, head - 0.4, 0.02, shop.room ? glass : 'glass:#9fb0ae')
+        if (!shop.room) k.box(0, 1.24, 0.214, w - 0.1, 1.66, 0.006, '#b7c8c4')
         for (const y of [0.42, 2.09, head - 0.03]) k.box(0, y, 0.24, w, 0.055, 0.08, frame)
         for (const s of [-1, 1]) k.box(s * (w / 2 - 0.03), head / 2 + 0.2, 0.24, 0.06, head - 0.4, 0.08, frame)
       } else {
         const paint = part.paint ?? frame,
           leaves = part.double ? 2 : 1
-        k.box(0, head / 2, 0.17, w, head, 0.02, shop.room ? glass : 'glass:#39444a')
+        k.box(0, head / 2, 0.17, w, head, 0.02, shop.room && !part.privateDoor ? glass : 'glass:#39444a')
         for (let i = 0; i < leaves; i++) {
           const c = ((i + 0.5) / leaves - 0.5) * w,
             half = w / leaves / 2

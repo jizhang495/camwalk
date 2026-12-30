@@ -14,6 +14,56 @@
   "width": 960,
   "height": 1249,
   "views": {
+    "shop-windows-05/house-of-cavani-545": {
+      "name": "House of Cavani, 38 Sidney Street",
+      "targets": [
+        "w13864475"
+      ],
+      "cameraBlock": "B473",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The former travel shop is on the right, with its windows covered.",
+      "camera": {
+        "pos": [156.9401,-368.2777],
+        "view": [152.3191,-360.2031],
+        "heading": 209.7820058879048,
+        "pitch": 0.18,
+        "vfov": 58.06486170345184,
+        "zoom": 1.3824485351564642,
+        "viewSize": [960,1249],
+        "eyeHeight": 1.68,
+        "eyeY": 6.047346719741821
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "357da2bf6811a0037cc13f3b06f04c255f45f8a0726b6e0999d2587764db8a8e",
+          "elevation": 4.367346719741821,
+          "at": "2026-12-30T22:39:42.036Z"
+        },
+        {
+          "version": "first-pass",
+          "sha256": "4977210ab5a5e33f0c50d2334f7569175abe81851ab8bf1a0281dc71317b7b76",
+          "elevation": 4.367346719741821,
+          "at": "2026-12-30T22:47:11.752Z"
+        },
+        {
+          "version": "after",
+          "sha256": "b1aa76d5081fe2e2cb454679d7144818bde0b350544c688c6a437283d8be315e",
+          "elevation": 4.367346719741821,
+          "at": "2026-12-30T23:06:10.035Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "8c8d8b0890e78dc9d06b619dff0a95d9023b6e4336657231af193cf7e299a941",
+          "elevation": 4.367346719741821,
+          "at": "2026-12-30T23:46:07.495Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2022 photograph shows the former travel agency beside the shoe shop. The entrance follows that opening. The dark fascia, tailored jackets on brass stands, illuminated timber rails and shirt boxes are estimated for the tenant listed at https://cavani.co.uk/pages/cambridge."
+      }
+    },
     "shop-windows-05/soctopus-546": {
       "name": "Socktopus, 41 Sidney Street",
       "targets": [

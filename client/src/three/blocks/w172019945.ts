@@ -2,11 +2,13 @@ import type { Vec2 } from '../../geo'
 import { backFront, plot, side } from '../regional/fitzroyParts'
 import { light, wall } from '../regional/fitzroySouthParts'
 import { fronts, hanging, iron, opening, pane, range, sooty, white } from '../regional/burleighParts'
+import { bigDogLand } from './burleighWestDisplays'
 import type { BuildingDetail } from './types'
 
 // 51 Burleigh Street: a narrow flat-roofed shop with a white wall of windows
-// upstairs and a white board as wide as the front. The board is blank, because
-// the shop was to let in August 2024 and has another tenant since.
+// upstairs. The later letting photo at No. 52 shows the new tenant at
+// No. 51. Retain the former shutter axis and estimate the lettering.
+// https://www.loopnet.com/Listing/52-Burleigh-St-Cambridge/34461705/
 // https://www.geograph.org.uk/photo/7928875 (21 August 2024, boards and window)
 // https://www.geograph.org.uk/photo/6221764 (3 May 2019, front from the south)
 // Heights follow the 2019 survey. The rear is an estimate.
@@ -35,14 +37,12 @@ const model: BuildingDetail = {
         k,
         p,
         [
-          { l: 0.35, r: 3.75, goods: 'home', trim: 'enamel:#4b4d4c', board: { low: 2.62, high: 3.78, tint: '#edeeee' }, over: [0.02, w - 0.02] },
-          { l: 3.75, r: 4.75, goods: 'home', trim: 'enamel:#4b4d4c', board: { low: 2.64, high: 3.7, tint: '#edeeee' } },
+          { l: 0.35, r: 4.75, goods: 'clear', trim: 'enamel:#4b4d4c', clearDoor: true, door: [4.25, 1], board: { low: 2.62, high: 3.78, tint: '#edeeee', text: 'BIG DOG LAND', ink: '#252935', at: [2.55, 3.17, 3.77, 0.5] }, over: [0.02, w - 0.02] },
         ],
         head,
         'matte:#6f6b63'
       )
-      // Roller shutter over the door.
-      for (let y = 0.1; y < 2.6; y += 0.1) k.box(4.25, y, -0.045, 0.96, 0.085, 0.05, 'metal:#5a5a52')
+      k.at(2.55, p.grade(4.25) + 0.031, -0.36, 0, () => bigDogLand(k))
       hanging(k, 4.9, 4.2, 0.95, 0.5, 'enamel:#eceded')
       for (const x of [0.17, 4.93]) k.box(x, 1.5, 0.012, 0.24, 1.9, 0.02, 'enamel:#e9e4e2')
       k.box(w / 2, top - 0.02, 0, w, 0.06, 0.3, iron)

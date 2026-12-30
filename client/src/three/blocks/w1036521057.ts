@@ -1,4 +1,6 @@
 import type { Kit } from '../kit'
+import { counter, shelves } from './displayJoinery'
+import { paradeRoom, plate } from './paradeDisplays'
 import type { BuildingDetail } from './types'
 
 // 13 King's Parade. The ticket office and shop share a single stepped entrance.
@@ -58,8 +60,9 @@ function gifts(k: Kit, x: number, span: number) {
   k.box(x, 0.303, 0.179, span, 0.605, 0.362, oak)
   k.box(x, 0.305, 0.366, span - 0.158, 0.419, 0.042, dark)
   k.box(x, 0.305, 0.392, span - 0.222, 0.355, 0.032, oak)
+  k.box(x, 1.476, 0.341, span, 1.762, 0.009, plate)
   for (const y of [0.643, 1.042]) {
-    k.box(x, y, 0.201, span, 0.048, 0.376, pale)
+    k.box(x, y, -0.039, span, 0.048, 0.732, pale)
     for (let i = -3; i <= 3; i++) {
       const u = x + 0.213 * i
       const colour = covers[(3 + i + (x < 0 ? 0 : 2)) % 5]
@@ -75,12 +78,29 @@ function gifts(k: Kit, x: number, span: number) {
   for (let i = -3; i <= 3; i++) {
     const u = x + 0.239 * i
     const y = 2.006 + 0.019 * i * i
+    k.box(u, y, 0.279, 0.255, 0.016, 0.014, gilt, 0, 0, 0.153 * i)
     k.tri(
       [u - 0.111, y - (0.019 * (2 * i - 1)) / 2, 0.281],
       [u, y - 0.209, 0.281],
       [u + 0.111, y + (0.019 * (2 * i + 1)) / 2, 0.281],
       i % 2 ? '#c08da8' : ink
     )
+  }
+  // A miniature west front of the Chapel on the guidebook stand.
+  if (x < 0) {
+    k.box(x, 1.366, -0.16, 1.193, 0.284, 0.374, dark)
+    k.box(x, 1.529, -0.16, 1.22, 0.047, 0.401, gilt)
+    k.box(x, 1.719, -0.155, 0.884, 0.339, 0.282, pale)
+    for (let j = -3; j <= 3; j++) {
+      k.box(x + 0.117 * j, 1.727, -0.003, 0.072, 0.211, 0.031, ink)
+      k.box(x + 0.117 * j, 1.898, -0.155, 0.059, 0.037, 0.285, ivory)
+    }
+    for (const s of sides) {
+      k.box(x + 0.46 * s, 1.769, -0.155, 0.091, 0.437, 0.284, pale)
+      k.cyl(x + 0.46 * s, 2.052, -0.045, 0.004, 0.059, 0.129, gilt, 6)
+    }
+    k.box(x, 1.146, -0.177, 0.958, 0.157, 0.21, oak)
+    k.sign(x, 1.375, 0.039, 1.071, 0.176, 'KING’S COLLEGE', 'transparent', gilt, 0, { border: false })
   }
   k.box(x, 2.588, 0.224, span, 0.484, 0.262, ink)
   for (const [i, label] of ['BOX OFFICE', 'TICKETS & GIFTS'].entries()) {
@@ -93,15 +113,40 @@ function gifts(k: Kit, x: number, span: number) {
   }
 }
 
+function visitorCentre(k: Kit, w: number) {
+  paradeRoom(k, w, 2.668, 6.61, 0.063, '#e5d4b7', 'weatheredOak:#b48458')
+  const books = [ink, '#904451', '#697b4e', '#7faca7', gilt]
+  k.at(-2.18, 0, -2.51, Math.PI / 2 + 0.063, () => shelves(k, 3.6, oak, books, 5))
+  k.at(1.76, 0, -4.85, 0.063 - Math.PI / 2, () => shelves(k, 2.57, oak, books))
+  // Keep a clear sightline down the left side of the ticket desk.
+  k.at(0.503, 0, -3.69, 0, () => counter(k, 2.196, oak, dark))
+  k.sign(0.37, 0.55, -3.366, 1.264, 0.312, 'BOX OFFICE', ink, gilt)
+  k.box(-1.43, 1.135, -6.583, 1.291, 2.27, 0.058, dark)
+  k.at(0.42, 0, -6.387, 0, () => shelves(k, 2.112, dark, books))
+  // Stepped racks of face-out guides and college cards.
+  k.box(1.49, 0.327, -1.38, 1.061, 0.654, 0.841, oak)
+  for (let j = 0; j < 3; j++) {
+    const z = -1.097 - j * 0.263
+    const y = 0.676 + j * 0.148
+    k.box(1.49, (0.654 + y) / 2, z, 1.061, y - 0.654, 0.262, pale)
+    for (let i = 0; i < 4; i++) {
+      const x = 1.49 + (i - 1.5) * 0.255
+      k.box(x, y + 0.14, z, 0.226, 0.28, 0.066, books[(i + j) % books.length], -0.18)
+      k.box(x, y + 0.207, z + 0.026, 0.171, 0.041, 0.013, ivory, -0.18)
+    }
+  }
+}
+
 export default {
   id: 'w1036521057',
+  shopOpenings: [{ from: [19.26, -69.32], to: [18.88, -64.01], head: 2.83 }],
   name: 'King’s College Visitor Centre',
   view: [13.68, -67.08, 19.07, -66.665, 3.18],
   wall: red,
   facade(k, { x, w, h }) {
     if (x > 20) return false
     upper(k, w, h)
-    k.box(0, 1.449, 0.015, w, 2.898, 0.092, 'shopWindow:#ad916e')
+    k.at(0, 0.162, 0, 0, () => visitorCentre(k, w))
     k.box(0, 3.26, 0.177, w, 0.86, 0.369, ink)
     for (const y of [2.863, 3.692]) k.box(0, y, 0.199, w, 0.099, 0.43, dark)
     k.sign(0, 3.411, 0.378, w - 0.446, 0.338, 'KING’S COLLEGE', ink, ivory, 0, {
@@ -117,7 +162,7 @@ export default {
       border: false,
     })
     k.box(0, 0.081, 0.208, 1.334, 0.162, 0.501, pale)
-    k.box(0, 1.32, 0.103, 1.104, 2.334, 0.067, 'glass:#4c4540')
+    k.box(0, 1.45, 0.141, 1.104, 1.82, 0.009, plate)
     k.box(0, 0.358, 0.147, 1.119, 0.408, 0.152, oak)
     k.box(0, 2.583, 0.172, 1.084, 0.477, 0.145, oak)
     k.sign(0, 2.588, 0.259, 0.624, 0.289, 'Nº 13', dark, gilt)

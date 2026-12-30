@@ -272,6 +272,49 @@
       "review": {
         "observation": "The right-hand entrance and double case follow the November photograph. The closed door, arrangement of stock and rear fittings are estimated."
       }
+    },
+    "shop-windows-05/popeyes-212": {
+      "name": "Popeyes, 3–4 Market Hill",
+      "targets": [
+        "w1211948489"
+      ],
+      "cameraBlock": "B521",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [127.32,-158.18],
+        "view": [137.75884749746228,-154.71150422737392],
+        "heading": 108.38,
+        "pitch": 0.0746,
+        "vfov": 59.99999999999999,
+        "zoom": 1.3290493291983525,
+        "viewSize": [640,480],
+        "eyeHeight": 1.68,
+        "eyeY": 5.504125003814698
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9582e64ce4c013d90aea3656a6a1542f4b1103ac22d98f3a679f6beb0c89232d",
+          "elevation": 3.8241250038146983,
+          "at": "2026-12-30T22:39:58.957Z"
+        },
+        {
+          "version": "after",
+          "sha256": "de59d69aade37c9dc626e3fab36c3fc4a819dac597d7e288124d901131225ccb",
+          "elevation": 3.8241250038146983,
+          "at": "2026-12-30T22:47:32.833Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "88bc23c311c177f5b61b655d6dd5db373febbe414cf354a5885a356b8b411cf5",
+          "elevation": 3.8241250038146983,
+          "at": "2026-12-30T23:46:23.648Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2024 photograph shows the signed entrance at No. 3 and darker doorway and orange window artwork at No. 4 (w1211948490). Kiosks and an orange pass face the main doors. Framed sandwich prints and tiling line the dining area. The interior layout is estimated."
+      }
     }
   }
 }

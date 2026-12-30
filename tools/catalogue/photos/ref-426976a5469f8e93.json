@@ -1,0 +1,50 @@
+{
+  "id": "ref-426976a5469f8e93",
+  "url": "https://restaurantandbardesignawards.com/entry/10319",
+  "views": {
+    "shop-windows-05/giggling-squid-38": {
+      "name": "Giggling Squid, 2 Wheeler Street · The Old Library",
+      "targets": [
+        "w5094872"
+      ],
+      "cameraBlock": "B539",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [123.99,-39.89],
+        "view": [122.78,-43.07],
+        "heading": 339.16802264701846,
+        "pitch": 0.063,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.831375087499619
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4401dfe45b543b8be248c96fbb7563b6d53dc7209a28b4e07d48c1edf60a72e8",
+          "elevation": 4.151375087499619,
+          "at": "2026-12-30T22:40:02.229Z"
+        },
+        {
+          "version": "after",
+          "sha256": "9fcf6c7b4dacb28fe2a86f02d296365ebc9e2c176933c58e46d5936091d8cc3c",
+          "elevation": 4.151375087499619,
+          "at": "2026-12-30T22:47:36.033Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "8aadae4f8dc877e218948e98149340fc3b052bfd1f13f9199f2507305006b387",
+          "elevation": 4.151375087499619,
+          "at": "2026-12-30T23:43:11.083Z"
+        }
+      ],
+      "review": {
+        "observation": "The June 2012 view of Jamie’s Italian shows the Free Library’s arched entrance, paired columns and 1884 inscription. The current glazed doors, crest and flower boxes are estimates. The flowered dining cage, lantern and mint panelling follow the design photographs in a compressed room."
+      }
+    }
+  }
+}

@@ -18,6 +18,7 @@ import {
 } from '../regional/eastRoadParts'
 import { axes } from '../regional/quaysidePlan'
 import { box, crest, eachWall, gutter, iron, slopes, walling } from '../regional/tramYardParts'
+import { munchbox, oscar, urbanHair, vapeology } from './burleighReturnDisplays'
 import type { BuildingDetail } from './types'
 
 // 39b to 43 Burleigh Street: small white painted houses with a shop in each.
@@ -29,9 +30,13 @@ import type { BuildingDetail } from './types'
 // https://capturingcambridge.org/the-kite/east-road/171-174-east-road/
 // https://www.geograph.org.uk/photo/7826233
 // https://www.geograph.org.uk/photo/710661
-// Shops change often. Their fronts and colours below the first floor are
-// estimates and the boards are blank. So are the backs. Heights follow the
-// Environment Agency survey of 2019, in which the upper walls of 41 to 43 stand
+// The May 2026 views show four trading fronts beside the narrow WT’s
+// entrance and the separate red door at 40A. The green front predates
+// Munchbox. That fit-out, the lettering and all room depths are estimates.
+// https://capturingcambridge.org/the-kite/burleigh-street/40-burleigh-street/
+// https://capturingcambridge.org/the-kite/burleigh-street/42-burleigh-street/
+// https://www.loopnet.com/Listing/40-Burleigh-St-Cambridge/22206304/
+// Heights follow the Environment Agency survey of 2019. The lower houses stand
 // behind their shops.
 const slateGrey = 'matte:#5f6369',
   blue = 'paintedStock:#43609a',
@@ -55,53 +60,66 @@ type House = {
   board: string
   bays: Bay[]
   awning?: string
+  tenant?: (k: Kit) => void
   stall?: string
 }
 const houses: House[] = [
   {
     l: 0,
-    r: 5.2,
+    r: 2.8,
     paint: 'enamel:#26292c',
     board: 'matte:#4b4f54',
     bays: [
       { w: 1.3, kind: 'door', transom: 2.15 },
-      { w: 1.1, kind: 'panel', paint: '#d5d4ce' },
-      { w: 2.2, kind: 'panel', paint: 'matte:#5f6369' },
+      { w: 0.9, kind: 'panel', paint: 'matte:#5f6369' },
     ],
   },
   {
-    l: 5.2,
-    r: 10.5,
-    paint: 'enamel:#22262a',
+    l: 2.8,
+    r: 7.1,
+    paint: 'enamel:#ce3538',
     board: 'enamel:#202326',
+    tenant: oscar,
     bays: [
-      { w: 0.95, kind: 'door', transom: 2.1, paint: 'enamel:#a3262b' },
-      { w: 1.35, stall: 0.4 },
-      { w: 1.15, kind: 'door', transom: 2.1 },
-      { w: 1.35, stall: 0.4 },
+      { w: 0.84, stall: 0.11, transom: 2.1 },
+      { w: 1.06, kind: 'door', transom: 2.22, paint: 'metal:#655e58' },
+      { w: 1.88, stall: 0.13 },
     ],
   },
   {
-    l: 10.5,
-    r: 15.6,
-    paint: '#dfddd5',
-    board: 'enamel:#7e2523',
-    stall: 'enamel:#25282a',
+    l: 7.1,
+    r: 11.5,
+    paint: 'enamel:#448e65',
+    board: 'enamel:#44945b',
+    tenant: munchbox,
     bays: [
-      { w: 0.95, kind: 'door', transom: 2.05 },
-      { w: 2.55, stall: 0.5, transom: 2.05, lights: 3 },
-      { w: 1.05, kind: 'door', transom: 2.05 },
+      { w: 0.97, stall: 0.09, transom: 2.16 },
+      { w: 1.94, kind: 'door', transom: 2.16 },
+      { w: 0.97, stall: 0.09, transom: 2.16 },
+    ],
+  },
+  {
+    l: 11.5,
+    r: 15.6,
+    paint: 'metal:#b9bec2',
+    board: 'enamel:#ffc625',
+    tenant: vapeology,
+    bays: [
+      { w: 1.45, stall: 0.12, transom: 2.1 },
+      { w: 1.37, kind: 'door', transom: 2.1 },
+      { w: 0.76, stall: 0.12, transom: 2.1 },
     ],
   },
   {
     l: 15.6,
     r: 20.2,
-    paint: 'enamel:#2d5b3a',
-    board: 'enamel:#2f5b3d',
+    paint: 'enamel:#20242a',
+    board: 'enamel:#252a34',
+    tenant: urbanHair,
     bays: [
-      { w: 2.05, stall: 0.5, transom: 2.05, lights: 2 },
-      { w: 1, kind: 'door', transom: 2.05 },
-      { w: 1.05, stall: 0.5, transom: 2.05 },
+      { w: 0.7, stall: 0.11 },
+      { w: 1.03, kind: 'door', transom: 2.18 },
+      { w: 2.35, stall: 0.11 },
     ],
   },
   {
@@ -129,6 +147,7 @@ function front(k: Kit, w: number, base: number, ground: (x: number) => number) {
       paint: h.paint,
       stall: h.stall,
       bays: h.bays,
+      glass: h.tenant ? 'plateGlass:#a1b7be' : undefined,
     })
   })
   const pane = (x: number, modern: boolean) =>
@@ -140,13 +159,15 @@ function front(k: Kit, w: number, base: number, ground: (x: number) => number) {
       modern ? { cols: 1, rails: [0.68], paint: '#eceef0' } : { cols: 1, paint: '#d6d4cd' }
     )
   walling(k, box(0, base, step, eaves), paintedBrick, [
-    pane(6.6, true),
-    pane(9.4, true),
-    pane(12, false),
-    pane(14.4, false),
-    ...holes.slice(0, 3),
+    pane(3.95, true),
+    pane(5.95, true),
+    pane(8.1, false),
+    pane(10.35, false),
+    pane(12.55, true),
+    pane(14.55, true),
+    ...holes.slice(0, 4),
   ])
-  walling(k, box(step, base, w, shop + 0.1), paintedBrick, holes.slice(3))
+  walling(k, box(step, base, w, shop + 0.1), paintedBrick, holes.slice(4))
   for (const h of houses) {
     const n = ground((h.l + h.r) / 2),
       r = Math.min(h.r, w)
@@ -154,13 +175,15 @@ function front(k: Kit, w: number, base: number, ground: (x: number) => number) {
       fascia(k, [h.l + 0.16, r - 0.16], [n + 2.58, n + 3.22], h.board)
       for (const u of [h.l + 0.13, r - 0.13]) board(k, u - 0.11, u + 0.11, n - 0.1, n + 2.58, 0.07, h.paint)
     }
+    const furnish = h.tenant
+    if (furnish) k.at((h.l + r) / 2, n + 0.065, -0.174, 0, () => furnish(k))
     if (h.awning) awning(k, [h.l + 0.3, r - 0.3], n + 2.56, 1, 0.35, h.awning)
   }
   // Grey cladding of 39b with raised letters.
-  board(k, 0.03, 5.17, g + 3.5, eaves - 0.02, 0.09, slateGrey)
-  board(k, 0.03, 5.17, g + 3.42, g + 3.5, 0.14, 'matte:#2a2d30')
-  board(k, 0.03, 5.17, g + 2.6, g + 3.42, 0.11, 'matte:#4b4f54')
-  k.sign(2.6, g + 4.45, 0.1, 3.5, 1.2, "WT'S", 'transparent', '#e6e6e2', 0, {
+  board(k, 0.03, 2.77, g + 3.5, eaves - 0.02, 0.09, slateGrey)
+  board(k, 0.03, 2.77, g + 3.42, g + 3.5, 0.14, 'matte:#2a2d30')
+  board(k, 0.03, 2.77, g + 2.6, g + 3.42, 0.11, 'matte:#4b4f54')
+  k.sign(1.4, g + 4.45, 0.1, 2.25, 1.2, "WT'S", 'transparent', '#e6e6e2', 0, {
     border: false,
     font: '"Arial Narrow",Arial,sans-serif',
     weight: 900,
@@ -169,12 +192,12 @@ function front(k: Kit, w: number, base: number, ground: (x: number) => number) {
     raised: true,
     pixelsPerMetre: 300,
   })
-  for (const x of [5.2, 10.5]) pipe(k, x, ground(x) + 3.3, eaves - 0.1)
+  for (const x of [2.8, 7.1, 11.5]) pipe(k, x, ground(x) + 3.3, eaves - 0.1)
   pipe(k, step - 0.12, ground(step), eaves - 0.1)
-  k.at(5.2, 0, 0, 0, () => gutter(k, step - 5.2, eaves - 0.03, 0.22, iron, 0))
-  gutter(k, 5.2, eaves - 0.03, 0.24, iron, 0)
-  k.box(8, g + 4.75, 0.02, 0.24, 0.17, 0.03, '#8b8a84')
-  k.box(13.2, g + 5.1, 0.02, 0.24, 0.17, 0.03, '#8b8a84')
+  k.at(2.8, 0, 0, 0, () => gutter(k, step - 2.8, eaves - 0.03, 0.22, iron, 0))
+  gutter(k, 2.8, eaves - 0.03, 0.24, iron, 0)
+  k.box(9.3, g + 4.75, 0.02, 0.24, 0.17, 0.03, '#8b8a84')
+  k.box(13.55, g + 5.1, 0.02, 0.24, 0.17, 0.03, '#8b8a84')
 }
 
 const model: BuildingDetail = {
@@ -247,9 +270,9 @@ const model: BuildingDetail = {
     })
     // Upper fronts of 41 to 43, and the flat roofs of their shops.
     wallOn(k, f, [step, set], [20.2, set], (w) => {
-      walling(k, box(0, shop - 0.1, w, low), paintedBrick, [
-        sash(1.35, shop + 0.42, 0.95, 1.15, { cols: 1, paint: '#d6d4cd' }),
-        sash(3.3, shop + 0.42, 0.95, 1.15, { cols: 1, paint: '#d6d4cd' }),
+      walling(k, box(0, shop - 0.1, w, low), 'paintedStock:#505563', [
+        sash(1.35, shop + 0.42, 0.95, 1.15, { cols: 2, paint: '#26262a' }),
+        sash(3.3, shop + 0.42, 0.95, 1.15, { cols: 2, paint: '#26262a' }),
       ])
       gutter(k, w, low - 0.03, 0.2, iron, 0)
     })

@@ -118,15 +118,15 @@ export function arched(
   k: Kit,
   { x, w, sill, head, depth }: Opening,
   brickwork: string,
-  { trim = chalk, ring = 0, frost = 0 } = {}
+  { trim = chalk, ring = 0, frost = 0, glass = dim } = {}
 ) {
   const a = w / 2,
     spring = head - a,
     z = 0.03 - depth
   roundHead(k, x, spring, a, a, depth, brickwork, trim)
   if (ring) archRing(k, x, spring, a, a, ring, 0.012, trim)
-  fanlight(k, x, spring, a - 0.01, a - 0.02, z, 0)
-  panel(k, x, (sill + spring) / 2, z, w, spring - sill, dim, 1, 0.85)
+  fanlight(k, x, spring, a - 0.01, a - 0.02, z, 0, glass === dim ? undefined : glass)
+  panel(k, x, (sill + spring) / 2, z, w, spring - sill, glass, 1, 0.85)
   if (frost) panel(k, x, sill + 0.06 + frost / 2, z + 0.01, w - 0.1, frost, '#b9c2bd', 0.95, 0.88)
   for (const s of both) k.box(x + s * (a - 0.045), (sill + spring) / 2, z + 0.02, 0.09, spring - sill, 0.07, trim)
   for (const y of [sill + 0.05, sill + (head - sill) * 0.5]) k.box(x, y, z + 0.025, w - 0.1, 0.09, 0.08, trim)

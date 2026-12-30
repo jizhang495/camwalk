@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "iMobile",
@@ -20,7 +23,15 @@
     }
   ],
   "issues": [
-    "The no. 21 glazing radius, recess depth and carved leaf and flower patterns are approximations. The figurative carving is omitted."
+    "The no. 21 glazing radius, recess depth and carved leaf and flower patterns are approximations. The figurative carving is omitted.",
+    "iMobile — The handsets and tablets have camera modules or inset screens behind the curved glazing. The blue sales counter, boxed stock and cases above the corner repair bench are illustrative. The base now extends below the pavement.",
+    "Ben’s Cookies — The carved stallrisers and curved windows frame cookie trays, red boxes below the counter and two ovens under a lit shelf. The base follows the pavement. The layout and room depth are estimates.",
+    "Pret A Manger — The window bars and pedestal stools now look onto a timber floor, chilled sandwiches and juices, and an espresso counter beneath two menu boards. The stall base extends below the sloping pavement. Stock and fittings are estimated."
   ],
-  "lastVerified": "2026-12-19"
+  "lastVerified": "2026-12-19",
+  "photoViews": [
+    "commons-124219127#shop-windows-05/bens-cookies-223",
+    "commons-124219127#shop-windows-05/pret-a-manger-224",
+    "commons-158286644#shop-windows-05/imobile-222"
+  ]
 }

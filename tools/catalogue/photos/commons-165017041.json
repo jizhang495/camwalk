@@ -1,0 +1,63 @@
+{
+  "id": "commons-165017041",
+  "url": "https://commons.wikimedia.org/wiki/File:KFC_-_St_Andrew%27s_Street_-_geograph.org.uk_-_7662590.jpg",
+  "page": 165017041,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7662590"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2023-06-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "6ba24c6f3dd64d4cf543c621917cb387dd8cd2be2a5a0d7ebb55137ff7fa434c",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/KFC_-_St_Andrew%27s_Street_-_geograph.org.uk_-_7662590.jpg/960px-KFC_-_St_Andrew%27s_Street_-_geograph.org.uk_-_7662590.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-05/the-cambridge-21": {
+      "name": "The Cambridge, 4 St Andrew’s Street",
+      "targets": [
+        "w274090660"
+      ],
+      "cameraBlock": "B548",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The building society is beside KFC in the street photograph.",
+      "camera": {
+        "pos": [327.01,-96.79],
+        "view": [321.67,-94.11],
+        "heading": 243.34917676197472,
+        "pitch": 0.052,
+        "vfov": 58.06486170345184,
+        "zoom": 1.3824485351564642,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.9149374380707735
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5d8faf45d40c70429912d6526037d62bb8970350a12980d77b90a71a89350caf",
+          "elevation": 4.234937438070774,
+          "at": "2026-12-30T22:40:44.318Z"
+        },
+        {
+          "version": "after",
+          "sha256": "b8ad20e102d920c28c692a9cfa2642b4fdaae1ea4e434c1ae72960707d2f635d",
+          "elevation": 4.234937438070774,
+          "at": "2026-12-30T22:48:15.974Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "3cc872c79cbf372b18b5dbea7ce1b786847addf6b1f09ffbf4dd10ef02aab00f",
+          "elevation": 4.234937438070774,
+          "at": "2026-12-30T23:50:25.275Z"
+        }
+      ],
+      "review": {
+        "observation": "The white central door stiles and safety markings follow the 2023 street views. A forms counter, reception, timber screen, seating and advice desks are estimated. The fitted floor clears the slope beside the open carriageway."
+      }
+    }
+  }
+}

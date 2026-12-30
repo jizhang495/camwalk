@@ -1,0 +1,56 @@
+{
+  "id": "commons-114231141",
+  "url": "https://commons.wikimedia.org/wiki/File:Free_Library,_Free_Tourist_Office,_Paying_Restaurant_-_geograph.org.uk_-_3044678.jpg",
+  "page": 114231141,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3044678"
+  ],
+  "photographer": "ad acta",
+  "date": "2012-06-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "d483f946a2a73e6d0034b23467a4fb36b0d1b165fa8839dce01e99801a948050",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Free_Library%2C_Free_Tourist_Office%2C_Paying_Restaurant_-_geograph.org.uk_-_3044678.jpg",
+  "width": 480,
+  "height": 640,
+  "views": {
+    "shop-windows-05/giggling-squid-38-ref": {
+      "name": "Giggling Squid, 2 Wheeler Street · The Old Library",
+      "targets": [
+        "w5094872"
+      ],
+      "cameraBlock": "B557",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "Historical Wheeler Street entrance to the Free Library, photographed in 2012 as Jamie’s Italian. This documents the columned porch, arch, pediment and inscription. It predates Giggling Squid and does not establish the current doors or dining room.",
+      "camera": {
+        "pos": [126.02,-37.54],
+        "view": [122.778,-43.071],
+        "heading": 329.6232667074715,
+        "pitch": 0.212,
+        "vfov": 66.95422064135073,
+        "zoom": 1.1603115055757676,
+        "viewSize": [720,960],
+        "eyeHeight": 1.68,
+        "eyeY": 5.886000015735625
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e9131e682a22c8f9bcb1f93a6e98e7004755dd2231e553a6f977d0e25bfc47cb",
+          "elevation": 4.206000015735626,
+          "at": "2026-12-30T23:39:08.801Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "c54c498309a3888f03db51b4a8301c1e5945d75c064cbbe40a51d7f99a12c6be",
+          "elevation": 4.206000015735626,
+          "at": "2026-12-30T23:43:11.962Z"
+        }
+      ],
+      "review": {
+        "observation": "The June 2012 view of Jamie’s Italian shows the Free Library’s arched entrance, paired columns and 1884 inscription. The current glazed doors, crest and flower boxes are estimates. The flowered dining cage, lantern and mint panelling follow the design photographs in a compressed room."
+      }
+    }
+  }
+}

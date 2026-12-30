@@ -1,0 +1,62 @@
+{
+  "id": "commons-166751029",
+  "url": "https://commons.wikimedia.org/wiki/File:Browns_-_geograph.org.uk_-_7780784.jpg",
+  "page": 166751029,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7780784"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2023-07-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "8f7dff1f1d0c2a037648c6ff1f65654415603f277cd24340a496c55c29d86a3e",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Browns_-_geograph.org.uk_-_7780784.jpg/960px-Browns_-_geograph.org.uk_-_7780784.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "shop-windows-05/browns-479": {
+      "name": "Browns, 23 Trumpington Street",
+      "targets": [
+        "w134022602"
+      ],
+      "cameraBlock": "B623",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [253.316,499.391],
+        "view": [265.694,493.29],
+        "heading": 63.76174494189394,
+        "pitch": 0.041,
+        "vfov": 55.51227506961707,
+        "zoom": 1.4580696516094676,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 7.082209377735851
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "534310556f817760dad95111902f8b7b89c1033577dcb6071be7f6ce1d2ab42a",
+          "elevation": 5.4022093777358515,
+          "at": "2026-12-30T22:41:28.860Z"
+        },
+        {
+          "version": "after",
+          "sha256": "5167f7e41dd46a9aeac4ae19eb421a3d7e84d54442e3cc320e17dacfb50cb542",
+          "elevation": 5.4022093777358515,
+          "at": "2026-12-30T22:49:08.169Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "535121f09af26eee518eb2a9af53cc8e70346d1896187c387f91770d0ede7eb0",
+          "elevation": 5.4022093777358515,
+          "at": "2026-12-30T23:51:03.656Z"
+        }
+      ],
+      "review": {
+        "observation": "Two runs of festoon lights hang from the pergola over grooved blue-grey benches. The closed central doors reveal reception and a brass chandelier. Court dimensions, seating and room depth are estimates."
+      }
+    }
+  }
+}

@@ -177,6 +177,8 @@ export type DoorStyle = {
   paint?: string
   /** Where the glass begins, as a share of the height below the arch. */
   glass?: number
+  /** Cut through the timber backing where a room sits behind the glazing. */
+  pane?: string
   cols?: number
   rows?: number
   /** Long pull handles, or small knobs. */
@@ -186,14 +188,14 @@ export type DoorStyle = {
 export function doors(
   k: Kit,
   o: Hole & { deep?: number },
-  { leaves = 1, paint = black, glass = 0.45, cols = 2, rows = 3, pull = false }: DoorStyle = {}
+  { leaves = 1, paint = black, glass = 0.45, pane, cols = 2, rows = 3, pull = false }: DoorStyle = {}
 ) {
   const { x, sill: foot, w, h, arch = 0 } = o,
     z = -(o.deep ?? 0.12),
     top = foot + h - arch,
     each = (w - 0.12) / leaves,
     high = top - foot
-  plate(k, outline(o), [], paint, z)
+  const apertures: Vec2[][] = []
   if (arch) k.box(x, top - 0.03, z + 0.04, w - 0.02, 0.09, 0.08, paint)
   for (const s of sides) k.box(x + s * (w / 2 - 0.03), foot + high / 2, z + 0.045, 0.06, high, 0.09, paint)
   for (let i = 0; i < leaves; i++) {
@@ -210,7 +212,9 @@ export function doors(
     if (cut - foot > 0.5)
       k.box(c, (foot + cut) / 2 + 0.02, z + 0.015, each - 0.3, cut - foot - 0.42, 0.024, paint)
     const [low, tall] = [cut + 0.06, top - 0.21 - cut]
-    k.box(c, low + tall / 2, z + 0.012, each - 0.17, tall, 0.016, darkGlass)
+    const half = (each - 0.17) / 2
+    if (pane) apertures.push(box(c - half, low, c + half, low + tall))
+    k.box(c, low + tall / 2, z + 0.012, each - 0.17, tall, 0.016, pane ?? darkGlass)
     for (let j = 1; j < cols; j++)
       k.box(c + (j / cols - 0.5) * (each - 0.17), low + tall / 2, z + 0.026, 0.022, tall, 0.018, paint)
     for (let j = 1; j < rows; j++)
@@ -230,6 +234,7 @@ export function doors(
       )
     else k.box(c + hand * (each / 2 - 0.05), foot + 1.02, z + 0.075, 0.035, 0.12, 0.05, 'metal:#b3935a')
   }
+  plate(k, outline(o), apertures, paint, z)
 }
 
 /** Each wall of a ring from left to right, with the foot of its brickwork and the ground before it. */

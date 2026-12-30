@@ -1,14 +1,40 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "19–29 Fitzroy Street",
       "address": "19–29 Fitzroy Street, Cambridge",
       "source": "https://www.geograph.org.uk/photo/710539",
       "windows": "Shops under flats of the early 1980s with canted cream balconies, tiled hoods and rooflights, photographed on 22 February 2008, 28 May 2018 and 20 April 2020. https://www.geograph.org.uk/photo/5941837 https://www.geograph.org.uk/photo/6448315"
+    },
+    {
+      "name": "Poundland",
+      "address": "19–25 Fitzroy Street",
+      "source": "https://www.geograph.org.uk/photo/5941837"
+    },
+    {
+      "name": "Holland & Barrett",
+      "address": "27 Fitzroy Street",
+      "source": "https://www.geograph.org.uk/photo/6448315"
+    },
+    {
+      "name": "Card Factory",
+      "address": "29 Fitzroy Street",
+      "source": "https://www.geograph.org.uk/photo/6448315"
     }
   ],
   "issues": [
     "Seven balconies and hoods follow the rhythm in the 2022 survey. Single rooflights are placed by eye.",
-    "Shop boards are blank. The elevation to Fitzroy Lane, the shop divisions and the goods are estimates."
+    "The signs follow the 2018 and 2020 photographs. The elevation to Fitzroy Lane, the shop divisions and the goods are estimates.",
+    "Poundland — The May 2018 view shows white lettering, yellow trim and blue and yellow promotion cards at Poundland. The card illustrations, storage boxes, checkout bank, baskets and six split aisles are estimates.",
+    "Holland & Barrett — The Holland & Barrett lettering and window trays follow the April 2020 view. The arrangement of foil packets, green-capped supplements, sports nutrition tubs and timber shelves is estimated.",
+    "Card Factory — The blue fascia with yellow Card Factory lettering follows the April 2020 photograph. Stepped cards, gift motifs, a cluster of foil balloons, the till and the central rack are estimates."
+  ],
+  "photoViews": [
+    "commons-142284955#shop-windows-05/poundland-102",
+    "commons-150096252#shop-windows-05/card-factory-104",
+    "commons-150096252#shop-windows-05/holland-barrett-103"
   ]
 }

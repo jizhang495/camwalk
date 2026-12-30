@@ -93,6 +93,7 @@ test('Gibson House retains four shops beside the office lobby and the lower rear
   const site = region.buildings.find((f) => f.id === gibson.id)!
   const k = new Kit()
   let shops = 0,
+    glazedDoors = 0,
     doors = 0,
     terrace = 0
   const labels: string[] = []
@@ -102,9 +103,12 @@ test('Gibson House retains four shops beside the office lobby and the lower rear
       terrace++
     }
   }
-  k.box = (_u, _y, _z, width, height, depth, finish) => {
+  k.box = (_u, y, _z, width, height, depth, finish) => {
     assert.ok(width > 0 && height > 0 && depth > 0, finish)
-    if (finish.startsWith('plateGlass:')) shops++
+    if (finish.startsWith('plateGlass:')) {
+      if (y - height / 2 < 0.1) glazedDoors++
+      else shops++
+    }
     if (finish === 'stone:#ac9d83') doors++
   }
   k.sign = (_x, _y, _z, _w, _h, label) => {
@@ -112,7 +116,8 @@ test('Gibson House retains four shops beside the office lobby and the lower rear
   }
   assert.equal(gibson.mass!(k, site), true)
   assert.equal(shops, 4)
+  assert.equal(glazedDoors, 3, 'Three fitted shops have full-height glass entrance doors')
   assert.equal(doors, 5)
   assert.equal(terrace, site.points.length - 2)
-  assert.deepEqual(labels, ['GIBSON HOUSE'])
+  for (const label of ['GIBSON HOUSE', 'sharps', 'sense', 'RSPCA']) assert.ok(labels.includes(label), label)
 })

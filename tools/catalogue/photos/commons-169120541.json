@@ -107,6 +107,49 @@
         }
       ],
       "review": "ct11"
+    },
+    "shop-windows-05/the-live-let-live-91": {
+      "name": "The Live & Let Live, 40 Mawson Road",
+      "targets": [
+        "w134819184"
+      ],
+      "cameraBlock": "B619",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The photograph looks along the street towards the pub. The frontage is partly hidden.",
+      "camera": {
+        "pos": [1257.69,535.21],
+        "view": [1248.2710620693965,529.528133382467],
+        "heading": 301.10000000000014,
+        "pitch": -0.022,
+        "vfov": 19.5,
+        "zoom": 4.465580028835761,
+        "viewSize": [684,1024],
+        "eyeY": 11.492534739971163
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3054cf6b27eb76b167d40fc18fc77b911b31df4922cbc639a302f0f222bee1d4",
+          "absoluteEye": 11.492534739971163,
+          "at": "2026-12-30T22:43:00.353Z"
+        },
+        {
+          "version": "after",
+          "sha256": "792cd1399d187b0344293c5a9cfd74a8e6728a542da50d56698e96f16a8727aa",
+          "absoluteEye": 11.492534739971163,
+          "at": "2026-12-30T22:54:07.173Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "93b69ca0fb545c2a87a3648f42739f19a3aab0db80dfada84fa06316e68ac0f2",
+          "absoluteEye": 11.492534739971163,
+          "at": "2026-12-30T23:44:24.772Z"
+        }
+      ],
+      "review": {
+        "observation": "The dark fanlight and two hanging baskets follow the July 2023 view down Felton Street. Lower sashes on both streets look into a snug with a hearth and ale bar. The cottage division and furnishings are estimates."
+      }
     }
   }
 }

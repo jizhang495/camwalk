@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Honest Burgers",
@@ -7,7 +10,9 @@
     }
   ],
   "issues": [
-    "The entrance faces the junction. The restaurant uses Corn Exchange Street. The local map node gives 10 Guildhall Street."
+    "The entrance faces the junction. The restaurant uses Corn Exchange Street. The local map node gives 10 Guildhall Street.",
+    "Honest Burgers — One dining room wraps the former Red Cow’s chamfer. Window tables face a kitchen pass with heat lamps and takeaway cartons, flanked by chalk menus. The fittings and their positions are illustrative."
   ],
-  "lastVerified": "2026-12-18"
+  "lastVerified": "2026-12-18",
+  "photoViews": ["ref-ddb6651e1fd81431#shop-windows-05/honest-burgers-5"]
 }

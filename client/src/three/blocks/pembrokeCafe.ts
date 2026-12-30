@@ -1,4 +1,6 @@
 import type { Kit } from '../kit'
+import { bakes, espresso } from './botolphCoffee'
+import { bistro, counter, lining } from './displayJoinery'
 import { iron, lime, masonry, opening, panel, stroke, trim, type Opening, type Point } from './botolphMasonry'
 
 const blue = '#26558c',
@@ -50,11 +52,9 @@ function windowBay(k: Kit, o: Opening, side: number) {
   const height = head - sill,
     y = (sill + head) / 2
   const back = -depth
-  panel(k, x, y, back, w, height, '#af8965', 0.59, 0.34)
   // A narrow view through the counter to a darker room. Keep tall
   // shelves to the left and the low worktop to the right.
   if (side > 0) {
-    panel(k, x - 0.565, y, back + 0.014, 0.945, height, '#4b3d33', 0.53, 0.84)
     for (const s of [-1, 1]) k.box(x - 0.565 + s * 0.47, y, back + 0.062, 0.086, height, 0.138, wood)
     k.box(x - 0.565, head - 0.192, back + 0.068, 0.995, 0.386, 0.15, wood)
     k.box(x - 0.565, sill + 0.392, back + 0.094, 0.945, 0.082, 0.292, '#b39067')
@@ -72,13 +72,13 @@ function windowBay(k: Kit, o: Opening, side: number) {
   const counter = sill + 0.067
   k.box(x, sill + 0.02, back / 2, w, 0.094, depth, '#9a7150')
   k.box(x, sill - 0.049, 0.011, w + 0.24, 0.119, 0.278, 'stone:#d5c9ae')
-  // A shallow room behind the glass, including cups and storage jars.
+  // Keep cups and storage jars on the shelves inside the reveals.
   // Leave an open bay by the door for the pendant.
   const u = x + side * 0.46
   for (const j of side > 0 ? [1] : [0, 1]) {
     const level = sill + 0.461 + j * 0.411
     k.box(u, level, back + 0.157, 1.395, 0.052, 0.317, wood)
-    panel(k, u, level - 0.086, back + 0.006, 1.4, 0.122, '#967758', 0.64, 0.26)
+    k.box(u, level - 0.086, back + 0.016, 1.4, 0.122, 0.032, '#967758')
     for (let i = 0; i < 5; i++) {
       const v = u - 0.51 + i * 0.253
       const jar = (i + j + side) % 3 === 0
@@ -89,6 +89,7 @@ function windowBay(k: Kit, o: Opening, side: number) {
       else k.box(v + 0.077, level + 0.084, back + 0.19, 0.055, 0.052, 0.03, c)
     }
   }
+  for (const s of [-1, 1]) k.box(u + s * 0.662, y, back + 0.038, 0.045, height, 0.071, wood)
   const lamp = x - side * (side > 0 ? 0.507 : 0.556)
   k.rod(lamp, head, back + 0.401, lamp, head - 0.359, back + 0.401, 0.009, iron, 8)
   k.cyl(lamp, head - 0.416, back + 0.401, 0.049, 0.183, 0.147, '#ab7747')
@@ -104,13 +105,9 @@ function windowBay(k: Kit, o: Opening, side: number) {
 }
 
 function entrance(k: Kit, o: Opening) {
-  const { x, w, sill, head, depth } = o
+  const { x, w, sill, head } = o
   const y = (sill + head) / 2,
     h = head - sill
-  panel(k, x, y, -depth, w, h, '#685746', 0.52, 0.21)
-  panel(k, x, y - 0.122, -depth + 0.002, w - 0.27, h - 0.43, '#30291e', 0.75, 0.58)
-  k.box(x, 1.114, -0.719, w, 0.812, 0.53, wood)
-  k.box(x, 1.528, -0.715, w, 0.063, 0.615, '#c2a070')
   k.box(x, sill - 0.061, 0.017, w + 0.23, 0.137, 0.298, 'stone:#bbb8ad')
   for (const s of [-1, 1]) {
     k.box(x + s * (w / 2 - 0.052), y, -0.049, 0.105, h, 0.121, trim)
@@ -169,10 +166,57 @@ function board(k: Kit, x: number, side: number) {
   }
 }
 
+// The back wall converges towards the yard. Keep the room behind both
+// deep window seats, with the cakes to the left of a clear central aisle.
+function coffeeRoom(k: Kit) {
+  lining(k, 8.119, 3.12, 3.903, '#dab68c', 'weatheredOak:#a57650')
+  k.at(-2.293, 0, -2.063, 0, () => {
+    counter(k, 3.119, '#41608a', '#c5a177')
+    k.at(-0.581, 0.94, 0, 0, () => bakes(k))
+  })
+  k.box(-2.281, 0.472, -3.543, 3.172, 0.944, 0.598, wood)
+  k.at(-1.931, 0.944, -3.536, 0, () => espresso(k, '#ece0bd'))
+  for (const x of [-2.87, -1.65]) {
+    k.box(x, 2.154, -3.784, 1.149, 0.8, 0.076, blue)
+    k.box(x, 2.154, -3.74, 1.067, 0.712, 0.017, '#263735')
+    for (let i = 0; i < 6; i++)
+      k.box(x, 2.379 - i * 0.089, -3.729, 0.671 + Math.sin(x * i) * 0.161, i ? 0.014 : 0.036, 0.006, chalk)
+  }
+  for (const [i, x] of [1.143, 3.013].entries()) {
+    k.at(x, 0, -2.498, i ? 0.299 : -0.109, () => bistro(k, wood, '#436393'))
+    pot(k, x - 0.113, 0.75, -2.617, 0.298, '#945a3c')
+    k.box(x, 1.803, -3.821, 0.862, 1.183, 0.077, wood)
+    k.box(x, 1.803, -3.779, 0.78, 1.096, 0.013, chalk)
+    k.box(x, 1.828, -3.768, 0.626, 0.89, 0.011, i ? '#b77243' : '#618698')
+    // Botanical prints above the seats, echoing the plants in the windows.
+    stroke(k, x, 1.536, x, 2.107, -3.759, 0.015, chalk)
+    for (let j = 0; j < 5; j++) {
+      const s = (j + i) % 2 ? 1 : -1
+      const y = 1.591 + j * 0.095
+      k.tri([x, y, -3.757], [x + s * 0.211, y + 0.168, -3.757], [x + s * 0.061, y + 0.134, -3.757], chalk)
+      k.tri([x, y, -3.757], [x + s * 0.211, y + 0.168, -3.757], [x + s * 0.141, y + 0.034, -3.757], '#aec29e')
+    }
+  }
+  // A shallow shelf of tea tins and hanging cups on the right-hand return.
+  k.at(4.017, 0, -2.436, -Math.PI / 2, () => {
+    k.box(0, 1.893, 0.135, 1.712, 0.057, 0.27, wood)
+    for (let i = -2; i <= 2; i++) {
+      const x = i * 0.31
+      k.cyl(x, 2.059, 0.126, 0.106, 0.106, 0.275, i % 2 ? '#ac6846' : blue, 8)
+      k.cyl(x, 2.207, 0.126, 0.11, 0.11, 0.024, iron, 8)
+      k.box(x, 2.083, 0.227, 0.132, 0.074, 0.014, chalk)
+      k.box(x, 1.807, 0.167, 0.018, 0.122, 0.018, iron)
+      k.cyl(x, 1.694, 0.167, 0.085, 0.06, 0.139, chalk, 8)
+      k.box(x + 0.077, 1.703, 0.167, 0.053, 0.052, 0.028, chalk)
+    }
+  })
+}
+
 export function pembrokeCafe(k: Kit, w: number, base: number, grade: (x: number) => number) {
   const door = opening(0, 1.262, grade(0) + 0.091, 2.819, 1.23)
   const bays = [-1, 1].map((side) => opening(side * 2.712, 2.486, 0.835, 2.809, 1.305))
   masonry(k, w, base, cafeRoof, lime, [door, ...bays], '#dccfb2')
+  k.at(0, door.sill, -0.073, 0, () => coffeeRoom(k))
   entrance(k, door)
   for (const [i, side] of [-1, 1].entries()) {
     windowBay(k, bays[i], side)

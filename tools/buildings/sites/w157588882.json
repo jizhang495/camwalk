@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Samuel Smiley",
@@ -33,6 +36,8 @@
   ],
   "issues": [
     "Street divisions are fitted to the photographs, the roof profile and the mapped approach. The May 2026 image shows only part of number 68. The newer paint is carried across the 2023 window layout. Garments and small goods are indicative.",
-    "Sherlock Court windows and stair door placement are estimates. The street return at the Porters’ Lodge and the corner tailor’s frontage belong to existing models w157588854 and w157588880. No changes were made to those buildings."
-  ]
+    "Sherlock Court windows and stair door placement are estimates. The street return at the Porters’ Lodge and the corner tailor’s frontage belong to existing models w157588854 and w157588880. No changes were made to those buildings.",
+    "Samuel Smiley — The mint and dark surrounds retain the arched lights and half-columns. Sweatshirt forms now sit between the glazing bars, with folded stock on the sill, mug shelves and a postcard rack. Stock and fittings are illustrative. The May 2026 photograph covers part of the range."
+  ],
+  "photoViews": ["commons-199953527#shop-windows-05/samuel-smiley-521"]
 }

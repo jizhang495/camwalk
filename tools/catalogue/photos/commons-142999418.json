@@ -163,6 +163,48 @@
       ],
       "review": "f02-4x"
     },
+    "shop-windows-05/metro-bank-0": {
+      "name": "Metro Bank, 1 Christ’s Lane",
+      "targets": [
+        "w4273290"
+      ],
+      "cameraBlock": "B548",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [317.22,-101.28],
+        "view": [328.0875585234633,-99.57818575070586],
+        "heading": 98.89999999999998,
+        "pitch": 0.1573,
+        "vfov": 50.5,
+        "zoom": 1.6269660141619768,
+        "viewSize": [640,480],
+        "eyeY": 5.687986221313477
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "782aa7f2d92f1446e38575a63f01f58b98e2ce685f3d262c059db26190af4280",
+          "absoluteEye": 5.687986221313477,
+          "at": "2026-12-30T22:41:10.843Z"
+        },
+        {
+          "version": "after",
+          "sha256": "c63c4553a1f053c78601d1e387486f013e25ee02f7cde76cf2b1b0170bdd6767",
+          "absoluteEye": 5.687986221313477,
+          "at": "2026-12-30T22:53:38.711Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "b899d4babb0a1e644cc1a198bdbde81d9fb19c4785c6a7e4676e2be4cd9b2034",
+          "absoluteEye": 5.687986221313477,
+          "at": "2026-12-30T23:50:48.176Z"
+        }
+      ],
+      "review": {
+        "observation": "Warm banking hall behind the silver frames and safety bands of the St Andrew’s Street corner. The dusk photo informs the exterior. The illuminated brochure bays, welcome desk, seating and cashpoints are estimates."
+      }
+    },
     "shop-windows-05/h-m-23": {
       "name": "H&M, 68 St Andrew’s Street",
       "targets": [

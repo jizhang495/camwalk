@@ -1,0 +1,63 @@
+{
+  "id": "commons-132343107",
+  "url": "https://commons.wikimedia.org/wiki/File:Co-operative_Funeral_Care,_James_Street_-_geograph.org.uk_-_4829535.jpg",
+  "page": 132343107,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4829535"
+  ],
+  "photographer": "John Sutton",
+  "date": "2016-02-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "fc85091836976c11168b69011deb847cdec6fd6ee2d02b93014672951477cad3",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Co-operative_Funeral_Care%2C_James_Street_-_geograph.org.uk_-_4829535.jpg/960px-Co-operative_Funeral_Care%2C_James_Street_-_geograph.org.uk_-_4829535.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "shop-windows-05/37-james-street-hair-186": {
+      "name": "37 James Street Hair, 37 James Street",
+      "targets": [
+        "w171900536"
+      ],
+      "cameraBlock": "B483",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The shop appears at an angle beyond the former Co-operative building.",
+      "camera": {
+        "pos": [997.914,-393.902],
+        "view": [1001.272,-401.108],
+        "heading": 24.98554529340396,
+        "pitch": 0.119,
+        "vfov": 42.96724904119295,
+        "zoom": 1.949606908553988,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 9.686593775153158
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2cf81550bb2adf3d3aede99f908dae393bca80b41305a2aa2e8b406a201b4314",
+          "elevation": 8.006593775153158,
+          "at": "2026-12-30T22:42:38.449Z"
+        },
+        {
+          "version": "after",
+          "sha256": "8ba8207df843af79c7368a77ed99807757be807a2c0482d731df6ca4395224ef",
+          "elevation": 8.006593775153158,
+          "at": "2026-12-30T22:50:24.571Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "06f50b77881056294502974cfd9cb4194273cb46c95591b180d81e05e72d2d75",
+          "elevation": 8.006593775153158,
+          "at": "2026-12-30T23:51:10.358Z"
+        }
+      ],
+      "review": {
+        "observation": "Round mirrors and task lights on dark green panels are visible through the angled street view. The stations, pump bottles and rear counter are estimated. The photograph leaves the fascia lettering unclear."
+      }
+    }
+  }
+}

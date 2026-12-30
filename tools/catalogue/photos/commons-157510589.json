@@ -1,0 +1,61 @@
+{
+  "id": "commons-157510589",
+  "url": "https://commons.wikimedia.org/wiki/File:Bedouin,_Mill_Rd_-_geograph.org.uk_-_7169373.jpg",
+  "page": 157510589,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7169373"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2021-06-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "7dae1020a7d23a06b6827e14829e284a3c8a40cbddc9e7b1d6a2139f9aa085a8",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Bedouin%2C_Mill_Rd_-_geograph.org.uk_-_7169373.jpg/960px-Bedouin%2C_Mill_Rd_-_geograph.org.uk_-_7169373.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "shop-windows-05/bedouin-335": {
+      "name": "Bedouin, 98–100 Mill Road",
+      "targets": [
+        "w135028954"
+      ],
+      "cameraBlock": "B586",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1359.81,440.68],
+        "view": [1354.075,448.753],
+        "heading": 215.38970695793077,
+        "pitch": 0.1156,
+        "vfov": 41.150273141790734,
+        "zoom": 2.0441333041202423,
+        "viewSize": [960,641],
+        "eyeHeight": 1.68,
+        "eyeY": 11.78484363257885
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b918edf69d4373bf6339a9f7315a3c75b3f485fb9cc53d633ca9d8ca7b68b375",
+          "elevation": 10.10484363257885,
+          "at": "2026-12-30T22:45:49.545Z"
+        },
+        {
+          "version": "after",
+          "sha256": "5d1886e82878ffdb0be5fec43f371120d5d09c37128dc5389b35c57a47b603ba",
+          "elevation": 10.10484363257885,
+          "at": "2026-12-30T22:50:34.325Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "3a96bd22c2c4b98342eb4c28204077281225cceb312db249d65724b46d1ffe86",
+          "elevation": 10.10484363257885,
+          "at": "2026-12-30T23:43:51.161Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2021 view shows a red-brick bay surround, gold sign with four lamps, pierced timber arches, hanging menus and green stallrisers. The lettering and carved patterns are simplified. The divan, woven cloth and hanging lanterns follow https://www.urbanary.co.uk/venues/cambridge/bedouin-mill-road. Table positions and tagines are estimated."
+      }
+    }
+  }
+}

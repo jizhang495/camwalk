@@ -1,0 +1,104 @@
+{
+  "id": "commons-123086171",
+  "url": "https://commons.wikimedia.org/wiki/File:2_Wheeler_Street,_Cambridge.jpg",
+  "page": 123086171,
+  "photographer": "Smb1001",
+  "date": "2022-09-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "d3172bc5b23aa50636865a2292d1e24f531939a4132c691f653048982fc20b94",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/2_Wheeler_Street%2C_Cambridge.jpg/960px-2_Wheeler_Street%2C_Cambridge.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-05/pho-35": {
+      "name": "Pho, 1 Wheeler Street",
+      "targets": [
+        "w1095394771"
+      ],
+      "cameraBlock": "B557",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The right of the photograph shows Pho and its neighbour at No. 2.",
+      "camera": {
+        "pos": [120.98,-36.4],
+        "view": [120.52,-33.13],
+        "heading": 188.00741350631702,
+        "pitch": 0.063,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.891374900341034
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "20626bd8fa3dad3b2c82cf16d82e3c1f926f220f61b4bbad4de58cd528f67221",
+          "elevation": 4.211374900341034,
+          "at": "2026-12-30T22:40:04.166Z"
+        },
+        {
+          "version": "after",
+          "sha256": "778635420d6bcbf45dc1a41e6a6679fa6e2d319e9b837236dfd9f663ee230097",
+          "elevation": 4.211374900341034,
+          "at": "2026-12-30T22:47:37.907Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "f1a7bf26901c6b33726b1fbe4a7bb86be0e5bb83b6e0e3fb3be58984f5bd1174",
+          "elevation": 4.211374900341034,
+          "at": "2026-12-30T23:46:27.489Z"
+        }
+      ],
+      "review": {
+        "observation": "Wheeler Street’s three lights and right-hand door sit beneath a bowl emblem and red lettering. The condiment ledges, timber panelling, noodle bowls, pendant lanterns and rear pass are inferred."
+      }
+    },
+    "shop-windows-05/cambridge-live-tickets-36": {
+      "name": "Cambridge Live Tickets, 2 Wheeler Street",
+      "targets": [
+        "w1095394771"
+      ],
+      "cameraBlock": "B557",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [123.47,-37.84],
+        "view": [126.02,-36.11],
+        "heading": 124.15419960183743,
+        "pitch": 0.063,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.856999940872192
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2f2df9b845b335c71953208882985057e5f990b311e9e4b1ab0b8ff4f10dfe2a",
+          "elevation": 4.176999940872192,
+          "at": "2026-12-30T22:40:03.068Z"
+        },
+        {
+          "version": "after",
+          "sha256": "0105cee1b82593e7195b5912db31ed0d58b43a0da2f8543cdced0bdfd21db954",
+          "elevation": 4.176999940872192,
+          "at": "2026-12-30T22:47:36.898Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "72adf147342f0e50f1b614a439604dd2cffc26e0cb2642fcba3c7c332d951d5a",
+          "elevation": 4.176999940872192,
+          "at": "2026-12-30T23:46:26.750Z"
+        }
+      ],
+      "review": {
+        "observation": "The November 2024 view places a warm red graphic in the left bay and a low steel rail on the right. The graphic is simplified, with inferred counters, schedule boards and leaflet racks beyond the paired doors."
+      }
+    }
+  }
+}

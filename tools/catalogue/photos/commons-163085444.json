@@ -62,6 +62,50 @@
         }
       ],
       "review": "hu-unit"
+    },
+    "shop-windows-05/pizza-pilgrims-552": {
+      "name": "Pizza Pilgrims, Unit A, 59 Sidney Street",
+      "targets": [
+        "w1099846442"
+      ],
+      "cameraBlock": "B498",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [208.149,-237.856],
+        "view": [204.875,-245.219],
+        "heading": 336.0274037852108,
+        "pitch": 0.09,
+        "vfov": 57.65197229176575,
+        "zoom": 1.394264334602246,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 4.894864494892701
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e3bd425b4d8f664996ae60697302c97221b701a202b97091609e2d64759fb09a",
+          "elevation": 3.2148644948927014,
+          "at": "2026-12-30T22:39:27.277Z"
+        },
+        {
+          "version": "after",
+          "sha256": "b562eb1438b48b92d6a6a7879695631476f10219cd5da2904c86f3367aa88278",
+          "elevation": 3.2148644948927014,
+          "at": "2026-12-30T22:46:55.050Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "3f24b913ad78aa885f32e0935ba68dbd863c29cafddffabdaeb6670470c2d8f4",
+          "elevation": 3.2148644948927014,
+          "at": "2026-12-30T23:45:52.493Z"
+        }
+      ],
+      "review": {
+        "observation": "The striped blinds, checked tablecloths, timber canopy and stacks of white pizza cartons follow the June 2023 Sidney Street view. The two window runs share a dining room. The framed prints, table settings and brick-arched oven are estimates."
+      }
     }
   }
 }

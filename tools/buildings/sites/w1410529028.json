@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "The Shopkeeper’s Daughter",
@@ -8,7 +11,9 @@
     }
   ],
   "issues": [
-    "The width between the mapped corner and the Arts Theatre is smaller relative to the height than in the photograph. Sash widths, pots, chimney heights and shop mouldings are estimates. The service court shares the Spalding Hostel outline. The two roof pitches follow the survey approximately and the plain rear sashes are inferred."
+    "The width between the mapped corner and the Arts Theatre is smaller relative to the height than in the photograph. Sash widths, pots, chimney heights and shop mouldings are estimates. The service court shares the Spalding Hostel outline. The two roof pitches follow the survey approximately and the plain rear sashes are inferred.",
+    "The Shopkeeper’s Daughter — Two plant windows and a central door beside the separate blue arched passage follow the May 2026 view. Inferred trestle displays, pot shelves, coffee packets and espresso counter sit behind the glass."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-26",
+  "photoViews": ["commons-199912639#shop-windows-05/the-shopkeepers-daughter-31"]
 }

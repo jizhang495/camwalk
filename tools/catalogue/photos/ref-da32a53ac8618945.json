@@ -1,0 +1,51 @@
+{
+  "id": "ref-da32a53ac8618945",
+  "url": "https://www.accessable.co.uk/cambridgeshire/cambridgeshire-county-council/access-guides/sally-ann-s",
+  "views": {
+    "shop-windows-05/sally-anns-barn-93": {
+      "name": "Sally Ann’s Barn, 5 Tenison Road",
+      "targets": [
+        "w134708385"
+      ],
+      "cameraBlock": "B633",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The Barn access photographs show the rear entrance and counter.",
+      "camera": {
+        "pos": [1338.84,476.25],
+        "view": [1332.97,489.91],
+        "heading": 203.25425185572797,
+        "pitch": 0.045,
+        "vfov": 56.84211033634445,
+        "zoom": 1.4178959334938095,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 11.809468597769738
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "529087d02a2c8a7b2f357a24fd3adf12167a42d5959d46ccbfc0a91ad5fb5031",
+          "elevation": 10.129468597769739,
+          "at": "2026-12-30T22:42:59.034Z"
+        },
+        {
+          "version": "after",
+          "sha256": "f418866e3cdac15b76c06fc79b234b882e75e335791011c21a5dbd89cd249c55",
+          "elevation": 10.129468597769739,
+          "at": "2026-12-30T22:50:46.394Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "0d70a052c59c1f53f4daf4c653fccd0e98d9b4226ba314eed0cf7842a132ba15",
+          "elevation": 10.129468597769739,
+          "at": "2026-12-30T23:44:14.842Z"
+        }
+      ],
+      "review": {
+        "observation": "Records wrap the end wall above browsing bins beside hanging guitars. The lower yard casements show a dresser, sofa and writing cabinet with a mantel clock. The stock interprets the furniture and music offer. Its assignment to this rear store and the layout are estimates."
+      }
+    }
+  }
+}

@@ -4,6 +4,8 @@ import { plot, rect, shop, side, type Plot } from '../regional/fitzroyParts'
 import { toward } from '../regional/fitzroySouthPlan'
 import { deck, glazing, level, light, masonry, oriel, otherWalls, outside, reveal, wall, type Hole } from '../regional/fitzroySouthParts'
 import { pitch, plate } from '../regional/magdaleneRiver'
+import { waitrose } from './fitzSouthGrocers'
+import { joud } from './fitzSouthDining'
 import type { BuildingDetail } from './types'
 
 // 6 to 14 Fitzroy Street, once Reston House, of about 2001 (permission
@@ -59,22 +61,26 @@ export function lantern(k: Kit, path: Vec2[], cols: [number, number]) {
   }
 }
 /** Shop fronts between round columns, all behind the line of the wall above. */
-export function colonnade(k: Kit, p: Plot, columns: number[], x0: number, x1: number, doors: Record<number, number>) {
+export function colonnade(k: Kit, p: Plot, columns: number[], x0: number, x1: number, doors: Record<number, number>, clearFrom = Infinity) {
   const stops = [x0, ...columns.filter((x) => x > x0 && x < x1), x1]
   for (let i = 1; i < stops.length; i++) {
     const [l, r] = [stops[i - 1], stops[i]],
       door = doors[i]
-    if (door) shop(k, { l, r, goods: 'home', trim: mullion, door: [(l + r) / 2, door] }, p.grade, head, i, recess)
-    else shop(k, { l, r, goods: (['shelves', 'home', 'prints', 'home'] as const)[i % 4], trim: mullion }, p.grade, head, i, recess)
+    const clear = l >= clearFrom
+    const stock = (['shelves', 'home', 'prints', 'home'] as const)[i % 4]
+    shop(k, {
+      l, r, trim: mullion, goods: clear ? 'clear' : door ? 'home' : stock,
+      door: door ? [(l + r) / 2, door] : undefined, clearDoor: clear,
+    }, p.grade, head, i, recess)
   }
   for (const x of columns) k.cyl(x, (p.base + head) / 2, -0.24, 0.21, 0.21, head - p.base, stone, 16)
   k.box((x0 + x1) / 2, head - 0.01, -0.22, x1 - x0, 0.04, 0.44, stone)
 }
 /** Glass wall of the ground floor under a corner box. */
-export const corner = (k: Kit, p: Plot, a: Vec2, b: Vec2, cols: number, at: number) =>
+export const corner = (k: Kit, p: Plot, a: Vec2, b: Vec2, cols: number, at: number, glass = 'glass:#5c757a') =>
   side(k, a, b, (w) => {
     k.box(w / 2, (p.base + p.grade(at)) / 2 + 0.1, -0.05, w, p.grade(at) + 0.2 - p.base, 0.1, zinc)
-    glazing(k, w, [p.grade(at) + 0.2, 2.5, head], cols, mullion, { z: -0.04, glass: 'glass:#5c757a' })
+    glazing(k, w, [p.grade(at) + 0.2, 2.5, head], cols, mullion, { z: -0.04, glass })
   })
 
 /** Blind panels of brick set back in a side wall, in two rows. */
@@ -130,7 +136,9 @@ const model: BuildingDetail = {
         crown(k, boxed, w)
       })
       const columns = [4.45, 8, 11.6, 15.2, 18.8, 22.4, 26, 29.6, 33.2]
-      colonnade(k, p, columns, 4.3, w, { 1: 2, 3: 1.8, 6: 1.9, 8: 1.8 })
+      colonnade(k, p, columns, 4.3, w, { 1: 2, 3: 1.8, 6: 1.9, 8: 1.8 }, 15.2)
+      joud(k, p)
+      waitrose(k, p)
       for (const s of [13.4, 20.6, 27.8])
         oriel(k, [[s - 1.35, 0], [s + 1.35, 0]], 0.62, [4.5, 5.75, 7.3, 8.5], [2], mullion, { glass: aqua, tray: zinc, trayHigh: 0.26 })
       corner(k, p, r[0], [4.3, 0], 3, 2)

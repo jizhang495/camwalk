@@ -1,15 +1,34 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "6–14 Fitzroy Street",
       "address": "6–14 Fitzroy Street, Cambridge",
       "source": "https://www.geograph.org.uk/photo/8158614",
       "windows": "Pale stone panels, buff brick, three glazed oriels and a corner box over round columns, photographed on 17 November 2011, 26 October 2013 and 25 August 2020. Blind brick panels on the Backway, 17 February 2009. https://www.geograph.org.uk/photo/2720853 https://www.geograph.org.uk/photo/3815342 https://www.geograph.org.uk/photo/1217772"
+    },
+    {
+      "name": "Little Waitrose",
+      "address": "6–8 Fitzroy Street",
+      "source": "https://www.geograph.org.uk/photo/3951708"
+    },
+    {
+      "name": "Joud Restaurant",
+      "address": "10 Fitzroy Street",
+      "source": "https://www.geograph.org.uk/photo/8158614"
     }
   ],
   "issues": [
-    "Shop boards are blank. The Argos of the photographs closed in 2020.",
+    "The Little Waitrose lettering follows the 2014 photograph. The Argos in the earlier views closed in 2020.",
     "A roof extension was approved in 2023 (22/04491/FUL). No picture shows it built, so the model keeps the photographed roof.",
-    "The spacing of the oriels and columns is fitted to two oblique views. The yard side and the south wall are estimates."
+    "The spacing of the oriels and columns is fitted to two oblique views. The yard side and the south wall are estimates.",
+    "Little Waitrose — Lime bands on the glass and pale lettering on the stone follow the 2014 photograph. The bakery follows https://waitrosememorystore.org.uk/content/new-contributions/fitzroy-street-cambridge-opening. Bread shelves, produce trays and checkout positions are estimates.",
+    "Joud Restaurant — The street photograph predates Joud. The estimated restaurant layout places a screened mezze counter between green banquettes with brass diamond inlays along the sloping walls."
+  ],
+  "photoViews": [
+    "commons-124939831#shop-windows-05/little-waitrose-109",
+    "commons-177606007#shop-windows-05/joud-restaurant-110"
   ]
 }

@@ -1,0 +1,62 @@
+{
+  "id": "commons-165017339",
+  "url": "https://commons.wikimedia.org/wiki/File:Gail%27s_-_Market_Street_-_geograph.org.uk_-_7662601.jpg",
+  "page": 165017339,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7662601"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2023-06-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "3b085e8075eb707d550c5f45b24019a9effa5187eddb62a69e39654014a73bea",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Gail%27s_-_Market_Street_-_geograph.org.uk_-_7662601.jpg/960px-Gail%27s_-_Market_Street_-_geograph.org.uk_-_7662601.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-05/gails-214": {
+      "name": "GAIL’S, 20–21 Market Hill",
+      "targets": [
+        "w13864148"
+      ],
+      "cameraBlock": "B509-U1",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [72.83,-173.52],
+        "view": [71.82,-177.54],
+        "heading": 345.89670474347565,
+        "pitch": 0.03,
+        "vfov": 65.12071225233447,
+        "zoom": 1.2016668036360034,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.622999992817641
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3e223c028b8ec63383f79f5e2af0cd711b1264d7605115227526233193bae062",
+          "elevation": 3.942999992817641,
+          "at": "2026-12-30T22:39:06.921Z"
+        },
+        {
+          "version": "after",
+          "sha256": "352a89bddf94dbeb1b4ecc1fcaa20ec5003b31ab65937de4e2c37048c17e119b",
+          "elevation": 3.942999992817641,
+          "at": "2026-12-30T22:46:33.062Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "22bd00bb9e297bca3012df6a27481e128ea820f66fcbbaa6189a1c05ac729986",
+          "elevation": 3.942999992817641,
+          "at": "2026-12-30T23:45:31.635Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2023 view shows three stone bays, two entrances, dark lettering and red blinds. Both doors are shown closed. Bread shelves and a pastry counter sit across from window seating, with coffee bags against the brick rear wall. The interior layout is estimated."
+      }
+    }
+  }
+}

@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Franco Manca",
@@ -7,5 +10,9 @@
       "windows": "The model turns from the Market Hill photograph round a chamfered corner into four bays on Rose Crescent. The red awnings project above the shop windows."
     }
   ],
-  "issues": ["The canvas angles and bracket heights are estimates. The leading rails allow at least two metres above the higher end of the passage."]
+  "issues": [
+    "The canvas angles and bracket heights are estimates. The leading rails allow at least two metres above the higher end of the passage.",
+    "Franco Manca — Market stalls obscure much of the square frontage. The Rose Crescent awnings and cream glazing bars wrap around a chamfered entrance. Bottle shelves line the angled wall of a single dining room with a domed oven and laid tables. The room layout and door fittings are estimates."
+  ],
+  "photoViews": ["commons-171497877#shop-windows-05/franco-manca-213"]
 }

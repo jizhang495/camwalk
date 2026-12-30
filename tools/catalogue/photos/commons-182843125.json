@@ -48,6 +48,44 @@
           "when": "2026-12-27T18:46:24.663Z"
         }
       ]
+    },
+    "shop-windows-05/cambridge-framing-centre-169-ref": {
+      "name": "Cambridge Framing Centre, 20 Sussex Street",
+      "targets": [
+        "w147456534"
+      ],
+      "cameraBlock": "B500",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "Looking towards Sidney Street, the Cambridge Framing Centre sign, a display of large mirrors, frames and red sale decals appear in the rightmost window. The door and rear room are beyond the frame.",
+      "camera": {
+        "pos": [227.75,-299.28],
+        "view": [216.84,-286.2],
+        "heading": 219.83141298159603,
+        "pitch": 0.158,
+        "vfov": 59.50989179376579,
+        "zoom": 1.3422748170408063,
+        "viewSize": [860,860],
+        "eyeHeight": 1.68,
+        "eyeY": 4.791000046133995
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3e424ee4472a7e48e5e1ab9c305d30cae4a940543168b678a6468169f523b4c4",
+          "elevation": 3.111000046133995,
+          "at": "2026-12-30T23:39:15.525Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "d750edb4492a30f45c346b1b938d9cf40343ca7c69f09f1fd65d2748a67dc093",
+          "elevation": 3.111000046133995,
+          "at": "2026-12-30T23:43:21.018Z"
+        }
+      ],
+      "review": {
+        "observation": "John Sutton’s December 2025 Sussex Street view shows the pale lowercase sign, arched silver mirror, small frames and grilles. Other displays, the cutting bench, flat files and moulding samples are estimates."
+      }
     }
   }
 }

@@ -1,0 +1,50 @@
+{
+  "id": "ref-fa7a6ec7e1649da0",
+  "url": "https://bluemt11.hatenablog.jp/entry/2023/08/09/105710",
+  "views": {
+    "shop-windows-05/the-anchor-518": {
+      "name": "The Anchor, Silver Street · Riverside entrance",
+      "targets": [
+        "w136330945"
+      ],
+      "cameraBlock": "B614",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [-136.65,230.13],
+        "view": [-129.35,230.16],
+        "heading": 90.2354607820501,
+        "pitch": 0.043,
+        "vfov": 46.81927826533204,
+        "zoom": 1.772369916867262,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 4.694239857866596
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f58d943bc72a0ace182099aabf33901465b6a83e68c76bc9ab7c0a8467b7f36b",
+          "elevation": 3.0142398578665963,
+          "at": "2026-12-30T22:41:24.381Z"
+        },
+        {
+          "version": "after",
+          "sha256": "92cebe10d5b4df43ee02ed6d3af01a90d448442106a1414bb6bd4ea564c3d0e3",
+          "elevation": 3.0142398578665963,
+          "at": "2026-12-30T22:49:02.935Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "6282dd9a0043461aed122769778452c3d6eebd90779f9d0c13264be56cc7d8bd",
+          "elevation": 3.0142398578665963,
+          "at": "2026-12-30T23:50:59.525Z"
+        }
+      ],
+      "review": {
+        "observation": "The glazed double doors and sidelights look across a pub room at bridge level, separate from the lower terrace. The timber bar, brass taps, settle, panelling and crossed oars on the return wall are inferred."
+      }
+    }
+  }
+}

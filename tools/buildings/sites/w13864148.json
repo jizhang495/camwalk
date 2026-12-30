@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "GAIL's",
@@ -18,7 +21,21 @@
   ],
   "issues": [
     "St Michael’s Court has nine principal window bays. The canted jamb relief, recess depths, arcade spacing and temporary window displays are estimates.",
-    "The jeweller lists 17 Market Hill. The full extent of its frontage near no. 19 is uncertain. Door positions follow the existing exterior stops."
+    "The jeweller lists 17 Market Hill. The full extent of its frontage near no. 19 is uncertain. Door positions follow the existing exterior stops.",
+    "GAIL’S — The 2023 view shows three stone bays, two entrances, dark lettering and red blinds. Both doors are shown closed. Bread shelves and a pastry counter sit across from window seating, with coffee bags against the brick rear wall. The interior layout is estimated.",
+    "Mappin & Webb — Dark lettering sits above brass-framed watch displays. The boutique’s published description mentions consultation desks. The velvet chairs, glass jewellery islands, wall cabinets and their arrangement are an interpretation of the space.",
+    "Barbour — The 2026 photograph shows a glazed corner entrance, dark lettering on stone and display windows along Rose Crescent. Waxed jackets with cord collars and brass snaps face both streets. Coat rails, folding tables and shelf positions in the shared corner room are estimates."
   ],
-  "lastVerified": "2026-12-19"
+  "lastVerified": "2026-12-19",
+  "photoViews": [
+    "commons-165017339#shop-windows-05/gails-214",
+    "commons-191928267#shop-windows-05/barbour-216",
+    "ref-e5cc44f9c5d2db0d#shop-windows-05/mappin-webb-215"
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:16_Market_Hill_Cambridge_CB2_3NR.jpg",
+      "description": "The 2026 Market Hill view shows Barbour’s corner doors and Rose Crescent return."
+    }
+  ]
 }

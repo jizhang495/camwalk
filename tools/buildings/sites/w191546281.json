@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "PizzaExpress and Arthur Rank Hospice Charity Shop",
@@ -15,16 +18,44 @@
       "name": "Earlier paint scheme",
       "source": "https://commons.wikimedia.org/wiki/File:Regent_Street_2012_(14)_-_geograph.org.uk_-_3238315.jpg",
       "windows": "Keith Edkins, 22 November 2012. The brickwork above the dark fascia was still pale, continuous with the next two windows. This view predates the repaint."
+    },
+    {
+      "name": "The Tiffin Truck",
+      "address": "22 Regent Street",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Tiffin_Truck,_Regent_Street_-_geograph.org.uk_-_7431474.jpg"
+    },
+    {
+      "name": "Cafe24",
+      "address": "24 Regent Street",
+      "source": "https://commons.wikimedia.org/wiki/File:Regent_Street_2012_(14)_-_geograph.org.uk_-_3238315.jpg"
+    },
+    {
+      "name": "PizzaExpress",
+      "address": "26–28 Regent Street",
+      "source": "https://commons.wikimedia.org/wiki/File:Pizza_Express,_Regent_Street_-_geograph.org.uk_-_4303155.jpg"
+    },
+    {
+      "name": "Arthur Rank Hospice Charity",
+      "address": "30 Regent Street",
+      "source": "https://commons.wikimedia.org/wiki/File:Pizza_Express,_Regent_Street_-_geograph.org.uk_-_4303155.jpg"
     }
   ],
   "issues": [
-    "The exact paint colour, sash dimensions and date of the repaint between November 2012 and October 2014 are uncertain. The review covers the upper street wall only."
+    "The exact paint colour, sash dimensions and date of the repaint between November 2012 and October 2014 are uncertain. The review covers the upper street wall only.",
+    "The Tiffin Truck — Dark sloping canvas, light frames and gold fascia lettering follow the 2020 photograph. Steel tiffins sit beside the orange truck relief. Spice shelves, wall panels and table spacing are estimated in the short room.",
+    "Cafe24 — Red joinery, vented stallriser and timber number board follow the neighbouring restaurant’s 2020 photograph. The model retains the right-hand doorway. Cake tiers, espresso machine, menu and wall counter positions are estimates.",
+    "PizzaExpress — The divided windows and round projecting sign follow the 2014 view. Lit mirrors on battens flank blue glasses, pizza plates and the oven counter. The mirrored layout and room depth are estimated. The dark passage remains separate.",
+    "Arthur Rank Hospice Charity — The 2014 view informs the older fascia, turquoise posts and divided windows. Two figures and garment rails face books, a lamp, ceramics and a framed print across the recessed door. Donations and shelf layout are estimated."
   ],
   "lastVerified": "2026-12-28",
   "photoViews": [
     "commons-115627012#photo-first/p048",
     "commons-115627012#regional-second/p048",
+    "commons-115627012#shop-windows-05/cafe24-505",
     "commons-127937011#regional-second/p048-2014",
-    "commons-159461896#regional-second/p048-2022"
+    "commons-127937011#shop-windows-05/arthur-rank-hospice-charity-507",
+    "commons-127937011#shop-windows-05/pizzaexpress-506",
+    "commons-159461896#regional-second/p048-2022",
+    "commons-161015505#shop-windows-05/the-tiffin-truck-504"
   ]
 }

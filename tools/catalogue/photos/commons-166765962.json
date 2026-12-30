@@ -1,0 +1,62 @@
+{
+  "id": "commons-166765962",
+  "url": "https://commons.wikimedia.org/wiki/File:Little_Cambridge_-_Sidney_Street_-_geograph.org.uk_-_7781282.jpg",
+  "page": 166765962,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7781282"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2024-05-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "ffa35812c4b31b5e1d86757b48ef59fcf318234748c2dbc07ef91f99d28fc386",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-05/premier-travel-548": {
+      "name": "Premier Travel, 29 Sidney Street",
+      "targets": [
+        "w147456518"
+      ],
+      "cameraBlock": "B495",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "Premier Travel appears beside Little Cambridge.",
+      "camera": {
+        "pos": [190.788,-305.406],
+        "view": [196.032,-306.281],
+        "heading": 80.52704744863865,
+        "pitch": 0.078,
+        "vfov": 58.90703028802593,
+        "zoom": 1.3588169362649007,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.238300066497176
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fff6ee7adc52ed8aa55bdde0c939b2157b6c0f39d76844c0d3026904a9f7d290",
+          "elevation": 3.5583000664971767,
+          "at": "2026-12-30T22:39:36.671Z"
+        },
+        {
+          "version": "after",
+          "sha256": "857aef08955dfba2342055283d1c94d1686fbc5273dc33a46ff36ea4ed7f42b8",
+          "elevation": 3.5583000664971767,
+          "at": "2026-12-30T22:53:46.756Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "058dd7e044ef3105f44eed1ed73222d1bab54b9b4c147ea0a42b4ba37967fc9a",
+          "elevation": 3.5583000664971767,
+          "at": "2026-12-30T23:46:01.986Z"
+        }
+      ],
+      "review": {
+        "observation": "The white recessed doors sit beneath the photographed Premier Travel fascia. The side windows frame suspended notices and a blue and red lower band. The brochure rack, holiday artwork and two desks are inferred."
+      }
+    }
+  }
+}

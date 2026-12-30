@@ -2,6 +2,8 @@ import type { Kit } from '../kit'
 import { buildingLevel } from '../foundations'
 import { apron, ashlar, attic, cornice, lights, pediment } from './cathsCourts'
 import { drain } from './garretWindows'
+import { counter, lining, shelves } from './displayJoinery'
+import { coatStand, knitTable, pendant } from './trinityOutfitters'
 import type { BuildingDetail } from './types'
 
 // One survey outline from the tailor's corner to the lodge. The street
@@ -18,7 +20,6 @@ const milk = '#f6f0df',
   spruce = '#212824',
   gilt = 'metal:#d6ad69',
   whiteBrick = 'stock:#cebe9f',
-  greenGlass = 'glass:#49524f',
   plate = 'plateGlass:#a1b7be',
   red = 'brick:#d69077'
 const sides = [-1, 1]
@@ -56,8 +57,7 @@ function arcade(k: Kit, x: number, y: number, r: number, trim: string) {
   }
 }
 
-// Cut to the 16 cm display depth between backing and plate glass. Robes
-// stand on brass poles, while the gift displays use shorter jersey forms.
+// Robes stand on brass poles, while the gift displays use shorter jersey forms.
 function garment(k: Kit, x: number, y: number, colour: string, suit = false) {
   const top = y + (suit ? 0.962 : 0.605)
   if (suit) k.cyl(x, y - 0.255, 0.115, 0.023, 0.028, 0.71, gilt, 6)
@@ -106,10 +106,21 @@ function tailor(k: Kit, w: number) {
     }
   })
   k.at(1.4665, 0, 0, 0, () => {
-    k.box(0, 1.871, 0.024, width, 3.867, 0.089, spruce)
-    k.box(0, 1.908, 0.055, width - 0.342, 2.515, 0.031, '#2b2923')
-    for (let i = 0; i < 4; i++)
-      garment(k, (i - 1.5) * 1.523, 1.253, ['#433b37', '#303039', '#3b4244', '#665647'][i], true)
+    const cloth = ['#433b37', '#303039', '#3b4244', '#665647']
+    // Hold the stock clear of the carriage gates and the college return.
+    k.at(0, 0.22, 0.036, 0, () => lining(k, width - 0.153, 3.057, 4.824, '#e1cba7', 'weatheredOak:#865c3c'))
+    for (const side of sides) {
+      coatStand(k, side * 2.186, -4.297, 0, cloth)
+      pendant(k, side * 1.812, -1.489, 3.277, green)
+      k.box(side * (width / 2 - 0.083), 1.91, 0.03, 0.175, 2.593, 0.117, spruce)
+    }
+    knitTable(k, 0, -2.622, 0.21, cloth)
+    k.box(0, 0.26, 0.024, width, 0.637, 0.089, spruce)
+    k.box(0, 0.606, -0.245, width, 0.086, 0.59, '#946940')
+    k.box(0, 3.203, 0.046, width, 0.093, 0.143, spruce)
+    k.at(0, 0, -0.367, 0, () => {
+      for (let i = 0; i < 4; i++) garment(k, (i - 1.5) * 1.523, 1.253, cloth[i], true)
+    })
     k.box(0, 1.917, 0.196, width - 0.362, 2.52, 0.014, plate)
     const pitch = (width - 0.391) / 6
     for (let i = -3; i <= 3; i++) {
@@ -150,20 +161,52 @@ function tailor(k: Kit, w: number) {
 }
 
 function shopDoor(k: Kit, x: number, top: number) {
-  k.box(x, top / 2, 0.133, 1.103, top, 0.115, mint)
-  k.box(x, 1.425, 0.188, 0.88, 1.935, 0.044, greenGlass)
+  for (const s of sides) k.box(x + 0.495 * s, top / 2, 0.133, 0.114, top, 0.115, mint)
+  k.box(x, 0.229, 0.133, 0.88, 0.458, 0.115, mint)
+  k.box(x, (top + 2.812) / 2, 0.133, 0.88, top - 2.812, 0.115, mint)
+  k.box(x, 1.425, 0.188, 0.88, 1.935, 0.012, plate)
   k.box(x, 0.261, 0.193, 0.827, 0.156, 0.049, milk)
+  k.box(x, 2.446, 0.133, 0.88, 0.111, 0.115, mint)
   k.box(x, 2.443, 0.198, 0.982, 0.073, 0.057, milk)
-  k.box(x, 2.657, 0.18, 0.886, 0.312, 0.043, 'glass:#746f60')
+  k.box(x, 2.657, 0.18, 0.886, 0.312, 0.012, plate)
   k.box(x + 0.389, 1.111, 0.224, 0.044, 0.292, 0.049, gilt)
   k.box(x, 0.058, 0.115, 1.226, 0.116, 0.246, 'stone:#9e927c')
+}
+
+function souvenirs(k: Kit, w: number, arched: boolean) {
+  const colours = ['#4e5c78', '#b29562', '#f0e7d8', '#426a5b', '#8e3e36']
+  lining(k, w - 0.269, 3.127, 5.627, arched ? '#d5c49f' : '#bdc8bc', 'weatheredOak:#947456')
+  for (const s of sides) {
+    k.at(2.116 * s, 0, -5.386, 0, () => shelves(k, 2.289, spruce, colours, 5))
+    k.at(3.127 * s, -0.22, -2.391, (-s * Math.PI) / 2, () => coatStand(k, 0, 0, 0, colours))
+  }
+  if (arched) {
+    k.at(-1.437, -0.22, -1.971, 0.118, () => knitTable(k, 0, 0, 0, colours))
+    k.at(1.742, 0, -3.426, 0, () => counter(k, 2.128, spruce, '#bc996a'))
+  } else {
+    k.at(0.661, 0, -3.168, 0, () => counter(k, 2.553, '#60392a', '#cea076'))
+    // Freestanding four-sided rack of landscape-format postcards.
+    k.cyl(-1.331, 0.044, -1.573, 0.258, 0.27, 0.088, spruce, 8)
+    k.cyl(-1.331, 0.913, -1.573, 0.037, 0.037, 1.756, gilt, 6)
+    k.at(-1.331, 0, -1.573, 0.31, () => {
+      for (let i = 0; i < 4; i++)
+        k.at(0, 0, 0, (i * Math.PI) / 2, () => {
+          k.box(0, 1.285, 0.182, 0.356, 1.054, 0.021, spruce)
+          for (let j = 0; j < 6; j++) {
+            const y = 0.863 + j * 0.17
+            k.box(0, y, 0.204, 0.316, 0.153, 0.017, milk)
+            k.box(0, y, 0.218, 0.29, 0.134, 0.014, ['#b7c9cd', '#d99662', '#a5b4a2'][(i + j) % 3])
+            k.box(0, y - 0.041, 0.226, 0.29, 0.048, 0.008, '#5b7b80')
+          }
+        })
+    })
+  }
 }
 
 function gifts(k: Kit, w: number, arched: boolean) {
   const head = arched ? 3.354 : 3.039
   // The blue fascias of July 2023 had been repainted by May 2026.
-  k.box(0, head / 2, 0.031, w, head + 0.113, 0.087, arched ? mint : umber)
-  k.box(0, 0.229, 0.059, w, 0.546, 0.104, spruce)
+  k.at(0, 0.116, 0.029, 0, () => souvenirs(k, w, arched))
   k.box(0, head + 0.232, 0.079, w, 0.494, 0.139, mint)
   k.box(0, head + 0.549, 0.121, w, 0.148, 0.296, arched ? mint : umber)
   k.sign(
@@ -194,30 +237,60 @@ function gifts(k: Kit, w: number, arched: boolean) {
         [-2.83, 0.897],
         [0.177, 3.279],
       ]
+  // Maintain the painted piers between door and lights. Each pair of
+  // displays has its own sill and blind but a shared room behind it.
+  let edge = -w / 2
+  const gaps = [...spans, [door, 1.103]].sort(([a], [b]) => a - b)
+  for (const [x, width] of [...gaps, [w / 2, 0]]) {
+    const end = x - width / 2
+    if (end > edge) {
+      k.box((edge + end) / 2, head / 2, 0.031, end - edge, head + 0.113, 0.087, arched ? mint : umber)
+      k.box((edge + end) / 2, 0.229, 0.059, end - edge, 0.546, 0.104, spruce)
+    }
+    edge = x + width / 2
+  }
   for (const [x, width] of spans) {
     const sill = 0.489
-    k.box(x, (head + sill) / 2, 0.071, width, head - sill, 0.042, '#312e28')
+    k.box(x, 0.229, 0.059, width, 0.546, 0.104, spruce)
+    k.box(x, 0.493, -0.197, width, 0.106, 0.504, '#836144')
     k.box(x, head - 0.437, 0.102, width - 0.04, 0.827, 0.034, arched ? '#c4c1ab' : '#8f9086')
     k.box(x, head - 0.879, 0.201, width, 0.066, 0.055, milk)
     k.box(x, sill, 0.148, width + 0.12, 0.108, 0.198, mint)
     if (width > 1) {
-      for (let i = -1; i <= 1; i++) {
-        const u = x + i * width * 0.295
-        garment(
-          k,
-          u,
-          0.679,
-          (arched ? ['#774141', '#637474', '#26354d'] : ['#3a5164', '#853746', '#437870'])[i + 1]
-        )
-        const v = u + 0.108
-        k.box(v, 0.623, 0.162, 0.264, 0.154, 0.055, ['#ba9968', '#b4c9bd', '#c38b81'][i + 1])
+      // The vertical glazing bars divide the bays into two lights. Centre
+      // the forms in those lights and set folded stock on the shared sill.
+      const jerseys = !arched ? ['#3a5164', '#437870'] : x < 0 ? ['#774141', '#637474'] : ['#26354d', '#853746']
+      for (const i of sides) {
+        const u = x + i * width * 0.25
+        const z = -0.181
+        k.box(u, 0.613, z, 0.374, 0.135, 0.26, '#594536')
+        k.at(0, 0, z - 0.113, 0, () => garment(k, u, 0.679, jerseys[i < 0 ? 0 : 1]))
+        const v = u - i * (arched ? 0.343 : 0.46)
+        for (let j = 0; j < (i < 0 ? 3 : 2); j++)
+          k.box(
+            v,
+            0.579 + j * 0.066,
+            -0.124,
+            0.288,
+            0.066,
+            0.329,
+            ['#ba9968', '#b4c9bd', '#c38b81'][j],
+            0,
+            i * 0.067 * j
+          )
       }
     } else {
+      for (const s of sides) k.box(x + s * 0.397, 0.982, -0.152, 0.027, 0.912, 0.311, milk)
       for (let i = 0; i < 3; i++) {
         const y = 0.576 + i * 0.342
-        k.box(x, y, 0.15, 0.811, 0.048, 0.078, milk)
-        for (let j = -1; j <= 1; j++)
-          k.cyl(x + 0.231 * j, y + 0.121, 0.136, 0.082, 0.064, 0.19, [milk, '#507375', '#b98968'][j + 1], 7)
+        k.box(x, y, -0.133, 0.811, 0.048, 0.379, milk)
+        for (let j = -1; j <= 1; j++) {
+          const u = x + 0.231 * j,
+            tint = [milk, '#507375', '#b98968'][(i + j + 1) % 3]
+          k.cyl(u, y + 0.121, -0.101, 0.082, 0.064, 0.19, tint, 8)
+          k.box(u + 0.082, y + 0.134, -0.101, 0.072, 0.08, 0.031, tint)
+          k.box(u, y + 0.126, -0.026, 0.091, 0.046, 0.016, j === 0 ? '#e8b656' : spruce)
+        }
       }
     }
     k.box(x, (head + sill) / 2, 0.206, width, head - sill, 0.012, plate)
@@ -299,6 +372,9 @@ export default {
   view: [23.887, 157.032, 7.54, 152.31, 6.359],
   wall: whiteBrick,
   roof: 'slate:#936b59',
+  shopOpenings: [
+    { from: [9.84, 165.57], to: [5.18, 138.59], head: 3.35, span: [2.933 / 27.379, 24.625 / 27.379] },
+  ],
   facade(k, { w, x, z, yaw }) {
     if (w > 25) {
       // Measure north from the party wall with 71–72. The first gift

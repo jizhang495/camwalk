@@ -1,0 +1,105 @@
+{
+  "id": "commons-152690590",
+  "url": "https://commons.wikimedia.org/wiki/File:Mill_Road_revisited_(27)_-_geograph.org.uk_-_6713632.jpg",
+  "page": 152690590,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6713632"
+  ],
+  "photographer": "Keith Edkins",
+  "date": "2020-12-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "c537d14446d8484d4629e6f0ec4a77d5a30b3f56d90070af82d55a4c0e354eba",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Mill_Road_revisited_%2827%29_-_geograph.org.uk_-_6713632.jpg/960px-Mill_Road_revisited_%2827%29_-_geograph.org.uk_-_6713632.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-05/hungrill-330": {
+      "name": "Hungrill, 88 Mill Road",
+      "targets": [
+        "w134951138"
+      ],
+      "cameraBlock": "B586",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The white unit to the right of Bacchanalia has an earlier sign.",
+      "camera": {
+        "pos": [1339.532,425.624],
+        "view": [1332.429,434.922],
+        "heading": 217.37721270331818,
+        "pitch": 0.1469,
+        "vfov": 46.00022669297087,
+        "zoom": 1.8076991572101495,
+        "viewSize": [960,720],
+        "eyeHeight": 1.68,
+        "eyeY": 11.742187737226482
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e1794a29ca667a79de0fe84753b5f15ea1997d40d34f61c844e970794cb3485b",
+          "elevation": 10.062187737226482,
+          "at": "2026-12-30T22:42:50.029Z"
+        },
+        {
+          "version": "after",
+          "sha256": "b89adf295e051fb3a87b74e0f286a31d11a468cf202c46b30923ca4df066a865",
+          "elevation": 10.062187737226482,
+          "at": "2026-12-30T22:50:37.383Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "17c9337d0d687c60bd00b2fefecb544ca19536a6ed77f7793cff4cf1ff0f1940",
+          "elevation": 10.062187737226482,
+          "at": "2026-12-30T23:43:48.773Z"
+        }
+      ],
+      "review": {
+        "observation": "The white shop at right still had an earlier tenant in 2020. Hungrill’s three chalk menus, wooden counter, rotisseries and drinks fridge follow the November 2023 account at https://cambridgefoodies.me.uk/2023/11/10/gyros-hungrill-mill-road/. Their positions in the shared corner room are estimates. The later fascia is left unlettered."
+      }
+    },
+    "shop-windows-05/bacchanalia-331": {
+      "name": "Bacchanalia, 90 Mill Road",
+      "targets": [
+        "w135028960"
+      ],
+      "cameraBlock": "B586",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1339.532,425.624],
+        "view": [1332.429,434.922],
+        "heading": 217.37721270331818,
+        "pitch": 0.1469,
+        "vfov": 46.00022669297087,
+        "zoom": 1.8076991572101495,
+        "viewSize": [960,720],
+        "eyeHeight": 1.68,
+        "eyeY": 11.742187737226482
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e1794a29ca667a79de0fe84753b5f15ea1997d40d34f61c844e970794cb3485b",
+          "elevation": 10.062187737226482,
+          "at": "2026-12-30T22:42:50.029Z"
+        },
+        {
+          "version": "after",
+          "sha256": "b89adf295e051fb3a87b74e0f286a31d11a468cf202c46b30923ca4df066a865",
+          "elevation": 10.062187737226482,
+          "at": "2026-12-30T22:50:37.384Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "17c9337d0d687c60bd00b2fefecb544ca19536a6ed77f7793cff4cf1ff0f1940",
+          "elevation": 10.062187737226482,
+          "at": "2026-12-30T23:43:48.774Z"
+        }
+      ],
+      "review": {
+        "observation": "The red curtains are parted for a view past the notice in the angled glass to labelled wine cases, a till and a bottle rack. The front wine section and beer farther back follow https://cambridgefoodies.me.uk/2022/02/15/bacchanalia-mill-road/. The ticketing and case positions are estimates."
+      }
+    }
+  }
+}

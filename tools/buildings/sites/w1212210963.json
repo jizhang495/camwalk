@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Bloom Juice Co.",
@@ -8,6 +11,8 @@
     }
   ],
   "issues": [
-    "The later shop photograph is undated. The eaves are scaled from the historic cornice below the dormers. Roof pitches, screen layouts and display stock are estimates."
-  ]
+    "The later shop photograph is undated. The eaves are scaled from the historic cornice below the dormers. Roof pitches, screen layouts and display stock are estimates.",
+    "Bloom Juice Co. — The navy fanlight and four window seats follow Alan Pearce’s photograph. The blender jugs, fruit and chilled juices are inferred. The counters are sized to clear the angled party wall."
+  ],
+  "photoViews": ["ref-99c48c0ad38bca71#shop-windows-05/bloom-juice-co-18"]
 }

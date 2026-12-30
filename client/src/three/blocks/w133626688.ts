@@ -22,6 +22,8 @@ import { gableCoping } from '../regional/sturtonParts'
 import { before } from '../regional/sturtonCornersPlan'
 import { empress as plan, empressFront, pole } from '../regional/thodayCornersPlan'
 import { armLamp, doorcase, letters, listBoard, sashAt, serif, white } from '../regional/thodayCornerParts'
+import { bistro } from './displayJoinery'
+import { pendant, pumps, taproom } from './millRoadTaprooms'
 import type { BuildingDetail } from './types'
 
 // The Empress, 72 Thoday Street, with No. 74 under the same paint. The pub of 1887 turns the
@@ -61,7 +63,7 @@ const eaves = 5.9,
   low = eaves + m * (valley - N)
 const ground = [0.92, 2.85] as Vec2,
   upper = [3.94, 5.66] as Vec2
-const pubSash = (at: number, w = 0.88) => sashAt(at, w, ...ground, { lights: 4, rows: 2, tint: green })
+const pubSash = (at: number, w = 0.88) => sashAt(at, w, ...ground, { lights: 4, rows: 2, tint: green, glass: 'plateGlass:#aec1c1' })
 const plain = (at: number, w: number) =>
   sashAt(at, w, ...upper, { tint: green, blind: at > 9 ? 0.5 : undefined })
 /** Recessed door between the posts of a case. */
@@ -352,6 +354,61 @@ function philips(k: Kit, s: Site, a: Vec2) {
 }
 const flowers = ['#b8434e', '#d98b3a', '#7c4a68', '#d7b2b8', '#c0563f']
 
+// A central servery with seating on two sides and games beyond. Keep the
+// adjacent No. 74 behind its own wall. Dimensions and positions inferred.
+// https://pintsandpubs.wordpress.com/2017/12/08/cambridge-pubs-the-empress/
+function gamesRoom(k: Kit, a: Vec2, c: Vec2) {
+  const height = 3.04
+  const rear: Vec2[] = [
+    [X, -8.74],
+    [7.1, -8.74],
+    [7.1, 0],
+  ]
+  taproom(k, [[7.1, 0], a, c, rear[0], rear[1]], rear, height, '#937251', '#63493b')
+  k.at(10.5, 0, -3.37, 0.55, () => pumps(k, 2.96, green, 4))
+  for (const [x, z, yaw] of [
+    [9.1, -1.21, 0],
+    [12.71, -2.46, 1.32],
+    [12.57, -6.87, 0.35],
+  ]) {
+    k.at(x, 0, z, yaw, () => bistro(k, '#784e34', '#813737'))
+    pendant(k, x, z, height, '#936634', 0.84)
+  }
+  k.at(9.52, 0, -6.9, 0, () => {
+    for (const s of [-1, 1])
+      for (const t of [-1, 1]) k.cyl(s * 0.87, 0.35, t * 0.46, 0.08, 0.09, 0.7, '#37251e', 8)
+    k.box(0, 0.735, 0, 2.26, 0.18, 1.35, '#4a3026')
+    k.box(0, 0.84, 0, 2.13, 0.03, 1.22, '#1b7356')
+    for (const s of [-1, 1]) {
+      k.box(0, 0.861, s * 0.64, 2.26, 0.08, 0.066, '#775237')
+      k.box(s * 1.095, 0.861, 0, 0.066, 0.08, 1.21, '#775237')
+    }
+    for (const [u, v, colour] of [
+      [-0.61, 0.02, white],
+      [0.31, 0.13, '#b22223'],
+      [0.5, -0.26, '#ecd05d'],
+      [0.18, -0.09, '#222328'],
+    ] as const)
+      k.ball(u, 0.89, v, 0.035, 0.035, 0.035, colour)
+    for (const x of [-0.6, 0, 0.6]) pendant(k, x, 0, height, green, 1.14)
+  })
+  for (const x of [8.28, 11.48]) {
+    k.box(x, 1.68, -8.56, 1.28, 1.28, 0.13, '#462e24')
+    for (const [i, r] of [0.48, 0.405, 0.345, 0.238, 0.167, 0.052].entries())
+      k.cyl(
+        x,
+        1.68,
+        -8.47 + i * 0.013,
+        r,
+        r,
+        0.013,
+        ['#242323', green, '#d6c5a1', '#8b3b2e', '#292727', '#bd3038'][i],
+        16,
+        Math.PI / 2
+      )
+  }
+}
+
 /** Low end of the front: a door under a wall which drops in a curve. */
 function lowEnd(k: Kit, s: Site) {
   const { x, z } = plan.low,
@@ -544,6 +601,7 @@ export default {
       thoday(k, s, a)
       splay(k, s, a, c)
       philips(k, s, c)
+      k.at(0, 0.063, 0, 0, () => gamesRoom(k, a, c))
       lowEnd(k, s)
       yard(k, s)
       roofs(k, s, a, c)

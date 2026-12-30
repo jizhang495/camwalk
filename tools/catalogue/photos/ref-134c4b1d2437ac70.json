@@ -1,0 +1,94 @@
+{
+  "id": "ref-134c4b1d2437ac70",
+  "url": "https://capturingcambridge.org/the-kite/east-road/171-174-east-road/",
+  "views": {
+    "shop-windows-05/gusto-cafe-organic-food-177": {
+      "name": "Gusto Cafe & Organic Food, Unit 2, 172 East Road",
+      "targets": [
+        "w171152271"
+      ],
+      "cameraBlock": "B529",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1132.261,-143.575],
+        "view": [1123.75,-142.456],
+        "heading": 262.50988912625684,
+        "pitch": 0.113,
+        "vfov": 62.98732679194983,
+        "zoom": 1.2524747412528652,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 10.05515005701779
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "71f4877767a943ceb7cbfa1d3c8f5dc910cee4ebbe75fd96854c7dd0c844ada4",
+          "elevation": 8.375150057017791,
+          "at": "2026-12-30T22:42:07.511Z"
+        },
+        {
+          "version": "after",
+          "sha256": "0348e2ebe4aaa3e088366754ff9911c1dd4e746ebd81f6db2b4df010c636acb2",
+          "elevation": 8.375150057017791,
+          "at": "2026-12-30T22:49:52.889Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "eb8330ddf81057e72441400d33af9c10f08c441caf04879fd5896a4e046ae435",
+          "elevation": 8.375150057017791,
+          "at": "2026-12-30T23:48:49.038Z"
+        }
+      ],
+      "review": {
+        "observation": "One continuous corner room behind the frosted bands and closed doors. Two pastry counters, produce, island and fridges follow the broad arrangement in the Dec 2025 Spaces Studio proposal. Seating, fittings and the glazed East Road return are estimated. The 2026 exterior source shows Burleigh Street and part of East Road."
+      }
+    },
+    "shop-windows-05/tesco-express-178": {
+      "name": "Tesco Express, Unit 1, 172 East Road",
+      "targets": [
+        "w171152276"
+      ],
+      "cameraBlock": "B543",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1124.563,-117.042],
+        "view": [1114.034,-122.519],
+        "heading": 297.4826552613945,
+        "pitch": 0.093,
+        "vfov": 62.03726630278294,
+        "zoom": 1.2761063401444288,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 9.97191252213716
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ed53414012e67a07ba01719f0a5e2cc208c48a57232cd2f6897acf253ec16a17",
+          "elevation": 8.29191252213716,
+          "at": "2026-12-30T22:42:10.190Z"
+        },
+        {
+          "version": "after",
+          "sha256": "da98ad5ef2b5ecdc877eddc76759b1316637dbdcb0aab7a224bb8977fa8bb00c",
+          "elevation": 8.29191252213716,
+          "at": "2026-12-30T22:49:55.512Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "56719a28180ec832d84f8030174526a9922ba34473651a0b2ccce6a28a1a45b7",
+          "elevation": 8.29191252213716,
+          "at": "2026-12-30T23:44:34.253Z"
+        }
+      ],
+      "review": {
+        "observation": "A coffee machine and newspaper rack stand in the left window near the checkouts, with chilled cartons, fruit and baskets on the right. AccessAble supports the checkout side. Products and display locations are estimated."
+      }
+    }
+  }
+}

@@ -1,5 +1,8 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
+import { kiteGlass } from '../regional/kiteJoinery'
+import { tramBar } from '../regional/kiteTaprooms'
+import { lid } from '../regional/prospectParts'
 import { offset, plate, type Point } from '../regional/magdaleneRiver'
 import { downpipe } from '../regional/quaysideParts'
 import {
@@ -62,6 +65,7 @@ const barred = (x: number): Light => ({
   cols: 4,
   rows: 4,
   rails: [0.72],
+  glass: kiteGlass,
   paint: grey,
   head: gault,
   ledge: 'brick:#8a8b90',
@@ -82,11 +86,17 @@ function streetEnd(k: Kit, w: number, base: number, ground: (x: number) => numbe
         doors(
           kit,
           { ...o, h: split - foot, arch: 0 },
-          { paint: 'enamel:#7d1d25', glass: 0.42, cols: 2, rows: 1 }
+          { paint: 'enamel:#7d1d25', pane: kiteGlass, glass: 0.42, cols: 2, rows: 1 }
         )
-        // Small panes in the tall light over the door.
+        // Red stile, letterplate and notices on the right-hand pane.
         const { x, w: wide } = o
-        plate(kit, box(x - wide / 2, split, x + wide / 2, 3.62), [], darkGlass, -0.15)
+        kit.box(x, foot + 1.615, -0.122, 0.062, 1.156, 0.048, 'enamel:#7d1d25')
+        kit.box(x, foot + 0.981, -0.095, 0.315, 0.073, 0.026, 'metal:#b3935a')
+        kit.box(x, foot + 0.981, -0.08, 0.247, 0.034, 0.01, '#402e20')
+        kit.box(x + 0.199, foot + 1.694, -0.161, 0.215, 0.291, 0.008, '#e7e4d9')
+        kit.box(x + 0.199, foot + 1.36, -0.161, 0.124, 0.124, 0.008, '#e7e4d9', 0, 0, Math.PI / 4)
+        // Small panes in the tall light over the door.
+        plate(kit, box(x - wide / 2, split, x + wide / 2, 3.62), [], kiteGlass, -0.15)
         plate(kit, box(x - wide / 2, 3.58, x + wide / 2, 3.74), [], grey, -0.12)
         for (const s of sides)
           kit.box(x + (s * (wide - 0.07)) / 2, (split + 3.6) / 2, -0.11, 0.07, 3.6 - split, 0.08, grey)
@@ -239,7 +249,7 @@ function entrance(k: Kit, foot: number) {
       const wide = out - 0.36
       k.box(0, foot + 0.38, -0.04, wide, 0.76, 0.06, black)
       k.box(0, foot + 0.4, -0.005, wide - 0.24, 0.5, 0.03, black)
-      k.box(0, (foot + 0.76 + head) / 2, -0.05, wide, head - foot - 0.76, 0.02, darkGlass)
+      k.box(0, (foot + 0.76 + head) / 2, -0.05, wide, head - foot - 0.76, 0.02, kiteGlass)
       k.box(0, foot + 0.78, -0.02, wide, 0.09, 0.08, black)
       k.box(0, head - 0.28, -0.02, wide, 0.05, 0.05, black)
       k.box(0, (foot + 0.76 + head) / 2, -0.03, 0.05, head - foot - 0.76, 0.05, black)
@@ -249,7 +259,7 @@ function entrance(k: Kit, foot: number) {
     doors(
       k,
       { x, sill: foot + 0.03, w: w - 0.34, h: head - foot - 0.03 },
-      { leaves: 2, glass: 0.34, cols: 1, rows: 1, pull: true }
+      { leaves: 2, pane: kiteGlass, glass: 0.34, cols: 1, rows: 1, pull: true }
     )
   )
   k.box(x, (head + brow) / 2, out - 0.08, w, brow - head, 0.14, black)
@@ -311,7 +321,7 @@ function yardFront(k: Kit, w: number, base: number, ground: (x: number, out?: nu
       head: red,
       high: 0.25,
       deep: 0.14,
-      fill: (kit, o) => doors(kit, o, style),
+      fill: (kit, o) => doors(kit, o, { ...style, pane: kiteGlass }),
     }
   }
   const sill = ground(7.6)
@@ -319,6 +329,7 @@ function yardFront(k: Kit, w: number, base: number, ground: (x: number, out?: nu
     arch(4.05, 1.36, 2.5, 0.16, { leaves: 2, glass: 0.36, cols: 2, rows: 4 }),
     {
       x: 7.75,
+      glass: kiteGlass,
       sill: sill + 0.95,
       w: 2.15,
       h: 1.55,
@@ -332,6 +343,14 @@ function yardFront(k: Kit, w: number, base: number, ground: (x: number, out?: nu
       ledge: 'brick:#8a8b90',
     },
     arch(12.8, 2.8, 2.5, 0.24, { leaves: 4, glass: 0.36, cols: 2, rows: 4 }),
+    // Continue the glazed porch through the yard wall to the bar.
+    {
+      x: (porch.l + porch.r) / 2,
+      sill: ground(16.7, 1.9) + 0.03,
+      w: porch.r - porch.l - 0.34,
+      h: 2.25,
+      fill: () => {},
+    },
     arch(19.05, 0.98, 2.3, 0.14, { glass: 0.18, cols: 2, rows: 5 }),
     arch(24.8, 3.1, 2.45, 0.26, { leaves: 4, glass: 0.42, cols: 3, rows: 3 }),
   ]
@@ -529,6 +548,14 @@ const model: BuildingDetail = {
     eachWall(k, site, p, (w, i, base, ground) => {
       if (i === 0) {
         yardFront(k, w, base, ground)
+        const room = p.map((point): Vec2 => {
+          const [x, depth] = f.local(point)
+          return [x, -depth]
+        })
+        const floor = ground(16.7, 1.9) + 0.03
+        lid(k, room, floor, '#936c4c')
+        lid(k, room, 3.965, '#d9c9ac')
+        k.at(0, floor, 0, 0, () => tramBar(k, 3.965 - floor))
         // The dark window at the back of the well, its cheeks and floor.
         const { l, r, near, far } = well,
           [y0, y1] = [slope(near), slope(far)],
@@ -582,6 +609,7 @@ const model: BuildingDetail = {
           {
             x: 2.6,
             sill: 1.3,
+            glass: kiteGlass,
             w: 1.3,
             h: 1.6,
             arch: 0.18,
@@ -594,6 +622,7 @@ const model: BuildingDetail = {
           {
             x: 6.2,
             sill: 1.3,
+            glass: kiteGlass,
             w: 1.3,
             h: 1.6,
             arch: 0.18,

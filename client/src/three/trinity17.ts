@@ -1,4 +1,5 @@
 import type { Kit } from './kit'
+import { bistro, counter, lining } from './blocks/displayJoinery'
 import { masonry, opening, panel, sheet, stroke, type Opening, type Point } from './blocks/botolphMasonry'
 import { shopReveal } from './trinityReveal'
 import { windowGlass } from './wallPanel'
@@ -213,7 +214,6 @@ function spectacles(k: Kit, x: number, y: number, seed: number) {
 function display(k: Kit, x: number, w: number) {
   k.box(x, 0.154, 0.068, w, 0.378, 0.133, black)
   k.box(x, 0.372, 0.078, w, 0.087, 0.165, pink)
-  panel(k, x, 1.711, 0.006, w, 2.599, '!#5e4734', 0.17, 0.36)
   for (let i = 0; i < 3; i++) {
     const u = x + ((i - 1) * w) / 3
     k.box(u, 0.653, 0.059, w / 3 - 0.065, 0.472, 0.079, '#859182')
@@ -224,7 +224,6 @@ function display(k: Kit, x: number, w: number) {
     for (let row = 0; row < 3; row++) {
       const y = 0.903 + row * 0.369
       if (i === 1 && row > 0) continue
-      panel(k, u, y + 0.187, 0.011, w / 3 - 0.084, 0.365, '!#edd4aa', 0.3, 0.11)
       k.box(u, y, 0.061, w / 3 - 0.049, 0.038, 0.089, '#9a734d')
       panel(k, u, y + 0.024, 0.108, w / 3 - 0.078, 0.011, '!#edc98c', 0.48)
       for (const j of [-1, 0, 1]) {
@@ -256,7 +255,59 @@ function handle(k: Kit, x: number) {
   for (const y of [0.996, 1.284]) k.box(x, y, 0.091, 0.026, 0.025, 0.058, brass)
 }
 
+function fittingRoom(k: Kit, w: number) {
+  const walnut = 'wood:#885d3e'
+  const sage = '#879389'
+  lining(k, w - 0.473, 2.89, 5.421, '#efd7c3', 'wood:#b99870')
+  // Backlit spectacle cases with drawer fronts and brass pulls. The
+  // central brass-framed mirror is visible through the entrance.
+  for (const s of sides) {
+    const u = s * 1.448
+    k.box(u, 1.273, -5.298, 1.609, 2.338, 0.137, walnut)
+    k.box(u, 1.611, -5.21, 1.509, 1.518, 0.059, '#f8e0b1')
+    for (let i = 0; i < 4; i++) {
+      const y = 0.912 + i * 0.371
+      k.box(u, y, -5.055, 1.514, 0.047, 0.257, walnut)
+      k.box(u, y + 0.03, -4.949, 1.486, 0.014, 0.021, '!#ffe0a4')
+      k.at(u, y, -5.069, 0, () => {
+        for (let j = -2; j <= 2; j++) spectacles(k, j * 0.296, 0.062, i + j + 2)
+      })
+    }
+    for (let i = 0; i < 3; i++) {
+      k.box(u, 0.192 + 0.262 * i, -5.096, 1.572, 0.251, 0.306, sage)
+      k.box(u, 0.211 + 0.262 * i, -4.918, 0.216, 0.021, 0.056, brass)
+    }
+  }
+  k.box(0, 1.324, -5.32, 0.934, 2.032, 0.062, brass)
+  k.box(0, 1.324, -5.28, 0.864, 1.968, 0.026, 'glass:#789597')
+  k.at(-0.871, 0, -2.932, 0, () => counter(k, 2.402, sage, walnut))
+  for (const x of [-1.241, -0.532]) {
+    k.box(x, 0.96, -2.868, 0.626, 0.038, 0.371, '#ecd9b9')
+    k.at(x, 0.98, -2.902, 0, () => {
+      for (const i of [-1, 0, 1]) spectacles(k, i * 0.191, 0.033, 2 + i)
+    })
+    k.box(x, 2.523, -2.956, 0.015, 0.687, 0.015, brass)
+    k.ball(x, 2.176, -2.956, 0.133, 0.132, 0.133, '!#fff3d7')
+  }
+  // A fitting mirror at each end of the upholstered window-side bench.
+  const edge = (w - 0.473) / 2 - 0.04
+  k.box(edge - 0.324, 0.209, -2.637, 0.548, 0.418, 2.255, walnut)
+  for (const s of sides) {
+    const z = -2.637 + s * 0.562
+    k.box(edge - 0.324, 0.466, z, 0.58, 0.096, 1.11, '#ae796a')
+    k.box(edge - 0.099, 0.732, z, 0.146, 0.442, 1.11, '#995e50')
+    k.at(edge - 0.046, 1.65, z, -Math.PI / 2, () => {
+      k.box(0, 0, 0, 0.808, 1.138, 0.092, walnut)
+      panel(k, 0, 0, 0.049, 0.757, 1.094, brass)
+      panel(k, 0, 0, 0.052, 0.726, 1.051, 'glass:#809a95')
+      k.box(0, 0.579, 0.082, 0.731, 0.038, 0.173, brass)
+      panel(k, 0, 0.55, 0.154, 0.671, 0.023, '!#ffebbe')
+    })
+  }
+}
+
 function cubitts(k: Kit, w: number) {
+  k.at(w / 2, 0.1, 0, 0, () => fittingRoom(k, w))
   const divider = w - 1.938,
     left = divider + 0.165,
     right = w - 0.267,
@@ -281,8 +332,8 @@ function cubitts(k: Kit, w: number) {
   })
   // The left-hand door sits under the patterned rectangular fanlight.
   shopReveal(k, x, [span / 2 - 0.094, 0.026], [span / 2, 0.137], 2.981, pink, 0.51)
-  panel(k, x, 1.555, 0.024, span - 0.18, 2.91, '#312a25', 0.51, 1.16)
-  panel(k, x, 1.563, 0.047, span - 0.284, 2.081, plate)
+  panel(k, x, 1.728, 0.047, span - 0.284, 2.479, plate)
+  for (const s of sides) k.box(x + s * (span / 2 - 0.164), 2.671, 0.044, 0.133, 0.636, 0.061, pink)
   for (const s of sides) {
     k.box(x + s * (span / 2 - 0.163), 1.211, 0.044, 0.133, 2.24, 0.061, pink)
     for (const y of [0.346, 1.113, 1.874]) panel(k, x + s * (span / 2 - 0.163), y, 0.082, 0.075, 0.531, rose)
@@ -313,6 +364,45 @@ function cubitts(k: Kit, w: number) {
   }
 }
 
+function bar(k: Kit) {
+  const wood = 'wood:#693e2c'
+  lining(k, 3.593, 2.904, 7.352, '#995741', 'flags:#936a4d')
+  // Walnut drinks shelves and a central menu mirror at the far end of
+  // the narrow bar. Leave the middle of the dining room as an aisle.
+  k.box(0, 1.479, -7.266, 3.241, 2.317, 0.082, wood)
+  k.box(0, 1.721, -7.216, 1.095, 1.375, 0.036, 'glass:#465b54')
+  const bottle = ['#647b4e', '#c77d35', '#83492a', '#467372']
+  for (const s of sides) {
+    for (let row = 0; row < 3; row++) {
+      const y = 1.112 + 0.438 * row
+      k.box(s * 1.11, y, -7.07, 0.986, 0.044, 0.298, wood)
+      k.box(s * 1.11, y - 0.025, -6.968, 0.961, 0.011, 0.033, '!#ffd68e')
+      for (let i = 0; i < 6; i++) {
+        const x = s * 1.11 + (i - 2.5) * 0.145
+        const c = bottle[(row + i + s + 1) % 4]
+        k.cyl(x, y + 0.144, -7.036, 0.051, 0.053, 0.244, c, 7)
+        k.cyl(x, y + 0.309, -7.036, 0.023, 0.028, 0.09, c, 7)
+        k.cyl(x, y + 0.159, -7.036, 0.054, 0.054, 0.077, '#ebd3a0', 7)
+      }
+    }
+    for (const z of [-1.728, -3.946]) {
+      k.at(s * 1.097, 0, z, Math.PI / 2, () => bistro(k, wood, '#824434'))
+      k.box(s * 1.097, 2.531, z, 0.017, 0.752, 0.017, brass)
+      k.cyl(s * 1.097, 2.13, z, 0.121, 0.241, 0.197, '#94633c', 10)
+      k.ball(s * 1.097, 2.051, z, 0.151, 0.133, 0.151, '!#ffca84')
+    }
+  }
+  // Brass beer taps stand on the free side of the till.
+  k.at(0, 0, -5.807, 0, () => counter(k, 3.157, pine, wood))
+  k.cyl(-0.74, 1.141, -5.729, 0.049, 0.063, 0.398, brass, 8)
+  k.box(-0.74, 1.332, -5.729, 0.589, 0.091, 0.097, brass)
+  for (const x of [-0.948, -0.74, -0.532]) {
+    k.box(x, 1.393, -5.668, 0.038, 0.191, 0.041, dark, 0.159)
+    k.cyl(x, 1.307, -5.63, 0.059, 0.059, 0.074, line, 8, Math.PI / 2)
+  }
+  for (let i = -4; i <= 4; i++) k.box(i * 0.338, 0.493, -5.486, 0.238, 0.484, 0.022, i % 2 ? dark : '#435443')
+}
+
 // The restaurant designers confirm the Blue Boar arch survives.
 // https://macaulaysinclair.com/case-study/permit-room-cambridge/
 // Keep the barrel shallow over the street. Its ends spring from the
@@ -339,7 +429,12 @@ function permitRoom(k: Kit, w: number) {
     k.box(u, 1.554, 0.154, 0.48, 0.756, 0.039, brass)
     panel(k, u, 1.554, 0.177, 0.428, 0.703, '#e1cfac', 0.73, 1.13)
     // Shallow glazed notice cases. Leave the changing menu unlettered.
-    for (let i = 0; i < 3; i++) panel(k, u, 1.723 - 0.163 * i, 0.182, i === 0 ? 0.157 : 0.314, 0.011, '#876344')
+    panel(k, u, 1.81, 0.183, 0.175, 0.032, '#703a27')
+    for (let i = 0; i < 7; i++) {
+      const y = 1.728 - 0.072 * i
+      panel(k, u - 0.04, y, 0.184, 0.237 - (i % 3) * 0.031, 0.014, '#876344')
+      panel(k, u + 0.141, y, 0.184, 0.038, 0.014, '#876344')
+    }
     k.box(u, 2.145, 0.144, 0.562, 0.083, 0.093, dark)
     panel(k, u, 2.107, 0.189, 0.412, 0.013, '!#ffdaa0')
     k.box(x + s * (half + 0.047), spring - 0.048, rim / 2, 0.178, 0.096, rim, pine)
@@ -354,7 +449,7 @@ function permitRoom(k: Kit, w: number) {
       a = point(i, 0.118),
       b = point(j, 0.118)
     sheet(k, b, a, [a[0], 3.003, a[2]], [b[0], 3.003, b[2]], pine)
-    k.tri([x, spring, 0.024], point(i, 0.024), point(j, 0.024), 'glass:#4a4035')
+    k.tri([x, spring, 0.024], point(i, 0.024), point(j, 0.024), plate)
     sheet(k, point(i, 0.024), point(i, rim), point(j, rim), point(j, 0.024), '#694922', 0.43, 0.92)
     sheet(k, point(i, rim), point(i, rim, 0.068), point(j, rim, 0.068), point(j, rim), '#555451')
     sheet(
@@ -367,7 +462,7 @@ function permitRoom(k: Kit, w: number) {
     )
     if (i % 4 === 2) stroke(k, x, spring, a[0], a[1], 0.058, 0.026, '#8b7750')
   }
-  panel(k, x, 1.15, 0.009, 2 * half - 0.313, 2.134, '!#61472b', 0.056, 0.25)
+  k.at(x, 0.1, 0, 0, () => bar(k))
   for (const s of sides) {
     const u = x + s * 0.527
     // Keep the warm light behind the glass. The panelled leaves sit

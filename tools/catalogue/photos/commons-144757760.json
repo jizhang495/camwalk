@@ -1,0 +1,60 @@
+{
+  "id": "commons-144757760",
+  "url": "https://commons.wikimedia.org/wiki/File:Fitzroy_Street,_Cambridge_-_geograph.org.uk_-_6221757.jpg",
+  "page": 144757760,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6221757"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2019-05-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "6b0c69781230dec0a4aa1193aa1bad4bb8296e104b4dafd09953b6b52e465b95",
+  "width": 1600,
+  "height": 1067,
+  "views": {
+    "shop-windows-05/rush-111": {
+      "name": "Rush, 24–26 Fitzroy Street",
+      "targets": [
+        "w104589293"
+      ],
+      "cameraBlock": "B505",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [903.06,-301.55],
+        "view": [884.954,-300.02],
+        "heading": 265.169845565062,
+        "pitch": 0.082,
+        "vfov": 49.863540718642895,
+        "zoom": 1.65066718257571,
+        "viewSize": [900,600],
+        "eyeHeight": 1.68,
+        "eyeY": 8.370906209647641
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a6c9d5cd418f76c76c71c044f3a342391487f136eda8394335df5ed1cb8e75e5",
+          "elevation": 6.6909062096476415,
+          "at": "2026-12-30T22:42:27.150Z"
+        },
+        {
+          "version": "after",
+          "sha256": "631f316c6135a8c9e0f176a0cadae602fa8b0703efb8d19c9a53c5b6a18a0804",
+          "elevation": 6.6909062096476415,
+          "at": "2026-12-30T22:50:13.291Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "9631b55f301bcb68b788241f1c53f57eb0a5ebd570e38b4b1164e16043a29a8b",
+          "elevation": 6.6909062096476415,
+          "at": "2026-12-30T23:49:10.855Z"
+        }
+      ],
+      "review": {
+        "observation": "The two-line sign, web address and hair products at the window follow the 2019 photograph. The wash basins, waiting bench and mirrored styling stations are estimated."
+      }
+    }
+  }
+}

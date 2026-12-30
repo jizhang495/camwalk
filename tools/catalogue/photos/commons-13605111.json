@@ -1,0 +1,56 @@
+{
+  "id": "commons-13605111",
+  "url": "https://commons.wikimedia.org/wiki/File:Johnson%27s_4_hour_dry_cleaning,_Burleigh_Street_-_geograph.org.uk_-_919189.jpg",
+  "page": 13605111,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/919189"
+  ],
+  "photographer": "Keith Edkins",
+  "date": "2008-08-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "e411b381054f575bf61f535fa11b55681458e283e8e3cace8714834ca1008c0c",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Johnson%27s_4_hour_dry_cleaning%2C_Burleigh_Street_-_geograph.org.uk_-_919189.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "shop-windows-05/moscarelli-49-ref": {
+      "name": "Moscarelli, 6A Burleigh Street",
+      "targets": [
+        "w1037936456"
+      ],
+      "cameraBlock": "B507",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "No. 6A was part of Johnson’s dry cleaners in 2008. The central door and broad right pane sit between red brick piers under narrow upper lights. The adjacent left pane belongs to the current Timpson. The photograph predates Moscarelli.",
+      "camera": {
+        "pos": [1010.105,-253.7],
+        "view": [1007.212,-263.273],
+        "heading": 343.18496696408823,
+        "pitch": 0.1126,
+        "vfov": 40.929122913864084,
+        "zoom": 2.0561854195549394,
+        "viewSize": [640,480],
+        "eyeHeight": 1.68,
+        "eyeY": 9.580000095367431
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "757b9a23fc265a4e3c9ddcfdafacf4b90ca6bdb9dcca1a1db78cda3201245a04",
+          "elevation": 7.900000095367432,
+          "at": "2026-12-30T23:39:23.518Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "aec3f738d7103417e9afe5bf7c7f77d2606f41e191db3c8815970a179862d698",
+          "elevation": 7.900000095367432,
+          "at": "2026-12-30T23:43:31.427Z"
+        }
+      ],
+      "review": {
+        "observation": "The food hygiene register confirms the café at No. 6A (https://ratings.food.gov.uk/business/1978540). The 2008 dry cleaner’s entrance and adjoining window now look into one room. The grinder, lit pastry case, coffee shelves and tables are estimates."
+      }
+    }
+  }
+}

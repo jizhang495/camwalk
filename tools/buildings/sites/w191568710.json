@@ -1,0 +1,22 @@
+{
+  "assessment": {
+    "interior": "partial"
+  },
+  "frontages": [
+    {
+      "name": "Nando’s",
+      "address": "33–34 St Andrew’s Street",
+      "source": "https://nandos-cambridge-st-andrews-street.res-menu.net/"
+    }
+  ],
+  "issues": [
+    "Nando’s — The 2022 photograph shows a continuous dark frontage, one recessed entrance, triangular window markings and checked upholstery. The shared dining room, palms, grill and sauce station are estimated from dining photographs."
+  ],
+  "photoViews": ["commons-143054153#shop-windows-05/nandos-409"],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:33-34_St_Andrew%27s_Street,_Cambridge.jpg",
+      "description": "The 2022 photograph shows the recessed entrance, marked glass and checked upholstery at Nos. 33–34."
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "id": "commons-138021763",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge,_Prospect_Row_-_geograph.org.uk_-_5469593.jpg",
+  "page": 138021763,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5469593"
+  ],
+  "photographer": "John Sutton",
+  "date": "2017-07-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "26af2910e0d6a008fb02a7e22499f9a5f81bb2a063ea2fce549140938b4ea96e",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Cambridge%2C_Prospect_Row_-_geograph.org.uk_-_5469593.jpg/960px-Cambridge%2C_Prospect_Row_-_geograph.org.uk_-_5469593.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "shop-windows-05/the-company-hairdressing-190": {
+      "name": "The Company Hairdressing, 1 Prospect Row",
+      "targets": [
+        "w171230694"
+      ],
+      "cameraBlock": "B546",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The left edge of the view covers the hairdresser’s frontage.",
+      "camera": {
+        "pos": [822.398,-114.73],
+        "view": [829.471,-116.18],
+        "heading": 78.41460168772818,
+        "pitch": 0.134,
+        "vfov": 63.96381588969621,
+        "zoom": 1.2288431423613018,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.56554361367226
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c74258031eb4a42594021702912a4255c1f66125618c24a840ef8e2a7c9acae9",
+          "elevation": 6.88554361367226,
+          "at": "2026-12-30T22:41:34.069Z"
+        },
+        {
+          "version": "after",
+          "sha256": "6aca62fca61d7c20ce0956ac752cb53541928da583dab8585723d509499ee59d",
+          "elevation": 6.88554361367226,
+          "at": "2026-12-30T22:49:13.581Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "497db34c8c6bd7cc274840cb4f9d96b90a20955295d2bdd3ca94577e07d6e02f",
+          "elevation": 6.88554361367226,
+          "at": "2026-12-30T23:48:55.079Z"
+        }
+      ],
+      "review": {
+        "observation": "Frosted lower panels and fine upper blinds leave a sightline to the lit product rack and double-sided mirror station. The reception desk, basins and shelving positions are estimates."
+      }
+    }
+  }
+}

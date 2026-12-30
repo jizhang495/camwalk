@@ -1,3 +1,4 @@
+import { bistro, counter as serviceCounter, lining } from './displayJoinery'
 import type { Kit } from '../kit'
 import { arcadeHouse, black, chimney, dormer, ivory, shopDoor, shopGlass, sides } from './andrewArcadeRow'
 
@@ -15,6 +16,21 @@ const stone = 'portland:#f0d8ab',
   tile = 'slate:#9d5b46'
 const paint = '#dbe4d9',
   oak = '#b47c48'
+
+// Layered, painted leaves above the preparation bench. Colours and
+// exact shapes of the tropical decoration are inferred.
+function foliage(k: Kit, x: number, y: number, z: number, angle: number, span: number, tint: string) {
+  const dx = Math.sin(angle),
+    dy = Math.cos(angle)
+  const tip = x + span * dx,
+    top = y + span * dy
+  for (const side of sides) {
+    const u = x + span * (0.467 * dx + side * 0.151 * dy)
+    const v = y + span * (0.467 * dy - side * 0.151 * dx)
+    if (side > 0) k.tri([x, y, z], [u, v, z], [tip, top, z], tint)
+    else k.tri([x, y, z], [tip, top, z], [u, v, z], tint)
+  }
+}
 
 function lights(k: Kit, x: number, y: number, h: number) {
   k.box(x, y, 0.045, 1.941, h, 0.13, stone)
@@ -65,7 +81,6 @@ export default arcadeHouse({
   view: [379.551, -7.502, 363.675, 0.895, 7.949],
   shopTop: 4.28,
   threshold: 0.936,
-  inside: '#594431',
   wall: red,
   eaves: 10.912,
   roof: tile,
@@ -112,6 +127,7 @@ export default arcadeHouse({
     k.box(left, 4.258, 0.131, 1.96, 0.128, 0.269, '#343437')
 
     const shop = 0.936
+    k.at(shop, 0.014, 0, 0, () => lining(k, 5.63, 3.508, 4.172, '#e3d2b1', '#b18253'))
     shopGlass(k, shop, 5.707, 3.519, paint, 0.021)
     shopDoor(k, shop, 1.182, 2.619, paint)
     k.box(shop, 2.653, 0.074, 5.761, 0.071, 0.103, paint)
@@ -140,7 +156,34 @@ export default arcadeHouse({
       k.cyl(x, 1.335, -0.742, 0.148, 0.165, 0.047, ['#b0543c', '#78964a', '#e69a57'][i % 3], 9)
     }
     // Keep the view through the middle door open between the two displays.
-    k.box(shop, 1.322, -1.625, 1.278, 2.644, 0.135, '#29241f')
+    k.at(shop + 1.649, 0.014, -2.419, 0, () => bistro(k, oak, '#547665'))
+    k.at(counter, 0.014, -3.344, 0, () => serviceCounter(k, 1.988, '#78948a', ivory))
+    k.box(-0.137, 1.185, -4.093, 3.306, 0.406, 0.087, '#91af98')
+    k.box(-0.137, 1.388, -4.002, 3.306, 0.083, 0.24, oak)
+    for (const x of [-0.855, 0.583]) {
+      for (let i = -2; i <= 2; i++)
+        foliage(
+          k,
+          x,
+          1.425,
+          -4.073 + i * 0.006,
+          i * 0.433,
+          1.382 - Math.abs(i) * 0.189,
+          i % 2 ? '#80a075' : '#477261'
+        )
+      for (let i = 0; i < 5; i++)
+        foliage(k, x + 0.144, 1.965, -4.038, (2 * i * Math.PI) / 5, 0.218, i % 2 ? '#f3b158' : '#d86e52')
+    }
+    // Nested takeaway bowls and ingredient trays behind the servery.
+    for (const x of [counter - 0.65, counter - 0.242]) {
+      k.cyl(x, 1.101, -3.328, 0.156, 0.096, 0.295, '#d3b285', 8)
+      for (let i = 0; i < 4; i++) k.cyl(x, 1.118 + i * 0.045, -3.328, 0.162, 0.161, 0.013, ivory, 8)
+    }
+    for (let i = 0; i < 4; i++) {
+      const x = counter - 0.617 + i * 0.416
+      k.box(x, 1.231, -1.1, 0.391, 0.097, 0.269, 'metal:#9e9c93')
+      k.box(x, 1.288, -1.1, 0.331, 0.037, 0.214, ['#c97246', '#5d833e', '#edb243', '#925749'][i])
+    }
     const shelf = shop + 1.598
     k.box(shelf, 1.134, -0.863, 1.927, 0.078, 0.67, oak)
     for (const s of sides) {
@@ -149,15 +192,22 @@ export default arcadeHouse({
       k.cyl(x, 1.303, -0.796, 0.168, 0.127, 0.26, '#cfa179', 8)
       k.ball(x, 1.537, -0.796, 0.215, 0.187, 0.181, 'foliage:#709045')
       k.ball(x + s * 0.131, 1.603, -0.811, 0.088, 0.172, 0.086, 'foliage:#547d44')
-      k.box(x, 1.971, -1.316, 0.604, 0.688, 0.04, '#fbe5c7')
-      for (let i = 0; i < 4; i++) k.box(x, 2.164 - i * 0.109, -1.278, 0.399, 0.031, 0.019, '#78533b')
+      k.box(x, 1.971, -4.113, 0.604, 0.688, 0.04, '#fbe5c7')
+      for (let i = 0; i < 4; i++) k.box(x, 2.164 - i * 0.109, -4.072, 0.399, 0.031, 0.019, '#78533b')
     }
     for (const x of [shop - 1.73, shop, shop + 1.73]) {
       k.rod(x, 2.38, -0.85, x, 3.577, -0.85, 0.014, black)
       k.cyl(x, 2.259, -0.85, 0.163, 0.243, 0.378, oak, 11)
       k.cyl(x, 2.148, -0.85, 0.233, 0.237, 0.047, '#4e3528', 11)
       k.cyl(x, 2.062, -0.85, 0.232, 0.229, 0.024, '!#ffbe6b', 11)
-      k.box(x, 2.849, -1.593, 1.734, 0.42, 0.28, 'foliage:#637f42')
+      k.box(x, 2.647, -1.593, 1.73, 0.09, 0.37, oak)
+      k.box(x, 2.849, -1.593, 1.723, 0.331, 0.28, 'foliage:#637f42')
+      for (const s of sides) {
+        k.box(x + s * 0.611, 3.087, -1.593, 0.021, 0.879, 0.021, black)
+        k.ball(x + s * 0.41, 2.691, -1.434, 0.15, 0.194, 0.118, 'foliage:#75984a')
+        for (const a of [2.561, 3.264, 4.045])
+          foliage(k, x + s * 0.41, 2.753, -1.305, a, 0.244 + (s === 1 ? 0.142 : 0.034), '#6a8741')
+      }
     }
   },
 })

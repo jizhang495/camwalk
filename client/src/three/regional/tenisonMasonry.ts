@@ -283,12 +283,13 @@ export function casements(
   lights: number,
   cols: number,
   rows: number,
-  paint = white
+  paint = white,
+  glass = pane
 ) {
   const { x, w, sill, head, rise = 0 } = hole
   const outer = ring(hole),
     t = 0.06
-  face(k, outer, z, pane)
+  face(k, outer, z, glass)
   if (rise)
     band(
       k,
@@ -333,16 +334,26 @@ export function leaves(
   z: number,
   count: number,
   paint: string,
-  panels: [low: number, high: number, glass: boolean][]
+  panels: [low: number, high: number, glass: boolean][],
+  clear = false
 ) {
   const span = w / count
   for (let i = 0; i < count; i++) {
     const u = x + span * (i + 0.5 - count / 2)
-    k.box(u, floor + h / 2, z - 0.02, span - 0.012, h, 0.045, paint)
     const inner = span - Math.min(0.26, span * 0.3)
+    if (clear) {
+      const holes = panels
+        .filter((p) => p[2])
+        .map(([low, high]) =>
+          ring({ x: u, w: inner - 0.03, sill: floor + low + 0.015, head: floor + high - 0.015 })
+        )
+      cut(k, ring({ x: u, w: span, sill: floor, head: floor + h }), holes, paint, z)
+      for (const hole of holes) face(k, hole, z, 'plateGlass:#a1b7be')
+    } else k.box(u, floor + h / 2, z - 0.02, span - 0.012, h, 0.045, paint)
     const split = !panels.some((p) => p[2]) && count === 1 ? 2 : 1
     for (const [low, high, glass] of panels)
       for (let j = 0; j < split; j++) {
+        if (clear && glass) continue
         const pw = split === 2 ? inner / 2 - 0.035 : inner,
           px = u + (split === 2 ? (j - 0.5) * (inner / 2 + 0.035) : 0)
         const y = floor + (low + high) / 2

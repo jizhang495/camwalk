@@ -1,0 +1,60 @@
+{
+  "id": "commons-136237661",
+  "url": "https://commons.wikimedia.org/wiki/File:Boss_-_Market_Square_-_geograph.org.uk_-_5293045.jpg",
+  "page": 136237661,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5293045"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2017-02-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "f074b2fe438e566a7a4a236385d25ae9aa045d058d8d9aa657902018ddb02c64",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "shop-windows-05/boss-381": {
+      "name": "BOSS, 30 Market Hill",
+      "targets": [
+        "r2196957"
+      ],
+      "cameraBlock": "B521",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [90.91,-123.97],
+        "view": [83.23,-122.28],
+        "heading": 257.5897351137992,
+        "pitch": 0.049,
+        "vfov": 55.28352287180645,
+        "zoom": 1.4651591312769365,
+        "viewSize": [900,675],
+        "eyeHeight": 1.68,
+        "eyeY": 6.137562338113784
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "79a4e2262d95fb51080a862578b319bd6860229d011408f3ad3c4d67d85f205f",
+          "elevation": 4.457562338113784,
+          "at": "2026-12-30T22:39:56.320Z"
+        },
+        {
+          "version": "after",
+          "sha256": "e3f6a3dd4743a66b95a1ffac9f8d5b1ed52d32a8dfb662636ad78f10d5bbbc71",
+          "elevation": 4.457562338113784,
+          "at": "2026-12-30T22:47:30.025Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "f6233417bdc1bb5dc2b775e88adb09a31b44d94b1ececabf2a8e6b2f906dada2",
+          "elevation": 4.457562338113784,
+          "at": "2026-12-30T23:46:20.617Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2017 Market Square photograph shows a projecting black blade, the two-line fascia, grouped mannequins and an amber light box. The closed single glass leaf faces the square. The plinth, rails, ceiling tracks and extent of the floor around the corner are estimates."
+      }
+    }
+  }
+}

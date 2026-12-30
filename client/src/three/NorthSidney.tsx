@@ -18,11 +18,13 @@ import {
   waterstonesOpenings,
   waterstonesWall as books,
 } from './WaterstonesFront'
+import { finisterreDoor, finisterreWindows } from './blocks/finisterre'
 import { rymanFront } from './rymanFront'
+import { lakelandStore, teaStore } from './sidneyKitchen'
 import { woollenMill } from './woollenMill'
 import { greenStreetReturn } from './greenStreetReturn'
-import { sidneyCafe, sidneyCafeBlade, sidneyCafeMenu } from './sidneyCafe'
-import { socktopus, socktopusPaint } from './blueBoarShops'
+import { marketCafe, sidneyCafe, sidneyCafeBlade, sidneyCafeMenu } from './sidneyCafe'
+import { cavani, foppRecords, no33, socktopus, socktopusPaint, trespass } from './blueBoarShops'
 import { greenStreetStart, grocerCorner, grocerEnd, grocerRow } from './sidneyGrocerPlan'
 
 // OSM outlines in street-facing order. Split walls at the actual changes
@@ -44,21 +46,6 @@ const turn: Wall = [coffee[1], [197.99, -282.47]]
 const block: Wall = [turn[1], [193.71, -295.89]]
 const cafe = span(block, 0, 0.39),
   ryman = span(block, 0.39, 1)
-export const northSidneyOpenings: Record<string, ShopOpening[]> = {
-  w135595983: waterstonesOpenings,
-  // The grocer replaces the first 69.6% of the wall. No. 41 occupies
-  // the first 37.5% of the remainder, including the blue jambs.
-  w13864475: [{ from: grocerEnd, to: grocerRow[1], span: [0.012, 0.363], head: 3.12, districtOnly: true }],
-  w1288648590: [{ from: block[0], to: block[1], span: [0.394, 0.996], head: 2.62, districtOnly: true }],
-  // Montagu House. Keep the pier between Bubble Pop and ECCO,
-  // then follow ECCO around the chamfer into Sussex Street.
-  w147456518: [
-    { from: [191.03, -316.6], to: [207.34, -282.95], span: [0.568, 0.794], head: 3.14, districtOnly: true },
-    { from: [191.03, -316.6], to: [207.34, -282.95], span: [0.811, 0.991], head: 3.06, districtOnly: true },
-    { from: [207.34, -282.95], to: [212.37, -285.62], span: [0.23, 0.77], head: 2.5, districtOnly: true },
-    { from: [212.37, -285.62], to: [218.39, -293.81], span: [0.035, 0.965], head: 3.06, districtOnly: true },
-  ],
-}
 // Split the chamfered doorway, pilaster and two windowed shopfronts.
 // Angles of the street-facing and end walls differ by almost a right angle.
 const sideWindow = span(passage, 0.72, 1)
@@ -98,6 +85,56 @@ const northern: Wall = [grocerRow[1], [137.67, -388.07]]
 const fopp = span(northern, 0, 0.34),
   hobbs = span(northern, 0.34, 0.67),
   barclays = span(northern, 0.67, 1)
+
+const millDivision: Vec2 = [174.6, -324.63],
+  millRear: Vec2 = [161.82, -316.84]
+export const northSidneyOpenings: Record<string, ShopOpening[]> = {
+  w135595983: waterstonesOpenings,
+  w13864475: [
+    // The grocer already cuts the first 69.6% of this wall in Architecture.
+    { from: grocerEnd, to: grocerRow[1], span: [0.012, 0.985], head: 3.12, districtOnly: true },
+    { from: grocerRow[1], to: [137.67, -388.07], span: [0.019, 0.97], head: 3.12, districtOnly: true },
+  ],
+  w135595261: [
+    { from: house[0], to: house[1], head: 3.48, districtOnly: true },
+    { from: entrance[0], to: entrance[1], head: 2.46, span: [0.227, 0.773], districtOnly: true },
+    { from: sussex[0], to: sussex[1], head: 3.48, districtOnly: true },
+  ],
+  w1288648590: [
+    // Four windows on Market Passage, the diagonal door and the street window.
+    { from: passage[0], to: passage[1], span: [0.016, 0.228], head: 2.34, districtOnly: true },
+    { from: passage[0], to: passage[1], span: [0.26, 0.464], head: 2.34, districtOnly: true },
+    { from: passage[0], to: passage[1], span: [0.496, 0.703], head: 2.34, districtOnly: true },
+    { from: passage[0], to: passage[1], span: [0.738, 0.943], head: 2.34, districtOnly: true },
+    { from: coffee[0], to: coffee[1], span: [0.11, 0.89], head: 2.34, districtOnly: true },
+    { from: block[0], to: block[1], span: [0.025, 0.31], head: 2.34, districtOnly: true },
+    { from: block[0], to: block[1], span: [0.394, 0.996], head: 2.62, districtOnly: true },
+  ],
+  w1288648567: [{ from: lakeland[0], to: lakeland[1], span: [0.046, 0.669], head: 2.86, districtOnly: true }],
+  w1288648584: [{ from: tea[0], to: tea[1], span: [0.525, 0.975], head: 3.03, districtOnly: true }],
+  // The wool shop spans Nos. 47–48, including both skins of their party wall.
+  w1288648579: [
+    { from: mill[0], to: millDivision, span: [0.355, 1], head: 3.04, districtOnly: true },
+    { from: millDivision, to: millRear, head: 3.04, districtOnly: true },
+  ],
+  w1288648576: [
+    { from: millRear, to: millDivision, head: 3.04, districtOnly: true },
+    { from: millDivision, to: mill[1], head: 3.04, districtOnly: true },
+    { from: mill[1], to: green[0], head: 3.04, districtOnly: true },
+    { from: green[0], to: green[1], span: [0, 0.995], head: 3.04, districtOnly: true },
+  ],
+  // Montagu House. Keep the pier between Bubble Pop and ECCO,
+  // then follow ECCO around the chamfer into Sussex Street.
+  w147456518: [
+    { from: [191.03, -316.6], to: [207.34, -282.95], span: [0.021, 0.194], head: 3, districtOnly: true },
+    { from: [191.03, -316.6], to: [207.34, -282.95], span: [0.218, 0.355], head: 3.36, districtOnly: true },
+    { from: [191.03, -316.6], to: [207.34, -282.95], span: [0.377, 0.496], head: 3.42, districtOnly: true },
+    { from: [191.03, -316.6], to: [207.34, -282.95], span: [0.568, 0.794], head: 3.14, districtOnly: true },
+    { from: [191.03, -316.6], to: [207.34, -282.95], span: [0.811, 0.991], head: 3.06, districtOnly: true },
+    { from: [207.34, -282.95], to: [212.37, -285.62], span: [0.23, 0.77], head: 2.5, districtOnly: true },
+    { from: [212.37, -285.62], to: [218.39, -293.81], span: [0.035, 0.965], head: 3.06, districtOnly: true },
+  ],
+}
 
 const base = frontageLevels({
   w135595983: [books],
@@ -168,15 +205,10 @@ export const northSidneyPlates: Plate[] = [
       p.patch(house, 0, 0.404, 4.56, 15.65, [631, 158, 811, 218, 861, 810, 664, 789])
       for (const u of [0.404, 0.702])
         p.patch(house, u, u + 0.298, 4.56, 15.65, [681, 182, 811, 218, 861, 810, 719, 795])
-      for (const w of [house, sussex]) {
-        p.patch(w, 0, 1, 3.52, 4.56, [692, 804, 959, 823, 959, 902, 705, 879])
-        for (let i = 0; i < 3; i++)
-          p.patch(w, i / 3, (i + 1) / 3, 0, 3.52, [752, 883, 907, 897, 926, 1190, 762, 1202])
-      }
       p.patch(sussex, 0, 1, 4.56, 15.65, [209, 544, 403, 229, 387, 805, 168, 889])
       p.patch(entrance, 0, 1, 4.55, 15.65, [403, 229, 631, 158, 664, 789, 387, 805])
-      p.patch(entrance, 0, 1, 1.85, 4.55, [387, 805, 664, 789, 679, 1032, 368, 1052])
-      p.patch(entrance, 0, 1, 0, 1.85, [372, 936, 673, 924, 683, 1062, 365, 1071])
+      // Retain the carved Sidney House inscription above the shop.
+      p.patch(entrance, 0, 1, 3.61, 4.55, [387, 805, 664, 789, 669, 861, 381, 878])
     },
   },
   {
@@ -274,7 +306,6 @@ export const northSidneyPlates: Plate[] = [
     height: 639,
     gain: 1.6,
     paint(p) {
-      p.patch(lakeland, 0, 0.7, 0, 2.86, [702, 288, 834, 268, 831, 456, 707, 431], 0.072)
       p.patch(lakeland, 0.7, 1, 0, 2.86, [831, 269, 903, 262, 890, 460, 827, 460], 0.071)
       // Suspended two-sided sign, projected perpendicular to the glazing.
       const [a, b] = lakeland,
@@ -319,7 +350,7 @@ export const northSidneyPlates: Plate[] = [
     height: 720,
     gain: 1,
     paint(p) {
-      p.patch(tea, 0.5, 1, 0, 4.32, [1, 138, 397, 169, 398, 495, 1, 524])
+      p.patch(tea, 0.5, 1, 3, 4.32, [1, 138, 397, 169, 397, 256, 1, 242])
     },
   },
   {
@@ -347,15 +378,6 @@ export const northSidneyPlates: Plate[] = [
     },
   },
   {
-    file: 'travel',
-    wall: travel,
-    height: 720,
-    gain: 1.04,
-    paint(p) {
-      p.patch(travel, 0, 1, 0, 4, [302, 197, 896, 230, 894, 459, 299, 474])
-    },
-  },
-  {
     file: 'blue-boar',
     wall: travel,
     height: 720,
@@ -374,7 +396,8 @@ export const northSidneyPlates: Plate[] = [
     height: 720,
     gain: 1.04,
     paint(p) {
-      p.patch(fopp, 0, 1, 0, 4, [32, 181, 474, 269, 467, 438, 22, 449])
+      // Retain the red badge, lettering and granite above the window.
+      p.patch(fopp, 0, 1, 3.01, 4, [32, 181, 474, 269, 472, 325, 29, 281], 0.133)
     },
   },
   {
@@ -383,8 +406,8 @@ export const northSidneyPlates: Plate[] = [
     height: 720,
     gain: 1.16,
     paint(p) {
-      p.patch(hobbs, 0, 1, 0, 2.61, [440, 349, 602, 358, 604, 434, 438, 460])
-      p.patch(barclays, 0, 1, 0, 4, [612, 304, 711, 315, 709, 414, 617, 435])
+      // Keep the brown stone header over the separate timber door.
+      p.patch(barclays, 0.008, 0.119, 3.502, 3.896, [611, 312, 632, 316, 632, 329, 611, 326], 0.189)
     },
   },
   {
@@ -393,8 +416,7 @@ export const northSidneyPlates: Plate[] = [
     height: 640,
     gain: 1.11,
     paint(p) {
-      p.patch(hobbs, 0, 1, 2.61, 4, [474, 228, 647, 268, 647, 314, 474, 300])
-      p.patch(fopp, 0.031, 0.424, 0.24, 3.58, [46, 189, 191, 209, 190, 381, 51, 393], 0.06)
+      p.patch(hobbs, 0, 1, 3.01, 4, [474, 228, 647, 268, 647, 292, 474, 283], 0.133)
     },
   },
 ]
@@ -529,6 +551,7 @@ function details(k: Kit) {
   })
   at(books, (w) => waterstonesThreshold(k, w), 0)
   at(entrance, (w) => {
+    finisterreDoor(k, w)
     cap(w, 4.6, limestone, 0.39)
     posts(w, [0.1, 0.89], 4.53, limestone, 0.23)
     balcony(w * 0.5, 4.68, 1.72)
@@ -541,8 +564,7 @@ function details(k: Kit) {
       for (let x = 0.2; x < w; x += 0.32) k.box(x, 15.24, 0.223, 0.138, 0.226, 0.242, iron)
       cap(w, 11.99, 'stone:#946452')
       if (wall === entrance) return
-      k.box(w / 2, 4.02, 0.1, w, 1.03, 0.155, walnut)
-      k.sign(w / 2, 4.02, 0.183, w * 0.49, 0.78, 'Britannia', '#562524', '#faf5df')
+      finisterreWindows(k, w, wall === house)
       cap(w, 4.58, walnut, 0.33)
       posts(w, [0.005, 0.333, 0.667, 0.995], 3.59, walnut)
       for (let j = 0; j < 3; j++) {
@@ -550,7 +572,7 @@ function details(k: Kit) {
         for (const y of [4.66, 8.3, 12.06]) sill(x, y, 1.63, limestone)
       }
     })
-  at(house, (w) => sign(w * 0.22, 4, 'Britannia', '#7d2118', '#fffaf1'))
+  at(house, (w) => sign(w * 0.22, 4, 'FINISTERRE', '#26393f', '#fffaf1'))
   for (const wall of [cafe, passage, turn, coffee, ryman])
     at(wall, (w) => {
       cap(w, 3.786, iron, 0.304)
@@ -605,6 +627,7 @@ function details(k: Kit) {
         k.box(x, 0.176, 0.164, 0.168, 0.283, 0.261, greenPaint)
       }
     })
+  at(passage, (w) => marketCafe(k, w))
   at(coffee, (w) => sidneyCafe(k, w, 'entry'))
   at(turn, (w) => sidneyCafe(k, w, 'turn'))
   at(cafe, (w) => sidneyCafe(k, w, 'street'))
@@ -645,12 +668,11 @@ function details(k: Kit) {
     cap(w, 4.18, iron, 0.31)
     cap(w, 4, limestone, 0.26)
     const frame = 'metal:#554d45'
-    k.box(0.357 * w, 1.421, 0.091, 0.604 * w, 2.661, 0.026, 'shopWindow:#dda876')
+    lakelandStore(k, w)
     k.box(0.861 * w, 1.411, 0.086, 0.183 * w, 2.71, 0.026, 'shopWindow:#cfc9ba')
     posts(w, [0.046, 0.669, 0.97], 2.86, frame, 0.22)
-    k.box(w * 0.368, 0.154, 0.117, 0.63 * w, 0.221, 0.22, frame)
     k.box(w * 0.5, 2.859, 0.11, w, 0.119, 0.23, frame)
-    for (const u of [0.085, 0.323, 0.61]) {
+    for (const u of [0.085, 0.27, 0.61]) {
       k.box(w * u, 1.42, 0.121, 0.063, 2.69, 0.076, 'metal:#ba882e')
       k.box(w * u, 2.69, 0.149, 0.103, 0.094, 0.063, '!#ffda92')
     }
@@ -669,6 +691,7 @@ function details(k: Kit) {
       balcony(w * u, 7.94, 1.28)
     }
     posts(w, [0.012, 0.513, 0.992], 4.32, iron)
+    teaStore(k, w)
     sign(w - 0.25, 3.68, 'T4', '#0a9396', '#fff8ec', 0.62)
   })
   at(bank, (w) => {
@@ -692,7 +715,10 @@ function details(k: Kit) {
       pipes(w, 12.3)
       cap(w, 4, fascia, 0.344)
       if (wall === shoe) socktopus(k, w)
-      else cap(w, 3.149, fascia)
+      if (wall === travel) cavani(k, w)
+      if (wall === fopp) foppRecords(k, w)
+      if (wall === hobbs) trespass(k, w)
+      if (wall === barclays) no33(k, w)
       posts(w, [0.016, 0.986], 3.2, fascia)
       if (wall === travel) bikes(wall, w, 6)
       if (wall === hobbs || wall === barclays || wall === fopp)

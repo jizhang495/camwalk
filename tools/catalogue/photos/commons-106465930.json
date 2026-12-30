@@ -1,0 +1,100 @@
+{
+  "id": "commons-106465930",
+  "url": "https://commons.wikimedia.org/wiki/File:Troon_-_Cambridge_-_geograph.org.uk_-_2145864.jpg",
+  "page": 106465930,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/2145864"
+  ],
+  "photographer": "Sandy B",
+  "date": "2010-10-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "85e854e2b05cf8879ad156fa96b7dd7f71e174905789ef344fa71b8b71dde2a0",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Troon_-_Cambridge_-_geograph.org.uk_-_2145864.jpg",
+  "width": 480,
+  "height": 640,
+  "views": {
+    "shop-windows-05/troon-374": {
+      "name": "Troon, 16 King’s Parade",
+      "targets": [
+        "w1222243456"
+      ],
+      "cameraBlock": "B544",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [15.12,-84.23],
+        "view": [20.48,-83.305],
+        "heading": 99.79135586182122,
+        "pitch": 0.052,
+        "vfov": 56.05286221422311,
+        "zoom": 1.441527532385373,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 6.4745001697540285
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0f066636b569c656d6a6824f444cf47572ee066948bfd6c4fde45fdc35c5bb94",
+          "elevation": 4.794500169754029,
+          "at": "2026-12-30T22:40:15.849Z"
+        },
+        {
+          "version": "after",
+          "sha256": "272f964195c077a6ba4fe990b3489018ed0f76500214ef44d51ea6fff2d5cddc",
+          "elevation": 4.794500169754029,
+          "at": "2026-12-30T22:47:48.519Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "1bab680992dcceb4f34a8cb8b84d069a02c6bb0eb5a059b77354a48275825cd5",
+          "elevation": 4.794500169754029,
+          "at": "2026-12-30T23:43:07.379Z"
+        }
+      ],
+      "review": {
+        "observation": "The small nameplate, recessed glazed door and timber framing follow the October 2010 view. Hats, scarves, boots, handbags and the rail layout are illustrative."
+      }
+    },
+    "shop-windows-05/troon-374-ref": {
+      "name": "Troon, 16 King’s Parade",
+      "targets": [
+        "w1222243456"
+      ],
+      "cameraBlock": "B544",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "Historical view of Troon in October 2010. Twin dark display bays flank the inset doorway beneath the timbered upper walls. The clothing in the model is illustrative.",
+      "camera": {
+        "pos": [10.71,-84.01],
+        "view": [20.48,-83.305],
+        "heading": 94.12729097673025,
+        "pitch": 0.241,
+        "vfov": 78.77169607354689,
+        "zoom": 0.9346297361613362,
+        "viewSize": [720,960],
+        "eyeHeight": 1.68,
+        "eyeY": 6.485142957006566
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "706216228deee0a781904db73b289a08f799e9938d33a9112aaa6cbb639f7cab",
+          "elevation": 4.8051429570065665,
+          "at": "2026-12-30T23:39:04.146Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "15194fab918cdafaddef119a8a9f5125afb99de3a258231874dfe9745fe196d8",
+          "elevation": 4.8051429570065665,
+          "at": "2026-12-30T23:43:08.241Z"
+        }
+      ],
+      "review": {
+        "observation": "The small nameplate, recessed glazed door and timber framing follow the October 2010 view. Hats, scarves, boots, handbags and the rail layout are illustrative."
+      }
+    }
+  }
+}

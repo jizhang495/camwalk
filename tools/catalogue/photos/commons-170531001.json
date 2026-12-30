@@ -1,0 +1,63 @@
+{
+  "id": "commons-170531001",
+  "url": "https://commons.wikimedia.org/wiki/File:Peas_Hill_-_geograph.org.uk_-_7939613.jpg",
+  "page": 170531001,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7939613"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2024-11-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "4432e79c1dad1252fff227d389cb88e1175d35faddcfd68bd46cee405fb39da7",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Peas_Hill_-_geograph.org.uk_-_7939613.jpg/960px-Peas_Hill_-_geograph.org.uk_-_7939613.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-05/aromi-34": {
+      "name": "Aromi, 3 Peas Hill",
+      "targets": [
+        "w164853890"
+      ],
+      "cameraBlock": "B544",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The November 2024 view shows the yellow awnings beside Ark.",
+      "camera": {
+        "pos": [91.84,-54.05],
+        "view": [88.47,-51.84],
+        "heading": 236.74368439036982,
+        "pitch": 0.063,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 6.094812632799148
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "653f008453b546864173cfcc38b6cf65c06093ea488839991027560050a89142",
+          "elevation": 4.414812632799149,
+          "at": "2026-12-30T22:40:07.057Z"
+        },
+        {
+          "version": "after",
+          "sha256": "fc3bb8c65492ae4ef467a2f0cdd2939b9659383389e7c53764bdc27dd6dbd495",
+          "elevation": 4.414812632799149,
+          "at": "2026-12-30T22:47:40.476Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "ec4721b3b27238c62d27685ddf187fd330d023e98a6995c04821c2717f8d96f4",
+          "elevation": 4.414812632799149,
+          "at": "2026-12-30T23:46:29.956Z"
+        }
+      ],
+      "review": {
+        "observation": "Navy gelateria with yellow awnings, a two-row chilled case, stacked cones, cup shelves and raised macaron trays. Bay dimensions, stock and the position of the side counter are estimates."
+      }
+    }
+  }
+}

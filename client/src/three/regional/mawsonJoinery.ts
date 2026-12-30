@@ -91,13 +91,13 @@ export function camber(tint = white, height = 0.3, rise = 0.085): Head {
   }
 }
 
-export function sashes(k: Kit, o: Opening, bars: Bars = 1, paint = joinery, blind = 0) {
+export function sashes(k: Kit, o: Opening, bars: Bars = 1, paint = joinery, blind = 0, tint?: string) {
   const { x, w, sill, head, depth } = o,
     h = head - sill,
     mid = (sill + head) / 2,
     z = -depth
-  panel(k, x, mid + h / 4, z + 0.026, w, h / 2, upper, 0.96, 0.6)
-  panel(k, x, mid - h / 4, z + 0.006, w, h / 2, lower, 0.96, 0.9)
+  panel(k, x, mid + h / 4, z + 0.026, w, h / 2, tint ?? upper, 0.96, 0.6)
+  panel(k, x, mid - h / 4, z + 0.006, w, h / 2, tint ?? lower, 0.96, 0.9)
   if (blind) panel(k, x, head - blind / 2, z + 0.031, w - 0.1, blind, '#b4ad9d', 0.86, 0.6)
   for (const s of [-1, 1]) {
     k.box(x + s * (w / 2 - 0.028), mid, z + 0.034, 0.056, h, 0.072, paint)
@@ -127,13 +127,13 @@ export function sash(
   sill: number,
   w: number,
   h: number,
-  { bars = 1, head, paint, sill: stone = white, depth = 0.11, blind }: Style = {}
+  { bars = 1, head, paint, sill: stone = white, depth = 0.11, blind, glass }: Style = {}
 ): Part {
   const hole = opening(x, w, sill, sill + h, depth)
   return {
     hole,
     draw(k) {
-      sashes(k, hole, bars, paint, blind)
+      sashes(k, hole, bars, paint, blind, glass)
       k.box(x, sill - 0.045, 0.045 - depth / 2, w + 0.2, 0.09, depth + 0.1, stone)
       head?.(k, x, sill + h, w)
     },

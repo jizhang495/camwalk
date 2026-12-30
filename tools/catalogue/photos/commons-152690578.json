@@ -1,0 +1,105 @@
+{
+  "id": "commons-152690578",
+  "url": "https://commons.wikimedia.org/wiki/File:Mill_Road_revisited_(28)_-_geograph.org.uk_-_6713631.jpg",
+  "page": 152690578,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6713631"
+  ],
+  "photographer": "Keith Edkins",
+  "date": "2020-12-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "67196f2ab0ab52f7d214c0d423b38c9debba4b2a53b6c100376865fbed52eb83",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Mill_Road_revisited_%2828%29_-_geograph.org.uk_-_6713631.jpg/960px-Mill_Road_revisited_%2828%29_-_geograph.org.uk_-_6713631.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-05/cam-cycles-332": {
+      "name": "Cam Cycles, 92 Mill Road",
+      "targets": [
+        "w135028958"
+      ],
+      "cameraBlock": "B586",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1347.93,432.43],
+        "view": [1341.396,440.521],
+        "heading": 218.92309285902283,
+        "pitch": 0.1382,
+        "vfov": 54.533415194194305,
+        "zoom": 1.4887907301685,
+        "viewSize": [960,720],
+        "eyeHeight": 1.68,
+        "eyeY": 11.770406569242475
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "16c2917ba53c993543307500179d92859ed619ddc16f8def657bd1ff908d944c",
+          "elevation": 10.090406569242475,
+          "at": "2026-12-30T22:45:48.804Z"
+        },
+        {
+          "version": "after",
+          "sha256": "a24d8ea1a43a296441953de4a44fdfa0d9b4088cee30b26210714101e8413237",
+          "elevation": 10.090406569242475,
+          "at": "2026-12-30T22:50:36.635Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "725d987056211d8fb4bccd7cb1f78671d1f3bfadbf9f43eac98981c53a2dec72",
+          "elevation": 10.090406569242475,
+          "at": "2026-12-30T23:43:50.392Z"
+        }
+      ],
+      "review": {
+        "observation": "The silvery transfer and spare rims follow the right-hand shop in the 2020 view. Two spoked bicycles stand in the window, with the repair stand offset towards the angled return. The helmets, workbench and equipment layout are estimated."
+      }
+    },
+    "shop-windows-05/hungarian-soul-333": {
+      "name": "Hungarian Soul, 94 Mill Road",
+      "targets": [
+        "w135029005"
+      ],
+      "cameraBlock": "B586",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The restaurant on the left has an earlier name.",
+      "camera": {
+        "pos": [1347.93,432.43],
+        "view": [1341.396,440.521],
+        "heading": 218.92309285902283,
+        "pitch": 0.1382,
+        "vfov": 54.533415194194305,
+        "zoom": 1.4887907301685,
+        "viewSize": [960,720],
+        "eyeHeight": 1.68,
+        "eyeY": 11.770406569242475
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "16c2917ba53c993543307500179d92859ed619ddc16f8def657bd1ff908d944c",
+          "elevation": 10.090406569242475,
+          "at": "2026-12-30T22:45:48.805Z"
+        },
+        {
+          "version": "after",
+          "sha256": "a24d8ea1a43a296441953de4a44fdfa0d9b4088cee30b26210714101e8413237",
+          "elevation": 10.090406569242475,
+          "at": "2026-12-30T22:50:36.636Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "725d987056211d8fb4bccd7cb1f78671d1f3bfadbf9f43eac98981c53a2dec72",
+          "elevation": 10.090406569242475,
+          "at": "2026-12-30T23:43:50.393Z"
+        }
+      ],
+      "review": {
+        "observation": "The historic Little Petra fascia, door menu, window notices, timber bar and hanging lamps follow the photographed café. A window bar was also recorded at Hungarian Soul in July 2026 at https://cambridgefoodies.me.uk/2026/07/29/hungarian-soul-mill-roads-first-hungarian-cafe/. The framed prints, café fittings and stock are estimated."
+      }
+    }
+  }
+}

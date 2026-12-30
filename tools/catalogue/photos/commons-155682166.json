@@ -48,6 +48,138 @@
           "when": "2026-12-27T18:46:24.663Z"
         }
       ]
+    },
+    "shop-windows-05/clinica-166": {
+      "name": "Clinica, 3–4 Sussex Street",
+      "targets": [
+        "w13863738"
+      ],
+      "cameraBlock": "B500",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [236.807,-300.035],
+        "view": [240.144,-296.781],
+        "heading": 134.278516409928,
+        "pitch": 0.019,
+        "vfov": 66,
+        "zoom": 1.1815799445781747,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 4.723431241810322
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "59eaecc035f7b05894bc3adb8f6d2c8790c1ba2ba907228175adbcda5f70da94",
+          "elevation": 3.043431241810322,
+          "at": "2026-12-30T22:40:32.198Z"
+        },
+        {
+          "version": "after",
+          "sha256": "ed6ff16f6808b1112d52e518fc6c92e0a8080a1147821b688830cb719f2b1b7f",
+          "elevation": 3.043431241810322,
+          "at": "2026-12-30T22:48:03.245Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "0eaa558def779573e891c89e012d684b15f1238a209c7c9e871a36b0a1e61d1c",
+          "elevation": 3.043431241810322,
+          "at": "2026-12-30T23:50:18.212Z"
+        }
+      ],
+      "review": {
+        "observation": "Gold-capped skincare pumps, boxed stands and pink seating face the gallery. A slatted screen shields the treatment area. The bay follows the Sussex shop order, with door and furniture positions estimated."
+      }
+    },
+    "shop-windows-05/dogfish-167": {
+      "name": "Dogfish, 5–7 Sussex Street",
+      "targets": [
+        "w13863738"
+      ],
+      "cameraBlock": "B500",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [242.166,-306.599],
+        "view": [244.765,-302.515],
+        "heading": 147.52789993819442,
+        "pitch": 0.019,
+        "vfov": 66,
+        "zoom": 1.1815799445781747,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 4.6646374942660325
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bf10a9153f08f2102c4f7eb5f86cec38e3d86ee0f15755995ff825ed76a2ce5c",
+          "elevation": 2.9846374942660328,
+          "at": "2026-12-30T22:40:33.078Z"
+        },
+        {
+          "version": "after",
+          "sha256": "bd86f18e927c665d5e0dfdcade98b67e3d822e28a31c7e660a2eb08b847dfb92",
+          "elevation": 2.9846374942660328,
+          "at": "2026-12-30T22:48:04.064Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "160fa5b35c9d198394e4548419742d674dc743490d172d9c16f1cefb4c37d511",
+          "elevation": 2.9846374942660328,
+          "at": "2026-12-30T23:50:16.449Z"
+        }
+      ],
+      "review": {
+        "observation": "The retained Dogfish door separates low jacket and Breton stands from stepped trainer shelves. The stock arrangement, coat rails and knitwear table are inferred."
+      }
+    },
+    "shop-windows-05/ricci-rizzo-168": {
+      "name": "Ricci Rizzo, 8 Sussex Street",
+      "targets": [
+        "w13863738"
+      ],
+      "cameraBlock": "B500",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [245.448,-310.819],
+        "view": [249.386,-308.249],
+        "heading": 123.12909103186314,
+        "pitch": 0.019,
+        "vfov": 66,
+        "zoom": 1.1815799445781747,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 4.62401246279478
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "81db7bf45f567048f43b2bfa4339aeae46af27c58db1efdaa3525e04b7adc810",
+          "elevation": 2.94401246279478,
+          "at": "2026-12-30T22:40:34.948Z"
+        },
+        {
+          "version": "after",
+          "sha256": "f1adc1fcb6d69f5889402e87cb25dcd3e06900f2116e85a50444703e5428ecfa",
+          "elevation": 2.94401246279478,
+          "at": "2026-12-30T22:48:06.207Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "8395865485c1df0d9ee6e295a51cc8c0fd4bd22540fab39e6dfc70c4174ae0f3",
+          "elevation": 2.94401246279478,
+          "at": "2026-12-30T23:50:15.586Z"
+        }
+      ],
+      "review": {
+        "observation": "Two styling stations face a shampoo and towel shelf on the splayed wall. White basins and leather seating follow salon photography. Exact layout and window lettering are estimated."
+      }
     }
   }
 }

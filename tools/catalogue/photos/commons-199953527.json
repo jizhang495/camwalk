@@ -1,0 +1,60 @@
+{
+  "id": "commons-199953527",
+  "url": "https://commons.wikimedia.org/wiki/File:1402090_II_70_Trumpington_Street_Cambridge_20260523_0003.jpg",
+  "page": 199953527,
+  "photographer": "Tilman2007",
+  "date": "2026-05-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "3df73f14d9f54a0f9f1a9f72977602209b1c2d8dec0d91248749a76a0be6ffaa",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/1402090_II_70_Trumpington_Street_Cambridge_20260523_0003.jpg/960px-1402090_II_70_Trumpington_Street_Cambridge_20260523_0003.jpg",
+  "width": 960,
+  "height": 1440,
+  "views": {
+    "shop-windows-05/samuel-smiley-521": {
+      "name": "Samuel Smiley, 68–69 Trumpington Street",
+      "targets": [
+        "w157588882"
+      ],
+      "cameraBlock": "B565",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The pale shopfront is beside the darker shop in the foreground.",
+      "camera": {
+        "pos": [16.466,149.339],
+        "view": [6.891,148.497],
+        "heading": 275.02551081614763,
+        "pitch": 0.077,
+        "vfov": 64.4622729380787,
+        "zoom": 1.21702734291552,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.3966312025189405
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e638fb1e45d356ddb1cd66a13f2308aa7dcb827d3a9fc233ef193d427e860b47",
+          "elevation": 3.7166312025189407,
+          "at": "2026-12-30T22:41:16.620Z"
+        },
+        {
+          "version": "after",
+          "sha256": "72ae29c1f8032935c54c99753c7b64c49a0c13252f9531322d0f6c40e02005d9",
+          "elevation": 3.7166312025189407,
+          "at": "2026-12-30T22:48:54.377Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "790452973cb9cb461d58faa645578202fe280b83ee3a7cf2f6099a68ce32bf96",
+          "elevation": 3.7166312025189407,
+          "at": "2026-12-30T23:50:53.251Z"
+        }
+      ],
+      "review": {
+        "observation": "The mint and dark surrounds retain the arched lights and half-columns. Sweatshirt forms now sit between the glazing bars, with folded stock on the sill, mug shelves and a postcard rack. Stock and fittings are illustrative. The May 2026 photograph covers part of the range."
+      }
+    }
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "id": "commons-173942304",
+  "url": "https://commons.wikimedia.org/wiki/File:DoTCoM_Living,_Fitzroy_Street_-_geograph.org.uk_-_1681986.jpg",
+  "page": 173942304,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/1681986"
+  ],
+  "photographer": "Keith Edkins",
+  "date": "2010-01-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "f8f61d70b8ca79cd7ad578e34357ef8ebebf0f5078d6780a23cc99a0d77bafab",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/b/bf/DoTCoM_Living%2C_Fitzroy_Street_-_geograph.org.uk_-_1681986.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "shop-windows-05/each-114": {
+      "name": "EACH, 32 Fitzroy Street",
+      "targets": [
+        "w1037979574"
+      ],
+      "cameraBlock": "B483",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [925.787,-304.7],
+        "view": [925.687,-298.338],
+        "heading": 180.90051967310347,
+        "pitch": 0,
+        "vfov": 58.864393947719364,
+        "zoom": 1.359998516209479,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.972487403959043
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "92ba63d48c4c8a512fd3ac40e04c3910e19ceeb32bd3aa3c8747d662de8ea99b",
+          "elevation": 7.2924874039590435,
+          "at": "2026-12-30T22:42:22.809Z"
+        },
+        {
+          "version": "after",
+          "sha256": "30d72e748643f0e1d9b786297bba543fe8a638691e503874ff6c749c3b2adaae",
+          "elevation": 7.2924874039590435,
+          "at": "2026-12-30T22:50:08.691Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "819972f1b0fefce498165d15e40e25538ef158f01203268ba182bf3f44814876",
+          "elevation": 7.2924874039590435,
+          "at": "2026-12-30T23:49:06.867Z"
+        }
+      ],
+      "review": {
+        "observation": "The photograph predates the charity shop fit-out. Estimated stock includes a book rack along the angled wall, coats on rails and a handbag on folded clothes between the mannequins."
+      }
+    },
+    "shop-windows-05/itech-115": {
+      "name": "iTech, 34 Fitzroy Street",
+      "targets": [
+        "w1037979574"
+      ],
+      "cameraBlock": "B483",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [931.818,-303.954],
+        "view": [931.416,-298.627],
+        "heading": 184.31562394177584,
+        "pitch": 0,
+        "vfov": 58.864393947719364,
+        "zoom": 1.359998516209479,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 9.113231132149702
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c53a8a570a08230775cb68e62889fba3fbc15bb90a53c5959abfd2f061b71a3f",
+          "elevation": 7.433231132149702,
+          "at": "2026-12-30T22:42:21.321Z"
+        },
+        {
+          "version": "after",
+          "sha256": "59d15bbfee9caeadefca3090ad89ca7b2be15c96f9b39dbe5f26c263d2010702",
+          "elevation": 7.433231132149702,
+          "at": "2026-12-30T22:50:07.158Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "5762d9b0e536b9cd6a43efa4782c4fca03f44729a1845c52cce268417f1eae51",
+          "elevation": 7.433231132149702,
+          "at": "2026-12-30T23:49:05.357Z"
+        }
+      ],
+      "review": {
+        "observation": "The photograph shows an earlier frontage. Tagged phone displays, grouped cases, boxed cables and a repair desk at the rear of the smaller bay are estimated."
+      }
+    },
+    "shop-windows-05/grape-tree-116": {
+      "name": "Grape Tree, 36 Fitzroy Street",
+      "targets": [
+        "w1037979575"
+      ],
+      "cameraBlock": "B483",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The cropped bay beside DoTCoM Living predates the current fit-out.",
+      "camera": {
+        "pos": [937.165,-305.662],
+        "view": [938.202,-299.017],
+        "heading": 171.1301253183526,
+        "pitch": 0,
+        "vfov": 58.864393947719364,
+        "zoom": 1.359998516209479,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 9.225290504723787
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b40c1fae6037f95a7c8a7398998bc463d2bee8e351ad1b845267f200df1e5d9d",
+          "elevation": 7.545290504723788,
+          "at": "2026-12-30T22:42:20.519Z"
+        },
+        {
+          "version": "after",
+          "sha256": "dcbe1750727ef522a1527702a7179a88f1e01ff2803b3a8b87716f36d5e05013",
+          "elevation": 7.545290504723788,
+          "at": "2026-12-30T22:50:06.360Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "3da435988f1782c4b8faaf2e8b59551fbff7f993980912a71cb42d953831847f",
+          "elevation": 7.545290504723788,
+          "at": "2026-12-30T23:49:04.546Z"
+        }
+      ],
+      "review": {
+        "observation": "The photograph shows part of the earlier frontage. Estimated nut, seed and dried fruit displays face the windows, with packet shelves along the tapering walls."
+      }
+    }
+  }
+}

@@ -1,6 +1,7 @@
 import type { Kit } from './kit'
 import { panel, sheet, stroke, type Point } from './blocks/botolphMasonry'
 import { windowGlass } from './wallPanel'
+import { counter, lining } from './blocks/displayJoinery'
 
 // Foster's Bank, w229676053, M&S to the turn at the pale annexe. Alan Hughes
 // (Geograph 7209853) shows the closed doors. Verbcatcher's Sidney Street view
@@ -75,12 +76,14 @@ function arcade(k: Kit, x: number, seed: number) {
   const r = 0.466,
     spring = 3.105,
     depth = 0.035
-  const glass = ['glass:#505258', 'glass:#3e4449', 'glass:#5a6061'][seed % 3]
+  const glass = 'plateGlass:#778c90'
   roundHead(k, x, spring, r, depth, glass)
-  windowGlass(k, x, 2.16, depth, 2 * r, 1.89, seed, true, glass)
+  panel(k, x, 2.16, depth, 2 * r, 1.89, glass)
+  k.box(x, 1.191, -0.083, 2 * r, 0.046, 0.413, stone)
   if (seed % 3 !== 1) {
-    const drop = seed % 3 ? 0.46 : 0.24
+    const drop = seed % 3 ? 0.543 : 0.361
     panel(k, x, 1.21 + drop / 2, depth + 0.012, 2 * r, drop, '#babdb4', 0.68, 0.91)
+    panel(k, x, 1.21 + drop, depth + 0.016, 2 * r, 0.021, '#928c7e')
   }
   k.box(x, 2.29, 0.081, 0.946, 0.056, 0.079, '#e9dfcd')
   for (const s of sides) {
@@ -193,10 +196,67 @@ function gable(k: Kit, x: number) {
   }
 }
 
+// A shallow view of the consultation desks behind the four pairs of
+// arched windows. The tall banking hall farther back is out of sight.
+function bankingRoom(k: Kit, bays: number[]) {
+  const walnut = '#573c2d'
+  const green = '#1c5946'
+  const brass = 'metal:#c8a263'
+  const centre = (bays[0] + bays[3]) / 2
+  const span = bays[3] - bays[0] + 2.548
+  k.at(centre, 0.237, 0.026, 0, () => lining(k, span, 3.424, 5.823, '#b9a688', '#605349'))
+  k.box(centre, 0.59, -0.119, span, 1.194, 0.259, walnut)
+  // Return the walnut panelling behind the end arches. The picture
+  // rail lines up with the brass trim behind the consultation desks.
+  for (const s of sides) {
+    k.at(centre + s * (span / 2 - 0.057), 0, -2.793, (-s * Math.PI) / 2, () => {
+      k.box(0, 1.381, 0, 5.363, 2.342, 0.049, walnut)
+      k.box(0, 2.514, 0.043, 5.363, 0.116, 0.106, walnut)
+      panel(k, 0, 2.447, 0.099, 5.363, 0.018, brass)
+      for (let j = -2; j <= 2; j++) {
+        const u = j * 1.056
+        panel(k, u, 1.457, 0.03, 0.951, 1.891, '#795439', 0.54, 0.92)
+        panel(k, u, 1.457, 0.035, 0.872, 1.8, walnut, 0.62, 0.95)
+        if (j % 2) {
+          k.box(u, 1.979, 0.053, 0.155, 0.336, 0.057, brass)
+          k.box(u, 1.895, 0.138, 0.031, 0.032, 0.171, brass)
+          k.cyl(u, 2.022, 0.196, 0.074, 0.102, 0.231, 'light:#ffe6b8', 8)
+        }
+      }
+    })
+  }
+  for (const [i, x] of bays.entries()) {
+    k.box(x, 1.381, -5.718, 3.024, 2.342, 0.069, walnut)
+    for (const s of sides) k.box(x + s * 1.53, 1.926, -5.61, 0.173, 3.431, 0.229, walnut)
+    k.box(x, 2.514, -5.602, 3.11, 0.116, 0.237, walnut)
+    k.box(x, 2.448, -5.473, 3.091, 0.018, 0.019, brass)
+    k.box(x, 3.178, -2.754, 0.024, 0.94, 0.024, brass)
+    k.cyl(x, 2.727, -2.754, 0.036, 0.141, 0.106, brass, 12)
+    k.ball(x, 2.586, -2.754, 0.147, 0.16, 0.147, 'light:#ffe6b8')
+    k.at(x, 0.237, -3.51, 0, () => counter(k, 2.632, walnut, '#dac89f'))
+    k.box(x - 0.57, 1.352, -3.427, 0.311, 0.398, 0.072, green, -0.169)
+    k.box(x - 0.57, 1.416, -3.363, 0.242, 0.207, 0.016, '#e3d7bc', -0.169)
+    for (const s of sides) {
+      const u = x + s * 0.57
+      k.box(u, 0.53, -1.697, 0.559, 0.586, 0.561, walnut)
+      k.box(u, 0.824, -1.697, 0.601, 0.145, 0.631, green)
+      k.box(u, 1.08, -1.404, 0.596, 0.635, 0.121, green, 0.067)
+    }
+    if (i === 1 || i === 2) k.sign(x, 1.992, -5.667, 2.167, 0.438, 'LLOYDS BANK', green, '#e9dfc6')
+    else {
+      k.box(x, 1.944, -5.663, 1.493, 0.853, 0.059, brass)
+      k.box(x, 1.944, -5.631, 1.407, 0.786, 0.018, green)
+      for (let j = 0; j < 4; j++)
+        panel(k, x - 0.079, 2.12 - j * 0.107, -5.616, 0.934 - j * 0.069, 0.02, '#efe9d4')
+    }
+  }
+}
+
 function bankWindows(k: Kit, width: number, end: number) {
   sheet(k, [0, -0.031, 0], [0, -0.031, face], [0, 11.53, face], [0, 11.53, 0], shade)
   sheet(k, [width, -0.031, face], [width, -0.031, 0], [width, 11.49, 0], [width, 11.49, face], shade)
   const bays = [0.12, 0.321, 0.482, 0.679].map((u) => u * width)
+  bankingRoom(k, bays)
   panel(k, end / 2, 0.588, face, end, 1.238, stone, 0.58, 0.95)
   for (const y of [0.48, 1.161]) k.box(end / 2, y, 0.134, end, 0.092, 0.239, stone)
   let left = 0

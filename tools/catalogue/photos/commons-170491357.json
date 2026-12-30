@@ -1,0 +1,104 @@
+{
+  "id": "commons-170491357",
+  "url": "https://commons.wikimedia.org/wiki/File:Sidney_Street,_Cambridge_-_geograph.org.uk_-_7935787.jpg",
+  "page": 170491357,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7935787"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2024-11-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "acd702678b07c727cf65b1a50859621ed7a612b619dcc9da4ac3b52493e17d51",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Sidney_Street%2C_Cambridge_-_geograph.org.uk_-_7935787.jpg/960px-Sidney_Street%2C_Cambridge_-_geograph.org.uk_-_7935787.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "shop-windows-05/trespass-543": {
+      "name": "Trespass, 36 Sidney Street",
+      "targets": [
+        "w13864475"
+      ],
+      "cameraBlock": "B473",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [159.88,-363.464],
+        "view": [146.132,-371.574],
+        "heading": 300.5365239757315,
+        "pitch": 0.044,
+        "vfov": 44.43339568497464,
+        "zoom": 1.8787121118792975,
+        "viewSize": [960,640],
+        "eyeHeight": 1.68,
+        "eyeY": 6.010400166332722
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d900b97976a2bdedbcabf0b03aa608bbb20f9dcd43bbe2fd8a87b7bcfcb63138",
+          "elevation": 4.330400166332722,
+          "at": "2026-12-30T22:39:40.958Z"
+        },
+        {
+          "version": "after",
+          "sha256": "6a589ad9c7dad83a61d610178f7bd979da83cd75ed273090347feb2964d76f7b",
+          "elevation": 4.330400166332722,
+          "at": "2026-12-30T22:47:10.536Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "92c467daaaba3585a45347ab557a235cb5a1af94601f1157e67cf69d4a9787a0",
+          "elevation": 4.330400166332722,
+          "at": "2026-12-30T23:46:06.386Z"
+        }
+      ],
+      "review": {
+        "observation": "The cobalt surround, projecting sign, recessed entrance and track lights follow the November 2024 view. The two jacket displays, rucksacks, side shelves of folded fleece and boot boxes, rails and counter positions are estimated."
+      }
+    },
+    "shop-windows-05/fopp-544": {
+      "name": "Fopp, 37 Sidney Street",
+      "targets": [
+        "w13864475"
+      ],
+      "cameraBlock": "B473",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [159.88,-363.464],
+        "view": [146.132,-371.574],
+        "heading": 300.5365239757315,
+        "pitch": 0.044,
+        "vfov": 44.43339568497464,
+        "zoom": 1.8787121118792975,
+        "viewSize": [960,640],
+        "eyeHeight": 1.68,
+        "eyeY": 6.010400166332722
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d900b97976a2bdedbcabf0b03aa608bbb20f9dcd43bbe2fd8a87b7bcfcb63138",
+          "elevation": 4.330400166332722,
+          "at": "2026-12-30T22:39:40.961Z"
+        },
+        {
+          "version": "after",
+          "sha256": "6a589ad9c7dad83a61d610178f7bd979da83cd75ed273090347feb2964d76f7b",
+          "elevation": 4.330400166332722,
+          "at": "2026-12-30T22:47:10.540Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "92c467daaaba3585a45347ab557a235cb5a1af94601f1157e67cf69d4a9787a0",
+          "elevation": 4.330400166332722,
+          "at": "2026-12-30T23:46:06.388Z"
+        }
+      ],
+      "review": {
+        "observation": "The red badge, granite façade, left entrance and large hanging release posters follow the November 2024 photograph. The doors are shut. Original geometric sleeve designs, stepped record bins and rear CD shelves approximate the display."
+      }
+    }
+  }
+}

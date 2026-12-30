@@ -1,15 +1,25 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Laurie & McConnal building",
       "address": "17 Fitzroy Street, Cambridge",
       "source": "https://britishlistedbuildings.co.uk/101392720-laurie-and-mcconnal-store-cambridge",
       "windows": "Grade II, list entry 1392720: department store of 1903 by R. Frank Atkinson. Seven bays, a segmental pediment over the middle three, four dormers and a timber lantern. Openings and stonework follow the photographs of 22 February 2008 and 15 October 2023. https://www.geograph.org.uk/photo/710537 https://www.geograph.org.uk/photo/7627227"
+    },
+    {
+      "name": "Sports Direct",
+      "address": "17 Fitzroy Street",
+      "source": "https://www.geograph.org.uk/photo/7627227"
     }
   ],
   "issues": [
     "The board over the door is blank. A shop had closed here on 15 October 2023 and no later photograph of the lettering was found.",
     "The survey shows the lantern to at least 20.4 m. The height of its finial, the rear windows, the roof plant and the goods in the windows are estimates.",
-    "The list entry describes a late twentieth-century stair tower at the back. Its place and height come from the 2022 survey."
-  ]
+    "The list entry describes a late twentieth-century stair tower at the back. Its place and height come from the 2022 survey.",
+    "Sports Direct — The October 2023 photograph shows white safety marks on the glass before Sports Direct took over. The football and training displays, shoe stands, kit rails and footwear wall behind the till are estimates."
+  ],
+  "photoViews": ["commons-164539426#shop-windows-05/sports-direct-101"]
 }

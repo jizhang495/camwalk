@@ -40,6 +40,7 @@ import {
   type Point,
   type Quad,
 } from '../regional/millTenisonShops'
+import { menuPanel, mezze, planter } from '../regional/millTenisonDisplays'
 import type { BuildingDetail } from './types'
 
 // 70 Mill Road, at the Mawson Road corner. The two small-paned oriels rest on
@@ -263,15 +264,64 @@ function shop(k: Kit, w: number, skew: number) {
   k.box(-1.75, 0.55, -3.5, 0.7, 1.05, 4.4, '#33302e')
   k.box(-1.75, 1.1, -3.5, 0.78, 0.05, 4.5, '#9b8a73')
   for (const z of [-2.2, -3.3, -4.4])
-    k.at(l + 0.24, 0, z, Math.PI / 2, () => {
-      k.box(0, 2.2, 0, 0.9, 0.5, 0.05, '#1c1b1b')
-      k.box(0, 2.2, 0.03, 0.82, 0.42, 0.01, 'light:#c98a4e')
-    })
-  for (const z of [-1.4, -3.2, -5]) table(k, 0.95, z)
-  for (const [i, x] of [0.75, 1.15, 1.55, 1.95].entries()) {
-    k.cyl(x, 0.86, -0.24, 0.1, 0.075, 0.19, '#a9583c', 9)
-    k.ball(x, 1.13 + (i % 2) * 0.07, -0.24, 0.18, 0.24, 0.16, 'grass:#57743d')
+    k.at(l + 0.24, 0, z, Math.PI / 2, () => menuPanel(k, 0, 2.2, 0, 0.94, 'light:#e69543'))
+  // Stainless trays beneath the sneeze guard, in view from Mawson Road.
+  const steel = 'metal:#bac1c3'
+  for (const [i, tint] of ['#94a855', '#bd5036', '#e6d8b0', '#773952', '#a38054'].entries()) {
+    const z = -2.48 - i * 0.48
+    k.box(-1.71, 1.172, z, 0.418, 0.094, 0.465, steel)
+    k.box(-1.71, 1.224, z, 0.378, 0.012, 0.42, tint)
   }
+  for (const z of [-2.21, -4.67]) k.box(-1.417, 1.33, z, 0.031, 0.41, 0.03, steel)
+  k.box(-1.417, 1.33, -3.44, 0.01, 0.4, 2.43, 'plateGlass:#bdd0d6')
+  k.box(-1.55, 1.549, -3.44, 0.31, 0.028, 2.49, steel)
+  // Both spits sit against one hood, aligned with the Mill Road door.
+  k.box(-0.73, 0.49, -6.5, 2.01, 0.93, 0.64, steel)
+  k.box(-0.73, 1.472, -6.76, 2.01, 1.034, 0.09, '#3b302a')
+  k.box(-0.73, 2.57, -6.57, 0.688, 0.72, 0.483, steel)
+  k.box(-0.73, 2.1, -6.5, 2.08, 0.222, 0.66, steel)
+  for (const x of [-1.17, -0.29]) {
+    for (const u of [-0.14, 0, 0.14]) panel(k, x + u, 1.478, -6.707, 0.076, 0.76, 'light:#eb6d37')
+    k.cyl(x, 1.472, -6.423, 0.019, 0.019, 1.034, steel, 6)
+    k.cyl(x, 0.97, -6.423, 0.225, 0.225, 0.03, steel, 10)
+    for (let i = 0; i < 4; i++)
+      k.cyl(
+        x,
+        1.19 + i * 0.17,
+        -6.423,
+        0.144 + i * 0.025,
+        0.114 + i * 0.025,
+        0.17,
+        x < -1 ? '#a96b3f' : '#904431',
+        9
+      )
+  }
+  for (const z of [-1.4, -3.2, -5]) table(k, 0.95, z)
+  mezze(k, 0.95, -1.4, '#dba557')
+  mezze(k, 0.95, -5, '#698a47')
+  // The December 2020 photo shows mixed sizes of terracotta pots on
+  // the right. Keep the paper menus to the sides of the clear door.
+  k.box(1.35, 0.747, -0.267, 1.68, 0.045, 0.488, '#91633a')
+  for (const [i, x] of [0.748, 1.207, 1.552, 1.965].entries())
+    planter(k, x, 0.77, -0.277, [0.15, 0.093, 0.109, 0.133][i], [5, 1, 3, 5][i], [0.648, 0, 0.235, 0.375][i])
+  for (const [x, y] of [
+    [-0.737, 1.551],
+    [0.547, 1.061],
+  ]) {
+    panel(k, x, y, -0.055, 0.264, 0.389, '#e5e8df')
+    panel(k, x, y + 0.139, -0.049, 0.226, 0.052, '#47728c')
+    for (let j = 0; j < 6; j++)
+      panel(k, x, y + 0.064 - 0.039 * j, -0.049, j % 3 ? 0.186 : 0.216, 0.012, '#697480')
+  }
+  // Condiment bottles and a short stack of folded takeaway cartons.
+  for (const [i, x] of [-1.962, -1.813, -1.664].entries()) {
+    const paint = ['#bc3528', '#efe6ce', '#d78d35'][i]
+    k.cyl(x, 1.24, -1.555, 0.061, 0.054, 0.23, paint, 7)
+    k.cyl(x, 1.397, -1.555, 0.012, 0.052, 0.084, paint, 7)
+    panel(k, x, 1.246, -1.493, 0.073, 0.057, '#ece8d9')
+  }
+  for (let j = 0; j < 3; j++)
+    k.box(-1.819, 1.157 + j * 0.064, -1.933, 0.457, 0.063, 0.326, j % 2 ? '#b0885a' : '#cdaf80')
   for (const [x, z] of [
     [-0.4, -1.2],
     [-0.4, -3.4],

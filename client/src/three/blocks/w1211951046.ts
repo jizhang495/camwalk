@@ -1,4 +1,6 @@
 import type { Kit } from '../kit'
+import { bistro, counter, lining, shelves as stockShelves } from './displayJoinery'
+import { espresso, taperedRoom } from './marketStreetDisplays'
 import type { BuildingDetail } from './types'
 
 // Market Street, looking south from the former WHSmith. Seven bays at 19–21.
@@ -73,9 +75,8 @@ function upper(k: Kit, w: number, h: number, bays: number, painted: boolean, end
   k.box(0, h, 0.117, w + 0.031, 0.083, 0.363, '#82796d')
 }
 
-function casework(k: Kit, w: number, paint: string, fascia: string, room: string, depth = 0.023) {
-  k.box(0, 1.524, depth, w, 3.048, 0.09, room)
-  k.box(0, 0.058, 0.183, w, 0.116, 0.394, reveal)
+function casework(k: Kit, w: number, paint: string, fascia: string) {
+  k.box(0, -0.102, 0.183, w, 0.436, 0.394, reveal)
   for (const s of sides) {
     const x = s * (w / 2 - 0.114)
     k.box(x, 1.748, 0.196, 0.228, 3.496, 0.392, paint)
@@ -88,7 +89,6 @@ function casework(k: Kit, w: number, paint: string, fascia: string, room: string
 }
 
 function door(k: Kit, x: number, w: number, paint: string, double = false) {
-  // The same room supplies the reflection through both the door and bays.
   k.box(x, 0.122, 0.223, w, 0.024, 0.312, '#524b43')
   for (const s of sides) {
     if (double && s < 0 && x > 0) continue
@@ -113,7 +113,54 @@ function pret(k: Kit, w: number, h: number) {
   upper(k, w, h, 3, false)
   k.box(0, h + 0.227, -0.035, w, 0.48, 0.332, 'brick:#d4ae95')
   k.box(0, h + 0.498, -0.035, w + 0.02, 0.096, 0.409, reveal)
-  casework(k, w, iron, merlot, 'restaurantWindow:#bf9882')
+  casework(k, w, iron, merlot)
+  k.box(0, 1.44, 0.111, 2.031, 2.64, 0.01, pane)
+  k.at(0, 0.116, 0.081, 0, () => {
+    taperedRoom(k, w - 0.376, 2.65, 5.24, 0.491, 'brick:#bf896c', 'weatheredOak:#956d4f')
+    for (const x of [-2.614, -0.511, 1.643]) k.box(x, 2.629, -2.526, 0.096, 0.042, 3.031, '!#ffe6ae')
+    k.at(-0.51, 0, -3.53, 0, () => {
+      counter(k, 3.55, merlot, '#d6c2a7')
+      k.at(-0.83, 0.94, 0, 0, () => espresso(k, iron, merlot))
+    })
+    // Two open chillers behind the seating, with white chilled shelves.
+    for (const side of sides) {
+      k.at(side * 3.356, 0, -3.78, 0, () => {
+        stockShelves(k, 1.128, milk, [], 6)
+        k.box(0, 1.051, -0.128, 1.063, 1.989, 0.02, '#453936')
+        k.box(0, 2.133, 0.12, 1.118, 0.066, 0.086, '!#fffbe2')
+        // Cut sandwiches under kraft sleeves, upright juice bottles below.
+        for (let row = 0; row < 6; row++) {
+          const y = 0.144 + row * 0.326
+          for (let i = -3; i <= 3; i++) {
+            const u = i * 0.147
+            if (row < 2) {
+              const fruit = ['#b94536', '#d79335', '#91a453'][Math.floor((i + 3) * 0.41)]
+              k.cyl(u, y + 0.091, 0.055, 0.046, 0.06, 0.182, fruit, 6)
+              k.box(u, y + 0.199, 0.055, 0.055, 0.039, 0.055, milk)
+            } else {
+              k.box(u, y + 0.102, 0.029, 0.129, 0.204, 0.172, '#c69d6a')
+              k.tri(
+                [u - 0.058, y + 0.183, 0.116],
+                [u + 0.058, y + 0.025, 0.116],
+                [u - 0.058, y + 0.025, 0.116],
+                milk
+              )
+              k.box(u, y + 0.08, 0.122, 0.102, 0.026, 0.008, (i + row) % 3 ? '#6e8439' : merlot)
+            }
+          }
+        }
+      })
+      k.at(side * 2.72, 0, -1.78, side * 0.22, () => bistro(k, oak, merlot))
+      const x = -0.51 + side * 0.862
+      k.box(x, 1.876, -5.117, 1.61, 0.861, 0.081, iron)
+      k.sign(x, 2.168, -5.067, 1.041, 0.178, side < 0 ? 'COFFEE' : 'TEA', iron, milk, 0, { border: false })
+      for (let i = 0; i < 4; i++) {
+        const y = 2.001 - i * 0.129
+        k.box(x - 0.304 + (i % 2) * 0.103, y, -5.069, i % 2 ? 0.921 : 0.714, 0.031, 0.019, milk)
+        k.box(x + 0.553, y, -5.069, 0.173, 0.031, 0.019, '#e4c49b')
+      }
+    }
+  })
   k.sign(0, 3.183, 0.373, 5.341, 0.594, '★  PRET A MANGER  ★', merlot, '#fff5dd', 0, {
     height: 0.75,
     tracking: 0.09,
@@ -124,7 +171,8 @@ function pret(k: Kit, w: number, h: number) {
     const span = w / 2 - 1.25
     const x = s * (1.02 + span / 2)
     k.box(x, 0.249, 0.166, span, 0.319, 0.277, iron)
-    k.box(x, 1.04, 0.192, span, 0.09, 0.26, '#b37b50')
+    k.box(x, 1.04, 0.048, span, 0.09, 0.548, '#b37b50')
+    for (const side of sides) k.box(x + side * (span / 2 - 0.141), 0.69, 0.082, 0.076, 0.61, 0.091, iron)
     k.box(x, 1.576, 0.344, span, 2.349, 0.011, pane)
     k.box(x, 1.57, 0.365, 0.06, 2.384, 0.057, iron)
     k.box(x, 2.357, 0.36, span, 0.066, 0.069, iron)
@@ -132,8 +180,10 @@ function pret(k: Kit, w: number, h: number) {
     for (const d of sides) {
       const u = x + (d * span) / 4
       pendant(k, u)
-      k.box(u, 0.77, 0.15, 0.487, 0.1, 0.185, merlot)
-      for (const edge of sides) k.box(u + edge * 0.185, 0.562, 0.163, 0.048, 0.326, 0.049, iron)
+      k.box(u, 0.77, -0.414, 0.442, 0.1, 0.347, merlot)
+      k.cyl(u, 0.427, -0.414, 0.038, 0.038, 0.586, iron, 8)
+      k.cyl(u, 0.125, -0.414, 0.217, 0.217, 0.018, iron, 10)
+      k.rod(u - 0.17, 0.377, -0.414, u + 0.17, 0.377, -0.414, 0.021, bronze)
       if (s < 0 && d > 0) continue
       k.cyl(u + d * 0.177, 1.165, 0.215, 0.058, 0.042, 0.16, merlot)
       k.cyl(u + d * 0.177, 1.25, 0.215, 0.062, 0.062, 0.018, milk)
@@ -203,8 +253,41 @@ function spray(k: Kit, x: number, y: number, z: number, width: number) {
 // https://www.benscookies.com/stores/cambridge-city-centre/
 // https://uk.tortoisepath.com/place/bens-cookies-cambridge/
 function cookies(k: Kit, w: number) {
-  // Give each café a different view of the shared interior.
-  casework(k, w, oak, iron, 'cafeWindow:#99775d', 0.04)
+  casework(k, w, oak, iron)
+  k.at(0, 0.116, 0.08, 0, () => {
+    lining(k, w - 0.368, 2.65, 4.57, '#deb48b', '#865e46')
+    k.at(0.09, 0, -2.654, 0, () => counter(k, 3.14, oak, milk))
+    // Boxed cookies beneath the marble lip and a lit shelf above the ovens.
+    k.box(0.09, 0.603, -2.316, 2.914, 0.362, 0.049, '#3c211a')
+    k.box(0.09, 0.429, -2.259, 2.923, 0.041, 0.179, oak)
+    for (let i = -4; i <= 4; i++) {
+      const x = 0.09 + i * 0.311
+      k.box(x, 0.583, -2.242, 0.277, 0.268, 0.131, i % 2 ? '#ad2026' : '#bc2926')
+      k.box(x, 0.618, -2.171, 0.089, 0.045, 0.01, milk)
+    }
+    k.box(-0.866, 2.072, -4.151, 2.486, 0.061, 0.789, oak)
+    k.box(-0.866, 2.037, -3.806, 2.372, 0.015, 0.072, '!#ffd797')
+    // Stepped trays on the marble counter. Red cartons sit beside the ovens.
+    for (let row = 0; row < 2; row++) {
+      const z = -2.495 - row * 0.324
+      const y = 0.941 + 0.081 * row
+      k.box(-0.557, (0.94 + y) / 2 + 0.012, z, 1.651, y - 0.916, 0.278, '#53453a')
+      for (let i = 0; i < 8; i++) {
+        const x = -1.252 + 0.198 * i
+        k.cyl(x, y + 0.061, z, 0.087, 0.093, 0.074, (i + row) % 3 ? '#e5ad66' : '#874732', 10)
+        k.box(x, y + 0.052, z + 0.087, 0.079, 0.041, 0.009, milk)
+      }
+      const x = -1.49 + row * 1.248
+      k.box(x, 1.012, -4.15, 1.201, 2.024, 0.719, 'metal:#827873')
+      for (const level of [0.68, 1.158, 1.636]) {
+        k.box(x, level, -3.78, 1.012, 0.378, 0.03, '#362523')
+        k.box(x, level + 0.142, -3.726, 0.863, 0.036, 0.089, bronze)
+        k.box(x, level - 0.091, -3.763, 0.831, 0.024, 0.025, '!#ffaf53')
+      }
+    }
+    k.at(1.32, 0, -4.313, 0, () => stockShelves(k, 1.698, oak, ['#c12629', '#aa2422', '#db4438']))
+  })
+  k.box(0, 1.44, 0.111, 1.172, 2.64, 0.01, pane)
   door(k, 0, 1.172, oak)
   k.box(0, 0.341, 0.131, 1.085, 0.419, 0.108, '#432618')
   spray(k, 0, 0.151, 0.198, 1.061)
@@ -279,21 +362,27 @@ function cookies(k: Kit, w: number) {
 }
 
 const devices = ['#e6dedb', '#757f9d', '#183a56', '#c18f76', '#8bb6cb', '#303136']
-const phoneRoom = 'phoneWindow:#8798aa'
 const shelves = [0.41, 0.826, 1.242, 1.658, 2.074]
 
 function handset(k: Kit, x: number, row: number, i: number, tablet: boolean) {
   const y = shelves[row]
   const h = tablet ? 0.245 : 0.189
   const ink = devices[(Math.floor(i * 0.72) + 3 * row + i * row) % devices.length]
-  k.box(x, y + h / 2 + 0.02, 0.208, tablet ? 0.175 : 0.098, h, 0.031, ink, -0.17)
+  const width = tablet ? 0.175 : 0.098
+  const centre = y + h / 2 + 0.02
+  k.box(x, centre, 0.208, width, h, 0.031, ink, -0.17)
+  if (tablet || (row + i) % 3 === 0) {
+    k.box(x, centre + 0.003, 0.226, width - 0.016, h - 0.024, 0.006, i % 4 ? '#212c3c' : '#4593b0', -0.17)
+  } else {
+    k.box(x - 0.024, y + h - 0.009, 0.216, 0.034, 0.043, 0.009, '#29272a', -0.17)
+  }
   k.box(x, y + 0.044, 0.259, 0.096, 0.047, 0.013, milk, -0.32)
 }
 
 function phones(k: Kit, x: number, w: number, columns: number) {
   k.box(x, 0.204, 0.174, w, 0.318, 0.307, iron)
   k.box(x, 2.568, 0.207, w, 0.052, 0.114, '!#defaff')
-  k.box(x, 1.454, 0.303, w - 0.041, 2.204, 0.008, pane)
+  k.box(x, 1.56, 0.31, w - 0.041, 2.416, 0.008, pane)
   shelves.forEach((y, row) => {
     const tablet = row === 0 || row === 3
     const count = tablet ? Math.round(columns * 0.68) : columns
@@ -307,9 +396,63 @@ const logo = { font: 'Arial', weight: 900, height: 0.9, border: false }
 
 // https://www.imobile.co.uk/stores/cambridge
 function mobile(k: Kit, w: number) {
-  // Frame the wall of handsets in one panorama across the door and shelves.
-  // Keep the unrelated shop name elsewhere in the photo out of sight.
-  casework(k, w, iron, iron, phoneRoom, 0.095)
+  casework(k, w, iron, iron)
+  // The corner narrows to 2 m in front of Market House. Bring the rear
+  // repair bench forward on that side, keeping the room continuous.
+  const end = w / 2
+  const outline = [
+    [-end + 0.166, 0.094],
+    [end, 0.094],
+    [end + 2.77, -0.246],
+    [end + 3.922, -1.836],
+    [end - 1.043, -2.359],
+    [end - 1.176, -5.125],
+    [-end + 0.166, -5.125],
+  ]
+  for (let i = 0; i < outline.length; i++) {
+    const [x, z] = outline[i]
+    const [u, v] = outline[(i + 1) % outline.length]
+    for (const y of [0.116, 2.764])
+      k.tri([1.58, y, -1.658], [x, y, z], [u, y, v], y < 1 ? '#a1a6ad' : '#deded9')
+    if (i >= 3)
+      k.box(
+        (x + u) / 2,
+        1.44,
+        (z + v) / 2,
+        Math.hypot(x - u, z - v) + 0.027,
+        2.653,
+        0.062,
+        '#d3dbe0',
+        0,
+        Math.atan2(z - v, u - x)
+      )
+  }
+  k.at(-0.47, 0.116, -3.149, 0, () => counter(k, 4.62, blue, '#dadede'))
+  for (const x of [-2.941, -1.073, 0.795]) {
+    k.at(x, 0.116, -4.895, 0, () => stockShelves(k, 1.74, iron, devices, 5))
+    k.box(x, 2.723, -2.784, 0.108, 0.058, 3.588, '!#defaff')
+  }
+  k.at(4.89, 0.116, -1.654, -0.106, () => {
+    counter(k, 3.216, iron, '#adbbc6')
+    k.box(0, 2.591, 0.84, 2.947, 0.042, 0.094, '!#defaff')
+    // A shallow hanging display of cases on the repair bench splashback.
+    k.box(0, 1.681, -0.221, 3.127, 1.491, 0.052, '#c8ced6')
+    for (let row = 0; row < 3; row++) {
+      const y = 1.57 + row * 0.287
+      k.box(0, y + 0.116, -0.184, 3.056, 0.032, 0.023, iron)
+      for (let j = -6; j <= 6; j++) {
+        const x = j * 0.231
+        k.box(x, y, -0.157, 0.161, 0.235, 0.038, devices[(j + 6 + row * 2) % devices.length])
+        k.box(x, y + 0.083, -0.136, 0.161, 0.038, 0.009, iron)
+      }
+    }
+    for (const x of [-0.987, -0.338]) {
+      k.box(x, 0.96, 0, 0.397, 0.04, 0.22, iron)
+      k.box(x, 1.113, -0.099, 0.394, 0.297, 0.023, iron, -0.18)
+      k.box(x, 1.113, -0.083, 0.359, 0.258, 0.013, '#80adcc', -0.18)
+    }
+  })
+  k.box(-0.412, 1.44, 0.111, 1.46, 2.64, 0.01, pane)
   door(k, -0.412, 1.46, iron)
   phones(k, -(w / 2 + 0.966) / 2, w / 2 - 1.422, 9)
   phones(k, (w / 2 + 0.141) / 2, w / 2 - 0.597, 12)
@@ -323,7 +466,7 @@ function corner(k: Kit, w: number, last: boolean) {
   const cut = 0.65
   const width = w - cut
   k.at(last ? cut / 2 : -cut / 2, 0, 0, 0, () => {
-    k.box(0, 1.486, 0.03, width, 2.694, 0.144, phoneRoom)
+    k.box(0, -0.12, 0.174, width, 0.4, 0.304, iron)
     phones(k, 0, width, last ? 4 : 8)
     k.box(0, 3.182, 0.174, width, 0.678, 0.36, iron)
     for (const y of [2.842, 3.536]) k.box(0, y, 0.189, width, 0.089, 0.465, iron)
@@ -341,8 +484,8 @@ function corner(k: Kit, w: number, last: boolean) {
     const x = w / 2 - cut + r * Math.sin(a)
     k.at(x, 0, r * (Math.cos(a) - 1), a, () => {
       const chord = (r + 0.435) * 2 * Math.tan(step / 2)
-      k.box(0, 1.558, 0.124, chord, 2.541, 0.058, 'glass:#667582')
-      k.box(0, 0.185, 0.2, chord, 0.361, 0.345, iron)
+      k.box(0, 1.558, 0.304, chord, 2.541, 0.009, pane)
+      k.box(0, 0.023, 0.2, chord, 0.685, 0.345, iron)
       k.box(0, 3.182, 0.188, chord, 0.678, 0.337, iron)
       for (const y of [2.842, 3.536]) k.box(0, y, 0.189, chord, 0.089, 0.465, iron)
       k.box(0, 2.568, 0.207, chord, 0.052, 0.114, '!#defaff')
@@ -358,6 +501,11 @@ export default {
   id: 'w1211951046',
   name: '19–22 Market Street',
   view: [135.15, -211.35, 141.35, -205.36, 3.61],
+  shopOpenings: [
+    { from: [152.15, -210.77], to: [132.16, -200.76], head: 2.767, span: [0.008, 0.992] },
+    { from: [132.16, -200.76], to: [129.89, -199.23], head: 2.767 },
+    { from: [129.89, -199.23], to: [129.56, -197.33], head: 2.767, span: [0, 0.947] },
+  ],
   wall: 'stock:#fff9eb',
   roof: 'slate:#939398',
   facade(k, { w, h, x }) {

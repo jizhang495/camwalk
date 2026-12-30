@@ -23,6 +23,7 @@ import {
 } from '../regional/fitzroySouthParts'
 import { pitch } from '../regional/magdaleneRiver'
 import { strip } from '../regional/wallFrame'
+import { rush } from './fitzSouthRetail'
 import { backway, cafe } from './fitzroyDisplays'
 import { displayCase, type Display } from './shopDisplays'
 import type { BuildingDetail } from './types'
@@ -64,12 +65,14 @@ const board = (
   })
 
 /** Window with its board, set in the brickwork of a side wall. */
-export const showcase = (board: string, trim: string, i: number, goods: Display = i % 2 ? 'home' : 'prints') => (k: Kit, h: { l: number; r: number; b: number; t: number }) =>
-  k.at((h.l + h.r) / 2, h.b, -0.36, 0, () => {
-    displayCase(k, h.r - h.l, h.t - h.b, trim, goods, i)
-    k.box(0, h.t - h.b - 0.3, 0.32, h.r - h.l, 0.6, 0.08, board)
-    k.box(0, 0.02, 0.2, h.r - h.l, 0.08, 0.36, band)
-  })
+export const showcase =
+  (board: string, trim: string, i: number, goods: Display = i % 2 ? 'home' : 'prints') =>
+  (k: Kit, h: { l: number; r: number; b: number; t: number }) =>
+    k.at((h.l + h.r) / 2, h.b, -0.36, 0, () => {
+      displayCase(k, h.r - h.l, h.t - h.b, trim, goods, i)
+      k.box(0, h.t - h.b - 0.3, 0.32, h.r - h.l, 0.6, 0.08, board)
+      k.box(0, 0.02, 0.2, h.r - h.l, 0.08, 0.36, band)
+    })
 
 function roofs(r: Vec2[]) {
   const same = { h: eave, slope, out }
@@ -107,15 +110,41 @@ function front(k: Kit, p: Plot, top: (q: Vec2) => number) {
     comb(10.1, 16.5, 6, [1, 4], [5, 6.45, 7.24]),
     comb(17.1, 23.7, 6, [1, 3], [5, 6.45, 7.24]),
   ])
-  piers(k, [[2.7, 3.3], [9.2, 10.2], [16.6, 17.6], [23.8, w - 2.7]], base, head, brick, 0.6)
+  piers(
+    k,
+    [
+      [2.7, 3.3],
+      [9.2, 10.2],
+      [16.6, 17.6],
+      [23.8, w - 2.7],
+    ],
+    base,
+    head,
+    brick,
+    0.6
+  )
   const shops = [
     { l: 3.3, r: 9.2, goods: 'prints', trim: 'enamel:#7d868a', door: [8.1, 1.7] },
-    { l: 10.2, r: 16.6, goods: 'home', trim: black, door: [13.4, 1.8] },
+    { l: 10.2, r: 16.6, goods: 'clear', clearDoor: true, trim: black, door: [13.4, 1.8] },
     { l: 17.6, r: 23.8, goods: 'clear', trim: black },
   ] as const
   shops.forEach((s, i) => {
     shop(k, { ...s, door: 'door' in s ? [...s.door] : undefined }, grade, head - 0.02, i * 3)
     k.box((s.l + s.r) / 2, 3.2, -0.09, s.r - s.l, 0.66, 0.1, [blue, black, nero][i])
+  })
+  rush(k, p)
+  for (const [name, y, w, h] of [
+    ['RUSH', 3.303, 1.443, 0.373],
+    ['HAIR', 3.011, 0.607, 0.158],
+  ] as const)
+    k.sign(13.4, y, -0.033, w, h, name, 'transparent', white.slice(-7), 0, {
+      border: false,
+      height: 0.92,
+      weight: 800,
+    })
+  k.sign(11.163, 3.107, -0.033, 1.478, 0.159, 'rush.co.uk', 'transparent', white.slice(-7), 0, {
+    border: false,
+    weight: 600,
   })
   board(k, [20.7, 3.2, -0.03], [6.18, 0.64], 'CAFFÈ NERO', nero, 0.336)
   k.box(w / 2, 3.86, 0.02, w - 0.1, 0.2, 0.06, band)
@@ -137,7 +166,11 @@ const model: BuildingDetail = {
         decks: Deck[] = [{ ring: [r[4], r[5], r[6], [23, 10.9]], h: low }],
         top = cover(tiles, decks)
       for (const t of tiles) t.paint(k)
-      pitch(k, decks[0].ring.map(([s, d]) => [s, low, -d]), deck)
+      pitch(
+        k,
+        decks[0].ring.map(([s, d]) => [s, low, -d]),
+        deck
+      )
       front(k, p, top)
 
       // Backway: one shop window, then blank brickwork under the raking roof.
@@ -151,7 +184,9 @@ const model: BuildingDetail = {
         board(k, [10.7, 1.138, 0.07], [1.14, 0.176], 'EDEN STREET', '#eceeec', 0.136, 0.04)
         board(k, [10.7, 0.962, 0.07], [1.14, 0.176], 'BACKWAY', '#eceeec', 0.136, 0.04)
       })
-      wall(k, f, r[2], base, head, brick, [{ l: 0.6, r: 6.1, b: grade(w) + 0.45, t: head - 0.04, paint: showcase(nero, black, 5, backway) }])
+      wall(k, f, r[2], base, head, brick, [
+        { l: 0.6, r: 6.1, b: grade(w) + 0.45, t: head - 0.04, paint: showcase(nero, black, 5, backway) },
+      ])
       side(k, f, r[2], () => board(k, [3.35, 3.21, 0.012], [5.48, 0.58], 'CAFFÈ NERO', nero, 0.336))
 
       // Eden Street, drawn from its south end.
@@ -163,7 +198,13 @@ const model: BuildingDetail = {
       ])
       wall(k, r[10], g, base, head, brick, [
         { l: 11.4, r: 16.9, b: grade(0) + 0.45, t: head - 0.04, paint: showcase(black, black, 2) },
-        { l: 6.2, r: 7.2, b: grade(0) + 0.02, t: grade(0) + 2.2, paint: light({ paint: bronze, deep: 0.16, glass: 'enamel:#514741' }) },
+        {
+          l: 6.2,
+          r: 7.2,
+          b: grade(0) + 0.02,
+          t: grade(0) + 2.2,
+          paint: light({ paint: bronze, deep: 0.16, glass: 'enamel:#514741' }),
+        },
         ...row(3.6, 5.2, 1, 1.7, grade(0) + 1.3, 1.3, light({ cols: 2 })),
       ])
       side(k, r[10], r[0], () => {
@@ -182,7 +223,15 @@ const model: BuildingDetail = {
 
       // Rear walls. A piece above the flat roof closes the back of the front range.
       otherWalls(k, p, [0, 1, 10], top, brick, undefined, {
-        2: [{ l: 2, r: 4.4, b: base + 0.3, t: base + 2.8, paint: light({ paint: 'grate:#7d8182', deep: 0.12, glass: 'enamel:#6b6f70' }) }],
+        2: [
+          {
+            l: 2,
+            r: 4.4,
+            b: base + 0.3,
+            t: base + 2.8,
+            paint: light({ paint: 'grate:#7d8182', deep: 0.12, glass: 'enamel:#6b6f70' }),
+          },
+        ],
         6: row(2.5, 2, 1, 1.5, 5.4, 1.1, light({ cols: 2 })),
         7: row(2.7, 2, 1, 1.5, 5.4, 1.1, light({ cols: 2 })),
       })

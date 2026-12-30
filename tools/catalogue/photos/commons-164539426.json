@@ -1,0 +1,62 @@
+{
+  "id": "commons-164539426",
+  "url": "https://commons.wikimedia.org/wiki/File:Closed_Wilko_shop,_Fitzroy_Street,_Cambridge_-_geograph.org.uk_-_7627227.jpg",
+  "page": 164539426,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7627227"
+  ],
+  "photographer": "Richard Humphrey",
+  "date": "2023-10-15",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "4c01d16d393c80358b69487a93f9621c19015e27e3bf53e788f9d0c23ca09508",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/Closed_Wilko_shop%2C_Fitzroy_Street%2C_Cambridge_-_geograph.org.uk_-_7627227.jpg/960px-Closed_Wilko_shop%2C_Fitzroy_Street%2C_Cambridge_-_geograph.org.uk_-_7627227.jpg",
+  "width": 960,
+  "height": 1275,
+  "views": {
+    "shop-windows-05/sports-direct-101": {
+      "name": "Sports Direct, 17 Fitzroy Street",
+      "targets": [
+        "w972910238"
+      ],
+      "cameraBlock": "B505",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [885.15,-300.13],
+        "view": [886.85,-311.07],
+        "heading": 8.832723599615576,
+        "pitch": 0.173,
+        "vfov": 64.4622729380787,
+        "zoom": 1.21702734291552,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 7.896656139194957
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cafce591d7ed38bfd59f8a9b6f7d134eb1f9ec774e0455320fb22e67194b7ca5",
+          "elevation": 6.216656139194957,
+          "at": "2026-12-30T22:42:28.079Z"
+        },
+        {
+          "version": "after",
+          "sha256": "7ef29d85a4bb7c548c1b36c1fc71a5ccb5554e6114ea9c5ee7459f9cc7d7ab74",
+          "elevation": 6.216656139194957,
+          "at": "2026-12-30T22:50:14.152Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "b7c76be9bfb962e5cbf325842ef231fb18ff8529848bda337b2b7f9d3d4c2b08",
+          "elevation": 6.216656139194957,
+          "at": "2026-12-30T23:49:11.904Z"
+        }
+      ],
+      "review": {
+        "observation": "The October 2023 photograph shows white safety marks on the glass before Sports Direct took over. The football and training displays, shoe stands, kit rails and footwear wall behind the till are estimates."
+      }
+    }
+  }
+}

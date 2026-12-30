@@ -5,6 +5,8 @@ import { bank, bankCorner } from '../regional/fitzroySouthPlan'
 import { apron, deck, floor, level, light, outside, pier, wall, type Hole } from '../regional/fitzroySouthParts'
 import { coat } from '../regional/homeFinish'
 import { pitch, type Point } from '../regional/magdaleneRiver'
+import { starbucks } from './fitzSouthDining'
+import { pane, returns } from './fitzSouthRooms'
 import { displayCase } from './shopDisplays'
 import type { BuildingDetail } from './types'
 
@@ -88,7 +90,13 @@ const model: BuildingDetail = {
         side0 = Math.hypot(end[0] - to[0], end[1] - to[1])
 
       const tall = light({ paint: frame, deep: 0.09, jamb: brick, glass: upper, stile: 0.09 })
-      const window = (x: number, w = 0.76): Hole => ({ l: x - w / 2, r: x + w / 2, b: 4.62, t: 6.25, paint: tall })
+      const window = (x: number, w = 0.76): Hole => ({
+        l: x - w / 2,
+        r: x + w / 2,
+        b: 4.62,
+        t: 6.25,
+        paint: tall,
+      })
       const show = (l: number, r: number, i: number): Hole => ({
         l,
         r,
@@ -96,42 +104,81 @@ const model: BuildingDetail = {
         t: 3,
         paint: (q, h) =>
           q.at((h.l + h.r) / 2, h.b, -0.36, 0, () => {
-            displayCase(q, h.r - h.l, h.t - h.b, frame, i % 2 ? 'shelves' : 'home', i)
+            displayCase(q, h.r - h.l, h.t - h.b, frame, 'clear', i)
             q.box(0, h.t - h.b - 0.28, 0.33, h.r - h.l, 0.56, 0.06, aqua)
           }),
       })
-      const door = (l: number, r: number): Hole => ({ l, r, b: grade(3) + 0.02, t: 2.35, paint: light({ paint: frame, deep: 0.14, glass: 'enamel:#6b3324', jamb: brick }) })
-      const slot = (x: number, w = 0.5, b = 1): Hole => ({ l: x - w / 2, r: x + w / 2, b, t: 2.75, paint: tall })
+      const door = (l: number, r: number): Hole => ({
+        l,
+        r,
+        b: grade(3) + 0.02,
+        t: 2.35,
+        paint: light({ paint: frame, deep: 0.14, glass: 'enamel:#6b3324', jamb: brick }),
+      })
+      const slot = (x: number, w = 0.5, b = 1): Hole => ({
+        l: x - w / 2,
+        r: x + w / 2,
+        b,
+        t: 2.75,
+        paint: light({ paint: frame, deep: 0.09, jamb: brick, glass: pane, stile: 0.09 }),
+      })
 
       // Burleigh Street, the splay and the curve over it, then City Road.
-      wall(k, left, from, base, parapet, brick, [window(1), window(2.15), window(3.3), window(4.75), window(side1 - 0.75, 0.7), slot(0.85), door(1.75, 2.75), show(3.2, 5.3, 2)])
+      const burleigh = [slot(0.85), door(1.75, 2.75), show(3.2, 5.3, 2)]
+      const city = [slot(1.1, 0.6, 0.5), show(2.5, 5, 5), show(5.6, 8.1, 8), slot(8.9, 0.6), door(9.6, 10.6)]
+      const cafeFloor = grade(3) + 0.107
+      side(k, left, from, (w) => returns(k, w, burleigh, cafeFloor, ceiling, '#c5ac8e'))
+      side(k, to, end, (w) => returns(k, w, city, cafeFloor, ceiling, '#c5ac8e'))
+      starbucks(k, left, from, to, end, r[4], cafeFloor)
+      wall(k, left, from, base, parapet, brick, [
+        window(1),
+        window(2.15),
+        window(3.3),
+        window(4.75),
+        window(side1 - 0.75, 0.7),
+        ...burleigh,
+      ])
       wall(k, to, end, base, parapet, brick, [
         window(0.75, 0.86),
         ...[2.6, 4.1, 5.35, 6.6, 7.85, 9.1, 10.35].filter((x) => x < side0 - 0.6).map((x) => window(x)),
-        slot(1.1, 0.6, 0.5),
-        show(2.5, 5, 5),
-        show(5.6, 8.1, 8),
-        slot(8.9, 0.6),
-        door(9.6, 10.6),
+        ...city,
       ])
       sweep(k, bow, bow, ceiling, parapet, brick)
       side(k, from, to, (w) => {
         const [y, a, b] = [grade(0), w / 2 - 1.05, w / 2 + 1.05]
-        for (const [l, q] of [[0, a], [b, w]]) pier(k, l, q, base, ceiling, 0, -0.24, brick)
+        for (const [l, q] of [
+          [0, a],
+          [b, w],
+        ])
+          pier(k, l, q, base, ceiling, 0, -0.24, brick)
         k.box(w / 2, (2.45 + ceiling) / 2, -0.1, b - a, ceiling - 2.45, 0.06, aqua)
-        k.box(w / 2, (base + 2.45) / 2, -0.12, b - a, 2.45 - base, 0.04, 'enamel:#6b3324')
+        k.box(w / 2, (base + 2.45) / 2, -0.12, b - a, 2.45 - base, 0.009, pane)
+        for (const [l, q] of [
+          [0, a],
+          [b, w],
+        ])
+          k.box((l + q) / 2, (ceiling + base) / 2, -0.232, q - l, ceiling - base, 0.035, '#c5ac8e')
         k.box(w / 2, y + 0.03, -0.02, b - a, 0.14, 0.22, 'stone:#aaa396')
-        for (const x of [a + 0.05, w / 2, b - 0.05]) k.box(x, (y + 2.45) / 2, -0.075, 0.1, 2.45 - y, 0.07, frame)
+        for (const x of [a + 0.05, w / 2, b - 0.05])
+          k.box(x, (y + 2.45) / 2, -0.075, 0.1, 2.45 - y, 0.07, frame)
         for (const s of [-1, 1]) {
-          for (const yy of [0.65, 1.6]) k.box(w / 2 + s * 0.52, y + yy, -0.09, 0.62, 0.7, 0.03, frame)
-          k.box(w / 2 + s * 0.14, y + 1.12, -0.03, 0.04, 0.16, 0.06, 'metal:#c9b27a')
+          // Keep the bank's timber framing, with a solid lower panel
+          // and a clear upper light on each closed cafe door.
+          const x = w / 2 + s * 0.525
+          k.box(x, y + 0.469, -0.095, 0.989, 0.81, 0.055, frame)
+          k.box(x, y + 0.459, -0.061, 0.751, 0.573, 0.023, 'enamel:#5b3026')
+          k.box(x, y + 0.854, -0.063, 0.973, 0.101, 0.075, frame)
+          const pull = w / 2 + s * 0.144
+          k.box(pull, y + 1.176, -0.008, 0.036, 0.451, 0.053, 'metal:#c9b27a')
+          for (const h of [1.003, 1.349]) k.box(pull, y + h, -0.066, 0.029, 0.034, 0.128, 'metal:#c9b27a')
         }
         k.box(w / 2, 2.45, -0.07, b - a, 0.09, 0.09, frame)
         k.box(b + 0.45, y + 1.5, 0.01, 0.42, 0.5, 0.03, 'metal:#c4c8c8')
       })
       const outer: Vec2[] = bow.slice()
       const mid: Vec2 = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2]
-      for (let i = 1; i < outer.length; i++) level(k, [mid, outer[i - 1], outer[i]], ceiling, 'stone:#b9a98d', -1)
+      for (let i = 1; i < outer.length; i++)
+        level(k, [mid, outer[i - 1], outer[i]], ceiling, 'stone:#b9a98d', -1)
       floor(k, [from, ...outer.slice(1, -1).filter((_, i) => i % 3 === 1), to])
 
       // Coping, then the leaning roof with its seams and rooflights.
@@ -171,7 +218,11 @@ const model: BuildingDetail = {
       // Flat top, closed ends and the taller walls towards the store behind.
       const rear: Vec2[] = [r[4], r[5]]
       const cap: Vec2[] = [...heads, r[4]]
-      pitch(k, cap.map(([s, d]) => [s, crown, -d]), deck)
+      pitch(
+        k,
+        cap.map(([s, d]) => [s, crown, -d]),
+        deck
+      )
       side(k, heads[0], heads[1], (w) => k.box(w / 2, crown + 0.03, 0, w, 0.12, 0.16, seam))
       side(k, heads[last - 1], heads[last], (w) => k.box(w / 2, crown + 0.03, 0, w, 0.12, 0.16, seam))
       const gable = (a: Vec2, b: Vec2, inner: Vec2, from: number) => {
@@ -184,7 +235,9 @@ const model: BuildingDetail = {
         ]
         const flat = from > 0 ? ring : ring.slice().reverse()
         for (let i = 2; i < 4; i++) {
-          const uv = [flat[0], flat[i - 1], flat[i]].map(([x, y, z]): Vec2 => [Math.hypot(x - a[0], z + a[1]), y])
+          const uv = [flat[0], flat[i - 1], flat[i]].map(
+            ([x, y, z]): Vec2 => [Math.hypot(x - a[0], z + a[1]), y]
+          )
           k.tri(flat[0], flat[i - 1], flat[i], leadTint, uv)
         }
       }
@@ -196,19 +249,64 @@ const model: BuildingDetail = {
       wall(k, r[4], left, base, crown, brick)
 
       // Low yard buildings along City Road and behind.
-      wall(k, end, [21.7, 0], base, 3.3, brick, [
-        { l: 0.7, r: 2.9, b: base + 0.3, t: 2.7, paint: light({ paint: 'grate:#6d7376', deep: 0.12, jamb: brick, glass: 'enamel:#5f6568' }) },
-        { l: 3.9, r: 4.9, b: base + 0.3, t: 2.35, paint: light({ paint: frame, deep: 0.12, jamb: brick, glass: 'enamel:#6b3324' }) },
-      ], 'stone:#b9ad97')
-      pitch(k, [[15.6, 3.25, 0], [21.7, 3.25, 0], [22.9, 3.25, -1.9], [15.6, 3.25, -1.9]], deck)
+      wall(
+        k,
+        end,
+        [21.7, 0],
+        base,
+        3.3,
+        brick,
+        [
+          {
+            l: 0.7,
+            r: 2.9,
+            b: base + 0.3,
+            t: 2.7,
+            paint: light({ paint: 'grate:#6d7376', deep: 0.12, jamb: brick, glass: 'enamel:#5f6568' }),
+          },
+          {
+            l: 3.9,
+            r: 4.9,
+            b: base + 0.3,
+            t: 2.35,
+            paint: light({ paint: frame, deep: 0.12, jamb: brick, glass: 'enamel:#6b3324' }),
+          },
+        ],
+        'stone:#b9ad97'
+      )
+      pitch(
+        k,
+        [
+          [15.6, 3.25, 0],
+          [21.7, 3.25, 0],
+          [22.9, 3.25, -1.9],
+          [15.6, 3.25, -1.9],
+        ],
+        deck
+      )
       wall(k, [15.7, 1.9], [22.9, 1.9], 3.2, yard, brick)
       wall(k, r[1], r[2], base, (q) => (q[1] < 1.9 ? 3.3 : yard), brick)
       wall(k, r[2], r[3], base, yard, brick)
       wall(k, r[3], r[4], base, yard, brick)
-      pitch(k, ([[15.6, 1.9], [22.9, 1.9], [27.3, 8.9], [20.4, 11.8], [15.7, 4.9]] as Vec2[]).map(([s, d]) => [s, yard - 0.02, -d]), deck)
+      pitch(
+        k,
+        (
+          [
+            [15.6, 1.9],
+            [22.9, 1.9],
+            [27.3, 8.9],
+            [20.4, 11.8],
+            [15.7, 4.9],
+          ] as Vec2[]
+        ).map(([s, d]) => [s, yard - 0.02, -d]),
+        deck
+      )
       k.box(20, yard + 0.4, -6, 1.8, 0.9, 1.4, 'metal:#a7abab')
 
-      for (const [i, x] of [[0, 4.05], [1, 3.35]]) {
+      for (const [i, x] of [
+        [0, 4.05],
+        [1, 3.35],
+      ]) {
         const [a, b] = i ? [to, end] : [left, from]
         side(k, a, b, () => {
           pipe(k, x, base, parapet - 0.35, 0.1, black)

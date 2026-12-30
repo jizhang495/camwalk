@@ -1,14 +1,33 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "31–39 Fitzroy Street",
       "address": "31–39 Fitzroy Street, Cambridge",
       "source": "https://www.geograph.org.uk/photo/6912178",
       "windows": "Brown brick with a buff lattice and five metal box windows with curved heads, photographed on 20 March 2010, 12 October 2018 and 13 July 2021. https://www.geograph.org.uk/photo/1761950 https://www.geograph.org.uk/photo/5937925"
+    },
+    {
+      "name": "The Works",
+      "address": "31–33 Fitzroy Street",
+      "source": "https://www.geograph.org.uk/photo/6912178"
+    },
+    {
+      "name": "Collections London",
+      "address": "35–37 Fitzroy Street",
+      "source": "https://www.geograph.org.uk/photo/6912178"
     }
   ],
   "issues": [
     "A date of about 1960 is an estimate. The single-storey range at the back follows the 2022 survey, its openings are estimates.",
-    "Shop boards are blank and the divisions follow the photograph of 2021."
+    "The shop divisions and The Works sign follow the 2021 photograph. The remaining fascia boards are unlettered.",
+    "The Works — The yellow TheWorks.co.uk fascia and blue dotted ends follow the July 2021 street photograph. The illustrated book covers, stacked copies, pots of brushes and shelving layout are estimates.",
+    "Collections London — The July 2021 photograph predates Collections London. Dress forms stand in separate panes with folded knitwear and a handbag in the third. The clothing rails and curtained cubicles are estimated."
+  ],
+  "photoViews": [
+    "commons-154549112#shop-windows-05/collections-london-106",
+    "commons-154549112#shop-windows-05/the-works-105"
   ]
 }

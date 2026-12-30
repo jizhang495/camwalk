@@ -6,6 +6,8 @@ import { outline, pierced, type Hole } from '../regional/quaysideParts'
 import { along, strip } from '../regional/wallFrame'
 import { panel, windowGlass } from '../wallPanel'
 import { boarded, iron, pipe, pots, sash, stone, tile, white } from './corfieldCourt'
+import { counter, lining, shelves } from './displayJoinery'
+import { station } from './luisBarbershop'
 import type { BuildingDetail } from './types'
 
 // Nos 68–69, Bridge Street. Photos of both fronts, 14 August 2022.
@@ -17,6 +19,39 @@ const fired = 'brick:#b59d92',
   red = 'brick:#eebfaa'
 const soot = 'brick:#a58d80'
 const pair = [-1, 1]
+const plateGlass = 'plateGlass:#a0b8bd'
+
+// The frontage changes direction and storey height across the salon.
+// Keep each run of workstations inside the corresponding party walls.
+function scruffs(k: Kit, width: number, bays: number[], reception: boolean, redWall = false) {
+  k.at(width / 2, 0.13, -0.12, 0, () =>
+    lining(k, width - 0.38, 2.966, 4.879, redWall ? '#55433e' : '#ab9884', 'weatheredOak:#927758')
+  )
+  for (const [i, x] of bays.entries()) {
+    if (reception && i === 2) continue
+    if (reception && i === 3) {
+      k.at(x - 0.291, 0.13, -1.563, 0, () => counter(k, 2.271, '#43464b', '#eee7db'))
+      k.at(x - 0.291, 0.13, -4.719, 0, () =>
+        shelves(k, 2.168, '#33353a', ['#c7ae79', '#e6e4d5', '#657974', '#a15a4d'])
+      )
+      continue
+    }
+    k.at(x, 0.13, -4.95, 0, () => station(k, i % 2 ? -0.319 : 0.218))
+    k.box(x, 2.448, -4.822, 1.158, 0.053, 0.195, 'light:#ffebca')
+    k.cyl(x, 2.703, -1.147, 0.012, 0.012, 0.786, iron, 6)
+    k.cyl(x, 2.261, -1.147, 0.048, 0.162, 0.146, iron, 8)
+    k.ball(x, 2.178, -1.147, 0.076, 0.089, 0.076, 'light:#ffebcf')
+    // A shallow product ledge just behind the sill, with pump dispensers.
+    k.box(x, 0.862, -0.283, 1.115, 0.071, 0.358, '#998570')
+    for (let j = 0; j < 5; j++) {
+      const u = x + (j - 2) * 0.147
+      const h = 0.148 + ((j + i) % 3) * 0.04
+      k.cyl(u, 0.898 + h / 2, -0.286, 0.054, 0.054, h, ['#b6915f', '#5d8586', '#e4dcca'][(i + j) % 3], 7)
+      k.cyl(u, 0.918 + h, -0.286, 0.017, 0.017, 0.041, iron, 6)
+      k.box(u + 0.017, 0.94 + h, -0.286, 0.066, 0.016, 0.027, iron)
+    }
+  }
+}
 
 // No. 69 has long panels at the top and foot, with a short pair above
 // the silver letter plate. The neighbouring black door keeps its brass.
@@ -53,18 +88,8 @@ function entrance(k: Kit, door: Hole, top: number, salon = false) {
   else boarded(k, { ...door, h: top - sill }, 'enamel:#333337', '#171619')
   if (salon) {
     for (const i of [-1, 0, 1])
-      windowGlass(
-        k,
-        x + (i * w) / 3,
-        (top + sill + h) / 2,
-        -0.107,
-        w / 3,
-        sill + h - top,
-        0,
-        false,
-        i < 0 ? 'glass:#9f947a' : 'glass:#415b5d'
-      )
-  } else panel(k, x, (top + sill + h) / 2, -0.107, w, sill + h - top, 'glass:#273038')
+      windowGlass(k, x + (i * w) / 3, (top + sill + h) / 2, -0.107, w / 3, sill + h - top, 0, false, plateGlass)
+  } else panel(k, x, (top + sill + h) / 2, -0.107, w, sill + h - top, plateGlass)
   k.box(x, top, -0.035, w, 0.08, 0.17, white)
   for (const s of pair) {
     k.box(x + s * (w / 2 + 0.086), (sill + h) / 2, 0.026, 0.19, sill + h, 0.104, white)
@@ -109,21 +134,29 @@ function bridgeSash(k: Kit, { x, w, h, sill }: Hole, bay: number) {
       high - low,
       0,
       lower,
-      'glass:' + tint
+      shop ? 'plateGlass:' + tint : 'glass:' + tint
     )
   if (shop) {
-    // Only the upper two rows of the right-hand lights pick up red.
-    // Beside the entrance a pale strip shows through just above the sill.
+    // The red above the two right-hand sashes comes from a short blind.
     const row = (h - 0.17) / 6,
       divide = mid + row,
       mullion = x - (w - 0.17) / 6
-    if (bay === 4) {
-      pane(l, mullion, divide, head, '#333339')
-      pane(mullion, r, divide, head, '#792e25')
-    } else pane(l, r, divide, head, bay === 5 ? '#762924' : '#394849')
-    const base = bay === 3 ? mid - 2 * row : sill
-    pane(l, r, base, divide, bay === 3 ? '#4d5650' : '#27282e', true)
-    if (base > sill) pane(l, r, sill, base, '#cfcabb', true)
+    pane(l, r, mid, head, '#bdc4bd')
+    pane(l, r, sill, mid, '#91a7af', true)
+    if (bay >= 4) {
+      const start = bay === 4 ? mullion : l
+      k.box((start + r) / 2, (divide + head) / 2, -0.17, r - start, head - divide, 0.03, '#792e25')
+      // The two printed cards occupy individual panes in the August photograph.
+      const y = bay === 4 ? mid - row / 2 : mid - 2.5 * row
+      const paper = bay === 4 ? iron : white
+      const ink = bay === 4 ? white : iron
+      panel(k, x, y, -0.121, 0.225, 0.251, paper)
+      if (bay === 5) k.cyl(x, y, -0.116, 0.08, 0.08, 0.006, iron, 12, Math.PI / 2)
+      for (const offset of [-0.096, 0.096]) panel(k, x, y + offset, -0.118, 0.139, 0.012, ink)
+      if (bay === 4) for (let j = -2; j <= 2; j++) panel(k, x, y + j * 0.027, -0.118, 0.162, 0.009, white)
+      else panel(k, x, y, -0.111, 0.091, 0.012, white)
+    }
+    if (bay === 3) k.box(x, sill + 0.17, -0.165, w, 0.34, 0.026, '#cfcabb')
   } else {
     const warm = bay === 1 || bay > 3
     pane(l, r, mid + lift, head, attic ? '#b3c9d9' : warm ? '#c9c5ab' : '#939e9c')
@@ -160,6 +193,7 @@ function bridgeSash(k: Kit, { x, w, h, sill }: Hole, bay: number) {
 }
 
 function number69(k: Kit, width: number, bays: number[], pipeX: number, door?: number) {
+  scruffs(k, width, bays, door !== undefined, door === undefined)
   const ground: Hole[] = [],
     upper: Hole[] = [],
     grilles: Hole[] = []
@@ -279,6 +313,7 @@ function number69(k: Kit, width: number, bays: number[], pipeX: number, door?: n
 }
 
 function number68(k: Kit, w: number) {
+  scruffs(k, w, [2.234, w - 1.085], false)
   // The carriage gates and the blue door continue on w1288738599.
   const d = { x: 0.665, sill: 0.064, w: 0.805, h: 2.512 }
   const lights: Hole[] = [d]
@@ -286,9 +321,8 @@ function number68(k: Kit, w: number) {
     const o = { x, w: 1.175, sill: 0.826, h: 2.146, arch: 0.197 }
     lights.push(o)
     plate(k, outline({ ...o, w: o.w + 0.295, h: o.h + 0.165, arch: 0.231 }), [outline(o)], stone, 0.034)
-    plate(k, outline(o), [], '#393736', -0.114)
-    sash(k, { ...o, h: o.h - o.arch }, 1, 2)
-    panel(k, x, 1.288, -0.089, 0.996, 0.716, '#a2a59f')
+    plate(k, outline(o).slice(2), [], plateGlass, -0.114)
+    sash(k, { ...o, h: o.h - o.arch }, 1, 2, white, plateGlass)
   }
   for (const x of [1.056, w - 1.293]) {
     const o = { x, sill: 4.02, w: 1.04, h: 1.62 }

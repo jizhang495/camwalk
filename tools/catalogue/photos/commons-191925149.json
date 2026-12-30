@@ -1,0 +1,62 @@
+{
+  "id": "commons-191925149",
+  "url": "https://commons.wikimedia.org/wiki/File:Controlling_traffic_-_Gwydir_Street_-_geograph.org.uk_-_8292949.jpg",
+  "page": 191925149,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8292949"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2026-04-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "f4841db75bc0168fdbb5f6c1cc9badaf95b15f76ce032304fcbce271ab2860e6",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Controlling_traffic_-_Gwydir_Street_-_geograph.org.uk_-_8292949.jpg/960px-Controlling_traffic_-_Gwydir_Street_-_geograph.org.uk_-_8292949.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-05/the-alexandra-arms-390": {
+      "name": "The Alexandra Arms, 22–24 Gwydir Street",
+      "targets": [
+        "w50928339"
+      ],
+      "cameraBlock": "B586",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1479.98,8.31],
+        "view": [1485.86,12.11],
+        "heading": 122.87290896507045,
+        "pitch": 0.056,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 9.279093888998034
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d6b9e691fe96f6f97848241fdf7e9df155b593a39d82382e04a6131fc8e6e053",
+          "elevation": 7.599093888998034,
+          "at": "2026-12-30T22:42:40.799Z"
+        },
+        {
+          "version": "after",
+          "sha256": "ebed3a80cea0835c53c8c2e2958e73f3c8097bca9258431fee8037f78267a0d4",
+          "elevation": 7.599093888998034,
+          "at": "2026-12-30T22:50:27.291Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "8f5f09418889f495bd0c431f48622b7b5ec7fdd1a1e20e02b1a0d3372fbb4ca5",
+          "elevation": 7.599093888998034,
+          "at": "2026-12-30T23:44:09.279Z"
+        }
+      ],
+      "review": {
+        "observation": "The Gwydir and Milford windows and closed glazed doors share a room with a long bar, leather-coloured chairs, pendant lamps and a framed street plan. Rear partition and furnishings inferred."
+      }
+    }
+  }
+}

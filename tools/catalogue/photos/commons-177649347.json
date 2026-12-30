@@ -1,0 +1,150 @@
+{
+  "id": "commons-177649347",
+  "url": "https://commons.wikimedia.org/wiki/File:Fitzroy_Street_-_geograph.org.uk_-_8159979.jpg",
+  "page": 177649347,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8159979"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2020-08-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "9f8a72849d0e03c8b8d33fae00a5c871a812ca4bc9b4ac676ab5a98de23bdadc",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Fitzroy_Street_-_geograph.org.uk_-_8159979.jpg/960px-Fitzroy_Street_-_geograph.org.uk_-_8159979.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "shop-windows-05/ryman-98": {
+      "name": "Ryman, 7 Fitzroy Street",
+      "targets": [
+        "w972913151"
+      ],
+      "cameraBlock": "B483",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The red fascia is at the left of the photograph.",
+      "camera": {
+        "pos": [842.24,-303.61],
+        "view": [843.8,-309.13],
+        "heading": 15.780753309514921,
+        "pitch": 0.073,
+        "vfov": 53.44289763133599,
+        "zoom": 1.5242381285058453,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 7.2104374709725345
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fd98233d0e48a482a38d8756f1dc027a613a7fb609036278489223a0279e8653",
+          "elevation": 5.530437470972535,
+          "at": "2026-12-30T22:42:32.205Z"
+        },
+        {
+          "version": "after",
+          "sha256": "046b8584768f246ffc0460df1947873b2c92fa1e7718e81be1892a3c313a1738",
+          "elevation": 5.530437470972535,
+          "at": "2026-12-30T22:50:17.853Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "ded53db4fb015a7b9a747345d0792bb4cfbb53b3de61b554bb19c3187531e949",
+          "elevation": 5.530437470972535,
+          "at": "2026-12-30T23:49:15.216Z"
+        }
+      ],
+      "review": {
+        "observation": "The red board of No. 7 is visible at the west end of the 2020 row. A spiral notebook stand returns beside ring binders and pen trays. The print desk and wall of paper stock are estimates."
+      }
+    },
+    "shop-windows-05/angel-beauty-parlour-99": {
+      "name": "Angel Beauty Parlour, 11 Fitzroy Street",
+      "targets": [
+        "w972910235"
+      ],
+      "cameraBlock": "B483",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [861.47,-303.78],
+        "view": [858.77,-310.02],
+        "heading": 336.60223608407364,
+        "pitch": 0.069,
+        "vfov": 52.050328846520244,
+        "zoom": 1.5715013262889723,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 7.449062641561035
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1e21c7a731ae2ae326911576241d55feb5d148e5efb0b70e52c49dc44f8ec743",
+          "elevation": 5.769062641561035,
+          "at": "2026-12-30T22:42:30.146Z"
+        },
+        {
+          "version": "after",
+          "sha256": "fe936bc997192d511d9cdee70f170fe17cce4dd8a682bf722fa08433280001d5",
+          "elevation": 5.769062641561035,
+          "at": "2026-12-30T22:50:16.105Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "c01a9b0f1bbfd1890e126fb2b1ac149d8fbcb2b3b6ea338c9a36d7631e8c871e",
+          "elevation": 5.769062641561035,
+          "at": "2026-12-30T23:49:13.583Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2020 photograph predates Angel Beauty Parlour. The polish display, manicure desks, salon services board, mirrored threading chairs and greenery behind reception are inferred from the services offered."
+      }
+    },
+    "shop-windows-05/specsavers-100": {
+      "name": "Specsavers, 13 Fitzroy Street",
+      "targets": [
+        "w972910235"
+      ],
+      "cameraBlock": "B483",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [877.294,-305.53],
+        "view": [869.921,-312.286],
+        "heading": 312.49953641197686,
+        "pitch": -0.039,
+        "vfov": 71.3247379677495,
+        "zoom": 1.0693298498432482,
+        "viewSize": [1080,720],
+        "eyeHeight": 1.68,
+        "eyeY": 7.719699916541575
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "65b3684904e312a460775b026eb46c3d716091cd29c55c20e37d865bc8496fad",
+          "elevation": 6.039699916541576,
+          "at": "2026-12-30T22:42:29.053Z"
+        },
+        {
+          "version": "after",
+          "sha256": "07a04380590680762426586acb6eafa337fd31d1f071fcf273746d20f83e7943",
+          "elevation": 6.039699916541576,
+          "at": "2026-12-30T22:50:15.033Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "b43953469b6c3f30c7e4c6710a6eccc0496fb9a64e811e31f05521ea89123e30",
+          "elevation": 6.039699916541576,
+          "at": "2026-12-30T23:49:12.756Z"
+        }
+      ],
+      "review": {
+        "observation": "Paired green discs, service lettering and the vertical contact lens panel follow the August 2020 Specsavers photograph. The frame stands, reception, fitting desks and eye test rooms are estimates."
+      }
+    }
+  }
+}

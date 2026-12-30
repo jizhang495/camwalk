@@ -1,0 +1,46 @@
+{
+  "id": "ref-26c1a7155dd08e65",
+  "url": "https://www.applied.studio/work/flat-iron-cambridge",
+  "photographer": "Justin De Souza",
+  "views": {
+    "shop-windows-05/flat-iron-225": {
+      "name": "Flat Iron, 23 Market Street",
+      "targets": [
+        "w1211951051"
+      ],
+      "cameraBlock": "B495",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "Applied Studio documents the two dining levels in its project photographs.",
+      "camera": {
+        "pos": [157.122,-221.296],
+        "view": [159.142,-214.245],
+        "heading": 164.01382953769848,
+        "pitch": 0.059,
+        "vfov": 62.69957681038361,
+        "zoom": 1.2595642209203344,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.1050749950110905
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "17e5a3f14eddcf2fcf6cbb8e71c8e40cd8549118c5a0b393619e044b81c87a9a",
+          "elevation": 3.425074995011091,
+          "at": "2026-12-30T22:39:19.807Z"
+        },
+        {
+          "version": "after",
+          "sha256": "5de1d1b22d1c7dd1b112361b998f82b9e0d48fd415ccdf3c6b8195f65e967e10",
+          "elevation": 3.425074995011091,
+          "at": "2026-12-30T22:46:45.977Z"
+        }
+      ],
+      "review": {
+        "observation": "The curved return, tiled piers, low curtains and menu cases frame a dining room under the terrace and the higher section. Brass pendants, banquette, bottle shelves and host desk are estimated. The separate stair entrance remains intact."
+      }
+    }
+  }
+}

@@ -24,6 +24,8 @@ import {
   type Opening,
   type Quad,
 } from '../regional/millTenisonShops'
+import { mezze, planter, trailingVine } from '../regional/millTenisonDisplays'
+import { counter } from './displayJoinery'
 import type { BuildingDetail } from './types'
 
 // 86 Mill Road, at the Tenison Road corner. Craven's ironmongery in 1913 and
@@ -105,6 +107,68 @@ function dormer(k: Kit, x: number, w: number) {
       k.box((a + b) / 2, (sill + head) / 2, -0.03, b - a, head - sill, 0.06, sheeting)
     for (const o of lights) sash(k, o, 2, { head: 0 })
   })
+}
+
+// Mustard teapot wall, olive tables and wicker seating interpreted
+// from the designer's photographs. The room depth and plan are estimates.
+// https://www.simrandesign.co.uk/pages/maza-restaurant
+function teapot(k: Kit, x: number, y: number, z: number, tint: string) {
+  k.cyl(x, y + 0.073, z, 0.098, 0.075, 0.146, tint, 9)
+  k.cyl(x, y + 0.163, z, 0.038, 0.086, 0.034, tint, 9)
+  k.cyl(x, y + 0.191, z, 0.018, 0.018, 0.022, gold, 6)
+  k.cyl(x - 0.119, y + 0.107, z, 0.016, 0.032, 0.148, tint, 7, 0, 0, 0.789)
+  k.rod(x + 0.079, y + 0.137, z, x + 0.146, y + 0.115, z, 0.012, tint, 5)
+  k.rod(x + 0.146, y + 0.115, z, x + 0.138, y + 0.048, z, 0.012, tint, 5)
+  k.rod(x + 0.138, y + 0.048, z, x + 0.068, y + 0.064, z, 0.012, tint, 5)
+}
+
+function diningRoom(k: Kit) {
+  room(k, { l: -2.71, r: 2.94, depth: 5.23, head: 2.85, tint: '#d1bd91', floor: '#988268' })
+  const wood = '#815236'
+  const cane = '#dfa968'
+  const brass = 'metal:#c69253'
+  const porcelain = ['#f1e2c4', '#356b6d', '#b95c3c', '#879548']
+  k.box(1.476, 1.392, -5.189, 2.544, 2.734, 0.066, '#cc8d30')
+  for (let j = 0; j < 2; j++) {
+    const y = 1.293 + j * 0.613
+    k.box(1.476, y - 0.019, -4.971, 2.476, 0.038, 0.369, wood)
+    for (let i = 0; i < 5; i++) teapot(k, 0.549 + i * 0.46, y, -4.976, porcelain[(i + j) % 4])
+  }
+  k.at(-1.302, 0.025, -3.862, 0, () => counter(k, 2.413, deep, wood))
+  teapot(k, -1.456, 0.965, -3.816, porcelain[0])
+  planter(k, -2.098, 0.965, -3.931, 0.135, 3)
+  k.box(-1.302, 1.898, -5.133, 2.34, 0.79, 0.17, deep)
+  k.sign(-1.302, 1.898, -5.042, 1.85, 0.442, 'MAZA', 'transparent', '#ffdda1', 0, {
+    font: 'Georgia,serif',
+    weight: 700,
+    border: false,
+    height: 0.92,
+  })
+  // A shallow shelf of trailing greenery above the booth backs.
+  k.box(2.749, 2.271, -2.224, 0.373, 0.051, 3.746, wood)
+  for (const [i, z] of [-0.673, -1.541, -2.532, -3.72].entries()) {
+    planter(k, 2.74, 2.297, z, 0.116, i + 1)
+    k.at(2.546, 2.474, z, -Math.PI / 2, () => trailingVine(k, 0, 0, 0, i % 2 ? -1 : 1))
+  }
+  for (const z of [-1.224, -3.224]) {
+    // Timber lattice over the cane panel at the back of each booth.
+    k.box(2.537, 0.23, z, 0.613, 0.41, 1.65, wood)
+    k.box(2.537, 0.486, z, 0.613, 0.102, 1.65, green)
+    k.box(2.804, 0.84, z, 0.078, 0.606, 1.65, cane)
+    k.box(2.804, 1.173, z, 0.091, 0.06, 1.664, wood)
+    for (const s of [-1, 1])
+      for (let i = -3; i <= 3; i++) k.box(2.752, 0.84, z + i * 0.212, 0.017, 0.626, 0.016, wood, s * 0.306)
+    k.cyl(1.592, 0.058, z, 0.212, 0.257, 0.066, shade, 10)
+    k.cyl(1.592, 0.4, z, 0.058, 0.058, 0.618, brass, 8)
+    k.cyl(1.592, 0.73, z, 0.455, 0.455, 0.042, brass, 14)
+    k.cyl(1.592, 0.76, z, 0.441, 0.441, 0.02, '#838047', 14)
+    mezze(k, 1.592, z, porcelain[0])
+    k.cyl(0.799, 0.247, z, 0.167, 0.22, 0.444, wood, 8)
+    k.cyl(0.799, 0.499, z, 0.242, 0.242, 0.06, green, 10)
+    k.rod(1.592, 2.85, z, 1.592, 2.36, z, 0.01, shade, 5)
+    k.cyl(1.592, 2.241, z, 0.093, 0.235, 0.238, cane, 12)
+    k.cyl(1.592, 2.109, z, 0.215, 0.215, 0.026, 'light:#ffd799', 12)
+  }
 }
 
 const model: BuildingDetail = {
@@ -245,7 +309,7 @@ const model: BuildingDetail = {
         // No view shows this front in its new paint. The openings are those
         // of 2020 with the boarding down, and the signboard is left plain.
         masonry(k, w, base, 2.99, shop, [door, ...shown], shade)
-        room(k, { l: -2.7, r: 2.95, depth: 2.6, head: 2.85, tint: '#8c8e8b', floor: '#8e897f' })
+        diningRoom(k)
         for (const o of shown) {
           k.at(o.x, 0, -0.07, 0, () =>
             glazing(k, o.w, o.sill, o.head, shop, { stile: 0.05, rail: 0.05, deep: 0.07 })
@@ -257,7 +321,6 @@ const model: BuildingDetail = {
           transom: 2.24,
           kick: 0.16,
           z: -0.08,
-          glass: 'glass:#3d4648',
         })
         board(k, -w / 2 - 0.06, w / 2 - 0.3)
       })

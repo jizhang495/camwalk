@@ -1,13 +1,23 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "36 Fitzroy Street",
       "address": "36 Fitzroy Street, Cambridge",
       "source": "https://www.geograph.org.uk/photo/1681986",
       "windows": "Level brick front with small upright windows in pale surrounds, west half photographed on 28 January 2010."
+    },
+    {
+      "name": "Grape Tree",
+      "address": "36 Fitzroy Street",
+      "source": "https://www.geograph.org.uk/photo/1681986"
     }
   ],
   "issues": [
-    "The east half repeats the west half. The shop front and the rear are estimates."
-  ]
+    "The east half repeats the west half. The shop front and the rear are estimates.",
+    "Grape Tree — The photograph shows part of the earlier frontage. Estimated nut, seed and dried fruit displays face the windows, with packet shelves along the tapering walls."
+  ],
+  "photoViews": ["commons-173942304#shop-windows-05/grape-tree-116"]
 }

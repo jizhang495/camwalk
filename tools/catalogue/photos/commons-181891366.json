@@ -1,0 +1,61 @@
+{
+  "id": "commons-181891366",
+  "url": "https://commons.wikimedia.org/wiki/File:Tea_4_U_-_geograph.org.uk_-_8212137.jpg",
+  "page": 181891366,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8212137"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2025-10-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "849c0eb83b7f9d41ee97c2cdbb18d241ee22bce3ffd40beb4b390af5eaabf049",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-05/t4-tea-for-u-539": {
+      "name": "T4 Tea For U, 50 Sidney Street",
+      "targets": [
+        "w1288648584"
+      ],
+      "cameraBlock": "B473",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [187.278,-312.589],
+        "view": [182.186,-311.024],
+        "heading": 252.91545866046812,
+        "pitch": 0.073,
+        "vfov": 58.90703028802593,
+        "zoom": 1.3588169362649007,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.2973686664365225
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d59d3c80c866d7e0f74a6575ce1154038b0603a9e86aa2bedb23f372c0f30240",
+          "elevation": 3.6173686664365228,
+          "at": "2026-12-30T22:39:38.378Z"
+        },
+        {
+          "version": "after",
+          "sha256": "167a31447fed59c1aab203cab3d077b6f608206bdec45444c46abdeb212d5ee8",
+          "elevation": 3.6173686664365228,
+          "at": "2026-12-30T22:47:06.886Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "bd4af502c79821aec43daf527b0ff6fa3aa479b60130274389de72a5bad43df8",
+          "elevation": 3.6173686664365228,
+          "at": "2026-12-30T23:46:03.735Z"
+        }
+      ],
+      "review": {
+        "observation": "T4 has a turquoise bulkhead, glass counter screen, door notices and green return wall. The topping shelves, drinks illustrations, dispensers and room depth are inferred within the northern half of the frontage."
+      }
+    }
+  }
+}

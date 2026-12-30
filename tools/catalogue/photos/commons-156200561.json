@@ -87,6 +87,48 @@
         }
       ],
       "review": "jx08"
+    },
+    "shop-windows-05/oxfam-62": {
+      "name": "Oxfam, 20 Burleigh Street",
+      "targets": [
+        "w171152265"
+      ],
+      "cameraBlock": "B507",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1049.45,-217.06],
+        "view": [1049.3501685372946,-228.05954697608288],
+        "heading": 359.48,
+        "pitch": 0.024,
+        "vfov": 41.4,
+        "zoom": 2.0306719508668523,
+        "viewSize": [1280,926],
+        "eyeY": 9.75859800219536
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4d5aa3dce80a1e411f090467d6b48541a18e2f8e319702ef667f7fa4907f2f2d",
+          "absoluteEye": 9.75859800219536,
+          "at": "2026-12-30T22:41:48.713Z"
+        },
+        {
+          "version": "after",
+          "sha256": "e5837634db250282b1a9372b51b580d3f763348489378da0fff260fc02a4ada3",
+          "absoluteEye": 9.75859800219536,
+          "at": "2026-12-30T22:49:32.047Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "e0d03ab27514f7a94963641338d12bc479562937995d3d7aa303375ac7687918",
+          "absoluteEye": 9.75859800219536,
+          "at": "2026-12-30T23:48:30.761Z"
+        }
+      ],
+      "review": {
+        "observation": "Oxfam’s door notices, small illuminated case and low window shelving follow the 2021 photograph. The sailboat motif, satchels, books, ceramics, garment rails and green till are an estimated arrangement."
+      }
     }
   }
 }

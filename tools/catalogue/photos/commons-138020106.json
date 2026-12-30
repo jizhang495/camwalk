@@ -1,0 +1,62 @@
+{
+  "id": "commons-138020106",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge,_The_Elm_Tree_-_geograph.org.uk_-_5469301.jpg",
+  "page": 138020106,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5469301"
+  ],
+  "photographer": "John Sutton",
+  "date": "2017-07-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "3aa438e16f070acfc5c05962237cf23e06f9947beafbc4872a198351afb99961",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/af/Cambridge%2C_The_Elm_Tree_-_geograph.org.uk_-_5469301.jpg/960px-Cambridge%2C_The_Elm_Tree_-_geograph.org.uk_-_5469301.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "shop-windows-05/the-elm-tree-193": {
+      "name": "The Elm Tree, 16A Orchard Street",
+      "targets": [
+        "w145160320"
+      ],
+      "cameraBlock": "B522",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [828.129,-126.177],
+        "view": [822.441,-124.968],
+        "heading": 258.00020935703327,
+        "pitch": 0.152,
+        "vfov": 64.4622729380787,
+        "zoom": 1.21702734291552,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.719515529632567
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2116b06788e8e1cad8efd0288b46fcca285fb6b790a6e2e5703b9f09b790e19f",
+          "elevation": 7.039515529632567,
+          "at": "2026-12-30T22:41:35.581Z"
+        },
+        {
+          "version": "after",
+          "sha256": "6a799ec2fe914525cd03a8333c5c7d8066d4a61bac2f9632a569605c67f0a033",
+          "elevation": 7.039515529632567,
+          "at": "2026-12-30T22:49:15.028Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "094ec0030d1426632c984c18154c1785e9876fe4c2de37f36da1d41388169785",
+          "elevation": 7.039515529632567,
+          "at": "2026-12-30T23:48:55.889Z"
+        }
+      ],
+      "review": {
+        "observation": "Through the Eden Street arches, beer badges and a lit shelf of bottled ales sit above the frosting. The crosswise bar serves the adjoining room along Elm Street. Fittings and badge positions are estimated."
+      }
+    }
+  }
+}

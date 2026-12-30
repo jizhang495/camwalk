@@ -1,0 +1,51 @@
+{
+  "id": "ref-338f1c9aa21d409e",
+  "url": "https://commons.wikimedia.org/wiki/File:11,_St_John%27s_Street.jpg",
+  "date": "2019-01-06",
+  "views": {
+    "shop-windows-05/le-patissier-575": {
+      "name": "Le Patissier, 11 St John’s Street",
+      "targets": [
+        "w1288738596"
+      ],
+      "cameraBlock": "B504-02",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [42.46,-453.41],
+        "view": [46.6,-451.57],
+        "heading": 113.96248897457855,
+        "pitch": 0.06,
+        "vfov": 55.28352287180645,
+        "zoom": 1.4651591312769365,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 4.914298122735555
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "392b4b6b74ae2a1742df6c127a6bf09c8d6d88dc69511136d6cc717786a9a69b",
+          "elevation": 3.234298122735555,
+          "at": "2026-12-30T22:39:46.557Z"
+        },
+        {
+          "version": "after",
+          "sha256": "2a437e8af8d14ef8daa1a3d21a59254750359441a9e71c9c6e713551b615460e",
+          "elevation": 3.234298122735555,
+          "at": "2026-12-30T22:47:18.070Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "ccf746297aa4d0026d19cf5bbe92fe6fb6b92ee3421e009d9b05b50be856e479",
+          "elevation": 3.234298122735555,
+          "at": "2026-12-30T23:46:11.962Z"
+        }
+      ],
+      "review": {
+        "observation": "Two tiers of cakes, short tarts on stands and shelf tickets sit behind the glazed display at 11 St John’s Street. The panelled door retains its oval glazing bars. The desserts, seating, espresso machine and rear menu boards are estimates."
+      }
+    }
+  }
+}

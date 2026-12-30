@@ -1,0 +1,44 @@
+{
+  "id": "ref-4e5c9d95012263be",
+  "url": "https://capturingcambridge.org/centre/trumpington-street/37-trumpington-street-the-little-rose-public-house/",
+  "views": {
+    "shop-windows-05/north-star-restaurant-519": {
+      "name": "North Star Restaurant, 37 Trumpington Street",
+      "targets": [
+        "w151554010"
+      ],
+      "cameraBlock": "B624-03",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [133.426,372.352],
+        "view": [144.3,368.664],
+        "heading": 71.26524124181083,
+        "pitch": 0.058,
+        "vfov": 61.38744781668968,
+        "zoom": 1.292648459368523,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 6.3487999916970725
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c5bb4ba7c0c7e64e2bd545848edd22baa5a310075ba989d9f06f4991fb2d8454",
+          "elevation": 4.668799991697073,
+          "at": "2026-12-30T22:41:25.876Z"
+        },
+        {
+          "version": "after",
+          "sha256": "1cc007f88d818c795393a7be52b33109a626969e989baad27e3a644db98f78f2",
+          "elevation": 4.668799991697073,
+          "at": "2026-12-30T22:49:04.369Z"
+        }
+      ],
+      "review": {
+        "observation": "The dark paired sashes and navy door frame tables with leather settles, place settings, pendant lamps, compass roses and a wine dresser. The fittings are inferred. The white door and both closed carriage passages are unchanged."
+      }
+    }
+  }
+}

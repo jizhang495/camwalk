@@ -1,0 +1,50 @@
+{
+  "id": "ref-01e426bbba057a63",
+  "url": "https://cambridge.edeandravenscroft.com/cdn/shop/files/Cambridge.jpg?v=1778603307&width=1080",
+  "views": {
+    "shop-windows-05/ede-ravenscroft-520": {
+      "name": "Ede & Ravenscroft, 70–72 Trumpington Street",
+      "targets": [
+        "w157588880"
+      ],
+      "cameraBlock": "B582",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [16.095,179.95],
+        "view": [9.401,173.874],
+        "heading": 312.22935101570783,
+        "pitch": 0.164,
+        "vfov": 63.6189785386793,
+        "zoom": 1.2371142019733488,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.1805937522649765
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "aa2a971a9c5490bbdcbf79d28769a5cbf0b4da3dfc84dd96182e15084a482048",
+          "elevation": 3.500593752264977,
+          "at": "2026-12-30T22:41:15.823Z"
+        },
+        {
+          "version": "after",
+          "sha256": "a8ccecb91236cd9e57221b6d56fed8bddff589d0fc80ced1758f12906b2ca6f8",
+          "elevation": 3.500593752264977,
+          "at": "2026-12-30T22:48:53.582Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "994849ee9538782bd2794021c941515ff899125c12b6d05ca62e8b3f6848d16a",
+          "elevation": 3.500593752264977,
+          "at": "2026-12-30T23:50:52.507Z"
+        }
+      ],
+      "review": {
+        "observation": "Jackets on brass stands show lapels, pocket squares and pockets behind the corner shop windows. Rails and folded knitwear occupy the shared room behind the two street elevations. The clothing and layout are estimates. The carriage gateway beside No. 70 stays clear."
+      }
+    }
+  }
+}

@@ -41,20 +41,36 @@
       "address": "56–64 St Andrew’s Street",
       "source": "https://commons.wikimedia.org/wiki/File:St_Andrew%27s_Street_-_geograph.org.uk_-_6815499.jpg",
       "windows": "Mr Ignavy, 12 April 2021, CC BY-SA 2.0. Warm buff brick and pale mortar surround shallow stone heads over three-light windows. Pale vertical blinds above No. 59 and the Post Office contrast with darker panes towards Emmanuel Street."
+    },
+    {
+      "name": "HSBC",
+      "address": "63–64 St Andrew’s Street",
+      "source": "https://www.geograph.org.uk/photo/4243229"
+    },
+    {
+      "name": "Post Office",
+      "address": "57–58 St Andrew’s Street",
+      "source": "https://www.postoffice.co.uk/branch-finder/0081132/Cambridge"
     }
   ],
   "issues": [
     "Verify the unit divisions and the depth of the canopy on site. The references show different years.",
     "Scaffolding hides the sills, much of the ground floor and the roof in the 2021 photograph. The arch rise, blind lengths, pointing colour and shop interiors are estimates. The entrance tagged n1618950680 is about 4 m north of the modelled No. 59 door along the frontage.",
     "The 2023 view only shows the north pier of No. 59. The current overdoor lettering, intercom fittings, stone finish and recess depth are uncertain. The two bank panels flank the existing doorway as an estimate. The bank fit changed between 2017 and 2023.",
-    "Santander — Retained the grey ATM surround and two portrait displays. Added twin service desks under a downlit red canopy, a seated advice area and low round stools. The photograph records the exterior. Interior and panel spacing are estimates."
+    "HSBC — The twin cashpoints share a pale surround below the red and navy Premier strip. Behind the glass, a help desk, terminals, forms station and consultation seating are estimates. A deeper stone base meets the falling pavement.",
+    "Santander — Retained the grey ATM surround and two portrait displays. Added twin service desks under a downlit red canopy, a seated advice area and low round stools. The photograph records the exterior. Interior and panel spacing are estimates.",
+    "Post Office — Mailing tubes and taped cartons sit behind the arches, with numbered service positions, scales and a queue belt farther inside. The plinth follows the pavement drop. Parcel displays and hall layout are inferred.",
+    "Wendy’s — A single dining room connects the corner entrance and side window. Estimated details include timber panelling, pendant lighting, a drinks dispenser and a bar with red stools. The floor and ceiling stop inside the splayed pier."
   ],
   "lastVerified": "2026-12-29",
   "photoViews": [
     "commons-123451983#cambridgewalks/jx11-door",
+    "commons-127423444#shop-windows-05/hsbc-9",
     "commons-150497422#shop-windows-05/santander-11",
     "commons-153604431#cambridgewalks/jx11",
     "commons-153604431#cambridgewalks/jx11-4x",
+    "commons-153604431#shop-windows-05/post-office-12",
+    "commons-153604431#shop-windows-05/wendys-13",
     "commons-160806960#cambridgewalks/jx11-bank"
   ]
 }

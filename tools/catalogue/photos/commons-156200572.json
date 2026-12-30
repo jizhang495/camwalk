@@ -1,0 +1,107 @@
+{
+  "id": "commons-156200572",
+  "url": "https://commons.wikimedia.org/wiki/File:Sense_-_Burleigh_Street_-_geograph.org.uk_-_7036344.jpg",
+  "page": 156200572,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7036344"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2021-10-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "19a27edc8a02263d5edfe09b3182d79a81cd47bc4cc14a26066227c97383b422",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Sense_-_Burleigh_Street_-_geograph.org.uk_-_7036344.jpg/960px-Sense_-_Burleigh_Street_-_geograph.org.uk_-_7036344.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-05/sharps-70": {
+      "name": "Sharps, 59 Burleigh Street",
+      "targets": [
+        "w972913152"
+      ],
+      "cameraBlock": "B507",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The left edge of the photograph shows the Sharps sign and door beside Sense.",
+      "camera": {
+        "pos": [1042.32,-225.102],
+        "view": [1038.832,-222.531],
+        "heading": 233.60612372595818,
+        "pitch": 0.038,
+        "vfov": 57.12318024443429,
+        "zoom": 1.4096248738817623,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 9.755193898558613
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "931d34d619c241d9198dfebc8dfb742fa9172b54669e703e30537c64d6ff35e9",
+          "elevation": 8.075193898558613,
+          "at": "2026-12-30T22:41:46.854Z"
+        },
+        {
+          "version": "after",
+          "sha256": "fc8d3907a71073da903f97bcf9e7d54fd0f1d07e6c8c0d9e119bb78c6b1f48ea",
+          "elevation": 8.075193898558613,
+          "at": "2026-12-30T22:49:30.146Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "83e16016a299f7ff6221f2b57115c87fbb6af93598fa3d974ac83b0bce5921f6",
+          "elevation": 8.075193898558613,
+          "at": "2026-12-30T23:48:27.235Z"
+        }
+      ],
+      "review": {
+        "observation": "The neighbouring Sense photograph shows part of Sharps’ dark fascia. The brass mirror, dresser, lamp, fitted wardrobes and showroom layout are estimates."
+      }
+    },
+    "shop-windows-05/sense-71": {
+      "name": "Sense, 60 Burleigh Street",
+      "targets": [
+        "w972913152"
+      ],
+      "cameraBlock": "B507",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1036.366,-230.597],
+        "view": [1033.268,-227.769],
+        "heading": 227.60870219507535,
+        "pitch": 0.038,
+        "vfov": 57.52915034230605,
+        "zoom": 1.3978090744359806,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 9.705190829396248
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b6624f6d2b12d1b64d97f50fde98429fe23a9956ff8a490523ae8ca4c236baa7",
+          "elevation": 8.025190829396248,
+          "at": "2026-12-30T22:41:46.063Z"
+        },
+        {
+          "version": "after",
+          "sha256": "70b3b5fa67673b4f8b365897603f23f7542ca70242d31a1d051b9c8b332bec2f",
+          "elevation": 8.025190829396248,
+          "at": "2026-12-30T22:49:29.300Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "352bd1e1e32bd1411ff75c6fca2d6ca64475afbafc4deb33cd06b1f96f63b2a8",
+          "elevation": 8.025190829396248,
+          "at": "2026-12-30T23:48:28.055Z"
+        }
+      ],
+      "review": {
+        "observation": "Sense’s white fascia and dark and red dresses follow the 2021 photo. The bag shelves, folded stock and shoes are estimates. The side door keeps the existing street clearance."
+      }
+    }
+  }
+}

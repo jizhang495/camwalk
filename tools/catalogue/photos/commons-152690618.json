@@ -1,0 +1,62 @@
+{
+  "id": "commons-152690618",
+  "url": "https://commons.wikimedia.org/wiki/File:Mill_Road_revisited_(26)_-_geograph.org.uk_-_6713635.jpg",
+  "page": 152690618,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6713635"
+  ],
+  "photographer": "Keith Edkins",
+  "date": "2020-12-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "5c888204c489c518229605773e86721fc2b1bb81b672df2651ab5e1a07830a9d",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Mill_Road_revisited_%2826%29_-_geograph.org.uk_-_6713635.jpg/960px-Mill_Road_revisited_%2826%29_-_geograph.org.uk_-_6713635.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-05/mazah-at-eighty-six-329": {
+      "name": "Maza at Eighty-Six, 86 Mill Road",
+      "targets": [
+        "w135032817"
+      ],
+      "cameraBlock": "B586",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1319.9,417.2],
+        "view": [1313.6,423.4],
+        "heading": 225.4583564580013,
+        "pitch": 0.087,
+        "vfov": 40.71877815863519,
+        "zoom": 2.0677649030118057,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 11.730000190734863
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "992cc57074bd908032e2177431bd507e846a006514e0b5027995e19391370244",
+          "elevation": 10.050000190734863,
+          "at": "2026-12-30T22:42:50.748Z"
+        },
+        {
+          "version": "after",
+          "sha256": "4e8c654c89bdeadb3b7ca3931f85e7c2953b2d90422b0a43f603f6aa658c4565",
+          "elevation": 10.050000190734863,
+          "at": "2026-12-30T22:50:38.106Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "6096a437b2fc6777f47bfd3abe28caf9b52af39b1dc40d57800ca846fde98be4",
+          "elevation": 10.050000190734863,
+          "at": "2026-12-30T23:44:15.618Z"
+        }
+      ],
+      "review": {
+        "observation": "The Mill Road doors follow the 2020 openings with later green paint inferred from Tenison Road. The designer’s photos inform the mustard teapot display, wicker booths, olive tables and hanging greenery. Their placement is estimated."
+      }
+    }
+  }
+}
