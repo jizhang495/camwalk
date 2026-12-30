@@ -618,6 +618,7 @@
     "type": "Feature",
     "id": "B444",
     "properties": {
+      "photoViews": ["commons-138285380#landmarks/p037","commons-138285380#landmarks/p037-1x","commons-138285380#landmarks/p037-4x","commons-138285380#landmarks/p037-end","commons-138285380#photo-first/p037","commons-154247387#collegelanes/ix-half","commons-154247387#collegelanes/ix-half-4x","commons-199381738#courts/ct12","commons-199381738#courts/ct12-4x"],
       "name": "Cambridge Retail Park",
       "category": "retail",
       "buildings": {
@@ -1013,6 +1014,7 @@
     "type": "Feature",
     "id": "B462",
     "properties": {
+      "photoViews": ["commons-125095700#collegelanes/ix-travel","commons-125095700#collegelanes/ix-travel-4x","commons-135620741#photo-first/p042","commons-135620741#regional-second/p042","commons-135620741#regional-second/p042-door","commons-135620741#regional-second/p042-east","commons-135620741#regional-second/p042-steps","commons-152183624#landmarks/caseys","commons-152183624#landmarks/caseys-1x","commons-152183624#landmarks/caseys-4x"],
       "name": "Harvest Way · Coldhams Lane",
       "category": "residential",
       "buildings": {
@@ -1122,6 +1124,7 @@
     "type": "Feature",
     "id": "B475",
     "properties": {
+      "photoViews": ["commons-128391218#landmarks/abbeyshops","commons-128391218#landmarks/abbeyshops-1x","commons-128391218#landmarks/abbeyshops-4x","commons-128391218#landmarks/p046","commons-128391218#photo-first/p046","commons-128391218#regional-second/p046"],
       "name": "East Road · Occupation Road",
       "category": "residential",
       "buildings": {
@@ -1724,6 +1727,7 @@
     "type": "Feature",
     "id": "B517",
     "properties": {
+      "photoViews": ["commons-128019510#photo-first/p040","commons-13876689#architecture/a08","commons-13876689#architecture/a08-b","commons-13876689#architecture/a08-c"],
       "name": "Norfolk Street",
       "category": "residential",
       "description": "Terraced rows and flats are common around Norfolk Street. Median house footprints range from 37 to 43 m² across the original blocks.",
@@ -2625,6 +2629,7 @@
     "type": "Feature",
     "id": "B558",
     "properties": {
+      "photoViews": ["commons-163322492#streets-m/mu07","commons-163322492#streets-m/mu07-4x"],
       "name": "Bradmore Lane · East Road",
       "category": "residential",
       "buildings": {
@@ -2990,6 +2995,7 @@
     "type": "Feature",
     "id": "B567",
     "properties": {
+      "photoViews": ["commons-163322492#streets-m/mu07","commons-163322492#streets-m/mu07-4x"],
       "name": "Anglia Ruskin University (Cambridge Campus)",
       "category": "university",
       "group": "Anglia Ruskin University",
@@ -3373,6 +3379,7 @@
     "type": "Feature",
     "id": "B574",
     "properties": {
+      "photoViews": ["commons-13534520#horizon/gwydir","commons-13534520#masonry/gwydir","commons-152144923#streets-m/mu04","commons-152144923#streets-m/mu04-4x"],
       "name": "Sturton Street · Gwydir Street",
       "category": "residential",
       "buildings": {
@@ -3540,6 +3547,7 @@
     "type": "Feature",
     "id": "B575",
     "properties": {
+      "photoViews": ["commons-152144923#streets-m/mu04","commons-152144923#streets-m/mu04-4x"],
       "name": "Hooper Street · Sleaford Street",
       "category": "residential",
       "buildings": {
@@ -3702,6 +3710,7 @@
     "type": "Feature",
     "id": "B576",
     "properties": {
+      "photoViews": ["commons-132432767#photo-first/p032"],
       "name": "Cromwell Road",
       "category": "residential",
       "description": "Pairs of houses and terraced rows are common around Cromwell Road. Median house footprints range from 39 to 43 m² across the original blocks.",
@@ -3919,6 +3928,7 @@
     "type": "Feature",
     "id": "B586",
     "properties": {
+      "photoViews": ["commons-13534520#horizon/gwydir","commons-13534520#masonry/gwydir","commons-137274790#landmarks/p049","commons-137274790#landmarks/p049-1x","commons-137274790#landmarks/p049-4x","commons-137274790#landmarks/p049-display","commons-137274790#photo-first/p049","geograph-664222#pilot/gw-shop","ref-752ffa7f6abc88ed#pilot/gw-04","ref-e8348abe6e6005fa#pilot/gw-02"],
       "name": "Gwydir Street · Ditchburn Place",
       "category": "residential",
       "description": "Terraces on Gwydir and Norfolk streets surround the Enterprise Centre. Check the workshop and Mill Road frontages.",
@@ -4083,6 +4093,7 @@
     "type": "Feature",
     "id": "B587",
     "properties": {
+      "photoViews": ["commons-152691895#photo-first/p033","commons-152691895#regional-second/p033","commons-152691895#regional-second/p033-close","commons-152691895#regional-second/p033-shop"],
       "name": "Collier Road · Mackenzie Road",
       "category": "residential",
       "buildings": {
@@ -4137,6 +4148,7 @@
     "type": "Feature",
     "id": "B598",
     "properties": {
+      "photoViews": ["commons-151157248#streets-n/nu05","commons-151157248#streets-n/nu05-4x"],
       "name": "Perowne Street · Mill Road",
       "category": "residential",
       "buildings": {
@@ -4152,6 +4164,7 @@
     "type": "Feature",
     "id": "B599",
     "properties": {
+      "photoViews": ["commons-13509284#architecture/a11","commons-139829815#finishes/f11","commons-139829815#finishes/fb-passage","ref-85c61381abf129f7#heldout-100/r-e07","ref-c9f8a0a7bdf56aac#heldout-100/r-e07-support-1"],
       "name": "Ross Street near Thoday Street",
       "category": "residential",
       "description": "Terraced rows and pairs of houses are common around Ross Street. Median house footprints range from 38 to 48 m² across the original blocks.",
@@ -4991,6 +5004,7 @@
     "type": "Feature",
     "id": "B629",
     "properties": {
+      "photoViews": ["ref-c7d09cbb73af9acc#photo-first/philip","ref-c7d09cbb73af9acc#photo-first/philip-oblique","ref-c7d09cbb73af9acc#photo-first/philip-pier","ref-c7d09cbb73af9acc#photo-first/philip-range4"],
       "name": "St Philip's Road · Romsey Road",
       "category": "residential",
       "buildings": {
@@ -5207,6 +5221,7 @@
     "type": "Feature",
     "id": "B637",
     "properties": {
+      "photoViews": ["commons-13509284#architecture/a11"],
       "name": "Thoday Street · Catharine Street",
       "category": "residential",
       "buildings": {
@@ -5259,6 +5274,7 @@
     "type": "Feature",
     "id": "B640",
     "properties": {
+      "photoViews": ["commons-200241890#streets-m/mu08","commons-200241890#streets-m/mu08-4x"],
       "name": "Ross Street near Mill Road",
       "category": "residential",
       "description": "Terraced rows are common around Ross Street. Median house footprints range from 42 to 48 m² across the original blocks.",
@@ -5528,6 +5544,7 @@
     "type": "Feature",
     "id": "B650",
     "properties": {
+      "photoViews": ["ref-c7d09cbb73af9acc#photo-first/philip","ref-c7d09cbb73af9acc#photo-first/philip-oblique","ref-c7d09cbb73af9acc#photo-first/philip-pier","ref-c7d09cbb73af9acc#photo-first/philip-range4"],
       "name": "Vinery Road · Belgrave Road",
       "category": "residential",
       "buildings": {

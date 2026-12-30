@@ -8,6 +8,7 @@ import { regionalHeight } from '../../client/src/geo/regionalHeights'
 import heights from '../../client/src/geo/heights.json'
 import { views } from '../blocks/views'
 import { buildingOwners } from '../catalogue/catalogue.mjs'
+import { photoIndex, viewKey } from '../catalogue/photos.mjs'
 import { landmarks } from '../../client/src/geo/walkingRoute'
 import { streetPreview } from '../../client/src/geo/previews'
 import { nearest } from '../../client/src/three/streetPlan'
@@ -40,7 +41,13 @@ const sources = {
 
 export type Frontage = { name: string; source: string; windows?: string; address?: string }
 type Photo = { url: string; photographer?: string; date?: string; description?: string }
-type SiteNotes = { frontages: Frontage[]; references?: Photo[]; issues?: string[]; lastVerified?: string }
+type SiteNotes = {
+  frontages?: Frontage[]
+  references?: Photo[]
+  photoViews?: string[]
+  issues?: string[]
+  lastVerified?: string
+}
 type Block = {
   path: string
   pos: Vec2
@@ -98,13 +105,23 @@ function validDate(date: string) {
 // A contributor can describe a single building without replacing any map or survey fields.
 export function parseSiteNotes(text: string): SiteNotes {
   const notes: SiteNotes = JSON.parse(text)
-  const allowed = ['frontages', 'references', 'issues', 'lastVerified']
+  const allowed = ['frontages', 'references', 'photoViews', 'issues', 'lastVerified']
   assert(
     Object.keys(notes).every((field) => allowed.includes(field)),
     'Unexpected building field'
   )
-  assert(Array.isArray(notes.frontages) && notes.frontages.length, 'Include at least one sourced frontage')
-  for (const f of notes.frontages) {
+  if (notes.photoViews !== undefined) {
+    const links = notes.photoViews
+    assert(
+      Array.isArray(links) && links.length && links.every((id) => typeof id === 'string' && viewKey.test(id)),
+      'Invalid photo view'
+    )
+    assert.equal(new Set(links).size, links.length, 'Duplicate photo view')
+  }
+  // A street view can document several buildings without establishing a tenant.
+  if (notes.frontages !== undefined || !notes.photoViews)
+    assert(Array.isArray(notes.frontages) && notes.frontages.length, 'Include at least one sourced frontage')
+  for (const f of notes.frontages ?? []) {
     assert(
       Object.keys(f).every((field) => ['name', 'source', 'windows', 'address'].includes(field)),
       'Unexpected frontage field'
@@ -208,6 +225,7 @@ async function readModel(site: (typeof views)[number]) {
 
 export async function loadCatalogue({ includeRegion = false } = {}) {
   const owners = await buildingOwners()
+  const photographs = photoIndex()
   const surveys = new Map(Object.entries(heights))
   const files = (await readdir(blockDir)).filter(blockFile)
   assert.deepEqual(files.sort(), views.map((v) => v.id + '.ts').sort(), 'Run npm run blocks -- --write')
@@ -232,9 +250,10 @@ export async function loadCatalogue({ includeRegion = false } = {}) {
     const models = await Promise.all(batch.map(readModel))
     batch.forEach(({ id }, index) => blocks.set(id, models[index]))
   }
-  // Keep the offline review small. A new model or evidence file automatically
-  // promotes a regional building into the default catalogue.
-  const outer = region.buildings.filter(({ id }) => includeRegion || blocks.has(id) || notes.has(id))
+  // A contextual photo alone does not establish a model or named frontage.
+  const outer = region.buildings.filter(
+    ({ id }) => includeRegion || blocks.has(id) || notes.get(id)?.frontages?.length
+  )
   const buildings = [...city.buildings, ...outer].map((b, index): BuildingRecord => {
     const { id, tags, points, holes = [] } = b
     assert(
@@ -260,12 +279,24 @@ export async function loadCatalogue({ includeRegion = false } = {}) {
       const { pos, view, pitch } = shot
       return [{ name, address, image: streetPreview(shot.name)?.src, pos, view, pitch }]
     })
-    const photos = evidence?.references
+    const photos = evidence?.references?.slice() ?? []
+    for (const ref of evidence?.photoViews ?? []) {
+      const match = photographs.get(ref)
+      assert(match && match.view.targets.includes(id), 'Missing or misassigned photo ' + ref + ' for ' + id)
+      const { photo } = match
+      if (!photos.some((p) => p.url === photo.url))
+        photos.push({
+          url: photo.url,
+          photographer: photo.photographer,
+          date: photo.date,
+          description: match.view.name,
+        })
+    }
     const references = [
       ...new Set([
         ...(block?.references ?? []),
         ...frontages.map((f) => f.source),
-        ...(photos ?? []).map((p) => p.url),
+        ...photos.map((p) => p.url),
       ]),
     ]
     const address =
@@ -293,14 +324,20 @@ export async function loadCatalogue({ includeRegion = false } = {}) {
       survey: measured,
       model: block?.model ?? null,
       references,
-      photos,
+      photos: photos.length ? photos : undefined,
       frontages,
       approaches,
       confidence: {
         footprint: 'mapped',
         address: address ? 'mapped' : 'unknown',
         height: measured ? 'survey estimate' : tags.height ? 'mapped' : 'unknown',
-        facade: references.length ? 'documented' : block ? 'model only' : 'unknown',
+        // A reference can be a rejected angle, or only show the approach.
+        facade:
+          block?.references.length || frontages.length || evidence?.references?.length
+            ? 'documented'
+            : block
+              ? 'model only'
+              : 'unknown',
       },
       lastVerified: evidence?.lastVerified ?? null,
       issues: evidence?.issues ?? [],

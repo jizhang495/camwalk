@@ -4242,6 +4242,7 @@
     "type": "Feature",
     "id": "B260",
     "properties": {
+      "photoViews": ["commons-110903396#heldout-100/r-n25-support-2","commons-133248517#architecture/a09","commons-133248623#heldout-100/r-n25","commons-166066807#landmarks/avenuecycles","commons-166066807#landmarks/avenuecycles-1x","commons-166066807#landmarks/avenuecycles-4x","commons-166068715#heldout-100/r-n25-support-1","ref-1fe9b74bba77b9d1#heldout-100/r-n22","ref-eb237a673dd33ca1#heldout-100/r-n11"],
       "name": "Darwin Drive · Stretten Avenue",
       "category": "residential",
       "buildings": {
@@ -4588,6 +4589,7 @@
     "type": "Feature",
     "id": "B273",
     "properties": {
+      "photoViews": ["ref-4531783ecb052565#heldout-100/r-n11-support-1","ref-eb237a673dd33ca1#heldout-100/r-n11"],
       "name": "Darwin Drive · Akeman Street",
       "category": "residential",
       "buildings": {
@@ -4664,6 +4666,7 @@
     "type": "Feature",
     "id": "B301",
     "properties": {
+      "photoViews": ["commons-133248517#architecture/a09","commons-134434542#heldout-100/r-n23","commons-134434633#heldout-100/r-n23-support-1","commons-134434688#heldout-100/r-n23-support-2","commons-155491961#streets-m/mu01","commons-155491961#streets-m/mu01-4x","commons-166068715#architecture/r-histon","commons-166068715#architecture/r-histon-4x"],
       "name": "Akeman Street & Linden Close",
       "category": "residential",
       "description": "Paired houses and terraces on streets around Linden Close and Rackham Close have similar footprints. The school grounds at St Luke’s stay separate.",
@@ -4968,6 +4971,7 @@
     "type": "Feature",
     "id": "B318",
     "properties": {
+      "photoViews": ["commons-104043764#streets-n/nu02","commons-151249306#streets-k/kx05","commons-151249306#streets-k/kx05-4x","commons-153582917#streets-l/lu12","commons-153582917#streets-l/lu12-4x"],
       "name": "Stretten Avenue",
       "category": "residential",
       "description": "Pairs of houses are common around Stretten Avenue. Median house footprints range from 66 to 68 m² across the original blocks.",
@@ -5127,6 +5131,7 @@
     "type": "Feature",
     "id": "B322",
     "properties": {
+      "photoViews": ["commons-151249306#streets-k/kx05","commons-151249306#streets-k/kx05-4x","commons-151249306#streets-k/kx05-drive","commons-166066807#landmarks/avenuecycles","commons-166066807#landmarks/avenuecycles-1x","commons-166066807#landmarks/avenuecycles-4x"],
       "name": "Gilbert Road and Victoria Park",
       "category": "residential",
       "description": "Housing on Victoria Park, Lilywhite Drive and Garden Walk surrounds two distinct sites, Chesterton Community College and the Westbrook Centre offices.",
@@ -5537,6 +5542,7 @@
     "type": "Feature",
     "id": "B325",
     "properties": {
+      "photoViews": ["commons-104043764#streets-n/nu02","commons-167113071#finishes/fv-carpenters","commons-167113071#finishes/fv-french-tree","commons-167113071#finishes/fv-french-west","commons-167113098#entrances/en-dragon-entry"],
       "name": "Harvey Goodwin Avenue · Victoria Road",
       "category": "residential",
       "buildings": {
@@ -5621,6 +5627,7 @@
     "type": "Feature",
     "id": "B343",
     "properties": {
+      "photoViews": ["commons-167113071#finishes/fv-french-tree"],
       "name": "Histon Road Cemetery",
       "category": "green",
       "buildings": {
@@ -5638,6 +5645,7 @@
     "type": "Feature",
     "id": "B354",
     "properties": {
+      "photoViews": ["commons-167113071#finishes/fv-carpenters","commons-167113071#finishes/fv-french-west","commons-167113098#entrances/en-dragon","commons-167113098#entrances/en-dragon-entry","commons-167113098#entrances/en-nutters-4x"],
       "name": "Victoria Road · St. Luke's Street",
       "category": "residential",
       "buildings": {
@@ -5666,6 +5674,7 @@
     "type": "Feature",
     "id": "B355",
     "properties": {
+      "photoViews": ["commons-104043764#streets-n/nu02","commons-151239665#heldout-100/r-n14-support-3","commons-151241298#heldout-100/r-n14-support-2","commons-156541519#photo-first/p007","commons-167113071#heldout-100/r-n14-support-1","commons-167113098#heldout-100/r-n14"],
       "name": "Arthur Street · Victoria Road",
       "category": "residential",
       "buildings": {
@@ -5680,6 +5689,7 @@
     "type": "Feature",
     "id": "B356",
     "properties": {
+      "photoViews": ["commons-104043764#streets-n/nu02","commons-104043764#streets-n/nu02-4x","commons-156541535#regional-second/p021-close","commons-167242024#streets-m/mu03","commons-167242024#streets-m/mu03-4x"],
       "name": "Victoria Road · Histon Road",
       "category": "residential",
       "buildings": {
@@ -5797,6 +5807,7 @@
     "type": "Feature",
     "id": "B364",
     "properties": {
+      "photoViews": ["commons-13455699#landmarks/alpha-day","commons-152897642#landmarks/p012","commons-152897642#landmarks/p012-1x","commons-152897642#landmarks/p012-4x"],
       "name": "Hale Street",
       "category": "residential",
       "description": "Terraced rows and pairs of houses are common around Hale Street. The mapped blocks contain 14 residential footprints between them.",
@@ -5823,6 +5834,7 @@
     "type": "Feature",
     "id": "B370",
     "properties": {
+      "photoViews": ["commons-128361007#landmarks/p004","commons-128361007#landmarks/p004-1x","commons-128361007#landmarks/p004-4x","commons-128361007#photo-first/p004"],
       "name": "Holland Street & Carlyle Road",
       "category": "residential",
       "description": "Small terraced and paired houses line the streets on either side of Holland Street. Alexandra Gardens remains a separate green space.",
@@ -5920,6 +5932,7 @@
     "type": "Feature",
     "id": "B373",
     "properties": {
+      "photoViews": ["commons-13455699#landmarks/alpha-day","commons-152897642#landmarks/p012","commons-152897642#landmarks/p012-1x","commons-152897642#landmarks/p012-4x","commons-152897642#photo-first/p012"],
       "name": "Hertford Street & Alpha Road",
       "category": "residential",
       "description": "Terraced rows and pairs of houses are common around Hertford Street. The mapped blocks contain 46 residential footprints between them.",
@@ -6145,6 +6158,7 @@
     "type": "Feature",
     "id": "B400-04",
     "properties": {
+      "photoViews": ["commons-156541535#photo-first/p021","commons-156541535#regional-second/p021"],
       "name": "Clare Street and Magrath Avenue",
       "category": "residential",
       "description": "Terraces and houses on Clare Street, Victoria Road, Magrath Avenue and Hertford Street, with flats at Wessex Place.",
@@ -6208,6 +6222,7 @@
     "type": "Feature",
     "id": "B400-04-U1",
     "properties": {
+      "photoViews": ["commons-104043764#streets-n/nu02"],
       "name": "Victoria Road restaurant",
       "category": "retail",
       "description": "The restaurant on Victoria Road near Clare Street.",
@@ -6268,6 +6283,7 @@
     "type": "Feature",
     "id": "B400-06",
     "properties": {
+      "photoViews": ["commons-15612055#horizon/matched-1x","commons-15612055#horizon/matched-4x","commons-15612055#horizon/matched-photo","commons-15612055#horizon/pan-castle-1x","commons-15612055#horizon/play-castle-1x","commons-15612055#horizon/play-castle-4x","commons-15612055#horizon/player-castle","commons-15612055#horizon/poi-4x","commons-15612055#horizon/summit-1x","commons-15612055#horizon/summit-4x","commons-170008614#collegelanes/ix02","commons-170008614#collegelanes/ix02-4x","commons-32161054#horizon/matched-photo-support"],
       "name": "St Giles’ Church",
       "category": "faith",
       "description": "The parish church on Castle Street.",
@@ -6402,6 +6418,7 @@
     "type": "Feature",
     "id": "B411-02-U4",
     "properties": {
+      "photoViews": ["commons-158199985#streets-m/mu02","commons-158199985#streets-m/mu02-4x"],
       "name": "Christ’s College Boathouse",
       "category": "college",
       "description": "The college boathouse beside Victoria Avenue.",
@@ -6426,6 +6443,7 @@
     "type": "Feature",
     "id": "G065",
     "properties": {
+      "photoViews": ["commons-15612055#horizon/matched-1x","commons-15612055#horizon/matched-4x","commons-15612055#horizon/matched-photo","commons-15612055#horizon/pan-castle-1x","commons-15612055#horizon/play-castle-1x","commons-15612055#horizon/play-castle-4x","commons-15612055#horizon/player-castle","commons-15612055#horizon/poi-4x","commons-15612055#horizon/summit-1x","commons-15612055#horizon/summit-4x","commons-32161054#horizon/matched-photo-support"],
       "name": "Parkland near Castle Street",
       "category": "green",
       "description": "Mapped here as parkland and woodland.",
@@ -6437,6 +6455,7 @@
     "type": "Feature",
     "id": "G067",
     "properties": {
+      "photoViews": ["commons-112988630#heldout-100/r-n15-support-2","commons-128361007#collegelanes/ix-chesterton","commons-128361007#collegelanes/ix-chesterton-4x","commons-128361007#landmarks/p004","commons-128361007#landmarks/p004-1x","commons-128361007#landmarks/p004-4x","commons-128361007#photo-first/p004","commons-13448203#heldout-100/r-n15","commons-141918019#finishes/xr-board","commons-141918019#finishes/xr-jesuslock","commons-141918019#finishes/xr-lockdeck","commons-141918019#finishes/xr-weirpath","commons-141918019#heldout-100/r-n15-support-4","commons-151112127#heldout-100/r-n15-support-1","commons-156708372#heldout-100/r-n15-support-3"],
       "name": "Jubilee Gardens",
       "category": "green",
       "description": "Mapped here as parkland. Nearby reference point is Chesterton Road.",

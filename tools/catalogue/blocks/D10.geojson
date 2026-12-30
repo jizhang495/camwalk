@@ -5066,6 +5066,7 @@
     "type": "Feature",
     "id": "B309",
     "properties": {
+      "photoViews": ["commons-14200520#photo-first/p028"],
       "name": "High Street · Pearl Close",
       "category": "residential",
       "buildings": {
@@ -5407,6 +5408,7 @@
     "type": "Feature",
     "id": "B329",
     "properties": {
+      "photoViews": ["commons-14200520#photo-first/p028","commons-169913364#cambridgewalks/jx01","commons-169913364#cambridgewalks/jx01-4x"],
       "name": "Chesterton Towers",
       "category": "residential",
       "buildings": {
@@ -5877,6 +5879,7 @@
     "type": "Feature",
     "id": "B361",
     "properties": {
+      "photoViews": ["commons-138090151#landmarks/p002","commons-138090151#landmarks/p002-1x","commons-138090151#landmarks/p002-4x","commons-138090151#photo-first/p002"],
       "name": "Springfield Road · Herbert Street",
       "category": "residential",
       "buildings": {
@@ -5908,6 +5911,7 @@
     "type": "Feature",
     "id": "B362",
     "properties": {
+      "photoViews": ["commons-114846863#photo-first/p014","commons-114846863#regional-second/p014","commons-116271681#photo-first/p016"],
       "name": "Elizabeth Way · Montague Road",
       "category": "residential",
       "buildings": {
@@ -6060,6 +6064,7 @@
     "type": "Feature",
     "id": "B375",
     "properties": {
+      "photoViews": ["commons-114846863#photo-first/p014","commons-114846863#regional-second/p014","commons-169913364#cambridgewalks/jx01","commons-169913364#cambridgewalks/jx01-4x"],
       "name": "St Andrew's Road · Longworth Avenue",
       "category": "residential",
       "buildings": {
@@ -6201,6 +6206,7 @@
     "type": "Feature",
     "id": "B380",
     "properties": {
+      "photoViews": ["commons-138090151#landmarks/mitcham-west","commons-138090151#landmarks/p002","commons-138090151#landmarks/p002-1x","commons-138090151#landmarks/p002-4x","commons-138090151#photo-first/p002","commons-158199985#streets-m/mu02","commons-158199985#streets-m/mu02-4x"],
       "name": "Trafalgar Road · Victoria Avenue",
       "category": "residential",
       "buildings": {
@@ -6226,6 +6232,7 @@
     "type": "Feature",
     "id": "B381",
     "properties": {
+      "photoViews": ["commons-116271681#photo-first/p016"],
       "name": "De Freville Avenue · Montague Road",
       "category": "residential",
       "buildings": {
@@ -6859,6 +6866,7 @@
     "type": "Feature",
     "id": "B413",
     "properties": {
+      "photoViews": ["commons-164951845#highstreets/hu-combined","commons-164951845#highstreets/hu-combined-4x"],
       "name": "Mariner's Way · River Cam",
       "category": "residential",
       "buildings": {
@@ -6978,6 +6986,7 @@
     "type": "Feature",
     "id": "B422",
     "properties": {
+      "photoViews": ["commons-114482234#highstreets/hu-jesus","commons-114482234#highstreets/hu-jesus-4x","commons-114482462#highstreets/hu-jesus-b","commons-150105844#highstreets/hu-corpus","commons-150105844#highstreets/hu-corpus-4x","commons-176431875#highstreets/hu-goldie","commons-176431875#highstreets/hu-goldie-4x","commons-176431882#highstreets/hu-goldie-b"],
       "name": "De Freville Avenue · Beaulands Close",
       "category": "residential",
       "buildings": {

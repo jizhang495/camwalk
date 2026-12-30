@@ -20,6 +20,7 @@
     "type": "Feature",
     "id": "B689",
     "properties": {
+      "photoViews": ["commons-124276223#landmarks/p070","commons-124276223#landmarks/p070-1x","commons-124276223#landmarks/p070-4x","commons-124276223#photo-first/p070","commons-166750337#landmarks/p051","commons-166750337#landmarks/p051-1x","commons-166750337#landmarks/p051-4x","commons-166750337#photo-first/p051"],
       "name": "The Leys School",
       "category": "school",
       "description": "The school’s Great Hall, dining hall, boarding houses and sports centre form a coherent campus.",

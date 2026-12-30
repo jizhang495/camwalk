@@ -6,6 +6,7 @@
     "type": "Feature",
     "id": "B603",
     "properties": {
+      "photoViews": ["commons-151157248#streets-n/nu05","commons-151157248#streets-n/nu05-4x"],
       "name": "Mill Road shops by Mawson Road",
       "category": "retail",
       "description": "The commercial frontage includes a supermarket, Petersfield Pharmacy, restaurants and smaller shops.",
@@ -164,6 +165,7 @@
     "type": "Feature",
     "id": "B609-06",
     "properties": {
+      "photoViews": ["commons-157262579#courts/ct16"],
       "name": "Fenner’s Lawn and Gresham Place",
       "category": "residential",
       "description": "Flats, houses and garages around Fenner’s Lawn and Gresham Place.",
@@ -182,6 +184,7 @@
     "type": "Feature",
     "id": "B609-06-U1",
     "properties": {
+      "photoViews": ["commons-13668200#entrances/en-verge-4x","commons-13668200#entrances/en08"],
       "name": "Drosier Road and Gresham Road homes · 1",
       "category": "residential",
       "group": "Drosier Road and Gresham Road homes",
@@ -198,6 +201,7 @@
     "type": "Feature",
     "id": "B609-06-U2",
     "properties": {
+      "photoViews": ["commons-142932545#context/gonville-142932545","commons-153262485#context/gonville-153262485","commons-157262579#courts/ct16","commons-157262579#courts/ct16-4x","commons-169123727#context/gonville-169123727","commons-170009466#context/gonville-170009466","commons-170009560#context/gonville-170009560","commons-202384773#context/gonville-202384773"],
       "name": "Parkside Pools and Kelsey Kerridge",
       "category": "leisure",
       "description": "The pools and neighbouring sports centre form a recreation complex on Gonville Place.",
@@ -216,6 +220,7 @@
     "type": "Feature",
     "id": "B609-06-U3",
     "properties": {
+      "photoViews": ["commons-13668200#entrances/en-verge-4x","commons-13668200#entrances/en08"],
       "name": "Hills Road and Harvey Road offices",
       "category": "office",
       "description": "Commercial and office buildings around the former Syndicate Buildings at 1 Hills Road.",
@@ -230,6 +235,7 @@
     "type": "Feature",
     "id": "B609-06-U4",
     "properties": {
+      "photoViews": ["commons-13668200#entrances/en-verge-4x","commons-13668200#entrances/en08","commons-13668697#heldout-100/r-e15-support-1","commons-143511293#heldout-100/r-e15"],
       "name": "Drosier Road and Gresham Road homes · 2",
       "category": "residential",
       "group": "Drosier Road and Gresham Road homes",
@@ -262,6 +268,7 @@
     "type": "Feature",
     "id": "B609-06-U6",
     "properties": {
+      "photoViews": ["commons-157262579#courts/ct16","commons-157262579#courts/ct16-4x"],
       "name": "Gresham Road college accommodation",
       "category": "college",
       "description": "Gonville & Caius buildings include Cobwebs at 4 Gresham Road.",
@@ -321,6 +328,7 @@
     "type": "Feature",
     "id": "B609-07",
     "properties": {
+      "photoViews": ["commons-152691895#photo-first/p033","commons-152691895#regional-second/p033","commons-152691895#regional-second/p033-close","commons-152691895#regional-second/p033-shop"],
       "name": "Mill Road shops by Covent Garden",
       "category": "retail",
       "description": "The frontage includes cafés, restaurants, food shops and bicycle services.",
@@ -500,6 +508,7 @@
     "type": "Feature",
     "id": "B619",
     "properties": {
+      "photoViews": ["commons-169120541#courts/ct11","commons-169120541#courts/ct11-4x"],
       "name": "Tenison Road · Mill Road",
       "category": "residential",
       "buildings": {
@@ -539,6 +548,7 @@
     "type": "Feature",
     "id": "B627",
     "properties": {
+      "photoViews": ["commons-166803836#frontages/fr-salisbury-4x","commons-166803836#frontages/fr02"],
       "name": "Tenison Road · Mawson Road",
       "category": "residential",
       "buildings": {
@@ -562,6 +572,7 @@
     "type": "Feature",
     "id": "B633",
     "properties": {
+      "photoViews": ["commons-137274790#landmarks/p049","commons-137274790#landmarks/p049-1x","commons-137274790#landmarks/p049-4x","commons-137274790#landmarks/p049-display","commons-137274790#landmarks/p049-west","commons-137274790#photo-first/p049","commons-150125475#heldout-100/r-e19-support-1","commons-169120457#heldout-100/r-e19"],
       "name": "St Barnabas Road · Tenison Road",
       "category": "residential",
       "buildings": {
@@ -679,6 +690,7 @@
     "type": "Feature",
     "id": "B635-U1",
     "properties": {
+      "photoViews": ["commons-13668200#entrances/en-verge-4x","commons-13668200#entrances/en08","commons-156495571#photo-first/p038"],
       "name": "Hills Road offices at Harvey Road",
       "category": "office",
       "description": "Office buildings include 7 and 9 Hills Road and Terrington House.",
@@ -711,6 +723,7 @@
     "type": "Feature",
     "id": "B636",
     "properties": {
+      "photoViews": ["commons-169120541#courts/ct11","commons-169120541#courts/ct11-4x"],
       "name": "Glisson Road · Mawson Road",
       "category": "residential",
       "buildings": {
@@ -766,6 +779,7 @@
     "type": "Feature",
     "id": "B641",
     "properties": {
+      "photoViews": ["commons-133463460#courts/ct-polar","commons-133463460#courts/ct-polar-4x","commons-155681391#collegelanes/ix03","commons-155681391#collegelanes/ix03-4x","commons-159461896#regional-second/p048-2022","commons-193633397#courts/ct-polar-ramp","commons-193633397#courts/ct-polar-west","commons-193633397#courts/ct-polar-west-4x"],
       "name": "University Chemical Laboratory",
       "category": "university",
       "description": "Chemistry, the Scott Polar Research Institute and the Church of Our Lady and the English Martyrs. St Alban’s school grounds form a separate block.",
@@ -819,6 +833,7 @@
     "type": "Feature",
     "id": "B643",
     "properties": {
+      "photoViews": ["commons-125355059#photo-first/japas","commons-143492297#photo-first/saxon-west","commons-14374025#photo-first/saxon","commons-150266258#photo-first/saxon-cottages","commons-157751865#photo-first/saxon-front","commons-168887597#courts/ct05"],
       "name": "Lensfield Road · Panton Street",
       "category": "residential",
       "buildings": {
@@ -843,6 +858,7 @@
     "type": "Feature",
     "id": "B645",
     "properties": {
+      "photoViews": ["commons-166803836#frontages/fr-salisbury-4x","commons-166803836#frontages/fr02"],
       "name": "Mawson Road · Tenison Road",
       "category": "residential",
       "buildings": {
@@ -870,6 +886,7 @@
     "type": "Feature",
     "id": "B647",
     "properties": {
+      "photoViews": ["commons-156495571#photo-first/p038"],
       "name": "George IV Street · Hills Road",
       "category": "residential",
       "buildings": {
@@ -1009,6 +1026,7 @@
     "type": "Feature",
     "id": "B651",
     "properties": {
+      "photoViews": ["commons-144041499#landmarks/p041","commons-144041499#landmarks/p041-1x","commons-144041499#landmarks/p041-4x","commons-144041499#photo-first/p041","commons-168714047#courts/ct14","commons-168714047#courts/ct14-4x","commons-168714047#courts/ct14-fit"],
       "name": "Devonshire Road · St Barnabas Court",
       "category": "residential",
       "buildings": {
@@ -1087,6 +1105,7 @@
     "type": "Feature",
     "id": "B655",
     "properties": {
+      "photoViews": ["commons-168608014#highstreets/hu13","commons-168608014#highstreets/hu13-4x"],
       "name": "Cockburn Street · Mill Road",
       "category": "residential",
       "buildings": {
@@ -1136,6 +1155,7 @@
     "type": "Feature",
     "id": "B656",
     "properties": {
+      "photoViews": ["commons-107978630#heldout-100/r-s18-support-2","commons-125355059#heldout-100/r-s18-support-1","commons-125355059#photo-first/japas","commons-13509254#heldout-100/r-s18-support-3","commons-143492297#photo-first/saxon-west","commons-14374025#heldout-100/r-s18","commons-14374025#photo-first/saxon","commons-150266258#photo-first/saxon-cottages","ref-6ddd9883ab90cef4#heldout-100/r-s18-support-4"],
       "name": "Saxon Street · Brookside",
       "category": "residential",
       "buildings": {
@@ -1171,6 +1191,7 @@
     "type": "Feature",
     "id": "B657",
     "properties": {
+      "photoViews": ["commons-124141921#photo-first/p055"],
       "name": "Coronation Street · Union Road",
       "category": "residential",
       "buildings": {
@@ -1258,6 +1279,7 @@
     "type": "Feature",
     "id": "B660",
     "properties": {
+      "photoViews": ["commons-143416156#landmarks/p057","commons-143416156#landmarks/p057-1x","commons-143416156#landmarks/p057-4x","commons-143416156#photo-first/p057"],
       "name": "Stephen Perse Senior School",
       "category": "school",
       "description": "The senior school’s Union Road, Panton Street and music buildings define the site.",
@@ -1438,6 +1460,7 @@
     "type": "Feature",
     "id": "B669",
     "properties": {
+      "photoViews": ["commons-143416156#landmarks/p057","commons-143416156#landmarks/p057-1x","commons-143416156#landmarks/p057-4x","commons-143416156#photo-first/p057","commons-152380710#streets-k/kx11","commons-152380710#streets-k/kx11-4x"],
       "name": "Norwich Street · Russell Street",
       "category": "residential",
       "description": "The homes around Norwich Street and Russell Street are grouped separately from St Pauls CofE VA Primary School.",
@@ -1553,6 +1576,7 @@
     "type": "Feature",
     "id": "B672",
     "properties": {
+      "photoViews": ["commons-140413264#heldout-100/r-e06-support-1","commons-168608014#highstreets/hu13","commons-168608014#highstreets/hu13-4x","commons-168608262#heldout-100/r-e06"],
       "name": "Charles Street · William Smith Close",
       "category": "residential",
       "buildings": {
@@ -1605,6 +1629,7 @@
     "type": "Feature",
     "id": "B673",
     "properties": {
+      "photoViews": ["commons-168608014#highstreets/hu13","commons-168608014#highstreets/hu13-4x","commons-200241890#streets-m/mu08","commons-200241890#streets-m/mu08-4x"],
       "name": "Argyle Street · Coleridge Road",
       "category": "residential",
       "buildings": {
@@ -1848,6 +1873,7 @@
     "type": "Feature",
     "id": "B676",
     "properties": {
+      "photoViews": ["commons-131835739#heldout-100/r-e04","commons-139149349#finishes/f08","commons-142150005#heldout-100/r-e04-support-2","commons-163771499#heldout-100/r-e04-support-1"],
       "name": "Suez Road & Madras Road",
       "category": "residential",
       "description": "Terraced rows and pairs of houses are common around Suez Road. Median house footprints range from 34 to 39 m² across the original blocks.",
@@ -1974,6 +2000,7 @@
     "type": "Feature",
     "id": "B679",
     "properties": {
+      "photoViews": ["commons-119676276#heldout-100/r-s24","commons-13067649#horizon/photowest","commons-133073301#photo-first/p071","commons-133179982#heldout-100/r-s24-support-1","commons-141208643#entrances/en-select","commons-141208643#photo-first/p061","commons-163327321#horizon/photowest-support"],
       "name": "Tenison Avenue · George Pateman Court",
       "category": "residential",
       "description": "The homes around Tenison Avenue and George Pateman Court are grouped separately from St. Andrew's College Cambridge.",
@@ -2107,6 +2134,7 @@
     "type": "Feature",
     "id": "B679-S1",
     "properties": {
+      "photoViews": ["commons-141208643#entrances/en-select","commons-141208643#entrances/en-select-door","commons-141208643#photo-first/p061"],
       "name": "St. Andrew's College Cambridge",
       "category": "school",
       "description": "The mapped school grounds on Station Road form a separate site.",
@@ -2121,6 +2149,7 @@
     "type": "Feature",
     "id": "B680",
     "properties": {
+      "photoViews": ["commons-166750621#streets-l/lu09","commons-166750621#streets-l/lu09-4x","commons-166750621#streets-l/lu09-lawn"],
       "name": "St Eligius Street · Brookside",
       "category": "residential",
       "description": "Housing and educational buildings around Brookside and St Eligius Street. Mapped school grounds are separate. Individual buildings without mapped grounds still need review.",
@@ -2148,6 +2177,7 @@
     "type": "Feature",
     "id": "B680-S1",
     "properties": {
+      "photoViews": ["commons-138327971#landmarks/p073","commons-138327971#landmarks/p073-1x","commons-138327971#landmarks/p073-4x","commons-138327971#photo-first/p073","commons-166750621#streets-l/lu09","commons-166750621#streets-l/lu09-4x","commons-166750621#streets-l/lu09-lawn"],
       "name": "The Stephen Perse Foundation",
       "category": "school",
       "description": "The Stephen Perse school and sixth form have adjoining grounds and overlapping building outlines, so they share one block.",
@@ -2186,6 +2216,7 @@
     "type": "Feature",
     "id": "B681",
     "properties": {
+      "photoViews": ["commons-164481587#photo-first/p035"],
       "name": "Montreal Square · Mill Road",
       "category": "residential",
       "buildings": {
@@ -2329,6 +2360,7 @@
     "type": "Feature",
     "id": "B690",
     "properties": {
+      "photoViews": ["commons-144041499#landmarks/p041","commons-144041499#landmarks/p041-1x","commons-144041499#landmarks/p041-4x","commons-151128445#heldout-100/r-e11","commons-151128445#photo-first/angus","commons-151249489#heldout-100/r-e11-support-1","commons-153264232#heldout-100/r-e11-support-2","commons-158974441#photo-first/p030","commons-158974441#regional-second/p030","commons-158974441#regional-second/p030-1x","commons-158974441#regional-second/p030-4x","commons-158974441#regional-second/p030-reverse","commons-158974441#regional-second/p030-strip","commons-158974441#regional-second/p030-walk1","commons-158974441#regional-second/p030-walk2","commons-168714047#courts/ct14","commons-168714047#courts/ct14-4x","commons-168714047#courts/ct14-fit"],
       "name": "Ravensworth Gardens and Devonshire Road",
       "category": "residential",
       "description": "Houses and flats at Ravensworth Gardens, Devonshire Mews and Devonshire Road.",
@@ -2439,6 +2471,7 @@
     "type": "Feature",
     "id": "B690-U2",
     "properties": {
+      "photoViews": ["commons-198940290#courts/ct06","commons-198940290#courts/ct06-4x"],
       "name": "Station Square and Station Place · 1",
       "category": "residential",
       "group": "Station Square and Station Place",
@@ -2460,6 +2493,7 @@
     "type": "Feature",
     "id": "B690-U3",
     "properties": {
+      "photoViews": ["commons-164785255#horizon/photosquare","commons-170119122#horizon/photosquare-support"],
       "name": "Station Square and Station Road frontage",
       "category": "retail",
       "description": "The Clayton Hotel, Station Square shops and adjoining commercial frontage.",
@@ -2521,6 +2555,7 @@
     "type": "Feature",
     "id": "B690-U6",
     "properties": {
+      "photoViews": ["commons-107248374#photo-first/p065","commons-127936441#photo-first/p039","commons-127936441#regional-second/p039","commons-127936441#regional-second/p039-heads","commons-13067649#horizon/outer-1x","commons-13067649#horizon/outer-4x","commons-13067649#horizon/photowest","commons-13067649#horizon/play-station-1x","commons-13067649#horizon/play-station-4x","commons-13067649#horizon/player-station","commons-13067649#horizon/station-1x","commons-13067649#horizon/station-4x","commons-13067649#horizon/walk-east-1x","commons-13067649#horizon/walk-west-1x","commons-13067649#horizon/walk-west-4x","commons-135640277#photo-first/p072","commons-135640277#regional-second/p072","commons-163327321#horizon/photowest-support","commons-164785255#horizon/photosquare","commons-170119122#horizon/photosquare-support","geograph-5241975#pilot/station-2017","geograph-7447122#pilot/station-2023"],
       "name": "Cambridge railway station · 1",
       "category": "transport",
       "group": "Cambridge railway station",
@@ -2749,6 +2784,7 @@
     "type": "Feature",
     "id": "B698",
     "properties": {
+      "photoViews": ["commons-139149349#finishes/f08"],
       "name": "Suez Road",
       "category": "residential",
       "description": "Terraced rows are common around Suez Road. Median house footprints range from 48 to 49 m² across the original blocks.",
@@ -2881,6 +2917,7 @@
     "type": "Feature",
     "id": "B701",
     "properties": {
+      "photoViews": ["commons-157103877#photo-first/p050"],
       "name": "Rustat Road · Corrie Road",
       "category": "residential",
       "buildings": {
@@ -2934,6 +2971,7 @@
     "type": "Feature",
     "id": "B702",
     "properties": {
+      "photoViews": ["commons-152380710#streets-k/kx11","commons-152380710#streets-k/kx11-4x"],
       "name": "St Eligius Street",
       "category": "residential",
       "description": "Houses and terraces on St Eligius Street sit near a church and Sunday school.",
@@ -2965,6 +3003,7 @@
     "type": "Feature",
     "id": "B702-S1",
     "properties": {
+      "photoViews": ["commons-138327971#landmarks/p073","commons-138327971#landmarks/p073-1x","commons-138327971#landmarks/p073-4x","commons-138327971#photo-first/p073"],
       "name": "St Mary’s School",
       "category": "school",
       "description": "The school buildings on Bateman Street include the villas and the garden block.",
@@ -2982,6 +3021,7 @@
     "type": "Feature",
     "id": "B703",
     "properties": {
+      "photoViews": ["commons-13067649#horizon/outer-1x","commons-13067649#horizon/outer-4x","commons-13067649#horizon/photowest","commons-13067649#horizon/play-station-1x","commons-13067649#horizon/play-station-4x","commons-13067649#horizon/station-1x","commons-13067649#horizon/station-4x","commons-163327321#horizon/photowest-support"],
       "name": "Botanic Place",
       "category": "office",
       "description": "Botanic House anchors this Hills Road frontage alongside the Botanic Place construction site and former Flying Pig pub.",
@@ -2999,6 +3039,7 @@
     "type": "Feature",
     "id": "B707",
     "properties": {
+      "photoViews": ["commons-154912208#horizon/coleridge-sutton-support","commons-156324469#horizon/coleridge-sutton"],
       "name": "Corrie Road · Coleridge Road",
       "category": "residential",
       "buildings": {
@@ -3089,6 +3130,7 @@
     "type": "Feature",
     "id": "B709",
     "properties": {
+      "photoViews": ["commons-13067649#horizon/player-station","commons-13067649#horizon/walk-east-1x","commons-13067649#horizon/walk-west-1x","commons-13067649#horizon/walk-west-4x","commons-133456186#heldout-100/r-s01","commons-135761197#heldout-100/r-e25-support-1","commons-141270286#heldout-100/r-e25","commons-14601235#architecture/a03","commons-14601235#finishes/a03","commons-14601235#finishes/a03-4x","commons-168714262#heldout-100/r-s01-support-2","commons-168714297#heldout-100/r-s01-support-1","commons-198940290#courts/ct06","commons-198940290#courts/ct06-4x"],
       "name": "Warren Close and Mill Park",
       "category": "residential",
       "description": "Warren Close flats, Mill Park apartments and the homes on College Terrace and Eastbourne Terrace.",
@@ -3116,6 +3158,7 @@
     "type": "Feature",
     "id": "B709-U1",
     "properties": {
+      "photoViews": ["commons-13067649#horizon/photowest","commons-133179927#photo-first/p031","commons-163327321#horizon/photowest-support"],
       "name": "Station Road offices",
       "category": "office",
       "description": "Office and business buildings from Kett House to 50–60 Station Road.",
@@ -3139,6 +3182,7 @@
     "type": "Feature",
     "id": "B709-U2",
     "properties": {
+      "photoViews": ["commons-164723568#regional-second/albert","commons-164723568#regional-second/albert-4x"],
       "name": "Hills Road and Brookgate frontage",
       "category": "retail",
       "description": "The Hills Road restaurant and adjacent Aston House on Brookgate. Aston House’s exact use needs checking.",
@@ -3173,6 +3217,7 @@
     "type": "Feature",
     "id": "B710",
     "properties": {
+      "photoViews": ["commons-112842108#streets-k/kx02","commons-112842108#streets-k/kx02-4x","commons-112842108#streets-k/kx02-angle","commons-157307720#heldout-100/r-e17","commons-163771477#heldout-100/r-e17-support-1","commons-164481541#heldout-100/r-e17-support-2","commons-164825638#highstreets/hu14","commons-164825638#highstreets/hu14-4x"],
       "name": "Hobart Road and Perne Road",
       "category": "residential",
       "description": "Houses around Hobart Road, Perne Road and Montreal Square share the block with St Martin’s Church and Centre.",
@@ -3303,6 +3348,7 @@
     "type": "Feature",
     "id": "B710-S2",
     "properties": {
+      "photoViews": ["commons-157307742#streets-l/lu08","commons-157307742#streets-l/lu08-4x"],
       "name": "Coleridge Community College",
       "category": "school",
       "description": "Coleridge Community College and its grounds on Radegund Road form a separate school site.",
@@ -3320,6 +3366,7 @@
     "type": "Feature",
     "id": "B712",
     "properties": {
+      "photoViews": ["commons-127948484#heldout-100/r-s19-support-1","commons-151153108#streets-l/lu14","commons-151153108#streets-l/lu14-4x","commons-151153108#streets-l/lu14-path","commons-157602209#collegelanes/ix-brook-canopy","commons-157602209#collegelanes/ix-brooklands","commons-157602209#collegelanes/ix-brooklands-4x","commons-157602209#collegelanes/ix-rs19","commons-157602209#heldout-100/r-s19","commons-157620338#photo-first/p060","commons-157620338#regional-second/p060","commons-157620338#regional-second/p060-1x","commons-157620338#regional-second/p060-4x","commons-166749621#streets-n/nu09","commons-166749621#streets-n/nu09-4x","commons-166750337#landmarks/p051","commons-166750337#landmarks/p051-1x","commons-166750337#landmarks/p051-4x","commons-166750337#photo-first/p051"],
       "name": "Cambridge University Botanic Garden",
       "category": "green",
       "aliases": ["G102"],
@@ -3379,6 +3426,7 @@
     "type": "Feature",
     "id": "B714",
     "properties": {
+      "photoViews": ["commons-112842108#streets-k/kx02","commons-112842108#streets-k/kx02-4x"],
       "name": "Radegund Road · Hobart Road",
       "category": "residential",
       "buildings": {
@@ -3422,6 +3470,7 @@
     "type": "Feature",
     "id": "B716",
     "properties": {
+      "photoViews": ["commons-135640277#photo-first/p072","commons-135640277#regional-second/p072","commons-176416639#courts/ct07","commons-176416639#courts/ct07-4x","commons-176416639#courts/ct07-ramp"],
       "name": "Clifton Road Industrial Estate",
       "category": "residential",
       "buildings": {
@@ -3514,6 +3563,7 @@
     "type": "Feature",
     "id": "B720",
     "properties": {
+      "photoViews": ["commons-116937671#horizon/coleridge-concrete-support","commons-132504775#horizon/coleridge-plain-support","commons-156324469#horizon/coleridge","commons-156324469#horizon/coleridge-2x","commons-156324469#horizon/coleridge-concrete","commons-156324469#horizon/coleridge-pantiles","commons-156324469#horizon/coleridge-plain"],
       "name": "Coleridge Recreation Ground",
       "category": "green",
       "description": "The 80 m² lavatories are the only building on the 5.55 ha recreation ground.",
@@ -3527,6 +3577,7 @@
     "type": "Feature",
     "id": "B721",
     "properties": {
+      "photoViews": ["commons-13157804#context/albert-611563","commons-14380991#photo-first/p063","commons-150164730#context/albert-6462947","commons-152824493#context/albert-6729488","commons-164723568#regional-second/albert","commons-164723568#regional-second/albert-4x","commons-164723568#regional-second/albert-clock","commons-170119157#context/albert-7915166","commons-170119183#context/albert-7915168","commons-173517995#landmarks/p052","commons-173517995#landmarks/p052-1x","commons-173517995#landmarks/p052-4x","commons-173517995#photo-first/p052"],
       "name": "Brooklands Avenue · Hills Road",
       "category": "residential",
       "description": "The homes around Brooklands Avenue and Hills Road are grouped separately from School grounds on Brooklands Avenue.",
@@ -3569,6 +3620,7 @@
     "type": "Feature",
     "id": "B722",
     "properties": {
+      "photoViews": ["commons-168714297#architecture/v-derby","commons-168714297#architecture/v-derby-4x","commons-168714297#architecture/v-derby-yard","commons-170119171#courts/ct10","commons-170119171#courts/ct10-4x"],
       "name": "Brookgate · Hills Road",
       "category": "residential",
       "buildings": {
@@ -3589,6 +3641,7 @@
     "type": "Feature",
     "id": "B723",
     "properties": {
+      "photoViews": ["commons-116937671#horizon/coleridge-concrete-support","commons-132504775#horizon/coleridge-plain-support","commons-154912208#horizon/coleridge-sutton-support","commons-156324469#horizon/coleridge","commons-156324469#horizon/coleridge-2x","commons-156324469#horizon/coleridge-concrete","commons-156324469#horizon/coleridge-pantiles","commons-156324469#horizon/coleridge-plain","commons-156324469#horizon/coleridge-sutton"],
       "name": "Coleridge Road · Ashbury Close",
       "category": "residential",
       "buildings": {
@@ -3722,6 +3775,7 @@
     "type": "Feature",
     "id": "B725",
     "properties": {
+      "photoViews": ["commons-122796018#photo-first/p068","commons-122796018#regional-second/p068","commons-122796018#regional-second/p068-bridge","commons-151127925#streets-n/nu08","commons-151127925#streets-n/nu08-4x"],
       "name": "Cambridgeshire Guided Busway · Hills Road",
       "category": "residential",
       "buildings": {
@@ -3741,6 +3795,7 @@
     "type": "Feature",
     "id": "B726",
     "properties": {
+      "photoViews": ["commons-136304310#architecture/a07","commons-136304310#architecture/a07-b","commons-157307742#streets-l/lu08","commons-157307742#streets-l/lu08-4x","commons-157307792#heldout-100/r-e03","commons-164825638#highstreets/hu14","commons-164825638#highstreets/hu14-4x","commons-164825638#highstreets/hu14-houses","commons-170436369#heldout-100/r-e03-support-2","ref-c0eed86acf9c8130#heldout-100/r-e03-support-1"],
       "name": "Langham Road",
       "category": "residential",
       "description": "Pairs of houses are common around Langham Road. Median house footprints range from 51 to 55 m² across the original blocks.",
@@ -3897,6 +3952,7 @@
     "type": "Feature",
     "id": "B728",
     "properties": {
+      "photoViews": ["commons-153907504#finishes/fv-shaftesbury","commons-153907504#finishes/fv-shaftesbury-b"],
       "name": "Henslow Mews",
       "category": "residential",
       "description": "Pairs of houses and terraced rows are common around Henslow Mews. Median house footprints range from 102 to 105 m² across the original blocks.",
@@ -3941,6 +3997,7 @@
     "type": "Feature",
     "id": "B733",
     "properties": {
+      "photoViews": ["commons-153907504#finishes/fv-shaftesbury","commons-153907504#finishes/fv-shaftesbury-b","commons-153907504#heldout-100/r-s16","commons-153907516#heldout-100/r-s16-support-1","commons-157380622#highstreets/hu11","commons-157380622#highstreets/hu11-4x"],
       "name": "Clarendon Road · Shaftesbury Road",
       "category": "residential",
       "buildings": {
@@ -4184,6 +4241,7 @@
     "type": "Feature",
     "id": "B742",
     "properties": {
+      "photoViews": ["commons-113805646#photo-first/p058"],
       "name": "Cambridge Leisure Park",
       "category": "retail",
       "buildings": {
@@ -4206,6 +4264,7 @@
     "type": "Feature",
     "id": "B744",
     "properties": {
+      "photoViews": ["commons-142913227#photo-first/p026","commons-156941154#landmarks/p045","commons-156941154#landmarks/p045-1x","commons-156941154#landmarks/p045-4x","commons-176417052#streets-n/nu07","commons-176417052#streets-n/nu07-4x"],
       "name": "Lichfield Road · Perne Avenue",
       "category": "residential",
       "description": "The Lichfield Road estate flats and houses dominate the block, with 182 houses and 19 apartment footprints.",
@@ -4518,6 +4577,7 @@
     "type": "Feature",
     "id": "B748",
     "properties": {
+      "photoViews": ["commons-130138938#heldout-100/r-e13","commons-157103762#heldout-100/r-e13-support-1","commons-157103762#landmarks/exchange","commons-157103762#landmarks/exchange-1x","commons-157103762#landmarks/exchange-4x"],
       "name": "Sterne Close · Coleridge Road",
       "category": "residential",
       "buildings": {
@@ -4602,6 +4662,7 @@
     "type": "Feature",
     "id": "B749",
     "properties": {
+      "photoViews": ["commons-126612467#photo-first/p075","commons-126612467#regional-second/p075","commons-143764598#regional-second/rock-6103026"],
       "name": "Cherry Hinton Road · Derby Road",
       "category": "residential",
       "buildings": {
@@ -4667,6 +4728,7 @@
     "type": "Feature",
     "id": "B752",
     "properties": {
+      "photoViews": ["commons-14153918#photo-first/p029","commons-152930480#streets-k/kx06","commons-152930480#streets-k/kx06-4x","commons-152930480#streets-k/kx06-turn","commons-156510015#landmarks/p036","commons-156510015#landmarks/p036-1x","commons-156510015#landmarks/p036-4x","commons-156510015#photo-first/p036","commons-156941154#landmarks/p045","commons-156941154#landmarks/p045-1x","commons-156941154#landmarks/p045-4x","commons-156941154#photo-first/p045","commons-157103762#landmarks/exchange","commons-157103762#landmarks/exchange-1x","commons-157103762#landmarks/exchange-4x"],
       "name": "Cowper Road",
       "category": "residential",
       "description": "Pairs of houses are common around Cowper Road. Median house footprints range from 52 to 53 m² across the original blocks.",
@@ -4820,6 +4882,7 @@
     "type": "Feature",
     "id": "B755",
     "properties": {
+      "photoViews": ["commons-152917810#heldout-100/r-s12","commons-152917810#photo-first/elsworth","commons-157517939#streets-m/mu09","commons-157517939#streets-m/mu09-4x","commons-189364871#frontages/fr-marque-4x","commons-189364871#frontages/fr-marque-road","commons-189364871#frontages/fr03","ref-dcfa316d3c706b92#heldout-100/r-s12-support-1"],
       "name": "Cherry Hinton Road · Rathmore Road",
       "category": "residential",
       "buildings": {
@@ -4900,6 +4963,7 @@
     "type": "Feature",
     "id": "B758",
     "properties": {
+      "photoViews": ["commons-176417052#streets-n/nu07"],
       "name": "Neville Road · Lichfield Road",
       "category": "residential",
       "buildings": {
@@ -4974,6 +5038,7 @@
     "type": "Feature",
     "id": "B759",
     "properties": {
+      "photoViews": ["commons-151127925#streets-n/nu08","commons-151127925#streets-n/nu08-4x"],
       "name": "Hills Road apartment blocks",
       "category": "residential",
       "description": "The Amber, Sienna, Aqua and other apartment buildings south of the Brooklands Avenue offices.",
@@ -5003,6 +5068,7 @@
     "type": "Feature",
     "id": "B759-U1",
     "properties": {
+      "photoViews": ["commons-157382366#frontages/fr-copse-4x","commons-157382366#frontages/fr-copse-fit","commons-157382366#frontages/fr15"],
       "name": "Accordia · 2",
       "category": "residential",
       "group": "Accordia",
@@ -5041,6 +5107,7 @@
     "type": "Feature",
     "id": "B759-U11",
     "properties": {
+      "photoViews": ["commons-157380622#highstreets/hu11","commons-157380622#highstreets/hu11-4x"],
       "name": "Stephen Perse Junior School",
       "category": "school",
       "description": "The Fitzwilliam Building of the junior school beside the apartment blocks.",
@@ -5057,6 +5124,7 @@
     "type": "Feature",
     "id": "B759-U12",
     "properties": {
+      "photoViews": ["commons-173517995#landmarks/p052","commons-173517995#landmarks/p052-1x","commons-173517995#landmarks/p052-4x","commons-173517995#photo-first/p052"],
       "name": "Accordia · 4",
       "category": "residential",
       "group": "Accordia",
@@ -5071,6 +5139,7 @@
     "type": "Feature",
     "id": "B759-U2",
     "properties": {
+      "photoViews": ["commons-122796018#photo-first/p068","commons-122796018#regional-second/p068","commons-122796018#regional-second/p068-bridge","commons-122796018#regional-second/p068-north"],
       "name": "Brooklands Avenue and Hills Road offices",
       "category": "office",
       "description": "Office buildings including B1, B2, Clarendon House and nearby commercial premises.",
@@ -5095,6 +5164,7 @@
     "type": "Feature",
     "id": "B759-U3",
     "properties": {
+      "photoViews": ["commons-134893681#entrances/en-abbey","commons-134893681#entrances/en-abbey-detail","commons-134893681#photo-first/p059","commons-157393594#streets-l/lu04","commons-157393594#streets-l/lu04-4x","commons-157393594#streets-l/lu04-drive"],
       "name": "Cambridge University Press & Assessment",
       "category": "university",
       "description": "University Printing House and the Triangle Building share the campus with the sports field and pavilion.",
@@ -5193,6 +5263,7 @@
     "type": "Feature",
     "id": "B759-U9",
     "properties": {
+      "photoViews": ["commons-13432684#heldout-100/r-s05-support-2","commons-13776505#heldout-100/r-s05","commons-9275899#heldout-100/r-s05-support-1"],
       "name": "Brooklands House",
       "category": "office",
       "description": "The office building at 24 Brooklands Avenue.",
@@ -5273,6 +5344,7 @@
     "type": "Feature",
     "id": "B762",
     "properties": {
+      "photoViews": ["commons-126612467#photo-first/p075","commons-126612467#regional-second/p075","commons-126612467#regional-second/p075-corner","commons-143764598#regional-second/rock-6103026","commons-143854232#photo-first/p074","commons-157389219#streets-m/mu06","commons-157389219#streets-m/mu06-4x"],
       "name": "Cherry Hinton Road · Hartington Grove",
       "category": "residential",
       "buildings": {
@@ -5328,6 +5400,7 @@
     "type": "Feature",
     "id": "B764",
     "properties": {
+      "photoViews": ["commons-157524969#collegelanes/ix09","commons-157524969#collegelanes/ix09-4x","commons-166413971#courts/ct13","commons-166413971#courts/ct13-4x","commons-166776833#cambridgewalks/jx14","commons-166776833#cambridgewalks/jx14-4x"],
       "name": "Hartington Grove",
       "category": "residential",
       "description": "Pairs of houses and terraced rows are common around Hartington Grove. Median house footprints range from 68 to 80 m² across the original blocks.",
@@ -5439,6 +5512,7 @@
     "type": "Feature",
     "id": "B765",
     "properties": {
+      "photoViews": ["commons-153858161#architecture/public-rock","commons-153858161#architecture/public-rock-entrance","commons-157389219#streets-m/mu06","commons-157389219#streets-m/mu06-4x","commons-166776833#cambridgewalks/jx14","commons-166776833#cambridgewalks/jx14-4x"],
       "name": "Blinco Grove · Hartington Grove",
       "category": "residential",
       "description": "The homes around Blinco Grove and Hartington Grove are grouped separately from Morley Memorial Primary School.",
@@ -5527,6 +5601,7 @@
     "type": "Feature",
     "id": "B765-S1",
     "properties": {
+      "photoViews": ["commons-170885287#collegelanes/ix14","commons-170885287#collegelanes/ix14-4x"],
       "name": "Morley Memorial Primary School",
       "category": "school",
       "description": "The mapped school grounds on Blinco Grove form a separate site.",
@@ -5540,6 +5615,7 @@
     "type": "Feature",
     "id": "B767",
     "properties": {
+      "photoViews": ["commons-151364245#heldout-100/r-s02-support-1","commons-156510015#landmarks/p036","commons-156510015#landmarks/p036-1x","commons-156510015#landmarks/p036-4x","commons-156510015#photo-first/p036","commons-170885287#collegelanes/ix14","commons-170885287#collegelanes/ix14-4x","commons-172089150#heldout-100/r-s02"],
       "name": "Cherry Hinton Road · Hinton Avenue",
       "category": "residential",
       "buildings": {
@@ -5675,6 +5751,7 @@
     "type": "Feature",
     "id": "B769",
     "properties": {
+      "photoViews": ["commons-153858161#architecture/public-rock","commons-153858161#architecture/public-rock-entrance","commons-153858161#heldout-100/r-s23-support-1","commons-153860365#heldout-100/r-s23","commons-157524969#collegelanes/ix09","commons-157524969#collegelanes/ix09-4x","commons-183939236#courts/ct15","commons-183939236#courts/ct15-4x"],
       "name": "Blinco Grove · Marshall Road",
       "category": "residential",
       "buildings": {
@@ -5863,6 +5940,7 @@
     "type": "Feature",
     "id": "B771",
     "properties": {
+      "photoViews": ["commons-13172415#heldout-100/r-s07-support-1","commons-153096240#heldout-100/r-s07","commons-164780932#highstreets/hu04","commons-164780932#highstreets/hu04-4x","commons-170873012#entrances/en-allan-4x","commons-170873012#entrances/en09","commons-183939236#courts/ct15","commons-183939236#courts/ct15-4x"],
       "name": "Cavendish Avenue · Lady Jane Court",
       "category": "residential",
       "description": "The homes around Cavendish Avenue and Lady Jane Court are grouped separately from Morley Memorial Primary School.",
@@ -6005,6 +6083,7 @@
     "type": "Feature",
     "id": "B776",
     "properties": {
+      "photoViews": ["commons-176417052#streets-n/nu07","commons-176417052#streets-n/nu07-4x"],
       "name": "Glebe Road · Mowbray Road",
       "category": "residential",
       "buildings": {
@@ -6381,6 +6460,7 @@
     "type": "Feature",
     "id": "B784-02",
     "properties": {
+      "photoViews": ["commons-109950143#landmarks/p053","commons-109950143#landmarks/p053-1x","commons-109950143#landmarks/p053-4x","commons-109950143#photo-first/p053","commons-117215598#highstreets/hu07","commons-117215598#highstreets/hu07-4x","commons-117215598#highstreets/hu07-back","commons-138919361#finishes/fc-homerton","commons-138919361#heldout-100/r-s09","commons-144049216#finishes/fc-homerton-stair","commons-157523555#cambridgewalks/jx04","commons-157523555#cambridgewalks/jx04-4x","commons-157523591#landmarks/harrisonhall","commons-157523591#landmarks/harrisonhall-1x","commons-157523591#landmarks/harrisonhall-4x","commons-157523605#architecture/u-education","commons-157523698#highstreets/hu10","commons-157523698#highstreets/hu10-4x","commons-170873012#entrances/en-allan-4x","commons-170873012#entrances/en09"],
       "name": "Homerton College",
       "category": "college",
       "description": "Homerton’s college grounds, dining hall, Ibberson Building and Cavendish Building.",
@@ -6420,6 +6500,7 @@
     "type": "Feature",
     "id": "B784-03",
     "properties": {
+      "photoViews": ["commons-189364871#frontages/fr-marque-4x","commons-189364871#frontages/fr-marque-road","commons-189364871#frontages/fr03"],
       "name": "Hills Road Sixth Form College",
       "category": "school",
       "description": "Sixth form teaching buildings, assembly hall, recital room and theatre.",
@@ -6450,6 +6531,7 @@
     "type": "Feature",
     "id": "B784-04",
     "properties": {
+      "photoViews": ["commons-138919361#heldout-100/r-s09","commons-144049216#finishes/fc-homerton-stair","commons-157523605#architecture/u-education"],
       "name": "Faculty of Education",
       "category": "university",
       "description": "Faculty buildings, Trumpington House and nursery.",
@@ -6470,6 +6552,7 @@
     "type": "Feature",
     "id": "B784-05",
     "properties": {
+      "photoViews": ["commons-134893681#entrances/en-abbey","commons-134893681#entrances/en-abbey-detail","commons-134893681#photo-first/p059","commons-157523536#frontages/fr-scholar-4x","commons-157523536#frontages/fr-scholar-fit","commons-157523536#frontages/fr09"],
       "name": "Abbey College Cambridge",
       "category": "school",
       "description": "The school’s principal building on its own mapped site.",
@@ -6483,6 +6566,7 @@
     "type": "Feature",
     "id": "B784-06",
     "properties": {
+      "photoViews": ["commons-117215598#highstreets/hu07-back","commons-138919361#finishes/fc-homerton","commons-138919361#heldout-100/r-s09","commons-138919361#landmarks/harrison-reverse","commons-144049216#heldout-100/r-s09-support-2","commons-157521604#streets-k/kx03","commons-157521604#streets-k/kx03-4x","commons-157521604#streets-k/kx03-step","commons-157523591#heldout-100/r-s09-support-3","commons-157523591#landmarks/harrisonhall","commons-157523591#landmarks/harrisonhall-1x","commons-157523591#landmarks/harrisonhall-4x","commons-157523605#heldout-100/r-s09-support-1"],
       "name": "Hills Road Sports & Tennis Centre",
       "category": "leisure",
       "description": "Indoor sports facilities at Hills Road.",
@@ -6690,6 +6774,7 @@
     "type": "Feature",
     "id": "B784-08",
     "properties": {
+      "photoViews": ["commons-157517939#streets-m/mu09","commons-157517939#streets-m/mu09-4x","commons-157521604#streets-k/kx03","commons-157521604#streets-k/kx03-4x","commons-157521604#streets-k/kx03-step"],
       "name": "Homerton Street and The Belvedere",
       "category": "residential",
       "description": "Flats and student accommodation around The Belvedere, Homerton Street and the northern part of Purbeck Road.",
@@ -6719,6 +6804,7 @@
     "type": "Feature",
     "id": "B784-08-U1",
     "properties": {
+      "photoViews": ["commons-157523698#highstreets/hu10","commons-157523698#highstreets/hu10-4x"],
       "name": "Homerton Gardens and Scholars Court",
       "category": "residential",
       "description": "The Homerton Gardens terraces and nearby flats at Scholars Court and Magna.",
@@ -6751,6 +6837,7 @@
     "type": "Feature",
     "id": "B784-08-U3",
     "properties": {
+      "photoViews": ["commons-157523536#frontages/fr-scholar-4x","commons-157523536#frontages/fr-scholar-fit","commons-157523536#frontages/fr09"],
       "name": "Retail building by Homerton Gardens",
       "category": "retail",
       "description": "The retail premises beside the Homerton Gardens terraces.",
@@ -7544,6 +7631,7 @@
     "type": "Feature",
     "id": "G085",
     "properties": {
+      "photoViews": ["commons-157751865#photo-first/saxon-front","commons-166750621#streets-l/lu09","commons-166750621#streets-l/lu09-4x","commons-166750621#streets-l/lu09-lawn","commons-168887597#courts/ct05","commons-168887597#courts/ct05-4x"],
       "name": "Garden near Hobson's Brook",
       "category": "green",
       "description": "Mapped here as garden.",
@@ -7566,6 +7654,7 @@
     "type": "Feature",
     "id": "G101",
     "properties": {
+      "photoViews": ["commons-129948249#photo-first/p034","commons-129948249#regional-second/p034","commons-129948249#regional-second/p034-crossing","commons-129948249#regional-second/p034-far","commons-129948249#regional-second/p034-fork","commons-129948249#regional-second/p034-join","commons-129948249#regional-second/p034-pool","commons-129948249#regional-second/p034-terrace"],
       "name": "Donkey's Common",
       "category": "green",
       "description": "Mapped here as parkland. Nearby reference point is Mill Road.",
@@ -7577,6 +7666,7 @@
     "type": "Feature",
     "id": "G105",
     "properties": {
+      "photoViews": ["commons-157382366#frontages/fr-copse-fit"],
       "name": "Woodland near Shaftesbury Road",
       "category": "green",
       "description": "Mapped here as woodland.",

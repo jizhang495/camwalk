@@ -10,6 +10,7 @@ type Properties = {
   name: string
   category: string
   buildings: Record<string, string[]>
+  photoViews?: string[]
   description?: string
   group?: string
   review?: string

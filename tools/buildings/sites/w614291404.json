@@ -19,5 +19,10 @@
   ],
   "issues": [
     "OSM w614291404 gives the perimeter and four levels. The local EA composite gives about 20.75 m above ground just inside the west edge of the south block. The model uses 20.16 m above a shared floor datum, about 0.8 m above the adjacent pavement. The 4–5 storey split, exact tower and raised garden footprints, bay spacing and shades are estimates. The courtyard planting and interior art are omitted. The western viewpoint follows pedestrian way w779949000. It is not an entrance to the private offices."
+  ],
+  "photoViews": [
+    "commons-157393594#streets-l/lu04",
+    "commons-157393594#streets-l/lu04-4x",
+    "commons-157393594#streets-l/lu04-drive"
   ]
 }

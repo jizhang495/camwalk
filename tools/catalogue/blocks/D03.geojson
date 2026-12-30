@@ -6,6 +6,7 @@
     "type": "Feature",
     "id": "B416",
     "properties": {
+      "photoViews": ["commons-126546129#finishes/fn-verge","commons-159484277#photo-first/p090","commons-159484277#regional-second/p090","commons-159484277#regional-second/p090-1x","commons-159484277#regional-second/p090-4x"],
       "name": "Cambridge West",
       "category": "university",
       "buildings": {
@@ -21,6 +22,7 @@
     "type": "Feature",
     "id": "B420",
     "properties": {
+      "photoViews": ["commons-136260465#photo-first/p089","commons-152724649#photo-first/p092","commons-158348736#finishes/fcb-reverse","commons-158348736#finishes/fcb-stop","commons-168381161#frontages/fr-dolby-4x","commons-168381161#frontages/fr-dolby-doors","commons-168381161#frontages/fr-dolby-stair","commons-168381161#frontages/fr08","commons-173256186#architecture/public-dolby","commons-173256186#architecture/public-dolby-b"],
       "name": "Cambridge West",
       "category": "university",
       "description": "The Ray Dolby Centre, West Hub and veterinary hospital anchor the northern part of Cambridge West.",
@@ -98,6 +100,7 @@
     "type": "Feature",
     "id": "B427",
     "properties": {
+      "photoViews": ["commons-138892951#photo-first/p087"],
       "name": "West Cambridge Data Centre",
       "category": "university",
       "description": "The data centre, service structures and nearby West Cambridge parking off Ada Lovelace Road.",
@@ -198,6 +201,7 @@
     "type": "Feature",
     "id": "B438",
     "properties": {
+      "photoViews": ["commons-166007424#landmarks/p098","commons-166007424#landmarks/p098-1x","commons-166007424#landmarks/p098-4x","ref-a4089d053d1deda7#heldout-100/r-w17"],
       "name": "Trinity Place · Madingley Road",
       "category": "residential",
       "buildings": {
@@ -310,6 +314,7 @@
     "type": "Feature",
     "id": "B440",
     "properties": {
+      "photoViews": ["commons-14230412#photo-first/p084","commons-156473057#streets-m/mu12","commons-156473057#streets-m/mu12-4x"],
       "name": "Centre for Mathematical Sciences (University of Cambridge)",
       "category": "university",
       "group": "Centre for Mathematical Sciences",
@@ -388,6 +393,7 @@
     "type": "Feature",
     "id": "B449",
     "properties": {
+      "photoViews": ["commons-116446479#architecture/u-ifm","commons-116446479#heldout-100/r-w07","commons-126545986#architecture/a04","commons-126545986#architecture/a04-b","commons-126545986#finishes/a04","commons-126545986#finishes/fs-end","commons-126545986#finishes/fs-sports","commons-126546129#finishes/f10","commons-126546129#finishes/fn-arm","commons-132201181#heldout-100/r-w14-support-1","commons-138892951#photo-first/p087","commons-148925625#heldout-100/r-w02","commons-149915799#architecture/u-msm","commons-149915799#architecture/u-msm-b","commons-149915799#heldout-100/r-w15","commons-149915819#heldout-100/r-w14","commons-154240610#heldout-100/r-w15-support-1","commons-156837622#heldout-100/r-w07-support-1","commons-158348736#finishes/fcb-reverse","commons-158348736#finishes/fcb-stop","commons-158348736#heldout-100/r-w15-support-2","commons-165642024#heldout-100/r-w02-support-1","commons-166007424#landmarks/p098","commons-166007424#landmarks/p098-1x","commons-166007424#landmarks/p098-4x","commons-166007424#photo-first/p098","commons-166008345#streets-l/lu05","commons-166008345#streets-l/lu05-4x","commons-166008345#streets-l/lu05-exit","commons-166012548#entrances/en-graph","commons-166012548#entrances/en-graph-cycle","commons-166012548#entrances/en-graph-door","commons-166012548#photo-first/p100","commons-166012548#regional-second/p100","commons-166012548#regional-second/p100-1x","commons-166012548#regional-second/p100-4x","commons-166012548#regional-second/p100-corner","commons-166012548#regional-second/p100-door","commons-166012548#regional-second/p100-fit","commons-166012548#regional-second/p100-pool","commons-166012548#streets-k/en-graph","commons-166012548#streets-k/en-graph-4x","commons-166012561#heldout-100/r-w14-support-2","commons-194811448#courts/ct09","commons-194811448#courts/ct09-4x","commons-58696451#architecture/u-ceb","commons-58696451#architecture/u-ceb-4x","commons-58696451#architecture/u-ceb-step-l","commons-58696451#architecture/u-ceb-step-r","commons-58696771#streets-n/nu10","commons-58696771#streets-n/nu10-4x","ref-a938457054a9fb73#heldout-100/r-w15-support-3"],
       "name": "Cambridge West",
       "category": "university",
       "description": "The William Gates Building, Cavendish Laboratory buildings and engineering departments form the southern part of Cambridge West.",
@@ -486,6 +492,7 @@
     "type": "Feature",
     "id": "B460",
     "properties": {
+      "photoViews": ["commons-111149064#architecture/johnswest","commons-111149064#landmarks/johnswest","commons-111149064#landmarks/johnswest-1x","commons-111149064#landmarks/johnswest-4x"],
       "name": "St John's College Playing Fields",
       "category": "sportsground",
       "group": "St John’s College Playing Fields",
@@ -501,6 +508,7 @@
     "type": "Feature",
     "id": "B469",
     "properties": {
+      "photoViews": ["commons-111153138#finishes/f09","commons-111153138#finishes/f09-4x","commons-111153138#finishes/fcl-gate","commons-156473057#streets-m/mu12","commons-156473057#streets-m/mu12-4x","ref-9f974ea059ef1ab6#heldout-100/r-w24-support-1","ref-eae97eb035346c8b#heldout-100/r-w24"],
       "name": "Clarkson Road · Adams Road",
       "category": "residential",
       "description": "The homes around Clarkson Road and Adams Road are grouped separately from St John's College School.",
@@ -587,6 +595,7 @@
     "type": "Feature",
     "id": "B488",
     "properties": {
+      "photoViews": ["commons-136865604#photo-first/p076","commons-149915021#photo-first/p077","commons-176437206#collegelanes/ix05","commons-176437206#collegelanes/ix05-4x"],
       "name": "Trinity College Old Field Sports Ground",
       "category": "sportsground",
       "buildings": {
@@ -601,6 +610,7 @@
     "type": "Feature",
     "id": "B491",
     "properties": {
+      "photoViews": ["commons-176437206#collegelanes/ix05","commons-176437206#collegelanes/ix05-4x"],
       "name": "Burrell's Field (Trinity College)",
       "category": "college",
       "group": "Trinity College",
@@ -707,6 +717,7 @@
     "type": "Feature",
     "id": "B524",
     "properties": {
+      "photoViews": ["commons-136865604#finishes/ni-robinson","commons-136865604#finishes/ni-robinson-4x","commons-136865604#photo-first/p076","commons-136865604#photo-first/p076-fit8","commons-149914349#landmarks/p091","commons-149914349#photo-first/p091","commons-156927311#heldout-100/r-w16","ref-9805dbd8bfd8d393#heldout-100/r-w16-support-2","ref-c772a7ebe1672b33#heldout-100/r-w16-support-1"],
       "name": "Robinson College (University of Cambridge)",
       "category": "college",
       "group": "Robinson College",
@@ -739,6 +750,7 @@
     "type": "Feature",
     "id": "B538-01",
     "properties": {
+      "photoViews": ["commons-124276567#landmarks/p085","commons-124276567#landmarks/p085-1x","commons-124276567#landmarks/p085-4x","commons-124276567#photo-first/p085","commons-28408675#horizon/lawn","commons-28408675#masonry/lawn","commons-28408676#horizon/clare","commons-28408676#masonry/clare","commons-28408680#horizon/library","commons-28408680#masonry/library"],
       "name": "Memorial Court (Clare College)",
       "category": "college",
       "group": "Clare College",
@@ -766,6 +778,7 @@
     "type": "Feature",
     "id": "B538-02",
     "properties": {
+      "photoViews": ["commons-111149067#landmarks/ulgate","commons-111149067#landmarks/ulgate-1x","commons-111149067#landmarks/ulgate-4x","commons-124276416#heldout-100/h-w01","commons-124276567#landmarks/p085","commons-124276567#landmarks/p085-1x","commons-124276567#landmarks/p085-4x","commons-124276567#photo-first/p085","commons-136929923#photo-first/p093","commons-136929923#regional-second/p093","commons-136929923#regional-second/p093-1x","commons-136929923#regional-second/p093-4x","commons-136930229#finishes/xp-grille","commons-136930229#finishes/xp-northwing","commons-136930229#heldout-100/h-w01-support-1","commons-168790481#highstreets/hu05","commons-168790481#highstreets/hu05-4x"],
       "name": "Cambridge University Library",
       "category": "university",
       "description": "University Library, custodian’s lodge and associated buildings.",
@@ -793,6 +806,7 @@
     "type": "Feature",
     "id": "B538-03",
     "properties": {
+      "photoViews": ["commons-13386899#heldout-100/h-w20-support-2","commons-13386900#heldout-100/h-w20-support-1","commons-159473715#heldout-100/h-w20","commons-168790481#highstreets/hu05","commons-168790481#highstreets/hu05-4x"],
       "name": "King's College School",
       "category": "school",
       "description": "School classrooms, assembly hall, music, sports and cultural facilities.",
@@ -813,6 +827,7 @@
     "type": "Feature",
     "id": "B538-04",
     "properties": {
+      "photoViews": ["commons-149914319#landmarks/chads","commons-149914319#landmarks/chads-1x","commons-149914319#landmarks/chads-4x","commons-149914319#landmarks/p083","commons-149914319#photo-first/p083","commons-159033344#highstreets/hu08","commons-159033344#highstreets/hu08-4x"],
       "name": "St Chad's (St Catharine's College)",
       "category": "college",
       "group": "St Catharine's College",
@@ -834,6 +849,7 @@
     "type": "Feature",
     "id": "B538-05",
     "properties": {
+      "photoViews": ["commons-13385917#heldout-100/h-w13-support-2","commons-136929923#photo-first/p093","commons-136929923#regional-second/p093","commons-136929923#regional-second/p093-1x","commons-136929923#regional-second/p093-4x","commons-13700562#heldout-100/h-w13","commons-139265446#heldout-100/h-w13-support-1"],
       "name": "Trinity College · Queen’s Road garden",
       "category": "college",
       "group": "Trinity College",
@@ -865,6 +881,7 @@
     "type": "Feature",
     "id": "B538-07",
     "properties": {
+      "photoViews": ["commons-149914349#landmarks/p091","commons-149914349#photo-first/p091"],
       "name": "Cambridge University Real Tennis Club",
       "category": "leisure",
       "description": "University real tennis facilities west of the library.",
@@ -881,6 +898,7 @@
     "type": "Feature",
     "id": "B552",
     "properties": {
+      "photoViews": ["commons-192424489#courts/ct17","commons-192424489#courts/ct17-4x"],
       "name": "Cambridge University Athletics Sports Ground",
       "category": "sportsground",
       "group": "Wilberforce Road Sports Ground",
@@ -895,6 +913,7 @@
     "type": "Feature",
     "id": "B559",
     "properties": {
+      "photoViews": ["commons-149914319#landmarks/chads","commons-149914319#landmarks/chads-1x","commons-149914319#landmarks/chads-4x","commons-176437242#landmarks/rugbydrive","commons-176437242#landmarks/rugbydrive-1x","commons-176437242#landmarks/rugbydrive-4x","commons-176437242#landmarks/rugbydrive-b"],
       "name": "Cambridge University Rugby Union Football Club",
       "category": "sportsground",
       "buildings": {
@@ -932,6 +951,7 @@
     "type": "Feature",
     "id": "B561-02",
     "properties": {
+      "photoViews": ["commons-132795057#photo-first/p078","commons-132795057#regional-second/p078","commons-132795057#regional-second/p078-1x","commons-132795057#regional-second/p078-4x","commons-132795057#regional-second/p078-path","commons-137358099#photo-first/p099","commons-137358099#regional-second/p099","commons-137358099#regional-second/p099-1x","commons-137358099#regional-second/p099-4x","commons-196079211#finishes/fc-selwyn","commons-196079211#finishes/fc-selwyn-4x","commons-196079211#heldout-100/r-w12"],
       "name": "Cripps Court (Selwyn College)",
       "category": "college",
       "group": "Selwyn College",
@@ -953,6 +973,7 @@
     "type": "Feature",
     "id": "B561-03",
     "properties": {
+      "photoViews": ["commons-176043219#collegelanes/ix15","commons-176043219#collegelanes/ix15-4x"],
       "name": "5b Herschel Road (Clare Hall)",
       "category": "college",
       "group": "Clare Hall",
@@ -998,6 +1019,7 @@
     "type": "Feature",
     "id": "B561-06",
     "properties": {
+      "photoViews": ["commons-176043219#collegelanes/ix15","commons-176043219#collegelanes/ix15-4x"],
       "name": "Herschel Road houses",
       "category": "residential",
       "description": "A row of houses between the mapped Clare Hall sites.",
@@ -1014,6 +1036,7 @@
     "type": "Feature",
     "id": "B561-07",
     "properties": {
+      "photoViews": ["commons-176043219#collegelanes/ix15","commons-176043219#collegelanes/ix15-4x"],
       "name": "4 Herschel Road",
       "category": "residential",
       "description": "House between the mapped Clare Hall sites.",
@@ -1027,6 +1050,7 @@
     "type": "Feature",
     "id": "B588",
     "properties": {
+      "photoViews": ["commons-13747432#entrances/en-penarth-4x","commons-13747432#entrances/en05","commons-13748729#architecture/a06","commons-13748729#architecture/a06-b","ref-411c4f8f23ef7744#heldout-100/r-w23"],
       "name": "Gough Way & Dane Drive",
       "category": "residential",
       "description": "This group includes 64 residential footprints around Gough Way. Median house footprints range from 138 to 146 m² across the original blocks.",
@@ -1153,6 +1177,7 @@
     "type": "Feature",
     "id": "B589-02",
     "properties": {
+      "photoViews": ["commons-137358099#photo-first/p099","commons-137358099#regional-second/p099","commons-137358099#regional-second/p099-1x","commons-137358099#regional-second/p099-4x","commons-138781548#landmarks/p088","commons-138781548#landmarks/p088-1x","commons-138781548#landmarks/p088-4x","commons-138781548#landmarks/p088-tree","commons-138781548#photo-first/p088","commons-168771533#finishes/ni-kennedy","commons-168771533#finishes/ni-kennedy-4x","commons-168771533#photo-first/p080","commons-176437242#landmarks/rugbydrive","commons-176437242#landmarks/rugbydrive-1x","commons-176437242#landmarks/rugbydrive-4x","commons-176437242#landmarks/rugbydrive-b","commons-196079211#finishes/fc-selwyn","commons-196079211#finishes/fc-selwyn-4x"],
       "name": "Selwyn College",
       "category": "college",
       "description": "Selwyn’s courts, chapel, dining hall, lodge and library buildings.",
@@ -1192,6 +1217,7 @@
     "type": "Feature",
     "id": "B589-03",
     "properties": {
+      "photoViews": ["commons-116347615#highstreets/hu01","commons-116347615#highstreets/hu01-4x"],
       "name": "Harvey Court (Gonville & Caius College)",
       "category": "college",
       "group": "Gonville & Caius College",
@@ -1221,6 +1247,7 @@
     "type": "Feature",
     "id": "B607",
     "properties": {
+      "photoViews": ["commons-13745113#heldout-100/r-w13-support-2","commons-13746863#heldout-100/r-w13-support-1","commons-13747432#entrances/en-penarth-4x","commons-13747432#entrances/en05","commons-13748317#heldout-100/r-w13-support-3","commons-13748729#architecture/a06","commons-13748729#architecture/a06-b","ref-990e473336e71be0#heldout-100/r-w13"],
       "name": "Penarth Place · Gough Way",
       "category": "residential",
       "buildings": {
@@ -1241,6 +1268,7 @@
     "type": "Feature",
     "id": "B615",
     "properties": {
+      "photoViews": ["commons-195468396#streets-k/kx07","commons-195468396#streets-k/kx07-4x","commons-195468396#streets-k/kx07-lane","commons-195468396#streets-k/kx07-step"],
       "name": "Gonville & Caius College Fellows' Garden",
       "category": "college",
       "description": "The Fellows’ Garden covers 62% of the block, but confirm the affiliations of Newnham House and Mogford Lodge before naming the whole site.",
@@ -1255,6 +1283,7 @@
     "type": "Feature",
     "id": "B617-01",
     "properties": {
+      "photoViews": ["commons-176437345#streets-l/lu10","commons-176437345#streets-l/lu10-4x"],
       "name": "Wolfson College",
       "category": "college",
       "description": "Wolfson’s courts, family flats, Lee Seng Tee Library and hall.",
@@ -1330,6 +1359,7 @@
     "type": "Feature",
     "id": "B617-03",
     "properties": {
+      "photoViews": ["commons-132795057#photo-first/p078","commons-132795057#regional-second/p078","commons-132795057#regional-second/p078-1x","commons-132795057#regional-second/p078-4x"],
       "name": "Cranmer Road Site (King's College)",
       "category": "college",
       "group": "King's College",
@@ -1442,6 +1472,7 @@
     "type": "Feature",
     "id": "B617-06-U1",
     "properties": {
+      "photoViews": ["commons-138781409#entrances/en-drive-4x","commons-138781409#entrances/en-leck","commons-138781409#entrances/en-leck-return","commons-138781409#photo-first/p082"],
       "name": "Pinehurst and Cranmer Road",
       "category": "residential",
       "description": "Homes at Pinehurst, Redwood Mews and Cranmer Road with garages and a small utility building on Grange Road.",
@@ -1657,6 +1688,7 @@
     "type": "Feature",
     "id": "B628-R1",
     "properties": {
+      "photoViews": ["commons-156832189#heldout-100/r-w01-support-2","commons-156832219#heldout-100/r-w01-support-1","ref-f72ba956ee1ef445#heldout-100/r-w01"],
       "name": "Barton Road, Gough Way and Stukeley Close",
       "category": "residential",
       "description": "The houses on Barton Road, Gough Way and Stukeley Close sit east of the farmyard. Their block includes two garages and a service building.",
@@ -1713,6 +1745,7 @@
     "type": "Feature",
     "id": "B630-01",
     "properties": {
+      "photoViews": ["commons-13461839#finishes/fc-newnham","commons-138781548#landmarks/p088","commons-138781548#landmarks/p088-1x","commons-138781548#landmarks/p088-4x","commons-138781548#landmarks/p088-tree","commons-138781548#photo-first/p088","commons-168771533#finishes/ni-kennedy","commons-168771533#finishes/ni-kennedy-4x","commons-168771533#photo-first/p080"],
       "name": "Newnham College",
       "category": "college",
       "description": "Newnham’s college grounds, principal’s lodge, library and residential buildings.",
@@ -1758,6 +1791,7 @@
     "type": "Feature",
     "id": "B630-02",
     "properties": {
+      "photoViews": ["commons-126004048#landmarks/p096","commons-126004048#landmarks/p096-1x","commons-126004048#landmarks/p096-4x","commons-126004048#photo-first/p096"],
       "name": "Ridley Hall Theological College",
       "category": "college",
       "description": "Theological college with chapel, West Block and Dashwood House.",
@@ -1809,6 +1843,7 @@
     "type": "Feature",
     "id": "B630-05",
     "properties": {
+      "photoViews": ["commons-13457013#finishes/fcr-north","commons-13457014#finishes/f07","commons-13457014#finishes/f07-4x","commons-13457014#finishes/fc-barton-in","commons-13457014#finishes/fc-barton-out","commons-156688317#landmarks/stmarks","commons-156688317#landmarks/stmarks-1x","commons-156688317#landmarks/stmarks-4x"],
       "name": "Champneys Walk and Clare Road",
       "category": "residential",
       "description": "Terraces and detached houses extending to Grange Road and Barton Road. Darwin College’s 10 Barton Road stays with the adjoining houses.",
@@ -1872,6 +1907,7 @@
     "type": "Feature",
     "id": "B630-05-U1",
     "properties": {
+      "photoViews": ["commons-123873949#landmarks/p064","commons-123873949#landmarks/p064-1x","commons-123873949#landmarks/p064-4x","commons-123873949#photo-first/p064","commons-126003650#heldout-100/r-s17","commons-126003680#heldout-100/r-s17-support-1","commons-130676864#landmarks/p064-garage","commons-130676864#landmarks/p064-garage-1x","commons-130676864#landmarks/p064-garage-4x","commons-13463764#entrances/en-bay-4x","commons-13463764#entrances/en07","commons-195468396#streets-k/kx07","commons-195468396#streets-k/kx07-4x","commons-195468396#streets-k/kx07-lane","commons-195468396#streets-k/kx07-step"],
       "name": "Newnham Walk and Wordsworth Grove · 1",
       "category": "residential",
       "group": "Newnham Walk and Wordsworth Grove",
@@ -1950,6 +1986,7 @@
     "type": "Feature",
     "id": "B630-05-U4",
     "properties": {
+      "photoViews": ["commons-134870144#heldout-100/r-s25","ref-9cc59cf428335e48#heldout-100/r-s25-support-1"],
       "name": "Frank Young House",
       "category": "college",
       "description": "Darwin College accommodation on Wordsworth Grove.",
@@ -1979,6 +2016,7 @@
     "type": "Feature",
     "id": "B630-05-U6",
     "properties": {
+      "photoViews": ["commons-123319573#heldout-100/r-s08","commons-13457013#heldout-100/r-s08-support-1","commons-134869995#heldout-100/r-s08-support-2","commons-156688317#heldout-100/r-s08-support-3","ref-e1a9e5994c66ffcb#heldout-100/r-s08-support-4"],
       "name": "Whitstead",
       "category": "college",
       "description": "Newnham College building near Clare Road.",
@@ -2158,6 +2196,7 @@
     "type": "Feature",
     "id": "G016",
     "properties": {
+      "photoViews": ["commons-123610730#heldout-100/r-w05-support-1","commons-156559896#heldout-100/r-w05-support-2","ref-1af0ce1246fced3a#heldout-100/r-w05"],
       "name": "Coton woodland strip",
       "category": "green",
       "description": "Mapped here as woodland, nature reserve and meadow. The area includes part of Coton Countryside Reserve. Nearby reference point is M11.",
@@ -2180,6 +2219,7 @@
     "type": "Feature",
     "id": "G037",
     "properties": {
+      "photoViews": ["commons-163350074#courts/ct04","commons-163350074#courts/ct04-4x"],
       "name": "King's College Fellows' Garden",
       "category": "green",
       "description": "Mapped here as garden and woodland. Nearby reference point is Queen's Road.",

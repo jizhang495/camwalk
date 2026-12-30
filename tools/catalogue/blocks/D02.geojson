@@ -82,6 +82,7 @@
     "type": "Feature",
     "id": "B212",
     "properties": {
+      "photoViews": ["commons-158280294#streets-k/kx12","commons-158280294#streets-k/kx12-4x","commons-158280294#streets-k/kx12-turn"],
       "name": "Huntingdon Road · Eddington Avenue",
       "category": "residential",
       "buildings": {
@@ -212,6 +213,7 @@
     "type": "Feature",
     "id": "B227-U1",
     "properties": {
+      "photoViews": ["commons-134660006#heldout-100/r-n19","commons-155223079#heldout-100/r-n19-support-1"],
       "name": "Huntingdon Road and Ridgeway homes · 1",
       "category": "residential",
       "group": "Huntingdon Road and Ridgeway homes",
@@ -237,6 +239,7 @@
     "type": "Feature",
     "id": "B227-U2",
     "properties": {
+      "photoViews": ["commons-158717937#streets-k/kx04","commons-158717937#streets-k/kx04-4x","commons-158717937#streets-k/kx04-step"],
       "name": "Madingley Road Park and Ride",
       "category": "transport",
       "description": "Bus station buildings and passenger facilities within the car park.",
@@ -354,6 +357,7 @@
     "type": "Feature",
     "id": "B229",
     "properties": {
+      "photoViews": ["commons-185810113#cambridgewalks/jx-dobb-west","commons-191316240#cambridgewalks/jx-dobb","commons-191316240#cambridgewalks/jx-dobb-4x","ref-34f7557cb17fbe39#heldout-100/r-w19-support-1","ref-8912faf5a7ea1a1c#heldout-100/r-w19"],
       "name": "Dobb Way · Milne Avenue",
       "category": "residential",
       "buildings": {
@@ -387,6 +391,7 @@
     "type": "Feature",
     "id": "B236",
     "properties": {
+      "photoViews": ["commons-158280294#streets-k/kx12","commons-158280294#streets-k/kx12-4x","commons-158280294#streets-k/kx12-turn","commons-162654117#architecture/a12","commons-162654117#finishes/fm-milne","commons-164670326#finishes/fm-milne-b","commons-164670326#streets-k/fm-milne-b"],
       "name": "Stickfast Place & Gildenhowe",
       "category": "residential",
       "description": "Terraced rows are common around Stickfast Place. Median house footprints range from 87 to 103 m² across the original blocks.",
@@ -461,6 +466,7 @@
     "type": "Feature",
     "id": "B250",
     "properties": {
+      "photoViews": ["commons-162654117#architecture/a12","commons-164670326#finishes/fm-milne-b","commons-164670326#streets-k/fm-milne-b"],
       "name": "Milne Avenue · Aston Terrace",
       "category": "residential",
       "buildings": {
@@ -496,6 +502,7 @@
     "type": "Feature",
     "id": "B253",
     "properties": {
+      "photoViews": ["commons-158280294#streets-k/kx12-aston","commons-162654117#finishes/fm-milne"],
       "name": "Aston Terrace · Rudduck Way",
       "category": "residential",
       "buildings": {
@@ -529,6 +536,7 @@
     "type": "Feature",
     "id": "B254",
     "properties": {
+      "photoViews": ["commons-116662619#heldout-100/r-n09","commons-118107809#photo-first/p018","commons-139467956#heldout-100/r-n09-support-1","ref-2cae3e5b9f94857b#heldout-100/r-n09-support-3","ref-b87a7497b15b85f6#heldout-100/r-n09-support-2"],
       "name": "Five Acres · Huntingdon Road",
       "category": "residential",
       "buildings": {
@@ -577,6 +585,7 @@
     "type": "Feature",
     "id": "B259",
     "properties": {
+      "photoViews": ["commons-158280294#streets-k/kx12","commons-158280294#streets-k/kx12-4x","commons-158280294#streets-k/kx12-aston","commons-158280294#streets-k/kx12-turn"],
       "name": "Walton Way · Milne Avenue",
       "category": "residential",
       "buildings": {
@@ -603,6 +612,7 @@
     "type": "Feature",
     "id": "B263",
     "properties": {
+      "photoViews": ["commons-166814756#cambridgewalks/jx10","commons-166814756#cambridgewalks/jx10-4x"],
       "name": "Aston Terrace · Appleton Way",
       "category": "residential",
       "buildings": {
@@ -661,6 +671,7 @@
     "type": "Feature",
     "id": "B270-S1",
     "properties": {
+      "photoViews": ["commons-57111401#streets-m/mu11","commons-57111401#streets-m/mu11-4x"],
       "name": "University of Cambridge Primary School",
       "category": "school",
       "description": "The circular classroom building and its adjoining structures belong to the same school grounds.",
@@ -718,6 +729,7 @@
     "type": "Feature",
     "id": "B299",
     "properties": {
+      "photoViews": ["commons-138836883#finishes/ni-eddington","commons-138836883#finishes/ni-link","commons-138836883#finishes/ni-seat","commons-138836883#finishes/ni-seat-4x","commons-138836883#finishes/ni-slot-end","commons-138836883#finishes/ni-slots","commons-138836883#photo-first/p086","commons-166072494#photo-first/p095","commons-166072494#regional-second/p095","commons-166072494#regional-second/p095-1x","commons-166072494#regional-second/p095-4x","commons-166072494#regional-second/p095-pass","commons-166072494#regional-second/p095-reverse","commons-172624057#courts/ct08-paving"],
       "name": "Eddington Avenue flats",
       "category": "residential",
       "description": "Apartment blocks around Eddington Avenue and Burkitt Lane, with their service buildings.",
@@ -766,6 +778,7 @@
     "type": "Feature",
     "id": "B299-U2",
     "properties": {
+      "photoViews": ["commons-138836883#finishes/ni-seat","commons-138836883#finishes/ni-seat-4x"],
       "name": "Eddington supermarket and Burkitt Lane frontage",
       "category": "retail",
       "description": "The supermarket and the adjoining Burkitt Lane flats are distinct buildings. Their outlines overlap slightly, so they share a boundary review group. No shared internal use is assumed.",
@@ -786,6 +799,7 @@
     "type": "Feature",
     "id": "B299-U3",
     "properties": {
+      "photoViews": ["commons-172624057#courts/ct08","commons-172624057#courts/ct08-4x"],
       "name": "Burkitt Walk and Busgate Building",
       "category": "residential",
       "description": "Flats along Burkitt Walk and the Busgate Building.",
@@ -817,6 +831,7 @@
     "type": "Feature",
     "id": "B306",
     "properties": {
+      "photoViews": ["commons-172624057#courts/ct08","commons-172624057#courts/ct08-4x","commons-172624057#courts/ct08-paving"],
       "name": "Eddington Avenue",
       "category": "residential",
       "group": "Eddington Avenue terraces",
@@ -834,6 +849,7 @@
     "type": "Feature",
     "id": "B316",
     "properties": {
+      "photoViews": ["commons-166072473#collegelanes/ix10","commons-166072473#collegelanes/ix10-4x","commons-166072494#photo-first/p095","commons-166072494#regional-second/p095","commons-166072494#regional-second/p095-1x","commons-166072494#regional-second/p095-4x"],
       "name": "Turing Way · Burkitt Lane",
       "category": "residential",
       "buildings": {
@@ -853,6 +869,7 @@
     "type": "Feature",
     "id": "B330",
     "properties": {
+      "photoViews": ["commons-159457184#frontages/fr-rubicon-4x","commons-159457184#frontages/fr12","commons-166072473#collegelanes/ix10"],
       "name": "Kendrew Place · Turing Way",
       "category": "residential",
       "buildings": {
@@ -900,6 +917,7 @@
     "type": "Feature",
     "id": "B332",
     "properties": {
+      "photoViews": ["commons-166072473#collegelanes/ix10","commons-166072473#collegelanes/ix10-4x"],
       "name": "Turing Way · Eddington Avenue",
       "category": "residential",
       "buildings": {
@@ -927,6 +945,7 @@
     "type": "Feature",
     "id": "B357-01",
     "properties": {
+      "photoViews": ["commons-114545498#landmarks/p081","commons-114545498#landmarks/p081-1x","commons-114545498#landmarks/p081-4x","commons-114545498#landmarks/p081-reverse","commons-114545498#photo-first/p081","commons-136101548#architecture/p079-close","commons-136101548#architecture/p079-full","commons-136101548#architecture/p079-match","commons-136101548#photo-first/p079","commons-136101548#regional-second/p079","commons-136101548#regional-second/p079-1x","commons-136101548#regional-second/p079-4x","commons-136101548#regional-second/p079-close","commons-136101548#regional-second/p079-match","commons-140585646#photo-first/p025","commons-152636712#cambridgewalks/jx05","commons-152636712#cambridgewalks/jx05-4x","commons-168365882#streets-l/lu15","commons-168365882#streets-l/lu15-4x","commons-168365882#streets-l/lu15-near"],
       "name": "Churchill College",
       "category": "college",
       "description": "Churchill’s courts, library and Møller Institute.",
@@ -989,6 +1008,7 @@
     "type": "Feature",
     "id": "B357-02",
     "properties": {
+      "photoViews": ["commons-12586282#landmarks/observatoryeast","commons-12586282#landmarks/observatoryeast-1x","commons-12586282#landmarks/observatoryeast-4x","commons-12586282#streets-k/observatoryeast","commons-12586282#streets-k/observatoryeast-4x","commons-128761510#landmarks/p094","commons-128761510#photo-first/p094","commons-12894392#landmarks/observatorydoor","commons-201548598#landmarks/observatorygate","commons-201548609#landmarks/observatorywide","commons-201548609#landmarks/observatorywide-1x","commons-201548609#landmarks/observatorywide-4x"],
       "name": "Madingley Rise Site",
       "category": "university",
       "description": "University research buildings, laboratories and observatory facilities.",
@@ -1048,6 +1068,7 @@
     "type": "Feature",
     "id": "B357-04",
     "properties": {
+      "photoViews": ["commons-116063430#finishes/f12","commons-116063430#finishes/f12-4x","commons-116063431#streets-k/kx08","commons-116063431#streets-k/kx08-4x","commons-116063432#architecture/a10","commons-133542927#heldout-100/r-w21-support-3","commons-140583388#photo-first/p097","ref-5793e2524e07c885#heldout-100/r-w21","ref-a52d68fc7265a93d#heldout-100/r-w21-support-1","ref-f0873dfda623d054#heldout-100/r-w21-support-2"],
       "name": "Lansdowne Road and Conduit Head Road",
       "category": "residential",
       "description": "Houses along Lansdowne Road, Conduit Head Road and Bradrushe Fields, including the cottages on Madingley Road.",
@@ -1156,6 +1177,7 @@
     "type": "Feature",
     "id": "B357-05",
     "properties": {
+      "photoViews": ["commons-159800146#cambridgewalks/jx15","commons-159800146#cambridgewalks/jx15-4x"],
       "name": "Storey’s Way and Huntingdon Road",
       "category": "residential",
       "description": "Detached homes around Storey’s Way, All Souls Lane and the Huntingdon Road frontage.",
@@ -1312,6 +1334,7 @@
     "type": "Feature",
     "id": "B395-02",
     "properties": {
+      "photoViews": ["commons-152274993#landmarks/p003","commons-152274993#landmarks/p003-1x","commons-152274993#landmarks/p003-4x","commons-152274993#photo-first/p003","commons-200442792#streets-n/nu04","commons-200442792#streets-n/nu04-4x"],
       "name": "Murray Edwards College",
       "category": "college",
       "description": "College buildings including Pearl House and Buckingham House.",
@@ -1386,6 +1409,7 @@
     "type": "Feature",
     "id": "B395-04",
     "properties": {
+      "photoViews": ["commons-163893382#streets-n/nu03","commons-163893382#streets-n/nu03-4x"],
       "name": "Fitzwilliam College",
       "category": "college",
       "description": "Fitzwilliam’s college buildings, Wilson Court, lecture theatre and squash courts.",
@@ -1419,6 +1443,7 @@
     "type": "Feature",
     "id": "B395-05",
     "properties": {
+      "photoViews": ["commons-112212332#streets-k/kx09","commons-112212332#streets-k/kx09-4x","commons-155489890#cambridgewalks/jx12","commons-155489890#cambridgewalks/jx12-4x","commons-176437094#cambridgewalks/jx-oldham","commons-176437094#cambridgewalks/jx-oldham-4x"],
       "name": "Lucy Cavendish College",
       "category": "college",
       "description": "The college site includes Warburton Hall, Strathaird and Bertram House.",
@@ -1447,6 +1472,7 @@
     "type": "Feature",
     "id": "B395-06",
     "properties": {
+      "photoViews": ["commons-155491551#heldout-100/r-n18","commons-176437078#frontages/fr-knott-4x","commons-176437078#frontages/fr-knott-rear","commons-176437078#frontages/fr13"],
       "name": "The Knott (St John’s College)",
       "category": "college",
       "group": "St John's College",
@@ -1461,6 +1487,7 @@
     "type": "Feature",
     "id": "B395-07",
     "properties": {
+      "photoViews": ["commons-112212332#streets-k/kx09","commons-112212332#streets-k/kx09-4x"],
       "name": "The Crescent and Fuller Way",
       "category": "residential",
       "description": "Homes on The Crescent, Fuller Way, Larmor Drive and Madingley Road.",
@@ -1519,6 +1546,7 @@
     "type": "Feature",
     "id": "B395-09",
     "properties": {
+      "photoViews": ["commons-109641248#photo-first/p017","commons-109641248#regional-second/p017","commons-109641248#regional-second/p017-bays"],
       "name": "Huntingdon Road Surgery",
       "category": "health",
       "description": "Medical practice on the Huntingdon Road frontage.",
@@ -1535,6 +1563,7 @@
     "type": "Feature",
     "id": "B403",
     "properties": {
+      "photoViews": ["commons-136101548#architecture/p079-close","commons-136101548#architecture/p079-full","commons-136101548#architecture/p079-match","commons-136101548#photo-first/p079","commons-136101548#regional-second/p079","commons-136101548#regional-second/p079-1x","commons-136101548#regional-second/p079-4x","commons-136101548#regional-second/p079-close","commons-136101548#regional-second/p079-match","commons-152636712#cambridgewalks/jx05","commons-152636712#cambridgewalks/jx05-4x","commons-168365882#streets-l/lu15","commons-168365882#streets-l/lu15-4x","commons-168365882#streets-l/lu15-near"],
       "name": "Churchill College (University of Cambridge)",
       "category": "college",
       "group": "Churchill College",
@@ -1553,6 +1582,7 @@
     "type": "Feature",
     "id": "B404",
     "properties": {
+      "photoViews": ["commons-166108663#collegelanes/ix12","commons-166108663#collegelanes/ix12-4x"],
       "name": "Shelly Garden",
       "category": "residential",
       "buildings": {
@@ -1607,6 +1637,7 @@
     "type": "Feature",
     "id": "B407",
     "properties": {
+      "photoViews": ["commons-164387588#entrances/en06","commons-166108663#collegelanes/ix12","commons-166108663#collegelanes/ix12-4x"],
       "name": "Shelly Row · Mount Pleasant Walk",
       "category": "residential",
       "buildings": {
@@ -1634,6 +1665,7 @@
     "type": "Feature",
     "id": "B418",
     "properties": {
+      "photoViews": ["commons-125304193#photo-first/p024"],
       "name": "St Peter's Street · Castle Street",
       "category": "residential",
       "buildings": {
@@ -1698,6 +1730,7 @@
     "type": "Feature",
     "id": "B425",
     "properties": {
+      "photoViews": ["commons-141997055#photo-first/p019","commons-148161431#streets-l/lu02","commons-148161431#streets-l/lu02-4x","commons-148161431#streets-l/lu02-gate","commons-170008614#collegelanes/ix02","commons-170008614#collegelanes/ix02-4x"],
       "name": "Pound Hill · Northampton Street",
       "category": "residential",
       "buildings": {
@@ -1755,6 +1788,7 @@
     "type": "Feature",
     "id": "B430",
     "properties": {
+      "photoViews": ["commons-106074561#photo-first/p005","commons-155489890#cambridgewalks/jx12","commons-155489890#cambridgewalks/jx12-4x","commons-163164506#frontages/fr-westminster-4x","commons-163164506#frontages/fr10","commons-176437078#frontages/fr-knott-4x","commons-176437078#frontages/fr13","commons-176437094#cambridgewalks/jx-oldham","commons-176437094#cambridgewalks/jx-oldham-4x"],
       "name": "Westminster College",
       "category": "college",
       "description": "Westminster’s main building and Pound Hill range sit alongside the Woolf Institute.",
@@ -1823,6 +1857,7 @@
     "type": "Feature",
     "id": "G011",
     "properties": {
+      "photoViews": ["commons-159800146#cambridgewalks/jx15","commons-159800146#cambridgewalks/jx15-4x"],
       "name": "Eddington grassland and woodland",
       "category": "green",
       "description": "Mapped here as grassland, woodland and meadow. Nearby reference point is Five Acres.",
@@ -1845,6 +1880,7 @@
     "type": "Feature",
     "id": "G032",
     "properties": {
+      "photoViews": ["commons-156926884#heldout-100/r-w10-support-1","commons-159457184#frontages/fr-rubicon-4x","commons-159457184#frontages/fr12","commons-159457215#heldout-100/r-w10"],
       "name": "Ridge and Furrow",
       "category": "green",
       "description": "Mapped here as meadow. Nearby reference point is Eddington Avenue.",
@@ -1901,6 +1937,7 @@
     "type": "Feature",
     "id": "G069",
     "properties": {
+      "photoViews": ["commons-166814756#cambridgewalks/jx10","commons-166814756#cambridgewalks/jx10-4x"],
       "name": "North West Cambridge proposed development · Appleton Way",
       "category": "residential",
       "group": "North West Cambridge proposed development",
@@ -2052,6 +2089,7 @@
     "type": "Feature",
     "id": "R007",
     "properties": {
+      "photoViews": ["commons-185810113#cambridgewalks/jx-dobb-west","commons-191316240#cambridgewalks/jx-dobb","commons-191316240#cambridgewalks/jx-dobb-4x"],
       "name": "Milne Avenue development · 2",
       "category": "residential",
       "group": "Eddington housing sites",
