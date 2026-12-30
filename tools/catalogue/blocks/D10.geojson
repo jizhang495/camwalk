@@ -6945,8 +6945,8 @@
       "category": "residential",
       "buildings": {
         "w1359836567": ["sportsground"],
-        "w13990294": [],
-        "w13990329": [],
+        "w13990294": ["sportsground"],
+        "w13990329": ["sportsground"],
         "w14019593": ["sportsground"],
         "w14019614": ["sportsground"],
         "w166374893": ["residential"],

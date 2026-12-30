@@ -34,6 +34,8 @@ This excerpt from Station Square shows the hotel, café and cycle parking on one
 }
 ```
 
+Record the source of a correction in `evidence` under the full footprint ID. For example, [the Cowley Road land plans](https://nsip-documents.planninginspectorate.gov.uk/published-documents/WW010003-001286-4.4%20Land%20Plans%20%E2%80%93%20change%20request.pdf#page=7) and [the accompanying statement, §5.3.11](https://nsip-documents.planninginspectorate.gov.uk/published-documents/WW010003-002575-3.1%20Statement%20of%20Reasons.pdf#page=49) show a home and an office sharing `w240884141`. If only the block use is known, leave the individual uses empty. At [The Barn](https://miltonparishcouncil.gov.uk/wp-content/uploads/2024/12/Planning-Nov-2020.pdf#page=2), a residential conversion is documented but the dwelling has yet to be matched to one of the five footprints.
+
 Keep block IDs stable. When merging, preserve retired IDs in `aliases`. When moving an ID, move any corresponding `evidence` and `surveyNames` entries too. Use `review` for unresolved block questions. Keep [photograph links and credits](../buildings/README.md#edit-one-site) in the existing site record, e.g. [w317744426.json](../buildings/sites/w317744426.json). No image files or duplicate footprint polygons are needed.
 
 The [game map](../../client/src/geo/README.md) retains its two source layers. A district can include features from both. Use full way IDs for roads that cross boundaries. Older [street sheets](../region/STREETS.md) still accept `--street` and `--batch`. The old grid is available with `npm run districts:grid` in `test-results/districts/grid.html`.

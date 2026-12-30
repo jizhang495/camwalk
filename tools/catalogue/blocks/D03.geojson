@@ -1796,11 +1796,11 @@
       "category": "college",
       "description": "Theological college with chapel, West Block and Dashwood House.",
       "buildings": {
-        "w138157368": [],
-        "w138157371": [],
+        "w138157368": ["college"],
+        "w138157371": ["college"],
         "w138157375": ["faith"],
-        "w26987098": [],
-        "w26987101": [],
+        "w26987098": ["college"],
+        "w26987101": ["residential"],
         "w26987102": ["university"]
       },
       "evidence": {
