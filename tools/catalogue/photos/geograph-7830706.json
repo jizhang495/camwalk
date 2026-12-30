@@ -1,0 +1,50 @@
+{
+  "id": "geograph-7830706",
+  "url": "https://www.geograph.org.uk/photo/7830706",
+  "photographer": "John Sutton",
+  "date": "2024-07-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "c4e1c13c7af8f907acfeabaeee739fe13b975916e43795d7a3a0499e290ac2f9",
+  "download": "https://s0.geograph.org.uk/geophotos/07/83/07/7830706_bc6be069.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "shop-windows/salon-262": {
+      "name": "Salon 262, 262 Mill Road",
+      "targets": [
+        "w129695128"
+      ],
+      "cameraBlock": "B640",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1977.08,751.15],
+        "view": [2000.82,764],
+        "heading": 118.42582099672768,
+        "pitch": 0.08,
+        "vfov": 37.10465455986491,
+        "zoom": 2.286357192758768,
+        "viewSize": [1080,720],
+        "eyeHeight": 1.68,
+        "eyeY": 12.244874835014343
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "e0e12342499c78f14dc7f672e5710c73d2a78ba85aacd0f4cca771d795d5d056",
+          "elevation": 10.564874835014344,
+          "at": "2026-12-29T21:40:45.507Z"
+        },
+        {
+          "version": "five",
+          "sha256": "d051d1f68d92a9c986eb52f7dec2a803bc09a5cf8c4ce0f5cee39c0e6309608a",
+          "elevation": 10.564874835014344,
+          "at": "2026-12-29T22:04:16.564Z"
+        }
+      ],
+      "review": {
+        "observation": "The oblique view down Mill Road includes the salon and adjacent shops."
+      }
+    }
+  }
+}

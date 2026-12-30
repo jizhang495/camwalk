@@ -1,0 +1,54 @@
+{
+  "id": "commons-129528250",
+  "url": "https://commons.wikimedia.org/wiki/File:Entertainment_Exchange_%28CeX%29%2C_Fitzroy_Street_-_geograph.org.uk_-_4512671.jpg",
+  "page": 129528250,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4512671"
+  ],
+  "photographer": "Keith Edkins",
+  "date": "2015-06-06",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "6108fde76ec384ef8852037085d8730aaac8c11292c08809af5568d4ae51680b",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/3/3b/Entertainment_Exchange_%28CeX%29%2C_Fitzroy_Street_-_geograph.org.uk_-_4512671.jpg",
+  "width": 1024,
+  "height": 1024,
+  "views": {
+    "shop-windows/cex": {
+      "name": "CeX, 9 Fitzroy Street",
+      "targets": [
+        "w972910235"
+      ],
+      "cameraBlock": "B505",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [845.65,-299.3],
+        "view": [851.86,-309.7],
+        "heading": 30.842075178456582,
+        "pitch": 0.175,
+        "vfov": 59.33650441600494,
+        "zoom": 1.347001136819119,
+        "viewSize": [900,900],
+        "eyeHeight": 1.68,
+        "eyeY": 7.279999904632563
+      },
+      "captures": [
+        {
+          "version": "base",
+          "sha256": "cc1219c48a9fdca1100bc16c4d60bc9e4c4e0d329c10f6f6d855b35b7a94007f",
+          "elevation": 5.599999904632563,
+          "at": "2026-12-29T21:40:34.269Z"
+        },
+        {
+          "version": "five",
+          "sha256": "bd7f9b5bf901403724d3608e74066b5962dcbbbc27baa32802594a741258cae5",
+          "elevation": 5.599999904632563,
+          "at": "2026-12-29T22:05:59.236Z"
+        }
+      ],
+      "review": {
+        "observation": "Compare the shop window, entrance and upper bays. The staircase and upper floor layout are inferred."
+      }
+    }
+  }
+}

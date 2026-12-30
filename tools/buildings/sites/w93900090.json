@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "King Street Brew House",
@@ -34,6 +35,7 @@
     "commons-155682229#cambridgewalks/jx16",
     "commons-155682229#cambridgewalks/jx16-4x",
     "commons-155682229#cambridgewalks/jx16-brew",
-    "commons-155682229#cambridgewalks/jx16-brew-door"
+    "commons-155682229#cambridgewalks/jx16-brew-door",
+    "ref-d928a9e997bca119#shop-windows/brew"
   ]
 }

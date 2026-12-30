@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Aesop",
@@ -32,9 +33,12 @@
     "commons-199952059#landmarks/trinity35",
     "commons-199952059#landmarks/trinity35-1x",
     "commons-199952059#landmarks/trinity35-4x",
+    "commons-199952059#shop-windows/aesop",
+    "commons-199952059#shop-windows/up-running",
     "commons-199952110#landmarks/trinity37",
     "commons-199952110#landmarks/trinity37-1x",
     "commons-199952110#landmarks/trinity37-4x",
-    "commons-199952110#landmarks/trinity37-gables"
+    "commons-199952110#landmarks/trinity37-gables",
+    "commons-199952110#shop-windows/rohan"
   ]
 }

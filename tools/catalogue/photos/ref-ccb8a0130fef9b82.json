@@ -1,0 +1,48 @@
+{
+  "id": "ref-ccb8a0130fef9b82",
+  "url": "https://www.olarch.com/space-nk/",
+  "photographer": "O’Neil Langan Architects",
+  "sha256": "1e427b635c3bb457763c5231aa199add269b30193d26d924c591abc610e647f2",
+  "width": 2500,
+  "height": 1473,
+  "views": {
+    "shop-windows/space-nk": {
+      "name": "Space NK, 13 Trinity Street",
+      "targets": [
+        "w1288648583"
+      ],
+      "cameraBlock": "B504-01",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "O’Neil Langan Architects, Cambridge portfolio, uploaded June 2015. Photographer and capture date unlisted.",
+      "camera": {
+        "pos": [49.36,-286.51],
+        "view": [53.4,-282.52],
+        "heading": 134.64324384149768,
+        "pitch": 0.14,
+        "vfov": 72.85191916207586,
+        "zoom": 1.0397903512287938,
+        "viewSize": [1000,590],
+        "eyeHeight": 1.68,
+        "eyeY": 5.730126024089298
+      },
+      "captures": [
+        {
+          "version": "nine-base",
+          "sha256": "78a9f8958f81f4b000c3c5a8cb0140abe16e307a1f19ce9250622869472028fd",
+          "elevation": 4.050126024089298,
+          "at": "2026-12-29T23:08:17.497Z"
+        },
+        {
+          "version": "forty-one",
+          "sha256": "99c341685b9e8032fb75241d159166456952bb1a02d266f7e041218ed8741f9b",
+          "elevation": 4.050126024089298,
+          "at": "2026-12-29T23:11:09.240Z"
+        }
+      ],
+      "review": {
+        "observation": "Five unequal bays, paired fanlights, the circular window display and shelving follow the Cambridge photographs. The island locations and extent of the rear floor are estimates."
+      }
+    }
+  }
+}

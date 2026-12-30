@@ -1,0 +1,50 @@
+{
+  "id": "geograph-8212145",
+  "url": "https://www.geograph.org.uk/photo/8212145",
+  "photographer": "Mr Ignavy",
+  "date": "2025-10-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "sha256": "c73356f0a92b6e991edc573588299070da21966ffdd0b9d19510534e52747a24",
+  "download": "https://s0.geograph.org.uk/geophotos/08/21/21/8212145_4d83e72d.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "shop-windows/roundhouse": {
+      "name": "Roundhouse, 12 Sussex Street",
+      "targets": [
+        "w147456505"
+      ],
+      "cameraBlock": "B500",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [263.34,-336.23],
+        "view": [254.54,-341.08],
+        "heading": 298.86075734880666,
+        "pitch": 0.066,
+        "vfov": 64.81533489541393,
+        "zoom": 1.2087562833034724,
+        "viewSize": [900,675],
+        "eyeHeight": 1.68,
+        "eyeY": 4.698187569379805
+      },
+      "captures": [
+        {
+          "version": "nine-base",
+          "sha256": "a50c6e568d64ff8cb1613567d8118bdb27029cf20578e72b825e14b3f2a4291a",
+          "elevation": 3.0181875693798057,
+          "at": "2026-12-29T23:15:24.208Z"
+        },
+        {
+          "version": "forty-one",
+          "sha256": "80ef257f3137ca90c7c599ec01d465cc714cd8d3669ba2cc0e53a507c16b9a43",
+          "elevation": 3.0181875693798057,
+          "at": "2026-12-29T23:17:08.328Z"
+        }
+      ],
+      "review": {
+        "observation": "The photograph shows the corner at dusk. Both game views use daylight. The loop pendant, copper island and range follow the showroom photos. Rear depth and spacing are estimates."
+      }
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "ref-dea2c039ba6daf6e",
+  "url": "https://www.visitcambridge.org/app/uploads/2022/02/Cambridge-Contemporary-Art-640x0-c-default.jpg",
+  "photographer": "Visit Cambridge",
+  "sha256": "748956c4cd8525448012ea5e49cb5eddc84416a7973d1645bd428306d8f61c9d",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "shop-windows/contemporary": {
+      "name": "Cambridge Contemporary Art, 6 Trinity Street",
+      "targets": [
+        "w1099847936"
+      ],
+      "cameraBlock": "B509",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "Visit Cambridge, February 2022 upload.",
+      "camera": {
+        "pos": [32.7,-205.39],
+        "view": [37.16,-204.83],
+        "heading": 97.15663653306058,
+        "pitch": 0.065,
+        "vfov": 57.65197229176575,
+        "zoom": 1.394264334602246,
+        "viewSize": [960,640],
+        "eyeHeight": 1.68,
+        "eyeY": 6.043671566284277
+      },
+      "captures": [
+        {
+          "version": "nine-base",
+          "sha256": "14d0515ccb6ffdb43020c72d0d6e1ae6727188fd66bcecef6a7da1de55d98ce5",
+          "elevation": 4.363671566284277,
+          "at": "2026-12-29T23:15:09.384Z"
+        },
+        {
+          "version": "forty-one",
+          "sha256": "8af15ae9afdc2822384544ebfc0fdfeb4d913ca5928bd9f6e42319781fe650d0",
+          "elevation": 4.363671566284277,
+          "at": "2026-12-29T23:16:54.471Z"
+        }
+      ],
+      "review": {
+        "observation": "Gallery photographs show paired suspended prints, pottery, the central aisle and the arched light at the far end. Room dimensions and exhibitions are estimates."
+      }
+    }
+  }
+}

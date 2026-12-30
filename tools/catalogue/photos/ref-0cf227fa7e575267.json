@@ -1,0 +1,48 @@
+{
+  "id": "ref-0cf227fa7e575267",
+  "url": "https://europe.stripes.com/travel/the-uk/cambridge-bookshop.html",
+  "photographer": "Kat Nickola, Stars and Stripes",
+  "sha256": "18d6091a726dfc28ef93dc8ed080457071f3985e1b51fe39291128438fc6a90e",
+  "width": 350,
+  "height": 560,
+  "views": {
+    "shop-windows/haunted": {
+      "name": "The Haunted Book Shop, 9 St Edward’s Passage",
+      "targets": [
+        "w134519981"
+      ],
+      "cameraBlock": "B544",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "Kat Nickola, Stars and Stripes, published 6 March 2026.",
+      "camera": {
+        "pos": [42.27,-66.68],
+        "view": [42.4,-62.02],
+        "heading": 178.40203433369652,
+        "pitch": 0.205,
+        "vfov": 66,
+        "zoom": 1.1815799445781747,
+        "viewSize": [600,960],
+        "eyeHeight": 1.68,
+        "eyeY": 6.7908124458789825
+      },
+      "captures": [
+        {
+          "version": "nine-base",
+          "sha256": "c7e4ebbcee4c16175531cf0a722bb9a5f44585fe843e8a92cae27cf6c47de87b",
+          "elevation": 5.110812445878983,
+          "at": "2026-12-29T23:07:51.714Z"
+        },
+        {
+          "version": "forty-one",
+          "sha256": "adeb6e819e2226f11ed7aedbcaf069c24c7a8eddea5674f6b2c223f71f0f42f2",
+          "elevation": 5.110812445878983,
+          "at": "2026-12-29T23:11:59.238Z"
+        }
+      ],
+      "review": {
+        "observation": "The six door lights, open-backed display, pale shelving, dark beam and red carpet follow the photographs. The ground-floor layout and desk position are estimated."
+      }
+    }
+  }
+}

@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Iris & Violet",
@@ -41,6 +42,9 @@
     "commons-170528716#landmarks/peas-reverse",
     "commons-170528716#landmarks/peashill",
     "commons-170528716#landmarks/peashill-1x",
-    "commons-170528716#landmarks/peashill-4x"
+    "commons-170528716#landmarks/peashill-4x",
+    "commons-23351531#shop-windows/g-david",
+    "ref-6d4fc2cdcf84486a#shop-windows/g-david-awning",
+    "ref-f714cdb826432176#shop-windows/g-david-inside"
   ]
 }

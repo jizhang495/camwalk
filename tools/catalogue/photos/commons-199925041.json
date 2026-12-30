@@ -107,6 +107,43 @@
         }
       ],
       "review": "en-chop-detail"
+    },
+    "shop-windows/chop": {
+      "name": "The Cambridge Chop House, 1 King’s Parade",
+      "targets": [
+        "w134519874"
+      ],
+      "cameraBlock": "B504-04",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [-3.95,22.5],
+        "view": [9.18,16.12],
+        "heading": 64.08441360377952,
+        "pitch": 0.266,
+        "vfov": 57.042615107236465,
+        "zoom": 1.4119880337709187,
+        "viewSize": [960,741],
+        "eyeHeight": 1.68,
+        "eyeY": 6.414374940395355
+      },
+      "captures": [
+        {
+          "version": "nine-base",
+          "sha256": "d05de67ade4f202e93e14d53d825430385ed3bd7a0419ff2f36eb32616960244",
+          "elevation": 4.734374940395355,
+          "at": "2026-12-29T23:15:17.407Z"
+        },
+        {
+          "version": "forty-one",
+          "sha256": "38fde43ee93096dffeb1790f5a7751e1fe4c0af4cba8b6256f66abbf8699f396",
+          "elevation": 4.734374940395355,
+          "at": "2026-12-29T23:17:18.060Z"
+        }
+      ],
+      "review": {
+        "observation": "The three street faces share a dining room with leather seating and set window tables. Seating positions and bar layout are estimates."
+      }
     }
   }
 }

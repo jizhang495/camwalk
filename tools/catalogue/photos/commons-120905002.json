@@ -1,0 +1,51 @@
+{
+  "id": "commons-120905002",
+  "url": "https://commons.wikimedia.org/wiki/File:1_St_Mary%27s_Passage,_Cambridge.jpg",
+  "page": 120905002,
+  "photographer": "Smb1001",
+  "date": "2022-07-22",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "sha256": "0d46cda7562387582bee5d0760316eb847d69eb272491bf6456fa6290730f2ce",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/f/fe/1_St_Mary%27s_Passage%2C_Cambridge.jpg",
+  "width": 3024,
+  "height": 4032,
+  "views": {
+    "shop-windows/senate": {
+      "name": "The Senate, 1 St Mary’s Passage",
+      "targets": [
+        "w134387879"
+      ],
+      "cameraBlock": "B523",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [39.107,-124.661],
+        "view": [37.8,-114.747],
+        "heading": 187.51020897892218,
+        "pitch": 0.2753,
+        "vfov": 61.882981187961406,
+        "zoom": 1.2800055539615365,
+        "viewSize": [780,1040],
+        "eyeHeight": 1.68,
+        "eyeY": 5.912025010228157
+      },
+      "captures": [
+        {
+          "version": "nine-base",
+          "sha256": "2090107309f7c90eb8fc91572eb75b69a8f9c9b8c0e55d6991c6e7794691ef01",
+          "elevation": 4.232025010228157,
+          "at": "2026-12-29T23:09:05.438Z"
+        },
+        {
+          "version": "forty-one",
+          "sha256": "3e0f298b14c42d245a7dcbc35b31051b11472719575520aa1944de0071adc639",
+          "elevation": 4.232025010228157,
+          "at": "2026-12-29T23:11:49.798Z"
+        }
+      ],
+      "review": {
+        "observation": "The window bench, tables, pendants and tiled walls follow Daisy Dickinson’s August 2016 Cambridge Edition photograph. The rear wine bar and seating layout are estimates."
+      }
+    }
+  }
+}

@@ -192,6 +192,43 @@
           "at": "2026-12-28T20:13:34.057Z"
         }
       ]
+    },
+    "shop-windows/rohan": {
+      "name": "Rohan, 37 Trinity Street",
+      "targets": [
+        "w1288738592"
+      ],
+      "cameraBlock": "B495",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [51.5,-269.12],
+        "view": [44.47,-265.06],
+        "heading": 239.99249664839317,
+        "pitch": 0.39,
+        "vfov": 68.1540489481032,
+        "zoom": 1.1343167467950475,
+        "viewSize": [640,960],
+        "eyeHeight": 1.68,
+        "eyeY": 5.7896249552816155
+      },
+      "captures": [
+        {
+          "version": "nine-base",
+          "sha256": "7fa5ed2e0a83d95a63112f34b7f1bbfa3ead72ce29b82f169d3b64d3199942a7",
+          "elevation": 4.109624955281616,
+          "at": "2026-12-29T23:08:13.104Z"
+        },
+        {
+          "version": "forty-one",
+          "sha256": "1056a19ff06def15ca4d1797a147b380eb3de34f7e5658ccc8221c3f21dd1855",
+          "elevation": 4.109624955281616,
+          "at": "2026-12-29T23:11:02.721Z"
+        }
+      ],
+      "review": {
+        "observation": "The arched opening reveals two tiers of hanging clothes. The counter, central table and room depth are estimated."
+      }
     }
   }
 }

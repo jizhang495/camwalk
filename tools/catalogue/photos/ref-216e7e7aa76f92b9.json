@@ -1,0 +1,86 @@
+{
+  "id": "ref-216e7e7aa76f92b9",
+  "url": "https://byardart.co.uk/about-us/",
+  "photographer": "Byard Art",
+  "sha256": "a79172e9a6fc7173874450bfdbdc01eeff27bb6e58fabd7161235c6e19683e5c",
+  "width": 2000,
+  "height": 2000,
+  "views": {
+    "shop-windows/byard-art": {
+      "name": "Byard Art, 14 King’s Parade",
+      "targets": [
+        "w1222243454"
+      ],
+      "cameraBlock": "B544",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [13.7541,-68.7405],
+        "view": [19.55,-71.8],
+        "heading": 62.1716297810662,
+        "pitch": 0.119,
+        "vfov": 53.8018889003304,
+        "zoom": 1.5124223290600634,
+        "viewSize": [820,820],
+        "eyeHeight": 1.68,
+        "eyeY": 6.597298077249526
+      },
+      "captures": [
+        {
+          "version": "nine-base",
+          "sha256": "21020b275f86bd60ccfe24693e732bc67c950c8afd07256a51288628b12bf281",
+          "elevation": 4.9172980772495265,
+          "at": "2026-12-29T23:15:10.947Z"
+        },
+        {
+          "version": "forty-one",
+          "sha256": "bb6cc01102648d647aa715a9f4daa91e637c05882c7810b2025e47844d1eec7e",
+          "elevation": 4.9172980772495265,
+          "at": "2026-12-29T23:17:12.837Z"
+        }
+      ],
+      "review": {
+        "observation": "The gallery photograph shows the recessed doorway and suspended paintings. The depth, closed leaf and original artworks are estimates."
+      }
+    },
+    "shop-windows/byard-wall": {
+      "name": "12–15 St Edward’s Passage, shared wall behind Byard Art",
+      "targets": [
+        "r14376982"
+      ],
+      "cameraBlock": "B544",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "Reuses the Byard Art camera. The photograph documents the opening on King’s Parade, not the college rooms.",
+      "camera": {
+        "pos": [13.7541,-68.7405],
+        "view": [19.55,-71.8],
+        "heading": 62.1716297810662,
+        "pitch": 0.119,
+        "vfov": 53.8018889003304,
+        "zoom": 1.5124223290600634,
+        "viewSize": [820,820],
+        "eyeHeight": 1.68,
+        "eyeY": 6.597298077249526
+      },
+      "captures": [
+        {
+          "version": "nine-base",
+          "sha256": "21020b275f86bd60ccfe24693e732bc67c950c8afd07256a51288628b12bf281",
+          "elevation": 4.9172980772495265,
+          "at": "2026-12-29T23:15:10.947Z"
+        },
+        {
+          "version": "forty-one",
+          "sha256": "bb6cc01102648d647aa715a9f4daa91e637c05882c7810b2025e47844d1eec7e",
+          "elevation": 4.9172980772495265,
+          "at": "2026-12-29T23:17:12.837Z"
+        }
+      ],
+      "review": {
+        "observation": "The overlapping wall leaves space for the gallery frontage and its window returns when the buildings appear together."
+      }
+    }
+  }
+}

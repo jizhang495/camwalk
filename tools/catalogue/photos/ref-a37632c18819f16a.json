@@ -1,0 +1,47 @@
+{
+  "id": "ref-a37632c18819f16a",
+  "url": "https://lairdlondon.co.uk/cdn/shop/files/1771599587_0_2048x.png?v=7609830589082788454",
+  "photographer": "Laird Hatters",
+  "sha256": "dd4f107985758c0ec6040460016bffd72cc8952124461a13918da79c55d0a39e",
+  "width": 1448,
+  "height": 1084,
+  "views": {
+    "shop-windows/laird-hatters": {
+      "name": "Laird Hatters, 4 Green Street",
+      "targets": [
+        "w1288644219"
+      ],
+      "cameraBlock": "B495",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [146.79094,-314.75977],
+        "view": [144.2339,-319.12613],
+        "heading": 329.6457872283469,
+        "pitch": 0.092,
+        "vfov": 53.44289763133599,
+        "zoom": 1.5242381285058453,
+        "viewSize": [900,674],
+        "eyeHeight": 1.68,
+        "eyeY": 6.052805091434121
+      },
+      "captures": [
+        {
+          "version": "nine-base",
+          "sha256": "69c8b3043b70d9f3f864eaecd5c9c00939812e51c948cc740e7d723c8c9b56c5",
+          "elevation": 4.372805091434121,
+          "at": "2026-12-29T23:08:26.193Z"
+        },
+        {
+          "version": "forty-one",
+          "sha256": "99659f06092afcac40044171aa506dae8b4cfc65097d024ea66035c64dceb41d",
+          "elevation": 4.372805091434121,
+          "at": "2026-12-29T23:11:29.305Z"
+        }
+      ],
+      "review": {
+        "observation": "Laird’s photo shows a recessed glazed door and slender metal display stands. The counter and rear mirrors are estimates."
+      }
+    }
+  }
+}

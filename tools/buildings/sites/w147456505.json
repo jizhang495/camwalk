@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Hobson Court, Sussex Street corner",
@@ -25,5 +26,8 @@
   "issues": [
     "The 2016 King Street appraisal, page 4, describes four storeys and an attic at 12 Sussex Street. Both dated views of this specific corner show a ground-floor shop, two upper floors and a low parapet, matching OSM’s three levels. The model uses the EA 9.7 m wall sample. The EA roof grid places the high 14.8 m readings only along the South Court party wall, modelled as a short raised roof set back behind the shops. https://www.greatercambridgeplanning.org/media/teyn0xkk/king-street.pdf#page=4",
     "The parapet conceals the roof. The service door, rear elevations, projecting bay depths, shop joinery, spacing of the displays and depth of the Studio area are estimates. The rear concrete floor is raised 12 cm to clear the rising terrain. The model groups the principal displays visible from the street. The separate South Court shopfront on w147456534 retains its existing model and older Millers sign. The Roundhouse destination remains on its existing Sussex Street approach."
+  ],
+  "photoViews": [
+    "geograph-8212145#shop-windows/roundhouse"
   ]
 }

@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "9–15 Fitzroy Street",
@@ -12,5 +13,8 @@
     "Keith Edkins’ 6 June 2015 photograph shows four rows of devices with pale tickets at No. 9. The 18.58 m sales room follows the first concrete bay. Product mix, opposed wall shelving, central media runs, rear trade-in counter and stockroom partition are estimates.",
     "AccessAble records an open double entrance, stairs with two handrails and first-floor stock. The doors stay closed in the game. The stair position, riser count, floor height and upstairs plan are estimates. https://www.accessable.co.uk/cambridgeshire/cambridgeshire-county-council/access-guides/cex",
     "The rear elevation, roof plant and goods are estimates."
+  ],
+  "photoViews": [
+    "commons-129528250#shop-windows/cex"
   ]
 }

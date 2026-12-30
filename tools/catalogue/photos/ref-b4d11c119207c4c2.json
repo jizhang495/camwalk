@@ -1,0 +1,48 @@
+{
+  "id": "ref-b4d11c119207c4c2",
+  "url": "https://www.insightdiy.co.uk/news/harvey-jones-reopens-cambridge-kitchen-showroom/15865.htm",
+  "photographer": "Harvey Jones via Insight DIY",
+  "sha256": "a379a7a3bbdf84f2436d73959ce4f4cc1cb7c7cf5d9940342d2adb15a0ee961b",
+  "width": 725,
+  "height": 500,
+  "views": {
+    "shop-windows/harvey-jones": {
+      "name": "Harvey Jones, 44 Regent Street",
+      "targets": [
+        "w191546277"
+      ],
+      "cameraBlock": "B600-04",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "Harvey Jones via Insight DIY, 4 December 2025.",
+      "camera": {
+        "pos": [550.95,308.593],
+        "view": [546.34,310.271],
+        "heading": 249.99893304486102,
+        "pitch": 0.096,
+        "vfov": 42.268232214463886,
+        "zoom": 1.985054306891333,
+        "viewSize": [870,600],
+        "eyeHeight": 1.68,
+        "eyeY": 8.69509968405275
+      },
+      "captures": [
+        {
+          "version": "nine-base",
+          "sha256": "129ebc538ee496c948b62c77f5bcba3d9b2a70aa57eebc87fc1695ed7bd61a5e",
+          "elevation": 7.015099684052749,
+          "at": "2026-12-29T23:08:49.238Z"
+        },
+        {
+          "version": "forty-one",
+          "sha256": "a9b140c43fd9bed6642e2a5c04a54d874383a58ea28333ff660d7e5a8e6c0ff3",
+          "elevation": 7.015099684052749,
+          "at": "2026-12-29T23:12:39.951Z"
+        }
+      ],
+      "review": {
+        "observation": "The navy joinery, thick stone island and arched coffee display follow the reopening photos. Frontage width and the rear layout are estimates."
+      }
+    }
+  }
+}

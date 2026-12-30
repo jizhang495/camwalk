@@ -1,0 +1,48 @@
+{
+  "id": "ref-eab166c8791a7c07",
+  "url": "https://iolla.com/cambridge",
+  "photographer": "IOLLA",
+  "date": "2025-07",
+  "sha256": "22e0131b5306ad280a19aacdeb7909642b0073a93becd5959fdc7ad0fd77928d",
+  "width": 1360,
+  "height": 907,
+  "views": {
+    "shop-windows/iolla": {
+      "name": "IOLLA, 36 Green Street",
+      "targets": [
+        "w1288648578"
+      ],
+      "cameraBlock": "B484",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [133,-311.42],
+        "view": [134.32,-305.795],
+        "heading": 166.7935492227706,
+        "pitch": 0.021,
+        "vfov": 48.848560270295074,
+        "zoom": 1.6896593207467896,
+        "viewSize": [1020,680],
+        "eyeHeight": 1.68,
+        "eyeY": 6.086875037550926
+      },
+      "captures": [
+        {
+          "version": "five-base",
+          "sha256": "aa12b533f8ca9100f96e0484eabc8188bdd7f738dfaec298a55bbab180fb2d21",
+          "elevation": 4.406875037550926,
+          "at": "2026-12-29T22:42:09.501Z"
+        },
+        {
+          "version": "nine",
+          "sha256": "3d04dd960aac51e0f36d109dbe46953c1f9b8e0a5f340be8b5a113f8da4d3d7b",
+          "elevation": 4.406875037550926,
+          "at": "2026-12-29T22:41:23.142Z"
+        }
+      ],
+      "review": {
+        "observation": "The two shop windows flank the red showroom entrance. The display and depth are estimated."
+      }
+    }
+  }
+}

@@ -138,6 +138,44 @@
           "at": "2026-12-28T21:05:38.378Z"
         }
       ]
+    },
+    "shop-windows/parade-shoppe": {
+      "name": "The Parade Shoppe, 12 King’s Parade",
+      "targets": [
+        "w134519873"
+      ],
+      "cameraBlock": "B504-04",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The model omits the dormers and chimneys above the shop. Original comparison framed at 646 × 960 against a 960 × 1443 source.",
+      "camera": {
+        "pos": [7.74,-54.71],
+        "view": [18,-53.24],
+        "heading": 98.1535553939894,
+        "pitch": 0.31,
+        "vfov": 63.96381588969621,
+        "zoom": 1.2288431423613018,
+        "viewSize": [646,960],
+        "eyeHeight": 1.68,
+        "eyeY": 6.621874809265137
+      },
+      "captures": [
+        {
+          "version": "nine-base",
+          "sha256": "0d0eb3b4592c670107f71ca3aaba717b0d7c9ebecf920bb7108800354d70bfaa",
+          "elevation": 4.941874809265137,
+          "at": "2026-12-29T23:15:12.626Z"
+        },
+        {
+          "version": "forty-one",
+          "sha256": "cf82f61097b3be7fa7acec196e6566cca368333eaf7f571b0852ccfb626d9ac9",
+          "elevation": 4.941874809265137,
+          "at": "2026-12-29T23:17:14.536Z"
+        }
+      ],
+      "review": {
+        "observation": "The flags, flats entrance and fascia follow the photograph. Stock and aisle layout behind the temporary posters are estimates."
+      }
     }
   }
 }

@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Cambridge Wine Merchants",
@@ -15,6 +16,7 @@
   "photoViews": [
     "commons-138337799#finishes/fr-wine",
     "commons-138337799#finishes/fr-wine-4x",
+    "commons-138337799#shop-windows/wine",
     "commons-199925041#entrances/en-chop-4x",
     "commons-199925041#entrances/en01"
   ]

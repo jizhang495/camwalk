@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "1–4 Jesus Lane",
@@ -35,5 +36,8 @@
     "The two shop widths and break between Gault and painted stock are estimated from the views and the service way w1564004574. The gate is shut to agree with the mapped solid footprint.",
     "The north yard openings, chimneys, slate pitches and the section tucked behind the former baths are estimated from court clearances and the surveyed 12 m ridge. The showroom depth of 8.86 m, stock and arrangement behind the Jesus Lane display are estimates. The model keeps the neighbouring drive and house entrance separate."
   ],
-  "lastVerified": "2026-12-29"
+  "lastVerified": "2026-12-29",
+  "photoViews": [
+    "ref-b288b75860dd4884#shop-windows/primo"
+  ]
 }

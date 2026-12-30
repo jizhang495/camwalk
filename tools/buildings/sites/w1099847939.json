@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Cambridge University Press Bookshop",
@@ -12,5 +13,8 @@
     "The wub’s view of 19 March 2016 (https://commons.wikimedia.org/wiki/File:Cambridge_University_Press_shop,_March_2016.jpg) and Spudgun67’s view of 30 June 2018 (https://commons.wikimedia.org/wiki/File:Cambridge_University_Press_Bookshop_-_1-2_Trinity_Street_Cambridge_CB2_1SZ.jpg) show the display shelving and postcard spinner inside the entrance. The model shows the doors closed and keeps the displays open to the aisle.",
     "Capturing Cambridge records cast-iron columns with lotus-leaf capitals (https://capturingcambridge.org/centre/trinity-street/1-trinity-street/). The chair and round table follow a photographed reading corner (https://us.trip.com/moments/detail/cambridge-721-120683033/). Their positions, the room arrangement, the raised rear floor and the extent of the cases are estimates within No. 1 only."
   ],
-  "lastVerified": "2026-12-29"
+  "lastVerified": "2026-12-29",
+  "photoViews": [
+    "commons-48351281#shop-windows/cup"
+  ]
 }

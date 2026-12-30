@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Cambridge Contemporary Art",
@@ -19,5 +20,8 @@
     "Door setbacks, pier widths, colours and bargeboard profiles are estimates. The gallery prints and ceramics are original illustrations of changing displays.",
     "The upper frontage follows https://historicengland.org.uk/listing/the-list/list-entry/1268349. The north oriel and central ridge stacks remain unsurveyed."
   ],
-  "lastVerified": "2026-12-29"
+  "lastVerified": "2026-12-29",
+  "photoViews": [
+    "ref-dea2c039ba6daf6e#shop-windows/contemporary"
+  ]
 }

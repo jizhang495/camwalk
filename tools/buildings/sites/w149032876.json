@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Lui’s Barbershop",
@@ -26,6 +27,8 @@
   ],
   "lastVerified": "2026-12-29",
   "photoViews": [
-    "commons-168357863#finishes/nc-west-fit"
+    "commons-168357863#finishes/nc-west-fit",
+    "ref-03c591ee29a2a970#shop-windows/powder-room",
+    "ref-7674c0107561665a#shop-windows/luis-barber"
   ]
 }

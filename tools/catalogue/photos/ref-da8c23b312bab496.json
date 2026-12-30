@@ -1,0 +1,47 @@
+{
+  "id": "ref-da8c23b312bab496",
+  "url": "https://www.oliverbrownlondon.com/pages/stores/cambridge",
+  "photographer": "Oliver Brown",
+  "sha256": "98891b800d8dcd39cf3d6f97c3d990e2b9bee2f48dfe6bb774c82950cb31c45f",
+  "width": 780,
+  "height": 831,
+  "views": {
+    "shop-windows/oliver-brown": {
+      "name": "Oliver Brown, 5 Green Street",
+      "targets": [
+        "w1288644219"
+      ],
+      "cameraBlock": "B495",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [140.61783,-312.29192],
+        "view": [139.72,-316.5],
+        "heading": 347.956040956787,
+        "pitch": 0.052,
+        "vfov": 57.28493719925226,
+        "zoom": 1.4048985541034495,
+        "viewSize": [780,831],
+        "eyeHeight": 1.68,
+        "eyeY": 6.117370788424569
+      },
+      "captures": [
+        {
+          "version": "nine-base",
+          "sha256": "dd960ffb6ac1748d98867f5e7880125e09409fea126302a63edaa51513eeb40b",
+          "elevation": 4.43737078842457,
+          "at": "2026-12-29T23:15:22.431Z"
+        },
+        {
+          "version": "forty-one",
+          "sha256": "54b5f133dec5287876bd1e551effc791eb02f9f1a8ea5d5df57fe470e530a9a7",
+          "elevation": 4.43737078842457,
+          "at": "2026-12-29T23:17:03.616Z"
+        }
+      ],
+      "review": {
+        "observation": "Cambridge photos show newspaper-holding morning suits, two-tier tailoring rails and folded shirts. Cabinet positions are estimated."
+      }
+    }
+  }
+}

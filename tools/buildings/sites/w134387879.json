@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "The Senate",
@@ -15,6 +16,7 @@
     "The room is shown set for service. The July 2022 street photo shows chairs stacked on the window bench. The closed leaf, 8.6 m room depth, rear seating and wine bar layout are estimates. Outdoor seating varies and is omitted from the walkable area."
   ],
   "photoViews": [
+    "commons-120905002#shop-windows/senate",
     "commons-143707888#entrances/en-passage-4x",
     "commons-143707888#entrances/en02",
     "commons-143707888#entrances/en02-east"

@@ -1,0 +1,48 @@
+{
+  "batch": "shop-windows",
+  "note": "Closed shop displays recorded before the catalogue rebase. Comparison revisions are the closest committed versions. The original daylight renderer used a 66° vertical field of view before zoom. The camera records preserve the effective field of view and convert zoom to the 75° street verifier convention.",
+  "versions": {
+    "base": {
+      "status": "local",
+      "comparisonRevision": "e3291317fef1706155b493c4a3b03cdcc3f93625",
+      "snapshotHead": "e3291317fef1706155b493c4a3b03cdcc3f93625",
+      "note": "Before the first five displays. The street renderer kept the stationary crowd."
+    },
+    "five": {
+      "status": "local",
+      "comparisonRevision": "0c7db42ab22e17c531113dfae2427f02eadfe70d",
+      "snapshotHead": "54722e5e8d5c8552db7b89b9a00d1cd54cf14b6d",
+      "note": "First group after fitting the shared windows, before the Sainsbury’s corner revision."
+    },
+    "corner": {
+      "status": "local",
+      "comparisonRevision": "0c7db42ab22e17c531113dfae2427f02eadfe70d",
+      "snapshotHead": "447c9bcea777fc29d52d82c97bf407cb2d52e743",
+      "note": "Sainsbury’s after revising the corner exit, curved fascia and sightline behind the tills."
+    },
+    "five-base": {
+      "status": "local",
+      "comparisonRevision": "0c7db42ab22e17c531113dfae2427f02eadfe70d",
+      "snapshotHead": "757dcc17a268087f7cc332767d5aadbc6cb4896b",
+      "note": "Baseline for the four additions. The street renderer hid the crowd from this batch onwards."
+    },
+    "nine": {
+      "status": "local",
+      "comparisonRevision": "43b322c1996c84c5f71d7ddc09a6ebbad28d7742",
+      "snapshotHead": "757dcc17a268087f7cc332767d5aadbc6cb4896b",
+      "note": "After fitting the four additional displays."
+    },
+    "nine-base": {
+      "status": "local",
+      "comparisonRevision": "43b322c1996c84c5f71d7ddc09a6ebbad28d7742",
+      "snapshotHead": "e435de98f52c3cd612e06fc116294b54835d112e",
+      "note": "Baseline for the final 32 shopfront comparisons."
+    },
+    "forty-one": {
+      "status": "local",
+      "comparisonRevision": "f5ba80d206a4bdc55a59541e4d95af5b2fa6891c",
+      "snapshotHead": "e435de98f52c3cd612e06fc116294b54835d112e",
+      "note": "Final reviewed display for each shop, including revisions to G. David, Indigo and Lui’s."
+    }
+  }
+}
