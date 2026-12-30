@@ -24,6 +24,7 @@
     "type": "Feature",
     "id": "B411-01",
     "properties": {
+      "photoViews": ["commons-129528117#architecture/p020","commons-129528117#architecture/p020-4x","commons-129528117#landmarks/p020","commons-129528117#landmarks/p020-1x","commons-129528117#landmarks/p020-4x","commons-129528117#photo-first/p020","commons-136523948#architecture/p001","commons-136523948#architecture/p001-4x","commons-136523948#landmarks/p001","commons-136523948#landmarks/p001-1x","commons-136523948#landmarks/p001-4x","commons-136523948#photo-first/p001","commons-146512574#cambridgewalks/jx02","commons-146512574#cambridgewalks/jx02-4x"],
       "name": "Magdalene College · New Library and gardens",
       "category": "college",
       "group": "Magdalene College",
@@ -57,6 +58,7 @@
     "type": "Feature",
     "id": "B417",
     "properties": {
+      "photoViews": ["commons-125761499#landmarks/ditch-far","commons-125761499#landmarks/ditch-path","commons-125761499#landmarks/ditch-reverse","commons-125761499#landmarks/p023","commons-125761499#landmarks/p023-1x","commons-125761499#landmarks/p023-4x","commons-125761499#photo-first/p023","commons-182504490#streets-k/kx01","commons-182504490#streets-k/kx01-4x","commons-182504490#streets-k/kx01-step"],
       "name": "Jesus Green",
       "category": "green",
       "buildings": {
@@ -165,6 +167,7 @@
     "type": "Feature",
     "id": "B441",
     "properties": {
+      "photoViews": ["commons-114482234#highstreets/hu-jesus","commons-114482234#highstreets/hu-jesus-4x","commons-114482462#highstreets/hu-jesus-b","commons-150105844#highstreets/hu-corpus","commons-150105844#highstreets/hu-corpus-4x","commons-176431875#highstreets/hu-goldie","commons-176431875#highstreets/hu-goldie-4x","commons-176431882#highstreets/hu-goldie-b"],
       "name": "Midsummer Common",
       "category": "green",
       "description": "A 69 m² public toilet is the only footprint on this 14.26 ha common.",
@@ -216,6 +219,7 @@
     "type": "Feature",
     "id": "B448",
     "properties": {
+      "photoViews": ["commons-125761499#landmarks/ditch-far","commons-125761499#landmarks/ditch-path","commons-125761499#landmarks/ditch-reverse","commons-125761499#landmarks/p023","commons-125761499#landmarks/p023-1x","commons-125761499#landmarks/p023-4x","commons-125761499#landmarks/park-terrace","commons-158354441#streets-l/lu07","commons-158354441#streets-l/lu07-4x","commons-182837638#cambridgewalks/jx03","commons-182837638#cambridgewalks/jx03-4x"],
       "name": "Jesus College (University of Cambridge)",
       "category": "college",
       "group": "Jesus College",
@@ -299,6 +303,7 @@
     "type": "Feature",
     "id": "B454",
     "properties": {
+      "photoViews": ["commons-134603175#landmarks/p009","commons-134603175#landmarks/p009-1x","commons-134603175#landmarks/p009-4x","commons-134603175#landmarks/p009-plate","commons-134603175#photo-first/p009","commons-13715801#regional-second/hythe","commons-13715801#regional-second/hythe-4x","commons-13715801#regional-second/hythe-bay"],
       "name": "Round Church Street · Portugal Place",
       "category": "retail",
       "buildings": {
@@ -348,6 +353,7 @@
     "type": "Feature",
     "id": "B455",
     "properties": {
+      "photoViews": ["commons-125878751#collegelanes/ix-kingsley","commons-125878751#collegelanes/ix-kingsley-4x","commons-125878751#landmarks/p043","commons-125878751#landmarks/p043-1x","commons-125878751#landmarks/p043-4x","commons-125878751#photo-first/p043"],
       "name": "Newmarket Road · Kingsley Walk",
       "category": "residential",
       "buildings": {
@@ -403,6 +409,7 @@
     "type": "Feature",
     "id": "B457-01",
     "properties": {
+      "photoViews": ["commons-129528117#architecture/p020","commons-129528117#architecture/p020-4x","commons-129528117#landmarks/p020","commons-129528117#landmarks/p020-1x","commons-129528117#landmarks/p020-4x","commons-129528117#photo-first/p020"],
       "name": "Magdalene College",
       "category": "college",
       "description": "Cory House, Mallory Court and frontages on Northampton Street and Magdalene Street.",
@@ -449,6 +456,7 @@
     "type": "Feature",
     "id": "B457-02",
     "properties": {
+      "photoViews": ["commons-111149064#landmarks/johnswest-back","commons-111153123#heldout-100/h-w06-support-2","commons-13457420#heldout-100/h-w06-support-1","commons-142709896#streets-n/nu01","commons-142709896#streets-n/nu01-4x","commons-156748336#heldout-100/h-w06","commons-163163584#streets-l/lu01","commons-163163584#streets-l/lu01-4x","commons-163163611#collegelanes/ix-johns","commons-163163611#collegelanes/ix16","commons-163163611#collegelanes/ix16-4x","commons-163164506#frontages/fr-queens-tie","commons-163164506#frontages/fr-westminster-4x","commons-163164506#frontages/fr10"],
       "name": "St John’s College · Merton Hall and west bank",
       "category": "college",
       "group": "St John's College",
@@ -516,6 +524,7 @@
     "type": "Feature",
     "id": "B461",
     "properties": {
+      "photoViews": ["commons-202771244#collegelanes/ix13","commons-202771244#collegelanes/ix13-4x"],
       "name": "Newmarket Road · Auckland Road",
       "category": "residential",
       "buildings": {
@@ -592,6 +601,7 @@
     "type": "Feature",
     "id": "B465",
     "properties": {
+      "photoViews": ["commons-122127649#frontages/fr-bridge-4x","commons-122127649#frontages/fr04","commons-132859856#landmarks/adc-alternate","commons-132859856#landmarks/p022","commons-132859856#landmarks/p022-1x","commons-132859856#landmarks/p022-4x","commons-132859856#photo-first/p022","commons-155712650#heldout-100/h-e11","commons-182411324#heldout-100/h-e11-support-1","commons-182411333#heldout-100/h-e11-support-2","commons-182914922#highstreets/hu12","commons-182914922#highstreets/hu12-4x","commons-189771171#landmarks/johnstower"],
       "name": "ADC Theatre and Jesus Lane",
       "category": "civic",
       "description": "The theatre, Pearce Hostel and the Jesus Lane row share a set of overlapping mapped footprints. The corner shop and 8–9 Bridge Street complete the frontage.",
@@ -638,6 +648,7 @@
     "type": "Feature",
     "id": "B465-U2",
     "properties": {
+      "photoViews": ["commons-134603175#landmarks/p009","commons-134603175#landmarks/p009-1x","commons-134603175#landmarks/p009-4x","commons-134603175#landmarks/p009-plate","commons-134603175#photo-first/p009","commons-189771171#landmarks/johnstower","commons-189771171#landmarks/johnstower-b","commons-189771171#landmarks/johnstower-b-1x","commons-189771171#landmarks/johnstower-b-4x"],
       "name": "Round Church",
       "category": "faith",
       "description": "The circular church stands on the Bridge Street corner.",
@@ -654,6 +665,7 @@
     "type": "Feature",
     "id": "B465-U3",
     "properties": {
+      "photoViews": ["commons-132859856#landmarks/adc-alternate","commons-132859856#landmarks/p022","commons-132859856#landmarks/p022-1x","commons-132859856#landmarks/p022-4x","commons-132859856#photo-first/p022"],
       "name": "Jesus Lane Friends Meeting House",
       "category": "faith",
       "description": "The Quaker meeting house stands beside the ADC Theatre.",
@@ -690,6 +702,7 @@
     "type": "Feature",
     "id": "B470",
     "properties": {
+      "photoViews": ["commons-151211938#photo-first/p008","commons-153224321#landmarks/malcolmwest","commons-153224321#landmarks/malcolmwest-1x","commons-153224321#landmarks/malcolmwest-4x","commons-155682229#cambridgewalks/jx-malcolm-end","commons-155682229#cambridgewalks/jx16","commons-155682229#cambridgewalks/jx16-4x","commons-155682229#cambridgewalks/jx16-brew","commons-155682229#cambridgewalks/jx16-brew-door","commons-162700120#landmarks/malcolm-detail","commons-162700120#landmarks/malcolmeast","commons-162700120#landmarks/malcolmeast-1x","commons-162700120#landmarks/malcolmeast-4x","commons-165015683#collegelanes/ix-king-shop","commons-165015683#highstreets/hu09","commons-165015683#highstreets/hu09-4x"],
       "name": "Westcott House",
       "category": "residential",
       "buildings": {
@@ -737,6 +750,7 @@
     "type": "Feature",
     "id": "B471",
     "properties": {
+      "photoViews": ["commons-122127649#frontages/fr-bridge-4x","commons-122127649#frontages/fr04","commons-125244218#heldout-100/h-n10-support-1","commons-133536070#heldout-100/h-n04-support-1","commons-135420176#heldout-100/h-n10-support-2","commons-143766909#heldout-100/h-n02","commons-152696686#heldout-100/h-n02-support-1","commons-153604896#heldout-100/h-n02-support-2","commons-156496487#heldout-100/h-n04-support-2","commons-163449605#architecture/johnsgate","commons-163449605#heldout-100/h-n10","commons-163449605#landmarks/johnsgate","commons-163449605#landmarks/johnsgate-1x","commons-163449605#landmarks/johnsgate-4x","commons-170618612#finishes/f03","commons-170618612#finishes/fj-court","commons-170618612#highstreets/hu03-garden","commons-177844684#heldout-100/h-n04","commons-181311052#highstreets/hu-divinity","commons-181311052#highstreets/hu-gate-road","commons-181311052#highstreets/hu03","commons-181311052#highstreets/hu03-4x","commons-189771171#heldout-100/h-n04-support-3","commons-23616121#highstreets/hu-divinity-cap"],
       "name": "St John’s Street and Bridge Street shops",
       "category": "retail",
       "description": "Shops wrap around the corner from 11 St John’s Street to Bridge Street. Two overlapping college ranges stay with this frontage.",
@@ -765,6 +779,7 @@
     "type": "Feature",
     "id": "B471-U1",
     "properties": {
+      "photoViews": ["commons-170618612#finishes/f03","commons-170618612#finishes/fj-court","commons-170618612#highstreets/hu03-garden","commons-181311052#highstreets/hu-divinity","commons-181311052#highstreets/hu03","commons-181311052#highstreets/hu03-4x","commons-181311052#highstreets/hu03-front","commons-23616121#highstreets/hu-divinity-cap","commons-23616121#highstreets/hu03-street"],
       "name": "Corfield Court and the Old Divinity School",
       "category": "college",
       "description": "St John’s College buildings include the Old Divinity School, the arches of the old schoolroom and Lichfield House.",
@@ -818,6 +833,7 @@
     "type": "Feature",
     "id": "B472",
     "properties": {
+      "photoViews": ["commons-133799719#landmarks/p027","commons-133799719#landmarks/p027-1x","commons-133799719#landmarks/p027-4x","commons-133799719#photo-first/p027"],
       "name": "King Street · Manor Street",
       "category": "residential",
       "buildings": {
@@ -869,6 +885,7 @@
     "type": "Feature",
     "id": "B473",
     "properties": {
+      "photoViews": ["commons-109638305#finishes/fr-wool","commons-109638305#finishes/fr-wool-4x","commons-118039977#landmarks/grocer","commons-118039977#landmarks/grocer-1x","commons-118039977#landmarks/grocer-4x","commons-118039977#landmarks/grocer-door","commons-132404207#landmarks/whewell","commons-132404207#landmarks/whewell-1x","commons-132404207#landmarks/whewell-4x","commons-132404207#landmarks/whewell-return","commons-132404207#landmarks/whewell-side","commons-152256667#cambridgewalks/jx-montagu","commons-152256667#cambridgewalks/jx-montagu-4x","commons-152256667#cambridgewalks/jx-montagu-b","commons-152256667#cambridgewalks/jx-montagu-b-4x","commons-153224321#heldout-100/h-e15-support-2","commons-153224321#landmarks/malcolmwest","commons-153224321#landmarks/malcolmwest-1x","commons-153224321#landmarks/malcolmwest-4x","commons-154664245#heldout-100/h-e15-support-1","commons-155682229#cambridgewalks/jx-malcolm-end","commons-155682229#cambridgewalks/jx16","commons-155682229#cambridgewalks/jx16-4x","commons-155682229#cambridgewalks/jx16-brew","commons-155682229#streets-k/kb-blundell","commons-155682229#streets-k/kb-blundell-4x","commons-155682229#streets-k/kb-blundell-west","commons-159781674#streets-k/kx-ryman-4x","commons-159781674#streets-k/kx-ryman-side","commons-162700120#heldout-100/h-e15","commons-162700120#landmarks/malcolm-detail","commons-162700120#landmarks/malcolmeast","commons-162700120#landmarks/malcolmeast-1x","commons-162700120#landmarks/malcolmeast-4x","commons-166183733#collegelanes/ix-sussex","commons-166183733#collegelanes/ix-sussex-4x","commons-173040783#architecture/c-hallrange","commons-181891374#finishes/fr-bubble","commons-181891374#finishes/fr-bubble-4x","commons-182914922#highstreets/hu12","commons-182914922#highstreets/hu12-4x","commons-71488564#landmarks/sidney-low","commons-71488564#landmarks/sidney-low-4x","commons-71488564#landmarks/sidneywall","commons-71488564#landmarks/sidneywall-1x","commons-71488564#landmarks/sidneywall-4x"],
       "name": "Sidney Sussex College (University of Cambridge)",
       "category": "college",
       "group": "Sidney Sussex College",
@@ -986,6 +1003,7 @@
     "type": "Feature",
     "id": "B483",
     "properties": {
+      "photoViews": ["commons-128019510#photo-first/p040","commons-128391167#heldout-100/r-e09","commons-136522711#heldout-100/r-e09-support-3","commons-13876689#architecture/a08","commons-13876689#architecture/a08-b","commons-13876689#architecture/a08-c","commons-156200561#cambridgewalks/jx08","commons-156200561#cambridgewalks/jx08-4x","commons-165869037#heldout-100/r-e09-support-2","commons-182634570#heldout-100/r-e09-support-1","commons-200338013#streets-l/lu13","commons-200338013#streets-l/lu13-4x","commons-200338013#streets-l/lu13-return","commons-202771244#collegelanes/ix13","commons-202771244#collegelanes/ix13-4x"],
       "name": "East Road · Newmarket Road",
       "category": "retail",
       "buildings": {
@@ -1130,6 +1148,7 @@
     "type": "Feature",
     "id": "B484",
     "properties": {
+      "photoViews": ["commons-118039977#landmarks/grocer","commons-118039977#landmarks/grocer-1x","commons-118039977#landmarks/grocer-4x","commons-118039977#landmarks/grocer-door","commons-125370541#entrances/en-green-door","commons-125370541#frontages/fr-green-door","commons-125542010#entrances/en-green-4x","commons-125542010#entrances/en03","commons-125542010#frontages/fr-green","commons-125542010#frontages/fr-green-4x","commons-132194640#heldout-100/h-n19-support-1","commons-132404207#landmarks/whewell","commons-132404207#landmarks/whewell-1x","commons-132404207#landmarks/whewell-4x","commons-132404207#landmarks/whewell-return","commons-132404207#landmarks/whewell-side","commons-136113180#landmarks/heffers","commons-136113180#landmarks/heffers-1x","commons-136113180#landmarks/heffers-4x","commons-136113180#landmarks/heffers-case","commons-138338247#landmarks/clarendon","commons-138338247#landmarks/clarendon-1x","commons-138338247#landmarks/clarendon-4x","commons-155826779#entrances/en-modish","commons-155826779#frontages/fr-modish","commons-15604641#landmarks/trinitygate","commons-15604641#landmarks/trinitygate-1x","commons-15604641#landmarks/trinitygate-4x","commons-15604641#streets-k/kg-trinity","commons-15604641#streets-k/kg-trinity-4x","commons-163443570#architecture/s-sage","commons-163443570#architecture/s-sage-step-r","commons-163995976#collegelanes/ix-tr30","commons-173040783#architecture/c-hallrange","commons-199924475#entrances/en-toast","commons-199924475#entrances/en-toast-4x","commons-199924475#landmarks/heffers-2026","commons-199924475#landmarks/heffers-2026-1x","commons-199924475#landmarks/heffers-2026-4x","commons-199924511#landmarks/heffers-2026-detail","commons-199924563#landmarks/angel26","commons-199924563#landmarks/angel26-1x","commons-199924563#landmarks/angel26-4x","commons-199952059#landmarks/trinity35","commons-199952059#landmarks/trinity35-1x","commons-199952059#landmarks/trinity35-4x","commons-28408757#cambridgewalks/jx-tr14","commons-28408757#cambridgewalks/jx-tr14-4x","commons-28408762#cambridgewalks/jx-tr13","commons-28408762#cambridgewalks/jx-tr13-4x","commons-50916147#landmarks/heffers-front","commons-50916155#cambridgewalks/jx-tr19","commons-50916155#cambridgewalks/jx-tr19-4x","commons-50916155#entrances/en-toast-door","commons-50916231#collegelanes/ix-tr27","commons-50916321#highstreets/hu-tr15","commons-50916321#highstreets/hu-tr15-4x","commons-50916324#highstreets/hu-tr16","commons-50916324#highstreets/hu-tr16-4x","commons-50916333#highstreets/hu-tr17","commons-50916333#highstreets/hu-tr17-4x","commons-50916348#collegelanes/ix-tr32","commons-50916348#collegelanes/ix-tr32-b","commons-50916348#collegelanes/ix-tr32-c","commons-50916359#highstreets/hu-tr33","commons-50916359#highstreets/hu-tr33-4x","commons-50916359#highstreets/hu-tr33-roof","commons-71488043#heldout-100/h-n19","commons-71488564#landmarks/sidneywall","commons-71488564#landmarks/sidneywall-1x","commons-71488564#landmarks/sidneywall-4x"],
       "name": "Blue Boar Court (Trinity College)",
       "category": "college",
       "group": "Trinity College",
@@ -1211,6 +1230,7 @@
     "type": "Feature",
     "id": "B492",
     "properties": {
+      "photoViews": ["commons-118032599#architecture/c-first","commons-118032599#architecture/c-first-b","commons-124220074#architecture/a02","commons-133782160#architecture/v-standrew","commons-133799719#landmarks/p027","commons-133799719#landmarks/p027-1x","commons-133799719#landmarks/p027-4x","commons-133799719#photo-first/p027","commons-152588127#heldout-100/h-e06-support-1","commons-154662822#streets-m/mu05","commons-154663497#landmarks/christsfellows","commons-154663497#landmarks/christsfellows-1x","commons-154663497#landmarks/christsfellows-4x","commons-155685322#collegelanes/ix06","commons-155685322#collegelanes/ix06-4x","commons-163424267#highstreets/hu02","commons-163424267#highstreets/hu02-4x","commons-165015683#collegelanes/ix-king-shop","commons-165015683#highstreets/hu09","commons-165015683#highstreets/hu09-4x","commons-165015827#heldout-100/h-e12-support-1","commons-170444571#heldout-100/h-e12","commons-176362528#heldout-100/h-e06"],
       "name": "Christ's College (University of Cambridge)",
       "category": "college",
       "group": "Christ's College",
@@ -1287,6 +1307,7 @@
     "type": "Feature",
     "id": "B495",
     "properties": {
+      "photoViews": ["commons-109638305#finishes/fr-wool","commons-109638305#finishes/fr-wool-4x","commons-123086198#collegelanes/ix-tr9","commons-123086198#collegelanes/ix-tr9-4x","commons-123086198#collegelanes/ix-tr9-side","commons-123086198#collegelanes/ix-tr9-upper","commons-125370541#entrances/en-green-door","commons-125370541#frontages/fr-green-door","commons-125542010#entrances/en-green-4x","commons-125542010#entrances/en03","commons-125542010#frontages/fr-green","commons-125542010#frontages/fr-green-4x","commons-128129734#heldout-100/h-e16-support-2","commons-155826779#entrances/en-modish","commons-155826779#frontages/fr-modish","commons-159781674#frontages/fr-eating","commons-159781674#streets-k/fr-eating","commons-159781674#streets-k/kx-ryman-4x","commons-159781674#streets-k/kx-ryman-side","commons-159781699#frontages/fr-eating-light","commons-159781699#frontages/fr-reflection","commons-159781699#heldout-100/h-e16","commons-159781699#landmarks/marketsash","commons-159781699#landmarks/marketsash-1x","commons-159781699#landmarks/marketsash-4x","commons-159781699#landmarks/marketsash-rail","commons-168221569#heldout-100/h-e04-support-1","commons-170455141#heldout-100/h-e04-support-2","commons-181891374#finishes/fr-bubble","commons-181891374#finishes/fr-bubble-4x","commons-199952110#landmarks/trinity37","commons-199952110#landmarks/trinity37-1x","commons-199952110#landmarks/trinity37-4x","commons-199952110#landmarks/trinity37-gables","commons-28408762#cambridgewalks/jx-tr13","commons-28408762#cambridgewalks/jx-tr13-4x","commons-50916468#cambridgewalks/jx-tr10","commons-50916468#cambridgewalks/jx-tr10-4x","commons-71488564#heldout-100/h-e04","commons-71488564#landmarks/sidney-low","commons-71488564#landmarks/sidney-low-4x"],
       "name": "Green Street · Market Passage",
       "category": "retail",
       "buildings": {
@@ -1346,6 +1367,7 @@
     "type": "Feature",
     "id": "B498",
     "properties": {
+      "photoViews": ["commons-136237734#frontages/fr-next","commons-140836960#architecture/s-waterstones","commons-140836960#architecture/s-waterstones-side","commons-140836960#streets-k/s-waterstones","commons-140836960#streets-k/s-waterstones-side","commons-140836960#streets-k/s-waterstones-upper-4x","commons-152256667#cambridgewalks/jx-montagu","commons-152256667#cambridgewalks/jx-montagu-4x","commons-152256667#cambridgewalks/jx-montagu-b","commons-152256667#cambridgewalks/jx-montagu-b-4x","commons-159781674#frontages/fr-eating","commons-159781674#streets-k/fr-eating","commons-159781699#frontages/fr-eating-light","commons-159781699#landmarks/marketsash","commons-159781699#landmarks/marketsash-1x","commons-159781699#landmarks/marketsash-4x","commons-159781699#landmarks/marketsash-rail","commons-163085444#highstreets/hu-unit-return","commons-50916632#highstreets/hu-market2","commons-50916632#highstreets/hu-market2-4x","geograph-4630971#highstreets/hu-market16","geograph-4630971#highstreets/hu-market16-4x","geograph-703658#highstreets/hu-unit","geograph-703658#highstreets/hu-unit-4x"],
       "name": "Market Passage · Sidney Street",
       "category": "retail",
       "description": "All six footprints form a retail cluster between Market Passage and Sidney Street, including the adjusted corner at 9 Market Street.",
@@ -1372,6 +1394,7 @@
     "type": "Feature",
     "id": "B500",
     "properties": {
+      "photoViews": ["commons-124220074#architecture/a02","commons-130675477#architecture/r-wasabi","commons-130675477#architecture/r-wasabi-step-r","commons-13371405#frontages/fr-next-return","commons-136237734#frontages/fr-next","commons-140836960#architecture/s-waterstones","commons-140836960#architecture/s-waterstones-side","commons-140836960#streets-k/s-waterstones","commons-140836960#streets-k/s-waterstones-side","commons-140836960#streets-k/s-waterstones-upper-4x","commons-155682166#heldout-100/h-e20-support-1","commons-163085444#highstreets/hu-unit-return","commons-163424267#highstreets/hu02","commons-163424267#highstreets/hu02-4x","commons-166183733#collegelanes/ix-sussex","commons-166183733#collegelanes/ix-sussex-4x","commons-166183733#heldout-100/h-e20","commons-182843125#heldout-100/h-e20-support-2","geograph-3725784#highstreets/hu-market18","geograph-3725784#highstreets/hu-market18-4x","geograph-4162153#courts/ct-sidney","geograph-4162153#courts/ct-sidney-4x","geograph-4162153#courts/ct-sidney-entry","geograph-4630971#highstreets/hu-market16","geograph-4630971#highstreets/hu-market16-4x","geograph-703658#highstreets/hu-unit","geograph-703658#highstreets/hu-unit-4x","geograph-7209853#courts/ct-foster","geograph-7209853#courts/ct-foster-4x","geograph-7209853#courts/ct-foster-clock","geograph-7209853#courts/ct-foster-side"],
       "name": "Sidney Street · Hobson Street",
       "category": "retail",
       "buildings": {
@@ -1403,6 +1426,7 @@
     "type": "Feature",
     "id": "B501",
     "properties": {
+      "photoViews": ["commons-154663497#landmarks/christsfellows","commons-154663497#landmarks/christsfellows-1x","commons-154663497#landmarks/christsfellows-4x","commons-169025581#frontages/fr-pieces-4x","commons-169025581#frontages/fr14"],
       "name": "Christ's Pieces",
       "category": "green",
       "buildings": {
@@ -1449,6 +1473,7 @@
     "type": "Feature",
     "id": "B504-01",
     "properties": {
+      "photoViews": ["commons-123033196#heldout-100/h-n12","commons-123086208#cambridgewalks/jx-tr38","commons-123086208#cambridgewalks/jx-tr38-4x","commons-13155521#heldout-100/h-w18-support-1","commons-13730176#landmarks/trinity-water","commons-13730176#landmarks/trinity-waterline","commons-138338247#landmarks/clarendon","commons-138338247#landmarks/clarendon-1x","commons-138338247#landmarks/clarendon-4x","commons-142891548#heldout-100/h-w18","commons-148360377#architecture/c-newcourt","commons-148360377#architecture/c-newcourt-b","commons-148360377#architecture/c-newcourt-c","commons-15604641#landmarks/trinitygate","commons-15604641#landmarks/trinitygate-1x","commons-15604641#landmarks/trinitygate-4x","commons-15604641#landmarks/trinitygate-door","commons-15604641#streets-k/kg-trinity","commons-15604641#streets-k/kg-trinity-4x","commons-15604641#streets-k/kg-trinity-door","commons-163443570#architecture/s-sage","commons-163443570#architecture/s-sage-step-r","commons-163995976#collegelanes/ix-tr30","commons-167165173#architecture/greatcourt-b","commons-167165173#architecture/greatcourt-b-1x","commons-167165173#architecture/greatcourt-b-4x","commons-167165173#architecture/greatcourt-reverse","commons-167165173#finishes/greatcourt-b","commons-167165173#finishes/greatcourt-b-4x","commons-167165173#finishes/greatcourt-reverse","commons-167165173#heldout-100/h-n12-support-1","commons-167165173#landmarks/greatcourt","commons-167165173#landmarks/greatcourt-b","commons-167165173#landmarks/greatcourt-b-1x","commons-167165173#landmarks/greatcourt-b-4x","commons-190834223#courts/ct01","commons-190834223#courts/ct01-4x","commons-190834223#courts/ct01-east","commons-199924563#landmarks/angel26","commons-199924563#landmarks/angel26-1x","commons-199924563#landmarks/angel26-4x","commons-199952059#landmarks/trinity35","commons-199952059#landmarks/trinity35-1x","commons-199952059#landmarks/trinity35-4x","commons-199952110#landmarks/trinity37","commons-199952110#landmarks/trinity37-1x","commons-199952110#landmarks/trinity37-4x","commons-199952110#landmarks/trinity37-gables","commons-23616121#highstreets/hu03-street","commons-28408757#cambridgewalks/jx-tr14","commons-28408757#cambridgewalks/jx-tr14-4x","commons-50916231#collegelanes/ix-tr27","commons-50916321#highstreets/hu-tr15","commons-50916321#highstreets/hu-tr15-4x","commons-50916324#highstreets/hu-tr16","commons-50916324#highstreets/hu-tr16-4x","commons-50916348#collegelanes/ix-tr32","commons-50916348#collegelanes/ix-tr32-b","commons-50916348#collegelanes/ix-tr32-c","commons-50916359#highstreets/hu-tr33","commons-50916359#highstreets/hu-tr33-4x","commons-50916359#highstreets/hu-tr33-roof","commons-50916468#cambridgewalks/jx-tr10","commons-50916468#cambridgewalks/jx-tr10-4x"],
       "name": "Trinity College",
       "category": "college",
       "description": "Trinity’s main courts, college chapel, riverside ranges and Wren Library.",
@@ -1503,6 +1528,7 @@
     "type": "Feature",
     "id": "B504-02",
     "properties": {
+      "photoViews": ["commons-15612055#horizon/matched-1x","commons-15612055#horizon/matched-4x","commons-15612055#horizon/matched-photo","commons-15612055#horizon/pan-castle-1x","commons-15612055#horizon/play-castle-1x","commons-15612055#horizon/play-castle-4x","commons-15612055#horizon/player-castle","commons-15612055#horizon/poi-4x","commons-15612055#horizon/summit-1x","commons-15612055#horizon/summit-4x","commons-163163584#streets-l/lu01","commons-163163584#streets-l/lu01-4x","commons-163163584#streets-l/lu01-cross","commons-163449605#architecture/johnsgate","commons-163449605#landmarks/johnsgate","commons-163449605#landmarks/johnsgate-1x","commons-163449605#landmarks/johnsgate-4x","commons-170618612#finishes/f03","commons-170618612#finishes/fj-court","commons-170618612#highstreets/hu03-garden","commons-181311052#highstreets/hu-gate-road","commons-181311052#highstreets/hu03","commons-181311052#highstreets/hu03-4x","commons-181311052#highstreets/hu03-front","commons-189771171#landmarks/johnstower","commons-189771171#landmarks/johnstower-b","commons-189771171#landmarks/johnstower-b-1x","commons-189771171#landmarks/johnstower-b-4x","commons-23616121#highstreets/hu03-street","commons-32161054#horizon/matched-photo-support"],
       "name": "St John's College",
       "category": "college",
       "description": "The Great Gate, dining hall and historic courts through to the Old Library and river.",
@@ -1541,6 +1567,7 @@
     "type": "Feature",
     "id": "B504-03",
     "properties": {
+      "photoViews": ["commons-134600852#landmarks/latham","commons-134600852#landmarks/latham-1x","commons-134600852#landmarks/latham-4x","commons-134600852#landmarks/latham-west","commons-139532644#heldout-100/h-w03","commons-143767363#heldout-100/h-w03-support-1","commons-148360377#architecture/c-newcourt","commons-148360377#architecture/c-newcourt-b","commons-148360377#architecture/c-newcourt-c","commons-148360377#heldout-100/h-w03-support-2","commons-150111402#finishes/ft-thornton","commons-150111402#finishes/nc-jerwood","commons-150111402#finishes/nc-jerwood-4x","commons-150111402#finishes/nc-jerwood-river","commons-150111402#finishes/nc-thornton","commons-150111402#landmarks/jerwoodlane","commons-150111402#landmarks/jerwoodlane-1x","commons-150111402#landmarks/jerwoodlane-4x"],
       "name": "Trinity Hall",
       "category": "college",
       "description": "Trinity Hall’s lodge, chapel, court ranges and riverside buildings.",
@@ -1576,6 +1603,7 @@
     "type": "Feature",
     "id": "B504-04",
     "properties": {
+      "photoViews": ["commons-101985504#architecture/c-webb","commons-101985504#architecture/c-webb-b","commons-101985504#architecture/c-webb-c","commons-101985504#architecture/c-webb-d","commons-133127890#frontages/fr-taylor","commons-133127890#frontages/fr-taylor-light","commons-138337799#finishes/fr-wine","commons-138337799#finishes/fr-wine-4x","commons-138337812#architecture/r-kettle","commons-138337812#architecture/r-kettle-step-r","commons-138337812#finishes/r-kettle-step-r","commons-138337895#finishes/xb-inner","commons-138337895#finishes/xb-window","commons-138338033#architecture/s-indelibly","commons-138338033#architecture/s-indelibly-step-l","commons-138338063#landmarks/wilfreds","commons-138338063#landmarks/wilfreds-1x","commons-138338063#landmarks/wilfreds-4x","commons-138338063#landmarks/wilfreds-display","commons-138338109#landmarks/primavera","commons-138338109#landmarks/primavera-1x","commons-138338109#landmarks/primavera-4x","commons-138338117#landmarks/fudge","commons-138338117#landmarks/fudge-1x","commons-138338117#landmarks/fudge-4x","commons-138338166#landmarks/paradeshoppe","commons-138338166#landmarks/paradeshoppe-1x","commons-138338166#landmarks/paradeshoppe-4x","commons-146383276#finishes/xb-join","commons-146383276#highstreets/hu-parade","commons-146383276#highstreets/hu-parade-4x","commons-155681996#landmarks/kingseast","commons-155681996#landmarks/kingseast-1x","commons-155681996#landmarks/kingseast-4x","commons-15612055#horizon/matched-1x","commons-15612055#horizon/matched-4x","commons-15612055#horizon/matched-photo","commons-15612055#horizon/pan-castle-1x","commons-15612055#horizon/play-castle-1x","commons-15612055#horizon/play-castle-4x","commons-15612055#horizon/player-castle","commons-15612055#horizon/poi-4x","commons-15612055#horizon/summit-1x","commons-15612055#horizon/summit-4x","commons-156748512#collegelanes/ix01","commons-156748512#collegelanes/ix01-4x","commons-163350074#courts/ct04","commons-163350074#courts/ct04-4x","commons-163350074#courts/ct04-arch","commons-163350074#courts/ct04-back","commons-199920241#architecture/c-wilkins-east","commons-199920241#streets-k/kg-wilkins","commons-199920241#streets-k/kg-wilkins-4x","commons-199920241#streets-k/kg-wilkins-fit","commons-199920241#streets-k/kg-wilkins-step","commons-199925041#entrances/en-chop-4x","commons-199925041#entrances/en01","commons-27975225#architecture/c-wilkins","commons-27975225#architecture/c-wilkins-b","commons-32161054#horizon/matched-photo-support","geograph-7058834#pilot/parade","geograph-7058834#pilot/parade-4","geograph-7058834#pilot/parade-paving","ref-d05ba291da9e880e#frontages/fr-clock-walk"],
       "name": "King's College",
       "category": "college",
       "description": "King’s College Chapel, the Wilkins screen, Gibbs’ Building, the library and residential courts.",
@@ -1606,6 +1634,7 @@
     "type": "Feature",
     "id": "B504-05",
     "properties": {
+      "photoViews": ["commons-106514657#frontages/fr-essex-grille","commons-106514657#landmarks/silverarch","commons-106514657#landmarks/silverarch-1x","commons-106514657#landmarks/silverarch-4x","commons-106514657#landmarks/silverarch-gable","commons-106514657#landmarks/silverarch-wide","commons-115781220#frontages/fr-essex","commons-123474490#architecture/c-walnut-detail","commons-123474587#architecture/c-walnut","commons-123474587#finishes/nc-vestry","commons-123474587#finishes/nc-vestry-4x","commons-123474587#finishes/nc-west-gate","commons-155487380#streets-l/lu16","commons-155487380#streets-l/lu16-4x","commons-155487380#streets-l/lu16-cross","commons-156642043#collegelanes/ix-green","commons-156642043#collegelanes/ix04","commons-156642043#collegelanes/ix04-4x","commons-159485082#finishes/nc-east-gate","commons-159485082#finishes/nc-vestry-approach","commons-159485082#finishes/nc-vestry-level","commons-159485082#finishes/nc-vestry-side"],
       "name": "Queens' College",
       "category": "college",
       "description": "The older Queens’ courts, gate, library and garden front on this bank of the Cam.",
@@ -1633,6 +1662,7 @@
     "type": "Feature",
     "id": "B504-06",
     "properties": {
+      "photoViews": ["commons-158354405#architecture/honour-east","commons-158354405#architecture/honour-wide","commons-158354405#landmarks/honour-east","commons-163163615#architecture/honour","commons-163163615#landmarks/honour","commons-163163615#landmarks/honour-1x","commons-163163615#landmarks/honour-4x","commons-167165173#architecture/greatcourt-b","commons-167165173#architecture/greatcourt-b-1x","commons-167165173#architecture/greatcourt-b-4x","commons-167165173#architecture/greatcourt-reverse","commons-167165173#finishes/greatcourt-b","commons-167165173#finishes/greatcourt-b-4x","commons-167165173#finishes/greatcourt-reverse","commons-167165173#landmarks/greatcourt","commons-167165173#landmarks/greatcourt-b","commons-167165173#landmarks/greatcourt-b-1x","commons-167165173#landmarks/greatcourt-b-4x","commons-71351213#landmarks/caius-detail","commons-71351213#landmarks/caiuswest","commons-71351213#landmarks/caiuswest-1x","commons-71351213#landmarks/caiuswest-4x"],
       "name": "Gonville & Caius College",
       "category": "college",
       "description": "The Old Courts, chapel, Gate of Honour, Tree Court and Trinity Lane frontage.",
@@ -1659,6 +1689,7 @@
     "type": "Feature",
     "id": "B504-07",
     "properties": {
+      "photoViews": ["commons-110904167#architecture/senatehouse","commons-110904167#architecture/senatehouse-1x","commons-110904167#architecture/senatehouse-4x","commons-110904167#architecture/senatehouse-oblique","commons-110904167#finishes/senatehouse","commons-110904167#finishes/senatehouse-4x","commons-110904167#finishes/senatehouse-oblique","commons-110904167#landmarks/senatehouse","commons-110904167#landmarks/senatehouse-1x","commons-110904167#landmarks/senatehouse-4x","commons-143707888#entrances/en-passage-4x","commons-143707888#entrances/en02","commons-143707888#entrances/en02-east","commons-163163615#architecture/honour","commons-163163615#landmarks/honour","commons-163163615#landmarks/honour-1x","commons-163163615#landmarks/honour-4x","commons-71351213#heldout-100/h-n08-support-1","commons-71351213#landmarks/caiuswest","commons-71351213#landmarks/caiuswest-1x","commons-71351213#landmarks/caiuswest-4x","commons-71351217#heldout-100/h-n08","geograph-8220986#architecture/oldschools-1x","geograph-8220986#landmarks/oldschools","geograph-8220986#landmarks/oldschools-1x","geograph-8220986#landmarks/oldschools-4x","geograph-8220986#landmarks/oldschools-loggia","geograph-8220986#landmarks/oldschools-walk"],
       "name": "The Old Schools",
       "category": "university",
       "description": "University buildings around Cobble Court and Senate House.",
@@ -1680,6 +1711,7 @@
     "type": "Feature",
     "id": "B504-08",
     "properties": {
+      "photoViews": ["commons-13378499#architecture/clarebank","commons-13378499#landmarks/clarebank","commons-13378499#landmarks/clarebank-1x","commons-13378499#landmarks/clarebank-4x","commons-150111402#finishes/nc-jerwood-4x","commons-150111402#finishes/nc-jerwood-river","commons-150111402#finishes/nc-thornton","commons-150111402#heldout-100/h-w05","commons-150111402#landmarks/jerwoodlane","commons-150111402#landmarks/jerwoodlane-1x","commons-150111402#landmarks/jerwoodlane-4x","commons-156748512#collegelanes/ix01","commons-156748512#collegelanes/ix01-4x","commons-166134747#architecture/oldcourt-sun","commons-166134747#landmarks/oldcourt-sun","commons-167164420#architecture/oldcourt","commons-167164420#landmarks/oldcourt","commons-167164420#landmarks/oldcourt-1x","commons-167164420#landmarks/oldcourt-4x","commons-190834223#courts/ct01","commons-190834223#courts/ct01-4x","commons-190834223#courts/ct01-east"],
       "name": "Clare College",
       "category": "college",
       "description": "Clare’s Old Court, gatehouse, chapel, hall and river gate. Memorial Court lies across the river.",
@@ -1700,6 +1732,7 @@
     "type": "Feature",
     "id": "B504-09",
     "properties": {
+      "photoViews": ["commons-13715801#regional-second/hythe","commons-13715801#regional-second/hythe-4x","commons-13715801#regional-second/hythe-bay"],
       "name": "Portugal Place and Portugal Street",
       "category": "residential",
       "description": "Terraces on Portugal Street and Portugal Place adjoin the Old Vicarage and houses on Thompson’s Lane.",
@@ -1766,6 +1799,7 @@
     "type": "Feature",
     "id": "B504-10",
     "properties": {
+      "photoViews": ["commons-136523948#architecture/p001","commons-136523948#architecture/p001-4x","commons-136523948#landmarks/p001","commons-136523948#landmarks/p001-1x","commons-136523948#landmarks/p001-4x","commons-136523948#photo-first/p001"],
       "name": "33 and 33A Bridge Street",
       "category": "retail",
       "description": "The restaurant at 33 Bridge Street adjoins an office at 33A. Their mapped footprints overlap slightly.",
@@ -1815,6 +1849,7 @@
     "type": "Feature",
     "id": "B507",
     "properties": {
+      "photoViews": ["commons-156200561#cambridgewalks/jx08","commons-156200561#cambridgewalks/jx08-4x"],
       "name": "Burleigh Street · City Road",
       "category": "retail",
       "buildings": {
@@ -1878,6 +1913,7 @@
     "type": "Feature",
     "id": "B509-U1",
     "properties": {
+      "photoViews": ["commons-123086198#collegelanes/ix-tr9-side","commons-123086208#cambridgewalks/jx-tr38","commons-123086208#cambridgewalks/jx-tr38-4x"],
       "name": "St Michael’s Court and Rose Crescent",
       "category": "college",
       "description": "College rooms and service buildings around the court include the Market Hill frontage. The Trinity Street ranges are separate.",
@@ -1927,6 +1963,7 @@
     "type": "Feature",
     "id": "B515",
     "properties": {
+      "photoViews": ["commons-123117833#landmarks/p047","commons-123117833#landmarks/p047-1x","commons-123117833#landmarks/p047-4x","commons-123117833#photo-first/p047"],
       "name": "Earl Street · Orchard Street",
       "category": "residential",
       "buildings": {
@@ -1946,6 +1983,7 @@
     "type": "Feature",
     "id": "B516",
     "properties": {
+      "photoViews": ["commons-111849472#heldout-100/h-m08-support-1","commons-111849472#landmarks/market13","commons-111849472#landmarks/market13-1x","commons-111849472#landmarks/market13-4x","commons-111849472#landmarks/market13-arms","commons-111849472#landmarks/market13-bays","commons-119061153#entrances/en-marks-north","commons-124219132#entrances/en-marks-door","commons-124219132#landmarks/market12","commons-124219132#landmarks/market12-1x","commons-124219132#landmarks/market12-4x","commons-130675477#architecture/r-wasabi","commons-130675477#architecture/r-wasabi-step-r","commons-13109676#heldout-100/h-m15-support-1","commons-13371405#frontages/fr-next-return","commons-140588690#heldout-100/h-m08","commons-159528529#heldout-100/h-m08-support-2","commons-175406568#heldout-100/h-m15","commons-50916632#highstreets/hu-market2","commons-50916632#highstreets/hu-market2-4x","commons-71488570#architecture/v-holytrinity","commons-71488570#architecture/v-holytrinity-4x","geograph-3725784#highstreets/hu-market18","geograph-3725784#highstreets/hu-market18-4x","geograph-4162153#courts/ct-sidney","geograph-4162153#courts/ct-sidney-4x","geograph-4162153#courts/ct-sidney-entry","geograph-5716519#entrances/en-arch-4x","geograph-5716519#entrances/en-marks-arch","geograph-5716519#entrances/en-marks-south","geograph-7209853#courts/ct-foster-side","geograph-7939432#landmarks/wizard","geograph-7939432#landmarks/wizard-1x","geograph-7939432#landmarks/wizard-4x","geograph-7939432#landmarks/wizard-stock"],
       "name": "Petty Cury · Market Street",
       "category": "retail",
       "buildings": {
@@ -2044,6 +2082,7 @@
     "type": "Feature",
     "id": "B521",
     "properties": {
+      "photoViews": ["commons-111849472#landmarks/market13","commons-111849472#landmarks/market13-1x","commons-111849472#landmarks/market13-4x","commons-111849472#landmarks/market13-arms","commons-124219132#landmarks/market12","commons-124219132#landmarks/market12-1x","commons-124219132#landmarks/market12-4x","commons-138302581#entrances/en-aisle","commons-138302581#entrances/en-conduit-4x","commons-138302581#entrances/en-fountain","commons-138302581#frontages/fr-aisle","commons-138302581#frontages/fr-conduit-4x","commons-138302581#frontages/fr-fountain","commons-157704760#landmarks/guildhall-plinth","geograph-5032495#pilot/market-157","geograph-5032495#pilot/market-aisle","geograph-5032495#pilot/market-granite","geograph-5716519#entrances/en-arch-4x","geograph-5716519#entrances/en-marks-arch","geograph-7939432#landmarks/wizard","geograph-7939432#landmarks/wizard-1x","geograph-7939432#landmarks/wizard-4x"],
       "name": "Market Hill · Market Square",
       "category": "retail",
       "group": "Market Square",
@@ -2071,6 +2110,7 @@
     "type": "Feature",
     "id": "B522",
     "properties": {
+      "photoViews": ["commons-200338013#streets-l/lu13","commons-200338013#streets-l/lu13-4x"],
       "name": "Prospect Row · Brandon Place",
       "category": "residential",
       "description": "The homes around Prospect Row and Brandon Place are grouped separately from Parkside Sixth.",
@@ -2143,6 +2183,7 @@
     "type": "Feature",
     "id": "B523",
     "properties": {
+      "photoViews": ["commons-160835910#heldout-100/h-m19","commons-163449701#heldout-100/h-m19-support-1","commons-163449768#heldout-100/h-m19-support-2","geograph-5716519#entrances/en-marks-south","ref-b375f688a50c73cb#landmarks/stmarysouth","ref-b375f688a50c73cb#landmarks/stmarysouth-1x","ref-b375f688a50c73cb#landmarks/stmarysouth-4x"],
       "name": "St Mary's Passage · Market Hill",
       "category": "faith",
       "group": "Great St Mary’s",
@@ -2184,6 +2225,7 @@
     "type": "Feature",
     "id": "B529",
     "properties": {
+      "photoViews": ["commons-142066300#photo-first/p044","commons-142066300#regional-second/p044","commons-166803134#regional-second/tram-7784233"],
       "name": "Adam and Eve Street · East Road",
       "category": "retail",
       "buildings": {
@@ -2216,6 +2258,7 @@
     "type": "Feature",
     "id": "B531",
     "properties": {
+      "photoViews": ["commons-123451983#cambridgewalks/jx11-door","commons-128082805#heldout-100/h-e01-support-2","commons-142999418#finishes/f02","commons-142999418#finishes/f02-4x","commons-142999418#finishes/fst-bank","commons-153604431#cambridgewalks/jx11","commons-153604431#cambridgewalks/jx11-4x","commons-154662822#streets-m/mu05","commons-154662822#streets-m/mu05-4x","commons-154663497#heldout-100/h-e01","commons-160806960#cambridgewalks/jx11-bank","ref-eed6f43ffe1726f9#heldout-100/h-e01-support-1"],
       "name": "Christ’s Lane shops",
       "category": "retail",
       "description": "The bank and clothing shop face the retail end of Christ’s Lane.",
@@ -2248,6 +2291,7 @@
     "type": "Feature",
     "id": "B539",
     "properties": {
+      "photoViews": ["commons-136770924#finishes/fv-edward","commons-136770924#finishes/fv-edward-4x","commons-14017092#landmarks/guildhallse","commons-14017092#landmarks/guildhallse-1x","commons-14017092#landmarks/guildhallse-4x","commons-157704760#landmarks/guildhall","commons-157704760#landmarks/guildhall-1x","commons-157704760#landmarks/guildhall-4x","commons-157704760#landmarks/guildhall-plinth","commons-170528716#finishes/peashill","commons-170528716#finishes/peashill-4x","commons-170528716#landmarks/peashill","commons-170528716#landmarks/peashill-1x","commons-170528716#landmarks/peashill-4x"],
       "name": "Peas Hill · Guildhall Street",
       "category": "civic",
       "group": "Cambridge Guildhall",
@@ -2299,6 +2343,7 @@
     "type": "Feature",
     "id": "B544",
     "properties": {
+      "photoViews": ["commons-112607959#heldout-100/h-m12-support-2","commons-119061153#entrances/en-marks-north","commons-123086177#courts/ct-benet-4x","commons-123086177#courts/ct-benet-gate","commons-123086180#courts/ct-benet","commons-123086180#courts/ct-benet-walk","commons-123086186#landmarks/eagle","commons-123086186#landmarks/eagle-1x","commons-123086186#landmarks/eagle-4x","commons-123086186#landmarks/eagle-west","commons-123086196#collegelanes/ix-b9","commons-123086196#collegelanes/ix-b9-4x","commons-123086206#landmarks/friarhouse","commons-123086206#landmarks/friarhouse-1x","commons-123086206#landmarks/friarhouse-4x","commons-123086207#collegelanes/ix-b16","commons-123086207#collegelanes/ix-b16-4x","commons-123086207#collegelanes/ix-b16-upper","commons-123991667#heldout-100/h-m18-support-1","commons-124220310#collegelanes/ix-b12","commons-124220310#collegelanes/ix-b12-4x","commons-124220310#collegelanes/ix-b12-upper","commons-13539114#heldout-100/h-m18","commons-136770924#finishes/fv-edward","commons-136770924#finishes/fv-edward-4x","commons-136770924#heldout-100/h-m12-support-1","commons-138337799#finishes/fr-wine","commons-138337799#finishes/fr-wine-4x","commons-138337812#architecture/r-kettle","commons-138337812#architecture/r-kettle-step-r","commons-138337812#finishes/r-kettle-step-r","commons-138337895#finishes/xb-inner","commons-138337895#finishes/xb-window","commons-138338033#architecture/s-indelibly","commons-138338033#architecture/s-indelibly-step-l","commons-138338063#landmarks/wilfreds","commons-138338063#landmarks/wilfreds-1x","commons-138338063#landmarks/wilfreds-4x","commons-138338063#landmarks/wilfreds-display","commons-138338063#landmarks/wilfreds-door","commons-138338109#landmarks/primavera","commons-138338109#landmarks/primavera-1x","commons-138338109#landmarks/primavera-4x","commons-138338117#landmarks/fudge","commons-138338117#landmarks/fudge-1x","commons-138338117#landmarks/fudge-4x","commons-138338117#landmarks/fudge-plate","commons-138338154#horizon/campkins","commons-138338154#horizon/campkins-lid","commons-138338154#pilot/campkins","commons-138338154#pilot/campkins-4","commons-138338154#pilot/campkins-first","commons-138338154#pilot/campkins-paving","commons-138338154#pilot/campkins-upper","commons-138338166#landmarks/paradeshoppe","commons-138338166#landmarks/paradeshoppe-1x","commons-138338166#landmarks/paradeshoppe-4x","commons-143707888#entrances/en-passage-4x","commons-143707888#entrances/en-passage-door","commons-143707888#entrances/en02","commons-143707888#entrances/en02-east","commons-146383276#finishes/xb-join","commons-146383276#highstreets/hu-parade","commons-146383276#highstreets/hu-parade-4x","commons-146397970#heldout-100/h-n06-support-1","commons-146398153#heldout-100/h-n06","commons-152636818#heldout-100/h-m12-support-3","commons-155681996#landmarks/kingseast","commons-155681996#landmarks/kingseast-1x","commons-155681996#landmarks/kingseast-4x","commons-157704760#landmarks/guildhall","commons-157704760#landmarks/guildhall-1x","commons-157704760#landmarks/guildhall-4x","commons-170528716#finishes/peas-reverse","commons-170528716#finishes/peashill","commons-170528716#finishes/peashill-4x","commons-170528716#heldout-100/h-m12","commons-170528716#landmarks/peas-reverse","commons-170528716#landmarks/peashill","commons-170528716#landmarks/peashill-1x","commons-170528716#landmarks/peashill-4x","commons-199920241#architecture/c-wilkins-east","commons-199920241#streets-k/kg-wilkins","commons-199920241#streets-k/kg-wilkins-4x","commons-199920241#streets-k/kg-wilkins-fit","commons-199925006#entrances/en-chop-detail","commons-199925041#entrances/en-chop-4x","commons-199925041#entrances/en01","commons-203256721#architecture/benettower","commons-203256721#architecture/benettower-1x","commons-203256721#architecture/benettower-4x","commons-203256721#landmarks/benettower","commons-203256721#landmarks/benettower-1x","commons-203256721#landmarks/benettower-4x","commons-71347641#frontages/fr-bath","commons-71347641#frontages/fr-bath-4x","commons-71347645#architecture/taylorlibrary","commons-71347645#architecture/taylorlibrary-1x","commons-71347645#architecture/taylorlibrary-4x","commons-71347645#architecture/taylorlibrary-step-l","commons-71347645#architecture/taylorlibrary-step-r","commons-71347645#landmarks/taylorlibrary","commons-71347645#landmarks/taylorlibrary-1x","commons-71347645#landmarks/taylorlibrary-4x"],
       "name": "King's Parade · Bene't Street",
       "category": "retail",
       "buildings": {
@@ -2389,6 +2434,7 @@
     "type": "Feature",
     "id": "B546",
     "properties": {
+      "photoViews": ["commons-123117833#landmarks/p047","commons-123117833#landmarks/p047-1x","commons-123117833#landmarks/p047-4x","commons-123117833#photo-first/p047"],
       "name": "Warkworth Street and Melbourne Place",
       "category": "residential",
       "description": "The homes around Warkworth Street and Melbourne Place are grouped separately from Mud Lane.",
@@ -2486,6 +2532,7 @@
     "type": "Feature",
     "id": "B548",
     "properties": {
+      "photoViews": ["commons-13194519#heldout-100/h-m06-support-2","commons-133782160#heldout-100/h-m01","commons-13667214#heldout-100/h-m06","commons-14017092#landmarks/guildhallse","commons-14017092#landmarks/guildhallse-1x","commons-14017092#landmarks/guildhallse-4x","commons-142999418#finishes/f02","commons-142999418#finishes/f02-4x","commons-142999418#finishes/fst-bank","commons-150282184#heldout-100/h-m06-support-4","commons-153604431#cambridgewalks/jx11","commons-153604431#cambridgewalks/jx11-4x","commons-155826859#architecture/a01","commons-155826859#architecture/a01-b","commons-155826859#architecture/a01-c","commons-155826859#architecture/a01-d","commons-155826859#architecture/a01-d-4x","commons-155826859#finishes/a01","commons-155826859#finishes/a01-d","commons-160806960#cambridgewalks/jx11-bank","commons-167158678#landmarks/cornside","commons-167158678#landmarks/cornside-1x","commons-167158678#landmarks/cornside-4x","commons-167158795#heldout-100/h-m06-support-1","commons-170901435#heldout-100/h-m06-support-3","commons-189752091#finishes/ff-approach","commons-189752091#finishes/ff-reverse","geograph-7209853#courts/ct-foster","geograph-7209853#courts/ct-foster-4x","geograph-7209853#courts/ct-foster-clock"],
       "name": "Grand Arcade and Lion Yard · 1",
       "category": "retail",
       "group": "Grand Arcade and Lion Yard",
@@ -2534,6 +2581,7 @@
     "type": "Feature",
     "id": "B548-U1",
     "properties": {
+      "photoViews": ["commons-189752091#finishes/f05","commons-189752091#finishes/f05-4x","commons-189752091#finishes/ff-approach","commons-189752091#finishes/ff-reverse"],
       "name": "Fisher House and chapel",
       "category": "faith",
       "description": "The chaplaincy and St John Fisher Chapel form a separate group off Guildhall Street.",
@@ -2552,6 +2600,7 @@
     "type": "Feature",
     "id": "B548-U2",
     "properties": {
+      "photoViews": ["commons-168889861#courts/ct02"],
       "name": "Hilton Cambridge City Centre",
       "category": "leisure",
       "description": "Hotel beside the shopping centre on Downing Street.",
@@ -2568,6 +2617,7 @@
     "type": "Feature",
     "id": "B548-U3",
     "properties": {
+      "photoViews": ["commons-133782160#architecture/v-standrew","commons-155826859#architecture/a01","commons-155826859#architecture/a01-b","commons-155826859#architecture/a01-c","commons-155826859#architecture/a01-d","commons-155826859#architecture/a01-d-4x","commons-155826859#finishes/a01","commons-155826859#finishes/a01-d"],
       "name": "St Andrew the Great",
       "category": "faith",
       "description": "Church at the north end of St Andrew’s Street.",
@@ -2584,6 +2634,7 @@
     "type": "Feature",
     "id": "B548-U4",
     "properties": {
+      "photoViews": ["commons-123451983#cambridgewalks/jx11-door"],
       "name": "Cambridge Magistrates’ Court",
       "category": "civic",
       "description": "The courthouse has a separate footprint beside the retail frontage.",
@@ -2716,6 +2767,7 @@
     "type": "Feature",
     "id": "B555",
     "properties": {
+      "photoViews": ["commons-142066300#photo-first/p044","commons-142066300#regional-second/p044","commons-166803134#regional-second/tram-7784233","commons-182634517#architecture/public-fire","commons-182634517#architecture/public-fire-b","commons-182634517#architecture/public-fire-detail","commons-182634517#context/gonville-182634517"],
       "name": "East Road · Parkside",
       "category": "residential",
       "buildings": {
@@ -2749,6 +2801,7 @@
     "type": "Feature",
     "id": "B557",
     "properties": {
+      "photoViews": ["commons-114118714#heldout-100/h-m02-support-1","commons-123086177#courts/ct-benet-4x","commons-123086177#courts/ct-benet-gate","commons-123086206#landmarks/friar-lane","commons-123086206#landmarks/friar-near","commons-123086206#landmarks/friarhouse","commons-123086206#landmarks/friarhouse-1x","commons-123086206#landmarks/friarhouse-4x","commons-123086207#collegelanes/ix-b16","commons-123086207#collegelanes/ix-b16-4x","commons-123086207#collegelanes/ix-b16-upper","commons-124220310#collegelanes/ix-b12","commons-124220310#collegelanes/ix-b12-4x","commons-124220310#collegelanes/ix-b12-upper","commons-125552473#landmarks/maa","commons-125552473#landmarks/maa-b","commons-125552473#landmarks/maa-b-1x","commons-125552473#landmarks/maa-b-4x","commons-13173867#landmarks/zoologystreet","commons-13173867#landmarks/zoologystreet-1x","commons-13173867#landmarks/zoologystreet-4x","commons-13174900#finishes/f01","commons-13174900#finishes/f01-4x","commons-13174900#finishes/fw-lane","commons-132198112#landmarks/heycockstreet","commons-132198112#landmarks/heycockstreet-1x","commons-132198112#landmarks/heycockstreet-4x","commons-14017092#heldout-100/h-m02-support-2","commons-142999491#frontages/fr-maa","commons-166032590#finishes/fu-entrance","commons-166032590#finishes/fu-social","commons-167158678#heldout-100/h-m02","commons-167158678#landmarks/cornside","commons-167158678#landmarks/cornside-1x","commons-167158678#landmarks/cornside-4x","commons-168889861#courts/ct02","commons-168889861#courts/ct02-4x","commons-183146456#landmarks/pembrokecorner","commons-183146456#landmarks/pembrokecorner-1x","commons-183146456#landmarks/pembrokecorner-4x","commons-426878#architecture/cavendish-tall","commons-426878#landmarks/cavendish-tall","commons-6506407#frontages/fr-haddon","commons-6506407#frontages/fr-haddon-ends","commons-6506407#frontages/fr-haddon-join","commons-6506407#landmarks/sedgwick","commons-6506407#landmarks/sedgwick-1x","commons-6506407#landmarks/sedgwick-4x","commons-6506407#landmarks/sedgwick-join","commons-71347641#frontages/fr-bath","commons-71347641#frontages/fr-bath-4x","geograph-5275246#architecture/cavendish","geograph-5275246#architecture/cavendish-1x","geograph-5275246#architecture/cavendish-4x","geograph-5275246#architecture/cavendish-bay","geograph-5275246#architecture/cavendish-carving","geograph-5275246#architecture/cavendish-carving-motto","geograph-5275246#architecture/cavendish-whole","geograph-5275246#finishes/cavendish","geograph-5275246#finishes/cavendish-bay","geograph-5275246#landmarks/cavendish","geograph-5275246#landmarks/cavendish-1x","geograph-5275246#landmarks/cavendish-4x","geograph-5275246#landmarks/cavendish-bay","geograph-5275246#landmarks/cavendish-carving","geograph-5275246#landmarks/cavendish-whole","ref-74a4226d2dd54f65#heldout-100/h-m11-support-1","ref-cee572f8114deb18#heldout-100/h-m11"],
       "name": "New Museums Site (University of Cambridge)",
       "category": "university",
       "group": "New Museums Site",
@@ -2810,6 +2863,7 @@
     "type": "Feature",
     "id": "B565",
     "properties": {
+      "photoViews": ["commons-123086180#courts/ct-benet","commons-123086180#courts/ct-benet-walk","commons-123086186#landmarks/eagle","commons-123086186#landmarks/eagle-1x","commons-123086186#landmarks/eagle-4x","commons-123086186#landmarks/eagle-west","commons-123086196#collegelanes/ix-b9","commons-123086196#collegelanes/ix-b9-4x","commons-123086206#landmarks/friar-lane","commons-123086206#landmarks/friar-near","commons-125337918#heldout-100/h-s06-support-1","commons-13174900#finishes/f01","commons-13174900#finishes/f01-4x","commons-13174900#finishes/fw-lane","commons-133127890#frontages/fr-taylor","commons-133127890#frontages/fr-taylor-light","commons-141558798#architecture/benetporch","commons-141558798#landmarks/benetporch","commons-166032590#finishes/fu-entrance","commons-166032590#heldout-100/h-s06","commons-199925006#entrances/en-chop-detail","commons-199925041#entrances/en-chop-4x","commons-199925041#entrances/en01","commons-203256721#architecture/benettower","commons-203256721#architecture/benettower-1x","commons-203256721#architecture/benettower-4x","commons-203256721#landmarks/benettower","commons-203256721#landmarks/benettower-1x","commons-203256721#landmarks/benettower-4x","commons-426878#architecture/cavendish-tall","commons-426878#landmarks/cavendish-tall","commons-71347645#architecture/taylorlibrary","commons-71347645#architecture/taylorlibrary-1x","commons-71347645#architecture/taylorlibrary-4x","commons-71347645#architecture/taylorlibrary-step-l","commons-71347645#architecture/taylorlibrary-step-r","commons-71347645#landmarks/taylorlibrary","commons-71347645#landmarks/taylorlibrary-1x","commons-71347645#landmarks/taylorlibrary-4x","geograph-5275246#architecture/cavendish","geograph-5275246#architecture/cavendish-1x","geograph-5275246#architecture/cavendish-4x","geograph-5275246#architecture/cavendish-bay","geograph-5275246#architecture/cavendish-carving","geograph-5275246#architecture/cavendish-carving-motto","geograph-5275246#architecture/cavendish-whole","geograph-5275246#finishes/cavendish","geograph-5275246#finishes/cavendish-bay","geograph-5275246#landmarks/cavendish","geograph-5275246#landmarks/cavendish-1x","geograph-5275246#landmarks/cavendish-4x","geograph-5275246#landmarks/cavendish-bay","geograph-5275246#landmarks/cavendish-carving","geograph-5275246#landmarks/cavendish-whole","geograph-5985347#architecture/benetwest","geograph-5985347#architecture/benetwest-b","geograph-5985347#architecture/benetwest-c","geograph-5985347#landmarks/benetwest","ref-d05ba291da9e880e#frontages/fr-clock-walk"],
       "name": "Corpus Christi College (University of Cambridge)",
       "category": "college",
       "group": "Corpus Christi College",
@@ -2847,6 +2901,7 @@
     "type": "Feature",
     "id": "B568",
     "properties": {
+      "photoViews": ["commons-101985504#architecture/c-webb","commons-101985504#architecture/c-webb-b","commons-101985504#architecture/c-webb-c","commons-101985504#architecture/c-webb-d","commons-123387194#heldout-100/h-s08","commons-123474490#architecture/c-walnut-detail","commons-123474490#heldout-100/h-w14-support-2","commons-123474587#architecture/c-walnut","commons-123474587#finishes/nc-vestry","commons-123474587#finishes/nc-vestry-4x","commons-123474587#finishes/nc-west-gate","commons-123474587#heldout-100/h-w14-support-1","commons-159485082#architecture/c-catharine","commons-159485082#finishes/nc-east-gate","commons-159485082#finishes/nc-vestry-approach","commons-159485082#finishes/nc-vestry-level","commons-159485082#finishes/nc-vestry-side","commons-159485082#heldout-100/h-w14"],
       "name": "St Catharine's College (University of Cambridge)",
       "category": "college",
       "group": "St Catharine's College",
@@ -2886,6 +2941,7 @@
     "type": "Feature",
     "id": "B577",
     "properties": {
+      "photoViews": ["commons-159461896#regional-second/p048-2022","commons-162980922#frontages/fr-arms-4x","commons-162980922#frontages/fr01","commons-163322483#streets-n/nu06","commons-163322483#streets-n/nu06-4x","commons-169123758#streets-l/lu03","commons-169123758#streets-l/lu03-4x","commons-169123758#streets-l/lu03-near"],
       "name": "University Arms",
       "category": "leisure",
       "description": "The hotel faces Regent Street and Parker’s Piece.",
@@ -2918,6 +2974,7 @@
     "type": "Feature",
     "id": "B578",
     "properties": {
+      "photoViews": ["commons-123974437#landmarks/chimney-detail","commons-13174900#finishes/f01","commons-13174900#finishes/f01-4x","commons-141938292#finishes/nc-5a","commons-141938292#finishes/nc-5a-4x","commons-141938292#finishes/nc-botolph","commons-141938292#heldout-100/h-s13-support-1","commons-141938292#landmarks/chimney","commons-141938292#landmarks/chimney-1x","commons-141938292#landmarks/chimney-4x","commons-150223573#heldout-100/h-s13-support-2","commons-168357863#finishes/nc-botolph-west","commons-168357863#finishes/nc-west-fit","commons-168357863#heldout-100/h-s13"],
       "name": "Botolph Lane · Pembroke Street",
       "category": "residential",
       "buildings": {
@@ -2952,6 +3009,7 @@
     "type": "Feature",
     "id": "B580",
     "properties": {
+      "photoViews": ["commons-163322483#streets-n/nu06","commons-163322483#streets-n/nu06-4x","commons-169123758#streets-l/lu03","commons-169123758#streets-l/lu03-4x","commons-169123758#streets-l/lu03-near","commons-182634517#architecture/public-fire","commons-182634517#architecture/public-fire-b","commons-182634517#architecture/public-fire-detail"],
       "name": "Parker's Piece",
       "category": "green",
       "group": "Parker’s Piece",
@@ -2966,6 +3024,7 @@
     "type": "Feature",
     "id": "B582",
     "properties": {
+      "photoViews": ["commons-106514657#landmarks/silverarch-gable"],
       "name": "Silver Street & Mill Lane Site",
       "category": "university",
       "description": "The Pitt Building, Press warehouses and Old University Press Board Room identify the university printing complex.",
@@ -3003,6 +3062,7 @@
     "type": "Feature",
     "id": "B583",
     "properties": {
+      "photoViews": ["commons-13384239#heldout-100/h-s15","commons-13847640#finishes/f06","commons-13847640#finishes/f06-4x","commons-149696998#heldout-100/h-s15-support-1","commons-153737659#heldout-100/h-s15-support-2","commons-153737659#landmarks/fishergate","commons-153737659#landmarks/fishergate-1x","commons-153737659#landmarks/fishergate-4x","commons-153737664#heldout-100/h-s15-support-3","commons-196079263#courts/ct03","commons-196079263#courts/ct03-4x"],
       "name": "Queens' College (University of Cambridge)",
       "category": "college",
       "group": "Queens' College",
@@ -3026,6 +3086,7 @@
     "type": "Feature",
     "id": "B590-01",
     "properties": {
+      "photoViews": ["commons-123974437#landmarks/chimney-detail","commons-13187484#finishes/f04","commons-132198112#landmarks/heycockstreet","commons-132198112#landmarks/heycockstreet-1x","commons-132198112#landmarks/heycockstreet-4x","commons-141938292#finishes/nc-5a","commons-141938292#finishes/nc-5a-4x","commons-141938292#landmarks/chimney","commons-141938292#landmarks/chimney-1x","commons-141938292#landmarks/chimney-4x","commons-144870070#landmarks/foundress","commons-144870070#landmarks/foundress-1x","commons-144870070#landmarks/foundress-4x","commons-166751612#streets-l/lu06","commons-166751612#streets-l/lu06-4x","commons-166751612#streets-l/lu06-fit","commons-166751612#streets-l/lu06-fit-4x","commons-168357863#finishes/nc-botolph-west","commons-168357863#finishes/nc-west-fit","commons-168357863#landmarks/chimney-west","commons-168889810#frontages/fr-botany-4x","commons-168889810#frontages/fr07","commons-183146456#landmarks/pembrokecorner","commons-183146456#landmarks/pembrokecorner-1x","commons-183146456#landmarks/pembrokecorner-4x"],
       "name": "Pembroke College",
       "category": "college",
       "description": "Pembroke’s main courts, Hitcham Building and Chimney Court gate.",
@@ -3092,6 +3153,7 @@
     "type": "Feature",
     "id": "B590-03",
     "properties": {
+      "photoViews": ["commons-116446475#frontages/fr-pathology-4x","commons-116446475#frontages/fr06","commons-116446488#heldout-100/h-s17","commons-123515221#heldout-100/h-s17-support-1","commons-144870070#heldout-100/h-s17-support-2","commons-144870070#landmarks/foundress","commons-144870070#landmarks/foundress-1x","commons-144870070#landmarks/foundress-4x"],
       "name": "Tennis Court Terrace",
       "category": "residential",
       "description": "Terraced homes along Tennis Court Road.",
@@ -3107,6 +3169,7 @@
     "type": "Feature",
     "id": "B590-04",
     "properties": {
+      "photoViews": ["commons-141513280#architecture/p054","commons-141513280#landmarks/p054","commons-141513280#landmarks/p054-1x","commons-141513280#landmarks/p054-4x","commons-141513280#landmarks/p054-corner"],
       "name": "Fitzwilliam House and Fitzwilliam Street",
       "category": "college",
       "description": "Peterhouse buildings at the corner of Trumpington Street include the adjoining footprints at 24 and 25 Fitzwilliam Street.",
@@ -3154,6 +3217,7 @@
     "type": "Feature",
     "id": "B590-04-U3",
     "properties": {
+      "photoViews": ["commons-141513280#architecture/p054","commons-141513280#landmarks/p054","commons-141513280#landmarks/p054-1x","commons-141513280#landmarks/p054-4x","commons-141513280#landmarks/p054-corner"],
       "name": "Fitzwilliam Pharmacy",
       "category": "retail",
       "description": "The small pharmacy premises face Trumpington Street beside Fitzwilliam House.",
@@ -3170,6 +3234,7 @@
     "type": "Feature",
     "id": "B592",
     "properties": {
+      "photoViews": ["commons-116446465#entrances/en-lane-door","commons-116446465#entrances/en-tile-4x","commons-116446465#entrances/en04","commons-126992147#heldout-100/h-s10-support-1","commons-13187484#finishes/f04","commons-62148259#architecture/v-mill","ref-8e9693ad40899a02#heldout-100/h-s10"],
       "name": "Pembroke College (University of Cambridge)",
       "category": "college",
       "group": "Pembroke College",
@@ -3218,6 +3283,7 @@
     "type": "Feature",
     "id": "B600-01",
     "properties": {
+      "photoViews": ["commons-102470562#architecture/p066","commons-102470562#architecture/p066-4x","commons-102470562#photo-first/p066","commons-102470562#regional-second/p066","commons-102470562#regional-second/p066-1x","commons-102470562#regional-second/p066-4x","commons-135381945#context/regent-135381945","commons-146470923#streets-k/kx10","commons-146470923#streets-k/kx10-4x","commons-146470923#streets-k/kx10-walk"],
       "name": "Downing College",
       "category": "college",
       "description": "The college courts, accommodation and Butterfield Café. The science departments are in a separate block.",
@@ -3278,6 +3344,7 @@
     "type": "Feature",
     "id": "B600-02",
     "properties": {
+      "photoViews": ["commons-116446475#frontages/fr-pathology-4x","commons-116446475#frontages/fr06","commons-122834190#finishes/fmu-roundels","commons-122834190#heldout-100/h-s16-support-1","commons-125552473#heldout-100/h-s05-support-1","commons-125552473#landmarks/maa","commons-125552473#landmarks/maa-b","commons-125552473#landmarks/maa-b-1x","commons-125552473#landmarks/maa-b-4x","commons-13173867#heldout-100/h-s05","commons-13173867#landmarks/zoologystreet","commons-13173867#landmarks/zoologystreet-1x","commons-13173867#landmarks/zoologystreet-4x","commons-13734548#frontages/fr-path-control","commons-13734548#landmarks/pathology","commons-13734548#landmarks/pathology-1x","commons-13734548#landmarks/pathology-4x","commons-142999491#frontages/fr-maa","commons-154255745#streets-l/lu11","commons-154255745#streets-l/lu11-4x","commons-154255745#streets-l/lu11-gate","commons-155686455#collegelanes/ix11","commons-155686455#collegelanes/ix11-4x","commons-168358185#finishes/fu-arcade","commons-168358185#finishes/fu-arcade-4x","commons-168358185#heldout-100/h-s16","commons-168889810#frontages/fr-botany-4x","commons-168889810#frontages/fr07","commons-168889861#courts/ct02","commons-168889861#courts/ct02-4x","commons-183146456#heldout-100/h-s05-support-2","commons-6506407#frontages/fr-haddon","commons-6506407#frontages/fr-haddon-ends","commons-6506407#frontages/fr-haddon-join","commons-6506407#landmarks/sedgwick","commons-6506407#landmarks/sedgwick-1x","commons-6506407#landmarks/sedgwick-4x","commons-6506407#landmarks/sedgwick-join"],
       "name": "Downing Site",
       "category": "university",
       "description": "University departments including Earth Sciences, Geography and Genetics, plus the Museum of Archaeology and Anthropology.",
@@ -3331,6 +3398,7 @@
     "type": "Feature",
     "id": "B600-03",
     "properties": {
+      "photoViews": ["commons-115627012#photo-first/p048","commons-115627012#regional-second/p048","commons-127937011#regional-second/p048-2014","commons-159461896#regional-second/p048-2022","commons-162980922#frontages/fr-arms-4x","commons-162980922#frontages/fr01"],
       "name": "Regent Street by Griphon House",
       "category": "retail",
       "description": "The Regent Street shops share this modelling group with Downing College’s Griphon House because the mapped outlines overlap.",
@@ -3469,6 +3537,7 @@
     "type": "Feature",
     "id": "B600-04",
     "properties": {
+      "photoViews": ["commons-157750504#cambridgewalks/jx13","commons-157750504#cambridgewalks/jx13-4x","commons-157750504#streets-k/kx-devon","commons-157750504#streets-k/kx-devon-4x"],
       "name": "Regent Street and Lensfield Road shops",
       "category": "retail",
       "description": "The shopfronts run along Regent Street from number 40 and turn the corner onto Lensfield Road.",
@@ -3533,6 +3602,7 @@
     "type": "Feature",
     "id": "B604",
     "properties": {
+      "photoViews": ["commons-115627012#photo-first/p048","commons-115627012#regional-second/p048","commons-127937011#regional-second/p048-2014","commons-155681391#collegelanes/ix03","commons-155681391#collegelanes/ix03-4x","commons-157750504#cambridgewalks/jx13","commons-157750504#cambridgewalks/jx13-4x","commons-157750504#streets-k/kx-devon","commons-157750504#streets-k/kx-devon-4x","commons-157750504#streets-k/kx-devon-side"],
       "name": "Regent Street · Regent Terrace",
       "category": "retail",
       "buildings": {
@@ -3617,6 +3687,7 @@
     "type": "Feature",
     "id": "B614-U2",
     "properties": {
+      "photoViews": ["commons-156642043#collegelanes/ix-green","commons-156642043#collegelanes/ix-pink","commons-156642043#collegelanes/ix04","commons-156642043#collegelanes/ix04-4x","commons-62148259#architecture/v-mill"],
       "name": "Laundress Lane Buildings",
       "category": "university",
       "description": "The university buildings and a small connecting bridge occupy the northern end of the site.",
@@ -3634,6 +3705,7 @@
     "type": "Feature",
     "id": "B614-U3",
     "properties": {
+      "photoViews": ["commons-106514657#frontages/fr-essex-grille","commons-106514657#landmarks/silverarch","commons-106514657#landmarks/silverarch-1x","commons-106514657#landmarks/silverarch-4x","commons-106514657#landmarks/silverarch-wide","commons-156642043#collegelanes/ix-green","commons-156642043#collegelanes/ix04","commons-156642043#collegelanes/ix04-4x"],
       "name": "The Anchor",
       "category": "retail",
       "description": "The pub stands beside Silver Street bridge.",
@@ -3650,6 +3722,7 @@
     "type": "Feature",
     "id": "B620",
     "properties": {
+      "photoViews": ["commons-113854401#photo-first/p056","commons-113854401#regional-second/p056","commons-115781220#frontages/fr-essex","commons-123873949#landmarks/p064","commons-123873949#landmarks/p064-1x","commons-123873949#landmarks/p064-4x","commons-123873949#photo-first/p064","commons-123874686#photo-first/p069","commons-130676864#landmarks/p064-garage","commons-130676864#landmarks/p064-garage-1x","commons-130676864#landmarks/p064-garage-4x","commons-13847640#finishes/f06","commons-13847640#finishes/f06-4x","commons-144186309#photo-first/p067","commons-144186309#regional-second/p067","commons-144186309#regional-second/p067-turn","commons-149696998#landmarks/darwinbridge","commons-149696998#landmarks/darwinbridge-1x","commons-149696998#landmarks/darwinbridge-4x","commons-153737659#landmarks/fishergate","commons-153737659#landmarks/fishergate-1x","commons-153737659#landmarks/fishergate-4x","commons-163841220#landmarks/p062","commons-163841220#landmarks/p062-1x","commons-163841220#landmarks/p062-4x","commons-163841220#photo-first/p062","commons-196079263#courts/ct03","commons-196079263#courts/ct03-4x"],
       "name": "Darwin College (University of Cambridge)",
       "category": "college",
       "group": "Darwin College",
@@ -3700,6 +3773,7 @@
     "type": "Feature",
     "id": "B623",
     "properties": {
+      "photoViews": ["commons-102470562#architecture/p066","commons-102470562#architecture/p066-4x","commons-102470562#photo-first/p066","commons-102470562#regional-second/p066","commons-102470562#regional-second/p066-1x","commons-102470562#regional-second/p066-4x","commons-1167708#architecture/fitz","commons-1167708#architecture/fitz-4x","commons-1167708#landmarks/fitz","commons-1167708#landmarks/fitz-1x","commons-1167708#landmarks/fitz-4x","commons-141513280#architecture/p054","commons-141513280#landmarks/p054","commons-141513280#landmarks/p054-1x","commons-141513280#landmarks/p054-4x","commons-141513280#landmarks/p054-corner","commons-141513280#photo-first/p054","commons-157632616#cambridgewalks/jx09","commons-157632616#cambridgewalks/jx09-4x","commons-157632616#streets-k/kx-vin","commons-157632616#streets-k/kx-vin-4x","commons-157632616#streets-k/kx-vin-coach"],
       "name": "Old Addenbrooke's Site (University of Cambridge)",
       "category": "university",
       "group": "Old Addenbrooke's Site",
@@ -3764,6 +3838,7 @@
     "type": "Feature",
     "id": "B624-01",
     "properties": {
+      "photoViews": ["commons-116446465#entrances/en-lane-door","commons-116446465#entrances/en-tile-4x","commons-116446465#entrances/en04","commons-126992078#landmarks/gisborne","commons-126992078#landmarks/gisborne-1x","commons-126992078#landmarks/gisborne-4x","commons-131519496#landmarks/whittle","commons-131519496#landmarks/whittle-1x","commons-131519496#landmarks/whittle-4x","commons-136770694#landmarks/ward","commons-136770694#landmarks/ward-1x","commons-136770694#landmarks/ward-4x","commons-136770694#landmarks/ward-door","commons-136770694#landmarks/ward-lane"],
       "name": "Peterhouse",
       "category": "college",
       "description": "Peterhouse’s courts, hall, chapel and libraries. Cosin Court is grouped separately.",
@@ -3805,6 +3880,7 @@
     "type": "Feature",
     "id": "B624-02",
     "properties": {
+      "photoViews": ["commons-124276223#landmarks/p070","commons-124276223#landmarks/p070-1x","commons-124276223#landmarks/p070-4x","commons-124276223#photo-first/p070"],
       "name": "Department of Engineering",
       "category": "university",
       "description": "University engineering laboratories and the Baker, Inglis and James Dyson buildings.",
@@ -3826,6 +3902,7 @@
     "type": "Feature",
     "id": "B624-03",
     "properties": {
+      "photoViews": ["commons-1167708#architecture/fitz","commons-1167708#architecture/fitz-4x","commons-1167708#architecture/fitz-plinth","commons-1167708#architecture/fitz-plinth-4x","commons-1167708#architecture/fitz-plinth-step-r","commons-1167708#landmarks/fitz","commons-1167708#landmarks/fitz-1x","commons-1167708#landmarks/fitz-4x","commons-34982668#frontages/fr-fitz","commons-34982668#frontages/fr-fitz-return"],
       "name": "Fitzwilliam Museum",
       "category": "college",
       "description": "The museum and its associated buildings, including Grove Lodge and Grove Lodge Cottage.",
@@ -3875,6 +3952,7 @@
     "type": "Feature",
     "id": "B624-06",
     "properties": {
+      "photoViews": ["commons-13187484#finishes/f04","commons-166751612#streets-l/lu06","commons-166751612#streets-l/lu06-4x","commons-166751612#streets-l/lu06-fit","commons-166751612#streets-l/lu06-fit-4x"],
       "name": "Little St Mary’s Church",
       "category": "faith",
       "description": "The church and its adjoining apse.",
@@ -3892,6 +3970,7 @@
     "type": "Feature",
     "id": "B626",
     "properties": {
+      "photoViews": ["commons-126992078#heldout-100/r-s15-support-2","commons-126992078#landmarks/gisborne","commons-126992078#landmarks/gisborne-1x","commons-126992078#landmarks/gisborne-4x","commons-131519496#heldout-100/r-s15","commons-131519496#landmarks/whittle","commons-131519496#landmarks/whittle-1x","commons-131519496#landmarks/whittle-4x","commons-150275869#heldout-100/r-s15-support-1","commons-150275944#heldout-100/r-s15-support-3"],
       "name": "Sheep's Green and Coe Fen",
       "category": "green",
       "group": "Coe Fen",
@@ -3919,6 +3998,7 @@
     "type": "Feature",
     "id": "G013",
     "properties": {
+      "photoViews": ["commons-142709896#streets-n/nu01","commons-142709896#streets-n/nu01-4x","commons-156748512#collegelanes/ix01","commons-156748512#collegelanes/ix01-4x","commons-163350074#courts/ct04-arch","commons-163350074#courts/ct04-back","commons-163849793#cambridgewalks/jx06","commons-163849793#cambridgewalks/jx06-4x"],
       "name": "The Backs",
       "category": "green",
       "description": "Mapped here as parkland, garden and grassland. Nearby reference point is Queen's Road.",
@@ -3930,6 +4010,7 @@
     "type": "Feature",
     "id": "G021",
     "properties": {
+      "photoViews": ["commons-163841220#landmarks/p062","commons-163841220#landmarks/p062-1x","commons-163841220#landmarks/p062-4x","commons-163841220#photo-first/p062"],
       "name": "Sheep’s Green and Coe Fen",
       "category": "green",
       "description": "Mapped here as meadow. The area includes part of Sheep's Green. Nearby reference point is Snob's Stream.",
@@ -3941,6 +4022,7 @@
     "type": "Feature",
     "id": "G042",
     "properties": {
+      "photoViews": ["commons-13730176#landmarks/trinity-low","commons-13730176#landmarks/trinity-standing","commons-13730176#landmarks/trinitybridge","commons-13730176#landmarks/trinitybridge-1x","commons-13730176#landmarks/trinitybridge-4x","commons-167241144#frontages/fr-avenue-4x","commons-167241144#frontages/fr-avenue-bridge","commons-167241144#frontages/fr05"],
       "name": "The Backs by Bin Brook",
       "category": "green",
       "description": "Mapped here as parkland, grassland and woodland. The area includes part of The Backs.",
@@ -3963,6 +4045,7 @@
     "type": "Feature",
     "id": "G089",
     "properties": {
+      "photoViews": ["commons-156642043#collegelanes/ix-green","commons-156642043#collegelanes/ix-pink","commons-156642043#collegelanes/ix04","commons-156642043#collegelanes/ix04-4x"],
       "name": "Laundress Green",
       "category": "green",
       "description": "Mapped here as meadow. Nearby reference point is River Cam.",

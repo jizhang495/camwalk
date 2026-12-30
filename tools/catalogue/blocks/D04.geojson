@@ -25,6 +25,7 @@
     "type": "Feature",
     "id": "B666",
     "properties": {
+      "photoViews": ["commons-157602263#streets-m/mu10","commons-157602263#streets-m/mu10-4x"],
       "name": "Sheep's Green and Coe Fen",
       "category": "green",
       "group": "Sheep’s Green",
@@ -225,6 +226,7 @@
     "type": "Feature",
     "id": "B692",
     "properties": {
+      "photoViews": ["commons-116063441#regional-second/grantchester","commons-116063441#regional-second/grantchester-4x"],
       "name": "The Cocks and Hens Cambridge Tennis",
       "category": "residential",
       "buildings": {
@@ -432,6 +434,7 @@
     "type": "Feature",
     "id": "B700",
     "properties": {
+      "photoViews": ["commons-13457014#finishes/f07","commons-13457014#finishes/f07-4x","commons-13457014#finishes/fc-barton-in","commons-13457014#finishes/fc-barton-out","commons-156688317#landmarks/stmarks","commons-156688317#landmarks/stmarks-1x","commons-156688317#landmarks/stmarks-4x"],
       "name": "Eltisley Avenue · Marlowe Road",
       "category": "residential",
       "buildings": {

@@ -3240,6 +3240,7 @@
     "type": "Feature",
     "id": "B377",
     "properties": {
+      "photoViews": ["commons-154153839#collegelanes/ix-garlic","commons-154153839#collegelanes/ix08","commons-154153839#collegelanes/ix08-4x","commons-164365350#architecture/a05","commons-164365350#architecture/a05-b"],
       "name": "Oyster Row",
       "category": "residential",
       "description": "Flats and terraced rows are common around Oyster Row. The mapped blocks contain 43 residential footprints between them.",
@@ -3378,6 +3379,7 @@
     "type": "Feature",
     "id": "B382-U2",
     "properties": {
+      "photoViews": ["commons-154153839#collegelanes/ix-garlic","commons-154153839#collegelanes/ix08","commons-154153839#collegelanes/ix08-4x"],
       "name": "Garlic Row",
       "category": "residential",
       "description": "Houses and terraces along Garlic Row.",
@@ -3820,6 +3822,7 @@
     "type": "Feature",
     "id": "B414",
     "properties": {
+      "photoViews": ["commons-123346643#heldout-100/r-e10-support-1","commons-130272395#heldout-100/r-e10","commons-138285380#landmarks/p037","commons-138285380#landmarks/p037-1x","commons-138285380#landmarks/p037-4x","commons-138285380#landmarks/p037-end","commons-140402731#heldout-100/r-e21-support-1","commons-149951466#heldout-100/r-e21","commons-159001468#highstreets/hu06","commons-159001468#highstreets/hu06-4x","commons-164365350#architecture/a05","commons-164365350#architecture/a05-b","commons-168813480#frontages/fr-tech-4x","commons-168813480#frontages/fr11","commons-199381738#courts/ct12","commons-199381738#courts/ct12-4x"],
       "name": "Cheddars Lane · Newmarket Road",
       "category": "residential",
       "buildings": {
@@ -3984,6 +3987,7 @@
     "type": "Feature",
     "id": "B431",
     "properties": {
+      "photoViews": ["commons-134285691#heldout-100/r-e24-support-2","commons-139012618#collegelanes/ix-saxon","commons-139012618#collegelanes/ix-saxon-4x","commons-139012618#heldout-100/r-e24","commons-151384035#heldout-100/r-e24-support-1","commons-164951845#highstreets/hu-combined","commons-164951845#highstreets/hu-combined-4x"],
       "name": "Saxon Road",
       "category": "residential",
       "description": "Terraced rows are common around Saxon Road. Median house footprints range from 49 to 58 m² across the original blocks.",
@@ -4266,6 +4270,7 @@
     "type": "Feature",
     "id": "B453",
     "properties": {
+      "photoViews": ["commons-125095700#collegelanes/ix-travel","commons-125095700#collegelanes/ix-travel-4x","commons-125095700#heldout-100/r-e01","commons-128391218#landmarks/abbeyshops","commons-128391218#landmarks/abbeyshops-1x","commons-128391218#landmarks/abbeyshops-4x","commons-128391218#landmarks/p046","commons-128391218#photo-first/p046","commons-128391218#regional-second/p046","commons-135620741#photo-first/p042","commons-135620741#regional-second/p042","commons-135620741#regional-second/p042-east","commons-152183624#landmarks/caseys","commons-152183624#landmarks/caseys-1x","commons-152183624#landmarks/caseys-4x","commons-153582537#heldout-100/r-e01-support-1"],
       "name": "Newmarket Road · Elizabeth Way",
       "category": "residential",
       "buildings": {

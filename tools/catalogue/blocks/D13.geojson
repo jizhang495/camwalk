@@ -6,6 +6,7 @@
     "type": "Feature",
     "id": "B069",
     "properties": {
+      "photoViews": ["commons-114807679#heldout-100/r-n16-support-1","ref-2dd7afb4a0f48a17#heldout-100/r-n10","ref-4267cc3b1b98643c#heldout-100/r-n10-support-1","ref-ce63e2dbc1b2d33a#heldout-100/r-n16"],
       "name": "Wellbrook Way and Thornton Way",
       "category": "residential",
       "description": "Housing on Wellbrook Way, Thornton Way, Thornton Road and the Girton Road frontage.",
@@ -649,6 +650,7 @@
     "type": "Feature",
     "id": "B084",
     "properties": {
+      "photoViews": ["commons-155223083#collegelanes/ix07","commons-155223083#collegelanes/ix07-4x"],
       "name": "Girton College",
       "category": "college",
       "description": "The main college buildings, library, chapel, Ash Court and the adjoining sports ground now form one development block. It also includes a few homes facing Girton Road.",
@@ -1041,6 +1043,7 @@
     "type": "Feature",
     "id": "B160",
     "properties": {
+      "photoViews": ["commons-155223083#collegelanes/ix07","commons-155223083#collegelanes/ix07-4x"],
       "name": "Bandon Road · Girton Road",
       "category": "residential",
       "buildings": {
@@ -1140,6 +1143,7 @@
     "type": "Feature",
     "id": "B168",
     "properties": {
+      "photoViews": ["commons-116948034#entrances/en-windsor-4x","commons-116948034#entrances/en10","commons-13684820#heldout-100/r-n04-support-1","commons-181886653#photo-first/p013","ref-e25cd0a730ffad6e#heldout-100/r-n13","ref-f85a7f193d076d17#heldout-100/r-n04"],
       "name": "Martingale Close · Iguana Way",
       "category": "residential",
       "description": "The homes around Martingale Close and Iguana Way are grouped separately from Mayfield Primary School. The outline includes adjoining development land.",
@@ -2137,6 +2141,7 @@
     "type": "Feature",
     "id": "B215",
     "properties": {
+      "photoViews": ["commons-157502033#photo-first/p015"],
       "name": "Yeoman Drive",
       "category": "residential",
       "description": "Terraced rows and flats are common around Yeoman Drive. Median house footprints range from 54 to 61 m² across the original blocks.",
@@ -2215,6 +2220,7 @@
     "type": "Feature",
     "id": "B238",
     "properties": {
+      "photoViews": ["commons-116948034#entrances/en-windsor-4x","commons-116948034#entrances/en10","commons-157502033#photo-first/p015","commons-163107986#photo-first/p006","commons-163107995#heldout-100/r-n03-support-1","commons-163108004#heldout-100/r-n03","commons-165569722#heldout-100/r-n03-support-2","commons-165947245#cambridgewalks/jx07","commons-165947245#cambridgewalks/jx07-4x","commons-181886653#photo-first/p013","ref-8b81e52300294340#heldout-100/r-n03-support-3"],
       "name": "Huntingdon Road · Wallace Way",
       "category": "residential",
       "description": "Check the two mapped construction areas near Darwin Green for new through streets before splitting this cluster of 407 footprints.",
@@ -2638,6 +2644,7 @@
     "type": "Feature",
     "id": "B251",
     "properties": {
+      "photoViews": ["commons-153360573#photo-first/p010"],
       "name": "Windsor Road",
       "category": "residential",
       "description": "Terraced rows and pairs of houses are common around Windsor Road. Median house footprints range from 55 to 66 m² across the original blocks.",
@@ -2852,6 +2859,7 @@
     "type": "Feature",
     "id": "B275",
     "properties": {
+      "photoViews": ["commons-116677927#heldout-100/r-n07","commons-152646409#heldout-100/r-n07-support-1"],
       "name": "Fitzwilliam College Playing Field",
       "category": "residential",
       "buildings": {
@@ -3007,6 +3015,7 @@
     "type": "Feature",
     "id": "B286",
     "properties": {
+      "photoViews": ["commons-153360573#photo-first/p010","commons-155491961#streets-m/mu01","commons-155491961#streets-m/mu01-4x","commons-166068715#architecture/r-histon","commons-166068715#architecture/r-histon-4x"],
       "name": "Histon Road · Nursery Walk",
       "category": "residential",
       "buildings": {
@@ -3195,6 +3204,7 @@
     "type": "Feature",
     "id": "B312",
     "properties": {
+      "photoViews": ["commons-191925550#photo-first/p011","commons-191925550#regional-second/p011"],
       "name": "Halifax Road",
       "category": "residential",
       "description": "This group includes 60 residential footprints around Halifax Road. Median house footprints range from 81 to 87 m² across the original blocks.",
@@ -3270,6 +3280,7 @@
     "type": "Feature",
     "id": "B326",
     "properties": {
+      "photoViews": ["commons-191925550#photo-first/p011","commons-191925550#regional-second/p011"],
       "name": "Histon Road · Canterbury Street",
       "category": "residential",
       "buildings": {
@@ -3345,6 +3356,7 @@
     "type": "Feature",
     "id": "B333",
     "properties": {
+      "photoViews": ["commons-191925550#photo-first/p011","commons-191925550#regional-second/p011"],
       "name": "Canterbury Street",
       "category": "residential",
       "description": "Terraced rows and pairs of houses are common around Canterbury Street. Median house footprints range from 98 to 113 m² across the original blocks.",
@@ -3448,6 +3460,7 @@
     "type": "Feature",
     "id": "B366",
     "properties": {
+      "photoViews": ["commons-109641248#photo-first/p017","commons-109641248#regional-second/p017","commons-109641248#regional-second/p017-bays","commons-152274993#landmarks/p003","commons-152274993#landmarks/p003-1x","commons-152274993#landmarks/p003-4x","commons-152274993#photo-first/p003","commons-156541535#photo-first/p021","commons-156541535#regional-second/p021","commons-156541535#regional-second/p021-close","commons-167242024#streets-m/mu03","commons-167242024#streets-m/mu03-4x"],
       "name": "Histon Road · Huntingdon Road",
       "category": "residential",
       "buildings": {
