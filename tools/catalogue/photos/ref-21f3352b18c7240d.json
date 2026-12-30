@@ -1,0 +1,50 @@
+{
+  "id": "ref-21f3352b18c7240d",
+  "url": "https://millroadtraders.wordpress.com/2013/12/09/cambridge-antiques-centre/",
+  "views": {
+    "shop-windows-05/cambs-antiques-centre-393": {
+      "name": "Cambs Antiques Centre, 1–2 Dale’s Brewery, Gwydir Street",
+      "targets": [
+        "w134415817"
+      ],
+      "cameraBlock": "B586",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1433.6,448.16],
+        "view": [1429.9,447.5],
+        "heading": 280.1139521457926,
+        "pitch": 0.03,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 11.751500263214108
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c8f725c460888b641db18a4176906f68fdddfd4648b4ab5f629a846907a6994d",
+          "elevation": 10.071500263214109,
+          "at": "2026-12-30T22:42:46.932Z"
+        },
+        {
+          "version": "after",
+          "sha256": "9773b0af602e344c6cb8d89cf75369a5152e6cb951b6098a236adb979c493831",
+          "elevation": 10.071500263214109,
+          "at": "2026-12-30T22:50:33.413Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "6a8af3ff713c79fc0fcc6d7a9c8e8dac05b1a05f8c8128c42de343690977d1c1",
+          "elevation": 10.071500263214109,
+          "at": "2026-12-30T23:44:13.778Z"
+        }
+      ],
+      "review": {
+        "observation": "A spinning wheel with a bobbin occupies the left window. A brass-rimmed mantel clock and clothbound books sit on an oak chest. The changing stock and room layout are estimates."
+      }
+    }
+  }
+}

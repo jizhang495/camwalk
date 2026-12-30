@@ -1,0 +1,50 @@
+{
+  "id": "ref-008f0649058a73a2",
+  "url": "https://millroadtraders.wordpress.com/2013/12/26/the-hive/",
+  "views": {
+    "shop-windows-05/the-hive-392": {
+      "name": "The Hive, 3 Dale’s Brewery, Gwydir Street",
+      "targets": [
+        "w134415814"
+      ],
+      "cameraBlock": "B586",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1434.53,443.04],
+        "view": [1431,442.65],
+        "heading": 276.30456004682685,
+        "pitch": 0.03,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 11.731593946814538
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7a7091378efa52a6b88c42882b26e504aca827303cb9152c0c847546b24c7a43",
+          "elevation": 10.051593946814538,
+          "at": "2026-12-30T22:42:46.194Z"
+        },
+        {
+          "version": "after",
+          "sha256": "ab596793fb2b88c67fa98e0b9b65c9eb794bb6e19b39e45d39e4ef6adbaba817",
+          "elevation": 10.051593946814538,
+          "at": "2026-12-30T22:50:32.634Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "436acc62348a4d0ed91f2df9566a8d32eea1958e2c3eaed75fd5ecfba96eda68",
+          "elevation": 10.051593946814538,
+          "at": "2026-12-30T23:44:13.013Z"
+        }
+      ],
+      "review": {
+        "observation": "A shaded lamp and brass candlesticks sit beside a framed sailing scene, with books and ceramics deeper inside. Stock and layout are estimates based on the 2013 shop."
+      }
+    }
+  }
+}

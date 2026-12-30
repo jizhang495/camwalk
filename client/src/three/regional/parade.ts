@@ -95,13 +95,18 @@ function bracket(k: Kit, x: number, wash: string, goods: Display, ink: string) {
   for (const s of [-1, 1]) k.at(x + s * 0.071, 3.084, 0.88, (s * Math.PI) / 2, () => emblem(k, goods, ink))
 }
 
+// Finished floor at y=0, masonry at z=0. The existing cases stand proud
+// of the shop, with the door recessed between their jambs.
+export type ShopRoom = (k: Kit, w: number, h: number, door: number, opening: number) => void
+
 export function shopUnit(
   k: Kit,
   w: number,
   style: ShopStyle,
   i: number,
   threshold: (x: number) => number,
-  head = 3.42
+  head = 3.42,
+  room?: ShopRoom
 ) {
   const { paint, goods, stripe, shade }: Style = styles[style]
   const centre = w > 6.43
@@ -119,20 +124,25 @@ export function shopUnit(
   else if (i % 3 !== 0 || !stripe) k.at(0, head - 0.343, 0.305, 0, () => emblem(k, goods, stripe ?? '#d8c9ab'))
   k.at(0, step, 0, 0, () => {
     const top = h - step
-    k.at(door, 0, 0, 0, () => glazedEntrance(k, opening, top, paint, centre))
+    if (room) {
+      room(k, w, top, door, opening)
+      // Close the recess between a single leaf and the outer pier.
+      if (!centre) k.box(Math.sign(door) * (w / 2 - 0.222), top / 2, 0.078, 0.056, top, 0.144, paint)
+    }
+    k.at(door, 0, 0, 0, () => glazedEntrance(k, opening, top, paint, centre, !!room))
     for (const side of [-1, 1]) {
       const limit = side * (w / 2 - 0.209)
       const edge = door + (side * opening) / 2
       const width = side * (limit - edge)
       if (width > 0.64) {
         k.at((edge + limit) / 2, 0, 0, 0, () =>
-          displayCase(k, width, top, paint, goods, i + (side > 0 ? 1 : 0))
+          displayCase(k, width, top, paint, room ? 'clear' : goods, i + (side > 0 ? 1 : 0))
         )
         k.box(edge, top / 2, 0.159, 0.106, top, 0.314, paint)
         k.box((edge + limit) / 2, -0.094, 0.129, width, 0.218, 0.277, paint)
       }
       const x = side * (w / 2 - 0.112)
-      k.box(x, top / 2 - 0.096, 0.14, 0.201, top + 0.211, 0.337, paint)
+      k.box(x, top / 2 - 0.096, 0.14, room ? 0.224 : 0.201, top + 0.211, 0.337, paint)
       k.box(x, 0.188, 0.151, 0.222, 0.516, 0.371, coping)
       k.box(x, top - 0.038, 0.183, 0.269, 0.173, 0.382, paint)
     }
@@ -177,13 +187,25 @@ export function paintRow(
   row: ShopRow,
   floors: number,
   id: number,
-  gableRise = 0
+  gableRise = 0,
+  rooms?: ShopRoom[]
 ) {
   const { w, h, ground } = face
   const width = w / row.shops.length
   for (const [i, shop] of row.shops.entries()) {
     const axis = (i + 0.5) * width - w / 2
-    k.at(axis, 0, 0, 0, () => shopUnit(k, width, shop, id + i, (u) => ground?.threshold(axis + u) ?? 0))
+    // At 33–35 St Andrew's the restaurant painters include the documented
+    // shopfronts. Both halves of No. 33–34 share one recessed doorway.
+    if (rooms && (id === 191568710 || id === 191568704)) {
+      const pair = id === 191568710
+      const door = pair ? -0.052 * w : 0.793 - w / 2
+      const step = ground?.threshold(door) ?? 0
+      k.at(axis, step, 0, 0, () => rooms[i](k, width, 2.755 - step, door - axis, pair ? 0.213 * w : 1.106))
+      continue
+    }
+    k.at(axis, 0, 0, 0, () =>
+      shopUnit(k, width, shop, id + i, (u) => ground?.threshold(axis + u) ?? 0, 3.42, rooms?.[i])
+    )
   }
   upperParade(k, w, h, floors, !!row.casements)
   if (gableRise > 0.68) gableLight(k, w, h, gableRise)

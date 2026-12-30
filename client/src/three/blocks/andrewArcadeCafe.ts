@@ -34,22 +34,45 @@ export function cafe(k: Kit, x: number, w: number, door: boolean) {
     k.box(u, 4.252, 0.123, 0.318, 0.112, 0.203, black)
     k.box(u, 3.792, 0.134, 0.303, 0.127, 0.197, black)
   }
-  const counter = door ? x + 1.115 : x,
-    span = door ? 2.814 : w - 0.58
-  k.box(counter, 1.124, -1.5, span, 0.786, 0.443, mahogany)
-  k.box(counter, 1.537, -1.469, span + 0.06, 0.069, 0.516, '#b08761')
-  k.box(x, 2.086, -1.695, w - 0.92, 0.882, 0.12, '#241f22')
-  for (const d of [-1.15, 0, 1.15]) {
-    k.box(x + d, 2.105, -1.619, 1.021, 0.666, 0.036, '#44352e')
+  // The doorway half has a deeper coffee bar behind the tables.
+  if (door) return
+  // Behind the window seats at No. 19 a short dresser carries the
+  // existing cup trays. Line its recess and return the woodwork to floor.
+  const span = w - 0.62
+  k.box(x - span / 2, 1.772, -0.89, 0.082, 3.544, 1.78, '#ae7b52')
+  k.box(x, 2.427, -1.75, span, 2.253, 0.079, '#d6ac80')
+  k.box(x, 3.56, -0.887, span, 0.102, 1.77, '#e2d0ae')
+  k.box(x, 0.769, -1.49, span, 1.51, 0.477, '#66432e')
+  k.box(x, 1.537, -1.462, span + 0.036, 0.069, 0.61, '#b08761')
+  for (let i = 0; i < 6; i++)
+    k.box(x + span * ((i + 0.5) / 6 - 0.5), 0.795, -1.242, span / 6 - 0.057, 1.295, 0.038, mahogany)
+  k.box(x, 2.756, -1.539, span, 0.095, 0.415, mahogany)
+  k.box(x, 2.69, -1.364, span - 0.125, 0.044, 0.058, 'light:#ffdea5')
+  for (const s of sides) {
+    const u = x + s * 0.581
+    k.box(u, 2.104, -1.664, 1.098, 0.873, 0.107, '#2c2324')
+    k.sign(u, 2.363, -1.597, 0.736, 0.122, s < 0 ? 'COFFEE' : 'TEA', 'transparent', ivory)
     for (let i = 0; i < 4; i++)
-      k.box(x + d, 2.312 - i * 0.127, -1.592, 0.729 - (i % 2) * 0.161, 0.026, 0.027, '#d6c6a8')
+      k.box(u, 2.213 - i * 0.12, -1.604, 0.729 - (i % 2) * 0.161, 0.026, 0.027, '#d6c6a8')
+    k.at(x + s * 1.831, 1.934, -1.711, 0, () => coffeeShelf(k))
+  }
+}
+
+// Folded coffee bags with a pale printed panel and pinched top seam.
+export function coffeeShelf(k: Kit) {
+  k.box(0, 0, 0.152, 1.039, 0.057, 0.334, mahogany)
+  for (const [i, colour] of ['#3784b4', '#3784b4', '#30292c', '#cc8642', '#cc8642'].entries()) {
+    const u = (i - 2) * 0.183
+    k.box(u, 0.169, 0.168, 0.163, 0.284, 0.139, colour)
+    k.box(u, 0.305, 0.172, 0.166, 0.063, 0.058, colour)
+    k.box(u, 0.173, 0.241, 0.098, 0.082, 0.013, ivory)
   }
 }
 
 export function cafeTable(k: Kit, x: number) {
   k.rod(x, 2.267, -0.715, x, 3.578, -0.715, 0.012, iron)
-  k.cyl(x, 2.244, -0.715, 0.047, 0.136, 0.226, brass, 10)
-  k.cyl(x, 2.122, -0.715, 0.125, 0.101, 0.028, '!#ffcc87', 10)
+  k.cyl(x, 2.244, -0.715, 0.069, 0.185, 0.226, brass, 10)
+  k.cyl(x, 2.122, -0.715, 0.18, 0.147, 0.038, '!#ffcc87', 10)
   k.cyl(x, 0.387, -0.576, 0.045, 0.053, 0.747, black, 8)
   k.cyl(x, 0.066, -0.576, 0.244, 0.254, 0.052, iron, 10)
   k.cyl(x, 0.778, -0.576, 0.416, 0.416, 0.058, mahogany, 14)

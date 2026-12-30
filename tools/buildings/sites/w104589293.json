@@ -1,19 +1,25 @@
 {
-  "assessment": { "interior": "partial" },
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "22–28 Fitzroy Street",
       "address": "22–28 Fitzroy Street, Cambridge",
       "source": "https://www.geograph.org.uk/photo/5941828",
       "windows": "Glazed boxes on both corners, a band of dark windows under deep eaves and the raking end wall, photographed on 28 May 2018, 3 May 2019 and 24 September 2019. https://www.geograph.org.uk/photo/6221757 https://www.geograph.org.uk/photo/6671293"
+    },
+    {
+      "name": "Rush",
+      "address": "24–26 Fitzroy Street",
+      "source": "https://www.geograph.org.uk/photo/6221757"
     }
   ],
   "issues": [
-    "Caffè Nero is on photographs of 2018 and 2019. The other boards are blank, because their tenants have changed.",
+    "Caffè Nero is on photographs of 2018 and 2019. Rush has two lines of white lettering on a dark fascia in the 2019 photograph. The other signs remain uncertain.",
     "N Chadwick’s 2018 view shows the Backway window with two suspended cards, a pendant and café furniture. The two shop windows and the corner door enclose one café. The pastry case, back bar and checked floor follow https://chelsham-garage.co.uk/nero%20tour%20459.html. Table positions, the interior partitions and the counter angle are estimates.",
-    "The Eden Street front and the rear walls are estimates."
+    "The Eden Street front and the rear walls are estimates.",
+    "Rush — The two-line sign, web address and hair products at the window follow the 2019 photograph. The wash basins, waiting bench and mirrored styling stations are estimated."
   ],
-  "photoViews": [
-    "commons-142284739#shop-windows/nero"
-  ]
+  "photoViews": ["commons-142284739#shop-windows/nero", "commons-144757760#shop-windows-05/rush-111"]
 }

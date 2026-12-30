@@ -1,12 +1,28 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Ede & Ravenscroft",
       "address": "70–72 Trumpington Street",
       "source": "https://cambridge.edeandravenscroft.com/pages/contact",
       "windows": "Historic England entry 1477397, listed in 2022, describes a canted shop door and the former domestic double doors on Silver Street. The fascia runs round both streets. Sill levels, door clearances and the fall to the corner are estimated from the street terrain."
+    },
+    {
+      "name": "Mr Polito's",
+      "address": "4 Silver Street",
+      "source": "https://commons.wikimedia.org/wiki/File:4_Silver_Street,_Cambridge.jpg"
     }
   ],
-  "issues": ["This unit is in a college building. The corner is also visible from Silver Street."],
-  "lastVerified": "2026-12-18"
+  "issues": [
+    "This unit is in a college building. The corner is also visible from Silver Street.",
+    "Mr Polito's — The March 2022 view shows the green door, two lettered panes, a sill notice and a dark hoop behind the narrower right window. The neighbouring red door stays separate. The shop width, product shelves, chairs and washbasin layout are estimates. The pavement board is omitted.",
+    "Ede & Ravenscroft — Jackets on brass stands show lapels, pocket squares and pockets behind the corner shop windows. Rails and folded knitwear occupy the shared room behind the two street elevations. The clothing and layout are estimates. The carriage gateway beside No. 70 stays clear."
+  ],
+  "lastVerified": "2026-12-18",
+  "photoViews": [
+    "commons-116347607#shop-windows-05/mr-politos-517",
+    "ref-01e426bbba057a63#shop-windows-05/ede-ravenscroft-520"
+  ]
 }

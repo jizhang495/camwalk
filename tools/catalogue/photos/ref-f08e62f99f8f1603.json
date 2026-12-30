@@ -1,0 +1,51 @@
+{
+  "id": "ref-f08e62f99f8f1603",
+  "url": "https://capturingcambridge.org/petersfield/covent-garden/six-bells/",
+  "views": {
+    "shop-windows-05/the-six-bells-90": {
+      "name": "The Six Bells, 11 Covent Garden",
+      "targets": [
+        "w372486548"
+      ],
+      "cameraBlock": "B609-07-U1",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The historical photograph records the earlier street elevation.",
+      "camera": {
+        "pos": [1149,394.5],
+        "view": [1154.4,400.1],
+        "heading": 136.04162667600963,
+        "pitch": 0.145,
+        "vfov": 62.50905215356006,
+        "zoom": 1.2642905406986469,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 11.109687410593033
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "402386996687de7dcf4137deb4ba8cc67287647781df8297ad27e96c462451e0",
+          "elevation": 9.429687410593033,
+          "at": "2026-12-30T22:43:06.221Z"
+        },
+        {
+          "version": "after",
+          "sha256": "1fda8222ff8a1156a03ce770cbfa64f39372963383c91d67ec895e28c2152ac0",
+          "elevation": 9.429687410593033,
+          "at": "2026-12-30T22:50:53.067Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "c174385fa8e60d3c422bf0239eb8a85b5b9be63509ee063a0ac3863dcab9af58",
+          "elevation": 9.429687410593033,
+          "at": "2026-12-30T23:44:22.733Z"
+        }
+      ],
+      "review": {
+        "observation": "The Covent Garden sashes now overlook the fireplace, brass bell and pub mirror as well as the bar. A separate baize table sits under two lamps in the games room. Furnishings and room divisions are estimated against a historical exterior."
+      }
+    }
+  }
+}

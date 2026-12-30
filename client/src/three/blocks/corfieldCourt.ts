@@ -13,13 +13,13 @@ export const white = 'enamel:#eeeae0',
   tile = 'slate:#b79a82',
   gault = 'stock:#dbd2b4'
 
-export function sash(k: Kit, opening: Hole, cols = 3, rows = 4, paint = white) {
+export function sash(k: Kit, opening: Hole, cols = 3, rows = 4, paint = white, pane?: string) {
   const { x, sill, w, h } = opening
   const y = sill + h / 2
   const rail = Math.floor(rows / 2)
   const mid = sill + (h * rail) / rows
-  panel(k, x, (sill + mid) / 2, -0.105, w, mid - sill, 'glass:#343e47')
-  panel(k, x, (sill + h + mid) / 2, -0.09, w, sill + h - mid, 'glass:#435061')
+  panel(k, x, (sill + mid) / 2, -0.105, w, mid - sill, pane ?? 'glass:#343e47')
+  panel(k, x, (sill + h + mid) / 2, -0.09, w, sill + h - mid, pane ?? 'glass:#435061')
   for (const s of [-1, 1]) {
     k.box(x + s * (w / 2 - 0.032), y, -0.08, 0.072, h, 0.087, paint)
     panel(k, x, y + s * (h / 2 - 0.034), -0.05, w - 0.09, 0.072, paint)

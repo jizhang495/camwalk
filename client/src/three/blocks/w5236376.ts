@@ -15,6 +15,7 @@ import {
   walk,
   zinc,
 } from './cornExchangeWalk'
+import { bistro, shelves } from './displayJoinery'
 import type { BuildingDetail } from './types'
 
 // The 2016 Historic Core Appraisal, Lion Yard pp2–4, describes the
@@ -34,25 +35,34 @@ function sill(k: Kit, x: number) {
 function deli(k: Kit, w: number, floor: number, display: boolean) {
   // Stainless pendant shades over the counter, and open shelves behind
   // the outer pane, based on the restaurant's own photograph.
-  k.box(0, 2.941, -1.271, w, 3.206, 0.158, 'plaster:#c6b28f')
   k.box(0, floor + 0.409, -0.721, w - 0.789, 0.846, 0.692, counter)
   k.box(0, floor + 0.864, -0.725, w - 0.723, 0.071, 0.775, frame)
+  k.box(0, floor + 0.163, -0.366, w - 0.782, 0.075, 0.027, graphite)
+  for (const i of [-1, 0, 1]) k.box((i * (w - 0.9)) / 4, floor + 0.52, -0.369, 0.024, 0.624, 0.021, '#6d402a')
   for (const s of [-1, 1]) {
     const x = s * 0.786
-    k.box(x, 4.127, -0.75, 0.014, 0.898, 0.014, graphite)
+    k.box(x, 4.037, -0.75, 0.014, 0.729, 0.014, graphite)
     k.cyl(x, 3.723, -0.75, 0.059, 0.177, 0.237, zinc, 8)
     k.cyl(x, 3.603, -0.75, 0.151, 0.151, 0.021, '!#ffdeaa', 8)
   }
   if (display) {
     const stock = ['#893625', '#ca9a4b', '#e0c290', '#345442', '#a95c35']
+    for (const s of [-1, 1]) k.box(s * (w / 2 - 0.51), floor + 1.417, -1.13, 0.06, 1.079, 0.076, graphite)
     for (let j = 0; j < 3; ++j) {
       const y = floor + 0.925 + j * 0.444
       k.box(0, y, -1.005, w - 0.967, 0.047, 0.356, frame)
       for (let m = -4; m <= 4; ++m) {
         const h = 0.207 + ((j + m + 4) % 3) * 0.064
         const x = m * 0.302
-        k.box(x, y + h / 2 + 0.024, -0.975, 0.228, h, 0.152, stock[(j * 3 + m + 4) % stock.length])
-        if ((j + m) % 2) k.box(x, y + 0.146, -0.889, 0.166, 0.074, 0.022, '#f1dfbd')
+        if (j === 1 && m > 0) {
+          k.cyl(x, y + 0.156, -0.975, 0.079, 0.084, 0.264, '#4c5230', 8)
+          k.cyl(x, y + 0.341, -0.975, 0.031, 0.039, 0.106, '#4c5230', 8)
+          k.box(x, y + 0.152, -0.898, 0.119, 0.117, 0.019, '#f7dea1')
+        } else {
+          k.box(x, y + h / 2 + 0.024, -0.975, 0.228, h, 0.152, stock[(j * 3 + m + 4) % stock.length])
+          if ((j + m) % 2) k.box(x, y + 0.146, -0.889, 0.166, 0.074, 0.022, '#f1dfbd')
+        }
+        if (m % 3 === 0) k.box(x, y, -0.818, 0.164, 0.065, 0.022, '#f6eccf')
       }
     }
   } else {
@@ -74,7 +84,7 @@ function deli(k: Kit, w: number, floor: number, display: boolean) {
   }
 }
 
-function restaurant(k: Kit, w: number, bay: number) {
+function restaurant(k: Kit, w: number, bay: number, floor: number) {
   const door = bay === 19
   const foot = sill(k, w / 2)
   const threshold = foot + (door ? 0.014 : 0.09)
@@ -85,7 +95,7 @@ function restaurant(k: Kit, w: number, bay: number) {
   for (const h of [4.328, 4.857, 7.452]) k.box(w / 2, h, 0.027, w + 0.019, 0.089, 0.162, frame)
   if (door) {
     // AccessAble records a level threshold and a 1.80 m clear opening.
-    k.box(w / 2, (4.338 + foot) / 2, -0.179, w, 4.338 - foot, 0.126, 'glass:#4e615e')
+    k.box(w / 2, (4.338 + foot) / 2, -0.038, w, 4.338 - foot, 0.022, 'plateGlass:#aac2c7')
     k.box(w / 2, foot + 2.297, 0.049, w - 0.26, 0.107, 0.171, frame)
     k.box(w / 2, 4.6, 0.103, 3.521, 0.659, 0.155, blue)
     k.sign(w / 2, 4.607, 0.191, 3.463, 0.597, "Carluccio's", '#20396a', '#f9f6eb', 0, {
@@ -96,11 +106,11 @@ function restaurant(k: Kit, w: number, bay: number) {
     for (const s of [-1, 1]) {
       k.box(w / 2 + s * 1.822, foot + 0.135, 0.027, 1.694, 0.089, 0.162, frame)
       k.box(w / 2 + s * 0.167, foot + 1.04, 0.176, 0.032, 0.895, 0.047, zinc)
-      for (const h of [0.636, 1.454]) k.box(w / 2 + s * 0.167, foot + h, 0.114, 0.034, 0.041, 0.112, zinc)
+      for (const h of [0.636, 1.454]) k.box(w / 2 + s * 0.167, foot + h, 0.067, 0.034, 0.041, 0.198, zinc)
       k.box(w / 2 + s * 1.738, foot + 0.957, 0.039, 1.273, 0.068, 0.119, frame)
     }
   } else {
-    k.at(w / 2, 0, 0, 0, () => deli(k, w, foot, bay === 18))
+    k.at(w / 2, 0, 0, 0, () => deli(k, w, floor, bay === 18))
     k.box(w / 2, (4.32 + foot) / 2, -0.049, w, 4.32 - foot, 0.026, 'plateGlass:#aac2c7')
     k.box(w / 2, foot + 0.135, 0.027, w + 0.019, 0.089, 0.162, frame)
   }
@@ -119,6 +129,49 @@ function stairs(k: Kit, w: number) {
   }
   rail(k, w, foot, rise)
   k.at(0, 0, -2.19, 0, () => rail(k, w, foot, rise))
+}
+
+// Draw the restaurant as a fan within the drum. The stair-head at the
+// western jamb and both ends of the service wall remain where surveyed.
+function diningRoom(k: Kit, p: Vec2[], core: Vec2[]) {
+  const inset: Vec2[] = [core[0], [-29.34, -18.27], [-29.34, -11.14], core[3]]
+  const room = [p[19], p[18], p[17], p[15], ...inset.slice().reverse()]
+  const floor = k.scope === 'district' ? k.ground(-34.07, -17.12) - buildingLevel(parking) + 0.022 : 0.022
+  storey(k, [...inset, ...core.slice(4)], -0.692, 4.391, buff)
+  storey(k, core, 4.391, 8.209, buff)
+  storey(k, room, floor - 0.092, floor, '#8b7762', '#aa987e')
+  storey(k, room, 4.37, 4.407, '#ede3c9')
+  along(k, p[15], core[3], (w) => k.box(w / 2, 2.131, 0, w, 4.55, 0.129, 'plaster:#d1b994'))
+  // A blue banquette and marble-topped tables behind the door. The
+  // original shelf of packets and pastry counter remain on the curve.
+  k.at(-29.34, floor, -14.705, -Math.PI / 2, () => {
+    k.box(0, 1.783, 0.09, 7.13, 3.996, 0.153, 'plaster:#e2c99c')
+    k.box(0, 2.604, 0.211, 6.931, 0.095, 0.133, counter)
+    k.at(1.983, 0, 0.382, 0, () => shelves(k, 2.799, counter, ['#dcad65', '#863e30', '#aca85b', '#5d7047']))
+    k.box(-1.62, 0.329, 0.534, 3.483, 0.658, 0.654, blue)
+    k.box(-1.62, 0.951, 0.322, 3.483, 0.641, 0.248, blue)
+    for (const x of [-2.49, -0.74]) {
+      k.box(x, 1.949, 0.208, 0.896, 0.943, 0.071, frame)
+      k.box(x, 1.949, 0.254, 0.727, 0.774, 0.035, x < -1 ? '#719c9c' : '#c78148')
+      // Small landscape prints above the tables.
+      k.cyl(x - 0.154, 2.089, 0.278, 0.114, 0.114, 0.012, '#f7d78a', 12, Math.PI / 2)
+      k.tri([x - 0.36, 1.563, 0.288], [x + 0.36, 1.563, 0.288], [x + 0.36, 2.061, 0.288], blue)
+      k.tri([x - 0.36, 1.563, 0.297], [x + 0.36, 1.563, 0.297], [x - 0.36, 1.897, 0.297], '#547558')
+      k.cyl(x, 0.419, 1.279, 0.052, 0.083, 0.836, graphite, 8)
+      k.box(x, 0.844, 1.279, 1.22, 0.074, 0.736, frame)
+      k.cyl(x, 1.001, 1.149, 0.049, 0.054, 0.24, '#4c5230', 8)
+      k.cyl(x, 1.163, 1.149, 0.023, 0.03, 0.084, '#4c5230', 8)
+      k.box(x + 0.084, 1.012, 1.043, 0.196, 0.264, 0.049, blue, 0, 0.31)
+      for (const s of [-1, 1]) k.cyl(x + s * 0.32, 0.895, 1.279, 0.138, 0.119, 0.028, '#f5f1e5', 10)
+    }
+    for (const x of [-2.48, -0.72, 1.055, 2.8]) {
+      k.box(x, (4.37 - floor + 2.138) / 2, 1.288, 0.015, 4.37 - floor - 2.138, 0.015, graphite)
+      k.cyl(x, 2.171, 1.288, 0.08, 0.223, 0.243, zinc, 10)
+      k.cyl(x, 2.048, 1.288, 0.203, 0.203, 0.018, '!#ffdfad', 10)
+    }
+    for (const x of [0.68, 2.79]) k.at(x, 0, 2.764, 0.1, () => bistro(k, frame, blue))
+  })
+  return floor
 }
 
 function corner(k: Kit, p: Vec2[]) {
@@ -140,14 +193,14 @@ function corner(k: Kit, p: Vec2[]) {
     [-0.169, -6.81],
     ...back,
   ]
-  storey(k, core, -0.692, 8.209, buff)
+  const floor = diningRoom(k, p, core)
   along(k, p[19], core[0], (w) => k.box(w / 2, 4.016, 0, w + 0.03, 8.387, 0.136, buff))
   for (const [a, b] of [
     [19, 18],
     [18, 17],
     [17, 15],
   ])
-    along(k, p[a], p[b], (w) => restaurant(k, w, a))
+    along(k, p[a], p[b], (w) => restaurant(k, w, a, floor))
   const upper: Vec2[] = [...front, [-12.047, -4.674], [-0.086, -3.074], ...back]
   storey(k, upper, 8.203, 17.167, buff, 'metal:#8e8d88')
   for (let i = 0; i < front.length - 1; ++i) {

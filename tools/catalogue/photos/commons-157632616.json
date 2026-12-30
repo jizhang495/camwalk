@@ -243,6 +243,51 @@
         }
       ],
       "review": "kx-vin"
+    },
+    "shop-windows-05/hotel-du-vin-bistro-480": {
+      "name": "Hotel du Vin & Bistro, 15–19 Trumpington Street",
+      "targets": [
+        "w134053933"
+      ],
+      "cameraBlock": "B623",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The photograph records the separate hotel entrance. The game camera moves closer to the bistro windows.",
+      "camera": {
+        "pos": [284.635,553.531],
+        "view": [287.773,550.973],
+        "heading": 50.81415161126807,
+        "pitch": -0.047,
+        "vfov": 62.22520943077445,
+        "zoom": 1.271380020366116,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 7.230000190734863
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1879704b6b459ed40979ed9cbbc6dc8cabaa382df6bacbb286c0a093c82664e7",
+          "elevation": 5.550000190734863,
+          "at": "2026-12-30T22:52:27.648Z"
+        },
+        {
+          "version": "after",
+          "sha256": "56f6f6f7b0727045ad2c680bae319ac6755834722f781fa3f9c47860d3e0457a",
+          "elevation": 5.550000190734863,
+          "at": "2026-12-30T22:53:32.306Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "7148a1db52f7a9346d82b46d856244b207f2ad77cd6fa89b9d300fb8ae8c0639",
+          "elevation": 5.550000190734863,
+          "at": "2026-12-30T23:51:04.384Z"
+        }
+      ],
+      "review": {
+        "observation": "Blue piers, white tablecloths and framed prints share the L-shaped bistro behind the folding fronts and coach door. Wine shelves between the piers, planted window boxes and table spacing are estimated."
+      }
     }
   }
 }

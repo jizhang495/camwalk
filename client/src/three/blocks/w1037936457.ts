@@ -2,7 +2,7 @@ import { backFront, pipe, plot, side } from '../regional/fitzroyParts'
 import { apron, rakedPipe, wall } from '../regional/fitzroySouthParts'
 import { framed, fronts, hanging, iron, opening, range, red, solid } from '../regional/burleighParts'
 import type { Vec2 } from '../../geo'
-import { heartFoundation } from './burleighDisplays'
+import { arena, oriental, heartFoundation } from './burleighDisplays'
 import type { BuildingDetail } from './types'
 
 // 8 to 12 Burleigh Street, 1950s: three storeys of red brick with a plain bay at
@@ -10,6 +10,7 @@ import type { BuildingDetail } from './types'
 // windows close together under a thin concrete slab.
 // https://www.geograph.org.uk/photo/7826231 (16 July 2023, whole front)
 // https://www.geograph.org.uk/photo/1570060 (2009, from the other end)
+// https://www.geograph.org.uk/photo/7036345 (29 October 2021, both cafés and the charity shop)
 // Grafton Daylight and Sunlight Report, July 2023, photographs of nos 10, 11 and 12:
 // https://greatercambridgeplanning.org/media/al1b4arq/cd1019a-grafton-centre-redevelopment-daylight-sunlight-report-part-1.pdf
 // Heights follow the 2019 survey. The bays are measured from the photographs,
@@ -80,8 +81,8 @@ const model: BuildingDetail = {
         k,
         p,
         [
-          { l: 0.25, r: 3.1, goods: 'shelves', trim: brown, door: [0.95, 1.1], board: { low: 2.95, high: 3.85, tint: brown } },
-          { l: 3.35, r: 8.1, goods: 'home', trim: brown, door: [5.6, 1.5], board: { low: 2.95, high: 3.85, tint: brown } },
+          { l: 0.25, r: 3.1, goods: 'clear', clearDoor: true, trim: brown, door: [0.95, 1.1], board: { low: 2.95, high: 3.85, tint: brown, text: 'ARENA', at: [1.67, 3.45, 2.26, 0.59] } },
+          { l: 3.35, r: 8.1, goods: 'clear', clearDoor: true, trim: brown, door: [5.6, 1.5], board: { low: 2.95, high: 3.85, tint: brown, text: 'Cafe Oriental', at: [5.72, 3.45, 3.66, 0.51] } },
           { l: 8.45, r: 14, goods: 'clear', clearDoor: true, trim: heart, door: [11.2, 1.2], board: { low: 2.8, high: 3.95, tint: heart, text: 'British Heart Foundation', at: [11.2, 3.38, 4.7, 0.62] }, over: [8.3, 14.1] },
           { l: 14.35, r: 17.7, goods: 'prints', trim: 'enamel:#d9d7de', board: { low: 2.9, high: 3.85, tint: lilac }, over: [14.15, 18.9] },
           { l: 17.7, r: 18.7, goods: 'home', trim: 'enamel:#4c3f7d', door: [18.2, 0.95], board: { low: 2.94, high: 3.8, tint: lilac }, deep: 0.8 },
@@ -90,6 +91,8 @@ const model: BuildingDetail = {
         head,
         solid('gault:#5b4a43')
       )
+      arena(k, p)
+      oriental(k, p)
       heartFoundation(k, p)
       hanging(k, 14.05, 3.55, 0.62, 0.8, heart)
       hanging(k, 18.95, 4.2, 0.6, 0.66, 'enamel:#8a72bb')

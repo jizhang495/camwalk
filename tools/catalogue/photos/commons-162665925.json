@@ -1,0 +1,62 @@
+{
+  "id": "commons-162665925",
+  "url": "https://commons.wikimedia.org/wiki/File:Tesco_express,_Christ%27s_Lane_-_geograph.org.uk_-_7481429.jpg",
+  "page": 162665925,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7481429"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2023-05-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "55c706941a97fc0ebb8d60dc17d21a3a3cccec47258938f728bafbbf8f24516b",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Tesco_express%2C_Christ%27s_Lane_-_geograph.org.uk_-_7481429.jpg/960px-Tesco_express%2C_Christ%27s_Lane_-_geograph.org.uk_-_7481429.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "shop-windows-05/tesco-express-2": {
+      "name": "Tesco Express, Christ’s Lane",
+      "targets": [
+        "w4273290"
+      ],
+      "cameraBlock": "B492",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [344.903,-120.062],
+        "view": [350.5,-115.08],
+        "heading": 131.6729095808456,
+        "pitch": 0.105,
+        "vfov": 62.03726630278294,
+        "zoom": 1.2761063401444288,
+        "viewSize": [960,640],
+        "eyeHeight": 1.68,
+        "eyeY": 6.185243912786246
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e4f47ca76985d3305c76565a0374b49d4bacdc119976bb126cda942f6997cd60",
+          "elevation": 4.505243912786247,
+          "at": "2026-12-30T22:40:43.290Z"
+        },
+        {
+          "version": "after",
+          "sha256": "138a3b1ef739b4861cc0a130a874f13111906296bfa41e80cf9ee5a8a73040a4",
+          "elevation": 4.505243912786247,
+          "at": "2026-12-30T22:48:14.868Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "1bca95c260ab7de408ee931be445a978087b179156662f9ad4ad956c1b2e308b",
+          "elevation": 4.505243912786247,
+          "at": "2026-12-30T23:50:24.247Z"
+        }
+      ],
+      "review": {
+        "observation": "Produce crates, window groceries, a drinks chiller and self checkouts flank a clear aisle to the grocery shelves. The display is illustrative and retains the surveyed Tesco frontage, whose position differs from the later units 5–6 plan."
+      }
+    }
+  }
+}

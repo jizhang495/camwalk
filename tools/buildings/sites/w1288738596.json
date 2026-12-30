@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "11 St John’s Street",
@@ -20,7 +23,9 @@
   ],
   "issues": [
     "The street cornice height is estimated from the adjoining No. 12. The lower rear range follows the surveyed 7.2 m eaves and 9.6 m ridge. Its openings and stack are estimates.",
-    "Menu panels, the small crest and cakes in the case are simplified. The side display colours and lettering are estimated. No photograph has been reproduced on the model."
+    "Menu panels, the small crest and cakes in the case are simplified. The side display colours and lettering are estimated. No photograph has been reproduced on the model.",
+    "Le Patissier — Two tiers of cakes, short tarts on stands and shelf tickets sit behind the glazed display at 11 St John’s Street. The panelled door retains its oval glazing bars. The desserts, seating, espresso machine and rear menu boards are estimates."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-26",
+  "photoViews": ["ref-338f1c9aa21d409e#shop-windows-05/le-patissier-575"]
 }

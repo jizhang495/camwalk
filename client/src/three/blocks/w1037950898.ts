@@ -1,6 +1,7 @@
 import { pipe, plot } from '../regional/fitzroyParts'
 import { cover, light, Roof, wall } from '../regional/fitzroySouthParts'
 import { fronts, hanging, iron, opening, pane, sash, slates, solid, sooty } from '../regional/burleighParts'
+import { admiral } from './burleighWestDisplays'
 import type { BuildingDetail } from './types'
 
 // 50 Burleigh Street: sooty brick, three sashes with stone sills and a slate roof
@@ -44,10 +45,11 @@ const model: BuildingDetail = {
       fronts(
         k,
         p,
-        [{ l: 0.4, r: w - 0.35, goods: 'prints', trim: 'enamel:#4b4f55', door: [5.2, 1.6], board: { low: 2.62, high: 3.68, tint: navy, text: 'ADMIRAL', ink: '#dcdfe3', at: [4.2, 3.28, 3.2, 0.6] }, over: [0.03, w - 0.03] }],
+        [{ l: 0.4, r: w - 0.35, goods: 'clear', trim: 'enamel:#4b4f55', clearDoor: true, door: [5.2, 1.6], board: { low: 2.62, high: 3.68, tint: navy, text: 'ADMIRAL', ink: '#dcdfe3', at: [4.2, 3.28, 3.2, 0.6] }, over: [0.03, w - 0.03] }],
         head,
         'enamel:#3f4246'
       )
+      k.at(w / 2, p.grade(5.2) + 0.035, -0.36, 0, () => admiral(k))
       k.box(w / 2, 2.72, 0.122, w - 0.1, 0.12, 0.012, 'enamel:#e2c33f')
       hanging(k, w - 0.35, 3.55, 0.75, 1.05, navy, 'ADMIRAL')
       k.box(w - 0.35, 3.12, 0.535, 0.08, 0.1, 0.72, 'enamel:#e2c33f')

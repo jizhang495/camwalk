@@ -199,6 +199,96 @@
       "review": {
         "observation": "At far left John Sutton’s Sussex Street view shows ECCO’s projecting black sign, bronze transoms, grille panels and illuminated shelves. The corner doors follow the 2019 Montagu House view. Rear fittings, showroom depth and the Sidney Street displays are estimates."
       }
+    },
+    "shop-windows-05/cambridge-framing-centre-169": {
+      "name": "Cambridge Framing Centre, 20 Sussex Street",
+      "targets": [
+        "w147456534"
+      ],
+      "cameraBlock": "B500",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The oblique view gives the spacing of the colonnade and projecting signs.",
+      "camera": {
+        "pos": [226.313,-294.377],
+        "view": [221.48,-297.696],
+        "heading": 304.4788274520467,
+        "pitch": 0.019,
+        "vfov": 66,
+        "zoom": 1.1815799445781747,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 4.829975008547305
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0d73b1b8f3454a9be30561aad1e150e1dbdd0e01f1cf4b88f16ae6d94054f54e",
+          "elevation": 3.1499750085473055,
+          "at": "2026-12-30T22:40:30.465Z"
+        },
+        {
+          "version": "after",
+          "sha256": "de69de55a66d26ed5f5b525ca26f84af413fed38c3b62fa3fec0f44098e2ba51",
+          "elevation": 3.1499750085473055,
+          "at": "2026-12-30T22:48:01.575Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "8dc8b2ae4d0f2bf70adc9658bedcf05c17b2442452edd3ae0fb4e3c736048696",
+          "elevation": 3.1499750085473055,
+          "at": "2026-12-30T23:43:19.070Z"
+        }
+      ],
+      "review": {
+        "observation": "John Sutton’s December 2025 Sussex Street view shows the pale lowercase sign, arched silver mirror, small frames and grilles. Other displays, the cutting bench, flat files and moulding samples are estimates."
+      }
+    },
+    "shop-windows-05/bravissimo-170": {
+      "name": "Bravissimo, 17–19 Sussex Street",
+      "targets": [
+        "w147456534"
+      ],
+      "cameraBlock": "B500",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The oblique view gives the spacing of the colonnade and projecting signs.",
+      "camera": {
+        "pos": [231.873,-301.159],
+        "view": [227.66,-305.469],
+        "heading": 315.65205334687573,
+        "pitch": 0.019,
+        "vfov": 66,
+        "zoom": 1.1815799445781747,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 4.718762504875658
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "71ea75984bafb02e17f66949711b6a8d9b6643357ac44f3add3901e238fe1f16",
+          "elevation": 3.038762504875658,
+          "at": "2026-12-30T22:40:31.373Z"
+        },
+        {
+          "version": "after",
+          "sha256": "71139c396f493601b2db5ab0ce39854da34402ba448597f1308ddebee0676cd4",
+          "elevation": 3.038762504875658,
+          "at": "2026-12-30T22:48:02.426Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "70284209fdd91f89dc72deba917aa92876264bbd0e52382003a158ede0894e59",
+          "elevation": 3.038762504875658,
+          "at": "2026-12-30T23:50:19.110Z"
+        }
+      ],
+      "review": {
+        "observation": "The circular Bravissimo sign remains above lingerie forms, folded stock and brass stands. A rose fitting curtain sits behind the till. The fit-out and door position clear of the column are estimated."
+      }
     }
   }
 }

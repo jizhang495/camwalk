@@ -109,6 +109,7 @@ export default {
         frame: iron,
         door: navy,
         head: 2.6,
+        displayWindows: { 0: 'clear', 1: 'clear', 2: 'clear' },
         sizes: { W: [2.54, 2.05, 3] },
         bands: [[3.12, 0.27, red]],
         lintel: red,

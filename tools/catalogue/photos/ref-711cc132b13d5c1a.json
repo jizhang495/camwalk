@@ -1,0 +1,51 @@
+{
+  "id": "ref-711cc132b13d5c1a",
+  "url": "https://www.jdwetherspoon.com/pubs/the-regal-cambridge/",
+  "views": {
+    "shop-windows-05/the-regal-414": {
+      "name": "The Regal, 38–39 St Andrew’s Street",
+      "targets": [
+        "w1466828397"
+      ],
+      "cameraBlock": "B553",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The operator’s page identifies the pub and shows the venue. The game camera is estimated.",
+      "camera": {
+        "pos": [448.08,106.768],
+        "view": [438.6,113.65],
+        "heading": 234.02225015004078,
+        "pitch": 0.058,
+        "vfov": 56.92215702795336,
+        "zoom": 1.4155327736046532,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.097000000000001
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "65cb27f455d761868691f55d5e88f940f8eb86d011263b5d340212f3f0c0c940",
+          "elevation": 6.417000000000002,
+          "at": "2026-12-30T22:41:01.221Z"
+        },
+        {
+          "version": "after",
+          "sha256": "f904427d77e90f9a7254b5b6a8689c830a7a7ac9a4578961bcf99a7aac0a5cdb",
+          "elevation": 6.417000000000002,
+          "at": "2026-12-30T22:48:37.015Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "1deb2b60360b70e1d29481cddd40d266e67d9a77e6ca176285411b2fbdc6c25f",
+          "elevation": 6.417000000000002,
+          "at": "2026-12-30T23:50:38.658Z"
+        }
+      ],
+      "review": {
+        "observation": "The central doors look across the carpeted stalls to booths, a stepped mirror and a bar on the right. The layout, brass-banded piers, mirrored panels and lamps are estimated. The cinema has its own entrances."
+      }
+    }
+  }
+}

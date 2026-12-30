@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Primark",
@@ -8,7 +11,9 @@
     }
   ],
   "issues": [
-    "The width follows the footprint. Offsets from the street, tower proportions, cladding, colours, mullions and the arrangement of goods are estimates. The lettering is set in plain type. No shop interior or opening doors are implied.",
-    "The 2022 composite shows an eaves band near 11.2 m, repeated high and low roof bays, a small upstand near 19 m and several changes in rear level. The simplified roof and service walls do not represent individual vents or loading bays."
-  ]
+    "The width follows the footprint. Offsets from the street, tower proportions, cladding, colours, mullions and the arrangement of goods are estimates. The lettering is set in plain type. The glazed doors remain closed.",
+    "The 2022 composite shows an eaves band near 11.2 m, repeated high and low roof bays, a small upstand near 19 m and several changes in rear level. The simplified roof and service walls do not represent individual vents or loading bays.",
+    "Primark — Primark’s pale piers and metal trim over the windows follow the 2018 photograph. The paired entrance and ten display bays look into a continuous sales floor. Interior depth, mannequins and stock are estimated."
+  ],
+  "photoViews": ["commons-142884490#shop-windows-05/primark-73"]
 }

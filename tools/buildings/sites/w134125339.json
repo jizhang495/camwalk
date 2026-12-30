@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "The Kingston Arms",
@@ -8,6 +11,17 @@
     }
   ],
   "issues": [
-    "The EA survey gives the roof range. The arch radii, four upper openings, exact doorway position, glazing divisions, sign and lantern are approximations. The rear garden and cellar access are not reconstructed."
+    "The EA survey gives the roof range. The rear garden and cellar access are not reconstructed.",
+    "The Kingston Arms — The 2023 view shows five arches, with panelled outer doors, three bar windows, paired lanterns and a projecting sign. Three upper sashes and the Bailey & Tebbutts lettering sit above the dark fascia. Arch dimensions, sign details and furnishings in the stepped bar room are estimated."
+  ],
+  "photoViews": [
+    "commons-168713868#shop-windows-05/the-kingston-arms-387-ref",
+    "ref-d334f672cd0f4e72#shop-windows-05/the-kingston-arms-387"
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Kingston_Arms_-_geograph.org.uk_-_7845178.jpg",
+      "description": "The three upper sashes, five arches and flanking doors on Kingston Street."
+    }
   ]
 }

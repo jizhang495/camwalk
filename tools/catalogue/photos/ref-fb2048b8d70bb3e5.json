@@ -1,0 +1,50 @@
+{
+  "id": "ref-fb2048b8d70bb3e5",
+  "url": "https://www.rudyspizza.co.uk/location/cambridge/",
+  "views": {
+    "shop-windows-05/rudys-pizza-napoletana-14": {
+      "name": "Rudy’s Pizza Napoletana, 6 St Andrew’s Street",
+      "targets": [
+        "w1039074774"
+      ],
+      "cameraBlock": "B548",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [334.11,-83.07],
+        "view": [328.52,-80.35],
+        "heading": 244.05322460243883,
+        "pitch": 0.052,
+        "vfov": 57.65197229176575,
+        "zoom": 1.394264334602246,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 6.056375005245209
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1be28899d3968d5a16c5931e58088e248fb9e9239a2ca82b4509d2a7556b6f83",
+          "elevation": 4.376375005245209,
+          "at": "2026-12-30T22:40:45.961Z"
+        },
+        {
+          "version": "after",
+          "sha256": "7767283318d0e77cab6c88a1ad09f376efb2c2c83f0f860ccdb3fa25a7859862",
+          "elevation": 4.376375005245209,
+          "at": "2026-12-30T22:48:18.567Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "562faed63f37ad0c0043be392ee8829a909afc38e01b623103c1743a123d7380",
+          "elevation": 4.376375005245209,
+          "at": "2026-12-30T23:50:26.949Z"
+        }
+      ],
+      "review": {
+        "observation": "The street photograph predates Rudy’s. The estimated fit-out includes a domed oven, split logs beneath the hearth, a pizza peel, stacked takeaway boxes and a window bar under orange pendants."
+      }
+    }
+  }
+}

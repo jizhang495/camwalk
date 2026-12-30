@@ -151,6 +151,48 @@
         }
       ],
       "review": "lu13"
+    },
+    "shop-windows-05/superdrug-117": {
+      "name": "Superdrug, 38 Fitzroy Street",
+      "targets": [
+        "w1037979576"
+      ],
+      "cameraBlock": "B483",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [967.14,-306.66],
+        "view": [958.1558349908258,-300.31297084551124],
+        "heading": 234.76,
+        "pitch": 0.1101,
+        "vfov": 47.86,
+        "zoom": 1.7291269156447173,
+        "viewSize": [1280,895],
+        "eyeY": 9.603564882278445
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e66fd95968231012846bfca570e40f86d1a384a55fa80facbd620189b80b29c3",
+          "absoluteEye": 9.603564882278445,
+          "at": "2026-12-30T22:42:18.274Z"
+        },
+        {
+          "version": "after",
+          "sha256": "1ea380c474f7d5b6d12e906b02093c56e87ef6d0b73023248aa4228d6ae0a9c5",
+          "absoluteEye": 9.603564882278445,
+          "at": "2026-12-30T22:50:03.974Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "3decf2786f6148b2daad02920dacc8b5ad0c8a9ae8ace6516bb381ecc1081241",
+          "absoluteEye": 9.603564882278445,
+          "at": "2026-12-30T23:49:02.061Z"
+        }
+      ],
+      "review": {
+        "observation": "The City Road posters and window products remain visible. The dispensing counter, tester stands and pink-lit cosmetics shelving beside the till are estimated."
+      }
     }
   }
 }

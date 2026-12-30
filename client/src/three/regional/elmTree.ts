@@ -3,6 +3,8 @@ import { masonry, opening, panel, sheet, type Opening, type Point } from '../blo
 import type { Kit } from '../kit'
 import { roundDoor, streetPlate } from './emmanuelRoadParts'
 import { basket } from './gwydirParts'
+import { kiteGlass } from './kiteJoinery'
+import { elmBar } from './kiteTaprooms'
 import { houseSash, roundHead } from './jesusLaneHouses'
 import { both, brick, gable, onFront, wall } from './parkerParts'
 import {
@@ -107,8 +109,8 @@ function bar(k: Kit, o: Opening) {
   const { x, w, sill, head, depth } = o,
     z = 0.02 - depth,
     h = head - sill
-  panel(k, x, (sill + head) / 2, z, w, h, dim, 1, 0.8)
-  panel(k, x, sill + h * 0.42, z + 0.012, w - 0.1, h * 0.72, '#c3cbc7', 0.95, 0.88)
+  panel(k, x, (sill + head) / 2, z, w, h, kiteGlass, 1, 0.8)
+  panel(k, x, sill + h * 0.42, z + 0.012, w - 0.1, h * 0.41, '#c3cbc7', 0.95, 0.88)
   for (const u of [-0.5, -0.17, 0.17, 0.5])
     k.box(x + u * (w - 0.07), (sill + head) / 2, z + 0.03, 0.08, h, 0.07, chalk)
   for (const y of [sill + 0.04, head - 0.04]) k.box(x, y, z + 0.03, w, 0.08, 0.07, chalk)
@@ -127,6 +129,13 @@ export function elmTree(k: Kit, site: Feature) {
       [l, r, out] = elm.gable,
       back = -deep
 
+    const room: Vec2[] = [
+      [0, main], [l, main], [l, out], [r, out], [r, link], [splay[0], link],
+      [splay[1], wing], [end, wing], [end - 0.02, back], [0, back],
+    ]
+    lid(k, room, y + 0.11, '#8d6a4a')
+    lid(k, room, y + 3.13, '#d7c39d')
+    k.at(0, y + 0.11, 0, 0, () => elmBar(k))
     // Eden Street: three round lights between half columns under a pair of sashes.
     const east: [Vec2, Vec2] = [
         [0, back],
@@ -139,7 +148,7 @@ export function elmTree(k: Kit, site: Feature) {
       [0, 3.02],
       [0.98, 2.76],
     ].map(([u, head]) => opening(mid + u, 0.8, y + 0.98, y + head, 0.16))
-    brick(k, ...east, base, y + band, green, lights, (o) => arched(k, o, green, { frost: 0.62 }), chalk)
+    brick(k, ...east, base, y + band, green, lights, (o) => arched(k, o, green, { frost: 0.62, glass: kiteGlass }), chalk)
     face(k, ...east, y + band, y + top, cream, [pair(mid, 1.32, y + 3.68, y + 4.68, { cols: 2 })])
     plinth(k, ...east, base, y + 0.3, foot)
     wall(k, ...east, () => {
@@ -176,7 +185,7 @@ export function elmTree(k: Kit, site: Feature) {
       [l, main],
     ]
     brick(k, ...corner, base, y + band, green, [opening(1.55, 0.98, y + 1.02, y + 2.48, 0.16)], (o) => {
-      arched(k, o, green, { frost: 0.66 })
+      arched(k, o, green, { frost: 0.66, glass: kiteGlass })
       k.box(o.x, o.sill - 0.05, 0.05, o.w + 0.22, 0.13, 0.2, chalk)
       letters(k, o.x, o.sill + 0.5, -0.115, [0.6, 0.17], 'WELLS', '#6b767c', { font: sans })
       letters(k, o.x, o.sill + 0.3, -0.115, [0.44, 0.17], '& Co', '#6b767c', { font: sans })
@@ -250,7 +259,7 @@ export function elmTree(k: Kit, site: Feature) {
     // The link set back beside it, and the wing, whose corner turns out towards the lane.
     duo(k, [r, link], [splay[0], link], base, y, y + 4.95, [], [pair(0.72, 0.86, y + 3.62, y + 4.72)])
     duo(k, [splay[0], link], [splay[1], wing], base, y, y + 5.6)
-    const tall = (x: number, low: number, high: number): Light => pair(x, 0.5, y + low, y + high, { cols: 1 })
+    const tall = (x: number, low: number, high: number): Light => pair(x, 0.5, y + low, y + high, { cols: 1, glass: low < 3 ? kiteGlass : dim })
     duo(
       k,
       [splay[1], wing],
@@ -299,7 +308,7 @@ export function elmTree(k: Kit, site: Feature) {
       ],
       (o) => {
         if (o.sill !== floor) {
-          houseSash(k, o, { columns: 2, rows: 1, trim: chalk })
+          houseSash(k, o, { columns: 2, rows: 1, trim: chalk, glass: kiteGlass })
           return
         }
         roundDoor(k, o.x, floor, {

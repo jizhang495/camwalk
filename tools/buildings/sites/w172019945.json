@@ -1,14 +1,24 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "51 Burleigh Street",
       "address": "51 Burleigh Street, Cambridge",
       "source": "https://www.geograph.org.uk/photo/7928875",
       "windows": "A wall of white windows over a full-width board, photographed on 21 August 2024 and 3 May 2019. https://www.geograph.org.uk/photo/6221764"
+    },
+    {
+      "name": "Big Dog Land",
+      "address": "51 Burleigh Street",
+      "source": "https://commons.wikimedia.org/wiki/File:Burleigh_Street,_Cambridge_-_geograph.org.uk_-_7928875.jpg"
     }
   ],
   "issues": [
-    "The Vacuum Cleaner Centre was on its boards on 21 August 2024, with a notice that the shop was to let. OpenStreetMap has another shop here since November 2025, so the boards are blank in their white of 2024.",
-    "The rear is an estimate."
-  ]
+    "The Vacuum Cleaner Centre was on its boards on 21 August 2024, with a notice that the shop was to let. The Big Dog Land lettering represents the later shop recorded in OpenStreetMap. The board retains its earlier white finish.",
+    "The rear is an estimate.",
+    "Big Dog Land — The former Vacuum Cleaner Centre appears in the 2024 view. The later tenant is shown with window toys, perfume, phone cases and side-wall accessory packs. Stock and the entrance on the old shutter axis are estimates."
+  ],
+  "photoViews": ["commons-170432453#shop-windows-05/big-dog-land-83"]
 }

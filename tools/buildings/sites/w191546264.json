@@ -1,0 +1,16 @@
+{
+  "assessment": {
+    "interior": "partial"
+  },
+  "frontages": [
+    {
+      "name": "Charlie Chan",
+      "address": "14 Regent Street",
+      "source": "https://www.charliechanuk.com/"
+    }
+  ],
+  "issues": [
+    "Charlie Chan — White cloths, bamboo steamers, red pendants and a bottle-lined pass occupy the dining bay beside the old showroom. The lattice panels and seating are estimated. The historical reference does not establish current fascia lettering."
+  ],
+  "photoViews": ["ref-216ddae083873a6c#shop-windows-05/charlie-chan-502"]
+}

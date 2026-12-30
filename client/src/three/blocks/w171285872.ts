@@ -18,13 +18,15 @@ import {
   walling,
   type Light,
 } from '../regional/tramYardParts'
+import { akdeniz, pepes } from './eastRoadDining'
 import type { BuildingDetail } from './types'
 
 // 181 to 183 East Road. 183 is the twin of the Tram Shed across the gates: a
 // gault front with a red band, red-arched sashes and a parapet on red corbels.
 // N Chadwick, 12 March 2016: https://www.geograph.org.uk/photo/4982748
-// 182 and 181 are lower, with slate, a black gutter and shops. Their fronts are
-// seen only along the street, on 16 February 2015 and 28 May 2024.
+// 182 and 181 are lower, with slate, a black gutter and shops. The red board
+// and yellow name of Pepe's are visible at the right in February 2017.
+// https://www.geograph.org.uk/photo/5312201
 // https://www.geograph.org.uk/photo/4372803
 // https://www.geograph.org.uk/photo/7783932
 // Roof heights follow the Environment Agency survey of 2019. The third window
@@ -95,6 +97,7 @@ const model: BuildingDetail = {
           ...[9, 12].map((x) => sash(x, m + 3.65, 0.98, 1.5, { head: 'gault:#b3a380', high: 0.24 })),
           ...[15.7, 18.9].map((x) => sash(x, n + 3.65, 0.98, 1.5, { head: 'gault:#b3a380', high: 0.24 })),
           shopHole({
+            glass: 'plateGlass:#b6cccb',
             l: twin + 0.5,
             foot: m + 0.03,
             top: m + 2.6,
@@ -107,6 +110,7 @@ const model: BuildingDetail = {
             ],
           }),
           shopHole({
+            glass: 'plateGlass:#b6cccb',
             l: 14.5,
             foot: n + 0.03,
             top: n + 2.6,
@@ -118,11 +122,16 @@ const model: BuildingDetail = {
             ],
           }),
         ])
+        k.at(10.64, m + 0.075, -0.17, 0, () => pepes(k))
+        k.at(17.375, n + 0.075, -0.17, 0, () => akdeniz(k))
         fascia(k, [twin + 0.4, 13.75], [m + 2.62, m + 3.2], 'enamel:#5a2027')
+        const lettering = { border: false, font: 'Georgia,serif', weight: 700, height: 0.89 }
+        k.sign(10.625, m + 2.96, 0.171, 1.24, 0.373, "Pepe's", 'transparent', '#ffcb52', 0, lettering)
+        k.sign(10.625, m + 2.734, 0.171, 0.803, 0.095, 'PIRI PIRI', 'transparent', '#ffcb52', 0, lettering)
         fascia(k, [14.35, 20.4], [n + 2.62, n + 3.2], 'enamel:#2a3f5e')
         awning(k, [14.5, 20.25], n + 2.6, 0.75, 0.3, 'matte:#2c3036', 0.16)
         for (const x of [twin + 0.18, 14.05]) pipe(k, x, ground(x), low - 0.1, x < 8 ? '#dedbd2' : iron)
-        // Round signs over the pavement, seen in 2024. Tenants change, so they stay blank.
+        // Round signs over the pavement. The text on the blue disc is unclear.
         for (const [x, y, paint] of [
           [13.5, m + 3.95, 'enamel:#6e2128'],
           [14.7, n + 4.1, 'enamel:#2f4d8a'],
@@ -131,6 +140,20 @@ const model: BuildingDetail = {
           k.at(x, y, 0.72, Math.PI / 2, () => {
             k.rod(0, 0, -0.045, 0, 0, 0.045, 0.4, '#d9d6cd', 20)
             k.rod(0, 0, -0.055, 0, 0, 0.055, 0.35, paint, 20)
+            if (x < 14)
+              for (const side of [-1, 1])
+                k.sign(
+                  0,
+                  0,
+                  side * 0.058,
+                  0.517,
+                  0.173,
+                  "Pepe's",
+                  'transparent',
+                  '#ffcb52',
+                  side < 0 ? Math.PI : 0,
+                  lettering
+                )
           })
         }
         k.at(twin, 0, 0, 0, () => gutter(k, w - twin, low - 0.02, 0.24, iron, 0))

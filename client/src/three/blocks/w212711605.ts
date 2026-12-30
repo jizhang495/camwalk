@@ -1,4 +1,5 @@
 import type { Kit } from '../kit'
+import { radcliffeRoom } from './radcliffeCourtRooms'
 import type { BuildingDetail } from './types'
 
 // Radcliffe Court, Market Hill / Market Street. West to east along the glass:
@@ -122,34 +123,35 @@ function fascia(k: Kit, shop: Shop, w: number) {
     })
 }
 
-// Shallow counters behind the fixed lights. The cups, pendants and bar
-// stools sit within the reveals so their silhouettes move against the room.
+// The raised counters face the street with stools just behind the ledge.
 function counter(k: Kit, shop: Shop, x: number, w: number) {
   const coffee = shop === 'costa'
   const seat = coffee ? '#553331' : shop === 'five' ? '#b52a24' : '#d48935'
   const top = coffee ? 0.754 : 1.003
-  k.box(x, top, 0.135, w - 0.08, 0.062, 0.109, coffee ? '#824d31' : '#b97946')
+  k.box(x, top, -0.134, w - 0.177, 0.062, 0.521, coffee ? '#824d31' : '#b97946')
   for (const side of sides) {
     const u = x + side * w * 0.221
-    k.box(u, top - 0.258, 0.174, 0.392, 0.072, 0.096, seat)
-    for (const dx of [-0.146, 0.146])
-      k.box(u + dx, top / 2, 0.18, 0.029, top - 0.44, 0.042, gasket, 0, 0, dx * 0.65)
-    k.box(u, 1.984, 0.124, 0.012, 0.396, 0.013, '#3b3029')
-    k.cyl(u, 1.783, 0.13, 0.042, 0.091, 0.108, coffee ? '#9f6b4f' : '#434442')
-    k.ball(u, 1.718, 0.132, 0.056, 0.036, 0.046, '!#ffcd88')
+    k.box(x + side * w * 0.353, (top + 0.119) / 2, -0.157, 0.044, top - 0.171, 0.392, gasket)
+    k.box(u, top - 0.258, -0.645, 0.392, 0.072, 0.369, seat)
+    k.cyl(u, (top - 0.172) / 2, -0.645, 0.031, 0.031, top - 0.42, steel, 8)
+    k.cyl(u, 0.163, -0.645, 0.137, 0.172, 0.037, steel, 8)
+    k.box(u, 2.364, -0.147, 0.012, 1.047, 0.013, '#3b3029')
+    k.cyl(u, 1.783, -0.147, 0.042, 0.091, 0.108, coffee ? '#9f6b4f' : '#434442')
+    k.ball(u, 1.718, -0.147, 0.056, 0.036, 0.046, '!#ffcd88')
   }
   const cupX = x + w * 0.108
-  k.cyl(cupX, top + 0.114, 0.155, 0.054, 0.042, 0.167, coffee ? boards.costa : frame)
-  k.cyl(cupX, top + 0.2, 0.155, 0.056, 0.056, 0.014, coffee ? frame : seat)
-  if (!coffee) k.box(cupX, top + 0.25, 0.155, 0.009, 0.096, 0.009, frame, 0, 0, -0.11)
+  k.cyl(cupX, top + 0.114, -0.124, 0.054, 0.042, 0.167, coffee ? boards.costa : frame)
+  k.cyl(cupX, top + 0.2, -0.124, 0.056, 0.056, 0.014, coffee ? frame : seat)
+  if (!coffee) k.box(cupX, top + 0.25, -0.124, 0.009, 0.096, 0.009, frame, 0, 0, -0.11)
 }
 
 function restaurant(k: Kit, shop: Shop, w: number) {
   fascia(k, shop, w)
   const half = w / 2
   const door = 0.957
-  k.box(0, 1.46, 0.049, w, 2.934, 0.068, shop === 'costa' ? 'cafeWindow:#b1a597' : 'restaurantWindow:#d3c3b5')
-  k.box(0, 2.568, 0.102, w, 0.728, 0.033, 'glass:#495353')
+  k.at(0, 0.146, 0.147, 0, () => radcliffeRoom(k, shop, w))
+  k.box(0, 1.151, 0.185, w - 0.104, 2.006, 0.011, 'plateGlass:#b9c9c8')
+  k.box(0, 2.568, 0.102, w - 0.104, 0.728, 0.011, 'plateGlass:#95a4a5')
   k.box(0, 0.048, 0.138, w, 0.096, 0.333, 'stone:#777672')
   k.box(0, 0.118, 0.188, w, 0.08, 0.211, steel)
   k.box(0, 2.219, 0.19, w, 0.168, 0.228, frame)
@@ -229,6 +231,10 @@ function upper(k: Kit, w: number, h: number, bays: number, five: boolean) {
 
 export default {
   id: 'w212711605',
+  shopOpenings: [
+    { from: [114.1, -199.25], to: [125.16, -204.73], head: 2.91 },
+    { from: [124.71, -206.19], to: [130.76, -209.02], head: 2.91 },
+  ],
   name: 'Radcliffe Court, Market Street',
   view: [134.57, -204.98, 125.03, -206.13, 3.38],
   wall: render,

@@ -1,0 +1,55 @@
+{
+  "id": "ref-5a6b158b66ff3b46",
+  "url": "https://commons.wikimedia.org/wiki/File:47_And_48%2C_Sidney_Street.jpg",
+  "photographer": "Magnus Manske",
+  "licence": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "sha256": "fe2252d1d3b970715591aba32beb0c7175e5246b45a74c625dbebd78b1c184d9",
+  "width": 960,
+  "height": 1280,
+  "views": {
+    "shop-windows-05/the-edinburgh-woollen-mill-538": {
+      "name": "The Edinburgh Woollen Mill, 47 Sidney Street",
+      "targets": [
+        "w1288648576"
+      ],
+      "cameraBlock": "B473",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [179.684,-328.038],
+        "view": [174.357,-325.067],
+        "heading": 240.85050823536477,
+        "pitch": 0.153,
+        "vfov": 68.1540489481032,
+        "zoom": 1.1343167467950475,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.543925051271916
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "67a1542dcc66f017488de27587d5e6963527f7323a4d10dded9514e8915222a9",
+          "elevation": 3.8639250512719165,
+          "at": "2026-12-30T22:39:39.277Z"
+        },
+        {
+          "version": "after",
+          "sha256": "9f9f88acde80ca75e5acfec1f9ef92e289b469879e3d37c52954cef0ed1ec8b5",
+          "elevation": 3.8639250512719165,
+          "at": "2026-12-30T22:47:07.802Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "bb18a7608c0a6ededa8c7f077ece75db98b68d1adcf2cac756a555784de355c4",
+          "elevation": 3.8639250512719165,
+          "at": "2026-12-30T23:46:04.604Z"
+        }
+      ],
+      "review": {
+        "observation": "A flag and bunting behind the left pullover and a postcard stand follow the Sidney Street photograph. The stand sits inside the closed doors. The knitwear rails, shared room behind Green Street and till are estimated."
+      }
+    }
+  }
+}

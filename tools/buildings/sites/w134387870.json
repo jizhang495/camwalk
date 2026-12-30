@@ -1,0 +1,22 @@
+{
+  "assessment": {
+    "interior": "partial"
+  },
+  "frontages": [
+    {
+      "name": "Kiltane",
+      "address": "20 King’s Parade",
+      "source": "https://www.kiltane.com/pages/visit-us"
+    }
+  ],
+  "issues": [
+    "Kiltane — The April 2026 photograph of No. 19 also shows pale joinery and Harris Tweed lettering at No. 20. The tartan scarves, throws and knitwear display are estimated."
+  ],
+  "photoViews": ["ref-8aa7d75f88e78e75#shop-windows-05/kiltane-378"],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:19_King%27s_Parade_Cambridge_CB2_1SP.jpg",
+      "description": "The April 2026 photograph of No. 19 includes Kiltane’s lettering and pale joinery at No. 20."
+    }
+  ]
+}

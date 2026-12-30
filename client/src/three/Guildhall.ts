@@ -1,3 +1,5 @@
+import { libraryFront, sushiFront } from './blocks/wheelerFronts'
+import { oldLibraryDining, sushiBar } from './blocks/wheelerDining'
 import type { Elevation } from './blocks/types'
 import { streetThreshold } from './coreFrontage'
 import { buildingLevel, wallFooting } from './foundations'
@@ -32,8 +34,8 @@ function door(k: Kit, face: Elevation, x: number, pitch: number) {
   for (const side of [-1, 1]) {
     const u = x + side * w * 0.25
     k.box(u, 1.5 + step / 2, 0.2, w * 0.473, 2.83 - step, 0.05, '#554135')
-    k.box(u, 0.79 + step, 0.246, w * 0.38, 1.19, 0.057, '#33251f')
     k.box(u, 2.14 + step / 2, 0.246, w * 0.38, 1.19 - step, 0.057, 'glass:#53493a')
+    k.box(u, 0.79 + step, 0.246, w * 0.38, 1.19, 0.057, '#33251f')
     k.box(x + side * 0.11, 1.32 + step, 0.294, 0.025, 0.62, 0.058, 'metal:#c4a46f')
   }
 
@@ -56,14 +58,28 @@ export function guildReturn(k: Kit, face: Elevation) {
     n = west ? 14 : original
   const pitch = w / n
   const edge = cornerEdge(face.a, face.b)
+  const library = face.a[0] === 115.91 && face.b[0] === 135.14
+  const axis = w * (2.5 / original - 0.5)
   if (edge >= 0) {
     assemblyCorner(k, face, base, edge)
-    if (edge === 0) door(k, face, w * (2.5 / original - 0.5), w / original)
+    if (edge === 0) {
+      const step = streetThreshold(k, 'w5094872', face, axis)
+      k.at(axis, 0, 0, 0, () => sushiFront(k, step))
+      k.at(axis, step + 0.086, 0, 0, () => sushiBar(k))
+    }
     return
   }
-  guildWall(k, -w / 2, w / 2, base, sideStone, h)
+  if (library) {
+    const step = streetThreshold(k, 'w5094872', face, axis)
+    libraryFront(k, w, h, base, pitch, step)
+    k.at(axis, step + 0.086, 0, 0, () => oldLibraryDining(k, pitch))
+  } else guildWall(k, -w / 2, w / 2, base, sideStone, h)
   cornice(k, -w / 2, w / 2, h - 1.41)
   k.box(0, h, 0.089, w + 0.06, 0.14, 0.39, cap)
+  if (library) {
+    for (const j of [0, 4]) drain(k, pitch * (j + 0.055) - w / 2, base, h - 1.57)
+    return
+  }
   const doors = new Map<number, number>()
   for (let j = 2; j < original; j += 7) {
     const u = (j + 0.5) / original

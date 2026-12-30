@@ -1,11 +1,13 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
+import { basket } from '../regional/gwydirParts'
 import { coat, face } from '../regional/homeFinish'
 import { sheetSign } from '../regional/kingStreetEast'
 import { door, gauge, iron, sash, wall, type Part } from '../regional/mawsonJoinery'
 import { gutter, pipe, plot, stack } from '../regional/mawsonTerraces'
 import { inside } from '../regional/stationOffices'
 import { at, elevation, mix, opening, panel, type Point } from './botolphMasonry'
+import { bar, cornerRoom, glass, hearth, pendant, roundTable, settle } from './petersfieldBars'
 import type { BuildingDetail } from './types'
 
 // 40 Mawson Road from Felton Street, N Chadwick, 28 July 2023.
@@ -106,7 +108,7 @@ function pubDoor(x: number, floor: number, base: number): Part {
         z + 0.012,
         entryWidth,
         hole.head - transom,
-        'glass:#39414a',
+        'glass:#26292f',
         0.78,
         0.38
       )
@@ -148,7 +150,7 @@ function corner(k: Kit, w: number, base: number, grade: (x: number) => number) {
     eave,
     painted,
     [
-      sash(-0.61, 0.81, 1.46, 1.77, { paint: dark, sill: dark, bars: 2 }),
+      sash(-0.61, 0.81, 1.46, 1.77, { paint: dark, sill: dark, bars: 2, glass }),
       sash(-0.61, 3.63, 1.02, 1.47, { bars: 2 }),
       pubDoor(x, grade(x), base),
     ],
@@ -156,17 +158,53 @@ function corner(k: Kit, w: number, base: number, grade: (x: number) => number) {
   )
   dado(k, w, base, x)
   hangingBoard(k, end)
+  // The next cottage became part of the pub. Follow the kink in the
+  // Mawson wall and stop at the party line before the first house.
+  k.at(-end, 0.08, 0, 0, () => {
+    cornerRoom(
+      k,
+      [
+        [-4.68, -0.35],
+        [0, -0.035],
+        [4.44, -0.035],
+        [5.79, -7.95],
+        [0.02, -8.75],
+        [0.02, -5.68],
+        [-4.68, -5.68],
+      ],
+      3,
+      2.69,
+      '#d8b27a',
+      '#69472d'
+    )
+    k.at(-2.21, 0, -5.53, 0, () => bar(k, 3.65, '#55372e', 6, 'CASK'))
+    k.at(0.19, 0, -2.96, Math.PI / 2, () => hearth(k, 2.69, '#874c38'))
+    k.at(2.48, 0, -7.89, 0, () => settle(k, 3.9, '#5b4634'))
+    k.at(-4.54, 0, -1.62, Math.PI / 2, () => settle(k, 1.96, '#733630'))
+    for (const [x, z] of [
+      [-2.02, -1.36],
+      [1.64, -1.35],
+      [3.57, -3.56],
+      [3.49, -6.62],
+    ]) {
+      k.at(x, 0, z, 0.1, () => roundTable(k, '#69402a'))
+      pendant(k, x, z, 2.69, '#315247')
+    }
+  })
 }
 
 function crossStreet(k: Kit, w: number, base: number) {
   wall(k, w, base, eave, painted, [
-    sash(-0.48, 0.9, 1.22, 1.58, { paint: dark, sill: dark, bars: 2 }),
-    sash(2.38, 0.9, 1.1, 1.58, { paint: dark, sill: dark, bars: 2 }),
+    sash(-0.48, 0.9, 1.22, 1.58, { paint: dark, sill: dark, bars: 2, glass }),
+    sash(2.38, 0.9, 1.1, 1.58, { paint: dark, sill: dark, bars: 2, glass }),
     sash(0.2, 3.56, 0.95, 1.51),
     sash(2.38, 3.56, 0.92, 1.51),
   ])
   dado(k, w, base)
-  // The framed case just round the corner. No changing notices or baskets.
+  // Red hanging flowers below the sign and farther along Cross Street.
+  basket(k, -3.11, 2.632, 0.473, ['#9b153b', '#ba2252', '#dc4948', '#6f224c'])
+  basket(k, 1.1, 2.761, 0.42, ['#a22b2c', '#d15937', '#c5473e', '#e05838'])
+  // The framed notice case just round the corner.
   k.box(-3.09, 1.83, 0.03, 0.6, 1.15, 0.095, iron)
   panel(k, -3.09, 1.83, 0.081, 0.51, 1.05, 'glass:#5d6060', 0.87, 0.58)
   for (const x of [-1.82, w / 2 - 0.15]) pipe(k, x, base, eave)
@@ -188,7 +226,7 @@ function pair(k: Kit, w: number, base: number, grade: (x: number) => number) {
       return [
         door(x, 0.94, 2.4, grade(x), base, s < 0 ? '#33493d' : '#7b2d28', { head }),
         sash(x, 3.5, 0.78, 1.5, { head }),
-        sash(bay, 0.75, 1.02, 1.65, { head }),
+        sash(bay, 0.75, 1.02, 1.65, { head, glass: s > 0 ? glass : undefined }),
         sash(bay, 3.5, 0.98, 1.5, { head }),
       ]
     })

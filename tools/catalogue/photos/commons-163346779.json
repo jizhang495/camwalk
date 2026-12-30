@@ -1,0 +1,62 @@
+{
+  "id": "commons-163346779",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Free_Press_pub,_Prospect_Row_-_geograph.org.uk_-_7526617.jpg",
+  "page": 163346779,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7526617"
+  ],
+  "photographer": "Martin Tester",
+  "date": "2023-06-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "843f67635892f17544777c76f124c30e16dbbd548b322c3c2ee0a01e267734f8",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/The_Free_Press_pub%2C_Prospect_Row_-_geograph.org.uk_-_7526617.jpg/960px-The_Free_Press_pub%2C_Prospect_Row_-_geograph.org.uk_-_7526617.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "shop-windows-05/the-free-press-192": {
+      "name": "The Free Press, 7 Prospect Row",
+      "targets": [
+        "w171285867"
+      ],
+      "cameraBlock": "B547",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [871.531,-82.585],
+        "view": [877.313,-84.182],
+        "heading": 74.55974066556962,
+        "pitch": 0.136,
+        "vfov": 60.65969785035037,
+        "zoom": 1.311553738481774,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.407849859744312
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7af2b4169159ce2a8bd8d35ff42e7317df6db83c3d9bccc329244994094aaec4",
+          "elevation": 6.727849859744312,
+          "at": "2026-12-30T22:41:36.691Z"
+        },
+        {
+          "version": "after",
+          "sha256": "827366d3accc06ee4ed87db5a014652e8f1c3c9baebcd69545f57bc93759c7c4",
+          "elevation": 6.727849859744312,
+          "at": "2026-12-30T22:49:16.247Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "028d0ad2922bd5d70fa5429f376922f0f989b623f95c3546ba17638e8132aa20",
+          "elevation": 6.727849859744312,
+          "at": "2026-12-30T23:48:53.416Z"
+        }
+      ],
+      "review": {
+        "observation": "Framed broadsheets and dark timber line the partition between the cask bar and snug. The fireplace, tables and press clippings are estimated. The recessed corner door and painted lettering remain."
+      }
+    }
+  }
+}

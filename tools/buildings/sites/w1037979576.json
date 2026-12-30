@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Superdrug",
@@ -9,10 +12,12 @@
   ],
   "issues": [
     "Mr Ignavy, 21 August 2026, Geograph 8392589 (CC BY-SA 2.0), shows the pharmacy from the Grafton square. The low viewpoint hides most of the hipped roof. The survey supplies the outline and heights.",
-    "The shop displays and advertising colours are approximate. The survey puts the stair parapet near 9.7 m. Its projection above the pavement is estimated from the photograph. The double doors retain their earlier position. The small entrance beside No. 36 and the service openings down City Road are partly obscured."
+    "The shop displays and advertising colours are approximate. The survey puts the stair parapet near 9.7 m. Its projection above the pavement is estimated from the photograph. The double doors retain their earlier position. The small entrance beside No. 36 and the service openings down City Road are partly obscured.",
+    "Superdrug — The City Road posters and window products remain visible. The dispensing counter, tester stands and pink-lit cosmetics shelving beside the till are estimated."
   ],
   "lastVerified": "2026-12-29",
   "photoViews": [
+    "commons-200338013#shop-windows-05/superdrug-117",
     "commons-200338013#streets-l/lu13",
     "commons-200338013#streets-l/lu13-4x"
   ]

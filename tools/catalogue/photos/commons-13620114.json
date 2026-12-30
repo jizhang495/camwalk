@@ -1,0 +1,63 @@
+{
+  "id": "commons-13620114",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Co-operative_Bank,_Burleigh_Street_-_geograph.org.uk_-_921355.jpg",
+  "page": 13620114,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/921355"
+  ],
+  "photographer": "Keith Edkins",
+  "date": "2008-08-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "4fe52e035f42976844d9cb95771e1e6aa27a5286bfbc5daad3df4841b1093627",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/1/18/The_Co-operative_Bank%2C_Burleigh_Street_-_geograph.org.uk_-_921355.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "shop-windows-05/starbucks-118": {
+      "name": "Starbucks, 75 Burleigh Street",
+      "targets": [
+        "w972913154"
+      ],
+      "cameraBlock": "B507",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The 2008 photograph shows the former Co-operative Bank at the corner.",
+      "camera": {
+        "pos": [961.362,-299.005],
+        "view": [964.128,-291.525],
+        "heading": 159.70630704015366,
+        "pitch": 0,
+        "vfov": 58.864393947719364,
+        "zoom": 1.359998516209479,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 9.557293867021802
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1c7fb388e7267d6c35882ca576e167137e696da23829fd59ace2438ff611d300",
+          "elevation": 7.877293867021802,
+          "at": "2026-12-30T22:42:17.299Z"
+        },
+        {
+          "version": "after",
+          "sha256": "dcdc72b113b6b5d6f087ef3895cd660df2360dd7889bfb946daf17bca24df699",
+          "elevation": 7.877293867021802,
+          "at": "2026-12-30T22:50:03.004Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "b55043b4eea553bf98f4d50ce452de2cff04837c932c4a5866655ee7e613617a",
+          "elevation": 7.877293867021802,
+          "at": "2026-12-30T23:49:01.134Z"
+        }
+      ],
+      "review": {
+        "observation": "The photograph shows the former bank. The timber lower door panels, brass pulls and clear upper glazing are estimates, as are the café seating, cake case and espresso bench."
+      }
+    }
+  }
+}

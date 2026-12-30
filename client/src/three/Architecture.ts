@@ -15,6 +15,7 @@ import { heffersStart } from './heffersPlan'
 import { malcolmMass } from './MalcolmStreet'
 import { walks, underStorey, coveredWalk } from './coveredWalks'
 import { eastFacade } from './EastFrontages'
+import { sussexOpenings } from './blocks/sussexShops'
 import { surveyHeight, surveyLift } from '../geo/heights'
 import { trinityFront, trinityHeight } from './TrinityPhoto'
 import { benetEaves, benetFront, benetShopOpenings, paintEagle } from './BenetStreet'
@@ -350,6 +351,7 @@ const districtOpenings: Record<string, ShopOpening[]> = {
   ...northSidneyOpenings,
   ...southSidneyOpenings,
   ...trinityOpenings,
+  ...sussexOpenings,
   w136330946: millShopOpenings,
   w1211951052: wasabiOpenings,
 }

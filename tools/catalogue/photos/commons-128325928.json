@@ -1,0 +1,62 @@
+{
+  "id": "commons-128325928",
+  "url": "https://commons.wikimedia.org/wiki/File:Kingsway_Cycles_-_geograph.org.uk_-_4363314.jpg",
+  "page": 128325928,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4363314"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2015-02-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "7deaf6cd6bc2f3d22bbeff4b9ffe19cf40e494dda13e2ba00d66dd1043c788b9",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Kingsway_Cycles_-_geograph.org.uk_-_4363314.jpg/960px-Kingsway_Cycles_-_geograph.org.uk_-_4363314.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-05/kingsway-cycles-185": {
+      "name": "Kingsway Cycles, 8 City Road",
+      "targets": [
+        "w171152266"
+      ],
+      "cameraBlock": "B522",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [933.145,-207.85],
+        "view": [936.381,-202.704],
+        "heading": 147.83676106446546,
+        "pitch": 0.126,
+        "vfov": 56.05286221422311,
+        "zoom": 1.441527532385373,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.762625157386067
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1a93fb65c636b96f4b96db3d8c57fb1b7c62375efb11bcdb561d48da54ab26e5",
+          "elevation": 7.082625157386067,
+          "at": "2026-12-30T22:41:37.987Z"
+        },
+        {
+          "version": "after",
+          "sha256": "8454f92b870ae7b5a655d86b098830902d66827988402c280e709ac9c282f8da",
+          "elevation": 7.082625157386067,
+          "at": "2026-12-30T22:49:17.387Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "13bac039de60b794c7b50c76cda37f910d6b143882f8cde882042c94185e2392",
+          "elevation": 7.082625157386067,
+          "at": "2026-12-30T23:48:56.952Z"
+        }
+      ],
+      "review": {
+        "observation": "White DAWES transfer, door notice, black letterbox and cyclist boards follow the 2015 photo. Bicycle stands and wall racks frame a view to an estimated repair bench and tool board."
+      }
+    }
+  }
+}

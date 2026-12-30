@@ -1,0 +1,108 @@
+{
+  "id": "commons-150096252",
+  "url": "https://commons.wikimedia.org/wiki/File:Empty_Cambridge,_Fitzroy_Street_-_geograph.org.uk_-_6448315.jpg",
+  "page": 150096252,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6448315"
+  ],
+  "photographer": "John Sutton",
+  "date": "2020-04-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "3d5ec6723099fb0998523e00739e3f89f401cda07c14caeb2962e9fd05b46f08",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Empty_Cambridge%2C_Fitzroy_Street_-_geograph.org.uk_-_6448315.jpg",
+  "width": 819,
+  "height": 1024,
+  "views": {
+    "shop-windows-05/holland-barrett-103": {
+      "name": "Holland & Barrett, 27 Fitzroy Street",
+      "targets": [
+        "w972913153"
+      ],
+      "cameraBlock": "B483",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The street view shows part of the earlier shopping parade.",
+      "camera": {
+        "pos": [920.02,-305.73],
+        "view": [921.33,-312.47],
+        "heading": 10.998990136576424,
+        "pitch": 0.091,
+        "vfov": 58.35711008518205,
+        "zoom": 1.3741774755444172,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.825093638002883
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "72ff98b2d14a82e54e0397a5a3219ec1388a4d811dfb66f99106af6caf9c0d93",
+          "elevation": 7.1450936380028836,
+          "at": "2026-12-30T22:42:23.612Z"
+        },
+        {
+          "version": "after",
+          "sha256": "ce58d343aff449229d11a181b45be2a75c7d9c831bd3b214c70c141d0bb68a97",
+          "elevation": 7.1450936380028836,
+          "at": "2026-12-30T22:50:09.811Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "729d56d1e8eea0722ce8124fbff7bd4d2365287299316d7052a80c603bcce6c3",
+          "elevation": 7.1450936380028836,
+          "at": "2026-12-30T23:49:07.659Z"
+        }
+      ],
+      "review": {
+        "observation": "The Holland & Barrett lettering and window trays follow the April 2020 view. The arrangement of foil packets, green-capped supplements, sports nutrition tubs and timber shelves is estimated."
+      }
+    },
+    "shop-windows-05/card-factory-104": {
+      "name": "Card Factory, 29 Fitzroy Street",
+      "targets": [
+        "w972913153"
+      ],
+      "cameraBlock": "B483",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The shop is at the end of the row beside The Works.",
+      "camera": {
+        "pos": [930.99,-308.27],
+        "view": [928.66,-312.84],
+        "heading": 332.98538349321575,
+        "pitch": 0.071,
+        "vfov": 44.03320977666511,
+        "zoom": 1.8976173909925487,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 9.082062463164325
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e6fb7633638e00a6c974d205a32b18e7dd63e4574976c6d6c0931a470f3e3d6c",
+          "elevation": 7.4020624631643255,
+          "at": "2026-12-30T22:42:22.058Z"
+        },
+        {
+          "version": "after",
+          "sha256": "46c7d0889b0b7d14eb3ed3abf6a8f5a536ff37bc88874fcb7ab117e20daee2b0",
+          "elevation": 7.4020624631643255,
+          "at": "2026-12-30T22:50:07.926Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "c5270f435f9f538f083f3c2c15ac89ec0883dfcd85fc154a427172a97853a6ad",
+          "elevation": 7.4020624631643255,
+          "at": "2026-12-30T23:49:06.111Z"
+        }
+      ],
+      "review": {
+        "observation": "The blue fascia with yellow Card Factory lettering follows the April 2020 photograph. Stepped cards, gift motifs, a cluster of foil balloons, the till and the central rack are estimates."
+      }
+    }
+  }
+}

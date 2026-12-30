@@ -1,0 +1,60 @@
+{
+  "id": "commons-173039977",
+  "url": "https://commons.wikimedia.org/wiki/File:1068665_II_7,_ST_ANDREW%27S_STREET_Cambridge_20250614_0001.jpg",
+  "page": 173039977,
+  "photographer": "Tilman2007",
+  "date": "2025-06-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "f6e4601fbb9a253bae60f8ff431006f34cd46724008791e30dc9910661f76395",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/1068665_II_7%2C_ST_ANDREW%27S_STREET_Cambridge_20250614_0001.jpg/960px-1068665_II_7%2C_ST_ANDREW%27S_STREET_Cambridge_20250614_0001.jpg",
+  "width": 960,
+  "height": 1467,
+  "views": {
+    "shop-windows-05/clamp-optometrists-15": {
+      "name": "Clamp Optometrists, 7 St Andrew’s Street",
+      "targets": [
+        "w1039074774"
+      ],
+      "cameraBlock": "B548",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The June 2025 view of No. 7 documents the exterior and the adjoining KFC.",
+      "camera": {
+        "pos": [336.54,-76.74],
+        "view": [331.48,-74.27],
+        "heading": 243.98103979565587,
+        "pitch": 0.051,
+        "vfov": 50.723788119788054,
+        "zoom": 1.6187645240720994,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 6.103750121593475
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3b080d88181aedfa4a5818cb97be843e95cda709ed7ab458adb6b78940647a16",
+          "elevation": 4.423750121593475,
+          "at": "2026-12-30T22:40:46.757Z"
+        },
+        {
+          "version": "after",
+          "sha256": "fc302f5acc7387a652a9fe247f3dfc53f4998cd4a8f76297748a702ab2175f6a",
+          "elevation": 4.423750121593475,
+          "at": "2026-12-30T22:48:19.383Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "4a90cbb99de130994b1433f52346ce31cd9de41cd8619a505a733fef4d863dd8",
+          "elevation": 4.423750121593475,
+          "at": "2026-12-30T23:50:27.823Z"
+        }
+      ],
+      "review": {
+        "observation": "Round and rectangular spectacles in varied finishes sit on suspended oak trays beneath the amber fanlights. The dispensing desk, mirror, illuminated cases and stock arrangement are estimates."
+      }
+    }
+  }
+}

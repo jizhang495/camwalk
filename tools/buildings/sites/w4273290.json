@@ -67,11 +67,25 @@
       "name": "Christ’s Lane · cash machine",
       "source": "https://www.openstreetmap.org/node/9566757352",
       "windows": "The mapped machine is beside the middle range. Casing dimensions, appearance and continued use are uncertain."
+    },
+    {
+      "name": "Heavenly Desserts",
+      "address": "8 Christ’s Lane",
+      "source": "https://www.squaremeal.co.uk/restaurants/heavenly-desserts-cambridge_23762"
+    },
+    {
+      "name": "Sushimania",
+      "address": "9 Christ’s Lane",
+      "source": "https://www.loopnet.com/Listing/7-Christs-Ln-Cambridge/23820092/"
     }
   ],
   "issues": [
     "Check the depth of the entrance recesses from both ends of Christ’s Lane. The displays and threshold lips are estimates. Five doorways meet the local pavement beneath a level upper elevation.",
     "Verify the inner unit divisions, stone reveal depths and northeast approach. The three inner doors follow the local street level. Only the 7–21 entrance has a mapped position.",
+    "Metro Bank — Warm banking hall behind the silver frames and safety bands of the St Andrew’s Street corner. The dusk photo informs the exterior. The illuminated brochure bays, welcome desk, seating and cashpoints are estimates.",
+    "Tesco Express — Produce crates, window groceries, a drinks chiller and self checkouts flank a clear aisle to the grocery shelves. The display is illustrative and retains the surveyed Tesco frontage, whose position differs from the later units 5–6 plan.",
+    "Heavenly Desserts — Blue seating, a floral wall, sundaes and a gold-edged case of cakes fill the three wider bays. The entrance bench, coffee counter and partition are estimates informed by the tenant references.",
+    "Sushimania — A sushi case, timber screens, lanterns and tables set with soy bottles and chopsticks occupy the two bays towards Christ’s Pieces. The division of the five-bay elevation and the interior layout are estimates.",
     "H&M — H&M is the second stepped bay in the dusk view. Warm lighting, steel trestles, stacks of folded clothes and colourful jacket rails continue the existing mannequin group and first-floor display. The checkout position is estimated.",
     "Zara — The May 2023 image shows the St Andrew’s Street bays during a period of covered glazing. The model keeps the dressed windows in trading condition. A tapered room follows the angled return, with dark rails, neutral long coats, folded stock and oak tables. Contents and camera position are estimates."
   ],
@@ -80,7 +94,11 @@
     "commons-142999418#finishes/f02-4x",
     "commons-142999418#finishes/fst-bank",
     "commons-142999418#shop-windows-05/h-m-23",
+    "commons-142999418#shop-windows-05/metro-bank-0",
     "commons-154662822#streets-m/mu05",
-    "commons-162666082#shop-windows-05/zara-24"
+    "commons-162665925#shop-windows-05/tesco-express-2",
+    "commons-162666082#shop-windows-05/zara-24",
+    "ref-8314d0a596ccf85d#shop-windows-05/heavenly-desserts-3",
+    "ref-fd1844a9e242f5b3#shop-windows-05/sushimania-4"
   ]
 }

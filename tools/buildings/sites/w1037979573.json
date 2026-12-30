@@ -1,13 +1,32 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "4 Fitzroy Street",
       "address": "4 Fitzroy Street, Cambridge",
       "source": "https://www.geograph.org.uk/photo/3815342",
       "windows": "Glazed box round the west corner over the shop front, stone and brick beside it, photographed on 26 October 2013."
+    },
+    {
+      "name": "Best One Express",
+      "address": "4 Fitzroy Street",
+      "source": "https://www.geograph.org.uk/photo/3815342"
     }
   ],
   "issues": [
-    "The south wall is an estimate. The shop board is blank."
+    "The south wall is an estimate. The main fascia remains unlettered. The smaller sign projects above the corner shopfront.",
+    "Best One Express — The blue cash machine on the corner return, small projecting sign and upright news displays follow the 2013 and 2017 street views. The postcard stand, red baskets, street-facing drinks coolers and angled pantry shelves are estimated."
+  ],
+  "photoViews": [
+    "commons-123117747#shop-windows-05/best-one-express-108",
+    "commons-123117747#shop-windows-05/best-one-express-108-ref"
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/5716625",
+      "description": "The 2017 view shows the blue cash machine on the return at No. 4."
+    }
   ]
 }

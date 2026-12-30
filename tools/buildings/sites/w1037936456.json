@@ -1,14 +1,34 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "5a–6a Burleigh Street",
       "address": "5a–6a Burleigh Street, Cambridge",
       "source": "https://www.geograph.org.uk/photo/7826231",
       "windows": "Tall slits in red brick over two small shop windows, photographed on 28 August 2018 and 16 July 2023. https://www.geograph.org.uk/photo/5997109"
+    },
+    {
+      "name": "Timpson",
+      "address": "5A Burleigh Street",
+      "source": "https://www.geograph.org.uk/photo/7826231"
+    },
+    {
+      "name": "Moscarelli",
+      "address": "6A Burleigh Street",
+      "source": "https://www.geograph.org.uk/photo/7826231"
     }
   ],
   "issues": [
     "The walls towards Burleigh Place and the door of the left shop are estimates.",
-    "Timpson is on the photograph of 16 July 2023. The board of the other shop is blank."
+    "The 2023 photograph shows Timpson. Moscarelli’s exterior board remains unlettered. The café name appears on the back wall.",
+    "Timpson — Timpson’s service lettering follows the 2023 photograph. The shoe shelf, polish tins, brushes, belts and key-cutting counter are estimates within the angled corner plot.",
+    "Moscarelli — The food hygiene register confirms the café at No. 6A (https://ratings.food.gov.uk/business/1978540). The 2008 dry cleaner’s entrance and adjoining window now look into one room. The grinder, lit pastry case, coffee shelves and tables are estimates."
+  ],
+  "photoViews": [
+    "commons-13605111#shop-windows-05/moscarelli-49-ref",
+    "commons-168465557#shop-windows-05/moscarelli-49",
+    "commons-168465557#shop-windows-05/timpson-48"
   ]
 }

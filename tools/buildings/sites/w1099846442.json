@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "David Clulow",
@@ -21,18 +24,29 @@
       "name": "Unit A, Market Street entrance",
       "source": "https://www.geograph.org.uk/photo/7375663",
       "windows": "Malcolm Neal’s 3 January 2023 photograph shows the green Pizza Pilgrims frontage below four tall six-over-six sashes and a row of short lights. Sebastian Ballard’s 19 February 2008 photograph at https://www.geograph.org.uk/photo/703658 shows the earlier shop, corner cornice and street plate."
+    },
+    {
+      "name": "Superdrug",
+      "address": "Unit B, 59 Sidney Street",
+      "source": "https://www.geograph.org.uk/photo/7939466"
     }
   ],
   "issues": [
     "The display depth, individual frames, shelving layout and exact position of the first red arch are estimates. The covered shop windows farther west reflect the 2023 view. Their current tenants are unconfirmed.",
-    "Unit A retains the surveyed Market Street entrance. Joinery depths, display contents and Market Street blind divisions are estimates. The two street elevations use separate views taken in 2023."
+    "Unit A retains the surveyed Market Street entrance. Joinery depths, display contents and Market Street blind divisions are estimates. The two street elevations use separate views taken in 2023.",
+    "Pizza Pilgrims — The striped blinds, checked tablecloths, timber canopy and stacks of white pizza cartons follow the June 2023 Sidney Street view. The two window runs share a dining room. The framed prints, table settings and brick-arched oven are estimates.",
+    "Superdrug — The white piers, twin black fascias, pharmacy cross and green panel by the optician follow the December 2024 photograph. The makeup displays on the return wall, product colours, aisle layout and dispensary counter behind the shut doors are estimates.",
+    "David Clulow — The arched entrance and lane cabinets meet in a single tapered sales room. The brass shelf supports, cases, low trays and additional runs of frames use estimated spacing. The projecting roundel and reflections remain."
   ],
   "photoViews": [
+    "commons-152601979#shop-windows-05/david-clulow-554",
     "commons-159781699#landmarks/marketsash",
     "commons-159781699#landmarks/marketsash-1x",
     "commons-159781699#landmarks/marketsash-4x",
     "commons-159781699#landmarks/marketsash-rail",
     "commons-163085444#highstreets/hu-unit-return",
+    "commons-163085444#shop-windows-05/pizza-pilgrims-552",
+    "commons-170529156#shop-windows-05/superdrug-553",
     "geograph-703658#highstreets/hu-unit",
     "geograph-703658#highstreets/hu-unit-4x"
   ]

@@ -1,0 +1,50 @@
+{
+  "id": "ref-e5cc44f9c5d2db0d",
+  "url": "https://www.thewosgroupplc.com/news-media/mappin-webb-re-opens-cambridge-boutique-after-an-exciting-renovation-project-this-july/",
+  "views": {
+    "shop-windows-05/mappin-webb-215": {
+      "name": "Mappin & Webb, 17 Market Hill",
+      "targets": [
+        "w13864148"
+      ],
+      "cameraBlock": "B509-U1",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [85.71,-177.61],
+        "view": [84.14,-181.41],
+        "heading": 337.5516466953683,
+        "pitch": 0.038,
+        "vfov": 62.272355401060004,
+        "zoom": 1.2701984404215376,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.520749942511319
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e9fba02fb5ad8a8764fbc8636b2aab5eb19aae1bb8a209c70f7ebba86f7ec8e2",
+          "elevation": 3.8407499425113194,
+          "at": "2026-12-30T22:39:07.840Z"
+        },
+        {
+          "version": "after",
+          "sha256": "160ca3238729f8309e6927e6ebe49144bfabfd498d636d1a98d54bec29ececa9",
+          "elevation": 3.8407499425113194,
+          "at": "2026-12-30T22:46:33.902Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "7ff147762f00e65a6435e78734bd376481719965889253ec8ccb04ce26cd0083",
+          "elevation": 3.8407499425113194,
+          "at": "2026-12-30T23:45:32.552Z"
+        }
+      ],
+      "review": {
+        "observation": "Dark lettering sits above brass-framed watch displays. The boutique’s published description mentions consultation desks. The velvet chairs, glass jewellery islands, wall cabinets and their arrangement are an interpretation of the space."
+      }
+    }
+  }
+}

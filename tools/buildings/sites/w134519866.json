@@ -1,5 +1,7 @@
 {
-  "assessment": { "interior": "partial" },
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Bread and Meat",
@@ -12,13 +14,19 @@
       "address": "5 Bene’t Street",
       "source": "https://commons.wikimedia.org/wiki/File:5_Bene%27t_Street,_Cambridge.jpg",
       "windows": "Smb1001, 17 September 2022. The photograph shows a pale blue gallery with a recessed door between angled displays. Above the fascia are two pairs of two-over-two sashes in pale render, a bracketed cornice and two dormers in a tiled slope. The 2022 portrait shows a timber floor, white trestle, tracks of small lights and stock on shelves. Gallery displays and range at https://www.cambridgecrafts.co.uk/our-story."
+    },
+    {
+      "name": "Jack's Gelato",
+      "address": "6 Bene’t Street",
+      "source": "https://commons.wikimedia.org/wiki/File:6-8_Bene%27t_Street%2C_Cambridge.jpg"
     }
   ],
   "issues": [
     "The mapped restaurant point n301281577 lies inside w134519863. Its shopfront and public arrival remain on the existing hostel wall to the west. The fixed grille beside the door is decorative. The private Corpus Christi gate n1620675011 remains on w134519863. No. 6 and the upper hostel share the footprint.",
     "Both portraits also supplied the previous photographic surfaces. Present occupancy and display contents are unconfirmed. Lighting, reveal depths, glazing divisions, ironwork, the short roof slope and shop fittings are estimates.",
     "At Bread and Meat, the 7.92 m depth, kitchen position and furniture spacing are estimates.",
-    "At Cambridge Contemporary Crafts, the 5.82 m room depth, side units, closed glass leaf and arrangement of the ceramics and original prints are estimates."
+    "At Cambridge Contemporary Crafts, the 5.82 m room depth, side units, closed glass leaf and arrangement of the ceramics and original prints are estimates.",
+    "Jack's Gelato — Blue projecting shopfront with a cone sign, dark script transom, doorway planter and folded leaf. The fixed closure, gelato case, waffle cones and two menus are fitted to the taper of the hostel wall. Interior dimensions are estimated."
   ],
   "photoViews": [
     "commons-123086177#courts/ct-benet-4x",
@@ -31,6 +39,7 @@
     "commons-123086186#landmarks/eagle-1x",
     "commons-123086186#landmarks/eagle-4x",
     "commons-123086186#landmarks/eagle-west",
-    "commons-123086186#shop-windows-04/eagle-pub-wall"
+    "commons-123086186#shop-windows-04/eagle-pub-wall",
+    "commons-123086186#shop-windows-05/jacks-gelato-26"
   ]
 }

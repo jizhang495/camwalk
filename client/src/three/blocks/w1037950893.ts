@@ -2,6 +2,9 @@ import type { Vec2 } from '../../geo'
 import { backFront, plot, side, type Plot } from '../regional/fitzroyParts'
 import { apron, light, wall } from '../regional/fitzroySouthParts'
 import { framed, fronts, iron, opening, orange, pane, range, white } from '../regional/burleighParts'
+import { deluna } from './burleighCafes'
+import { redCrossFashion } from './burleighCharity'
+import { helens } from './burleighSalon'
 import type { BuildingDetail } from './types'
 
 // 24 to 26 Burleigh Street: three shops in orange brick between narrow black
@@ -55,13 +58,19 @@ const model: BuildingDetail = {
         k,
         p,
         [
-          { l: 0.4, r: 5.33, goods: 'shelves', trim: 'enamel:#3b3f43', door: [4.55, 1.1], board: { low: 2.78, high: 3.62, tint: pearl } },
-          { l: 5.75, r: split - 0.21, goods: 'prints', trim: 'enamel:#cfd1d0', door: [9.9, 1.1], board: { low: 2.78, high: 3.62, tint: pearl } },
-          { l: split + 0.21, r: w - 0.4, goods: 'fashion', trim: 'enamel:#d9d8d2', door: [12.95, 0.95], board: { low: 2.78, high: 3.62, tint: pearl, text: 'BritishRedCross', ink: '#26282a', at: [14.1, 3.2, 2, 0.36] } },
+          { l: 0.4, r: 5.33, goods: 'clear', clearDoor: true, trim: 'enamel:#3b3f43', door: [4.55, 1.1], board: { low: 2.78, high: 3.62, tint: pearl, text: 'Deluna Café', ink: '#276c70', at: [2.865, 3.2, 2.7, 0.493], font: 'Georgia,serif' } },
+          { l: 5.75, r: split - 0.21, goods: 'clear', clearDoor: true, trim: 'enamel:#cfd1d0', door: [9.9, 1.1], board: { low: 2.78, high: 3.62, tint: pearl, text: 'Helen’s Hair & Nails', ink: '#664856', at: [8.23, 3.2, 3.758, 0.428] } },
+          { l: split + 0.21, r: w - 0.4, goods: 'clear', clearDoor: true, trim: 'enamel:#d9d8d2', door: [12.95, 0.95], board: { low: 2.78, high: 3.62, tint: pearl, text: 'BritishRedCross', ink: '#26282a', at: [14.1, 3.2, 2, 0.36] } },
         ],
         head,
         ink
       )
+      // Follow the black piers straight back from the three independent bays.
+      // Lettering on the two left boards is an estimate.
+      const cafe = p.grade(4.55) + 0.06, salon = p.grade(9.9) + 0.06, fashion = p.grade(12.95) + 0.06
+      k.at(0.4, cafe, 0, 0, () => deluna(k, 2.806 - cafe))
+      k.at(5.75, salon, 0, 0, () => helens(k, 2.806 - salon))
+      k.at(split + 0.21, fashion, 0, 0, () => redCrossFashion(k, w - split - 0.61, 2.806 - fashion))
       for (const [u, v] of [[0.36, 0.12], [0.12, 0.36]]) k.box(12.8, 3.2, 0.13, u, v, 0.012, 'enamel:#d8232a')
       side(k, r[2], r[3], (long) => backFront(k, long, base, 3.6, { every: 3.2 }))
       k.box(4, 9.35, -7, 2, 1, 1.4, 'metal:#a4a8a8')

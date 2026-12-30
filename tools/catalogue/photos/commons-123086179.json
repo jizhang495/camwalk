@@ -1,0 +1,59 @@
+{
+  "id": "commons-123086179",
+  "url": "https://commons.wikimedia.org/wiki/File:4-6_Trinity_Street,_Cambridge.jpg",
+  "page": 123086179,
+  "photographer": "Smb1001",
+  "date": "2022-09-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "d0527cdb5530dc6206aa02397d5b8f214cb8e20c5ff3d838a2d8d22ad652357d",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/4-6_Trinity_Street%2C_Cambridge.jpg/960px-4-6_Trinity_Street%2C_Cambridge.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-05/giles-co-576": {
+      "name": "Giles & Co, 4 Trinity Street",
+      "targets": [
+        "w1099847936"
+      ],
+      "cameraBlock": "B509",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The September 2022 photograph shows the mint shopfront beside the art gallery.",
+      "camera": {
+        "pos": [29.965,-193.1],
+        "view": [36.18,-196.94],
+        "heading": 58.28973898931366,
+        "pitch": 0.339,
+        "vfov": 61.34150199203795,
+        "zoom": 1.2938300393131013,
+        "viewSize": [960,720],
+        "eyeHeight": 1.68,
+        "eyeY": 5.849965714533449
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cac4b060e706ea64a3b9b201c97e9eb88378570894d894afd6b95c56a57fe1c2",
+          "elevation": 4.16996571453345,
+          "at": "2026-12-30T22:45:28.140Z"
+        },
+        {
+          "version": "after",
+          "sha256": "39accffa26697fa50b09f09314efe500025568bce7b95a929832d05874c5ed82",
+          "elevation": 4.16996571453345,
+          "at": "2026-12-30T22:47:24.657Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "3c724e668f1dc88c3f9371c7ea6bf70b84db12978106782f1aff464b2616ee4c",
+          "elevation": 4.16996571453345,
+          "at": "2026-12-30T23:46:17.761Z"
+        }
+      ],
+      "review": {
+        "observation": "Pale mint joinery, the recessed entrance, paired consoles and projecting sign follow the 2022 photograph of 4–6 Trinity Street. The lower windows have hooded tops in the photographed colours. The mug shelves, till and tapering sales floor are estimated."
+      }
+    }
+  }
+}

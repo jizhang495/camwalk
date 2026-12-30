@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "KFC",
@@ -9,9 +12,20 @@
       "name": "The Cambridge Building Society",
       "address": "4 St Andrew’s Street",
       "source": "https://www.openstreetmap.org/node/301281540"
+    },
+    {
+      "name": "The Cambridge",
+      "address": "4 St Andrew’s Street",
+      "source": "https://www.geograph.org.uk/photo/7662590"
     }
   ],
   "issues": [
-    "Confirm the shop widths beside the passage. The map nodes identify addresses but do not measure the glass bays."
+    "Confirm the shop widths beside the passage. The map nodes identify addresses but do not measure the glass bays.",
+    "The Cambridge — The white central door stiles and safety markings follow the 2023 street views. A forms counter, reception, timber screen, seating and advice desks are estimated. The fitted floor clears the slope beside the open carriageway.",
+    "KFC — The red glazed doors, checked safety strip, separate side door and posters follow the 2023 street photographs. Inside, the raised floor, ordering kiosk, chicken menus and pendant-lit seating are estimated."
+  ],
+  "photoViews": [
+    "commons-162666061#shop-windows-05/kfc-22",
+    "commons-165017041#shop-windows-05/the-cambridge-21"
   ]
 }

@@ -1,0 +1,50 @@
+{
+  "id": "ref-d334f672cd0f4e72",
+  "url": "https://camra.org.uk/pubs/kingston-arms-cambridge-131210",
+  "views": {
+    "shop-windows-05/the-kingston-arms-387": {
+      "name": "The Kingston Arms, 33 Kingston Street",
+      "targets": [
+        "w134125339"
+      ],
+      "cameraBlock": "B605",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1530.7,405.5],
+        "view": [1524.1,404.65],
+        "heading": 277.3386063362363,
+        "pitch": 0.147,
+        "vfov": 64.96770402176044,
+        "zoom": 1.2052115434697381,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 11.39781237721443
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f5d31bed24985ab5e38f693a8f6ef12b0fba0275fcfaf8203a389f02c24c8f50",
+          "elevation": 9.71781237721443,
+          "at": "2026-12-30T22:42:44.580Z"
+        },
+        {
+          "version": "after",
+          "sha256": "e29307e5e90806af07e6acd9e2e223bc5f43d3763f24259c394bda330e46e908",
+          "elevation": 9.71781237721443,
+          "at": "2026-12-30T22:50:31.019Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "4d46525e7519edbcc162962d6b74d8126fdd716e85276428dfbfa6e0ede9afa7",
+          "elevation": 9.71781237721443,
+          "at": "2026-12-30T23:43:57.577Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2023 view shows five arches, with panelled outer doors, three bar windows, paired lanterns and a projecting sign. Three upper sashes and the Bailey & Tebbutts lettering sit above the dark fascia. Arch dimensions, sign details and furnishings in the stepped bar room are estimated."
+      }
+    }
+  }
+}

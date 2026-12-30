@@ -1,0 +1,56 @@
+{
+  "id": "commons-13601590",
+  "url": "https://commons.wikimedia.org/wiki/File:Billy%27s_bike_and_skate_store,_Burleigh_Street_-_geograph.org.uk_-_919184.jpg",
+  "page": 13601590,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/919184"
+  ],
+  "photographer": "Keith Edkins",
+  "date": "2008-08-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "5f9c3e1b9c3211876d4ac78ba1e2ac4f164f91f6037f17ee5d50b9c1eb75f4cb",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/56/Billy%27s_bike_and_skate_store%2C_Burleigh_Street_-_geograph.org.uk_-_919184.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "shop-windows-05/cloud-9-55-ref": {
+      "name": "Cloud 9, 16 Burleigh Street",
+      "targets": [
+        "w1037950894"
+      ],
+      "cameraBlock": "B483",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "At centre-right, the narrow white bay between Billy’s and Sevenoaks shows Rococo below the Dental Surgery in 2008. The broad display, right doorway and single upper window are useful architectural evidence. The later Cheffins brochure shows Cloud 9’s black fascia.",
+      "camera": {
+        "pos": [1024.635,-242.567],
+        "view": [1034.005,-239.073],
+        "heading": 110.45009354658549,
+        "pitch": 0.058,
+        "vfov": 36.447991384318684,
+        "zoom": 2.330548282685992,
+        "viewSize": [640,480],
+        "eyeHeight": 1.68,
+        "eyeY": 9.603981341421607
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3dddd55077bb6df638de4b1df479cfc4c4cac34014f501ccbc02283fedc0078b",
+          "elevation": 7.923981341421607,
+          "at": "2026-12-30T23:39:24.227Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "1b76ab700dd3c449851f2a1e8a189486e802c37f3305d9cdc1f6a611c7efb50b",
+          "elevation": 7.923981341421607,
+          "at": "2026-12-30T23:48:22.244Z"
+        }
+      ],
+      "review": {
+        "observation": "The narrow rendered bay housed Rococo in 2008. The later Cheffins brochure shows Cloud 9’s black fascia. The lit polish arches, padded chairs, mirrors and manicure stations are estimates."
+      }
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "id": "commons-164784729",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Cricketers_-_geograph.org.uk_-_7651122.jpg",
+  "page": 164784729,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7651122"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2023-03-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "693d2200ca006911d10afa91f7e15d942e21b6f4b979ddb460156a4a7665f2b8",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/The_Cricketers_-_geograph.org.uk_-_7651122.jpg/960px-The_Cricketers_-_geograph.org.uk_-_7651122.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "shop-windows-05/the-cricketers-191": {
+      "name": "The Cricketers, 18 Melbourne Place",
+      "targets": [
+        "w171421239"
+      ],
+      "cameraBlock": "B522",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [824.306,-115.154],
+        "view": [825.973,-109.589],
+        "heading": 163.3243727617155,
+        "pitch": 0.137,
+        "vfov": 55.665746906965666,
+        "zoom": 1.4533433318311548,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.617218627572072
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "45a33741b4c6760e77c8cd7e38697f1e03cd9e94b217ed3ad2caef512f13b73b",
+          "elevation": 6.937218627572072,
+          "at": "2026-12-30T22:41:34.803Z"
+        },
+        {
+          "version": "after",
+          "sha256": "9c20a8030623656565899a6fea06470ccd9ebb092757e11019be2eeb498f6d8b",
+          "elevation": 6.937218627572072,
+          "at": "2026-12-30T22:49:14.254Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "d51ef9a06c9b5c4662deb9e117424d7156414a3cc34f3c934fc77b922427045e",
+          "elevation": 6.937218627572072,
+          "at": "2026-12-30T23:48:54.328Z"
+        }
+      ],
+      "review": {
+        "observation": "A warm transom and small paper notice mark the corner entrance. Inside, a green dado and gilded spire panel link the bar to the Thai dining room. Decor and table locations are estimated."
+      }
+    }
+  }
+}

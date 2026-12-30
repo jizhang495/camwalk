@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Six Bells",
@@ -11,11 +14,18 @@
       "address": "Corner of Mill Street and Covent Garden",
       "source": "https://camra.org.uk/pubs/six-bells-cambridge-131279",
       "windows": "Listed as open, last updated on 20 March 2026, with two bars, a modern extension and a garden behind. The page gives no view of the outside."
+    },
+    {
+      "name": "The Six Bells",
+      "address": "11 Covent Garden",
+      "source": "https://capturingcambridge.org/petersfield/covent-garden/six-bells/"
     }
   ],
   "issues": [
     "Colours, lettering and sign are estimates for today. The only clear view of the outside dates from the 1970s.",
     "Eaves, both ridges and the flat rooms behind follow the Environment Agency 1 metre survey of 11 December 2019. The windows of the extension are estimates.",
-    "The door is shown closed. There is no walk-in interior."
-  ]
+    "The door is shown closed. There is no walk-in interior.",
+    "The Six Bells — The Covent Garden sashes now overlook the fireplace, brass bell and pub mirror as well as the bar. A separate baize table sits under two lamps in the games room. Furnishings and room divisions are estimated against a historical exterior."
+  ],
+  "photoViews": ["ref-f08e62f99f8f1603#shop-windows-05/the-six-bells-90"]
 }

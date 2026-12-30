@@ -25,6 +25,7 @@ import {
   wall,
   type Quad,
 } from '../gwydirShopParts'
+import { bedouin, bedouinSign, bedouinWindow } from '../millBedouin'
 import { cresting, fascia, millGables } from '../millGables'
 import { shopRoof } from '../millParadeRoof'
 import type { Place } from '../placePainters'
@@ -98,14 +99,16 @@ function verge(k: Kit, w: number, eaves: number, ridge: number, out: number, pai
 // The brown gable with the carved shopfront.
 function brown(k: Kit, site: Feature) {
   const [p0, p1, p2, p3] = site.points as Quad
-  const wood = '#6b4327',
-    dark = '#4a2d1b',
+  const wood = '#8a543e',
+    dark = '#553627',
     plaster = 'matte:#e9e0cc'
   const eaves = 6.2,
     ridge = 9.3,
     top = 2.7
   wall(k, site, p1, p2, (w, foot) => {
     const floor = step(k, site, w / 2)
+    const left: Vec2 = [0.36, 2.2],
+      right: Vec2 = [3.58, w - 0.36]
     shopfront(k, {
       span: [0.04, w - 0.04],
       floor,
@@ -114,19 +117,24 @@ function brown(k: Kit, site: Feature) {
       board: 0.55,
       paint: wood,
       shade: dark,
+      fascia: '#b39159',
       transom: 2.1,
-      seed: 2,
+      room: [0.14, w - 0.14],
+      depth: 4,
       back: '#7c5f47',
       bays: [
-        { at: [0.36, 2.2], stock: 'cafe', cols: 3 },
+        { at: left, cols: 3 },
         { at: [2.36, 3.42], solid: '#54301c' },
-        { at: [3.58, w - 0.36], stock: 'cafe', cols: 3 },
+        { at: right, cols: 3 },
       ],
     })
-    // Carving along the board.
-    for (let i = 0; i < 9; i++)
-      k.cyl(0.75 + i * 0.54, top + 0.28, 0.13, 0.13, 0.13, 0.05, '#8a5a35', 8, Math.PI / 2)
-    facade(k, [0, w], [top, eaves], plaster, [
+    for (const [i, [a, b]] of [left, right].entries())
+      k.at((a + b) / 2, floor, 0, 0, () => bedouinWindow(k, b - a, i ? 1 : -1, top - floor))
+    k.at(w / 2, floor + 0.01, 0, 0, () => bedouin(k, w - 0.28, top - floor - 0.01))
+    bedouinSign(k, w, top)
+    // N Chadwick's 2021 view shows red brick surrounding the bay.
+    // Only the triangular gable above is rendered.
+    facade(k, [0, w], [top, eaves], 'brick:#f2e1cd', [
       { x: 0.85, y: 4.1, w: 0.62, h: 1.35, arch: 0.31, cols: 1, frame: wood, head: wood },
     ])
     sheet(

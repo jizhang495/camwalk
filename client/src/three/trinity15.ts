@@ -1,6 +1,7 @@
 import { masonry, opening, panel, sheet, stroke, type Point } from './blocks/botolphMasonry'
 import type { Kit } from './kit'
 import { limestone } from './limestone'
+import { bistro, lining } from './blocks/displayJoinery'
 
 // No. 15, east side. Magnus Manske, 15 and 16–16A Trinity Street, 27 August
 // 2016 (Commons). Retain the building and joinery, with the restaurant name
@@ -27,16 +28,6 @@ function head(k: Kit, x: number, y: number, w: number, h: number) {
     sheet(k, point(inset, 0), point(i + 0.967, 0), point(i + 0.967, 1), point(inset, 1), shades[i % 5], 0.76, 1)
   }
   k.box(x, y - 0.011, 0.088, w, 0.023, 0.058, '#56372c')
-}
-
-// The opposite frontage runs from (48.34, -303.9) to (48.89, -292.68).
-// Give the door and the display the measured gap and a continuous origin.
-function glazing(k: Kit, l: number, r: number, lo: number, hi: number, z: number, tint: string) {
-  const uv = (u: number): [number, number] => [u - 3.33, 6.31 - 0.055 * u]
-  const a = uv(l)
-  const b = uv(r)
-  k.tri([l, lo, z], [r, lo, z], [r, hi, z], tint, [a, b, b], [0.94, 1, 0.72])
-  k.tri([l, lo, z], [r, hi, z], [l, hi, z], tint, [a, b, a], [0.94, 0.72, 0.63])
 }
 
 function sash(k: Kit, x: number, sill: number, lintel: number, w: number, bay: number) {
@@ -231,8 +222,10 @@ function door(k: Kit) {
       k.tri([u, lip, toe], [u, top, z], [u, top, 0], stone)
     }
   }
-  panel(k, x, 1.797, 0.036, 1.29, 2.707, joinery)
-  glazing(k, x - 0.451, x + 0.451, 1.05, 2.966, 0.048, 'streetWindow:#544b40')
+  panel(k, x, 0.747, 0.036, 1.29, 0.606, joinery)
+  panel(k, x, 3.057, 0.036, 1.29, 0.186, joinery)
+  for (const s of [-1, 1]) k.box(x + s * 0.496, 2.008, 0.036, 0.101, 1.922, 0.041, joinery)
+  panel(k, x, 2.008, 0.048, 0.906, 1.916, 'plateGlass:#b1c5c6')
   for (const s of [-1, 1]) {
     k.box(x + s * 0.589, 1.805, 0.088, 0.146, 2.718, 0.147, joinery)
     k.box(x + s * 0.58, 1.85, 0.17, 0.063, 2.222, 0.024, edge)
@@ -391,9 +384,9 @@ function display(k: Kit, x: number, w: number) {
     r = x + w / 2
   const oak = '#886144'
   const frame = '#433431'
-  // Keep the reflected opposite houses moving across the dark recess
-  // behind the table and counter. The outer sheet catches the grazing sky.
-  glazing(k, l, r, 0.856, 3.146, 0.026, 'streetWindow:#393336')
+  // Recess the pendant lights, tea table and pie dresser behind the
+  // sill. The floor under the raised bay steps down to the dining room.
+  k.box(x, 0.596, -0.598, w, 0.304, 1.218, '#785137')
   for (const [u, y] of [
     [l + 0.734, 2.626],
     [x + 0.246, 2.731],
@@ -414,96 +407,115 @@ function display(k: Kit, x: number, w: number) {
     k.box(u, y - 0.143, 0.069, 0.281, 0.016, 0.075, brass)
     k.box(u, y - 0.159, 0.069, 0.219, 0.019, 0.052, '!#ffdeaa')
   }
-  // Dining bay with two spindle backs and a two-tier afternoon tea stand.
-  const table = l + 0.815
-  for (const [u, slant] of [
-    [table - 0.535, -0.061],
-    [table + 0.44, 0.086],
-  ]) {
-    for (const offset of [-0.123, -0.047, 0.047, 0.123])
-      stroke(
-        k,
-        u + offset,
-        1.186,
-        u + offset + slant,
-        1.759,
-        0.044,
-        Math.abs(offset) > 0.1 ? 0.028 : 0.016,
-        oak
-      )
-    for (const s of [-1, 1]) stroke(k, u + s * 0.109, 1.201, u + s * 0.145, 0.89, 0.044, 0.023, oak)
-    k.box(u, 1.188, 0.055, 0.318, 0.043, 0.043, frame)
-    k.box(u + slant, 1.748, 0.057, 0.291, 0.075, 0.048, oak)
-  }
-  k.box(table, 1.182, 0.072, 0.082, 0.589, 0.054, frame)
-  k.box(table, 1.473, 0.079, 0.872, 0.053, 0.082, oak)
-  panel(k, table, 1.494, 0.123, 0.866, 0.011, '#cbab83')
-  for (const u of [table - 0.295, table + 0.241]) tea(k, u, 1.5)
-  k.box(table - 0.03, 1.674, 0.073, 0.016, 0.352, 0.023, brass)
-  for (const [y, n] of [
-    [1.568, 3],
-    [1.719, 2],
-  ]) {
-    k.box(table - 0.03, y, 0.076, n * 0.092, 0.018, 0.086, '#ddcfb2')
-    for (let i = 0; i < n; i++)
-      k.cyl(table - 0.03 + (i - (n - 1) / 2) * 0.082, y + 0.034, 0.077, 0.036, 0.036, 0.051, '#dba264', 8)
-  }
-  // Dresser behind the pie counter. Leave the middle pane open above
-  // the display for the reflected street and the pendant lights.
-  const counter = r - 0.965
-  for (const s of [-1, 1]) k.box(counter + s * 0.716, 1.969, 0.051, 0.037, 0.904, 0.043, frame)
-  for (const y of [1.912, 2.354]) k.box(counter, y, 0.065, 1.498, 0.042, 0.079, oak)
-  for (const [offset, h, colour] of [
-    [-0.589, 0.204, '#406366'],
-    [-0.456, 0.242, '#926247'],
-    [-0.261, 0.163, '#345647'],
-    [0.568, 0.226, '#75462a'],
-  ] as const) {
-    const a = counter + offset
-    k.cyl(a, 1.933 + h / 2, 0.079, 0.039, 0.039, h, colour, 8)
-    k.cyl(a, 1.953 + h, 0.079, 0.039, 0.039, 0.042, brass, 8)
-    panel(k, a, 1.931 + h * 0.53, 0.121, 0.053, 0.071, '#e3cfa7')
-  }
-  for (const [u, n] of [
-    [counter + 0.069, 4],
-    [counter + 0.317, 2],
-  ]) {
-    for (let i = 0; i < n; i++) {
-      k.box(u, 1.949 + i * 0.032, 0.078, 0.154, 0.032, 0.061, '#aaa69a')
-      panel(k, u, 1.957 + i * 0.032, 0.112, 0.172, 0.014, '#e9d6bf')
+  const table = l + 0.89
+  k.at(table, 0.75, -0.618, 0, () => bistro(k, oak, '#466157'))
+  k.at(0, 0, -0.694, 0, () => {
+    tea(k, table - 0.221, 1.5)
+    k.box(table - 0.03, 1.674, 0.073, 0.016, 0.352, 0.023, brass)
+    for (const [y, n] of [
+      [1.568, 3],
+      [1.719, 2],
+    ]) {
+      k.box(table - 0.03, y, 0.076, n * 0.092, 0.018, 0.086, '#ddcfb2')
+      for (let i = 0; i < n; i++)
+        k.cyl(table - 0.03 + (i - (n - 1) / 2) * 0.082, y + 0.034, 0.077, 0.036, 0.036, 0.051, '#dba264', 8)
     }
-    tea(k, u, 1.933 + n * 0.032)
-  }
-  panel(k, counter, 1.204, 0.074, 1.824, 0.64, '#41564f', 0.36, 0.91)
-  for (const s of [-1, 1]) {
-    const u = counter + s * 0.444
-    panel(k, u, 1.184, 0.082, 0.743, 0.446, '#2d433d', 0.87, 0.45)
-    panel(k, u, 1.411, 0.086, 0.75, 0.013, '#8e9070')
-  }
-  k.box(counter, 1.506, 0.077, 1.849, 0.071, 0.089, oak)
-  for (const [u, y, n] of [
-    [counter - 0.451, 1.553, 3],
-    [counter + 0.351, 1.661, 2],
-  ]) {
-    if (y > 1.6) k.box(u, 1.596, 0.072, 0.32, 0.109, 0.072, frame)
-    k.box(u, y, 0.076, n * 0.224, 0.023, 0.085, '#c2b7a0')
-    for (let i = 0; i < n; i++)
-      pie(k, u + (i - (n - 1) / 2) * 0.216, y + 0.012, 0.16 + 0.021 * (i % 2), i % 2 ? '#bc6b31' : '#da8b43')
-  }
-  for (const [u, y] of [
-    [counter - 0.059, 1.552],
-    [counter + 0.701, 1.574],
-  ]) {
-    k.box(u, (1.541 + y) / 2, 0.104, 0.083, y - 1.541, 0.042, brass)
-    panel(k, u, y + 0.039, 0.123, 0.132, 0.089, '#d6bf91')
-    for (const v of [0.028, 0.055]) panel(k, u, y + v, 0.126, 0.078, 0.007, frame)
-  }
+  })
+  k.at(0, 0, -0.301, 0, () => {
+    const counter = r - 0.965
+    k.box(counter, 1.126, -0.231, 1.824, 0.751, 0.597, '#41564f')
+    k.box(counter, 1.506, -0.235, 1.849, 0.071, 0.624, oak)
+    for (const s of [-1, 1]) k.box(counter + s * 0.716, 1.969, 0.051, 0.037, 0.904, 0.043, frame)
+    for (const y of [1.912, 2.354]) k.box(counter, y, 0.065, 1.498, 0.042, 0.079, oak)
+    for (const [offset, h, colour] of [
+      [-0.589, 0.204, '#406366'],
+      [-0.456, 0.242, '#926247'],
+      [-0.261, 0.163, '#345647'],
+      [0.568, 0.226, '#75462a'],
+    ] as const) {
+      const a = counter + offset
+      k.cyl(a, 1.933 + h / 2, 0.079, 0.039, 0.039, h, colour, 8)
+      k.cyl(a, 1.953 + h, 0.079, 0.039, 0.039, 0.042, brass, 8)
+      panel(k, a, 1.931 + h * 0.53, 0.121, 0.053, 0.071, '#e3cfa7')
+    }
+    for (const [u, n] of [
+      [counter + 0.069, 4],
+      [counter + 0.317, 2],
+    ]) {
+      for (let i = 0; i < n; i++) {
+        k.box(u, 1.949 + i * 0.032, 0.078, 0.154, 0.032, 0.061, '#aaa69a')
+        panel(k, u, 1.957 + i * 0.032, 0.112, 0.172, 0.014, '#e9d6bf')
+      }
+      tea(k, u, 1.933 + n * 0.032)
+    }
+    panel(k, counter, 1.204, 0.074, 1.824, 0.64, '#41564f', 0.36, 0.91)
+    for (const s of [-1, 1]) {
+      const u = counter + s * 0.444
+      panel(k, u, 1.184, 0.082, 0.743, 0.446, '#2d433d', 0.87, 0.45)
+      panel(k, u, 1.411, 0.086, 0.75, 0.013, '#8e9070')
+    }
+    for (const [u, y, n] of [
+      [counter - 0.451, 1.553, 3],
+      [counter + 0.351, 1.661, 2],
+    ]) {
+      if (y > 1.6) k.box(u, 1.596, 0.072, 0.32, 0.109, 0.072, frame)
+      k.box(u, y, 0.076, n * 0.224, 0.023, 0.085, '#c2b7a0')
+      for (let i = 0; i < n; i++)
+        pie(k, u + (i - (n - 1) / 2) * 0.216, y + 0.012, 0.16 + 0.021 * (i % 2), i % 2 ? '#bc6b31' : '#da8b43')
+    }
+    for (const [u, y] of [
+      [counter - 0.059, 1.552],
+      [counter + 0.701, 1.574],
+    ]) {
+      k.box(u, (1.541 + y) / 2, 0.104, 0.083, y - 1.541, 0.042, brass)
+      panel(k, u, y + 0.039, 0.123, 0.132, 0.089, '#d6bf91')
+      for (const v of [0.028, 0.055]) panel(k, u, y + v, 0.126, 0.078, 0.007, frame)
+    }
+  })
   panel(k, x, 1.988, 0.131, w, 2.305, 'plateGlass:#b4c3cd')
 }
 
 function restaurant(k: Kit, w: number) {
   const x = w * 0.605
   const span = w * 0.57
+  k.at(3.129, 0.448, 0, 0, () => {
+    lining(k, 5.849, 2.698, 6.612, '#d4bea1', 'wood:#9e774e')
+    for (const s of [-1, 1]) {
+      k.box(s * 2.55, 0.237, -3.591, 0.594, 0.474, 4.238, '#4f6658')
+      k.box(s * 2.768, 0.831, -3.591, 0.178, 0.719, 4.238, '#40564c')
+      for (const z of [-2.155, -3.576, -4.997]) {
+        const u = s * 1.932
+        k.box(u, 0.371, z, 0.102, 0.742, 0.102, joinery)
+        k.box(u, 0.757, z, 0.795, 0.061, 0.772, '#945d39')
+        k.at(u, 0.788, z, 0, () => {
+          tea(k, -0.197, 0)
+          tea(k, 0.197, 0)
+          pie(k, 0, 0, 0.161, '#c37e3f')
+        })
+        const seat = s * 1.289
+        k.box(seat, 0.247, z, 0.354, 0.494, 0.408, '#6e4735')
+        k.box(seat - s * 0.176, 0.698, z, 0.072, 0.43, 0.406, '#8e5440')
+        k.box(u, 2.442, z, 0.013, 0.511, 0.013, brass)
+        k.cyl(u, 2.107, z, 0.065, 0.151, 0.158, '#ae8351', 9)
+        k.ball(u, 2.031, z, 0.091, 0.088, 0.091, '!#ffdfa7')
+      }
+    }
+    // Panelled rear wall and matching brass-framed mirrors either side of the menu.
+    k.box(0, 0.558, -6.515, 5.764, 1.116, 0.102, '#40564c')
+    k.box(0, 1.131, -6.489, 5.764, 0.048, 0.154, 'wood:#805636')
+    for (const s of [-1, 1]) {
+      const u = s * 1.728
+      k.box(u, 1.719, -6.516, 1.35, 1.085, 0.077, 'wood:#805636')
+      panel(k, u, 1.719, -6.474, 1.267, 1.019, brass)
+      panel(k, u, 1.719, -6.471, 1.207, 0.959, 'glass:#69766b')
+      for (let j = 0; j < 3; j++) k.box(s * (0.905 + 0.807 * j), 0.557, -6.453, 0.054, 1.103, 0.034, '#567366')
+    }
+    k.box(0, 1.447, -6.421, 1.342, 1.509, 0.077, '#805636')
+    k.box(0, 1.447, -6.373, 1.217, 1.394, 0.027, '#293a34')
+    k.sign(0, 1.829, -6.354, 0.851, 0.184, 'PIES', 'transparent', white, 0, { border: false })
+    for (let i = 0; i < 5; i++)
+      k.box(0, 1.56 - 0.142 * i, -6.349, 0.774 - 0.115 * (i % 3), 0.016, 0.009, '#d9cbb4')
+  })
   display(k, x, span)
   for (const s of [-1, 1]) k.box(x + (s * span) / 2, 2.416, 0.112, 0.084, 3.275, 0.126, joinery)
   k.box(x, 0.854, 0.107, span + 0.154, 0.102, 0.202, joinery)

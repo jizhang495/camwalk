@@ -2357,6 +2357,7 @@
     "type": "Feature",
     "id": "B543",
     "properties": {
+      "photoViews": ["ref-134c4b1d2437ac70#shop-windows-05/tesco-express-178"],
       "name": "St Matthew's Primary School",
       "category": "school",
       "description": "The main school, hall and east schoolroom form a school complex with some adjoining terraces.",
@@ -2802,7 +2803,7 @@
     "type": "Feature",
     "id": "B563",
     "properties": {
-      "photoViews": ["ref-5a0e7df62d8ed86b#shop-windows-05/annet-nails-with-soul-394"],
+      "photoViews": ["ref-0e73dfeb40de188f#shop-windows-05/the-geldart-389","ref-5a0e7df62d8ed86b#shop-windows-05/annet-nails-with-soul-394"],
       "name": "Beehive Centre",
       "category": "residential",
       "description": "Homes and shops near the Beehive Centre. Cambridge Maths School is separate.",
@@ -3384,7 +3385,7 @@
     "type": "Feature",
     "id": "B574",
     "properties": {
-      "photoViews": ["commons-13534520#horizon/gwydir","commons-13534520#masonry/gwydir","commons-152144923#streets-m/mu04","commons-152144923#streets-m/mu04-4x"],
+      "photoViews": ["commons-13534520#horizon/gwydir","commons-13534520#masonry/gwydir","commons-152144923#streets-m/mu04","commons-152144923#streets-m/mu04-4x","commons-158389731#shop-windows-05/the-cambridge-blue-386","commons-191925149#shop-windows-05/the-alexandra-arms-390"],
       "name": "Sturton Street · Gwydir Street",
       "category": "residential",
       "buildings": {
@@ -3552,7 +3553,7 @@
     "type": "Feature",
     "id": "B575",
     "properties": {
-      "photoViews": ["commons-152144923#streets-m/mu04","commons-152144923#streets-m/mu04-4x","ref-5a0e7df62d8ed86b#shop-windows-05/annet-nails-with-soul-394"],
+      "photoViews": ["commons-136710635#shop-windows-05/the-petersfield-388","commons-152144923#streets-m/mu04","commons-152144923#streets-m/mu04-4x","ref-0e73dfeb40de188f#shop-windows-05/the-geldart-389","ref-5a0e7df62d8ed86b#shop-windows-05/annet-nails-with-soul-394"],
       "name": "Hooper Street · Sleaford Street",
       "category": "residential",
       "buildings": {
@@ -3715,7 +3716,7 @@
     "type": "Feature",
     "id": "B576",
     "properties": {
-      "photoViews": ["commons-132432767#photo-first/p032","commons-170862667#shop-windows-05/cromwell-newsagents-522"],
+      "photoViews": ["commons-132432767#photo-first/p032","commons-170862667#shop-windows-05/cromwell-newsagents-522","commons-170862667#shop-windows-05/cromwell-takeaway-524","commons-170862667#shop-windows-05/cromwell-takeaway-524-ref","commons-170862667#shop-windows-05/wardrobe-523"],
       "name": "Cromwell Road",
       "category": "residential",
       "description": "Pairs of houses and terraced rows are common around Cromwell Road. Median house footprints range from 39 to 43 m² across the original blocks.",
@@ -3933,7 +3934,7 @@
     "type": "Feature",
     "id": "B586",
     "properties": {
-      "photoViews": ["commons-13534520#horizon/gwydir","commons-13534520#masonry/gwydir","commons-137274790#landmarks/p049","commons-137274790#landmarks/p049-1x","commons-137274790#landmarks/p049-4x","commons-137274790#landmarks/p049-display","commons-137274790#photo-first/p049","commons-151156772#shop-windows-05/international-food-store-334","geograph-664222#pilot/gw-shop","ref-752ffa7f6abc88ed#pilot/gw-04","ref-e8348abe6e6005fa#pilot/gw-02"],
+      "photoViews": ["commons-129001816#shop-windows-05/hot-numbers-coffee-391","commons-13534520#horizon/gwydir","commons-13534520#masonry/gwydir","commons-137274790#landmarks/p049","commons-137274790#landmarks/p049-1x","commons-137274790#landmarks/p049-4x","commons-137274790#landmarks/p049-display","commons-137274790#photo-first/p049","commons-151156772#shop-windows-05/international-food-store-334","commons-152690578#shop-windows-05/cam-cycles-332","commons-152690578#shop-windows-05/hungarian-soul-333","commons-152690590#shop-windows-05/bacchanalia-331","commons-152690590#shop-windows-05/hungrill-330","commons-152690618#shop-windows-05/mazah-at-eighty-six-329","commons-152690698#shop-windows-05/rubiaceae-coffee-328","commons-152690698#shop-windows-05/small-green-327","commons-152690722#shop-windows-05/sainsburys-local-326","commons-152690905#shop-windows-05/layali-beirut-324","commons-152690948#shop-windows-05/pieros-hairdressing-323","commons-157510589#shop-windows-05/bedouin-335","commons-158389731#shop-windows-05/the-cambridge-blue-386","commons-191925149#shop-windows-05/the-alexandra-arms-390","geograph-664222#pilot/gw-shop","ref-008f0649058a73a2#shop-windows-05/the-hive-392","ref-21f3352b18c7240d#shop-windows-05/cambs-antiques-centre-393","ref-752ffa7f6abc88ed#pilot/gw-04","ref-e57c2fc711905bcb#shop-windows-05/dz-barber-studio-325","ref-e8348abe6e6005fa#pilot/gw-02"],
       "name": "Gwydir Street · Ditchburn Place",
       "category": "residential",
       "description": "Terraces on Gwydir and Norfolk streets surround the Enterprise Centre. Check the workshop and Mill Road frontages.",
@@ -4153,7 +4154,7 @@
     "type": "Feature",
     "id": "B598",
     "properties": {
-      "photoViews": ["commons-151157248#streets-n/nu05","commons-151157248#streets-n/nu05-4x"],
+      "photoViews": ["commons-151157248#shop-windows-05/mr-taco-321","commons-151157248#streets-n/nu05","commons-151157248#streets-n/nu05-4x","commons-152690948#shop-windows-05/carlos-bbq-322"],
       "name": "Perowne Street · Mill Road",
       "category": "residential",
       "buildings": {
@@ -4169,7 +4170,7 @@
     "type": "Feature",
     "id": "B599",
     "properties": {
-      "photoViews": ["commons-13509284#architecture/a11","commons-139829815#finishes/f11","commons-139829815#finishes/fb-passage","ref-85c61381abf129f7#heldout-100/r-e07","ref-c9f8a0a7bdf56aac#heldout-100/r-e07-support-1"],
+      "photoViews": ["commons-13509284#architecture/a11","commons-13509284#shop-windows-05/the-empress-525","commons-139829815#finishes/f11","commons-139829815#finishes/fb-passage","ref-85c61381abf129f7#heldout-100/r-e07","ref-c9f8a0a7bdf56aac#heldout-100/r-e07-support-1"],
       "name": "Ross Street near Thoday Street",
       "category": "residential",
       "description": "Terraced rows and pairs of houses are common around Ross Street. Median house footprints range from 38 to 48 m² across the original blocks.",
@@ -4444,6 +4445,7 @@
     "type": "Feature",
     "id": "B602",
     "properties": {
+      "photoViews": ["commons-170862667#shop-windows-05/cromwell-takeaway-524-ref"],
       "name": "Sedgwick Street near Catharine Street",
       "category": "residential",
       "description": "Terraced rows are common around Sedgwick Street. Median house footprints range from 34 to 40 m² across the original blocks.",
@@ -4589,6 +4591,7 @@
     "type": "Feature",
     "id": "B605",
     "properties": {
+      "photoViews": ["commons-136710635#shop-windows-05/the-petersfield-388","commons-168713868#shop-windows-05/the-kingston-arms-387-ref","ref-d334f672cd0f4e72#shop-windows-05/the-kingston-arms-387"],
       "name": "Ironworks development",
       "category": "residential",
       "buildings": {
@@ -4641,6 +4644,7 @@
     "type": "Feature",
     "id": "B606",
     "properties": {
+      "photoViews": ["commons-129001816#shop-windows-05/hot-numbers-coffee-391","commons-168713868#shop-windows-05/the-kingston-arms-387-ref","ref-d334f672cd0f4e72#shop-windows-05/the-kingston-arms-387"],
       "name": "Kingston Street · Mill Road",
       "category": "residential",
       "buildings": {
@@ -4718,7 +4722,7 @@
     "type": "Feature",
     "id": "B610",
     "properties": {
-      "photoViews": ["commons-168363680#shop-windows-05/vinery-road-post-office-526"],
+      "photoViews": ["commons-168363680#shop-windows-05/attention-2-detail-527","commons-168363680#shop-windows-05/vinery-road-post-office-526"],
       "name": "Wycliffe Road · Coldhams Lane",
       "category": "residential",
       "description": "The homes around Wycliffe Road and Coldhams Lane are grouped separately from St Philip's CofE Aided Primary School.",
@@ -5228,7 +5232,7 @@
     "type": "Feature",
     "id": "B637",
     "properties": {
-      "photoViews": ["commons-13509284#architecture/a11"],
+      "photoViews": ["commons-13509284#architecture/a11","commons-13509284#shop-windows-05/the-empress-525"],
       "name": "Thoday Street · Catharine Street",
       "category": "residential",
       "buildings": {

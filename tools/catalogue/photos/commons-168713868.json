@@ -1,0 +1,56 @@
+{
+  "id": "commons-168713868",
+  "url": "https://commons.wikimedia.org/wiki/File:Kingston_Arms_-_geograph.org.uk_-_7845178.jpg",
+  "page": 168713868,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7845178"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2023-07-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "f8f4527444610233feea7b30e37e2d5cbfc557fcf2c40a2afeb7070a9942b1ca",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Kingston_Arms_-_geograph.org.uk_-_7845178.jpg/960px-Kingston_Arms_-_geograph.org.uk_-_7845178.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "shop-windows-05/the-kingston-arms-387-ref": {
+      "name": "The Kingston Arms, 33 Kingston Street",
+      "targets": [
+        "w134125339"
+      ],
+      "cameraBlock": "B605",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "Kingston Arms in July 2023, from the opposite pavement looking southwest, with parked car partially obscuring the lower windows. Five white arches, including two end doorways, frame the black ground floor beneath three sashes and a brewery advert on cream brick.",
+      "camera": {
+        "pos": [1531.099,402.461],
+        "view": [1524.316,403.884],
+        "heading": 258.1517903411245,
+        "pitch": 0.1719,
+        "vfov": 63.569987558424735,
+        "zoom": 1.238295781917927,
+        "viewSize": [960,641],
+        "eyeHeight": 1.68,
+        "eyeY": 11.380065434515478
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "95665248bc2e3e981f2335c7a53d1cff6a6ff52b30cd2c83325183bb1feaf0cc",
+          "elevation": 9.700065434515478,
+          "at": "2026-12-30T23:39:42.884Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "b59c41dc2b102ce4a88573083c1323a50d6cb2321175c2437ffdd28c3b7b8935",
+          "elevation": 9.700065434515478,
+          "at": "2026-12-30T23:43:58.439Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2023 view shows five arches, with panelled outer doors, three bar windows, paired lanterns and a projecting sign. Three upper sashes and the Bailey & Tebbutts lettering sit above the dark fascia. Arch dimensions, sign details and furnishings in the stepped bar room are estimated."
+      }
+    }
+  }
+}

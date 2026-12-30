@@ -1,0 +1,62 @@
+{
+  "id": "commons-124939831",
+  "url": "https://commons.wikimedia.org/wiki/File:Waitrose_-_geograph.org.uk_-_3951708.jpg",
+  "page": 124939831,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3951708"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2014-02-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "1d5df9792b1c85c5c08f1e6f133697befb8a50d1611255e5376b7c276089851c",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Waitrose_-_geograph.org.uk_-_3951708.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "shop-windows-05/little-waitrose-109": {
+      "name": "Little Waitrose, 6–8 Fitzroy Street",
+      "targets": [
+        "w93900073"
+      ],
+      "cameraBlock": "B483",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [841.135,-301.68],
+        "view": [839.893,-292.248],
+        "heading": 187.50151452666518,
+        "pitch": 0,
+        "vfov": 58.864393947719364,
+        "zoom": 1.359998516209479,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 7.208687472641472
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fcbf27d87f5d880777ea52bd78811b68ce02f0e7a55083df4bad7304877f846e",
+          "elevation": 5.528687472641472,
+          "at": "2026-12-30T22:42:33.040Z"
+        },
+        {
+          "version": "after",
+          "sha256": "31809dd1d0672757a5cc9780d6ba0e637874822896df109818f86ccfa99b9218",
+          "elevation": 5.528687472641472,
+          "at": "2026-12-30T22:50:18.743Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "d5e2faf77174c8d1b2c16a0e6bace596076bc4960e0542b9466ce215d145b7ca",
+          "elevation": 5.528687472641472,
+          "at": "2026-12-30T23:49:15.981Z"
+        }
+      ],
+      "review": {
+        "observation": "Lime bands on the glass and pale lettering on the stone follow the 2014 photograph. The bakery follows https://waitrosememorystore.org.uk/content/new-contributions/fitzroy-street-cambridge-opening. Bread shelves, produce trays and checkout positions are estimates."
+      }
+    }
+  }
+}

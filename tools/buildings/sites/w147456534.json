@@ -1,5 +1,51 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "photoViews": [
-    "commons-166183733#collegelanes/ix-sussex"
+    "commons-138260687#shop-windows-05/trotter-deane-171",
+    "commons-166183733#collegelanes/ix-sussex",
+    "commons-166183733#shop-windows-05/bravissimo-170",
+    "commons-166183733#shop-windows-05/cambridge-framing-centre-169",
+    "commons-182843125#shop-windows-05/cambridge-framing-centre-169-ref",
+    "geograph-8212145#shop-windows-05/lucy-yak-172"
+  ],
+  "frontages": [
+    {
+      "name": "Cambridge Framing Centre",
+      "address": "20 Sussex Street",
+      "source": "https://www.cambridgeframingcentre.co.uk/contact-us"
+    },
+    {
+      "name": "Bravissimo",
+      "address": "17–19 Sussex Street",
+      "source": "https://www.bravissimo.com/shops/cambridge/"
+    },
+    {
+      "name": "Trotter & Deane",
+      "address": "15–16 Sussex Street",
+      "source": "https://commons.wikimedia.org/wiki/File:Trotter_%5E_Deane_-_geograph.org.uk_-_5503368.jpg"
+    },
+    {
+      "name": "Lucy & Yak",
+      "address": "13 Sussex Street",
+      "source": "https://www.geograph.org.uk/photo/8212145"
+    }
+  ],
+  "issues": [
+    "Cambridge Framing Centre — John Sutton’s December 2025 Sussex Street view shows the pale lowercase sign, arched silver mirror, small frames and grilles. Other displays, the cutting bench, flat files and moulding samples are estimates.",
+    "Bravissimo — The circular Bravissimo sign remains above lingerie forms, folded stock and brass stands. A rose fitting curtain sits behind the till. The fit-out and door position clear of the column are estimated.",
+    "Trotter & Deane — The dark joinery and circular initials sign follow the Sussex Street photograph. Collared shirts, suited forms, folded garments and a neckwear wall interpret the tailor’s range. Fit-out and dimensions are estimated.",
+    "Lucy & Yak — The Roundhouse view shows Lucy & Yak’s pink frontage, projecting box, grilles and bright floral backdrop. The dungarees, tables and rails are inferred. The door sits beyond the bridge pier."
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/8222292",
+      "description": "John Sutton’s December 2025 photograph shows the Cambridge Framing Centre window at the right edge."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5716543",
+      "description": "The circular initials and dark joinery of Trotter & Deane on Sussex Street."
+    }
   ]
 }

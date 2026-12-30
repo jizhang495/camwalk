@@ -361,12 +361,13 @@ export type Leaf = {
   over?: number
   kind?: 'panels' | 'glazed' | 'boards' | 'plain'
   step?: string | false
+  glass?: string
 }
 /** Door in its frame at the back of an opening. */
 export function door(
   k: Kit,
   o: Opening,
-  { paint, frame = '#efece2', over = 0, kind = 'panels', step = '#a9a397' }: Leaf
+  { paint, frame = '#efece2', over = 0, kind = 'panels', step = '#a9a397', glass }: Leaf
 ) {
   const { x, w, low, top, deep, round } = o
   const z = -deep,
@@ -375,12 +376,22 @@ export function door(
   for (const s of [-1, 1]) k.box(x + s * (w / 2 - f / 2), (low + top) / 2, z + 0.045, f, top - low, 0.09, frame)
   k.box(x, head - 0.03, z + 0.045, w - 2 * f, 0.06, 0.09, frame)
   if (over) {
-    sheet(k, x - w / 2 + f, x + w / 2 - f, head, top - (round ? 0 : 0.05), z + 0.012, room(x))
+    sheet(k, x - w / 2 + f, x + w / 2 - f, head, top - (round ? 0 : 0.05), z + 0.012, glass ?? room(x))
     if (!round) k.box(x, top - 0.025, z + 0.045, w - 2 * f, 0.05, 0.09, frame)
   }
   const inner = w - 2 * f - 0.02,
     high = head - 0.06 - low
-  k.box(x, low + high / 2, z + 0.02, inner, high, 0.045, paint)
+  const glazed = glass && kind === 'glazed'
+  if (glazed) {
+    const bottom = low + high * 0.5 + 0.014,
+      top = low + high - 0.122
+    k.box(x, (bottom + low) / 2, z + 0.02, inner, bottom - low, 0.045, paint)
+    k.box(x, top + 0.061, z + 0.02, inner, 0.122, 0.045, paint)
+    for (const side of [-1, 1])
+      k.box(x + side * (inner / 2 - 0.037), (bottom + top) / 2, z + 0.02, 0.074, top - bottom, 0.045, paint)
+    k.box(x, (bottom + top) / 2, z + 0.02, 0.145, top - bottom, 0.045, paint)
+    sheet(k, x - inner / 2, x + inner / 2, bottom, top, z + 0.006, glass)
+  } else k.box(x, low + high / 2, z + 0.02, inner, high, 0.045, paint)
   const dark = dim(paint, 0.62),
     lit = dim(paint, 1.22)
   const field = (l: number, r: number, a: number, b: number, tint = paint) => {
@@ -393,7 +404,7 @@ export function door(
         half = inner / 4 - 0.055
       field(c - half, c + half, low + 0.13, low + high * 0.42)
       if (kind === 'panels') field(c - half, c + half, low + high * 0.5, low + high - 0.1)
-      else field(c - half, c + half, low + high * 0.5, low + high - 0.1, room(x + s))
+      else if (!glazed) field(c - half, c + half, low + high * 0.5, low + high - 0.1, room(x + s))
     }
   else if (kind === 'boards') {
     const n = Math.max(3, Math.round(inner / 0.14))

@@ -26,6 +26,8 @@ import {
   type Bands,
   type Site,
 } from '../regional/gwydirParts'
+import { bistro } from './displayJoinery'
+import { pendant, pumps, taproom } from './millRoadTaprooms'
 import type { BuildingDetail } from './types'
 
 // The Alexandra Arms, 22 to 24 Gwydir Street, on the corner of Milford Street.
@@ -131,7 +133,7 @@ function chalk(c: CanvasRenderingContext2D, w: number, h: number) {
 function shopWindow(k: Kit, x: number, w: number, parts: number, heads: number) {
   const o = opening(x, w, 1.33, 2.86, 0.1, white)
   const z = -o.deep
-  lights(k, o, { frame: white, parts: 1, transom: 2.42, glass: 'glass:#46525a' })
+  lights(k, o, { frame: white, parts: 1, transom: 2.42, glass: 'plateGlass:#b8c4c5' })
   for (let i = 1; i < parts; i++) k.box(x - w / 2 + (i * w) / parts, 1.89, z + 0.034, 0.06, 1.02, 0.07, white)
   for (let i = 1; i < heads; i++) k.box(x - w / 2 + (i * w) / heads, 2.63, z + 0.034, 0.05, 0.4, 0.06, white)
   for (const s of [-1, 1]) {
@@ -180,12 +182,12 @@ function streetFront(k: Kit, s: Site) {
   shopWindow(k, 1.98, 1.5, 2, 3)
   fascia(k, 0, 3.02)
   for (const o of [...sashes, ...uppers, ...south]) {
-    sash(k, o, { frame: white, lights: o.low > 3 ? 2 : 1 })
+    sash(k, o, { frame: white, lights: o.low > 3 ? 2 : 1, glass: o.low < 3 ? 'plateGlass:#b8c4c5' : undefined })
     lintel(k, o, white, 0.25, 0.07, 0.12)
     sill(k, o, white, 0.08, 0.1, 0.12)
   }
   archRing(k, entry, white, 0.25, 0.22)
-  door(k, entry, { paint: dark, frame: white, over: 0.42, kind: 'glazed', step: '#8f8b84' })
+  door(k, entry, { paint: dark, frame: white, over: 0.42, kind: 'glazed', glass: 'plateGlass:#b7c6c8', step: '#8f8b84' })
   // Signs, a menu case and lamps, as in April 2026.
   board(k, 8, 4.62, 0.05, 1.14, 1.2, chalk)
   k.box(8, 4.62, 0.022, 1.22, 1.28, 0.05, '#141516')
@@ -224,11 +226,11 @@ function milfordStreet(k: Kit, s: Site, east: Vec2, corner: Vec2, wing: Vec2) {
     shopWindow(k, at(2.2), 1.36, 1, 2)
     fascia(k, at(3.08), w)
     for (const o of [light, upper]) {
-      sash(k, o, { frame: white, lights: o === upper ? 2 : 1 })
+      sash(k, o, { frame: white, lights: o === upper ? 2 : 1, glass: o === light ? 'plateGlass:#b8c4c5' : undefined })
       lintel(k, o, white, 0.24, 0.09, 0.02)
       sill(k, o, white, 0.08, 0.1, 0.12)
     }
-    door(k, side, { paint: dark, frame: white, over: 0.5, kind: 'glazed', step: '#8f8b84' })
+    door(k, side, { paint: dark, frame: white, over: 0.5, kind: 'glazed', glass: 'plateGlass:#b7c6c8', step: '#8f8b84' })
     board(k, at(2.33), 4.74, 0.075, 2.3, 1.14, name)
     k.box(at(2.33), 4.74, 0.035, 2.36, 1.2, 0.07, '#111213')
     k.box(at(2.3), 5.5, 0.14, 0.3, 0.1, 0.22, '#3b3d40')
@@ -250,7 +252,7 @@ function milfordStreet(k: Kit, s: Site, east: Vec2, corner: Vec2, wing: Vec2) {
   const sillAt = s.grade(0.2, -0.2) + 0.12
   const main = opening(c / 2, 0.98, sillAt, 2.9, 0.12, white)
   wall(k, s, chamfer, post, { tops: 2.95, bands: [[99, flat(white, 0.96)]], ops: [main] }, () => {
-    door(k, main, { paint: dark, frame: white, over: 0.55, kind: 'glazed', step: '#2a2b2d' })
+    door(k, main, { paint: dark, frame: white, over: 0.55, kind: 'glazed', glass: 'plateGlass:#b7c6c8', step: '#2a2b2d' })
     for (const x of [0.13, c - 0.13]) {
       k.box(x, 1.45, 0.045, 0.24, 2.9, 0.09, white)
       k.box(x, 0.16, 0.06, 0.28, 0.32, 0.13, white)
@@ -271,6 +273,35 @@ function milfordStreet(k: Kit, s: Site, east: Vec2, corner: Vec2, wing: Vec2) {
     }
   })
   wall(k, s, wing, far, { tops: 2.36, bands: front }, (l) => pipe(k, l - 0.05, 0.05, 2.4, 0.06, gutter))
+}
+
+// One bar across the back of the corner room. Preserve sightlines from both
+// streets and keep the lower kitchen wing separate. Furniture layout estimated.
+function publicBar(k: Kit, wing: Vec2) {
+  const height = 2.97
+  const end = along([0, 0], wing, 7.1)
+  const rear: Vec2[] = [[9.94, -0.01], [9.94, -5.11], end]
+  taproom(k, [[1.05, 0], ...rear, along([0, 0], wing, 1.05)], rear, height, '#a28865', '#725441')
+  k.at(4.9, 0, -4.03, -0.17, () => pumps(k, 4, '#3c3935', 6))
+  for (const [x, z, yaw] of [
+    [2.12, -1.51, 0.11],
+    [1.38, -4.21, 1.4],
+    [6.8, -1.29, -0.18],
+    [8.52, -3.42, 1.3],
+  ]) {
+    k.at(x, 0, z, yaw, () => bistro(k, '#513427', '#763f33'))
+    pendant(k, x, z, height, '#39504b')
+  }
+  // Framed street plan behind the chairs at the Gwydir end.
+  k.at(9.81, 1.83, -2.49, -Math.PI / 2, () => {
+    k.box(0, 0, 0, 3.06, 1.65, 0.084, dark)
+    k.box(0, 0, 0.051, 2.87, 1.48, 0.027, '#e4d1ab')
+    for (let i = -4; i <= 4; i++) {
+      k.box(i * 0.28, 0, 0.076, 0.023, 1.38, 0.01, '#936451', 0, 0, i * 0.074)
+      k.box(0, i * 0.132, 0.085, 2.72, 0.018, 0.008, '#6c5d4d', 0, 0, -0.1)
+    }
+    k.box(0, 0.12, 0.098, 2.66, 0.082, 0.011, '#62868c', 0, 0, 0.34)
+  })
 }
 
 function roofs(k: Kit, s: Site, [ne, se]: Vec2[], wing: Vec2, inner: Vec2) {
@@ -544,6 +575,7 @@ const model: BuildingDetail = {
       const ne = meet([0, 0], wing, se, inner)
       streetFront(k, s)
       milfordStreet(k, s, ne, [0, 0], wing)
+      k.at(0, 0.08, 0, 0, () => publicBar(k, wing))
       roofs(k, s, [ne, se], wing, back)
     })
     return true

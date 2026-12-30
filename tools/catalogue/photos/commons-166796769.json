@@ -14,6 +14,50 @@
   "width": 960,
   "height": 685,
   "views": {
+    "shop-windows-05/kfc-179": {
+      "name": "KFC, 174 East Road",
+      "targets": [
+        "w171285879"
+      ],
+      "cameraBlock": "B529",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1109.23,-106.374],
+        "view": [1105.753,-110.175],
+        "heading": 317.5489947353907,
+        "pitch": 0.071,
+        "vfov": 59.77170504466436,
+        "zoom": 1.3351853373733371,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 10.078387429237377
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e8a28071186d7d66a226f668e7ecbf6e42c6884d2145939a6acc9332b829d3db",
+          "elevation": 8.398387429237378,
+          "at": "2026-12-30T22:42:12.087Z"
+        },
+        {
+          "version": "after",
+          "sha256": "c374e12e0c87280f8eb52fcd3d22d4ba302ffd2a8f8fd15c73899bf1e290e811",
+          "elevation": 8.398387429237378,
+          "at": "2026-12-30T22:49:57.294Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "0a64e6a8dec33a155617708b54a2a955373eff419ddfbe96e0559ee199650174",
+          "elevation": 8.398387429237378,
+          "at": "2026-12-30T23:44:33.222Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2014 photograph shows window posters either side of the entrance. The black framing follows the later frontage. Food illustrations, red booths, timber walls and ordering kiosks are estimates."
+      }
+    },
     "shop-windows-05/peppys-180": {
       "name": "Peppy's, 180 East Road",
       "targets": [
@@ -51,6 +95,96 @@
       ],
       "review": {
         "observation": "Two mirrored cutting stations and wash basins behind the wine-red plinth at the southern end of Batim House. The waiting bench sits below the window. The source shows the building obliquely. Bay attribution and layout are estimates."
+      }
+    },
+    "shop-windows-05/akdeniz-181": {
+      "name": "Akdeniz, 181 East Road",
+      "targets": [
+        "w171285872"
+      ],
+      "cameraBlock": "B529",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The shop row is visible at a distance beyond the pub. Individual bays are indistinct.",
+      "camera": {
+        "pos": [1090.406,-78.105],
+        "view": [1085.969,-79.453],
+        "heading": 286.89924727874126,
+        "pitch": 0.055,
+        "vfov": 62.03726630278294,
+        "zoom": 1.2761063401444288,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 10.01928109315038
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4a3298d545ddbda18ddd7238734997df32c70f56d03aebff62d119cc9ba0c2ff",
+          "elevation": 8.33928109315038,
+          "at": "2026-12-30T22:42:13.116Z"
+        },
+        {
+          "version": "after",
+          "sha256": "411382e03d4859ea7e946164d350552546f39e1eac8be4d574129cb018eb94ee",
+          "elevation": 8.33928109315038,
+          "at": "2026-12-30T22:49:59.092Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "4483cf9c869fce96d749cae8c2566c65b97c398f9fc1d3a07ebdb6566801d596",
+          "elevation": 8.33928109315038,
+          "at": "2026-12-30T23:44:32.421Z"
+        }
+      ],
+      "review": {
+        "observation": "The charcoal grill and blue roof light follow the July 2025 Cambridge Foodies account. The back bench, timber dado, decorative plates, tables and visible depth of the dining room are estimates."
+      }
+    },
+    "shop-windows-05/pepes-182": {
+      "name": "Pepe's, 182 East Road",
+      "targets": [
+        "w171285872"
+      ],
+      "cameraBlock": "B529",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The shop row is visible at a distance beyond the pub. Individual bays are indistinct.",
+      "camera": {
+        "pos": [1085.514,-70.658],
+        "view": [1082.313,-73.97],
+        "heading": 315.9763881280445,
+        "pitch": 0.058,
+        "vfov": 62.03726630278294,
+        "zoom": 1.2761063401444288,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 10.013224920630453
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "dd7543e8b08de38f360e22f803b37265241e9288192f729cbeb45307838a0894",
+          "elevation": 8.333224920630453,
+          "at": "2026-12-30T22:42:14.384Z"
+        },
+        {
+          "version": "after",
+          "sha256": "1b5b79154b1e7d9374c3812abc38672a94c7dc1fa7de6d79207c6738a64bfdb9",
+          "elevation": 8.333224920630453,
+          "at": "2026-12-30T22:50:00.258Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "70e29d00d84a66987bace5b01132422658a74e88240a73d5da888ada5bb53e90",
+          "elevation": 8.333224920630453,
+          "at": "2026-12-30T23:44:31.562Z"
+        }
+      ],
+      "review": {
+        "observation": "The February 2017 view shows yellow lettering on red and posters in the windows. Menu illustrations, a drinks chiller, the banquette and the rear counter are estimates. The pale service door is separated from the takeaway."
       }
     }
   }

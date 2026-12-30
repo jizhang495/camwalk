@@ -1,0 +1,62 @@
+{
+  "id": "commons-159473424",
+  "url": "https://commons.wikimedia.org/wiki/File:Caf%C3%A9_Aristo,_Silver_Street_-_geograph.org.uk_-_7361877.jpg",
+  "page": 159473424,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7361877"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2022-08-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "6445440722e4b023c650e811b15f9c369f90dabfaf423b06d4f28822ebea0547",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Caf%C3%A9_Aristo%2C_Silver_Street_-_geograph.org.uk_-_7361877.jpg/960px-Caf%C3%A9_Aristo%2C_Silver_Street_-_geograph.org.uk_-_7361877.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "shop-windows-05/cafe-aristo-516": {
+      "name": "Cafe Aristo, 16 Silver Street",
+      "targets": [
+        "w136330925"
+      ],
+      "cameraBlock": "B504-05",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [-109.031,208.533],
+        "view": [-108.92,213.515],
+        "heading": 178.72364924070075,
+        "pitch": 0.1,
+        "vfov": 60.65969785035037,
+        "zoom": 1.311553738481774,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 4.705000095367431
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c5e9d060ff241ffc41ecf2c3bf5235cd694e029bfa8dc55e0c4202ce2b13cef9",
+          "elevation": 3.0250000953674316,
+          "at": "2026-12-30T22:41:23.488Z"
+        },
+        {
+          "version": "after",
+          "sha256": "6485f014cd467d25cb1bc0b3c1eda676ccadd773f1bfde77dbf8de60756da2eb",
+          "elevation": 3.0250000953674316,
+          "at": "2026-12-30T22:49:02.097Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "d49903bcb7c3b6383c738cbc795460bf1cee8f1bfca2d699c74d7d613194c1a6",
+          "elevation": 3.0250000953674316,
+          "at": "2026-12-30T23:50:58.699Z"
+        }
+      ],
+      "review": {
+        "observation": "The navy three-light frontage and panelled door remain. The stacked blinds reveal café tables, panelling and a two-tier deli case with rolls above sandwiches. The operator confirms the address. Blind positions and furnishings are estimated."
+      }
+    }
+  }
+}

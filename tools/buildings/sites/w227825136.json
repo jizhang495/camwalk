@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Revolution Cambridge",
@@ -20,11 +23,18 @@
       "name": "Downing Street bar",
       "source": "https://ratings.food.gov.uk/business/1923802",
       "windows": "The Food Standards Agency register confirms the operator name and Downing Street address. Its numbering differs from that of the freehold."
+    },
+    {
+      "name": "Revolution",
+      "address": "Downing Street",
+      "source": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/3bac6ab307085cf7ce37910e8700bc15-letting340212.pdf"
     }
   ],
   "issues": [
     "The particulars use 3–8 Downing Street and the food hygiene register uses 3–7. Both refer to the same trading frontage west of the corner pub.",
-    "The canopy is shown open. The ground-level projection is compressed to the mapped street edge. Storey heights, display fittings, plant, stair head, window heights, rear doors and service elevations are estimates. The pavement furniture and temporary signs are omitted."
+    "The canopy is shown open. The ground-level projection is compressed to the mapped street edge. Storey heights, display fittings, plant, stair head, window heights, rear doors and service elevations are estimates. The pavement furniture and temporary signs are omitted.",
+    "Revolution — The two teal ranges share one long room with a lit host stand, menu boards, brass taps, bottle shelves and russet banquettes. The 2025 particulars establish the exterior. The floor height and fittings are estimated."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-26",
+  "photoViews": ["ref-320fac7ed8bd67cd#shop-windows-05/revolution-6"]
 }

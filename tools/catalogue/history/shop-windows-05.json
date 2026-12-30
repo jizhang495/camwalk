@@ -20,11 +20,23 @@
       "snapshotHead": "d9256d006e4fc283fd35249cac8bd4e855cc3d2e",
       "note": "Original street views before the Cambridge Satchel entrance and upper floors were revised."
     },
+    "initial-angle": {
+      "status": "local",
+      "comparisonRevision": "d9256d006e4fc283fd35249cac8bd4e855cc3d2e",
+      "snapshotHead": "d9256d006e4fc283fd35249cac8bd4e855cc3d2e",
+      "note": "Baseline at the earlier street camera before the approach was reframed."
+    },
     "after": {
       "status": "local",
       "comparisonRevision": "d9256d006e4fc283fd35249cac8bd4e855cc3d2e",
       "snapshotHead": "d9256d006e4fc283fd35249cac8bd4e855cc3d2e",
       "note": "Working tree with the fifth group of closed displays. The comparison revision identifies the baseline."
+    },
+    "refined": {
+      "status": "local",
+      "comparisonRevision": "251873e7261d7b70e7c471f136f9bb2941397635",
+      "snapshotHead": "251873e7261d7b70e7c471f136f9bb2941397635",
+      "note": "Second review of the remaining 236 displays on top of the first 20 approved shops. Earlier frames retain the original camera and image hashes."
     }
   }
 }

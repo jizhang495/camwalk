@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "16 Silver Street",
@@ -10,10 +13,17 @@
       "name": "Corner cupola and shopfront",
       "source": "https://www.greatercambridgeplanning.org/media/fe1ii40k/mill-lane-historic-environment-analysis.pdf#page=35",
       "windows": "Beacon Planning, October 2008, printed pages 31–32. Red brick, decorative eaves and a paired sash gable beside the cupola. The former shop with its entrance beside No.17 appears in the University of Cambridge recruitment booklet dated January 2022 (https://www.hr.admin.cam.ac.uk/files/grosvenor.pdf#page=5)."
+    },
+    {
+      "name": "Cafe Aristo",
+      "address": "16 Silver Street",
+      "source": "https://aristocaters.co.uk/Our_Cafes/"
     }
   ],
   "issues": [
     "The oriel radius, finial, window divisions, shop return and blind west chimney breast are estimates. The street cornice is shared with Nos.17–21 below the steep lower roof pitch. The smoothed survey height is nearer the mansard shoulder.",
-    "The rear lights, service wing cap and chimney pot spacing are inferred. The office fascia is left without tenant lettering."
-  ]
+    "The rear lights, service wing cap and chimney pot spacing are inferred. The office fascia is left without tenant lettering.",
+    "Cafe Aristo — The navy three-light frontage and panelled door remain. The stacked blinds reveal café tables, panelling and a two-tier deli case with rolls above sandwiches. The operator confirms the address. Blind positions and furnishings are estimated."
+  ],
+  "photoViews": ["commons-159473424#shop-windows-05/cafe-aristo-516"]
 }

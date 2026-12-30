@@ -1,0 +1,22 @@
+{
+  "assessment": {
+    "interior": "partial"
+  },
+  "frontages": [
+    {
+      "name": "University Museums Shop",
+      "address": "18 King’s Parade",
+      "source": "https://curatingcambridge.co.uk/pages/university-of-cambridge-museums-shop"
+    }
+  ],
+  "issues": [
+    "University Museums Shop — The fascia lettering follows the January 2023 street view. The circular stands hold original flower and butterfly cards, with the ceramic plinths and shelving estimated."
+  ],
+  "photoViews": ["geograph-7058834#shop-windows-05/university-museums-shop-380"],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Shops_in_King%E2%80%99s_Parade_-_geograph.org.uk_-_7393546.jpg",
+      "description": "The January 2023 view shows the lettering above the University Museums Shop."
+    }
+  ]
+}

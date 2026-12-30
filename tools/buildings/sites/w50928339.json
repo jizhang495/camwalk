@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "The Alexandra Arms",
@@ -8,6 +9,10 @@
     }
   ],
   "issues": [
-    "The eaves, ridges and the wing follow the 2019 survey. Opening sizes are scaled from the photographs. The yard side is not on a photograph and is an estimate. The brewery lettering of 2020 no longer shows in April 2026 and is left out."
+    "The eaves, ridges and the wing follow the 2019 survey. Opening sizes are scaled from the photographs. The yard side is not on a photograph and is an estimate. The brewery lettering of 2020 no longer shows in April 2026 and is left out.",
+    "The Alexandra Arms — The Gwydir and Milford windows and closed glazed doors share a room with a long bar, leather-coloured chairs, pendant lamps and a framed street plan. Rear partition and furnishings inferred."
+  ],
+  "photoViews": [
+    "commons-191925149#shop-windows-05/the-alexandra-arms-390"
   ]
 }

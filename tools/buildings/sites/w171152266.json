@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "8 City Road, Kingsway Cycles",
@@ -17,13 +20,20 @@
       "address": "11–15 City Road, Cambridge",
       "source": "https://www.geograph.org.uk/photo/7910403",
       "windows": "28 October 2024: brown gault, white round door heads on blocks, the wide window of small panes at 13 between two doors, white wedges at 14, the taller 15 with an iron balconet, stacks with rows of pots."
+    },
+    {
+      "name": "Kingsway Cycles",
+      "address": "8 City Road",
+      "source": "https://www.geograph.org.uk/photo/4363314"
     }
   ],
   "issues": [
     "The numbers are counted from the corner, the door of 11 is numbered on Geograph 3165696 (2012).",
     "Party lines, the south half of 15 and the rear are estimates. The end wall of 15 follows a view of about 1972 (Geograph 1119486).",
     "The survey ends about 1.5 m short of the mapped south wall. The mapped wall is kept.",
-    "Eaves, ridges and the depths of the rooms behind follow the height survey of 2019."
+    "Eaves, ridges and the depths of the rooms behind follow the height survey of 2019.",
+    "Kingsway Cycles — White DAWES transfer, door notice, black letterbox and cyclist boards follow the 2015 photo. Bicycle stands and wall racks frame a view to an estimated repair bench and tool board."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-26",
+  "photoViews": ["commons-128325928#shop-windows-05/kingsway-cycles-185"]
 }

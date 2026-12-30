@@ -1,0 +1,56 @@
+{
+  "id": "commons-148163802",
+  "url": "https://commons.wikimedia.org/wiki/File:Salvation_Army_church_in_Tenison_Road_-_geograph.org.uk_-_6309235.jpg",
+  "page": 148163802,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6309235"
+  ],
+  "photographer": "Rod Allday",
+  "date": "2019-05-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "611a1e065e95974903c2db785d888f8d4ae91d17c78936a4b1d9928e65855c90",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Salvation_Army_church_in_Tenison_Road_-_geograph.org.uk_-_6309235.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "shop-windows-05/sally-anns-92-ref": {
+      "name": "Sally Ann’s, 5 Tenison Road",
+      "targets": [
+        "w134708381"
+      ],
+      "cameraBlock": "B633",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "Sally Ann’s, right of the Citadel on Tenison Road, in May 2019. The blue fascia is blank here. Garments, mannequins, a low display of smaller donations and lit fittings are visible. The neighbouring church predates its 2022 refurbishment. In the game a pavement tree obscures part of the display and the sign.",
+      "camera": {
+        "pos": [1297.6,484.2],
+        "view": [1309.856,478.9],
+        "heading": 66.61435316712266,
+        "pitch": 0.0604,
+        "vfov": 50.08393525424911,
+        "zoom": 1.6423961229636628,
+        "viewSize": [640,480],
+        "eyeHeight": 1.68,
+        "eyeY": 11.54000032424927
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c1218b1e8a6f9b648529a1dc45f72efaa811c9c8d1e58c198f2158ed14aa8204",
+          "elevation": 9.86000032424927,
+          "at": "2026-12-30T23:41:24.250Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "59d8ab19562dd183446a56f7ec53aa0788253f6a3404675771f6deb1b718f43c",
+          "elevation": 9.86000032424927,
+          "at": "2026-12-30T23:43:54.752Z"
+        }
+      ],
+      "review": {
+        "observation": "Two broad display panes follow the 2019 photograph. A coat rail, mannequins, shaded lamps and a low shelf of donations stand in front of the shop floor shared with the yard entrance. The individual garments, accessories and rear layout are estimated."
+      }
+    }
+  }
+}

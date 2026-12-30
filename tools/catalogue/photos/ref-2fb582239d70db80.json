@@ -1,0 +1,50 @@
+{
+  "id": "ref-2fb582239d70db80",
+  "url": "https://cms.capturingcambridge.org/wp-content/uploads/2023/08/Screenshot-2026-05-20-at-20.04.48.jpg",
+  "views": {
+    "shop-windows-05/urban-hair-77": {
+      "name": "Urban Hair, 42 Burleigh Street",
+      "targets": [
+        "w1037950900"
+      ],
+      "cameraBlock": "B529",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1105.534,-164.714],
+        "view": [1102.142,-162.124],
+        "heading": 232.63604657867404,
+        "pitch": 0.02,
+        "vfov": 58.483182203347276,
+        "zoom": 1.3706327357106824,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 10.124856039643285
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b245a200aee9570fb8cacb2a3906279ccbd7d6d23c5cb7c6ec1de86880b91c5b",
+          "elevation": 8.444856039643286,
+          "at": "2026-12-30T22:42:04.209Z"
+        },
+        {
+          "version": "after",
+          "sha256": "df866f29089a51dc52b9b3f4e443ffa772369a14beeb29da8c38ac8ec600f931",
+          "elevation": 8.444856039643286,
+          "at": "2026-12-30T22:49:49.789Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "cd225ac7e6c86fe8f869893e278fa9d0af576d15ca7f75954e0a9c606bf92048",
+          "elevation": 8.444856039643286,
+          "at": "2026-12-30T23:48:47.208Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2026 Urban Hair photograph guides the dark upper wall, stacked sign, striped glazing, chair notice and handrail behind the mirrors. The salon layout and fittings are estimates."
+      }
+    }
+  }
+}

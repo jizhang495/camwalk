@@ -1,4 +1,6 @@
 import type { Kit } from '../kit'
+import { counter, lining } from './displayJoinery'
+import { clothesRail } from './marketStreetDisplays'
 import type { BuildingDetail } from './types'
 
 // E. S. Prior, 1887. Market Street and the narrow passage beside Holy Trinity.
@@ -10,6 +12,7 @@ const pale = '#d9cbb3'
 const stone = '#bdae97'
 const flint = 'flint:#ece1cf'
 const lead = '#39373a'
+const pane = 'plateGlass:#939ca2'
 const glass = 'leaded:#4e5661'
 const iron = '#1c1b1e'
 const orange = '#ff561b'
@@ -26,7 +29,8 @@ function arch(
   h: number,
   t: number,
   trim: string,
-  fill?: string
+  fill?: string,
+  spandrel?: number
 ) {
   for (const s of sides) {
     let a = x + s * r,
@@ -36,6 +40,11 @@ function arch(
       const c = x + s * r * (1 - u * u),
         d = y + h * u * (1.56 - 0.56 * u)
       if (fill) k.tri([x, y, z - 0.038], [a, b, z - 0.038], [c, d, z - 0.038], fill)
+      // Mask only the flint above the arch when the backing is cut away.
+      if (spandrel) {
+        k.tri([a, b, 0], [c, d, 0], [a, spandrel, 0], flint)
+        k.tri([a, spandrel, 0], [c, d, 0], [c, spandrel, 0], flint)
+      }
       k.box(
         (a + c) / 2,
         (b + d) / 2,
@@ -114,8 +123,8 @@ function panel(k: Kit, x: number, left: boolean) {
   for (const s of sides) k.box(x + s * 0.602, 1.56, 0.107, 0.151, 1.802, 0.203, pale)
   k.box(x, 0.705, 0.125, 1.381, 0.148, 0.285, stone)
   k.box(x, 2.3, 0.107, 1.156, 0.136, 0.182, pale)
-  k.box(x, 1.486, 0.063, 1.056, 1.491, 0.114, iron)
   if (left) {
+    k.box(x, 1.486, 0.063, 1.056, 1.491, 0.114, iron)
     k.sign(x, 2.005, 0.129, 0.588, 0.211, 'size?', iron, orange, 0, logo)
     for (const [i, label] of ['adidas    CONVERSE', 'NIKE       NB', 'carhartt    THE NORTH FACE'].entries())
       k.sign(x, 1.657 - 0.278 * i, 0.132, 0.875, 0.212, label, iron, '#f4f4ef', 0, {
@@ -124,21 +133,39 @@ function panel(k: Kit, x: number, left: boolean) {
         height: 0.56,
       })
   } else {
-    k.box(x, 1.49, 0.132, 0.91, 1.314, 0.018, 'glass:#605649')
+    k.box(x, 0.178, -0.09, 1.061, 0.998, 0.191, flint)
+    for (const s of sides) {
+      k.box(x + s * 0.487, 1.486, 0.065, 0.079, 1.491, 0.113, iron)
+      k.box(x, 1.486 + s * 0.694, 0.065, 1.056, 0.107, 0.113, iron)
+    }
+    k.box(x, 1.49, 0.132, 0.91, 1.314, 0.009, pane)
     k.box(x, 2.104, 0.158, 0.724, 0.029, 0.052, '!#ffefc4')
-    mannequin(k, x, 0.876, '#263032', true)
+    k.at(0, 0, -0.51, 0, () => {
+      mannequin(k, x, 0.876, '#263032', true)
+      k.box(x, 0.839, 0.187, 0.823, 0.074, 0.518, lead)
+      k.cyl(x, 0.502, 0.164, 0.023, 0.023, 0.601, lead, 8)
+    })
   }
 }
 
 function mannequin(k: Kit, x: number, y: number, tint: string, jacket = false) {
   if (!jacket) {
-    for (const s of sides) k.box(x + s * 0.108, y + 0.439, 0.148, 0.154, 0.869, 0.157, iron, 0, 0, s * 0.049)
+    for (const s of sides) {
+      k.box(x + s * 0.108, y + 0.489, 0.148, 0.154, 0.769, 0.157, iron, 0, 0, s * 0.049)
+      const foot = x + s * 0.126
+      k.box(foot, y + 0.021, 0.205, 0.161, 0.042, 0.31, pale, 0, s * 0.145)
+      k.box(foot, y + 0.088, 0.202, 0.148, 0.113, 0.294, '#b1a498', 0.161, s * 0.145)
+      for (const z of [0.247, 0.277, 0.307])
+        k.box(foot + s * 0.012, y + 0.143 - (z - 0.253) * 0.16, z, 0.076, 0.011, 0.013, pale)
+    }
     y += 0.854
     k.ball(x, y + 0.817, 0.145, 0.101, 0.146, 0.105, '#28252b')
     k.cyl(x, y + 0.672, 0.144, 0.066, 0.071, 0.162, iron)
   }
   k.cyl(x, y + 0.333, 0.16, 0.228, 0.192, 0.649, tint, 8)
-  k.box(x, y + 0.335, 0.377, 0.022, 0.611, 0.019, iron)
+  k.box(x, y + 0.335, 0.377, 0.022, 0.611, 0.019, lead)
+  k.box(x, y + 0.344, 0.393, 0.019, 0.046, 0.011, 'metal:#ad9980')
+  k.cyl(x, y + 0.665, 0.16, 0.117, 0.142, 0.094, tint, 8)
   for (const s of sides) {
     k.rod(x + s * 0.206, y + 0.568, 0.182, x + s * 0.291, y + 0.044, 0.201, 0.089, tint)
     k.rod(x + s * 0.1, y + 0.676, 0.242, x, y + 0.408, 0.379, 0.026, iron)
@@ -163,12 +190,43 @@ function trainers(k: Kit) {
   }
 }
 
+// The letting brochure shows a left trainer wall, tops opposite and a
+// timber till. The display stops short of the full depth of the shop.
+// https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/817189a37f197c2cce57094ff272a5a1-cambridge-24-market-street-brochure.pdf#page=4
+function shoeRoom(k: Kit) {
+  // Offset the left wall sufficiently to clear the octagonal turret.
+  k.at(0.311, 0, 0, 0, () => lining(k, 6.294, 3.191, 6.519, '#a9a8a1', '#736e6b'))
+  k.at(1.611, 0, -4.825, 0, () => counter(k, 2.726, '#c2a176', '#e2ccaa'))
+  k.at(2.809, 0, -2.333, -Math.PI / 2, () => clothesRail(k, 2.556, [iron, orange, '#8c7358', '#8c9d81']))
+  k.at(-0.847, 0, -3.016, 0.44, () => clothesRail(k, 1.842, ['#694642', '#c2c3be', iron, '#63808c']))
+  // The floor-to-ceiling trainer slatwall turns the back corner.
+  for (const side of sides) {
+    const turn = side < 0
+    k.at(turn ? -2.568 : -1.01, 0, turn ? -2.784 : -6.203, turn ? Math.PI / 2 : 0, () => {
+      const colours = ['#eeeeeb', '#544f46', '#a68064', '#9a4a26', '#3c627e']
+      for (let row = 0; row < 5; row++) {
+        const y = 0.464 + row * 0.398
+        k.box(0, y, 0, 3.272, 0.038, 0.412, lead)
+        k.box(0, y - 0.026, 0.159, 3.191, 0.015, 0.066, '!#fceacd')
+        for (let i = -3; i <= 3; i++) {
+          const x = i * 0.451
+          const tint = colours[(i + row + 3) % 5]
+          k.box(x, y + 0.048, 0, 0.346, 0.058, 0.153, '#ebdeca')
+          k.box(x, y + 0.098, 0, 0.336, 0.083, 0.15, tint, 0, 0, 0.105)
+          k.box(x + 0.073, y + 0.147, 0, 0.148, 0.099, 0.151, tint)
+        }
+      }
+    })
+  }
+}
+
 function shop(k: Kit) {
   panel(k, -2.916, true)
   panel(k, 2.916, false)
   const spring = 1.643
-  k.box(0, spring / 2, 0.04, 3.632, spring, 0.064, 'glass:#292627')
-  arch(k, 0, spring, 0.117, 1.813, 1.694, 0.089, iron, 'glass:#292627')
+  k.at(0, 0.202, 0.026, 0, () => shoeRoom(k))
+  k.box(0, spring / 2, 0.079, 3.632, spring, 0.009, pane)
+  arch(k, 0, spring, 0.117, 1.813, 1.694, 0.089, iron, pane, 3.371)
   for (const [radius, rise, z, t, tint] of [
     [1.902, 1.78, 0.165, 0.124, stone],
     [2.008, 1.892, 0.224, 0.096, '#9a866d'],
@@ -178,17 +236,23 @@ function shop(k: Kit) {
     for (const s of sides) k.box(s * radius, spring / 2, z, t, spring, t * 1.25, tint)
   }
   k.sign(0, 2.654, 0.135, 1.265, 0.486, 'size?', '#352f2c', orange, 0, logo)
-  k.box(0, 0.101, 0.182, 1.13, 0.202, 0.37, lead)
-  k.box(0, 1.29, 0.087, 1.029, 2.182, 0.018, 'glass:#544538')
+  k.box(0, -0.059, 0.182, 1.13, 0.522, 0.37, lead)
+  k.box(0, 2.382, 0.111, 1.094, 0.073, 0.069, iron)
+  k.cyl(0.397, 1.246, 0.178, 0.019, 0.019, 0.685, iron, 8)
+  for (const y of [0.945, 1.527]) k.box(0.397, y, 0.132, 0.041, 0.044, 0.098, iron)
   for (const s of sides) {
-    k.box(1.18 * s, 0.203, 0.176, 1.296, 0.406, 0.353, stone)
+    k.box(1.18 * s, 0.043, 0.176, 1.296, 0.726, 0.353, stone)
     k.box(1.18 * s, 0.413, 0.218, 1.296, 0.047, 0.374, iron)
     k.box(0.528 * s, 1.326, 0.115, 0.035, 2.309, 0.059, iron)
     k.box(s * 0.84, 2.341, 0.129, 0.853, 0.033, 0.076, '!#ffe0a3')
   }
-  trainers(k)
-  mannequin(k, 0.898, 0.439, '#563742')
-  mannequin(k, 1.497, 0.439, '#272932')
+  for (const s of sides) k.box(1.175 * s, 0.319, -0.283, 1.279, 0.238, 0.57, lead)
+  for (const s of sides) k.box(-0.973 + s * 0.367, 0.414, -0.157, 0.028, 0.074, 0.042, lead)
+  k.at(0, 0, -0.401, 0, () => {
+    trainers(k)
+    mannequin(k, 0.898, 0.439, '#563742')
+    mannequin(k, 1.497, 0.439, '#272932')
+  })
 }
 
 function elevation(k: Kit, w: number, h: number, front: boolean) {
@@ -238,6 +302,10 @@ export default {
   name: 'Henry Martyn Hall & size?',
   aliases: ['Henry Martyn Hall', 'size?', '24 Market Street'],
   view: [171.32, -230.52, 170.15, -218.85, 5.14],
+  shopOpenings: [
+    { from: [174.79, -220.09], to: [165.51, -217.6], span: [0.409, 0.785], head: 3.371 },
+    { from: [174.79, -220.09], to: [165.51, -217.6], span: [0.852, 0.949], head: 2.224 },
+  ],
   wall: flint,
   roof: 'slate:#948e88',
   facade(k, { w, h, z, x }) {

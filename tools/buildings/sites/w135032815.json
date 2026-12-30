@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Carlos BBQ",
@@ -13,7 +16,9 @@
     "The second line of the street plate, Formerly Union Terrace, is given by the author of the 2021 view. It is not legible in the photograph.",
     "Eaves at 6.6 m and ridge at 8.9 m are shared with 72 and are estimates. The sizes on the flank are scaled from the 2018 view.",
     "The flags and small print on the menu board are simplified. The menu screens, counter and plants are approximations.",
-    "The map takes the carriageway of Mawson Road up to the axis of Mill Road. The paving laid round the corner has no change in walking height."
+    "The map takes the carriageway of Mawson Road up to the axis of Mill Road. The paving laid round the corner has no change in walking height.",
+    "Carlos BBQ — The December 2020 view shows window notices and a row of unequal plant pots. Their print and contents are estimated, as are condiment bottles, stacked cartons, the twin spits and the counter seen from Mawson Road."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-25",
+  "photoViews": ["commons-152690948#shop-windows-05/carlos-bbq-322"]
 }

@@ -1,0 +1,22 @@
+{
+  "assessment": {
+    "interior": "partial"
+  },
+  "frontages": [
+    {
+      "name": "Benets",
+      "address": "21 King’s Parade",
+      "source": "https://www.visitcambridge.org/app/uploads/2022/02/Benets-640x0-c-default.jpg"
+    }
+  ],
+  "issues": [
+    "Benets — The navy awning follows the January 2023 view. Its projection, the gelato pans, cup shelves and café seating are estimates."
+  ],
+  "photoViews": ["ref-9ee628eaca074e99#shop-windows-05/benets-377"],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Shops_in_King%E2%80%99s_Parade_-_geograph.org.uk_-_7393546.jpg",
+      "description": "The January 2023 view shows the navy awning at Benets."
+    }
+  ]
+}

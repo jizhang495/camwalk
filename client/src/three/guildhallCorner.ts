@@ -60,7 +60,16 @@ const ivory = 'enamel:#ebe8dc'
 const lead = 'metal:#77736a'
 type Point = [number, number, number]
 
-function sash(k: Kit, x: number, sill: number, r: number, straight: number, blind = false, entrance = false) {
+function sash(
+  k: Kit,
+  x: number,
+  sill: number,
+  r: number,
+  straight: number,
+  blind = false,
+  entrance = false,
+  clear = false
+) {
   const spring = sill + straight
   const stripe = blind ? 0.239 : 0.278
   const at = (i: number, d: number, z: number): Point => {
@@ -71,7 +80,8 @@ function sash(k: Kit, x: number, sill: number, r: number, straight: number, blin
     front = 0.278
   const glass = entrance ? 'glass:#453935' : sill > 3 ? 'glass:#505961' : 'glass:#41464b'
   if (entrance) rect(k, x - r, x + r, sill, spring, back, 'enamel:#312925')
-  else if (!blind) windowGlass(k, x, sill + straight / 2, back, r * 2, straight, 3, true, glass)
+  else if (!blind)
+    windowGlass(k, x, sill + straight / 2, back, r * 2, straight, 3, true, clear ? 'plateGlass:#a5b5b3' : glass)
   for (let i = 0; i < 15; i++) {
     const a = at(i, r, back),
       b = at(i + 1, r, back)
@@ -137,6 +147,10 @@ function pipe(k: Kit, x: number, bottom: number, top: number) {
 
 function wall(k: Kit, edge: Elevation, base: number, side: number) {
   const { w } = edge
+  // The first three ground-floor lights and the existing door share the
+  // sushi bar. The two lights at the corner remain on the original backing.
+  const dining = [1.731, 4.682, 10.462]
+  const door = (2.5 * w) / Math.round(w / 3.25)
   // Mitre coping and floor strings on both sides of the short return.
   const turn = (i: number) => Math.tan((yawOf(east[i], east[i + 1]) - yawOf(east[i - 1], east[i])) / 2)
   const left = side === 0 ? 0 : turn(side),
@@ -160,13 +174,15 @@ function wall(k: Kit, edge: Elevation, base: number, side: number) {
   for (let j = 1; j < profile.length; j++) {
     const [a, y] = profile[j - 1],
       [b, h] = profile[j]
+    const cafe = side === 0 && j === 1
+    const bottom = cafe ? 3.806 : base
     const l = (z: number) => (j === 1 ? a - left * z : a)
     const r = (z: number) => (j === profile.length - 1 ? b + right * z : b)
     face(
       k,
       [
-        [a, base, -0.013],
-        [b, base, -0.013],
+        [a, bottom, -0.013],
+        [b, bottom, -0.013],
         [b, h, -0.013],
         [a, y, -0.013],
       ],
@@ -174,7 +190,17 @@ function wall(k: Kit, edge: Elevation, base: number, side: number) {
     )
     // Use the same vertical brick phase over all pieces of the curved cap.
     panel(k, a, b, base, 0.527, 0.023, stock, 0, 0.53, 0.89)
-    panel(k, a, b, 0.527, 3.806, 0.023, stock, 0, 0.89, 0.82)
+    if (cafe) {
+      let start = a
+      for (const x of [dining[0], dining[1], door, dining[2]]) {
+        const radius = x === door ? 0.743 : 0.532
+        panel(k, start, x - radius, 0.527, 3.806, 0.023, stock, 0, 0.89, 0.82)
+        panel(k, x - radius, x + radius, x === door ? 2.946 : 2.329, 3.806, 0.023, stock, 0, 0.85, 0.82)
+        if (x !== door) panel(k, x - radius, x + radius, 0.527, 0.591, 0.023, stock, 0, 0.89, 0.88)
+        start = x + radius
+      }
+      panel(k, start, b, 0.527, 3.806, 0.023, stock, 0, 0.89, 0.82)
+    } else panel(k, a, b, 0.527, 3.806, 0.023, stock, 0, 0.89, 0.82)
     panel(k, a, b, 3.806, 7.004, 0.023, stock, 0, 1, 0.95)
     panel(k, a, b, 7.004, Math.min(h, y) - 0.057, 0.023, stock, 0, 0.95, 0.52)
     for (const [dy, dz, height, tint] of [
@@ -224,8 +250,17 @@ function wall(k: Kit, edge: Elevation, base: number, side: number) {
     plinth(entry + 0.533, w)
   } else plinth(0, w)
   for (const h of [2.329, 6.171]) {
-    block(k, [0, w], [h - 0.092, h + 0.071], [0.028, 0.084], stone, 'ftu')
-    rect(k, 0, w, h - 0.092, h - 0.046, 0.091, shadow)
+    const spans: Vec2[] =
+      side === 0 && h === 2.329
+        ? [
+            [0, door - 0.733],
+            [door + 0.733, w],
+          ]
+        : [[0, w]]
+    for (const span of spans) {
+      block(k, span, [h - 0.092, h + 0.071], [0.028, 0.084], stone, 'ftu')
+      rect(k, ...span, h - 0.092, h - 0.046, 0.091, shadow)
+    }
   }
   sweep(
     k,
@@ -242,12 +277,12 @@ function wall(k: Kit, edge: Elevation, base: number, side: number) {
     [shadow, stone, shadow, pale, pale],
     [left, right]
   )
-  const bays = side === 0 ? [1.731, 4.682, 10.462, w - 4.792, w - 2.964] : side === 1 ? [entry] : [1.34, 3.699]
+  const bays = side === 0 ? [...dining, w - 4.792, w - 2.964] : side === 1 ? [entry] : [1.34, 3.699]
   for (const u of bays) {
     const entrance = side === 1
     const bottom = entrance ? streetThreshold(k, 'w5094872', edge, u - w / 2) + 0.054 : 0.591
     if (entrance) block(k, [u - 0.552, u + 0.552], [bottom - 0.159, bottom], [0.037, 0.292], stone, 'flrt')
-    sash(k, u, bottom, 0.533, 2.329 - bottom, false, entrance)
+    sash(k, u, bottom, 0.533, 2.329 - bottom, false, entrance, side === 0 && dining.includes(u))
     sash(k, u, 4.242, 0.534, 1.929)
   }
   if (side === 0) {

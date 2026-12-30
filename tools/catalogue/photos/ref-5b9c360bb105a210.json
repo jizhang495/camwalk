@@ -1,0 +1,50 @@
+{
+  "id": "ref-5b9c360bb105a210",
+  "url": "https://www.sticksnsushi.com/gb/en/restaurants/cambridge/",
+  "views": {
+    "shop-windows-05/sticksnsushi-37": {
+      "name": "Sticks’n’Sushi, 2 Wheeler Street · Sticks’n’Sushi",
+      "targets": [
+        "w5094872"
+      ],
+      "cameraBlock": "B539",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [143.42,-53.17],
+        "view": [140.97,-55.14],
+        "heading": 308.8021223665693,
+        "pitch": 0.063,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.607062500119207
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4af3bd6f0b7b2ac3a077304b52d4f26bfd429c6c78a68873f4f50af142a348a0",
+          "elevation": 3.9270625001192077,
+          "at": "2026-12-30T22:40:01.082Z"
+        },
+        {
+          "version": "after",
+          "sha256": "d20c46b84b3b67df58f912f4e55a20d06591c37f285f7f236ff4e72c0fc52627",
+          "elevation": 3.9270625001192077,
+          "at": "2026-12-30T22:47:34.862Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "cd24e0fd4d46cee0d9170c0239fe2a3c1396cbdfcbfab7c3ce5a967c1ffe981b",
+          "elevation": 3.9270625001192077,
+          "at": "2026-12-30T23:46:25.738Z"
+        }
+      ],
+      "review": {
+        "observation": "The July 2020 view shows a black leaf with thin sidelights, a brass pull, red diamond fanlight and two planted trellises. The bar, sake display, timber screen and pendant lights are compressed estimates."
+      }
+    }
+  }
+}

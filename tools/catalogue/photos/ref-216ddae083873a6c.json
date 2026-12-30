@@ -1,0 +1,51 @@
+{
+  "id": "ref-216ddae083873a6c",
+  "url": "https://www.charliechanuk.com/",
+  "views": {
+    "shop-windows-05/charlie-chan-502": {
+      "name": "Charlie Chan, 14 Regent Street",
+      "targets": [
+        "w191546264"
+      ],
+      "cameraBlock": "B600-03",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The restaurant’s own photographs show the frontage and dining room.",
+      "camera": {
+        "pos": [503.07,222.079],
+        "view": [498.737,223.481],
+        "heading": 252.07031993409544,
+        "pitch": 0.025,
+        "vfov": 62.03726630278294,
+        "zoom": 1.2761063401444288,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.50790628105402
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "64bf3ab289e7b6f837694d79a1f94cea7b1c965e5e1dcfef6a246350dd2eb5a1",
+          "elevation": 6.82790628105402,
+          "at": "2026-12-30T22:41:04.837Z"
+        },
+        {
+          "version": "after",
+          "sha256": "b8329a82e707c51670975b75a56c5bcb4f97058908c1d11ea829c6f97e6260da",
+          "elevation": 6.82790628105402,
+          "at": "2026-12-30T22:48:40.952Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "6604a190be3ff2d05eb09d0035043e7eef8d3c61f2414c2e591b3546be79aa2a",
+          "elevation": 6.82790628105402,
+          "at": "2026-12-30T23:50:41.430Z"
+        }
+      ],
+      "review": {
+        "observation": "White cloths, bamboo steamers, red pendants and a bottle-lined pass occupy the dining bay beside the old showroom. The lattice panels and seating are estimated. The historical reference does not establish current fascia lettering."
+      }
+    }
+  }
+}

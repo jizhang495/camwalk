@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Lilac Rose",
@@ -8,7 +11,9 @@
     }
   ],
   "issues": [
-    "The 71 Bridge Street footprint overlaps w263621282. Only the coincident street wall has been detailed. The adjacent arch and interior are outside this model.",
-    "Entrance depth, sash spacing, trim, lettering and clothing displays are estimates. The entrance is an exterior landmark and the door stays closed."
-  ]
+    "The 71 Bridge Street footprint overlaps w263621282. The overlapping street wall leaves the clothing display visible from the pavement. The shop stops short of the adjacent arch.",
+    "Entrance depth, sash spacing, trim, lettering and clothing displays are estimates. The entrance is an exterior landmark and the door stays closed.",
+    "Lilac Rose — The two dress forms flank the glazed entrance shown by Love Cambridge. Handbags with flap closures and gilt catches stand beside the figures. The clothing rails, dressing mirror and checkout positions are inferred."
+  ],
+  "photoViews": ["ref-bd6f1e0e79d8e0b6#shop-windows-05/lilac-rose-510"]
 }

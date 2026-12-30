@@ -1,5 +1,6 @@
 import type { Kit } from '../kit'
 import { panel, windowGlass } from '../wallPanel'
+import { lining } from './displayJoinery'
 
 // Nos. 1 and 2 on the east side of the square. Local X runs south.
 // https://commons.wikimedia.org/wiki/File:1-3_Market_Hill,_Cambridge.jpg
@@ -212,7 +213,60 @@ function fasciaBracket(k: Kit, x: number, paint: string) {
 }
 
 function stazione(k: Kit, x: number, w: number) {
-  k.box(x, 1.77, 0.133, w, 3.54, 0.257, navy)
+  // Only the narrow lobby is visible from the square. The dining room is
+  // downstairs. A wine rack and host's desk behind the panels are estimates.
+  k.at(x, 0.102, 0.209, 0, () => {
+    const walnut = '#69412d',
+      brass = 'metal:#b59756'
+    lining(k, 1.98, 2.45, 3.94, 'render:#c39470', 'weatheredOak:#82543b')
+    k.box(0, 0.005, -0.449, 1.415, 0.01, 0.815, '#392828')
+    k.box(0.537, 0.462, -1.54, 0.653, 0.924, 0.502, walnut)
+    k.box(0.537, 0.954, -1.54, 0.715, 0.074, 0.574, brass)
+    k.box(0.537, 1.046, -1.53, 0.501, 0.051, 0.344, navy, -0.27)
+    for (const side of sides) k.box(0.537 + side * 0.119, 1.076, -1.53, 0.219, 0.01, 0.319, cream, -0.27)
+    // The oblique view from No. 2 looks directly at the wall over the
+    // host's stand. Set the day's menu behind a brass picture light.
+    k.at(0.926, 1.593, -1.729, -Math.PI / 2, () => {
+      k.box(0, 0, 0, 1.046, 0.843, 0.053, walnut)
+      panel(k, 0, 0, 0.029, 0.965, 0.761, '#28302e')
+      k.sign(0, 0.236, 0.036, 0.469, 0.109, 'MENU', 'transparent', cream, 0, { border: false })
+      for (let i = 0; i < 5; i++) {
+        panel(k, -0.067, 0.084 - i * 0.083, 0.034, i % 2 ? 0.582 : 0.432, 0.021, cream)
+        panel(k, 0.313, 0.084 - i * 0.083, 0.034, 0.069, 0.021, cream)
+      }
+      k.box(0, 0.426, 0.097, 0.716, 0.061, 0.174, brass)
+      k.box(0, 0.388, 0.149, 0.648, 0.014, 0.038, '!#ffd283')
+    })
+    // Brass rail drops away towards the stairs at the back.
+    k.rod(-0.877, 1.026, -0.71, -0.877, 1.026, -1.992, 0.037, brass)
+    k.rod(-0.877, 1.026, -1.992, -0.877, 0.036, -3.67, 0.037, brass)
+    k.box(0.295, 1.284, -3.846, 1.185, 1.775, 0.09, walnut)
+    for (let row = 0; row < 3; row++) {
+      const y = 0.761 + row * 0.432
+      k.box(0.295, y, -3.69, 1.208, 0.046, 0.262, '#ac7650')
+      for (let j = 0; j < 6; j++) {
+        const u = j * 0.18 - 0.156,
+          tint = (j + row) % 3 ? '#3c4934' : '#452930'
+        k.cyl(u, y + 0.132, -3.65, 0.049, 0.058, 0.219, tint, 7)
+        k.cyl(u, y + 0.284, -3.65, 0.021, 0.023, 0.092, tint, 6)
+        panel(k, u, y + 0.124, -3.593, 0.074, 0.097, j % 2 ? cream : '#ca9b56')
+      }
+    }
+    k.rod(-0.324, 2.45, -1.67, -0.324, 1.934, -1.67, 0.012, brass)
+    k.cyl(-0.324, 1.93, -1.67, 0.085, 0.194, 0.174, brass)
+    k.ball(-0.324, 1.836, -1.67, 0.09, 0.073, 0.09, '!#ffd797')
+  })
+  // Retain the five fanlights, dark lower panels and existing pull bars.
+  const glass = 'plateGlass:#7c9196'
+  k.box(x, 0.534, 0.133, w, 1.068, 0.257, navy)
+  k.box(x, 1.867, 0.133, w, 0.2, 0.257, navy)
+  k.box(x, 2.964, 0.133, w, 1.151, 0.257, navy)
+  k.box(x, 1.418, 0.214, 1.436, 0.7, 0.011, glass)
+  k.box(x, 1.418, 0.225, 0.139, 0.7, 0.074, navy)
+  for (const side of sides) {
+    k.box(x + side * (w / 4 + 0.359), 1.728, 0.133, w / 2 - 0.718, 1.321, 0.257, navy)
+    for (const u of [0.1495, 0.4485]) k.box(x + side * u, 2.178, 0.227, 0.062, 0.422, 0.069, navy)
+  }
   k.box(x, 3.028, 0.301, w, 0.842, 0.176, navy)
   k.sign(x, 3.168, 0.4, w * 0.762, 0.46, 'Stazione', 'transparent', cream, 0, {
     border: false,
@@ -225,11 +279,15 @@ function stazione(k: Kit, x: number, w: number) {
     font: 'Arial,sans-serif',
     weight: 400,
   })
-  for (let i = -2; i <= 2; i++) panel(k, x + i * 0.299, 2.178, 0.266, 0.237, 0.422, 'glass:#899088')
+  for (let i = -2; i <= 2; i++) panel(k, x + i * 0.299, 2.178, 0.224, 0.241, 0.422, glass)
   for (const s of sides) {
     k.box(x + s * 0.976, 1.285, 0.257, 0.239, 2.57, 0.207, navy)
     fasciaBracket(k, x + s * 0.976, navy)
-    for (const y of [0.542, 1.442]) k.box(x + s * 0.39, y, 0.269, 0.642, 0.669, 0.067, '#192b39')
+    k.box(x + s * 0.39, 0.542, 0.269, 0.642, 0.669, 0.067, '#192b39')
+    for (const edge of sides) {
+      k.box(x + s * 0.39 + edge * 0.321, 1.442, 0.269, 0.044, 0.69, 0.067, navy)
+      k.box(x + s * 0.39, 1.442 + edge * 0.335, 0.269, 0.682, 0.044, 0.067, navy)
+    }
     k.box(x + s * 0.072, 1.008, 0.323, 0.028, 0.419, 0.062, 'metal:#bf9e68')
   }
   k.box(x - 0.967, 1.375, 0.378, 0.439, 0.69, 0.051, navy)

@@ -1,0 +1,50 @@
+{
+  "id": "ref-bd6f1e0e79d8e0b6",
+  "url": "https://www.love-cambridge.com/hidden-gems/meet-the-owners/meet-amanda-and-mark/",
+  "views": {
+    "shop-windows-05/lilac-rose-510": {
+      "name": "Lilac Rose, 71 Bridge Street",
+      "targets": [
+        "w1288738590"
+      ],
+      "cameraBlock": "B465",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [108.728,-441.654],
+        "view": [104.11,-438.985],
+        "heading": 239.97398497773372,
+        "pitch": 0.05,
+        "vfov": 62.03726630278294,
+        "zoom": 1.2761063401444288,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.561253117402343
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f2eaa97540c754ce7488dfef3ac06fe89a84884f129e78d6fb91053d56ad494a",
+          "elevation": 3.881253117402343,
+          "at": "2026-12-30T22:39:44.383Z"
+        },
+        {
+          "version": "after",
+          "sha256": "6370c1ca6abe77130faa7111752e58b81b46a921dfb8fbfc2ede72b95ee3564f",
+          "elevation": 3.881253117402343,
+          "at": "2026-12-30T22:47:15.814Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "7b8138ead52624104b872c75eb5a2966943ce9fb5765e0012721e5ce00390e76",
+          "elevation": 3.881253117402343,
+          "at": "2026-12-30T23:46:09.733Z"
+        }
+      ],
+      "review": {
+        "observation": "The two dress forms flank the glazed entrance shown by Love Cambridge. Handbags with flap closures and gilt catches stand beside the figures. The clothing rails, dressing mirror and checkout positions are inferred."
+      }
+    }
+  }
+}

@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "YHA Cambridge",
@@ -10,13 +11,22 @@
       "name": "YHA Cambridge, current name",
       "source": "https://www.yha.org.uk/hostel/yha-cambridge",
       "address": "97 Tenison Road"
+    },
+    {
+      "name": "Scholars Café & Bar",
+      "address": "97 Tenison Road",
+      "source": "https://capturingcambridge.org/petersfield/tenison-road/97-tenison-road/"
     }
   ],
   "issues": [
     "The current name and address come from the booking page of YHA, read in December 2026.",
     "The yard side and the single windows of the rear wing are estimates.",
     "The cafe board is left without a name, because the newest photograph is from 2020.",
-    "The entrance steps and ramp are drawn level, because raised steps have no walking floor."
+    "The entrance steps and ramp are drawn level, because raised steps have no walking floor.",
+    "Scholars Café & Bar — The glazed entrance and adjacent café window share a room within the rendered YHA wing, fitted with a reception counter, espresso machine, cakes and lime seating. The positions and furniture are inferred. The private brick wing is unchanged."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-25",
+  "photoViews": [
+    "ref-5deacad2ead5235c#shop-windows-05/scholars-cafe-bar-95"
+  ]
 }

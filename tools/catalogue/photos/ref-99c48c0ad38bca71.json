@@ -1,0 +1,50 @@
+{
+  "id": "ref-99c48c0ad38bca71",
+  "url": "https://alanpearce.co.uk/copy-of-bloom-juice-co",
+  "views": {
+    "shop-windows-05/bloom-juice-co-18": {
+      "name": "Bloom Juice Co., 22 St Andrew’s Street",
+      "targets": [
+        "w1212210963"
+      ],
+      "cameraBlock": "B548",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [376.88,-0.131],
+        "view": [372.723,3.873],
+        "heading": 226.07403840685643,
+        "pitch": 0.093,
+        "vfov": 53.621836930822695,
+        "zoom": 1.5183302287829545,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 7.19451781225494
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cb6fe8bb6e68a9261def1a685af75b4a35b41356270d7e06d3dbaf7ed9e95dc4",
+          "elevation": 5.51451781225494,
+          "at": "2026-12-30T22:40:56.319Z"
+        },
+        {
+          "version": "after",
+          "sha256": "fb4079a1e59928bb68a2a9eb1720e2493d9115ecfae7566aab2e7241a643e5cc",
+          "elevation": 5.51451781225494,
+          "at": "2026-12-30T22:48:31.652Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "7f5903e8d5f317956c7ff1c1f21376e22d71433ad0d5485bda37011c0607fe51",
+          "elevation": 5.51451781225494,
+          "at": "2026-12-30T23:50:33.204Z"
+        }
+      ],
+      "review": {
+        "observation": "The navy fanlight and four window seats follow Alan Pearce’s photograph. The blender jugs, fruit and chilled juices are inferred. The counters are sized to clear the angled party wall."
+      }
+    }
+  }
+}

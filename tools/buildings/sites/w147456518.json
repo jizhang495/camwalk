@@ -1,5 +1,7 @@
 {
-  "assessment": { "interior": "partial" },
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Montagu House",
@@ -18,20 +20,41 @@
       "address": "26–27 Sidney Street",
       "source": "https://commons.wikimedia.org/wiki/File:Trading_on_Sidney_Street_-_geograph.org.uk_-_8212138.jpg",
       "windows": "Mr Ignavy, 30 October 2025. Two illuminated displays with rounded corners flank a glazed entrance and transom. Four narrow sashes above have a wider gap over the doorway. There is no visible fascia sign. A low toy display sits behind the right window, with taller white shelves on the left, a clear aisle, ceiling spots and light panels."
+    },
+    {
+      "name": "Little Cambridge",
+      "address": "30 Sidney Street",
+      "source": "https://www.geograph.org.uk/photo/7961608"
+    },
+    {
+      "name": "Premier Travel",
+      "address": "29 Sidney Street",
+      "source": "https://www.geograph.org.uk/photo/7781282"
+    },
+    {
+      "name": "Oxfam Bookshop",
+      "address": "28 Sidney Street",
+      "source": "https://www.geograph.org.uk/photo/1727370"
     }
   ],
   "lastVerified": "2026-12-30",
   "issues": [
     "The mapped ECCO shop n302362884 faces the Sussex Street corner at No. 25. Its present doorway fittings, displays, carving depths and the small devices in the shield are estimates. The two returns meet the chamfer at different apparent angles from the older photograph. The continuous showroom behind the corner, its rear shoe bays about seven metres from the doors, the till and seating are inferred.",
-    "The mapped shop n847875750 occupies Nos. 26–27. The dusk photograph crops the upper storey and makes the brick look dark. The higher windows, shelf depth and merchandise are estimates. The left leaf photographed ajar is shown closed. The 6.5 m room depth, side fixtures, island runs and checkout position are inferred."
+    "The mapped shop n847875750 occupies Nos. 26–27. The dusk photograph crops the upper storey and makes the brick look dark. The higher windows, shelf depth and merchandise are estimates. The left leaf photographed ajar is shown closed. The 6.5 m room depth, side fixtures, island runs and checkout position are inferred.",
+    "Little Cambridge — The illuminated case has two scarfed forms, hanging tops and tiered souvenir mugs. A postcard spinner stands behind the three steps. The glazed leaves are shown closed, and the back counter and shelf positions are estimates.",
+    "Premier Travel — The white recessed doors sit beneath the photographed Premier Travel fascia. The side windows frame suspended notices and a blue and red lower band. The brochure rack, holiday artwork and two desks are inferred.",
+    "Oxfam Bookshop — The white divided door, rounded right window, red appeal notice and face-out books follow the photograph. The adjacent office entrance is separate. The covers, central bookcase, side ranges, checkout and shop depth are inferred."
   ],
   "photoViews": [
+    "commons-14448246#shop-windows-05/oxfam-bookshop-549",
     "commons-152256667#cambridgewalks/jx-montagu",
     "commons-152256667#cambridgewalks/jx-montagu-4x",
     "commons-152256667#cambridgewalks/jx-montagu-b",
     "commons-152256667#cambridgewalks/jx-montagu-b-4x",
     "commons-152256667#shop-windows-04/ecco",
     "commons-166183733#shop-windows-04/ecco-sussex",
+    "commons-166765962#shop-windows-05/premier-travel-548",
+    "commons-170874703#shop-windows-05/little-cambridge-547",
     "commons-181891374#finishes/fr-bubble",
     "commons-181891374#finishes/fr-bubble-4x",
     "commons-181891374#shop-windows-04/bubble-pop"

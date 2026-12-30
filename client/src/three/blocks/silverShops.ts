@@ -40,8 +40,9 @@ function drainPipe(k: Kit, x: number, h: number, grade: number) {
 export function streetWall(k: Kit, f: Elevation, house: number, tint: string, windows: number[]) {
   const { w, h } = f
   mansard(k, f, house)
-  // No.20 supplies the wall in two pieces around the carriage opening.
-  if (house !== 20) k.box(0, h / 2 - 0.175, 0.012, w, h + 0.35, 0.102, tint)
+  // Nos. 16 and 20 have openings through the brick skin.
+  if (house === 16) k.box(0, h - 2.035, 0.012, w, 4.07, 0.102, tint)
+  else if (house !== 20) k.box(0, h / 2 - 0.175, 0.012, w, h + 0.35, 0.102, tint)
   k.box(0, h - 0.39, 0.074, w, 0.158, 0.171, 'brick:#bb765f')
   k.box(0, h - 0.226, 0.103, w, 0.187, 0.232, tint)
   k.box(0, h - 0.083, 0.133, w, 0.098, 0.322, '#925943')
@@ -70,9 +71,24 @@ function display(k: Kit, x: number, w: number, bottom: number, top: number, hous
       i === 1 ? '#464954' : '#293d54'
     )
   k.box(x, sill, 0.14, w + 0.064, 0.092, 0.191, trim)
-  k.box(x, y, 0.075, w, h, 0.044, house === 21 ? 'glass:#53606a' : 'glass:#49545a')
+  if (house !== 16) k.box(x, y, 0.075, w, h, 0.044, house === 21 ? 'glass:#53606a' : 'glass:#49545a')
   const paint = house === 21 ? '#bdc2be' : navy
-  if (house === 17) {
+  if (house === 16) {
+    // Leave the office blinds stacked at the jambs, behind the café glass.
+    for (const s of [-1, 1])
+      for (let i = 0; i < 3; i++)
+        k.box(
+          x + s * (w / 2 - 0.049 - i * 0.048),
+          y + 0.053,
+          -0.012,
+          0.203,
+          h - 0.176,
+          0.017,
+          '#b2a58e',
+          0,
+          1.28 * s
+        )
+  } else if (house === 17) {
     for (let i = 0; i < 13; i++) k.box(x, top - 0.064 - i * 0.094, 0.107, w, 0.089, 0.028, '#bda88e', 0.155)
   } else if (house !== 21) {
     const count = Math.round(w / 0.228)
@@ -163,7 +179,10 @@ export function shop(
   const span = w - entryWidth - 0.441
   const divider = side * (w / 2 - entryWidth)
   const waist = grade((-side * entryWidth) / 2)
-  k.box(0, head / 2 - 0.111, 0.053, w, head + 0.221, 0.032, '#192332')
+  if (house === 16) {
+    const jamb = entryWidth + 0.221
+    k.box((jamb - w) / 2, head / 2 - 0.111, 0.041, jamb, head + 0.221, 0.056, '#192332')
+  } else k.box(0, head / 2 - 0.111, 0.053, w, head + 0.221, 0.032, '#192332')
   k.box(0, top - 0.424, 0.1, w, 0.843, 0.15, navy)
   k.box(0, top - 0.41, 0.183, w - 0.159, 0.507, 0.036, house === 21 ? '#aa3937' : '#293e59')
   for (const offset of [0, 0.132, 0.749])

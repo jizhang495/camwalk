@@ -272,13 +272,15 @@ function rails(
     })
 }
 
-function door(k: Kit, o: Opening, h: Hole, plan: BlockPlan, colour: string, frame: string) {
+const displayGlass = 'plateGlass:#a1b7be'
+
+function door(k: Kit, o: Opening, h: Hole, plan: BlockPlan, colour: string, frame: string, clear = false) {
   const { x, w, low, top, deep } = h
   const z = -deep
   const [l, r] = [x - w / 2, x + w / 2]
   const own = o.letter === 'd' || o.letter === 'A'
   const leaf = own ? Math.min(0.86, w - 0.12) : Math.min(1, w - 0.12)
-  sheet(k, l, r, low, top, z, own ? glass : room(plan.seed + 4))
+  sheet(k, l, r, low, top, z, clear ? displayGlass : own ? glass : room(plan.seed + 4))
   const tall = low + 2.05
   for (const s of [l + 0.03, r - 0.03]) k.box(s, (low + top) / 2, z + 0.04, 0.06, top - low, 0.09, frame)
   k.box(x, top - 0.03, z + 0.04, w - 0.12, 0.06, 0.09, frame)
@@ -288,8 +290,16 @@ function door(k: Kit, o: Opening, h: Hole, plan: BlockPlan, colour: string, fram
   if (r - 0.06 - d1 > 0.12) k.box(d1 + 0.03, (low + tall) / 2, z + 0.04, 0.06, tall - low, 0.08, frame)
   const high = Math.min(tall, top - 0.06)
   if (own) {
-    sheet(k, d0, d1, low, high, z + 0.03, colour)
-    sheet(k, (d0 + d1) / 2 - 0.2, (d0 + d1) / 2 + 0.2, high - 0.72, high - 0.2, z + 0.036, 'glass:#4a545b')
+    const mid = (d0 + d1) / 2
+    if (clear) {
+      sheet(k, d0, d1, low, high - 0.72, z + 0.03, colour)
+      sheet(k, d0, d1, high - 0.2, high, z + 0.03, colour)
+      sheet(k, d0, mid - 0.2, high - 0.72, high - 0.2, z + 0.03, colour)
+      sheet(k, mid + 0.2, d1, high - 0.72, high - 0.2, z + 0.03, colour)
+    } else {
+      sheet(k, d0, d1, low, high, z + 0.03, colour)
+      sheet(k, mid - 0.2, mid + 0.2, high - 0.72, high - 0.2, z + 0.036, 'glass:#4a545b')
+    }
   } else {
     // A glazed leaf with broad stiles.
     for (const [a, b] of [
@@ -516,6 +526,7 @@ function paintOpening(
   step: number
 ) {
   const { options } = volume
+  const display = !o.floor && options.displayWindows?.[wall.source[0]]
   const { frame = '#f0efea', glazing = 'plain', sill = frame, slab = '#d9d8d2', rail = 'bars' } = options
   const colour = options.door ?? '#33424d'
   const f: Frame = {
@@ -569,7 +580,7 @@ function paintOpening(
   }
   if (letter === 'D' || letter === 'd') {
     reveals(k, h, under)
-    door(k, o, h, plan, colour, letter === 'D' ? (options.frame ?? '#50565a') : frame)
+    door(k, o, h, plan, colour, letter === 'D' ? (options.frame ?? '#50565a') : frame, !!display)
     k.box(h.x, h.low - 0.09, 0.28, h.w + 0.3, 0.18, 0.6, '#b9b4a8')
     canopy(k, h.x, h.top + 0.1, plan, letter === 'd')
     return
@@ -605,8 +616,24 @@ function paintOpening(
     if (o.floor) balustrade(k, h.x - h.w / 2, h.x + h.w / 2, h.low, -0.05, rail)
     return
   }
+  if (Array.isArray(display)) return
   reveals(k, h, under)
-  pane(k, h.x, h.low, h.w, h.top - h.low, -h.deep, h.lights, f)
+  if (display)
+    casement(
+      k,
+      h.x,
+      h.low,
+      h.w,
+      h.top - h.low,
+      -h.deep,
+      h.lights,
+      glazing,
+      frame,
+      f.seed,
+      undefined,
+      displayGlass
+    )
+  else pane(k, h.x, h.low, h.w, h.top - h.low, -h.deep, h.lights, f)
   if (wall.recess && /[wWnsFP]/.test(letter)) {
     const out = wall.recess.sill + 0.015 // Project past any floor band.
     k.box(h.x, h.low - 0.03, (out - h.deep) / 2, h.w + 0.09, 0.06, h.deep + out, sill)
@@ -776,7 +803,10 @@ function paintVolume(k: Kit, plan: BlockPlan, volume: Volume) {
         step = walkHeight(x, z) - datum + 0.06
       }
       steps.set(o, step)
-      holes.set(o, holesOf(o, foot, step, !!wall.recess?.screen))
+      const display = !o.floor && options.displayWindows?.[wall.source[0]]
+      const opening =
+        Array.isArray(display) && /[wW]/.test(o.letter) ? { ...o, low: display[0], top: display[1] } : o
+      holes.set(o, holesOf(opening, foot, step, !!wall.recess?.screen))
     }
     const all = far ? [] : [...holes.values()].flat()
     // A blank, full-height run of the main brick is a solid wall. Offsetting

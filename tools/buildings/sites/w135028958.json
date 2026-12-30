@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Cam Cycles",
@@ -10,7 +13,8 @@
   "issues": [
     "The view of 25 December 2009 is at https://www.geograph.org.uk/photo/1632835 and the June 2021 watercolour is at https://capturingcambridge.org/wp-content/uploads/2023/12/Mill-Road-South-Side.pdf#page=73.",
     "90 to 96 share one front design, eaves at 6.35 m and a ridge at 9.4 m. The eaves are an estimate, since the survey gives about 6.1 m and scaling from the photographs gives 6.5 to 6.9 m.",
-    "The stock, workbench and hanging sign artwork are approximations. The rear wall and wing were not photographed. Their windows, doors and wing height are estimates."
+    "The stock, workbench and hanging sign artwork are approximations. The rear wall and wing were not photographed. Their windows, doors and wing height are estimates.",
+    "Cam Cycles — The silvery transfer and spare rims follow the right-hand shop in the 2020 view. Two spoked bicycles stand in the window, with the repair stand offset towards the angled return. The helmets, workbench and equipment layout are estimated."
   ],
   "lastVerified": "2026-12-25",
   "photoViews": [
@@ -18,6 +22,7 @@
     "commons-137274790#landmarks/p049-1x",
     "commons-137274790#landmarks/p049-4x",
     "commons-137274790#landmarks/p049-display",
-    "commons-137274790#landmarks/p049-west"
+    "commons-137274790#landmarks/p049-west",
+    "commons-152690578#shop-windows-05/cam-cycles-332"
   ]
 }

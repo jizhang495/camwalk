@@ -1,5 +1,6 @@
 import type { Vec2 } from '../geo'
 import { masonry, opening, panel, sheet, stroke, type Opening, type Point } from './blocks/botolphMasonry'
+import { counter } from './blocks/displayJoinery'
 import { collegeGlazing } from './blocks/collegeGlazing'
 import { wallFooting } from './foundations'
 import type { Kit } from './kit'
@@ -195,6 +196,54 @@ function folded(k: Kit, x: number, variant: number) {
   }
 }
 
+// A souvenir display behind the left-hand pullover, from the front
+// photograph. The small cards on the stand sit inside the closed doors.
+function souvenirs(k: Kit, x: number) {
+  k.box(x, 1.5, -0.088, 1.829, 1.728, 0.043, '#293143')
+  for (const [tint, line] of [
+    [trim, 0.099],
+    [fascia, 0.051],
+  ] as const) {
+    const z = tint === trim ? -0.061 : -0.056
+    for (const side of [-1, 1])
+      stroke(k, x - 0.872, 1.6 - side * 0.409, x + 0.872, 1.6 + side * 0.409, z, line, tint)
+    panel(k, x, 1.6, z + 0.001, 1.792, line * 2.63, tint)
+    panel(k, x, 1.6, z + 0.002, line * 2.63, 0.927, tint)
+  }
+  for (let i = 0; i < 9; i++) {
+    const u = x + (i - 4) * 0.189
+    const y = 2.307 - 0.088 * Math.cos(i * 0.724 - 2.896)
+    k.tri(
+      [u, y - 0.176, -0.041],
+      [u + 0.083, y, -0.041],
+      [u - 0.083, y, -0.041],
+      [trim, fascia, '#667894'][i % 3]
+    )
+  }
+  k.at(x + 1.289, 0.112, -0.517, -0.288, () => {
+    k.cyl(0, 0.038, 0, 0.231, 0.274, 0.076, iron, 8)
+    k.box(0, 0.881, 0, 0.028, 1.753, 0.028, iron)
+    for (const side of [-1, 1]) {
+      k.at(0, 0, 0, 0.572 * side, () => {
+        for (let row = 0; row < 8; row++) {
+          const y = 0.527 + row * 0.161
+          k.box(0, y, 0.135, 0.181, 0.14, 0.061, trim)
+          panel(
+            k,
+            0,
+            y + 0.011,
+            0.168,
+            0.167,
+            0.098,
+            ['#a2bbcc', '#577086', '#756158', '#8b9b6d'][(row + side + 1) % 4]
+          )
+          panel(k, 0, y - 0.051, 0.169, 0.191, 0.014, iron)
+        }
+      })
+    }
+  })
+}
+
 // The centre dress flares out below the waist. The shorter tops on
 // either side have dark trousers contrasting with the pale display.
 function outfit(k: Kit, x: number, y: number, fabric: string, accent: string, dress = false) {
@@ -230,8 +279,6 @@ function casework(k: Kit, a: number, b: number, base: number, variant: number) {
   const w = b - a,
     x = (a + b) / 2
   const summer = variant === 2
-  const light = summer ? '#ab9c7d' : variant === 4 ? '!#635441' : '!#3e3028'
-  panel(k, x, 1.438, 0.061, w, 1.921, light, 0.49, 0.96)
   k.box(x, (base + 0.461) / 2, 0.177, w, 0.461 - base, 0.376, '#2c2927')
   k.box(x, 0.482, 0.189, w, 0.059, 0.402, polished)
   panel(k, x, 1.763, 0.371, w, 2.545, glass)
@@ -273,6 +320,10 @@ function casework(k: Kit, a: number, b: number, base: number, variant: number) {
       for (const y of [0.659, 0.738]) panel(k, x, y, 0.327, 0.308, 0.036, '#f7e1c3')
     }
     if (w > 3) outfit(k, x + 0.263, 2.019, cloth[(variant + 1) % cloth.length], '#403544', variant === 3)
+    if (variant === 0) {
+      souvenirs(k, x)
+      return
+    }
     const u = w > 3 ? x - 0.614 : x
     for (const s of [-1, 1]) {
       k.box(u + s * 0.129, 1.658, 0.101, 0.232, 1.092, 0.046, s < 0 ? '#a33237' : '#3d5866')
@@ -324,18 +375,17 @@ function shopSign(k: Kit, a: number, b: number) {
 function doorway(k: Kit, left: number, right: number, foot: number) {
   const x = (left + right) / 2,
     w = right - left
-  panel(k, x, 1.561, 0.05, w, 3.123, '!#443025', 0.32, 0.89)
+  panel(k, x, 2.735, 0.139, w, 0.611, glass)
   k.box(x, foot / 2, 0.207, w, 0.082 - foot, 0.429, '#968578')
   for (const s of [-1, 1]) {
     const u = x + s * w * 0.391
-    k.box(u, 1.242, 0.192, w * 0.176, 2.437, 0.07, 'glass:#594b3d')
+    panel(k, u, 1.242, 0.192, w * 0.21, 2.437, glass)
     k.box(x + s * w * 0.289, 1.246, 0.178, 0.066, 2.448, 0.25, polished)
     k.box(x + s * w * 0.238, 1.282, 0.188, 0.038, 0.402, 0.049, 'metal:#bb9757')
   }
   panel(k, x, 1.206, 0.139, w * 0.554, 2.33, glass)
   k.box(x, 1.206, 0.135, 0.034, 2.353, 0.077, frame)
   k.box(x, 2.412, 0.266, w, 0.072, 0.218, polished)
-  for (const y of [2.263, 2.706]) panel(k, x, y, 0.083, 0.828, 0.025, '!#efd5a5')
   const arc = (i: number): Point => {
     const a = Math.PI * (i / 20 - 0.5)
     return [x + (w / 2 - 0.063) * Math.sin(a), 2.437 + 0.495 * Math.cos(a), 0.371]
@@ -407,7 +457,6 @@ function bend(k: Kit, turn: number, foot: number) {
   strip(foot, 0.364, 0.451, 0.364, '#2c2927')
   strip(0.451, 0.394, 0.512, 0.394, polished)
   strip(0.512, 0.394, 0.512, 0.094, frame)
-  strip(0.51, 0.134, 2.472, 0.134, '!#332c28')
   strip(0.508, 0.371, 3.05, 0.371, glass)
   strip(2.387, 0.356, 2.449, 0.356, frame)
   strip(2.449, 0.321, 3.03, 0.321, '#b4a381')
@@ -461,6 +510,69 @@ function bend(k: Kit, turn: number, foot: number) {
   })
 }
 
+// Use the Green Street tangent as the long axis. The party line runs
+// through the Sidney Street doorway. A single shop extends behind it.
+function knitwear(k: Kit) {
+  const maple = '#bd9060',
+    linen = '#eedfc1',
+    yarn = ['#a43a40', '#b78c89', '#668887', '#444f66', '#dfb983', '#dfd2b7']
+  for (const y of [0.085, 3.006]) {
+    k.box(7.175, y, -3.772, 14.49, 0.054, 7.7, y < 1 ? '#99775b' : linen)
+    // Cover the narrow wedge behind the Sidney Street displays,
+    // stopping at the separate stair to No. 48.
+    const a: Point = [-0.07, y, -0.018],
+      b: Point = [-0.671, y, -0.631],
+      c: Point = [-0.324, y, -7.622],
+      d: Point = [-0.07, y, -7.622]
+    if (y < 1) sheet(k, d, c, b, a, '#99775b')
+    else sheet(k, a, b, c, d, linen)
+  }
+  k.box(7.064, 1.546, -7.596, 14.775, 2.941, 0.079, linen)
+  k.box(14.391, 1.546, -3.774, 0.057, 2.941, 7.698, linen)
+  for (const x of [1.121, 4.12, 7.119, 10.118, 13.117])
+    k.box(x, 2.935, -3.661, 0.149, 0.092, 5.584, 'light:#fff1d0')
+  // Short rails, interrupted by a pair of folded knitwear tables and the till.
+  for (let i = 0; i < 4; i++) {
+    const x = 1.524 + i * 3.389
+    k.box(x, 1.946, -7.113, 2.926, 0.056, 0.575, maple)
+    for (const s of [-1, 1]) k.box(x + s * 1.43, 1.016, -7.106, 0.055, 1.816, 0.529, maple)
+    for (let j = 0; j < 9; j++) {
+      const u = x + (j - 4) * 0.304
+      k.box(u, 1.836, -7.075, 0.022, 0.172, 0.024, iron)
+      k.box(u, 1.342, -7.075, 0.28, 0.84, 0.356, yarn[(i + Math.floor(j / 2)) % yarn.length])
+      k.box(u, 1.619, -6.886, 0.064, 0.083, 0.017, linen)
+    }
+  }
+  for (const x of [2.467, 7.138, 11.394]) {
+    k.box(x, 0.472, -2.087, 2.118, 0.72, 0.895, maple)
+    k.box(x, 0.858, -2.087, 2.216, 0.054, 0.947, linen)
+    for (let i = 0; i < 4; i++)
+      for (let j = 0; j < 3 + (i % 3); j++)
+        k.box(
+          x + (i - 1.5) * 0.514,
+          0.924 + j * 0.077,
+          -2.084,
+          0.477,
+          0.075,
+          0.622,
+          yarn[(i + Math.floor(x) + Math.floor(j / 2)) % yarn.length]
+        )
+  }
+  // A short double-sided rack faces the long aisle from Sidney Street.
+  k.at(7.675, 0.112, -4.575, -Math.PI / 2, () => {
+    k.box(0, 0.073, 0, 2.268, 0.146, 0.629, maple)
+    k.box(0, 1.717, 0, 2.183, 0.036, 0.034, iron)
+    for (const s of [-1, 1]) k.box(s * 1.076, 0.91, 0, 0.036, 1.653, 0.036, iron)
+    for (let j = 0; j < 12; j++) {
+      const x = (j - 5.5) * 0.171
+      k.box(x, 1.628, 0, 0.026, 0.162, 0.042, iron)
+      k.box(x, 1.059, 0, 0.152, 0.931, 0.463, yarn[Math.floor(j / 2)])
+      panel(k, x, 1.354, 0.236, 0.052, 0.077, linen)
+    }
+  })
+  k.at(11.811, 0.112, -4.697, -Math.PI / 2, () => counter(k, 2.296, polished, maple))
+}
+
 export function woollenMill(k: Kit, front: Wall, side: Wall, level: number) {
   const angle = yawOf(...front),
     turn = yawOf(...side) + 2 * Math.PI - angle,
@@ -484,6 +596,7 @@ export function woollenMill(k: Kit, front: Wall, side: Wall, level: number) {
     k.at(end, 0, face - radius, 0, () => bend(k, turn, foot))
   })
   k.at(side[0][0], level, side[0][1], angle + turn, () => {
+    knitwear(k)
     const w = length(...side) - start
     k.at(start, 0, 0, 0, () => {
       upper(k, w, radius * turn)

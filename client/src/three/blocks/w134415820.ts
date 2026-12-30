@@ -5,6 +5,7 @@ import { pitchedCap } from '../regional/housing'
 import { shopPaving } from '../regional/shopPaving'
 import { length, yawOf } from '../streetPlan'
 import { walkHeight } from '../walkHeight'
+import { bistro, counter, lining } from './displayJoinery'
 import { ironLight, wheelLight } from './ironLights'
 import type { BuildingDetail, Elevation } from './types'
 
@@ -115,13 +116,16 @@ function clock(k: Kit) {
 }
 
 function doors(k: Kit, x: number, floor: number, w: number) {
-  ironLight(k, x, floor, 2.512, w, 0.418, true)
+  ironLight(k, x, floor, 2.512, w, 0.418, true, true, brick)
   k.box(x, floor + 0.047, 0.105, w + 0.072, 0.132, 0.42, 'stone:#a29b90')
   const h = 2.204 - floor
+  k.box(x, 2.314, 0.051, w, 0.03, 0.044, iron)
   for (const s of both) {
     const u = x + s * w * 0.221
-    k.box(u, floor + h / 2 + 0.095, 0.046, w * 0.439, h, 0.044, '#613033')
-    k.box(u, floor + h / 2 + 0.187, 0.073, w * 0.349, h - 0.358, 0.032, 'glass:#2d2e36')
+    for (const side of both)
+      k.box(u + side * w * 0.197, floor + h / 2 + 0.095, 0.056, w * 0.045, h, 0.044, '#613033')
+    k.box(u, floor + 0.23, 0.056, w * 0.35, 0.27, 0.044, '#613033')
+    k.box(u, 2.255, 0.056, w * 0.35, 0.088, 0.044, '#613033')
     k.box(x + s * 0.102, 1.081, 0.114, 0.03, 0.435, 0.063, '#be986a')
   }
 }
@@ -139,9 +143,31 @@ function front(k: Kit, w: number, tower: boolean, floor: number) {
       }
     }
   }
-  ironLight(k, -w * 0.244, 0.793, 2.488, 2.113, 0.422)
+  ironLight(k, -w * 0.244, 0.793, 2.488, 2.113, 0.422, false, true, brick)
   doors(k, w * 0.244, floor, 1.918)
   if (!tower) {
+    // Jim Osley's 2015 view shows the red square above the right window
+    // and a narrow chalkboard on the last pier. Simplify the roundel and type.
+    const signX = -w * 0.244
+    k.box(signX, 3.478, 0.126, 0.77, 0.77, 0.065, '#bc392f')
+    k.cyl(signX, 3.478, 0.171, 0.349, 0.349, 0.023, '#eadbc6', 20, Math.PI / 2)
+    k.cyl(signX, 3.478, 0.188, 0.297, 0.297, 0.019, iron, 20, Math.PI / 2)
+    k.sign(signX, 3.532, 0.203, 0.51, 0.096, 'HOT NUMBERS', 'transparent', '#f5e7d1', 0, {
+      border: false,
+      weight: 700,
+    })
+    k.sign(signX, 3.411, 0.203, 0.36, 0.085, 'COFFEE', 'transparent', '#f5e7d1', 0, {
+      border: false,
+      tracking: 0.06,
+    })
+    const menu = w / 2 - 0.296
+    k.box(menu, 1.765, 0.051, 0.462, 1.38, 0.064, '#71503e')
+    k.box(menu, 1.765, 0.092, 0.424, 1.346, 0.022, '#333237')
+    for (let i = 0; i < 3; i++) {
+      k.box(menu, 2.315 - i * 0.418, 0.11, 0.338, 0.043, 0.012, '#d0c194')
+      for (let j = 0; j < 4; j++)
+        k.box(menu, 2.22 - i * 0.418 - j * 0.064, 0.11, 0.19 + (j % 3) * 0.048, 0.014, 0.012, '#d1d2c9')
+    }
     wheelLight(k, 0, 7.086, 0.405)
     const angle = Math.atan2(2.26, w / 2)
     for (const s of both)
@@ -158,6 +184,83 @@ function front(k: Kit, w: number, tower: boolean, floor: number) {
         -s * angle
       )
   }
+}
+
+// Coffee bar in the tower bay, piano and tables on either side of the reopened arch.
+// Layout and equipment estimated from the 2016 visit, foreshortened for the window view.
+// https://www.brian-coffee-spot.com/2016/12/21/hot-numbers-gwydir-street-update/
+function coffeeRooms(k: Kit, w: number, split: number) {
+  const wood = '#98623e'
+  const oak = '#5b3829'
+  const mid = (split - 0.5) * w
+  k.at(0, 0.08, -0.01, 0, () => {
+    lining(k, w - 0.55, 3.22, 7.21, 'brick:#a26349', '#786051')
+    k.box(mid, 1.61, -0.95, 0.42, 3.22, 1.55, brick)
+    k.box(mid, 1.61, -5.82, 0.42, 3.22, 2.65, brick)
+    for (let i = 0; i < 13; i++) {
+      const a = ((i + 0.5) * Math.PI) / 13
+      k.box(mid, 1.71 + 1.39 * Math.sin(a), -3.11 + 1.39 * Math.cos(a), 0.45, 0.35, 0.24, brick, -a)
+    }
+    for (const x of [-4.32, -2.14, 1.7, 4.26]) {
+      k.box(x, 2.755, -2.14, 0.015, 0.93, 0.015, iron)
+      k.cyl(x, 2.28, -2.14, 0.06, 0.24, 0.21, '#774835', 10)
+      k.cyl(x, 2.17, -2.14, 0.196, 0.19, 0.02, 'light:#ffe2aa', 10)
+    }
+    k.at(-3.27, 0, -4.45, 0, () => counter(k, 3.79, oak, wood))
+    // Espresso machine with cup warmer, two groups and a grinder.
+    k.box(-3.99, 1.14, -4.48, 1.23, 0.4, 0.56, 'metal:#a3aaa8')
+    k.box(-3.99, 1.215, -4.16, 1.27, 0.21, 0.14, '#953d31')
+    for (const x of [-4.3, -3.75]) {
+      k.cyl(x, 1.08, -4.125, 0.075, 0.056, 0.08, iron, 8)
+      k.rod(x, 1.061, -4.08, x + 0.16, 1.063, -3.98, 0.019, iron, 6)
+      for (let i = 0; i < 3; i++) k.cyl(x + i * 0.128, 1.39, -4.35, 0.042, 0.059, 0.1, '#f6efe2', 8)
+    }
+    k.cyl(-3.09, 1.175, -4.45, 0.13, 0.14, 0.47, iron, 8)
+    k.cyl(-3.09, 1.55, -4.45, 0.185, 0.087, 0.28, '#563c2c', 10)
+    k.cyl(-3.09, 1.71, -4.45, 0.19, 0.19, 0.04, iron, 10)
+    k.box(-3.16, 1.84, -7.092, 3.66, 1.12, 0.092, '#302e2c')
+    k.sign(-3.16, 2.13, -7.033, 2.94, 0.29, 'HOT NUMBERS', 'transparent', '#eadcb2', 0, { border: false })
+    for (const x of [-4.21, -3.16, -2.11])
+      for (let i = 0; i < 5; i++)
+        k.box(x, 1.434 + i * 0.107, -7.034, 0.66 + (i % 3) * 0.08, 0.022, 0.02, '#d8c8b4')
+    // A rack of folded coffee bags along the wall visible from the right entrance.
+    k.at(w / 2 - 0.349, 0, -3.25, -Math.PI / 2, () => {
+      for (const u of [-1.24, 1.24]) k.box(u, 1.49, 0, 0.058, 1.52, 0.054, iron)
+      for (let row = 0; row < 3; row++) {
+        const y = 0.821 + row * 0.482
+        k.box(0, y, 0.156, 2.64, 0.048, 0.322, wood)
+        for (let i = 0; i < 9; i++) {
+          const u = (i - 4) * 0.256
+          const tint = ['#b78954', '#a45538', '#506958'][(row + Math.floor(i / 3)) % 3]
+          k.box(u, y + 0.168, 0.153, 0.184, 0.288, 0.136, tint)
+          k.box(u, y + 0.327, 0.153, 0.186, 0.03, 0.072, oak)
+          k.box(u, y + 0.184, 0.225, 0.11, 0.123, 0.009, '#e5d4af')
+        }
+      }
+    })
+    k.at(-4.31, 0, -1.63, 0.21, () => bistro(k, wood, '#994d3b'))
+    k.at(-1.04, 0, -2.98, -Math.PI / 2, () => {
+      k.box(0, 0.62, 0, 1.46, 1.24, 0.39, oak)
+      k.box(0, 0.765, 0.32, 1.49, 0.12, 0.34, oak)
+      k.box(0, 0.84, 0.35, 1.38, 0.04, 0.25, '#f2e6d0')
+      for (let i = 0; i < 23; i++) k.box((i - 11) * 0.059, 0.877, 0.301, 0.026, 0.036, 0.136, iron)
+    })
+    for (const [x, z, angle] of [
+      [1.74, -1.22, 0],
+      [4.46, -2.92, 1.3],
+      [2.2, -4.57, 0.23],
+      [4.21, -5.76, -0.14],
+    ])
+      k.at(x, 0, z, angle, () => bistro(k, wood, '#435653'))
+    k.box(3.14, 0.31, -6.71, 4.83, 0.62, 0.69, '#7e4638')
+    k.box(3.14, 0.82, -6.96, 4.83, 0.56, 0.19, '#915642')
+    for (const x of [1.48, 3.14, 4.8]) {
+      k.box(x, 1.93, -7.1, 1.26, 1.14, 0.08, iron)
+      k.box(x, 1.93, -7.05, 1.17, 1.04, 0.03, '#dfa465')
+      k.cyl(x, 1.93, -7.02, 0.42, 0.42, 0.04, '#29252a', 16, Math.PI / 2)
+      k.cyl(x, 1.93, -6.99, 0.13, 0.13, 0.03, '#984132', 10, Math.PI / 2)
+    }
+  })
 }
 
 function face(a: Vec2, b: Vec2, h: number): Elevation {
@@ -215,9 +318,32 @@ const model: BuildingDetail = {
               z - u * Math.sin(yaw) + 0.22 * Math.cos(yaw)
             ) - level
       k.at(x, 0, z, yaw, () => {
-        k.box(0, (h + bottom) / 2, -0.091, w + 0.012, h - bottom, 0.182, brick)
+        const wallPiece = (l: number, r: number, from: number, to: number) => {
+          if (to > from) k.box((l + r) / 2, (to + from) / 2, -0.091, r - l, to - from, 0.182, brick)
+        }
+        const plinth = (l: number, r: number) =>
+          k.box((l + r) / 2, (0.243 + bottom) / 2, 0.007, r - l, 0.243 - bottom, 0.038, 'brick:#544f57')
+        const edge = w / 2 + 0.006
+        if ((s === a && t === e) || (s === e && t === b)) {
+          const axis = w * 0.244,
+            left = -axis - 2.113 / 2,
+            right = -axis + 2.113 / 2
+          const jamb = axis - 1.918 / 2,
+            end = axis + 1.918 / 2
+          wallPiece(-edge, edge, 2.93, h)
+          wallPiece(-edge, left, bottom, 2.93)
+          wallPiece(left, right, bottom, 0.793)
+          wallPiece(left, right, 2.91, 2.93)
+          wallPiece(right, jamb, bottom, 2.93)
+          wallPiece(jamb, end, bottom, floor(axis))
+          wallPiece(end, edge, bottom, 2.93)
+          plinth(-w / 2, jamb)
+          plinth(end, w / 2)
+        } else {
+          wallPiece(-edge, edge, bottom, h)
+          if (!inside) plinth(-w / 2, w / 2)
+        }
         if (!inside) {
-          k.box(0, (0.243 + bottom) / 2, 0.007, w, 0.243 - bottom, 0.038, 'brick:#544f57')
           k.box(0, 3.476, 0.019, w, 0.071, 0.074, 'brick:#955c50')
         }
         if (h === high) {
@@ -290,10 +416,11 @@ const model: BuildingDetail = {
           })
       })
     })
-    if (k.scope !== 'building') {
-      const street = face(a, b, low)
-      k.at(street.x, 0, street.z, street.yaw, () => terrain(k, () => shopPaving(k, site.id, street)))
-    }
+    const street = face(a, b, low)
+    k.at(street.x, 0, street.z, street.yaw, () => {
+      coffeeRooms(k, street.w, split)
+      if (k.scope !== 'building') terrain(k, () => shopPaving(k, site.id, street))
+    })
     return true
   },
 }

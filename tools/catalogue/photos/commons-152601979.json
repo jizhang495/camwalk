@@ -1,0 +1,60 @@
+{
+  "id": "commons-152601979",
+  "url": "https://commons.wikimedia.org/wiki/File:David_Clulow_-_Opticians_-_geograph.org.uk_-_6702644.jpg",
+  "page": 152601979,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6702644"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2020-08-10",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "7d2e1c6d44a120c1648bb9988709ce46c59930b88c0a8faa87b300d8a213cfcb",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "shop-windows-05/david-clulow-554": {
+      "name": "David Clulow, Unit C, 59 Sidney Street",
+      "targets": [
+        "w1099846442"
+      ],
+      "cameraBlock": "B473",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [203.839,-281.436],
+        "view": [200.381,-276.393],
+        "heading": 214.43854771772922,
+        "pitch": 0.049,
+        "vfov": 57.488315983954465,
+        "zoom": 1.3989906543805588,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.68,
+        "eyeY": 4.918987436976284
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6b4db5152e9b476f6befb7afd6e57717b61acc6c9e773ef5783c39b4469b32ca",
+          "elevation": 3.2389874369762843,
+          "at": "2026-12-30T22:39:33.847Z"
+        },
+        {
+          "version": "after",
+          "sha256": "e2f5eaa83c8e806485e92d130dcbbefed1b939bbfb7f7791a36f2277de884e92",
+          "elevation": 3.2389874369762843,
+          "at": "2026-12-30T22:47:02.114Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "bec95357ae3bbe265867d59b1fd49b750b146aad0bf7456e3a16c111305e9e34",
+          "elevation": 3.2389874369762843,
+          "at": "2026-12-30T23:45:58.988Z"
+        }
+      ],
+      "review": {
+        "observation": "The arched entrance and lane cabinets meet in a single tapered sales room. The brass shelf supports, cases, low trays and additional runs of frames use estimated spacing. The projecting roundel and reflections remain."
+      }
+    }
+  }
+}

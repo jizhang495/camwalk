@@ -1,7 +1,10 @@
 import type { Vec2 } from '../../geo'
 import { panel } from './botolphMasonry'
 import type { Kit } from '../kit'
+import { foliage, leafyShrub } from '../plants'
 import { flatArch, georgian, type Hole } from '../regional/downingEast'
+import { bistro, counter } from './displayJoinery'
+import { backBar } from './regentShopRooms'
 import { coachPassage, hotelDoor, hotelSteps, hotelTub, reveal, sillBox } from './hotelEntrance'
 import { bistroLetters, hotelFittings, lantern, sillGuard, wallTie } from './hotelSigns'
 import {
@@ -284,6 +287,59 @@ function centre(k: Kit) {
   hotelSteps(k)
 }
 
+// The Bistro occupies the ground floor to the south of the hotel steps.
+// The blue piers and framed pictures follow the venue brochure, p.9.
+// https://www.hotelduvin.com/media/1hwcvi4s/cambridge-wedding-brochure-2025_v6.pdf
+function diningRoom(k: Kit, x: number) {
+  const blue = '#8d9e9f',
+    walnut = '#603b28',
+    brass = 'metal:#b19162'
+  // The return to the coach passage leaves an L-shaped front room.
+  k.at(x, 0.12, 0, 0, () => {
+    for (const [l, r, z] of [
+      [-1.24, 1.59, -2.58],
+      [1.59, 11.83, -0.3],
+    ]) {
+      const mid = (l + r) / 2
+      k.box(mid, -0.025, (z - 7.19) / 2, r - l, 0.05, 7.19 + z, '#886246')
+      k.box(mid, 3.435, (z - 7.19) / 2, r - l, 0.07, 7.19 + z, '#d2caba')
+    }
+    k.box(5.295, 1.7, -7.15, 13.07, 3.4, 0.08, blue)
+    k.box(-1.2, 1.7, -4.845, 0.08, 3.4, 4.53, blue)
+    k.box(1.63, 1.7, -1.44, 0.08, 3.4, 2.28, blue)
+    k.box(11.79, 1.7, -3.705, 0.08, 3.4, 6.81, blue)
+    k.box(1.42, 1.7, -2.62, 0.34, 3.4, 0.08, blue)
+    // Wine shelves between the piers, on axis with the two street windows.
+    for (const u of [4.89, 8.48]) k.at(u, 0, -6.969, 0, () => backBar(k, 1.67, walnut))
+    k.at(0.21, 0, -6.852, 0, () => backBar(k, 2.45, walnut))
+    k.at(0.51, 0, -5.36, -0.087, () => counter(k, 1.63, walnut, '#392a23'))
+    k.box(0.187, 0.982, -5.29, 0.37, 0.084, 0.253, '#782727')
+    // Printed menus between the piers, over white linen and wine glasses.
+    for (const u of [3.09, 6.652, 10.329]) {
+      k.box(u, 1.7, -4.87, 0.58, 3.4, 0.58, blue)
+      k.box(u, 3.23, -4.87, 0.794, 0.225, 0.794, '#cfcbc1')
+      for (const y of [1.44, 2.18]) {
+        k.box(u, y, -4.548, 0.445, 0.541, 0.064, joinery)
+        k.box(u, y, -4.512, 0.366, 0.462, 0.01, white)
+        k.box(u, y, -4.503, 0.277, 0.331, 0.012, y < 2 ? '#7a8062' : '#774536')
+      }
+      for (const z of [-1.52, -3.63]) {
+        k.at(u, 0, z, u * 0.043, () => {
+          bistro(k, white, '#803f3e')
+          k.cyl(0, 0.663, 0, 0.355, 0.392, 0.168, white, 12)
+          for (const s of [-1, 1]) {
+            k.cyl(0.175 * s, 0.79, -0.12, 0.006, 0.008, 0.08, brass, 5)
+            k.cyl(0.175 * s, 0.881, -0.12, 0.045, 0.028, 0.104, '#84332f', 8)
+          }
+        })
+      }
+      k.box(u, 2.813, -1.52, 0.016, 1.174, 0.016, brass)
+      k.cyl(u, 2.113, -1.52, 0.139, 0.252, 0.226, '#7a352b', 12)
+      k.cyl(u, 1.985, -1.52, 0.224, 0.224, 0.03, 'light:#fbd894', 10)
+    }
+  })
+}
+
 /** Nos. 15 and 16: coach arch and two shopfronts. */
 function southFront(k: Kit, end: number) {
   const from = party[1],
@@ -301,6 +357,7 @@ function southFront(k: Kit, end: number) {
   wall(k, [from, 0], [end, 0], [foot, high], coachBrick, openings, (w) => {
     sashes(k, glazed)
     coachPassage(k, arch, coachBrick, rubbed)
+    diningRoom(k, arch.x)
     bistroLetters(k, arch.x - 0.11, 4.08)
     lantern(k, arch.x - 1.75, 2.45)
 
@@ -330,14 +387,26 @@ function southFront(k: Kit, end: number) {
       // Blue-grey folding doors on one side, windows above a planter on the other
       const doors = i ? [r - 1.95, r - 0.1] : [l + 0.1, l + 1.85],
         lights = i ? [l + 0.05, r - 2.0] : [l + 1.9, r - 0.05]
-      panel(k, o.x, 1.4, z, o.w, 2.6, shopBlue)
+      panel(k, o.x, 2.705, z, o.w, 0.09, shopBlue)
+      const [first, second] = i ? [lights, doors] : [doors, lights]
+      for (const [a, b] of [
+        [l, first[0]],
+        [first[1], second[0]],
+        [second[1], r],
+      ])
+        panel(k, (a + b) / 2, 1.39, z, b - a, 2.54, shopBlue)
       const leaves = (a: number, b: number, n: number, sill: number) => {
+        panel(k, (a + b) / 2, (0.12 + sill) / 2, z, b - a, sill - 0.12, shopBlue)
+        for (let j = 0; j <= n; j++) {
+          const x = a + (j * (b - a)) / n
+          k.box(x, (sill + 2.66) / 2, z, 0.05, 2.66 - sill, 0.052, shopBlue)
+        }
         for (let j = 0; j < n; j++) {
           const x = a + ((j + 0.5) * (b - a)) / n
           light(
             k,
             { x, w: (b - a) / n - 0.05, sill, head: 2.66, depth: -z - 0.02 },
-            { across: 3, up: 5, kind: 'fixed', frame: shopBlue, tint: 'glass:#6a675a' }
+            { across: 3, up: 5, kind: 'fixed', frame: shopBlue, tint: 'plateGlass:#adb8b7' }
           )
           if (sill < 1) panel(k, x, 0.42, z + 0.03, (b - a) / n - 0.24, 0.4, 'matte:#7d919b')
         }
@@ -347,8 +416,20 @@ function southFront(k: Kit, end: number) {
       const mid = (lights[0] + lights[1]) / 2,
         wide = lights[1] - lights[0] - 0.1
       k.box(mid, 0.5, 0.02, wide, 0.72, 0.44, joinery)
-      for (let j = 0; j < 6; j++)
-        k.cyl(mid + ((j + 0.5) / 6 - 0.5) * wide, 1.04, 0.04, 0, 0.1, 0.4, 'foliage:#8db53f', 6)
+      k.box(mid, 0.849, 0.02, wide + 0.044, 0.061, 0.483, '#48433c')
+      for (const s of [-1, 1]) {
+        k.box(mid + s * (wide / 2 - 0.061), 0.49, 0.246, 0.061, 0.657, 0.034, '#48433c')
+        k.box(mid, 0.49 + s * 0.292, 0.245, wide - 0.167, 0.053, 0.033, '#48433c')
+      }
+      for (let j = 0; j < 5; j++)
+        leafyShrub(
+          k,
+          [mid + ((j - 2) * wide) / 5, 0.866, 0.021],
+          wide * 0.245,
+          0.338 + (j % 2) * 0.091,
+          foliage(j % 2 ? '#778836' : '#64782b'),
+          { seed: 5 * i + j, cards: 10 }
+        )
       k.box(o.x, 0.05, 0.08, o.w, 0.12, 0.4, 'stone:#a49b84')
     })
     k.box(w / 2, high - 0.3, 0.02, w, 0.08, 0.1, rubbed)

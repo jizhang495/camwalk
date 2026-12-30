@@ -22,10 +22,11 @@ import {
   sash,
   slate,
   strip,
-  table,
   white,
   type Quad,
 } from '../regional/millTenisonShops'
+import { planter, trailingVine } from '../regional/millTenisonDisplays'
+import { counter } from './displayJoinery'
 import type { BuildingDetail } from './types'
 
 // 82 Mill Road. White-painted brick with stepped brackets and a shopfront
@@ -44,35 +45,42 @@ const { datum, eaves, ridge } = cornerRow
 function shop(k: Kit, w: number) {
   const l = -w / 2,
     r = w / 2
-  room(k, { l: l + 0.12, r: 1.24, depth: 2.7, head: 3.0, tint: '#575650', floor: '#8a6e50' })
-  // Timber counter, hanging lamps and planting behind the window.
+  room(k, { l: l + 0.18, r: 1.24, depth: 3.81, head: 3.0, tint: '#96a089', floor: '#8a6e50' })
+  // The display bench, a glass terrarium and one trailing basket stay
+  // inside the shop opening. The brown residential door is separate.
   k.box(-1.0, 0.95, -0.5, 2.1, 0.06, 0.45, '#a87443')
-  k.box(-1.2, 0.5, -0.62, 1.4, 0.82, 0.05, '#8c5f38')
-  for (const x of [-2.0, 0.0]) k.box(x, 0.48, -0.5, 0.05, 0.92, 0.4, '#d8d6cf')
-  table(k, -1.2, -1.75)
+  k.box(-1.06, 0.517, -0.62, 1.79, 0.806, 0.05, '#8c5f38')
+  for (const x of [-2.0, 0.0]) k.box(x, 0.473, -0.5, 0.05, 0.895, 0.4, '#d8d6cf')
   for (const x of [-1.5, 0.75]) pendant(k, x, -0.6, 3.0, 0.72, '#8a8d8c')
-  for (const [x, y] of [
-    [-1.98, 1.12],
-    [-0.8, 1.1],
-  ]) {
-    k.cyl(x, y - 0.03, -0.45, 0.09, 0.07, 0.16, '#6c7f86', 9)
-    for (let i = 0; i < 9; i++) {
-      const a = i * 2.4
-      k.rod(
-        x,
-        y,
-        -0.45,
-        x + 0.15 * Math.cos(a),
-        y + 0.17 + 0.03 * (i % 4),
-        -0.45 + 0.13 * Math.sin(a),
-        0.014,
-        'grass:#5c7a40',
-        5
-      )
-    }
+  for (const [i, x] of [-1.81, -1.32, -0.805].entries())
+    planter(k, x, 0.98, -0.51, [0.154, 0.102, 0.194][i], i + 2, i === 0 ? 0.493 : 0)
+  k.cyl(-0.238, 1.011, -0.485, 0.177, 0.177, 0.062, brown, 9)
+  planter(k, -0.238, 1.042, -0.485, 0.085, 8)
+  k.cyl(-0.238, 1.225, -0.485, 0.159, 0.172, 0.366, 'plateGlass:#bbd4cf', 10)
+  k.cyl(-0.238, 1.425, -0.485, 0.16, 0.16, 0.034, '#bf8648', 10)
+  for (const side of [-1, 1]) k.rod(-0.526, 3, -0.55, -0.526 + side * 0.124, 2.216, -0.55, 0.008, '#c39e72', 5)
+  planter(k, -0.526, 2.047, -0.55, 0.145, 1)
+  trailingVine(k, -0.526, 2.28, -0.415, 1)
+
+  // Off-white cubbies and ceramics follow the earlier shared plant
+  // shop in Sam Harrons’ photographs. The exact stock is estimated.
+  // https://www.compendia.co.uk/journal/garden-kitchen
+  const porcelain = '#e6e1d1'
+  for (let j = 0; j <= 3; j++) k.box(-1.126, 0.452 + j * 0.576, -3.562, 2.208, 0.032, 0.39, porcelain)
+  for (let i = 0; i <= 4; i++) k.box(-2.214 + i * 0.544, 1.316, -3.562, 0.032, 1.708, 0.392, porcelain)
+  for (let i = 0; i < 4; i++)
+    for (let j = 0; j < 3; j++)
+      planter(k, -1.942 + i * 0.544, 0.468 + j * 0.576, -3.553, 0.102 + ((i + j) % 3) * 0.011, i + j * 3)
+  k.at(0.498, 0.025, -2.57, 0, () => counter(k, 1.126, '#75937d', '#d0a476'))
+  planter(k, 0.222, 0.965, -2.461, 0.091, 5)
+  k.box(-1.995, 0.359, -2.11, 0.605, 0.668, 1.235, '#c2a173')
+  for (const [i, z] of [-1.821, -2.437].entries()) planter(k, -1.995, 0.693, z, 0.188, i + 6, i ? 0.956 : 0)
+  // Small glazed pots sold in nested stacks below the window bench.
+  k.box(-1, 0.646, -0.445, 1.95, 0.028, 0.31, '#bc8c56')
+  for (const [i, tint] of ['#7d9295', '#d6a26b', '#aa6242', porcelain, '#758150'].entries()) {
+    for (let j = 0; j < 3 - (i % 2); j++)
+      k.cyl(-1.766 + i * 0.38, 0.732 + j * 0.048, -0.447, 0.117, 0.086, 0.144, tint, 8)
   }
-  for (let i = 0; i < 6; i++)
-    k.ball(-1.0 + 0.05 * Math.sin(i * 2), 2.85 - i * 0.16, -0.5, 0.09, 0.1, 0.08, 'grass:#5c7a40')
   const wallAt = (a: number, b: number, bottom: number, top: number) =>
     k.box((a + b) / 2, (bottom + top) / 2, -0.06, b - a, top - bottom, 0.16, brick)
   wallAt(l + 0.01, -2.2, 0, 3.0)

@@ -1,13 +1,29 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "32–34 Fitzroy Street",
       "address": "32–34 Fitzroy Street, Cambridge",
       "source": "https://www.geograph.org.uk/photo/1681986",
       "windows": "Tiled pent roof, timber window band with two glazed boxes, photographed on 28 January 2010."
+    },
+    {
+      "name": "EACH",
+      "address": "32 Fitzroy Street",
+      "source": "https://www.geograph.org.uk/photo/1681986"
+    },
+    {
+      "name": "iTech",
+      "address": "34 Fitzroy Street",
+      "source": "https://www.geograph.org.uk/photo/1681986"
     }
   ],
   "issues": [
-    "The shop boards are blank and their colours estimates. The rear is an estimate."
-  ]
+    "The shop boards are blank and their colours estimates. The rear is an estimate.",
+    "EACH — The photograph predates the charity shop fit-out. Estimated stock includes a book rack along the angled wall, coats on rails and a handbag on folded clothes between the mannequins.",
+    "iTech — The photograph shows an earlier frontage. Tagged phone displays, grouped cases, boxed cables and a repair desk at the rear of the smaller bay are estimated."
+  ],
+  "photoViews": ["commons-173942304#shop-windows-05/each-114", "commons-173942304#shop-windows-05/itech-115"]
 }

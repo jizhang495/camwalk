@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "North Star Restaurant",
@@ -34,6 +35,10 @@
   "issues": [
     "The houses' division, shop fittings, passage fittings, fascia lengths and individual roof pitches are estimated against the surveyed 36.33 m frontage. No occupier is assumed for the northern houses.",
     "The two carriageways are not through routes in the walk. A gate and the photographed planter mark the closed edges. The restaurant yard behind the planter is abbreviated.",
-    "Rear heights, openings and hip shapes are estimates from the mapped returns and the 1 m roof survey. The walls against No 36 and the shelter at the end of the north-east wing are blind."
+    "Rear heights, openings and hip shapes are estimates from the mapped returns and the 1 m roof survey. The walls against No 36 and the shelter at the end of the north-east wing are blind.",
+    "North Star Restaurant — The dark paired sashes and navy door frame tables with leather settles, place settings, pendant lamps, compass roses and a wine dresser. The fittings are inferred. The white door and both closed carriage passages are unchanged."
+  ],
+  "photoViews": [
+    "ref-4e5c9d95012263be#shop-windows-05/north-star-restaurant-519"
   ]
 }

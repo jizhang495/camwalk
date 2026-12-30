@@ -16,8 +16,14 @@ export function sash(k: Kit, x: number, y: number, w: number, frame: string) {
 }
 export default {
   id: 'r14376982',
-  // Byard Art occupies this section of the overlapping college wall.
-  shopOpenings: [{ from: [19.9, -74.74], to: [19.26, -69.32], head: 2.96, districtOnly: true }],
+  // Nos 14–18 supply the ground floor along the overlapping college wall.
+  shopOpenings: [
+    { from: [19.9, -74.74], to: [19.26, -69.32], head: 2.96, districtOnly: true },
+    { from: [20.25, -80.12], to: [19.9, -74.74], head: 3.04, districtOnly: true },
+    { from: [20.71, -86.49], to: [20.25, -80.12], head: 2.93, districtOnly: true },
+    { from: [21.27, -92.68], to: [20.71, -86.49], head: 2.79, districtOnly: true },
+    { from: [22.13, -97.69], to: [21.27, -92.68], head: 2.86, districtOnly: true },
+  ],
   name: '12–15 St Edward’s Passage',
   view: [52.5, -69, 50.76, -73.62, 2.16],
   facade(k, { x, z, yaw, w, h }) {

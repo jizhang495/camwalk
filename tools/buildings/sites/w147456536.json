@@ -1,0 +1,45 @@
+{
+  "assessment": {
+    "interior": "partial"
+  },
+  "frontages": [
+    {
+      "name": "Tattoo Crazy",
+      "address": "31 Hobson Street",
+      "source": "https://www.tattoocrazy.co.uk/contact.html"
+    },
+    {
+      "name": "Arthan Furniture",
+      "address": "29 Hobson Street",
+      "source": "https://www.arthanfurniture.co.uk/"
+    },
+    {
+      "name": "Robert Graham",
+      "address": "9 Sussex Street",
+      "source": "https://robertgraham1874.com/stores/"
+    },
+    {
+      "name": "Tatties Café",
+      "address": "10–11 Sussex Street",
+      "source": "https://commons.wikimedia.org/wiki/File:Sussex_Street_-_geograph.org.uk_-_5945377.jpg"
+    }
+  ],
+  "issues": [
+    "Tattoo Crazy — Tattoo Crazy’s contact page confirms the address. Heart and compass flash, ink bottles, adjustable chairs and task lamps are illustrative. The bay, lettering and studio layout are estimated.",
+    "Arthan Furniture — Arthan shows kitchens and bespoke storage. A sage island with brass tap and stacked finish samples faces a timber wardrobe and fitted cabinetry. Placement, colours and depth are estimates.",
+    "Robert Graham — Stepped displays of labelled whisky bottles face the short Sussex House return, with boxed stock and a walnut till behind. The address is documented. Shop width, threshold and fittings are estimates.",
+    "Tatties Café — The bridge photograph locates Tatties and shows warm globe lighting. The cake case, tiered stand, espresso machine, menu headings and window tables are inferred."
+  ],
+  "photoViews": [
+    "commons-142335667#shop-windows-05/robert-graham-173",
+    "commons-142335667#shop-windows-05/tatties-cafe-174",
+    "ref-2eb65b2a0dd074cb#shop-windows-05/tattoo-crazy-152",
+    "ref-d727621f02012123#shop-windows-05/arthan-furniture-153"
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/5716543",
+      "description": "Tatties Café and the lights in its windows, seen from the bridge."
+    }
+  ]
+}

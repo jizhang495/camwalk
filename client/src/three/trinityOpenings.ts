@@ -21,12 +21,34 @@ const windows: Record<string, ShopOpening[]> = {
 }
 
 function shared(shop: string, range: string, opening: ShopOpening) {
-  windows[shop] = [{ ...opening, districtOnly: true }]
+  windows[shop] ??= []
+  windows[shop].push({ ...opening, districtOnly: true })
   const head = opening.head + buildingLevel(shop) - buildingLevel(range)
   windows[range].push({ ...opening, head, districtOnly: true })
 }
 
-// East side, Nos. 16 and 19.
+// East side. Separate openings keep the original piers between the
+// raised doorway and dining bay at No. 15 and the shops at Nos. 17–18.
+for (const [left, right] of [
+  [0.045, 0.193],
+  [0.321, 0.889],
+] as const)
+  shared('w1288648582', blueBoar, {
+    from: [54.83, -302.29],
+    to: [54.79, -295.51],
+    head: 3.14,
+    span: [left, right],
+  })
+for (const [left, right] of [
+  [0.03, 0.508],
+  [0.653, 0.882],
+] as const)
+  shared('w1288648574', blueBoar, {
+    from: [52.03, -320.56],
+    to: [53.78, -310.41],
+    head: 2.98,
+    span: [left, right],
+  })
 shared('w1288648581', blueBoar, {
   from: [53.78, -310.41],
   to: [54.83, -302.29],
@@ -40,7 +62,20 @@ shared('w1288648573', blueBoar, {
   span: [0.055, 0.77],
 })
 
-// West side, Nos. 27–28, 31, 32, 33–34 and 38.
+// West side, Nos. 27–34 and 38. Seasalt spans both sides of the turn,
+// with the separate stair left intact between No. 30 and SageBrown.
+shared('w1288738585', angelCourt, {
+  from: [48.34, -303.9],
+  to: [47.27, -310.77],
+  head: 2.54,
+  span: [0.021, 0.979],
+})
+shared('w1288738589', angelCourt, {
+  from: [48.89, -292.68],
+  to: [48.34, -303.9],
+  head: 2.44,
+  span: [0.513, 0.987],
+})
 shared('w1288738591', angelCourt, {
   from: [47.27, -310.77],
   to: [44.54, -319.63],

@@ -1,6 +1,7 @@
 import type { Kit } from '../kit'
 import { panel } from '../wallPanel'
 import { streetThreshold } from '../coreFrontage'
+import { masonry, opening } from './botolphMasonry'
 import type { Elevation } from './types'
 
 // Joinery shared by the houses on Peas Hill and their returns into Wheeler Street.
@@ -120,18 +121,46 @@ export function roundHead(
   }
 }
 
-export function shopDoor(k: Kit, x: number, w: number, base: number, head: number, paint: string, pull = 1) {
+export function shopDoor(
+  k: Kit,
+  x: number,
+  w: number,
+  base: number,
+  head: number,
+  paint: string,
+  pull = 1,
+  clear = false
+) {
   const y = (head + base) / 2
-  k.box(x, y, 0.073, w, head - base, 0.093, '#191917')
-  k.box(x, y, 0.117, w - 0.093, head - base - 0.074, 0.048, paint)
-  panel(k, x, (base + head + 0.43) / 2, 0.148, w - 0.25, head - base - 0.715, 'glass:#728187')
+  if (clear) {
+    const sill = base + 0.5725
+    const top = head - 0.1425
+    k.at(x, 0, 0.141, 0, () => {
+      masonry(k, w, base, head, paint, [opening(0, w - 0.25, sill, top, 0.053)], paint)
+      panel(k, 0, (sill + top) / 2, -0.051, w - 0.25, top - sill, 'plateGlass:#b2c6c6')
+      for (const s of both) k.box(s * (w / 2 - 0.023), y, -0.021, 0.046, head - base, 0.075, '#191917')
+    })
+  } else {
+    k.box(x, y, 0.073, w, head - base, 0.093, '#191917')
+    k.box(x, y, 0.117, w - 0.093, head - base - 0.074, 0.048, paint)
+    panel(k, x, (base + head + 0.43) / 2, 0.148, w - 0.25, head - base - 0.715, 'glass:#728187')
+  }
   for (const d of [0.115, 0.553]) k.box(x, base + d, 0.149, w - 0.149, 0.055, 0.036, paint)
   k.box(x + pull * (w / 2 - 0.116), base + 1.03, 0.178, 0.037, 0.297, 0.069, brass)
 }
 
-export function display(k: Kit, x: number, base: number, w: number, h: number, paint: string, panes: number) {
+export function display(
+  k: Kit,
+  x: number,
+  base: number,
+  w: number,
+  h: number,
+  paint: string,
+  panes: number,
+  clear = false
+) {
   const y = base + h / 2
-  panel(k, x, y, 0.062, w, h, 'glass:#917f6b')
+  if (!clear) panel(k, x, y, 0.062, w, h, 'glass:#917f6b')
   panel(k, x, y, 0.177, w, h, 'plateGlass:#becfd1')
   for (const s of both) k.box(x, y + (s * h) / 2, 0.137, w + 0.087, 0.095, 0.17, paint)
   for (let i = 0; i <= panes; i++) k.box(x + w * (i / panes - 0.5), y, 0.159, 0.073, h - 0.067, 0.088, paint)
@@ -140,21 +169,37 @@ export function display(k: Kit, x: number, base: number, w: number, h: number, p
 // The 2022 photographs show the same three-pane restaurant joinery at
 // both 1 Wheeler Street and 11 Peas Hill. The principal arrival is on Wheeler.
 export const smoke = '#605950'
-export function pho(k: Kit, id: string, face: Elevation, left: number, right: number) {
+export function pho(k: Kit, id: string, face: Elevation, left: number, right: number, clear = false) {
   const w = right - left,
     centre = (left + right) / 2,
     door = right - 0.853
   const glass = w - 1.847
-  k.box(centre, 1.475, 0.019, w, 3.444, 0.071, smoke)
+  const axis = left + 0.276 + glass / 2
+  const floor = step(k, id, face, door, 1.183)
+  if (clear)
+    k.at(centre, 0, 0.0545, 0, () =>
+      masonry(
+        k,
+        w,
+        -0.65,
+        3.197,
+        smoke,
+        [
+          opening(axis - centre, glass, 0.674, 2.487, 0.063),
+          opening(door - centre, 1.159, floor, 2.527, 0.063),
+        ],
+        smoke
+      )
+    )
+  else k.box(centre, 1.475, 0.019, w, 3.444, 0.071, smoke)
   for (const x of [left + 0.097, right - 0.097]) {
     k.box(x, 1.48, 0.106, 0.172, 3.163, 0.155, '#332e2b')
     k.box(x, 0.126, 0.124, 0.213, 0.454, 0.192, smoke)
     k.box(x, 2.872, 0.144, 0.164, 0.48, 0.206, smoke, 0.157)
     k.box(x, 3.17, 0.151, 0.214, 0.165, 0.255, '#292624')
   }
-  shopDoor(k, door, 1.159, step(k, id, face, door, 1.183), 2.527, smoke, -1)
-  const axis = left + 0.276 + glass / 2
-  display(k, axis, 0.674, glass, 1.813, smoke, 3)
+  shopDoor(k, door, 1.159, floor, 2.527, smoke, -1, clear)
+  display(k, axis, 0.674, glass, 1.813, smoke, 3, clear)
   k.box(axis, 0.345, 0.092, glass + 0.063, 0.516, 0.078, smoke)
   for (const s of both) {
     const u = axis + (s * glass) / 3
@@ -173,6 +218,22 @@ export function pho(k: Kit, id: string, face: Elevation, left: number, right: nu
     [3.184, 0.371],
   ])
     k.box(centre, y, d / 2 - 0.021, w, 0.083, d, '#2c2927')
+  if (clear) {
+    const x = centre - 1.493
+    k.box(x, 2.826, 0.159, 0.196, 0.262, 0.046, '#ad2736')
+    for (const t of [-1, 0, 1]) k.box(x + t * 0.043, 2.886, 0.196, 0.014, 0.108, 0.018, ivory)
+    k.cyl(x, 2.781, 0.196, 0.074, 0.032, 0.076, ivory, 8)
+    k.sign(centre - 1.083, 2.822, 0.162, 0.493, 0.246, 'Pho', 'transparent', '#1e1a18', 0, {
+      border: false,
+      raised: true,
+    })
+    k.sign(centre + 0.441, 2.822, 0.162, 2.374, 0.191, 'Vietnamese street food', 'transparent', '#d94837', 0, {
+      font: 'Arial',
+      border: false,
+      raised: true,
+    })
+    return
+  }
   k.sign(
     centre,
     2.82,

@@ -117,6 +117,51 @@
         }
       ],
       "review": "hu-tr15"
+    },
+    "shop-windows-05/hobbsons-579": {
+      "name": "Hobbsons, 15 Trinity Street",
+      "targets": [
+        "w1288648582"
+      ],
+      "cameraBlock": "B504-01",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The 2016 photograph shows Coast at this address.",
+      "camera": {
+        "pos": [49.76,-298.17],
+        "view": [54.81,-298.9],
+        "heading": 81.77461650388796,
+        "pitch": 0.056,
+        "vfov": 59.33650441600494,
+        "zoom": 1.347001136819119,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.720218508267859
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "48d1353660a929b3c3ac6a69aa6c7da23efd74b8bffa0cd8e00234e82306a7e6",
+          "elevation": 4.040218508267859,
+          "at": "2026-12-30T22:39:50.103Z"
+        },
+        {
+          "version": "after",
+          "sha256": "9f1023f96a43c51c36d8eaddbf64234d92501a4d8cda69fa684befed61012258",
+          "elevation": 4.040218508267859,
+          "at": "2026-12-30T22:47:22.371Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "7a0260b59ff98f688018da6596e9ae6b4b0be537e6e44011f3017ae5bab82f8a",
+          "elevation": 4.040218508267859,
+          "at": "2026-12-30T23:46:15.568Z"
+        }
+      ],
+      "review": {
+        "observation": "The arched frontage and raised entrance follow the 2016 photograph of the former tenant. A tea stand and pie dresser sit in front of banquettes, dark green panelling and brass-framed mirrors. The present fit-out and stock are estimates."
+      }
     }
   }
 }

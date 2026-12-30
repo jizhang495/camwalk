@@ -1,0 +1,62 @@
+{
+  "id": "commons-142284955",
+  "url": "https://commons.wikimedia.org/wiki/File:Poundland,_Grafton_Centre_-_geograph.org.uk_-_5941837.jpg",
+  "page": 142284955,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5941837"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2018-05-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "2c6ae08724bcc79a4f38777f894c378f46916a242429c20d4a6cfb510ff6244d",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Poundland%2C_Grafton_Centre_-_geograph.org.uk_-_5941837.jpg/960px-Poundland%2C_Grafton_Centre_-_geograph.org.uk_-_5941837.jpg",
+  "width": 960,
+  "height": 638,
+  "views": {
+    "shop-windows-05/poundland-102": {
+      "name": "Poundland, 19–25 Fitzroy Street",
+      "targets": [
+        "w972913153"
+      ],
+      "cameraBlock": "B505",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [903.53,-301.42],
+        "view": [906.04,-311.51],
+        "heading": 13.969418469636992,
+        "pitch": 0.079,
+        "vfov": 67.93309235301187,
+        "zoom": 1.1390430665733604,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.383718706369393
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2b50488c8078c88e61aafcc04756eeab16c16c88bd64910e908fdcd7b2e40197",
+          "elevation": 6.7037187063693935,
+          "at": "2026-12-30T22:42:26.284Z"
+        },
+        {
+          "version": "after",
+          "sha256": "fa760a5038a8aff28c4e9e30634a2e826542af48c0cb0c0c3309c16e7bcaef81",
+          "elevation": 6.7037187063693935,
+          "at": "2026-12-30T22:50:12.414Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "fce30558baafda4220784b40c39d4a792e482f63776508f346e63e712ec1be40",
+          "elevation": 6.7037187063693935,
+          "at": "2026-12-30T23:49:10.050Z"
+        }
+      ],
+      "review": {
+        "observation": "The May 2018 view shows white lettering, yellow trim and blue and yellow promotion cards at Poundland. The card illustrations, storage boxes, checkout bank, baskets and six split aisles are estimates."
+      }
+    }
+  }
+}

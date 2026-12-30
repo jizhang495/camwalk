@@ -14,6 +14,49 @@
   "width": 960,
   "height": 641,
   "views": {
+    "shop-windows-05/savers-416": {
+      "name": "Savers, 46–48 St Andrew’s Street",
+      "targets": [
+        "w148828383"
+      ],
+      "cameraBlock": "B600-03",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [482.8772,186.216],
+        "view": [474.1172,149.0893],
+        "heading": 346.7239429640752,
+        "pitch": 0.027,
+        "vfov": 38.49266993821529,
+        "zoom": 2.1977386969154047,
+        "viewSize": [960,641],
+        "eyeHeight": 1.68,
+        "eyeY": 8.136403662514686
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "829859a782b1930c7f161dcc4b7ef7e928c50146158e4669711635a5765eb562",
+          "elevation": 6.456403662514687,
+          "at": "2026-12-30T22:41:03.006Z"
+        },
+        {
+          "version": "after",
+          "sha256": "5f250b71272c76a98941def542360d15e43c29804252b89375873f99cc1a8e01",
+          "elevation": 6.456403662514687,
+          "at": "2026-12-30T22:48:38.968Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "a1d08bd1ef914875bece352258c5c8e98576822b57a83d1debcb3bcd390cc9c2",
+          "elevation": 6.456403662514687,
+          "at": "2026-12-30T23:50:39.745Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2021 street view and the 2025 Janus House letting particulars place Savers in the two northern bays. Shampoo shelves, a fragrance counter, baskets and a reduced window graphic are estimates. The middle office door stays separate."
+      }
+    },
     "shop-windows-05/sainsburys-local-417": {
       "name": "Sainsbury’s Local, 52–54 St Andrew’s Street",
       "targets": [

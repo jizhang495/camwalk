@@ -175,30 +175,13 @@ function upperStore() {
 }
 
 function shopDetails(k: Kit) {
-  const iron = 'metal:#282934',
-    limestone = 'stone:#ebe0c8'
-  // The north arcade is built into the St Michael’s Court model (w13864148).
-  for (const [i, line] of [...department, pizza].entries()) {
+  // St Michael’s Court and Franco Manca supply their own ground floors.
+  for (const [i, line] of department.entries()) {
     const [a, b] = line,
       w = length(a, b)
     k.at(a[0], marketLevel(line), a[1], yawOf(a, b), () => {
-      if (line !== pizza) {
-        marketHillStore(k, i, w)
-        marketHillDisplays(k, i, w)
-        return
-      }
-      k.box(w * 0.5, 12.79, 0.118, w + 0.084, 0.129, 0.347, limestone)
-      k.box(w * 0.5, 2.39, 0.109, w + 0.077, 0.105, 0.379, limestone)
-      const n = Math.max(1, Math.round(w / 3.34))
-      for (let j = 0; j < n; j++) {
-        const x = ((j + 0.5) * w) / n
-        k.box(x, 1.22, 0.044, w / n, 2.43, 0.12, 'cafeWindow:#c6bfab')
-        k.box((j * w) / n, 1.22, 0.121, 0.119, 2.435, 0.08, iron)
-        k.box(x, 0.124, 0.1, w / n, 0.244, 0.2, 'stone:#776354')
-        k.box(x, 2.331, 0.092, w / n, 0.078, 0.125, iron)
-      }
-      k.box(w * 0.5, 2.813, 0.23, w, 0.778, 0.047, '#302c28')
-      k.sign(w * 0.5, 2.815, 0.262, 4.24, 0.57, 'FRANCO MANCA', '#302c28', '#f4efde')
+      marketHillStore(k, i, w)
+      marketHillDisplays(k, i, w)
     })
   }
 }

@@ -3,6 +3,7 @@ import { cover, light, Roof, wall } from '../regional/fitzroySouthParts'
 import { fronts, hanging, iron, opening, pane } from '../regional/burleighParts'
 import { coat } from '../regional/homeFinish'
 import { pitch } from '../regional/magdaleneRiver'
+import { timpson, moscarelli } from './burleighDisplays'
 import type { BuildingDetail } from './types'
 
 // 5a and 6a Burleigh Street, at the corner of Burleigh Place: dark red brick with
@@ -53,13 +54,15 @@ const model: BuildingDetail = {
         k,
         p,
         [
-          { l: 1.9, r: 4.75, goods: 'shelves', trim: burgundy, door: [2.45, 1], board: { low: 2.78, high: 3.75, tint: burgundy, text: 'TIMPSON', ink: '#f4eeea', at: [3.35, 3.35, 2.1, 0.46], font: 'Georgia,serif' }, over: [2, 4.8] },
-          { l: 5.2, r: 6.25, goods: 'home', trim: dark, door: [5.72, 1], board: { low: 2.9, high: 3.8, tint: '#2b2f2f' } },
-          { l: 6.75, r: 9.85, goods: 'home', trim: dark, board: { low: 2.85, high: 3.75, tint: '#2b2f2f' }, over: [6.9, 9.7] },
+          { l: 1.9, r: 4.75, goods: 'clear', clearDoor: true, trim: burgundy, door: [2.45, 1], board: { low: 2.78, high: 3.75, tint: burgundy, text: 'TIMPSON', ink: '#f4eeea', at: [3.35, 3.35, 2.1, 0.46], font: 'Georgia,serif' }, over: [2, 4.8] },
+          { l: 5.2, r: 6.25, goods: 'clear', clearDoor: true, trim: dark, door: [5.72, 1], board: { low: 2.9, high: 3.8, tint: '#2b2f2f' } },
+          { l: 6.75, r: 9.85, goods: 'clear', trim: dark, board: { low: 2.85, high: 3.75, tint: '#2b2f2f' }, over: [6.9, 9.7] },
         ],
         head,
         brick
       )
+      timpson(k, p)
+      moscarelli(k, p)
       hanging(k, 1.5, 4.05, 0.9, 0.66, burgundy)
       for (const x of [5.45, 5.95]) k.box(x, 3.36, 0.125, 0.12, 0.34, 0.01, 'enamel:#dcc64c')
       k.box(9.3, 3.3, 0.125, 0.22, 0.34, 0.01, 'enamel:#dcc64c')

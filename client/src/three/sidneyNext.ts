@@ -1,7 +1,7 @@
 import type { Kit } from './kit'
 import { masonry, opening, panel, stroke } from './blocks/botolphMasonry'
 import { dressForm } from './blocks/displayForms'
-import { marketBlind } from './blocks/marketJoinery'
+import { counter, lining, shelves } from './blocks/displayJoinery'
 import { nextShop } from './sidneyShopPlan'
 import { windowGlass } from './wallPanel'
 
@@ -218,10 +218,12 @@ function display(k: Kit, w: number, index: number) {
   // long south window has its own track lights and a shelving unit.
   // An illuminated cove sits above the recessed display. The merchandise
   // still takes street shadows. Keep all highlights inside the cases.
-  const rear = ['!#e9d9b3', '!#dcc7a1', '#e4d4b9'][index]
-  marketBlind(k, 0, 0.209, 2.422, w, 0.04, rear)
-  panel(k, 0, 2.959, 0.04, w, 1.083, index === 2 ? '!#dbbe92' : '!#ffe9b3', 1, 0.49)
+  // The luminous surround above the window is deeper than the
+  // accessory rail. Keep the view of the sales floor underneath.
   k.box(0, 2.431, 0.136, w - 0.069, 0.097, 0.219, '#c6ae89')
+  k.box(0, 2.784, -0.378, w - 0.082, 0.622, 0.077, '#f6dfae')
+  panel(k, 0, 2.778, -0.333, w - 0.105, 0.604, '#ffdfa4', 2.06, 1.32)
+  k.box(0, 2.451, -0.136, w - 0.089, 0.026, 0.453, 'light:#ffebaf')
   k.box(0, 2.39, 0.241, w - 0.21, 0.041, 0.031, '!#fff1c9')
   k.box(0, 0.26, 0.302, w, 0.061, 0.506, '#d0b991')
   panel(k, 0, 0.262, 0.558, w - 0.103, 0.031, '!#ffe5aa')
@@ -280,21 +282,8 @@ function display(k: Kit, w: number, index: number) {
 }
 
 function entrance(k: Kit, mid: number, half: number) {
-  marketBlind(k, mid, 0.098, 3.13, half * 2, 0.022, '!#f3cf8f')
-  // A lower display table and lit reveals show through the glass doors.
-  // The gap between the handles stays free of a false open passage.
-  k.box(mid, 0.616, 0.067, 1.604, 0.084, 0.084, '#9e734b')
-  k.box(mid, 0.644, 0.109, 1.551, 0.028, 0.014, '!#fff0b8')
-  for (let i = -1; i <= 1; i++) {
-    const x = mid + i * 0.465
-    for (let j = 0; j < 3; j++)
-      panel(k, x, 0.69 + 0.064 * j, 0.095, 0.416 - 0.019 * j, 0.059, ['#83745c', '#d7c9a4', '#775242'][j])
-    panel(k, x, 2.173, 0.054, 0.246, 0.051, '!#fff4c1')
-  }
   k.box(mid, 0.119, 0.205, half * 2, 0.117, 0.416, 'stone:#b3a593')
   for (const side of [-1, 1]) {
-    rail(k, mid + side * half * 0.658, half * 0.528, side + 2, 0.059)
-    k.box(mid + side * 0.733, 0.405, 0.069, 0.046, 0.403, 0.069, '#815d40')
     k.box(mid + side * 0.864, 1.434, 0.076, 0.074, 2.386, 0.062, '#846041')
     k.box(mid + side * 0.838, 1.572, 0.114, 0.026, 2.084, 0.016, '!#ffe899')
     k.box(mid + side * 1.549, 2.381, 0.079, 1.309, 0.053, 0.068, '!#fff1b3')
@@ -302,7 +291,6 @@ function entrance(k: Kit, mid: number, half: number) {
     for (const u of [0.012, 0.517, 0.985]) k.box(mid + side * half * u, 1.423, 0.156, 0.062, 2.384, 0.098, trim)
     k.cyl(mid + side * 0.171, 1.275, 0.245, 0.026, 0.026, 0.955, 'metal:#d6c7a7', 8)
     for (const y of [0.91, 1.64]) k.box(mid + side * 0.171, y, 0.189, 0.045, 0.05, 0.147, trim)
-    k.box(mid + side * half * 0.613, 2.873, 0.087, 1.304, 0.044, 0.039, '!#ffedbc')
     k.box(mid + side * (half - 0.041), 2.856, 0.18, 0.077, 0.482, 0.152, trim)
   }
   k.box(mid, 2.882, 0.144, 0.053, 0.453, 0.094, trim)
@@ -310,10 +298,58 @@ function entrance(k: Kit, mid: number, half: number) {
   panel(k, mid, 2.882, 0.124, half * 2, 0.448, 'plateGlass:#c7b692')
 }
 
+// One level showroom spans all three display cases and the lower entrance.
+// Stop inside the skewed M&S party wall at the south end.
+function salesFloor(k: Kit, w: number) {
+  const { cases, door } = nextShop(w)
+  const left = cases[0].left,
+    right = w - 0.85
+  const oak = '#be946d',
+    warm = '#eee1cd'
+  k.at((left + right) / 2, 0.223, 0.075, 0, () => lining(k, right - left, 3.256, 9.2, warm, '#b39676'))
+  k.box(right + 0.36, 1.848, -1.173, 0.75, 3.254, 0.055, warm)
+  for (const y of [0.201, 3.5]) k.box(right + 0.36, y, -0.544, 0.722, 0.044, 1.241, warm)
+  k.box(right + 0.72, 1.848, -0.544, 0.049, 3.254, 1.241, warm)
+  k.box(door.x, 0.231, -0.764, door.width - 0.164, 0.016, 1.48, '#514c49')
+  // Warm strips continue beyond the door head towards the pay desk.
+  for (const z of [-0.389, -2.481, -4.573]) {
+    k.box(door.x, 2.899, z, door.width - 0.254, 0.074, 0.191, 'light:#ffedc9')
+    for (const s of [-1, 1]) k.box(door.x + s * door.width * 0.36, 3.206, z, 0.017, 0.548, 0.017, trim)
+  }
+  k.at(door.x, 0.223, -6.726, 0, () => counter(k, 3.273, oak, warm))
+  for (const [i, bay] of cases.entries()) {
+    k.at(bay.x, 0.223, -8.78, 0, () =>
+      shelves(k, 3.76, oak, ['#bda890', '#706456', '#7a8f9f', '#d7c7b2', '#484649'])
+    )
+    for (const side of [-1, 1]) {
+      const x = bay.x + side * 1.21 - (i === 2 ? 0.456 : 0)
+      // Tie each rail into a broad foot and top light.
+      k.box(x, 0.28, -4.65, 2.051, 0.114, 0.542, oak)
+      rail(k, x, 2, i + side + 1, -4.65)
+      k.box(x, 2.028, -4.65, 2.051, 0.058, 0.4, warm)
+      panel(k, x, 2.028, -4.446, 1.926, 0.035, 'light:#ffedc9')
+    }
+    k.box(bay.x, 0.529, -1.815, 1.93, 0.616, 0.86, oak)
+    k.box(bay.x, 0.87, -1.815, 2.02, 0.072, 0.94, warm)
+    for (let j = -1; j <= 1; j++)
+      for (let n = 0; n < 3 + ((i + j + 1) % 3); n++)
+        k.box(
+          bay.x + j * 0.615,
+          0.941 + n * 0.07,
+          -1.815,
+          0.523,
+          0.068,
+          0.51,
+          ['#69574d', '#c9af8a', '#789598', '#534d57'][(i + n + 1 + j) % 4]
+        )
+  }
+}
+
 export function sidneyNext(k: Kit, w: number) {
   const { door, cases } = nextShop(w)
   const mid = door.x
   upper(k, w, mid)
+  salesFloor(k, w)
   k.box(w / 2, 0.021, 0.062, w, 0.407, 0.168, iron)
   for (const x of [0.045, w - 0.045]) k.box(x, 2.232, 0.134, 0.122, 4.469, 0.221, trim)
   k.box(w * 0.048, 1.705, 0.085, w * 0.095, 3.527, 0.105, 'enamel:#646f7c')

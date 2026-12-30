@@ -1,13 +1,38 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "181 to 183 East Road",
       "address": "181–183 East Road, Cambridge CB1 1BG",
       "source": "https://www.geograph.org.uk/photo/4982748",
       "windows": "N Chadwick’s view of 12 March 2016 shows the corner of 183 with red-arched sashes in two rows, the red band, the parapet on red corbels and the number. His view of 16 February 2015 and John Sutton’s of 28 May 2024 show 182 and 181 along the street, with slate, black gutters, small sashes, shops and round hanging signs. https://www.geograph.org.uk/photo/4372803 https://www.geograph.org.uk/photo/7783932"
+    },
+    {
+      "name": "Akdeniz",
+      "address": "181 East Road",
+      "source": "https://cambridgefoodies.me.uk/2025/07/20/akdeniz-mediterranean-bbq-east-road/"
+    },
+    {
+      "name": "Pepe's",
+      "address": "182 East Road",
+      "source": "https://www.geograph.org.uk/photo/7783932"
     }
   ],
   "issues": [
-    "The third window of 183, the yard side, the back and the shopfronts of 182 and 181 are estimates. Their boards are blank because tenants change. The height survey of 2019 suggests that 183 starts about 1 m inside the mapped outline, which the model follows."
+    "The third window of No. 183, the yard side, rear and shopfront dimensions at Nos. 181 and 182 are estimates. Pepe’s lettering follows the February 2017 photograph. No. 181’s fascia is unlettered. The model follows the mapped outline at No. 183, about 1 m beyond the 2019 height survey.",
+    "Akdeniz — The charcoal grill and blue roof light follow the July 2025 Cambridge Foodies account. The back bench, timber dado, decorative plates, tables and visible depth of the dining room are estimates.",
+    "Pepe's — The February 2017 view shows yellow lettering on red and posters in the windows. Menu illustrations, a drinks chiller, the banquette and the rear counter are estimates. The pale service door is separated from the takeaway."
+  ],
+  "photoViews": [
+    "commons-166796769#shop-windows-05/akdeniz-181",
+    "commons-166796769#shop-windows-05/pepes-182"
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/5312201",
+      "description": "Pepe’s yellow lettering and window posters in February 2017."
+    }
   ]
 }

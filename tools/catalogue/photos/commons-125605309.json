@@ -1,0 +1,62 @@
+{
+  "id": "commons-125605309",
+  "url": "https://commons.wikimedia.org/wiki/File:Town_houses,_Regent_St_-_geograph.org.uk_-_4007794.jpg",
+  "page": 125605309,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4007794"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2014-04-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "c8c09c4d0dfa9240701faae2197be1b638ed4c674b61e8ca3228d9dd93da6ddc",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Town_houses%2C_Regent_St_-_geograph.org.uk_-_4007794.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "shop-windows-05/futon-company-503": {
+      "name": "Futon Company, 18 Regent Street",
+      "targets": [
+        "w191546290"
+      ],
+      "cameraBlock": "B600-03",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [514.014,243.065],
+        "view": [509.469,246.364],
+        "heading": 234.0258817391184,
+        "pitch": 0.018,
+        "vfov": 62.50905215356006,
+        "zoom": 1.2642905406986469,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.448881262004377
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1493b500b7d3cec9f2b6e288ee3ca993134ae68d49231e661a0df669d8f81b38",
+          "elevation": 6.768881262004378,
+          "at": "2026-12-30T22:41:05.609Z"
+        },
+        {
+          "version": "after",
+          "sha256": "e2581e8547659420d90337681318c70ba1e3969e87e8a108a05a5e7dc4f0ebc1",
+          "elevation": 6.768881262004378,
+          "at": "2026-12-30T22:48:41.879Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "a27d15af8ef28e5edd4eddf361824f0091e65b4a153908bdc454ddb7b838aec9",
+          "elevation": 6.768881262004378,
+          "at": "2026-12-30T23:50:42.496Z"
+        }
+      ],
+      "review": {
+        "observation": "White divided lights and the name panel above the door follow the 2014 frontage. Oak folding beds, a floor lamp, a ladder of throws, nesting tables and ceramics are estimated stock and placement."
+      }
+    }
+  }
+}

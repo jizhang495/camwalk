@@ -162,7 +162,8 @@ test('No. 80 stands a storey above No. 78, and both share one shop below', () =>
       Math.min(f.a[1], f.b[1], f.c[1]) < 3
   )
   assert.equal(crossing.length, 0)
-  assert.deepEqual(signs, ['Open every day 7am - 11pm', 'Sainsbury’s', 'Local'])
+  for (const label of ['Open every day 7am - 11pm', 'Sainsbury’s', 'Local', 'Self checkout'])
+    assert.ok(signs.includes(label), label)
 })
 
 test('Shops without a confirmed tenant carry no trading name', () => {

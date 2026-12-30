@@ -1,0 +1,16 @@
+{
+  "assessment": {
+    "interior": "partial"
+  },
+  "frontages": [
+    {
+      "name": "Zizzi",
+      "address": "16 Bene’t Street",
+      "source": "https://uk.tortoisepath.com/place/zizzi-benet-street-cambridge/"
+    }
+  ],
+  "issues": [
+    "Zizzi — Green double doors under the former bank pediment and four flanking bays reveal a pizza oven, wine racks and set tables with oil bottles. Bay spacing, timber panelling, seating and kitchen position are estimates."
+  ],
+  "photoViews": ["commons-143123445#shop-windows-05/zizzi-25"]
+}

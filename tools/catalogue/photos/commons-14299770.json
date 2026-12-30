@@ -1,0 +1,108 @@
+{
+  "id": "commons-14299770",
+  "url": "https://commons.wikimedia.org/wiki/File:A_E_S_BUTC_ERS,_Burleigh_Street_-_geograph.org.uk_-_1558146.jpg",
+  "page": 14299770,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/1558146"
+  ],
+  "photographer": "Keith Edkins",
+  "date": "2009-10-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "1b85ffb9b629f9c226e69803a6ff9d7c5abece18cc5e48ddbc10a1d6679ce895",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/56/A_E_S_BUTC_ERS%2C_Burleigh_Street_-_geograph.org.uk_-_1558146.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "shop-windows-05/betfred-64": {
+      "name": "Betfred, 22–23 Burleigh Street",
+      "targets": [
+        "w1037936458"
+      ],
+      "cameraBlock": "B483",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The 2009 photograph shows only the end of the Betfred frontage on the left.",
+      "camera": {
+        "pos": [1054.603,-214.56],
+        "view": [1058.416,-217.629],
+        "heading": 51.17017509502881,
+        "pitch": 0.038,
+        "vfov": 58.90703028802593,
+        "zoom": 1.3588169362649007,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 9.866902967572212
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a2978075fa991771a03ad496fc8759b0c5be5f20ba584fa0a29dbf19edc84c0b",
+          "elevation": 8.186902967572212,
+          "at": "2026-12-30T22:41:49.516Z"
+        },
+        {
+          "version": "after",
+          "sha256": "caa16224c85c495e255beb72cbdc709731d5b85502bc13b86f15c8aff4452df1",
+          "elevation": 8.186902967572212,
+          "at": "2026-12-30T22:49:32.833Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "294f6743faf5bd195cc67fb76bb8e6e72d8a40898542454990f2a94fdc0c8c2a",
+          "elevation": 8.186902967572212,
+          "at": "2026-12-30T23:48:32.380Z"
+        }
+      ],
+      "review": {
+        "observation": "Betfred retains the glazed bays and piers from the older photograph. The red and blue sign, writing ledge with slip trays, wall screens, terminals, stools and stair behind the separate office door are estimates. See https://www.loopnet.co.uk/listing/22-23-burleigh-st-cambridge/26853531/."
+      }
+    },
+    "shop-windows-05/deluna-cafe-65": {
+      "name": "Deluna Café, 24 Burleigh Street",
+      "targets": [
+        "w1037950893"
+      ],
+      "cameraBlock": "B483",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The butcher’s shop in the 2009 view predates the café.",
+      "camera": {
+        "pos": [1060.946,-209.402],
+        "view": [1063.343,-212.927],
+        "heading": 34.21570213243916,
+        "pitch": 0.038,
+        "vfov": 58.90703028802593,
+        "zoom": 1.3588169362649007,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 9.89545611822605
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "de0cdc7451bf3f5608f639657745d67a3ecf30f6b1652a686c4dc624e5f76cce",
+          "elevation": 8.21545611822605,
+          "at": "2026-12-30T22:41:50.437Z"
+        },
+        {
+          "version": "after",
+          "sha256": "30bdc6f083f2455ed1f0de0fd7b3caf396f56f81481370a29649e1524e19e29e",
+          "elevation": 8.21545611822605,
+          "at": "2026-12-30T22:49:33.768Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "7b95e6d0947ba98d14779fe9f5d1c36746ea06b814ebeb6ff6e11fcef6bd2258",
+          "elevation": 8.21545611822605,
+          "at": "2026-12-30T23:48:33.878Z"
+        }
+      ],
+      "review": {
+        "observation": "Deluna’s floral wall, teal chairs and pale tables follow café photographs at https://deluna-cafe.wheree.com/. The front table has fruit pancakes as advertised at https://www.restaurants10.com/GB/Cambridge/103477232433585/Deluna-cafe. The signage, pendants and positions of the cake case and espresso counter are estimates."
+      }
+    }
+  }
+}

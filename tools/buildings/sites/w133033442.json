@@ -1,15 +1,25 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "4A Vinery Way",
       "address": "4A Vinery Way, Cambridge",
       "source": "https://www.geograph.org.uk/photo/7818869",
       "windows": "Vinery Hair Studio in white letters on dark red over a white glazed front, on 20 December 2017 and on 29 March 2008. Three sashes above, the middle one under a cream half round."
+    },
+    {
+      "name": "Attention 2 Detail",
+      "address": "4A Vinery Way",
+      "source": "https://www.geograph.org.uk/photo/7818869"
     }
   ],
   "issues": [
     "OpenStreetMap has another hairdresser here in February 2026, so the board is blank in its dark red of 2017.",
-    "Only the street front is seen. The windows and doors of the flats behind it are an estimate. The survey of 11 December 2019 gives the roof."
+    "Only the street front is seen. The windows and doors of the flats behind it are an estimate. The survey of 11 December 2019 gives the roof.",
+    "Attention 2 Detail — Pale lower window bands follow the 2017 salon frontage. Two swivel chairs, lighted mirrors, towel trolley and side bench suggest a later barber layout. Fittings and positions are estimated."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-26",
+  "photoViews": ["commons-168363680#shop-windows-05/attention-2-detail-527"]
 }

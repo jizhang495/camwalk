@@ -23,6 +23,8 @@ import { coat, dim, face, flat, sheet, type Point } from '../regional/homeFinish
 import { boards, boundary, brickWall } from '../regional/sturtonCorners'
 import { boxAlong, floodlight, lid } from '../regional/sturtonParts'
 import { pave } from '../regional/placeParts'
+import { bistro } from './displayJoinery'
+import { pendant, pumps, taproom } from './millRoadTaprooms'
 import type { BuildingDetail } from './types'
 
 // The Geldart, 1 Ainsworth Street: a pub of painted brick in cream over blush, with a dark
@@ -68,26 +70,30 @@ const east: Bands = [
   ]
 const sans = '"Gill Sans", "Gill Sans MT", "Trebuchet MS", Verdana, sans-serif'
 
+const plate = 'plateGlass:#adc1c3'
 const lower = (x: number, w = 1.24) => opening(x, w, 1.4, 3.25, 0.2),
   upper = (x: number, w = 1.02) => opening(x, w, 4.72, 6.24, 0.2)
 /** Two sashes of two panes with net curtains behind them. */
 function window(k: Kit, o: Opening, stone: string, nets = true) {
-  sash(k, o, { frame: white, lights: 2, glass: 'glass:#46505a' })
+  const publicRoom = nets && o.low < 3
+  sash(k, o, { frame: white, lights: 2, glass: publicRoom ? plate : 'glass:#46505a' })
   ledge(k, o, stone, 0.09, 0.12, 0.1)
   if (!nets) return
   const l = o.x - o.w / 2 + 0.06,
     half = (o.w - 0.12) / 2,
     mid = (o.low + o.top) / 2
-  // Nets hang a little open in the middle.
+  // Gather the ground-floor nets against the sides, inside the glass.
+  const drop = publicRoom ? 0.32 : 0.72
+  const inset = publicRoom ? 0.06 : 0
   for (const [a, b] of [
-    [l, l + half * 0.72],
-    [l + half * 1.3, l + 2 * half],
+    [l, l + half * drop],
+    [l + half * (publicRoom ? 1.68 : 1.3), l + 2 * half],
   ]) {
-    sheet(k, a, b, o.low + 0.06, mid - 0.03, 0.0095 - o.deep, '#b9bab6')
-    sheet(k, a, b, mid + 0.03, o.top - 0.06, 0.0315 - o.deep, '#c4c5c1')
+    sheet(k, a, b, o.low + 0.06, mid - 0.03, 0.0095 - o.deep - inset, '#b9bab6')
+    sheet(k, a, b, mid + 0.03, o.top - 0.06, 0.0315 - o.deep - inset, '#c4c5c1')
     for (let i = 1; i < 4; i++) {
       const x = a + (i * (b - a)) / 4
-      sheet(k, x - 0.012, x + 0.012, o.low + 0.06, mid - 0.03, 0.0125 - o.deep, '#a5a7a5')
+      sheet(k, x - 0.012, x + 0.012, o.low + 0.06, mid - 0.03, 0.0125 - o.deep - inset, '#a5a7a5')
     }
   }
 }
@@ -368,8 +374,12 @@ function door2(k: Kit, o: Opening) {
     z = -deep
   for (const e of [-1, 1]) k.box(x + e * (w / 2 - 0.045), (low + h) / 2, z + 0.06, 0.09, h - low, 0.12, white)
   k.box(x, h - 0.04, z + 0.06, w - 0.18, 0.08, 0.12, white)
-  k.box(x, (low + h - 0.08) / 2, z + 0.03, w - 0.2, h - 0.1 - low, 0.05, black)
-  sheet(k, x - 0.29, x + 0.29, low + 0.95, h - 0.24, z + 0.058, 'glass:#39424c')
+  k.box(x, low + 0.475, z + 0.03, w - 0.18, 0.95, 0.05, black)
+  k.box(x, h - 0.16, z + 0.03, w - 0.18, 0.16, 0.05, black)
+  const side = (w - 0.76) / 2
+  for (const e of [-1, 1])
+    k.box(x + e * (0.29 + side / 2), (low + h + 0.71) / 2, z + 0.03, side, h - 1.19 - low, 0.05, black)
+  sheet(k, x - 0.29, x + 0.29, low + 0.95, h - 0.24, z + 0.03, plate)
   sheet(k, x - 0.29, x + 0.29, low + 0.16, low + 0.76, z + 0.058, '#2b2d32')
   k.box(x + 0.35, low + 1.05, z + 0.08, 0.035, 0.24, 0.05, '#b9a56a')
 }
@@ -424,15 +434,17 @@ function corner(k: Kit, s: Site, [a, b]: [Vec2, Vec2], [c, d]: [Vec2, Vec2]) {
       [bars[0] + 0.1, bars[1]],
       [bars[1] + 0.09, o.top - 0.06],
     ]) {
-      sheet(k, x - w / 2 + 0.06, x + w / 2 - 0.06, u, v, z + 0.02, 'glass:#3d464e')
+      sheet(k, x - w / 2 + 0.06, x + w / 2 - 0.06, u, v, z + 0.02, plate)
       for (const e of [-1, 1]) sheet(k, x + e * 0.44 - 0.12, x + e * 0.44 + 0.12, u, v, z + 0.026, '#a9aba7')
     }
     // Two leaves, glazed above and panelled below.
     for (const e of [-1, 1]) {
       const m = x + e * 0.285
-      k.box(m, (low + bars[0]) / 2, z + 0.03, 0.555, bars[0] - low, 0.05, black)
-      sheet(k, m - 0.19, m + 0.19, low + 0.95, bars[0] - 0.12, z + 0.0575, 'glass:#49525a')
-      sheet(k, m - 0.17, m + 0.17, low + 0.97, bars[0] - 0.14, z + 0.0595, '#7f8584')
+      k.box(m, low + 0.475, z + 0.03, 0.57, 0.95, 0.05, black)
+      k.box(m, bars[0] - 0.06, z + 0.03, 0.57, 0.12, 0.05, black)
+      for (const side of [-1, 1])
+        k.box(m + side * 0.2375, low + 1.475, z + 0.03, 0.095, 1.05, 0.05, black)
+      sheet(k, m - 0.19, m + 0.19, low + 0.95, bars[0] - 0.12, z + 0.03, plate)
       k.box(m, low + 1.42, z + 0.062, 0.38, 0.035, 0.012, black)
       sheet(k, m - 0.19, m + 0.19, low + 0.14, low + 0.8, z + 0.0575, '#2c2e33')
       sheet(k, m - 0.165, m + 0.165, low + 0.165, low + 0.775, z + 0.0605, black)
@@ -521,11 +533,50 @@ function behind(k: Kit, s: Site, end: Vec2, far: Vec2) {
   const way = opening(5.2, 1.2, s.grade(-3, -7.6) + 0.04, 2.3, 0.14)
   wall(k, s, far, [0, 0], { tops: eaves, bands: plain, ops: [landing, room, bar, way], phase: 20 }, () => {
     for (const o of [landing, room]) window(k, o, '#c4beb2', false)
-    lights(k, bar, { frame: white, parts: 2 })
+    lights(k, bar, { frame: white, parts: 2, glass: plate })
     ledge(k, bar, '#c4beb2')
     door2(k, way)
   })
   wall(k, s, end, far, { tops: eaves, bands: plain, phase: 40 })
+}
+
+// Keep the room open around the corner. The glass piano by the entrance
+// and the division between drinkers and diners follow the CAMRA description.
+// The concert posters, positions of tables and length of the bar are estimates.
+function saloon(k: Kit, door: Vec2[], end: Vec2, far: Vec2) {
+  const ceiling = 3.28
+  taproom(k, [[0, 0], ...door, end, far], [end, far], ceiling, '#b98058', '#745644')
+  k.at(2.98, 0, -5.1, 0.55, () => pumps(k, 3.68, '#603d30', 5))
+  for (const [x, z, yaw] of [
+    [1.44, -1.54, 0.24],
+    [5.6, -3.72, 1.21],
+    [2.52, -9.34, -0.82],
+    [1.15, -10.66, 0.2],
+    [-1.13, -8.34, 0.21],
+  ]) {
+    k.at(x, 0, z, yaw, () => bistro(k, '#80563d', '#694031'))
+    pendant(k, x, z, ceiling, '#a76b35', 1.17)
+  }
+  // Upright piano with a clear case and visible brass strings.
+  k.at(4.13, 0, -1.87, 0.23, () => {
+    k.box(0, 0.68, -0.12, 1.49, 1.36, 0.36, 'plateGlass:#a6bcb6')
+    for (const e of [-1, 1]) k.box(e * 0.73, 0.68, -0.13, 0.06, 1.36, 0.39, black)
+    k.box(0, 1.37, -0.13, 1.57, 0.044, 0.43, black)
+    for (let j = -9; j <= 9; j++)
+      k.rod(j * 0.068, 0.17, -0.116, j * 0.065 + 0.05, 1.26, -0.116, 0.009, '#cc9c57', 5)
+    k.box(0, 0.74, 0.189, 1.5, 0.12, 0.32, black)
+    k.box(0, 0.821, 0.19, 1.38, 0.044, 0.282, white)
+    for (let i = 0; i < 23; i++) k.box((i - 11) * 0.06, 0.86, 0.16, 0.027, 0.034, 0.19, black)
+  })
+  onEdge(k, far, end, (w) => {
+    for (const [i, hue] of ['#884b3c', '#375356', '#73534c'].entries()) {
+      const x = (w * (i + 1)) / 4
+      k.box(x, 1.85, 0.14, 1.29, 1.17, 0.06, black)
+      k.box(x, 1.85, 0.18, 1.17, 1.05, 0.03, hue)
+      k.cyl(x, 1.85, 0.21, 0.38, 0.38, 0.034, black, 14, Math.PI / 2)
+      k.cyl(x, 1.85, 0.24, 0.126, 0.126, 0.034, '#dbb068', 8, Math.PI / 2)
+    }
+  })
 }
 
 function roof(k: Kit, s: Site, plan: Vec2[]) {
@@ -621,6 +672,7 @@ const model: BuildingDetail = {
       corner(k, s, door, sign)
       northFront(k, s, door[1], sign[1], end)
       behind(k, s, end, far)
+      k.at(0, 0.16, 0, 0, () => saloon(k, door, end, far))
       roof(k, s, [[0, 0], ...sign, end, far])
       yard(k, s)
     })

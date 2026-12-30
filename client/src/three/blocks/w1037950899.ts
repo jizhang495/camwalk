@@ -6,6 +6,7 @@ import type { Point } from '../regional/magdaleneRiver'
 import { axes } from '../regional/quaysidePlan'
 import { box, doors, eachWall, scanOf, sides, slopes, walling, type Light } from '../regional/tramYardParts'
 import { along } from '../regional/wallFrame'
+import { giovannis } from './burleighCafes'
 import type { BuildingDetail } from './types'
 
 // 44–45 Burleigh Street, at the corner of Adam and Eve Street: flats over a café.
@@ -24,6 +25,7 @@ const yellow = 'gault:#c2a76f',
   seam = 'metal:#3a3e41',
   glass = 'glass:#4c5a64',
   sky = 'glass:#7d8d97',
+  cafeGlass = 'plateGlass:#b6cccb',
   brow = 6.55,
   roof = 8.8,
   back = 1,
@@ -177,6 +179,7 @@ const model: BuildingDetail = {
             foot: ground(4) + 0.03,
             top: ground(4) + 2.75,
             paint: frame,
+            glass: cafeGlass,
             stall: 'enamel:#7d2a2e',
             bays: [
               { w: 2.2, stall: 0.75, lights: 2 },
@@ -219,7 +222,7 @@ const model: BuildingDetail = {
                   [x + 0.72],
                   [],
                   -0.1,
-                  'shopWindow:#5d584f'
+                  x < 13 ? cafeGlass : 'shopWindow:#5d584f'
                 ),
             })
           ),
@@ -265,6 +268,21 @@ const model: BuildingDetail = {
           pixelsPerMetre: 480,
         })
         bulkhead(k, 2.1, n + 1.95)
+        // The July 2023 photograph shows a pizza board under the number.
+        // Retain the slice motif without the earlier operator's name.
+        k.box(2.104, n + 1.275, 0.026, 0.881, 1.04, 0.053, frame)
+        k.sign(2.104, n + 1.59, 0.056, 0.722, 0.198, 'PIZZA', 'transparent', '#eee4cf', 0, {
+          border: false,
+          weight: 800,
+        })
+        k.tri([1.776, n + 1.395, 0.057], [2.104, n + 0.873, 0.057], [2.432, n + 1.395, 0.057], '#eee4cf')
+        k.box(2.104, n + 1.421, 0.059, 0.68, 0.038, 0.014, '#eee4cf')
+        for (const [dx, y] of [
+          [-0.13, 1.302],
+          [0.086, 1.264],
+          [-0.021, 1.099],
+        ])
+          k.cyl(2.104 + dx, n + y, 0.064, 0.043, 0.043, 0.009, frame, 8, Math.PI / 2)
         k.box(1.0, 2.96, 0.015, 1.42, 0.2, 0.03, '#2b2c2c')
         k.sign(1.0, 2.96, 0.032, 1.38, 0.165, 'ADAM & EVE STREET', '#e8e5dc', '#1e1f20', 0, {
           border: false,
@@ -312,9 +330,13 @@ const model: BuildingDetail = {
     })
     // Doorway across the corner, below the overhang of the tower.
     const [a, b] = splayEnds(p)
+    along(k, p[4], p[5], () => {
+      k.at(0, 0.063, 0, 0, () => giovannis(k, f.local(a), f.local(b), q[3]))
+    })
     along(k, a, b, (w) => {
       const g = 0.02
-      k.box(w / 2, (g + head) / 2, -0.1, w, head - g, 0.03, 'shopWindow:#4d483f')
+      k.box(w / 2, head + 0.054, -0.056, w, 0.109, 0.112, frame)
+      k.box(w / 2, (g + head) / 2, -0.1, w, head - g, 0.008, cafeGlass)
       for (const x of [0.06, w / 2, w - 0.06])
         k.box(x, (g + head) / 2, -0.03, x === w / 2 ? 0.08 : 0.12, head - g, 0.12, frame)
       k.box(w / 2, head - 0.06, -0.03, w, 0.12, 0.12, frame)

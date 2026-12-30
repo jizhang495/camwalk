@@ -2,6 +2,7 @@ import type { Vec2 } from '../../geo'
 import { plot, rect, side } from '../regional/fitzroyParts'
 import { glazing, level, outside, wall } from '../regional/fitzroySouthParts'
 import { pitch, plate } from '../regional/magdaleneRiver'
+import { kiosk, pane } from './fitzSouthRooms'
 import type { BuildingDetail } from './types'
 
 // 2 Fitzroy Street, a kiosk of one storey against the west end of 4 to 14,
@@ -30,9 +31,10 @@ const model: BuildingDetail = {
       for (let i = 0; i < 6; i++)
         side(k, r[i], r[i + 1], (w) => {
           k.box(w / 2, (base + y + 0.4) / 2, -0.06, w, y + 0.4 - base, 0.12, frame)
-          glazing(k, w, i === 2 ? [y + 0.12, 2.3, 2.95] : [y + 0.4, 2.3, 2.95], i === 2 ? 2 : Math.max(1, Math.round(w / 0.95)), frame, { z: -0.02, glass: i === 2 ? 'glass:#4c5b61' : 'glass:#5d7076' })
+          glazing(k, w, i === 2 ? [y + 0.12, 2.3, 2.95] : [y + 0.4, 2.3, 2.95], i === 2 ? 2 : Math.max(1, Math.round(w / 0.95)), frame, { z: -0.02, glass: pane })
           if (i === 2) for (const s of [-1, 1]) k.box(w / 2 + s * 0.12, y + 1.15, 0.05, 0.035, 0.5, 0.05, 'metal:#c2c5c4')
         })
+      kiosk(k, r, y + 0.082)
       wall(k, r[6], r[7], base, 3, wallTint)
       wall(k, r[7], r[0], base, 3, wallTint)
       // The roof plate: a deep dark edge on a rounded plan.

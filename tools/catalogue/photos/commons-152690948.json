@@ -1,0 +1,106 @@
+{
+  "id": "commons-152690948",
+  "url": "https://commons.wikimedia.org/wiki/File:Mill_Road_revisited_(22)_-_geograph.org.uk_-_6713681.jpg",
+  "page": 152690948,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6713681"
+  ],
+  "photographer": "Keith Edkins",
+  "date": "2020-12-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "fae90ae2fe0fdf6340bf91a7b2f6772cfe20c53709e1da056c5811ca59850e89",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Mill_Road_revisited_%2822%29_-_geograph.org.uk_-_6713681.jpg/960px-Mill_Road_revisited_%2822%29_-_geograph.org.uk_-_6713681.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-05/carlos-bbq-322": {
+      "name": "Carlos BBQ, 70 Mill Road",
+      "targets": [
+        "w135032815"
+      ],
+      "cameraBlock": "B598",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1278.85,391.95],
+        "view": [1274.75,398.2],
+        "heading": 213.26487474140026,
+        "pitch": 0.087,
+        "vfov": 43.20517404216042,
+        "zoom": 1.9377911091082063,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 11.662031181454655
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "54806dccb1062ab506c8d5784feb68b0c1012486394906d9a60934f97da184b7",
+          "elevation": 9.982031181454655,
+          "at": "2026-12-30T22:42:56.119Z"
+        },
+        {
+          "version": "after",
+          "sha256": "58b900b7c31e07336608cb077e843fdd50cdc745d5f256573f26d6add0cb3f01",
+          "elevation": 9.982031181454655,
+          "at": "2026-12-30T22:50:43.425Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "474b0680ed1cbe638ee34c2bd42d5e6966da245b8dbac8865b9b6be20072c581",
+          "elevation": 9.982031181454655,
+          "at": "2026-12-30T23:44:20.665Z"
+        }
+      ],
+      "review": {
+        "observation": "The December 2020 view shows window notices and a row of unequal plant pots. Their print and contents are estimated, as are condiment bottles, stacked cartons, the twin spits and the counter seen from Mawson Road."
+      }
+    },
+    "shop-windows-05/pieros-hairdressing-323": {
+      "name": "Piero’s Hairdressing, 72 Mill Road",
+      "targets": [
+        "w135032826"
+      ],
+      "cameraBlock": "B586",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1283.7,395.1],
+        "view": [1279.65,401.4],
+        "heading": 212.7352262721075,
+        "pitch": 0.087,
+        "vfov": 40.08755210076749,
+        "zoom": 2.1032123013491506,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 11.664687441587448
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "06ce108cb7ad2b53cccb45b855bfaaf7381c0db463b1047dbf6e212f7eb4ad4d",
+          "elevation": 9.984687441587448,
+          "at": "2026-12-30T22:42:55.360Z"
+        },
+        {
+          "version": "after",
+          "sha256": "bfb32fc7e7f54525cb058a5fd5784f7d79cd63fb48a3f2fed57a56162d7a6de9",
+          "elevation": 9.984687441587448,
+          "at": "2026-12-30T22:50:42.639Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "99085e04a259b666908270dfed11fc7b2b2025cb2035d174208285b2e6e16e04",
+          "elevation": 9.984687441587448,
+          "at": "2026-12-30T23:44:19.955Z"
+        }
+      ],
+      "review": {
+        "observation": "A paper notice and pale cabinet follow the December 2020 view of Piero’s. The bottle display, mirror lights, waiting seats and styling stations are estimates."
+      }
+    }
+  }
+}

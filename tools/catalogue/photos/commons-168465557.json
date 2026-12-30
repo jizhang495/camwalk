@@ -1,0 +1,107 @@
+{
+  "id": "commons-168465557",
+  "url": "https://commons.wikimedia.org/wiki/File:Burleigh_St_-_geograph.org.uk_-_7826231.jpg",
+  "page": 168465557,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7826231"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2023-07-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "f9038413f1ad487e04d5da079aad857e6c2e0ecd1bbbb84dd1b00ad6dc336279",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Burleigh_St_-_geograph.org.uk_-_7826231.jpg/960px-Burleigh_St_-_geograph.org.uk_-_7826231.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "shop-windows-05/timpson-48": {
+      "name": "Timpson, 5A Burleigh Street",
+      "targets": [
+        "w1037936456"
+      ],
+      "cameraBlock": "B483",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1000.613,-267.364],
+        "view": [1003.7,-270.004],
+        "heading": 49.4629639928919,
+        "pitch": 0.057,
+        "vfov": 59.33650441600494,
+        "zoom": 1.347001136819119,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 9.569343686193228
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9589158b91978009f31158ed567fb60ae562d78d87c7e7ed651b04300f5a6796",
+          "elevation": 7.889343686193229,
+          "at": "2026-12-30T22:41:39.079Z"
+        },
+        {
+          "version": "after",
+          "sha256": "26bbe6f88ac6da4518e8534a15dd25442e6f73147b2591ac238760001dbbe345",
+          "elevation": 7.889343686193229,
+          "at": "2026-12-30T22:49:18.460Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "4774975da983326cca53d1f5199d578199643f4c4f9c136e9ba68ddaf885f556",
+          "elevation": 7.889343686193229,
+          "at": "2026-12-30T23:48:57.921Z"
+        }
+      ],
+      "review": {
+        "observation": "Timpson’s service lettering follows the 2023 photograph. The shoe shelf, polish tins, brushes, belts and key-cutting counter are estimates within the angled corner plot."
+      }
+    },
+    "shop-windows-05/moscarelli-49": {
+      "name": "Moscarelli, 6A Burleigh Street",
+      "targets": [
+        "w1037936456"
+      ],
+      "cameraBlock": "B483",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The July 2023 photograph shows the former shop beside Timpson.",
+      "camera": {
+        "pos": [1004.042,-263.279],
+        "view": [1006.745,-267.111],
+        "heading": 35.19821644993209,
+        "pitch": 0.056,
+        "vfov": 58.90703028802593,
+        "zoom": 1.3588169362649007,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 9.57800936380029
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6b8f349559b54f82ef64eefc62922775ca9ff142e1acc4737828ce082ed63871",
+          "elevation": 7.8980093638002895,
+          "at": "2026-12-30T22:41:39.814Z"
+        },
+        {
+          "version": "after",
+          "sha256": "c17b3d45cb56bc66af8797aeec7e740ca6c9b76e83168833b0529e5ba3c257a5",
+          "elevation": 7.8980093638002895,
+          "at": "2026-12-30T22:49:19.234Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "fd7d2ea85679940d9948092cdbdc02689f222c8fe84e3ac712855ace7584d4df",
+          "elevation": 7.8980093638002895,
+          "at": "2026-12-30T23:43:29.846Z"
+        }
+      ],
+      "review": {
+        "observation": "The food hygiene register confirms the café at No. 6A (https://ratings.food.gov.uk/business/1978540). The 2008 dry cleaner’s entrance and adjoining window now look into one room. The grinder, lit pastry case, coffee shelves and tables are estimates."
+      }
+    }
+  }
+}

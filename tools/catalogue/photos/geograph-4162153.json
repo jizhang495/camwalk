@@ -171,6 +171,48 @@
         }
       ],
       "review": "ct-sidney"
+    },
+    "shop-windows-05/marks-spencer-550": {
+      "name": "Marks & Spencer, 6–11 Sidney Street",
+      "targets": [
+        "w229676052"
+      ],
+      "cameraBlock": "B516",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [235.96,-181.21],
+        "view": [241.46664925681205,-190.73243739608992],
+        "heading": 30.04000000000002,
+        "pitch": 0.178,
+        "vfov": 48.6,
+        "zoom": 1.6994408979199815,
+        "viewSize": [1000,672],
+        "eyeY": 4.764114849269389
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b57fb01e735aeb7d062337627db1788faafac397d2b64f1b98b95fa27e687fb6",
+          "absoluteEye": 4.764114849269389,
+          "at": "2026-12-30T22:40:27.131Z"
+        },
+        {
+          "version": "after",
+          "sha256": "0821366513b07788474f8ac056b3a3a184e0d5c27cb1307fdd4eb4b3320368cb",
+          "absoluteEye": 4.764114849269389,
+          "at": "2026-12-30T22:47:58.964Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "b712b9dfa4d4801cd49c7794a9bdb42dad44eb47c53f74248ee2fc88e3c4d52b",
+          "absoluteEye": 4.764114849269389,
+          "at": "2026-12-30T23:43:16.039Z"
+        }
+      ],
+      "review": {
+        "observation": "The recessed metal doors, cash point and low red display panels follow the Sidney Street photographs. The short rack seen through the southern doors stands behind the sidelight, clear of the entrance mat. The grouped hanging garments, folded knitwear, suspended till markers and 6.4 m sales floor depth are estimates."
+      }
     }
   }
 }

@@ -45,6 +45,49 @@
       "review": {
         "observation": "The photograph shows the corner at dusk. Both game views use daylight. The loop pendant, copper island and range follow the showroom photos. Rear depth and spacing are estimates."
       }
+    },
+    "shop-windows-05/lucy-yak-172": {
+      "name": "Lucy & Yak, 13 Sussex Street",
+      "targets": [
+        "w147456534"
+      ],
+      "cameraBlock": "B500",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The pink shopfront is at the left edge of the Roundhouse photograph.",
+      "camera": {
+        "pos": [263.34,-336.23],
+        "view": [254.54,-341.08],
+        "heading": 298.86075734880666,
+        "pitch": 0.066,
+        "vfov": 64.81533489541393,
+        "zoom": 1.2087562833034724,
+        "viewSize": [900,675],
+        "eyeY": 4.698187569379805
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "80ef257f3137ca90c7c599ec01d465cc714cd8d3669ba2cc0e53a507c16b9a43",
+          "absoluteEye": 4.698187569379805,
+          "at": "2026-12-30T22:40:37.863Z"
+        },
+        {
+          "version": "after",
+          "sha256": "bd39cbcdadf4d65aabd0700bf12ece65a5b54aee944fbd6cb65b1004af18b972",
+          "absoluteEye": 4.698187569379805,
+          "at": "2026-12-30T22:48:09.090Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "33ab2faff58163093b012b326586c5cfa5e6a5e34952da326a38624bcd022173",
+          "absoluteEye": 4.698187569379805,
+          "at": "2026-12-30T23:50:21.019Z"
+        }
+      ],
+      "review": {
+        "observation": "The Roundhouse view shows Lucy & Yak’s pink frontage, projecting box, grilles and bright floral backdrop. The dungarees, tables and rails are inferred. The door sits beyond the bridge pier."
+      }
     }
   }
 }

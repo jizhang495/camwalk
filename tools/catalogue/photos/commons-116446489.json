@@ -1,0 +1,60 @@
+{
+  "id": "commons-116446489",
+  "url": "https://commons.wikimedia.org/wiki/File:1,_1a,_1b_Botolph_Lane,_Cambridge.jpg",
+  "page": 116446489,
+  "photographer": "Smb1001",
+  "date": "2022-03-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "e252030c3422150e2a9c1fafd5f9ea6158169ea5122e38af8b11661555148e65",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/1%2C_1a%2C_1b_Botolph_Lane%2C_Cambridge.jpg/960px-1%2C_1a%2C_1b_Botolph_Lane%2C_Cambridge.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-05/bodies-in-the-bookshop-509": {
+      "name": "Bodies in the Bookshop, 1A Botolph Lane",
+      "targets": [
+        "w149032875"
+      ],
+      "cameraBlock": "B578",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The March 2022 street view predates the bookshop.",
+      "camera": {
+        "pos": [48.181,188.047],
+        "view": [46.795,192.773],
+        "heading": 196.34489700950417,
+        "pitch": 0.061,
+        "vfov": 64.96770402176044,
+        "zoom": 1.2052115434697381,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.534818659424783
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2515060b1f118710c758415be067f5e339843d13ca05fa7c30412620487debe3",
+          "elevation": 3.854818659424783,
+          "at": "2026-12-30T22:41:14.141Z"
+        },
+        {
+          "version": "after",
+          "sha256": "d494fcac35df4e46e78a61e69e6217e131fd3267aff692dea46419e5ded8e294",
+          "elevation": 3.854818659424783,
+          "at": "2026-12-30T22:53:27.039Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "e7b5436c5a39b0b97dd1b6929244863e52fe8e0804f15ddade79566d2531f8f0",
+          "elevation": 3.854818659424783,
+          "at": "2026-12-30T23:50:51.683Z"
+        }
+      ],
+      "review": {
+        "observation": "The bookshop’s blue frontage frames three rows of face-out books. Blue uprights and oak shelves continue around the right wall, leaving an aisle around the stock table. The layout and cover designs are estimates."
+      }
+    }
+  }
+}

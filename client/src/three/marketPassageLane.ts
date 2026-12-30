@@ -10,7 +10,8 @@ import { coat, face, panel, type Point } from './regional/homeFinish'
 const ink = '#243442',
   rail = 'enamel:#395366'
 const glass = 'plateGlass:#85939c'
-const end = 8.8
+export const opticianReturnLength = 8.8
+const end = opticianReturnLength
 const sides = [-1, 1]
 
 // A pair on a shallow tray. Thin rims are folded strips rather than
@@ -52,7 +53,7 @@ function spectacles(k: Kit, x: number, y: number, index: number) {
   k.tri([x - 0.011, y + 0.005, 0.211], [x + 0.011, y + 0.005, 0.211], [x, y + 0.013, 0.211], rim)
 }
 
-function cabinet(k: Kit, x: number, bay: number) {
+export function frameCabinet(k: Kit, x: number, bay: number) {
   const wood = bay % 2 ? '#634230' : '#50372b'
   k.box(x, 1.444, 0.033, 1.148, 2.004, 0.044, wood)
   k.box(x, 0.638, 0.133, 1.148, 0.398, 0.203, wood)
@@ -101,7 +102,6 @@ function cabinet(k: Kit, x: number, bay: number) {
 // Wrought corners spring from the fine uprights. The timber case
 // dividers behind the plate have their own spacing.
 function opticianReturn(k: Kit) {
-  k.box(end / 2, 1.51, 0.012, end, 3.012, 0.018, '#302620')
   k.box(end / 2, 0.202, 0.119, end, 0.473, 0.403, ink)
   k.box(end / 2, 3.405, 0.114, end, 0.747, 0.39, ink)
   for (const [y, h, z] of [
@@ -113,7 +113,7 @@ function opticianReturn(k: Kit) {
     [3.836, 0.095, 0.406],
   ])
     k.box(end / 2, y, z - 0.085, end, h, 0.17, ink)
-  for (let i = 0; i < 6; i++) cabinet(k, 0.975 + i * 1.162, i)
+  for (let i = 0; i < 6; i++) frameCabinet(k, 0.975 + i * 1.162, i)
   k.box(end / 2, 0.404, 0.366, end, 0.017, 0.014, 'metal:#bac8c9')
   for (const x of [1.41, 3.83]) {
     k.box(x, 0.253, 0.327, 0.251, 0.083, 0.017, '#171a1b')

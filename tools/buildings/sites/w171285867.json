@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "The Free Press",
@@ -9,7 +12,9 @@
   ],
   "issues": [
     "The openings of the rear rooms towards the garden are estimates.",
-    "Eaves and ridges follow the 2022 height survey."
+    "Eaves and ridges follow the 2022 height survey.",
+    "The Free Press — Framed broadsheets and dark timber line the partition between the cask bar and snug. The fireplace, tables and press clippings are estimated. The recessed corner door and painted lettering remain."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-26",
+  "photoViews": ["commons-163346779#shop-windows-05/the-free-press-192"]
 }

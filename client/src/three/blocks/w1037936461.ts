@@ -2,7 +2,7 @@ import type { Vec2 } from '../../geo'
 import { pipe, plot } from '../regional/fitzroyParts'
 import { cover, light, Roof, wall } from '../regional/fitzroySouthParts'
 import { dormer, fronts, hanging, iron, lead, opening, pale, pane, sash, slates, solid, sooty, white } from '../regional/burleighParts'
-import { marcJason } from './burleighReturnDisplays'
+import { marcJason, tokoko } from './burleighReturnDisplays'
 import type { BuildingDetail } from './types'
 
 // 48 and 49 Burleigh Street: two brick houses under one slate roof with a gabled
@@ -61,18 +61,52 @@ const model: BuildingDetail = {
       wall(k, r[3], r[0], base, top, pale)
 
       // The noodle bar: window and door in brickwork, menus beside them.
-      fronts(k, p, [
-        { l: 0.8, r: 3.4, goods: 'home', trim: bronze, door: [2.92, 0.92], board: { low: 2.62, high: 3.62, tint: '#1f1e20', text: 'TOKOKO', ink: '#dd6a35', at: [1.75, 3.22, 1.5, 0.5] }, over: [0.7, 3.5] },
-      ], head, pale, 0, split)
+      fronts(
+        k,
+        p,
+        [
+          {
+            l: 0.8,
+            r: 3.4,
+            goods: 'clear',
+            trim: bronze,
+            clearDoor: true,
+            door: [2.92, 0.92],
+            board: {
+              low: 2.62,
+              high: 3.62,
+              tint: '#1f1e20',
+              text: 'ToKoKo',
+              ink: '#f88449',
+              at: [1.72, 3.225, 1.694, 0.61],
+            },
+            over: [0.7, 3.5],
+          },
+        ],
+        head,
+        pale,
+        0,
+        split
+      )
+      k.sign(2.711, 2.801, 0.129, 1.331, 0.156, 'noodle & sushi', 'transparent', '#ee8a60', 0, {
+        border: false,
+        height: 0.84,
+      })
       for (const x of [0.5, 3.68]) {
         k.box(x, 1.55, 0.03, 0.3, 1.5, 0.05, iron)
         k.box(x, 1.55, 0.058, 0.24, 1.4, 0.012, 'enamel:#e6dfd6')
+        for (let row = 0; row < 6; row++) {
+          const y = 2.147 - 0.232 * row
+          k.box(x, y, 0.069, 0.203, 0.042, 0.009, row % 2 ? bronze : '#a33927')
+          k.box(x, y - 0.073, 0.069, 0.151, 0.018, 0.009, bronze)
+        }
       }
       const slate = 'enamel:#5d6368'
       fronts(k, p, [
         { l: 4.45, r: 6.75, goods: 'clear', trim: slate, board: { low: 2.6, high: 3.42, tint: '#33373b' } },
         { l: 6.75, r: 7.95, goods: 'clear', trim: slate, clearDoor: true, door: [7.35, 1], board: { low: 2.62, high: 3.4, tint: '#33373b', text: 'MARC JASON', ink: '#c9cdd0', at: [6.2, 3.03, 2.6, 0.42], font: 'Georgia,serif' }, over: [6.75, 7.96], deep: 0.75 },
       ], head, slate, split, w)
+      k.at(2.1, p.grade(2.92) + 0.031, -0.36, 0, () => tokoko(k))
       k.at(6.15, p.grade(7.35) + 0.031, -0.36, 0, () => marcJason(k))
       hanging(k, split + 0.05, 3.95, 0.62, 0.62, 'enamel:#232326')
       hanging(k, w - 0.15, 3.9, 0.7, 0.62, 'enamel:#26282b', 'MARC JASON', '#cfd2d4')

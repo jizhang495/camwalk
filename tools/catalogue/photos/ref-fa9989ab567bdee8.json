@@ -1,0 +1,50 @@
+{
+  "id": "ref-fa9989ab567bdee8",
+  "url": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/817189a37f197c2cce57094ff272a5a1-cambridge-24-market-street-brochure.pdf#page=4",
+  "views": {
+    "shop-windows-05/size-234": {
+      "name": "size?, 24 Market Street",
+      "targets": [
+        "w229680561"
+      ],
+      "cameraBlock": "B495",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [166.904,-223.516],
+        "view": [169.146,-218.576],
+        "heading": 155.58926016050805,
+        "pitch": 0.068,
+        "vfov": 57.65197229176575,
+        "zoom": 1.394264334602246,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 4.964875038862229
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b1cb66127bc240667a588c565308909c0f07c7bcbb61e8500c1ce6800d26a67a",
+          "elevation": 3.2848750388622294,
+          "at": "2026-12-30T22:39:21.804Z"
+        },
+        {
+          "version": "after",
+          "sha256": "d22c176230a1ac898061ddadc1ad0b9a86ee02059bfd427d48f768be0213c352",
+          "elevation": 3.2848750388622294,
+          "at": "2026-12-30T22:46:48.089Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "196559c379de92b08960106cdeda6f58575692a0d9735223d9bff1e2b85bff19",
+          "elevation": 3.2848750388622294,
+          "at": "2026-12-30T23:45:46.938Z"
+        }
+      ],
+      "review": {
+        "observation": "The flint arch and side window show a trainer wall, hanging tops and pale timber till following the letting brochure. Mannequins wear jackets and trainers above a base extended below pavement level. Clothing, distances and shoe styles are estimates."
+      }
+    }
+  }
+}

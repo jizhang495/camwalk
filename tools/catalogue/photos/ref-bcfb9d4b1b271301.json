@@ -1,0 +1,50 @@
+{
+  "id": "ref-bcfb9d4b1b271301",
+  "url": "https://cdn.uk-restaurants.com/tortilla-cambridge/1545-albums-1.jpg",
+  "views": {
+    "shop-windows-05/tortilla-235": {
+      "name": "Tortilla, Unit 1, 18 Market Hill",
+      "targets": [
+        "w212711605"
+      ],
+      "cameraBlock": "B516",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [132,-203],
+        "view": [127.73,-207.59],
+        "heading": 317.0684744214226,
+        "pitch": 0.044,
+        "vfov": 51.213780796152115,
+        "zoom": 1.6010408249034265,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.311250023841858
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1f264406832e0b560afe1bd43a9bbedc9ff06c938050d621fad0d34982ae63e3",
+          "elevation": 3.631250023841858,
+          "at": "2026-12-30T22:39:13.585Z"
+        },
+        {
+          "version": "after",
+          "sha256": "e91c1be8393fdaf966dba50727697f4a94c3c953400cc8412243abcdb929c5e4",
+          "elevation": 3.631250023841858,
+          "at": "2026-12-30T22:46:39.897Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "de259fe4e118dad9db06fdeb92c809b70bf39ac895b6df0681631b5d76df84bb",
+          "elevation": 3.631250023841858,
+          "at": "2026-12-30T23:45:38.490Z"
+        }
+      ],
+      "review": {
+        "observation": "The recessed bay keeps its projecting sign and paired door. Ingredient pans and spoons sit under a glass screen. Hot sauces, napkin dispensers and timber panelling below coloured stripes complete the window seating area. The layout and menu positions are estimated."
+      }
+    }
+  }
+}

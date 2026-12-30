@@ -1,0 +1,62 @@
+{
+  "id": "commons-152690722",
+  "url": "https://commons.wikimedia.org/wiki/File:Mill_Road_revisited_(24)_-_geograph.org.uk_-_6713650.jpg",
+  "page": 152690722,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6713650"
+  ],
+  "photographer": "Keith Edkins",
+  "date": "2020-12-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "13fed1a6935f7f22bc699823ed48d80da725d20a33bb04556bcc07760daf942b",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Mill_Road_revisited_%2824%29_-_geograph.org.uk_-_6713650.jpg/960px-Mill_Road_revisited_%2824%29_-_geograph.org.uk_-_6713650.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-05/sainsburys-local-326": {
+      "name": "Sainsbury’s Local, 78–80 Mill Road",
+      "targets": [
+        "w135032816"
+      ],
+      "cameraBlock": "B586",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1301.6,406.65],
+        "view": [1297.5,412.95],
+        "heading": 213.05582281155304,
+        "pitch": 0.087,
+        "vfov": 67.60401276871649,
+        "zoom": 1.1461325462408294,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 11.697500066757204
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6f5d84dd6a2a30e4c1c8162b05da06a89999162ddd0c0f8f13ea8b95dea066ce",
+          "elevation": 10.017500066757204,
+          "at": "2026-12-30T22:42:53.101Z"
+        },
+        {
+          "version": "after",
+          "sha256": "babb0bfd7dadf9c662a4241922091e7c93c1e8831615f21f21d6f76c98b04754",
+          "elevation": 10.017500066757204,
+          "at": "2026-12-30T22:50:40.352Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "69437d5002432063f8b64b2297567146dd59a9df5da8f11d8268b0126f378616",
+          "elevation": 10.017500066757204,
+          "at": "2026-12-30T23:44:17.820Z"
+        }
+      ],
+      "review": {
+        "observation": "The December 2020 ATM, croissant artwork and orange hours notice are simplified. The artwork is shortened to show the estimated self-checkouts. Both sliding leaves are closed beside the baskets and produce bins."
+      }
+    }
+  }
+}

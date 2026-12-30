@@ -1,0 +1,50 @@
+{
+  "id": "ref-ddb6651e1fd81431",
+  "url": "https://www.honestburgers.co.uk/locations/cambridge",
+  "views": {
+    "shop-windows-05/honest-burgers-5": {
+      "name": "Honest Burgers, 1–6 Corn Exchange Street",
+      "targets": [
+        "w137152219"
+      ],
+      "cameraBlock": "B548",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [150.68,-57.19],
+        "view": [157.91,-58.62],
+        "heading": 78.81203813367148,
+        "pitch": 0.116,
+        "vfov": 60.2127346673136,
+        "zoom": 1.3233695379275556,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.695312627181411
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f17ca62b9f492be6b20f3a78447c134a7dbe351ec9a7c8f209a18aa90a7f2ba3",
+          "elevation": 4.0153126271814115,
+          "at": "2026-12-30T22:40:00.194Z"
+        },
+        {
+          "version": "after",
+          "sha256": "362ce051b2988b8b9c0717da55afb28664ecfe9c95747e5535d108e8bda2931d",
+          "elevation": 4.0153126271814115,
+          "at": "2026-12-30T22:47:33.975Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "404ad1a21040662b6e882c6ec1622bc27f6eaa660c2dac1276aa85a1d803adca",
+          "elevation": 4.0153126271814115,
+          "at": "2026-12-30T23:46:24.820Z"
+        }
+      ],
+      "review": {
+        "observation": "One dining room wraps the former Red Cow’s chamfer. Window tables face a kitchen pass with heat lamps and takeaway cartons, flanked by chalk menus. The fittings and their positions are illustrative."
+      }
+    }
+  }
+}

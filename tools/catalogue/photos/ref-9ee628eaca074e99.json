@@ -1,0 +1,50 @@
+{
+  "id": "ref-9ee628eaca074e99",
+  "url": "https://www.visitcambridge.org/app/uploads/2022/02/Benets-640x0-c-default.jpg",
+  "views": {
+    "shop-windows-05/benets-377": {
+      "name": "Benets, 21 King’s Parade",
+      "targets": [
+        "w134387866"
+      ],
+      "cameraBlock": "B544",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [18.41,-110.91],
+        "view": [23.085,-109.97],
+        "heading": 101.3688423643382,
+        "pitch": 0.052,
+        "vfov": 56.05286221422311,
+        "zoom": 1.441527532385373,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 6.203562589883804
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1cb7b7e4468cad5fd2130ed89937092aa6867a63264a21b393186f024a86a13d",
+          "elevation": 4.523562589883804,
+          "at": "2026-12-30T22:40:20.048Z"
+        },
+        {
+          "version": "after",
+          "sha256": "f9290e71ecd27a6b74f8f94a95698167402f335936188931548aa6aca2c31947",
+          "elevation": 4.523562589883804,
+          "at": "2026-12-30T22:47:53.158Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "8ddb0258c8c15b7e4990b673759c62ef02c99cb7027cff9ee94b9eb581f8f2d5",
+          "elevation": 4.523562589883804,
+          "at": "2026-12-30T23:50:00.503Z"
+        }
+      ],
+      "review": {
+        "observation": "The navy awning follows the January 2023 view. Its projection, the gelato pans, cup shelves and café seating are estimates."
+      }
+    }
+  }
+}

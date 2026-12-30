@@ -16,7 +16,9 @@ export function ironLight(
   spring: number,
   width: number,
   rise: number,
-  door = false
+  door = false,
+  clear = false,
+  surround = 'brick:#cf8877'
 ) {
   const r = width / 2,
     h = spring - bottom
@@ -26,7 +28,7 @@ export function ironLight(
     return [x + (r + delta) * Math.cos(t), spring + (rise + delta) * Math.sin(t), z]
   }
   const trim = door ? '#352f35' : pale
-  const pane = door ? shadow : glass
+  const pane = clear ? 'plateGlass:#a8bbbd' : door ? shadow : glass
   for (let i = 0; i < n; i++) {
     // Divide the face of the arch into radial blue brick voussoirs.
     const a = point(i, 0, 0.129),
@@ -42,6 +44,15 @@ export function ironLight(
     k.tri(e, b, f, shadow)
     k.tri(c, point(i, 0.177, -0.002), point(i + 1, 0.177, -0.002), colour)
     k.tri(c, point(i + 1, 0.177, -0.002), d, colour)
+    // A clear light fits a rectangular masonry opening extending to the crown.
+    // Fill the two spandrels between the opening and the actual curved head.
+    if (clear) {
+      const u = point(i, 0, 0),
+        v = point(i + 1, 0, 0)
+      const top: Point = [u[0], spring + rise, 0]
+      if (i !== n / 2) k.tri(u, top, v, surround)
+      if (i !== n / 2 - 1) k.tri(v, top, [v[0], spring + rise, 0], surround)
+    }
     k.tri([x, spring, 0.034], e, f, pane)
     const p = point(i, 0, 0.075),
       q = point(i, -0.043, 0.075)

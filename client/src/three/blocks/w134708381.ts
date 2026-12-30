@@ -3,9 +3,9 @@ import type { Kit } from '../kit'
 import {
   apron,
   black,
+  casements,
   cut,
   downpipe,
-  face,
   frontage,
   leaves,
   onWall,
@@ -15,7 +15,9 @@ import {
   ring,
   type Hole,
 } from '../regional/tenisonMasonry'
-import { displayCase } from './shopDisplays'
+import { counter, shelves } from './displayJoinery'
+import { cornerRoom } from './petersfieldBars'
+import { displayCase, mannequin } from './shopDisplays'
 import type { BuildingDetail } from './types'
 
 // Sally Ann’s, the Salvation Army shop at 5 Tenison Road. It opened in
@@ -24,6 +26,7 @@ import type { BuildingDetail } from './types'
 // under pale metal sheeting, with the shop entrance on the yard side.
 // https://capturingcambridge.org/petersfield/tenison-road/tenison-road-salvation-army-hall-site/
 // https://www.geograph.org.uk/photo/4816102
+// https://commons.wikimedia.org/wiki/File:Salvation_Army_church_in_Tenison_Road_-_geograph.org.uk_-_6309235.jpg
 // https://www.salvationarmy.org.uk/news/cambridge-salvation-army-opens-new-charity-shop-next-its-church-and-community-centre
 //
 // Heights and depths are scaled from the 2020 oblique photograph. The rear
@@ -104,7 +107,50 @@ function shopfront(k: Kit, base: number, floor: number) {
     paint
   )
   reveal(k, ring(window), 0, -0.3, blue)
-  k.at(0.02, floor + 0.2, -0.33, 0, () => displayCase(k, 4.6, 2.36 - floor, blue, 'fashion', 5))
+  k.at(0.02, floor + 0.2, -0.33, 0, () => {
+    // In the 2019 view a single blue mullion separates hanging coats
+    // from a claret dress and donated lamps. The individual items vary.
+    for (const s of both) k.at(s * 1.155, 0, 0, 0, () => displayCase(k, 2.31, 2.38 - floor, blue, 'clear', 5))
+    k.box(0, 0.17, -0.18, 4.44, 0.47, 0.57, '#d6ba97')
+    k.box(0, 0.388, 0.117, 4.43, 0.05, 0.049, '#986443')
+    k.at(-1.48, -0.13, -0.799, 0, () => clothes(k, 1.42))
+    k.at(0, 0, -0.46, 0, () => {
+      mannequin(k, -0.49, '#394551', false, 0.41)
+      mannequin(k, 0.616, '#8a304e', true, 0.41)
+    })
+    // The felt hat sits just below the head of the window.
+    k.cyl(0.636, 2.106, -0.244, 0.18, 0.18, 0.024, '#74203e', 12)
+    k.cyl(0.636, 2.168, -0.244, 0.105, 0.122, 0.105, '#8a304e', 10)
+    k.cyl(0.636, 2.137, -0.244, 0.124, 0.124, 0.032, navy, 10)
+    for (const [x, y] of [
+      [1.34, 0.41],
+      [1.966, 0.704],
+    ]) {
+      if (y > 0.41) k.box(x, 0.555, -0.171, 0.424, 0.296, 0.39, '#e2d9be')
+      k.cyl(x, y + 0.027, -0.18, 0.094, 0.132, 0.054, navy, 10)
+      k.ball(x, y + 0.143, -0.18, 0.084, 0.152, 0.084, '#6e8c88')
+      k.cyl(x, y + 0.304, -0.18, 0.021, 0.021, 0.166, 'metal:#c69a54', 7)
+      k.cyl(x, y + 0.427, -0.18, 0.156, 0.21, 0.244, '#f0dab1', 10)
+      k.cyl(x, y + 0.31, -0.18, 0.205, 0.211, 0.025, '#a1845b', 10)
+    }
+    for (const [i, c] of [navy, '#8d3333', '#789888', '#d6a868'].entries()) {
+      k.at(-1.944, 0.433 + i * 0.056, -0.143, i * 0.051, () => {
+        k.box(0, 0, 0, 0.379, 0.054, 0.257, c)
+        k.box(0, 0, 0.13, 0.162, 0.016, 0.009, '#f4ddaf')
+      })
+    }
+    for (const [x, tint] of [
+      [-1.351, '#995531'],
+      [-0.935, '#49565b'],
+      [1.626, '#793a35'],
+    ] as const) {
+      k.box(x, 0.519, 0.007, 0.318, 0.22, 0.144, tint)
+      k.box(x, 0.559, 0.083, 0.252, 0.115, 0.016, tint)
+      k.box(x, 0.508, 0.098, 0.054, 0.032, 0.018, 'metal:#c69a54')
+      for (const s of both) k.rod(x + s * 0.096, 0.613, 0.024, x + s * 0.059, 0.729, 0.024, 0.015, tint, 5)
+      k.box(x, 0.733, 0.024, 0.13, 0.029, 0.029, tint)
+    }
+  })
   for (const s of both) k.box(s * 2.46, (2.62 + base) / 2, 0.03, 0.3, 2.62 - base, 0.12, blue)
   k.box(0.02, 0.53 + floor, 0.05, 4.7, 0.09, 0.2, blue)
   k.box(0, 0.09 + base / 2, 0.015, 4.62, 0.18 - base, 0.05, '#d5d1c8')
@@ -133,11 +179,37 @@ function shopfront(k: Kit, base: number, floor: number) {
   k.box(0, eaves - 0.16, 0.03, w, 0.1, 0.08, '#dcd8ce')
 }
 
+// Second-hand coats in mixed sizes. Offset the sleeves and leave
+// space between the hanging hems and the folded woollens.
+function clothes(k: Kit, width: number) {
+  const metal = 'metal:#939497'
+  const tints = ['#802d38', '#547584', '#dfb782', navy, '#99a997', '#bc764b', '#e8d3ba']
+  for (const s of both) {
+    k.box(s * (width / 2 - 0.03), 0.94, 0, 0.044, 1.88, 0.044, metal)
+    k.box(s * (width / 2 - 0.03), 0.025, 0, 0.08, 0.05, 0.6, metal)
+  }
+  k.box(0, 1.86, 0, width, 0.043, 0.04, metal)
+  const n = Math.floor(width / 0.22)
+  for (let i = 0; i < n; i++) {
+    const x = ((i + 0.5 - n / 2) * (width - 0.24)) / n,
+      tint = tints[i % tints.length],
+      h = 0.7 + (i % 4) * 0.095
+    k.box(x, 1.765, 0, 0.019, 0.18, 0.019, metal)
+    k.box(x, 1.69 - h / 2, 0, 0.145, h, 0.4, tint, 0, ((i % 3) - 1) * 0.07)
+    k.box(x, 1.42, 0.212, 0.115, 0.49, 0.088, tint, -0.12)
+    if (i % 3 === 0) k.box(x, 1.52, 0.26, 0.071, 0.094, 0.01, '#f7eacf')
+  }
+  k.box(0, 0.25, 0, width - 0.1, 0.08, 0.47, '#8a6c46')
+  for (const x of [-0.29, 0, 0.29])
+    for (let j = 0; j < 3; j++) k.box(x * width, 0.329 + j * 0.078, 0, width * 0.245, 0.075, 0.38, tints[j + 2])
+}
+
 // Yard side. Local x runs from the back of the shop to the street corner.
 function yardSide(k: Kit, width: number, base: number, ground: (x: number) => number) {
   const street = width / 2,
     step = street - deep
   const door: Hole = { x: step - 2.1, w: 1.7, sill: base, head: 2.35 }
+  const lower = [door.x - 4.1, door.x - 7.2].map((x) => ({ x, w: 1.5, sill: 1.15, head: 2.25 }))
   cut(
     k,
     [
@@ -158,16 +230,31 @@ function yardSide(k: Kit, width: number, base: number, ground: (x: number) => nu
       [step, low],
       [-width / 2, low],
     ],
-    [ring(door)],
+    [ring(door), ...lower.map((o) => ring(o))],
     paint
   )
   reveal(k, ring(door), 0, -0.14, '#d8d5cc')
-  face(k, ring(door), -0.14, navy)
   const floor = ground(door.x)
-  leaves(k, door.x, floor, 1.6, 2.05, -0.1, 2, navy, [
-    [0.2, 0.85, true],
-    [1, 1.92, true],
-  ])
+  for (const s of both)
+    k.box(door.x + s * 0.825, (base + door.head) / 2, -0.105, 0.05, door.head - base, 0.076, navy)
+  k.box(door.x, (floor + 2.05 + door.head) / 2, -0.105, 1.6, door.head - floor - 2.05, 0.076, navy)
+  k.box(door.x, (floor + base) / 2, -0.105, 1.6, floor - base, 0.076, navy)
+  leaves(
+    k,
+    door.x,
+    floor,
+    1.6,
+    2.05,
+    -0.1,
+    2,
+    navy,
+    [
+      [0.2, 0.85, true],
+      [1, 1.92, true],
+    ],
+    true
+  )
+  for (const s of both) k.box(door.x + s * 0.086, floor + 0.962, -0.058, 0.029, 0.31, 0.063, 'metal:#aba9a0')
   k.box(door.x, floor + 0.02, 0.05, 1.8, 0.08, 0.34, 'stone:#a9a295')
   k.box(door.x, 2.86, 0.03, 2.6, 0.36, 0.05, '#8f1f33')
   k.sign(door.x, 2.86, 0.062, 2.45, 0.3, 'Shop Entrance', 'transparent', '#f3ece8', 0, {
@@ -178,12 +265,55 @@ function yardSide(k: Kit, width: number, base: number, ground: (x: number) => nu
     border: false,
     pixelsPerMetre: 260,
   })
-  for (const x of [door.x - 4.1, door.x - 7.2]) {
-    const o: Hole = { x, w: 1.5, sill: 1.15, head: 2.25 }
-    k.box(o.x, 1.7, 0.02, o.w, 1.1, 0.06, '#e9e6de')
-    for (const s of both) k.box(o.x + s * 0.37, 1.7, 0.045, 0.64, 0.98, 0.03, 'glass:#4a5560')
+  for (const o of lower) {
+    casements(k, o, 0.001, 2, 1, 1, '#e9e6de', 'plateGlass:#a1b7be')
     k.box(o.x, 1.12, 0.05, o.w + 0.12, 0.07, 0.16, '#d8d4c9')
   }
+  k.at(0, floor + 0.07, 0, 0, () => {
+    cornerRoom(
+      k,
+      [
+        [-8.02, -0.025],
+        [street - 0.04, -0.025],
+        [street - 0.17, -5.19],
+        [-8.02, -5.19],
+      ],
+      2,
+      2.95,
+      '#e5dfcf',
+      '#9c8b75'
+    )
+    for (const x of [-5.98, -2.16, 4.85]) {
+      k.at(x, 0, -4.53, 0, () => clothes(k, 3.3))
+      k.box(x, 2.915, -2.63, 0.135, 0.07, 3.75, 'light:#fff4da')
+    }
+    // Shallow hatboxes and folded knitwear on the high wall shelf.
+    k.box(4.85, 2.042, -4.827, 3.28, 0.061, 0.63, '#876245')
+    for (const [i, c] of [navy, '#c29972', '#96514b', '#8a6240'].entries()) {
+      const x = 3.629 + i * 0.646
+      k.cyl(x, 2.198, -4.791, 0.219, 0.219, 0.25, c, 10)
+      k.cyl(x, 2.324, -4.791, 0.229, 0.229, 0.033, '#e6d4ad', 10)
+    }
+    for (const [i, c] of ['#b96e47', navy, '#719188'].entries())
+      k.box(6.176, 2.125 + i * 0.104, -4.791, 0.448, 0.104, 0.421, c)
+    k.at(1.29, 0, -4.83, 0, () => shelves(k, 3.12, '#876245', [navy, '#b8623b', '#71634f', blue, '#b09c62'], 5))
+    for (const x of [-5.91, -2.47]) k.at(x, 0, -2.2, 0, () => clothes(k, 1.87))
+    k.at(3.67, 0, -2.01, 0, () => counter(k, 1.89, blue, '#dfccac'))
+    // Keep the sightline behind the mannequins open across the shoe stand.
+    k.at(6.03, 0, -2.5, Math.PI / 2, () => {
+      for (const s of both) k.box(s * 0.91, 0.389, 0, 0.058, 0.778, 0.59, navy)
+      for (const y of [0.31, 0.79]) {
+        k.box(0, y, 0, 1.99, 0.049, 0.61, '#b78663')
+        for (const [i, tint] of [navy, '#874b38', '#beb19b', '#694a33'].entries())
+          for (const s of both) {
+            const x = (i - 1.5) * 0.426 + s * 0.069
+            k.box(x, y + 0.042, 0.09, 0.105, 0.035, 0.275, '#eadbc7')
+            k.box(x, y + 0.094, 0.09, 0.104, 0.084, 0.265, tint, 0.1)
+            k.box(x, y + 0.148, 0.012, 0.1, 0.079, 0.106, tint)
+          }
+      }
+    })
+  })
   shield(k, street - 2.5, 3.83, 1)
   // The painted board points back to the entrance in the yard.
   const board = street - 2.28

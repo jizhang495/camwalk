@@ -2,6 +2,7 @@ import type { Vec2 } from '../../geo'
 import { plot, shop } from '../regional/fitzroyParts'
 import { band, brick, cover, deck, light, otherWalls, pier, piers, Roof, row, tile, wall, type Deck } from '../regional/fitzroySouthParts'
 import { pitch } from '../regional/magdaleneRiver'
+import { grapeTree } from './fitzSouthGrocers'
 import type { BuildingDetail } from './types'
 
 // 36 Fitzroy Street, 1980s: a plain brick front with a level top, small
@@ -53,7 +54,8 @@ const model: BuildingDetail = {
         pier(k, x - 0.3, x + 0.3, base, topOut - 1.5, 0.1, 0, brick)
         k.box(x, topOut - 1.47, 0.06, 0.66, 0.07, 0.14, band)
       }
-      shop(k, { l: 0.75, r: w - 0.75, goods: 'fashion', trim: grey, door: [w / 2, 1.8] }, grade, head - 0.02, 5)
+      shop(k, { l: 0.75, r: w - 0.75, goods: 'clear', clearDoor: true, trim: grey, door: [w / 2, 1.8] }, grade, head - 0.02, 5)
+      grapeTree(k, p)
       k.box(w / 2, 3.08, -0.05, w - 1.5, 0.62, 0.14, dark)
       otherWalls(k, p, [0], edge, brick, undefined, {
         3: [

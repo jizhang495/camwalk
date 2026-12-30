@@ -1,0 +1,59 @@
+{
+  "id": "commons-38302552",
+  "url": "https://commons.wikimedia.org/wiki/File:Michaelhouse_Caf%C3%A9_-_Cambridge.jpg",
+  "page": 38302552,
+  "photographer": "Oxfordian Kissuth",
+  "date": "2015-02-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/3.0",
+  "licenceName": "CC BY-SA 3.0",
+  "sha256": "726479fc83119f9ba8de7dab5cd4a5e798f8c66fa2bda78d81dd17ac808ae88d",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Michaelhouse_Caf%C3%A9_-_Cambridge.jpg/960px-Michaelhouse_Caf%C3%A9_-_Cambridge.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-05/michaelhouse-cafe-574": {
+      "name": "Michaelhouse Café, Michaelhouse Café · Trinity Street",
+      "targets": [
+        "w95406730"
+      ],
+      "cameraBlock": "B509-U2",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [44.22,-210.64],
+        "view": [45.07,-214.46],
+        "heading": 12.544687913709652,
+        "pitch": 0.089,
+        "vfov": 50.08393525424911,
+        "zoom": 1.6423961229636628,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.751624871492383
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "31604a3f8ae4dca935feb8dd292e46294a3c653902d7e40356666459c4734bb6",
+          "elevation": 4.071624871492383,
+          "at": "2026-12-30T22:39:51.165Z"
+        },
+        {
+          "version": "after",
+          "sha256": "1486f3d596941c4cd7c1c44c891516fb727d131cc77168fde31ce9abffc360bf",
+          "elevation": 4.071624871492383,
+          "at": "2026-12-30T22:47:23.624Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "925665df106cc442fd87b607224faf2558599fa575d4939f933c1aa244881fe2",
+          "elevation": 4.071624871492383,
+          "at": "2026-12-30T23:46:16.718Z"
+        }
+      ],
+      "review": {
+        "observation": "Blue planters and clipped shrubs flank the pointed arch as in the 2015 photograph. The closed timber doors look through to tables, stone piers and a cake counter with chalkboards below the gallery. The narrow view compresses the café and the interior fittings are estimated."
+      }
+    }
+  }
+}

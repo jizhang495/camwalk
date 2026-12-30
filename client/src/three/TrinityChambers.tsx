@@ -3,6 +3,8 @@ import * as T from 'three'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 import type { Vec2 } from '../geo'
 import { build, disposeGroup, type Kit } from './kit'
+import { lining } from './blocks/displayJoinery'
+import { panel, stroke } from './blocks/botolphMasonry'
 import { buildingLevel } from './foundations'
 import { Panels } from './MarketPhoto'
 import { nightGlow } from './materials'
@@ -135,7 +137,99 @@ function oriel(k: Kit) {
   k.box(0, 10.78, 0.376, 1.948, 0.093, 1.153, trim)
 }
 
+// No. 62, Geograph 8212147. Pale oak, plants flanking the entry and
+// one large landscape among the smaller framed works. Motifs invented.
+function picture(k: Kit, x: number, y: number, z: number, w: number, h: number, i: number) {
+  const palette = ['#a2c5c4', '#c99373', '#709475', '#daab5a', '#5e8495']
+  k.box(x, y, z, w, h, 0.054, i % 2 ? '#564535' : '#c99967')
+  panel(k, x, y, z + 0.029, w - 0.026, h - 0.026, '#fff7e3')
+  panel(k, x, y, z + 0.032, 0.756 * w, 0.753 * h, palette[i % 5])
+  // Mix the landscapes with leafy prints and small street scenes.
+  if (i % 3 === 1) {
+    for (const s of [-1, 1]) {
+      const u = x + s * w * 0.16
+      panel(k, u, y - h * 0.1, z + 0.036, w * 0.3, h * 0.5, s > 0 ? '#b66c54' : '#dbbd86')
+      for (const j of [-1, 1])
+        panel(k, u + j * w * 0.063, y + h * 0.011, z + 0.04, w * 0.072, h * 0.161, '#42666d')
+      stroke(k, u - w * 0.15, y + h * 0.151, u + w * 0.15, y + h * 0.151, z + 0.04, h * 0.046, '#804943')
+    }
+    return
+  }
+  if (i % 3 === 2) {
+    for (let j = -3; j <= 3; j++) {
+      const u = x + w * j * 0.099
+      const top = y + h * (0.3 - j * j * 0.036)
+      const d = z + 0.036 + j * 0.0006
+      k.tri(
+        [x, y - h * 0.338, d],
+        [u + w * 0.058, top, d],
+        [u - w * 0.079, top, d],
+        j % 2 ? '#b8c565' : '#347469'
+      )
+    }
+    return
+  }
+  k.cyl(x - w * 0.123, y + h * 0.14, z + 0.035, w * 0.095, w * 0.095, 0.005, '#fbe7a0', 12, Math.PI / 2)
+  for (const s of [-1, 1]) {
+    const d = z + 0.039 + s * 0.002
+    panel(k, x, y - h * 0.313, d, w * 0.756, h * 0.127, '#4b655c')
+    k.tri(
+      [x - w * 0.378, y - h * 0.26, d],
+      [x + w * 0.378, y - h * 0.26, d],
+      [x + s * 0.19 * w, y + h * (s > 0 ? 0.16 : -0.04), d],
+      palette[(i + s + 2) % 5]
+    )
+  }
+}
+
+function gallery(k: Kit) {
+  lining(k, 4.36, 2.882, 8.41, '#fff1d4', 'weatheredOak:#d1a77c')
+  // The dark door closer and small green sign sit below the fanlight.
+  k.box(-0.14, 2.492, -0.12, 1.144, 0.155, 0.108, frame)
+  panel(k, -0.14, 2.652, -0.116, 0.364, 0.145, 'light:#41b792')
+  panel(k, -0.14, 2.652, -0.111, 0.022, 0.076, '#fff7e3')
+  k.tri([-0.193, 2.652, -0.111], [-0.087, 2.652, -0.111], [-0.14, 2.706, -0.111], '#fff7e3')
+  for (const s of [-1, 1]) {
+    k.at(s * 2.098, 0, -4.28, (-s * Math.PI) / 2, () => {
+      k.box(0, 2.608, 0, 7.874, 0.076, 0.192, '#f3e8d6')
+      panel(k, 0, 2.559, 0.079, 7.735, 0.021, 'light:#fff0cb')
+      picture(k, s * 1.29, 1.461, 0, 1.468, 1.673, s < 0 ? 1 : 2)
+      panel(k, s * 0.414, 1.035, 0, 0.182, 0.116, '#cebba8')
+      for (let i = 0; i < 3; i++)
+        for (const y of [1.201, 1.925])
+          picture(k, -s * (i * 0.656 + 0.477), y, 0, 0.431, 0.493, i + (y > 1.4 ? 2 : 6))
+    })
+    const x = s * 1.79
+    k.box(x, 0.127, -0.365, 0.539, 0.254, 0.468, '#f3ede3')
+    picture(k, x, 0.494, -0.347, s < 0 ? 0.686 : 0.502, 0.48, s < 0 ? 1 : 3)
+    k.at(1.287 * s, 0, -0.715, 0, () => {
+      for (const j of [-1, 1]) k.rod(j * 0.097, 0, 0, -j * 0.107, 0.401, 0, 0.009, frame, 5)
+      k.cyl(0, 0.459, 0, 0.141, 0.104, 0.237, '#705445', 10)
+      for (let j = -6; j <= 6; j++) {
+        const z = 0.175 * Math.sin(j * 5)
+        k.tri(
+          [-0.022, 0.563, 0],
+          [0.022, 0.563, 0],
+          [j * 0.055, 1.138 - j * j * 0.013, z],
+          j % 2 ? '#626d39' : '#8a5c45'
+        )
+      }
+    })
+    for (let j = 0; j < 4; j++) {
+      const z = -1.164 - 1.847 * j
+      k.cyl(s * 1.395, 2.785, z, 0.063, 0.064, 0.191, '#c1baaa', 8, 0, 0, s * 0.54)
+      k.cyl(s * 1.445, 2.701, z, 0.058, 0.058, 0.013, 'light:#ffe9bd', 8, 0, 0, s * 0.54)
+    }
+  }
+  picture(k, 0, 1.619, -8.333, 2.035, 1.361, 0)
+  k.box(0, 0.454, -5.185, 1.619, 0.08, 0.483, '#b78760')
+  for (const s of [-1, 1]) k.box(s * 0.724, 0.207, -5.185, 0.067, 0.414, 0.454, '#b78760')
+}
+
 function streetFace(k: Kit) {
+  // Bring the oak finish up to the top of the door kickplate so the
+  // adjoining churchyard paving stays below it.
+  k.at(center, 0.245, 0.085, 0, () => gallery(k))
   k.box(center, 7.77, -0.017, width, 7.276, 0.257, stone)
   k.box(center, 3.627, 0.065, width, 0.994, 0.213, stone)
   molding(k, width)
@@ -159,6 +253,7 @@ function streetFace(k: Kit) {
   ])
     k.box(center, y, 0.161, span, h, 0.136, frame)
   for (let j = 0; j <= 14; j++) k.box(center + (j / 14 - 0.5) * span, 2.85, 0.15, 0.039, 0.544, 0.108, frame)
+  k.box(center, 0.182, 0.05, span, 0.126, 0.121, frame)
   k.box(center - 0.14, 0.146, 0.159, 1.765, 0.209, 0.132, frame)
   for (const s of [-1, 1]) {
     const x = center + s * 0.078
@@ -300,10 +395,12 @@ function exterior() {
     )
   }
   const glass = new T.MeshStandardMaterial({
-    map: sample,
-    emissive: 0xfff2db,
-    emissiveMap: sample,
-    emissiveIntensity: 0.462,
+    // Retain the moving reflection of M&S without the old opaque
+    // photograph of the gallery on the four panes.
+    transparent: true,
+    depthWrite: false,
+    opacity: 0.194,
+    color: 0x9bbcc8,
     roughness: 0.19,
     metalness: 0.18,
     envMapIntensity: 1.39,
@@ -341,7 +438,6 @@ function exterior() {
       float mask=smoothstep(-.04,.053,u)*(1.-smoothstep(.888,1.,u))*smoothstep(-1.2,.22,hit.y);
       float f=.229+.49*pow(1.-clamp(dot(ray,facing),0.,1.),3.);
       vec3 reflection=texture2D(opposite,st).rgb;
-      totalEmissiveRadiance*=1.+nightGlow*.87;
       totalEmissiveRadiance=mix(totalEmissiveRadiance,reflection*1.59,f*mask*(1.-nightGlow*.89));
       diffuseColor.rgb*=.508;
     `

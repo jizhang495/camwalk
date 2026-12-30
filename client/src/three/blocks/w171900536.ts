@@ -3,6 +3,8 @@ import type { Kit } from '../kit'
 import { panes, pipe, plot, rect, side, sides } from '../regional/fitzroyParts'
 import { type Hole } from '../regional/fitzroySouthParts'
 import { at, black, cover, door, front, hips, lean, main, masonry, otherWalls, painted, returns, sash, small, stack, wall, welsh } from '../regional/paradiseParts'
+import { kiteGlass } from '../regional/kiteJoinery'
+import { james } from '../regional/kiteSalons'
 import { area } from '../regional/paradisePlan'
 import type { BuildingDetail } from './types'
 
@@ -31,13 +33,14 @@ const shopFront = (l: number, r: number, y: number, base: number): Hole => ({
       w = r - l
     returns(k, rect(l, base, r, y + 3.05), 0.2, green)
     k.box(x, y + 0.3, -0.06, w, 0.62, 0.12, green)
-    panes(k, x, y + 1.45, -0.1, w - 0.3, 1.7, 3, 1, green, { glass: 'glass:#4b5a60', stile: 0.07, bar: 0.05 })
+    panes(k, x, y + 1.45, -0.1, w - 0.3, 1.7, 3, 1, green, { glass: kiteGlass, stile: 0.07, bar: 0.05 })
     for (const s of sides) {
       k.box(x + s * (w / 2 - 0.08), y + 1.3, 0.02, 0.2, 2.6, 0.16, green)
       k.box(x + s * (w / 2 - 0.08), y + 2.78, 0.09, 0.24, 0.5, 0.3, iron)
     }
     k.box(x, y + 2.7, 0.03, w - 0.36, 0.5, 0.14, 'enamel:#36413c')
     k.box(x, y + 3.03, 0.12, w + 0.2, 0.09, 0.34, green)
+    k.box(x, y + 2.377, -0.06, w - 0.34, 0.154, 0.08, green)
     // Folded awning.
     k.box(x, y + 2.42, 0.13, w - 0.34, 0.12, 0.16, 'matte:#d6d4cb')
   },
@@ -81,11 +84,13 @@ const model: BuildingDetail = {
       }
       // The corner shop.
       const y1 = grade(8)
+      k.at(0, y1 + 0.04, 0, 0, () => james(k))
       front(k, p, shop0, shop1, 6.7, gault, [
         shopFront(5.95, 9.05, y1, base),
-        door(9.95, y1, 0.92, 2.2, { leaf: green, face: 'four', rise: 0.46, jamb: gault, frame: green }),
+        door(9.95, y1, 0.92, 2.2, { leaf: green, face: 'four', rise: 0.46, fill: kiteGlass, jamb: gault, frame: green }),
         ...[6.95, 9.55].map((x) => at(x, 3.95, 0.8, 1.75, tall(gault))),
       ])
+      k.box(9.95, y1 + 2.2, -0.11, 0.92, 0.07, 0.07, green)
       for (const x of [shop0 + 0.2, 8.25, shop1 - 0.2]) k.box(x, (3.3 + 6.55) / 2, 0.02, 0.4, 3.25, 0.09, small(gault))
       k.box((shop0 + shop1) / 2, 6.42, 0.03, shop1 - shop0, 0.24, 0.12, small(gault))
       k.box((shop0 + shop1) / 2, 3.32, 0.04, shop1 - shop0, 0.12, 0.12, 'stone:#c9bfa8')

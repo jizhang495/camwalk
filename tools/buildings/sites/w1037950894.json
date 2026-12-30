@@ -1,14 +1,33 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "16 Burleigh Street",
       "address": "16 Burleigh Street, Cambridge",
       "source": "https://www.geograph.org.uk/photo/919198",
       "windows": "White render with one small sash window, photographed at an angle on 12 August 2008."
+    },
+    {
+      "name": "Cloud 9",
+      "address": "16 Burleigh Street",
+      "source": "https://www.geograph.org.uk/photo/919198"
     }
   ],
   "issues": [
-    "The shop window and the rear are estimates. The boards are blank.",
-    "A plan to replace nos 16 and 16a was not checked and is not shown."
+    "The shop window dimensions and rear elevation are estimates. The black fascia follows the later letting photograph.",
+    "A plan to replace nos 16 and 16a was not checked and is not shown.",
+    "Cloud 9 — The narrow rendered bay housed Rococo in 2008. The later Cheffins brochure shows Cloud 9’s black fascia. The lit polish arches, padded chairs, mirrors and manicure stations are estimates."
+  ],
+  "photoViews": [
+    "commons-13601590#shop-windows-05/cloud-9-55-ref",
+    "commons-13608236#shop-windows-05/cloud-9-55"
+  ],
+  "references": [
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/Ev-Z4pNTEvQQ6EOCypHG0JRviF8/Brochure/%5B0%5D/6DYyLx-MwkK-L5JKrRW_MQ.pdf#page=1",
+      "description": "The Cheffins letting brochure shows the black Cloud 9 Nails & Beauty fascia at No. 16."
+    }
   ]
 }

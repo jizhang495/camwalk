@@ -1,0 +1,50 @@
+{
+  "id": "ref-431d87a7c5c7d1a6",
+  "url": "https://capturingcambridge.org/petersfield/tenison-road/tenison-road-salvation-army-hall-site/",
+  "views": {
+    "shop-windows-05/sally-anns-92": {
+      "name": "Sally Ann’s, 5 Tenison Road",
+      "targets": [
+        "w134708381"
+      ],
+      "cameraBlock": "B633",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1302,475],
+        "view": [1309,481.75],
+        "heading": 133.95837332399003,
+        "pitch": 0.106,
+        "vfov": 56.84211033634445,
+        "zoom": 1.4178959334938095,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 11.583124928474426
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6a00386e8adc42acb380015f2695e1dae65d9090646ca32d1ddea6f4b4fe28d5",
+          "elevation": 9.903124928474426,
+          "at": "2026-12-30T22:42:58.265Z"
+        },
+        {
+          "version": "after",
+          "sha256": "c5da5c2579761f9e90ed5b90f0bc3f705c734ba64bf41c952bceae1c01eb9f44",
+          "elevation": 9.903124928474426,
+          "at": "2026-12-30T22:50:45.533Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "3a89e2f2ac261bf9c14e70f94224633875378dee853cb562bd1ecb3c92c6c689",
+          "elevation": 9.903124928474426,
+          "at": "2026-12-30T23:43:53.136Z"
+        }
+      ],
+      "review": {
+        "observation": "Two broad display panes follow the 2019 photograph. A coat rail, mannequins, shaded lamps and a low shelf of donations stand in front of the shop floor shared with the yard entrance. The individual garments, accessories and rear layout are estimated."
+      }
+    }
+  }
+}

@@ -1,14 +1,33 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "169 East Road",
       "address": "169 East Road, Cambridge",
       "source": "https://www.geograph.org.uk/photo/5708923",
       "windows": "Red small-paned shop and upper windows on a gault front, with a narrow shop on the right."
+    },
+    {
+      "name": "Blood of Angels",
+      "address": "169 East Road",
+      "source": "https://www.geograph.org.uk/photo/5708923"
+    },
+    {
+      "name": "Tito Barber Shop",
+      "address": "169 East Road",
+      "source": "https://www.geograph.org.uk/photo/5708923"
     }
   ],
   "issues": [
     "The tenant of the narrow shop on the right is not known, so its board is blank.",
-    "The rear wall and its windows are estimates."
+    "The rear wall and its windows are estimates.",
+    "Blood of Angels — Framed tattoo flash continues past the red door lights to the waiting bench. A jewellery case sits inside the small-paned window. The reception layout and designs are estimates from an exterior view.",
+    "Tito Barber Shop — A striped pole hangs inside the narrow shop window above the tins of pomade. The door light looks towards a cutting list, with product shelves behind the single chair. Fittings are estimates and the street photo predates the Tito listing."
+  ],
+  "photoViews": [
+    "commons-140563907#shop-windows-05/blood-of-angels-175",
+    "commons-140563907#shop-windows-05/tito-barber-shop-176"
   ]
 }

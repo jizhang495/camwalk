@@ -1,17 +1,36 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "The Clarendon Arms and Park Cottage",
       "address": "35–40 Clarendon Street, Cambridge",
       "source": "https://www.geograph.org.uk/photo/5365240",
       "windows": "Painted public house with a black fascia, a green hanging sign and small panes below. 37 has a shop window, 38 two tall windows with balconies, 39 is pale blue. Park Cottage, No. 40, has two canted bays on both floors and a great stack on its gable. Seen on 22 February 2008, 21 April 2017, 27 August 2017 and 15 November 2020. https://www.geograph.org.uk/photo/710736 https://www.geograph.org.uk/photo/5513934 https://www.geograph.org.uk/photo/6676328"
+    },
+    {
+      "name": "Adam Hair & Beauty",
+      "address": "37 Clarendon Street",
+      "source": "https://www.geograph.org.uk/photo/5365240"
+    },
+    {
+      "name": "The Clarendon Arms",
+      "address": "35–36 Clarendon Street",
+      "source": "https://www.geograph.org.uk/photo/5365240"
     }
   ],
   "issues": [
     "The full name on the shop at 37 is not legible, so only its trade is lettered.",
     "The coat of arms on the hanging sign is simplified.",
     "Rear windows are estimates.",
-    "Eaves and ridges follow the 2022 height survey."
+    "Eaves and ridges follow the 2022 height survey.",
+    "Adam Hair & Beauty — Three bronze pendant shades hang inside the wide window above the product stand, with brass-edged mirrors and a wash chair beyond. The existing trade lettering remains. Interior colours and lamp positions are estimates.",
+    "The Clarendon Arms — Pleated curtains hang behind the glass with dark notices above the left sill. A timber screen divides two bars with bottle shelves and hand pulls. Seating, mirror and dado positions are estimated."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-26",
+  "photoViews": [
+    "commons-136737877#shop-windows-05/adam-hair-beauty-188",
+    "commons-136737877#shop-windows-05/the-clarendon-arms-189"
+  ]
 }

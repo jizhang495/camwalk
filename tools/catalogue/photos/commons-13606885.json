@@ -1,0 +1,56 @@
+{
+  "id": "commons-13606885",
+  "url": "https://commons.wikimedia.org/wiki/File:Peking_Restaurant,_Burleigh_Street_-_geograph.org.uk_-_919173.jpg",
+  "page": 13606885,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/919173"
+  ],
+  "photographer": "Keith Edkins",
+  "date": "2008-08-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "3af64329d77b5d1e73550e5a49ef1353b9e981c6fd57db967423df6961986b42",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Peking_Restaurant%2C_Burleigh_Street_-_geograph.org.uk_-_919173.jpg",
+  "width": 480,
+  "height": 640,
+  "views": {
+    "shop-windows-05/shang-wei-63-ref": {
+      "name": "Shang Wei, 21 Burleigh Street",
+      "targets": [
+        "w1037950895"
+      ],
+      "cameraBlock": "B507",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "No. 21 as Peking Restaurant in 2008. White projecting bay, twin dark-silled upper sashes, deep recess and glass return. The projecting blue sign of the later restaurant is just visible at the far right in Hugh Venables’ 2024 view, Geograph 7928875.",
+      "camera": {
+        "pos": [1040.639,-223.319],
+        "view": [1050.508,-221.708],
+        "heading": 99.27110149191844,
+        "pitch": 0.082,
+        "vfov": 40.776523403216416,
+        "zoom": 2.0645746371614444,
+        "viewSize": [480,640],
+        "eyeHeight": 1.68,
+        "eyeY": 9.735990800499916
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "09defc975e27d483ee141fb07e496d398a9fc0201c8837c349127cfa7e9c1368",
+          "elevation": 8.055990800499917,
+          "at": "2026-12-30T23:39:27.316Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "d7bc2bb7db259ecabb65cf17b9225a407f4909a24f04b0365c2a8bba85eec6a0",
+          "elevation": 8.055990800499917,
+          "at": "2026-12-30T23:43:37.046Z"
+        }
+      ],
+      "review": {
+        "observation": "Shang Wei’s recessed glazing, side door and four-pane sashes follow the former Peking Restaurant at https://www.geograph.org.uk/photo/919173. The round blue sign follows the 2024 view. The menu, cash notice and grilled fish draw on https://cambridgefoodies.me.uk/2026/03/20/xiao-spots-shang-wei-burleigh-street/. Sign lettering, recess depth and dining room layout are estimates."
+      }
+    }
+  }
+}

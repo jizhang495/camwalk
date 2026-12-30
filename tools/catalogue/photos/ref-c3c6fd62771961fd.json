@@ -1,0 +1,50 @@
+{
+  "id": "ref-c3c6fd62771961fd",
+  "url": "https://www.brewboard.co.uk/app/uploads/2025/01/Peas-Hill-1200.jpg",
+  "views": {
+    "shop-windows-05/brewboard-32": {
+      "name": "BrewBoard, 4–5 Peas Hill",
+      "targets": [
+        "w1410529029"
+      ],
+      "cameraBlock": "B539",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [96.59,-45.31],
+        "view": [90.58,-43.95],
+        "heading": 257.2493121908319,
+        "pitch": 0.063,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 6.118124990463256
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1b31df5f70d2d5456b648c1fc8aaf5a0e8c9188520c16b6ed1a5ea847aaedb55",
+          "elevation": 4.4381249904632565,
+          "at": "2026-12-30T22:40:06.106Z"
+        },
+        {
+          "version": "after",
+          "sha256": "5e23f67ff07eac2909c2b32339ed851e68a9b49f10fb6753aff3a92f2e5d072f",
+          "elevation": 4.4381249904632565,
+          "at": "2026-12-30T22:47:39.656Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "a256644cdebb6644d0b778e3ae008906df4b1f6ba2c8c4c828fca06b17f57a34",
+          "elevation": 4.4381249904632565,
+          "at": "2026-12-30T23:46:29.174Z"
+        }
+      ],
+      "review": {
+        "observation": "Canted bays retain BrewBoard’s orange roundels, dark cartons and bottles. Timber returns and graphic panels flank the doors. Stack height, twin copper taps, tap list and tables are estimates."
+      }
+    }
+  }
+}

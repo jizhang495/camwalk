@@ -1,3 +1,4 @@
+import { bar, breweryMirror, cornerRoom, hearth, pendant, roundTable, settle } from './petersfieldBars'
 import type { Kit } from '../kit'
 import { yawOf } from '../streetPlan'
 import type { BuildingDetail } from './types'
@@ -23,6 +24,67 @@ function sash(k: Kit, x: number, y: number) {
 }
 
 function street(k: Kit) {
+  // A low panelled lounge and a separate games end. The dividing
+  // wall stops short of the painted door on Mill Street.
+  k.at(0, 0.07, 0, 0, () => {
+    cornerRoom(
+      k,
+      [
+        [7.72, -14.88],
+        [0.05, -14.97],
+        [0.04, -0.025],
+        [7.72, -0.025],
+      ],
+      3,
+      2.53,
+      '#e1c393',
+      '#765236'
+    )
+    k.at(3.15, 0, -6.32, 0, () => bar(k, 3.65, '#583325', 5, 'CASK ALES'))
+    k.box(4.52, 1.265, -6.48, 6.21, 2.53, 0.14, '#bb905c')
+    k.at(7.58, 0, -2.14, -Math.PI / 2, () => hearth(k, 2.53, '#985c42'))
+    k.at(7.66, 1.724, -4.47, -Math.PI / 2, () => breweryMirror(k, 1.96, 'SIX BELLS'))
+    // A small brass bell on a bracket by the fireplace, visible
+    // through the sash nearest the neighbouring terrace.
+    k.at(7.657, 1.795, -0.694, -Math.PI / 2, () => {
+      k.box(0, 0, 0.023, 0.73, 0.849, 0.051, board)
+      k.box(0, 0.28, 0.166, 0.047, 0.044, 0.333, iron)
+      k.cyl(0, 0.169, 0.294, 0.025, 0.025, 0.204, iron, 6)
+      k.cyl(0, -0.048, 0.294, 0.105, 0.187, 0.276, gold, 9)
+      k.cyl(0, -0.195, 0.294, 0.186, 0.236, 0.069, gold, 9)
+      k.ball(0, -0.264, 0.294, 0.054, 0.054, 0.054, gold)
+    })
+    k.at(0.21, 0, -2.56, Math.PI / 2, () => settle(k, 3.9, '#46533f'))
+    for (const x of [1.46, 4.53, 6.26]) {
+      k.at(x, 0, -1.47, Math.PI / 2, () => roundTable(k, '#733538'))
+      pendant(k, x, -1.47, 2.53, board)
+    }
+    // Baize, cushions, pockets and a rack of balls below two brass lamps.
+    k.at(3.18, 0, -11.35, 0, () => {
+      for (const s of [-1, 1]) {
+        for (const t of [-1, 1]) k.box(s * 0.77, 0.36, t * 0.39, 0.14, 0.72, 0.14, board)
+        pendant(k, s * 0.6, 0, 2.53, 'metal:#c79c5a')
+      }
+      k.box(0, 0.72, 0, 2.25, 0.24, 1.27, '#58382a')
+      k.box(0, 0.847, 0, 2.08, 0.02, 1.11, '#378064')
+      for (const x of [-1, 0, 1]) for (const z of [-0.52, 0.52]) k.cyl(x, 0.86, z, 0.055, 0.055, 0.02, iron, 7)
+      for (let i = 0; i < 3; i++)
+        for (let j = 0; j <= i; j++)
+          k.ball(
+            0.52 + 0.06 * i,
+            0.888,
+            (j - i / 2) * 0.065,
+            0.032,
+            0.032,
+            0.032,
+            (i + j) % 2 ? '#c4442f' : gold
+          )
+      k.ball(-0.47, 0.888, 0.03, 0.032, 0.032, 0.032, frame)
+    })
+    k.at(7.57, 0, -11.32, -Math.PI / 2, () => settle(k, 4.4, '#4c6b56'))
+    k.at(6.21, 0, -12.82, Math.PI / 2, () => roundTable(k, board))
+  })
+  for (const x of [0.78, 3.895, 7.01]) k.box(x, 1.55, -0.034, 1.095, 0.052, 0.083, frame)
   // The upper wall stands a metre behind the low front.
   k.at(0, 0, -1, 0, () => {
     for (const x of [1.5, 3.9, 6.3]) sash(k, x, 3.98)

@@ -1,4 +1,6 @@
 import { dressForm } from './displayForms'
+import { counter, lining } from './displayJoinery'
+import { clothesRail, foldedTable } from './marketStreetDisplays'
 import type { Kit } from '../kit'
 import type { BuildingDetail } from './types'
 import { marketSash } from './marketJoinery'
@@ -19,26 +21,53 @@ function outfit(k: Kit, x: number, y: number, fabric: string, skirt: boolean) {
 
 function display(k: Kit, w: number) {
   const colours = ['#ae5146', '#668fa5', '#eeaa49', '#f4e9d4', '#447d73', '#a63851']
-  k.box(0, 2.89, 0.048, w, 5.78, 0.124, 'retailWindow:#a6978a')
+  // The letting particulars show staggered timber tables, a plank-faced
+  // till and a chalkboard. Keep low stock in the view through the doors.
+  // https://www.twkeil.com/property/7-8-market-street-cambridge-cb2-3pa/
+  const oak = '#956444'
+  const denim = ['#33445e', '#56728a', '#9fb1b8', '#2c3c4a']
+  const pane = 'plateGlass:#94a4ae'
+  k.at(0, 0.271, 0.128, 0, () => {
+    lining(k, w - 0.823, 2.489, 6.893, '#d5c6b2', '#92705a')
+    k.at(-0.11, 0, -2.813, 0, () => foldedTable(k, 2.183, 0.637, oak, denim))
+    k.at(0.13, 0, -3.694, 0, () => foldedTable(k, 1.807, 0.883, oak, colours))
+    for (const s of sides)
+      k.at(s * 2.827, 0, -2.163, (-s * Math.PI) / 2, () => clothesRail(k, 3.169, s > 0 ? denim : colours))
+    k.at(-1.352, 0, -5.542, 0, () => counter(k, 2.983, oak, '#bd9066'))
+    k.at(1.759, 0, -5.478, 0, () => clothesRail(k, 2.06, colours))
+    k.box(-1.346, 1.799, -6.767, 2.103, 1.054, 0.066, oak)
+    k.box(-1.346, 1.799, -6.723, 1.996, 0.951, 0.026, '#343835')
+    for (let i = -2; i <= 2; i++)
+      k.box(-1.346, 1.799 + i * 0.151, -6.702, i % 2 ? 1.061 : 0.731, 0.034, 0.018, cream)
+  })
+  k.at(0, 3.679, 0.109, 0, () => {
+    lining(k, w - 0.82, 2.096, 3.683, '#bfa991', '#825d45')
+    for (const s of sides) k.at(s * 1.457, 0, -2.711, 0, () => clothesRail(k, 2.471, s < 0 ? colours : denim))
+  })
+  k.box(0, 4.697, 0.369, w - 0.954, 2.183, 0.009, pane)
   k.box(0, 0.137, 0.197, w, 0.269, 0.4, '#373741')
   for (const side of sides) {
     const end = side * (w / 2 - 0.243)
     k.box(end, 3.258, 0.205, 0.488, 6.516, 0.435, navy)
     k.box(side * 1.025, 1.429, 0.33, 0.083, 2.858, 0.153, steel)
-    k.box(side * 0.513, 1.375, 0.147, 0.966, 2.663, 0.052, 'glass:#44484c')
+    k.box(side * 0.513, 1.493, 0.262, 0.975, 2.47, 0.009, pane)
     k.box(side * 0.023, 1.37, 0.263, 0.044, 2.74, 0.064, steel)
     k.rod(side * 0.127, 0.878, 0.356, side * 0.127, 1.57, 0.356, 0.023, 'metal:#d7d2bf')
     for (const y of [0.923, 1.528]) k.box(side * 0.127, y, 0.274, 0.038, 0.041, 0.167, steel)
     const x = side * 2.162
+    k.box(x, 1.493, 0.383, 2.241, 2.47, 0.009, pane)
     k.box(x, 0.299, 0.247, 2.243, 0.086, 0.344, cream)
-    outfit(k, x - 0.416, 0.342, side > 0 ? colours[0] : colours[1], false)
-    outfit(k, x + 0.416, 0.342, side > 0 ? colours[4] : colours[2], true)
+    k.at(0, 0, -0.082, 0, () => {
+      outfit(k, x - 0.416, 0.342, side > 0 ? colours[0] : colours[1], false)
+      outfit(k, x + 0.416, 0.342, side > 0 ? colours[4] : colours[2], true)
+    })
     for (const y of [2.63, 5.529]) k.box(x, y, 0.225, 1.71, 0.029, 0.143, '!#ffe4b6')
   }
   // Shirt rails and hanging clothes visible through the upstairs showroom.
   for (let i = -2; i <= 2; i++) {
     const x = (i * (w - 0.96)) / 5
     k.rod(x - 0.548, 4.984, 0.214, x + 0.548, 4.984, 0.214, 0.018, steel)
+    for (const s of sides) k.cyl(x + s * 0.525, 5.364, 0.214, 0.012, 0.012, 0.763, steel, 8)
     for (let j = -2; j <= 2; j++) {
       const u = x + j * 0.197
       const cloth = colours[(i + j + 6) % 6]
@@ -61,6 +90,7 @@ export default {
   name: 'FatFace · 7–8 Market Street',
   aliases: ['Fat Face'],
   view: [181.8, -227.08, 178.805, -234.315, 3.86],
+  shopOpenings: [{ from: [175.28, -232.92], to: [182.33, -235.71], span: [0.054, 0.946], head: 5.789 }],
   wall: 'stock:#cebfa5',
   roof: 'slate:#868385',
   facade(k, { a, b, w, h }) {

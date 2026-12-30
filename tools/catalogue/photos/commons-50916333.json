@@ -101,6 +101,96 @@
         }
       ],
       "review": "hu-tr17"
+    },
+    "shop-windows-05/cubitts-577": {
+      "name": "Cubitts, 18 Trinity Street",
+      "targets": [
+        "w1288648574"
+      ],
+      "cameraBlock": "B504-01",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The 2016 view shows earlier tenants at the Blue Boar Hotel.",
+      "camera": {
+        "pos": [48.03,-317.21],
+        "view": [52.48,-317.82],
+        "heading": 82.19461836032428,
+        "pitch": 0.042,
+        "vfov": 58.483182203347276,
+        "zoom": 1.3706327357106824,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.71496895469538
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5dd4015c709fa49aa1fb255252ff0e3216a834aabfd5fb3b758c66d0555bddea",
+          "elevation": 4.034968954695381,
+          "at": "2026-12-30T22:39:47.579Z"
+        },
+        {
+          "version": "after",
+          "sha256": "0eb851f728cc3a10242108ddc6146b014876ab1f355b031d243c07d0aa392086",
+          "elevation": 4.034968954695381,
+          "at": "2026-12-30T22:47:19.114Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "532f9efa2dac7ed9e2e4440ddb85c971b0e2de3b93950c4ac63248fdc88ba0da",
+          "elevation": 4.034968954695381,
+          "at": "2026-12-30T23:46:13.079Z"
+        }
+      ],
+      "review": {
+        "observation": "Three spectacle trays face Trinity Street, with lit walnut cases, a fitting counter and brass-framed mirrors above the upholstered bench inside. The 2016 photograph shows an earlier tenant. The pink frontage follows Cubitts’ description and the furniture is estimated."
+      }
+    },
+    "shop-windows-05/permit-room-578": {
+      "name": "Permit Room, 17 Trinity Street",
+      "targets": [
+        "w1288648574"
+      ],
+      "cameraBlock": "B504-01",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The 2016 view shows earlier tenants at the Blue Boar Hotel.",
+      "camera": {
+        "pos": [49.38,-311.93],
+        "view": [53.38,-312.73],
+        "heading": 78.69006752597966,
+        "pitch": 0.042,
+        "vfov": 56.44495427991507,
+        "zoom": 1.4297117329395914,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.729984217315248
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5f5a541187af4fabb75d6c749b3ab00e4f100daa5f6fca19f5a930ddda438577",
+          "elevation": 4.049984217315249,
+          "at": "2026-12-30T22:39:48.426Z"
+        },
+        {
+          "version": "after",
+          "sha256": "6b9dfdddd74e3afc4a6f840b49bbb5fe6d950967a716d28facf6a96a45fa9afe",
+          "elevation": 4.049984217315249,
+          "at": "2026-12-30T22:47:20.140Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "9065902891129cb4ae3f0b33aa3b1684bdf09f56392ef6a88507a60cd497aa0a",
+          "elevation": 4.049984217315249,
+          "at": "2026-12-30T23:46:13.910Z"
+        }
+      ],
+      "review": {
+        "observation": "The closed mustard doors and arched fanlight frame the pendant-lit tables, brass taps and bottle shelves. The restaurant confirms the door colour. The historic photograph predates Permit Room, so the menu cases, bar and seating are estimates."
+      }
     }
   }
 }

@@ -3,6 +3,8 @@ import { terrain, type Kit } from '../kit'
 import { foliage, leafyShrub } from '../plants'
 import { block, deck, face, glazing, onSide, punched, rect, ring, sweep } from '../regional/judgeParts'
 import type { P3 } from '../regional/placeParts'
+import { bistro, counter, lining } from './displayJoinery'
+import { backBar } from './regentShopRooms'
 import type { BuildingDetail } from './types'
 
 // Browns, 23 Trumpington Street: the former outpatients' department of the old
@@ -30,13 +32,92 @@ const foot = -0.45,
   wide = 22.12
 const lettering = { font: 'Georgia,serif', weight: 600, border: false }
 
+const brass = 'metal:#cdad69',
+  glow = 'light:#ffdfa4'
+
+// The same frames as above, with a clear single sheet between the stiles.
+function tallLight(
+  k: Kit,
+  x: number,
+  width: number,
+  low: number,
+  top: number,
+  z: number,
+  wood: string,
+  rail: number,
+  post: number,
+  edge = 0.08
+) {
+  const h = top - low,
+    y = (top + low) / 2
+  for (const s of [-1, 1]) {
+    k.box(x + (s * (width - edge)) / 2, y, z, edge, h, 0.058, wood)
+    k.box(x, y + (s * (h - edge)) / 2, z, width - 2 * edge, edge, 0.058, wood)
+  }
+  if (post) k.box(x, y, z + 0.017, post, h - edge * 2, 0.063, wood)
+  if (rail) k.box(x, low + rail * h, z + 0.022, width - edge * 2, 0.045, 0.064, wood)
+  rect(k, x - width / 2 + edge, x + width / 2 - edge, low + edge, top - edge, z + 0.012, 'plateGlass:#9faeaf')
+}
+
+// Timber bar, red stools, teal banquette and warm globe fittings.
+// https://www.visitcambridge.org/place/browns-brasserie-bar/
+function wing(k: Kit, bar: boolean) {
+  lining(k, 4.49, 3.56, 6.82, '#b49774', '#674535')
+  if (bar) {
+    k.at(0.18, 0, -5.34, 0, () => counter(k, 3.55, timber, 'honedStone:#efdcb9'))
+    k.at(0.27, 0, -6.57, 0, () => backBar(k, 3.52, timber))
+    for (const x of [-0.95, -0.17, 0.61, 1.39]) {
+      k.cyl(x, 0.022, -4.65, 0.176, 0.202, 0.044, brass, 8)
+      k.cyl(x, 0.372, -4.65, 0.037, 0.037, 0.656, brass, 6)
+      k.cyl(x, 0.735, -4.65, 0.189, 0.189, 0.07, '#882f35', 10)
+    }
+  } else {
+    k.box(0, 0.471, -6.59, 4.27, 0.942, 0.24, '#285c5e')
+    k.box(0, 0.251, -6.207, 4.27, 0.502, 0.53, '#486e6c')
+    for (const x of [-1.08, 1.08]) k.at(x, 0, -5.46, 0, () => bistro(k, '#966741', '#365270'))
+  }
+  for (const s of [-1, 1]) {
+    const x = 0.996 * s
+    k.at(x, 0, s < 0 ? -1.37 : -1.01, 0.29 * s, () => bistro(k, '#966741', bar ? '#843d3c' : '#277273'))
+    k.box(x, 2.788, -1.18, 0.02, 1.544, 0.02, brass)
+    k.ball(x, 1.899, -1.18, 0.154, 0.154, 0.154, glow)
+  }
+  k.at(0.15, 0, -3.17, 0.87, () => bistro(k, '#966741', '#34516b'))
+}
+
+function brasserie(k: Kit) {
+  lining(k, 10.28, 3.89, 6.25, '#beac87', '#624637')
+  k.at(2.29, 0, -1.13, -0.17, () => counter(k, 1.66, timber, '#dac7a2'))
+  for (const s of [-1, 1]) {
+    const x = s * 3.57
+    k.box(x, 1.945, -2.31, 0.423, 3.89, 0.423, '#e2d9c7')
+    k.box(x, 3.53, -2.31, 0.575, 0.26, 0.575, '#d2bf9e')
+    k.at(x, 0, -4.08, 0.18 * s, () => bistro(k, '#966741', '#315d75'))
+    k.at(s * 1.13, 0, -4.94, 0, () => bistro(k, '#966741', '#8f423e'))
+  }
+  k.at(-2.74, 0, -1.06, 0, () => bistro(k, '#966741', '#2e6567'))
+  // Chandelier on axis with the court.
+  k.box(0, 3.22, -3.03, 0.036, 1.34, 0.036, brass)
+  for (let i = 0; i < 7; i++) {
+    const a = (i * Math.PI * 2) / 7,
+      x = Math.sin(a) * 0.64,
+      z = Math.cos(a) * 0.64 - 3.03
+    k.rod(0, 2.559, -3.03, x, 2.299, z, 0.014, brass, 5)
+    k.ball(x, 2.278, z, 0.132, 0.132, 0.132, glow)
+  }
+  k.box(0, 1.585, -6.142, 4.18, 1.99, 0.113, timber)
+  k.box(0, 1.585, -6.072, 4.04, 1.85, 0.045, 'metal:#75857a')
+  for (const x of [-1.235, 0, 1.235]) k.box(x, 1.585, -6.042, 0.051, 1.88, 0.02, brass)
+}
+
 /** Low bay beside the colonnade: two tall windows under a sloping awning. */
 function shop(k: Kit, x: number, X: number) {
   const mid = (x + X) / 2
+  k.at(mid, 0.1, -0.22, 0, () => wing(k, x === 0))
   for (const s of [-1, 1]) {
     const c = mid + s * 0.95
     punched(k, s < 0 ? [x, mid] : [mid, X], [foot, 3.75], 0, c, [{ y: 0.75, w: 1.1, h: 2.3 }], brick, 0.22)
-    glazing(k, [c - 0.55, c + 0.55], [0.75, 3.05], -0.22, '#23282b', glass, { posts: [0.5], rails: [0.68] })
+    tallLight(k, c, 1.1, 0.75, 3.05, -0.22, '#23282b', 0.68, 0.045)
     block(k, [c - 0.65, c + 0.65], [0.63, 0.75], [0, 0.07], stone, 'ftlr')
   }
   block(k, [x, X], [3.75, 4], [-0.1, 0.09], stone, 'fut')
@@ -149,40 +230,63 @@ function court(k: Kit, x: number, X: number, back: number) {
   // These sides end at the back of the piers.
   block(k, [x - 1, x], [ground, flat], [back, -0.9], cream, 'r')
   block(k, [X, X + 1], [ground, flat], [back, -0.9], cream, 'l')
-  rect(k, x, X, ground, flat - 0.1, back, cream)
-  for (let i = 1; i < 8; i++) rect(k, x, X, i * 0.5 - 0.01, i * 0.5 + 0.02, back + 0.008, '#a99768')
-  // Dark timber doorway with gilt letters, between two plain openings.
+  // Joint lines stop at the two sidelights and the projecting timber door.
   const mid = (x + X) / 2
-  block(k, [mid - 1.5, mid + 1.5], [ground, 3], [back, back + 0.5], timber, 'flrt')
-  rect(k, mid - 1.05, mid + 1.05, ground, 2.35, back + 0.51, '#1d1512')
-  glazing(k, [mid - 0.95, mid + 0.95], [ground, 2.3], back + 0.52, timber, glass, {
-    posts: [0.5],
-    edge: 0.14,
-    bar: 0.18,
-  })
+  k.at(mid, 0.08, back, 0, () => brasserie(k))
+  for (const [l, r] of [
+    [x, mid - 3.8],
+    [mid - 2.6, mid - 1.5],
+    [mid + 1.5, mid + 2.6],
+    [mid + 3.8, X],
+  ]) {
+    rect(k, l, r, ground, 2.4, back, cream)
+    for (let i = 1; i <= 4; i++) rect(k, l, r, i * 0.5 - 0.01, i * 0.5 + 0.02, back + 0.008, '#a99768')
+  }
+  rect(k, x, X, 2.4, flat - 0.1, back, cream)
+  for (let i = 5; i < 8; i++) rect(k, x, X, i * 0.5 - 0.01, i * 0.5 + 0.02, back + 0.008, '#a99768')
+  for (const s of [-1, 1]) {
+    const c = mid + s * 1.225
+    k.box(c, (ground + 2.3) / 2, back + 0.25, 0.55, 2.3 - ground, 0.5, timber)
+    rect(k, mid + s - 0.05, mid + s + 0.05, ground, 2.3, back + 0.51, '#1d1512')
+    k.box(mid + s * 0.148, 1.182, back + 0.606, 0.034, 0.472, 0.045, brass)
+    for (const y of [1.002, 1.361]) k.box(mid + s * 0.114, y, back + 0.579, 0.089, 0.028, 0.057, brass)
+  }
+  block(k, [mid - 1.5, mid + 1.5], [2.3, 3], [back, back + 0.5], timber, 'flrtu')
+  rect(k, mid - 1.05, mid + 1.05, 2.3, 2.35, back + 0.51, '#1d1512')
+  tallLight(k, mid, 1.9, ground, 2.3, back + 0.52, timber, 0, 0.18, 0.14)
   k.sign(mid, 2.72, back + 0.53, 2.5, 0.4, 'BROWNS', 'transparent', '#c99a3d', 0, {
     ...lettering,
     height: 0.9,
     tracking: 0.1,
   })
-  for (const s of [-1, 1])
-    glazing(k, [mid + s * 3.2 - 0.6, mid + s * 3.2 + 0.6], [ground, 2.4], back + 0.02, '#2a2522', glass, {
-      rails: [0.75],
-    })
+  for (const s of [-1, 1]) tallLight(k, mid + s * 3.2, 1.2, ground, 2.4, back + 0.02, '#2a2522', 0.75, 0)
   // Pergola beams, and small bulbs hung below them.
   for (let i = 0; i < 4; i++) {
     const c = x + 1.4 + (i * (X - x - 2.8)) / 3
     k.box(c, 3.2, (back + front) / 2, 0.14, 0.24, front - back, '#6b4331')
   }
-  for (let i = 0; i < 16; i++) {
-    const t = (i + 0.5) / 16,
-      sag = 0.35 * (1 - (2 * ((t * 2) % 1) - 1) ** 2)
-    k.box(x + t * (X - x), 3 - sag, -2.6 - (i % 2) * 1.8, 0.07, 0.1, 0.07, '!#ffe2a6')
+  // Hang each run between the four pergola timbers.
+  const span = (X - x - 2.8) / 3
+  for (const z of [-2.6, -4.4]) {
+    for (let bay = 0; bay < 3; bay++) {
+      const left = x + 1.4 + bay * span
+      let last = 3.14
+      for (let i = 1; i <= 4; i++) {
+        const y = 3.14 - 0.38 * (1 - (i / 2 - 1) ** 2)
+        const u = left + (i * span) / 4
+        k.rod(u - span / 4, last, z, u, y, z, 0.011, '#362f25', 4)
+        if (i < 4) k.box(u, y - 0.047, z, 0.07, 0.103, 0.07, glow)
+        last = y
+      }
+    }
   }
   // Blue-grey benches with planters. The way in at the centre stays open to view.
   for (const s of [-1, 1]) {
     const c = mid + s * 3.1
     k.box(c, 0.42, -1.6, 3, 1.05, 0.14, bench)
+    k.box(c, 0.959, -1.594, 3.037, 0.048, 0.213, '#58707a')
+    for (let i = -7; i <= 7; i++)
+      rect(k, c + i * 0.193 - 0.008, c + i * 0.193 + 0.008, 0.085, 0.934, -1.524, '#2a3740')
     k.box(c, 0.28, -1.95, 2.8, 0.12, 0.55, '#58707a')
     k.box(c, 0.62, -2.9, 1.5, 0.07, 0.8, '#7a5236')
     k.box(c, 0.25, -2.9, 0.5, 0.7, 0.4, '#3b3a38')

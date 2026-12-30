@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Hobbsons",
@@ -11,11 +14,13 @@
     "The architectural reference is Magnus Manske's photograph of 27 August 2016 at https://commons.wikimedia.org/wiki/File:15,_Trinity_Street.jpg. The adjoining pipe also appears in https://commons.wikimedia.org/wiki/File:16_And_16A,_Trinity_Street.jpg from the same date.",
     "The 2016 photograph shows Coast. The undated Hobbsons Cambridge page checked on 29 December 2026 confirms the later name, address, pies and afternoon tea. The fascia layout, exact wording and interior are estimates. The current menu case and survival of the original joinery need a newer photograph.",
     "Opening dimensions, brick and mortar colours, flashing, sill and threshold depths are estimates constrained by the mapped frontage and surveyed eaves. The shared pipe is modelled once at the No. 16 boundary.",
-    "Colin Smith's 6 June 2021 oblique view at https://www.geograph.org.uk/photo/6888542 distinguishes four pots on the right stack. The stack position and height, the pale roof rim and the arrangement behind the parapet are estimated from both views. The 1 m survey does not resolve the front roof details."
+    "Colin Smith's 6 June 2021 oblique view at https://www.geograph.org.uk/photo/6888542 distinguishes four pots on the right stack. The stack position and height, the pale roof rim and the arrangement behind the parapet are estimated from both views. The 1 m survey does not resolve the front roof details.",
+    "Hobbsons — The arched frontage and raised entrance follow the 2016 photograph of the former tenant. A tea stand and pie dresser sit in front of banquettes, dark green panelling and brass-framed mirrors. The present fit-out and stock are estimates."
   ],
   "lastVerified": "2026-12-29",
   "photoViews": [
     "commons-50916321#highstreets/hu-tr15",
-    "commons-50916321#highstreets/hu-tr15-4x"
+    "commons-50916321#highstreets/hu-tr15-4x",
+    "commons-50916321#shop-windows-05/hobbsons-579"
   ]
 }

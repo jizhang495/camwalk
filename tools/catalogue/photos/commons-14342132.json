@@ -1,0 +1,62 @@
+{
+  "id": "commons-14342132",
+  "url": "https://commons.wikimedia.org/wiki/File:Shuropody,_Fitzroy_Street_-_geograph.org.uk_-_1584362.jpg",
+  "page": 14342132,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/1584362"
+  ],
+  "photographer": "Keith Edkins",
+  "date": "2009-11-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "859224bf843b246e64c11a8b9d146189a91bf47699b88730aa138b2546c7b2b7",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/8/85/Shuropody%2C_Fitzroy_Street_-_geograph.org.uk_-_1584362.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "shop-windows-05/amplifon-113": {
+      "name": "Amplifon, 30a Fitzroy Street",
+      "targets": [
+        "w104589294"
+      ],
+      "cameraBlock": "B483",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [919.465,-303.469],
+        "view": [919.93,-298.068],
+        "heading": 175.07924448929793,
+        "pitch": 0,
+        "vfov": 58.864393947719364,
+        "zoom": 1.359998516209479,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.816624853760008
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4abec61931235f786fc96ad2870b7051c67f1349a35165c1c835916b22cc5392",
+          "elevation": 7.136624853760008,
+          "at": "2026-12-30T22:42:24.449Z"
+        },
+        {
+          "version": "after",
+          "sha256": "793fc72c5868bef425452d39001659e3d9b1a99be389749e6a6da08b978cac05",
+          "elevation": 7.136624853760008,
+          "at": "2026-12-30T22:50:10.638Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "0e8d6e66ac4825291c0d8857eab0b595703649ae863c88da77298b8bfd95a355",
+          "elevation": 7.136624853760008,
+          "at": "2026-12-30T23:49:08.446Z"
+        }
+      ],
+      "review": {
+        "observation": "The photograph establishes the building only. The estimated waiting area has a battery display on the angled wall, a hearing chart and a glass case of demonstration devices beside reception."
+      }
+    }
+  }
+}

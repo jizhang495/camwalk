@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Seasalt",
@@ -9,6 +10,10 @@
   ],
   "issues": [
     "The view of the neighbouring bank does not establish the complete frontage of No. 29. The three axes of sashes, storey heights, blue shop joinery and clothing cases are estimates. The 1983 photograph of Nos. 30–31 cannot verify No. 29.",
-    "The building turns slightly at No. 30. Keep the separate threshold and wall bearing. The roof follows the 13.9 m survey height. No new evidence of the current stock or exact sign layout."
+    "The building turns slightly at No. 30. Keep the separate threshold and wall bearing. The roof follows the 13.9 m survey height. No new evidence of the current stock or exact sign layout.",
+    "Seasalt — The corner between Nos. 29 and 30 has two distinct bearings and floor levels. The closed glazed doors and display windows look through to rails of coats, folded knitwear and the till at No. 29. The historic photo covers No. 30 only. No. 29 and the present stock are estimates."
+  ],
+  "photoViews": [
+    "commons-163995976#shop-windows-05/seasalt-580"
   ]
 }

@@ -1,0 +1,50 @@
+{
+  "id": "ref-e57c2fc711905bcb",
+  "url": "https://capturingcambridge.org/mill-road-area/mill-road/78-mill-road/",
+  "views": {
+    "shop-windows-05/dz-barber-studio-325": {
+      "name": "Dz Barber Studio, 76 Mill Road",
+      "targets": [
+        "w135032822"
+      ],
+      "cameraBlock": "B586",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1294.15,401.85],
+        "view": [1290.05,408.15],
+        "heading": 213.0558228115547,
+        "pitch": 0.087,
+        "vfov": 39.07624382910881,
+        "zoom": 2.1622912985780594,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 11.68
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "71c2bd81e746098431e58852f9eaca1e481798247a0cb99305371a7a01f6ed5f",
+          "elevation": 10,
+          "at": "2026-12-30T22:42:53.866Z"
+        },
+        {
+          "version": "after",
+          "sha256": "354d1a22d1be81ca56a1baf738f9040fcbb543dbf4f3e0cd965366a99105664a",
+          "elevation": 10,
+          "at": "2026-12-30T22:50:41.063Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "e9cf7c0b6545601d384a6c4b69bdb3e6eed8bcdfa6444ca4f82015fd3776e55c",
+          "elevation": 10,
+          "at": "2026-12-30T23:44:18.544Z"
+        }
+      ],
+      "review": {
+        "observation": "A spoked wooden wheel and product stand follow the December 2020 window at 76. The black Tiddis fascia follows 2023. The chairs, lit mirrors and trailing vines are estimates for the later studio."
+      }
+    }
+  }
+}

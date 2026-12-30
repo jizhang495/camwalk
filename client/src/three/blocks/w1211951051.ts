@@ -1,4 +1,5 @@
 import { spray } from './planting'
+import { bistro, counter, lining } from './displayJoinery'
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { length, yawOf } from '../streetPlan'
@@ -88,7 +89,7 @@ function foliage(k: Kit, x: number, y: number, z: number, count: number) {
 function pane(k: Kit, a: number, b: number, displayMenu = false) {
   const w = b - a
   const x = (a + b) / 2
-  k.box(x, 1.459, 0.122, w, 2.461, 0.214, 'cafeWindow:#865637')
+  k.box(x, 1.493, 0.483, w, 2.27, 0.009, 'plateGlass:#969488')
   k.box(x, 0.161, 0.231, w, 0.322, 0.451, green)
   for (const y of [0.342, 2.65]) k.box(x, y, 0.277, w, 0.088, 0.497, wood)
   for (const u of [a + 0.046, b - 0.046]) k.box(u, 1.489, 0.369, 0.092, 2.275, 0.268, wood)
@@ -126,7 +127,7 @@ function pane(k: Kit, a: number, b: number, displayMenu = false) {
 }
 
 function entrance(k: Kit) {
-  k.box(0.26, 1.35, 0.061, 1.157, 2.7, 0.107, 'glass:#382f30')
+  k.box(0.23, 1.35, 0.124, 1.217, 2.7, 0.009, 'plateGlass:#938878')
   for (const x of [-0.27, 0.789]) k.box(x, 1.35, 0.134, 0.087, 2.7, 0.1, wood)
   for (const y of [0.19, 2.129, 2.599]) k.box(0.26, y, 0.133, 1.106, y < 1 ? 0.27 : 0.084, 0.104, wood)
   k.cyl(-0.144, 1.116, 0.206, 0.023, 0.023, 0.558, brass)
@@ -139,14 +140,52 @@ function entrance(k: Kit) {
   for (let i = 0; i < 9; i++) {
     const t = (i + 0.5) * step
     k.at(-0.828 + 0.448 * Math.sin(t), 0, 0.044 + 0.448 * Math.cos(t), t, () => {
-      k.box(0, 1.496, 0, 0.08, 2.273, 0.035, 'glass:#67554b')
+      k.box(0, 1.496, 0, 0.08, 2.273, 0.009, 'plateGlass:#969488')
       k.box(0, 0.211, -0.038, 0.083, 0.227, 0.089, green)
       for (const y of [0.341, 2.651]) k.box(0, y, 0.006, 0.092, 0.086, 0.094, wood)
     })
   }
 }
 
+function steakhouse(k: Kit, w: number) {
+  // Keep the basement entrance on the far left separate. The dining room
+  // continues behind the trellis across both sections of the footprint.
+  k.at((w + 1.58) / 2, 0, 0, 0, () => lining(k, w - 2.18, 2.555, 5.76, brick, '#905639'))
+  k.at(3.03, 0, -1.197, 0, () => counter(k, 1.398, green, wood))
+  k.at(4.453, 0, -4.238, 0, () => counter(k, 4.053, dark, wood))
+  for (const y of [1.06, 1.56, 2.06]) {
+    k.box(4.365, y, -5.529, 3.83, 0.039, 0.308, wood)
+    k.box(4.365, y - 0.037, -5.399, 3.81, 0.023, 0.038, '!#ffcd87')
+    for (let j = 0; j < 13; j++) {
+      const x = 2.75 + j * 0.272
+      const shade = [green, '#702a23', '#9b5627'][j % 3]
+      k.cyl(x, y + 0.124, -5.514, 0.052, 0.058, 0.209, shade, 8)
+      k.cyl(x, y + 0.279, -5.514, 0.022, 0.024, 0.101, shade, 8)
+      k.box(x, y + 0.115, -5.461, 0.073, 0.067, 0.017, j % 3 ? linen : brass)
+    }
+  }
+  // Tobacco leather banquette beneath a row of framed prints.
+  k.box(9.613, 0.217, -5.247, 5.198, 0.434, 0.641, '#7a402a')
+  k.box(9.613, 0.83, -5.517, 5.2, 0.845, 0.159, '#964f2e')
+  for (const x of [7.83, 9.607, 11.384]) {
+    k.box(x, 1.872, -5.636, 1.214, 0.802, 0.062, dark)
+    k.box(x, 1.872, -5.596, 1.084, 0.681, 0.021, '#d1ba92')
+    k.ball(x, 1.876, -5.573, 0.342, 0.187, 0.018, dark)
+    k.cyl(x, 0.356, -4.474, 0.053, 0.059, 0.712, dark, 8)
+    k.box(x, 0.735, -4.474, 1.237, 0.058, 0.736, wood)
+  }
+  for (const x of [6.27, 8.52, 10.842]) {
+    for (const z of [-1.114, -2.954]) {
+      k.at(x, 0, z, 0, () => bistro(k, wood, '#85452b'))
+      k.cyl(x, 2.221, z, 0.013, 0.013, 0.668, brass, 8)
+      k.cyl(x, 1.872, z, 0.086, 0.252, 0.178, green, 12)
+      k.cyl(x, 1.778, z, 0.215, 0.215, 0.022, '!#ffbf6b', 12)
+    }
+  }
+}
+
 function shopfront(k: Kit, w: number) {
+  k.at(0, 0.104, 0.088, 0, () => steakhouse(k, w))
   k.box(w / 2, 3.536, 0.218, w, 1.711, 0.493, green)
   for (const y of [3.537, 4.293, 4.401]) k.box(w / 2, y, 0.255, w, 0.079, 0.593, trim)
   k.at(0.806, 0, 0, 0, () => annies(k))
@@ -266,6 +305,9 @@ export default {
   name: 'Flat Iron & Butch Annie’s',
   aliases: ['Flat Iron', 'Flat Iron Cambridge', 'Butch Annie’s', '23 Market Street'],
   view: [155, -221.56, 160.56, -215.0, 3.682],
+  shopOpenings: [
+    { from: [165.51, -217.6], to: division([165.51, -217.6], [154.16, -211.62]), span: [0.269, 1], head: 2.67 },
+  ],
   wall: brick,
   roof: 'slate:#83838a',
   shell(b) {
@@ -279,8 +321,14 @@ export default {
     const y = 4.375
     k.tri([front[0], y, front[1]], [a[0], y, a[1]], [c[0], y, c[1]], '#685c54')
     k.tri([front[0], y, front[1]], [c[0], y, c[1]], [back[0], y, back[1]], '#685c54')
+    // Only the lintel spans the front of the low wing above the glass.
+    const head = 2.67
+    k.at(front[0], 0, front[1], yawOf(front, a), () => {
+      const w = length(front, a)
+      k.box(w / 2, (y + head) / 2, -0.115, w, y - head, 0.23, brick)
+      k.box(w - 0.136, head / 2, -0.115, 0.272, head, 0.23, brick)
+    })
     for (const [p, q] of [
-      [front, a],
       [a, c],
       [c, back],
     ]) {

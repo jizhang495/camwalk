@@ -1,16 +1,25 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Little Petra",
       "address": "94 Mill Road, Cambridge",
       "source": "https://www.geograph.org.uk/photo/6713631",
       "windows": "South-west side. The 25 December 2020 view shows a charcoal shopfront with a glazed door at the left, one wide window and a dark brick base. The upper joinery and dormer are white."
+    },
+    {
+      "name": "Hungarian Soul",
+      "address": "94 Mill Road",
+      "source": "https://commons.wikimedia.org/wiki/File:Mill_Road_revisited_(28)_-_geograph.org.uk_-_6713631.jpg"
     }
   ],
   "issues": [
     "The view of 25 December 2009 at https://www.geograph.org.uk/photo/1632835 shows an earlier shop. The June 2021 watercolour is at https://capturingcambridge.org/wp-content/uploads/2023/12/Mill-Road-South-Side.pdf#page=73.",
     "90 to 96 share one front design, eaves at 6.35 m and a ridge at 9.4 m. The eaves are an estimate, since the survey gives about 6.1 m and scaling from the photographs gives 6.5 to 6.9 m. The survey eaves for this house are too high and were not used.",
-    "The tables, counter and lamps are approximations. The rear wall and wing were not photographed. Their windows, doors and wing height are estimates."
+    "The tables, counter and lamps are approximations. The rear wall and wing were not photographed. Their windows, doors and wing height are estimates.",
+    "Hungarian Soul — The historic Little Petra fascia, door menu, window notices, timber bar and hanging lamps follow the photographed café. A window bar was also recorded at Hungarian Soul in July 2026 at https://cambridgefoodies.me.uk/2026/07/29/hungarian-soul-mill-roads-first-hungarian-cafe/. The framed prints, café fittings and stock are estimated."
   ],
   "lastVerified": "2026-12-25",
   "photoViews": [
@@ -18,6 +27,7 @@
     "commons-137274790#landmarks/p049-1x",
     "commons-137274790#landmarks/p049-4x",
     "commons-137274790#landmarks/p049-display",
-    "commons-137274790#landmarks/p049-west"
+    "commons-137274790#landmarks/p049-west",
+    "commons-152690578#shop-windows-05/hungarian-soul-333"
   ]
 }

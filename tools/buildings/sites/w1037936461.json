@@ -10,6 +10,11 @@
       "windows": "Two brown sashes on the left, one wide window on the right and a gabled dormer over each, photographed on 29 October 2021 and 3 May 2019. https://www.geograph.org.uk/photo/6221764"
     },
     {
+      "name": "Tokoko",
+      "address": "48 Burleigh Street",
+      "source": "https://commons.wikimedia.org/wiki/File:British_Red_Cross_-_Burleigh_Street_-_geograph.org.uk_-_7036314.jpg"
+    },
+    {
       "name": "Marc Jason",
       "address": "49 Burleigh Street",
       "source": "https://commons.wikimedia.org/wiki/File:Burleigh_Street_-_geograph.org.uk_-_6221764.jpg"
@@ -18,7 +23,11 @@
   "issues": [
     "Tokoko is on the photograph of 29 October 2021 and Marc Jason on that of 28 August 2018.",
     "The rear wall is an estimate. Its flat dormers follow the 2019 survey.",
+    "Tokoko — The 2021 view guides the orange Tokoko lettering, secondary line and menu cases. The timber dado, bowl shelf, hanging shades and noodle counter behind the glass are estimates.",
     "Marc Jason — Recessed entrance and the grey-framed window from the 2019 view. The waiting bench, paired styling chairs and ceramic washbasin are estimated."
   ],
-  "photoViews": ["commons-144757785#shop-windows-05/marc-jason-81"]
+  "photoViews": [
+    "commons-144757785#shop-windows-05/marc-jason-81",
+    "commons-156200200#shop-windows-05/tokoko-80"
+  ]
 }

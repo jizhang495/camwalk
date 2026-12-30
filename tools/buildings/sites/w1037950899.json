@@ -1,13 +1,23 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "44–45 Burleigh Street",
       "address": "44–45 Burleigh Street, Cambridge CB1 1DJ",
       "source": "https://www.geograph.org.uk/photo/7826233",
       "windows": "N Chadwick’s view of 16 July 2023 shows the corner tower with its panel of grey-brown brick and two corner windows, the doorway across the corner, the number, the street plate, the zinc dormers and the first bay of both wings."
+    },
+    {
+      "name": "Giovanni’s Caffè and Pizzeria",
+      "address": "44–45 Burleigh Street",
+      "source": "https://www.geograph.org.uk/photo/7826233"
     }
   ],
   "issues": [
-    "The long side beyond its first bay, the back and the parking court end are estimates. The name of the café of 2023 is left out because the tenant may have changed."
-  ]
+    "The long side beyond its first bay, the back and the parking court end are estimates. The outside board remains plain. The name inside the café follows the mapped business.",
+    "Giovanni’s Caffè and Pizzeria — The corner door, tower and position of the board beneath the street number follow the 2023 view of a previous tenant. The pizza motif, bottle shelf, wall panels, tables and oven are estimates for Giovanni’s. The first two Adam and Eve Street windows look into the same room."
+  ],
+  "photoViews": ["commons-168465579#shop-windows-05/giovannis-caffe-and-pizzeria-78"]
 }

@@ -1,0 +1,63 @@
+{
+  "id": "commons-173941065",
+  "url": "https://commons.wikimedia.org/wiki/File:JR_Convenience_Store_-_geograph.org.uk_-_1681864.jpg",
+  "page": 173941065,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/1681864"
+  ],
+  "photographer": "Keith Edkins",
+  "date": "2010-01-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "5bccd8a6367dd95e6c1e57f8164419e3b37941906528e925aff540a1e0239a9c",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/5c/JR_Convenience_Store_-_geograph.org.uk_-_1681864.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "shop-windows-05/munchbox-75": {
+      "name": "Munchbox, 40 Burleigh Street",
+      "targets": [
+        "w1037950900"
+      ],
+      "cameraBlock": "B529",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "This is an earlier view of the takeaway beside JR Convenience Store.",
+      "camera": {
+        "pos": [1111.221,-159.375],
+        "view": [1108.412,-156.238],
+        "heading": 221.84258523295017,
+        "pitch": 0.02,
+        "vfov": 58.483182203347276,
+        "zoom": 1.3706327357106824,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 10.179037459075447
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bcbc60102d7ebaeee6d0303a790a67fcce1b1e9fa97511bb953f33af8fe5135d",
+          "elevation": 8.499037459075447,
+          "at": "2026-12-30T22:42:05.850Z"
+        },
+        {
+          "version": "after",
+          "sha256": "de34ac14bd637b442ec9d5ebe77166275420bac66a8e725d3b024f5b55e2ecca",
+          "elevation": 8.499037459075447,
+          "at": "2026-12-30T22:49:51.310Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "45fb83e148b7776e4dff198d9973854eb9a5a52d5914d334e4040e2c215cd1b3",
+          "elevation": 8.499037459075447,
+          "at": "2026-12-30T23:43:43.032Z"
+        }
+      ],
+      "review": {
+        "observation": "The earlier takeaway at No. 40 had green joinery, a pale counter, a sloping hot cabinet and a small table. These inform the estimated Munchbox fit-out, with service menus, a drinks fridge and a pendant over the window table. Current signs and stock are estimates."
+      }
+    }
+  }
+}

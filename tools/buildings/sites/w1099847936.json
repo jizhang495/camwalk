@@ -1,5 +1,7 @@
 {
-  "assessment": { "interior": "partial" },
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Cambridge Contemporary Art",
@@ -18,10 +20,12 @@
     "The gallery’s own photographs at https://www.cambridgegallery.co.uk/about-us/ show suspended frames, track lights and a projecting sign. Zuza Grubecka’s view along the aisle at https://www.cambridgegallery.co.uk/wp-content/uploads/2025/07/gallery20.jpg shows a warm timber floor and an arched window above a table at the back.",
     "The 10.8 m room depth, display partitions and furniture positions are estimates. The rear window is an opaque architectural detail. The glazed entrance remains shut.",
     "Door setbacks, pier widths, colours and bargeboard profiles are estimates. The gallery prints and ceramics are original illustrations of changing displays.",
-    "The upper frontage follows https://historicengland.org.uk/listing/the-list/list-entry/1268349. The north oriel and central ridge stacks remain unsurveyed."
+    "The upper frontage follows https://historicengland.org.uk/listing/the-list/list-entry/1268349. The north oriel and central ridge stacks remain unsurveyed.",
+    "Giles & Co — Pale mint joinery, the recessed entrance, paired consoles and projecting sign follow the 2022 photograph of 4–6 Trinity Street. The lower windows have hooded tops in the photographed colours. The mug shelves, till and tapering sales floor are estimated."
   ],
   "lastVerified": "2026-12-29",
   "photoViews": [
+    "commons-123086179#shop-windows-05/giles-co-576",
     "ref-dea2c039ba6daf6e#shop-windows/contemporary"
   ]
 }

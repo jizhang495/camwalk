@@ -3,7 +3,8 @@ import { opening, panel, type Opening } from '../blocks/botolphMasonry'
 import type { Kit } from '../kit'
 import { chimney, ridgeTiles } from './earlStreetParts'
 import { basket } from './gwydirParts'
-import { panelledDoor } from './jesusLaneHouses'
+import { glazedLeaf, kiteGlass } from './kiteJoinery'
+import { pressBar } from './kiteTaprooms'
 import { both, brick, downpipe, gable, onFront, wall } from './parkerParts'
 import {
   black,
@@ -45,8 +46,7 @@ const gault = 'stock:#cdc6ac',
 function nine(k: Kit, x: number, low: number, high: number, w: number) {
   const h = high - low,
     y = (low + high) / 2
-  panel(k, x, y, 0.012, w, h, '#26282b', 1, 0.8)
-  panel(k, x, y, 0.018, w - 0.1, h - 0.1, 'glass:#5a5148', 1, 0.8)
+  panel(k, x, y, 0.018, w - 0.1, h - 0.1, kiteGlass, 1, 0.8)
   for (const s of both) {
     k.box(x + s * (w / 2 - 0.04), y, 0.035, 0.08, h, 0.07, chalk)
     k.box(x, y + s * (h / 2 - 0.045), 0.035, w, 0.09, 0.07, chalk)
@@ -57,13 +57,16 @@ function nine(k: Kit, x: number, low: number, high: number, w: number) {
 
 /** Black panelled front with glass above, a sill rail and gilt letters on the fascia. */
 function front(k: Kit, w: number, base: number, y: number, count: number, sign: string, words: string[][], wide = 0.72) {
-  k.box(0, (base + y + 2.52) / 2, -0.05, w, y + 2.52 - base, 0.1, dark)
+  k.box(0, (base + y + 1.18) / 2, -0.05, w, y + 1.18 - base, 0.1, dark)
+  k.box(0, y + 2.47, -0.05, w, 0.1, 0.1, dark)
   k.box(0, y + 0.12, 0.03, w + 0.04, 0.24, 0.07, dark)
   k.box(0, y + 1.12, 0.045, w + 0.04, 0.09, 0.1, dark)
   const step = w / Math.max(1, count)
   for (let i = 0; i < count; i++) {
     const x = (i + 0.5) * step - w / 2
-    nine(k, x, y + 1.18, y + 2.42, Math.min(step - 0.2, wide * 1.25))
+    const width = Math.min(step - 0.2, wide * 1.25)
+    nine(k, x, y + 1.18, y + 2.42, width)
+    for (const s of both) k.box(x + s * (step + width) / 4, y + 1.8, -0.05, (step - width) / 2, 1.24, 0.1, dark)
     k.box(x, y + 0.62, 0.008, step - 0.26, 0.68, 0.02, '#0f1012')
     k.box(x, y + 0.62, 0.014, step - 0.34, 0.6, 0.02, dark)
     words[i]?.forEach((text, j) =>
@@ -123,6 +126,11 @@ export function freePress(k: Kit, site: Feature) {
 
     // The bar: a short return on the alley, the door across the corner, three lights and the east end.
     const [cx, cz] = corner
+    const room: Vec2[] = [[0, cz], [cx, 0], [bar, 0], [bar, z], [w, z], [w, -deep], [0, -deep]]
+    lid(k, room, y + 0.096, '#966e51')
+    lid(k, room, y + 2.772, '#d8c5a3')
+    k.box(w / 2, y + 1.434, -deep + 0.05, w - 0.03, 2.676, 0.095, '#d4bd96')
+    k.at(0, y + 0.096, 0, 0, () => pressBar(k))
     wall(k, [cx, 0], [bar, 0], (v) => front(k, v, base, y, 3, 'THE FREE PRESS', [
       ['Non-Smoking', 'GARDEN'],
       ['Freshly Prepared', 'FOOD'],
@@ -140,13 +148,13 @@ export function freePress(k: Kit, site: Feature) {
       // The door stands back in a dark lobby below a light with a board across it.
       const d = -0.3,
         half = v / 2 - 0.4
-      k.box(0, y + 1.25, d - 0.03, 2 * half, 2.6, 0.04, '#17181a')
+      for (const s of both) k.box(s * (half - 0.04), y + 1.25, d, 0.09, 2.6, 0.06, '#17181a')
+      k.box(0, y + 2.463, d, 2 * half, 0.146, 0.06, '#17181a')
       for (const s of both) k.box(s * (half + 0.01), y + 1.25, d / 2, 0.03, 2.6, -d, '#1b1c1f')
       k.box(0, y + 2.5, d / 2, 2 * half, 0.05, -d, '#141517')
-      panel(k, 0, y + 2.24, d + 0.03, 2 * half - 0.16, 0.3, 'glass:#4b4437')
+      panel(k, 0, y + 2.24, d + 0.03, 2 * half - 0.16, 0.3, kiteGlass)
       k.box(0, y + 2.04, d + 0.04, 2 * half, 0.09, 0.07, dark)
-      panelledDoor(k, 0, step, 0.86, y + 2 - step, d, dark, [[0.07, 0.34]], '#0c0d0e')
-      panel(k, 0, step + 1.25, d + 0.036, 0.62, 0.98, 'glass:#3a3630')
+      glazedLeaf(k, 0, step, d, 0.886, y + 2 - step, dark, 0.62, 0.76, 0.98)
       letters(k, 0, step + 1.35, d + 0.042, [0.56, 0.2], 'Free Press', '#cfd6d8', { font: serif, weight: 500 })
       k.box(0, step - 0.08, d / 2 + 0.05, 2 * half + 0.02, 0.18, -d + 0.1, 'stone:#a39b8a')
       fascia(k, v, y, 'GOOD FOOD')
@@ -164,8 +172,8 @@ export function freePress(k: Kit, site: Feature) {
       ],
       span = z + deep
     const lights = [
-      { x: span - 1.6, w: 0.86, sill: y + 1.42, head: y + 2.42, cols: 1, rows: 1, rise: 0.12, frost: 0.4 },
-      { x: 0.75, w: 0.7, sill: y + 1.3, head: y + 2.5, cols: 1, rows: 1 },
+      { x: span - 1.6, w: 0.86, sill: y + 1.42, head: y + 2.42, cols: 1, rows: 1, rise: 0.12, frost: 0.4, glass: kiteGlass },
+      { x: 0.75, w: 0.7, sill: y + 1.3, head: y + 2.5, cols: 1, rows: 1, glass: kiteGlass },
     ] as Light[]
     const foot: [Vec2, Vec2] = [west[0], [0, cz]]
     face(k, ...foot, base, cap, coat, lights)
@@ -210,7 +218,7 @@ export function freePress(k: Kit, site: Feature) {
     ]
     const small: Light = { x: 4.7, w: 0.84, sill: y + 3.48, head: y + 4.46, cols: 2, rows: 1, rise: 0.12 }
     face(k, ...east, base, y + 2.55, patchy, [
-      { x: 4, w: 1.05, sill: y + 1.12, head: y + 2.14, cols: 3, rows: 1 },
+      { x: 4, w: 1.05, sill: y + 1.12, head: y + 2.14, cols: 3, rows: 1, glass: kiteGlass },
     ])
     face(k, ...east, y + 2.55, y + 4.6, patchy, [small])
     gable(k, ...east, y + 4.6, slopeTo(span), patchy)

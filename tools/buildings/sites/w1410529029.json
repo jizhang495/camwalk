@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "BrewBoard",
@@ -9,7 +12,9 @@
   ],
   "issues": [
     "The footprint includes the shop projection, so the canted displays are deliberately shallow. Carton colours and positions indicate the photographed display without reproducing the seasonal decorations.",
-    "Street eaves are estimated at 6.47 m above the pavement to fit the first-floor sashes, above the 5.8 m survey sample. Pitches, chimney position, rear roof profile and yard lights are estimates."
+    "Street eaves are estimated at 6.47 m above the pavement to fit the first-floor sashes, above the 5.8 m survey sample. Pitches, chimney position, rear roof profile and yard lights are estimates.",
+    "BrewBoard — Canted bays retain BrewBoard’s orange roundels, dark cartons and bottles. Timber returns and graphic panels flank the doors. Stack height, twin copper taps, tap list and tables are estimates."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-26",
+  "photoViews": ["ref-c3c6fd62771961fd#shop-windows-05/brewboard-32"]
 }

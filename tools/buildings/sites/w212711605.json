@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Costa Coffee · Market Hill",
@@ -14,10 +17,23 @@
       "name": "Tortilla",
       "address": "Unit 1, 18 Market Hill",
       "source": "https://www.tortilla.co.uk/restaurants"
+    },
+    {
+      "name": "Costa Coffee",
+      "address": "14 Market Hill",
+      "source": "https://www.geograph.org.uk/photo/8005736"
     }
   ],
   "issues": [
-    "Tortilla lists Unit 1, 18 Market Hill. The 13 February 2025 inspection instead gives 18 Market Street. The model places the unit immediately east of Five Guys on the Radcliffe Court frontage."
+    "Tortilla lists Unit 1, 18 Market Hill. The 13 February 2025 inspection instead gives 18 Market Street. The model places the unit immediately east of Five Guys on the Radcliffe Court frontage.",
+    "Costa Coffee — The square photograph shows Costa’s fascia and divided windows. A fitted coffee shelf follows the wall beside Franco Manca, opposite prints above a burgundy dado. The espresso machine, grinder, pastries and seating are an estimated fit for the tapering room.",
+    "Five Guys — Red checker tiles continue from the window stools to a steel pass with a warming hood and takeaway bags. Potato sacks lie on a low timber pallet. The interior adapts the earlier Market Street layout to a compressed depth and is estimated.",
+    "Tortilla — The recessed bay keeps its projecting sign and paired door. Ingredient pans and spoons sit under a glass screen. Hot sauces, napkin dispensers and timber panelling below coloured stripes complete the window seating area. The layout and menu positions are estimated."
   ],
-  "lastVerified": "2026-12-18"
+  "lastVerified": "2026-12-18",
+  "photoViews": [
+    "commons-158286644#shop-windows-05/five-guys-233",
+    "commons-171497877#shop-windows-05/costa-coffee-217",
+    "ref-bcfb9d4b1b271301#shop-windows-05/tortilla-235"
+  ]
 }

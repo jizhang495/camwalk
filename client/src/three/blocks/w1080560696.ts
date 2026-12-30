@@ -1,5 +1,7 @@
 import type { Kit } from '../kit'
 import { panel, quad, slates, strip } from '../regional/millPanels'
+import { knitwear, rail } from './marketHillDisplays'
+import { lining, counter } from './displayJoinery'
 import type { BuildingDetail } from './types'
 
 // The Leach showroom is lower than both neighbours. Use two storeys and
@@ -90,7 +92,14 @@ function entry(k: Kit, x: number) {
 // behind the six narrow lights as the camera passes.
 function shop(k: Kit, centre: number) {
   const span = 2.998
-  k.box(centre, 1.386, 0.032, span, 1.843, 0.045, 'shopWindow:#cfb89c')
+  const colours = ['#ac3e36', '#5c5948', '#c8bc68', '#a69986', '#4b625f']
+  k.at(0.239, 0.069, 0, 0, () => {
+    lining(k, 3.618, 2.303, 4.829, '#e1cdb2', 'wood:#9b7356')
+    k.at(0.529, 0, -4.304, 0, () => rail(k, colours, lead))
+    k.at(-1.161, 0, -2.258, Math.PI / 2, () => rail(k, colours.slice().reverse(), lead))
+    k.at(-0.811, 0, -3.784, 0, () => counter(k, 1.244, '#785642', cream))
+    k.at(0.691, 0, -1.777, -0.267, () => knitwear(k, colours))
+  })
   k.box(centre, 0.239, 0.151, span, 0.456, 0.295, '#e1dccb')
   for (let course = 1; course < 6; course++) {
     panel(k, centre, course * 0.074, 0.302, span, 0.006, '#c8c1b0')
@@ -106,15 +115,35 @@ function shop(k: Kit, centre: number) {
       )
   }
   k.box(centre, 0.468, 0.177, span, 0.069, 0.362, cream)
+  for (const s of sides) k.box(centre + s * 1.342, 2.135, 0.132, 0.016, 0.35, 0.016, lead)
   k.box(centre, 1.964, 0.132, span - 0.18, 0.023, 0.026, lead)
-  for (const [i, colour] of ['#ac3e36', '#5c5948', '#c8bc68', '#a69986', '#4b625f'].entries()) {
-    const x = centre + (i - 2) * 0.57
-    const base = 0.643 + (i % 3) * 0.118
-    const d = 0.16 + (i % 2) * 0.049
+  // The 2023 display has open sightlines at each end. A lime panel
+  // separates a red dress from a cropped blue-striped top.
+  panel(k, centre + 0.25, 1.228, -0.255, 0.45, 1.456, '#c1c868')
+  k.box(centre + 0.25, 1.968, -0.255, 0.501, 0.027, 0.029, lead)
+  for (const s of sides) k.box(centre + 0.25 + s * 0.172, 2.141, -0.255, 0.012, 0.357, 0.012, lead)
+  for (const [dx, colour, base] of [
+    [-0.769, '#ad2939', 0.632],
+    [-0.209, '#334142', 0.784],
+    [0.792, cream, 1.273],
+  ] as const) {
+    const x = centre + dx
+    const d = dx > 0 ? 0.154 : 0.126
     k.rod(x, 1.964, 0.132, x, 1.807, d, 0.01, lead)
     k.box(x, 1.639, d, 0.343, 0.339, 0.11, colour)
+    k.tri([x - 0.083, 1.81, d + 0.058], [x, 1.728, d + 0.058], [x + 0.083, 1.81, d + 0.058], lead)
+    if (dx > 0) {
+      k.box(x, 1.371, d, 0.34, 1.469 - base, 0.105, colour)
+      for (let i = 0; i < 6; i++) panel(k, x, 1.307 + i * 0.079, d + 0.059, 0.336, 0.031, '#3d4e5d')
+    }
     for (const s of sides) {
-      k.box(x + s * 0.208, 1.538, d, 0.113, 0.49, 0.093, colour, 0, 0, s * 0.231)
+      const u = x + s * 0.208
+      k.box(u, 1.538, d, 0.113, 0.49, 0.093, colour, 0, 0, s * 0.231)
+      if (dx > 0) {
+        for (let i = 0; i < 5; i++)
+          panel(k, u + s * (0.045 - i * 0.019), 1.339 + i * 0.079, d + 0.05, 0.109, 0.031, '#3d4e5d')
+        continue
+      }
       quad(
         k,
         [x, base, d + 0.103],
@@ -132,7 +161,7 @@ function shop(k: Kit, centre: number) {
     if (i < 3) panel(k, x + span / 12, 1.389, 0.33, 0.011, 1.805, lead)
   }
   for (let i = 1; i < 8; i++) panel(k, centre, 0.488 + i * 0.225, 0.331, span, 0.012, lead)
-  k.box(centre, 1.855, 0.339, span, 0.052, 0.054, cream)
+  for (const s of sides) k.box(centre + (s * span) / 4, 1.855, 0.339, span / 6, 0.052, 0.054, cream)
   for (const s of sides) {
     const x = centre + s * (span / 2 + 0.086)
     k.box(x, 1.194, 0.17, 0.192, 2.364, 0.341, cream)
@@ -140,6 +169,11 @@ function shop(k: Kit, centre: number) {
   }
   k.box(centre, 2.478, 0.159, span + 0.362, 0.357, 0.333, cream)
   for (const y of [2.315, 2.662]) k.box(centre, y, 0.193, span + 0.372, 0.062, 0.397, '#f5eedb')
+  k.sign(centre + 0.932, 2.487, 0.335, 1.117, 0.149, 'saharalondon.com', 'transparent', lead, 0, {
+    font: 'Georgia, serif',
+    weight: 400,
+    border: false,
+  })
   k.sign(centre - 1.013, 2.487, 0.335, 0.708, 0.19, 'Sahara', 'transparent', lead, 0, {
     font: 'cursive',
     weight: 400,
@@ -204,6 +238,7 @@ function oriel(k: Kit) {
 
 export default {
   id: 'w1080560696',
+  shopOpenings: [{ from: [52.24, -119.59], to: [47.92, -118.84], span: [0.262, 0.941], head: 2.3 }],
   name: 'Sahara',
   aliases: ['3 St Mary’s Passage'],
   view: [49.32, -123.56, 50.08, -119.22, 2.3009],

@@ -8,7 +8,7 @@ import { dim, sheet, type Coat } from './homeFinish'
 // corner of Thoday Street and Mill Road.
 
 export const white = '#eeece5'
-type Pane = { lights?: number; rows?: number; frame?: string; blind?: number }
+type Pane = { glass?: string; lights?: number; rows?: number; frame?: string; blind?: number }
 /** Sash with a painted sill in a plain opening. */
 export const sashAt = (
   at: number,

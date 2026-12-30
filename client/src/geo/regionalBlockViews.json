@@ -620,6 +620,7 @@
   {"id":"w134641511","name":"87 East Road, car sales office","pos":[1366.4,-402.6],"view":[1373,-392.8],"pitch":0.0102,"aliases":["Motor Ace Car Sales"],"connected":true},
   {"id":"w134666135","name":"Masjid Al Ikhlas & Cambridge Islamic Centre","pos":[1481.2,588.9],"view":[1473,586.6],"pitch":0.2931,"aliases":["Masjid Al-Ikhlas","Railway Mission Hall","4 Devonshire Road"],"connected":true},
   {"id":"w134666146","name":"Cambridge and District Citizens Advice Bureau","pos":[1258.8,834.6],"view":[1262.1,824.65],"pitch":0.1765,"aliases":["Citizens Advice Cambridge & District","Citizens Advice Bureau"],"connected":true},
+  {"id":"w134666172","name":"The Devonshire Arms","pos":[1482.2,563],"view":[1477,565.3],"pitch":0.1604,"aliases":[],"connected":true},
   {"id":"w134666183","name":"YHA Cambridge","pos":[1213.5,797],"view":[1225.5,803],"pitch":0.2072,"aliases":[],"connected":true},
   {"id":"w134686530","name":"George Pateman Court Community Centre","pos":[1187,931],"view":[1176.5,937],"pitch":0.1413,"aliases":[],"connected":true},
   {"id":"w134707033","name":"The Salisbury Arms","pos":[1238.2,622.2],"view":[1227.6,630.6],"pitch":0.1699,"aliases":["Salisbury Arms","76 Tenison Road"],"connected":true},

@@ -1,0 +1,50 @@
+{
+  "id": "ref-5deacad2ead5235c",
+  "url": "https://capturingcambridge.org/petersfield/tenison-road/97-tenison-road/",
+  "views": {
+    "shop-windows-05/scholars-cafe-bar-95": {
+      "name": "Scholars Café & Bar, 97 Tenison Road",
+      "targets": [
+        "w134666183"
+      ],
+      "cameraBlock": "B662",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1213.5,797],
+        "view": [1225.5,803],
+        "heading": 116.56505117707798,
+        "pitch": 0.17,
+        "vfov": 60.2127346673136,
+        "zoom": 1.3233695379275556,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 11.139374845027923
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5eb6619a22a88b01d63af2e82e7bde9c69edf0220cd0736b0a30f3c6b2ce0f53",
+          "elevation": 9.459374845027924,
+          "at": "2026-12-30T22:43:02.823Z"
+        },
+        {
+          "version": "after",
+          "sha256": "e1f273078da63f2dd49d0557ada129bd73a2d3013cae3135d4a2d228532ec76c",
+          "elevation": 9.459374845027924,
+          "at": "2026-12-30T22:50:50.192Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "506a0f7d2429a55fa0f2421f7e7c259570b0146c8540d54f10e0d49524c0512c",
+          "elevation": 9.459374845027924,
+          "at": "2026-12-30T23:44:27.699Z"
+        }
+      ],
+      "review": {
+        "observation": "The glazed entrance and adjacent café window share a room within the rendered YHA wing, fitted with a reception counter, espresso machine, cakes and lime seating. The positions and furniture are inferred. The private brick wing is unchanged."
+      }
+    }
+  }
+}

@@ -24,6 +24,9 @@ import {
 import { floor, groove, brick, both, downpipe, gable, onFront, wall } from './parkerParts'
 import { streetPlate } from './emmanuelRoadParts'
 import { houseSash, panelledDoor } from './jesusLaneHouses'
+import { kiteGlass } from './kiteJoinery'
+import { adam } from './kiteSalons'
+import { clarendonBar } from './kiteTaprooms'
 import { slope } from './wesleyCourt'
 
 // 35 to 40 Clarendon Street: the Clarendon Arms, three houses and Park Cottage.
@@ -61,7 +64,13 @@ type Own = { house: Omit<House, 'w'>; roof: Section; look?: Partial<Look>; sides
 const list: Own[] = [
   // Park Cottage. Its bays and door are drawn apart.
   {
-    house: { wall: cottage, upper: [{ at: 4.6, w: 0.75, sill: 3.65, head: 5.3 }], lower: [], doors: [{ at: 4.6, tint: '#7a4f33', ring: 'stock:#e4dfce', w: 1.02 }], scraper: false },
+    house: {
+      wall: cottage,
+      upper: [{ at: 4.6, w: 0.75, sill: 3.65, head: 5.3 }],
+      lower: [],
+      doors: [{ at: 4.6, tint: '#7a4f33', ring: 'stock:#e4dfce', w: 1.02 }],
+      scraper: false,
+    },
     roof: [
       [0, 5.95],
       [3.2, 7.35],
@@ -158,16 +167,37 @@ function pubWindow(k: Kit, x: number, y: number, w: number) {
     high = y + 2.48,
     n = 3,
     h = high - low
-  panel(k, x, low + h / 2, 0.012, w, h, 'glass:#39434b', 1, 0.8)
+  panel(k, x, low + h / 2, 0.012, w, h, kiteGlass, 1, 0.8)
   for (const s of both) k.box(x + s * (w / 2), low + h / 2, 0.03, 0.09, h + 0.09, 0.08, chalk)
   for (const v of [low, high]) k.box(x, v, 0.03, w + 0.08, 0.09, 0.08, chalk)
   k.box(x, low + h * 0.68, 0.032, w, 0.07, 0.07, chalk)
   for (let i = 1; i < n; i++) k.box(x + (i / n - 0.5) * w, low + h / 2, 0.03, 0.075, h, 0.07, chalk)
   for (let i = 0; i < n * 2; i++)
-    if (i % 2 === 0) k.box(x + ((i + 1) / (n * 2) - 0.5) * w, low + h * 0.34, 0.022, 0.026, h * 0.64, 0.03, chalk)
+    if (i % 2 === 0)
+      k.box(x + ((i + 1) / (n * 2) - 0.5) * w, low + h * 0.34, 0.022, 0.026, h * 0.64, 0.03, chalk)
   for (let i = 0; i < n; i++)
-    for (const s of both)
-      panel(k, x + ((i + 0.5) / n - 0.5) * w + s * (w / n / 2 - 0.13), low + h * 0.34, 0.0145, 0.16, h * 0.62, '#c8c3b4', 0.9, 0.75)
+    for (const s of both) {
+      const u = x + ((i + 0.5) / n - 0.5) * w + s * (w / n / 2 - 0.13)
+      for (let j = -1; j <= 1; j++)
+        panel(
+          k,
+          u + j * 0.053,
+          low + h * 0.34,
+          j ? -0.08 : -0.069,
+          0.059,
+          h * 0.62,
+          j ? '#e7e4d9' : '#bcb8ac',
+          0.83,
+          1
+        )
+    }
+  k.box(x, low - 0.017, -0.11, w, 0.086, 0.224, black)
+  if (x < lines[4] + 2)
+    for (const u of [x - w / 3, x]) {
+      k.box(u, low + 0.229, -0.132, 0.428, 0.406, 0.046, '#252321')
+      for (const [j, width] of [0.24, 0.31, 0.12, 0.29, 0.18].entries())
+        panel(k, u, low + 0.346 - j * 0.054, -0.107, width, j ? 0.012 : 0.027, '#e8e1cb')
+    }
   k.box(x, low - 0.09, 0.07, w + 0.24, 0.1, 0.18, black)
 }
 
@@ -189,23 +219,95 @@ function pubSign(k: Kit, x: number, y: number) {
   k.box(x, y + 0.55, 0.58, 0.07, 1.36, 0.86, green)
   for (const s of both)
     k.at(x + s * 0.037, y + 0.55, 0.58, (s * Math.PI) / 2, () => {
-      k.sign(0, 0.56, 0.003, 0.76, 0.17, 'GREENE KING', '#15392b', '#e9e3cf', 0, { border: false, height: 0.5, weight: 700, pixelsPerMetre: 340 })
+      k.sign(0, 0.56, 0.003, 0.76, 0.17, 'GREENE KING', '#15392b', '#e9e3cf', 0, {
+        border: false,
+        height: 0.5,
+        weight: 700,
+        pixelsPerMetre: 340,
+      })
       panel(k, 0, 0.02, 0.003, 0.7, 0.86, '#e6e0cc')
-      k.sign(0, -0.54, 0.003, 0.78, 0.22, 'THE CLARENDON ARMS', '#15392b', '#e9e3cf', 0, { border: false, height: 0.34, weight: 700, pixelsPerMetre: 340 })
+      k.sign(0, -0.54, 0.003, 0.78, 0.22, 'THE CLARENDON ARMS', '#15392b', '#e9e3cf', 0, {
+        border: false,
+        height: 0.34,
+        weight: 700,
+        pixelsPerMetre: 340,
+      })
       // Shield between two supporters, with a crest above.
       const shape = (pts: Vec2[], tint: string, z: number) => {
         for (let i = 2; i < pts.length; i++)
           k.tri([...pts[0], z] as Point, [...pts[i - 1], z] as Point, [...pts[i], z] as Point, tint)
       }
-      shape([[-0.15, 0.2], [-0.15, -0.06], [0, -0.22], [0.15, -0.06], [0.15, 0.2]], '#2f6b45', 0.006)
-      shape([[0, 0.2], [0, -0.22], [0.15, -0.06], [0.15, 0.2]], gold, 0.008)
-      shape([[-0.15, 0.09], [-0.15, -0.0], [0.15, -0.0], [0.15, 0.09]], '#a93a34', 0.01)
+      shape(
+        [
+          [-0.15, 0.2],
+          [-0.15, -0.06],
+          [0, -0.22],
+          [0.15, -0.06],
+          [0.15, 0.2],
+        ],
+        '#2f6b45',
+        0.006
+      )
+      shape(
+        [
+          [0, 0.2],
+          [0, -0.22],
+          [0.15, -0.06],
+          [0.15, 0.2],
+        ],
+        gold,
+        0.008
+      )
+      shape(
+        [
+          [-0.15, 0.09],
+          [-0.15, -0.0],
+          [0.15, -0.0],
+          [0.15, 0.09],
+        ],
+        '#a93a34',
+        0.01
+      )
       for (const u of both) {
-        shape(u < 0 ? [[-0.29, -0.2], [-0.19, -0.2], [-0.17, 0.12], [-0.25, 0.24]] : [[0.19, -0.2], [0.29, -0.2], [0.25, 0.24], [0.17, 0.12]], '#b98a35', 0.006)
+        shape(
+          u < 0
+            ? [
+                [-0.29, -0.2],
+                [-0.19, -0.2],
+                [-0.17, 0.12],
+                [-0.25, 0.24],
+              ]
+            : [
+                [0.19, -0.2],
+                [0.29, -0.2],
+                [0.25, 0.24],
+                [0.17, 0.12],
+              ],
+          '#b98a35',
+          0.006
+        )
         k.ball(u * 0.225, 0.26, 0.006, 0.05, 0.05, 0.01, '#b98a35')
       }
-      shape([[-0.07, 0.24], [0.07, 0.24], [0.04, 0.37], [-0.04, 0.37]], '#a93a34', 0.006)
-      shape([[-0.27, -0.33], [0.27, -0.33], [0.24, -0.25], [-0.24, -0.25]], gold, 0.006)
+      shape(
+        [
+          [-0.07, 0.24],
+          [0.07, 0.24],
+          [0.04, 0.37],
+          [-0.04, 0.37],
+        ],
+        '#a93a34',
+        0.006
+      )
+      shape(
+        [
+          [-0.27, -0.33],
+          [0.27, -0.33],
+          [0.24, -0.25],
+          [-0.24, -0.25],
+        ],
+        gold,
+        0.006
+      )
     })
 }
 
@@ -224,9 +326,30 @@ function pubFront(k: Kit, w: number, grade: (x: number, z: number) => number, li
   k.box(x, d + 1.12, 0.004, 1.02, 2.24, 0.02, '#1b1a19')
   for (const s of both) k.box(x + s * 0.52, d + 1.14, 0.03, 0.09, 2.3, 0.07, pub)
   k.box(x, d + 2.29, 0.03, 1.13, 0.09, 0.07, pub)
-  panelledDoor(k, x, d + 0.01, 0.9, 2.02, 0.02, 'enamel:#23211f', [[0.06, 0.42], [0.5, 0.94]], '#0f0e0e')
+  panelledDoor(
+    k,
+    x,
+    d + 0.01,
+    0.9,
+    2.02,
+    0.02,
+    'enamel:#23211f',
+    [
+      [0.06, 0.42],
+      [0.5, 0.94],
+    ],
+    '#0f0e0e'
+  )
   for (let i = 0; i < 9; i++)
-    k.box(x + ((i % 3) - 1) * 0.2, d + 1.3 + Math.floor(i / 3) * 0.22, 0.055, 0.12, 0.13, 0.012, 'glass:#b7a067')
+    k.box(
+      x + ((i % 3) - 1) * 0.2,
+      d + 1.3 + Math.floor(i / 3) * 0.22,
+      0.055,
+      0.12,
+      0.13,
+      0.012,
+      'glass:#b7a067'
+    )
   k.box(x, d - 0.06, 0.16, 1.2, 0.18, 0.36, 'stone:#a8a092')
   lamp(k, l + 3.5, y + 2.35)
   // Blackboard, plates and the round ale sign.
@@ -278,13 +401,11 @@ function shop(k: Kit, grade: (x: number, z: number) => number, lift: number) {
     b = lines[4] - 0.55,
     mid = (a + b) / 2,
     y = lift
-  k.box(mid, y + 1.72, 0.006, b - a, 1.9, 0.02, '#2b2622')
-  panel(k, mid, y + 1.7, 0.02, b - a - 0.1, 1.8, 'glass:#4d4438', 1, 0.75)
+  panel(k, mid, y + 1.7, 0.02, b - a - 0.1, 1.8, kiteGlass, 1, 0.75)
   for (const u of [a, b]) k.box(u, y + 1.62, 0.05, 0.14, 2.2, 0.14, cream)
   k.box(mid, y + 0.72, 0.08, b - a + 0.22, 0.12, 0.22, cream)
   k.box(mid, y + 2.66, 0.05, b - a + 0.1, 0.1, 0.13, cream)
   k.box(mid - 0.6, y + 1.7, 0.03, 0.05, 1.86, 0.06, cream)
-  for (let i = 0; i < 3; i++) k.ball(mid - 0.9 + i * 0.95, y + 2.25, 0.012, 0.07, 0.07, 0.02, '#e6c88a')
   k.box(l + 2.65, y + 2.95, 0.12, 4.75, 0.42, 0.24, '#33302f')
   k.box(l + 2.65, y + 3.2, 0.17, 4.9, 0.08, 0.36, '#4b5257')
   k.sign(l + 2.65, y + 2.95, 0.244, 4.5, 0.34, 'hair & beauty', '#33302f', '#e8e3d8', 0, {
@@ -296,9 +417,24 @@ function shop(k: Kit, grade: (x: number, z: number) => number, lift: number) {
   })
   const x = l + 0.75,
     d = grade(x, 0.3) + 0.14
-  k.box(x, d + 1.24, 0.008, 1.02, 2.48, 0.03, cream)
-  panelledDoor(k, x, d + 0.02, 0.84, 2.02, 0.02, 'enamel:#4a4d4a', [[0.06, 0.4], [0.5, 0.94]], groove('enamel:#4a4d4a'))
-  panel(k, x, d + 2.24, 0.026, 0.82, 0.3, 'glass:#2c3337')
+  k.box(x, d + 1.045, 0.008, 1.02, 2.09, 0.03, cream)
+  for (const s of both) k.box(x + s * 0.46, d + 2.24, 0.008, 0.1, 0.3, 0.03, cream)
+  k.box(x, d + 2.435, 0.008, 1.02, 0.09, 0.03, cream)
+  panelledDoor(
+    k,
+    x,
+    d + 0.02,
+    0.84,
+    2.02,
+    0.02,
+    'enamel:#4a4d4a',
+    [
+      [0.06, 0.4],
+      [0.5, 0.94],
+    ],
+    groove('enamel:#4a4d4a')
+  )
+  panel(k, x, d + 2.24, 0.026, 0.82, 0.3, kiteGlass)
   k.box(x, d - 0.06, 0.12, 1.15, 0.16, 0.3, 'stone:#a8a092')
 }
 
@@ -347,7 +483,17 @@ function sashOfBay(k: Kit, o: Opening, middle: boolean) {
   houseSash(k, o, { columns: middle ? 3 : 1, rows: 1, trim: stone, sill: stone, glass: 'glass:#48525a' })
   // Net curtains.
   for (const s of both)
-    panel(k, o.x + s * (o.w / 2 - 0.2), (o.sill + o.head) / 2, 0.03 - o.depth, 0.2, o.head - o.sill - 0.24, '#b9bbb6', 0.9, 0.7)
+    panel(
+      k,
+      o.x + s * (o.w / 2 - 0.2),
+      (o.sill + o.head) / 2,
+      0.03 - o.depth,
+      0.2,
+      o.head - o.sill - 0.24,
+      '#b9bbb6',
+      0.9,
+      0.7
+    )
 }
 
 function parkCottage(k: Kit, base: number, lift: number, grade: (x: number, z: number) => number) {
@@ -373,7 +519,8 @@ function parkCottage(k: Kit, base: number, lift: number, grade: (x: number, z: n
   k.box(5.55, y + 1.7, 0.02, 0.16, 0.28, 0.03, '#2b2b2c')
   // Barred light of the cellar.
   k.box(2.15, y + 0.28, bays[0].out + 0.01, 0.8, 0.24, 0.02, chalk)
-  for (let i = -3; i <= 3; i++) k.box(2.15 + i * 0.1, y + 0.28, bays[0].out + 0.03, 0.025, 0.24, 0.02, '#4d4d4b')
+  for (let i = -3; i <= 3; i++)
+    k.box(2.15 + i * 0.1, y + 0.28, bays[0].out + 0.03, 0.025, 0.24, 0.02, '#4d4d4b')
   // Great stack on the south gable, on brick shoulders.
   k.box(0.36, y + 6.75, -2.35, 0.78, 2.3, 2.5, cottage)
   chimney(k, 0.36, 2.3, [0.78, 1.95], y + 7.2, y + 9.4, [], cottage)
@@ -386,9 +533,26 @@ function parkCottage(k: Kit, base: number, lift: number, grade: (x: number, z: n
   // Lean-to beside the gable, slated, with two roof lights and a boarded end.
   const { l, r, near, far, low, high } = leanTo,
     g = grade(-1.2, -0.4)
-  slope(k, slates, [l - 0.12, g + low - 0.06, near + 0.15], [l - 0.12, g + low - 0.06, far], [r, g + high, far], [r, g + high, near + 0.15])
+  slope(
+    k,
+    slates,
+    [l - 0.12, g + low - 0.06, near + 0.15],
+    [l - 0.12, g + low - 0.06, far],
+    [r, g + high, far],
+    [r, g + high, near + 0.15]
+  )
   const boards = (a: Vec2, b: Vec2, tops: Vec2, tint: string) =>
-    gable(k, a, b, base, [[0, tops[0]], [Math.hypot(b[0] - a[0], b[1] - a[1]), tops[1]]], tint)
+    gable(
+      k,
+      a,
+      b,
+      base,
+      [
+        [0, tops[0]],
+        [Math.hypot(b[0] - a[0], b[1] - a[1]), tops[1]],
+      ],
+      tint
+    )
   boards([l, near], [r, near], [g + low - 0.02, g + high - 0.04], '#a39f88')
   boards([r, far], [l, far], [g + high - 0.04, g + low - 0.02], gault)
   boards([l, far], [l, near], [g + low - 0.02, g + low - 0.02], gault)
@@ -401,10 +565,31 @@ function parkCottage(k: Kit, base: number, lift: number, grade: (x: number, z: n
     const [a, b] = [0.42 + i * 0.68, 0.42 + (i + 1) * 0.68 - 0.07],
       rise = (high - low) / (r - l),
       top = (x: number) => g + low - 0.2 + x * rise
-    k.tri([l + a, g + low - 0.06, near + 0.02], [l + b, g + low - 0.06, near + 0.02], [l + b, Math.max(g + low - 0.06, top(b)), near + 0.02], 'glass:#4a555c')
-    k.tri([l + a, g + low - 0.06, near + 0.02], [l + b, Math.max(g + low - 0.06, top(b)), near + 0.02], [l + a, Math.max(g + low - 0.06, top(a)), near + 0.02], 'glass:#4a555c')
+    k.tri(
+      [l + a, g + low - 0.06, near + 0.02],
+      [l + b, g + low - 0.06, near + 0.02],
+      [l + b, Math.max(g + low - 0.06, top(b)), near + 0.02],
+      'glass:#4a555c'
+    )
+    k.tri(
+      [l + a, g + low - 0.06, near + 0.02],
+      [l + b, Math.max(g + low - 0.06, top(b)), near + 0.02],
+      [l + a, Math.max(g + low - 0.06, top(a)), near + 0.02],
+      'glass:#4a555c'
+    )
   }
-  k.box((l + r) / 2, g + (low + high) / 2 + 0.02, near + 0.16, Math.hypot(r - l, high - low) + 0.1, 0.16, 0.04, '#ddd6c4', 0, 0, Math.atan2(high - low, r - l))
+  k.box(
+    (l + r) / 2,
+    g + (low + high) / 2 + 0.02,
+    near + 0.16,
+    Math.hypot(r - l, high - low) + 0.1,
+    0.16,
+    0.04,
+    '#ddd6c4',
+    0,
+    0,
+    Math.atan2(high - low, r - l)
+  )
   const tilt = Math.atan2(high - low, r - l)
   for (const z of [-2, -3.5])
     k.box((l + r) / 2 + 0.1, g + (low + high) / 2 + 0.1, z, 1.15, 0.06, 0.8, 'glass:#a9bac4', 0, 0, tilt)
@@ -445,6 +630,17 @@ export function clarendonSouth(k: Kit, site: Feature) {
     const at = [...lines, w]
     lift = grade(18, 0.6)
     const rearAt = (u: number) => (u < 5.28 ? 7.28 : u < 14.4 ? 7.6 : u < 20.4 ? 8.3 : 6.83)
+    // The upper sashes are shared with the row. The salon and both bar
+    // rooms below them have their own lights, cut to the existing joinery.
+    const fan = grade(lines[3] + 0.75, 0.3) + 0.14
+    const pubLight = (x: number, width: number) => opening(x, width, lift + 0.95, lift + 2.48)
+    const shopWindows: Record<number, Opening[]> = {
+      3: [opening(3.15, 3.1, lift + 0.8, lift + 2.6), opening(0.75, 0.82, fan + 2.09, fan + 2.39)],
+      4: [pubLight(1.65, 2.1)],
+      5: [pubLight(1.65, 2), pubLight(w - lines[5] - 1.45, 1.75)],
+    }
+    k.at(lines[3], fan, 0, 0, () => adam(k))
+    k.at(lines[4], lift + 0.13, 0, 0, () => clarendonBar(k, w - lines[4]))
     list.forEach((own, i) => {
       const [l, r] = [at[i], at[i + 1]],
         plan: Plan = { l, r, L: i ? l : 0.06, R: r, dl: rearAt(l + 0.01), dr: rearAt(r - 0.01) },
@@ -456,6 +652,7 @@ export function clarendonSouth(k: Kit, site: Feature) {
         0,
         {
           ...own.house,
+          shopWindows: shopWindows[i],
           w: r - l,
           upper: own.house.upper.map((v) =>
             typeof v === 'number' || v.sill === undefined ? v : { ...v, sill: up(v.sill), head: up(v.head!) }
@@ -471,14 +668,26 @@ export function clarendonSouth(k: Kit, site: Feature) {
         base,
         (x) => grade(x, 0.3) + 0.2
       )
-      const section = own.roof.map(([d, y], j, all): [number, number] => [j === all.length - 1 ? plan.dr : d, up(y)])
+      const section = own.roof.map(([d, y], j, all): [number, number] => [
+        j === all.length - 1 ? plan.dr : d,
+        up(y),
+      ])
       roof(k, plan, section, own.sides ?? gault, {
         near: i ? 0.16 : 0.42,
         from: up(4),
         ends: [i ? up(4) : base, i === 5 ? base : up(4)],
       })
       ridgeTiles(k, l, r, section[1][0], section[1][1])
-      rear(k, 'south', plan, base, section[2][1], lift, grade(l + 1, -plan.dl - 0.4) + 0.06, i % 2 ? mixed : gault)
+      rear(
+        k,
+        'south',
+        plan,
+        base,
+        section[2][1],
+        lift,
+        grade(l + 1, -plan.dl - 0.4) + 0.06,
+        i % 2 ? mixed : gault
+      )
       if (i) gutter(k, l, r, 0, up(shape.top))
       else {
         k.box((l + r) / 2, up(5.86), 0.47, r - l + 0.1, 0.1, 0.11, 'metal:#2c2b29')
@@ -494,7 +703,8 @@ export function clarendonSouth(k: Kit, site: Feature) {
       k.box(x, y, 0.16, 1.2, 0.06, 0.32, iron)
       for (const v of [0.14, 0.95]) k.box(x, y + v, 0.3, 1.2, 0.025, 0.025, iron)
       for (let i = 0; i <= 10; i++) k.box(x - 0.6 + i * 0.12, y + 0.5, 0.3, 0.016, 0.94, 0.016, iron)
-      for (const s of both) for (const v of [0.14, 0.95]) k.box(x + s * 0.6, y + v, 0.15, 0.02, 0.025, 0.3, iron)
+      for (const s of both)
+        for (const v of [0.14, 0.95]) k.box(x + s * 0.6, y + v, 0.15, 0.02, 0.025, 0.3, iron)
     }
     backs(k, 'south', base)
     const s = (more: number) => lift + more
@@ -505,7 +715,8 @@ export function clarendonSouth(k: Kit, site: Feature) {
       [lines[4] - 0.35, 3.3, [0.62, 1.5], s(8.7), [red, red, buff]],
       [lines[5] + 0.3, 3.2, [0.72, 2.1], s(9.1), [buff, buff, red]],
     ])
-    for (const x of [lines[1] + 0.08, lines[2] + 2.6, lines[4] - 0.12]) downpipe(k, x, 0, grade(x, 0.3) + 0.04, s(5.7))
+    for (const x of [lines[1] + 0.08, lines[2] + 2.6, lines[4] - 0.12])
+      downpipe(k, x, 0, grade(x, 0.3) + 0.04, s(5.7))
   })
   // The end of the public house in Victoria Street, in the same paint.
   onFront(k, site, 3, (w, base, grade) => {
@@ -568,7 +779,8 @@ function yardWall(k: Kit, site: Feature, grade: (x: number, z: number) => number
         for (let i = 1; i < 8; i++) k.box(l + (i * d) / 8, g + 0.95, 0.034, 0.014, 1.84, 0.01, '#0f1011')
         panel(k, x, g + 1.45, 0.036, 0.3, 0.2, '#dcdcd6')
       } else {
-        for (let i = 0; i < 7; i++) k.box(l + 0.07 + (i * (d - 0.14)) / 6, g + 0.88, 0, 0.07, 1.62, 0.025, '#a9cba4')
+        for (let i = 0; i < 7; i++)
+          k.box(l + 0.07 + (i * (d - 0.14)) / 6, g + 0.88, 0, 0.07, 1.62, 0.025, '#a9cba4')
         for (const v of [0.35, 1.35]) k.box(x, g + v, -0.03, d, 0.09, 0.03, '#a9cba4')
       }
     }

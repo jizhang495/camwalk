@@ -1,5 +1,6 @@
 import type { Kit } from '../kit'
 import { length, yawOf } from '../streetPlan'
+import { bistro, lining } from './displayJoinery'
 import type { BuildingDetail } from './types'
 
 // The entrance is on the Mill Pond return beside the bridge steps. The
@@ -69,18 +70,92 @@ function sideDoor(k: Kit) {
   for (const y of [0.445, 0.403, 0.361]) k.box(0, y, 0.329, 0.39, 0.012, 0.008, '#d1c7bc')
 }
 
+// The bridge landing is almost a storey above the terrace. Keep the
+// return room on that level, behind the two short edges meeting at the door.
+function bar(k: Kit) {
+  const oak = 'weatheredOak:#94633d',
+    brass = 'metal:#c69d62',
+    walnut = '#553329'
+  lining(k, 3.979, 3.074, 6.379, '#8a755c', 'weatheredOak:#794f32')
+  // From the bridge, the long return over the table fills the view.
+  // Continue the dark pub joinery and hang a pair of crossed rowing oars.
+  k.at(1.948, 0, -2.196, -Math.PI / 2, () => {
+    k.box(0, 0.541, 0.021, 4.291, 1.082, 0.04, '#35534b')
+    k.box(0, 1.101, 0.05, 4.32, 0.074, 0.107, oak)
+    for (let i = -4; i <= 4; i++) k.box(i * 0.47, 0.533, 0.051, 0.047, 1.066, 0.025, '#48665a')
+    k.box(0, 1.912, 0.044, 2.264, 1.208, 0.081, walnut)
+    k.box(0, 1.912, 0.09, 2.17, 1.112, 0.016, brass)
+    k.box(0, 1.912, 0.104, 2.144, 1.086, 0.016, '#28403b')
+    for (const s of sides) {
+      const z = 0.181 + s * 0.026
+      k.rod(-0.918 * s, 1.558, z, 0.794 * s, 2.218, z, 0.019, '#d3ac6d', 6)
+      k.box(0.76 * s, 2.204, z, 0.421, 0.133, 0.036, lime, 0, 0, s * 0.368)
+      k.box(0.848 * s, 2.238, z + 0.021, 0.061, 0.134, 0.009, '#8d4232', 0, 0, s * 0.368)
+      const x = 1.592 * s
+      k.box(x, 1.965, 0.035, 0.13, 0.321, 0.061, brass)
+      k.box(x, 1.913, 0.137, 0.047, 0.039, 0.16, brass)
+      k.cyl(x, 2.027, 0.207, 0.094, 0.13, 0.201, 'light:#ffce86', 8)
+    }
+  })
+  k.at(1.217, 0, -1.574, Math.PI / 2, () => bistro(k, oak, '#894936'))
+  k.box(-1.604, 0.261, -1.93, 0.62, 0.522, 2.353, walnut)
+  k.box(-1.816, 0.713, -1.93, 0.213, 0.742, 2.353, '#35534b')
+  for (let i = -1; i <= 1; i++) k.box(-1.527, 0.531, -1.93 + 0.78 * i, 0.514, 0.093, 0.76, '#48665a')
+  k.box(-0.086, 0.547, -4.738, 3.341, 1.094, 0.681, walnut)
+  k.box(-0.086, 1.128, -4.738, 3.486, 0.068, 0.816, oak)
+  k.rod(-1.752, 0.197, -4.21, 1.571, 0.197, -4.21, 0.03, brass)
+  for (let i = -2; i <= 2; i++) {
+    const x = i * 0.698 - 0.086
+    k.box(x, 0.552, -4.383, 0.598, 0.768, 0.04, oak)
+    k.box(x, 0.552, -4.352, 0.517, 0.677, 0.033, walnut)
+    k.rod(x, 0.197, -4.421, x, 0.197, -4.21, 0.023, brass)
+    k.cyl(x, 1.357, -4.61, 0.033, 0.052, 0.389, brass, 8)
+    k.cyl(x, 1.496, -4.543, 0.097, 0.097, 0.057, i % 2 ? '#8d4232' : '#e2c283', 10, Math.PI / 2)
+    k.rod(x, 1.367, -4.638, x, 1.301, -4.78, 0.021, brass, 6)
+    k.rod(x, 1.54, -4.61, x, 1.738, -4.534, 0.031, iron, 8)
+  }
+  k.box(0, 1.328, -6.281, 3.633, 2.646, 0.096, walnut)
+  for (let j = 0; j < 3; j++) {
+    const y = 0.885 + j * 0.416
+    k.box(0, y, -6.081, 3.568, 0.041, 0.327, oak)
+    for (let i = -7; i <= 7; i++) {
+      const x = i * 0.223
+      const tint = ['#6a4728', '#344939', '#b36c32', '#51413e'][(j + i + 7) % 4]
+      k.cyl(x, y + 0.142, -6.054, 0.061, 0.065, 0.242, tint, 7)
+      k.cyl(x, y + 0.313, -6.054, 0.031, 0.031, 0.101, tint, 7)
+      k.box(x, y + 0.136, -5.994, 0.094, 0.094, 0.012, i % 2 ? '#deb26d' : lime)
+    }
+  }
+  k.sign(0, 2.381, -6.222, 2.678, 0.339, 'THE ANCHOR', 'transparent', '#dec185', 0, {
+    font: 'Georgia',
+    border: false,
+  })
+  for (const x of [-1.22, 0, 1.22]) {
+    k.cyl(x, 2.626, -3.719, 0.013, 0.013, 0.892, brass, 6)
+    k.cyl(x, 2.125, -3.719, 0.064, 0.215, 0.158, '#2b5048', 10)
+    k.cyl(x, 2.042, -3.719, 0.196, 0.196, 0.021, 'light:#ffce86', 10)
+  }
+}
+
 function entrance(k: Kit) {
   // Double doors centred on n1769222811, with a transom and glazed sidelights.
-  k.box(0, 1.418, 0.025, 3.26, 2.86, 0.103, frame)
-  k.box(0, 2.532, 0.096, 3.06, 0.454, 0.052, glass)
+  const pane = 'plateGlass:#c0ccca',
+    timber = '#bca98d'
+  k.at(0, 0.105, 0, 0, () => bar(k))
+  k.box(0, 2.794, 0.025, 3.26, 0.096, 0.103, frame)
+  k.box(0, 2.532, 0.096, 3.06, 0.454, 0.012, pane)
   for (const s of sides) {
+    k.box(s * 1.58, 1.417, 0.025, 0.109, 2.86, 0.103, frame)
     k.box(s * 1.527, 1.43, 0.111, 0.122, 2.86, 0.076, edge)
     k.box(s * 0.805, 1.426, 0.111, 0.086, 2.85, 0.081, edge)
-    k.box(s * 1.16, 1.528, 0.108, 0.598, 1.407, 0.05, glass)
-    k.box(s * 1.16, 0.442, 0.099, 0.62, 0.685, 0.084, '#d5cdbd')
+    k.box(s * 1.16, 1.528, 0.108, 0.63, 1.407, 0.012, pane)
+    k.box(s * 1.16, 0.442, 0.099, 0.64, 0.685, 0.084, '#d5cdbd')
     k.box(s * 1.16, 0.791, 0.149, 0.72, 0.083, 0.12, edge)
-    k.box(s * 0.385, 1.148, 0.101, 0.749, 2.244, 0.085, '#bca98d')
-    k.box(s * 0.385, 1.518, 0.151, 0.589, 1.333, 0.026, glass)
+    k.box(s * 0.385, 0.421, 0.101, 0.749, 0.862, 0.085, timber)
+    k.box(s * 0.385, 2.216, 0.101, 0.749, 0.074, 0.085, timber)
+    for (const u of [0.046, 0.717]) k.box(s * u, 1.518, 0.101, 0.094, 1.34, 0.085, timber)
+    k.box(s * 0.385, 1.518, 0.131, 0.589, 1.333, 0.012, pane)
+    for (const y of [0.939, 1.261]) k.box(s * 0.078, y, 0.169, 0.043, 0.038, 0.061, 'metal:#c3a05d')
     k.box(s * 0.385, 0.44, 0.146, 0.556, 0.529, 0.03, '#98846c')
     k.box(s * 0.385, 0.44, 0.167, 0.487, 0.451, 0.02, '#bca98d')
     k.cyl(s * 0.078, 1.1, 0.2, 0.023, 0.023, 0.37, 'metal:#c3a05d')
@@ -88,6 +163,8 @@ function entrance(k: Kit) {
   }
   k.box(0, 2.267, 0.118, 3.18, 0.092, 0.109, edge)
   k.box(0, 2.943, 0.086, 3.31, 0.28, 0.22, lime)
+  // Turn the plaster back to the two door jambs, hiding the ends of the lining.
+  for (const s of sides) k.box(1.823 * s, 1.554, 0.036, 0.432, 3.119, 0.046, lime)
   k.box(0, 0.05, 0.128, 1.644, 0.11, 0.283, iron)
 }
 
@@ -153,6 +230,10 @@ export default {
   roofRise: 0,
   roof: slate,
   wall: lime,
+  shopOpenings: [
+    { from: [-130.68, 228.42], to: [-129.35, 230.16], head: 2.819, span: [0.268, 1] },
+    { from: [-129.35, 230.16], to: [-127.93, 232.03], head: 2.819, span: [0, 0.683] },
+  ],
   facade() {
     return true
   },

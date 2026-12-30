@@ -3,6 +3,7 @@ import { plot, rect, shop, side } from '../regional/fitzroyParts'
 import { brick, cover, deck, facing, glazing, light, otherWalls, piers, Roof, row, soffit, tile, wall, type Deck } from '../regional/fitzroySouthParts'
 import { pitch, plate } from '../regional/magdaleneRiver'
 import { strip } from '../regional/wallFrame'
+import { each, itech } from './fitzSouthRetail'
 import type { BuildingDetail } from './types'
 
 // 32 and 34 Fitzroy Street, 1980s: a tiled pent roof over two shop fronts, a
@@ -65,8 +66,10 @@ const model: BuildingDetail = {
       // Shop fronts between brick piers, the east one in dark painted timber.
       piers(k, [[0, 0.6], [4.9, 5.5], [11.55, w]], base, head + 0.1, brick, 0.5)
       k.box(w / 2, head + 0.12, -0.26, w, 0.3, 0.5, timber)
-      shop(k, { l: 0.6, r: 4.9, goods: 'home', trim: plum, door: [2.75, 1.1] }, grade, head - 0.02, 4)
-      shop(k, { l: 5.5, r: 11.55, goods: 'shelves', trim: black, door: [7, 1.6] }, grade, head - 0.02, 9)
+      shop(k, { l: 0.6, r: 4.9, goods: 'clear', clearDoor: true, trim: plum, door: [2.75, 1.1] }, grade, head - 0.02, 4)
+      shop(k, { l: 5.5, r: 11.55, goods: 'clear', clearDoor: true, trim: black, door: [7, 1.6] }, grade, head - 0.02, 9)
+      each(k, p)
+      itech(k, p)
       k.box(2.75, 3.03, -0.06, 4.3, 0.55, 0.12, plum)
       k.box(8.52, 3.03, -0.06, 6.05, 0.55, 0.12, black)
 

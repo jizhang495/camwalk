@@ -1,0 +1,80 @@
+{
+  "id": "commons-177606007",
+  "url": "https://commons.wikimedia.org/wiki/File:Closed_Argos,_Fitzroy_Street_-_geograph.org.uk_-_8158614.jpg",
+  "page": 177606007,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8158614"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2020-08-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "4769898860e9c7b5eb67866914ba8c7aaf6d9acceb0585cffc2caf6008e37f6b",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Closed_Argos%2C_Fitzroy_Street_-_geograph.org.uk_-_8158614.jpg/960px-Closed_Argos%2C_Fitzroy_Street_-_geograph.org.uk_-_8158614.jpg",
+  "width": 960,
+  "height": 653,
+  "views": {
+    "shop-windows-05/joud-restaurant-110": {
+      "name": "Joud Restaurant, 10 Fitzroy Street",
+      "targets": [
+        "w93900073"
+      ],
+      "cameraBlock": "B505",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [849.68,-300.9],
+        "view": [849.65,-292.74],
+        "heading": 180.21064529915517,
+        "pitch": 0,
+        "vfov": 62.03726630278294,
+        "zoom": 1.2761063401444288,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 7.315124896168712
+      },
+      "captures": [
+        {
+          "version": "initial-angle",
+          "sha256": "cfd890fb997dd1c3be4b09952a4659b7bc445d0d04a4eb775917c9d00ba3a4dd",
+          "at": "2026-12-30T22:42:31.155Z",
+          "absoluteEye": 7.360812430113558,
+          "view": {
+            "pos": [853.457,-299.968],
+            "view": [852.838,-293.059],
+            "pitch": 0,
+            "zoom": 1.359998516209479
+          }
+        },
+        {
+          "version": "after",
+          "sha256": "e2ba92acf326bfb36888f5cb22749a32844fc5f051dc07f155cc9adeb8d13b46",
+          "at": "2026-12-30T22:50:16.889Z",
+          "absoluteEye": 7.360812430113558,
+          "view": {
+            "pos": [853.457,-299.968],
+            "view": [852.838,-293.059],
+            "pitch": 0,
+            "zoom": 1.359998516209479
+          }
+        },
+        {
+          "version": "before",
+          "sha256": "6b3d1da5ba8fcc6ad7f91d2715c7012a7a671a238be6e0f910d2089f5d766604",
+          "elevation": 5.635124896168712,
+          "at": "2026-12-30T23:39:21.209Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "0603d66d8fca8409fd0d0dfa4b19e99cbd8856d0b88e8eecef529dc34dacfe31",
+          "elevation": 5.635124896168712,
+          "at": "2026-12-30T23:49:14.385Z"
+        }
+      ],
+      "review": {
+        "observation": "The street photograph predates Joud. The estimated restaurant layout places a screened mezze counter between green banquettes with brass diamond inlays along the sloping walls."
+      }
+    }
+  }
+}

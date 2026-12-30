@@ -1,0 +1,107 @@
+{
+  "id": "commons-171497877",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_Market_Place_-_geograph.org.uk_-_8005736.jpg",
+  "page": 171497877,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8005736"
+  ],
+  "photographer": "John Sutton",
+  "date": "2025-03-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "3e01180cd1dbe1f8e3b9550c42799d014e18a2becf184ffae8bd169e047d6a70",
+  "width": 640,
+  "height": 640,
+  "views": {
+    "shop-windows-05/franco-manca-213": {
+      "name": "Franco Manca, 15 Market Hill",
+      "targets": [
+        "w1288730360"
+      ],
+      "cameraBlock": "B509-U1",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "Market stalls obscure the ground floor of the distant row.",
+      "camera": {
+        "pos": [106.39,-192.631],
+        "view": [108.455,-197.265],
+        "heading": 24.018677028377738,
+        "pitch": 0.028,
+        "vfov": 60.035616693596026,
+        "zoom": 1.3280958577058686,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.38901256814599
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cc516daa29ad10ceacf212370914e1ac292a71105e194c06df3363512cbf8c60",
+          "elevation": 3.7090125681459902,
+          "at": "2026-12-30T22:39:10.258Z"
+        },
+        {
+          "version": "after",
+          "sha256": "fc27da0c8b1c7f406e1489981cfdaf5600c9dc885b0ae7eada1760acd2f8d019",
+          "elevation": 3.7090125681459902,
+          "at": "2026-12-30T22:46:36.458Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "37c0181912762c3c9ebcd6b4b66c4dab0e19a95eef43b5c75102b13e3b91bc97",
+          "elevation": 3.7090125681459902,
+          "at": "2026-12-30T23:45:35.041Z"
+        }
+      ],
+      "review": {
+        "observation": "Market stalls obscure much of the square frontage. The Rose Crescent awnings and cream glazing bars wrap around a chamfered entrance. Bottle shelves line the angled wall of a single dining room with a domed oven and laid tables. The room layout and door fittings are estimates."
+      }
+    },
+    "shop-windows-05/costa-coffee-217": {
+      "name": "Costa Coffee, 14 Market Hill",
+      "targets": [
+        "w212711605"
+      ],
+      "cameraBlock": "B516",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "Market stalls obscure the ground floor of the distant row.",
+      "camera": {
+        "pos": [120,-195.5],
+        "view": [116.92,-200.62],
+        "heading": 328.9704618900409,
+        "pitch": 0.043,
+        "vfov": 51.746257286795505,
+        "zoom": 1.5821355457901758,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.415058120388334
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bdf8c8493569b51e4f3cfbe94bffbfb028c4488776b71d8b3460d38d681253ff",
+          "elevation": 3.7350581203883344,
+          "at": "2026-12-30T22:39:11.823Z"
+        },
+        {
+          "version": "after",
+          "sha256": "e7cec8780c417a8ddad28953f4bcff3a2c0f6b74f90b6857c491312bb50f32c0",
+          "elevation": 3.7350581203883344,
+          "at": "2026-12-30T22:46:38.091Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "8b1b4fbefd9479f20c2e4bf0d623b2b8ee263f4aa923d03314d2acc91ee28dec",
+          "elevation": 3.7350581203883344,
+          "at": "2026-12-30T23:45:36.679Z"
+        }
+      ],
+      "review": {
+        "observation": "The square photograph shows Costa’s fascia and divided windows. A fitted coffee shelf follows the wall beside Franco Manca, opposite prints above a burgundy dado. The espresso machine, grinder, pastries and seating are an estimated fit for the tapering room."
+      }
+    }
+  }
+}

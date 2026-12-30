@@ -3,6 +3,8 @@ import { plot, rect, side } from '../regional/fitzroyParts'
 import { deck, light, wall } from '../regional/fitzroySouthParts'
 import { toward } from '../regional/fitzroySouthPlan'
 import { pitch, plate } from '../regional/magdaleneRiver'
+import { newsagent } from './fitzSouthGrocers'
+import { pane } from './fitzSouthRooms'
 import type { BuildingDetail } from './types'
 import { aqua, brick, colonnade, corner, crown, head, high, joint, lantern, mullion, panels, roofline, stone } from './w93900073'
 
@@ -33,10 +35,11 @@ const model: BuildingDetail = {
         k.box(w / 2, 4.34, 0.04, w, 0.05, 0.05, joint)
         crown(k, 0, from)
       })
-      colonnade(k, p, [2.7], 0, 2.9, { 1: 1.6 })
+      colonnade(k, p, [2.7], 0, 2.9, { 1: 1.6 }, 0)
       const start: Vec2 = [2.9, 0]
-      corner(k, p, start, r[1], 2, w)
-      corner(k, p, r[1], turn, 2, w)
+      corner(k, p, start, r[1], 2, w, pane)
+      corner(k, p, r[1], turn, 2, w, pane)
+      newsagent(k, p, turn)
       lantern(k, [[from, 0], r[1], turn], [2, 2])
       wall(k, turn, r[2], base, head, brick)
       wall(k, r[1], r[2], head, top, brick)

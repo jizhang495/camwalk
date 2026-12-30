@@ -1,0 +1,61 @@
+{
+  "id": "commons-150497386",
+  "url": "https://commons.wikimedia.org/wiki/File:Lakeland_-_Sidney_Street_-_geograph.org.uk_-_6499365.jpg",
+  "page": 150497386,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6499365"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2017-08-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "3b7fc52a64afd273adb62d25ac7905ffd2ba9c73c995b5b9ec484626a4eee2d5",
+  "width": 960,
+  "height": 1280,
+  "views": {
+    "shop-windows-05/lakeland-537": {
+      "name": "Lakeland, 52 Sidney Street",
+      "targets": [
+        "w1288648567"
+      ],
+      "cameraBlock": "B473",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [193.865,-305.095],
+        "view": [190.382,-299.559],
+        "heading": 212.1762402520057,
+        "pitch": 0.132,
+        "vfov": 63.96381588969621,
+        "zoom": 1.2288431423613018,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.214687506258487
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "afe63ef695b1a745c6fad149d3626858b1b750b7db16c1347d43cb9a3f66b1cf",
+          "elevation": 3.5346875062584875,
+          "at": "2026-12-30T22:39:35.791Z"
+        },
+        {
+          "version": "after",
+          "sha256": "913b84b1b5cf4273dd554782e1c73b772945946fe7bcade3c5ae8e44e4ed8094",
+          "elevation": 3.5346875062584875,
+          "at": "2026-12-30T22:47:04.047Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "f20880ab2c58a81e6e1a38c57f06467e40b2f51751254159e007ef3e8de7ddf6",
+          "elevation": 3.5346875062584875,
+          "at": "2026-12-30T23:46:01.100Z"
+        }
+      ],
+      "review": {
+        "observation": "Yellow reveals and round decals frame two Lakeland displays. The right case has fruit pitchers and tumblers, the left mixers and pans. The stock, raked shelving and rear till are estimates. The frosted recess remains separate."
+      }
+    }
+  }
+}

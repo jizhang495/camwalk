@@ -1,5 +1,7 @@
 {
-  "assessment": { "interior": "partial" },
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Iris & Violet",
@@ -24,18 +26,28 @@
       "address": "16 St Edward’s Passage",
       "source": "https://www.gdavidbookseller.com/contact",
       "windows": "The 2012 photograph by an unnamed photographer, © SlimVirgin, https://commons.wikimedia.org/wiki/File:David%27s_bookshop,_St_Edward%27s_Passage,_Cambridge.JPG shows the left sash, four tiers of books and a panelled entrance between cases. John Sutton’s https://www.geograph.org.uk/photo/3765555 and https://www.gdavidbookseller.com/ show the extended awning. The shop gallery includes October 2020 views of the timber cases, blue carpet, globe pendants, loose prints and books on the sill. The 1972 listing for 15A and 16 confirms the solid four-panel door, its moulded surround with dentils, a single and a paired sash. See https://historicengland.org.uk/listing/the-list/list-entry/1331916. The blue double doors on the short return are separate. The display uses the extended awning and open cases from the shop photographs, while the 2012 view shows them folded and shuttered. Room depth, rear alcove, counter, individual books and prints are estimates."
+    },
+    {
+      "name": "BOSS",
+      "address": "30 Market Hill",
+      "source": "https://commons.wikimedia.org/wiki/File:Boss_-_Market_Square_-_geograph.org.uk_-_5293045.jpg"
     }
   ],
   "issues": [
     "Shop widths, the service opening along the passage and display layouts are estimates. The map pins record premises rather than measured doorways.",
-    "The turret, dormers and local eaves are inferred from the council appraisal, cross-square photographs and the roof survey. The shared outline includes the much lower buildings at the churchyard."
+    "The turret, dormers and local eaves are inferred from the council appraisal, cross-square photographs and the roof survey. The shared outline includes the much lower buildings at the churchyard.",
+    "BOSS — The 2017 Market Square photograph shows a projecting black blade, the two-line fascia, grouped mannequins and an amber light box. The closed single glass leaf faces the square. The plinth, rails, ceiling tracks and extent of the floor around the corner are estimates.",
+    "Anthropologie — Paired glazed leaves open the view towards pottery, hanging shades, dresses, round mirrors and wall rails on Market Hill. The 2024 reference covers the Peas Hill return. The Market Hill fittings, stock and depth of both rooms are estimates.",
+    "Iris & Violet — The neighbouring Sahara photograph shows the violet eye, long floral sprays and potted greenery at Iris & Violet. The brass door pulls, knitwear, clothing rails and rose-coloured till desk behind the glass are estimates."
   ],
   "lastVerified": "2026-12-29",
   "photoViews": [
+    "commons-136237661#shop-windows-05/boss-381",
     "commons-143707888#entrances/en-passage-4x",
     "commons-143707888#entrances/en-passage-door",
     "commons-143707888#entrances/en02",
     "commons-143707888#entrances/en02-east",
+    "commons-163849818#shop-windows-05/iris-violet-383",
     "commons-170528716#finishes/peas-reverse",
     "commons-170528716#finishes/peashill",
     "commons-170528716#finishes/peashill-4x",
@@ -43,6 +55,7 @@
     "commons-170528716#landmarks/peashill",
     "commons-170528716#landmarks/peashill-1x",
     "commons-170528716#landmarks/peashill-4x",
+    "commons-170528716#shop-windows-05/anthropologie-382",
     "commons-23351531#shop-windows/g-david",
     "ref-6d4fc2cdcf84486a#shop-windows/g-david-awning",
     "ref-f714cdb826432176#shop-windows/g-david-inside"

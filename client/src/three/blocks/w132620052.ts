@@ -22,7 +22,7 @@ import {
 } from '../regional/cromwellShops'
 import { rearRooms } from '../regional/cromwellShopsPlan'
 import { facing, slope } from '../regional/planBlocks'
-import { newsagents } from './cromwellDisplays'
+import { newsagents, wardrobe, takeaway } from './cromwellDisplays'
 import type { BuildingDetail } from './types'
 
 // 23 to 29 Cromwell Road. Signs, colours and windows as on 17 January 2025, see cromwellShops.ts.
@@ -75,6 +75,7 @@ const shops: Shop[] = [
   },
   {
     from: 12.12,
+    room: wardrobe,
     to: 18.1,
     pier: '#e8e7e1',
     board: '#eceae4',
@@ -89,6 +90,7 @@ const shops: Shop[] = [
   },
   {
     from: 18.16,
+    room: takeaway,
     to: 24.2,
     pier: '#aeb1b0',
     board: '#c0282d',
@@ -99,7 +101,7 @@ const shops: Shop[] = [
       { kind: 'pane', from: 18.6, to: 20.55 },
       { kind: 'door', from: 20.55, to: 21.55, paint: '#efefec' },
       { kind: 'pane', from: 21.55, to: 22.5 },
-      { kind: 'door', from: 23.05, to: 23.85, paint: '#2d3235' },
+      { kind: 'door', from: 23.05, to: 23.85, paint: '#2d3235', privateDoor: true },
     ],
   },
 ]
@@ -158,9 +160,9 @@ const parade: BuildingDetail = {
         openings: holes(windows),
         detail: () => {
           for (const one of windows) pane(k, one)
-          // Open only the newsagent’s two cases and the door between them.
+          // Retain the backing to the office, stair and solid sections only.
           k.box(wide / 2, base / 2, -0.55, wide - 0.04, -base, 0.3, '#3b3734')
-          for (const [a, b] of [[0.02, 2.4], [5.9, wide - 0.02]])
+          for (const [a, b] of [[0.02, 2.4], [5.9, 12.5], [17.9, 18.6], [22.5, wide - 0.02]])
             k.box((a + b) / 2, 1.3, -0.55, b - a, 2.6, 0.3, '#3b3734')
           for (const x of [0.045, 6.05, 12.09, 18.13, 24.19]) k.box(x, (2.62 + base) / 2, -0.17, 0.06, 2.62 - base, 0.38, '#8d8f8c')
           for (const x of [6.05, 18.13]) pipe(k, x, e - 0.2)

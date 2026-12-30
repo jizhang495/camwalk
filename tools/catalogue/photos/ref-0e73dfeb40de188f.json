@@ -1,0 +1,50 @@
+{
+  "id": "ref-0e73dfeb40de188f",
+  "url": "https://camra.org.uk/pubs/geldart-cambridge-131489",
+  "views": {
+    "shop-windows-05/the-geldart-389": {
+      "name": "The Geldart, 1 Ainsworth Street",
+      "targets": [
+        "w67665889"
+      ],
+      "cameraBlock": "B563",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1699.96,30.23],
+        "view": [1694.71,34.05],
+        "heading": 233.95965055815685,
+        "pitch": 0.052,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 10.197906318306924
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "84d1cbd89edb8d61183884f55e9fa1b01d60ece3e34b842a6de07a3705188e82",
+          "elevation": 8.517906318306924,
+          "at": "2026-12-30T22:43:10.679Z"
+        },
+        {
+          "version": "after",
+          "sha256": "98965b1e4e7117386f650faa86c9b2588b0ca682da8cf39159368b60c87c9888",
+          "elevation": 8.517906318306924,
+          "at": "2026-12-30T22:50:57.464Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "ff0cd24c146a54364529accd80bb1635fa3b9e1bff0e964b2e3c614e9714c856",
+          "elevation": 8.517906318306924,
+          "at": "2026-12-30T23:44:10.567Z"
+        }
+      ],
+      "review": {
+        "observation": "The glazed corner leaves and gathered nets reveal a glass piano, handpumps, dining tables and record sleeves. The room follows the modelled splay. Placement and furnishings are estimates."
+      }
+    }
+  }
+}

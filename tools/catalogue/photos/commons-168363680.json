@@ -51,6 +51,51 @@
       "review": {
         "observation": "Two stocked aisles lead to a postal counter with a parcel on the scale, a glazed screen and mail sorting shelves. The 2017 front, ATM and post signs remain. Shop layout inferred."
       }
+    },
+    "shop-windows-05/attention-2-detail-527": {
+      "name": "Attention 2 Detail, 4A Vinery Way",
+      "targets": [
+        "w133033442"
+      ],
+      "cameraBlock": "B610",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The photograph shows an earlier hairdresser beside Vinery Store.",
+      "camera": {
+        "pos": [2452.66,271.9],
+        "view": [2455.98,275.16],
+        "heading": 134.47756056304024,
+        "pitch": 0.026,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.82206236600876
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cc10182e769a344463d2db097f72c421e735d0019ae2ec10a958ca9dccf01aab",
+          "elevation": 4.14206236600876,
+          "at": "2026-12-30T22:43:19.553Z"
+        },
+        {
+          "version": "after",
+          "sha256": "d67c0eb70e502f7c84cf329b325707f43bd66372fc26187806e000fafb67025d",
+          "elevation": 4.14206236600876,
+          "at": "2026-12-30T22:51:08.711Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "5ad3df66cf75f2f111779a10851d4808df1e97bfa5c668aac4aadfc103645d8e",
+          "elevation": 4.14206236600876,
+          "at": "2026-12-30T23:51:12.689Z"
+        }
+      ],
+      "review": {
+        "observation": "Pale lower window bands follow the 2017 salon frontage. Two swivel chairs, lighted mirrors, towel trolley and side bench suggest a later barber layout. Fittings and positions are estimated."
+      }
     }
   }
 }

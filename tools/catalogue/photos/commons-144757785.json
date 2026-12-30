@@ -50,6 +50,49 @@
       "review": {
         "observation": "Recessed entrance and the grey-framed window from the 2019 view. The waiting bench, paired styling chairs and ceramic washbasin are estimated."
       }
+    },
+    "shop-windows-05/admiral-82": {
+      "name": "Admiral, 50 Burleigh Street",
+      "targets": [
+        "w1037950898"
+      ],
+      "cameraBlock": "B483",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The dark Admiral frontage lies beyond the hair salon in the 2019 view.",
+      "camera": {
+        "pos": [1090.215,-183.072],
+        "view": [1080.719,-186.206],
+        "heading": 288.2646310880999,
+        "pitch": 0.01261,
+        "vfov": 56.794181302276186,
+        "zoom": 1.4193138294273033,
+        "viewSize": [960,640],
+        "eyeY": 10.008822066545486
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2601429dc5702f06b15b90449e045a27d1d338d19b58dbf0ede894a57970db49",
+          "absoluteEye": 10.008822066545486,
+          "at": "2026-12-30T22:52:34.238Z"
+        },
+        {
+          "version": "after",
+          "sha256": "c184dc9f83c368605e82683bad374c8239fee1eddbe2405b382ae7383bca705d",
+          "absoluteEye": 10.008822066545486,
+          "at": "2026-12-30T22:54:02.475Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "77ea15d5dabfab9bf02bd676e4cac8833ce591d8384d667aba0fb9111c08f0e8",
+          "absoluteEye": 10.008822066545486,
+          "at": "2026-12-30T23:48:43.858Z"
+        }
+      ],
+      "review": {
+        "observation": "The navy fascia and double doors follow the 2019 photograph. Static machines and seats suggest the gaming floor. A coffee dispenser and cups on the side counter illustrate the venue’s refreshments. Layout estimated."
+      }
     }
   }
 }

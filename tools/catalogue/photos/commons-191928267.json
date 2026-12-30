@@ -1,0 +1,60 @@
+{
+  "id": "commons-191928267",
+  "url": "https://commons.wikimedia.org/wiki/File:16_Market_Hill_Cambridge_CB2_3NR.jpg",
+  "page": 191928267,
+  "photographer": "Spudgun67",
+  "date": "2026-04-06",
+  "licence": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "licenceName": "CC0",
+  "sha256": "7af714b8d1640cd9cf93192ba5e82fc733d85374031a40e1cb0b239a2cc91e9f",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/16_Market_Hill_Cambridge_CB2_3NR.jpg/960px-16_Market_Hill_Cambridge_CB2_3NR.jpg",
+  "width": 960,
+  "height": 1280,
+  "views": {
+    "shop-windows-05/barbour-216": {
+      "name": "Barbour, 16 Market Hill",
+      "targets": [
+        "w13864148"
+      ],
+      "cameraBlock": "B509-U1",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The 2026 view shows the corner at Rose Crescent.",
+      "camera": {
+        "pos": [99.081,-182.88],
+        "view": [96.68,-187.3],
+        "heading": 331.48863013412495,
+        "pitch": 0.035,
+        "vfov": 62.74737106711606,
+        "zoom": 1.258382640975756,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.413256240904332
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "63266a6ee73ac1dd8c43b5673519a8970de1660e66365b1489268a110ca9d774",
+          "elevation": 3.733256240904332,
+          "at": "2026-12-30T22:39:08.784Z"
+        },
+        {
+          "version": "after",
+          "sha256": "ca8788f9a534232434fa15208c82e80fd5921a55eff317d0866343b742de2553",
+          "elevation": 3.733256240904332,
+          "at": "2026-12-30T22:46:34.829Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "14418bd3f0b16d23986a2f2fa05f54445cbf6d425175302cf48237020ff23ed9",
+          "elevation": 3.733256240904332,
+          "at": "2026-12-30T23:45:33.510Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2026 photograph shows a glazed corner entrance, dark lettering on stone and display windows along Rose Crescent. Waxed jackets with cord collars and brass snaps face both streets. Coat rails, folding tables and shelf positions in the shared corner room are estimates."
+      }
+    }
+  }
+}

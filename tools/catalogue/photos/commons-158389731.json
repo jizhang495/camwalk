@@ -1,0 +1,62 @@
+{
+  "id": "commons-158389731",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Cambridge_Blue,_Gwydir_Street_-_geograph.org.uk_-_7258821.jpg",
+  "page": 158389731,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7258821"
+  ],
+  "photographer": "John Sutton",
+  "date": "2022-08-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "617e4acc7631c7e80217272c5030a6f366a62261f7ca630f1c347ea3f19bb9aa",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/The_Cambridge_Blue%2C_Gwydir_Street_-_geograph.org.uk_-_7258821.jpg/960px-The_Cambridge_Blue%2C_Gwydir_Street_-_geograph.org.uk_-_7258821.jpg",
+  "width": 960,
+  "height": 1200,
+  "views": {
+    "shop-windows-05/the-cambridge-blue-386": {
+      "name": "The Cambridge Blue, 85 Gwydir Street",
+      "targets": [
+        "w108166186"
+      ],
+      "cameraBlock": "B574",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1494,184.6],
+        "view": [1487.4,179.5],
+        "heading": 307.6942404666895,
+        "pitch": 0.159,
+        "vfov": 61.57185375172949,
+        "zoom": 1.2879221395902103,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 9.69625006198883
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9eed93945df3a9ad529a85ee3535525129f911a6a9a6f4ef990bd54fdd211261",
+          "elevation": 8.01625006198883,
+          "at": "2026-12-30T22:42:42.173Z"
+        },
+        {
+          "version": "after",
+          "sha256": "d82a31bbcec762e453b3c6de7ed92b5a58c7797a30be2db1e715e61e806bceb3",
+          "elevation": 8.01625006198883,
+          "at": "2026-12-30T22:50:28.728Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "b90ded8cb73a3d6f43c2d99c34b91eb8c981e494dcde9466cf30b41f38589251",
+          "elevation": 8.01625006198883,
+          "at": "2026-12-30T23:44:08.171Z"
+        }
+      ],
+      "review": {
+        "observation": "A mirror recalling the former Dewdrop Inn name hangs between two lamps over the rear bench. Brewery plaques and hand pumps line opposite sides of the bar behind the four maroon sashes. The furnishings and positions are inferred."
+      }
+    }
+  }
+}

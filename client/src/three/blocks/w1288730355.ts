@@ -1,5 +1,7 @@
 import type { Kit } from '../kit'
 import type { BuildingDetail } from './types'
+import { counter, lining, shelves } from './displayJoinery'
+import { clothesRail, foldedTable } from './marketStreetDisplays'
 import { marketSash } from './marketJoinery'
 
 // White-painted four-storey pair. The right-hand unit has 7.3 m gross
@@ -35,9 +37,8 @@ function upstairs(k: Kit, w: number, gifts: boolean) {
 }
 
 function doors(k: Kit, w: number, paint: string) {
-  k.box(0, 1.594, 0.046, w, 3.188, 0.107, 'shopWindow:#ded4c6')
   k.box(0, 0.086, 0.205, w, 0.171, 0.422, '#bebbb4')
-  k.box(0, 1.54, 0.121, 1.715, 2.977, 0.071, 'glass:#4c494b')
+  k.box(0, 1.54, 0.212, 1.715, 2.977, 0.009, 'plateGlass:#9ca8b4')
   for (const s of sides) {
     k.box(s * (w / 2 - 0.143), 1.559, 0.203, 0.286, 3.118, 0.421, paint)
     k.box(s * 0.871, 1.559, 0.196, 0.084, 3.118, 0.403, paint)
@@ -72,6 +73,23 @@ function souvenirs(k: Kit, width: number) {
   const w = 5.938
   const door = width - w
   doors(k, w, enamel)
+  k.at(0, 0.171, 0.124, 0, () => {
+    const oak = '#a6774c'
+    const colours = [navy, wine, white, '#7d8d97', '#202332']
+    lining(k, w - 0.482, 2.869, 5.866, '#e3d6be', '#ae845e')
+    k.at(-0.846, 0, -4.493, 0, () => counter(k, 2.947, navy, oak))
+    k.at(0.146, 0, -2.677, 0, () => foldedTable(k, 1.858, 0.787, oak, colours))
+    k.at(2.155, 0, -2.402, -Math.PI / 2, () => clothesRail(k, 3.11, colours))
+    k.at(-2.408, 0, -1.88, Math.PI / 2, () => shelves(k, 2.514, oak, [wine, white, navy, '#c8a254']))
+    // College scarves on a rear brass rail with gold hoop stripes.
+    k.box(0, 2.197, -5.639, 4.883, 0.049, 0.051, 'metal:#c39960')
+    for (let j = -6; j <= 6; j++) {
+      const x = j * 0.367
+      k.box(x, 1.654, -5.609, 0.281, 1.104, 0.064, colours[(j + 6) % 5])
+      for (const y of [1.198, 1.321, 1.939, 2.062])
+        k.box(x, y, -5.572, 0.281, 0.057, 0.012, j % 2 ? '#e2b858' : '#85a599')
+    }
+  })
   k.box(w / 2 + door / 2, 1.563, 0.147, door, 3.126, 0.319, enamel)
   for (const y of [0.848, 2.237]) {
     k.box(w / 2 + door / 2, y, 0.307, door - 0.264, 1.24, 0.063, trim)
@@ -82,6 +100,8 @@ function souvenirs(k: Kit, width: number) {
     const x = s * (w / 4 + 0.316)
     const span = w / 2 - 1.194
     k.box(x, 0.256, 0.243, span, 0.29, 0.29, enamel)
+    k.box(x, 1.695, 0.383, span, 2.612, 0.009, 'plateGlass:#96a6b5')
+    k.cyl(x, 2.763, 0.221, 0.016, 0.016, 0.489, enamel, 8)
     for (let i = 0; i < 3; i++) {
       const y = 0.419 + 0.273 * i
       k.box(x, y, 0.233, span, 0.046, 0.259, '#ceab81')
@@ -114,6 +134,7 @@ export default {
   id: 'w1288730355',
   name: 'Cambridge Gift Shop · 3–6 Market Street',
   view: [192.39, -230.01, 188.53, -238.55, 3.93],
+  shopOpenings: [{ from: [182.33, -235.71], to: [194.73, -241.39], span: [0.482, 0.883], head: 3.039 }],
   wall: 'stock:#fffdf7',
   roof: 'slate:#86858a',
   facade(k, { a, b, w, h }) {

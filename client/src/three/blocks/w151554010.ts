@@ -18,6 +18,7 @@ import {
 } from '../regional/trumpingtonRowParts'
 import { at, mix, opening, panel } from './botolphMasonry'
 import { band, gable, sash } from './cosinGables'
+import { lining } from './displayJoinery'
 import { shallowDisplay } from './shopDisplays'
 import type { BuildingDetail } from './types'
 
@@ -122,6 +123,95 @@ function rose(k: Kit, x: number) {
   k.ball(x, 3.96, 0.227, 0.055, 0.061, 0.042, '#bf4941')
 }
 
+// Window tables with leather settles and place settings. Leave a clear
+// aisle past the former white door and keep the passage to the south separate.
+function table(k: Kit, hide: string) {
+  const oak = 'weatheredOak:#995d36',
+    brass = 'metal:#b78c43'
+  k.box(0, 0.389, 0, 0.118, 0.778, 0.118, timber)
+  k.box(0, 0.03, 0, 0.638, 0.06, 0.54, timber)
+  k.box(0, 0.774, 0, 1.226, 0.068, 0.736, oak)
+  for (const s of [-1, 1]) {
+    k.box(s * 0.893, 0.22, 0, 0.612, 0.44, 0.845, timber)
+    k.box(s * 0.893, 0.478, 0, 0.628, 0.129, 0.871, hide)
+    k.box(s * 1.142, 0.768, 0, 0.139, 0.737, 0.876, hide, 0, 0, -s * 0.094)
+    for (const z of [-0.274, 0, 0.274])
+      k.box(s * 1.072, 0.839, z, 0.04, 0.55, 0.013, '#5c3227', 0, 0, -s * 0.094)
+    k.cyl(s * 0.384, 0.825, 0.061, 0.14, 0.117, 0.034, white, 12)
+    k.box(s * 0.384, 0.85, 0.061, 0.079, 0.018, 0.193, sign, 0, 0.242)
+    k.cyl(s * 0.331, 0.868, -0.192, 0.009, 0.009, 0.12, brass, 6)
+    k.cyl(s * 0.331, 0.965, -0.192, 0.052, 0.031, 0.104, 'glass:#90877c', 8)
+  }
+  k.cyl(0, 0.901, 0, 0.065, 0.065, 0.186, 'light:#ffc984', 8)
+  k.cyl(0, 2.303, 0, 0.011, 0.011, 0.671, brass, 6)
+  k.cyl(0, 1.935, 0, 0.112, 0.232, 0.211, sign, 10)
+  k.cyl(0, 1.824, 0, 0.212, 0.212, 0.025, 'light:#ffe4aa', 10)
+}
+
+function dining(k: Kit, floor: number) {
+  k.at((inn + last) / 2, floor, -0.14, 0, () =>
+    lining(k, last - inn - 0.201, 2.637, 5.578, '#bea07e', 'weatheredOak:#846048')
+  )
+  k.at(0, floor, 0, 0, () => {
+    k.box(24.245, 0.577, -5.619, 15.42, 1.154, 0.104, sign)
+    k.box(24.245, 1.146, -5.563, 15.42, 0.057, 0.143, '#885335')
+    for (const [i, x] of [19.94, 23.6, 30.25].entries()) {
+      k.at(x, 0, -1.235, 0, () => table(k, i === 1 ? '#40514c' : '#8b493c'))
+      k.at(x, 0, -4.233, 0, () => table(k, i === 1 ? '#8b493c' : '#40514c'))
+      // Brass compass roses on navy panels echo the star on the projecting sign.
+      k.box(x, 1.796, -5.598, 1.124, 0.918, 0.118, timber)
+      k.box(x, 1.796, -5.531, 1.038, 0.836, 0.027, sign)
+      for (let j = 0; j < 8; j++) {
+        const a = (Math.PI * j) / 4,
+          r = j % 2 ? 0.226 : 0.342
+        k.tri(
+          [x + 0.068 * Math.cos(a), 1.796 - 0.068 * Math.sin(a), -5.506],
+          [x + r * Math.sin(a), 1.796 + r * Math.cos(a), -5.506],
+          [x - 0.068 * Math.cos(a), 1.796 + 0.068 * Math.sin(a), -5.506],
+          'metal:#dda551'
+        )
+      }
+    }
+    for (const x of [18.18, 21.82, 25.26, 28.422]) {
+      k.box(x, 2.492, -2.897, 0.178, 0.29, 5.488, timber)
+      k.box(x, 1.272, -5.43, 0.184, 2.544, 0.181, timber)
+    }
+    k.box(26.847, 0.48, -4.951, 2.412, 0.96, 0.719, '#653629')
+    k.box(26.847, 0.993, -4.951, 2.489, 0.066, 0.806, '#bb9559')
+    for (let j = 0; j < 2; j++) {
+      const y = 1.314 + j * 0.403
+      k.box(26.847, y, -5.391, 2.314, 0.044, 0.414, timber)
+      for (let i = -5; i <= 5; i++) {
+        const x = 26.847 + i * 0.201
+        k.cyl(x, y + 0.137, -5.26, 0.055, 0.055, 0.23, '#3d4434', 6)
+        k.cyl(x, y + 0.301, -5.26, 0.021, 0.021, 0.102, '#3d4434', 6)
+        k.box(x, y + 0.141, -5.208, 0.083, 0.098, 0.012, i % 2 ? '#b79258' : joinery)
+      }
+    }
+  })
+}
+
+const clear = 'plateGlass:#a9bfc5'
+
+// Preserve the proportions of the paired panels on the navy entrance.
+function restaurantDoor(k: Kit, o: ReturnType<typeof opening>) {
+  const h = o.head - o.sill,
+    low = 0.24 + ((h - 0.36) * 0.37) / 0.94,
+    top = h - 0.12
+  k.at(o.x, o.sill, -o.depth + 0.03, 0, () => {
+    k.box(0, low / 2, 0, o.w, low, 0.05, sign)
+    k.box(0, top + 0.06, 0, o.w, 0.12, 0.05, sign)
+    k.box(0, (top + low) / 2, 0, 0.11 * o.w, top - low, 0.05, sign)
+    for (const s of [-1, 1]) {
+      k.box(s * 0.4475 * o.w, (top + low) / 2, 0, 0.105 * o.w, top - low, 0.05, sign)
+      k.box(s * 0.225 * o.w, (top + low) / 2, 0, 0.34 * o.w, top - low, 0.012, clear)
+      panel(k, s * 0.225 * o.w, low / 2, 0.027, 0.34 * o.w, low - 0.24, '#17181a')
+      k.box(s * 0.225 * o.w, low / 2, 0.03, 0.3 * o.w, low - 0.29, 0.022, sign)
+    }
+    k.box(o.w * 0.41, 1.02, 0.05, 0.05, 0.06, 0.06, 'metal:#c5a364')
+  })
+}
+
 function pub(k: Kit, grade: (x: number) => number) {
   const upper = [
     opening(19.54, 1.2, 3.1, 4.74),
@@ -131,6 +221,7 @@ function pub(k: Kit, grade: (x: number) => number) {
   const displays = [19.94, 23.6, 30.25].map((x) => opening(x, 2.24, 0.47, 2.34, 0.145))
   const door = opening(17.29, 1.09, grade(17.29) + 0.05, 2.37, 0.225)
   const old = opening(26.83, 1.14, grade(26.83) + 0.07, 2.13, 0.17)
+  dining(k, door.sill)
   wall(k, [inn, last], [base, eaves], paint, [...upper, ...displays, door, old], joinery)
   for (const o of upper) {
     sash(k, o, { up: 3, sill: white })
@@ -140,7 +231,7 @@ function pub(k: Kit, grade: (x: number) => number) {
   for (const o of displays) {
     for (const side of [-1, 1]) {
       const half = { ...o, x: o.x + side * 0.56, w: 1.12 }
-      sash(k, half, { frame: sign, glass: 'glass:#28333d', sill: '', across: 2, up: 1 })
+      sash(k, half, { frame: sign, glass: clear, sill: '', across: 2, up: 1 })
     }
     band(k, [o.x - 1.17, o.x + 1.17], [0.375, 0.49], 0.108, sign, 0.14)
     band(k, [o.x - 1.14, o.x + 1.14], [2.22, 2.39], 0.074, sign, 0.145)
@@ -149,7 +240,8 @@ function pub(k: Kit, grade: (x: number) => number) {
   for (const o of [door, old]) {
     const entry = o === door,
       colour = entry ? sign : white
-    leaf(k, o.x, o.sill, -o.depth + 0.03, o.w, o.head - o.sill, colour, [0.37, 0.57], entry)
+    if (entry) restaurantDoor(k, o)
+    else leaf(k, o.x, o.sill, -o.depth + 0.03, o.w, o.head - o.sill, colour, [0.37, 0.57])
     for (const s of [-1, 1]) k.box(o.x + s * (o.w / 2 + 0.069), 1.05, 0.044, 0.145, 2.56, 0.135, colour)
   }
   band(k, [old.x - 0.77, old.x + 0.77], [2.09, 2.31], 0.12, joinery)

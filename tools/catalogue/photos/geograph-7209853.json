@@ -202,6 +202,48 @@
         }
       ],
       "review": "ct-foster"
+    },
+    "shop-windows-05/lloyds-bank-551": {
+      "name": "Lloyds Bank, 3 Sidney Street",
+      "targets": [
+        "w229676053"
+      ],
+      "cameraBlock": "B548",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [259.61,-150.88],
+        "view": [262.4199033372937,-161.51505727464905],
+        "heading": 14.799999999999955,
+        "pitch": 0.382,
+        "vfov": 66.15,
+        "zoom": 1.1782006402419687,
+        "viewSize": [960,718],
+        "eyeY": 5.071015298068524
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "07254cc37d3afc127b2bf49d7f8ed0f849ebdbc9adb87ab1992e3cd68c5c31ba",
+          "absoluteEye": 5.071015298068524,
+          "at": "2026-12-30T22:40:26.049Z"
+        },
+        {
+          "version": "after",
+          "sha256": "f1af41bc616b197595b2b73e5206232bf79ed9768cc365f153d3df7651be4c92",
+          "absoluteEye": 5.071015298068524,
+          "at": "2026-12-30T22:53:40.862Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "d0aefe48ad50c83dc4c361d5d697c1c148b3fd19b9e0f8a5a838b09fe45a3639",
+          "absoluteEye": 5.071015298068524,
+          "at": "2026-12-30T23:50:07.807Z"
+        }
+      ],
+      "review": {
+        "observation": "The timber portal stays closed and the arched windows retain partial privacy blinds. The shallow room behind them has estimated walnut panelling, wall lights, suspended brass fittings and green consultation chairs. The main banking hall lies beyond the display."
+      }
     }
   }
 }

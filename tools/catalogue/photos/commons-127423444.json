@@ -1,0 +1,62 @@
+{
+  "id": "commons-127423444",
+  "url": "https://commons.wikimedia.org/wiki/File:HSBC,_St_Andrew%27s_Street_-_geograph.org.uk_-_4243229.jpg",
+  "page": 127423444,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4243229"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2014-10-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "c57ff5c6d81a7e32f95fdfb7ebf9ca19a5577a7939fcbb6003f71eee84a2e804",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/f/fc/HSBC%2C_St_Andrew%27s_Street_-_geograph.org.uk_-_4243229.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "shop-windows-05/hsbc-9": {
+      "name": "HSBC, 63–64 St Andrew’s Street",
+      "targets": [
+        "w1039073567"
+      ],
+      "cameraBlock": "B548-U4",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [348.04,-58.9],
+        "view": [355.21,-62.88],
+        "heading": 60.965754462015354,
+        "pitch": 0.055,
+        "vfov": 55.28352287180645,
+        "zoom": 1.4651591312769365,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 6.312125027179717
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6f2c938f4ba562c594d6c80108d1fa3d641e5db5f709d5ee897c32004185856a",
+          "elevation": 4.632125027179717,
+          "at": "2026-12-30T22:40:49.260Z"
+        },
+        {
+          "version": "after",
+          "sha256": "13c8f0a89f14b45b55a37673f99f1de260f2c38bb8ac81871b5c7c601cba599a",
+          "elevation": 4.632125027179717,
+          "at": "2026-12-30T22:53:35.640Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "7641143187f2e006ea552391a8313174ed8c66e35a9654efa0f89f9f1a34c2c4",
+          "elevation": 4.632125027179717,
+          "at": "2026-12-30T23:50:29.652Z"
+        }
+      ],
+      "review": {
+        "observation": "The twin cashpoints share a pale surround below the red and navy Premier strip. Behind the glass, a help desk, terminals, forms station and consultation seating are estimates. A deeper stone base meets the falling pavement."
+      }
+    }
+  }
+}

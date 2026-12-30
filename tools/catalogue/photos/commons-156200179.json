@@ -1,0 +1,94 @@
+{
+  "id": "commons-156200179",
+  "url": "https://commons.wikimedia.org/wiki/File:Burleigh_Bake_Shop_-_Burleigh_Street_-_geograph.org.uk_-_7036312.jpg",
+  "page": 156200179,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7036312"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2021-10-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "274f9417fb9fecf717f46218465709a8f21f4c9e3f41f69fef84ddc49e880685",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e6/Burleigh_Bake_Shop_-_Burleigh_Street_-_geograph.org.uk_-_7036312.jpg/960px-Burleigh_Bake_Shop_-_Burleigh_Street_-_geograph.org.uk_-_7036312.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-05/oscar-74-ref": {
+      "name": "Oscar, 40A Burleigh Street",
+      "targets": [
+        "w1037950900"
+      ],
+      "cameraBlock": "B483",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "Oscar is left of the green takeaway, with white outlined lettering on black, a projecting striped pole, frosted price panel and separate red door next to WT’s. Bins partly obscure the threshold. This view covers both Oscar and the unit occupied by Lokum in 2021.",
+      "camera": {
+        "pos": [1107.973,-169.219],
+        "view": [1108.093,-159.22],
+        "heading": 179.31241489344984,
+        "pitch": 0.0644,
+        "vfov": 50.1124039934465,
+        "zoom": 1.6413327010135423,
+        "viewSize": [960,720],
+        "eyeHeight": 1.68,
+        "eyeY": 10.126021669089793
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c417af2dbd58a81f1b241211aa55a447c49f431f53446bd3e059cf2522f4d4be",
+          "elevation": 8.446021669089793,
+          "at": "2026-12-30T23:39:30.870Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "b8ea682c2434f24b93a9ce8179c14dff4c2c3d1e3e3b7c63cfa533ae572b80c3",
+          "elevation": 8.446021669089793,
+          "at": "2026-12-30T23:43:42.238Z"
+        }
+      ],
+      "review": {
+        "observation": "The Oscar reference shows a red side door with smoked panes, twin barber emblems, a striped pole and haircut cards along the sill. The checked chairs and high product shelf follow the visible salon. Depth, stock and fittings are estimated."
+      }
+    },
+    "shop-windows-05/munchbox-75-ref": {
+      "name": "Munchbox, 40 Burleigh Street",
+      "targets": [
+        "w1037950900"
+      ],
+      "cameraBlock": "B483",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The green frontage at No. 40 was Lokum in 2021. Two central glazed door leaves are flanked by narrow side panes, beneath divided transoms. This predates Munchbox and does not establish the current fit-out. This view covers both Oscar and the unit occupied by Lokum in 2021.",
+      "camera": {
+        "pos": [1107.973,-169.219],
+        "view": [1108.093,-159.22],
+        "heading": 179.31241489344984,
+        "pitch": 0.0644,
+        "vfov": 50.1124039934465,
+        "zoom": 1.6413327010135423,
+        "viewSize": [960,720],
+        "eyeHeight": 1.68,
+        "eyeY": 10.126021669089793
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c417af2dbd58a81f1b241211aa55a447c49f431f53446bd3e059cf2522f4d4be",
+          "elevation": 8.446021669089793,
+          "at": "2026-12-30T23:39:30.897Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "b8ea682c2434f24b93a9ce8179c14dff4c2c3d1e3e3b7c63cfa533ae572b80c3",
+          "elevation": 8.446021669089793,
+          "at": "2026-12-30T23:43:42.239Z"
+        }
+      ],
+      "review": {
+        "observation": "The earlier takeaway at No. 40 had green joinery, a pale counter, a sloping hot cabinet and a small table. These inform the estimated Munchbox fit-out, with service menus, a drinks fridge and a pendant over the window table. Current signs and stock are estimates."
+      }
+    }
+  }
+}

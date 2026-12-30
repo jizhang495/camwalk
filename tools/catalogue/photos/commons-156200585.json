@@ -14,6 +14,94 @@
   "width": 960,
   "height": 720,
   "views": {
+    "shop-windows-05/cafe-arena-50": {
+      "name": "Cafe Arena, 8 Burleigh Street",
+      "targets": [
+        "w1037936457"
+      ],
+      "cameraBlock": "B483",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1008.087,-260.074],
+        "view": [1010.5,-263.536],
+        "heading": 34.87634096552506,
+        "pitch": 0.072,
+        "vfov": 59.77170504466436,
+        "zoom": 1.3351853373733371,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 9.593275022000071
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a88ab723ea8babf7ae3aa6f1c16bbe3ec42942b7a45f44c51a4189c364b0cc87",
+          "elevation": 7.913275022000072,
+          "at": "2026-12-30T22:41:40.565Z"
+        },
+        {
+          "version": "after",
+          "sha256": "4660498267937c7c83fb6c55154103f93a9601f8a9b7a27c6ec71ca4cd4d187f",
+          "elevation": 7.913275022000072,
+          "at": "2026-12-30T22:49:20.003Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "35fdf86227b88ee744211396d06a058b0494ea966e7a1cfdcc68ea64c1c65681",
+          "elevation": 7.913275022000072,
+          "at": "2026-12-30T23:48:58.727Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2021 photo identifies Arena. Timber wall panels, a cake stand, a sandwich press and pendant lights over two tables are estimated for the narrow room."
+      }
+    },
+    "shop-windows-05/cafe-oriental-51": {
+      "name": "Cafe Oriental, 9 Burleigh Street",
+      "targets": [
+        "w1037936457"
+      ],
+      "cameraBlock": "B483",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1011.307,-256.481],
+        "view": [1013.427,-260.736],
+        "heading": 26.484201118540113,
+        "pitch": 0.082,
+        "vfov": 60.65969785035037,
+        "zoom": 1.311553738481774,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 9.602171942055223
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "38c4c6d82e5f18208f625b4bf9664424626a5f760a3129c01c1b78b7788431d7",
+          "elevation": 7.922171942055224,
+          "at": "2026-12-30T22:41:41.353Z"
+        },
+        {
+          "version": "after",
+          "sha256": "a7a809ef7c6aa873009fc5c032b2f7974dbba06f6eaa4c951e1c0fc032c76070",
+          "elevation": 7.922171942055224,
+          "at": "2026-12-30T22:49:20.773Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "2d16efe9bec7c63c2bc7b4231f05908899e218afc4efba06609f8abdecd4258b",
+          "elevation": 7.922171942055224,
+          "at": "2026-12-30T23:48:59.510Z"
+        }
+      ],
+      "review": {
+        "observation": "Small menu cards on Café Oriental’s windows and dark lower panels follow the 2021 view. The lanterns, paired tables and bamboo steamers along the central aisle are estimates."
+      }
+    },
     "shop-windows-05/british-heart-foundation-52": {
       "name": "British Heart Foundation, 10 Burleigh Street",
       "targets": [

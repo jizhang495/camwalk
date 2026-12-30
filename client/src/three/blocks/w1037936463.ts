@@ -2,6 +2,7 @@ import type { Vec2 } from '../../geo'
 import { pipe, plot, side } from '../regional/fitzroyParts'
 import { light, wall } from '../regional/fitzroySouthParts'
 import { framed, fronts, iron, opening, pane, rail, range, solid, white } from '../regional/burleighParts'
+import { cancerResearch } from './burleighWestDisplays'
 import type { BuildingDetail } from './types'
 
 // 52 Burleigh Street, Burleigh House: a low shop with a roof terrace, and behind it
@@ -78,13 +79,14 @@ const model: BuildingDetail = {
         k,
         p,
         [
-          { l: 0.2, r: 3.45, goods: 'fashion', trim: violet, board: { low: 2.6, high: 3.52, tint: '#38387f', text: 'CANCER RESEARCH UK', ink: '#eef0f8', at: [6.2, 3.06, 3.5, 0.4] }, over: [0.1, w - 0.08] },
-          { l: 4.4, r: 5.6, goods: 'fashion', trim: violet, door: [5, 1.15], board: { low: 2.6, high: 3.52, tint: '#38387f' }, over: [5, 5], deep: 0.5 },
-          { l: 6.6, r: 9.95, goods: 'fashion', trim: violet, board: { low: 2.6, high: 3.52, tint: '#38387f' }, over: [8, 8] },
+          { l: 0.2, r: 3.45, goods: 'clear', trim: violet, board: { low: 2.6, high: 3.52, tint: '#38387f', text: 'CANCER RESEARCH UK', ink: '#eef0f8', at: [6.2, 3.06, 3.5, 0.4] }, over: [0.1, w - 0.08] },
+          { l: 4.4, r: 5.6, goods: 'clear', trim: violet, clearDoor: true, door: [5, 1.15], board: { low: 2.6, high: 3.52, tint: '#38387f' }, over: [5, 5], deep: 0.5 },
+          { l: 6.6, r: 9.95, goods: 'clear', trim: violet, board: { low: 2.6, high: 3.52, tint: '#38387f' }, over: [8, 8] },
         ],
         head,
         shopBrick
       )
+      k.at(5.1, p.grade(5) + 0.045, -0.36, 0, () => cancerResearch(k))
       // Dotted letter C of the sign.
       for (let i = 0; i < 11; i++) {
         const t = 0.7 + (i * (2 * Math.PI - 1.4)) / 10

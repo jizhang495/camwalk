@@ -1,0 +1,62 @@
+{
+  "id": "commons-161015505",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Tiffin_Truck,_Regent_Street_-_geograph.org.uk_-_7431474.jpg",
+  "page": 161015505,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7431474"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2020-08-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "53601f6dfe9a92a1308238096727c295cdc0af3e8f870f31024ef7519f2e6e13",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/The_Tiffin_Truck%2C_Regent_Street_-_geograph.org.uk_-_7431474.jpg/960px-The_Tiffin_Truck%2C_Regent_Street_-_geograph.org.uk_-_7431474.jpg",
+  "width": 960,
+  "height": 692,
+  "views": {
+    "shop-windows-05/the-tiffin-truck-504": {
+      "name": "The Tiffin Truck, 22 Regent Street",
+      "targets": [
+        "w191546281"
+      ],
+      "cameraBlock": "B600-03",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [520.893,250.801],
+        "view": [515.35,252.89],
+        "heading": 249.34999209569793,
+        "pitch": 0.023,
+        "vfov": 60.39080198705797,
+        "zoom": 1.318643218149243,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.51337192800641
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "75e66d77b7342d18f6751b53768820773574744a059a97c42d5bfc6dd39783c5",
+          "elevation": 6.833371928006411,
+          "at": "2026-12-30T22:41:06.425Z"
+        },
+        {
+          "version": "after",
+          "sha256": "534ba29113373734c6a6fee75da4608963bd7c3f2e29d18f2ee30e08b71be70f",
+          "elevation": 6.833371928006411,
+          "at": "2026-12-30T22:48:42.854Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "864e656073ed6be4817dd227cbd6fc02a44dd84c64246bc575ec38099da4f02b",
+          "elevation": 6.833371928006411,
+          "at": "2026-12-30T23:50:43.253Z"
+        }
+      ],
+      "review": {
+        "observation": "Dark sloping canvas, light frames and gold fascia lettering follow the 2020 photograph. Steel tiffins sit beside the orange truck relief. Spice shelves, wall panels and table spacing are estimated in the short room."
+      }
+    }
+  }
+}

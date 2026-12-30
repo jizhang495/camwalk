@@ -61,6 +61,91 @@
       "review": {
         "observation": "A supplementary 2014 photograph supports the five blue-grey upper bays. This is an estimated alignment for a later review, outside the original draw."
       }
+    },
+    "shop-windows-05/pizzaexpress-506": {
+      "name": "PizzaExpress, 26–28 Regent Street",
+      "targets": [
+        "w191546281"
+      ],
+      "cameraBlock": "B604",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [536.13,266.74],
+        "view": [525.2119923319455,265.3994372225434],
+        "heading": 277,
+        "pitch": 0.1081,
+        "vfov": 54.65,
+        "zoom": 1.4850785410183498,
+        "viewSize": [1280,860],
+        "eyeY": 8.469182274639607
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c6019d7de0159c1c9d77a5c0845be077e92d76cabf8673692151bcdc6564f0cc",
+          "absoluteEye": 8.469182274639607,
+          "at": "2026-12-30T22:41:07.404Z"
+        },
+        {
+          "version": "after",
+          "sha256": "a21e4f85c7cd221244dffc64804e10e1d2a76277ba0e2bd454602c9961cae844",
+          "absoluteEye": 8.469182274639607,
+          "at": "2026-12-30T22:48:43.993Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "3b2a1994fab6a9d25381ffe4ddeea7cf4e1b83cae44900ae6e1f90019018427e",
+          "absoluteEye": 8.469182274639607,
+          "at": "2026-12-30T23:50:44.162Z"
+        }
+      ],
+      "review": {
+        "observation": "The divided windows and round projecting sign follow the 2014 view. Lit mirrors on battens flank blue glasses, pizza plates and the oven counter. The mirrored layout and room depth are estimated. The dark passage remains separate."
+      }
+    },
+    "shop-windows-05/arthur-rank-hospice-charity-507": {
+      "name": "Arthur Rank Hospice Charity, 30 Regent Street",
+      "targets": [
+        "w191546281"
+      ],
+      "cameraBlock": "B604",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The charity shop is partly visible at the left edge of the PizzaExpress photograph.",
+      "camera": {
+        "pos": [536.13,266.74],
+        "view": [525.2119923319455,265.3994372225434],
+        "heading": 277,
+        "pitch": 0.1081,
+        "vfov": 54.65,
+        "zoom": 1.4850785410183498,
+        "viewSize": [1280,860],
+        "eyeY": 8.469182274639607
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c6019d7de0159c1c9d77a5c0845be077e92d76cabf8673692151bcdc6564f0cc",
+          "absoluteEye": 8.469182274639607,
+          "at": "2026-12-30T22:41:07.411Z"
+        },
+        {
+          "version": "after",
+          "sha256": "a21e4f85c7cd221244dffc64804e10e1d2a76277ba0e2bd454602c9961cae844",
+          "absoluteEye": 8.469182274639607,
+          "at": "2026-12-30T22:48:43.997Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "3b2a1994fab6a9d25381ffe4ddeea7cf4e1b83cae44900ae6e1f90019018427e",
+          "absoluteEye": 8.469182274639607,
+          "at": "2026-12-30T23:50:44.166Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2014 view informs the older fascia, turquoise posts and divided windows. Two figures and garment rails face books, a lamp, ceramics and a framed print across the recessed door. Donations and shelf layout are estimated."
+      }
     }
   }
 }

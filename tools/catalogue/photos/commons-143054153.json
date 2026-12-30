@@ -1,0 +1,62 @@
+{
+  "id": "commons-143054153",
+  "url": "https://commons.wikimedia.org/wiki/File:Nando%27s,_St_Andrew%27s_Street_-_geograph.org.uk_-_6020971.jpg",
+  "page": 143054153,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6020971"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2018-08-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "1fcae97fbfc79c03b07b1cd5a6435baf344d57ea816fcf7d51132c98d7508b62",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Nando%27s%2C_St_Andrew%27s_Street_-_geograph.org.uk_-_6020971.jpg/960px-Nando%27s%2C_St_Andrew%27s_Street_-_geograph.org.uk_-_6020971.jpg",
+  "width": 960,
+  "height": 638,
+  "views": {
+    "shop-windows-05/nandos-409": {
+      "name": "Nando’s, 33–34 St Andrew’s Street",
+      "targets": [
+        "w191568710"
+      ],
+      "cameraBlock": "B553",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [424.156,69.377],
+        "view": [415.006,72.51],
+        "heading": 251.0985719607553,
+        "pitch": 0.063,
+        "vfov": 59.903397169738255,
+        "zoom": 1.3316405975396026,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.007564189288614
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9ba10c998421c63d1dff562b7e78c1e99e90c475af1f5cf63f6009346e849b0d",
+          "elevation": 6.327564189288614,
+          "at": "2026-12-30T22:40:58.825Z"
+        },
+        {
+          "version": "after",
+          "sha256": "74360bb63d26a86e96b45e1762643044e866d5f3b95b5f5cf19422ae3b437a62",
+          "elevation": 6.327564189288614,
+          "at": "2026-12-30T22:48:34.327Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "c7e6d57b7a97d8fef1d06a5a8be7c4184b8f5c5fc41047d4c619218b8da67575",
+          "elevation": 6.327564189288614,
+          "at": "2026-12-30T23:50:35.913Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2022 photograph shows a continuous dark frontage, one recessed entrance, triangular window markings and checked upholstery. The shared dining room, palms, grill and sauce station are estimated from dining photographs."
+      }
+    }
+  }
+}

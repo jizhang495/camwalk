@@ -5,6 +5,7 @@ import { outline, pierced, type Hole } from '../regional/quaysideParts'
 import { along } from '../regional/wallFrame'
 import { panel } from '../wallPanel'
 import { gault, iron, pipe, pots, sash, slate, white } from './corfieldCourt'
+import { bistro, counter } from './displayJoinery'
 import type { BuildingDetail } from './types'
 
 // 11 St John's Street, the narrow house against the Divinity School.
@@ -91,9 +92,36 @@ function balustrade(k: Kit, w: number) {
 function teaRoom(k: Kit, w: number) {
   // The right door is inside the shop line. Keep the surrounding return
   // in the entrance and the display entirely behind one pane.
-  k.box(w / 2, 1.492, -1.217, w, 3.75, 0.086, '#5c4735')
-  k.box(3.717, 1.273, -0.487, 1.415, 2.842, 0.064, white)
-  panel(k, 3.636, 1.694, -0.446, 0.891, 1.232, 'glass:#43454b')
+  // The side menu case stays opaque.
+  k.box(w / 2, 0.049, -2.124, w, 0.04, 4.251, 'wood:#b5865f')
+  k.box(w / 2, 2.589, -2.124, w, 0.06, 4.251, '#f6e6d0')
+  k.tri([w, 0.069, 0], [w + 0.231, 0.069, -4.25], [w, 0.069, -4.25], 'wood:#b5865f')
+  k.tri([w, 2.559, 0], [w, 2.559, -4.25], [w + 0.231, 2.559, -4.25], '#f6e6d0')
+  k.box(w / 2 + 0.166, 1.314, -4.217, w + 0.13, 2.49, 0.065, '#dfc399')
+  k.box(0.129, 1.314, -2.106, 0.066, 2.49, 4.219, '#efe0be')
+  for (const x of [1.039, 2.749]) {
+    k.at(x, 0.069, -1.857, -0.172, () => bistro(k, coffee, '#8a5144'))
+    k.box(x, 2.52, -2.579, 0.086, 0.078, 2.174, '!#ffe3b6')
+  }
+  k.at(2.69, 0.069, -3.327, 0, () => counter(k, 3.38, '#824438', '#dec4a0'))
+  k.box(2.067, 1.189, -3.362, 0.72, 0.36, 0.409, ebony)
+  k.box(2.067, 1.322, -3.154, 0.751, 0.088, 0.049, 'metal:#ad8056')
+  for (let i = 0; i < 4; i++) {
+    const x = 1.83 + i * 0.156
+    k.cyl(x, 1.444, -3.292, 0.051, 0.064, 0.15, white, 8)
+    k.box(x, 1.439, -3.349, 0.041, 0.058, 0.056, white)
+  }
+  for (let i = 0; i < 3; i++) {
+    const x = 1.067 + i * 1.206
+    k.box(x, 1.824, -4.143, 1.004, 0.91, 0.061, coffee)
+    for (let j = 0; j < 6; j++)
+      panel(k, x, 2.112 - 0.113 * j, -4.108, j ? 0.765 - (j % 3) * 0.103 : 0.382, j ? 0.016 : 0.041, cream)
+  }
+  k.box(3.717, 0.543, -0.487, 1.415, 1.073, 0.064, white)
+  k.box(3.717, 2.438, -0.487, 1.415, 0.26, 0.064, white)
+  k.box(4.224, 1.694, -0.487, 0.286, 1.233, 0.064, white)
+  k.box(3.108, 1.694, -0.487, 0.171, 1.233, 0.064, white)
+  panel(k, 3.636, 1.694, -0.446, 0.891, 1.232, 'plateGlass:#afbcbf')
   for (const s of sides) {
     k.box(3.636 + s * 0.467, 1.376, -0.417, 0.092, 2.433, 0.073, white)
     k.box(3.636 + s * 0.219, 0.588, -0.424, 0.361, 0.791, 0.045, '#cfcac0')
@@ -123,13 +151,40 @@ function teaRoom(k: Kit, w: number) {
   plate(k, outline(o), [], 'plateGlass:#acb9be', 0.038)
   k.box(1.651, 0.194, -0.396, 2.736, 0.875, 0.932, cream)
   k.box(1.651, 0.632, 0.03, 2.855, 0.059, 0.247, ebony)
-  k.box(1.651, 1.104, -0.733, 2.721, 0.059, 0.685, '#805638')
-  for (const y of [0.677, 1.165]) {
+  for (const s of sides) k.box(1.651 + s * 1.295, 0.861, -0.413, 0.042, 0.462, 0.312, coffee)
+  k.box(1.651, 1.112, -0.418, 2.721, 0.071, 0.596, '#805638')
+  // Individual stands keep the shorter tarts in sight from the pavement.
+  const cakes = [
+    ['#773e2a', '#f2dfbf', 0.167],
+    ['#ad7143', '#f9e0a1', 0.074],
+    ['#d3924c', '#faf0d2', 0.151],
+    ['#613a2d', '#854434', 0.189],
+  ] as const
+  for (const [row, y] of [0.665, 1.148].entries()) {
     for (let i = 0; i < 4; i++) {
       const x = 0.694 + 0.62 * i
-      k.cyl(x, y, -0.391, 0.247, 0.219, 0.034, white, 10)
-      k.cyl(x, y + 0.092, -0.391, 0.197, 0.196, 0.165, i % 2 ? '#9b6334' : '#643621', 9)
-      k.cyl(x, y + 0.193, -0.391, 0.199, 0.194, 0.039, i % 2 ? '#f0cd86' : '#e3c194', 9)
+      const [sponge, icing, h] = cakes[(i + row * 2) % 4]
+      const lift = h < 0.1 ? 0.105 : 0
+      if (lift) k.cyl(x, y + lift / 2, -0.391, 0.066, 0.122, lift, cream, 8)
+      const bottom = y + lift + 0.024
+      k.cyl(x, bottom - 0.012, -0.391, 0.217, 0.19, 0.024, white, 10)
+      k.cyl(x, bottom + h / 2, -0.391, 0.174, 0.17, h, sponge, 10)
+      if (!lift) k.cyl(x, bottom + h / 2, -0.391, 0.176, 0.176, 0.021, '#ffe2af', 10)
+      k.cyl(x, bottom + h + 0.012, -0.391, 0.178, 0.176, 0.024, icing, 10)
+      if (i !== row * 2)
+        for (let j = -1; j <= 1; j++)
+          k.cyl(
+            x + j * 0.057,
+            bottom + h + 0.039,
+            -0.292 - Math.abs(j) * 0.018,
+            0.012,
+            0.023,
+            0.03,
+            '#b83c39',
+            6
+          )
+      panel(k, x, y + 0.041, -0.121, 0.113, 0.078, cream)
+      panel(k, x, y + 0.048, -0.119, 0.08, 0.012, coffee)
     }
   }
   for (const x of [0.236, 3.019, w - 0.201]) {
@@ -156,7 +211,7 @@ function teaRoom(k: Kit, w: number) {
     border: false,
   })
   for (const x of [0.981, 1.667, 2.362]) {
-    k.box(x, 2.117, -0.556, 0.018, 0.667, 0.018, coffee)
+    k.box(x, 2.174, -0.556, 0.018, 0.781, 0.018, coffee)
     k.cyl(x, 1.814, -0.556, 0.065, 0.157, 0.151, 'metal:#a97742', 8)
     k.cyl(x, 1.73, -0.556, 0.092, 0.092, 0.036, '!#ffe2a1', 8)
   }
@@ -175,7 +230,6 @@ export default {
       teaRoom(k, w)
       joinery(k, w)
       balustrade(k, w)
-      k.box(w / 2, 1.494, -0.915, w, 3.913, 0.06, coffee)
     })
     along(k, p[1], p[2], (w) => {
       const openings = [3.859, 6.713].map((sill) => ({ x: 0.947, sill, w: 0.912, h: 1.929 }))

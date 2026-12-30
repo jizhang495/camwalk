@@ -1,0 +1,50 @@
+{
+  "id": "ref-18ce438f064fcf53",
+  "url": "https://desktop.sociability.app/venuedetails/hefaure-cambridge-market-passage-cambridge",
+  "views": {
+    "shop-windows-05/he-faure-228": {
+      "name": "Héfaure, 16 Market Street",
+      "targets": [
+        "w1288730356"
+      ],
+      "cameraBlock": "B495",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [135.662,-208.269],
+        "view": [132.86,-212.135],
+        "heading": 324.0661461744254,
+        "pitch": 0.071,
+        "vfov": 58.06486170345184,
+        "zoom": 1.3824485351564642,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.2837936691045755
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1580f55665895135b61277dda140801c8bc6ef3ed3fe95bd1ab14af42b999df0",
+          "elevation": 3.6037936691045758,
+          "at": "2026-12-30T22:39:16.136Z"
+        },
+        {
+          "version": "after",
+          "sha256": "be8a9540ebe506a0643252354447e8a6e846183b61dbec0a6123bd5a67be2f74",
+          "elevation": 3.6037936691045758,
+          "at": "2026-12-30T22:46:42.478Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "724f6bd0d38d47c9042e3c0c3e7b5b59aeeb987f947d2bbd2a9ae59871c8deaa",
+          "elevation": 3.6037936691045758,
+          "at": "2026-12-30T23:45:41.350Z"
+        }
+      ],
+      "review": {
+        "observation": "The January 2026 entrance reference puts the stools and hanging foliage on the left and the pancake case on the right. The linings cover the exposed jambs and both displays stop short of the door leaves. Menu boards, teas and room depth are estimated."
+      }
+    }
+  }
+}

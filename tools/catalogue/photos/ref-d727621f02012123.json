@@ -1,0 +1,51 @@
+{
+  "id": "ref-d727621f02012123",
+  "url": "https://www.arthanfurniture.co.uk/",
+  "views": {
+    "shop-windows-05/arthan-furniture-153": {
+      "name": "Arthan Furniture, 29 Hobson Street",
+      "targets": [
+        "w147456536"
+      ],
+      "cameraBlock": "B492",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The showroom kitchen and fitted furniture are pictured on the company’s site. The layout behind the street frontage is estimated.",
+      "camera": {
+        "pos": [272.611,-290.159],
+        "view": [267.928,-289.073],
+        "heading": 256.9437431678384,
+        "pitch": 0.02,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 4.799143691241741
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3a32c62fc35ad44582aebe7e14ecd4fd7f31969a058127fce5629411474129df",
+          "elevation": 3.1191436912417414,
+          "at": "2026-12-30T22:40:40.143Z"
+        },
+        {
+          "version": "after",
+          "sha256": "520c43b5e538127e043b307e72b7fa1caec2f9b9cc82336dfc064d12f0d4eb15",
+          "elevation": 3.1191436912417414,
+          "at": "2026-12-30T22:53:43.987Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "e0e46e78952bee306630839e4fa7604d06996efddf2c3303c7ce4608ee318914",
+          "elevation": 3.1191436912417414,
+          "at": "2026-12-30T23:50:13.031Z"
+        }
+      ],
+      "review": {
+        "observation": "Arthan shows kitchens and bespoke storage. A sage island with brass tap and stacked finish samples faces a timber wardrobe and fitted cabinetry. Placement, colours and depth are estimates."
+      }
+    }
+  }
+}

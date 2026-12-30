@@ -1,6 +1,7 @@
 import { blade, board, flat, shopHole } from '../regional/eastRoadParts'
 import { axes } from '../regional/quaysidePlan'
 import { box, eachWall, iron, walling, type Light } from '../regional/tramYardParts'
+import { tesco } from './eastRoadMarket'
 import type { BuildingDetail } from './types'
 
 // 172 East Road, unit 1: a flat-roofed shop between 174 and the white corner.
@@ -39,6 +40,7 @@ const model: BuildingDetail = {
           each = (r - l) / n
         walling(k, box(0, base, w, top), brick, [
           shopHole({
+            glass: 'plateGlass:#b6cccb',
             l: l + 0.05,
             foot: g + 0.03,
             top: g + 2.7,
@@ -70,6 +72,7 @@ const model: BuildingDetail = {
             })
           ),
         ])
+        k.at(0, g + 0.075, -0.23, 0, () => tesco(k, w))
         // White canopy over a dark fascia.
         board(k, l, r, g + 2.72, g + 3.3, 0.14, 'matte:#4c4845')
         k.box(w / 2, g + 3.38, 0.4, w - 0.4, 0.14, 0.8, '#dedfdb')

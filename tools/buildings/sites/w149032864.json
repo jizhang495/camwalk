@@ -1,4 +1,7 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "Chris Adams House",
@@ -15,11 +18,13 @@
   ],
   "issues": [
     "This outline spans two streets. Keep the café and the yard gate low beside the rear range. The exact eaves breaks and service yard are estimates from the roof survey and street views.",
-    "The shutters vary between photographs. The plaque, joinery, café display and chalk drawings are interpretations. The February 2026 food inspection confirms the café address only."
+    "The shutters vary between photographs. The plaque, joinery, café display and chalk drawings are interpretations. The February 2026 food inspection confirms the café address only.",
+    "Trockel Ulmann & Freunde — The blue entrance, chalkboards, string lights and window plants follow the June 2023 café frontage. The tea shelf, hanging cups, botanical prints and tables are inferred within the tapering room opposite the cake counter."
   ],
   "lastVerified": "2026-12-24",
   "photoViews": [
     "commons-13174900#finishes/f01",
-    "commons-13174900#finishes/f01-4x"
+    "commons-13174900#finishes/f01-4x",
+    "ref-2f7b9773fc9f6aab#shop-windows-05/trockel-ulmann-freunde-515"
   ]
 }

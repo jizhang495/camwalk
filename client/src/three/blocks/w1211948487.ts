@@ -122,6 +122,7 @@ function shop(k: Kit, w: number, corner: boolean) {
 
 export default {
   id: 'w1211948487',
+  shopOpenings: [{ from: [140.04, -135.09], to: [140.35, -125.36], span: [0.054, 0.228], head: 2.5 }],
   name: 'Optical Express · 39–41 Petty Cury',
   view: [148.13, -116.812, 148.85, -124.196, 5.12],
   wall: brick,

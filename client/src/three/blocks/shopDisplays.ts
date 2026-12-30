@@ -106,6 +106,8 @@ function print(k: Kit, x: number, y: number, z: number, w: number, h: number, i:
   k.box(x + w * 0.061, y - h * 0.201, z + 0.043, w * 0.402, h * 0.027, 0.008, '#c4a782')
 }
 
+export { print as framedPrint }
+
 // A return wall can have only 11 cm between the masonry and the
 // existing glazing bar. Keep its threshold, mullions and lintel in place.
 export function shallowDisplay(k: Kit, w: number, h: number, index: number) {

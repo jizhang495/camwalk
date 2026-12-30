@@ -1,0 +1,50 @@
+{
+  "id": "ref-9e34755f4af1b468",
+  "url": "https://admin.amorino.com/wp-content/uploads/2023/06/Ouverture-3.jpg",
+  "views": {
+    "shop-windows-05/amorino-226": {
+      "name": "Amorino, 9 Market Street",
+      "targets": [
+        "w1288730354"
+      ],
+      "cameraBlock": "B498",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [173.931,-227.396],
+        "view": [172.77,-231.83],
+        "heading": 345.32706190178806,
+        "pitch": 0.067,
+        "vfov": 57.24441939693522,
+        "zoom": 1.4060801340480278,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 4.917931203961372
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0d0416b57c637c6089c2820a570583daa9b7416ebe93d1f9f5713031d3487ec9",
+          "elevation": 3.237931203961372,
+          "at": "2026-12-30T22:39:23.607Z"
+        },
+        {
+          "version": "after",
+          "sha256": "e0526d702db3e7d710fee6ba5bf9ef2d2d3903a64d1d2894a4d4f5165e12f654",
+          "elevation": 3.237931203961372,
+          "at": "2026-12-30T22:46:50.271Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "d038802c1a802b4f20614873482da48bcefbdadad25ea0df341e68f762ee5102",
+          "elevation": 3.237931203961372,
+          "at": "2026-12-30T23:45:48.714Z"
+        }
+      ],
+      "review": {
+        "observation": "The closed left door looks past a low stepped macaron cabinet to the espresso machine. Extra gelato pans and a cone rack sit behind the fluted counter. Fitting positions are estimates and the passage remains clear."
+      }
+    }
+  }
+}

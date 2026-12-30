@@ -1,7 +1,21 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "photoViews": [
+    "commons-133545307#shop-windows-05/ryder-amies-379",
     "commons-143707888#entrances/en-passage-4x",
     "commons-143707888#entrances/en02",
     "commons-143707888#entrances/en02-east"
+  ],
+  "frontages": [
+    {
+      "name": "Ryder & Amies",
+      "address": "22 King’s Parade",
+      "source": "https://commons.wikimedia.org/wiki/File:Ryder_%5E_Amies,_King%27s_Parade_-_geograph.org.uk_-_4994983.jpg"
+    }
+  ],
+  "issues": [
+    "Ryder & Amies — The June 2016 photo guides the gilt signs, straw hats and enamel shields. The coloured garments and scarf tables are estimated inside the shared corner room."
   ]
 }

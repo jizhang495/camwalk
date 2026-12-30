@@ -1,4 +1,6 @@
 import type { Kit } from './kit'
+import { counter } from './blocks/displayJoinery'
+import { knitwear, rail, taperedRoom } from './blocks/marketHillDisplays'
 import { dressForm } from './blocks/displayForms'
 
 const iron = 'metal:#2b2928',
@@ -27,7 +29,33 @@ export function boutique(k: Kit, w: number, h: number, number: 29 | 30) {
   const left = -w / 2
   const caseWidth = (w - door) / 2
   const spring = h - 1.7
-  k.box(0, h / 2, 0.061, w, h, 0.139, frame)
+  const hues =
+    number === 29
+      ? ['#284458', '#d5c5a8', '#be573f', '#9ca8a0', '#577082']
+      : ['#b4a18d', '#335075', '#738784', '#e3b151', '#864d42']
+  // Two sales rooms, each with its own bearing and threshold. No. 29
+  // narrows towards the party wall, No. 30 stops before the private stair.
+  k.at(0, 0.094, 0, 0, () => {
+    taperedRoom(k, w / 2 - 0.147, spring + 0.062, 5.62, number === 29 ? 0.72 : 0, '#eae3d1', '#bba17f')
+    for (const side of [-1, 1]) {
+      k.at(side * 1.569, 0, -5.096, 0, () => rail(k, hues, frame))
+      const x = side * (w / 2 - 0.946)
+      k.at(x, 0, -2.184, (-side * Math.PI) / 2, () => rail(k, hues))
+    }
+    if (number === 29) k.at(0.353, 0, -3.851, 0, () => counter(k, 2.46, trim, '#d2ac7c'))
+    else k.at(-0.366, 0, -2.363, 0.327, () => knitwear(k, hues))
+    // Navy and white Breton stripes on the folded top at the till.
+    if (number === 29) {
+      k.box(-0.266, 0.998, -3.749, 0.448, 0.115, 0.271, frame)
+      for (let i = 0; i < 5; i++) k.box(-0.266, 1.056, -3.866 + i * 0.053, 0.436, 0.006, 0.021, paint)
+    }
+  })
+  k.box(0, (h + spring) / 2, 0.061, w, h - spring, 0.139, frame)
+  for (const side of [-1, 1]) {
+    k.box((side * (door + caseWidth)) / 2, 0.215, 0.061, caseWidth, 0.43, 0.139, frame)
+    for (const x of [(side * door) / 2, side * (w / 2 - 0.069)])
+      k.box(x, spring / 2, 0.061, 0.142, spring, 0.139, frame)
+  }
   for (const y of [0.185, h - 0.776, h - 0.143]) k.box(0, y, 0.183, w, 0.092, 0.237, trim)
   k.sign(0, h - 0.449, 0.145, w * 0.56, 0.46, 'SEASALT', 'transparent', paint, 0, {
     font: 'Arial',
@@ -36,7 +64,7 @@ export function boutique(k: Kit, w: number, h: number, number: 29 | 30) {
     raised: true,
   })
   // Two glazed leaves set back from the cases. The landing stays flush.
-  k.box(0, spring / 2, 0.148, door - 0.158, spring, 0.027, '#776450')
+  k.box(0, 0.063, 0.062, door - 0.158, 0.061, 0.135, frame)
   k.box(0, 0.05, 0.255, door - 0.159, 0.089, 0.293, 'metal:#927653')
   k.box(0, spring - 0.165, 0.185, door - 0.25, 0.036, 0.034, '!#f6d9b9')
   k.box(0, spring / 2, 0.33, door - 0.16, spring, 0.008, 'plateGlass:#afc0c8')
@@ -45,28 +73,11 @@ export function boutique(k: Kit, w: number, h: number, number: 29 | 30) {
   for (const side of [-1, 1]) {
     k.cyl(side * 0.129, 1.17, 0.413, 0.017, 0.017, 0.621, 'metal:#d7b074', 8)
     for (const y of [0.91, 1.43]) k.box(side * 0.129, y, 0.37, 0.024, 0.024, 0.092, 'metal:#c19e67')
-    const bay = side * (door / 2 - 0.245)
-    k.box(bay, spring / 2, 0.182, 0.275, spring - 0.412, 0.033, '#403431')
-    for (let i = 0; i < 4; i++) {
-      const y = 0.513 + 0.352 * i
-      k.box(bay, y, 0.236, 0.309, 0.03, 0.143, '#bc9369')
-      k.box(bay, y + 0.08, 0.243, 0.219, 0.126, 0.077, ['#a69475', '#805050', '#788b86', '#dfb57e'][i])
-    }
     const span = caseWidth
     const x = (side * (door + span)) / 2
     const radius = span / 2 - 0.136
     const timber = '#8c8476'
     const mid = (spring + 0.43) / 2
-    k.box(x, mid, 0.154, radius * 2, spring - 0.43, 0.034, '#8a9083')
-    const panel = side > 0 ? '#bbbcaa' : '#cca884'
-    // A lit timber recess with a darker foot, set behind the stock.
-    const edge = x + side * 0.125
-    const a = edge - radius * 0.585,
-      b = edge + radius * 0.585
-    const high = spring - 0.11
-    k.tri([a, 0.43, 0.18], [b, 0.43, 0.18], [a, high, 0.18], panel, undefined, [0.31, 0.42, 1.33])
-    k.tri([b, 0.43, 0.18], [b, high, 0.18], [a, high, 0.18], panel, undefined, [0.42, 1.22, 1.33])
-    for (const u of [a, b]) k.box(u, mid, 0.184, 0.019, spring - 0.43, 0.016, timber)
     k.box(x, spring - 0.103, 0.237, radius * 1.87, 0.031, 0.075, '!#ffe5bf')
     for (const s of [-1, 1]) {
       k.box(x + s * (radius - 0.063), mid, 0.213, 0.056, spring - 0.43, 0.073, timber)
@@ -79,12 +90,22 @@ export function boutique(k: Kit, w: number, h: number, number: 29 | 30) {
       // Two low shelves of folded knitwear, clear of the figure and its
       // reflection. The adjacent narrow case has room for just one pile.
       const u = x - side * (radius - 0.31)
-      const hues = ['#d5c5a8', '#426a74', '#a24a37']
+      for (const s of [-1, 1]) k.box(u + s * 0.224, 0.85, 0.213, 0.032, 0.752, 0.042, timber)
       for (let i = 0; i < 2; i++) {
         const y = 0.79 + 0.44 * i
         k.box(u, y, 0.32, 0.51, 0.032, 0.29, timber)
         for (let j = 0; j < 3; j++)
-          k.box(u, y + 0.049 + 0.066 * j, 0.335, 0.37, 0.061, 0.231, hues[(j + i + number) % 3], 0, j * 0.039)
+          k.box(
+            u,
+            y + 0.049 + 0.066 * j,
+            0.335,
+            0.37,
+            0.061,
+            0.231,
+            hues[(j + i + number) % hues.length],
+            0,
+            j * 0.039
+          )
       }
     }
     k.box(x, mid, 0.548, radius * 2, spring - 0.43, 0.008, 'plateGlass:#b0bbbf')

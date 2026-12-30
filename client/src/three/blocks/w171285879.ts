@@ -14,6 +14,7 @@ import {
 } from '../regional/eastRoadParts'
 import { axes } from '../regional/quaysidePlan'
 import { box, crest, doors, eachWall, iron, slopes, walling, type Light } from '../regional/tramYardParts'
+import { kfc } from './eastRoadDining'
 import type { BuildingDetail } from './types'
 
 // 174 East Road. A tall rendered front between end pilasters below a dark
@@ -71,6 +72,7 @@ const model: BuildingDetail = {
           slit(3.65),
           slit(5.55),
           shopHole({
+            glass: 'plateGlass:#b6cccb',
             l: 0.6,
             foot: g + 0.03,
             top,
@@ -84,6 +86,7 @@ const model: BuildingDetail = {
             ],
           }),
         ])
+        k.at(3.58, g + 0.075, -0.23, 0, () => kfc(k))
         // Render is white below the first floor.
         for (const [l, r] of [
           [0, 0.58],

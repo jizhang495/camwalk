@@ -14,6 +14,51 @@
   "width": 960,
   "height": 720,
   "views": {
+    "shop-windows-05/jiamart-56": {
+      "name": "Jiamart, 31 Burleigh Street",
+      "targets": [
+        "w1037936460"
+      ],
+      "cameraBlock": "B483",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The left edge shows Jiamart next to Scope.",
+      "camera": {
+        "pos": [1082.037,-191.259],
+        "view": [1083.876,-194.218],
+        "heading": 31.860692801582104,
+        "pitch": 0.016,
+        "vfov": 56.84211033634445,
+        "zoom": 1.4178959334938095,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 9.963681378483773
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "20d5fd5e15d3bc4114700c266b2968332f7cd28092d5cefa2555a8769ca4b053",
+          "elevation": 8.283681378483774,
+          "at": "2026-12-30T22:41:55.932Z"
+        },
+        {
+          "version": "after",
+          "sha256": "dc549c7a937ed327aa36d8f68d4093ff4f625fee0941fd2cfd306117c0cecfde",
+          "elevation": 8.283681378483774,
+          "at": "2026-12-30T22:53:58.178Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "45df2d810fc823e4098a2d991c32b5aeaf53d7d1295e9cf58487c4f3d27f8443",
+          "elevation": 8.283681378483774,
+          "at": "2026-12-30T23:48:39.811Z"
+        }
+      ],
+      "review": {
+        "observation": "Jiamart’s bilingual sign, green canopy and red blade sign follow the 2021 photograph. Tiered fruit crates, noodle pots, the till and the drinks chiller are estimates."
+      }
+    },
     "shop-windows-05/scope-57": {
       "name": "Scope, 33 Burleigh Street",
       "targets": [
@@ -49,6 +94,51 @@
       ],
       "review": {
         "observation": "The purple fascia, hanging sign, full-width window, three dress forms and handbags follow the 2021 photograph. The counter and rear bookcase are estimates."
+      }
+    },
+    "shop-windows-05/burleigh-phone-vape-shop-58": {
+      "name": "Burleigh Phone & Vape Shop, 34 Burleigh Street",
+      "targets": [
+        "w1037936460"
+      ],
+      "cameraBlock": "B483",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "Only the left edge of the shop beside Scope is visible.",
+      "camera": {
+        "pos": [1088.181,-183.067],
+        "view": [1092.129,-185.925],
+        "heading": 54.09881333854139,
+        "pitch": 0.018,
+        "vfov": 56.287514699276066,
+        "zoom": 1.4344380527179041,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 10.00848153859377
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b1ad39f7355f5de9d6bda5dd96cc04b064f897d52ec0ea83fab3c8b0139a7248",
+          "elevation": 8.32848153859377,
+          "at": "2026-12-30T22:41:57.671Z"
+        },
+        {
+          "version": "after",
+          "sha256": "2197e0a8fb9f75c601d6a4916c702e75d2a49af3a5f42d35d02a4acf0a75aabe",
+          "elevation": 8.32848153859377,
+          "at": "2026-12-30T22:54:01.528Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "9d99cfbf59841d2b574137d485b71bb6f8bd611f51eab40b6f94aaf7d90933d2",
+          "elevation": 8.32848153859377,
+          "at": "2026-12-30T23:48:42.154Z"
+        }
+      ],
+      "review": {
+        "observation": "The telephone shop is partly visible at the far right of the photograph. Two slatted stands carry boxed phone cases around individual handsets on a low pedestal. The repair bench and rear stock are estimates. The earlier model’s awning and off-centre door remain."
       }
     }
   }

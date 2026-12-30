@@ -2,6 +2,7 @@ import { streetThreshold } from '../coreFrontage'
 import { buildingLevel, wallFooting } from '../foundations'
 import { hiltonPorch } from '../hiltonPlan'
 import type { Kit } from '../kit'
+import { barOH } from './downingBars'
 import type { BuildingDetail, Elevation } from './types'
 
 // Downing Street, looking west and east. The central portico has three
@@ -50,16 +51,36 @@ function hood(k: Kit, x: number, round: boolean) {
   }
 }
 
-function arch(k: Kit, x: number, sill = 0) {
+function arch(k: Kit, x: number, sill = 0, bar?: 'door' | 'window') {
   const spring = 3.11
   const r = 1.278
-  k.box(x, (spring + sill) / 2, 0.062, r * 2, spring - sill, 0.131, 'glass:#4a5255')
+  const pane = bar ? 'plateGlass:#a6b6bb' : 'glass:#4a5255'
+  const band = bar ? 0.168 : spring - sill
+  k.box(x, sill + band / 2, 0.062, r * 2, band, 0.131, 'glass:#4a5255')
+  if (bar) {
+    k.box(x, (spring + sill + band) / 2, 0.115, 2 * r, spring - sill - band, 0.012, pane)
+    k.box(x, sill - 0.612, -0.069, 2 * r, 1.22, 0.147, brick)
+    if (bar === 'door') {
+      k.box(x, sill + 1.185, 0.159, 0.058, 2.37, 0.088, bronze)
+      k.box(x, sill + 2.37, 0.159, 1.95, 0.098, 0.092, bronze)
+      // Mount on the centre rail so the lintel cannot mask the lettering.
+      k.box(x, 3.054, 0.237, 1.788, 0.392, 0.043, bronze)
+      k.sign(x, 3.054, 0.268, 1.666, 0.344, 'Bar -OH', '#271e28', '#efc995')
+      for (const s of sides) k.box(x + s * 0.111, sill + 1.212, 0.224, 0.037, 0.688, 0.056, zinc)
+    }
+  }
   if (sill) k.box(x, sill - 0.152, 0.096, 2.617, 0.304, 0.223, shade)
   let a: Point = [x - r, spring, 0.128]
   for (let i = 1; i <= 12; i++) {
     const t = (Math.PI * i) / 12
     const b: Point = [x - r * Math.cos(t), spring + r * Math.sin(t), 0.128]
-    k.tri([x, spring, 0.128], a, b, 'glass:#4a5255')
+    k.tri([x, spring, 0.128], a, b, pane)
+    if (bar) {
+      // Preserve the brick spandrels while opening the fanlights.
+      const top = 5.23
+      k.tri([a[0], a[1], 0.02], [b[0], b[1], 0.02], [b[0], top, 0.02], brick)
+      k.tri([a[0], a[1], 0.02], [b[0], top, 0.02], [a[0], top, 0.02], brick)
+    }
     k.box(
       (a[0] + b[0]) / 2,
       (a[1] + b[1]) / 2,
@@ -77,7 +98,7 @@ function arch(k: Kit, x: number, sill = 0) {
   k.box(x, 4.47, 0.179, 0.486, 0.582, 0.387, shade)
   for (const s of sides) {
     k.box(x + s * 1.31, 1.53 + sill / 2, 0.121, 0.167, 3.071 - sill, 0.257, shade)
-    k.box(x + s * 0.679, 1.563 + sill / 2, 0.162, 0.09, 3.128 - sill, 0.114, bronze)
+    k.box(x + s * (bar === 'door' ? 0.97 : 0.679), 1.563 + sill / 2, 0.162, 0.09, 3.128 - sill, 0.114, bronze)
   }
   k.box(x, 3.054, 0.157, 2.374, 0.131, 0.128, bronze)
   k.box(x, 3.711, 0.152, 0.094, 1.255, 0.124, bronze)
@@ -229,6 +250,8 @@ export default {
   view: [291.1, 103.8, 306.5, 83.16, 8.98],
   wall: brick,
   roof: slate,
+  // The last surveyed edge spans all three apertures east of the hotel.
+  shopOpenings: [{ from: [315.78, 79.43], to: [326.86, 74.96], span: [0.039, 0.911], head: 5.05 }],
   facade(k, face) {
     const { w, h, x, z } = face
     const front = z > 80 && w > 40
@@ -246,8 +269,10 @@ export default {
     const lift = k.scope === 'district' ? 0.622 : 0
     if (ramp) basement(k, face, pitch, count)
     else {
-      k.box(0, 0.203, 0.042, w, 0.406, 0.167, shade)
-      k.box(0, lift + 3.058, 0.037, w, 0.437, 0.125, limestone)
+      const stop = front ? 3 * pitch - 1.28 : w / 2
+      const centre = (stop - w / 2) / 2
+      k.box(centre, 0.203, 0.042, stop + w / 2, 0.406, 0.167, shade)
+      k.box(centre, lift + 3.058, 0.037, stop + w / 2, 0.437, 0.125, limestone)
     }
     for (const y of [ramp ? 5.57 : lift + 4.948, 13.299]) {
       k.box(0, y, 0.079, w, 0.437, 0.183, limestone)
@@ -261,7 +286,8 @@ export default {
       for (let j = 1; j < 35; j++) k.box(edge, j * 0.502, 0.203, 0.94, 0.021, 0.016, shade)
       if (front) {
         k.box(s * 9.713, 8.741, 0.126, 0.826, 17.482, 0.26, limestone)
-        railing(k, s * 15.735, 10.307, street)
+        if (s < 0) railing(k, -15.735, 10.307, street)
+        else for (const side of sides) railing(k, pitch * 4 + side * 3.12, 4, street)
       }
     }
     // The first three bays south of the northwest pier are open at
@@ -290,7 +316,18 @@ export default {
       if (ramp) k.at(0, 1.07, 0, 0, () => arch(k, u))
       else if (!centre && !(corn && j >= 1 && j <= 3)) {
         const sill = lift ? street(u, 0.13) + 0.231 - lift : 0
-        k.at(0, lift, 0, 0, () => arch(k, u, sill))
+        const bar = front && i >= 3
+        if (bar) {
+          // Close the exposed strips at the two ends of the cut-out too.
+          const pier = pitch - 2.556
+          k.box(u - pitch / 2, 2.26, -0.082, pier, 5.86, 0.164, brick)
+          if (i === 5) {
+            const end = w / 2 - u - 1.278
+            k.box(w / 2 - end / 2, 2.26, -0.082, end, 5.86, 0.164, brick)
+          }
+          if (i > 3) k.box(u - pitch / 2, lift + 3.058, 0.037, pier, 0.437, 0.125, limestone)
+        }
+        k.at(0, lift, 0, 0, () => arch(k, u, sill, bar ? (i === 4 ? 'door' : 'window') : undefined))
       }
       windowBay(k, u, 7.312, 2.731, true)
       windowBay(k, u, 11.519, 1.897, true)
@@ -302,7 +339,11 @@ export default {
         k.box(u, h - 0.433, 0.283, 2.126, 0.105, 0.625, shade)
       }
     }
-    if (front) entrance(k, street)
+    if (front) {
+      entrance(k, street)
+      const floor = lift ? street(4 * pitch, 0.13) + 0.235 : 0.036
+      k.at(4 * pitch, floor, 0.065, 0, () => barOH(k))
+    }
     return true
   },
 } satisfies BuildingDetail

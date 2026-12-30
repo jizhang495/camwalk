@@ -1,0 +1,32 @@
+{
+  "assessment": {
+    "interior": "partial"
+  },
+  "frontages": [
+    {
+      "name": "Clinica",
+      "address": "3–4 Sussex Street",
+      "source": "https://clinicaskin.co.uk/contact/"
+    },
+    {
+      "name": "Dogfish",
+      "address": "5–7 Sussex Street",
+      "source": "https://www.dogfishmen.com/"
+    },
+    {
+      "name": "Ricci Rizzo",
+      "address": "8 Sussex Street",
+      "source": "https://www.fresha.com/lvp/ricci-rizzo-hair-sussex-street-LyAkwQ"
+    }
+  ],
+  "issues": [
+    "Clinica — Gold-capped skincare pumps, boxed stands and pink seating face the gallery. A slatted screen shields the treatment area. The bay follows the Sussex shop order, with door and furniture positions estimated.",
+    "Dogfish — The retained Dogfish door separates low jacket and Breton stands from stepped trainer shelves. The stock arrangement, coat rails and knitwear table are inferred.",
+    "Ricci Rizzo — Two styling stations face a shampoo and towel shelf on the splayed wall. White basins and leather seating follow salon photography. Exact layout and window lettering are estimated."
+  ],
+  "photoViews": [
+    "commons-155682166#shop-windows-05/clinica-166",
+    "commons-155682166#shop-windows-05/dogfish-167",
+    "commons-155682166#shop-windows-05/ricci-rizzo-168"
+  ]
+}

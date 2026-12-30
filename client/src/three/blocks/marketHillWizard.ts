@@ -1,7 +1,8 @@
 import { streetThreshold } from '../coreFrontage'
 import type { Kit } from '../kit'
 import { shopReveal } from '../trinityReveal'
-import { panel, windowGlass } from '../wallPanel'
+import { panel } from '../wallPanel'
+import { bistro, counter, lining } from './displayJoinery'
 import { marketBlind, marketSash } from './marketJoinery'
 import { glazedEntrance } from './shopDisplays'
 import type { Elevation } from './types'
@@ -310,7 +311,7 @@ function doorway(k: Kit, x: number, width: number, step: number, trim: string, d
   k.at(x, step, 0, 0, () => {
     const head = 2.092 - step
     shopReveal(k, 0, [width / 2 - 0.117, 0.058], [width / 2, 0.388], head, trim, 0.29)
-    glazedEntrance(k, width - 0.222, head, trim, double)
+    glazedEntrance(k, width - 0.222, head, trim, double, true)
   })
 }
 
@@ -467,7 +468,6 @@ function bracket(k: Kit, x: number) {
 
 function display(k: Kit, x: number, w: number, kind: number) {
   k.at(x, 0, 0, 0, () => {
-    panel(k, 0, 1.14, 0.025, w, 1.868, kind === 2 ? '#d3c3a8' : '#896044')
     for (const s of sides) {
       panel(k, s * w * 0.251, 1.971, 0.153, 0.118, 0.045, '!#ffe6b8')
       k.box(s * w * 0.303, 0.446, 0.147, 0.063, 0.441, 0.084, iron)
@@ -494,6 +494,73 @@ function display(k: Kit, x: number, w: number, kind: number) {
   })
 }
 
+// Two surveyed addresses. The counter and ordering screens sit inside No. 3.
+// At No. 4 the dark side entrance is separated from the window seats.
+function popeyes(k: Kit, w: number, h: number, main: boolean) {
+  const wood = 'weatheredOak:#b37b49',
+    tile = '#e9e4d9',
+    teal = '#16696d'
+  lining(k, w, h, 5.2, tile, 'stone:#ada69a')
+  // From the market aisle the party wall fills the last light of each
+  // frontage. Return the banquette and the orange tile band up this wall.
+  k.at(w / 2 - 0.082, 0, -2.426, -Math.PI / 2, () => {
+    k.box(0, 0.56, 0, 4.662, 1.114, 0.071, main ? navy : teal)
+    k.box(0, 1.131, 0.036, 4.67, 0.058, 0.084, wood)
+    k.box(0, 1.254, 0, 4.662, 0.184, 0.074, orange)
+    for (const x of [-1.306, 0, 1.306]) {
+      k.box(x, 1.811, 0.037, 0.794, 0.737, 0.042, wood)
+      panel(k, x, 1.811, 0.062, 0.729, 0.675, ivory)
+      k.cyl(x, 1.811, 0.071, 0.247, 0.247, 0.015, x === 0 ? teal : orange, 12, Math.PI / 2)
+      k.ball(x, 1.901, 0.091, 0.189, 0.077, 0.012, '#f4bc5f')
+      for (const [j, tint] of ['#a55a29', '#84a157', '#e6a253'].entries())
+        panel(k, x, 1.813 - j * 0.046, 0.104, 0.362, 0.044, tint)
+    }
+  })
+  if (main) {
+    k.box(0, 1.166, -5.119, w - 0.11, 2.332, 0.065, teal)
+    k.at(-0.19, 0, -3.876, 0, () => counter(k, 3.659, orange, wood))
+    // Light boxes above the pass, and the orange packs beneath.
+    for (const [i, label] of ['CHICKEN', 'SANDWICHES', 'SIDES'].entries()) {
+      const x = (i - 1) * 1.312
+      k.box(x, 1.913, -4.972, 1.282, 0.729, 0.149, navy)
+      k.box(x, 1.913, -4.889, 1.226, 0.677, 0.021, '!#f3e4ce')
+      k.sign(x, 2.101, -4.874, 1.063, 0.157, label, 'transparent', '#bc4816', 0, { border: false })
+      k.ball(x - 0.252, 1.843, -4.86, 0.222, 0.152, 0.022, '#d87d26')
+      for (let j = 0; j < 3; j++) panel(k, x + 0.253, 1.935 - j * 0.082, -4.867, j ? 0.338 : 0.437, 0.028, navy)
+    }
+    k.box(-1.247, 1.163, -3.929, 1.192, 0.058, 0.398, iron)
+    for (const s of sides) k.box(-1.247 + s * 0.537, 1.054, -3.929, 0.042, 0.223, 0.327, iron)
+    for (let j = 0; j < 4; j++) {
+      const x = -1.657 + 0.28 * j
+      k.box(x, 1.277, -3.906, 0.243, 0.177, 0.244, orange)
+      panel(k, x, 1.296, -3.779, 0.183, 0.042, ivory)
+    }
+    // Upright self-service kiosks leave the line from the door clear.
+    for (const x of [0.709, 1.646]) {
+      k.box(x, 0.029, -1.743, 0.601, 0.058, 0.546, iron)
+      k.box(x, 0.521, -1.743, 0.229, 0.951, 0.163, orange)
+      k.box(x, 1.348, -1.743, 0.626, 1.079, 0.14, navy)
+      panel(k, x, 1.394, -1.669, 0.557, 0.869, '!#e89841')
+      k.cyl(x, 1.534, -1.65, 0.179, 0.179, 0.022, ivory, 12, Math.PI / 2)
+      k.sign(x, 1.132, -1.664, 0.47, 0.123, 'ORDER', teal, ivory)
+    }
+  } else {
+    const partition = -w / 2 + 1.59
+    k.box(partition, h / 2, -2.59, 0.123, h, 5.178, navy)
+    k.box(partition - 0.789, 1.056, -3.624, 1.46, 2.112, 0.122, '#342f2f')
+    k.box(0.793, 1.431, -5.094, 4.571, 1.703, 0.107, orange)
+    k.sign(0.793, 1.646, -5.033, 3.592, 0.543, 'LOUISIANA KITCHEN', 'transparent', ivory)
+    k.box(0.793, 0.432, -4.368, 4.564, 0.864, 0.612, teal)
+    k.box(0.793, 0.453, -4.009, 4.564, 0.143, 0.418, '#467f77')
+    for (const x of [-0.339, 1.809]) {
+      for (const z of [-1.232, -3.095]) k.at(x, 0, z, 0, () => bistro(k, wood, teal))
+      k.rod(x, h, -2.2, x, 1.909, -2.2, 0.013, iron)
+      k.cyl(x, 1.914, -2.2, 0.103, 0.201, 0.197, orange)
+      k.cyl(x, 1.811, -2.2, 0.167, 0.167, 0.016, '!#ffdeb4')
+    }
+  }
+}
+
 function kitchen(k: Kit, w: number, main: boolean, step: number) {
   const left = -w / 2,
     doorL = left + 0.078 * w,
@@ -516,14 +583,16 @@ function kitchen(k: Kit, w: number, main: boolean, step: number) {
     [glassL, glassR],
   ]) {
     const n = Math.round((b - a) / 0.27)
-    panel(k, (a + b) / 2, 2.299, 0.234, b - a, 0.45, 'glass:#b6c6c4')
+    panel(k, (a + b) / 2, 2.299, 0.234, b - a, 0.45, pane)
     for (let i = 0; i <= n; i++) k.box(a + ((b - a) * i) / n, 2.299, 0.268, 0.035, 0.439, 0.068, iron)
     for (const y of [2.095, 2.505]) k.box((a + b) / 2, y, 0.279, b - a, 0.067, 0.14, navy)
   }
+  const floor = step + 0.104
+  k.at((doorL + glassR) / 2, floor, 0.044, 0, () => popeyes(k, glassR - doorL, 2.53 - floor, main))
   doorway(k, door, doorR - doorL, step, navy, main)
   k.box((glassL + glassR) / 2, 0.042, 0.162, glassR - glassL, 0.385, 0.392, navy)
   if (main) {
-    windowGlass(k, (glassL + glassR) / 2, 1.144, 0.205, glassR - glassL, 1.871, 4, true)
+    k.box((glassL + glassR) / 2, 1.144, 0.304, glassR - glassL, 1.871, 0.011, pane)
     k.box(door, 2.807, 0.353, doorR - doorL + 0.096, 0.522, 0.108, orange)
     k.sign(door, 2.814, 0.416, doorR - doorL - 0.044, 0.471, 'POPEYES', 'transparent', '#fffcf2', 0, {
       font: 'Arial',

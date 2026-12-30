@@ -1,0 +1,50 @@
+{
+  "id": "ref-fd1844a9e242f5b3",
+  "url": "https://panterhudspith.com/project/christs-lane/",
+  "views": {
+    "shop-windows-05/sushimania-4": {
+      "name": "Sushimania, 9 Christ’s Lane",
+      "targets": [
+        "w4273290"
+      ],
+      "cameraBlock": "B492",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [390,-163.2],
+        "view": [393.5,-158.89],
+        "heading": 140.92115835425653,
+        "pitch": 0.046,
+        "vfov": 59.33650441600494,
+        "zoom": 1.347001136819119,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 6.701000104397535
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0f7217ed10ad5401a71f99159a5acbaa61b48144acf10c888270d2fa9629661a",
+          "elevation": 5.021000104397535,
+          "at": "2026-12-30T22:40:42.434Z"
+        },
+        {
+          "version": "after",
+          "sha256": "5eea349f2a482731acf1c712239d4f9e2a37dbb5634d7351afee995a6c3f22b1",
+          "elevation": 5.021000104397535,
+          "at": "2026-12-30T22:48:14.001Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "c208d602a6b0ee69b8e6d947a9ee82d2c388e8e18ccb3d5309e31f781e583403",
+          "elevation": 5.021000104397535,
+          "at": "2026-12-30T23:50:23.370Z"
+        }
+      ],
+      "review": {
+        "observation": "A sushi case, timber screens, lanterns and tables set with soy bottles and chopsticks occupy the two bays towards Christ’s Pieces. The division of the five-bay elevation and the interior layout are estimates."
+      }
+    }
+  }
+}

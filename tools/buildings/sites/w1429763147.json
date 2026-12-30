@@ -1,0 +1,16 @@
+{
+  "assessment": {
+    "interior": "partial"
+  },
+  "frontages": [
+    {
+      "name": "The Castle",
+      "address": "37 St Andrew’s Street",
+      "source": "https://www.thecastlebarcambridge.com/en-US/homepage"
+    }
+  ],
+  "issues": [
+    "The Castle — The single glazed entrance at No. 37 looks into a pub with a bar, brass taps, a framed ales board, wall lamps and low tables. Their placement and the flower boxes are estimates. No. 36 remains separate."
+  ],
+  "photoViews": ["ref-4df935a94e786442#shop-windows-05/the-castle-413"]
+}

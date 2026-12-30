@@ -1,6 +1,8 @@
 import { streetThreshold } from '../coreFrontage'
 import type { Kit } from '../kit'
 import type { BuildingDetail, Elevation } from './types'
+import { bistro, counter, lining, shelves } from './displayJoinery'
+import { clothesRail, espresso } from './marketStreetDisplays'
 import { marketBlind } from './marketJoinery'
 
 // The four shopfronts west of Market Passage. Photographs, shop plan and
@@ -104,10 +106,10 @@ function sash(k: Kit, x: number, bottom: number, height: number, transom = false
   k.box(x, bottom + height + 0.156, 0.106, w + 0.21, 0.23, 0.094, 'portland:#c8af8d')
 }
 
-function parapet(k: Kit, w: number, top: number, brick: string) {
+function parapet(k: Kit, w: number, top: number, brick: string, head = 0) {
   // The survey eave is that of the rear service range. Close the taller
   // parapets back against the individual ridges at the street.
-  k.box(0, top / 2, -0.473, w, top, 1.112, brick)
+  k.box(0, (head + top) / 2, -0.473, w, top - head, 1.112, brick)
   k.box(0, top - 0.37, 0.111, w, 0.107, 0.136, stone)
   k.box(0, top, -0.437, w + 0.026, 0.141, 1.412, stone)
 }
@@ -162,11 +164,69 @@ function stationer(k: Kit, w: number, drop: number) {
   blade(k, 4.875, 4.88, 'TGJones', blue)
 }
 
+// Market Street has the bags and beauty departments nearest the doors.
+// The upper rail is visible above the balcony through the same portal.
+function maxxDisplays(k: Kit, width: number) {
+  const cloth = ['#edc57f', '#b0383b', '#2d3646', '#bcc2bd', '#458487', '#8c4644']
+  lining(k, width, 3.159, 7.76, '#cfbdad', 'weatheredOak:#b79e83')
+  // Keep the centre aisle open between the rails and the fitting area.
+  k.box(0, 1.209, -7.654, 1.491, 2.418, 0.107, iron)
+  for (let j = -4; j <= 4; j++)
+    k.box(j * 0.15, 1.148, -7.574, 0.158, 2.272, j % 2 ? 0.064 : 0.136, j % 2 ? '#635461' : '#473c49')
+  k.box(0, 2.437, -7.552, width - 0.113, 0.231, 0.148, red)
+  for (const s of sides) {
+    k.box(s * 2.102, 2.044, -7.619, 2.488, 0.039, 0.248, pale)
+    for (let j = -2; j <= 2; j++) {
+      const x = s * 2.102 + j * 0.461
+      k.box(x, 2.162, -7.625, 0.423, 0.201, 0.176, cloth[j + 2])
+      k.box(x, 2.249, -7.623, 0.433, 0.041, 0.199, pale)
+    }
+    k.at(s * 2.065, 0, -6.467, 0, () => clothesRail(k, 2.884, s > 0 ? cloth : cloth.slice(1)))
+    k.at(s * 3.431, 0, -3.053, (-s * Math.PI) / 2, () =>
+      shelves(k, 2.808, iron, s < 0 ? cloth : [pale, red, '#d88967', '#372f33'])
+    )
+    // Low stepped islands behind the posts. The middle aisle stays clear.
+    const x = s * 1.221
+    k.box(x, 0.387, -3.434, 1.248, 0.774, 1.569, '#ab795a')
+    k.box(x, 0.798, -3.434, 1.293, 0.048, 1.622, pale)
+    k.box(x, 0.936, -3.832, 1.212, 0.228, 0.739, pale)
+    for (let row = 0; row < 2; row++) {
+      const y = 0.822 + row * 0.228
+      const z = -3.051 - row * 0.778
+      if (s < 0) {
+        for (let j = -1; j <= 1; j++) {
+          const u = x + j * 0.389
+          k.box(u, y + 0.133, z, 0.346, 0.266, 0.198, cloth[j + 1 + row * 3])
+          for (const side of sides) k.rod(u + side * 0.113, y + 0.242, z, u, y + 0.377, z, 0.018, iron)
+          k.box(u, y + 0.188, z + 0.103, 0.077, 0.048, 0.018, 'metal:#b19259')
+        }
+      } else {
+        for (let j = -3; j <= 3; j++) {
+          const u = x + j * 0.161
+          const h = 0.173 + (j % 2) * 0.047
+          k.cyl(u, y + h / 2, z, 0.053, 0.059, h, cloth[(j + 4 + row) % 6], 8)
+          k.cyl(u, y + h + 0.023, z, 0.033, 0.033, 0.046, iron, 8)
+        }
+      }
+    }
+  }
+  for (const x of [-1.889, 0, 1.889]) {
+    k.box(x, 0.707, -1.175, 0.074, 1.414, 0.426, steel)
+    k.box(x, 1.353, -0.957, 0.068, 0.067, 0.016, red)
+  }
+  k.box(0, 3.398, -1.938, width, 0.437, 4.321, pale)
+  k.at(0, 3.615, 0, 0, () => {
+    lining(k, width, 3.16, 4.313, '#c4ad96', '#938779')
+    for (const side of sides) k.at(side * 1.707, 0, -1.619, 0, () => clothesRail(k, 2.83, cloth))
+  })
+}
+
 function maxx(k: Kit, w: number, drop: number) {
-  parapet(k, w, 11.64 + drop, 'stock:#c9b396')
+  parapet(k, w, 11.64 + drop, 'stock:#c9b396', 6.912)
   for (const x of [-2.59, 0, 2.59]) sash(k, x, 8.297 + drop, 2.26)
-  k.box(0, 1.452, 0.122, w - 0.68, 2.9, 0.056, 'retailWindow:#afa595')
-  k.box(0, 5.312, 0.122, w - 0.68, 3.3, 0.056, 'glass:#514c4d')
+  k.at(0, 0.082, 0.113, 0, () => maxxDisplays(k, w - 0.856))
+  k.box(0, 1.364, 0.198, 4.398, 2.605, 0.009, pane)
+  k.box(0, 5.312, 0.122, 4.398, 3.3, 0.009, pane)
   for (const s of sides) {
     k.box(s * 1.51, 5.223, 0.186, 0.078, 2.774, 0.14, iron)
     k.box(s * 0.946, 5.702, 0.165, 0.602, 1.782, 0.054, '#3f3432')
@@ -181,7 +241,7 @@ function maxx(k: Kit, w: number, drop: number) {
   for (const s of sides) {
     k.box(s * (w / 2 - 0.238), 3.943, 0.252, 0.476, 7.886, 0.574, stone)
     const x = s * 2.979
-    k.box(x, 3.426, 0.207, 1.559, 6.788, 0.099, 'glass:#967354')
+    k.box(x, 3.426, 0.262, 1.559, 6.788, 0.009, pane)
     for (const i of [-1, 0, 1]) k.box(x + i * 0.773, 3.428, 0.298, 0.048, 6.85, 0.083, steel)
     for (const y of [0.16, 3.282, 6.753]) k.box(x, y, 0.309, 1.549, 0.069, 0.112, steel)
     k.box(x, 1.744, 0.307, 1.272, 2.198, 0.058, s > 0 ? '#df9c38' : red)
@@ -206,12 +266,55 @@ function maxx(k: Kit, w: number, drop: number) {
 }
 
 function nero(k: Kit, w: number, drop: number) {
-  parapet(k, w, 11.32 + drop, 'stock:#bca386')
+  parapet(k, w, 11.32 + drop, 'stock:#bca386', 3.101)
   k.box(0, 5.468 + drop / 2, 0.08, w, 2.917 + drop, 0.034, 'stock:#fffdfa')
   for (const x of [-2.42, 0, 2.42]) sash(k, x, 4.931 + drop, 2.647, true)
   for (const x of [-1.62, 1.62]) sash(k, x, 8.865 + drop, 1.746)
   k.box(0, 8.345 + drop, 0.115, w, 0.142, 0.154, stone)
-  k.box(0, 1.579, 0.121, w, 3.129, 0.064, 'cafeWindow:#f0c994')
+  k.at(0, 0.083, 0.143, 0, () => {
+    const walnut = '#6e4129'
+    lining(k, w - 1.011, 2.939, 5.816, '#ca9b6d', 'weatheredOak:#925f44')
+    for (const s of sides) {
+      const x = s * (w / 2 - 0.584)
+      k.box(x, 0.527, -2.887, 0.077, 1.054, 5.764, walnut)
+      k.box(x, 1.065, -2.887, 0.127, 0.066, 5.764, '#ad7850')
+      for (const z of [-1.061, -2.797, -4.399]) {
+        k.at(x - s * 0.056, 1.878, z, (-s * Math.PI) / 2, () => {
+          k.box(0, 0, 0, 1.127, 0.813, 0.044, walnut)
+          k.box(0, 0, 0.027, 1.039, 0.735, 0.017, pale)
+          k.box(0, 0, 0.04, 0.951, 0.652, 0.009, '#9facad')
+          // Small framed landscapes in muted colours.
+          k.tri([-0.473, -0.307, 0.047], [-0.473, 0.169, 0.047], [0.474, -0.139, 0.047], '#576765')
+          k.tri([-0.473, -0.321, 0.048], [0.473, -0.321, 0.048], [0.473, 0.071, 0.048], '#ad7750')
+          k.cyl(0.217, 0.167, 0.047, 0.069, 0.069, 0.008, '#f1cf87', 10, Math.PI / 2)
+        })
+      }
+    }
+    k.at(-1.115, 0, -4.071, 0, () => {
+      counter(k, 4.124, walnut, '#ae9680')
+      k.at(-0.832, 0.94, 0, 0, () => espresso(k, 'metal:#c5c4bf', blue))
+      // Grinder with a tapered hopper beside the group heads.
+      k.box(-0.16, 1.11, 0.018, 0.216, 0.34, 0.251, iron)
+      k.cyl(-0.16, 1.422, 0.018, 0.145, 0.074, 0.284, '#513224', 10)
+      k.cyl(-0.16, 1.576, 0.018, 0.151, 0.151, 0.024, iron, 10)
+      k.box(-0.16, 1.173, 0.172, 0.122, 0.046, 0.071, steel)
+    })
+    for (const [i, x] of [-2.501, -1.107, 0.287].entries()) {
+      k.box(x, 1.946, -5.694, 1.331, 0.919, 0.084, '#322c29')
+      k.sign(x, 2.243, -5.64, 0.942, 0.148, ['ESPRESSO', 'COFFEE', 'TEA'][i], '#322c29', '#e1ab65', 0, sans)
+      for (let j = 0; j < 5; j++) {
+        const y = 2.051 - j * 0.109
+        const width = 0.514 + ((j + i) % 3) * 0.095
+        k.box(x - 0.526 + width / 2, y, -5.641, width, 0.031, 0.024, pale)
+        k.box(x + 0.418, y, -5.641, 0.127, 0.031, 0.024, '#e1ab65')
+      }
+    }
+    for (const z of [-1.109, -2.848, -4.471])
+      k.at(2.118, 0, z, z < -2 ? 0.14 : -0.36, () => bistro(k, walnut, '#39495a'))
+    k.at(-2.24, 0, -1.978, 0.174, () => bistro(k, walnut, '#745144'))
+    k.at(2.393, 0, -5.587, 0, () => shelves(k, 2.078, walnut, [blue, '#714234', '#d3b78b']))
+  })
+  k.box(0, 1.53, 0.19, 2.307, 2.895, 0.009, pane)
   const bay = w / 2 - 0.566 - 1.14
   for (const s of sides) {
     k.box(s * (w / 2 - 0.283), 1.596, 0.195, 0.566, 3.18, 0.298, stone)
@@ -223,8 +326,8 @@ function nero(k: Kit, w: number, drop: number) {
     k.ball(2.294 * s, 2.339, 0.23, 0.133, 0.135, 0.108, '!#ffd992')
   }
   doors(k, 0, 2.176, steel)
-  // The case and cups sit between the parallax room and the glass.
-  k.box(-2.199, 0.403, 0.221, 1.913, 0.806, 0.13, '#704b34')
+  // The pastry case and window bar flank the entrance.
+  k.box(-2.199, 0.403, -0.058, 1.913, 0.806, 0.688, '#704b34')
   k.box(-2.199, 1.177, 0.199, 1.899, 0.742, 0.061, '#2e2726')
   k.box(-2.199, 0.098, 0.267, 1.913, 0.105, 0.116, '#362d28')
   k.box(-2.199, 1.564, 0.253, 1.932, 0.053, 0.199, iron)
@@ -247,7 +350,7 @@ function nero(k: Kit, w: number, drop: number) {
     }
     for (const s of sides) k.box(-2.199 + s * 0.378, y + 0.032, 0.357, 0.128, 0.081, 0.008, pale)
   }
-  k.box(2.243, 0.912, 0.239, 1.96, 0.089, 0.19, '#704b34')
+  k.box(2.243, 0.912, 0.084, 1.96, 0.089, 0.5, '#704b34')
   for (const s of sides) k.box(2.243 + s * 0.893, 0.464, 0.246, 0.067, 0.83, 0.169, '#533623')
   for (const x of [1.806, 2.014, 2.773]) {
     k.cyl(x, 1.031, 0.247, 0.06, 0.044, 0.148, blue)
@@ -262,9 +365,73 @@ function nero(k: Kit, w: number, drop: number) {
 }
 
 function tacoBell(k: Kit, w: number, drop: number) {
-  parapet(k, w, 11.795 + drop, 'stock:#c4af92')
+  parapet(k, w, 11.795 + drop, 'stock:#c4af92', 3.138)
   for (const x of [-1.515, 1.515]) sash(k, x, 8.606 + drop, 2.061)
-  k.box(0, 1.59, 0.12, w, 3.142, 0.061, 'cafeWindow:#d6c8bf')
+  k.at(0, 0.083, 0.139, 0, () => {
+    const plum = '#603678'
+    lining(k, w - 1.016, 3.012, 5.49, '#d2b69a', '#86817b')
+    const timber = 'weatheredOak:#bd8f52'
+    k.box(0.899, 1.327, -5.402, 3.944, 2.654, 0.105, '#41304a')
+    k.box(0.899, 1.437, -5.296, 3.944, 0.055, 0.108, '!#ffbe77')
+    k.at(0.948, 0, -4.087, 0, () => {
+      counter(k, 3.629, plum, '#d5c6a7')
+      k.box(0, 0.202, 0.318, 3.574, 0.139, 0.022, '#85429e')
+      for (const x of [-1.327, -0.888, -0.449]) {
+        k.box(x, 1.081, 0.043, 0.26, 0.282, 0.167, '#c59c68')
+        k.box(x, 1.205, 0.043, 0.269, 0.055, 0.187, '#aa794e')
+        k.box(x, 1.128, 0.13, 0.079, 0.087, 0.013, plum)
+      }
+    })
+    for (const x of [-0.294, 0.924, 2.142]) {
+      k.box(x, 2.008, -5.366, 1.188, 0.871, 0.081, iron)
+      k.box(x, 2.008, -5.321, 1.103, 0.782, 0.016, '!#efe3c1')
+      k.ball(x - 0.205, 2.061, -5.299, 0.266, 0.151, 0.034, '#8fa13d')
+      k.ball(x - 0.21, 1.968, -5.268, 0.287, 0.151, 0.037, '#de8832')
+      for (let i = 0; i < 5; i++) k.box(x + 0.294, 2.203 - 0.097 * i, -5.308, 0.351, 0.03, 0.021, plum)
+    }
+    // Timber slats beside the booths. Keep an open sightline to the kiosks.
+    for (let j = 0; j < 20; j++) k.box(-2.898, 1.196, -0.521 - j * 0.24, 0.066, 2.392, 0.101, '#966134')
+    for (const z of [-1.36, -3.627]) {
+      for (const s of sides) {
+        k.box(-1.973, 0.213, z + s * 0.698, 1.493, 0.426, 0.442, iron)
+        k.box(-1.973, 0.472, z + s * 0.698, 1.517, 0.092, 0.487, plum)
+        k.box(-1.973, 0.783, z + s * 0.931, 1.517, 0.721, 0.131, plum, s * 0.123)
+      }
+      k.box(-1.973, 0.394, z, 0.112, 0.788, 0.326, iron)
+      k.box(-1.973, 0.788, z, 1.393, 0.054, 0.777, timber)
+      k.box(-1.583, 0.831, z, 0.461, 0.032, 0.327, iron)
+      k.cyl(-1.476, 0.941, z, 0.069, 0.047, 0.188, plum, 8)
+      k.cyl(-1.476, 1.042, z, 0.071, 0.071, 0.015, pale, 8)
+      k.cyl(-1.37, 2.722, z, 0.012, 0.012, 0.58, iron, 6)
+      k.cyl(-1.37, 2.318, z, 0.113, 0.207, 0.247, iron, 10)
+      k.cyl(-1.37, 2.191, z, 0.184, 0.184, 0.021, '!#ffbf71', 10)
+    }
+    for (const [x, z] of [
+      [2.449, -0.998],
+      [1.816, -2.163],
+    ]) {
+      k.at(x, 0, z, -0.53, () => {
+        k.box(0, 0.044, 0, 0.608, 0.088, 0.407, iron)
+        k.box(0, 0.716, 0, 0.162, 1.324, 0.165, steel)
+        k.box(0, 1.441, 0.05, 0.527, 0.872, 0.089, iron)
+        k.box(0, 1.441, 0.101, 0.462, 0.781, 0.016, '!#ece1c7')
+        k.box(0, 1.706, 0.118, 0.456, 0.227, 0.021, plum)
+        for (const s of sides) {
+          k.ball(0.108 * s, 1.419, 0.124, 0.084, 0.056, 0.016, '#ce823c')
+          k.box(0.108 * s, 1.293, 0.118, 0.145, 0.026, 0.011, plum)
+        }
+        k.box(0, 1.173, 0.118, 0.373, 0.088, 0.008, '#8a4997')
+        k.box(0, 0.941, 0.099, 0.211, 0.128, 0.181, iron)
+        k.box(0, 0.971, 0.192, 0.162, 0.017, 0.01, '!#94ca92')
+      })
+    }
+  })
+  for (const x of [-1.683, 2.386]) {
+    const span = x < 0 ? 2.708 : 1.209
+    k.box(x, 1.578, 0.164, span, 3.009, 0.009, pane)
+    k.box(x, 0.071, 0.178, span, 0.069, 0.121, iron)
+  }
+  k.box(0.732, 1.578, 0.189, 2.116, 3.009, 0.009, pane)
   doors(k, 0.732, 2.123, iron)
   k.box(0, 5.836, 0.13, w, 3.584, 0.083, iron)
   const radius = w / 2 - 0.616
@@ -297,7 +464,27 @@ function tacoBell(k: Kit, w: number, drop: number) {
     const x = -1.6 + s * 0.172
     const y = 1.259 + s * 0.201
     k.ball(x, y + 0.089, 0.309, 0.356, 0.139, 0.044, '#87a638')
-    k.ball(x, y, 0.359, 0.382, 0.151, 0.066, '#f7b443')
+    for (let i = -2; i <= 2; i++) {
+      k.box(
+        x + i * 0.109,
+        y + 0.158 - i * i * 0.008,
+        0.347,
+        0.084,
+        0.074,
+        0.032,
+        i % 2 ? '#c64229' : '#fcda89',
+        0,
+        0,
+        i * 0.407
+      )
+    }
+    // Curved tortilla against the straight fold at its base.
+    const edge = (i: number): [number, number, number] => [
+      x + 0.382 * Math.cos((i * Math.PI) / 10),
+      y - 0.099 + 0.248 * Math.sin((i * Math.PI) / 10),
+      0.373,
+    ]
+    for (let i = 0; i < 10; i++) k.tri([x, y - 0.099, 0.373], edge(i), edge(i + 1), '#f7b443')
   }
   blade(k, -w / 2 + 0.29, 3.822, 'TACO BELL', '#552985')
 }
@@ -378,6 +565,13 @@ export default {
   name: 'TK Maxx',
   aliases: ['tkmaxx', '12–13 Market Street'],
   view: [162.12, -216.37, 154.3, -222.91, 3.72],
+  // The wall follows two surveyed edges. The parapet above each opening
+  // follows its own pavement height, independently of this backing.
+  shopOpenings: [
+    { from: [146.68, -219.08], to: [154.3, -222.91], span: [0.049, 0.951], head: 7.33 },
+    { from: [154.3, -222.91], to: [168.14, -229.82], span: [0.033, 0.508], head: 3.51 },
+    { from: [154.3, -222.91], to: [168.14, -229.82], span: [0.575, 0.965], head: 3.51 },
+  ],
   facade(k, face) {
     const { a, b, w } = face
     if (a[0] === 168.14 && b[0] === 156.94) {

@@ -1,0 +1,61 @@
+{
+  "id": "commons-170874703",
+  "url": "https://commons.wikimedia.org/wiki/File:Little_Cambridge,_Sidney_Street_-_geograph.org.uk_-_7961608.jpg",
+  "page": 170874703,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7961608"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2025-01-06",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "523dce6198e29096fe01182f8f1376f7f1b5eeada2df268ae30ad41ed74c6712",
+  "width": 1920,
+  "height": 1277,
+  "views": {
+    "shop-windows-05/little-cambridge-547": {
+      "name": "Little Cambridge, 30 Sidney Street",
+      "targets": [
+        "w147456518"
+      ],
+      "cameraBlock": "B495",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [188.614,-308.861],
+        "view": [193.163,-312.199],
+        "heading": 53.72923879097016,
+        "pitch": 0.118,
+        "vfov": 66,
+        "zoom": 1.1815799445781747,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.287268744137137
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e18387a8b8dcfc3b89baff5dea53725c9cea679e83b06d239c472ff22625b794",
+          "elevation": 3.607268744137137,
+          "at": "2026-12-30T22:39:37.531Z"
+        },
+        {
+          "version": "after",
+          "sha256": "b775b2b801a32158a0b89d81f0562413bf99018ffd2557d34ea7d1fdd1e16a22",
+          "elevation": 3.607268744137137,
+          "at": "2026-12-30T22:53:47.622Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "4db4c063919f34d831d3293c623314dd36528e87de24d8c83537081d9c751775",
+          "elevation": 3.607268744137137,
+          "at": "2026-12-30T23:46:02.832Z"
+        }
+      ],
+      "review": {
+        "observation": "The illuminated case has two scarfed forms, hanging tops and tiered souvenir mugs. A postcard spinner stands behind the three steps. The glazed leaves are shown closed, and the back counter and shelf positions are estimates."
+      }
+    }
+  }
+}

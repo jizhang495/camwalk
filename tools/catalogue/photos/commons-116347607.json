@@ -1,0 +1,59 @@
+{
+  "id": "commons-116347607",
+  "url": "https://commons.wikimedia.org/wiki/File:4_Silver_Street,_Cambridge.jpg",
+  "page": 116347607,
+  "photographer": "Smb1001",
+  "date": "2022-03-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "4c2da5563f70890fe2ab39265a7089e6705710fb721fbf9cbaff2cf62aa25ac0",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/4_Silver_Street%2C_Cambridge.jpg/960px-4_Silver_Street%2C_Cambridge.jpg",
+  "width": 960,
+  "height": 1280,
+  "views": {
+    "shop-windows-05/mr-politos-517": {
+      "name": "Mr Polito's, 4 Silver Street",
+      "targets": [
+        "w157588880"
+      ],
+      "cameraBlock": "B582",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The March 2022 photograph shows the sign and two-light window to the left of the red house door.",
+      "camera": {
+        "pos": [-13.8667,190.0265],
+        "view": [-18.2303,182.6432],
+        "heading": 329.4165117487869,
+        "pitch": 0.319,
+        "vfov": 61.43345579353925,
+        "zoom": 1.2914668794239448,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.68,
+        "eyeY": 5.414467105223886
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8d8f1f006e1e9fcdcf2f74fcb3e5eabaae89dfb336c37f53e26ce52735221cbf",
+          "elevation": 3.734467105223886,
+          "at": "2026-12-30T22:45:32.832Z"
+        },
+        {
+          "version": "after",
+          "sha256": "9582b3647520565ce19c47c3cb868a949baf1b9ff6eb35cecaa6376f20aa89cf",
+          "elevation": 3.734467105223886,
+          "at": "2026-12-30T22:48:55.423Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "514a65ec29f44f3a7f590503d480f0b501df34db6216e2d90e23b1ea695486cc",
+          "elevation": 3.734467105223886,
+          "at": "2026-12-30T23:50:54.313Z"
+        }
+      ],
+      "review": {
+        "observation": "The March 2022 view shows the green door, two lettered panes, a sill notice and a dark hoop behind the narrower right window. The neighbouring red door stays separate. The shop width, product shelves, chairs and washbasin layout are estimates. The pavement board is omitted."
+      }
+    }
+  }
+}

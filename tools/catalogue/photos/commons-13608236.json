@@ -1,0 +1,153 @@
+{
+  "id": "commons-13608236",
+  "url": "https://commons.wikimedia.org/wiki/File:Shops_in_Burleigh_Street_-_geograph.org.uk_-_919198.jpg",
+  "page": 13608236,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/919198"
+  ],
+  "photographer": "Keith Edkins",
+  "date": "2008-08-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "26a8672dd07864ccae362ee275c4e6414836853ae57b49e8ed079cd509d07397",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Shops_in_Burleigh_Street_-_geograph.org.uk_-_919198.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "shop-windows-05/coral-53": {
+      "name": "Coral, 13–14 Burleigh Street",
+      "targets": [
+        "w1037950896"
+      ],
+      "cameraBlock": "B483",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The left edge of the 2008 photograph shows the row at a distance. The later planning report gives a clearer view.",
+      "camera": {
+        "pos": [1026.353,-241.293],
+        "view": [1030.484,-244.429],
+        "heading": 52.796477299158255,
+        "pitch": 0.045,
+        "vfov": 63.47220800000531,
+        "zoom": 1.2406589418070835,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 9.617493879735472
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "90b067c00f344b18cd9eb024e615853a31794cc8f4ef8602498af0bec88b3cb2",
+          "elevation": 7.937493879735472,
+          "at": "2026-12-30T22:41:42.987Z"
+        },
+        {
+          "version": "after",
+          "sha256": "debb2343256bdc02d9994b3d084373cb97b4475e2ee5f4793c816d0889ab58d8",
+          "elevation": 7.937493879735472,
+          "at": "2026-12-30T22:49:25.378Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "4bdfe4ff152cfd5be22315f319b0ad23ee510a2a657f08d9a856d36cf7d1d19e",
+          "elevation": 7.937493879735472,
+          "at": "2026-12-30T23:48:23.406Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2014 photograph and July 2023 planning report show the blue frontage and recessed entrance. The schedules, clock, terminals and writing ledge are inferred. The second blue door remains separate."
+      }
+    },
+    "shop-windows-05/cash-converters-54": {
+      "name": "Cash Converters, 15 Burleigh Street",
+      "targets": [
+        "w1037950896"
+      ],
+      "cameraBlock": "B483",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The earlier row appears on the far left. No. 15 is partly hidden.",
+      "camera": {
+        "pos": [1032.911,-235.188],
+        "view": [1035.757,-239.41],
+        "heading": 33.98344132519827,
+        "pitch": 0.039,
+        "vfov": 60.2127346673136,
+        "zoom": 1.3233695379275556,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 9.67635019734502
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7d8d7ff38830f7e5ccce6ad8bfd9ca45904ba4264475b7167a414fcafe5cb9d8",
+          "elevation": 7.99635019734502,
+          "at": "2026-12-30T22:41:44.520Z"
+        },
+        {
+          "version": "after",
+          "sha256": "3c7c92688951fb0289a8afd964155edee01347b751188a6fd3084a00fc802006",
+          "elevation": 7.99635019734502,
+          "at": "2026-12-30T22:49:27.312Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "94dfca1ead7efa9dbf430c59fe067d898319310664a9f0acf285773099955dd5",
+          "elevation": 7.99635019734502,
+          "at": "2026-12-30T23:48:28.809Z"
+        }
+      ],
+      "review": {
+        "observation": "The retailer lists No. 15 at https://www.cashconverters.co.uk/stores/cambridge. Cameras, phones, speakers and laptops share the longer window. The opposite display carries guitars. Stock and layout are estimates."
+      }
+    },
+    "shop-windows-05/cloud-9-55": {
+      "name": "Cloud 9, 16 Burleigh Street",
+      "targets": [
+        "w1037950894"
+      ],
+      "cameraBlock": "B483",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The oblique view shows the narrow white upper storey towards the left of the row.",
+      "camera": {
+        "pos": [1037.478,-232.763],
+        "view": [1039.64,-235.694],
+        "heading": 36.413680597417795,
+        "pitch": 0.033,
+        "vfov": 60.2127346673136,
+        "zoom": 1.3233695379275556,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 9.72585962510109
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5129a441f0a0530db705b424bb59607c75af79cb7045f9e4c042e44b7961126e",
+          "elevation": 8.045859625101091,
+          "at": "2026-12-30T22:41:45.295Z"
+        },
+        {
+          "version": "after",
+          "sha256": "bc7f4c981b9449e31fc71245dd6658d8129fe09116804400a31e13c0631276cf",
+          "elevation": 8.045859625101091,
+          "at": "2026-12-30T22:49:28.268Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "030e4e431a545274849d7ddd5e4c33fd8b59e93133f1c08bf61251dc29c04977",
+          "elevation": 8.045859625101091,
+          "at": "2026-12-30T23:48:25.677Z"
+        }
+      ],
+      "review": {
+        "observation": "The narrow rendered bay housed Rococo in 2008. The later Cheffins brochure shows Cloud 9’s black fascia. The lit polish arches, padded chairs, mirrors and manicure stations are estimates."
+      }
+    }
+  }
+}

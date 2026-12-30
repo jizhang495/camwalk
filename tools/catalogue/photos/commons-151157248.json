@@ -105,6 +105,49 @@
         }
       ],
       "review": "nu05"
+    },
+    "shop-windows-05/mr-taco-321": {
+      "name": "Mr Taco, 68 Mill Road",
+      "targets": [
+        "w135032818"
+      ],
+      "cameraBlock": "B598",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The photograph shows Spring Restaurant before Mr Taco.",
+      "camera": {
+        "pos": [1269.1,383.64],
+        "view": [1262.0942549379108,392.1205386695077],
+        "heading": 219.56000000000023,
+        "pitch": 0.093,
+        "vfov": 41.9,
+        "zoom": 2.0041810089991974,
+        "viewSize": [1024,684],
+        "eyeY": 11.636995887756346
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5dca1c46f6422e1eb032928301ba71850d6f2cd0fa0fc4f6b60a5ae6d675612b",
+          "absoluteEye": 11.636995887756346,
+          "at": "2026-12-30T22:42:56.983Z"
+        },
+        {
+          "version": "after",
+          "sha256": "ea756d4422a5ce04c56524380415ffd4ebb68bce5090d74a977045cb21d16ca2",
+          "absoluteEye": 11.636995887756346,
+          "at": "2026-12-30T22:50:44.260Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "d86c705b7d75b144ad79e8d068739073c82aa7ca3feaad7f17476f1c7d3641f8",
+          "absoluteEye": 11.636995887756346,
+          "at": "2026-12-30T23:44:21.576Z"
+        }
+      ],
+      "review": {
+        "observation": "The blue frame, pastry case and two opal lamps follow the February 2019 café. The later taco service is inferred, including a red table, menu boards and a vented griddle hood."
+      }
     }
   }
 }

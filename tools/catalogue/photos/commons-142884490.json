@@ -1,0 +1,62 @@
+{
+  "id": "commons-142884490",
+  "url": "https://commons.wikimedia.org/wiki/File:Primark_-_geograph.org.uk_-_5997116.jpg",
+  "page": 142884490,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5997116"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2018-08-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "1aadc1db6055bbf21690254cca022121fd02d4887ff7d3671aa3ce4f1da25966",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Primark_-_geograph.org.uk_-_5997116.jpg",
+  "width": 681,
+  "height": 1024,
+  "views": {
+    "shop-windows-05/primark-73": {
+      "name": "Primark, 62–74 Burleigh Street",
+      "targets": [
+        "w104591113"
+      ],
+      "cameraBlock": "B483",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1014.147,-254.645],
+        "view": [1005.017,-254.941],
+        "heading": 271.8569126450012,
+        "pitch": 0.068,
+        "vfov": 65.37715566370437,
+        "zoom": 1.1957589039131127,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 9.609950066804885
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "67fbfade06c2e6094345c79fb15417b9ff1d7ca63c1a08ccf108e54f827bd614",
+          "elevation": 7.929950066804885,
+          "at": "2026-12-30T22:41:42.208Z"
+        },
+        {
+          "version": "after",
+          "sha256": "a463c69053080c13000a6d9a08822a7f3aaf4511cb46697920dd65a36402b77a",
+          "elevation": 7.929950066804885,
+          "at": "2026-12-30T22:49:21.760Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "f692deda4a9f58dd7c3f83439e670f6a04a98b78574655e5a432a4e9deed6a11",
+          "elevation": 7.929950066804885,
+          "at": "2026-12-30T23:49:00.313Z"
+        }
+      ],
+      "review": {
+        "observation": "Primark’s pale piers and metal trim over the windows follow the 2018 photograph. The paired entrance and ten display bays look into a continuous sales floor. Interior depth, mannequins and stock are estimated."
+      }
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "id": "commons-158286644",
+  "url": "https://commons.wikimedia.org/wiki/File:Market_Street,_sunlight_and_shadow_-_geograph.org.uk_-_7247233.jpg",
+  "page": 158286644,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7247233"
+  ],
+  "photographer": "John Sutton",
+  "date": "2022-06-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "b784424f2a24db4af49bb0d29c8bfeab424b4747e8c1f54716776f06f7a1ec9f",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Market_Street%2C_sunlight_and_shadow_-_geograph.org.uk_-_7247233.jpg/960px-Market_Street%2C_sunlight_and_shadow_-_geograph.org.uk_-_7247233.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "shop-windows-05/five-guys-233": {
+      "name": "Five Guys, 18 Market Street",
+      "targets": [
+        "w212711605"
+      ],
+      "cameraBlock": "B516",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [126,-199],
+        "view": [122.46,-203.4],
+        "heading": 321.18174143216737,
+        "pitch": 0.04,
+        "vfov": 53.838033650094665,
+        "zoom": 1.5112407491154853,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.348749988079071
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4ad8e063067df84b5584549d881b55dd0fe95aa561a70ba6f8020d260352a0f4",
+          "elevation": 3.668749988079071,
+          "at": "2026-12-30T22:39:12.720Z"
+        },
+        {
+          "version": "after",
+          "sha256": "ee674e0763ad53742d99fa1938d606362645f46115f1ac7e4bc452dbe0377149",
+          "elevation": 3.668749988079071,
+          "at": "2026-12-30T22:46:38.969Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "b18d87e1fa8d2e0c243c75cb433a2420716ec62f421585f43829e1a4076558c5",
+          "elevation": 3.668749988079071,
+          "at": "2026-12-30T23:45:37.562Z"
+        }
+      ],
+      "review": {
+        "observation": "Red checker tiles continue from the window stools to a steel pass with a warming hood and takeaway bags. Potato sacks lie on a low timber pallet. The interior adapts the earlier Market Street layout to a compressed depth and is estimated."
+      }
+    },
+    "shop-windows-05/imobile-222": {
+      "name": "iMobile, 19–20 Market Street",
+      "targets": [
+        "w1211951046"
+      ],
+      "cameraBlock": "B495",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [130.984,-207.329],
+        "view": [134.851,-202.108],
+        "heading": 143.47403163881,
+        "pitch": 0.05,
+        "vfov": 61.57185375172949,
+        "zoom": 1.2879221395902103,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.342350023716688
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e3f986b74c4af8c4fcbdb977f5f0fa58214ba9c3b331fac6bfd0d8e3fd17b1d4",
+          "elevation": 3.662350023716688,
+          "at": "2026-12-30T22:39:15.309Z"
+        },
+        {
+          "version": "after",
+          "sha256": "238113e9920df358daa23a1dea999c86751773620698f52a1db7111f0b753be9",
+          "elevation": 3.662350023716688,
+          "at": "2026-12-30T22:46:41.572Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "21bbba3f42c766fcd1e7c016587a44d77f092df4d94f03613e7e25d5ad3ee2c3",
+          "elevation": 3.662350023716688,
+          "at": "2026-12-30T23:45:40.470Z"
+        }
+      ],
+      "review": {
+        "observation": "The handsets and tablets have camera modules or inset screens behind the curved glazing. The blue sales counter, boxed stock and cases above the corner repair bench are illustrative. The base now extends below the pavement."
+      }
+    }
+  }
+}

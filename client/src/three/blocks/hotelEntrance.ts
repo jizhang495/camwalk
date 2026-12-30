@@ -88,8 +88,16 @@ export function coachPassage(k: Kit, arch: Hole, brick: string, rubbed: string) 
     spring = arch.head - rise,
     back = -(arch.depth ?? 2.6) + 0.02
   hotelHead(k, arch, spring, 0.34, brick, rubbed)
-  panel(k, arch.x, arch.head / 2, back, arch.w, arch.head, 'matte:#23211f')
-  panel(k, arch.x, 1.25, back + 0.02, 1.5, 2.3, 'glass:#2c2a26')
+  // A closed glazed pair at the end of the return. Leave the middle
+  // clear to see through to the host desk and the wine racks.
+  const surround = 'matte:#23211f'
+  panel(k, arch.x, (arch.head + 2.4) / 2, back, arch.w, arch.head - 2.4, surround)
+  panel(k, arch.x, 0.05, back, 1.5, 0.1, surround)
+  for (const s of [-1, 1]) {
+    panel(k, arch.x + (s * (half + 0.75)) / 2, 1.2, back, half - 0.75, 2.4, surround)
+    k.box(arch.x + s * 0.087, 1.2, back + 0.091, 0.107, 0.056, 0.056, 'metal:#c79f5e')
+  }
+  panel(k, arch.x, 1.25, back + 0.02, 1.5, 2.3, 'plateGlass:#b0ada3')
   for (const s of [-0.5, 0, 0.5]) k.box(arch.x + s * 1.5, 1.25, back + 0.05, 0.08, 2.4, 0.06, 'matte:#4a3423')
   k.box(arch.x, 2.42, back + 0.05, 1.6, 0.12, 0.06, 'matte:#4a3423')
   deck(k, { x: [arch.x - half, arch.x + half], z: [back, 0] }, 0.02, 'flags:#a69c8c')

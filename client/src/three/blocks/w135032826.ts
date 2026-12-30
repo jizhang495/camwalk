@@ -33,6 +33,8 @@ import {
   type Bay,
   type Quad,
 } from '../regional/millTenisonShops'
+import { hairCare, stylingChair } from '../regional/millTenisonDisplays'
+import { counter } from './displayJoinery'
 import type { BuildingDetail } from './types'
 
 // 72 Mill Road shares its brickwork and slates with 70. Its oriel has a
@@ -76,30 +78,43 @@ function pole(k: Kit, x: number, y: number, z: number, h: number, r: number) {
 function shop(k: Kit, w: number) {
   const l = -w / 2 + 0.2,
     r = w / 2 - 0.2
-  room(k, { l, r, depth: 2.4, head: 2.92, tint: '#8a8478', floor: '#8b8071' })
-  // Styling chairs before a line of mirrors.
-  for (const x of [-1.7, 0.55, 1.75]) {
-    k.box(x, 1.65, -2.34, 0.62, 1.15, 0.03, 'glass:#9fb0b8')
-    k.box(x, 0.86, -2.2, 0.8, 0.05, 0.28, '#d8d4c9')
-    k.cyl(x, 0.24, -1.5, 0.05, 0.05, 0.42, 'metal:#b8b8b6', 8)
-    k.cyl(x, 0.05, -1.5, 0.24, 0.26, 0.05, 'metal:#b8b8b6', 12)
-    k.box(x, 0.52, -1.5, 0.5, 0.13, 0.48, '#26262a')
-    k.box(x, 0.86, -1.27, 0.48, 0.56, 0.1, '#26262a')
+  room(k, { l, r, depth: 3.54, head: 2.92, tint: '#b6a78f', floor: '#8b8071' })
+  // Pale joinery and brass pick up the pole outside. Leave the line of
+  // the offset entrance open between the reception desk and two chairs.
+  for (const [i, x] of [-1.77, 0.45, 1.82].entries())
+    k.at(x, 0, -3.54, 0, () => stylingChair(k, false, [0.38, -0.13, -0.39][i]))
+  k.at(-0.66, 0, -3.39, 0, () => hairCare(k, false))
+  k.at(-1.73, 0.025, -0.73, 0, () => counter(k, 1.29, '#bba281', '#f4ead3'))
+  k.box(-1.99, 0.977, -0.67, 0.27, 0.024, 0.2, '#f0e6d0', 0, 0.14)
+  k.box(-1.99, 0.994, -0.69, 0.16, 0.01, 0.013, black)
+  // A neat pair of low waiting seats behind the broad right window.
+  k.box(1.27, 0.22, -0.51, 1.84, 0.39, 0.49, '#493626')
+  for (const x of [0.82, 1.72]) {
+    k.box(x, 0.46, -0.51, 0.88, 0.09, 0.49, '#41423b')
+    k.box(x, 0.729, -0.303, 0.88, 0.45, 0.081, '#41423b', 0.094)
   }
-  for (const x of [-1.7, 0.2, 1.6]) pendant(k, x, -0.9, 2.92, 0.4, '#d6d3ca')
+  // Keep the pale retail cabinet in the right window, as in the
+  // shared photo with Carlos. The product labels are estimates.
+  k.at(2.031, 0, -1.071, 0, () => hairCare(k, false))
+  for (const x of [1.601, 2.461]) k.box(x, 1.376, -1.071, 0.026, 0.569, 0.267, pale)
+  for (const x of [-1.7, 0.2, 1.6]) pendant(k, x, -0.9, 2.92, 0.589, '#d6d3ca')
+  // The paper notice behind the door glass has no legible small print.
+  panel(k, -0.53, 1.588, -0.053, 0.34, 0.46, '#efe9dc')
+  panel(k, -0.53, 1.738, -0.049, 0.268, 0.046, olive)
+  for (let j = 0; j < 6; j++) panel(k, -0.53, 1.652 - j * 0.042, -0.049, j % 2 ? 0.216 : 0.263, 0.012, shade)
   const light = (span: number, bars: number[]) => {
     k.box(0, 0.26, -0.01, span, 0.52, 0.12, pale)
     panel(k, 0, 0.27, 0.052, span - 0.24, 0.3, '#eceeec')
     glazing(k, span, 0.54, 2.4, pale, { stile: 0.06, rail: 0.06 })
-    // Obscured top lights, divided by fine upright leads.
-    k.box(0, 2.66, 0, span, 0.52, 0.03, 'glass:#8c989c')
+    // Cooler top lights, divided by fine upright leads.
+    panel(k, 0, 2.66, 0, span, 0.52, 'plateGlass:#8c989c')
     for (const y of [2.42, 2.9]) k.box(0, y, 0.01, span, 0.06, 0.1, pale)
     for (const x of bars) k.box(x, 2.66, 0.012, 0.045, 0.46, 0.08, pale)
     const n = Math.round(span / 0.11)
     for (let i = 1; i < n; i++) panel(k, (i / n - 0.5) * span, 2.66, 0.019, 0.012, 0.44, '#5d676a')
   }
-  run(k, [l, 0.02], [-0.98, 0.02], (s) => light(s, [0]))
-  run(k, [-0.08, 0.02], [r, 0.02], (s) => light(s, [-s / 6, s / 6]))
+  run(k, [l, 0.02], [-0.97, 0.02], (s) => light(s, [0]))
+  run(k, [-0.09, 0.02], [r, 0.02], (s) => light(s, [-s / 6, s / 6]))
   doorway(k, -0.53, 0.88, 2.92, pale, { transom: 2.4, kick: 0.4, hand: -1 })
   for (const x of [-0.7, -0.53, -0.36]) panel(k, x, 1.42, 0.0, 0.014, 1.5, pale)
   pointedConsole(k, -w / 2 + 0.11, 0.22, '#e9ebe9', shade)

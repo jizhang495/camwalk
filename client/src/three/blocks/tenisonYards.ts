@@ -24,6 +24,7 @@ type Light = 'sash' | 'pair' | 'grid' | 'vent' | 'door' | 'double' | 'loading'
 type Opening = [kind: Light, x: number, width: number, sill: number, head: number]
 type Side = {
   holes?: Opening[]
+  clear?: boolean
   pipe?: number
   // Omit trim at a party line, or the whole end inside a stepped range.
   party?: boolean
@@ -44,7 +45,7 @@ export function divide([x, z]: Vec2, [u, v]: Vec2, t = 0.5): Vec2 {
   return [x + t * (u - x), z + t * (v - z)]
 }
 
-function light(k: Kit, o: Hole, kind: Light, style: Range) {
+function light(k: Kit, o: Hole, kind: Light, style: Range, clear = false) {
   const { x, w, sill, head } = o,
     mid = (head + sill) / 2
   const tint = style.frame
@@ -62,18 +63,30 @@ function light(k: Kit, o: Hole, kind: Light, style: Range) {
       kind === 'pair' ? 2 : 1,
       kind === 'pair' ? 1 : Math.round(w / 0.45),
       kind === 'pair' ? 1 : 3,
-      tint
+      tint,
+      clear ? 'plateGlass:#a1b7be' : undefined
     )
     if (kind === 'pair') k.box(x, head - 0.32, -0.11, w - 0.08, 0.043, 0.055, tint)
   } else {
-    face(k, hole, -0.145, '#28282a')
+    if (!clear) face(k, hole, -0.145, '#28282a')
     const h = head - sill,
       wide = kind !== 'door',
       paint = style.door
-    leaves(k, x, sill + 0.02, w - 0.12, h - 0.09, -0.115, wide ? 2 : 1, paint, [
-      [0.16, h * 0.46, false],
-      [h * 0.51, h - 0.21, kind !== 'loading'],
-    ])
+    leaves(
+      k,
+      x,
+      sill + 0.02,
+      w - 0.12,
+      h - 0.09,
+      -0.115,
+      wide ? 2 : 1,
+      paint,
+      [
+        [0.16, h * 0.46, false],
+        [h * 0.51, h - 0.21, kind !== 'loading'],
+      ],
+      clear
+    )
     for (const sign of [-1, 1]) k.box(x + sign * (w / 2 - 0.034), mid, -0.068, 0.068, h, 0.12, paint)
     k.box(x, head - 0.035, -0.062, w, 0.07, 0.12, paint)
     const handle = x + (wide ? 0.09 : w / 2 - 0.14)
@@ -113,7 +126,7 @@ export function yardRange(
     const [x, z] = divide(left, right)
     k.box(x, r + 0.013, z, length(left, right) + 0.03, 0.07, 0.19, 'metal:#747475', 0, yawOf(left, right))
   }
-  sides.forEach(({ holes = [], pipe, party, omit, extra }, i) => {
+  sides.forEach(({ holes = [], pipe, party, omit, extra, clear }, i) => {
     if (omit) return
     between(k, site, points[i], points[(i + 1) % 4], (w, base, ground) => {
       const end = i % 2 === 0
@@ -140,7 +153,7 @@ export function yardRange(
         openings.map((o) => ring(o.hole)),
         wall
       )
-      for (const { kind, hole } of openings) light(k, hole, kind, style)
+      for (const { kind, hole } of openings) light(k, hole, kind, style, clear)
       if (!party) {
         if (end) {
           for (let j = 1; j < line.length; j++)

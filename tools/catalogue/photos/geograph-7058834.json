@@ -118,6 +118,186 @@
           "status": "local"
         }
       ]
+    },
+    "shop-windows-05/kings-college-visitor-centre-372": {
+      "name": "King’s College Visitor Centre, 13 King’s Parade",
+      "targets": [
+        "w1036521057"
+      ],
+      "cameraBlock": "B544",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The distant January 2022 view records the east side of King’s Parade. It gives street context only.",
+      "camera": {
+        "pos": [14.37,-67.17],
+        "view": [19.07,-66.665],
+        "heading": 96.13272049233831,
+        "pitch": 0.052,
+        "vfov": 56.05286221422311,
+        "zoom": 1.441527532385373,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 6.614812445640563
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "00a2f5a98b2a1386f4a41b40df3f71a8184f895e975683cb66d4849a1a6edb06",
+          "elevation": 4.9348124456405635,
+          "at": "2026-12-30T22:40:14.297Z"
+        },
+        {
+          "version": "after",
+          "sha256": "cfa823d11eeec07741ef470c29e60cc506859dc33f1e05e670c2da45d1b0a88c",
+          "elevation": 4.9348124456405635,
+          "at": "2026-12-30T22:47:46.906Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "9b73854d18ab82caf3706856ec789dde2107d95bdc0d14070d7c042eb495d5ac",
+          "elevation": 4.9348124456405635,
+          "at": "2026-12-30T23:46:34.206Z"
+        }
+      ],
+      "review": {
+        "observation": "Printed guides, bunting and a miniature chapel frame the view of the box office. The chapel model, aisle position and rear shelves are estimates."
+      }
+    },
+    "shop-windows-05/caffe-nero-373": {
+      "name": "Caffè Nero, 17 King’s Parade",
+      "targets": [
+        "w1222243455"
+      ],
+      "cameraBlock": "B544",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The distant January 2022 view records the east side of King’s Parade. It gives street context only.",
+      "camera": {
+        "pos": [15.56,-90.52],
+        "view": [20.99,-89.585],
+        "heading": 99.77003938401174,
+        "pitch": 0.052,
+        "vfov": 56.05286221422311,
+        "zoom": 1.441527532385373,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 6.426249985694886
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8024d729c20a2e259c5fac5b7471ac770627c1f0f9ab9d3019f1a4a8ae810c3c",
+          "elevation": 4.746249985694886,
+          "at": "2026-12-30T22:40:16.704Z"
+        },
+        {
+          "version": "after",
+          "sha256": "fcdf442038314b77221ab116b445fcb070a4d4a0c38323e9374d78215647144e",
+          "elevation": 4.746249985694886,
+          "at": "2026-12-30T22:47:49.544Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "520f6edf288b42e04168d997f1c2b26c3d47c1f5634122975c01154da3b40418",
+          "elevation": 4.746249985694886,
+          "at": "2026-12-30T23:50:02.880Z"
+        }
+      ],
+      "review": {
+        "observation": "Two window counters with stools and copper pendants overlook the street. The café tables, timber panelling, framed streetscapes and coffee bar are estimated."
+      }
+    },
+    "shop-windows-05/fitzbillies-375": {
+      "name": "Fitzbillies, 15 King’s Parade",
+      "targets": [
+        "w1222243457"
+      ],
+      "cameraBlock": "B544",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The distant January 2022 view records the east side of King’s Parade. It gives street context only.",
+      "camera": {
+        "pos": [15.52,-77.97],
+        "view": [20.075,-77.43],
+        "heading": 96.76091881123727,
+        "pitch": 0.052,
+        "vfov": 56.05286221422311,
+        "zoom": 1.441527532385373,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 6.527374951839446
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ccea80eebb2a1c8e62576446972b5cb26b9360ba5b4905f1ba06fb22659b3146",
+          "elevation": 4.847374951839447,
+          "at": "2026-12-30T22:40:15.054Z"
+        },
+        {
+          "version": "after",
+          "sha256": "869b5c589616efb783e5887a9b3dc8ed41f7a7cdb1c564c4e80677ac5b51c0f1",
+          "elevation": 4.847374951839447,
+          "at": "2026-12-30T22:47:47.710Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "7eb5fb5689614b3e97ad4750c3adf150ab1010689832f5ab15e3de5d27bb3a0a",
+          "elevation": 4.847374951839447,
+          "at": "2026-12-30T23:46:35.007Z"
+        }
+      ],
+      "review": {
+        "observation": "The arched windows display iced cakes, boxed buns and bread. The wall panels, cake stands and turquoise counter are estimates within the tapering plot."
+      }
+    },
+    "shop-windows-05/university-museums-shop-380": {
+      "name": "University Museums Shop, 18 King’s Parade",
+      "targets": [
+        "w500917458"
+      ],
+      "cameraBlock": "B544",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The distant January 2022 view records the east side of King’s Parade. It gives street context only.",
+      "camera": {
+        "pos": [17.14,-96.11],
+        "view": [21.709,-95.184],
+        "heading": 101.45696183242126,
+        "pitch": 0.052,
+        "vfov": 56.05286221422311,
+        "zoom": 1.441527532385373,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 6.354312688112259
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a3c023efc653bd845464a28e73925608c9e083c199c7fb460bf158fe2798aff9",
+          "elevation": 4.674312688112259,
+          "at": "2026-12-30T22:40:17.515Z"
+        },
+        {
+          "version": "after",
+          "sha256": "7fbfc187ef3b4c47ce734dcf9964edb0d3c87a2a60173a94c8881ea746d3cdde",
+          "elevation": 4.674312688112259,
+          "at": "2026-12-30T22:47:50.469Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "e96aad304ba03e4ba03194e13d3a532b5fc62fca9d57cc66c15f58f6e4d0d8f6",
+          "elevation": 4.674312688112259,
+          "at": "2026-12-30T23:50:02.045Z"
+        }
+      ],
+      "review": {
+        "observation": "The fascia lettering follows the January 2023 street view. The circular stands hold original flower and butterfly cards, with the ceramic plinths and shelving estimated."
+      }
     }
   }
 }

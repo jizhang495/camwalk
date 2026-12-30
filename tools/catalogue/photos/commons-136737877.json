@@ -1,0 +1,107 @@
+{
+  "id": "commons-136737877",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Clarendon_Arms_-_geograph.org.uk_-_5365240.jpg",
+  "page": 136737877,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5365240"
+  ],
+  "photographer": "Richard Sutcliffe",
+  "date": "2017-04-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "8789e3adaa01d7204faee566f82c7da5416ccec43a2d660ec55ddd5277fdca5d",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/The_Clarendon_Arms_-_geograph.org.uk_-_5365240.jpg/960px-The_Clarendon_Arms_-_geograph.org.uk_-_5365240.jpg",
+  "width": 960,
+  "height": 722,
+  "views": {
+    "shop-windows-05/adam-hair-beauty-188": {
+      "name": "Adam Hair & Beauty, 37 Clarendon Street",
+      "targets": [
+        "w170821091"
+      ],
+      "cameraBlock": "B546",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "Part of the salon is visible beside the pub.",
+      "camera": {
+        "pos": [691.904,-56.824],
+        "view": [688.872,-62.003],
+        "heading": 329.65353571778235,
+        "pitch": 0.09,
+        "vfov": 49.45901968049632,
+        "zoom": 1.6660277218552262,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.339025013446808
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5b5e1f9d9fc75d3a90dc31643078f7ad11f83963316257cadd7c8aa1d5c278e7",
+          "elevation": 6.659025013446808,
+          "at": "2026-12-30T22:41:32.044Z"
+        },
+        {
+          "version": "after",
+          "sha256": "9a820fe6cfefc402e19be71e33f7f4150d6e2a642944860211e4e32032af9453",
+          "elevation": 6.659025013446808,
+          "at": "2026-12-30T22:49:11.391Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "001cca7bf54a2000a47ffc9e4246a76b27aab5bc0bb3793f8b86ad96e1682f97",
+          "elevation": 6.659025013446808,
+          "at": "2026-12-30T23:51:06.872Z"
+        }
+      ],
+      "review": {
+        "observation": "Three bronze pendant shades hang inside the wide window above the product stand, with brass-edged mirrors and a wash chair beyond. The existing trade lettering remains. Interior colours and lamp positions are estimates."
+      }
+    },
+    "shop-windows-05/the-clarendon-arms-189": {
+      "name": "The Clarendon Arms, 35–36 Clarendon Street",
+      "targets": [
+        "w170821091"
+      ],
+      "cameraBlock": "B546",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [695.683,-61.753],
+        "view": [692.735,-69.202],
+        "heading": 338.4084301716973,
+        "pitch": 0.114,
+        "vfov": 62.98732679194983,
+        "zoom": 1.2524747412528652,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.342062412410973
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cc2f6b5aa5240dad96761bae0700b3d951578b084f1fe77e9b9865c7205feb80",
+          "elevation": 6.6620624124109735,
+          "at": "2026-12-30T22:41:32.852Z"
+        },
+        {
+          "version": "after",
+          "sha256": "505eb5d4696e743cc2ae58918e95bbfa09fb8684d0ee73360b116a7c1caab02a",
+          "elevation": 6.6620624124109735,
+          "at": "2026-12-30T22:49:12.197Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "89a04fd4209ee6dd1178b597e376e75faff99c5e550d062c6342f810e2d31038",
+          "elevation": 6.6620624124109735,
+          "at": "2026-12-30T23:51:07.642Z"
+        }
+      ],
+      "review": {
+        "observation": "Pleated curtains hang behind the glass with dark notices above the left sill. A timber screen divides two bars with bottle shelves and hand pulls. Seating, mirror and dado positions are estimated."
+      }
+    }
+  }
+}

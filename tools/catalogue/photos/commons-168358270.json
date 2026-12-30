@@ -1,0 +1,63 @@
+{
+  "id": "commons-168358270",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Hilton,_Downing_St_-_geograph.org.uk_-_7818468.jpg",
+  "page": 168358270,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7818468"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2023-07-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "0e88deabf73ab28f81e97c473ab899baae88cc77aebfd797036d3af536ac38e2",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/The_Hilton%2C_Downing_St_-_geograph.org.uk_-_7818468.jpg/960px-The_Hilton%2C_Downing_St_-_geograph.org.uk_-_7818468.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "shop-windows-05/bar-oh-7": {
+      "name": "Bar -OH, 20 Downing Street · Bar entrance",
+      "targets": [
+        "w40939407"
+      ],
+      "cameraBlock": "B600-02",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The Downing Street photograph shows the arched side of the hotel and the portico.",
+      "camera": {
+        "pos": [324.11,84.96],
+        "view": [321.04,77.3],
+        "heading": 338.15991200050047,
+        "pitch": 0.107,
+        "vfov": 58.483182203347276,
+        "zoom": 1.3706327357106824,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 6.885687680244446
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "39279f4e539366ce9c07a7a38128418b1663a329a14e45322f6b016391d6d618",
+          "elevation": 5.205687680244447,
+          "at": "2026-12-30T22:41:09.485Z"
+        },
+        {
+          "version": "after",
+          "sha256": "fa104c5bd4a86acaa651cb6f92b9890c8e8eb60ccab82fd61860e8a476b5feea",
+          "elevation": 5.205687680244447,
+          "at": "2026-12-30T22:48:46.146Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "8252dc3b289f469407813b3e6ef856d02ab581632e77e65d6fca6905e923b91c",
+          "elevation": 5.205687680244447,
+          "at": "2026-12-30T23:50:46.656Z"
+        }
+      ],
+      "review": {
+        "observation": "Three arches east of the Hilton portico frame a brass-trimmed cocktail counter, high-backed booths and pink pendant globes. The choice of arches, rail-mounted sign and layout are estimates without a matched photo."
+      }
+    }
+  }
+}

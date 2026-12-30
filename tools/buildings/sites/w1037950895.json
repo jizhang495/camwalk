@@ -1,14 +1,27 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "21 Burleigh Street",
       "address": "21 Burleigh Street, Cambridge",
       "source": "https://www.geograph.org.uk/photo/919198",
       "windows": "Two sashes with black sills in white render, photographed on 12 August 2008 and 21 August 2024. https://www.geograph.org.uk/photo/7928875"
+    },
+    {
+      "name": "Shang Wei",
+      "address": "21 Burleigh Street",
+      "source": "https://www.geograph.org.uk/photo/7928875"
     }
   ],
   "issues": [
-    "The round sign and the board of 2024 could not be read and are blank.",
-    "The rear is an estimate."
+    "The 2024 photograph leaves the round sign and board lettering unclear. The Shang Wei lettering is estimated.",
+    "The rear is an estimate.",
+    "Shang Wei — Shang Wei’s recessed glazing, side door and four-pane sashes follow the former Peking Restaurant at https://www.geograph.org.uk/photo/919173. The round blue sign follows the 2024 view. The menu, cash notice and grilled fish draw on https://cambridgefoodies.me.uk/2026/03/20/xiao-spots-shang-wei-burleigh-street/. Sign lettering, recess depth and dining room layout are estimates."
+  ],
+  "photoViews": [
+    "commons-13606885#shop-windows-05/shang-wei-63-ref",
+    "commons-170432453#shop-windows-05/shang-wei-63"
   ]
 }

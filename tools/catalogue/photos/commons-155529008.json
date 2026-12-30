@@ -1,0 +1,62 @@
+{
+  "id": "commons-155529008",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_Tap_-_geograph.org.uk_-_7003596.jpg",
+  "page": 155529008,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7003596"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2021-10-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "debaea55e00978d9a3cde59e3de594bb013b5912783fa558e5d3034931dde8ea",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Cambridge_Tap_-_geograph.org.uk_-_7003596.jpg/960px-Cambridge_Tap_-_geograph.org.uk_-_7003596.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-05/cambridge-tap-408": {
+      "name": "Cambridge Tap, 32 St Andrew’s Street",
+      "targets": [
+        "w191568707"
+      ],
+      "cameraBlock": "B553",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [412.008,51.462],
+        "view": [406.09,58.351],
+        "heading": 220.66424874317548,
+        "pitch": 0.112,
+        "vfov": 52.49545533683494,
+        "zoom": 1.556140787009456,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 7.780099905014039
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "25956293f10669d7aead1a31be25d16166df33c40080ad84c85189d7a0012d55",
+          "elevation": 6.100099905014039,
+          "at": "2026-12-30T22:40:58.054Z"
+        },
+        {
+          "version": "after",
+          "sha256": "daedd33a06ab84949c5118a63cca7ff1efbd9be182250793376a32f79c388b7a",
+          "elevation": 6.100099905014039,
+          "at": "2026-12-30T22:48:33.481Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "5678eef09ed413cc48a75368820a3572e8f2ee09d0e4640e080c968e2bcc67ae",
+          "elevation": 6.100099905014039,
+          "at": "2026-12-30T23:50:35.060Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2021 photograph shows whitewashed brick, framed menus, gold plant motifs and garlands. Their placement around the chamfer is estimated. The yellow draught bar, barrel table and patterned seating draw on the brewery gallery."
+      }
+    }
+  }
+}

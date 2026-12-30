@@ -1,13 +1,23 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "2 Fitzroy Street",
       "address": "2 Fitzroy Street, Cambridge",
       "source": "https://www.geograph.org.uk/photo/3815342",
       "windows": "Only the edge of the dark curved roof and a poster panel are visible in the view of 26 October 2013."
+    },
+    {
+      "name": "Cambridge Computers",
+      "address": "2 Fitzroy Street",
+      "source": "https://www.geograph.org.uk/photo/3815342"
     }
   ],
   "issues": [
-    "The rounded plan and the height are measured. Windows, door and colours are estimates."
-  ]
+    "The rounded plan and the height are measured. Windows, door and colours are estimates.",
+    "Cambridge Computers — Only the kiosk edge is visible in the photograph. Laptop benches, a pedestal monitor and keyboard, boxed cables and a repair station are estimated."
+  ],
+  "photoViews": ["commons-123117747#shop-windows-05/cambridge-computers-107"]
 }

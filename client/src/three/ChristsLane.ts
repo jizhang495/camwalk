@@ -1,4 +1,5 @@
 import type { Kit } from './kit'
+import { counter, lining, shelves } from './blocks/displayJoinery'
 
 // Ground-floor survey e01/e02. Retain the July 2024 tenants in the survey.
 // Columns, glazing and returns follow the building photos. Display contents,
@@ -15,7 +16,7 @@ const blue = '#144886'
 const green = '#213a33'
 const sans = { border: false, font: 'Arial, sans-serif', tracking: 0.027, height: 0.74 }
 
-// A single pane of parallax glazing runs behind each set of frames. The two
+// A single pane of glazing runs behind each set of frames. The two
 // centre leaves sit back from the show windows, with a flush metal threshold.
 function glazing(k: Kit, w: number, bays: number, room: string, frame: string, automatic = false, floor = 0) {
   const step = w / bays
@@ -92,7 +93,7 @@ function groceries(k: Kit, step: number, bay: number) {
 }
 
 function express(k: Kit, w: number, floor: number) {
-  glazing(k, w, 8, 'shopWindow:#8b999b', '#304252', true, floor)
+  glazing(k, w, 8, 'plateGlass:#afc1c2', '#304252', true, floor)
   // Red wordmark, slanted blue bars and the smaller Express lettering.
   k.box(0, 3.128, 0.277, w - 0.124, 0.593, 0.021, chalk)
   k.sign(-0.843, 3.19, 0.293, 1.933, 0.395, 'TESCO', 'transparent', '#cc292e', 0, {
@@ -106,7 +107,73 @@ function express(k: Kit, w: number, floor: number) {
   k.sign(0.849, 3.114, 0.294, 1.405, 0.443, 'express', 'transparent', blue, 0, sans)
   const step = w / 8
   for (const i of [1, 2, 5, 6])
-    k.at((i - 3.5) * step, floor, 0, 0, () => groceries(k, step, i === 5 ? 2 : i - 1))
+    k.at((i - 3.5) * step, floor, -0.476, 0, () => {
+      groceries(k, step, i === 5 ? 2 : i - 1)
+      k.box(0, 0.174, 0.174, step - 0.166, 0.222, 0.205, gasket)
+    })
+  k.at(0, floor + 0.064, 0.045, 0, () => {
+    const stock = ['#987945', '#c64c33', '#c6ab69', '#538287', '#d9bd8b', '#749443', '#f7ead4']
+    const room = w - 0.345
+    lining(k, room, 2.729 - floor, 5.997, '#e5e0cf', 'honedStone:#aaa79d')
+    const pitch = (room - 0.138) / 4
+    for (const [i, category] of ['Bakery', 'Groceries', 'Snacks', 'Drinks'].entries()) {
+      const x = (i - 1.5) * pitch
+      k.at(x, 0, -5.721, 0, () => shelves(k, pitch - 0.077, aluminium, stock, 4))
+      k.box(x, 2.267, -5.684, pitch - 0.077, 0.268, 0.239, blue)
+      k.sign(x, 2.267, -5.551, 1.274, 0.244, category, 'transparent', chalk, 0, sans)
+      k.box(x, 2.103, -5.477, pitch - 0.119, 0.036, 0.079, '!#fff4ce')
+    }
+    // One short drinks chiller on the return beyond the fruit crates.
+    k.at(room / 2 - 0.328, 0, -4.062, -Math.PI / 2, () => {
+      shelves(k, 2.391, gasket, ['#ab3b2f', '#d59b31', '#4a876b', '#96bace'], 4)
+      k.box(0, 2.207, 0, 2.411, 0.221, 0.477, blue)
+      k.box(0, 2.09, 0.214, 2.325, 0.034, 0.05, '!#fefad6')
+      k.box(0, 1.101, 0.25, 2.377, 1.932, 0.023, 'plateGlass:#b6d1d4')
+      for (const u of [-1.18, 0, 1.18]) k.box(u, 1.101, 0.266, 0.054, 1.983, 0.055, aluminium)
+      for (const s of [-1, 1]) k.box(s * 0.094, 1.125, 0.291, 0.028, 0.691, 0.05, gasket)
+    })
+    // Fixed wall signs above head height of the low window merchandise.
+    for (const s of [-1, 1]) {
+      k.at(s * (room / 2 - 0.088), 0, -1.477, (-s * Math.PI) / 2, () => {
+        k.box(0, 1.554, 0, 1.919, 1.055, 0.11, blue)
+        k.box(0, 1.554, 0.061, 1.754, 0.883, 0.028, chalk)
+        k.sign(
+          0,
+          1.636,
+          0.081,
+          1.516,
+          0.317,
+          s < 0 ? 'Self checkout' : 'Fresh produce',
+          'transparent',
+          blue,
+          0,
+          sans
+        )
+        k.box(0, 1.374, 0.083, 1.5, 0.048, 0.015, '#c22e39')
+      })
+    }
+    k.at(-3.519, 0, -3.466, 0.236, () => counter(k, 3.12, '#374c60', '#b7b7ad'))
+    // Two small self-service tills and stacked produce crates on the
+    // right of the sliding pair. Keep the centre aisle open to the back.
+    for (const x of [-4.39, -3.663]) {
+      k.box(x, 1.074, -3.387, 0.106, 0.285, 0.104, gasket)
+      k.box(x, 1.346, -3.338, 0.411, 0.409, 0.101, aluminium, -0.279)
+      k.box(x, 1.346, -3.281, 0.36, 0.311, 0.014, '#578fa8', -0.279)
+      k.box(x, 1.704, -3.425, 0.036, 0.454, 0.036, aluminium)
+      k.box(x, 1.953, -3.425, 0.061, 0.13, 0.061, '!#8bd292')
+    }
+    for (const [i, colour] of ['#a74b32', '#b4b349', '#dc943e'].entries()) {
+      const u = 2.144 + i * 1.067
+      k.box(u, 0.36, -2.097, 1.056, 0.72, 1.364, '#4c4234')
+      k.box(u, 0.869, -2.328, 1.056, 0.298, 0.623, '#4c4234')
+      for (const [j, y] of [0.831, 1.125].entries()) {
+        const z = -1.697 - j * 0.631
+        k.box(u, y, z, 1.039, 0.264, 0.649, '#8e6745', -0.188)
+        k.box(u, y - 0.086, z + 0.336, 0.261, 0.097, 0.018, '#f3ecbd')
+        for (let n = -2; n <= 2; n++) k.ball(u + n * 0.191, y + 0.154, z, 0.102, 0.095, 0.152, colour)
+      }
+    }
+  })
   for (let i = -8; i <= 8; i++) k.box((i * step) / 9, 1.085 + floor, 0.114, 0.062, 0.035, 0.016, chalk)
   k.sign(0.546, 1.431 + floor, 0.127, 0.521, 0.245, 'Hello', blue, chalk, 0, sans)
 }
@@ -126,14 +193,16 @@ function oriel(k: Kit, x: number, w: number, n: number) {
 export function christsLane(k: Kit, w: number, h: number, level: (u: number, depth: number) => number) {
   const bury = k.scope === 'district' ? 0.08 : 0
   const foot = Math.min(0, level(-w / 2, 0.05), level(w / 2, 0.05)) - bury
-  k.box(0, (h + foot) / 2, 0.019, w + 0.015, h - foot, 0.054, 'portland:#f9e6cd')
   const main = w > 16
+  const base = main ? 2.694 : foot
+  k.box(0, (h + base) / 2, 0.019, w + 0.015, h - base, 0.054, 'portland:#f9e6cd')
   if (main) {
     const joint = w * 0.045
     const frontage = joint + w / 2
     const cafe = w - frontage
     const left = joint - frontage / 2,
       right = joint + cafe / 2
+    k.box(right, (2.694 + foot) / 2, 0.019, cafe, 2.694 - foot, 0.054, 'portland:#f9e6cd')
     k.at(left, 0, 0, 0, () => express(k, frontage, level(left, 0.375)))
     k.at(right, 0, 0, 0, () => {
       const floor = level(right, 0.375)
@@ -181,7 +250,7 @@ export function christsLane(k: Kit, w: number, h: number, level: (u: number, dep
 // The Cambridge Building Society, between KFC and the carriage entrance.
 // All local dimensions use [0, span] to keep the shared passage unobstructed.
 export function bankDisplay(k: Kit, span: number) {
-  k.at(span / 2, 0, 0, 0, () => glazing(k, span - 0.143, 6, 'shopWindow:#919fa8', '#dddcd5'))
+  k.at(span / 2, 0, 0, 0, () => glazing(k, span - 0.143, 6, 'plateGlass:#919fa8', '#dddcd5'))
   const navy = '#23304d'
   k.box(span / 2, 3.122, 0.274, span - 0.126, 0.565, 0.024, chalk)
   k.sign(2.362, 3.155, 0.296, 3.427, 0.391, 'THE CAMBRIDGE', 'transparent', navy, 0, {

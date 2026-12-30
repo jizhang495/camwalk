@@ -60,6 +60,8 @@ export type House = {
   upper: (number | Light)[]
   lower: (number | Light)[]
   doors: Entry[]
+  /** Openings filled by the house’s own ground-floor joinery. */
+  shopWindows?: Opening[]
   cellar?: number[]
   arch?: string
   scraper?: boolean
@@ -141,8 +143,9 @@ export function front(
     base,
     look.top,
     wall,
-    holes,
+    house.shopWindows ? [...holes, ...house.shopWindows] : holes,
     (cut) => {
+      if (!('i' in cut)) return
       const { i, ...o } = cut as Cut
       if (i >= 0) {
         const { cap = arch, shut, blind, columns = 3 } = lights[i]

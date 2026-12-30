@@ -23,6 +23,8 @@ import {
   type Bands,
   type Site,
 } from '../regional/gwydirParts'
+import { lining } from './displayJoinery'
+import { bar, breweryMirror, glass, pendant, roundTable, settle } from './petersfieldBars'
 import type { BuildingDetail } from './types'
 
 // The Cambridge Blue, 85 Gwydir Street, once the Dewdrop Inn. White painted
@@ -145,14 +147,14 @@ function streetFront(k: Kit, s: Site, w: number) {
     }
     for (const o of lower) {
       // A panelled board fills the foot of each window.
-      const glass = { ...o, low: 1 }
-      sash(k, glass, { frame: maroon, lights: 1, glass: 'glass:#4b4a45' })
+      const upper = { ...o, low: 1 }
+      sash(k, upper, { frame: maroon, lights: 1, glass })
       k.box(o.x, 0.76, -0.05, o.w, 0.5, 0.08, maroon)
       sheet(k, o.x - o.w / 2 + 0.09, o.x + o.w / 2 - 0.09, 0.62, 0.9, -0.006, '#4a151a')
       k.box(o.x, 1, 0.01, o.w + 0.06, 0.06, 0.2, maroon)
       sill(k, o, maroon, 0.08, 0.1, 0.06)
     }
-    door(k, entry, { paint: '#6a1a22', frame: maroon, over: 0.4, kind: 'glazed', step: '#8a8680' })
+    door(k, entry, { paint: '#6a1a22', frame: maroon, over: 0.4, kind: 'glazed', step: '#8a8680', glass })
     const x = entry.x
     k.box(x + 0.08, 3.02, 0.035, 4.36, 0.6, 0.07, '#3f0f14')
     board(k, x + 0.08, 3.02, 0.073, 4.3, 0.55, fascia)
@@ -449,6 +451,46 @@ const model: BuildingDetail = {
     onFront(k, building, 0, (s) => {
       flags(k, s.width)
       streetFront(k, s, s.width)
+      // Keep the tall panelled settles against the north wall and
+      // the long row of pumps opposite, clear of the narrow annexe.
+      const w = s.width - side - 0.21
+      k.at(side + 0.06 + w / 2, 0.07, -0.04, 0, () => {
+        lining(k, w, 2.72, 8.2, '#b89a71', '#815e42')
+        k.at(0.11 - w / 2, 0, -4.7, Math.PI / 2, () => bar(k, 5.29, '#6c4028', 11, 'REAL ALE'))
+        k.at(w / 2 - 0.11, 0, -4.2, -Math.PI / 2, () => settle(k, 6.62, '#854233'))
+        for (const z of [-1.62, -3.86, -6.22]) {
+          k.at(w / 2 - 1.37, 0, z, Math.PI / 2, () => roundTable(k, '#68432e'))
+          pendant(k, w / 2 - 1.37, z, 2.72, maroon)
+        }
+        k.at(-2.67, 0, -1.06, 0.1, () => roundTable(k, '#773633'))
+        pendant(k, -2.67, -1.06, 2.72, maroon)
+        k.at(0, 0, -8.07, 0, () => settle(k, 3.22, '#854233'))
+        // A reminder of the old name over the rear settle.
+        k.at(0, 1.813, -8.159, 0, () => breweryMirror(k, 2.48, 'DEWDROP INN'))
+        for (const s of [-1, 1]) {
+          k.box(s * 1.675, 1.823, -8.109, 0.092, 0.385, 0.089, gold)
+          k.box(s * 1.675, 1.698, -7.99, 0.059, 0.058, 0.189, gold)
+          k.cyl(s * 1.675, 1.863, -7.903, 0.121, 0.17, 0.269, 'light:#f5d696', 8)
+        }
+        // A line of brewery plaques above the settle.
+        for (let i = 0; i < 8; i++) {
+          const z = -1.32 - i * 0.81
+          k.cyl(w / 2 - 0.085, 1.84, z, 0.244, 0.244, 0.05, gold, 10, 0, 0, Math.PI / 2)
+          k.cyl(
+            w / 2 - 0.12,
+            1.84,
+            z,
+            0.194,
+            0.194,
+            0.031,
+            [maroon, '#55644d', '#536776'][i % 3],
+            10,
+            0,
+            0,
+            Math.PI / 2
+          )
+        }
+      })
       mainRoof(k, s, s.width)
       rearRooms(k, s, s.width)
     })

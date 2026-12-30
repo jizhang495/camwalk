@@ -13,6 +13,7 @@ import { displayStart, sidneyDisplay } from './sidneyDisplay'
 import { sidneyHallRange } from './sidneyHallRange'
 import { sidneyScreen } from './sidneyScreen'
 import { montaguEntrance, montaguWindows } from './sussexWindows'
+import { sidneyStores } from './sidneyStores'
 import { montaguUpper } from './sidneyMontagu'
 
 // OSM street edges, ordered north to south. All elevations use local
@@ -438,8 +439,10 @@ function screens(k: Kit) {
 
 function little(s: Survey) {
   s.face(shops, (w) => {
-    s.plane(-w / 2, -10.92, 0.014, 6.96, 0.085, [68, 13, 656, -2, 63, 475, 651, 506])
-    s.plane(-17.883, -14.1, 0.527, 2.986, 0.308, [134, 287, 411, 286, 135, 445, 412, 454])
+    // Only the brick piers, upper windows and sign stay on the survey.
+    s.plane(-w / 2, -10.92, 2.998, 6.96, 0.085, [68, 13, 656, -2, 66, 286, 654, 282])
+    s.plane(-w / 2, -17.913, 0.014, 3, 0.085, [66, 286, 127, 286, 63, 475, 124, 479])
+    s.plane(-11.44, -10.92, 0.014, 3, 0.085, [617, 286, 654, 282, 617, 500, 651, 506])
     // Stop at the first modelled bay. Fit a whole sash over the bookshop.
     for (let j = 0; j < 8; j++) {
       const left = -w / 2 + ((w / 2 + 11.27) * j) / 8,
@@ -452,12 +455,16 @@ function little(s: Survey) {
 }
 function premier(s: Survey) {
   s.face(shops, () => {
-    s.plane(-10.924, -5.32, 0, 4.105, 0.086, [567, 231, 959, 196, 561, 542, 958, 579])
+    s.plane(-10.924, -5.32, 3.328, 4.105, 0.086, [567, 231, 959, 196, 566, 311, 959, 290])
+    s.plane(-10.924, -10.553, 0, 3.33, 0.086, [566, 311, 591, 309, 561, 542, 589, 544])
   })
 }
 function bookshop(s: Survey) {
   s.face(shops, () => {
-    s.plane(-5.326, 2.269, 0.014, 4.081, 0.084, [64, 123, 939, 1, 54, 625, 946, 720])
+    s.plane(-5.326, 2.269, 3.389, 4.081, 0.084, [64, 123, 939, 1, 62, 210, 941, 111])
+    s.plane(-5.326, -4.61, 0.014, 3.39, 0.084, [62, 210, 139, 201, 54, 625, 129, 635])
+    // Separate office stair door remains to the right of the shop.
+    s.plane(-0.147, 2.269, 0.014, 3.39, 0.084, [662, 146, 941, 111, 661, 692, 946, 720])
   })
 }
 // No. 25 and the corner above it share a single model across three faces.
@@ -517,6 +524,7 @@ function montaguHouse(k: Kit) {
       }
     })
   on(k, shops, (w) => {
+    sidneyStores(k)
     const x = (11.27 - w / 2) / 2
     k.box(x, 9.671, 0.073, 11.27 + w / 2, 0.105, 0.321, '#858178')
     for (const u of [-17.943, -14.112]) k.box(u, 1.641, 0.191, 0.073, 2.604, 0.286, 'metal:#443d31')

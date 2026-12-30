@@ -1,13 +1,29 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "30 Fitzroy Street",
       "address": "30 and 30a Fitzroy Street, Cambridge",
       "source": "https://www.geograph.org.uk/photo/1584362",
       "windows": "Stepped glazed box over the splayed door, square oriels, tiled roof with a gablet, photographed on 16 November 2009. Aromi is on views of 7 October 2022 and 29 August 2023. https://www.geograph.org.uk/photo/7305679 https://www.geograph.org.uk/photo/7643877"
+    },
+    {
+      "name": "Aromi",
+      "address": "30 Fitzroy Street",
+      "source": "https://www.geograph.org.uk/photo/7643877"
+    },
+    {
+      "name": "Amplifon",
+      "address": "30a Fitzroy Street",
+      "source": "https://www.geograph.org.uk/photo/1584362"
     }
   ],
   "issues": [
-    "Eden Street beyond the second oriel and all rear walls are estimates."
-  ]
+    "Eden Street beyond the second oriel and all rear walls are estimates.",
+    "Aromi — The splayed entrance and both Eden Street windows look into one café. The pastry case, front tables, espresso machine and open shelves of jars and cups are estimated.",
+    "Amplifon — The photograph establishes the building only. The estimated waiting area has a battery display on the angled wall, a hearing chart and a glass case of demonstration devices beside reception."
+  ],
+  "photoViews": ["commons-14342132#shop-windows-05/amplifon-113", "commons-164688960#shop-windows-05/aromi-112"]
 }

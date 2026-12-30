@@ -2,7 +2,7 @@ import { streetThreshold } from '../coreFrontage'
 import type { Kit } from '../kit'
 import { length, yawOf } from '../streetPlan'
 import { panel, windowGlass } from '../wallPanel'
-import { streetRoom } from './christsLaneRooms'
+import { laneRestaurant, streetRoom } from './christsLaneRooms'
 import { dressForm } from './displayForms'
 import { mannequin } from './shopDisplays'
 import type { BuildingDetail, Elevation } from './types'
@@ -165,16 +165,12 @@ function frontage(k: Kit, w: number, shop: Unit, rise: number) {
   const frame = bank ? satin : zara ? dark : 'metal:#827f76'
   const fascia = bank ? navy : zara ? '#393837' : '#edebe1'
   const run = (w - 2.436) / 2
-  if (bank) k.box(0, 1.87 + (rise - bury) / 2, 0.047, w, 3.73 + rise + bury, 0.119, frame)
-  else {
-    k.box(0, 3.27 + rise, 0.047, w, 0.917, 0.119, frame)
-    k.box(0, 0.014 - bury / 2, 0.047, w, 0.137 + bury, 0.119, frame)
-    k.at(0, 0.081, 0.098, 0, () => streetRoom(k, w, 2.836 + rise, shop))
-  }
+  k.box(0, 3.27 + rise, 0.047, w, 0.917, 0.119, frame)
+  k.box(0, 0.014 - bury / 2, 0.047, w, 0.137 + bury, 0.119, frame)
+  k.at(0, 0.081, 0.098, 0, () => streetRoom(k, w, 2.836 + rise, shop))
   for (const s of [-1, 1]) {
     const x = s * (1.218 + run / 2)
-    if (bank) k.box(x, 1.514 + rise / 2, 0.137, run - 0.061, 2.708 + rise, 0.058, 'cafeWindow:#56667b')
-    else panel(k, x, 1.515 + rise / 2, 0.513, run - 0.06, 2.633 + rise, 'plateGlass:#a3b4b7')
+    panel(k, x, 1.515 + rise / 2, bank ? 0.165 : 0.513, run - 0.06, 2.633 + rise, 'plateGlass:#a3b4b7')
     k.box(x, 0.115 - bury / 2, 0.24, run, 0.167 + bury, 0.373, 'stone:#848383')
     k.box(x, 0.217, 0.255, run, 0.046, 0.36, frame)
     k.box(x, 2.836 + rise, 0.23, run, 0.084, 0.38, dark)
@@ -214,14 +210,10 @@ function frontage(k: Kit, w: number, shop: Unit, rise: number) {
         k.box(u + 0.244, 0.337 + riser, 0.483, 0.158, 0.133, 0.012, white, 0.121)
       }
     }
-    if (bank) k.box(x - s * (run / 2 - 0.034), 1.46 + rise / 2, 0.262, 0.088, 2.856 + rise, 0.349, frame)
-    else k.box(s * 1.214, 1.46 + rise / 2, 0.262, 0.129, 2.856 + rise, 0.521, frame)
+    k.box(s * 1.214, 1.46 + rise / 2, 0.262, 0.129, 2.856 + rise, bank ? 0.349 : 0.521, frame)
     k.box(x + s * (run / 2 - 0.043), 1.868 + (rise - bury) / 2, 0.214, 0.094, 3.728 + rise + bury, 0.277, frame)
-    if (bank) k.box(s * 0.591, 1.419 + rise / 2, 0.14, 1.146, 2.762 + rise, 0.046, 'cafeWindow:#576371')
-    else {
-      k.box(s * (w / 2 - 0.043), 1.481 + rise / 2, 0.432, 0.094, 2.83 + rise, 0.185, frame)
-      panel(k, s * 0.591, 1.436 + rise / 2, 0.157, 1.169, 2.785 + rise, 'plateGlass:#adbfc1')
-    }
+    if (!bank) k.box(s * (w / 2 - 0.043), 1.481 + rise / 2, 0.432, 0.094, 2.83 + rise, 0.185, frame)
+    panel(k, s * 0.591, 1.436 + rise / 2, 0.157, 1.169, 2.785 + rise, 'plateGlass:#adbfc1')
     k.box(s * 0.024, 1.125, 0.197, 0.043, 2.169, 0.085, frame)
     k.box(s * 0.598, 0.145, 0.19, 1.18, 0.154, 0.071, frame)
     for (const y of [0.935, 1.02]) k.box(s * 0.603, y, 0.219, 1.145, 0.022, 0.015, white)
@@ -276,8 +268,8 @@ function signs(k: Kit, w: number, shop: Unit, fascia: string) {
 // https://panterhudspith.com/project/christs-lane/
 // https://www.johnpardeyarchitects.com/assets/Downloads/Files/John-Lewis-Cambridge-Architecture-Today.pdf#page=6
 // https://www.greatercambridgeplanning.org/media/5hzcxylz/drummer-street-and-christ-s-lane.pdf#page=4
-// Bay divisions, the recesses and fit-outs are estimates. Keep the units
-// unnamed. The mapped shop at No. 6 is marked vacant.
+// The two restaurants share the long elevation on edge 11. Keep the
+// residential entrance and the estimated vacant frontage unlettered.
 const recess = 'metal:#554936'
 const reveal = 'portland:#cab79a'
 
@@ -310,11 +302,15 @@ function laneReturn(k: Kit, face: Elevation) {
 
 // Keep the doors set back from the stone jambs. Carry each sill into
 // the slope independently while the glazing meets the continuous beam.
-function laneDoor(k: Kit, w: number, level: number, lobby: boolean) {
+function laneDoor(k: Kit, w: number, level: number, lobby: boolean, clear: boolean) {
   const bury = k.scope === 'district' ? 0.09 : 0
   const foot = level - bury
   const opening = lobby ? 1.63 : 2.12
-  k.box(0, (3.47 + foot) / 2, 0.048, w, 3.47 - foot, 0.082, recess)
+  if (clear) {
+    for (const s of [-1, 1])
+      k.box((s * (w + opening)) / 4, (3.47 + foot) / 2, 0.048, (w - opening) / 2, 3.47 - foot, 0.082, recess)
+    k.box(0, 3.41, 0.048, opening, 0.12, 0.082, recess)
+  } else k.box(0, (3.47 + foot) / 2, 0.048, w, 3.47 - foot, 0.082, recess)
   k.box(
     0,
     (3.377 + level) / 2,
@@ -322,7 +318,7 @@ function laneDoor(k: Kit, w: number, level: number, lobby: boolean) {
     opening,
     3.377 - level,
     0.046,
-    lobby ? 'glass:#374344' : 'shopWindow:#766c55'
+    clear ? 'plateGlass:#aabbbd' : lobby ? 'glass:#374344' : 'shopWindow:#766c55'
   )
   k.box(0, 0.034 + level - bury / 2, 0.13, opening + 0.076, 0.068 + bury, 0.247, satin)
   k.box(0, 2.345 + level, 0.148, opening, 0.102, 0.102, dark)
@@ -359,7 +355,10 @@ function laneFront(k: Kit, face: Elevation) {
   const foot = (u: number) => streetThreshold(k, id, face, u, 0.25)
   const bury = k.scope === 'district' ? 0.13 : 0
   const base = Math.min(foot(-half), foot(0), foot(half)) - bury
-  k.box(0, (h + base) / 2, 0.012, w + 0.036, h - base, 0.066, cream)
+  const restaurants = face.a[0] === 396.74
+  const low = restaurants ? 3.44 : base
+  k.box(0, (h + low) / 2, 0.012, w + 0.036, h - low, 0.066, cream)
+  if (restaurants) k.box(half - 0.113, (3.47 + base) / 2, 0.129, 0.239, 3.47 - base, 0.256, reveal)
   k.box(0, 3.81, 0.219, w, 0.654, 0.509, cream)
   k.box(0, 3.473, 0.204, w, 0.064, 0.438, recess)
   k.box(0, 4.121, 0.324, w, 0.108, 0.408, reveal)
@@ -409,10 +408,16 @@ function laneFront(k: Kit, face: Elevation) {
       k.at(-half, jamb + bury, 0, 0, () => cashMachine(k, -bury))
     } else k.box(u - span / 2 + 0.105, (3.47 + jamb) / 2, 0.129, 0.236, 3.47 - jamb, 0.256, reveal)
     if (lobby || (!residential && count >= 3 && i === Math.floor(count / 2))) {
-      k.at(u, 0, 0, 0, () => laneDoor(k, span - 0.023, level, lobby))
+      k.at(u, 0, 0, 0, () => laneDoor(k, span - 0.023, level, lobby, restaurants))
       continue
     }
-    const room = residential ? 'glass:#596465' : x > 383 ? 'cafeWindow:#827761' : 'shopWindow:#756f62'
+    const room = restaurants
+      ? 'plateGlass:#abbbbe'
+      : residential
+        ? 'glass:#596465'
+        : x > 383
+          ? 'cafeWindow:#827761'
+          : 'shopWindow:#756f62'
     k.box(u, (3.45 + lower) / 2, 0.069, span - 0.013, 3.45 - lower, 0.084, room)
     k.box(u, 0.099 + level - bury / 2, 0.139, span, 0.198 + bury, 0.165, stone)
     k.box(u, 0.211 + level, 0.146, span, 0.048, 0.181, bronze)
@@ -424,14 +429,24 @@ function laneFront(k: Kit, face: Elevation) {
       // Dark transoms and a frosted strip on the unoccupied frontage.
       k.box(u, 2.305 + level, 0.139, span, 0.071, 0.108, dark)
       for (const y of [0.942, 1.034]) k.box(u, y + level, 0.123, span - 0.025, 0.035, 0.013, '#a8b3ad')
-    } else if (i % 2 === 1 && x > 383) {
-      // A shallow counter and two hanging shades just behind the frame.
-      k.box(u, level + 0.855, 0.157, span - 0.41, 0.087, 0.097, '#946f4b')
-      for (const side of [-1, 1]) {
-        const centre = u + side * span * 0.252
-        k.box(centre, 2.71, 0.143, 0.018, 0.69, 0.021, dark)
-        k.box(centre, 2.364, 0.149, 0.213, 0.145, 0.058, bronze)
-        k.box(centre, 2.282, 0.159, 0.17, 0.035, 0.064, light)
+    } else if (restaurants) {
+      if (i === 0 || i === 3) {
+        const desserts = i === 3
+        k.sign(
+          u,
+          3.24,
+          0.22,
+          3.285,
+          0.331,
+          desserts ? 'HEAVENLY DESSERTS' : 'SUSHIMANIA',
+          'transparent',
+          white,
+          0,
+          {
+            font: desserts ? 'Georgia' : 'Arial',
+            weight: desserts ? 400 : 700,
+          }
+        )
       }
     }
   }
@@ -445,10 +460,28 @@ export default {
   aliases: ['66 St Andrew’s Street', '65 St Andrew’s Street', 'Zara Cambridge'],
   view: [341.44, -71.62, 348.69, -75.21, 3.62],
   shopOpenings: [
+    { from: [396.74, -161.4], to: [381.42, -149.47], head: 3.45 },
+    { from: [354.97, -118.74], to: [338.56, -105.3], span: [0.024, 0.545], head: 2.71 },
+    { from: [338.56, -105.3], to: [343.15, -96.88], head: 2.86 },
     { from: [340.86, -95.6], to: [347, -83.08], head: 2.86 },
     { from: [345.16, -82.16], to: [352.23, -68.26], head: 2.86 },
   ],
   extra(k, site, h) {
+    // Two tenants occupy the five windows on the long northeastern
+    // wall. Keep the projecting glass returns and recessed entry intact.
+    const a = site.points[11],
+      b = site.points[12]
+    const face = { x: (a[0] + b[0]) / 2, z: (a[1] + b[1]) / 2, yaw: yawOf(a, b) }
+    const bay = length(a, b) / 5
+    k.at(face.x, 0, face.z, face.yaw, () => {
+      for (const desserts of [false, true]) {
+        const x = desserts ? bay : -1.5 * bay + 0.104
+        const floor = streetThreshold(k, id, face, desserts ? 0 : x) + 0.062
+        k.at(x, floor, 0.057, 0, () =>
+          laneRestaurant(k, (desserts ? 3 : 2) * bay - (desserts ? 0.42 : 0.26), 3.45 - floor, desserts)
+        )
+      }
+    })
     // From Christ’s Pieces towards St Andrew’s Street, one window on
     // each shoulder. The raw vertices include the 1.50 m return.
     for (const i of [10, 12, 15, 18]) {

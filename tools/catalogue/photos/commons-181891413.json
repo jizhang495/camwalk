@@ -1,0 +1,61 @@
+{
+  "id": "commons-181891413",
+  "url": "https://commons.wikimedia.org/wiki/File:Modo_(Gallery)_-_geograph.org.uk_-_8212147.jpg",
+  "page": 181891413,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8212147"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2025-10-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "b22e8befc91c04f4563e733520f84c29bd56a65423c3df50cee1706a635c0334",
+  "width": 960,
+  "height": 1236,
+  "views": {
+    "shop-windows-05/modo-535": {
+      "name": "MODO, 62 Sidney Street",
+      "targets": [
+        "w1211951045"
+      ],
+      "cameraBlock": "B516",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [230.411,-198.236],
+        "view": [224.587,-198.351],
+        "heading": 271.13120853237984,
+        "pitch": 0.244,
+        "vfov": 56.84211033634445,
+        "zoom": 1.4178959334938095,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 4.682862528562545
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0cc6fa83164ec4ee44af7432ba927529510258f46fa57999f84e1cca0c819a28",
+          "elevation": 3.002862528562545,
+          "at": "2026-12-30T22:40:28.977Z"
+        },
+        {
+          "version": "after",
+          "sha256": "45344fb4be3524819a2702cfa50906f47108561b5d29f8bded757532114277a6",
+          "elevation": 3.002862528562545,
+          "at": "2026-12-30T22:48:00.266Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "fdb1a78d9278e9a92bc15cc9ecd274e955ae073286eb182bc244baf399563a97",
+          "elevation": 3.002862528562545,
+          "at": "2026-12-30T23:50:11.443Z"
+        }
+      ],
+      "review": {
+        "observation": "MODO has a raised oak floor, fine-leaved plants and illuminated side walls with groups of framed prints. The closer and green panel follow the photographed fanlight. The artwork, bench and gallery depth are inferred."
+      }
+    }
+  }
+}

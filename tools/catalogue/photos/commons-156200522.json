@@ -14,6 +14,95 @@
   "width": 960,
   "height": 720,
   "views": {
+    "shop-windows-05/helens-hair-nails-66": {
+      "name": "Helen’s Hair & Nails, 25 Burleigh Street",
+      "targets": [
+        "w1037950893"
+      ],
+      "cameraBlock": "B483",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The left edge of the 2021 photograph shows part of the salon beside the British Red Cross.",
+      "camera": {
+        "pos": [1065.112,-205.447],
+        "view": [1067.197,-209.203],
+        "heading": 29.035172579941616,
+        "pitch": 0.038,
+        "vfov": 58.90703028802593,
+        "zoom": 1.3588169362649007,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 9.908474917888642
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f389e9ad0f41db0a4df4bb5f650612b133657e9879d55a62058b093910772041",
+          "elevation": 8.228474917888642,
+          "at": "2026-12-30T22:41:51.241Z"
+        },
+        {
+          "version": "after",
+          "sha256": "d06860169337ff93d6f015a23c93b10e47c62463dad4d856ee695fd25120f435",
+          "elevation": 8.228474917888642,
+          "at": "2026-12-30T22:49:34.559Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "f24cfc1709d8e3c444b020aaeafdd0fcb55f2aa51d7108145948184cfbd746a2",
+          "elevation": 8.228474917888642,
+          "at": "2026-12-30T23:48:34.633Z"
+        }
+      ],
+      "review": {
+        "observation": "Helen’s Hair & Nails occupies the middle bay in the 2021 photograph. The manicure tables with brushes and polish samples, task lights, illuminated mirrors and hair products are estimated from the treatments at https://helenshairnails.setmore.com/."
+      }
+    },
+    "shop-windows-05/british-red-cross-67": {
+      "name": "British Red Cross, 26 Burleigh Street",
+      "targets": [
+        "w1037950893"
+      ],
+      "cameraBlock": "B483",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1067.546,-203.076],
+        "view": [1071.057,-205.474],
+        "heading": 55.66706858675229,
+        "pitch": 0.038,
+        "vfov": 58.90703028802593,
+        "zoom": 1.3588169362649007,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 9.916081196904184
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "93900b59643a0c34832e34eb799cbc268042e832246f6af5c47ae587873373ef",
+          "elevation": 8.236081196904184,
+          "at": "2026-12-30T22:41:52.147Z"
+        },
+        {
+          "version": "after",
+          "sha256": "97ff3f2f85906c34a91444bfe9fa121b34ba9558070aedb530b20486acca78c2",
+          "elevation": 8.236081196904184,
+          "at": "2026-12-30T22:49:35.365Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "62d19f72229a50c9c551eb88ca62f815e3b7c39b275ba1130f36034321f55136",
+          "elevation": 8.236081196904184,
+          "at": "2026-12-30T23:48:36.249Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2021 photograph shows the British Red Cross fascia at No. 26. The window outfits, scarf, notices, handbags, hanging stock and counter layout are estimates for this clothing branch."
+      }
+    },
     "shop-windows-05/forbidden-planet-68": {
       "name": "Forbidden Planet, 28–30 Burleigh Street",
       "targets": [

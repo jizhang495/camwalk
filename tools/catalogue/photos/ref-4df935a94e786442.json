@@ -1,0 +1,50 @@
+{
+  "id": "ref-4df935a94e786442",
+  "url": "https://www.thecastlebarcambridge.com/en-US/homepage",
+  "views": {
+    "shop-windows-05/the-castle-413": {
+      "name": "The Castle, 37 St Andrew’s Street",
+      "targets": [
+        "w1429763147"
+      ],
+      "cameraBlock": "B553",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [437.288,98.09],
+        "view": [431.35,100.45],
+        "heading": 248.32513721990708,
+        "pitch": 0.063,
+        "vfov": 52.98279543870806,
+        "zoom": 1.5395986677853615,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.063081313848498
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2dd59bbc5da06d82a8e190eef7f3237ad8a7e264cbc489df7413187b1811fa43",
+          "elevation": 6.383081313848498,
+          "at": "2026-12-30T22:41:00.446Z"
+        },
+        {
+          "version": "after",
+          "sha256": "240c91053a728854222924341968d68a2e4f7111a675ebf525badf59d1b21e34",
+          "elevation": 6.383081313848498,
+          "at": "2026-12-30T22:48:36.200Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "6b319bc462eb19e56211c42a6870e3c1bcb23baf4baf384d4fd768c390125deb",
+          "elevation": 6.383081313848498,
+          "at": "2026-12-30T23:50:37.835Z"
+        }
+      ],
+      "review": {
+        "observation": "The single glazed entrance at No. 37 looks into a pub with a bar, brass taps, a framed ales board, wall lamps and low tables. Their placement and the flower boxes are estimates. No. 36 remains separate."
+      }
+    }
+  }
+}

@@ -15,7 +15,6 @@ import {
   downpipe,
   elevation,
   glazing,
-  goods,
   gutter,
   iron,
   mainRange,
@@ -37,6 +36,7 @@ import {
   type Point,
   type Quad,
 } from '../regional/millTenisonShops'
+import { shelves } from './displayJoinery'
 import type { BuildingDetail } from './types'
 
 // 78 and 80 Mill Road. One footprint and one shop, but two quite different
@@ -154,15 +154,91 @@ function no78(k: Kit) {
   gutter(k, w, low.eaves - 0.01, '#2c3b38')
 }
 
+// Keep one shopping floor behind both buildings. The short checkout
+// run, produce island and basket stack are estimates for the Local.
+function groceryFloor(k: Kit, l: number, r: number) {
+  room(k, { l: l + 0.65, r: r - 0.65, depth: 5.27, head: 3.2, tint: '#cbc6b9', floor: '#aaa69e' })
+  const grocery = ['#b8452f', '#d8a43a', '#6d8b3f', '#ece6d6', '#8c5b36', '#d2712c']
+  for (const x of [-3.87, -0.32, 3.23]) {
+    k.at(x, 0.025, -5.07, 0, () => shelves(k, 3.32, frame, grocery))
+    k.box(x, 2.235, -4.97, 3.32, 0.22, 0.18, orange)
+    k.box(x, 2.102, -4.864, 3.22, 0.037, 0.05, 'light:#fcf7df')
+  }
+  for (const x of [-4.1, -1.34, 1.39, 4.21]) k.box(x, 3.158, -2.65, 0.155, 0.056, 3.83, 'light:#fbf6e8')
+
+  // Three low checkout screens, scanners and bagging ledges below the
+  // strip of window vinyl. Keep the far entrance clear of any furniture.
+  const steel = 'metal:#bac2c7'
+  for (const x of [-2.87, -1.64, -0.41]) {
+    k.box(x, 0.446, -0.822, 1.063, 0.842, 0.59, frame)
+    k.box(x, 0.89, -0.822, 1.14, 0.046, 0.66, steel)
+    k.box(x - 0.197, 0.927, -0.775, 0.401, 0.028, 0.337, pier)
+    k.box(x + 0.305, 0.95, -0.667, 0.396, 0.074, 0.288, '#858b91')
+    k.box(x - 0.197, 1.121, -1.018, 0.093, 0.416, 0.082, steel)
+    k.box(x - 0.197, 1.371, -0.992, 0.491, 0.351, 0.075, pier, -0.15)
+    k.box(x - 0.197, 1.379, -0.947, 0.436, 0.283, 0.018, '#b6ccc8', -0.15)
+    k.box(x - 0.197, 1.445, -0.942, 0.421, 0.098, 0.012, orange, -0.15)
+    k.box(x + 0.305, 1.036, -0.68, 0.156, 0.099, 0.148, pier, -0.32)
+  }
+  k.box(-1.57, 2.311, -1.12, 2.24, 0.314, 0.089, plum)
+  for (const x of [-2.42, -0.72]) k.box(x, 2.834, -1.12, 0.018, 0.732, 0.018, steel)
+  k.sign(-1.57, 2.311, -1.071, 2.05, 0.249, 'Self checkout', 'transparent', '#fff5ed', 0, {
+    weight: 600,
+    height: 0.82,
+    border: false,
+  })
+
+  // Raised crates of apples and citrus below a price rail.
+  k.box(1.11, 0.473, -2.638, 2.63, 0.896, 1.02, '#51423a')
+  for (const [i, tint] of ['#81a043', '#ea9a2c', '#b53c30', '#e1c353'].entries()) {
+    const x = 0.131 + i * 0.652
+    k.box(x, 0.981, -2.638, 0.629, 0.12, 0.952, '#302f2e')
+    panel(k, x, 0.985, -2.157, 0.173, 0.072, '#feecd3')
+    for (let j = 0; j < 6; j++)
+      k.ball(
+        x + ((j % 3) - 1) * 0.176,
+        1.083 + (j % 2) * 0.012,
+        -2.313 - Math.floor(j / 3) * 0.198,
+        0.091,
+        0.086,
+        0.104,
+        tint
+      )
+  }
+  k.at(5.148, 0.025, -2.683, -Math.PI / 2, () => shelves(k, 2.854, frame, grocery, 3))
+  k.box(4.873, 0.122, -0.601, 0.723, 0.194, 0.48, frame)
+  k.box(4.873, 0.592, -0.601, 0.641, 0.746, 0.41, '#bf5b21')
+  for (let i = 0; i < 8; i++) k.box(4.873, 0.472 + i * 0.068, -0.601, 0.696, 0.043, 0.47, orange)
+  k.box(4.873, 0.972, -0.601, 0.615, 0.012, 0.402, '#5b3a34')
+}
+
+// The December 2020 photograph shows croissants on a panel by the
+// cash machine. Suggest the folded pastry with curved bands and
+// a few scored edges, keeping the lower part of this window clear.
+function pastry(k: Kit, x: number, y: number, z: number, scale: number, angle: number) {
+  k.at(x, y, z, 0, () => {
+    const edge = (i: number, side: number): Point => {
+      const a = (i - 5) * 0.271
+      const radius = 0.264 + side * 0.131 * Math.cos(a)
+      const u = Math.sin(a) * radius * scale,
+        v = (Math.cos(a) * radius - 0.21) * scale
+      return [Math.cos(angle) * u - Math.sin(angle) * v, Math.sin(angle) * u + Math.cos(angle) * v, 0]
+    }
+    for (let i = 0; i < 10; i++) {
+      const a = edge(i, -1),
+        b = edge(i, 1),
+        c = edge(i + 1, 1),
+        d = edge(i + 1, -1)
+      k.tri(a, b, c, i % 2 ? '#f6bf67' : '#d88b3e')
+      k.tri(a, c, d, i % 2 ? '#b05b29' : '#d17132')
+    }
+  })
+}
+
 function shop(k: Kit, w: number) {
   const l = -w / 2,
     r = w / 2
-  const grocery = ['#b8452f', '#d8a43a', '#6d8b3f', '#ece6d6', '#8c5b36', '#d2712c']
-  room(k, { l: l + 0.65, r: r - 0.65, depth: 3.2, head: 3.2, tint: '#c9c5ba', floor: '#a7a39b' })
-  goods(k, -1.4, -1.5, 3, 4, grocery)
-  goods(k, 3.0, -2.9, 5, 5, grocery, 5)
-  goods(k, 4.9, -1.2, 0.95, 5, ['#6f9a3c', '#d9852b', '#c33b2b', '#e0c34a'], 2)
-  for (const x of [-3, -0.5, 2.3, 4.4]) k.box(x, 3.1, -1.6, 1.2, 0.03, 0.12, 'light:#fbf6e8')
+  groceryFloor(k, l, r)
   const light = (sill: number, head: number, transom?: number) => (s: number) => {
     k.box(0, sill / 2 - 0.01, 0.0, s, sill + 0.02, 0.15, pier)
     glazing(k, s, sill, head, frame, { stile: 0.05, rail: 0.06, transom })
@@ -173,30 +249,59 @@ function shop(k: Kit, w: number) {
   panel(k, -4.77, 1.88, 0.02, 1.45, 2.44, '#4b1a35')
   panel(k, -4.72, 1.6, 0.03, 1.0, 1.5, orange)
   k.box(-4.72, 1.38, 0.05, 0.62, 0.72, 0.09, '#8d9196')
-  panel(k, -4.72, 1.5, 0.097, 0.36, 0.26, dark)
-  panel(k, -4.72, 1.66, 0.097, 0.5, 0.05, '#e7c04a')
-  k.box(-4.72, 1.24, 0.12, 0.3, 0.03, 0.09, '#c7cacb')
+  panel(k, -4.72, 1.411, 0.097, 0.546, 0.526, pier)
+  panel(k, -4.766, 1.496, 0.102, 0.333, 0.248, dark)
+  panel(k, -4.72, 1.66, 0.103, 0.5, 0.05, '#e7c04a')
+  for (let i = 0; i < 4; i++) {
+    for (const x of [-4.956, -4.571]) panel(k, x, 1.573 - i * 0.05, 0.104, 0.028, 0.016, '#ecdfca')
+    panel(k, -4.78, 1.295 - i * 0.032, 0.106, 0.128, 0.016, '#c7cacb')
+  }
+  k.box(-4.518, 1.448, 0.121, 0.063, 0.198, 0.046, frame)
+  panel(k, -4.518, 1.49, 0.146, 0.051, 0.029, '#dcbc42')
+  k.box(-4.72, 1.106, 0.12, 0.37, 0.039, 0.09, '#c7cacb')
+  panel(k, -4.72, 1.106, 0.166, 0.296, 0.016, pier)
   run(k, [-3.98, 0.02], [-2.38, 0.02], light(0.62, head))
-  panel(k, -3.18, 1.88, 0.02, 1.48, 2.44, '#c48746')
-  for (const [y, h, tint] of [
-    [1.35, 0.7, '#a7642c'],
-    [2.05, 0.35, '#dda765'],
-    [2.75, 0.4, '#e7bd80'],
-  ] as const)
-    panel(k, -3.18, y, 0.026, 1.48, h, tint)
+  // The product panel hangs in the top of the bay, with the checkout
+  // visible underneath. The adjacent cash machine keeps its full surround.
+  panel(k, -3.18, 2.51, -0.083, 1.368, 0.904, '#864727')
+  pastry(k, -3.466, 2.654, -0.075, 1.064, 0.372)
+  pastry(k, -2.907, 2.693, -0.074, 0.927, -0.316)
+  pastry(k, -3.159, 2.32, -0.067, 1.325, -0.158)
+  for (const x of [-3.652, -2.708]) k.box(x, 3.043, -0.083, 0.012, 0.162, 0.012, frame)
   run(k, [-2.38, 0.02], [-0.84, 0.02], light(0.62, head))
   run(k, [-0.84, 0.02], [0.58, 0.02], light(0.62, head))
   for (const x of [-1.6, -0.1]) panel(k, x, 1.02, 0.02, 1.36, 0.16, '#6c6f70')
   run(k, [1.54, 0.02], [2.95, 0.02], light(0.62, head, 2.66))
-  panel(k, 2.25, 1.56, 0.014, 1.0, 1.5, orange)
-  panel(k, 2.25, 1.48, 0.02, 0.86, 0.86, '#5a1f3f')
+  // Rounded orange hours notice. Only the blocks of small print are
+  // suggested. Keep the actual lettering on the main fascia.
+  panel(k, 2.25, 1.56, 0.014, 1, 1.266, orange)
+  for (const s of [-1, 1]) {
+    const y = 1.56 + s * 0.633
+    quad(
+      k,
+      [1.75, y, 0.014],
+      [2.75, y, 0.014],
+      [2.636, y + s * 0.117, 0.014],
+      [1.864, y + s * 0.117, 0.014],
+      orange
+    )
+  }
+  panel(k, 2.12, 1.446, 0.019, 0.74, 0.682, '#5a1f3f')
+  panel(k, 2.25, 2.061, 0.019, 0.756, 0.061, '#fff9ea')
+  for (let i = 0; i < 6; i++) {
+    const w = [0.399, 0.295, 0.545, 0.509, 0.48, 0.193][i]
+    panel(k, 1.828 + w / 2, 1.703 - i * 0.091, 0.023, w, i === 1 ? 0.041 : 0.024, '#efdfca')
+  }
   run(k, [4.42, 0.02], [5.55, 0.02], light(0.62, head, 2.66))
-  // Sliding doors under the same transom, one leaf half open.
+  // Both closed sliding leaves meet below the clear transom.
   k.box(3.685, 2.66, 0.0, 1.42, 0.1, 0.16, frame)
   k.box(3.685, 3.12, 0.0, 1.42, 0.08, 0.12, frame)
-  panel(k, 3.685, 2.9, 0, 1.38, 0.38, 'glass:#5b6468')
+  panel(k, 3.685, 2.9, 0, 1.38, 0.38, 'plateGlass:#a1b7be')
   for (const x of [2.99, 4.38]) k.box(x, 1.58, 0, 0.08, 3.16, 0.14, frame)
-  k.at(3.34, 0, -0.09, 0, () => glazing(k, 0.74, 0.05, 2.6, frame, { stile: 0.05, rail: 0.09 }))
+  for (const x of [3.3475, 4.0225]) {
+    k.at(x, 0, -0.075, 0, () => glazing(k, 0.675, 0.045, 2.61, frame, { stile: 0.044, rail: 0.09 }))
+    for (const y of [0.98, 1.45]) panel(k, x, y, -0.089, 0.581, 0.043, '#d2d4cd')
+  }
   k.box(3.685, 0.02, 0.0, 1.42, 0.05, 0.3, '#85847f')
   for (const [a, b] of [
     [l + 0.02, -5.55],

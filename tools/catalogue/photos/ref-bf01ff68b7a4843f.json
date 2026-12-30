@@ -1,0 +1,50 @@
+{
+  "id": "ref-bf01ff68b7a4843f",
+  "url": "https://cms.capturingcambridge.org/wp-content/uploads/2023/08/Screenshot-2026-05-20-at-20.04.17.jpg",
+  "views": {
+    "shop-windows-05/oscar-74": {
+      "name": "Oscar, 40A Burleigh Street",
+      "targets": [
+        "w1037950900"
+      ],
+      "cameraBlock": "B529",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1114.684,-156.124],
+        "view": [1111.583,-153.26],
+        "heading": 227.27526590473263,
+        "pitch": 0.02,
+        "vfov": 58.483182203347276,
+        "zoom": 1.3706327357106824,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 10.220999925374988
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e2ca97b87a78b2b8f5bc162d74574639acb12058cd8249269c07901644784efe",
+          "elevation": 8.540999925374988,
+          "at": "2026-12-30T22:42:06.649Z"
+        },
+        {
+          "version": "after",
+          "sha256": "af6c3cc5c502daebee2add5bd89bbfcd6fd3e3d4a4dd92f65e03604d240191a3",
+          "elevation": 8.540999925374988,
+          "at": "2026-12-30T22:49:52.092Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "87eab1358c9736ea5b595da666d0d70466f1ea841e6a76b907d7c21bcfdb6056",
+          "elevation": 8.540999925374988,
+          "at": "2026-12-30T23:43:45.423Z"
+        }
+      ],
+      "review": {
+        "observation": "The Oscar reference shows a red side door with smoked panes, twin barber emblems, a striped pole and haircut cards along the sill. The checked chairs and high product shelf follow the visible salon. Depth, stock and fittings are estimated."
+      }
+    }
+  }
+}

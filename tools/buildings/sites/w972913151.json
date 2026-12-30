@@ -1,14 +1,30 @@
 {
+  "assessment": {
+    "interior": "partial"
+  },
   "frontages": [
     {
       "name": "5–7 Fitzroy Street",
       "address": "5–7 Fitzroy Street, Cambridge",
       "source": "https://www.geograph.org.uk/photo/8438685",
       "windows": "Two shops under flats of the early 1980s, photographed on 19 October 2026 with Greggs at number 5. Balconies and hoods follow this photograph and the matching range at 19 to 29. https://www.geograph.org.uk/photo/4512671"
+    },
+    {
+      "name": "Greggs",
+      "address": "5 Fitzroy Street",
+      "source": "https://www.geograph.org.uk/photo/8438685"
+    },
+    {
+      "name": "Ryman",
+      "address": "7 Fitzroy Street",
+      "source": "https://www.geograph.org.uk/photo/8159979"
     }
   ],
   "issues": [
-    "The fascia of number 7 is blank because no dated photograph shows its present lettering.",
-    "The elevation to Fitzroy Lane, the divisions of the shopfronts and the goods are estimates."
-  ]
+    "The 2020 photograph shows a red fascia at No. 7. The lettering is unconfirmed and omitted.",
+    "The elevation to Fitzroy Lane, the divisions of the shopfronts and the goods are estimates.",
+    "Greggs — The Greggs frontage follows the October 2026 street photograph. Three pendant-lit tables face a drinks and sandwich chiller. The shelves of bakes, coffee machine, ovens and positions are estimated.",
+    "Ryman — The red board of No. 7 is visible at the west end of the 2020 row. A spiral notebook stand returns beside ring binders and pen trays. The print desk and wall of paper stock are estimates."
+  ],
+  "photoViews": ["commons-177649347#shop-windows-05/ryman-98", "geograph-8438685#shop-windows-05/greggs-97"]
 }

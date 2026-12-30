@@ -1,0 +1,108 @@
+{
+  "id": "commons-168465579",
+  "url": "https://commons.wikimedia.org/wiki/File:Adam_%5E_Eve_St_-_geograph.org.uk_-_7826233.jpg",
+  "page": 168465579,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7826233"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2023-07-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "05d9c2c6b4685a83bc51a11f3959f6ba3db7138b38db0f017581f5fdcaadebb8",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Adam_%5E_Eve_St_-_geograph.org.uk_-_7826233.jpg/960px-Adam_%5E_Eve_St_-_geograph.org.uk_-_7826233.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "shop-windows-05/giovannis-caffe-and-pizzeria-78": {
+      "name": "Giovanni’s Caffè and Pizzeria, 44–45 Burleigh Street",
+      "targets": [
+        "w1037950899"
+      ],
+      "cameraBlock": "B507",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The photograph shows Charlie’s on the corner before the later business.",
+      "camera": {
+        "pos": [1086.144,-180.988],
+        "view": [1090.931,-173.171],
+        "heading": 148.5173945502229,
+        "pitch": 0.117,
+        "vfov": 59.94741160556405,
+        "zoom": 1.3304590175950244,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 10.00861279988289
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8de7287d5449dbd519ea0c1e2635618c30a4f7b399ae9cfae909ca29aaa25757",
+          "elevation": 8.32861279988289,
+          "at": "2026-12-30T22:42:01.032Z"
+        },
+        {
+          "version": "after",
+          "sha256": "1ac5ffaa3d4f3d5dce2375f27653169976c1ab70dcc0f7418bca98640002fa9f",
+          "elevation": 8.32861279988289,
+          "at": "2026-12-30T22:49:46.525Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "ba2e65ba9ea080c53241da48590da20f02519604fe44528c85da2d35eaa93429",
+          "elevation": 8.32861279988289,
+          "at": "2026-12-30T23:48:41.421Z"
+        }
+      ],
+      "review": {
+        "observation": "The corner door, tower and position of the board beneath the street number follow the 2023 view of a previous tenant. The pizza motif, bottle shelf, wall panels, tables and oven are estimates for Giovanni’s. The first two Adam and Eve Street windows look into the same room."
+      }
+    },
+    "shop-windows-05/vapeology-76": {
+      "name": "Vapeology, 41 Burleigh Street",
+      "targets": [
+        "w1037950900"
+      ],
+      "cameraBlock": "B529",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The shops beyond the corner café appear at an angle on the left.",
+      "camera": {
+        "pos": [1107.831,-162.558],
+        "view": [1105.314,-159.147],
+        "heading": 216.42386732514046,
+        "pitch": 0.02,
+        "vfov": 58.483182203347276,
+        "zoom": 1.3706327357106824,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 10.14594987010956
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fe752432fc7acf4fb26f7b71d11fa050b5e1205a43ffb617f49dc91d03633b56",
+          "elevation": 8.46594987010956,
+          "at": "2026-12-30T22:42:05.010Z"
+        },
+        {
+          "version": "after",
+          "sha256": "a7c52dcd1e6e81f998accdf5a9441d4f63348aaa33d1915031a3cc76cdaf17dc",
+          "elevation": 8.46594987010956,
+          "at": "2026-12-30T22:49:50.554Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "b19e8b68a14fb328e2e728cc2bcfe8231deb9dca7467371cdbe61376d6653c56",
+          "elevation": 8.46594987010956,
+          "at": "2026-12-30T23:48:47.954Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2026 view beside Urban Hair shows a yellow sign with pale lettering and a narrow silver-framed pane filled with snacks above drinks. The stepped product display and rear counter are estimates."
+      }
+    }
+  }
+}

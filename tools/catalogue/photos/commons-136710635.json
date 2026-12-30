@@ -1,0 +1,62 @@
+{
+  "id": "commons-136710635",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Petersfield,_Sturton_Street_-_geograph.org.uk_-_5362334.jpg",
+  "page": 136710635,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5362334"
+  ],
+  "photographer": "Richard Sutcliffe",
+  "date": "2017-04-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "e3f3ea3dbdbce546d7179cc3bceed705d6e878e5215c38f0b2c7038ac6c7a6b4",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/The_Petersfield%2C_Sturton_Street_-_geograph.org.uk_-_5362334.jpg/960px-The_Petersfield%2C_Sturton_Street_-_geograph.org.uk_-_5362334.jpg",
+  "width": 960,
+  "height": 681,
+  "views": {
+    "shop-windows-05/the-petersfield-388": {
+      "name": "The Petersfield, 2 Sturton Street",
+      "targets": [
+        "w37800469"
+      ],
+      "cameraBlock": "B605",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1570,313.6],
+        "view": [1580.6,303.4],
+        "heading": 46.101706115206014,
+        "pitch": 0.12,
+        "vfov": 57.65197229176575,
+        "zoom": 1.394264334602246,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 10.782499818801877
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0feac7df537fe7360d5d51ad1a8a3e5db34d0fdafa014e550a6fe3c5e2350672",
+          "elevation": 9.102499818801878,
+          "at": "2026-12-30T22:42:43.405Z"
+        },
+        {
+          "version": "after",
+          "sha256": "8963b06bf541a673f620c7b4e9656d63ced0c12de6389e1058a443cde2c07ebe",
+          "elevation": 9.102499818801878,
+          "at": "2026-12-30T22:50:29.917Z"
+        },
+        {
+          "version": "refined",
+          "sha256": "c045ca9dfc6db387926c5577fd18f5bbd39c4449ec8bc6c0011de661bcfb8d6b",
+          "elevation": 9.102499818801878,
+          "at": "2026-12-30T23:44:06.927Z"
+        }
+      ],
+      "review": {
+        "observation": "The corner door and both glazed fronts share an L-shaped dining room. A pub mirror, brass sconces and framed prints follow the stepped return above the Hooper Street settle. Furnishings and wall colours are inferred."
+      }
+    }
+  }
+}
