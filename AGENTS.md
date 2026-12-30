@@ -14,14 +14,14 @@ Our goal is a recognisable, convincing and inhabited Cambridge. Apply consistent
 
 - Start from the latest main on a separate branch. Check `git status -sb` before editing. Use worktrees for concurrent development.
 - Delegate independent tasks to subagents when useful. Give each clear ownership and coordinate shared changes.
-- Choose work by place, category or geographic batch. Prioritise improvements with the greatest impact on the player experience. Reserve full feature IDs and keep related features together.
+- Choose work by place, category or block. Prioritise improvements with the greatest impact on the player experience. Reserve full feature IDs and keep related features together.
 - Keep local models, assets and tests self-contained. Maintain stable shared interfaces. Never interfere with another contributor's work.
 
 ## Building Cambridge
 
 Use Node.js 22. Run `npm ci` only when dependencies are missing or outdated. Run `npm run dev` for local development.
 
-- Find features with `npm run areas -- <name or ID>` and explore geographic batches with `npm run districts`.
+- Explore [districts, blocks and footprints](tools/catalogue/README.md) with `npm run districts`. Find buildings and ways with `npm run districts -- --find "<name or ID>"`.
 - Use `client/src/three/blocks/<id>.ts` for bespoke buildings and `tools/buildings/sites/<id>.json` for evidence.
 - Prefer geometry-based architecture and [shared materials](tools/buildings/MATERIALS.md) with realistic scale, individual tints, relief and subtle wear.
 - Compare against dated photographs at walking distance and zoom. Check neighbouring surfaces and approaches. Document estimates and respect asset licences.

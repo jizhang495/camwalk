@@ -1,47 +1,40 @@
 # Working across Cambridge
 
-Use this guide with the [regional brief](../../docs/tasks/region.md), [street grading guide](../streets/README.md#grading) and [building records](../buildings/README.md#edit-one-site). The regional source includes scenery outside the playable perimeter. A mapped position does not establish a public right of access.
+Use this guide with the [geographic catalogue](../catalogue/README.md), [street grading guide](../streets/README.md#grading) and [building records](../buildings/README.md#edit-one-site). The catalogue includes scenery and survey records outside the playable perimeter. A mapped position does not establish a public right of access.
 
-## Choose one batch
+## Choose a place
 
-On the published base, use Node.js 22.15 or later and `npm ci`. From the repository root run
+From the repository root, use Node.js 22.15 or later and run
 
 ```sh
 npm run districts
-npm run districts -- --find "Mill Road"
-npm run districts -- --batch e10s2
-npm run areas -- "Mill Road"
+npm run districts -- D07
+npm run districts -- B586
+npm run districts -- --find "Gwydir Street"
 ```
 
-Open `test-results/districts/index.html` locally. Select a square or search for a place, batch or full ID. In the selected area, choose a footprint or way on the map or in the list. The outline and URL fragment identify your selection. The map works offline. Only the links to check claims and draft an issue need GitHub. It lists 1,181 batches on `a5fea27`, with at least one anchor inside the boundary in 901 of them. Read `batches.tsv` for the inventory and `owners.tsv` for every assignment. A street may span several cells and layers. Search by the full ID for its one owner. Use the exact building or road ID, including a suffix such as `.2`. Street hints are for orientation. Keep unnamed ways and rear elevations in the count.
+Open `test-results/districts/index.html` or inspect `blocks.tsv` and `buildings.tsv` in the same directory. For example, D07 contains B586 (Gwydir Street and Ditchburn Place). Across the street is B606. The block colour shows the primary use. A single building can have several uses.
 
-- **Write set** — `e10s2.tsv`. [Check open work and reserve the batch](../../docs/contributing.md#reserve-your-work) with its base revision in an issue or pull request before editing. Describe any smaller subset by full IDs. Only one writer per feature. Start an independent branch from that same base. A square can take several small reviews.
-- **Neighbour checks** — `e10s2-review.tsv`. These are read-only. Check the adjoining footways, sightlines, road markings, courtyards, party walls and destinations. Contact the listed owner for a complementary change. A long way can bring distant streets into this list.
-- **Shared work** — keep shared runtime code, terrain, imports, server and renderer with core. Send the nearest IDs, coordinates, dated evidence and a minimal reproduction for a shared issue. Keep off-map scenery visible and leave the playable boundary alone.
+- **Reserve IDs.** [Check open work and agree the split](../../docs/contributing.md#reserve-your-work) using full footprint and way IDs, including suffixes such as `.2`. Inspect adjoining wings and rear elevations before claiming a site. Keep a complete way intact even across districts.
+- **Check neighbours.** Inspect adjoining footways, sightlines, road markings, courtyards, party walls and destinations. Coordinate complementary changes with anyone working nearby.
+- **Coordinate shared work.** For changes to runtime code, terrain, imports or the server, give the nearest IDs, coordinates, dated evidence and a minimal reproduction. Keep scenery visible and respect the playable boundary.
 
-Each batch has a stable address on the renderer’s 135 m grid. E0 S0 starts at the game origin. West and north start at 1. A building follows the centre of its bounding box and a road follows the point halfway along the complete line. Split parts of the same mapped object stay together. For nearby buildings with the same mapped name, the first matching wing within 110 m supplies the default owner in full ID order. Inspect adjoining unnamed wings before claiming a campus. Agree on one owner where an architectural site crosses cells. A feature belongs to its source layer even when its geometry crosses the centre. The review list uses a 12 m margin around footprint bounds and short road segments. Inspect joins in game for visibility and collision. Re-run ownership after a map refresh.
+## Street examples
 
-## Start now
+Use [Model one street](STREETS.md) to inspect a way, compare heights and choose a file. The blocks below identify nearby buildings along each route. Use the way ID for the road itself.
 
-Use [Model one street](STREETS.md) to inspect a way, compare heights and choose a file. The first three streets have worked examples. Review the next joins and any buildings outside the pilot rows from the same published base. Each lead owns one **batch**, including building records and the full ways in its inventory. The listed way is a starting point. A lead can split the work by ID with another contributor. Coordinate shared systems separately from individual street submissions.
-
-| Lead | Batch | First walk | Buildings / ways | What to check |
-| --- | --- | --- | ---: | --- |
-| Petersfield housing | `e10s2` | Gwydir Street `w1113762764` | 52 / 11 | Compare eaves across party walls, bays, short front gardens, gate openings and slab direction. Walk into Ditchburn Place. |
-| Shopping streets | `e7n2` | Burleigh Street `w134757107` | 31 / 10 | Read a continuous run of distinct shops at walking distance. Check upper floors, recessed entries, glazing, paving up to thresholds and the cross street. |
-| Sidgwick institutions | `w4s2` | Sidgwick Avenue `w1590428804` | 11 / 19 | Follow the Classics example for campus entrances. Check the separate Raised Faculty wings `w164110937`, `w164110938`, `w26378136` together. Inspect the street edge, planted verge, long elevations, campus access and opposite houses. |
-
-These **additional batches can start immediately** on evidence, individual models, seam checks and before views. The three pilots should inform repeated treatments before applying them across a district. Existing hand-built sites are regression controls.
-
-| Lead | Batch | First way | First submission |
+| Example | Nearby blocks | Way | What to check |
 | --- | --- | --- | --- |
-| Mill Road | `e9s2` | `w1530338643` | Preserve the modelled shop row. Survey returns, thresholds and the Emery Street join. Coordinate Ditchburn Place with `e10s2`. |
-| Romsey | `e14s6` | Romsey Terrace `w4196794` | Party walls, garden gates and alley mouths from Argyle Street. |
-| Station | `e9s7` | Station Square `w1212222956` | Map the pedestrian approaches, cycle conflicts and wayfinding by the existing hotel. |
-| West Cambridge | `w14n6` | The Green `w1302270339` | Inspect the Maxwell Centre edge and paths around the cycle park. |
-| North Cambridge | `e3n9` | Victoria Road `w1032622144` | Survey corner returns, crossings and surface changes towards Chesterton Road. |
-| South Cambridge | `e6s7` | Hills Road `w1002837771` | Check the Station Road corner and opposite frontage, tree spacing and normal walking clearances. |
-| Northwest | `w14n17` | Huntingdon Road `w1032682137` | Compare setbacks, roof pitches, hedges and footways from both directions. |
+| Petersfield housing | D07 · B586, B606 | Gwydir Street `w1113762764` | Compare eaves across party walls, bays, short front gardens, gate openings and slab direction. Walk into Ditchburn Place. |
+| Shopping streets | D01 · B483, B507 | Burleigh Street `w134757107` | Check distinct shops, upper floors, recessed entries, glazing, paving up to thresholds and the cross street. |
+| Sidgwick institutions | D03 · B589-01, B630-02 | Sidgwick Avenue `w1590428804` | Follow the Classics example for campus entrances. Check the Raised Faculty wings `w164110937`, `w164110938`, `w26378136` together. Inspect the street edge, planted verge and opposite houses. |
+| Mill Road | D07 · B567 and D06 · B603 | `w1530338643` | Preserve the modelled shop row. Survey returns, thresholds and the Emery Street join. Coordinate work near Ditchburn Place. |
+| Romsey | D06 · B673 | Romsey Terrace `w4196794` | Party walls, garden gates and alley mouths from Argyle Street. |
+| Station | D06 · B690-U3 | Station Square `w1212222956` | Map the pedestrian approaches, cycle conflicts and wayfinding by the existing hotel. |
+| West Cambridge | D03 · B420 | The Green `w1302270339` | Inspect the Maxwell Centre edge and paths around the cycle park. |
+| North Cambridge | D12 · B322, B376 | Victoria Road `w1032622144` | Survey corner returns, crossings and surface changes towards Chesterton Road. |
+| South Cambridge | D06 · B703, B679 | Hills Road `w1002837771` | Check the Station Road corner and opposite frontage, tree spacing and normal walking clearances. |
+| Northwest | D13 · B171 and D02 · B212 | Huntingdon Road `w1032682137` | Compare setbacks, roof pitches, hedges and footways from both directions. |
 
 Other contributors can start on the following in parallel.
 
@@ -61,7 +54,7 @@ Other contributors can start on the following in parallel.
 | Integration maintainer | Camera catalogue, shared files, checks and scale measurements. | One camera regeneration after each merge, retained search aliases, reproducible tests, cost by district. |
 | Independent reviewer | A fresh regional sample and evidence-backed grades. | All unverified frames remain in the denominator. Report the centre separately. |
 
-Use `npm run blocks -- --write --region` for the regional cameras after adding a block. Only the camera integrator regenerates the combined file during conflict resolution. Re-run the generator on the rebased sources. Never hand-merge the camera or height rows. Regenerate the full inventory at each shared map revision.
+Use `npm run blocks -- --write <id>` with a full footprint ID after changing a model. To resolve conflicts, rerun `npm run blocks -- --write` on the rebased sources. Never hand-merge generated camera or height rows.
 
 ## Acceptance for one street
 
@@ -71,19 +64,19 @@ Check [colour and contrast in the same light](../verification/README.md#checking
 
 Match position, bearing and visible landmarks as closely as possible. Capture the same view in daylight at 1× and 4× on both builds. Use comparable crops or linked zoom. Note differences in angle, date or lighting and distinguish measured dimensions from estimates. Fix the most conspicuous mismatch first, then walk the same approach to check for shimmer, gaps, material seams and sudden changes in detail. Include the relevant changes in transfer, GPU memory and frame times with the comparison.
 
-1. Record the base and candidate revisions, batch, IDs, nearby owners and evidence dates. Compare before and after at the same daytime poses at both ends, opposite side, one oblique angle and the nearest join. Add a roof view for altered massing. Use `node tools/atlas/render.mjs --blocks <id>` for registered blocks. Record uncertain estimates and missing views. Include any dated changes since the survey.
-2. Walk both directions in `npm run dev`. Turn round and zoom to 4×. Check both sides past the end of the way, including the next batch. Inspect the rear if visible, upper floors, connecting passage, thresholds, kerbs, paving and visible figures. Travel away and back to exercise unloading. Compare a busy view, a quiet view and a narrow screen.
-3. Run `npm run buildings`, `npm test`, `npm run build`. Add `npm run verify:destinations` for arrivals and routes and `npm run test:browser` for gameplay. Run the scale checks below. Keep captures, downloads, inventories and timing logs in ignored `test-results/`.
+1. Record the base and candidate revisions, block and way IDs, affected footprints and evidence dates. Compare before and after at the same daytime poses at both ends, opposite side, one oblique angle and the nearest join. Add a roof view for altered massing. Use `node tools/atlas/render.mjs --blocks <id>` for registered blocks. Record uncertain estimates and missing views. Include any dated changes since the survey.
+2. Walk both directions in `npm run dev`. Turn round and zoom to 4×. Check both sides past the end of the way, including the next block. Inspect the rear if visible, upper floors, connecting passage, thresholds, kerbs, paving and visible figures. Travel away and back to exercise unloading. Compare a busy view, a quiet view and a narrow screen.
+3. Run the smallest relevant check, following [AGENTS.md](../../AGENTS.md). Use the scale checks below when changes could affect rendering cost. Keep captures, downloads, inventories and timing logs in ignored `test-results/`.
 4. Prioritise safe arrival and everyday walking. Minor direct-route gaps can follow later where there is a convenient nearby entrance, Blink or a safe teleport. Dedicated player previews are optional. Focus them on popular places and landmarks. See [destination checks](../verification/README.md#destination-checks).
-5. Ask the neighbouring owner to check the seam and a separate reviewer to assess the whole street. List unresolved issues and shared requests. Merge the three pilots and measure again before widening coverage.
+5. Ask contributors working nearby to check the join. List unresolved issues and shared requests.
 
 ## Cost as detail grows
 
 Run on the same machine, browser, adapter and production settings on a clean base and candidate. Keep the reports with their actual revisions. Run performance tests serially. These are review triggers for a small district change, based on the pilot measurements below. They are estimates. A single slow frame merits a note when it is visible. Prioritise repeated stalls, climbing memory, missed input, route failures or a broken visit.
 
-- **Every street.** Record geometry at the nearest busy approach on both builds. Review a local increase above 5% in resident triangles or meshes. Check the absolute counts and a distant control site so new detail does not leak across the city. Geometry reports count the active district set before culling. Inspect texture resolution and a close view as well.
+- **Geometry changes.** Record geometry at the nearest busy approach on both builds. Review a local increase above 5% in resident triangles or meshes. Check the absolute counts and a distant control site so new detail does not leak across the city. Geometry reports count the active rendering tiles before culling. Inspect texture resolution and a close view as well.
 - **Shared changes and the first three streets.** Record uncompressed and compressed JavaScript, transferred images, cold and warm control time, repeat arrivals, draw gaps, live geometry and texture counts on return. The appearance of an unrelated district download at spawn, failure to reclaim resources or a missing building on return needs investigation. Review additional startup transfer over 100 kB compressed, control delays over 0.5 s, or an increase over 10% in warmed p95 gaps, retained heap or backing storage or repeat arrival. Record absolute as well as relative changes.
-- **As coverage expands.** Retain the initial pilot report as a cumulative reference. Compare at each merged district and after changes to the compiler, terrain, lighting, materials, people or streaming. Use three alternating pairs when a comparison moves materially. Extend to five if results disagree. Keep isolated outliers in the report. Distinguish CPU memory, WebGL estimates and network bytes. Confirm on a physical phone before making handset claims.
+- **As coverage expands.** Retain the initial pilot report as a cumulative reference. Compare at significant expansions and after changes to the compiler, terrain, lighting, materials, people or streaming. Use three alternating pairs when a comparison moves materially. Extend to five if results disagree. Keep isolated outliers in the report. Distinguish CPU memory, WebGL estimates and network bytes. Confirm on a physical phone before making handset claims.
 
 Reproduce the pilots with Chrome installed. Keep the same way IDs and coordinates on both builds. Append `--compare "test-results/geometry/<timestamp>.json"` to the geometry command on the candidate. Replace `pilot-base` with a new name for each timing report.
 

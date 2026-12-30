@@ -14,8 +14,10 @@ npm run buildings -- --write
 npm run buildings:review
 ```
 
-The default catalogue covers the central layer and any regional footprints with
-a building module or site notes. Use `--all` to search every footprint, including
+Start with the [geographic catalogue](../catalogue/README.md) to find a district,
+block and full footprint ID. The building catalogue covers the central data
+extract and other game footprints with a model or site notes by default.
+Use `--all` to search every game footprint, including
 generic buildings and scenery outside the playable boundary. Preserve any part
 suffix in the ID, for example `r10603420.2`. The link opens the parent OSM relation.
 
@@ -37,17 +39,21 @@ In TypeScript, call `await loadCatalogue()` from [records.ts](records.ts) and
 
 ## Edit one site
 
-1. Check the building outline at its linked OSM way or relation. The ID is the
-   join key. Shops on either side of a party wall can have very close map pins.
+1. Find the footprint with `npm run districts -- --find "<name or ID>"` and
+   check the outline at its OSM way or relation. The ID is the join key.
+   Use a game footprint. Survey-only IDs need a map import before they can have site records.
+   Shops on either side of a party wall can have very close map pins.
 2. Add a file named `sites/<id>.json`. See [7–21 King Street](sites/w1037990951.json)
    for multiple shops sharing a footprint. Give each frontage a name and source
    URL. Add an address, window notes and outstanding issues when known. Only set
    `lastVerified` (`YYYY-MM-DD`) after checking the site against dated evidence.
+   Optionally add a `references` array for the whole site, as in [Cambridge Cyclepoint](sites/w317744426.json).
+   Use a public HTTP(S) `url` for each photograph and include `photographer`,
+   `date` (`YYYY-MM-DD`) and `description` when known. Keep photographs out of Git.
 3. Site notes add evidence to the developer catalogue. To change what players see,
-   edit the linked [model](../../client/src/three/blocks/). Check ownership with
-   `npm run areas -- <id>`. Use `npm run blocks -- --write --core` or
-   `npm run blocks -- --write --region` to refresh that layer’s viewpoints.
-   Then run `npm run buildings`.
+   edit the linked [model](../../client/src/three/blocks/). Refresh its viewpoints
+   with `npm run blocks -- --write <id>` and inspect the record with
+   `npm run buildings -- <id>`.
 
 Build new façades with modelled or procedural windows, glazing bars,
 doors, signs and shallow displays that stay crisp at walking distance
@@ -125,9 +131,11 @@ an open loggia under a roof without a ceiling is reported as well.
 ## Read the evidence
 
 - [Map](../../client/src/geo/README.md) coordinates are metres east and south.
-  Each record retains the original outline, courtyard holes and tags. The district
-  is the first vertex's 100 m grid cell. The building address comes from its tags.
-  Individual shop addresses stay on their own frontages.
+  Each record retains the original outline, courtyard holes and tags. The
+  [geographic catalogue](../catalogue/README.md) supplies `district` and `blockId`
+  by full footprint ID. Scenery beyond the study perimeter has no `blockId`.
+  The building address comes from its tags. Individual shop addresses stay on
+  their own frontages.
 - `approaches` lists additional shop cameras from the walking directory. An exact
   name or alias and a camera target within 1.5 m of the wall are both required.
   A camera records an accessible view of a façade. It does not imply entry.

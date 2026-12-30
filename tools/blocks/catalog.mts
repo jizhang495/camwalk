@@ -2,7 +2,8 @@
 // Check identities across both layers even when writing just one directory.
 import { readdir, writeFile } from 'node:fs/promises'
 import { city, type Vec2 } from '../../client/src/geo'
-import { blockFile, buildingFootprints, buildingUrl } from '../../client/src/geo/buildingFootprints'
+import { blockFile, buildingFootprints, buildingId, buildingUrl } from '../../client/src/geo/buildingFootprints'
+import { buildingOwners } from '../catalogue/catalogue.mjs'
 import { region } from '../../client/src/geo/region'
 import { surveyHeight } from '../../client/src/geo/heights'
 import { regionalHeight } from '../../client/src/geo/regionalHeights'
@@ -18,8 +19,17 @@ if (args.includes('--core') && args.includes('--region')) throw Error('Choose --
 for (const flag of args.filter((a) => a.startsWith('--'))) {
   if (!['--core', '--region', '--write', '--inventory'].includes(flag)) throw Error('Unknown option ' + flag)
 }
-const includeLayer = (core: boolean) => !args.includes(core ? '--region' : '--core')
-const filter = args.find((a) => !a.startsWith('--'))?.toLowerCase()
+const positional = args.filter((a) => !a.startsWith('--'))
+const filter = positional[0]?.toLowerCase()
+// A full ID selects its existing camera directory. Rebuild the whole directory
+// so a filtered write cannot drop other models or their linked wings.
+const target = args.includes('--write') ? filter : undefined
+if (target !== undefined && (positional.length !== 1 || !buildingId.test(target)))
+  throw Error('Use --write with one full footprint ID or omit the ID for a complete refresh')
+if (target && !models.includes(target + '.ts')) throw Error('No building model for ' + target)
+const includeLayer = (core: boolean) =>
+  !args.includes(core ? '--region' : '--core') && (!target || central.has(target) === core)
+if (target && !includeLayer(central.has(target))) throw Error('Conflicting camera selection for ' + target)
 const sites = []
 const listed = new Set<string>()
 const centralStreets = new Set(streetAxes.map((way) => way.tags.name))
@@ -95,6 +105,7 @@ if (args.includes('--write') && !process.exitCode) {
 }
 if (filter || args.includes('--inventory')) {
   const rows = []
+  const owners = await buildingOwners()
   const byId = new Map(sites.map((site) => [site.id, site]))
   for (const b of buildingFootprints.values()) {
     if (!includeLayer(central.has(b.id))) continue
@@ -106,11 +117,12 @@ if (filter || args.includes('--inventory')) {
     )
       continue
     const [x, z] = b.points[0]
-    const block = Math.floor(x / 100) + ',' + Math.floor(z / 100)
+    const owner = owners.get(b.id)
     const survey = central.has(b.id) ? surveyHeight(b.id) : regionalHeight(b.id)
     rows.push(
       [
-        block,
+        owner?.district ?? 'Outside study',
+        owner?.block,
         b.id,
         model?.name ?? name,
         b.tags.building,
@@ -125,7 +137,7 @@ if (filter || args.includes('--inventory')) {
   }
   console.log(
     [
-      'District\tOSM\tName\tUse\tFirst point lat\tFirst point lon\tEaves\tRidge\tModule\tSource',
+      'District\tBlock\tOSM\tName\tUse\tFirst point lat\tFirst point lon\tEaves\tRidge\tModule\tSource',
       ...rows.sort(),
     ].join('\n')
   )

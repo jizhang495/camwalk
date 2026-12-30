@@ -617,6 +617,7 @@
       }
       svg.onpointercancel = () => (drag = null)
       new ResizeObserver(redraw).observe(map)
+      const area = (b) => (b.blockId ? b.district + ' / ' + b.blockId : b.district)
       function describe(b) {
         detail.replaceChildren()
         detail.parentElement.scrollTop = 0
@@ -626,7 +627,7 @@
           el(detail, 'p', 'Try another address or clear the filter.')
           return
         }
-        el(detail, 'div', b.id + '  /  District ' + b.district, 'eyebrow')
+        el(detail, 'div', b.id + '  /  ' + area(b), 'eyebrow')
         el(detail, 'h2', b.name)
         if (b.address && b.address !== b.name) el(detail, 'p', b.address, 'muted')
         link(detail, 'Open footprint on OpenStreetMap ↗', b.osmUrl)
@@ -708,7 +709,18 @@
         if (b.lastVerified) field('Last reviewed', b.lastVerified)
         if (b.model) el(detail, 'code', b.model.path)
         else el(detail, 'p', 'No separate building module. Shared street geometry may still apply.', 'muted')
-        const refs = b.references.filter((r) => !b.frontages.some((f) => f.source === r))
+        if (b.photos?.length) {
+          el(detail, 'h3', 'Photographs')
+          for (const photo of b.photos) {
+            const credit = [photo.photographer, photo.date].filter(Boolean).join(' · ')
+            const row = el(detail, 'p')
+            link(row, (photo.description || new URL(photo.url).hostname) + ' ↗', photo.url)
+            if (credit) el(row, 'span', ' · ' + credit, 'muted')
+          }
+        }
+        const refs = b.references.filter(
+          (r) => !b.frontages.some((f) => f.source === r) && !b.photos?.some((p) => p.url === r)
+        )
         if (refs.length) {
           el(detail, 'h3', 'Additional references')
           for (const r of refs)
@@ -763,7 +775,7 @@
                   ? 'Height unknown'
                   : b.confidence.facade === 'documented'
                     ? 'Referenced'
-                    : 'District ' + b.district)
+                    : area(b))
           )
           btn.onclick = () => choose(b, true)
           entries.set(b.id, btn)

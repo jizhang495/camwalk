@@ -7,6 +7,7 @@ import { region } from '../../client/src/geo/region'
 import { regionalHeight } from '../../client/src/geo/regionalHeights'
 import heights from '../../client/src/geo/heights.json'
 import { views } from '../blocks/views'
+import { buildingOwners } from '../catalogue/catalogue.mjs'
 import { landmarks } from '../../client/src/geo/walkingRoute'
 import { streetPreview } from '../../client/src/geo/previews'
 import { nearest } from '../../client/src/three/streetPlan'
@@ -38,7 +39,8 @@ const sources = {
 }
 
 export type Frontage = { name: string; source: string; windows?: string; address?: string }
-type SiteNotes = { frontages: Frontage[]; issues?: string[]; lastVerified?: string }
+type Photo = { url: string; photographer?: string; date?: string; description?: string }
+type SiteNotes = { frontages: Frontage[]; references?: Photo[]; issues?: string[]; lastVerified?: string }
 type Block = {
   path: string
   pos: Vec2
@@ -54,6 +56,7 @@ export type BuildingRecord = Feature & {
   regional: boolean
   holes: Vec2[][]
   district: string
+  blockId?: string
   name: string
   address: string | null
   aliases: string[]
@@ -61,6 +64,7 @@ export type BuildingRecord = Feature & {
   survey: { eaves: number; ridge: number; roof: RoofGrid | null; eaveEdge?: 0 | 1 } | null
   model: Block | null
   references: string[]
+  photos?: Photo[]
   confidence: {
     footprint: 'mapped'
     address: 'mapped' | 'unknown'
@@ -82,10 +86,19 @@ function nonempty(value: unknown): value is string {
   return typeof value === 'string' && value.trim().length > 0
 }
 
+function validDate(date: string) {
+  return (
+    nonempty(date) &&
+    /^\d{4}-\d{2}-\d{2}$/.test(date) &&
+    Number.isFinite(Date.parse(date)) &&
+    new Date(date).toISOString().slice(0, 10) === date
+  )
+}
+
 // A contributor can describe a single building without replacing any map or survey fields.
 export function parseSiteNotes(text: string): SiteNotes {
   const notes: SiteNotes = JSON.parse(text)
-  const allowed = ['frontages', 'issues', 'lastVerified']
+  const allowed = ['frontages', 'references', 'issues', 'lastVerified']
   assert(
     Object.keys(notes).every((field) => allowed.includes(field)),
     'Unexpected building field'
@@ -103,18 +116,24 @@ export function parseSiteNotes(text: string): SiteNotes {
     if (f.windows !== undefined) assert(nonempty(f.windows), 'Invalid window description')
     if (f.address !== undefined) assert(nonempty(f.address), 'Invalid frontage address')
   }
+  if (notes.references !== undefined) {
+    assert(Array.isArray(notes.references), 'Expected an array of photographic references')
+    for (const photo of notes.references) {
+      assert(
+        Object.keys(photo).every((key) => ['url', 'photographer', 'date', 'description'].includes(key)),
+        'Unexpected photograph field'
+      )
+      assert(nonempty(photo.url) && validSource(photo.url), 'Invalid photograph URL')
+      if (photo.photographer !== undefined) assert(nonempty(photo.photographer), 'Invalid photographer')
+      if (photo.description !== undefined) assert(nonempty(photo.description), 'Invalid photograph description')
+      if (photo.date !== undefined)
+        assert(validDate(photo.date), 'Expected a real photograph date (YYYY-MM-DD)')
+    }
+  }
   if (notes.issues !== undefined)
     assert(Array.isArray(notes.issues) && notes.issues.every(nonempty), 'Invalid issues')
-  if (notes.lastVerified !== undefined) {
-    const date = notes.lastVerified
-    assert(
-      nonempty(date) &&
-        /^\d{4}-\d{2}-\d{2}$/.test(date) &&
-        Number.isFinite(Date.parse(date)) &&
-        new Date(date).toISOString().slice(0, 10) === date,
-      'Expected a real verification date (YYYY-MM-DD)'
-    )
-  }
+  if (notes.lastVerified !== undefined)
+    assert(validDate(notes.lastVerified), 'Expected a real verification date (YYYY-MM-DD)')
   return notes
 }
 
@@ -188,6 +207,7 @@ async function readModel(site: (typeof views)[number]) {
 }
 
 export async function loadCatalogue({ includeRegion = false } = {}) {
+  const owners = await buildingOwners()
   const surveys = new Map(Object.entries(heights))
   const files = (await readdir(blockDir)).filter(blockFile)
   assert.deepEqual(files.sort(), views.map((v) => v.id + '.ts').sort(), 'Run npm run blocks -- --write')
@@ -223,7 +243,7 @@ export async function loadCatalogue({ includeRegion = false } = {}) {
       ),
       id + ' invalid footprint'
     )
-    const [x, z] = points[0]
+    const owner = owners.get(id)
     const block = blocks.get(id)
     const evidence = notes.get(id)
     const frontages = evidence?.frontages ?? []
@@ -240,7 +260,14 @@ export async function loadCatalogue({ includeRegion = false } = {}) {
       const { pos, view, pitch } = shot
       return [{ name, address, image: streetPreview(shot.name)?.src, pos, view, pitch }]
     })
-    const references = [...new Set([...(block?.references ?? []), ...frontages.map((f) => f.source)])]
+    const photos = evidence?.references
+    const references = [
+      ...new Set([
+        ...(block?.references ?? []),
+        ...frontages.map((f) => f.source),
+        ...(photos ?? []).map((p) => p.url),
+      ]),
+    ]
     const address =
       [tags['addr:housename'], tags['addr:housenumber'], tags['addr:street']].filter(Boolean).join(' ') || null
     const name = block?.name ?? tags.name ?? (frontages.map((f) => f.name).join(' · ') || address || id)
@@ -259,12 +286,14 @@ export async function loadCatalogue({ includeRegion = false } = {}) {
       tags,
       points,
       holes,
-      district: Math.floor(x / 100) + ',' + Math.floor(z / 100),
+      district: owner?.district ?? 'Outside study',
+      blockId: owner?.block,
       regional: index >= city.buildings.length,
       osmUrl: buildingUrl(id),
       survey: measured,
       model: block?.model ?? null,
       references,
+      photos,
       frontages,
       approaches,
       confidence: {

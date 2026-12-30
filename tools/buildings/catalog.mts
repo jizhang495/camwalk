@@ -30,7 +30,8 @@ if (flags.has('--json')) {
         ? `OSM height ${b.tags.height}`
         : 'No mapped or surveyed height'
     const headline = [b.name, b.address].filter(Boolean)
-    console.log([b.id, ...new Set(headline), height, b.confidence.facade].join(' · '))
+    const location = b.blockId ? b.district + ' / ' + b.blockId : b.district
+    console.log([b.id, location, ...new Set(headline), height, b.confidence.facade].join(' · '))
     if (b.model) console.log('  ' + b.model.path, b.model.eaves ? '(model eaves ' + b.model.eaves + ' m)' : '')
     for (const f of b.frontages) {
       const parts = [f.name, f.address].filter((part) => part && !headline.includes(part))
@@ -38,7 +39,13 @@ if (flags.has('--json')) {
       if (parts.length) console.log('  ' + parts.join(' · '))
     }
     for (const issue of b.issues) console.log('  ' + issue)
-    console.log('  ' + [b.osmUrl, ...b.references].join('\n  '))
+    for (const photo of b.photos ?? [])
+      console.log(
+        '  ' +
+          ['Photo', photo.photographer, photo.date, photo.description, photo.url].filter(Boolean).join(' · ')
+      )
+    const other = b.references.filter((url) => !b.photos?.some((p) => p.url === url))
+    console.log('  ' + [b.osmUrl, ...other].join('\n  '))
   }
   console.log(rows.length, 'matching buildings')
 } else {

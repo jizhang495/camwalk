@@ -15,7 +15,7 @@ The default examples exercise three different kinds of building.
 | `w1222243457` | Fitzbillies, 15 King’s Parade | Lettering, window guards and bakery displays |
 | `w5639400` | Cambridge Railway Station | Repeated arches, platform roof and frontage without the separate taxi rank |
 
-Use `npm run areas` to find full footprint IDs. Keep any part suffix. For example, `npm run export:buildings -- --blocks r2196957 w149032875` exports two bookshops, G. David and Bodies in the Bookshop. The first includes the surrounding hostel block because it shares the same footprint. A footprint without standalone geometry can fail to export. The two layers use the same command.
+Use `npm run districts -- --find "<name or ID>"` to find full footprint IDs. Keep any part suffix. For example, `npm run export:buildings -- --blocks r2196957 w149032875` exports two bookshops, G. David and Bodies in the Bookshop. The first includes the surrounding hostel block because it shares the same footprint. A footprint without standalone geometry can fail to export.
 
 Files go into the ignored `test-results/building-export/` directory. The exporter checks each binary before writing it. `npm run verify:exports` reopens all the GLBs there, checks mesh data and image references and checks each JSON placement against the current map. To check one pair, pass the path of its GLB after `--`.
 

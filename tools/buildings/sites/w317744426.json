@@ -4,7 +4,7 @@
       "name": "ibis Cambridge Central Station",
       "address": "2 Station Square, Cambridge CB1 2GA",
       "source": "https://all.accor.com/hotel/8548/index.en.shtml",
-      "windows": "The hotel reception and café face the square at the south-west end. The Accor listing confirms six floors. John Sutton’s view of 8 March 2018 shows the green panels and pale piers, https://www.geograph.org.uk/photo/5701181."
+      "windows": "The hotel reception and café face the square at the south-west end. The Accor listing confirms six floors."
     },
     {
       "name": "Station Tavern",
@@ -21,6 +21,14 @@
       "name": "CyclePoint west entrance",
       "source": "https://www.falco.co.uk/case-studies/the-uks-largest-cycle-hub-opens-at-cambridge-station-incorporating-3000-spaces.html",
       "windows": "Two covered entrances facing Great Northern Road serve a dismount area before the stepped ramps. Falco’s opening photographs show the lower-case cycle point signs and metal screens, https://www.falco.co.uk/case-studies/the-uks-largest-cycle-hub-at-cambridge-station-officially-opens-to-the-public-incorporating-3000-falco-cycle-parking-spaces.html (27 July 2016)."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/5701181",
+      "photographer": "John Sutton",
+      "date": "2018-03-08",
+      "description": "Green panels and pale piers at the ibis hotel"
     }
   ],
   "issues": [

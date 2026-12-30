@@ -61,24 +61,26 @@ Help make Cambridge recognisable from the pavement. Pick a place you know, a com
 
 Start a branch from the latest `main`. Use Node.js 22.15 or later. Run `npm ci` from the repository root if dependencies are missing or outdated. Start the game with `npm run dev` and open [localhost:5173](http://localhost:5173).
 
-To find the buildings at St Edmund’s College, run
+The [geographic catalogue](../tools/catalogue/README.md) groups Cambridge into districts, then blocks, then individual footprints. Run `npm run districts` and open `test-results/districts/index.html` to explore the map. The survey extends beyond the playable area.
+
+For example, find St Edmund’s College, then list its buildings.
 
 ```sh
-npm run areas -- "St Edmund's College"
 npm run districts -- --find "St Edmund's College"
+npm run districts -- B395-03
 ```
 
-The chapel is `w147318813` in batch `w5n8`. The Norfolk Building (`w60375445`) and Luzio Building (`w60375463`) have separate IDs. To explore nearby footprints, run `npm run districts` and open `test-results/districts/index.html`.
+St Edmund’s is block `B395-03` in `D02` (Eddington & the Hill Colleges). The chapel (`w147318813`), Norfolk Building (`w60375445`) and Luzio Building (`w60375463`) have separate IDs. Use `npm run districts -- --category college` to find other colleges.
 
 ## Reserve your work
 
-Search [issues](https://github.com/jizhang495/camwalk/issues) and [pull requests](https://github.com/jizhang495/camwalk/pulls) for the place, ID or component. If work overlaps, agree on a split in the existing thread. Otherwise, open an issue or draft PR. The district map’s **Draft a reservation** button can prefill an issue.
+Search [issues](https://github.com/jizhang495/camwalk/issues) and [pull requests](https://github.com/jizhang495/camwalk/pulls) for the place, ID or component. If work overlaps, agree on a split in the existing thread. Otherwise, open an issue or draft PR. Select a footprint on the district map and use **Draft reservation** to prefill a GitHub issue.
 
-> **St Edmund’s College Chapel · w147318813 · w5n8**
+> **St Edmund’s College Chapel · D02 · B395-03 · w147318813**
 >
 > I’ll model the chapel exterior and check the adjoining paths. The other college buildings remain available.
 
-Keep each building and its elevations together. Preserve full way IDs, including suffixes such as `.2`. Coordinate shared interfaces before changing them so other contributors can work independently.
+Keep each building and its elevations together. Preserve full IDs, including suffixes such as `.2`. For [street work](../tools/region/CONTRIBUTING.md), reserve the whole way by ID even where it crosses blocks. Coordinate shared interfaces before changing them so other contributors can work independently.
 
 For quick iterations, [preview one building](../tools/buildings/README.md#preview-one-building) before checking it in the street.
 
