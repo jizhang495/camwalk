@@ -1,0 +1,52 @@
+{
+  "references": [
+    {
+      "url": "https://www.scottbrownrigg.com/work/projects/cambridge-science-park-bio-hub-plots-22-25/",
+      "description": "Scott Brownrigg. A recessed colonnade sits below two upper office floors. A raised garden covers the parking. The adjacent building is on plot 25."
+    },
+    {
+      "url": "https://www.sdc.co.uk/projects/unit-22-25/",
+      "description": "SDC. The corner bays turn inwards. Unit 22 is the office building with a roof garden."
+    },
+    {
+      "url": "https://www.stace.co.uk/projects/cambridge-science-park/",
+      "description": "Stace. The reception atrium rises to a glazed roof. The parking deck is shared with 25."
+    },
+    {
+      "url": "https://docs.planning.org.uk/20251113/179/T593O7DXFI200/7wa125726vgc6uv5.pdf#page=22",
+      "description": "Place Marque. The November 2025 X004 survey shows pale stair edges, a half landing, steel rails and the glazed entrance behind concrete posts. It proposes a new double-sided sign."
+    },
+    {
+      "url": "https://cambridgesciencepark.co.uk/small-changes-big-difference-what-should-we-do-next/",
+      "description": "The park reports changes to wayfinding in 2026. Keep the building number and omit the old tenant board."
+    },
+    {
+      "url": "https://www.oktra.co.uk/our-work/displaylink/",
+      "description": "Oktra. The earlier DisplayLink fit-out includes blue stepped benches, tables, pale and yellow chairs and a green alcove. The office and ground-floor dining spaces are private."
+    },
+    {
+      "url": "https://munrobuildingservices.co.uk/projects/our-projects-category/projects-archive/unit-22-cambridge-science-park",
+      "description": "Munro Building Services. Solar panels and access controls at the outside doors."
+    },
+    {
+      "url": "https://www.3ds.com/about/company/office-locations/united-kingdom/cambridge",
+      "description": "Dassault Systèmes lists this Cambridge address."
+    },
+    {
+      "url": "https://www.synaptics.com/contact",
+      "description": "Synaptics lists Unit 22 as its Cambridge contact."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "issues": [
+    "The original three floors, strip windows and mapped neighbours give useful scale. The brick elevations and hipped roof miss the taller glazed office. Model the chamfered corners, elevated garden, six posts, two stair flights and revolving door from the architect’s photograph and the X004 side view.",
+    "The 2022 Environment Agency TL4560 composite puts the main roof near 24.7 m AOD. Over the reception a sloping section reaches 28.0 m. The plant housings, solar array, private roof garden, side elevations and undercroft finish are estimates.",
+    "The former tenant fit-out guides the blue tiered seats and office palette. The arrangement of the lobby, dining room, desks and inner galleries is estimated. The windows show the interior, while the doors and raised podium remain closed.",
+    "Keep w1416615145 and w194911589 clear and retain the customer restriction on w940400960. The mapped service road w1254005622 ends by the undercroft. The X004 replacement, height of the bank and young trees are estimates."
+  ]
+}

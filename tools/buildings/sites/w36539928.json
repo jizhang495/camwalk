@@ -1,0 +1,41 @@
+{
+  "references": [
+    {
+      "url": "https://docs.planning.org.uk/20260527/179/TFA7VHDX0BI00/67xmswu1ilcdiujc.pdf#page=2",
+      "description": "The Townscape Consultancy, figure 9.3 in the May 2026 submission. The gable has a circular louvre in a strip of darker brick, tall corner glazing and pale bargeboards. Picnic benches stand near the end wall."
+    },
+    {
+      "url": "https://www.bidwells.co.uk/properties/milton-road-cambridge-cb4-0gj/340907/",
+      "description": "Bidwells. The front elevation has a rectangular band of brick around the door and a lower marker near the turning. The exact camera date is unknown."
+    },
+    {
+      "url": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/0fa691b6968bf6d0f65c358293908aec-letting340907.pdf#page=1",
+      "description": "January 2024 letting brochure. Two floors, a shallow roof and a hedge-lined entrance."
+    },
+    {
+      "url": "https://cambridgesciencepark.co.uk/property/bioincubator-unit-181-2/",
+      "description": "The current operator describes private fitted spaces, shared meeting rooms and outdoor seating."
+    },
+    {
+      "url": "https://cambridgesciencepark.co.uk/wp-content/uploads/2025/11/Bioincubator-Unit-181.webp",
+      "description": "Operator image in a November 2025 media directory. Blue floor, white benches, black-framed high windows, suspended ceiling and inset lighting."
+    },
+    {
+      "url": "https://www.abbexa.com/contact",
+      "description": "Abbexa lists this office at 181 Cambridge Science Park."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "issues": [
+    "Retain the two-storey scale and plan. The previous door in the gable missed the drive on the other side. Retain the blind detail at the corner.",
+    "The Bidwells photograph shows the entrance from the road beside w4013854. The white number sits near the hedge. The portal is towards the left of the long window grid. Figure 9.3 in the May 2026 submission supplies the opposite elevation, circular louvre, service doors and benches.",
+    "The 2022 Environment Agency TL4560 profile puts the ridge at about 17.3 m AOD over ground at 9.6 m. The eaves, two small vents, far end windows, canopy sizes and positions of the trees are estimates.",
+    "Use the blue floor, white perimeter benches and strip of dark metal windows in the operator’s photographs. The arrangement of the room behind the glass and the lobby is estimated. Retain the closed doors and service access.",
+    "Keep the approaches on w53024404 and w53024405 clear. The number, hedge lines, smaller tenant sign and outdoor tables are reconstructed from the photographs. The smaller lettering and the use of the curved shelter as cycle parking are estimates."
+  ]
+}
