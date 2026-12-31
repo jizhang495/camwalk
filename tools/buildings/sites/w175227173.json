@@ -1,0 +1,37 @@
+{
+  "assessment": { "exterior": "detailed", "interior": "partial", "materials": "customised" },
+  "frontages": [
+    {
+      "name": "Holmcroft",
+      "address": "Stephen Taylor Court, 27 Barton Road, Cambridge",
+      "source": "https://www.greatercambridgeplanning.org/media/gzmdolnk/south-newnham-street-appraisal-area-b.pdf#page=9",
+      "windows": "The older hipped house has multipane sashes. The glazed doors under the timber canopy of the new common room face the terrace and allotment beds."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.kings.cam.ac.uk/sites/default/files/documents/members_and_friends/kp-newsletter-issue-6-web.pdf#page=9",
+      "description": "King's Parade, winter 2022. The college identifies Holmcroft as the existing building retained to house a library, laundry and common room."
+    },
+    {
+      "url": "https://architecturetoday.co.uk/feilden-clegg-bradley-studios-stephen-taylor-court-kings-college-cambridge/",
+      "photographer": "James Newton",
+      "description": "Published June 2023. The court view shows the older east wall and white door surround. The photograph through the canopy shows exposed posts, narrow soffit boards and inset lights. The architect's site plan, sections and isometric show the north elevation, hipped roof, three stacks and four curved allotment beds."
+    },
+    {
+      "url": "https://www.maxfordham.com/projects/stephen-taylor-court",
+      "photographer": "James Newton",
+      "description": "View from the south terrace showing the common room glazing, timber fascia, dark coping and the upper sash behind it."
+    },
+    {
+      "url": "https://www.shareyourgreendesign.com/case/stephen-taylor-court/",
+      "description": "Project description identifies the southern extension of the Victorian villa as the common room opening onto the terrace and allotment garden."
+    }
+  ],
+  "issues": [
+    "The western service wing is mostly hidden. Its roof and doors are estimates within the mapped outline. North entrance levels and the east wall finish are approximate.",
+    "Shared tables, lighting and books are illustrative. The doors remain closed and the library and laundry are not accessible.",
+    "The beds sit slightly further south than on the site plan to preserve the mapped footpath w1564132014."
+  ],
+  "lastVerified": "2026-12-31"
+}

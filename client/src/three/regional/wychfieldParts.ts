@@ -11,8 +11,8 @@ import { sheet, type P3 } from './placeParts'
 
 export const white = '#ebe8df'
 
-/** Upright face that keeps the courses of its wall in line. */
-export function quad(k: Kit, l: number, r: number, y: number, Y: number, z: number, finish: string) {
+/** Upright face that keeps the courses of its wall in line. Use gain for masonry paler than the scan. */
+export function quad(k: Kit, l: number, r: number, y: number, Y: number, z: number, finish: string, gain = 1) {
   if (r - l < 1e-4 || Y - y < 1e-4) return
   if (finish.startsWith('slate'))
     return sheet(
@@ -25,8 +25,9 @@ export function quad(k: Kit, l: number, r: number, y: number, Y: number, z: numb
       ],
       finish
     )
-  k.tri([l, y, z], [r, y, z], [r, Y, z], finish)
-  k.tri([l, y, z], [r, Y, z], [l, Y, z], finish)
+  const shade: P3 | undefined = gain === 1 ? undefined : [gain, gain, gain]
+  k.tri([l, y, z], [r, y, z], [r, Y, z], finish, undefined, shade)
+  k.tri([l, y, z], [r, Y, z], [l, Y, z], finish, undefined, shade)
 }
 
 export type Hole = { l: number; r: number; y: number; Y: number; deep?: number }
@@ -40,26 +41,35 @@ export const hole = (x: number, w: number, y: number, h: number, deep?: number):
 })
 
 /** Wall face with real openings, and the four sides of each. Openings in one column must not overlap. */
-export function pierced(k: Kit, [l, r]: Vec2, [low, high]: Vec2, holes: Hole[], finish: string, deep = 0.18) {
+export function pierced(
+  k: Kit,
+  [l, r]: Vec2,
+  [low, high]: Vec2,
+  holes: Hole[],
+  finish: string,
+  deep = 0.18,
+  gain = 1
+) {
   const cuts = [...new Set([l, r, ...holes.flatMap((h) => [h.l, h.r])])].sort((a, b) => a - b)
   cuts.slice(1).forEach((b, i) => {
     const a = cuts[i],
       mid = (a + b) / 2
     let y = low
     for (const h of holes.filter((h) => h.l < mid && h.r > mid).sort((p, q) => p.y - q.y)) {
-      quad(k, a, b, y, h.y, 0, finish)
+      quad(k, a, b, y, h.y, 0, finish, gain)
       y = h.Y
     }
-    quad(k, a, b, y, high, 0, finish)
+    quad(k, a, b, y, high, 0, finish, gain)
   })
+  const shade: P3 | undefined = gain === 1 ? undefined : [gain, gain, gain]
   for (const h of holes) {
     const d = h.deep ?? deep
-    k.at(h.l, 0, -d / 2, Math.PI / 2, () => quad(k, -d / 2, d / 2, h.y, h.Y, 0, finish))
-    k.at(h.r, 0, -d / 2, -Math.PI / 2, () => quad(k, -d / 2, d / 2, h.y, h.Y, 0, finish))
-    k.tri([h.l, h.Y, -d], [h.r, h.Y, -d], [h.r, h.Y, 0], finish)
-    k.tri([h.l, h.Y, -d], [h.r, h.Y, 0], [h.l, h.Y, 0], finish)
-    k.tri([h.l, h.y, 0], [h.r, h.y, 0], [h.r, h.y, -d], finish)
-    k.tri([h.l, h.y, 0], [h.r, h.y, -d], [h.l, h.y, -d], finish)
+    k.at(h.l, 0, -d / 2, Math.PI / 2, () => quad(k, -d / 2, d / 2, h.y, h.Y, 0, finish, gain))
+    k.at(h.r, 0, -d / 2, -Math.PI / 2, () => quad(k, -d / 2, d / 2, h.y, h.Y, 0, finish, gain))
+    k.tri([h.l, h.Y, -d], [h.r, h.Y, -d], [h.r, h.Y, 0], finish, undefined, shade)
+    k.tri([h.l, h.Y, -d], [h.r, h.Y, 0], [h.l, h.Y, 0], finish, undefined, shade)
+    k.tri([h.l, h.y, 0], [h.r, h.y, 0], [h.r, h.y, -d], finish, undefined, shade)
+    k.tri([h.l, h.y, 0], [h.r, h.y, -d], [h.l, h.y, -d], finish, undefined, shade)
   }
 }
 

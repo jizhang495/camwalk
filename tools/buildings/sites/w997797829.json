@@ -1,0 +1,42 @@
+{
+  "assessment": { "exterior": "detailed", "interior": "partial", "materials": "customised" },
+  "frontages": [
+    {
+      "name": "Adkins Building",
+      "address": "Stephen Taylor Court, Barton Road, Cambridge",
+      "source": "https://www.kings.cam.ac.uk/study/graduate-study/graduate-accommodation",
+      "windows": "On the garden side, single dormers at the ends flank five pairs. Recessed timber casements and banded brick panels run down the wall. The two stair doors have shallow dark canopies."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.kings.cam.ac.uk/study/graduate-study/graduate-accommodation",
+      "photographer": "James Newton",
+      "description": "Current King's College graduate gallery, undated. The photograph along the front path shows the buff gault brick, window reveals, planting, black path lights and bicycle stands. The college describes en suite study bedrooms and shared kitchens."
+    },
+    {
+      "url": "https://www.maxfordham.com/projects/stephen-taylor-court",
+      "photographer": "James Newton",
+      "description": "The project gallery credits the college photograph to James Newton. The view across the terrace confirms the breadth of the tile panel on Adkins' west gable."
+    },
+    {
+      "url": "https://architecturetoday.co.uk/feilden-clegg-bradley-studios-stephen-taylor-court-kings-college-cambridge/",
+      "photographer": "James Newton",
+      "description": "Published June 2023. Both ends of the garden frontage and the paths towards the apartment buildings. The western tile panel steps up below the roof valley. FCBStudios' site plan and sections show the southern crescent's two ridges and the disposition of the kitchens."
+    },
+    {
+      "url": "https://www.kings.cam.ac.uk/sites/default/files/documents/members_and_friends/kp-newsletter-issue-6-web.pdf#page=9",
+      "description": "King's Parade, winter 2022. The college identifies the third crescent as the Adkins Building and records the October opening of Stephen Taylor Court on the former Croft Gardens site."
+    },
+    {
+      "url": "https://www.dreadnought-tiles.co.uk/Stephens-Taylor-Court-Kings-College-Cambridge1",
+      "description": "The supplier identifies Staffordshire blue clay plain tiles on the three crescents and Ketley quarry tiles in the reveals and banding below the windows."
+    }
+  ],
+  "issues": [
+    "The footprint approximates the curve with straight segments. The east gable lights, rear casements and roof heights are estimates. The 2019 terrain survey predates these buildings.",
+    "The furnished bedrooms are examples visible through the glazing. Their positions are inferred. Private rooms and service access remain closed.",
+    "The site plan informed both lawns w1564054870 and w1564054871. Plant sizes, path finishes and cycle stands are approximate. The site paths follow w1564132011, w1564132012, w1564132013 and w1564132014, with the service drives on w209354823 and w1564054867."
+  ],
+  "lastVerified": "2026-12-31"
+}

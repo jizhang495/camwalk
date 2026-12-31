@@ -24,13 +24,15 @@ export const plane = (k: Kit, spots: Spot[], finish: string) =>
   )
 
 /** Upright convex face of a wall, listed anticlockwise. */
-export function upright(k: Kit, ring: Vec2[], finish: string, z = 0) {
+export function upright(k: Kit, ring: Vec2[], finish: string, z = 0, gain = 1) {
   // A slope that starts level with the wall repeats a corner.
   const [o, ...rest] = ring.filter((p, i) => {
     const q = ring[(i || ring.length) - 1]
     return Math.hypot(p[0] - q[0], p[1] - q[1]) > 1e-3
   })
-  for (let i = 1; i < rest.length; i++) k.tri([...o, z], [...rest[i - 1], z], [...rest[i], z], finish)
+  const shade: [number, number, number] | undefined = gain === 1 ? undefined : [gain, gain, gain]
+  for (let i = 1; i < rest.length; i++)
+    k.tri([...o, z], [...rest[i - 1], z], [...rest[i], z], finish, undefined, shade)
 }
 
 /** Wall with openings, and above it the gable or slope that its top follows. */
@@ -42,10 +44,11 @@ export function openWall(
   holes: Hole[],
   finish: string,
   crown: Vec2[] = [],
-  deep = 0.14
+  deep = 0.14,
+  gain = 1
 ) {
-  pierced(k, [-w / 2, w / 2], [base, top], holes, finish, deep)
-  if (crown.length) upright(k, [[-w / 2, top], [w / 2, top], ...crown], finish)
+  pierced(k, [-w / 2, w / 2], [base, top], holes, finish, deep, gain)
+  if (crown.length) upright(k, [[-w / 2, top], [w / 2, top], ...crown], finish, 0, gain)
 }
 
 type Glazing = { frame?: string; lights?: number; bars?: number[]; sill?: string; deep?: number; tint?: string }
