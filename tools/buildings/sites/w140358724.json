@@ -1,0 +1,52 @@
+{
+  "frontages": [
+    {
+      "name": "Travelodge Cambridge Orchard Park",
+      "address": "Chieftain Way, Orchard Park, Cambridge CB4 2WR",
+      "source": "https://www.travelodge.co.uk/hotels/512/Cambridge-Orchard-Park-hotel",
+      "windows": "Current Travelodge hotel page, capture dates unknown. The GB0616 exterior shows the red box around three glazed sides of the café, a four-storey graphite corner, white stair and cedar-faced piers. The Bar Cafe gallery shows 85 lettering, blue bar tiles and bookcase, warm wood flooring, pendant lights and red, tan and turquoise seating."
+    },
+    {
+      "name": "Chieftain Way wing",
+      "address": "Chieftain Way, Orchard Park, Cambridge CB4 2WR",
+      "source": "https://www.geograph.org.uk/photo/6659019",
+      "windows": "N Chadwick, 23 September 2019. Looking north-east from beside the paved crossing. The first dark casements open outwards at the sill. White stepped parapets, a buff plinth and two runs of lower rooms face the street. There are clipped trees, short cylindrical lights and low hedges at the return."
+    },
+    {
+      "name": "West return",
+      "address": "Chieftain Way, Orchard Park, Cambridge CB4 2WR",
+      "source": "https://www.geograph.org.uk/photo/5377176",
+      "windows": "N Chadwick, 14 January 2017. Upper casement spacing and dark panel joints at the car park. The sign and single stack of small windows mark the end above the broad glass pavilion."
+    },
+    {
+      "name": "Café and lawn",
+      "address": "Chieftain Way, Orchard Park, Cambridge CB4 2WR",
+      "source": "https://olympianhomes.com/building/cambridge_orchard_park",
+      "windows": "Olympian Homes, 2011 development portfolio, photograph date unknown. The lawn view establishes the long window sill, lowered ceiling band, paths, bollards and paired plinth. Used for building form and siting only."
+    },
+    {
+      "name": "Deer on the green",
+      "address": "Chieftain Way, Orchard Park, Cambridge CB4 2WR",
+      "source": "https://www.geograph.org.uk/photo/3869507",
+      "windows": "enchantingmiaow, 21 February 2014. A small bronze deer with a tyre and lily pads on a double round plinth. Estimated from this close view and the wider Olympian Homes photograph. It falls outside the newer views. Continued presence is uncertain."
+    },
+    {
+      "name": "Hotel parking and reception",
+      "address": "Chieftain Way, Orchard Park, Cambridge CB4 2WR",
+      "source": "https://www.hotel-finder.co.uk/travelodge-cambridge-orchard-park-5574.html",
+      "windows": "Hotel Finder lists six accessible bays opposite the entrance. Paired yellow transfer areas, orientation, width of the paved approach on w207066386 and lamp position are inferred from the west photograph and the alignment of the service aisle. The shallow arched shelter also appears at the edge of the Olympian Homes view. Its construction and continued presence are uncertain."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "issues": [
+    "Art in Cambridge attributes the bronze to Kenny Hunter in its September 2013 account of the Orchard Park sculptures. The model is an approximate silhouette. https://artincambridge.blogspot.com/2013/09/is-there-art-in-arbury.html",
+    "The matched baseline had three identical storeys of yellow brick with deep office glazing across the corner. The model follows the OSM angles and two levels of the roof from EA TL4060 and TL4560. Room spacing, rear windows, service doors and the extent of the roof step are estimates. Perspective and differences of ground level affect the fit along Chieftain Way.",
+    "The café and registration desk are visible through closed glazing. The newer interior gallery guides the fit-out. Its exact layout, the west entrance and counter positions are inferred. Bedrooms, kitchens and staff spaces stay private.",
+    "The planting and sculpture were fitted to the lawn around w490878049, w490878050 and w490878051. Light and tree positions are estimates adjusted to leave these paths and the parking aisle w140358723 clear. The surrounding streets w23255074, w8066452 and w207066385 are unchanged."
+  ]
+}

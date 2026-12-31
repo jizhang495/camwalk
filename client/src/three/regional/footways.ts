@@ -36,6 +36,9 @@ const rounded: Record<string, [number[], number[]] | undefined> = {
     [2380, 2420, 3070, 3103],
     [3070, 3103],
   ],
+  // The Premier Inn apron and accessible bays w262264248 are flush
+  // with the customer aisle. Keep the kerb at Ring Fort Road.
+  w8066449: [[251, 672], []],
   // Walton Way crosses the first span of Milne between mapped vertices.
   // Lower both walks across its asphalt mouth up to the rounded return.
   w777140734: [

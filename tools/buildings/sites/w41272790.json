@@ -1,0 +1,59 @@
+{
+  "frontages": [
+    {
+      "name": "Premier Inn Cambridge (A14, J32)",
+      "address": "Ring Fort Road, Cambridge CB4 2GW",
+      "source": "https://www.premierinn.com/gb/en/hotels/england/cambridgeshire/cambridge/cambridge-a14-j32.html",
+      "windows": "Current operator listing confirms the hotel, Thyme Bar & Grill, and registration at reception for customer parking. The main glass entrance below a full-width canopy is recessed from the drive."
+    },
+    {
+      "name": "Lift tower from Ring Fort play park",
+      "address": "Ring Fort Road, Cambridge CB4 2GW",
+      "source": "https://www.orchardpark.gov.uk/wp-content/uploads/sites/114/2026/06/Play-Park-Ring-Fort.jpg",
+      "windows": "Tom Huang / Huangtography for Orchard Park Community Council, 28 October 2025. Detail at x 0–560, y 196–836 in the 2400 by 1600 original. The high purple sign, plain pale tower, grey guards and low boundary fence supersede the early gallery. The entrance canopy, lift glazing and warm blockwork remain."
+    },
+    {
+      "name": "West wing and dining-room windows",
+      "address": "Ring Fort Road, Cambridge CB4 2GW",
+      "source": "https://opwildlife.wordpress.com/wp-content/uploads/2018/11/img_0735.jpg",
+      "windows": "Orchard Park Wildlife Project, 29 November 2018. Two groups of three paired balcony guards between single room windows above the glazed restaurant and stone-coloured plinth. An extra floor steps back behind the parapet."
+    },
+    {
+      "name": "Entrance from Ring Fort Road",
+      "address": "Ring Fort Road, Cambridge CB4 2GW",
+      "source": "https://www.hotel-finder.co.uk/premier-inn-cambridge-a14-j32-4769.html",
+      "windows": "Historic Hotel Finder exterior, capture date unknown. The view from Ring Fort Road places the entrance below the tall curtain wall and shows a continuous canopy over the restaurant windows. Its former advertising, wooden rails and tower ornament were omitted."
+    },
+    {
+      "name": "East rooms and customer bays",
+      "address": "Ring Fort Road, Cambridge CB4 2GW",
+      "source": "https://www.skyscanner.net/hotels/united-kingdom/cambridge-hotels/premier-inn-cambridge-a14-j32/ht-47120695",
+      "windows": "Skyscanner hotel gallery, undated early views 2354516082 and 2501137616. The central blockwork pier has two rows of long split windows. Pale side walls run above the ten accessible bays on w262264248. The end wing turns above the timber screen of w262226526."
+    },
+    {
+      "name": "Thyme Bar & Grill and lounge",
+      "address": "Ring Fort Road, Cambridge CB4 2GW",
+      "source": "https://reserving.com/hotels/europe/uk/england/cambridgeshire/cambridge/premier-inn-cambridge-a14-j32",
+      "windows": "Reserving interior gallery for this hotel, photographs undated. The bar and restaurant views show pale vertical boards, beer taps, red carpet, dark blinds and suspended cylindrical lights. Plum seating and low timber tables appear in the lounge."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.orchardpark.gov.uk/wp-content/uploads/sites/114/2026/06/Play-Park-Ring-Fort.jpg",
+      "photographer": "Tom Huang / Huangtography for Orchard Park Community Council",
+      "date": "2025-10-28",
+      "description": "Detail from the community council’s Ring Fort play park photograph. The 2025 view takes precedence over opening-era signs."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "issues": [
+    "The baseline was one three-storey brick block including the irregular front court. The model uses EA TL4060 roof heights and the council photograph to estimate four main storeys, taller rear floors and an 18 m lift tower. The western garden rail follows the mapped projections. Heights, rear elevations, door recesses and the angle between the two wings are approximate.",
+    "The ground-floor restaurant and a check-in desk with a parking tablet are visible behind glass. Details draw on the undated gallery. The exact fit-out, the layout and the position of the lounge remain estimates. Guest rooms, service areas and the customer deck stay private. No new doorway is playable.",
+    "The ten accessible bays are paired with shared hatched strips. The hatch angles and planting are estimates. The hotel edge of w8066449 drops at the apron. The Ring Fort Road junction remains raised outside the existing crossing. The closest unconstrained match for the historic return appears to fall under the current parking deck, so a second walking view checks the same details from the apron."
+  ]
+}
