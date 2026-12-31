@@ -12,26 +12,15 @@ For street work, see [Working across Cambridge](CONTRIBUTING.md). Use `npm run d
 
 [boundary.json](../../shared/boundary.json) gives the playable area in
 clockwise map order. Coordinates are metres east and south of 52.204° N,
-0.1175° E. The [district polygons](../catalogue/districts.geojson) define
-the approved expansion. Start with Grantchester and Newnham Croft (D04).
+0.1175° E. The 13 [district polygons](../catalogue/districts.geojson)
+share a single outer ring enclosing 39.956 km². Its 569 vertices also
+control the map mask, server position limits and the railings in the scene.
 
 The perimeter follows local features in the OSM extract. Road edges are
 estimated from mapped centrelines, using the local pavement side where
 possible. Intersections, short links and field margins are approximate.
-The original 16.4 km² walk followed these stretches, clockwise from the northwest.
-
-- The northern edge of Girton and Darwin Green, then Tavistock, Carisbrooke,
-  Warwick and Gilbert roads.
-- Milton Road, Elizabeth Way and Chesterton High Street, the Cam, the
-  southern edge of Stourbridge Common and the railway by Coldham’s Common.
-- Brooks Road, Perne Road and the eastern end of Cherry Hinton Road.
-- The inside pavements of Hinton Avenue and Cavendish Avenue, across
-  Hills Road and west along Luard Road.
-- The track past the end of Luard Road, the railway and the east and north
-  edges of Clare College Sports Ground, then Hobson’s Brook and the short
-  channel across to Vicar’s Brook.
-- Vicar’s Brook, the Lammas Land side of Driftway, Barton Road, Bin Brook
-  Diversion Channel, the fields by Coton Path and the M11 verge.
+Grantchester and Newnham Croft (D04) were the first area opened. Former
+edges such as Barton Road and the internal district joins are open to travel.
 
 The dashed map line and lighter surroundings mark the limit of travel.
 The 3D scene uses low railings, posts and planting along exposed stretches.
@@ -42,9 +31,9 @@ OSM maps Vicar’s Brook, Hobson’s Brook and their open links as centrelines.
 The regional layer uses an estimated channel width of 2.4 m for rendering
 and collision. Culverts remain covered.
 
-The [shared perimeter functions](../../shared/region.ts) control the server
-pose limit, map mask, pin bounds and physical walls. If the perimeter changes,
-update that one polygon, rebuild the data and exercise the regional tests.
+The [shared perimeter functions](../../shared/region.ts) also constrain map
+pins. To move the perimeter, edit the source district polygons, rebuild
+the data and exercise the regional tests.
 The current extraction window is limited to the Cambridge area. Extend
 `nearby` in read.py if a future boundary approaches its limits.
 
@@ -87,7 +76,7 @@ opens the selected districts and regenerates their common map and terrain.
 ```powershell
 tools/heights/.venv/Scripts/python.exe -B tools/region/expand.py D04
 tools/heights/.venv/Scripts/python.exe -B tools/region/expand.py --all
-tools/heights/.venv/Scripts/python.exe -B tools/region/expand.py D04 --rebuild test-results/cambridge-raw.ndjson
+tools/heights/.venv/Scripts/python.exe -B tools/region/expand.py --all --rebuild test-results/cambridge-raw.ndjson
 tools/heights/.venv/Scripts/python.exe -B tools/region/test_expand.py
 npm run districts
 ```

@@ -57,15 +57,16 @@ The [game map](../../client/src/geo/README.md) retains its two source layers. A 
 
 ## Optional survey outlines and geometry checks
 
-The initial catalogue uses the game map from `e3291317` and covers 30,693 footprints. The game supplies 19,430 of their outlines. A fresh checkout also lists the other 11,263 IDs and their recorded uses, but needs a local survey to draw their outlines. Existing scenery beyond the survey perimeter remains searchable with `--find`.
+The game supplies all 30,693 catalogue outlines across 1,099 blocks in 13 districts. Scenery beyond the survey perimeter remains searchable with `--find`.
 
-For a boundary edit, run `npm run districts` and check the polygon unions, intersections and complete outlines with Shapely 2. Without the survey this checks the available game outlines and reports the missing count.
+For a boundary edit, check the polygon unions, intersections and complete outlines with Shapely 2.
 
 ```sh
-python tools/catalogue/geometry.py test-results/districts/outlines.json
+npm run districts
+python tools/catalogue/geometry.py test-results/districts/outlines.json --complete
 ```
 
-To check every outline, use a local copy of the Geofabrik Cambridgeshire extract dated 16 December 2026 with Python `osmium` (tested with 4.4.0). Run from the repository root. Later extracts may have changed IDs, outlines or multipart relations.
+For a future extension with survey-only IDs, use a local copy of the Geofabrik Cambridgeshire extract dated 16 December 2026 with Python `osmium` (tested with 4.4.0). Run from the repository root. Later extracts may have changed IDs, outlines or multipart relations.
 
 ```sh
 npm run districts

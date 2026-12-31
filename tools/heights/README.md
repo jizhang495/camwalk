@@ -79,7 +79,7 @@ or use a single median for low relief.
 The `roofs` table in `client/src/geo/regionalHeights.json` is keyed by
 full ID. Keeping estimates together avoids a JavaScript binding per
 building. Each entry starts with eaves and ridge in integer decimetres above bare
-earth. There are 709 nearly level roofs, 1,320 two-slope fits and 12,830
+earth. There are 1,597 nearly level roofs, 2,747 two-slope fits and 20,763
 height ranges with no inferred direction. Only two-slope fits have a third
 integer. A 1 puts the eaves on edges 1 and 3 of the original outline, a 2
 on edges 2 and 4. Regenerate from the source after a footprint or vertex

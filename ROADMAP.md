@@ -2,7 +2,7 @@
 
 Our goal is to recreate Cambridge as a recognisable, convincing and inhabited virtual city that anyone can explore together in a browser.
 
-CamWalk covers approximately 16.4 km² of Cambridge, with over 20,000 building footprints and 10,000 road and path features. Our focus is now on improving the quality, character and interactivity of the world.
+CamWalk covers nearly 40 km² of Cambridge. All 13 districts and 30,693 building footprints in the [catalogue](tools/catalogue/README.md) are on the playable map. The catalogue tracks architectural detail, interiors and photographic verification separately for each footprint.
 
 See [Contributing](docs/contributing.md) for ways to participate and [AGENTS.md](AGENTS.md) for development conventions.
 
