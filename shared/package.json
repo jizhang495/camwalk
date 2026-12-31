@@ -6,6 +6,7 @@
   "type": "module",
   "exports": {
     ".": "./index.ts",
-    "./lobby": "./lobby.ts"
+    "./lobby": "./lobby.ts",
+    "./controls": "./controls.ts"
   }
 }

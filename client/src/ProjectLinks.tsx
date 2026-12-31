@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { blinkRange } from '@camwalk/shared/lobby'
+import { shortcuts } from '@camwalk/shared/controls'
 import {
   CircleHelp,
   Footprints,
@@ -13,22 +13,6 @@ import {
 } from 'lucide-react'
 
 const repository = 'https://github.com/jizhang495/camwalk'
-
-const shortcuts = [
-  ['M', 'Open the map'],
-  ['T', 'Open map / teleport to selected pin or teammate'],
-  ['Alt + click', 'Ping your team on the map for one minute'],
-  ['E', 'Interact, sit or pick up food and drinks'],
-  ['F', 'Eat or drink'],
-  ['G', 'Drop an item'],
-  ['Enter', 'Open chat, send or close if empty'],
-  ['Shift + Enter', 'Open Team chat'],
-  ['H', 'Hide or show names and controls'],
-  ['Tab / Esc / Right-click', 'Release the cursor'],
-  ['Right-click', 'Walk to a spot or change course'],
-  ['B', `Blink up to ${blinkRange} m`],
-  ['Z/X/C', 'Rizz'],
-]
 
 export function GitHubLink() {
   return (
