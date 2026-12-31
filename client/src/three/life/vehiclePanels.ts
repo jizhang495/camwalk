@@ -52,15 +52,28 @@ export function panelTools(face: Face) {
   return { face, side, end, band }
 }
 
-export function carPanels(p: ReturnType<typeof panelTools>, t: ReturnType<typeof panelTools>) {
+export type CarBody = 'hatch' | 'saloon' | 'estate'
+
+export function carPanels(
+  p: ReturnType<typeof panelTools>,
+  t: ReturnType<typeof panelTools>,
+  body: CarBody = 'hatch'
+) {
   const paint = 0xffffff
   p.band([0.16, 0.78, -2.055, 2.02], [0.24, 0.863, -2.15, 2.136], 0x727272)
   p.band([0.24, 0.863, -2.15, 2.136], [0.41, 0.884, -2.186, 2.186], 0xe4e4e4)
   p.band([0.41, 0.884, -2.186, 2.186], [0.7, 0.892, -2.18, 2.178], paint)
   p.band([0.7, 0.892, -2.18, 2.178], [0.784, 0.873, -2.156, 2.034], paint)
-  p.band([0.784, 0.873, -2.156, 2.034], [0.89, 0.845, -2.09, 1.21], paint)
-  p.band([0.89, 0.845, -2.09, 1.21], [1.393, 0.695, -1.6, 0.45], paint)
-  p.band([1.393, 0.695, -1.6, 0.45], [1.465, 0.608, -1.49, 0.35], paint)
+  // The three bodies share their wheelbase, scuttle and doors. Give the
+  // saloon a boot lid and carry the estate roof back to the tailgate.
+  const tail = body === 'saloon' ? -1.537 : -2.09
+  const roof = body === 'estate' ? -1.876 : body === 'saloon' ? -0.898 : -1.6
+  if (body === 'saloon') {
+    p.band([0.784, 0.873, -2.156, 2.034], [0.853, 0.855, -2.09, 1.498], paint)
+    p.band([0.853, 0.855, -2.09, 1.498], [0.89, 0.845, tail, 1.21], paint)
+  } else p.band([0.784, 0.873, -2.156, 2.034], [0.89, 0.845, tail, 1.21], paint)
+  p.band([0.89, 0.845, tail, 1.21], [1.393, 0.695, roof, 0.45], paint)
+  p.band([1.393, 0.695, roof, 0.45], [1.465, 0.608, roof + 0.11, 0.35], paint)
   // The roof is narrower than the scuttle. Keep inset glass on the raked shell.
   t.face(
     [-0.7, 0.903, 1.207],
@@ -70,11 +83,12 @@ export function carPanels(p: ReturnType<typeof panelTools>, t: ReturnType<typeof
     paint,
     driver
   )
+  const screen = (y: number) => tail + ((y - 0.89) / 0.503) * (roof - tail) - 0.01
   t.face(
-    [0.683, 0.909, -2.081],
-    [-0.683, 0.909, -2.081],
-    [-0.557, 1.354, -1.65],
-    [0.557, 1.354, -1.65],
+    [0.683, 0.909, screen(0.909)],
+    [-0.683, 0.909, screen(0.909)],
+    [-0.557, 1.354, screen(1.354)],
+    [0.557, 1.354, screen(1.354)],
     paint,
     glass
   )
@@ -83,7 +97,7 @@ export function carPanels(p: ReturnType<typeof panelTools>, t: ReturnType<typeof
   for (const y of [0.595, 0.635]) t.end(2.195, 0, 0.875, y, 0.011, 0x8593a1)
   t.end(2.198, 0, 0.52, 0.42, 0.11, paint, front)
   t.end(-2.195, 0, 0.52, 0.42, 0.11, paint, rear)
-  t.end(-1.634, 0, 0.5, 1.351, 0.029, 0xab2525)
+  t.end(screen(1.351) - 0.006, 0, 0.5, 1.351, 0.029, 0xab2525, white, screen(1.38) - 0.006)
   t.end(-2.195, 0, 1.408, 0.397, 0.018, alloy)
   for (const s of sides) {
     const pane = (a: number, b: number, c: number, d: number, patch: Patch) => {
@@ -104,7 +118,7 @@ export function carPanels(p: ReturnType<typeof panelTools>, t: ReturnType<typeof
       t.face(lower[0], lower[1], upper[1], upper[0], paint, patch)
     }
     pane(0.984, -0.39, 0.285, -0.423, s > 0 ? glass : driver)
-    pane(-0.465, -1.881, -0.5, -1.525, glass)
+    pane(-0.465, tail + 0.209, -0.5, roof + 0.075, glass)
     t.side(s * 0.898, 0, 4.06, 0.681, 0.013, trim)
     for (const z of [-0.42, 0.897]) {
       t.side(s * 0.892, z, 0.008, 0.312, 0.388, trim, white, s * 0.899)

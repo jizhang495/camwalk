@@ -1,4 +1,5 @@
 import type { Vec2 } from '../../geo'
+import type { CarBody } from '../life/vehiclePanels'
 
 // Streets laid out by hand between their real fronts. A place is a distance
 // along the mapped line and metres to its right. Figures only: the plans in
@@ -133,17 +134,18 @@ export function boxAt([x, z]: Vec2, yaw: number, long: number, deep: number): Co
   return [at(-long / 2, -deep / 2), at(long / 2, -deep / 2), at(long / 2, deep / 2), at(-long / 2, deep / 2)]
 }
 
-export type ParkedCar = { at: Vec2; yaw: number; paint: number }
+export type ParkedCar = { at: Vec2; yaw: number; paint: number; body?: CarBody }
 /** Cars at one kerb. They face along the line, or back if turned. */
 export const parkedRow = (
   street: Ruler,
   line: Offsets,
-  list: [s: number, paint: number, turned?: true][]
+  list: [s: number, paint: number, turned?: boolean, body?: CarBody][]
 ): ParkedCar[] =>
-  list.map(([s, paint, turned]) => ({
+  list.map(([s, paint, turned, body]) => ({
     at: behind(street, line, s, -1.03),
     yaw: street.yaw(s) + (turned ? Math.PI : 0),
     paint,
+    body,
   }))
 
 /** Wheeled bin or bicycle: a place, then the direction of its local X. */

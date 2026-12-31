@@ -18,6 +18,7 @@ import {
   trim as surround,
   tyre as rubber,
   wheelPanels,
+  type CarBody,
   type Face,
   type Point,
 } from '../life/vehiclePanels'
@@ -36,7 +37,7 @@ import { parkRoad } from './vineryParkPlan'
 type Car = (typeof parkedCars)[number]
 const hex = (paint: number) => '#' + paint.toString(16).padStart(6, '0')
 
-// Three shapes for the whole street. Vertex colours let the trim carry
+// Reuse each body and the wheels across streets. Vertex colours let the trim carry
 // a sky gradient and unlit reflector lenses without a separate material.
 type Corners = [string, string, string, string]
 type Panel = [Point, Point, Point, Point, string | Corners]
@@ -161,18 +162,18 @@ function lenses(body: Panel[], side: number) {
     [0.456, 0.552, -2.198],
     [0.456, 0.627, -2.198],
     [0.75, 0.665, -2.198],
-    ['#671820', '#6b151c', '#e43c34', '#fb7865']
+    ['#851320', '#9c191c', '#fe5b51', '#ff9d85']
   )
   lens(
     [0.898, 0.548, -2.048],
     [0.75, 0.514, -2.198],
     [0.75, 0.665, -2.198],
     [0.898, 0.653, -2.048],
-    ['#611219', '#671820', '#fb7865', '#c62928']
+    ['#751620', '#851320', '#ff9d85', '#e93a33']
   )
 }
 
-function templates() {
+function templates(profile: CarBody) {
   const body: Panel[] = []
   const detail: Face = (a, b, c, d, color, patch) => {
     if (patch === driver || patch === glass) glazing(body, a, b, c, d)
@@ -199,7 +200,7 @@ function templates() {
     body.push([a, b, c, d, color === 0xffffff || color === 0xe4e4e4 ? '' : hex(color)])
   })
   const trim = panelTools(detail)
-  carPanels(shell, trim)
+  carPanels(shell, trim, profile)
   // The registration panels are unlettered. Dark mounts and a thin
   // strip below the screen pick them out against pale bodywork.
   trim.end(2.193, 0, 0.568, 0.403, 0.143, 0x222529)
@@ -207,6 +208,12 @@ function templates() {
   trim.end(1.2, 0, 1.32, 0.917, 0.017, 0x121b1f, undefined, 1.174)
   for (const s of [-1, 1]) {
     trim.side(s * 0.853, -0.443, 0.123, 0.907, 0.431, 0x172026, undefined, s * 0.724)
+    if (profile === 'estate') {
+      // Low longitudinal rails above the long rear quarter lights.
+      trim.side(s * 0.52, -0.73, 1.929, 1.462, 0.054, surround, undefined, s * 0.5)
+      trim.side(s * 0.47, -0.73, -1.929, 1.462, 0.054, surround, undefined, s * 0.5)
+      trim.side(s * 0.836, -1.29, 0.064, 0.923, 0.407, surround, undefined, s * 0.722)
+    }
     lenses(body, s)
   }
   return {
@@ -215,14 +222,14 @@ function templates() {
       true
     ),
     trim: shape(body.filter((panel) => panel[4])),
-    wheel: roadWheel(),
   }
 }
-let panels: ReturnType<typeof templates> | undefined
+const panels: Partial<Record<CarBody, ReturnType<typeof templates>>> = {}
+let sharedWheel: ReturnType<typeof roadWheel> | undefined
 
 export function parkedCar(
   k: Kit,
-  car: Pick<Car, 'centre' | 'yaw' | 'scale' | 'height' | 'paint'> & Partial<Car>
+  car: Pick<Car, 'centre' | 'yaw' | 'scale' | 'height' | 'paint'> & Partial<Car> & { body?: CarBody }
 ) {
   const {
     centre: [x, z],
@@ -244,7 +251,9 @@ export function parkedCar(
   const slope = (p + q - a - b) / (2 * (nose - rear)),
     cross = (b + q - a - p) / (4 * track)
   const y = (a + b) / 2 - rear * slope
-  const { shell, trim, wheel } = (panels ??= templates())
+  const profile = car.body ?? 'hatch'
+  const { shell, trim } = (panels[profile] ??= templates(profile))
+  const wheel = (sharedWheel ??= roadWheel())
   absolute(k, () =>
     k.at(x, 0, z, yaw, () => {
       // The body leans with the road, across it and along it.

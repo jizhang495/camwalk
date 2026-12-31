@@ -25,17 +25,19 @@ const right: Edge = profile.map(([s, , r, extra = 0]) => [s, 2.95 + r, 2.95 + r 
 export const south: Offsets = left.map(([s, k]): [number, number] => [street.long - s, k]).reverse()
 export const north: Offsets = right.map(([s, k]): [number, number] => [street.long - s, -k]).reverse()
 
+// A small red hatch in both directions, with the taller white car
+// and its roof rails nearest the entry in Geograph 6017269.
 export const cars = parkedRow(street, south, [
-  [35.1, 4, true],
-  [40.16, 0],
-  [45.27, 6, true],
+  [35.1, 4, true, 'hatch'],
+  [40.16, 0, false, 'hatch'],
+  [45.27, 6, true, 'saloon'],
   [50.27, 1],
   [55.36, 4],
-  [60.38, 2],
-  [65.41, 6],
+  [60.38, 2, false, 'estate'],
+  // Keep the entrance to Derby Street (w3997816) open.
   [70.42, 4],
-  [75.56, 0, true],
-  [90.26, 2],
+  [75.56, 0, true, 'hatch'],
+  [90.26, 2, false, 'estate'],
 ])
 
 const { at } = street

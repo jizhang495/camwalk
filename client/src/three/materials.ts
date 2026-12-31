@@ -695,7 +695,31 @@ export function acceptsVertexLight(mat: T.MeshStandardMaterial) {
   return vertexLightHooks.has(mat.onBeforeCompile)
 }
 
+// A diffuse contact shadow stays under the wheels on overcast days and
+// when the car is already in the shadow of the houses across the road.
+function carShade() {
+  const cached = maps.get('carShade')
+  if (cached) return cached
+  const data = new Uint8Array(32 * 64 * 4).fill(255)
+  const fade = (d: number) => 1 - T.MathUtils.smoothstep(Math.abs(d), 0.64, 1)
+  for (let z = 0; z < 64; z++)
+    for (let x = 0; x < 32; x++) data[(z * 32 + x) * 4 + 3] = 176 * fade(x / 15.5 - 1) * fade(z / 31.5 - 1)
+  const map = new T.DataTexture(data, 32, 64)
+  map.magFilter = map.minFilter = T.LinearFilter
+  map.userData.shared = true
+  map.needsUpdate = true
+  maps.set('carShade', map)
+  return map
+}
+
 export function surface(name: string, instanced = false): T.Material {
+  if (name === 'carShade')
+    return new T.MeshBasicMaterial({
+      map: carShade(),
+      transparent: true,
+      depthWrite: false,
+      forceSinglePass: true,
+    })
   if (isTiledRoof(name)) return tiledRoof(name)
   if (name === 'weatheredOak' && !instanced) return weatheredOak()
   if (name === 'thatch' && !instanced) {

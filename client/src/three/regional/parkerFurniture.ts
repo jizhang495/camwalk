@@ -14,15 +14,39 @@ const black = 'enamel:#1f2224',
 export const stand = (k: Kit, [x, z]: Vec2, yaw: number, paint: () => void) =>
   terrain(k, () => k.at(x, 0, z, yaw, () => rigid(k, k.ground(0, 0), paint)))
 
+// A photographed car may be shorter than the marked bay. Leave the bay
+// and wheel track alone, varying only the length and height of the car.
+const profiles = {
+  hatch: { scale: 0.874, height: 0.982 },
+  saloon: { scale: 1, height: 0.958 },
+  estate: { scale: 1, height: 1.025 },
+}
 export function parked(k: Kit, list: ParkedCar[]) {
-  for (const { at, yaw, paint } of list)
-    parkedCar(k, {
-      centre: at,
-      yaw: yaw + Math.PI / 2,
-      scale: 1 - (paint % 3) * 0.058,
-      height: paint % 2 ? 1.05 : 0.982,
-      paint,
-    })
+  const shade = list.some((car) => car.body)
+  for (const { at, yaw, paint, body } of list) {
+    const size = body ? profiles[body] : { scale: 1 - (paint % 3) * 0.058, height: paint % 2 ? 1.05 : 0.982 }
+    const angle = yaw + Math.PI / 2
+    parkedCar(k, { centre: at, yaw: angle, ...size, paint, body })
+    if (shade) {
+      const w = 1.11,
+        d = 2.42 * size.scale,
+        tint = 'carShade:#101317'
+      terrain(k, () =>
+        k.at(at[0], -0.004, at[1], angle, () => {
+          k.tri([-w, 0, -d], [-w, 0, d], [w, 0, d], tint, [
+            [0, 0],
+            [0, 1],
+            [1, 1],
+          ])
+          k.tri([-w, 0, -d], [w, 0, d], [w, 0, -d], tint, [
+            [0, 0],
+            [1, 1],
+            [1, 0],
+          ])
+        })
+      )
+    }
+  }
 }
 export function bikes(k: Kit, list: Thing[]) {
   for (const { at, yaw, kind } of list) stand(k, at, yaw, () => lightBicycle(k, kind))
