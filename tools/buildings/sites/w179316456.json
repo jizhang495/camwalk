@@ -1,0 +1,52 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Barn at Lacies Farm",
+      "address": "Coton Road, Grantchester",
+      "source": "https://www.geograph.org.uk/photo/8306526",
+      "windows": "A single low aisle gives the gables their unequal pitches. The road wall has a continuous run of overlapping boards, some bleached to silver. A small red gate closes the gap to the rail at the yard end."
+    },
+    {
+      "name": "Eastern gable and entrance",
+      "source": "https://www.geograph.org.uk/photo/5972139",
+      "windows": "A small shutter sits high in the weatherboarding. A dark rainwater pipe meets the metal fence beside a clipped hedge. The rail has arched upper loops and a lattice around its foot."
+    }
+  ],
+  "issues": [
+    "The catalogue footprint follows the long wall on the road. The low rear aisle projects a little beyond the mapped line, based on the width of the survey return and the near gable.",
+    "The reversed view fixes the gate posts and the entrance. The unseen rear boarding, roof surface and joins are estimated. The farm drive remains open, with the historic barn itself shut."
+  ],
+  "references": [
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1127786",
+      "description": "The listed barn is a four-bay timber structure. The National Grid Reference falls within the mapped roadside building."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/8306526",
+      "photographer": "John Sutton",
+      "date": "2026-04-28",
+      "description": "The yard end and the road side, showing the different spans and gate. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6982577",
+      "photographer": "John Sutton",
+      "date": "2021-10-05",
+      "description": "Approach from the village, showing where the side door sits and the edge of the drive. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5972139",
+      "photographer": "John Sutton",
+      "date": "2018-11-11",
+      "description": "Near view across the gate from Coton Road. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency TL4055, 1 m composite. The roof reaches about 7 m, with the eaves roughly 5 m on the road and 3 m at the rear."
+    }
+  ]
+}

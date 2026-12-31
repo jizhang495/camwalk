@@ -1,0 +1,23 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [],
+  "issues": [
+    "The near cart shed and trees obscure the walls. The survey supports a barrel roof and a lower return. The post spacing, plinth, cladding and end closure are estimates. The working buildings remain shut."
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/8306521",
+      "photographer": "John Sutton",
+      "date": "2026-04-28",
+      "description": "The light curved roof appears just above the red tiles at the bend. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency TL4055, 1 m composite. The broad roof reaches 6.2 m. A second, lower range behind it rises to roughly 4.7 m."
+    }
+  ]
+}
