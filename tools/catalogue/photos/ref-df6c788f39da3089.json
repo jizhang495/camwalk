@@ -1,0 +1,44 @@
+{
+  "id": "ref-df6c788f39da3089",
+  "url": "https://www.loopnet.com/Listing/57-61-Burleigh-St-Cambridge/31734949/",
+  "views": {
+    "shop-windows-07/57-58-burleigh-street-69": {
+      "name": "57–58 Burleigh Street",
+      "targets": [
+        "w972913152"
+      ],
+      "cameraBlock": "B483",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The listing includes building photographs of Gibson House at Nos. 57–61. It does not verify the tenant or fittings at Nos. 57–58.",
+      "camera": {
+        "pos": [1047.01,-222.179],
+        "view": [1042.724,-218.867],
+        "heading": 232.30499861297443,
+        "pitch": 0.04,
+        "vfov": 59.77170504466436,
+        "zoom": 1.3351853373733371,
+        "viewSize": [900,620],
+        "eyeY": 9.795718773603442
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "31536cf044815b35471d84268996ce4b26b6526d1238f677e444ca9ff3b6ddc8",
+          "absoluteEye": 9.795718773603442,
+          "at": "2026-12-31T00:34:55.291Z"
+        },
+        {
+          "version": "after",
+          "sha256": "eb45b5046bdd600838f5a06b22dd3aaed65c801726760007f698ee8c674a2157",
+          "absoluteEye": 9.795718773603442,
+          "at": "2026-12-31T00:40:23.094Z"
+        }
+      ],
+      "review": {
+        "observation": "The green frontage next to Sharps is retained. The phone cases, laptop benches, service counter and equipment are inferred from the mapped retail use. The trading name is uncertain."
+      }
+    }
+  }
+}

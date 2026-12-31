@@ -1,3 +1,4 @@
+import { cellarStair } from './cellarStair'
 import { apothecary, bathShop, jeweller, optical, restaurant } from './roseCrescentRooms'
 import { bootRoom, cheaney, loake, shoeWindow } from './roseCrescentShoes'
 import { spray } from './planting'
@@ -305,12 +306,13 @@ export default {
   wall: 'stock:#decda7',
   roof: 'slate:#827d7a',
   // Cut only behind the glazed bays, within the 219 mm painted end posts.
-  // The basement stairs, Gardenia, carriage doors and no. 10 retain their walls.
+  // Gardenia, carriage doors and no. 10 retain their walls.
   shopOpenings: [
     { from: [66.66, -254.84], to: [78.96, -254.98], span: [0.014, 0.4844], head: 2.814 },
     { from: [78.96, -254.98], to: [82.72, -254.22], span: [0.045, 0.955], head: 2.814 },
     { from: [82.72, -254.22], to: [87.44, -251.31], span: [0.031, 0.969], head: 2.814 },
     { from: [87.44, -251.31], to: [89.7, -249.21], span: [0.056, 0.944], head: 2.814 },
+    { from: [89.7, -249.21], to: [92.61, -243.72], span: [0.041, 0.271], head: 2.814 },
     { from: [89.7, -249.21], to: [92.61, -243.72], span: [0.3396, 0.9723], head: 2.814 },
     { from: [92.61, -243.72], to: [97.35, -231.36], span: [0.013, 0.987], head: 2.814 },
     { from: [97.35, -231.36], to: [104.18, -205.96], span: [0.0065, 0.2855], head: 2.814 },
@@ -351,7 +353,19 @@ export default {
       case 89.7:
         storeys(k, w, h, 2)
         k.at((1.938 - w) / 2, 0, 0, 0, () => {
-          front(k, 1.938, cream, 0, 1.372, black, true)
+          front(k, 1.938, cream, 0, 1.372, black)
+          cellarStair(k, 1.475, 2.815, 0, '#5b2730', brass)
+          k.box(0, 0.079, 0.046, 1.422, 0.102, 0.132, black)
+          k.box(0, 1.331, -2.376, 0.947, 1.234, 0.087, brass)
+          k.box(0, 1.331, -2.321, 0.883, 1.168, 0.029, black)
+          k.sign(0, 1.721, -2.302, 0.78, 0.22, 'LIVE MUSIC', black, gold, 0, roman)
+          k.cyl(0, 1.259, -2.292, 0.298, 0.298, 0.023, '#dd944e', 20, Math.PI / 2)
+          k.cyl(0, 1.259, -2.27, 0.15, 0.15, 0.026, '#7f2c26', 14, Math.PI / 2)
+          k.sign(0, 0.865, -2.302, 0.697, 0.133, 'La Raza', black, cream, 0, roman)
+          for (const s of sides) {
+            k.box(s * 0.66, 1.523, -0.814, 0.124, 0.31, 0.183, brass)
+            k.box(s * 0.607, 1.523, -0.808, 0.033, 0.257, 0.153, 'light:#ffbf73')
+          }
           doorway(k, 0, black, 1.372)
           flowers(k, 1.938)
           lamp(k, -0.791)

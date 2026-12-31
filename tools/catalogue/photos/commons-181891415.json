@@ -1,0 +1,56 @@
+{
+  "id": "commons-181891415",
+  "url": "https://commons.wikimedia.org/wiki/File:Petty_Cuty_(2025)_-_geograph.org.uk_-_8212148.jpg",
+  "page": 181891415,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8212148"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2025-10-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "a0de2b43e6f82feacc5561dc299b6e6807092eef00cfe3f3d0fe04a6ea4e8264",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Petty_Cuty_%282025%29_-_geograph.org.uk_-_8212148.jpg/960px-Petty_Cuty_%282025%29_-_geograph.org.uk_-_8212148.jpg",
+  "width": 960,
+  "height": 1213,
+  "views": {
+    "shop-windows-07/wingstop-204": {
+      "name": "Wingstop, 15 Petty Cury",
+      "targets": [
+        "w40937938"
+      ],
+      "cameraBlock": "B516",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The October 2025 view shows a hoarding beside Oseyo before the new restaurant opened. It does not establish an interior.",
+      "camera": {
+        "pos": [232.148,-144.691],
+        "view": [233.123,-139.68],
+        "heading": 168.9894203923302,
+        "pitch": 0.055,
+        "vfov": 63.25803869837819,
+        "zoom": 1.2458578935632274,
+        "viewSize": [900,620],
+        "eyeY": 5.1420436875820155
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1894af6b5815278d2ec793ed05dfbdba93ae5502477f07f0e8052e652e97f53c",
+          "absoluteEye": 5.1420436875820155,
+          "at": "2026-12-31T00:32:44.909Z"
+        },
+        {
+          "version": "after",
+          "sha256": "16bb93d6168eabde46fc7d5f1ba7e07339002e49c8c6f713cb45993677c402bf",
+          "absoluteEye": 5.1420436875820155,
+          "at": "2026-12-31T00:39:22.677Z"
+        }
+      ],
+      "review": {
+        "observation": "The October 2025 view shows a hoarding before opening at https://www.geograph.org.uk/photo/8212148. The green frontage now looks onto an inferred order counter and kitchen menu boards behind two rows of booths."
+      }
+    }
+  }
+}

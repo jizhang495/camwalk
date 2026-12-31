@@ -1,0 +1,82 @@
+{
+  "id": "ref-8950e058e8355508",
+  "url": "https://www.haworthtompkins.com/work/pembroke-college-cambridge",
+  "views": {
+    "shop-windows-07/mill-lane-east-513": {
+      "name": "Mill Lane east, Mill Lane",
+      "targets": [
+        "w1210815314"
+      ],
+      "cameraBlock": "B582",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The architects’ photographs of Dolby Court show five oak bays on Mill Lane. The eastern three belong to this footprint. The glazing and fit-out are estimates.",
+      "camera": {
+        "pos": [-25.64,253.4],
+        "view": [-24.72,260.42],
+        "heading": 172.53370238540333,
+        "pitch": 0.12,
+        "vfov": 65.4802364505289,
+        "zoom": 1.1933957440239564,
+        "viewSize": [960,640],
+        "eyeY": 5.332619553859597
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "234fcfe0d7574e8fc58d3bb86cf96b5028cf616cba15b4c29806b7cedc2cd099",
+          "absoluteEye": 5.332619553859597,
+          "at": "2026-12-31T00:34:45.537Z"
+        },
+        {
+          "version": "after",
+          "sha256": "2a2c144b124bfdeb6fa058a067c785825d41ecc1a215fedb1706713381ab4bee",
+          "absoluteEye": 5.332619553859597,
+          "at": "2026-12-31T00:40:55.560Z"
+        }
+      ],
+      "review": {
+        "observation": "The three eastern oak bays follow the architects’ photographs of Dolby Court. The unbranded retail space has an estimated fit-out with wall shelving and low display tables. The covered walk stays separate."
+      }
+    },
+    "shop-windows-07/mill-lane-west-514": {
+      "name": "Mill Lane west, Mill Lane",
+      "targets": [
+        "w1210815315"
+      ],
+      "cameraBlock": "B582",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The architects’ photographs show the two western shop bays beside the older brick frontage. The retail fittings are estimates.",
+      "camera": {
+        "pos": [-36.18,257.17],
+        "view": [-33.6,262.98],
+        "heading": 156.05581346195413,
+        "pitch": 0.13,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [960,640],
+        "eyeY": 5.0543719000313425
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fd5086c407c9e0750f68c485a7152612a0eae8cfb3f02209e96d0ce45d875c50",
+          "absoluteEye": 5.0543719000313425,
+          "at": "2026-12-31T00:34:46.587Z"
+        },
+        {
+          "version": "after",
+          "sha256": "061bb516b588cc83a85d7878395002667e59ce43d400a7a1d0364a74939cc46c",
+          "absoluteEye": 5.0543719000313425,
+          "at": "2026-12-31T00:40:56.433Z"
+        }
+      ],
+      "review": {
+        "observation": "Two oak bays meet the older yellow brick frontage. The partition, empty display plinths and lighting are estimates for the western retail space. No tenant is identified."
+      }
+    }
+  }
+}

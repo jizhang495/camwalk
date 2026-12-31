@@ -283,6 +283,7 @@
     "type": "Feature",
     "id": "B609-06-U7",
     "properties": {
+      "photoViews": ["commons-71489285#shop-windows-07/the-oak-bistro-429"],
       "name": "Gonville Place houses · 1",
       "category": "residential",
       "group": "Gonville Place houses",
@@ -298,6 +299,7 @@
     "type": "Feature",
     "id": "B609-06-U8",
     "properties": {
+      "photoViews": ["ref-d43fdc1bc9061b22#shop-windows-07/gonville-kitchen-the-long-bar-445"],
       "name": "Gonville Hotel",
       "category": "leisure",
       "description": "Hotel on Gonville Place beside the Gresham Road homes.",
@@ -328,7 +330,7 @@
     "type": "Feature",
     "id": "B609-07",
     "properties": {
-      "photoViews": ["commons-152691895#photo-first/p033","commons-152691895#regional-second/p033","commons-152691895#regional-second/p033-close","commons-152691895#regional-second/p033-shop","commons-152691895#shop-windows-06/penguin-dry-cleaners-300","commons-152691895#shop-windows-06/zis-piri-piri-299","commons-152692229#shop-windows-06/noodles-plus-282","ref-321e5b9889c74db1#shop-windows-06/noshe-280","ref-442602fd0e35520b#shop-windows-06/arjuna-wholefoods-277","ref-8e64a5e639a465db#shop-windows-06/nip-in-296","ref-a75e073b89e2ecf1#shop-windows-06/5-blends-coffee-house-302","ref-af25e14e18b4937b#shop-windows-06/kan-zaman-281","ref-eecc585911f279ad#shop-windows-06/fagitos-275","ref-ef540d5418e4fe49#shop-windows-06/mill-mediterranean-coffee-spot-297","ref-fe4a5a054c68b5e0#shop-windows-06/brothers-295"],
+      "photoViews": ["commons-152691895#photo-first/p033","commons-152691895#regional-second/p033","commons-152691895#regional-second/p033-close","commons-152691895#regional-second/p033-shop","commons-152691895#shop-windows-06/penguin-dry-cleaners-300","commons-152691895#shop-windows-06/zis-piri-piri-299","commons-152692229#shop-windows-06/noodles-plus-282","ref-321e5b9889c74db1#shop-windows-06/noshe-280","ref-442602fd0e35520b#shop-windows-06/arjuna-wholefoods-277","ref-8e64a5e639a465db#shop-windows-06/nip-in-296","ref-a2e7fa50d15ea339#shop-windows-07/34-mill-road-298","ref-a75e073b89e2ecf1#shop-windows-06/5-blends-coffee-house-302","ref-af25e14e18b4937b#shop-windows-06/kan-zaman-281","ref-eecc585911f279ad#shop-windows-06/fagitos-275","ref-ef540d5418e4fe49#shop-windows-06/mill-mediterranean-coffee-spot-297","ref-fe4a5a054c68b5e0#shop-windows-06/brothers-295"],
       "name": "Mill Road shops by Covent Garden",
       "category": "retail",
       "description": "The frontage includes cafés, restaurants, food shops and bicycle services.",
@@ -914,7 +916,7 @@
     "type": "Feature",
     "id": "B648",
     "properties": {
-      "photoViews": ["commons-171016493#shop-windows-06/hazell-kent-253","commons-177558636#shop-windows-06/botany-foodie-254","commons-177558636#shop-windows-06/cake-box-255","commons-177558636#shop-windows-06/romsey-mill-charity-shop-256"],
+      "photoViews": ["commons-171016493#shop-windows-06/hazell-kent-253","commons-177558636#shop-windows-06/botany-foodie-254","commons-177558636#shop-windows-06/cake-box-255","commons-177558636#shop-windows-06/romsey-mill-charity-shop-256","commons-177558659#shop-windows-07/mr-george-249","commons-177558659#shop-windows-07/the-flower-project-250"],
       "name": "Stockwell Street · Campbell Street",
       "category": "residential",
       "buildings": {
@@ -1214,7 +1216,7 @@
     "type": "Feature",
     "id": "B659",
     "properties": {
-      "photoViews": ["commons-149281238#shop-windows-06/hilarys-348","commons-154713979#shop-windows-06/196-264","commons-154713979#shop-windows-06/cafe-blue-sage-265","commons-154713979#shop-windows-06/notun-bangla-bazar-263","commons-154890777#shop-windows-06/blds-270","commons-154890777#shop-windows-06/limoncello-271","commons-164651315#shop-windows-06/zidans-piri-piri-272","commons-165471210#shop-windows-06/londis-283","commons-177519553#shop-windows-06/bamboo-hairdressing-267","commons-177519553#shop-windows-06/himalaya-268","commons-177519553#shop-windows-06/the-old-chemist-shop-antiques-centre-269"],
+      "photoViews": ["commons-149281238#shop-windows-06/hilarys-348","commons-154713979#shop-windows-06/196-264","commons-154713979#shop-windows-06/cafe-blue-sage-265","commons-154713979#shop-windows-06/notun-bangla-bazar-263","commons-154890777#shop-windows-06/blds-270","commons-154890777#shop-windows-06/limoncello-271","commons-164651315#shop-windows-06/zidans-piri-piri-272","commons-165471210#shop-windows-06/londis-283","commons-177519553#shop-windows-06/bamboo-hairdressing-267","commons-177519553#shop-windows-06/himalaya-268","commons-177519553#shop-windows-06/the-old-chemist-shop-antiques-centre-269","commons-177519553#shop-windows-07/200-mill-road-266"],
       "name": "Hope Street · Mill Road",
       "category": "residential",
       "buildings": {
@@ -1466,7 +1468,7 @@
     "type": "Feature",
     "id": "B669",
     "properties": {
-      "photoViews": ["commons-108216495#shop-windows-06/dominos-pizza-448","commons-121351118#shop-windows-06/tawa-bites-453","commons-122596435#shop-windows-06/the-cambridge-oven-452","commons-122596456#shop-windows-06/costa-coffee-450","commons-135438237#shop-windows-06/africfood-451","commons-143416156#landmarks/p057","commons-143416156#landmarks/p057-1x","commons-143416156#landmarks/p057-4x","commons-143416156#photo-first/p057","commons-149329976#shop-windows-06/tesco-express-461","commons-152380710#streets-k/kx11","commons-152380710#streets-k/kx11-4x","commons-153217014#shop-windows-06/smashburger-460","commons-154540415#shop-windows-06/richer-sounds-459","commons-155225352#shop-windows-06/co-op-455","commons-156495521#shop-windows-06/the-emperor-458"],
+      "photoViews": ["commons-108216495#shop-windows-06/dominos-pizza-448","commons-121351118#shop-windows-06/tawa-bites-453","commons-122596435#shop-windows-06/the-cambridge-oven-452","commons-122596456#shop-windows-06/costa-coffee-450","commons-135438237#shop-windows-06/africfood-451","commons-143416156#landmarks/p057","commons-143416156#landmarks/p057-1x","commons-143416156#landmarks/p057-4x","commons-143416156#photo-first/p057","commons-149329976#shop-windows-06/tesco-express-461","commons-152380710#shop-windows-07/the-panton-arms-149","commons-152380710#streets-k/kx11","commons-152380710#streets-k/kx11-4x","commons-153217014#shop-windows-06/smashburger-460","commons-154540415#shop-windows-06/richer-sounds-459","commons-155225352#shop-windows-06/co-op-455","commons-156495502#shop-windows-07/woodwind-reed-147","commons-156495521#shop-windows-06/the-emperor-458","commons-170480470#shop-windows-07/the-alma-148","geograph-6493127#shop-windows-07/62-64-hills-road-462"],
       "name": "Norwich Street · Russell Street",
       "category": "residential",
       "description": "The homes around Norwich Street and Russell Street are grouped separately from St Pauls CofE VA Primary School.",
@@ -2290,6 +2292,7 @@
     "type": "Feature",
     "id": "B682",
     "properties": {
+      "photoViews": ["commons-170480470#shop-windows-07/the-alma-148"],
       "name": "Norwich Street",
       "category": "residential",
       "description": "Terraced rows are common around Norwich Street. The mapped blocks contain 9 residential footprints between them.",
@@ -2479,7 +2482,7 @@
     "type": "Feature",
     "id": "B690-U2",
     "properties": {
-      "photoViews": ["commons-198940290#courts/ct06","commons-198940290#courts/ct06-4x"],
+      "photoViews": ["commons-198940290#courts/ct06","commons-198940290#courts/ct06-4x","ref-874ae6cdbb4d9ee1#shop-windows-07/gails-566","ref-874ae6cdbb4d9ee1#shop-windows-07/tesco-express-565"],
       "name": "Station Square and Station Place · 1",
       "category": "residential",
       "group": "Station Square and Station Place",
@@ -2564,7 +2567,7 @@
     "type": "Feature",
     "id": "B690-U6",
     "properties": {
-      "photoViews": ["commons-107248374#photo-first/p065","commons-127936441#photo-first/p039","commons-127936441#regional-second/p039","commons-127936441#regional-second/p039-heads","commons-13067649#horizon/outer-1x","commons-13067649#horizon/outer-4x","commons-13067649#horizon/photowest","commons-13067649#horizon/play-station-1x","commons-13067649#horizon/play-station-4x","commons-13067649#horizon/player-station","commons-13067649#horizon/station-1x","commons-13067649#horizon/station-4x","commons-13067649#horizon/walk-east-1x","commons-13067649#horizon/walk-west-1x","commons-13067649#horizon/walk-west-4x","commons-135640277#photo-first/p072","commons-135640277#regional-second/p072","commons-136386038#shop-windows-06/sainsburys-local-564","commons-158874565#shop-windows-06/greggs-561","commons-163327321#horizon/photowest-support","commons-164785255#horizon/photosquare","commons-170119122#horizon/photosquare-support","geograph-5241975#pilot/station-2017","geograph-7447122#pilot/station-2023"],
+      "photoViews": ["commons-107248374#photo-first/p065","commons-127936441#photo-first/p039","commons-127936441#regional-second/p039","commons-127936441#regional-second/p039-heads","commons-13067649#horizon/outer-1x","commons-13067649#horizon/outer-4x","commons-13067649#horizon/photowest","commons-13067649#horizon/play-station-1x","commons-13067649#horizon/play-station-4x","commons-13067649#horizon/player-station","commons-13067649#horizon/station-1x","commons-13067649#horizon/station-4x","commons-13067649#horizon/walk-east-1x","commons-13067649#horizon/walk-west-1x","commons-13067649#horizon/walk-west-4x","commons-135640277#photo-first/p072","commons-135640277#regional-second/p072","commons-136386038#shop-windows-06/sainsburys-local-564","commons-141323340#shop-windows-07/the-old-ticket-office-569","commons-158480681#shop-windows-07/station-tavern-568","commons-158874565#shop-windows-06/greggs-561","commons-163327321#horizon/photowest-support","commons-164785255#horizon/photosquare","commons-170119122#horizon/photosquare-support","geograph-5241975#pilot/station-2017","geograph-7447122#pilot/station-2023","ref-674ed2529c63f591#shop-windows-07/chill-2-cafe-bar-567","ref-f3c6075a71b7b718#shop-windows-07/subway-570"],
       "name": "Cambridge railway station · 1",
       "category": "transport",
       "group": "Cambridge railway station",
@@ -2618,6 +2621,7 @@
     "type": "Feature",
     "id": "B690-U8",
     "properties": {
+      "photoViews": ["commons-158480681#shop-windows-07/station-tavern-568","ref-674ed2529c63f591#shop-windows-07/chill-2-cafe-bar-567"],
       "name": "Cambridge Cyclepoint and ibis hotel",
       "category": "transport",
       "description": "Cambridge Cyclepoint shares its building with the ibis hotel, cafés and shops.",
@@ -2980,7 +2984,7 @@
     "type": "Feature",
     "id": "B702",
     "properties": {
-      "photoViews": ["commons-152380710#streets-k/kx11","commons-152380710#streets-k/kx11-4x"],
+      "photoViews": ["commons-152380710#shop-windows-07/the-panton-arms-149","commons-152380710#streets-k/kx11","commons-152380710#streets-k/kx11-4x"],
       "name": "St Eligius Street",
       "category": "residential",
       "description": "Houses and terraces on St Eligius Street sit near a church and Sunday school.",
@@ -3191,7 +3195,7 @@
     "type": "Feature",
     "id": "B709-U2",
     "properties": {
-      "photoViews": ["commons-164723568#regional-second/albert","commons-164723568#regional-second/albert-4x"],
+      "photoViews": ["commons-164723568#regional-second/albert","commons-164723568#regional-second/albert-4x","commons-165785193#shop-windows-07/costa-coffee-571","commons-165785193#shop-windows-07/mina-steakhouse-572"],
       "name": "Hills Road and Brookgate frontage",
       "category": "retail",
       "description": "The Hills Road restaurant and adjacent Aston House on Brookgate. Aston House’s exact use needs checking.",
@@ -3629,7 +3633,7 @@
     "type": "Feature",
     "id": "B722",
     "properties": {
-      "photoViews": ["commons-168714297#architecture/v-derby","commons-168714297#architecture/v-derby-4x","commons-168714297#architecture/v-derby-yard","commons-170119171#courts/ct10","commons-170119171#courts/ct10-4x"],
+      "photoViews": ["commons-133456186#shop-windows-07/co-op-573","commons-165785193#shop-windows-07/costa-coffee-571","commons-168714297#architecture/v-derby","commons-168714297#architecture/v-derby-4x","commons-168714297#architecture/v-derby-yard","commons-170119171#courts/ct10","commons-170119171#courts/ct10-4x"],
       "name": "Brookgate · Hills Road",
       "category": "residential",
       "buildings": {

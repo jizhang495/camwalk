@@ -1,0 +1,44 @@
+{
+  "id": "ref-674ed2529c63f591",
+  "url": "https://www.philipwattsinteriors.com/02-chill-cambridge.html",
+  "views": {
+    "shop-windows-07/chill-2-cafe-bar-567": {
+      "name": "Chill#2 Café & Bar, 2 Station Square",
+      "targets": [
+        "w317744426"
+      ],
+      "cameraBlock": "B690-U6",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The design archive shows the coffee shop and the adjacent hotel lobby. The shop windows and room depth are estimated.",
+      "camera": {
+        "pos": [1358.52,1013.8],
+        "view": [1362.08,1006.1],
+        "heading": 24.81287860356099,
+        "pitch": 0.048,
+        "vfov": 60.65969785035037,
+        "zoom": 1.311553738481774,
+        "viewSize": [900,620],
+        "eyeY": 12.388749930858618
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c8759a3f12a25124f35ef629d4057ea424315f69082a1c71f388850bd36b4d76",
+          "absoluteEye": 12.388749930858618,
+          "at": "2026-12-31T00:33:41.877Z"
+        },
+        {
+          "version": "after",
+          "sha256": "5f94d5cc542ade60c832025e56a49b2474e41cae4f9766e150da986becf4483c",
+          "absoluteEye": 12.388749930858618,
+          "at": "2026-12-31T00:40:08.545Z"
+        }
+      ],
+      "review": {
+        "observation": "The café continues into the hotel lobby behind the two rows of windows. The mixed textiles and wall art follow the designer’s description. The window stools, lighting, coffee counter and bar positions are estimates."
+      }
+    }
+  }
+}

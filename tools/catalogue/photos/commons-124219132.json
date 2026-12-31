@@ -217,6 +217,44 @@
       "review": {
         "observation": "The second arch serves the public, beside a raised serving hatch. The kitchen pass, window seating and closed glazed leaves are estimated."
       }
+    },
+    "shop-windows-07/m-s-foodhall-218": {
+      "name": "M&S Foodhall, 6–11 Market Hill",
+      "targets": [
+        "w229680560"
+      ],
+      "cameraBlock": "B516",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The photograph of No. 12 shows the pier at the north end of the M&S frontage and part of a cash machine. The camera looks along the shop and does not establish the food hall entrance bay.",
+      "camera": {
+        "pos": [125.5,-187.6],
+        "view": [135.69902240023467,-183.47932747242496],
+        "heading": 112,
+        "pitch": 0.055,
+        "vfov": 68,
+        "zoom": 1.137609042464051,
+        "viewSize": [1280,720],
+        "eyeY": 5.343476044535637
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d02d78810231fa6dfa1d53691be74e3dcf95003bb8fd02b7730361dc4d706018",
+          "absoluteEye": 5.343476044535637,
+          "at": "2026-12-31T00:33:04.468Z"
+        },
+        {
+          "version": "after",
+          "sha256": "e42fa2a07b4d395874ca47e50bdbdd7d15c33adc019a1ebb2bf3f08c59e87744",
+          "absoluteEye": 5.343476044535637,
+          "at": "2026-12-31T00:42:14.394Z"
+        }
+      ],
+      "review": {
+        "observation": "The December 2024 accessibility survey confirms a recessed or sheltered 1.35 m double entrance marked M&S FOODHALL, with groceries ahead and escalators to the left. The exact bay, flower tables, produce, till positions and visible depth are estimated. The existing cash machine and upper façades remain. Sidney Street is a separate frontage."
+      }
     }
   }
 }

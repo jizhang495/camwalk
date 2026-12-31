@@ -1,4 +1,6 @@
+import { cashMachineFace } from './cashMachine'
 import type { Kit } from './kit'
+import { marketHillFoodhall } from './blocks/marketHillFoodhall'
 import { mannequin } from './blocks/shopDisplays'
 import { flat, panel as wall } from './regional/homeFinish'
 import { ellipse, panel, strip } from './regional/millPanels'
@@ -27,38 +29,7 @@ function pier(k: Kit, x: number, w: number) {
 function cashMachine(k: Kit, x: number, w: number) {
   k.box(x, 1.19, 0.051, w, 2.52, 0.092, 'enamel:#4c4d48')
   k.box(x, 0.097, 0.082, w, 0.253, 0.131, frame)
-  k.box(x, 1.42, 0.116, 1.063, 1.436, 0.062, 'enamel:#161719')
-  k.box(x, 1.241, 0.154, 0.893, 0.98, 0.057, '#bcb7ae')
-  k.box(x, 1.662, 0.202, 0.873, 0.092, 0.13, steel)
-  k.box(x, 1.617, 0.195, 0.735, 0.014, 0.082, 'light:#fff2d0')
-  k.sign(x, 1.988, 0.154, 0.456, 0.175, 'M&S', 'transparent', cream, 0, {
-    font: 'Arial,sans-serif',
-    border: false,
-    weight: 500,
-    height: 0.98,
-  })
-  k.sign(x, 1.821, 0.154, 0.619, 0.093, 'FREE CASH', 'transparent', cream, 0, {
-    font: 'Arial,sans-serif',
-    border: false,
-    tracking: 0.048,
-  })
-  k.box(x - 0.062, 1.375, 0.188, 0.548, 0.389, 0.048, '#45464b')
-  panel(k, x - 0.062, 1.375, 0.214, 0.495, 0.329, 'glass:#685e88')
-  for (let i = 0; i < 4; i++) {
-    for (const s of [-1, 1]) k.box(x - 0.062 + s * 0.306, 1.261 + i * 0.075, 0.202, 0.04, 0.032, 0.046, steel)
-    panel(k, x - 0.065, 1.452 - 0.048 * i, 0.217, i ? 0.236 : 0.337, 0.013, '#f4e4ba')
-  }
-  k.box(x + 0.344, 1.264, 0.207, 0.119, 0.064, 0.06, '#1f3026')
-  panel(k, x + 0.344, 1.277, 0.24, 0.082, 0.01, '#96d551')
-  for (const y of [0.829, 1.088]) {
-    k.box(x, y, 0.196, 0.679, 0.069, 0.071, steel)
-    panel(k, x, y + 0.012, 0.233, 0.584, 0.02, black)
-  }
-  k.box(x, 0.981, 0.218, 0.398, 0.069, 0.172, '#807c73', 0.19)
-  for (const s of [-1, 1]) k.box(x + s * 0.19, 1.023, 0.231, 0.025, 0.109, 0.156, steel)
-  for (let i = -1; i <= 1; i++)
-    for (let j = -1; j <= 1; j++)
-      k.box(x + i * 0.072, 1.02 - j * 0.009, 0.224 + j * 0.048, 0.055, 0.011, 0.033, '#d4cfc2', 0.19)
+  cashMachineFace(k, x, 'M&S')
 }
 
 // Two short exposed tubes return to round fixings on the last stone pier.
@@ -82,7 +53,15 @@ function fascia(k: Kit, section: number, w: number) {
   k.box(mid, 3.376, 0.167, b - a, 0.067, 0.277, black)
   k.box(mid, head, 0.164, b - a, 0.072, 0.314, 'metal:#d8d5c8')
   k.box(mid, head - 0.033, 0.157, b - a, 0.029, 0.289, black)
-  if (section !== 2)
+  if (section === 0)
+    k.sign(w / 2, 2.911, 0.28, 5.92, 0.682, 'M&S FOODHALL', 'transparent', '#ffffff', 0, {
+      font: 'Arial,sans-serif',
+      weight: 600,
+      border: false,
+      tracking: 0.032,
+      raised: true,
+    })
+  else if (section === 1)
     k.sign(w / 2, 2.911, 0.28, 2.328, 0.748, 'M&S', 'transparent', '#ffffff', 0, {
       font: 'Arial,sans-serif',
       weight: 600,
@@ -125,7 +104,7 @@ function knitwear(k: Kit, x: number, w: number, colour: number) {
 
 function figures(k: Kit, x: number, w: number, dark: boolean) {
   for (const s of [-1, 1]) {
-    const u = x + s * w * (dark ? 0.157 : 0.187),
+    const u = x + s * w * (dark ? 0.157 : 0.224),
       base = s < 0 ? 0.372 : 0.469,
       dress = s > 0 === dark
     k.box(u, (base + 0.254) / 2, 0.155, 0.806, base - 0.254, 0.272, dark ? '#98785e' : '#dac6ab')
@@ -237,8 +216,8 @@ function food(k: Kit, x: number, w: number) {
 function display(k: Kit, left: number, right: number, section: number, i: number) {
   const x = (left + right) / 2,
     w = right - left
-  const tint = section === 2 ? '#656555' : section === 0 ? '#cdb79e' : '#a6b8b7'
-  wall(k, left, right, 0.208, head, 0.028, flat(tint), 0, 0.482, 1.869)
+  if (section !== 0)
+    wall(k, left, right, 0.208, head, 0.028, flat(section === 2 ? '#656555' : '#a6b8b7'), 0, 0.482, 1.869)
   k.box(x, 0.086, 0.142, w, 0.296, 0.275, frame)
   k.box(x, 0.237, 0.161, w, 0.036, 0.323, 'metal:#dedbd0')
   k.box(x, 2.357, 0.142, w, 0.124, 0.276, black)
@@ -258,18 +237,19 @@ function display(k: Kit, left: number, right: number, section: number, i: number
 }
 
 // Market awnings obscure the middle of the shop in the dated views.
-// Keep the existing 4 / 3 / 2 bay rhythm and the two fascia signs.
-// The stock is illustrative. No entrance is mapped on these three edges.
+// Flank the estimated entrance under the north sign with the existing
+// displays. Keep the other two ranges and the cash machine in place.
 export function marketHillDisplays(k: Kit, section: number, w: number) {
   fascia(k, section, w)
+  if (section === 0) k.at(w / 2, 0.072, 0, 0, () => marketHillFoodhall(k))
   const count = 4 - section
   for (let i = 0; i < count; i++) {
     const left = (w * i) / count,
       right = (w * (i + 1)) / count
     const first = section === 0 && i === 0,
       last = section === 2 && i === count - 1
-    const a = left + (first ? 0.531 : 0.063),
-      b = right - (last ? 0.581 : 0.063)
+    const a = left + (first ? 0.531 : section === 0 && i === 2 ? 1.435 : 0.063),
+      b = right - (last ? 0.581 : section === 0 && i === 1 ? 1.435 : 0.063)
     if (first) {
       pier(k, 0.264, 0.478)
       k.box(a - 0.026, 1.198, 0.109, 0.055, 2.454, 0.203, frame)
@@ -277,6 +257,7 @@ export function marketHillDisplays(k: Kit, section: number, w: number) {
     } else {
       display(k, a, b, section, i)
     }
+    if (section === 0 && i === 1) continue
     if (last) {
       pier(k, w - 0.292, 0.523)
       k.box(b + 0.017, 1.198, 0.109, 0.043, 2.454, 0.203, frame)

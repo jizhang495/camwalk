@@ -5,6 +5,8 @@ import { on } from '../regional/groveParts'
 import { chimney, deck, gutter, onSite, pipe, sash, wall, type Opening } from '../regional/hillsVillas'
 import { black, foot, side } from '../regional/pantonSouthParts'
 import { pantileUV, pitched, sheet, type P3 } from '../regional/placeParts'
+import { pubTable } from '../regional/russellPub'
+import { pumps } from './millRoadTaprooms'
 import type { BuildingDetail } from './types'
 
 // The Panton Arms. The yard front, spring 2022: https://www.thepantonarms.co.uk/
@@ -17,7 +19,8 @@ import type { BuildingDetail } from './types'
 // Eaves, ridges and the width of each range: Environment Agency 1 m lidar,
 // December 2019. The sizes of the yard windows are scaled from the photographs.
 // The wall to Coronation Street and the rear of the east range are estimated.
-const paint = 'paintedStock:#eaedef',
+const glass = 'plateGlass:#abc3c8',
+  paint = 'paintedStock:#eaedef',
   slate = 'slate:#87848a',
   tile = 'pantile:#b77e68',
   board = '#163d34',
@@ -29,7 +32,7 @@ const eaves = 5.35,
 const [house, east, deep, lean] = [18, 25.42, 8.93, 9.93]
 
 const small = (x: number, y: number, w: number, h: number, across: number): Opening => ({
-  ...sash(x, y, w, h, { panes: [across, 3] }),
+  ...sash(x, y, w, h, { panes: [across, 3], glass }),
   sill: black,
 })
 const upper = (x: number) => sash(x, 3.6, 1, 1.3, { panes: [2, 2], sill: black })
@@ -112,7 +115,7 @@ function lantern(k: Kit, x: number, y: number) {
 
 function westGable(k: Kit, base: number) {
   side(k, [0, 0], [0, deep], [base, eaves], paint, {
-    openings: () => [sash(3.65, 0.77, 1.06, 1.36, { panes: [2, 2], blind: 0.88, sill: black })],
+    openings: () => [sash(3.65, 0.77, 1.06, 1.36, { panes: [2, 2], blind: 0.43, glass, sill: black })],
   })
   on(k, [0, 0], [0, deep], (w) => {
     k.box(w / 2, base / 2 + 0.15, 0.015, w, 0.3 - base, 0.05, black)
@@ -123,6 +126,11 @@ function westGable(k: Kit, base: number) {
       raised: true,
       border: false,
     })
+    // The higher brewery lettering and dish are still visible in
+    // https://www.geograph.org.uk/photo/7798671.
+    k.sign(w / 2, 6.662, 0.076, 2.461, 0.277, 'GREENE KING', 'transparent', board, 0, { border: false })
+    k.rod(7.8, 3.801, 0.032, 7.8, 4.609, 0.514, 0.029, black, 6)
+    k.cyl(7.8, 4.513, 0.489, 0.32, 0.293, 0.067, 'metal:#55545a', 12, 1.06, 0.54)
     k.box(4.15, 3.18, 0.03, 7.05, 0.03, 0.05, black)
     for (const x of [1.05, 3.5, 5.35, 7.25]) basket(k, x, 2.63, x < 4 ? '#8951a1' : '#c63c50')
   })
@@ -154,7 +162,7 @@ function yardFront(k: Kit, base: number) {
           frame: black,
           lining: '#514f49',
           sill: black,
-          glass: 'glass:#28333a',
+          glass,
         }),
         { ...upper(2.1), blind: 0.47, glass: 'glass:#24303a' },
         upper(6),
@@ -187,7 +195,7 @@ function yardFront(k: Kit, base: number) {
   on(k, [8.7, lean], [20.42, lean], (w) => {
     wall(k, [0, w, base, 2.4], paint, [
       ...[1.5, 3.7, 5.9].map((x) => small(x, 0.95, 1.7, 1.15, 5)),
-      { ...sash(8.6, 0.08, 1.9, 2.02, { panes: [4, 4] }), sill: undefined },
+      { ...sash(8.6, 0.08, 1.9, 2.02, { panes: [4, 4], glass }), sill: undefined },
       small(10.7, 0.95, 1.2, 1.15, 4),
     ])
     k.box(w / 2, base / 2 + 0.12, 0.015, w, 0.25 - base, 0.05, black)
@@ -233,6 +241,65 @@ function stack(k: Kit, at: Vec2, size: Vec2, levels: Vec2, clay: string) {
   }
 }
 
+function hearth(k: Kit) {
+  const w = 1.42,
+    d = 0.78,
+    h = 2.73,
+    ivory = '#f4e8c9',
+    brass = 'metal:#b49050'
+
+  const z = 0.182
+  k.box(0, h / 2, z / 2 - d * 0.25, w, h, d * 0.5 + z, 'brick:#916145')
+  k.box(0, 0.044, 0.052, w, 0.088, d - 0.112, black)
+  k.box(0, 0.49, z + 0.022, 1.103, 0.836, 0.055, black)
+  for (const s of [-1, 1]) k.box(s * 0.595, 0.54, z + 0.019, 0.109, 0.943, 0.098, '#4f3223')
+  k.box(0, 0.981, z + 0.029, 1.289, 0.148, 0.093, '#4f3223')
+  k.box(0, 1.09, z, 1.435, 0.079, 0.216, '#784e34')
+  k.box(0, 0.176, z + 0.067, 0.76, 0.142, 0.106, '#383235')
+  for (let j = -2; j <= 2; j++)
+    k.box(j * 0.119, 0.286, z + 0.062, 0.07, 0.109, 0.088, '!#d06430', 0, 0, j * 0.207)
+  k.cyl(0, 1.678, z + 0.022, 0.268, 0.268, 0.065, brass, 16, Math.PI / 2)
+  k.cyl(0, 1.678, z + 0.059, 0.235, 0.235, 0.014, ivory, 16, Math.PI / 2)
+  k.box(0, 1.767, z + 0.068, 0.014, 0.185, 0.011, black)
+  k.box(-0.054, 1.703, z + 0.069, 0.137, 0.019, 0.012, black, 0, 0, -0.399)
+}
+
+// The snug to Panton Street, hatch and rear bar follow the description in
+// https://pintsandpubs.wordpress.com/2017/02/08/cambridge-pubs-panton-arms/.
+// Keep the small-paned lights of the yard, west and north walls in one shell.
+function bars(k: Kit) {
+  const timber = '#61432f'
+  // Floors meet at the lean-to and continue into the east range below the
+  // glass canopy. The lower soffit follows the underside of the pantiles.
+  k.box(east / 2, -0.031, deep / 2, east - 0.16, 0.062, deep - 0.16, '#947158')
+  k.box(east / 2, 2.768, deep / 2, east - 0.2, 0.076, deep - 0.2, '#e5d6ba')
+  k.box(14.566, -0.031, 9.331, 11.708, 0.062, 0.98, '#947158')
+  k.box(14.566, 2.247, 9.31, 11.71, 0.088, 1.04, '#e5d6ba')
+  k.box(14.566, 2.5, 8.797, 11.71, 0.495, 0.075, '#eee3ca')
+  k.box(22.89, -0.031, 11.995, 4.93, 0.062, 6.29, '#947158')
+  k.box(22.89, 2.768, 11.975, 4.93, 0.076, 6.29, '#e5d6ba')
+  // The brick chimney breast is directly below the western stack.
+  k.at(0.451, 0, 5.9, Math.PI / 2, () => hearth(k))
+  k.at(1.47, 0, 4.035, Math.PI / 2, () => pubTable(k, true, '#41604c'))
+  k.at(3.224, 0, 7.255, 0, () => pubTable(k))
+  k.at(4.603, 0, 2.164, 0, () => pubTable(k))
+  // Serving hatch in the partition between the snug and bar.
+  const x = 6.239
+  k.box(x, 0.514, 5.048, 0.163, 1.028, 5.504, timber)
+  k.box(x, 2.499, 5.048, 0.163, 0.464, 5.504, '#dfc59b')
+  for (const z of [3.051, 7.045]) k.box(x, 1.643, z, 0.163, 1.287, 1.51, '#dfc59b')
+  k.box(x, 1.045, 5.048, 0.522, 0.077, 2.505, '#996542')
+  for (const z of [4.089, 4.393, 4.697]) k.cyl(x, 1.268, z, 0.03, 0.043, 0.388, 'metal:#bf9d54', 7)
+  k.at(12.38, 0, 3.671, 0, () => pumps(k, 6.83, timber, 4))
+  for (const u of [9.934, 12.587, 15.327, 18.924]) {
+    k.at(u, 0, 7.947, 0, () => pubTable(k))
+    k.box(u, 2.592, 4.418, 0.14, 0.273, 8.579, timber)
+  }
+  // Garden room through the east pair of French doors.
+  for (const z of [4.672, 8.187, 12.964]) k.at(24.958, 0, z, -Math.PI / 2, () => pubTable(k, true, '#41604c'))
+  for (const z of [1.669, 6.557]) k.at(19.935, 0, z, 0, () => pubTable(k))
+}
+
 const model: BuildingDetail = {
   id: 'w172029720',
   name: 'The Panton Arms',
@@ -247,10 +314,11 @@ const model: BuildingDetail = {
     const base = foot(k)
     onSite(k, p[7], p[6], () => {
       yardFront(k, base)
+      k.at(0, 0.059, 0, 0, () => bars(k))
       // Coronation Street, from the east end
       side(k, [east, 0], [0, 0], [base, low], paint, {
         openings: () =>
-          [3, 9.6, 12.8, 16.2, 21.4].map((x) => sash(x, 1, 1.05, 1.5, { panes: [2, 2], sill: black })),
+          [3, 9.6, 12.8, 16.2, 21.4].map((x) => sash(x, 1, 1.05, 1.5, { panes: [2, 2], glass, sill: black })),
       })
       side(k, [house, 0], [0, 0], [low, eaves], paint, { openings: () => [2.6, 6, 9.4, 14].map(upper) })
       on(k, [east, 0], [0, 0], (w) => k.box(w / 2, base / 2 + 0.15, 0.015, w, 0.3 - base, 0.05, black))
@@ -295,7 +363,7 @@ const model: BuildingDetail = {
       side(k, [l, front], [east, front], [base, 2.95], paint)
       side(k, [l, lean], [l, front], [base, 2.95], paint, {
         openings: () => [
-          { ...sash(1.4, 0.08, 1.7, 2.02, { panes: [4, 4] }), sill: undefined },
+          { ...sash(1.4, 0.08, 1.7, 2.02, { panes: [4, 4], glass }), sill: undefined },
           small(3.8, 0.95, 1.7, 1.15, 5),
         ],
       })

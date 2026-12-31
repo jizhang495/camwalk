@@ -1,6 +1,8 @@
+import { region } from '../../geo/region'
 import type { Kit } from '../kit'
 import { arcade, bronze, limestone, pane, rail, recessed } from '../regional/stationCourts'
 import { courtDoors, face, jamb, soffit } from '../regional/stationSquareFacades'
+import { gails } from './stationCourtRooms'
 import { near } from './regionalDetails'
 import type { BuildingDetail } from './types'
 
@@ -19,89 +21,6 @@ const brick = 'stock:#be9574',
   plinth = 7.04,
   terrace = 22.34,
   top = 28.4
-
-// Low joinery behind the window, separate from the exterior seating.
-// The survey photographs on p.8 show timber tables, a long glazed case
-// of pastries and pale walls. Individual displays are representative.
-function bakeryWindow(k: Kit, x: number, w: number, counter: boolean) {
-  const wood = '#a86a42',
-    oak = '#dcaa72'
-  const width = Math.min(2.6, w - 0.28)
-  // White pendant shades behind the red band.
-  for (const side of [-1, 1]) {
-    const u = x + side * width * 0.391
-    const level = counter ? 2.061 : 2.18
-    face(k, u, (level + 3.4) / 2, -0.493, 0.021, 3.4 - level, bronze)
-    // Two visible folds and the warm underside of the shade.
-    const tip: [number, number, number] = [u, level, -0.322]
-    const cap: [number, number, number] = [u, level + 0.154, -0.442]
-    for (const s of [-1, 1]) {
-      const rim: [number, number, number] = [u + s * 0.181, level, -0.492]
-      const edge: [number, number, number] = [u + s * 0.051, level + 0.154, -0.492]
-      k.tri(tip, rim, cap, '#f2e6d7')
-      k.tri(rim, edge, cap, '#f2e6d7')
-      k.tri(tip, [u, level - 0.042, -0.642], rim, '#fff1be')
-    }
-    face(k, u, level + 0.174, -0.497, 0.08, 0.047, bronze)
-  }
-  if (counter) {
-    face(k, x, 0.461, -0.436, width, 0.816, wood)
-    for (let i = -10; i <= 10; i++) face(k, x + (i * width) / 22, 0.505, -0.429, 0.013, 0.57, '#765131')
-    face(k, x, 0.112, -0.412, width, 0.215, bronze)
-    face(k, x, 0.818, -0.384, width, 0.042, rail)
-    k.box(x, 1.115, -0.275, width, 0.569, 0.014, 'plateGlass:#bbbac5')
-    for (let j = 1; j <= 2; j++) {
-      const y = 0.518 + j * 0.33
-      soffit(k, x, y, -0.526, width, 0.442, oak)
-      face(k, x, y, -0.299, width, 0.056, oak)
-      for (let i = 0; i < 7; i++) {
-        const u = x + ((i - 3) * width) / 7
-        const z = -0.382 - (i % 3) * 0.023
-        const r = width * (i % 2 ? 0.052 : 0.046)
-        const crust = (i + j) % 3 ? '#cc7732' : '#9e4d24'
-        const h = (i + j) % 2 ? 0.124 : 0.101
-        // Rounded crusts with a darker cut end and a flour-dusted ridge.
-        const roll = (angle: number, back: boolean): [number, number, number] => [
-          u + r * Math.cos(angle),
-          y + 0.025 + h * Math.sin(angle),
-          z - (back ? 0.196 : 0),
-        ]
-        for (let n = 0; n < 4; n++) {
-          const a = (n * Math.PI) / 4,
-            b = ((n + 1) * Math.PI) / 4
-          const top = n === 1 || n === 2 ? '#e6a957' : crust
-          k.tri([u, y + 0.025, z], roll(a, false), roll(b, false), crust)
-          k.tri(roll(a, false), roll(a, true), roll(b, true), top)
-          k.tri(roll(a, false), roll(b, true), roll(b, false), top)
-        }
-        if (i % 3 === 0) face(k, u, y + 0.063, z + 0.031, 0.138, 0.094, '#f7e8c4')
-      }
-    }
-    for (const s of [-1, 1]) {
-      jamb(k, x + (s * width) / 2, 0.722, -0.518, 0.445, 1.344, wood)
-      face(k, x + (s * width) / 2, 1.104, -0.286, 0.043, 0.558, bronze)
-    }
-    face(k, x, 1.396, -0.29, width, 0.026, bronze)
-    return
-  }
-  soffit(k, x, 0.776, -0.528, width, 0.403, oak)
-  face(k, x, 0.743, -0.322, width, 0.069, wood)
-  for (const s of [-1, 1]) {
-    face(k, x + s * width * 0.388, 0.38, -0.419, 0.073, 0.764, wood)
-    const u = x + s * width * 0.219
-    for (const side of [-1, 1]) face(k, u + side * 0.164, 0.461, -0.272, 0.035, 0.871, wood)
-    face(k, u, 0.832, -0.266, 0.39, 0.119, oak)
-    face(k, u, 0.466, -0.259, 0.398, 0.054, wood)
-    soffit(k, u, 0.49, -0.455, 0.394, 0.388, oak)
-    face(k, u, 0.84, -0.47, 0.106, 0.112, '#fff1df')
-    face(k, u, 0.905, -0.464, 0.127, 0.026, wood)
-    for (const side of [-1, 1]) {
-      jamb(k, u + side * 0.164, 0.463, -0.289, 0.037, 0.87, wood)
-      face(k, u + side * 0.164, 0.238, -0.615, 0.036, 0.482, wood)
-      jamb(k, u + side * 0.164, 0.457, -0.455, 0.365, 0.055, wood)
-    }
-  }
-}
 
 // Bidwells p.7 separates the stair and lift core from the bakery. The
 // lift, letterboxes and oak lining are an interpretation of the hall
@@ -148,15 +67,7 @@ function residentialHall(k: Kit, x: number, w: number) {
   face(k, x, 3.071, -1.547, w, 0.051, '#fff2ce')
 }
 
-function plinthBay(
-  k: Kit,
-  x: number,
-  w: number,
-  shop: boolean,
-  bakeryDoor: boolean,
-  lobbyDoor: boolean,
-  counter: boolean
-) {
+function plinthBay(k: Kit, x: number, w: number, shop: boolean, bakeryDoor: boolean, lobbyDoor: boolean) {
   const clear = w - (w > 3 ? 1.017 : 0.76)
   const inner = clear - 0.128
   const door = lobbyDoor || bakeryDoor
@@ -179,8 +90,6 @@ function plinthBay(
   face(k, x, 3.641, -0.202, clear, 0.598, bronzeBand)
   face(k, x, 3.337, -0.2, clear, 0.048, rail)
   if (shop) {
-    k.box(x, 1.696, -0.754, inner, 3.38, 0.091, 'cafeWindow:#695843')
-    if (!door && clear > 1.64) bakeryWindow(k, x, inner, counter)
     if (!bakeryDoor) face(k, x, 2.55, -0.213, inner, 0.178, '#cf1625')
   } else if (lobbyDoor) residentialHall(k, x, inner)
   else {
@@ -305,8 +214,15 @@ function apartments(k: Kit, w: number, front: boolean, west: boolean) {
   soffit(k, 0, 28.46, -0.356, w + 0.056, 0.89, bronze)
 }
 
+const id = 'w1113723206'
+const ring = recessed(region.buildings.find((b) => b.id === id)!, penthouse)
 const model: BuildingDetail = {
-  id: 'w1113723206',
+  id,
+  shopOpenings: [
+    ...[9, 0, 1, 2, 3, 4, 5, 6].map((i) => ({ from: ring[i], to: ring[(i + 1) % ring.length], head: 3.35 })),
+    { from: ring[7], to: ring[8], span: [0, 0.38], head: 3.35 },
+    { from: ring[8], to: ring[9], span: [0.62, 1], head: 3.35 },
+  ],
   name: '3 Station Square',
   aliases: [
     'Three Station Square',
@@ -344,24 +260,16 @@ const model: BuildingDetail = {
       k.tri(point(ring[j]), point(backing[j]), point(backing[i]), limestone)
     }
     arcade(k, f, depth, plinth, terrace, (a, w) => {
-      const east = near(a, 1287.4, 1144.9),
-        south = near(a, 1273.6, 1153.9)
+      const east = near(a, 1287.4, 1144.9)
       const lobby = near(a, 1289.3, 1128.7),
         west = near(a, 1277.2, 1136.8)
       const count = Math.max(1, Math.round(w / 4.73)),
         step = w / count
       for (let i = 0; i < count; i++) {
         const shop = (!west && !lobby) || (west && i === count - 1) || (lobby && i === 0)
-        plinthBay(
-          k,
-          (i + 0.5) * step - w / 2,
-          step,
-          shop,
-          east && i === 1,
-          lobby && i === 1,
-          (east && i === 0) || (south && i % 2 === 1)
-        )
+        plinthBay(k, (i + 0.5) * step - w / 2, step, shop, east && i === 1, lobby && i === 1)
       }
+      if (east) k.at(0, 0.023, 0, 0, () => gails(k))
       apartments(k, w, east, west)
     })
   },

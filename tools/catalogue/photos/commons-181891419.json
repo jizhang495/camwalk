@@ -1,0 +1,93 @@
+{
+  "id": "commons-181891419",
+  "url": "https://commons.wikimedia.org/wiki/File:Pureseoul_(Petty_Cury)_-_geograph.org.uk_-_8212149.jpg",
+  "page": 181891419,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8212149"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2025-10-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "4279f09108a3d32e30bbb6931cc5c54b874c3d0057a92c5b09aaedfd7081b041",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Pureseoul_%28Petty_Cury%29_-_geograph.org.uk_-_8212149.jpg/960px-Pureseoul_%28Petty_Cury%29_-_geograph.org.uk_-_8212149.jpg",
+  "width": 960,
+  "height": 1195,
+  "views": {
+    "shop-windows-07/pureseoul-202": {
+      "name": "PURESEOUL, 12 Petty Cury",
+      "targets": [
+        "w40937938"
+      ],
+      "cameraBlock": "B516",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The October 2025 view shows a pale projecting surround, lit lettering and display trays behind the window. The Clarks display is on the left.",
+      "camera": {
+        "pos": [215.14,-138.62],
+        "view": [217.83,-134.48],
+        "heading": 146.98586255865723,
+        "pitch": 0.09,
+        "vfov": 81.40044872619067,
+        "zoom": 0.8920928581565218,
+        "viewSize": [960,1195],
+        "eyeY": 5.308000011444092
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "73e80ec9502c2694dc65427b886e4e5e0f6cc82013e56de5696bb66a2d5bfa83",
+          "absoluteEye": 5.308000011444092,
+          "at": "2026-12-31T00:36:49.587Z"
+        },
+        {
+          "version": "after",
+          "sha256": "515415abcbcd4946dd040efed870e2575c70504cb79812aabf94a90d8ac197f8",
+          "absoluteEye": 5.308000011444092,
+          "at": "2026-12-31T00:39:19.968Z"
+        }
+      ],
+      "review": {
+        "observation": "The October 2025 photograph shows three tester drums and a white wave on the left, a low blue plinth to the right, a dark entrance mat and an island inside. The closed glass doors and rear layout are estimated."
+      }
+    },
+    "shop-windows-07/clarks-203": {
+      "name": "Clarks, 13 Petty Cury",
+      "targets": [
+        "w40937938"
+      ],
+      "cameraBlock": "B516",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The Clarks display is at the extreme left of the October 2025 view of PURESEOUL. Most of the shop is outside the frame.",
+      "camera": {
+        "pos": [224.396,-141.994],
+        "view": [225.471,-137.085],
+        "heading": 167.64803437180888,
+        "pitch": 0.055,
+        "vfov": 83.59395366122178,
+        "zoom": 0.8582996717415861,
+        "viewSize": [900,620],
+        "eyeY": 5.205074976086617
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0a132424e7c185d306f70513ea4deb72991e20d1a3ee27825429cedcb9c1091a",
+          "absoluteEye": 5.205074976086617,
+          "at": "2026-12-31T00:32:43.619Z"
+        },
+        {
+          "version": "after",
+          "sha256": "d6600a37339636c686b40475cc7e07d1b53666658d3621477d7800c23d5eb262",
+          "absoluteEye": 5.205074976086617,
+          "at": "2026-12-31T00:39:21.647Z"
+        }
+      ],
+      "review": {
+        "observation": "Both window bays share one shoe shop, with the existing doorway in the eastern bay. The red plinths and boots follow the edge of the October 2025 photograph at https://www.geograph.org.uk/photo/8212149. The rear wall shoes, boxes and fitting seats are estimates."
+      }
+    }
+  }
+}

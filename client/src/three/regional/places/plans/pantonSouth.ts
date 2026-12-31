@@ -76,13 +76,8 @@ export const church: { wall: [Vec2, Vec2][]; north: [Vec2, Vec2]; gate: [Vec2, V
   ],
 }
 
-/** Ends of the front of The Alma, from the left. */
-export const alma: [Vec2, Vec2] = [
-  [545.47, 885.95],
-  [532.6, 888.4],
-]
-
 export default {
+  homes: ['w151073510'],
   bounds: [488, 833, 549, 933],
   trees: [[512.4, 854.6, 8, 5.5]],
   walls: [

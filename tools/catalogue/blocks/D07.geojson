@@ -3079,7 +3079,7 @@
     "type": "Feature",
     "id": "B570",
     "properties": {
-      "photoViews": ["commons-144706351#shop-windows-06/ohayo-sushi-344","commons-177558636#shop-windows-06/botany-foodie-254","geograph-7142969#shop-windows-06/mb-hair-studio-345","geograph-7639977#shop-windows-06/the-earl-of-beaconsfield-343"],
+      "photoViews": ["commons-144706351#shop-windows-06/ohayo-sushi-344","commons-177558636#shop-windows-06/botany-foodie-254","commons-177558659#shop-windows-07/mr-george-249","commons-177558659#shop-windows-07/the-flower-project-250","geograph-7142969#shop-windows-06/mb-hair-studio-345","geograph-7639977#shop-windows-06/the-earl-of-beaconsfield-343"],
       "name": "Clara Rackham Street and Cavendish Road",
       "category": "residential",
       "buildings": {
@@ -4101,7 +4101,7 @@
     "type": "Feature",
     "id": "B587",
     "properties": {
-      "photoViews": ["commons-152691895#photo-first/p033","commons-152691895#regional-second/p033","commons-152691895#regional-second/p033-close","commons-152691895#regional-second/p033-shop"],
+      "photoViews": ["commons-152691895#photo-first/p033","commons-152691895#regional-second/p033","commons-152691895#regional-second/p033-close","commons-152691895#regional-second/p033-shop","ref-a2e7fa50d15ea339#shop-windows-07/34-mill-road-298"],
       "name": "Collier Road · Mackenzie Road",
       "category": "residential",
       "buildings": {
@@ -5121,7 +5121,7 @@
     "type": "Feature",
     "id": "B631",
     "properties": {
-      "photoViews": ["commons-149281238#shop-windows-06/hilarys-348","commons-151097932#shop-windows-06/black-cat-cafe-236","commons-151097932#shop-windows-06/halls-of-cambridge-238","commons-151097932#shop-windows-06/the-barber-shop-239","commons-154713979#shop-windows-06/cafe-blue-sage-265","commons-154713979#shop-windows-06/notun-bangla-bazar-263","commons-154890777#shop-windows-06/blds-270","commons-154890777#shop-windows-06/limoncello-271","commons-156954154#shop-windows-06/tradizioni-244","commons-158594898#shop-windows-06/gregs-cycles-260","commons-164651315#shop-windows-06/zidans-piri-piri-272","commons-177518588#shop-windows-06/tanning-world-245","commons-177519553#shop-windows-06/bamboo-hairdressing-267","commons-177519553#shop-windows-06/himalaya-268","commons-177519553#shop-windows-06/the-old-chemist-shop-antiques-centre-269","commons-177558618#shop-windows-06/eclipse-bakery-262","commons-177558618#shop-windows-06/rspca-bookshop-261","commons-184517983#shop-windows-06/cut-price-carpets-347","commons-184517983#shop-windows-06/life-on-a-bike-346","ref-fd8631e165588bed#shop-windows/monarch"],
+      "photoViews": ["commons-149281238#shop-windows-06/hilarys-348","commons-151097932#shop-windows-06/black-cat-cafe-236","commons-151097932#shop-windows-06/halls-of-cambridge-238","commons-151097932#shop-windows-06/the-barber-shop-239","commons-154713979#shop-windows-06/cafe-blue-sage-265","commons-154713979#shop-windows-06/notun-bangla-bazar-263","commons-154890777#shop-windows-06/blds-270","commons-154890777#shop-windows-06/limoncello-271","commons-156954154#shop-windows-06/tradizioni-244","commons-158594898#shop-windows-06/gregs-cycles-260","commons-164651315#shop-windows-06/zidans-piri-piri-272","commons-177518588#shop-windows-06/tanning-world-245","commons-177519553#shop-windows-06/bamboo-hairdressing-267","commons-177519553#shop-windows-06/himalaya-268","commons-177519553#shop-windows-06/the-old-chemist-shop-antiques-centre-269","commons-177519553#shop-windows-07/200-mill-road-266","commons-177558618#shop-windows-06/eclipse-bakery-262","commons-177558618#shop-windows-06/rspca-bookshop-261","commons-184517983#shop-windows-06/cut-price-carpets-347","commons-184517983#shop-windows-06/life-on-a-bike-346","ref-fd8631e165588bed#shop-windows/monarch"],
       "name": "Sedgwick Street near Cavendish Road",
       "category": "residential",
       "description": "Terraced rows are common around Sedgwick Street. Median house footprints range from 36 to 47 m² across the original blocks.",

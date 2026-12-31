@@ -103,6 +103,43 @@
         }
       ],
       "review": "kx11"
+    },
+    "shop-windows-07/the-panton-arms-149": {
+      "name": "The Panton Arms, 43 Panton Street",
+      "targets": [
+        "w172029720"
+      ],
+      "cameraBlock": "B702",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The September 2020 view shows the white pub walls, green board, hanging baskets and shut gates. The gates stand open in the game.",
+      "camera": {
+        "pos": [503.6,858.1],
+        "view": [509.69370193366393,848.9421183266184],
+        "heading": 33.639999999999986,
+        "pitch": 0.128,
+        "vfov": 57,
+        "zoom": 1.4132405065273945,
+        "viewSize": [800,600],
+        "eyeY": 7.506867241263383
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3b8a3c12666151cb62ee06d3320dad01c238a84ba36c9d7d65c73b2dca4c199d",
+          "absoluteEye": 7.506867241263383,
+          "at": "2026-12-31T00:33:27.420Z"
+        },
+        {
+          "version": "after",
+          "sha256": "e51fb3b816a31bf8872f6dee58e6bb3f2cafd652a35ba76a644af0d736ebc600",
+          "absoluteEye": 7.506867241263383,
+          "at": "2026-12-31T00:39:58.394Z"
+        }
+      ],
+      "review": {
+        "observation": "The small panes, green board and hanging baskets follow the 2020 and 2024 views. The fireplace, snug, serving hatch and long bar inside the yard front are estimates."
+      }
     }
   }
 }

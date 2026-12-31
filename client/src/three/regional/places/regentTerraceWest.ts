@@ -1,11 +1,13 @@
 import type { Feature, Vec2 } from '../../../geo'
 import * as west from '../regentWestDisplays'
 import { opening, panel } from '../../blocks/botolphMasonry'
+import { glazedEntrance } from '../../blocks/shopDisplays'
 import type { Kit } from '../../kit'
 import type { Place } from '../placePainters'
 import { sheet } from '../placeParts'
 import { abbotts, audika, haart } from './regentOffices'
 import { dukels, salon52, thomasWilliam } from './regentHair'
+import { cornerOffice, oakBistro, toniRemi, yimWah } from './lensfieldCorner'
 import { boxRoom, lockhouse, sevenDays, warhammer } from './regentLeisure'
 import {
   ash,
@@ -48,6 +50,7 @@ import {
   volume,
   wall,
 } from '../regentShopParts'
+import { antiques } from './regentShowrooms'
 import * as gableRooms from '../regentGableDisplays'
 
 // West side of Regent Street from No. 38 to Lensfield Road, and a cottage in Lensfield Road.
@@ -519,9 +522,20 @@ const bows: Paint = (k, site) =>
         downpipe(k, 4.55, 3.7, 8.7)
       },
     })
-    const door = { x: 4.5, w: 1, paint: ink, head: 2.5, deep: 0.6 }
-    front(k, r[1], r[2], [foot, top - 0.4], ink, { lift, doors: [door] })
-    for (const x of [2.15, 6.85]) {
+    // The sale particulars show panelled double doors between the two bows.
+    const centres = [2.15, 6.85]
+    wall(k, r[1], r[2], [foot, top - 0.4], ink, {
+      holes: [opening(4.5, 1.25, foot, 2.5, 0.6), ...centres.map((x) => opening(x, 2.9, 0.6, 2.75))],
+      lining: ink,
+    })
+    floor(k, lift, [3.875, 5.125], [0, -0.6], 'flags:#b9b4a8')
+    k.at(4.5, 0, -0.68, 0, () => {
+      glazedEntrance(k, 1.25, 2.5, ink, true, true)
+      panel(k, 0, (0.97 + foot) / 2, 0.067, 1.25, 0.97 - foot, ink)
+      for (const s of [-1, 1]) k.box(s * 0.3125, 0.614, 0.109, 0.472, 0.55, 0.062, ink)
+    })
+    k.at(4.5, 0.065, -0.04, 0, () => antiques(k))
+    for (const x of centres) {
       // Shallow bow of narrow panes on a panelled base
       const n = 7,
         half = 1.45,
@@ -530,7 +544,8 @@ const bows: Paint = (k, site) =>
         const p = at(i),
           q = at(i + 1)
         wall(k, p, q, [0.02, 0.6], ink)
-        wall(k, p, q, [0.6, 2.75], glass)
+        wall(k, p, q, [0.6, 2.75], 'plateGlass:#94a6a9')
+        for (const y of [1.13, 1.67, 2.21]) k.rod(p[0], y, p[1], q[0], y, q[1], 0.016, ink, 4)
         wall(k, p, q, [2.75, 3.3], ink)
         k.box(p[0], 1.68, p[1], 0.05, 2.2, 0.06, ink)
       }
@@ -538,8 +553,7 @@ const bows: Paint = (k, site) =>
       const lid: Vec2[] = Array.from({ length: n + 1 }, (_, i) => at(i))
       deck(k, [...lid, [x + half, 0], [x - half, 0]], 3.3, ink)
       deck(k, [...lid, [x + half, 0], [x - half, 0]], 0.62, '#8a6a4a')
-      for (let i = 1; i < n; i++)
-        panel(k, at(i)[0], 0.95, 0.2, 0.26, 0.5, ['#8b5b36', '#b08a4e', '#5b4636'][i % 3])
+      for (const s of [-1, 1]) k.box(x + s * half, 1.66, 0.06, 0.062, 3.28, 0.13, ink)
     }
     for (const s of [-1, 1]) k.box(4.5 + s * 0.72, 1.4, 0.1, 0.22, 2.8, 0.2, ink)
     k.box(4.5, 2.95, 0.2, 1.9, 0.26, 0.4, ink)
@@ -1164,9 +1178,19 @@ const nos112to116: Paint = (k, site) =>
       lift,
       floors: [{ at: [2, 5.6], w: 0.95, sill: 4.1, head: 5.8, look: 3, frame: blue, ledge: blue }],
       shops: [
-        { span: [0.15, split], paint: ink, doors: [3, 6.9], door: blue, pane: 0.95, sill: 0.75, stock: 2 },
+        {
+          span: [0.15, split],
+          paint: ink,
+          doors: [3, 6.9],
+          door: blue,
+          pane: 0.95,
+          sill: 0.75,
+          clear: true,
+          privateDoors: [6.9],
+        },
       ],
       trim: () => {
+        cornerOffice(k)
         band(k, 3.6, 6.8, 0.1, 0.1, white)
         band(k, split, 7.1, 0.1, 0.1, white, 3.6)
       },
@@ -1174,8 +1198,11 @@ const nos112to116: Paint = (k, site) =>
     front(k, [split, 0], r[2], [foot, 7.6], cream, {
       lift,
       floors: [{ at: [2.4], w: 0.95, sill: 4.3, head: 5.9, look: 3, ledge: cream }],
-      shops: [{ span: [0, w - split - 0.1], paint: ink, doors: [3.8], pane: 2.6, sill: 0.45, stock: 6 }],
-      trim: (l) => band(k, l, 7.2, 0.12, 0.12, cream),
+      shops: [{ span: [0, w - split - 0.1], paint: ink, doors: [3.8], pane: 2.6, sill: 0.45, clear: true }],
+      trim: (l) => {
+        toniRemi(k)
+        band(k, l, 7.2, 0.12, 0.12, cream)
+      },
     })
     const along = (x: number): [Vec2, Vec2] => {
       const t = x / w
@@ -1223,7 +1250,7 @@ const nos112to116: Paint = (k, site) =>
     ])
   })
 
-const teal: Paint = (k, site) =>
+const nos2to4Lensfield: Paint = (k, site) =>
   fronted(k, site, 0, (r, foot, lift) => {
     const plum = '#7a2c52'
     front(k, r[0], r[1], [foot, 6], render, {
@@ -1238,10 +1265,11 @@ const teal: Paint = (k, site) =>
           sill: 0.8,
           head: 2.6,
           top: 3.3,
-          stock: 1,
+          clear: true,
         },
       ],
       trim: (w) => {
+        yimWah(k)
         band(k, w, 5.55, 0.1, 0.08, render)
         k.at(5.4, 4.55, 0.02, 0, () => k.cyl(0, 0, 0, 0.4, 0.4, 0.05, '#39423a', 18, Math.PI / 2))
         k.cyl(5.4, 4.55, 0.05, 0.3, 0.3, 0.04, '#c9c4b2', 18, Math.PI / 2)
@@ -1275,12 +1303,13 @@ const corner: Paint = (k, site) =>
     front(k, r[1], r[2], [foot, 6.1], side, {
       lift,
       floors: [{ at: [1.2, 3.1, 5.2, 7.2], w: 0.95, sill: 4, head: 5.7, look: 2, frame: ink, ledge: ink }],
-      shops: [{ span: [2, 6.4], paint: ink, pane: 1.4, sill: 0.95, head: 2.55, top: 3.1, stock: 3 }],
+      shops: [{ span: [2, 6.4], paint: ink, pane: 1.4, sill: 0.95, head: 2.55, top: 3.1, clear: true }],
       doors: [
         { x: 1.1, w: 0.9, paint: ink, head: 2.3 },
-        { x: 7.4, w: 0.95, paint: ink, head: 2.4 },
+        { x: 7.4, w: 0.95, paint: ink, head: 2.4, clear: true },
       ],
       trim: () => {
+        oakBistro(k)
         // Three arched heads in the ground floor window
         for (const x of [2.9, 4.2, 5.5]) spandrel(k, arch(x, 2.05, 1.25, 0.45, ellipse, 7), 2.6, -0.06, ink)
       },
@@ -1364,7 +1393,7 @@ export default {
     w191546288: no104,
     w191546265: nos106to110,
     w191546266: nos112to116,
-    w191546274: teal,
+    w191546274: nos2to4Lensfield,
     w191546276: corner,
     w972902641: cottage,
   },

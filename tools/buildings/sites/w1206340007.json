@@ -1,0 +1,23 @@
+{
+  "assessment": { "interior": "partial" },
+  "issues": [
+    "The 2016 appraisal places the club above the betting shop. The lower and upper entrances are separate. https://www.greatercambridgeplanning.org/media/mmfaehaw/guildhall-street-guildhall-place.pdf#page=2",
+    "KIKI — The 2016 Guildhall Street appraisal places the nightclub upstairs. Kiki describes tropical decor and bamboo booths. The entrance facing Fisher Square, reception desk, bamboo screens and stair positions are estimates. Only the lobby is modelled.",
+    "BETFRED — The red doorway, blue signs, grey piers, white framed windows and hanging posters follow John Sutton’s June 2024 photograph. The monitor banks, writing ledges and counter positions are estimates."
+  ],
+  "frontages": [
+    {
+      "name": "KIKI",
+      "address": "1 Guildhall Chambers, Guildhall Place",
+      "source": "https://kikivenue.com/about"
+    },
+    {
+      "name": "BETFRED",
+      "address": "Guildhall Chambers, Guildhall Place",
+      "source": "https://www.gamblingcommission.gov.uk/public-register/business/detail/premises/1058"
+    }
+  ],
+  "photoViews": [
+    "commons-167158795#shop-windows-07/betfred-30"
+  ]
+}

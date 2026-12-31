@@ -1,4 +1,7 @@
 import type { Vec2 } from '../../../geo'
+import { almaFront } from '../alma'
+import { homePlans } from '../homePlan'
+import { paintHome } from '../suburbanHome'
 import { rigid, terrain, type Kit } from '../../kit'
 import { yawOf } from '../../streetPlan'
 import { on } from '../groveParts'
@@ -6,7 +9,7 @@ import { pier, railings } from '../hillsVillas'
 import { black, gault, stone } from '../pantonSouthParts'
 import type { Place } from '../placePainters'
 import { boardFence, gardenWall, pave, shrub } from '../placeParts'
-import { alma, church, gates, ironwork, tables, tableYaw, yard } from './plans/pantonSouth'
+import { church, gates, ironwork, tables, tableYaw, yard } from './plans/pantonSouth'
 
 // Yard of the Panton Arms, forecourt of the church on Panton Street and the board
 // and sign of The Alma, whose building is described with the houses of Russell Court.
@@ -88,34 +91,6 @@ function table(k: Kit, [x, z]: Vec2) {
   )
 }
 
-/** Dark board across the front with lanterns above it, and a sign to both directions of the street. */
-function almaBoard(k: Kit) {
-  const [a, b] = alma,
-    board = '#26282a',
-    ink = '#e8e2cc'
-  terrain(k, () =>
-    k.at((a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2, yawOf(a, b), () => {
-      k.box(0, 2.95, 0.09, 11.8, 0.5, 0.16, 'matte:' + board)
-      k.box(0, 3.23, 0.14, 12, 0.07, 0.3, 'matte:' + board)
-      const style = { weight: 700, height: 0.66, border: false, tracking: 0.06 }
-      k.sign(1.6, 2.95, 0.175, 3.2, 0.42, 'THE ALMA', board, ink, 0, style)
-      for (const x of [-4.6, -0.6, 4.6]) {
-        k.rod(x, 3.3, 0.1, x, 3.5, 0.42, 0.018, black, 5)
-        k.cyl(x, 3.32, 0.42, 0.13, 0.08, 0.32, 'glass:#a9b7ae', 6)
-        k.cyl(x, 3.53, 0.42, 0.02, 0.16, 0.12, black, 6)
-      }
-      k.rod(1.75, 5.1, 0, 1.75, 5.1, 0.95, 0.025, black, 5)
-      k.box(1.75, 4.5, 0.55, 0.06, 1, 0.75, 'enamel:' + board)
-      for (const s of [-1, 1])
-        k.sign(1.75 + s * 0.036, 4.5, 0.55, 0.66, 0.34, 'THE ALMA', board, ink, (s * Math.PI) / 2, {
-          weight: 700,
-          height: 0.5,
-          border: false,
-        })
-    })
-  )
-}
-
 const link = (side: number, near: number, far: number): Vec2[] => {
   const at = ([x, z]: Vec2, out: number): Vec2 => [x + 0.208 * side * out, z + 0.978 * side * out]
   return [at([489.1, 839.4], near), at([489.1, 839.4], far), at([495.4, 838.1], far), at([495.4, 838.1], near)]
@@ -134,6 +109,13 @@ const mews: Vec2[] = [
 ]
 
 const place: Place = {
+  homes: {
+    w151073510(k, site) {
+      for (const plan of homePlans.get(site.id)!) {
+        paintHome(k, plan, false, plan.id === 'w151073510-2' ? almaFront : undefined)
+      }
+    },
+  },
   *paint(k) {
     pave(k, yard, -0.016, 'setts:#8b8a86')
     // Follow the bend at 32 m on w148699122, under the edge of the raised flags.
@@ -180,8 +162,6 @@ const place: Place = {
       [506.4, 915.7, 1, '#6c8a4c'],
     ] as const)
       shrub(k, x, z, size, tint)
-    yield
-    almaBoard(k)
   },
 }
 export default place

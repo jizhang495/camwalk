@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "ibis Cambridge Central Station",
@@ -21,6 +22,11 @@
       "name": "CyclePoint west entrance",
       "source": "https://www.falco.co.uk/case-studies/the-uks-largest-cycle-hub-opens-at-cambridge-station-incorporating-3000-spaces.html",
       "windows": "Two covered entrances facing Great Northern Road serve a dismount area before the stepped ramps. Falco’s opening photographs show the lower-case cycle point signs and metal screens, https://www.falco.co.uk/case-studies/the-uks-largest-cycle-hub-at-cambridge-station-officially-opens-to-the-public-incorporating-3000-falco-cycle-parking-spaces.html (27 July 2016)."
+    },
+    {
+      "name": "Chill#2 Café & Bar",
+      "address": "2 Station Square",
+      "source": "https://www.philipwattsinteriors.com/02-chill-cambridge.html"
     }
   ],
   "references": [
@@ -38,7 +44,13 @@
     "Greater Anglia’s summer 2025 notice https://www.greateranglia.co.uk/cambridgecycle locates additional accessible spaces on the ground floor. Camcycle confirmed the improved stands and enlarged accessible area in August 2026, https://www.camcycle.org.uk/blog/2026/08/riding-the-rails-integrating-cycle-and-rail-journeys/.",
     "The OSM tag has five storeys. Six including the ground floor follow the operator and the December 2021 North East Cambridge typology study, p. 127, which also shows the square frontage and stepped ramp, https://consultations.greatercambridgeplanning.org/sites/gcp/files/2022-01/NECAAPEBTypologiesStudyandDevelopmentCapacityAssessment2020v32021.pdf#page=127. The EA regional summary gives 18.3 to 19.4 m for the hotel.",
     "EA flight P_10771 on 11 December 2019 shows a deck about 10 m above ground between the upper wings. Small patches over the square end have median heights of 20.7 and 20.2 m above terrain. The model uses 20.5 and 20.2 m for the plant, following the overall height proposed in section 8.17. The well edges, equipment, room pitches, colours, screens, rear windows and display fittings are estimates.",
-    "The 16 December 2026 OSM extract locates the pedestrian approach w397941172 and the west cycle approach w397822355. The second west opening, canopy size and present sign finish are estimated. The steps w397941173 rise to w1332717281 on level 1. The dismount ramp w397822351 and the route for non-standard cycles w397822353 diverge inside. No measured risers, landings or clearances establish a continuous walkable surface. The model ends at the two exterior approaches."
+    "The 16 December 2026 OSM extract locates the pedestrian approach w397941172 and the west cycle approach w397822355. The second west opening, canopy size and present sign finish are estimated. The steps w397941173 rise to w1332717281 on level 1. The dismount ramp w397822351 and the route for non-standard cycles w397822353 diverge inside. No measured risers, landings or clearances establish a continuous walkable surface. The model ends at the two exterior approaches.",
+    "Chill#2 Café & Bar — The café continues into the hotel lobby behind the two rows of windows. The mixed textiles and wall art follow the designer’s description. The window stools, lighting, coffee counter and bar positions are estimates.",
+    "Station Tavern — The fit-out record documents brick walls, padded stools, round tables and a raised seating area. The bar position, clock size, upholstery and book displays are inferred. CyclePoint remains separate. See https://brickslips.co.uk/case-studies/station-tavern-cambridge-uk/."
   ],
-  "lastVerified": "2026-12-27"
+  "lastVerified": "2026-12-27",
+  "photoViews": [
+    "commons-158480681#shop-windows-07/station-tavern-568",
+    "ref-674ed2529c63f591#shop-windows-07/chill-2-cafe-bar-567"
+  ]
 }

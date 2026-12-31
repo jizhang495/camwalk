@@ -266,3 +266,32 @@ export function arthurRank(k: Kit) {
     }
   })
 }
+
+// No. 56 retains the 2021 board. Show the flooring business of that
+// period with contrasting sample planks and a place to compare finishes.
+export function barham(k: Kit) {
+  const timber = ['#c9955e', '#e0c194', '#9e6847', '#ad8d70', '#795342', '#e5d8ba']
+  lining(k, 4.94, 2.578, 5.838, '#ebe1cd', '#bb9567')
+  function samples(count: number, pitch: number, height: number) {
+    const width = count * pitch
+    k.box(0, 0.178, 0, width + 0.07, 0.356, 0.395, ink)
+    k.box(0, height + 0.189, -0.124, width + 0.07, 0.083, 0.143, ink)
+    for (let i = 0; i < count; i++) {
+      const x = (i - (count - 1) / 2) * pitch
+      const tint = timber[i % timber.length]
+      k.box(x, 0.314 + height / 2, 0, pitch - 0.009, height, 0.071, tint, -0.192)
+      k.box(x, 0.502, height * 0.096 + 0.014, pitch * 0.62, 0.046, 0.013, cream, -0.192)
+    }
+  }
+  k.at(-0.713, 0, -5.449, 0, () => samples(12, 0.24, 1.864))
+  k.at(-1.093, 0, -0.416, 0, () => samples(9, 0.236, 0.923))
+  k.at(1.868, 0, -0.505, -0.17, () => samples(4, 0.188, 1.528))
+  k.at(-2.032, 0, -3.209, Math.PI / 2, () => samples(8, 0.32, 1.472))
+  k.box(0.254, 0.777, -3.542, 1.85, 0.076, 0.859, oak)
+  for (const s of sides) {
+    k.box(0.254 + s * 0.708, 0.371, -3.542, 0.089, 0.742, 0.701, ink)
+    k.at(0.254, 0, -3.542 + s * 0.735, s > 0 ? Math.PI : 0, () => chair(k, '#45516a', 0.453))
+  }
+  for (let i = 0; i < 4; i++)
+    k.box(0.317 * i - 0.235, 0.836, -3.497, 0.266, 0.042, 0.538, timber[i], 0, i * 0.074)
+}

@@ -1,0 +1,55 @@
+{
+  "id": "commons-159595170",
+  "url": "https://commons.wikimedia.org/wiki/File:Vacant_units_-_Lion_Yard-Petty_Cury_-_geograph.org.uk_-_7373033.jpg",
+  "page": 159595170,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7373033"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2022-12-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "1d13c8d7ffc254a0c50f0e797eee85436b4769d08c8e305440c065d91620b623",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/48/Vacant_units_-_Lion_Yard-Petty_Cury_-_geograph.org.uk_-_7373033.jpg/960px-Vacant_units_-_Lion_Yard-Petty_Cury_-_geograph.org.uk_-_7373033.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-07/heytea-199": {
+      "name": "HEYTEA, 6 Petty Cury",
+      "targets": [
+        "w40937938"
+      ],
+      "cameraBlock": "B516",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "HEYTEA occupies the bay to the left of the blue Lion Yard sign. The December 2022 photograph shows the unit and its neighbour behind hoardings before the tea shop opened.",
+      "camera": {
+        "pos": [178.77,-127.173],
+        "view": [178.655,-120.174],
+        "heading": 180.94133758871706,
+        "pitch": 0.0957,
+        "vfov": 86.92754273447956,
+        "zoom": 0.8096185780249653,
+        "viewSize": [960,720],
+        "eyeY": 5.560881223142148
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2d8d03a11092ee8233fb63a873a2253018138acdad1eed2286cb843d9fe6912a",
+          "absoluteEye": 5.560881223142148,
+          "at": "2026-12-31T00:34:36.735Z"
+        },
+        {
+          "version": "after",
+          "sha256": "2dae0a78c98499148da38450f25b30da1c11c91cb5fe5ef03e7c026d6b9be6e6",
+          "absoluteEye": 5.560881223142148,
+          "at": "2026-12-31T00:42:03.341Z"
+        }
+      ],
+      "review": {
+        "observation": "A 2018 brochure gives Unit 6 a clear internal width of 5.16 m. The L-shaped counter, tea dispensers, bench, tea landscape and three drinks in the window are estimates for the later tea shop."
+      }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "commons-170480470",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Alma_-_Russell_Court_-_geograph.org.uk_-_7934203.jpg",
+  "page": 170480470,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7934203"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2024-11-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "68959d499f3d0e7d798baa158dd47ed10659763e553e3775e29febc2bdb02a91",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/The_Alma_-_Russell_Court_-_geograph.org.uk_-_7934203.jpg/960px-The_Alma_-_Russell_Court_-_geograph.org.uk_-_7934203.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-07/the-alma-148": {
+      "name": "The Alma, 26 Russell Court",
+      "targets": [
+        "w151073510"
+      ],
+      "cameraBlock": "B669",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The Alma seen along Russell Court towards Panton Street in November 2024. Mint-green painted brick, a dark green fascia, lanterns and hanging baskets face the narrow pavement.",
+      "camera": {
+        "pos": [548.06,879.09],
+        "view": [539.9,884.86],
+        "heading": 234.73556975373657,
+        "pitch": 0.067,
+        "vfov": 56.96225789176355,
+        "zoom": 1.4143511936600752,
+        "viewSize": [960,720],
+        "eyeY": 7.623531350791456
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a2e24349e067b1572f39a52c24ac796274ea83c7e2e5afed064ea31b6e88dc72",
+          "absoluteEye": 7.623531350791456,
+          "at": "2026-12-31T00:33:25.810Z"
+        },
+        {
+          "version": "after",
+          "sha256": "8040db573e22b681fffc4f067d019cd6748f485264290dcf8e6c865bd8322647",
+          "absoluteEye": 7.623531350791456,
+          "at": "2026-12-31T00:39:56.923Z"
+        }
+      ],
+      "review": {
+        "observation": "The mint paint, white casements, dark green doors, lanterns and Tolly lettering follow November 2024 photographs. The red seating, darts and rugby displays draw on a 2017 account. The bar layout is estimated. The pavement stays clear of the benches and bicycles in the photograph."
+      }
+    }
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "id": "commons-165785193",
+  "url": "https://commons.wikimedia.org/wiki/File:Costa_-_Brookgate_-_geograph.org.uk_-_7701398.jpg",
+  "page": 165785193,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7701398"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2024-01-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "88c944f6f4b68efe97002dcd1d43542b065a60cd33f43641fc5a32f1e38dff19",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Costa_-_Brookgate_-_geograph.org.uk_-_7701398.jpg/960px-Costa_-_Brookgate_-_geograph.org.uk_-_7701398.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-07/costa-coffee-571": {
+      "name": "Costa Coffee, 1 Brookgate",
+      "targets": [
+        "w182539939"
+      ],
+      "cameraBlock": "B722",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "Looking across Brookgate in January 2024. Costa occupies the left corner beneath the glazed bay. Mina Steakhouse shares the frontage to the right.",
+      "camera": {
+        "pos": [1124,1292],
+        "view": [1123.93,1282],
+        "heading": 359.59893609403366,
+        "pitch": -0.008,
+        "vfov": 44.30759763193248,
+        "zoom": 1.8846200116021883,
+        "viewSize": [960,720],
+        "eyeY": 12.205000095367431
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1ff076d0644d91744b421afba7e732852dbb518ab538127edc1c8cac1e438e95",
+          "absoluteEye": 12.205000095367431,
+          "at": "2026-12-31T00:33:31.764Z"
+        },
+        {
+          "version": "after",
+          "sha256": "417b5d46505ac5581d749798be852de8d21e21dddb95e6f47de5f5ae296cb652",
+          "absoluteEye": 12.205000095367431,
+          "at": "2026-12-31T00:40:01.886Z"
+        }
+      ],
+      "review": {
+        "observation": "The recessed entrance, burgundy signs, broad window and two folded parasols follow the 2013 and 2024 views. The café wraps round to Hills Road. The window stools, lounge seats, cake case and rear coffee counter are estimates."
+      }
+    },
+    "shop-windows-07/mina-steakhouse-572": {
+      "name": "Mina Steakhouse, 3 Brookgate",
+      "targets": [
+        "w182539939"
+      ],
+      "cameraBlock": "B709-U2",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The black frontage to the right of Costa is the relevant part of the January 2024 photograph. It does not establish the seating plan.",
+      "camera": {
+        "pos": [1128.04,1270.37],
+        "view": [1128.35,1260.54],
+        "heading": 1.806287589272074,
+        "pitch": 0.03,
+        "vfov": 63.47220800000531,
+        "zoom": 1.2406589418070835,
+        "viewSize": [900,620],
+        "eyeY": 12.205125095844268
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f65e482ff252d7d04f71a742220e6035395e1b6902a23cc18875f5d8423a648c",
+          "absoluteEye": 12.205125095844268,
+          "at": "2026-12-31T00:33:30.855Z"
+        },
+        {
+          "version": "after",
+          "sha256": "50219256f3c0732002f3d56b66526d0ebccb9deb001deaace6d549c55c7f40f2",
+          "absoluteEye": 12.205125095844268,
+          "at": "2026-12-31T00:40:01.016Z"
+        }
+      ],
+      "review": {
+        "observation": "The dark awning, pale patterned lower glazing and canopy over the doors follow the January 2024 view. The upholstered seats and floral wall take cues from the restaurant gallery. The bar position, table settings and room depth are estimates."
+      }
+    }
+  }
+}

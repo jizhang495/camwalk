@@ -18,6 +18,7 @@ function pavement(ids: string[], width: number) {
       return f.points.slice(1).map((q, i) => ({ p: f.points[i], q, edge }))
     })
 }
+const andrew = pavement(['w147495430'], 1.48)
 const mill = pavement(['w1530338643'], 1.88)
 const gwydir = pavement(['w1113762764'], 1.48)
 const hills = pavement(['w894616968'], 1.88)
@@ -28,6 +29,8 @@ export function pavedFront(b: Feature, front?: Vec2) {
   return north.has(b.id) ? b.points[b.id === 'w134912764' ? 7 : 3] : front
 }
 const sites = new Map([
+  ['w1429763147', andrew],
+  ['w1466828397', andrew],
   ['w191546289', pavement(['w147495430', 'w3986748'], 1.48)],
   ['w134636570', pavement(['w3987006'], 1.48)],
   ['w135037196', mill],
@@ -66,7 +69,9 @@ export function shopPaving(k: Kit, id: string, { x, z, yaw, w }: Elevation) {
         ? yawOf([926.9, 960.9], [935.9, 977])
         : segments === gwydir
           ? yawOf([1433.4, 440.7], [1436.5, 428.9])
-          : yaw
+          : segments === andrew
+            ? yawOf([450.5, 122.3], [409.6, 50.1])
+            : yaw
   const nx = Math.sin(direction),
     nz = Math.cos(direction)
   const side = Math.sin(direction - yaw),

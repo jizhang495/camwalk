@@ -3,6 +3,7 @@ import { bakes, espresso } from '../blocks/botolphCoffee'
 import { bistro, counter, lining, shelves } from '../blocks/displayJoinery'
 import { hairStation } from '../blocks/luisBarbershop'
 import { marketRoom, pendant } from '../blocks/marketHillRooms'
+import { spray } from '../blocks/planting'
 import { backBar } from '../blocks/regentShopRooms'
 import { framedPrint } from '../blocks/shopDisplays'
 import { hairCare, menuPanel, planter, stylingChair } from './millTenisonDisplays'
@@ -86,6 +87,44 @@ const blackCat: ShopRoom = (k, w, h) => {
   })
   for (const s of [-1, 1]) menuPanel(k, s * 0.993, 1.694, -8.032, 1.906, '#8c6741')
   k.sign(0, 2.261, -8.057, 2.47, 0.319, 'BRUNCH   •   COFFEE', 'transparent', dark, 0, { border: false })
+}
+
+// No. 3. Keep the striped awning unsigned. The 365 sq ft retail space
+// ends before the rear store. The florist fittings are inferred.
+// https://www.cheffins.co.uk/commercial-property/property/3-the-broadway-cambridge-cb1-3ah-385349
+// https://www.cambridgeonline.co.uk/listings/14114/
+const florist: ShopRoom = (k, w, h) => {
+  room(k, w, h, 7.49, '#dbdfd2', '#998471')
+  const green = '#346450'
+  // The window stand steps up towards the back, leaving the door at right clear.
+  for (let row = 0; row < 2; row++) {
+    const z = -0.282 - row * 0.493
+    const level = 0.57 + row * 0.43
+    k.box(-0.71, (level - 0.044) / 2, z, 2.51, level - 0.044, 0.478, green)
+    k.box(-0.71, level - 0.022, z, 2.56, 0.044, 0.491, oak)
+    for (let i = 0; i < 5; i++) {
+      const x = -1.729 + i * 0.503
+      if (row) {
+        k.cyl(x, level + 0.156, z, 0.143, 0.109, 0.312, steel, 8)
+        spray(k, x, level + 0.406, z, 0.246, ['#f1ac4b', '#ce644f', chalk, '#c592c2', '#e29196'][i])
+      } else planter(k, x, level, z, 0.128 + (i % 2) * 0.022, i)
+    }
+  }
+  // Bare buckets, long foliage and a paper roll on the wrapping bench.
+  for (const x of [-1.86, 1.86]) {
+    k.box(x, 0.342, -3.673, 0.513, 0.684, 2.48, '#928166')
+    for (let i = 0; i < 4; i++) {
+      const z = -2.821 - i * 0.572
+      if (i % 2) planter(k, x, 0.684, z, 0.145, i, i === 1 ? 0.675 : 0.913)
+      else k.cyl(x, 0.876, z, 0.164, 0.133, 0.384, steel, 8)
+    }
+  }
+  k.box(0.722, 0.878, -5.67, 1.954, 0.062, 0.788, oak)
+  for (const x of [-0.152, 1.594]) k.box(x, 0.424, -5.67, 0.085, 0.848, 0.684, green)
+  k.cyl(0.49, 1.006, -5.921, 0.096, 0.096, 1.105, '#dabb88', 9, 0, 0, quarter)
+  pendant(k, 0.722, -5.67, h, green)
+  k.box(-1.176, 1.043, -7.426, 0.974, 2.086, 0.063, '#7b8e79')
+  k.box(-0.816, 1.031, -7.337, 0.132, 0.037, 0.091, brass)
 }
 
 // https://cambsedition.co.uk/food-drink/urban-larder-mill-road-cambridge-cafe/
@@ -419,6 +458,7 @@ const tanning: ShopRoom = (k, w, h) => {
 // surveyed building. Nos 18–19 retain two distinct front elevations.
 export const broadwayRooms: Partial<Record<number, ShopRoom>> = {
   2: blackCat,
+  3: florist,
   4: halls,
   5: barber,
   7: urbanLarder,

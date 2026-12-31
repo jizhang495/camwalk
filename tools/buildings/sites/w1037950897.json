@@ -1,7 +1,5 @@
 {
-  "assessment": {
-    "interior": "partial"
-  },
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "54–56 Burleigh Street",
@@ -18,15 +16,22 @@
       "name": "Arthur Rank Hospice Charity",
       "address": "55 Burleigh Street",
       "source": "https://commons.wikimedia.org/wiki/File:Burleigh_Street,_Cambridge_-_geograph.org.uk_-_7928875.jpg"
+    },
+    {
+      "name": "Barham & Sons",
+      "address": "56 Burleigh Street",
+      "source": "https://commons.wikimedia.org/wiki/File:Barham_%5E_Sons_-_Burleigh_Street_-_geograph.org.uk_-_7036333.jpg"
     }
   ],
   "issues": [
     "Barham & Sons is on the photograph of 29 October 2021. The lettering on the salon and charity shop at Nos. 54 and 55 is approximate.",
     "The first floors of nos 54 and 55 and all rear walls are estimates.",
     "Cambridge Nails & Spa — The salon gallery informs the circular polish racks, manicure desks and pedicure chairs. Two smaller racks behind the counter echo the window display. Colours, spacing and depth are estimates.",
-    "Arthur Rank Hospice Charity — The charity’s branch view shows clothing and bunting beside the entrance. The donation stock behind the front rail includes a bookcase with varied binding heights. Interior layout and stock mix estimated."
+    "Arthur Rank Hospice Charity — The charity’s branch view shows clothing and bunting beside the entrance. The donation stock behind the front rail includes a bookcase with varied binding heights. Interior layout and stock mix estimated.",
+    "Barham & Sons — The dark brick, blocked window, board and offset door follow the October 2021 photograph. The glazing is shown clear of the temporary whitewash. The timber sample racks and consultation table are estimates for the flooring shop of that period."
   ],
   "photoViews": [
+    "commons-156200419#shop-windows-07/56-burleigh-street-87",
     "commons-170432453#shop-windows-05/arthur-rank-hospice-charity-86",
     "commons-170432453#shop-windows-05/cambridge-nails-spa-85"
   ]

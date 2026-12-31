@@ -15,7 +15,8 @@ import {
   walk,
   zinc,
 } from './cornExchangeWalk'
-import { bistro, shelves } from './displayJoinery'
+import { bistro, counter as repairCounter, shelves } from './displayJoinery'
+import { cyclePlinth, helmets } from './cycleKingShowroom'
 import type { BuildingDetail } from './types'
 
 // The 2016 Historic Core Appraisal, Lion Yard pp2–4, describes the
@@ -306,13 +307,53 @@ function bicycle(k: Kit, tint: string) {
   line(0.218, 1.018, 0.411, 1.018, 0.042, iron)
 }
 
+// The shop fronts the street and turns into the park. Its door is on the
+// return, centred 4.32 m back from Corn Exchange Street. The blue frames
+// follow the old cycle park photograph. The repair fittings are estimated.
+// https://www.primocycles.co.uk/primo-cycles-grand-arcade-store/
+function primo(k: Kit, floor: number) {
+  const height = 3.138 - floor
+  const wall = 'plaster:#dbd8cf'
+  k.box(8.526, floor - 0.042, -3, 4.696, 0.084, 6, '#756f67')
+  k.box(8.526, floor + height / 2, -6, 4.696, height, 0.117, wall)
+  k.box(10.867, floor + height / 2, -3.052, 0.116, height, 5.894, wall)
+  k.box(6.19, floor + height / 2, -5.592, 0.112, height, 0.825, wall)
+  k.at(6.18, floor, -4.32, -Math.PI / 2, () => {
+    k.box(0, (height + 2.224) / 2, 0, 1.767, height - 2.224, 0.102, blue)
+    k.box(0, 1.112, 0, 1.72, 2.224, 0.014, 'plateGlass:#a7b6ba')
+    for (const x of [-0.86, 0, 0.86]) k.box(x, 1.112, 0, 0.071, 2.224, 0.089, blue)
+    for (const y of [0.085, 1.024]) k.box(0, y, 0, 1.727, 0.101, 0.092, blue)
+    for (const x of [-0.11, 0.11]) k.box(x, 1.091, 0.071, 0.031, 0.406, 0.067, zinc)
+  })
+  k.box(6.188, floor + height / 2, -3.242, 0.105, height, 0.397, wall)
+  for (const x of [7.683, 9.868]) {
+    k.box(x, 3.097, -3.11, 0.155, 0.088, 4.642, zinc)
+    k.box(x, 3.047, -3.11, 0.126, 0.02, 4.603, 'light:#fff6d9')
+  }
+  k.at(0, floor, 0, 0, () => {
+    cyclePlinth(k, 8.08, -1.031, 0.416, 2, 0.138)
+    cyclePlinth(k, 9.991, -1.82, 1.037, 4, 0.122)
+    k.at(7.247, 0, -5.804, 0, () => helmets(k))
+    k.at(9.52, 0, -4.295, 0, () => repairCounter(k, 2.181, graphite, zinc))
+    k.box(9.48, 1.379, -5.835, 2.413, 2.032, 0.089, '#464b50')
+    for (const x of [8.954, 10.02]) k.box(x, 1.368, -5.603, 0.075, 0.084, 0.384, zinc)
+    k.at(9.487, 1.401, -5.469, 0, () => bicycle(k, 'enamel:#e99c46'))
+    k.sign(9.52, 0.529, -3.976, 1.552, 0.236, 'WORKSHOP', '#485055', '#f9f5ea', 0, { border: false })
+  })
+  k.sign(9.018, 2.944, 0.178, 3.344, 0.308, 'PRIMO CYCLES', '#20396a', '#fafafa', 0, {
+    tracking: 0.105,
+    border: false,
+  })
+}
+
 function cyclePark(k: Kit, w: number) {
   // The red cycle track meets the outline at the left half of this bay.
   // The blue-framed shop is visible beyond the parking stands in the
   // June–July 2008 Cambridge Cycling Campaign newsletter.
   const foot = sill(k, 4.281)
-  k.box(w / 2, 1.511, -3.141, w, 4.026, 0.361, 'plaster:#817c6c')
-  k.box(w / 2, 3.345, -1.723, w, 0.413, 3.281, concrete)
+  k.box(3.09, 1.511, -5.63, 6.18, 4.026, 0.122, 'plaster:#817c6c')
+  k.box(0.517, 1.37, -4.314, 0.929, 3.94, 2.629, plinth)
+  k.box(w / 2, 3.345, -3.014, w, 0.413, 5.954, concrete)
   for (const x of [0.552, 6.648, w - 0.452]) k.box(x, 1.37, -1.55, 0.943, 3.94, 3.02, plinth)
   k.box(3.85, 2.908, -0.128, 5.733, 0.46, 0.212, blue)
   k.sign(3.85, 2.911, -0.008, 4.51, 0.386, 'Cycle Park', '#20396a', '#ffffff', 0, {
@@ -329,12 +370,19 @@ function cyclePark(k: Kit, w: number) {
     k.box(x, 3.113, -1.67, 0.18, 0.058, 1.708, '!#fff8d1')
   }
   k.at(2.743, foot + 0.026, -0.469, 0.236, () => bicycle(k, 'enamel:#315969'))
+  k.box(3.587, foot - 0.031, -2.856, 5.206, 0.071, 5.449, '#76787a')
+  for (const x of [1.682, 3.077, 4.472]) {
+    k.box(x, foot + 0.803, -4.645, 1.117, 0.054, 0.055, zinc)
+    for (const u of [-0.532, 0.532]) k.box(x + u, foot + 0.401, -4.645, 0.055, 0.805, 0.055, zinc)
+  }
+  k.at(3.203, foot + 0.02, -4.37, -0.195, () => bicycle(k, 'enamel:#b53529'))
+  primo(k, foot + 0.051)
   const x = 9.018
-  k.box(x, 1.664, -0.902, 4.261, 3.062, 0.136, 'plaster:#b1b2aa')
-  k.box(x, foot - 0.094, -0.424, 4.23, 0.694, 0.797, blue)
-  k.at(x, foot + 0.254, -0.521, -0.136, () => bicycle(k, 'enamel:#b53529'))
-  k.box(x, 1.699, 0.008, 4.06, 2.666, 0.018, 'plateGlass:#a1bbc1')
-  for (const p of [-1.951, -0.832, 0.853, 1.951]) k.box(x + p, 1.626, 0.052, 0.105, 2.95, 0.102, blue)
+  k.box(x, foot - 0.097, -0.076, 4.23, 0.694, 0.183, blue)
+  const light = 2.48 - foot
+  k.box(x, 2.731 - light / 2, 0.008, 4.06, light, 0.013, 'plateGlass:#a1bbc1')
+  for (const p of [-1.951, -0.832, 0.853, 1.951])
+    k.box(x + p, 2.756 - light / 2, 0.052, 0.105, light + 0.08, 0.102, blue)
   k.box(x, 2.944, 0.079, 4.198, 0.425, 0.188, blue)
   k.box(x, foot + 0.193, 0.041, 4.201, 0.138, 0.172, blue)
 }

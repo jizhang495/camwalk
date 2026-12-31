@@ -1,3 +1,4 @@
+import { formerClinic } from './andrewClinicRooms'
 import { arcadeHouse, black, chimney, ivory, sash, shopDoor, shopGlass, sides } from './andrewArcadeRow'
 
 // The former clinic closed in December 2025. Retain the shop fittings,
@@ -14,12 +15,12 @@ export default arcadeHouse({
   view: [384.444, 3.753, 375.548, 8.825, 5.805],
   shopTop: 4.312,
   threshold: -0.651,
-  inside: 'plaster:#716357',
   wall: brick,
   eaves: 12.9,
   roof: 'slate:#675d59',
   profile: [[0.626, 1.07]],
   street(k, w) {
+    formerClinic(k)
     for (const x of [-1.027, 1.027]) {
       sash(k, x, 4.583, 1.267, 2.367, 3, 'brick:#d49a85')
       sash(k, x, 7.725, 1.244, 2.105, 3, 'brick:#d79f83')
@@ -74,7 +75,6 @@ export default arcadeHouse({
       k.box(u, 0.62, -0.549, 0.618, 1.234, 0.564, '#80695b')
       k.box(u, 1.271, -0.549, 0.673, 0.069, 0.623, '#dbc9b3')
     }
-    k.box(shop, 1.364, -1.693, 1.119, 2.728, 0.128, '#252328')
     k.box(1.067, 3.552, 0.504, 0.086, 0.588, 0.743, black)
   },
 })

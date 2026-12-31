@@ -1,0 +1,55 @@
+{
+  "id": "commons-124156413",
+  "url": "https://commons.wikimedia.org/wiki/File:Petty_Cury_-_geograph.org.uk_-_3910870.jpg",
+  "page": 124156413,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3910870"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2013-12-08",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "356a8a7d74190c6b53d59672de38403835d466b9602bf0b8382cb39c1a238430",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/22/Petty_Cury_-_geograph.org.uk_-_3910870.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "shop-windows-07/sushinoya-207": {
+      "name": "Sushinoya, 19 Petty Cury",
+      "targets": [
+        "w40937938"
+      ],
+      "cameraBlock": "B516",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "Looking west along Petty Cury in December 2013. Pret A Manger was at No. 19, on the left. Wasabi occupies the former Phones 4u on the right.",
+      "camera": {
+        "pos": [262.017,-155.472],
+        "view": [255.643,-152.578],
+        "heading": 245.5804310128531,
+        "pitch": 0.0702,
+        "vfov": 35.01528809908389,
+        "zoom": 2.432518631903088,
+        "viewSize": [640,430],
+        "eyeY": 5.060293732881546
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fd04277988a3e163c42e18ddded519f0559f631e19d68a97be84fa1f0cdff1f1",
+          "absoluteEye": 5.060293732881546,
+          "at": "2026-12-31T00:34:28.508Z"
+        },
+        {
+          "version": "after",
+          "sha256": "16bd9661b2fe912150902bc8e9c7954bf11c9359c1f6dfee82ff456195b8222d",
+          "absoluteEye": 5.060293732881546,
+          "at": "2026-12-31T00:42:10.059Z"
+        }
+      ],
+      "review": {
+        "observation": "The store lists takeaway sushi and bento boxes. The chiller, seating, illustrated menu and prep area are estimates within the narrow unit."
+      }
+    }
+  }
+}

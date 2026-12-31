@@ -321,9 +321,18 @@ export default {
         dormerWall: 'board:#e4e1d6',
         rail: '#2b2e31',
         canopy: 'none',
-        sizes: { J: [1.2, 1.95, 2], w: [1.15, 1.6, 2], F: [1.3, 2.1, 2] },
+        // Three open spans connect the dining room to the projecting glazed bay.
+        // The hotel model fits clear casements in the remaining ground-floor holes.
+        displayWindows: { 4: [0.12, 2.8] },
+        sizes: {
+          J: [1.2, 1.95, 2],
+          w: [1.15, 1.6, 2],
+          W: [3.54, 2.68, 1],
+          n: [1.15, 1.6, 2],
+          F: [1.3, 2.1, 2],
+        },
         walls: {
-          4: ['JJJJwwwJJJ', 'wwwwFDFwww'],
+          4: ['JJJJwwwJJJ', 'WWWnFDFnnn'],
           3: ['www', 'www'],
           5: ['w.w.w.w', 'w.w.w.w'],
           1: ['wwww', 'wwww'],

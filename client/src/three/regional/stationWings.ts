@@ -2,13 +2,15 @@ import type { Kit } from '../kit'
 import { iron, near, pale, recess } from '../blocks/regionalDetails'
 import type { Elevation } from '../blocks/types'
 import { roundel, southArms } from './stationArms'
-import { cornice, gault, hip, paint, panel, sash, stone, surround } from './stationJoinery'
+import { cornice, gault, hip, paint, panel, sash, shopBay, stone, surround } from './stationJoinery'
+import { subwayCounter, subwaySeating } from './stationRefreshments'
 
 // Cambridge City Council, Station Area Conservation Appraisal (2004), E2–E5.
 // https://www.cambridge.gov.uk/media/2781/station-area-development-framework.pdf#page=45
 // Use the lower service ranges for the common deck. The other elevations
 // rise independently, following each change of width in the mapped wall.
 export const deck = 4.35
+const clear = 'plateGlass:#aabdc1'
 
 function upper(k: Kit, w: number, d: number, top: number, wall = gault) {
   k.box(0, (deck + top) / 2, -d / 2, w, top - deck, d, wall)
@@ -18,10 +20,21 @@ function door(k: Kit, x: number, width: number, top: number, type: 'single' | 'd
   const glazed = type === 'shop'
   surround(k, x, 0.012, top, width)
   const lintel = 2.32
-  panel(k, x, lintel / 2, 0.039, width, lintel, '#252628')
   const light = top - lintel
-  panel(k, x, top - light / 2, 0.04, width, light, paint)
-  panel(k, x, top - light / 2, 0.053, width - 0.174, light - 0.184, 'glass:#425057')
+  if (glazed) {
+    panel(k, x, 0.121, 0.039, width, 0.242, '#252628')
+    panel(k, x, 2.271, 0.039, width, 0.098, '#252628')
+    panel(k, x, 1.232, 0.039, 0.118, 1.98, '#252628')
+    for (const s of [-1, 1]) {
+      panel(k, x + s * (width / 2 - 0.029), 1.232, 0.039, 0.06, 1.98, '#252628')
+      panel(k, x + s * (width / 2 - 0.043), top - light / 2, 0.04, 0.088, light, paint)
+      panel(k, x, top - light / 2 + s * (light / 2 - 0.046), 0.04, width - 0.174, 0.092, paint)
+    }
+  } else {
+    panel(k, x, lintel / 2, 0.039, width, lintel, '#252628')
+    panel(k, x, top - light / 2, 0.04, width, light, paint)
+  }
+  panel(k, x, top - light / 2, 0.053, width - 0.174, light - 0.184, glazed ? clear : 'glass:#425057')
   panel(k, x, top - light / 2, 0.067, 0.052, light - 0.132, paint)
   if (glazed) {
     for (const n of [-2, -1, 1, 2])
@@ -39,7 +52,7 @@ function door(k: Kit, x: number, width: number, top: number, type: 'single' | 'd
   }
   for (const side of [-1, 1]) {
     const u = x + (side * width) / 4
-    if (glazed) k.box(u, 1.232, 0.037, width / 2 - 0.118, 1.98, 0.031, 'cafeWindow:#524b41')
+    if (glazed) panel(k, u, 1.232, 0.037, width / 2 - 0.118, 1.98, clear)
     else panel(k, u, 1.232, 0.052, width / 2 - 0.118, 1.98, type === 'service' ? '#365265' : '#2c4d63')
     panel(k, u, 0.969, 0.067, width / 2 - 0.098, 0.082, '#252628')
     if (glazed) {
@@ -131,11 +144,14 @@ function southCourt(k: Kit, width: number) {
 // https://restaurants.subway.com/united-kingdom/en/cambridge/unit-2-cambridge-station
 // https://ratings.food.gov.uk/business/1589521/subway-cambridge/online-ratings
 // https://www.google.com/maps/@?api=1&map_action=pano&pano=Hs-3hmQGSSony02CSya5RA&heading=83&pitch=5
-function stationPlace(k: Kit, w: number, centre: boolean) {
+function stationPlace(k: Kit, w: number, wing: 'north' | 'centre' | 'south') {
+  const centre = wing === 'centre'
   const d = centre ? 7.085 : 8.587,
     eave = centre ? 7.492 : 7.685
   upper(k, w + 0.043, d, eave)
-  k.box(0, 2.127, 0.003, w, 4.345, 0.037, 'stock:#fffce6')
+  const brick = 'stock:#fffce6'
+  if (centre) subwayCounter(k, w)
+  else subwaySeating(k, w, wing === 'north')
   cornice(k, 0, 4.318, w + 0.064)
   k.box(0, eave - 0.077, -d / 2, w + 0.21, 0.167, d + 0.271, pale)
   k.box(0, eave + 0.052, 0.118, w + 0.219, 0.131, 0.174, iron)
@@ -143,12 +159,14 @@ function stationPlace(k: Kit, w: number, centre: boolean) {
   for (const side of [-1, 1]) {
     const x = (centre ? 1.5 : 0.5) * side * pitch
     sash(k, x, 4.512, 6.762, 1.101)
-    sash(k, x, 0.942, 3.187, 1.129, stone, 4, centre ? 'cafeWindow:#6d6552' : 'cafeWindow:#585751')
+    shopBay(k, x, pitch, 1.129, 0.942, 3.187, 4.3, 0.0215, brick)
+    sash(k, x, 0.942, 3.187, 1.129, stone, 4, clear)
     k.box(x, 0.819, 0.088, 1.512, 0.156, 0.292, stone)
     k.box(x, 3.506, 0.066, 1.458, 0.412, 0.171, pale)
     cornice(k, x, 3.74, 1.664)
     if (centre) {
       sash(k, (side * pitch) / 2, 4.512, 6.762, 1.101)
+      shopBay(k, (side * pitch) / 2, pitch, 1.933, 0.012, 3.271, 4.3, 0.0215, brick)
       door(k, (side * pitch) / 2, 1.933, 3.271, 'shop')
       panel(k, side * pitch, 7.141, 0.018, 0.236, 0.147, '#514b41')
       k.box(side * (w / 2 - 0.066), 3.672, 0.13, 0.093, 7.486, 0.127, iron)
@@ -219,8 +237,9 @@ function busStop(k: Kit, w: number, count: number, blind: boolean) {
 // https://docs.planning.org.uk/20260427/179/TDSF9IDXG8F00/lumdt9f9hkoo9917.pdf#page=17
 export function stationWings(k: Kit, { a, w }: Elevation) {
   if (near(a, 1348.1, 1115.9)) southCourt(k, w)
-  else if (near(a, 1321.3, 1143.1) || near(a, 1314.8, 1157.4)) stationPlace(k, w, false)
-  else if (near(a, 1320.1, 1149.5)) stationPlace(k, w, true)
+  else if (near(a, 1321.3, 1143.1)) stationPlace(k, w, 'north')
+  else if (near(a, 1314.8, 1157.4)) stationPlace(k, w, 'south')
+  else if (near(a, 1320.1, 1149.5)) stationPlace(k, w, 'centre')
   else if (near(a, 1313.8, 1163.8)) busStop(k, w, 6, false)
   else if (near(a, 1308.7, 1178.1)) busStop(k, w, 3, false)
   else if (near(a, 1303.2, 1184.3)) busStop(k, w, 3, true)
@@ -231,8 +250,10 @@ export function stationWings(k: Kit, { a, w }: Elevation) {
     k.at(0, 0, 0.104, 0, () => {
       for (const sign of [-1, 1]) sash(k, sign * 2.19, 4.569, 6.817, 1.071)
     })
+    shopBay(k, -w / 4, w / 2, 1.698, 0.012, 3.457, 3.457, 0, gault, -2.184)
+    shopBay(k, w / 4, w / 2, 1.175, 0.92, 3.285, 3.457, 0, gault, 2.19)
     door(k, -2.184, 1.698, 3.457, 'shop')
-    sash(k, 2.19, 0.92, 3.285, 1.175, stone, 4, 'cafeWindow:#69574c')
+    sash(k, 2.19, 0.92, 3.285, 1.175, stone, 4, clear)
     cornice(k, 0, 4.344, w)
     k.box(w / 2 - 0.031, 3.726, 0.101, 0.111, 7.563, 0.126, iron)
   } else if (near(a, 1333.9, 1147.7)) {

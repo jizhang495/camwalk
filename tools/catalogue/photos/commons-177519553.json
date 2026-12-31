@@ -127,6 +127,43 @@
       "review": {
         "observation": "The 2025 photograph confirms the lettering above the old mahogany cases and tiled risers. The clock, lamp, china, prints and counter are estimates."
       }
+    },
+    "shop-windows-07/200-mill-road-266": {
+      "name": "200 Mill Road",
+      "targets": [
+        "w133151979"
+      ],
+      "cameraBlock": "B631",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "No. 200 is boarded between Bamboo and Café Blue Sage in August 2025.",
+      "camera": {
+        "pos": [1852.897,702.161],
+        "view": [1842.925,702.905],
+        "heading": 265.73313007619834,
+        "pitch": 0.072,
+        "vfov": 49.76964082471095,
+        "zoom": 1.6542119224094445,
+        "viewSize": [960,641],
+        "eyeY": 12.264556572556495
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f826d0884e271c1805bde73c8766d954cb1d3f96ed3c31c132f1150f59080417",
+          "absoluteEye": 12.264556572556495,
+          "at": "2026-12-31T00:33:55.548Z"
+        },
+        {
+          "version": "after",
+          "sha256": "3d4a31bdd3bcd31ba218989873b636be8d3c4ada4678d733ae177db44dcb22ba",
+          "absoluteEye": 12.264556572556495,
+          "at": "2026-12-31T00:40:15.802Z"
+        }
+      ],
+      "review": {
+        "observation": "The model keeps partial boarding, cut lower than in the 2025 photograph to expose the unused room. A restaurant licence informs the estimated tables and empty bar fittings. The frontage remains unsigned."
+      }
     }
   }
 }

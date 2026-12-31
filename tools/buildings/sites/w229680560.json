@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Marks & Spencer",
@@ -10,12 +11,14 @@
   "issues": [
     "David Dixon, 1 August 2013, https://www.geograph.org.uk/photo/3586508 shows the three rooflines across the stalls. The short slate pitch meets the existing 13.2 m shell. The pitch, stack, crest, glazing pattern and reveal depths are estimates.",
     "The edge of No. 12 shows a cash machine on 9 October 2022, https://commons.wikimedia.org/wiki/File:12_Market_Hill,_Cambridge.jpg. The view of No. 5 shows the southern stone pier, rails and food display on 4 August 2022, https://www.geograph.org.uk/photo/7366673. Both views are cropped. Stock and the middle bays behind the stalls are illustrative.",
-    "The 5 December 2024 survey at https://www.accessable.co.uk/marks-and-spencer/access-guides/marks-and-spencer-cambridge-market-hill identifies a Market Hill entrance. The photographs and mapped entrance nodes do not establish its exact bay. The separate Sidney Street frontage is outside this record."
+    "The 5 December 2024 survey at https://www.accessable.co.uk/marks-and-spencer/access-guides/marks-and-spencer-cambridge-market-hill identifies a Market Hill entrance. The photographs and mapped entrance nodes do not establish its exact bay. The separate Sidney Street frontage is outside this record.",
+    "M&S Foodhall — The December 2024 accessibility survey confirms a recessed or sheltered 1.35 m double entrance marked M&S FOODHALL, with groceries ahead and escalators to the left. The exact bay, flower tables, produce, till positions and visible depth are estimated. The existing cash machine and upper façades remain. Sidney Street is a separate frontage. See https://www.accessable.co.uk/marks-and-spencer/marks-and-spencer/access-guides/marks-and-spencer-cambridge-market-hill."
   ],
   "lastVerified": "2026-12-29",
   "photoViews": [
     "commons-119061153#entrances/en-marks-north",
     "commons-124219132#entrances/en-marks-door",
+    "commons-124219132#shop-windows-07/m-s-foodhall-218",
     "geograph-5716519#entrances/en-arch-4x",
     "geograph-5716519#entrances/en-marks-arch",
     "geograph-5716519#entrances/en-marks-south"

@@ -1,0 +1,56 @@
+{
+  "id": "commons-141323340",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_Station_Square,_another_coffee_shop_-_geograph.org.uk_-_5797410.jpg",
+  "page": 141323340,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5797410"
+  ],
+  "photographer": "John Sutton",
+  "date": "2018-06-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "4e51fc043517dda1ae7680d28a76d63f0c93a04725c13aa05b492bac4fa0c37b",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Cambridge_Station_Square%2C_another_coffee_shop_-_geograph.org.uk_-_5797410.jpg/960px-Cambridge_Station_Square%2C_another_coffee_shop_-_geograph.org.uk_-_5797410.jpg",
+  "width": 960,
+  "height": 685,
+  "views": {
+    "shop-windows-07/the-old-ticket-office-569": {
+      "name": "The Old Ticket Office, Unit 1, Cambridge Railway Station",
+      "targets": [
+        "w5639400"
+      ],
+      "cameraBlock": "B690-U6",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The June 2018 view shows the tall windows and fanlights beneath the Old Ticket Office sign. The April 2026 planning report shows later changes to the door panels.",
+      "camera": {
+        "pos": [1370.9,1036.58],
+        "view": [1381.739,1041.401],
+        "heading": 113.97867214463628,
+        "pitch": 0.141,
+        "vfov": 62.03726630278294,
+        "zoom": 1.2761063401444288,
+        "viewSize": [990,540],
+        "eyeY": 12.453375089168546
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e3363d24632e769d537ff8a35f6ed1a7b0c8295dd0d3eddb7f3d25039a582be2",
+          "absoluteEye": 12.453375089168546,
+          "at": "2026-12-31T00:34:57.598Z"
+        },
+        {
+          "version": "after",
+          "sha256": "94dba2a56df90fccd07ae36b5cb30245a7ed6a58df9cb062c82b6daf3f13b71c",
+          "absoluteEye": 12.453375089168546,
+          "at": "2026-12-31T00:40:07.014Z"
+        }
+      ],
+      "review": {
+        "observation": "The April 2026 report shows four tall sash windows and three panelled doors with fanlights. The architect’s account and CAMRA describe the high cornice, long bar and railway green finish. The position of the hand pumps, booths and partition is estimated."
+      }
+    }
+  }
+}

@@ -1,6 +1,7 @@
 import type { Feature, Vec2 } from '../../../geo'
 import { panel } from '../../blocks/botolphMasonry'
-import { shallowDisplay } from '../../blocks/shopDisplays'
+import { glazedEntrance } from '../../blocks/shopDisplays'
+import { lining } from '../../blocks/displayJoinery'
 import { region } from '../../../geo/region'
 import { rigid, terrain, type Kit } from '../../kit'
 import { length, yawOf } from '../../streetPlan'
@@ -428,6 +429,34 @@ const buff = 'stock:#e4cfca',
   sheetMetal = 'metal:#54585a',
   tint = 'glass:#43505a'
 
+// The 2026 letting particulars for 38–40 Regent Street specify an open
+// shell with full-height glazing. The service wall and heaters are estimates.
+function northShowroom(k: Kit, w: number) {
+  const pane = 'plateGlass:#acbdc1'
+  const bay = w / 3
+  k.at(w / 2, 0, -0.15, 0, () => {
+    lining(k, w - 0.54, 3.27, 13.27, '#ece9df', '#b6aca1')
+    k.at(0, 0, -0.152, 0, () => glazedEntrance(k, 1.88, 2.51, bronze, true, true))
+    panel(k, 0, 2.808, -0.072, 1.88, 0.592, pane)
+    k.box(0, -0.087, -0.094, 1.88, 0.18, 0.156, bronze)
+    for (const s of [-1, 1]) {
+      panel(k, (s * (w / 2 + 0.7)) / 2, 1.555, -0.072, w / 2 - 1.18, 3.11, pane)
+      k.box(s * 0.943, 1.555, -0.03, 0.074, 3.11, 0.12, bronze)
+      k.box(s * bay, 1.555, -0.03, 0.067, 3.11, 0.12, bronze)
+      k.box((s * (w / 2 + 0.7)) / 2, -0.057, -0.08, w / 2 - 1.18, 0.273, 0.3, bronze)
+      // Empty perimeter heaters and their narrow upper slots
+      const x = s * (w / 2 - 0.427)
+      for (const z of [-2.08, -6.1]) {
+        k.box(x, 0.361, z, 0.203, 0.508, 2.956, '#d8d6cc')
+        k.box(x, 0.621, z, 0.139, 0.013, 2.846, '#867d73')
+      }
+      k.box(s * 2.729, 1.586, -11.825, 3.852, 3.172, 0.189, '#d9d5ca')
+      k.box(s * 2.482, 1.057, -11.701, 1.038, 2.114, 0.061, '#96908a')
+      k.box(s * 2.812, 1.032, -11.641, 0.144, 0.034, 0.064, bronze)
+    }
+  })
+}
+
 /** Street front of shops below ribbed brick piers. `lift` is the pavement above the floor. */
 function shops(k: Kit, w: number, lift: number, floors: Vec2[], eaves: number, parkers = false) {
   const n = 3,
@@ -447,19 +476,12 @@ function shops(k: Kit, w: number, lift: number, floors: Vec2[], eaves: number, p
       harveyJones(k, bay)
       cancerResearch(k, bay)
     })
-  else panel(k, w / 2, up(1.55), -0.3, w, 3.6, 'matte:#2b2826')
+  else k.at(0, lift, 0, 0, () => northShowroom(k, w))
   k.box(w / 2, up(3.5), -0.06, w, 0.82, 0.5, bronze)
-  for (let i = parkers ? 1 : 0; i < n; i++) {
+  for (let i = 1; parkers && i < n; i++) {
     const x = (i + 0.5) * bay,
       wide = bay - 0.36
     if (i === 1) {
-      if (!parkers) {
-        for (const s of [-1, 1])
-          k.at(x + s * (wide / 4 + 0.27), up(0.4), -0.28, 0, () =>
-            shallowDisplay(k, wide / 2 - 0.62, 2.55, i + floors.length)
-          )
-        panel(k, x, up(1.25), -0.2, 0.92, 2.4, tint)
-      }
       for (const s of [-1, 1]) k.box(x + s * 0.5, up(1.45), -0.16, 0.08, 2.9, 0.12, bronze)
       k.box(x, up(2.5), -0.16, 1, 0.08, 0.12, bronze)
       k.box(x - 0.36, up(1.1), -0.12, 0.03, 0.5, 0.05, 'metal:#a9adad')
@@ -467,7 +489,6 @@ function shops(k: Kit, w: number, lift: number, floors: Vec2[], eaves: number, p
         k.box(x + s * (wide / 4 + 0.27), up(0.12), -0.14, wide / 2 - 0.5, 0.62, 0.3, bronze)
       continue
     }
-    if (!parkers) k.at(x, up(0.4), -0.28, 0, () => shallowDisplay(k, wide - 0.1, 2.65, i + floors.length))
     k.box(x, up(0.12), -0.14, wide, 0.62, 0.3, bronze)
     k.box(x, up(1.7), -0.12, 0.06, 2.7, 0.08, bronze)
   }

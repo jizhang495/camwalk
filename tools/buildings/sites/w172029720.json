@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "The Panton Arms, yard front",
@@ -20,11 +21,21 @@
     "No recent photograph shows the wall to Coronation Street or the rear of the east range. Their windows are estimated.",
     "The spacing of the west lettering and positions of the stacks are estimates from the oblique view and the 1 m height survey.",
     "Ironwork and foliage partly obscure the yard entrance. The door recess, lantern brackets and flower boxes are scaled from the street view.",
-    "The photographed gates are shut. Both leaves stand open in the walk. The south return and the extent of the paved apron are estimated."
+    "The photographed gates are shut. Both leaves stand open in the walk. The south return and the extent of the paved apron are estimated.",
+    "The Panton Arms — The small panes, green board and hanging baskets follow the 2020 and 2024 views. The fireplace, snug, serving hatch and long bar inside the yard front are estimates. See https://pintsandpubs.wordpress.com/2017/02/08/cambridge-pubs-panton-arms/."
   ],
   "lastVerified": "2026-12-29",
   "photoViews": [
+    "commons-152380710#shop-windows-07/the-panton-arms-149",
     "commons-152380710#streets-k/kx11",
     "commons-152380710#streets-k/kx11-4x"
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:The_Panton_Arms,_Panton_Street_-_geograph.org.uk_-_7798671.jpg",
+      "photographer": "David Martin",
+      "date": "2024-06-13",
+      "description": "The green board, multipane glazing and metal gates in front of the pub."
+    }
   ]
 }

@@ -137,23 +137,33 @@ export function undercroft(k: Kit, w: number, { from, to, bays, depth, floor, tr
     long = r - l
   k.at(0, 0, -depth, 0, () => {
     const white = bank ? '#e4e3dc' : 'matte:#4a565d'
-    panel(k, x, (floor + top) / 2, -0.01, long, top - floor, bank ? glass : dark)
-    k.box(x, floor + 0.17, 0.03, long, 0.34, 0.06, white)
-    // A red strip runs behind the glass, just above the sill.
-    k.box(x, floor + 0.5, 0.008, long - 0.1, bank ? 0.2 : 0.34, 0.012, 'matte:#a8322e')
+    panel(k, x, (floor + top) / 2, -0.01, long, top - floor, bank ? 'plateGlass:#abbbc3' : dark)
+    // Leave a pair of closed glass doors between the posts at the steps.
+    const entry = bank && bays === 3 ? 10.55 - w / 2 : undefined
+    function sill(a: number, b: number) {
+      const mid = (a + b) / 2
+      k.box(mid, floor + 0.17, 0.03, b - a, 0.34, 0.06, white)
+      k.box(mid, floor + 0.5, 0.008, b - a - 0.1, bank ? 0.2 : 0.34, 0.012, 'matte:#a8322e')
+    }
+    if (entry === undefined) sill(l, r)
+    else {
+      sill(l, entry - 0.86)
+      sill(entry + 0.86, r)
+      for (const s of [-1, 1]) {
+        k.box(entry + 0.86 * s, floor + 1.028, 0.024, 0.075, 2.056, 0.094, white)
+        k.box(entry + 0.13 * s, floor + 1.14, 0.066, 0.035, 0.59, 0.086, frame)
+      }
+      k.box(entry, floor + 1.028, 0.024, 0.056, 2.056, 0.08, white)
+      k.box(entry, floor + 0.052, 0.024, 1.72, 0.104, 0.08, white)
+    }
     k.box(x, floor + 2.25, 0.05, long, 0.42, 0.1, bank ? white : fascia)
     k.box(x, top - 0.05, 0.03, long, 0.1, 0.06, white)
     const n = Math.round(long / 1.45)
-    for (let i = 0; i <= n; i++)
-      k.box(
-        l + (i / n) * long,
-        (floor + top) / 2,
-        0.03,
-        bank && i % 4 === 0 ? 0.3 : 0.07,
-        top - floor,
-        0.06,
-        white
-      )
+    for (let i = 0; i <= n; i++) {
+      const u = l + (i / n) * long
+      if (entry !== undefined && Math.abs(u - entry) < 0.86) continue
+      k.box(u, (floor + top) / 2, 0.03, bank && i % 4 === 0 ? 0.3 : 0.07, top - floor, 0.06, white)
+    }
   })
   // The side of the floor slab, below the feet of the columns
   k.box(mid, floor / 2 - 0.1, -0.05, to - from, floor + 0.18, 0.1, 'stone:#a7a297')

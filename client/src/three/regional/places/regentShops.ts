@@ -39,6 +39,7 @@ import {
   wall,
 } from '../regentShopParts'
 import { railings } from './plans/regentShops'
+import { colourShowroom } from './regentShowrooms'
 
 // Nos 12 to 30 Regent Street, the back of Mandela House and four plain
 // buildings on private land behind them.
@@ -384,18 +385,23 @@ function griphon(k: Kit, site: Feature) {
       splay(k, o.x, o.head, o.w, 0.34, 'brick:#e6b5a6')
       ledge(k, o.x, o.sill, o.w, stone)
     }
-    const panes = [opening(3, 4.1, 0.55, 3.05, 0.36), opening(9.25, 4.5, 0.55, 3.05, 0.36)],
-      door = opening(6.05, 1.25, foot, 2.9, 0.9)
-    wall(k, r[10], r[11], [foot, 3.7], slateBlue, { holes: [...panes, door], lining: '#42535f' })
-    // The former showroom next door keeps its own display.
-    const leftCase = panes[0]
-    k.at(leftCase.x, leftCase.sill - 0.4, -leftCase.depth, 0, () =>
-      displayCase(k, leftCase.w, leftCase.head - leftCase.sill + 0.4, slateBlue, 'home', 3)
-    )
-    display(k, panes[1], slateBlue)
+    // Independent showroom entrance and sales floor to the left of Charlie Chan.
+    const sage = '#788377'
+    const showroom = [opening(1.707, 1.759, 0.49, 3.05, 0.36), opening(4.61, 0.858, 0.49, 3.05, 0.36)]
+    const entry = opening(3.36, 1.25, foot, 2.9, 0.9)
+    const dining = opening(9.25, 4.5, 0.55, 3.05, 0.36)
+    const door = opening(6.05, 1.25, foot, 2.9, 0.9)
+    wall(k, r[10], r[11], [foot, 3.7], slateBlue, {
+      holes: [...showroom, entry, dining, door],
+      lining: '#42535f',
+    })
+    for (const o of showroom) display(k, o, sage)
+    shopDoor(k, entry, sage)
+    k.at(2.95, 0.1, -0.3, 0, () => colourShowroom(k))
+    display(k, dining, slateBlue)
     k.at(8.5, 0.1, -door.depth, 0, () => charlieChan(k))
     shopDoor(k, door, slateBlue)
-    porches(k, lift, [door])
+    porches(k, lift, [entry, door])
     k.box(6.3, 3.52, 0.07, w - 0.75, 0.66, 0.14, slateBlue)
     for (const y of [3.16, 3.88]) k.box(6.3, y, 0.11, w - 0.72, 0.08, 0.24, '#42535f')
     k.box(0.33, (4.5 + foot) / 2, -0.2, 0.76, 4.5 - foot, 0.62, stone)

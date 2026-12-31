@@ -54,25 +54,28 @@ test('The Arts Theatre threshold meets Peas Hill under the fixed fascia', () => 
   }
 })
 
-test('Guildhall service doors meet the Wheeler Street and Peas Hill pavements below level lintels', () => {
+test('The Guildhall shop threshold and service doors meet Wheeler Street and Peas Hill', () => {
   for (const [a, b, count] of [
-    [3, 4, 2],
+    [3, 4, 1],
     [24, 27, 4],
   ]) {
     const { face, level } = elevation('w5094872', a, b)
     const { k, above, height } = survey(level)
-    let leaves = 0
+    let thresholds = 0
     k.box = (x, y, z, w, h, d, finish) => {
-      if (finish !== '#554135') return
-      leaves++
-      assert.ok(Math.abs(height(y + h / 2) - 2.915) < 1e-6)
+      // The single shop leaf on Wheeler Street sits on a continuous stone step.
+      const step = a === 3 && d === 0.298 && w > 1.5
+      const serviceDoor = a === 24 && finish === '#554135'
+      if (!step && !serviceDoor) return
+      thresholds++
+      if (serviceDoor) assert.ok(Math.abs(height(y + h / 2) - 2.915) < 1e-6)
       for (const dx of [-w / 2, 0, w / 2]) {
-        const gap = above(x + dx, y - h / 2, z + d / 2)
+        const gap = above(x + dx, step ? y + h / 2 : y - h / 2, z + d / 2)
         assert.ok(gap > 0.02 && gap < 0.16)
       }
     }
     k.at(face.x, 0, face.z, face.yaw, () => guildReturn(k, { ...face, h: 17.6 }))
-    assert.equal(leaves, count)
+    assert.equal(thresholds, count)
   }
 })
 
@@ -112,7 +115,7 @@ test('The three gables stay level above the higher Petty Cury entrance and both 
         gables++
       }
       const sill = finish === 'metal:#a7a194'
-      const door = finish === 'glass:#615353'
+      const door = finish.startsWith('plateGlass:') && Math.abs(x) < 2 && h > 2
       const plinth = d === 0.484
       if (!sill && !door && !plinth) return
       if (sill) sills++

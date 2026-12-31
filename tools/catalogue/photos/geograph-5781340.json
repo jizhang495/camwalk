@@ -1,0 +1,47 @@
+{
+  "id": "geograph-5781340",
+  "url": "https://www.geograph.org.uk/photo/5781340",
+  "photographer": "N Chadwick",
+  "date": "2018-02-10",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "views": {
+    "shop-windows-07/yim-wah-express-428": {
+      "name": "Yim Wah Express, 2–4 Lensfield Road",
+      "targets": [
+        "w191546274"
+      ],
+      "cameraBlock": "B600-04",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The 2018 view records the Chinese restaurant frontage. The internal arrangement and fittings are estimated.",
+      "camera": {
+        "pos": [667.367,523.822],
+        "view": [659.297,522.124],
+        "heading": 281.8822171756186,
+        "pitch": 0.112,
+        "vfov": 58.483182203347276,
+        "zoom": 1.3706327357106824,
+        "viewSize": [900,620],
+        "eyeY": 8.474391440484586
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "846635998f21de554d46f2988593c57ae2bb3519eb3ce48bb70a4b10d721fcd4",
+          "absoluteEye": 8.474391440484586,
+          "at": "2026-12-31T00:34:05.901Z"
+        },
+        {
+          "version": "after",
+          "sha256": "95d9799aa6b7e4d5f3aecec7ce94430c282269a479424e1bc09732f29506fba2",
+          "absoluteEye": 8.474391440484586,
+          "at": "2026-12-31T00:39:51.326Z"
+        }
+      ],
+      "review": {
+        "observation": "The two doorways flank a plum shopfront. Round tables with white cloths and yellow seats follow the restaurant’s dining photograph. Positions of lights, seating and the roast counter are estimates."
+      }
+    }
+  }
+}

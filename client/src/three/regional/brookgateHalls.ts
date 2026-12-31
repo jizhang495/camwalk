@@ -2,9 +2,11 @@ import type { Feature, Vec2 } from '../../geo'
 import { foundationLevel, wallFooting } from '../foundations'
 import type { Kit } from '../kit'
 import { length, yawOf } from '../streetPlan'
+import { brookgateCoop, costa, mina } from './brookgateShops'
+import { astonStreet, coopCorner, coopWindow, costaCorner } from './brookgateWindows'
 import { threshold, walls, type P3 } from './placeParts'
 import { along } from './places/plans/brookgate'
-import { courses, deck, glaze, inside, pane, pierced, plantRoom, row, swingDoor } from './stationOffices'
+import { courses, deck, glaze, inside, pane, pierced, plantRoom, row } from './stationOffices'
 import { ribs } from './stationSquareFacades'
 
 // The four student halls round Brookgate, about 2011 to 2013, for the place `brookgate`.
@@ -14,7 +16,7 @@ import { ribs } from './stationSquareFacades'
 // Both corners at Hills Road stand on a round column over an open recess, as in 6855779.
 // Heights: Environment Agency 1 m lidar, December 2019, within about 0.3 m.
 // Estimated: window rhythm on the sides away from the street, the courts and all
-// doors but the one of Bragg House. The shops are left without names.
+// doors but the one of Bragg House.
 type Span = [from: number, to: number]
 const brick = 'stock:#fff8dc',
   pale = 'stock:#fffbe6',
@@ -203,17 +205,6 @@ function oriel(k: Kit, points: Vec2[], corner: number, [before, after]: Span, on
   deck(k, [c, ...line.reverse()], low, steel)
 }
 
-/** Shop window with a blank fascia inside the brick opening. */
-function shop(k: Kit, gap: Span, foot: number, fascia: string, door = false) {
-  const [l, r] = gap
-  if (door) {
-    const cut = r - 1.15
-    glaze(k, [l, cut], [0.15, 2.4], -0.24, { frame, glass: 'glass:#5a676c', rails: [0.75] })
-    k.at(0, foot, 0, 0, () => swingDoor(k, (cut + r) / 2, -0.24, 1.15, 2.4 - foot, frame))
-  } else glaze(k, gap, [0.15, 2.4], -0.24, { frame, glass: 'glass:#5a676c', bars: [0.5], rails: [0.75] })
-  k.box((l + r) / 2, 2.66, -0.13, r - l, 0.52, 0.22, fascia)
-}
-
 /** Glazed double door under a dark canopy, on the face of a wall. */
 function entrance(k: Kit, x: number, foot: number, canopy = 2.5, posts = true) {
   k.at(x, foot, 0, 0, () => {
@@ -228,24 +219,22 @@ function entrance(k: Kit, x: number, foot: number, canopy = 2.5, posts = true) {
 }
 
 const courseLines = [0.55, 1.15, 1.75, 2.35]
-/** A run of shop bays in a banded wall. Bays without a fascia keep their brick heads. */
-function shopfront(
+/** Two Co-op windows below the banded wall followed by the student flats. */
+function braggFront(
   k: Kit,
   [l, r]: Span,
   { base, foot }: { base: number; foot: number },
   high: number,
-  fascias: (string | undefined)[],
   door = -1
 ) {
   const gaps = bays([l + 0.2, r - 0.2], 2.6)
   gaps.forEach((gap, n) => {
     const from = n ? (gaps[n - 1][1] + gap[0]) / 2 : l,
-      to = n < gaps.length - 1 ? (gap[1] + gaps[n + 1][0]) / 2 : r,
-      fascia = fascias[n]
-    if (fascia) {
+      to = n < gaps.length - 1 ? (gap[1] + gaps[n + 1][0]) / 2 : r
+    if (n < 2) {
       pierced(k, [from, to], [base, high], [0.15, 2.92], [gap], 0.3, brick)
       courses(k, [from, to], courseLines, 0.075, red, [gap], [0.15, 2.92], 0.006)
-      shop(k, gap, foot, fascia, n === door)
+      coopWindow(k, gap, n === door ? foot : 0.15, n === door)
       return
     }
     const [a, b]: Span = [(gap[0] + gap[1]) / 2 - 0.78, (gap[0] + gap[1]) / 2 + 0.78]
@@ -265,27 +254,26 @@ export function aston(k: Kit, site: Feature) {
     inner: Vec2 = front(cut, -cut)
   // The ground floor steps back under the corner oriel.
   const foot = [west(w6 - cut, 0), inner, front(cut, 0), ...p.slice(1)]
-  const redSign = 'enamel:#8e2430',
-    blackSign = 'enamel:#26282a'
+  k.at(p[0][0], 0.098, p[0][1], yawOf(p[0], p[1]), () => {
+    costa(k)
+    mina(k)
+  })
   walls(
     k,
     site,
     3.2,
     (wall, base, i) => {
       const { w } = wall,
-        at = { base, foot: threshold(k, site, wall, 0) },
         whole: Span = [-w / 2, w / 2]
       if (i < 2) {
-        pane(k, whole, [base, 0.15], 0, frame)
-        glaze(k, whole, [0.15, 2.5], 0, { frame, glass: 'glass:#5a676c', bars: [0.5], rails: [0.75] })
-        pane(k, whole, [2.5, 3.2], 0, redSign)
-        if (i) k.at(0, at.foot, 0, 0, () => swingDoor(k, 0.55, 0.03, 1.1, 2.35 - at.foot, frame))
+        pane(k, whole, [base, 0.057], 0, frame)
+        costaCorner(k, w, i === 0)
         return
       }
-      if (i === 2)
-        shopfront(k, whole, at, 3.2, [redSign, redSign, blackSign, blackSign, blackSign, blackSign], 4)
-      else if (i === 8) shopfront(k, whole, at, 3.2, [undefined, redSign, redSign])
-      else {
+      if (i === 2 || i === 8) {
+        const start = i === 2 ? cut : 0
+        k.at(-w / 2 - start, 0, 0, 0, () => astonStreet(k, [start, start + w], base, i === 8, brick, red))
+      } else {
         const holes = bays([-w / 2 + 0.35, w / 2 - 0.35])
         pierced(k, whole, [base, 3.2], [0.95, 2.75], holes, 0.17, brick)
         courses(k, whole, [...courseLines, 2.95], 0.075, red, holes, [0.95, 2.75], 0.006)
@@ -328,8 +316,8 @@ export function aston(k: Kit, site: Feature) {
     '#6a7177'
   )
   // Street name beside the shops
-  k.at(...mount(front(16.2, 0.03), yawOf(p[0], p[1])), () =>
-    k.sign(0, 3.02, 0, 1.3, 0.2, 'BROOKGATE', '#eeece4', '#22231f', 0, {
+  k.at(...mount(front(4.05, 0.03), yawOf(p[0], p[1])), () =>
+    k.sign(0, 2.62, 0, 1.3, 0.2, 'BROOKGATE', '#eeece4', '#22231f', 0, {
       font: 'Arial,sans-serif',
       weight: 600,
       height: 0.56,
@@ -380,7 +368,7 @@ export function bragg(k: Kit, site: Feature) {
     courses(k, whole, [...courseLines, 2.95], 0.075, red, holes, [0.95, 2.75], 0.006)
     holes.forEach((gap, n) => light(k, gap, [0.95, 2.75], -0.17, n))
   }
-  const green = 'enamel:#2f6b46'
+  k.at(p[7][0], 0.111, p[7][1], yawOf(p[7], p[0]), () => brookgateCoop(k))
   range(k, site, p, {
     floors,
     ends: { 3: [0, 2], 4: [3.4, 0], 6: [0, 2.6], 7: [3, 0] },
@@ -399,18 +387,12 @@ export function bragg(k: Kit, site: Feature) {
         (k, wall) => {
           // The shop runs on round the corner for two bays.
           const { w, base, high } = wall
-          shopfront(k, [w / 2 - 6.4, w / 2], wall, high, [green, green])
+          braggFront(k, [w / 2 - 6.4, w / 2], wall, high)
           k.at(-3.2, 0, 0, 0, () => plain(k, { ...wall, w: w - 6.4, base }))
         },
         true
       ),
-      7: corner(
-        3,
-        0,
-        (k, wall) =>
-          shopfront(k, [-wall.w / 2, wall.w / 2], wall, wall.high, [green, green, undefined, undefined], 0),
-        true
-      ),
+      7: corner(3, 0, (k, wall) => braggFront(k, [-wall.w / 2, wall.w / 2], wall, wall.high, 0), true),
     },
   })
   // The shop steps back under the oriel at Hills Road.
@@ -422,7 +404,7 @@ export function bragg(k: Kit, site: Feature) {
       half = length(a, b) / 2
     k.at((a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2, yawOf(a, b), () => {
       pane(k, [-half, half], [wallFooting(a, b, foundationLevel(site), -0.12), 0.15], 0, frame)
-      glaze(k, [-half, half], [0.15, 3.2], 0, { frame, glass: 'glass:#46535a', bars: [0.5], rails: [0.78] })
+      coopCorner(k, 2 * half)
     })
   })
   deck(k, [p[7], to(3, 0), recess[1], recess[0]], 3.19, soffitTint)

@@ -1,0 +1,56 @@
+{
+  "id": "commons-156495502",
+  "url": "https://commons.wikimedia.org/wiki/File:Russell_St_-_geograph.org.uk_-_7061626.jpg",
+  "page": 156495502,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7061626"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2021-06-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "5f8f0884eb935566f2faeac9c15b689a5ae6686ef0bf6b6d436a1c89e8f6ecc8",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Russell_St_-_geograph.org.uk_-_7061626.jpg/960px-Russell_St_-_geograph.org.uk_-_7061626.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "shop-windows-07/woodwind-reed-147": {
+      "name": "Woodwind & Reed, 106 Russell Street",
+      "targets": [
+        "w151069266"
+      ],
+      "cameraBlock": "B669",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The dark green window surrounds and fascia appear at the extreme left of the 2021 street photograph. The crop does not establish the whole shop.",
+      "camera": {
+        "pos": [802.43,811.25],
+        "view": [804.6,818.7],
+        "heading": 163.76047009137756,
+        "pitch": 0.104,
+        "vfov": 58.90703028802593,
+        "zoom": 1.3588169362649007,
+        "viewSize": [900,620],
+        "eyeY": 8.821899287716937
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c04f38d2bdf5265a878db82fcce9fa2872625531ef0a7e4e63961aaa0930f2b9",
+          "absoluteEye": 8.821899287716937,
+          "at": "2026-12-31T00:33:24.669Z"
+        },
+        {
+          "version": "after",
+          "sha256": "f287b731ca88e1b9e927783e53bb89f0c131ac6e657e010c1bac475e8d5c8cd9",
+          "absoluteEye": 8.821899287716937,
+          "at": "2026-12-31T00:39:54.937Z"
+        }
+      ],
+      "review": {
+        "observation": "The dark green joinery follows the 2021 view. Woodwind & Reed confirms the Russell Street shop, its instruments and trial rooms. Fascia lettering, instrument mounts, music racks and counter positions are estimated."
+      }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "commons-13466729",
+  "url": "https://commons.wikimedia.org/wiki/File:All_Bar_One,_St_Andrew%27s_Street_-_geograph.org.uk_-_796944.jpg",
+  "page": 13466729,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/796944"
+  ],
+  "photographer": "Keith Edkins",
+  "date": "2007-11-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "79fe5e3bc86d598badac081038660aa9505ba04d0d1da0d59762500fb5fca951",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/9/9a/All_Bar_One%2C_St_Andrew%27s_Street_-_geograph.org.uk_-_796944.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "shop-windows-07/boom-battle-bar-411": {
+      "name": "BOOM Battle Bar, 36 St Andrew’s Street",
+      "targets": [
+        "w1429763147"
+      ],
+      "cameraBlock": "B553",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "At No. 36 in November 2007, All Bar One and Wagamama occupied the building with four arched upper bays. BOOM and Escape Hunt came later.",
+      "camera": {
+        "pos": [442.4,99.329],
+        "view": [433.479,94.811],
+        "heading": 296.8597272302196,
+        "pitch": 0.1224,
+        "vfov": 40.71877815863519,
+        "zoom": 2.0677649030118057,
+        "viewSize": [640,480],
+        "eyeY": 8.096732403613638
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c036282f3751a6b05b125e0f548413020934cdf9f67f116484fec0a681eb8e55",
+          "absoluteEye": 8.096732403613638,
+          "at": "2026-12-31T00:34:13.215Z"
+        },
+        {
+          "version": "after",
+          "sha256": "94fdab8460f9aeefd995614410e40cf53419b17a866fa0cba4df64c886803b5e",
+          "absoluteEye": 8.096732403613638,
+          "at": "2026-12-31T00:39:44.127Z"
+        }
+      ],
+      "review": {
+        "observation": "The four segmental arches, two projecting signs and black shopfront follow the RSA photograph. The window tables, DJ station and bar adapt the May 2025 licensing plan. Lighting, finishes and the visible depth are estimated."
+      }
+    }
+  }
+}

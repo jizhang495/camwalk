@@ -1,0 +1,44 @@
+{
+  "id": "ref-4ed23c951cbde44f",
+  "url": "https://assets.ctfassets.net/2u48p9m6vmwh/2e5d74d2-9b0e-452e-9b29-c3ac5f37a7a6/619b2f10689e533b3c55fc4e59ab882b/BROCHURE_20018903.pdf#page=2",
+  "views": {
+    "shop-windows-07/14-regent-street-501": {
+      "name": "Former colour showroom, 14 Regent Street",
+      "targets": [
+        "w191546264"
+      ],
+      "cameraBlock": "B600-03",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The 2026 letting particulars show the paint samples and table. They do not confirm a current operator.",
+      "camera": {
+        "pos": [506.582,225.982],
+        "view": [501.49,228.208],
+        "heading": 246.38715205463643,
+        "pitch": 0.038,
+        "vfov": 52.738080193626296,
+        "zoom": 1.547869727397409,
+        "viewSize": [900,620],
+        "eyeY": 8.490737570226193
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3bd7928faf9fd0514c29e7efe082d940df8ac42b8f999809d504a59aacaa8989",
+          "absoluteEye": 8.490737570226193,
+          "at": "2026-12-31T00:34:10.987Z"
+        },
+        {
+          "version": "after",
+          "sha256": "618e3b2443e4b0210713ad9320d1d7647a0056d83dc27430a20aad03f1a85904",
+          "absoluteEye": 8.490737570226193,
+          "at": "2026-12-31T00:39:46.263Z"
+        }
+      ],
+      "review": {
+        "observation": "The colour wall, teal table and right-hand shelving follow the 2026 letting particulars. The swatch colours, door width and partition position are estimates. The former showroom stays separate from Charlie Chan."
+      }
+    }
+  }
+}

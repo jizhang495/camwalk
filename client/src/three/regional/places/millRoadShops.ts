@@ -5,6 +5,7 @@ import { spray } from '../../blocks/planting'
 import { face as upward } from '../eddingtonGround'
 import { awning, canted, facade } from '../gwydirShopParts'
 import { botanyFoodie, botanyGarland, botanyMenu, bravo, cakeBox, grillhouse } from '../millEvenCafes'
+import { flowerProject, mrGeorge } from '../millBridgeShops'
 import { hazellKent, romseyMill } from '../millEvenShops'
 import { parkedCar } from '../parking'
 import type { Place } from '../placePainters'
@@ -163,7 +164,7 @@ type Front = {
   riser?: string
   /** Height of a rail across every bay. */
   transom?: number
-  room: 'flowers' | ((k: Kit, width: number, height: number) => void)
+  room: (k: Kit, width: number, height: number) => void
 }
 /** One room per frontage, set out from the left jamb at the finished floor. */
 function glassfront(
@@ -179,8 +180,7 @@ function glassfront(
     deep,
     lining: paint,
     fill(z) {
-      if (room === 'flowers') flowerWindow(k, l, r, floor, top, z)
-      else k.at(l, floor + 0.01, z, 0, () => room(k, r - l, top - floor - 0.01))
+      k.at(l, floor + 0.01, z, 0, () => room(k, r - l, top - floor - 0.01))
       for (const bay of bays) {
         const [a, b] = bay.at,
           x = (a + b) / 2,
@@ -201,8 +201,7 @@ function glassfront(
           pane(k, [u, v], [floor + 0.32, head], d + 0.02, clear)
           rim(k, [a, b], [floor + 0.03, head], 0.1, d + 0.04, paint)
           pane(k, [u, v], [floor + 0.12, floor + 0.34], d + 0.04, shade(paint, 0.8))
-          if (top - head > 0.15)
-            pane(k, [a, b], [head, top], d + 0.03, room === 'flowers' ? 'glass:#52616a' : clear)
+          if (top - head > 0.15) pane(k, [a, b], [head, top], d + 0.03, clear)
           k.box(b - 0.16, floor + 1.05, d + 0.08, 0.03, 0.32, 0.04, 'metal:#b9b4a6')
           continue
         }
@@ -229,61 +228,6 @@ function glassfront(
         )
     },
   }
-}
-
-/** The shallower bucket display at No. 160, under the flat roof. */
-function flowerWindow(k: Kit, l: number, r: number, floor: number, top: number, z: number) {
-  const room = -1.7,
-    back = '#cfc8b8'
-  pane(k, [l, r], [floor, top], room, back)
-  const across = (x: number, turn: number) =>
-    k.at(x, 0, (z + room) / 2, (turn * Math.PI) / 2, () =>
-      pane(k, [room / 2 - z / 2, z / 2 - room / 2], [floor, top], 0, shade(back, 0.9))
-    )
-  across(l, 1)
-  across(r, -1)
-  const level = (y: number, finish: string, up: boolean) => {
-    const p: P3[] = [
-      [l, y, z],
-      [r, y, z],
-      [r, y, room],
-      [l, y, room],
-    ]
-    sheet(k, up ? p : p.reverse(), finish)
-  }
-  level(floor + 0.01, '#7b6a56', true)
-  level(top - 0.01, '#ddd7ca', false)
-  k.box((l + r) / 2, top - 0.05, -0.95, (r - l) * 0.8, 0.04, 0.1, '!#fff0cf')
-  const a = 0.86,
-    n = 2.64,
-    x = a + n / 2,
-    sill = floor + 0.36
-  k.box(x, sill - 0.03, -0.42, n - 0.04, 0.05, 0.6, '#9a8263')
-  // Buckets of cut flowers in two tiers
-  const count = Math.round(n / 0.34)
-  for (let i = 0; i < count; i++) {
-    const u = a + ((i + 0.5) * n) / count,
-      y = sill + (i % 2) * 0.4,
-      z = i % 2 ? -0.62 : -0.32
-    k.cyl(u, y + 0.13, z, 0.12, 0.09, 0.26, i % 3 ? '#8b9296' : '#4d5a5c', 7)
-    spray(k, u, y + 0.24, z - 0.1, 0.27)
-    for (let j = 0; j < 5; j++) {
-      const [v, w] = [u + (((j * 0.618) % 1) - 0.5) * 0.3, y + 0.36 + ((j * 0.37) % 1) * 0.2]
-      k.box(
-        v,
-        w,
-        z + 0.09,
-        0.07,
-        0.07,
-        0.05,
-        ['#e9a3b5', '#f3ead2', '#e8b53f', '#b9516b'][(i * 3 + (j % 2)) % 4],
-        0,
-        0,
-        j
-      )
-    }
-  }
-  k.box(x, sill + 0.19, -0.68, n - 0.1, 0.36, 0.3, '#9a8263')
 }
 
 /** Rooflight on a slope that starts at the eaves, by its middle. */
@@ -503,40 +447,48 @@ function grocery(k: Kit, site: Feature) {
     ridge = 7.6,
     [step, crest, back] = [-2.3, -6, -9.7]
   frontage(k, site, 2, (w) => {
-    const shutter: Opening = {
-      x: w / 2,
-      y: footing,
-      w: w - 0.5,
-      h: 2.5 - footing,
-      deep: 0.14,
-      lining: '#2b2d2e',
-      fill(z) {
-        const [l, r] = [0.25, w - 0.25]
-        pane(k, [l, r], [footing, 2.5], z, '#17191a')
-        for (let y = 0.04; y < 2.2; y += 0.1)
-          pane(k, [l + 0.05, r - 0.05], [y, y + 0.072], z + 0.012, '#303335')
-        k.box(w / 2, 2.36, z + 0.09, w - 0.5, 0.28, 0.2, '#26292a')
-      },
-    }
+    // August 2025 shows the shutter down. Keep its hood and guides,
+    // with the side displays and centre entrance estimated underneath.
+    const centre = w / 2
+    const storefront = glassfront(k, {
+      span: [0.25, w - 0.25],
+      floor: grade(k, site, centre) + 0.035,
+      top: 2.5,
+      paint: '#292d2c',
+      riser: green,
+      room: mrGeorge,
+      bays: [
+        { at: [0.34, centre - 0.79], sill: 0.33, cols: 1 },
+        { at: [centre - 0.7, centre + 0.7], door: true, recess: 0.21 },
+        { at: [centre + 0.79, w - 0.34], sill: 0.33, cols: 1 },
+      ],
+    })
+    k.box(centre, 2.39, 0.061, w - 0.48, 0.24, 0.241, '#292b2b')
+    for (const x of [0.28, w - 0.28]) k.box(x, 1.1, 0.053, 0.073, 2.61, 0.087, '#242526')
     const look: Look = { sill: '#35373a', frame: '#dfdcd3' }
     masonry(k, [0, w], [footing, front], white, [
-      shutter,
+      storefront,
       ...[1, 2.66, 4.3].map((x) => sash(k, x, 3.5, 0.92, 1.5, look)),
     ])
     for (const x of [0.13, w - 0.13]) k.box(x, 1.12, 0.03, 0.24, 2.84, 0.08, '#4d8f88')
     k.box(w / 2, 2.84, 0.05, w, 0.64, 0.12, orange)
     k.box(w * 0.5, 2.84, 0.06, w * 0.42, 0.64, 0.12, green)
     letters(k, [w * 0.5, 2.84, 0.124], [w * 0.4, 0.46], 'MR GEORGE', green, '#f4f1e8', { height: 0.74 })
-    for (const x of [0.145, 0.855])
-      letters(k, [w * x, 2.84, 0.114], [w * 0.24, 0.42], 'GROCERY', orange, '#f4f1e8', { height: 0.44 })
+    for (const x of [0.145, 0.855]) {
+      letters(k, [w * x, 2.946, 0.114], [w * 0.24, 0.205], 'GROCERY', orange, '#f4f1e8')
+      letters(k, [w * x, 2.728, 0.114], [w * 0.24, 0.205], 'OFF LICENCE', orange, '#f4f1e8')
+    }
     k.box(w / 2, 3.19, 0.08, w, 0.06, 0.2, black)
     // Projecting sign
-    k.at(0.5, 3.75, 0.62, Math.PI / 2, () => {
-      k.box(0, 0, 0, 1, 0.5, 0.12, green)
+    k.at(w - 0.32, 3.75, 0.62, Math.PI / 2, () => {
+      k.box(0, 0, 0, 1, 0.593, 0.12, green)
+      k.box(0.55, 0, 0, 0.18, 0.311, 0.06, black)
       for (const s of [0, Math.PI])
-        k.at(0, 0, 0, s, () =>
-          letters(k, [0, 0, 0.064], [0.94, 0.24], 'OPEN', orange, '#ffffff', { height: 0.8 })
-        )
+        k.at(0, 0, 0, s, () => {
+          letters(k, [0, 0.226, 0.064], [0.94, 0.117], 'MR GEORGE', green, '#ffffff')
+          letters(k, [0, 0, 0.064], [0.94, 0.309], 'OPEN', orange, '#ffffff', { height: 0.86 })
+          letters(k, [0, -0.228, 0.064], [0.94, 0.117], 'OFF LICENCE', green, '#ffffff')
+        })
     })
     const ring = plot(0, w, 0, back)
     for (const [i, foot] of [
@@ -593,7 +545,7 @@ function grocery(k: Kit, site: Feature) {
 
 /** No. 160: a flat-roofed shop of old bricks in front of the house. */
 function flowers(k: Kit, site: Feature) {
-  const teal = '#3f8f8c',
+  const teal = '#85aaa3',
     height = 3.2,
     mixed = 'stock:#fff0d0',
     [eaves, ridge] = [5.8, 7.6],
@@ -617,7 +569,7 @@ function flowers(k: Kit, site: Feature) {
         paint: teal,
         transom: 1.82,
         riser: teal,
-        room: 'flowers',
+        room: flowerProject,
         bays: [
           { at: [0.86, 3.5], sill: 0.36, cols: 3 },
           { at: [3.6, 4.42], door: true, recess: 0.8 },
@@ -625,9 +577,11 @@ function flowers(k: Kit, site: Feature) {
       }),
     ])
     orangeBricks(16, [0.1, w - 0.1], [2.5, 3.1])
-    letters(k, [w / 2 + 0.25, 2.8, 0.05], [3.5, 0.36], 'THE FLOWER PROJECT', 'transparent', '#1b1c1d', {
+    k.sign(w / 2 + 0.25, 2.8, 0.05, 3.5, 0.36, 'THE FLOWER PROJECT', 'transparent', '#1b1c1d', 0, {
       font: 'Georgia,serif',
       height: 0.86,
+      raised: true,
+      border: false,
     })
     side(k, shop, 3, (n) => {
       masonry(k, [0, n], [footing, height], mixed)
@@ -635,8 +589,14 @@ function flowers(k: Kit, site: Feature) {
     })
     flat(k, shop, height + 0.02, '#8d8674')
     // Round sign on a bracket
-    k.box(0.35, 2.95, 0.22, 0.04, 0.04, 0.44, 'metal:#8d9292')
-    k.at(0.35, 2.95, 0.62, Math.PI / 2, () => k.cyl(0, 0, 0, 0.29, 0.29, 0.1, '#f1efe8', 20, Math.PI / 2))
+    k.box(0.35, 2.95, 0.22, 0.04, 0.04, 0.44, 'metal:#deded5')
+    k.at(0.35, 2.95, 0.62, Math.PI / 2, () => {
+      k.cyl(0, 0, 0, 0.29, 0.29, 0.1, '#f1efe8', 20, Math.PI / 2)
+      for (const turn of [0, Math.PI])
+        k.at(0, 0, 0, turn, () =>
+          letters(k, [0, 0, 0.054], [0.445, 0.076], 'THE FLOWER PROJECT', 'transparent', '#58756b')
+        )
+    })
     pipe(k, 0.3, 2.9)
 
     const ring = plot(0, w - 0.02, step, -9.66)

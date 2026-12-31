@@ -57,6 +57,44 @@
       "review": {
         "observation": "The twin cashpoints share a pale surround below the red and navy Premier strip. Behind the glass, a help desk, terminals, forms station and consultation seating are estimates. A deeper stone base meets the falling pavement."
       }
+    },
+    "shop-windows-07/62-st-andrews-street-10": {
+      "name": "Milano · historic frontage, 62 St Andrew’s Street",
+      "targets": [
+        "w1039073567"
+      ],
+      "cameraBlock": "B531",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The historic tricolour café sign and red pavement chairs are on the right of this October 2014 photograph. The game camera is closer.",
+      "camera": {
+        "pos": [352.76,-52.94],
+        "view": [358.92,-56.23],
+        "heading": 61.8937301791982,
+        "pitch": 0.057,
+        "vfov": 53.8018889003304,
+        "zoom": 1.5124223290600634,
+        "viewSize": [900,620],
+        "eyeY": 6.3979999899864195
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "09b0ee31060a9ceeaad92a384d418d11130f44a4d477f7740c89b8b363d0144f",
+          "absoluteEye": 6.3979999899864195,
+          "at": "2026-12-31T00:34:20.128Z"
+        },
+        {
+          "version": "after",
+          "sha256": "3025432452cd2563fbeb62eb3158983e110ac6a00d9f23c05e45b0debe02a815",
+          "absoluteEye": 6.3979999899864195,
+          "at": "2026-12-31T00:39:38.684Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2014 photograph shows the tricolour café sign, striped canopy and red chairs at the right of HSBC. The layout of the dining tables, counter and kitchen pass is estimated. Milano is an earlier tenant."
+      }
     }
   }
 }

@@ -1,0 +1,55 @@
+{
+  "id": "commons-170901374",
+  "url": "https://commons.wikimedia.org/wiki/File:No_more_Yo%5E_Sushi_-_geograph.org.uk_-_7965652.jpg",
+  "page": 170901374,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7965652"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2025-01-04",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "8009241f621a5581d46ac2e145021be6ec5edcd540623b26f388b48ebcbaebb9",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/No_more_Yo%5E_Sushi_-_geograph.org.uk_-_7965652.jpg/960px-No_more_Yo%5E_Sushi_-_geograph.org.uk_-_7965652.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-07/shake-shack-197": {
+      "name": "Shake Shack, 1–2 Petty Cury",
+      "targets": [
+        "w40937938"
+      ],
+      "cameraBlock": "B539",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The 2025 view shows the corner behind hoardings. The Shake Shack logo appears on a green panel below the Premier Inn direction sign.",
+      "camera": {
+        "pos": [134.611,-116.278],
+        "view": [150,-111.48],
+        "heading": 107.31649382170934,
+        "pitch": 0.025,
+        "vfov": 30.524428938283236,
+        "zoom": 2.8121602680960556,
+        "viewSize": [960,720],
+        "eyeY": 5.881043874502182
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d91706b3cf11104e40df05d9f96f5304145d28fd3c997d114be749327acaa3a4",
+          "absoluteEye": 5.881043874502182,
+          "at": "2026-12-31T00:34:38.782Z"
+        },
+        {
+          "version": "after",
+          "sha256": "04ae83811d5ba5ad3fcf28640de30010350cf4159de5a2224c274e24695eb8c4",
+          "absoluteEye": 5.881043874502182,
+          "at": "2026-12-31T00:40:47.959Z"
+        }
+      ],
+      "review": {
+        "observation": "The glass corner, raised sign and dark trim follow the January 2025 view. The green boarding was temporary. The projecting burger sign and lit cup follow a later view. The arrangement of tables, order screens and counter is inferred."
+      }
+    }
+  }
+}

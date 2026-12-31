@@ -16,7 +16,7 @@ export default {
       'w133151951',
       { edge: 3, wall: 'plaster:#e1daca', heights: [6, 7.7], shops: ['tangerine'], casements: true },
     ],
-    ['w133151979', { edge: 3, wall: 'stock:#b49f7b', heights: [6.2, 7.7], shops: ['gallery'] }],
+    ['w133151979', { edge: 3, wall: 'stock:#b49f7b', heights: [6.2, 7.7], shops: ['ink'] }],
     ['w133151953', { edge: 1, wall: 'brick:#ad7961', heights: [5.7, 8.4], shops: ['ink'] }],
     ['w133151958', { edge: 3, wall: 'stock:#b4a07d', heights: [5.7, 8.2], shops: ['ink'] }],
     ['w133146406', { edge: 3, wall: 'stock:#b5a47d', heights: [5.6, 7.8], shops: ['damson'] }],

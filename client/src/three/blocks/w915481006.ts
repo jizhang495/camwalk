@@ -1,8 +1,10 @@
 import type { Feature } from '../../geo'
+import { region } from '../../geo/region'
 import type { Kit } from '../kit'
 import { arcade, bronze, limestone, pane, rail, recessed } from '../regional/stationCourts'
-import { courtDoors, face, grocery, jamb, ribs, soffit } from '../regional/stationSquareFacades'
+import { courtDoors, face, jamb, ribs, soffit } from '../regional/stationSquareFacades'
 import { length, yawOf } from '../streetPlan'
+import { tesco } from './stationCourtRooms'
 import { near } from './regionalDetails'
 import type { BuildingDetail } from './types'
 
@@ -24,40 +26,6 @@ const stock = 'stock:#f8dfb5',
 const zinc = 'metal:#454548',
   windowBar = 'metal:#393232',
   anodised = 'metal:#796452'
-
-// A shallow run of merchandise visible behind the plate glass. Keep the
-// central automatic door clear. Product lines and tickets are illustrative.
-function shelving(k: Kit, x: number, w: number, bay: number) {
-  const paint = [
-    'metal:#e6bd53',
-    'metal:#a5c6ce',
-    'metal:#c65940',
-    'metal:#bbdc84',
-    'metal:#f7e9cf',
-    'metal:#5d8dbb',
-  ]
-  face(k, x, 0.895, -1.801, w, 1.71, zinc)
-  for (let j = 0; j <= 4; j++) {
-    const y = 0.186 + j * 0.355
-    k.box(x, y, -1.727, w, 0.085, 0.175, rail)
-    if (j === 4) break
-    // Three packs per run, sharing one label strip along the shelf.
-    for (let i = 0; i < 4; i++) {
-      const u = x + w * ((i + 0.5) / 4 - 0.5)
-      const seed = bay + 5 * j + i
-      const height = 0.187 + 0.023 * (seed % 4)
-      const colour = paint[seed % paint.length]
-      face(k, u, y + 0.042 + height / 2, -1.696 + (seed % 3) * 0.013, w / 4 - 0.014, height, colour)
-      if (j === 2)
-        ribs(k, u, y + height + 0.066, -1.675, w / 4, 0.067, colour.replace('metal', 'grate'), 3, true)
-      if (seed % 2) face(k, u, y, -1.628, 0.116, 0.065, 'metal:#fcde76')
-    }
-    ribs(k, x, y + 0.164, -1.645, w, 0.047, j % 2 ? 'grate:#f8eac9' : 'grate:#556276', 12, true)
-  }
-  for (const s of [-1, 1]) {
-    k.box(x + (s * w) / 2, 0.908, -1.728, 0.036, 1.782, 0.221, rail)
-  }
-}
 
 // A shallow view into the western lobby. The office interiors on p.8
 // show pale oak slats, linear lights and a suspended ring. Their exact
@@ -104,7 +72,9 @@ function colonnade(
     const span = end - start - 0.51
     // Keep the two half-piers and the existing 1.55 m window line. The
     // cream reveals continue behind the brick and carry the up/downlights.
-    face(k, centre, 3.525, -1.851, end - start, 7.055, bronze)
+    const shop = retail(i)
+    if (shop) face(k, centre, 5.16, -1.851, end - start, 3.79, bronze)
+    else face(k, centre, 3.525, -1.851, end - start, 7.055, bronze)
     for (const s of [-1, 1]) {
       const edge = x + s * (bay / 2 - 0.589)
       k.box(x + s * (bay / 2 - 0.273), cornice / 2, -0.311, 0.58, cornice, s > 0 ? 0.612 : 0.622, stock)
@@ -129,12 +99,9 @@ function colonnade(
       if (i === door && Math.abs(u - x) < 1.05) face(k, u, 5.476, -1.462, 0.066, 3.064, windowBar)
       else k.box(u, 3.513, -1.561, 0.071, 7.001, 0.267, windowBar)
     }
-    const shop = retail(i)
     k.box(centre, 1.657, -1.55, span - 0.018, 3.258, 0.094, 'plateGlass:#92afbb')
     if (shop) {
-      grocery(k, centre, -1.843, span, i, i === door, 'Tesco')
       const side = i % 2 ? -1 : 1
-      shelving(k, centre + side * (span / 2 - 1.154), 1.685, i)
       const u = centre - side * (span / 2 - 1.002)
       // Blue point-of-sale panels in metal sleeves and suspended strip lights.
       if (i === door ? Math.abs(u - x) > 1.56 : i % 2 === 0 && count > 1) {
@@ -322,8 +289,15 @@ function upperRoof(k: Kit, f: Feature) {
   k.box(1279.5, 26.528, 1099.73, 6.786, 1.502, 14.732, zinc, 0, 0.247)
 }
 
+const id = 'w915481006'
+const ring = recessed(region.buildings.find((b) => b.id === id)!, depth)
 const model: BuildingDetail = {
-  id: 'w915481006',
+  id,
+  shopOpenings: [
+    ...[0, 1, 2].map((i) => ({ from: ring[i], to: ring[i + 1], head: 3.27 })),
+    { from: ring[3], to: ring[4], span: [0, 0.68], head: 3.27 },
+    { from: ring[6], to: ring[0], span: [0.5, 1], head: 3.27 },
+  ],
   name: '4 Station Square',
   aliases: ['Four Station Square', 'Four The Square', '4 The Square'],
   view: [1310, 1108, 1288.1, 1103.1, 8.5],
@@ -371,6 +345,7 @@ const model: BuildingDetail = {
         right,
         (i) => east || corner || tip || (north && i < 2) || (south && i === n - 1)
       )
+      if (east) k.at(-w / 8, 0.023, -1.2, 0, () => tesco(k))
       apartments(k, w, n, rear, n === 1)
       if (corner || north) {
         // The p. 6 photograph shows both blades on the first full

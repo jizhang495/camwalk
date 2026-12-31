@@ -1,0 +1,55 @@
+{
+  "id": "commons-159595312",
+  "url": "https://commons.wikimedia.org/wiki/File:Oseyo_-_Petty_Cury_-_geograph.org.uk_-_7373047.jpg",
+  "page": 159595312,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7373047"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2022-12-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "b940aa285eb3f3b1095107920a2829ff9fc5d94ac07049ef85360835313487c9",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Oseyo_-_Petty_Cury_-_geograph.org.uk_-_7373047.jpg/960px-Oseyo_-_Petty_Cury_-_geograph.org.uk_-_7373047.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-07/oseyo-205": {
+      "name": "Oseyo, 16 Petty Cury",
+      "targets": [
+        "w40937938"
+      ],
+      "cameraBlock": "B516",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The December 2022 view shows a light timber counter and amber pendants inside Oseyo. Clarks is farther to the right.",
+      "camera": {
+        "pos": [237.89,-146.07],
+        "view": [236.77,-141.05],
+        "heading": 192.57713817386974,
+        "pitch": 0.048,
+        "vfov": 74.11473982852043,
+        "zoom": 1.0161587523372302,
+        "viewSize": [960,720],
+        "eyeY": 5.11618750333786
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fdbc0743c082c04bc603062d48b97e066ee2ef293e1f4f7b729377ba39410fef",
+          "absoluteEye": 5.11618750333786,
+          "at": "2026-12-31T00:36:51.105Z"
+        },
+        {
+          "version": "after",
+          "sha256": "cb829f7898187ea2eae4adbbdd0f64ae2d78621621eddc383d8195e58c3e1ec8",
+          "absoluteEye": 5.11618750333786,
+          "at": "2026-12-31T00:39:23.981Z"
+        }
+      ],
+      "review": {
+        "observation": "The amber pendants, lit timber counter on the left and blue basket stack to the right follow the December 2022 photograph. The clear central doorway stays in the original model position. The grocery shelves and chilled cases further inside are inferred."
+      }
+    }
+  }
+}

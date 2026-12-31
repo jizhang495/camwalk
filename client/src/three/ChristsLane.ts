@@ -1,4 +1,5 @@
 import type { Kit } from './kit'
+import { bakes, espresso } from './blocks/botolphCoffee'
 import { counter, lining, shelves } from './blocks/displayJoinery'
 
 // Ground-floor survey e01/e02. Retain the July 2024 tenants in the survey.
@@ -178,6 +179,73 @@ function express(k: Kit, w: number, floor: number) {
   k.sign(0.546, 1.431 + floor, 0.127, 0.521, 0.245, 'Hello', blue, chalk, 0, sans)
 }
 
+// The July 2024 café bends round Metro Bank. In the café frame the
+// bank's nearest rear corner is at (-1.44, -1.60). The short splayed
+// return leaves room for a window seat, then the counter along the left.
+function laneCoffee(k: Kit, h: number) {
+  const walnut = '#6e4935',
+    oak = '#b68757',
+    floor = 'honedStone:#94836d'
+  const x = -1.674,
+    left = -4.678,
+    deep = -6.897
+  const bay: [number, number][] = [
+    [x, 0],
+    [4.327, 0],
+    [4.327, -0.079],
+    [x, -1.426],
+  ]
+  k.convexGround(bay, 0, floor)
+  k.convexGround([...bay].reverse(), h, walnut)
+  const w = x - left
+  k.box((x + left) / 2, -0.04, deep / 2, w, 0.08, -deep, floor)
+  k.box((x + left) / 2, h + 0.02, deep / 2, w, 0.04, -deep, walnut)
+  k.box((x + left) / 2, h / 2, deep, w, h, 0.085, green)
+  k.box(left, h / 2, deep / 2, 0.081, h, -deep, walnut)
+  k.box(x, h / 2, (deep - 1.426) / 2, 0.084, h, -deep - 1.426, walnut)
+  k.at((x + 4.327) / 2, 0, -0.7525, -Math.atan2(1.347, 4.327 - x), () => {
+    k.box(0, h / 2, 0, 6.191, h, 0.066, walnut)
+    // Oak slats behind the shallower end window and a lit coffee display.
+    for (let i = 0; i < 17; i++) k.box(0.57 + i * 0.141, h / 2, 0.051, 0.076, h, 0.041, oak)
+    k.box(0.946, 1.418, 0.117, 0.87, 1.277, 0.053, gasket)
+    k.box(0.946, 1.418, 0.155, 0.78, 1.192, 0.031, '#a4c4c6')
+    k.cyl(0.946, 1.341, 0.182, 0.158, 0.116, 0.385, chalk, 8)
+    k.cyl(0.946, 1.348, 0.185, 0.152, 0.136, 0.136, green, 8)
+    k.cyl(0.946, 1.557, 0.18, 0.164, 0.164, 0.051, gasket, 8)
+    for (const y of [0.554, 1.009, 1.464, 1.919]) {
+      k.box(-0.081, y, 0.158, 0.954, 0.042, 0.226, oak)
+      for (let i = 0; i < 4; i++) {
+        const u = -0.421 + i * 0.225
+        k.box(u, y + 0.158, 0.148, 0.164, 0.275, 0.162, i < 2 ? green : '#6e342d')
+        k.box(u, y + 0.151, 0.235, 0.119, 0.109, 0.016, '#ebcea0')
+      }
+    }
+  })
+  // Raise the two copper shades over a long counter and stools on the window.
+  k.box(-3.52, 0.855, -0.286, 1.998, 0.07, 0.461, oak)
+  for (const u of [-4.078, -2.967]) {
+    k.rod(u, h, -0.307, u, 2.034, -0.307, 0.01, gasket)
+    k.cyl(u, 1.973, -0.307, 0.054, 0.149, 0.154, bronze, 10)
+    k.ball(u, 1.887, -0.307, 0.082, 0.051, 0.082, '!#f2cb94')
+    k.box(u, 0.425, -0.286, 0.07, 0.846, 0.338, walnut)
+    k.cyl(u, 0.342, -0.854, 0.047, 0.095, 0.684, gasket, 8)
+    k.cyl(u, 0.699, -0.854, 0.216, 0.216, 0.077, green, 10)
+  }
+  for (const z of [-2.185, -3.941, -5.774]) k.cyl(-3.116, h - 0.034, z, 0.105, 0.105, 0.06, '!#ffe1ab', 10)
+  k.at(-3.516, 0, -3.059, Math.PI / 2, () => {
+    k.box(0, 0.45, 0, 1.563, 0.9, 0.612, oak)
+    k.at(0, 0.899, 0, 0, () => bakes(k))
+  })
+  k.at(-3.283, 0, -4.24, 0, () => {
+    counter(k, 2.473, oak, '#eddac2')
+    k.at(-0.583, 0.94, 0, 0, () => espresso(k, gasket))
+  })
+  for (const u of [-4.023, -3.192, -2.361]) {
+    k.box(u, 1.836, -6.796, 0.792, 0.939, 0.09, gasket)
+    for (let i = 0; i < 6; i++) k.box(u, 2.095 - i * 0.106, -6.746, i % 2 ? 0.508 : 0.623, 0.026, 0.011, chalk)
+  }
+}
+
 function oriel(k: Kit, x: number, w: number, n: number) {
   k.box(x, 5.9, 0.339, w, 3.56, 0.712, pale)
   k.box(x, 5.89, 0.697, w - 0.19, 3.276, 0.045, 'glass:#647677')
@@ -202,26 +270,17 @@ export function christsLane(k: Kit, w: number, h: number, level: (u: number, dep
     const cafe = w - frontage
     const left = joint - frontage / 2,
       right = joint + cafe / 2
-    k.box(right, (2.694 + foot) / 2, 0.019, cafe, 2.694 - foot, 0.054, 'portland:#f9e6cd')
     k.at(left, 0, 0, 0, () => express(k, frontage, level(left, 0.375)))
     k.at(right, 0, 0, 0, () => {
       const floor = level(right, 0.375)
-      glazing(k, cafe, 6, 'cafeWindow:#ccbea4', green, false, floor)
+      glazing(k, cafe, 6, 'plateGlass:#afc2b9', green, false, floor)
+      k.at(0, floor + 0.064, 0.045, 0, () => laneCoffee(k, 2.716 - floor))
       k.sign(0, 3.132, 0.278, 3.698, 0.456, 'STARBUCKS', 'transparent', chalk, 0, {
         ...sans,
         tracking: 0.112,
         weight: 900,
         raised: true,
       })
-      for (const side of [-1, 1]) {
-        const x = 0.322 * side * cafe
-        k.box(x, 0.875 + floor, 0.157, cafe * 0.247, 0.077, 0.109, '#835b3d')
-        for (const offset of [-0.53, 0.53]) {
-          k.cyl(x + offset, 2.29 + floor / 2, 0.155, 0.009, 0.009, 0.665 - floor, gasket, 8)
-          k.cyl(x + offset, 1.923 + floor, 0.155, 0.044, 0.136, 0.132, bronze, 10)
-          k.ball(x + offset, 1.856 + floor, 0.155, 0.075, 0.046, 0.075, '!#f2cb94')
-        }
-      }
     })
     for (let i = 1; i <= 4; i++) k.box(w * (i / 5 - 0.5), 5.95, 0.052, 0.36, 3.22, 0.023, 'glass:#70685c')
     for (const x of [-w / 2 + 0.36, joint, w / 2 - 0.45]) {

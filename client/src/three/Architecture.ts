@@ -354,6 +354,12 @@ const districtOpenings: Record<string, ShopOpening[]> = {
   ...trinityOpenings,
   ...sussexOpenings,
   ...kingWestOpenings,
+  // Market Hill has a separately painted shopfront. The square's stalls
+  // hide the door, estimated here below the northern fascia.
+  w229680560: [
+    { from: [131.56, -189.75], to: [134.8, -175.73], head: 2.4, span: [0.25, 1], districtOnly: true },
+  ],
+  w1099846444: [{ from: [153.75, -261.24], to: [178.13, -272.75], head: 2.74, span: [0.259, 0.741] }],
   w136330946: millShopOpenings,
   w1211951052: wasabiOpenings,
 }

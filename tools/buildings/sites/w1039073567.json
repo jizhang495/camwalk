@@ -1,7 +1,5 @@
 {
-  "assessment": {
-    "interior": "partial"
-  },
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "HSBC UK",
@@ -60,12 +58,14 @@
     "HSBC — The twin cashpoints share a pale surround below the red and navy Premier strip. Behind the glass, a help desk, terminals, forms station and consultation seating are estimates. A deeper stone base meets the falling pavement.",
     "Santander — Retained the grey ATM surround and two portrait displays. Added twin service desks under a downlit red canopy, a seated advice area and low round stools. The photograph records the exterior. Interior and panel spacing are estimates.",
     "Post Office — Mailing tubes and taped cartons sit behind the arches, with numbered service positions, scales and a queue belt farther inside. The plinth follows the pavement drop. Parcel displays and hall layout are inferred.",
-    "Wendy’s — A single dining room connects the corner entrance and side window. Estimated details include timber panelling, pendant lighting, a drinks dispenser and a bar with red stools. The floor and ceiling stop inside the splayed pier."
+    "Wendy’s — A single dining room connects the corner entrance and side window. Estimated details include timber panelling, pendant lighting, a drinks dispenser and a bar with red stools. The floor and ceiling stop inside the splayed pier.",
+    "Milano · historic frontage — The 2014 photograph shows the tricolour café sign, striped canopy and red chairs at the right of HSBC. The layout of the dining tables, counter and kitchen pass is estimated. Milano is an earlier tenant."
   ],
   "lastVerified": "2026-12-29",
   "photoViews": [
     "commons-123451983#cambridgewalks/jx11-door",
     "commons-127423444#shop-windows-05/hsbc-9",
+    "commons-127423444#shop-windows-07/62-st-andrews-street-10",
     "commons-150497422#shop-windows-05/santander-11",
     "commons-153604431#cambridgewalks/jx11",
     "commons-153604431#cambridgewalks/jx11-4x",

@@ -1,0 +1,44 @@
+{
+  "id": "ref-ba7cce2bb3f0386b",
+  "url": "https://media.rightmove.co.uk/property-brochure/a6b4097fd/167427740/a6b4097fd16d31b4718412feff1627a1.pdf#page=3",
+  "views": {
+    "shop-windows-07/78-80-regent-street-420": {
+      "name": "Former antiques showroom, 78–80 Regent Street",
+      "targets": [
+        "w972907160"
+      ],
+      "cameraBlock": "B600-04",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The property brochure shows the pair of bow windows around the central entrance. The showroom layout is estimated.",
+      "camera": {
+        "pos": [610.428,409.629],
+        "view": [603.648,412.295],
+        "heading": 248.5344866779142,
+        "pitch": 0.038,
+        "vfov": 60.2127346673136,
+        "zoom": 1.3233695379275556,
+        "viewSize": [900,620],
+        "eyeY": 8.449909450948239
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ff6affa859c9ac8c822766a5e58d4b6bd588d02640f2bc9c7973634924554d38",
+          "absoluteEye": 8.449909450948239,
+          "at": "2026-12-31T00:34:07.805Z"
+        },
+        {
+          "version": "after",
+          "sha256": "f888b1c7aa64946d5b4fdf2d4e03230c0d0f489133ed0899471226f3b91788c4",
+          "absoluteEye": 8.449909450948239,
+          "at": "2026-12-31T00:39:49.194Z"
+        }
+      ],
+      "review": {
+        "observation": "The brochure shows paired doors between two small-pane bow windows. The cabinet, display tables and clock recall its former antiques use. Their placement and the current tenancy are uncertain."
+      }
+    }
+  }
+}

@@ -1,3 +1,4 @@
+import { cellarStair } from './cellarStair'
 import { spray } from './planting'
 import { bistro, counter, lining } from './displayJoinery'
 import type { Vec2 } from '../../geo'
@@ -40,11 +41,13 @@ function menu(k: Kit, x: number, y: number, z: number, width: number) {
 // The separate basement stairwell is framed by two menu cases.
 function annies(k: Kit) {
   const script = { font: '"Brush Script MT", "Segoe Script", cursive', height: 0.98, border: false }
-  k.box(0, 1.78, 0.04, 1.61, 3.56, 0.1, '#161115')
+  cellarStair(k, 0.988, 2.207, 0.191, 'brick:#61372d', brass)
+  k.box(0, 0.011, 0.189, 0.96, 0.165, 0.405, dark)
   for (const s of sides) {
     k.box(s * 0.644, 1.757, 0.245, 0.33, 3.514, 0.462, wood)
     menu(k, s * 0.644, 1.53, 0.493, 0.294)
-    k.rod(s * 0.433, 0.778, 0.134, s * 0.433, 1.182, 0.467, 0.023, brass)
+    k.rod(s * 0.401, 1.084, 0, s * 0.401, 1.084, 0.387, 0.031, brass)
+    k.rod(s * 0.401, 1.084, 0.387, s * 0.49, 1.084, 0.387, 0.031, brass)
   }
   k.box(0, 2.873, 0.234, 1.61, 1.34, 0.5, wood)
   for (let i = 0; i < 8; i++) k.box(0, 2.281 + 0.166 * i, 0.489, 1.518, 0.011, 0.013, '#67341b')
@@ -52,12 +55,16 @@ function annies(k: Kit) {
   k.sign(0.046, 2.739, 0.503, 1.257, 0.394, 'Annie’s', wood, linen, 0, script)
   k.sign(0.125, 2.445, 0.504, 0.911, 0.158, 'BURGERS & RIBS', wood, linen, 0, sans)
   k.box(0, 3.528, 0.529, 1.593, 0.034, 0.041, '!#ffdeb0')
-  // Neon burger over the handrails.
-  for (const y of [1.318, 1.382, 1.47]) k.box(0, y, 0.115, 0.388, 0.023, 0.018, '!#ffa547')
-  for (const s of sides) {
-    k.rod(s * 0.19, 1.47, 0.114, s * 0.09, 1.563, 0.114, 0.013, '!#ff9843')
-    k.rod(s * 0.09, 1.563, 0.114, 0, 1.576, 0.114, 0.013, '!#ff9843')
-  }
+  // A backlit burger marks the turn down to the basement.
+  k.at(0.46, 0.975, -2.407, 0, () => {
+    k.box(0, 0, 0, 0.81, 0.797, 0.042, '#221817')
+    for (const y of [-0.087, -0.018, 0.071]) k.box(0, y, 0.043, 0.486, 0.03, 0.024, '!#ffa547')
+    for (const s of sides) {
+      k.rod(s * 0.242, 0.071, 0.043, s * 0.113, 0.189, 0.043, 0.017, '!#ff9843')
+      k.rod(s * 0.113, 0.189, 0.043, 0, 0.205, 0.043, 0.017, '!#ff9843')
+    }
+    k.sign(0, -0.236, 0.024, 0.652, 0.124, 'BURGERS', '#221817', '#ffb763', 0, sans)
+  })
 }
 
 function tiledPier(k: Kit, x: number) {
@@ -306,6 +313,12 @@ export default {
   aliases: ['Flat Iron', 'Flat Iron Cambridge', 'Butch Annie’s', '23 Market Street'],
   view: [155, -221.56, 160.56, -215.0, 3.682],
   shopOpenings: [
+    {
+      from: [165.51, -217.6],
+      to: division([165.51, -217.6], [154.16, -211.62]),
+      span: [0.044, 0.184],
+      head: 2.207,
+    },
     { from: [165.51, -217.6], to: division([165.51, -217.6], [154.16, -211.62]), span: [0.269, 1], head: 2.67 },
   ],
   wall: brick,

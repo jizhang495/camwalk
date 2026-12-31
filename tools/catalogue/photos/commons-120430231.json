@@ -1,0 +1,51 @@
+{
+  "id": "commons-120430231",
+  "url": "https://commons.wikimedia.org/wiki/File:23_St_Andrew%27s_Street,_Cambridge.jpg",
+  "page": 120430231,
+  "photographer": "Smb1001",
+  "date": "2022-07-11",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "width": 960,
+  "height": 1280,
+  "views": {
+    "shop-windows-07/23-st-andrews-street-407": {
+      "name": "Former clinic, 23 St Andrew’s Street",
+      "targets": [
+        "w1212210959"
+      ],
+      "cameraBlock": "B548",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The entrance and the separate stair door follow the July 2022 view. It does not establish a later tenant.",
+      "camera": {
+        "pos": [380.44,5.79],
+        "view": [375.76,9.06],
+        "heading": 235.05730891496387,
+        "pitch": 0.06,
+        "vfov": 50.723788119788054,
+        "zoom": 1.6187645240720994,
+        "viewSize": [900,620],
+        "eyeY": 7.273527232470747
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4f4dc893cb6a34fa07b241128f28f1d231015654ac1e07d01ad433fa34d8c48a",
+          "absoluteEye": 7.273527232470747,
+          "at": "2026-12-31T00:34:18.484Z"
+        },
+        {
+          "version": "after",
+          "sha256": "f87148dc31fb7ff20050adf7dcf6637a2c27e9ed21b3942b41c8124668e6b56c",
+          "absoluteEye": 7.273527232470747,
+          "at": "2026-12-31T00:39:39.598Z"
+        }
+      ],
+      "review": {
+        "observation": "The black shopfront keeps its separate stair door. Empty timber shelves frame the former clinic reception, which has an estimated waiting bench and closed consultation room. The fascia remains blank following the reported closure in 2025."
+      }
+    }
+  }
+}

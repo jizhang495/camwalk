@@ -69,8 +69,8 @@ function display(k: Kit, x: number, w: number, left: boolean) {
   }
 }
 
-function workshop(k: Kit) {
-  lining(k, 5.269, 2.611, 4.956, '#efe8d2', '#9c8f83')
+export function timpsonWorkshop(k: Kit, width = 5.269) {
+  lining(k, width, 2.611, 4.956, '#efe8d2', '#9c8f83')
   k.at(0, 0, -2.534, 0, () => counter(k, 3.499, claret, 'weatheredOak:#ac774c'))
   k.box(-0.176, 1.409, -4.857, 2.578, 1.994, 0.084, iron)
   k.sign(-0.176, 2.176, -4.793, 2.334, 0.308, 'KEY CUTTING', claret, white, 0, type)
@@ -132,7 +132,7 @@ export default {
     k.sign(0, 2.947, 0.371, 2.83, 0.212, 'The Quality Service People', claret, white, 0, type)
     blade(k, -w / 2 + 0.207)
     k.box(0, 1.369, 0.125, 1.324, 2.74, 0.01, 'plateGlass:#b6b6ad')
-    k.at(0, 0.11, 0.042, 0, () => workshop(k))
+    k.at(0, 0.11, 0.042, 0, () => timpsonWorkshop(k))
     k.box(0, 0.055, 0.172, w, 0.11, 0.344, '#c2b5a3')
     for (const s of sides) {
       const span = w / 2 - 0.811

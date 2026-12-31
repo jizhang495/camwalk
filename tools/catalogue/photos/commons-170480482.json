@@ -1,0 +1,55 @@
+{
+  "id": "commons-170480482",
+  "url": "https://commons.wikimedia.org/wiki/File:Playing_the_Christmas_Hits_-_geograph.org.uk_-_7934205.jpg",
+  "page": 170480482,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7934205"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2024-11-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "a51f621ab30562ae20c83874226df1062d1dcc9109d5513d2a1a6c6459963930",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Playing_the_Christmas_Hits_-_geograph.org.uk_-_7934205.jpg/960px-Playing_the_Christmas_Hits_-_geograph.org.uk_-_7934205.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-07/natwest-208": {
+      "name": "NatWest, 21 Petty Cury",
+      "targets": [
+        "w40937938"
+      ],
+      "cameraBlock": "B500",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "NatWest is on the left behind the brass band. A purple band wraps the corner beneath the Premier Inn direction sign in this November 2024 view. The entrance and cash machines face Petty Cury, around the corner from the purple panels.",
+      "camera": {
+        "pos": [274.032,-157.41],
+        "view": [267.633,-154.571],
+        "heading": 246.07490655694576,
+        "pitch": 0.0309,
+        "vfov": 51.342628077575135,
+        "zoom": 1.5964326631195715,
+        "viewSize": [960,720],
+        "eyeY": 5.0392124730348575
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7390ed20399a54e3b108a8e6c5553340054cf97eb4e6d314cbe684b97395f274",
+          "absoluteEye": 5.0392124730348575,
+          "at": "2026-12-31T00:34:27.635Z"
+        },
+        {
+          "version": "after",
+          "sha256": "80fab73e8171231755063c8d2b5f1f1c3b0449521ad2d71b46420c7db7e31676",
+          "absoluteEye": 5.0392124730348575,
+          "at": "2026-12-31T00:42:11.442Z"
+        }
+      ],
+      "review": {
+        "observation": "The street view shows the screened side windows and Premier Inn sign. The closer view faces the Petty Cury entrance. The two cash machines, advice desk, waiting seats and counter are estimates."
+      }
+    }
+  }
+}

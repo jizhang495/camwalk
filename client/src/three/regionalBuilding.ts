@@ -21,6 +21,7 @@ import { millEven178Rooms } from './regional/millEven178'
 import { millTailor, oceanProduce, oceanTills } from './blocks/millTailorAndOcean'
 import { cambsAntiques, hiveAntiques } from './blocks/dalesAntiques'
 import { lifeOnABike } from './regional/millOddDisplays'
+import { stAndrewLeisure } from './regional/stAndrewLeisure'
 import { paintCastle, periLeft, periRight, yori } from './regional/stAndrewDisplays'
 import { londis, londisReturn } from './regional/romseyGrocers'
 import { paintStructure } from './regional/structures'
@@ -134,11 +135,12 @@ export function regionalBuilding(k: Kit, footprint: Feature, front?: Vec2, pavem
         const rooms = shops ? paradeRooms[b.id] : undefined
         // The Castle faces the adjoining wall of its parade.
         const castle = b.id === 'w1429763147' && start === b.points[3]
-        const openings = rooms || castle ? [{ from: a, to: v, head: 2.755 }] : model?.shopOpenings
+        const leisure = shops && b.id === 'w1429763147'
+        const openings = rooms || castle || leisure ? [{ from: a, to: v, head: 2.755 }] : model?.shopOpenings
         if (!openings || !shopBacking(k, openings, a, v, base, h, tint))
           k.box(0, (h + base) / 2, -0.1, w + 0.04, h - base, 0.2, tint)
         const face: StreetElevation = { a, b: v, w, h, x, z, yaw, joinery: windows }
-        if (start === paved) terrain(k, () => shopPaving(k, b.id, face))
+        if (start === paved || castle || leisure) terrain(k, () => shopPaving(k, b.id, face))
         if (model?.facade?.(k, face)) return
         if (sharedWalls.has(start)) return
         // The street normal is always the local positive Z axis. A front
@@ -148,6 +150,7 @@ export function regionalBuilding(k: Kit, footprint: Feature, front?: Vec2, pavem
         // Allow one masonry course of variation on secondary walls.
         if (profile && !model)
           face.ground = groundFloor(face, level, profile, facade || shops || castle ? 0 : 0.075)
+        if (leisure) return stAndrewLeisure(k, face)
         if (castle) return paintCastle(k, face, floors)
         if (shops) return paintRow(k, face, parade, floors, id, parade.frontGable && cap ? rise : 0, rooms)
         if (!model && b.id === 'w172147515' && loop === b.points) {

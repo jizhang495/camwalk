@@ -4,6 +4,11 @@ import { cafeAttic, cafeRoof } from '../regional/millGuestGables'
 import { bar, panel, quad } from '../regional/millPanels'
 import type { Point } from '../regional/millParadeRoof'
 import { chimney, sashLight, stopEnd } from '../regional/millPenguin'
+import { frontRoom, millOpening } from '../regional/millTownRooms'
+import { menuPanel } from '../regional/millTenisonDisplays'
+import { bakes } from './botolphCoffee'
+import { bistro as cafeTable, counter } from './displayJoinery'
+import { espresso, shade } from './millCoventRooms'
 import type { BuildingDetail } from './types'
 
 // No. 34 retains the white shopfront and paired upper lights. The four
@@ -230,32 +235,34 @@ function arrangement(k: Kit, x: number) {
   }
 }
 
-function espresso(k: Kit, x: number) {
-  k.box(x, 1.219, 0.106, 0.658, 0.427, 0.112, 'metal:#bfbeb5')
-  panel(k, x, 1.166, 0.169, 0.544, 0.226, '#27262a')
-  bar(k, x, 1.372, 0.192, 0.681, 0.107, 0.096, '#4c4744')
-  bar(k, x, 1.054, 0.19, 0.582, 0.033, 0.093, '#b5aa9b')
-  for (const dx of [-0.159, 0, 0.159]) {
-    const u = x + dx
-    panel(k, u, 1.372, 0.196, 0.086, 0.026, '#639186')
-    panel(k, u, 1.268, 0.181, 0.092, 0.063, '#94979a')
-    panel(k, u + 0.057, 1.265, 0.187, 0.124, 0.014, '#49454a')
-    panel(k, u, 1.222, 0.178, 0.019, 0.041, '#c8c6bb')
-    for (const [y, z] of [
-      [1.069, 0.177],
-      [1.43, 0.115],
-    ]) {
-      quad(
-        k,
-        [u - 0.032, y, z],
-        [u + 0.032, y, z],
-        [u + 0.048, y + 0.097, z],
-        [u - 0.048, y + 0.097, z],
-        '#e5e3d9'
-      )
-      panel(k, u, y + 0.082, z + 0.006, 0.103, 0.008, '#fbf7df')
+// The two window bays share a café and a single counter. Leave the
+// entrance to the flat on the right behind its own solid reveal.
+// The tables, pastry case and queue through the middle are estimates.
+function cafeRoom(k: Kit, left: number, right: number) {
+  const centre = (left + right) / 2
+  const oak = '#b5865b',
+    blue = '#557586'
+  frontRoom(k, centre, right - left, 10.37, '#ecddc8', '#98816b', () => {
+    for (const x of [-1.63, 1.554]) {
+      for (const z of [-1.407, -3.731]) {
+        k.at(x, 0, z, 0, () => cafeTable(k, oak, blue))
+        k.at(x, 0, z, 0, () => shade(k, 2.91, 0.677, blue))
+      }
     }
-  }
+    for (const x of [-2.353, 0.233]) k.at(x, 0, -6.586, 0, () => cafeTable(k, oak, '#826957'))
+    k.at(2.861, 0, -6.185, -Math.PI / 2, () => {
+      k.box(0, 0.407, 0, 1.536, 0.814, 0.62, blue)
+      k.box(0, 0.836, 0, 1.577, 0.044, 0.66, oak)
+      k.at(0, 0.858, 0, 0, () => bakes(k))
+    })
+    k.at(0.674, 0, -8.937, 0, () => {
+      counter(k, 4.37, blue, oak)
+      k.at(-0.914, 0.94, 0, 0, () => espresso(k, '#a2aaa5'))
+    })
+    for (const x of [-0.519, 0.676, 1.871]) menuPanel(k, x, 1.906, -10.277, 1.14, blue)
+    k.box(-2.596, 1.043, -10.293, 0.987, 2.086, 0.074, '#806552')
+    k.box(-2.248, 0.994, -10.217, 0.106, 0.043, 0.081, iron)
+  })
 }
 
 function cafe(k: Kit, w: number) {
@@ -266,26 +273,14 @@ function cafe(k: Kit, w: number) {
     right = w / 2 - 1.396
   const width = right - divider,
     x = (right + divider) / 2
-  // A shared background preserves parallax across the door and window.
-  k.box((left + right) / 2 + 0.027, 1.461, 0.025, right - left + 0.054, 2.812, 0.032, 'cafeWindow:#96908c')
-  bar(k, x, 0.971, 0.177, width - 0.034, 0.059, 0.161, '#c2a37b')
-  panel(k, x, 0.752, 0.085, width - 0.086, 0.379, '#977457')
+  cafeRoom(k, left, right)
+  // Full-depth timber sill behind the original slatted front.
+  k.box(x, 0.971, -0.069, width - 0.034, 0.059, 0.491, '#c2a37b')
+  k.box(x, 0.515, -0.051, width - 0.086, 0.857, 0.273, '#977457')
   for (let i = 1; i < 24; i++) panel(k, divider + (i * width) / 24, 0.752, 0.094, 0.017, 0.379, '#604b3c')
   panel(k, x, 0.924, 0.102, width - 0.095, 0.035, '#67523e')
-  for (const side of [-1, 0, 1]) {
-    const u = x + width * side * 0.323
-    // Ceiling strips recede into the shop and light the worktop below.
-    quad(
-      k,
-      [u - 0.127, 2.461, 0.051],
-      [u - 0.058, 2.461, 0.051],
-      [u + 0.11, 2.704, 0.134],
-      [u + 0.054, 2.704, 0.134],
-      '!#fff0cf'
-    )
-    if (side <= 0) arrangement(k, u + 0.213)
-  }
-  espresso(k, x + width * 0.317)
+  for (const side of [-1, 0, 1]) arrangement(k, x + width * side * 0.323 + 0.213)
+  k.box(door, 2.515, 0.118, 1.148, 0.479, 0.017, 'plateGlass:#acbbc0')
   k.box(x, 1.649, 0.203, width - 0.036, 2.262, 0.011, 'plateGlass:#b2bfc5')
   k.box(x, 0.238, 0.117, width + 0.025, 0.554, 0.234, paint)
   for (const side of [-1, 1]) {
@@ -327,6 +322,7 @@ const model: BuildingDetail = {
   id: 'w135037198',
   name: '34 Mill Road',
   aliases: ['34A Mill Road'],
+  shopOpenings: millOpening([1154.8, 324.8], [1147.1, 320.4], 0.216, 1.396, 2.806),
   view: [1160.55, 314.11, 1150.95, 322.6, 3.94],
   ...coventShop({ front: [1154.8, 324.8], wall, ...cafeRoof, end: 'east' }, (k, w) => {
     gable(k, w)

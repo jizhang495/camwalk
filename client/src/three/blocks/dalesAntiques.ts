@@ -8,7 +8,7 @@ const oak = '#a37046'
 const brass = 'metal:#bd9452'
 const china = '#eadfc8'
 
-function dresser(k: Kit, w: number, wood: string) {
+export function dresser(k: Kit, w: number, wood: string) {
   shelves(k, w, wood, [], 4)
   for (const [row, colour] of ['#69807e', '#58718c', china, '#9c593a'].entries()) {
     const y = 0.144 + row * 0.489
@@ -53,13 +53,15 @@ function lighting(k: Kit) {
   }
 }
 
+export function lampChest(k: Kit) {
+  chest(k, walnut)
+  lighting(k)
+}
+
 // https://millroadtraders.wordpress.com/2013/12/26/the-hive/
 export function hiveAntiques(k: Kit, w: number, h: number) {
   lining(k, w - 0.37, h + 0.12, 6.1, '#916d52', '#654431')
-  k.at(0, 0, -0.43, -0.09, () => {
-    chest(k, walnut)
-    lighting(k)
-  })
+  k.at(0, 0, -0.43, -0.09, () => lampChest(k))
   k.at(1.85, 0, -2.35, -Math.PI / 2, () => dresser(k, 2.64, walnut))
   k.at(-0.32, 0, -5.86, 0, () => shelves(k, 3.32, oak, ['#714338', '#cfb27a', '#463839', '#44615a'], 5))
   k.at(0.9, 0, -4.27, 0, () => counter(k, 1.78, '#4c3633', oak))

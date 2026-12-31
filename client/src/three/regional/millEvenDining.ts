@@ -241,6 +241,37 @@ function blueSage(k: Kit, w: number, h: number) {
   framedPrint(k, -1.89, 1.732, -6.719, 0.958, 0.765, 1)
 }
 
+// No. 200 between Blue Sage and Bamboo. The August 2025 photograph
+// shows boarding across the shop. Retain a lower screen so the empty
+// dining room and disused fittings remain visible through the upper glass.
+// https://www.geograph.org.uk/photo/8157519
+// https://onlicence.uk/premises/jeffrey-s-brasserie-cb1-e8f0a3516a
+const formerBrasserie: ShopRoom = (k, w, h, door, opening) => {
+  lining(k, w - 0.394, h, 8.06, '#beb3a2', '#837466')
+  const left = 0.208 - w / 2
+  const sheet = (door - opening / 2 - left) / 3
+  for (let i = 0; i < 3; i++) {
+    const x = left + (i + 0.5) * sheet
+    k.box(x, 0.884, 0.331, sheet - 0.006, 1.142, 0.041, i === 1 ? '#b8986e' : '#c5a47c')
+    for (const side of sides)
+      for (const y of [0.382, 1.386]) k.box(x + side * sheet * 0.438, y, 0.357, 0.019, 0.019, 0.012, ink)
+  }
+  k.box(door, 0.594, 0.218, opening - 0.118, 0.974, 0.04, '#b99872')
+  // Tables pushed against the old wall bench, with the door aisle clear.
+  k.box(-1.883, 0.236, -3.58, 0.513, 0.472, 6.03, walnut)
+  k.box(-2.073, 0.788, -3.58, 0.104, 0.632, 6.014, '#754d46')
+  for (const z of [-1.52, -3.58, -5.62]) {
+    k.box(-1.132, 0.733, z, 0.877, 0.054, 0.886, oak)
+    k.box(-1.132, 0.354, z, 0.072, 0.708, 0.072, ink)
+    k.box(-1.132, 0.022, z, 0.51, 0.044, 0.51, ink)
+    k.rod(-1.132, h, z, -1.132, 2.003, z, 0.009, ink, 5)
+    k.cyl(-1.132, 1.936, z, 0.085, 0.177, 0.154, brass, 8)
+  }
+  k.at(1.903, 0, -4.57, -Math.PI / 2, () => shelves(k, 3.07, walnut, [], 5))
+  k.box(0.214, 0.496, -7.319, 3.195, 0.992, 0.641, walnut)
+  k.box(0.214, 1.018, -7.319, 3.26, 0.052, 0.743, honey)
+}
+
 // The café's high intermediate rail and exposed brick below the glazing.
 // https://www.geograph.org.uk/photo/6522643
 function blds(k: Kit, w: number, h: number) {
@@ -485,6 +516,7 @@ export const millEvenDining: Record<string, ShopRoom[]> = {
   w133151971: [eclipse],
   w133151984: [cocktails196],
   w133151951: [blueSage],
+  w133151979: [formerBrasserie],
   w133146406: [blds],
   w133146407: [limoncello],
   w133146409: [zidans, orderDoor],

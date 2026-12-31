@@ -1,0 +1,51 @@
+{
+  "id": "commons-120430208",
+  "url": "https://commons.wikimedia.org/wiki/File:24_St_Andrew%27s_Street,_Cambridge.jpg",
+  "page": 120430208,
+  "photographer": "Smb1001",
+  "date": "2022-07-11",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "width": 960,
+  "height": 1280,
+  "views": {
+    "shop-windows-07/24-st-andrews-street-532": {
+      "name": "Skin spa frontage, 24 St Andrew’s Street",
+      "targets": [
+        "w1212210962"
+      ],
+      "cameraBlock": "B548",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The 2022 photograph shows a white shopfront, an off-centre doorway and a contrasting red panel.",
+      "camera": {
+        "pos": [383.37,11.37],
+        "view": [378.02,13.38],
+        "heading": 249.40875360963787,
+        "pitch": 0.05,
+        "vfov": 51.71267562850327,
+        "zoom": 1.583317125734754,
+        "viewSize": [900,620],
+        "eyeY": 7.316633012621736
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ee97d8e5be192e58ceafd042d968f934f52b29683f92b4c0ddae386e51065560",
+          "absoluteEye": 7.316633012621736,
+          "at": "2026-12-31T00:34:17.563Z"
+        },
+        {
+          "version": "after",
+          "sha256": "e9b2544c8bda620c04f9773778566010c093209205c85fecf7372d307fb08b5e",
+          "absoluteEye": 7.316633012621736,
+          "at": "2026-12-31T00:39:40.510Z"
+        }
+      ],
+      "review": {
+        "observation": "The off-centre door, red panel and frosted transom follow the July 2022 frontage. Bottles on the counter, wall cabinets, folded towels and the rear treatment booths are estimates. The present tenant is unconfirmed."
+      }
+    }
+  }
+}

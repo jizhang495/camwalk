@@ -1,0 +1,55 @@
+{
+  "id": "commons-157750260",
+  "url": "https://commons.wikimedia.org/wiki/File:Picture_House_-_geograph.org.uk_-_7199937.jpg",
+  "page": 157750260,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7199937"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2021-12-24",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "282b666615863013e5b9103bae334709669c9bebe56305d799f947a088993e29",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/9/97/Picture_House_-_geograph.org.uk_-_7199937.jpg",
+  "width": 684,
+  "height": 1024,
+  "views": {
+    "shop-windows-07/arts-picturehouse-415": {
+      "name": "Arts Picturehouse, 38–39 St Andrew’s Street",
+      "targets": [
+        "w1466828397"
+      ],
+      "cameraBlock": "B553",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The right-hand Arts Picturehouse entrance beside the doors to The Regal on Christmas Eve 2021. The stair is visible under the blue sign.",
+      "camera": {
+        "pos": [442.15,98.9],
+        "view": [434.313,105.111],
+        "heading": 231.60237835228403,
+        "pitch": 0.1875,
+        "vfov": 86.22241936572546,
+        "zoom": 0.8196620075538797,
+        "viewSize": [684,1024],
+        "eyeY": 8.092225317217833
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a8548695d108834930f2bef4692c1bec1260cf86a9ea1bd40762733226b16847",
+          "absoluteEye": 8.092225317217833,
+          "at": "2026-12-31T00:34:14.123Z"
+        },
+        {
+          "version": "after",
+          "sha256": "d0326ac50e6b05454278c8ad81231bdb678f556b86c7c82f67f87cdab6f37110",
+          "absoluteEye": 8.092225317217833,
+          "at": "2026-12-31T00:39:43.362Z"
+        }
+      ],
+      "review": {
+        "observation": "The blue lettering, entrance recesses, stair edges, canopy and nine upper windows follow N Chadwick’s 2021 photographs. The right entrance has lift access. The dimensions of the two stair halls and the lift position are inferred."
+      }
+    }
+  }
+}
