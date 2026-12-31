@@ -1,0 +1,19 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Alex Wood Hall",
+      "address": "75 Norfolk Street, Cambridge CB1 2LD",
+      "source": "https://capturingcambridge.org/petersfield/norfolk-street/75-norfolk-street/",
+      "windows": "The 11 September 2020 photograph shows three bays across the two-storey office, a brown door, silver sashes and varied red, buff and dark brickwork. Norfolk Terrace has a tall narrow window beyond the two paired bays. The lower entrance behind the office has a white board with red curved lettering."
+    }
+  ],
+  "issues": [
+    "Cambridge Labour lists the offices at https://cambridgelabour.org.uk/contact/. The city’s election notice dated 10 April 2026 confirms Alex Wood Hall at https://www.cambridge.gov.uk/media/kwcd4ish/city-notice-of-election-agents.pdf#page=11. The office and hall stay closed.",
+    "The street plate, alarm boxes, cable runs, permit plate and no-entry disc are visible in the 2020 photograph. Positions and lettering sizes are estimates. The lane keeps its mapped one-way direction and existing kerbs.",
+    "The 2019 survey gives 4.3 m eaves and a 7.7 m ridge for the whole site. The rear roof and windows, recess depth, entrance doors and screened office finishes are inferred. Only the entrance head and the end of the low eaves are visible behind the office."
+  ]
+}

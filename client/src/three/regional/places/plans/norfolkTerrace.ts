@@ -1,10 +1,13 @@
 import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
 import type { Edge } from '../../sturtonEdges'
+import { post } from '../../yardPlan'
 
 // Norfolk Terrace from the corner of Blossom Street round to Norfolk Street. The usual road ran under
 // 77 Norfolk Street and into the fronts south of it. Kerbs keep to the measured gaps between walls of
-// 4.6 to 7.6 m, and are estimates: no photograph of the street was found. ../norfolkTerrace.ts draws it.
+// 4.6 to 7.6 m and are estimates. Capturing Cambridge, 11 September 2020,
+// shows the no-entry sign against the corner of 75 Norfolk Street.
+export const noEntryPost: Vec2 = [1345.262, -61.7]
 export const way = 'w4678118'
 /** Metres from Blossom Street. The left side is the north, then the west with Alex Wood Hall. */
 const left: Edge = [
@@ -53,4 +56,5 @@ export default {
   bounds: [1287, -68, 1354, 17],
   ways: [way],
   kerbs: { [way]: kerbs },
+  solids: [['no-entry', post(noEntryPost, 0.086), 3.24]],
 } satisfies PlacePlan
