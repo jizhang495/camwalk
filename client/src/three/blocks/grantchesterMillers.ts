@@ -66,7 +66,8 @@ export function millers(north: boolean): BuildingDetail {
     id: north ? 'w200837811' : 'w200837896',
     name: north ? 'Millers Cottages, Grantchester' : 'Millers Cottages, south wing',
     partOf: north ? undefined : 'w200837811',
-    view: [-1535.35, 2738.126, -1524.55, 2742.873, 2.508],
+    // Both wings share a stop. Look at the join behind the open landing.
+    view: [-1535.35, 2738.126, -1522.3, 2743.3, 2.664],
     wall: brick,
     roof: slate,
     eaves,

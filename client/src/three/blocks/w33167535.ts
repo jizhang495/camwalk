@@ -612,7 +612,8 @@ const model: BuildingDetail = {
   id: 'w33167535',
   name: 'Church of Our Lady and the English Martyrs',
   aliases: ['OLEM', 'Our Lady and the English Martyrs', 'Catholic Church, Hyde Park Corner'],
-  view: [662, 536, 667, 566, 14],
+  // Keep the view up the tower, with its target on the wall above the nave entrance.
+  view: [662, 536, 666.5625, 563.375, 12.922],
   wall: stone,
   roof: tile,
   eaves: 15.6,
