@@ -5,6 +5,12 @@
       "address": "South side of Cavendish Avenue, Cambridge",
       "source": "https://democracy.cambridge.gov.uk/documents/s68267/2404439S73%2048%20Cavendish%20Avenue.pdf#page=2",
       "windows": "The outline adds roughly five metres at the rear of the eastern half. The 1 m returns show the roof crest near 8 m above the front range and a fall at the outer wall. The wider casements and position of the recessed drive are estimates."
+    },
+    {
+      "name": "Neighbour of No. 40",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/cb1-7ut.html",
+      "windows": "A section of brightly rendered wall, door canopy and clipped green hedge appears to the left in the No. 40 photograph. The outer end is outside that image."
     }
   ],
   "assessment": {
@@ -14,7 +20,7 @@
     "priority": "ordinary"
   },
   "issues": [
-    "The December 2019 Environment Agency 1 m surface and mapped outline guide the massing. Window positions, finishes and garden boundaries use neighbourhood evidence. No direct current frontage match. Private interior."
+    "The public archive gives the transaction date only. Use the December 2019 Environment Agency measurements for heights. Exact paint, garden boundaries and other elevations are estimates. Private interior."
   ],
   "lastVerified": "2026-12-31"
 }

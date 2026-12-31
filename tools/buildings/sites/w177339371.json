@@ -5,6 +5,12 @@
       "address": "South side of Cavendish Avenue, Cambridge",
       "source": "https://democracy.cambridge.gov.uk/documents/s68267/2404439S73%2048%20Cavendish%20Avenue.pdf#page=2",
       "windows": "This return projects about 1.7 m beside a recessed entrance. The regional 6.2–8.1 m estimate and 1 m samples support an extended high ridge with a much lower rear wing."
+    },
+    {
+      "name": "Neighbour of No. 44",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/cb1-7ut.html",
+      "windows": "The No. 44 photograph includes the contrasting cream finish and pale joinery of the neighbouring house. Only part of that front is visible."
     }
   ],
   "assessment": {
@@ -14,7 +20,7 @@
     "priority": "ordinary"
   },
   "issues": [
-    "The December 2019 Environment Agency 1 m surface and mapped outline guide the massing. Window positions, finishes and garden boundaries use neighbourhood evidence. No direct current frontage match. Private interior."
+    "The public archive gives the transaction date only. Use the December 2019 Environment Agency measurements for heights. Exact paint, garden boundaries and other elevations are estimates. Private interior."
   ],
   "lastVerified": "2026-12-31"
 }
