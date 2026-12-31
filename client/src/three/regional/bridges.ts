@@ -9,6 +9,7 @@ import { regionalDeck, sighsLevel } from './bridgeDecks'
 import { carterCover, carterRamp } from './carterBridge'
 import { fenCausewayBridge } from './fenCausewayBridge'
 import { brasleyAbutments, brasleyParapet, meadowsBridge } from './grantchesterBridges'
+import { greenDragonBridge } from './greenDragonBridge'
 import { hillsRoadBridge } from './hillsRoadBridge'
 import { abutments, ironParapet, ironRails, ironSpan } from './magdaleneBridge'
 import { jesusLock } from './jesusLock'
@@ -312,6 +313,7 @@ export function bridgeRibbon(
     if (f.id === 'w30335817') return jesusLock(k, deck)
     if (f.id === 'w103994052') return meadowsBridge(k, deck)
     if (f.id === 'w4079962') brasleyAbutments(k, deck)
+    if (f.id === 'w4008103') greenDragonBridge(k, deck)
     if (f.id === 'w4159691') millWayBridge(k, deck)
     if (ironRails.has(f.id)) ironSpan(k, deck, deck[0].rails === 1)
     if (f.id === 'w3992971') abutments(k, deck)
@@ -343,7 +345,7 @@ export function bridgeRibbon(
       // handrail or obstructing the path of the walking controller.
       if (tie & 1) quad(k, b, a, l, r, surface)
       if (tie & 2) quad(k, d, c, s, t, surface)
-      if (!fen && !ramp && f.id !== 'w4159691' && (!gallery || !cover) && rails) {
+      if (!fen && !ramp && f.id !== 'w4159691' && f.id !== 'w4008103' && (!gallery || !cover) && rails) {
         // Flights run down from the deck. At Hills Road the upper
         // return shares this way and occupies the next source segment.
         const cap =

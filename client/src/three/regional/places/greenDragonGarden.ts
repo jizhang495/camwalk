@@ -4,8 +4,18 @@ import { dragonPoint as at, yaw } from '../greenDragonPlan'
 import { postAndRail } from '../kiteFurniture'
 import { tableSet } from '../newnhamPlanting'
 import type { Place } from '../placePainters'
-import { boardFence } from '../placeParts'
-import { benches, cafe, gate, path, rail, routes } from './plans/greenDragonGarden'
+import { boardFence, hedge } from '../placeParts'
+import {
+  bankFence,
+  bankHedge,
+  benches,
+  cafe,
+  gate,
+  path,
+  rail,
+  rampHedge,
+  routes,
+} from './plans/greenDragonGarden'
 
 // Weathered wooden A-frames, with the planks and seats on one level.
 // https://greendragoncambridge.co.uk/wp-content/uploads/IMG_38581.jpg
@@ -47,6 +57,9 @@ export default {
   *paint(k) {
     postAndRail(k, rail, 2.76)
     boardFence(k, gate, 2.16, '#342d2b')
+    boardFence(k, bankFence, 1.52, '#877456')
+    hedge(k, bankHedge, 1.52, 0.661, '#455834')
+    hedge(k, rampHedge, 5.63, 1.41, '#324a32')
     const [gx, gz] = at(-1.83, -0.191)
     rigid(k, k.ground(gx, gz), () =>
       k.at(gx, 0, gz, yaw, () => {
