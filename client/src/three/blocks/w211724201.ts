@@ -328,7 +328,11 @@ function roofs(k: Kit) {
     k.box(x, (base + cap) / 2, z, 0.397, cap - base, 0.539, 'stock:#a49b8b')
     k.box(x, cap - 0.093, z, 0.432, 0.14, 0.58, 'stock:#988c78')
     k.box(x, cap - 0.019, z, 0.421, 0.071, 0.56, 'stone:#817a70')
-    if (x > 10) k.box(x, 5.496, z, 0.454, 2.36, 0.59, render)
+    if (x > 10) {
+      // The south stack projects down the gable to the short garden wall.
+      k.box(x, 3.429, z, 0.454, 6.494, 0.59, render)
+      k.box(x, -0.041, z, 0.47, 0.48, 0.608, iron)
+    }
   }
 }
 
@@ -350,7 +354,11 @@ function returns(k: Kit, p: Vec2[]) {
       render
     )
     panel(k, 0, -0.041, 0.012, w, 0.48, iron)
-    k.box(-a + 0.294, 1.041, 0.093, 0.587, 2.247, 0.208, render)
+    // The return to the stack is visible from the memorial island.
+    const centre = -a + 1.196
+    k.box(centre, 1.047, 0.123, 2.386, 1.762, 0.264, render)
+    k.box(centre, 1.956, 0.114, 2.402, 0.076, 0.309, 'stone:#d1c3ae')
+    k.box(centre, -0.041, 0.129, 2.386, 0.48, 0.273, iron)
   })
   wall(k, p[1], [0.414, -4.76], (w) => {
     const a = w / 2
