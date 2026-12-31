@@ -5,6 +5,15 @@ import { yawOf } from '../streetPlan'
 import { broadTree } from './castleEndTrees'
 import { coat } from './homeFinish'
 import { bush, hedge, laurel, yewClump } from './newnhamPlanting'
+import {
+  sideWall,
+  cornerFence,
+  shortFence,
+  lowWall,
+  hedges,
+  bushes,
+  stems,
+} from './places/plans/perneRoundabout'
 
 // Front gardens of the terrace and The Gables. The survey shows the hedges,
 // the tall tree at the corner of the terrace and the conifer behind The
@@ -49,50 +58,10 @@ function brickWall(k: Kit, line: Vec2[], h: number, brick: string, cap: string) 
 
 export function terraceGardens(k: Kit) {
   terrain(k, () => {
-    brickWall(
-      k,
-      [
-        [-6.6, -13.6],
-        [-6.2, -7.2],
-        [-5.2, 0.4],
-        [-4.3, 3.8],
-      ],
-      1.55,
-      coat('gault:#a8946a').tint,
-      '#a59d8b'
-    )
-    fence(
-      k,
-      [
-        [-4.2, 4],
-        [-2.2, 7],
-        [0.4, 8.5],
-        [12.2, 8.5],
-      ],
-      1.15,
-      '#4b352c',
-      '#3a2922'
-    )
-    fence(
-      k,
-      [
-        [14.4, 8.5],
-        [19, 8.5],
-      ],
-      1.05,
-      '#94846c',
-      '#7d6f5a'
-    )
-    brickWall(
-      k,
-      [
-        [30.3, 8.5],
-        [34, 8.5],
-      ],
-      0.85,
-      coat('gault:#a8946a').tint,
-      '#9b907e'
-    )
+    brickWall(k, sideWall, 1.55, coat('gault:#a8946a').tint, '#a59d8b')
+    fence(k, cornerFence, 1.15, '#4b352c', '#3a2922')
+    fence(k, shortFence, 1.05, '#94846c', '#7d6f5a')
+    brickWall(k, lowWall, 0.85, coat('gault:#a8946a').tint, '#9b907e')
   })
   // Paved paths from each pair of doors to the gaps in the boundary.
   terrain(k, () => {
@@ -112,19 +81,11 @@ export function terraceGardens(k: Kit) {
         'flags:#b3aa98'
       )
   })
-  hedge(k, [0.1, 6.9], [3.4, 6.9], 1.9, 0.7, privet, leaves)
-  hedge(k, [20.6, 8.1], [27.4, 8.1], 1.35, 0.7, privet, leaves)
-  hedge(k, [34.6, 7.6], [34.6, 0.4], 1.75, 0.6, privet, leaves)
+  for (const [a, b, h, d] of hedges) hedge(k, a, b, h, d, privet, leaves)
   const r = rng(312)
-  for (const [x, z, w, h] of [
-    [-1.7, -3.2, 2.3, 2.6],
-    [9.3, 6.3, 2.1, 1.9],
-    [18.4, 4.2, 2, 1.8],
-    [23.4, 5.4, 2.4, 2.1],
-  ])
-    bush(k, r, x, z, w, h, laurel)
+  for (const [x, z, w, h] of bushes) bush(k, r, x, z, w, h, laurel)
   broadTree(k, {
-    at: [6.6, 5],
+    at: stems[0],
     h: 6.9,
     clear: 1.3,
     r: 2.3,
@@ -139,7 +100,7 @@ export function terraceGardens(k: Kit) {
   const purple = ['#a5607f', '#94536f', '#b2708c', '#84475f']
   // Copper beech at the west end, and a plum behind the side wall.
   broadTree(k, {
-    at: [32, 5.6],
+    at: stems[1],
     h: 8.6,
     clear: 2.1,
     r: 3,
@@ -151,7 +112,7 @@ export function terraceGardens(k: Kit) {
     size: 0.7,
   })
   broadTree(k, {
-    at: [-3.6, -9.5],
+    at: stems[2],
     h: 4.8,
     clear: 1.3,
     r: 2,

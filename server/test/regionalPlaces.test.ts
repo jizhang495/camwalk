@@ -11,7 +11,7 @@ import { rigid, terrain } from '../../client/src/three/kit'
 import type { Place } from '../../client/src/three/regional/placePainters'
 import { placeGuards, places, placeTrees, placeWays } from '../../client/src/three/regional/places'
 import { roadSection, streets } from '../../client/src/three/regional/roadSection'
-import { nearest, occupies, roadWidth, streetClear } from '../../client/src/three/streetPlan'
+import { nearest, occupies, roadWidth, streetClear, streetSurfaceClear } from '../../client/src/three/streetPlan'
 import { walkHeight } from '../../client/src/three/walkHeight'
 import { box, boxIndex, meets } from './boxes'
 import { Meter } from './placeMeter'
@@ -116,7 +116,11 @@ test('Hedges, walls and trees leave every mapped path open', () => {
         const spots = across.map((r) => section.point(s / section.d, r, 0))
         const [[x, , z]] = spots
         if (!guards([x, z, x, z]).size) continue
-        if (spots.some(([u, , v]) => streetClear(u, v, 0.3, false, walkHeight(u, v)))) continue
+        // Some junctions, including Perne Roundabout, straddle the city limit.
+        // Keep a playable line wherever a walker fits inside the perimeter.
+        // On the continuation beyond it still check the physical obstacles.
+        const clear = spots.some(([u, , v]) => withinCity(u, v, 0.3)) ? streetClear : streetSurfaceClear
+        if (spots.some(([u, , v]) => clear(u, v, 0.3, false, walkHeight(u, v)))) continue
         // Some mapped lines run through a building, with or without a place.
         if ([...buildings([x, z, x, z])].some((b) => occupies(x, z, b, 0.3))) continue
         blocked.push(f.id + ' at ' + x.toFixed(1) + ', ' + z.toFixed(1))

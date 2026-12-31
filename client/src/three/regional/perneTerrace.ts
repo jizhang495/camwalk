@@ -21,8 +21,9 @@ import {
 } from './perneHouses'
 import { terraceGardens } from './perneGardens'
 import type { Scenery } from './scenery'
+import { terraceWidth as wide, terraceBays } from './places/plans/perneRoundabout'
 
-// Terrace of seven opposite the end of the walk, on the corner with Mowbray
+// Terrace of seven on Cherry Hinton Road, on the corner with Mowbray
 // Road. Red brick to the road, gault to the sides and back. The east house
 // turns its boarded gable to the road and has its door in the side wall.
 // https://www.geograph.org.uk/photo/7694202 (23 January 2024, the front)
@@ -33,7 +34,6 @@ import type { Scenery } from './scenery'
 // The ridge, both rear dormers and the four rear wings are read from the 2019
 // survey. Seven equal houses fit the window spacing in the photographs. Doors
 // behind the hedges and the windows at the back are estimates.
-const wide = 34.13 / 7
 const high = 8.25,
   ridge = 4.15,
   pitch = 0.65
@@ -58,10 +58,9 @@ const slates = 'slate:#7e776b',
 const aprons = ['#8f6f5b', '#9a6250', '#966b54', '#94644b', '#9a6351', '#976050', '#96594c']
 const stacks = 'gault:#a8946a'
 
-function windowBay(h: House, home: number, from: number) {
+function windowBay(h: House, home: number) {
   const { k } = h
-  const w = 2.92,
-    out = home ? 0.26 : 0.4
+  const { w, out, from } = terraceBays[home]
   const [x0, x1] = [from, from + w]
   bay(
     k,
@@ -123,8 +122,7 @@ function streetFront(h: House) {
     })
     k.box(x, -0.01, 0.12, clear + 0.3, 0.14, 0.4, '#a9a397')
   })
-  windowBay(h, 0, mid - 1.46)
-  for (let i = 1; i < 7; i++) windowBay(h, i, i % 2 ? wide * i + 0.46 : wide * (i + 1) - 0.46 - 2.92)
+  terraceBays.forEach((_, i) => windowBay(h, i))
   for (const x of [wide, 3 * wide, 5 * wide]) k.rod(x, 0.1, 0.07, x, 5.28, 0.07, 0.045, lead, 6)
   eaves(k, [wide + 0.1, -0.42], [7 * wide + 0.06, -0.42], 5.28, 0.42, white, lead)
 }

@@ -9,12 +9,13 @@ import type { Plane } from './homePlan'
 import { alongEdge } from './homeRoof'
 import { barge, crest, door, eaves, house, roof, stack, wall, type House } from './perneHouses'
 import type { Scenery } from './scenery'
+import { endBays, endHedge, endShrubs, endPosts } from './places/plans/perneRoundabout'
 
 // Looking south down Lichfield Road across Cherry Hinton Road.
 // John Sutton, 28 August 2025, https://www.geograph.org.uk/photo/8136031
 // The hedge hides most of the ground floor. The western bay is partly
 // hidden by a birch. Its divisions follow the eastern one. No address or
-// occupier is assumed. The whole plot is beyond the edge of the walk.
+// occupier is assumed.
 // The gault and pointing read as one muted field around the red bands.
 const stock = coat('gault:#ada594:#9a9284:0.54')
 const red = coat('brick:#87594b:#77574c:0.61')
@@ -228,8 +229,8 @@ function porch(h: House) {
     barge(k, [-half, -out], [half, -out], planes, 0.111, porchPaint)
     const forward = out - 0.124
     k.tri([-1.414, 2.86, forward], [1.414, 2.86, forward], [0, 4.12, forward], '#554336')
-    for (const s of [-1, 1]) {
-      const x = s * 1.289
+    for (const x of endPosts) {
+      const s = Math.sign(x)
       k.box(x, 1.457, forward, 0.108, 3.108, 0.137, porchPaint)
       k.box(x, 2.91, forward / 2, 0.107, 0.101, forward, porchPaint)
       k.box(s * 0.641, 2.725, forward - 0.019, 1.227, 0.334, 0.044, 'glass:#515951')
@@ -250,34 +251,14 @@ export const lichfieldEnd: Scenery = {
   paint(k, b) {
     house(k, b, 3, 4, (h) => {
       shell(h)
-      bay(h, 2.66)
-      bay(h, h.ring[1][0] - 2.66)
+      for (const x of endBays) bay(h, x)
       porch(h)
       if (k.scope !== 'district') return
       // The 2.1 m clipped hedge stands back from the south pavement.
       // Leave the gap at the west end visible. The van was transient.
-      clippedHedge(
-        k,
-        [
-          [-0.91, 1.2],
-          [-0.91, 3.79],
-          [-0.49, 4.34],
-          [2.47, 4.48],
-          [4.05, 4.37],
-          [6.83, 4.54],
-          [8.71, 4.41],
-          [10.77, 4.54],
-          [11.3, 4.29],
-        ],
-        2.16,
-        1.21,
-        '#a7bd73'
-      )
+      clippedHedge(k, endHedge, 2.16, 1.21, '#a7bd73')
       // Taller growth fills the eastern return in the survey and photograph.
-      for (const [x, z, height, tint] of [
-        [-1.41, 1.65, 3.21, '#698c49'],
-        [-3.54, 3.22, 3.8, '#566f3d'],
-      ] as const)
+      for (const [x, z, height, tint] of endShrubs)
         rigid(k, k.ground(x, z), () =>
           leafyShrub(k, [x, -0.03, z], 3.33, height, foliage(tint), { seed: z, cards: 240 })
         )
