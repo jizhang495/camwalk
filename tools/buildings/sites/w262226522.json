@@ -41,6 +41,26 @@
     {
       "url": "https://mail.cambslta.org.uk/news/first-inclusive-padel-session-in-cambridgeshire/",
       "description": "The local tennis association reports an inclusive padel session in Cambridge on 21 November 2026."
+    },
+    {
+      "url": "https://www.orchardpark.gov.uk/our-community/skate-park/",
+      "description": "The two council views uploaded in September 2026 show the low western banks, rounded concrete bowl with an open runout and two flights of steps beside a painted wall."
+    },
+    {
+      "url": "https://www.orchardpark.gov.uk/wp-content/uploads/sites/114/2026/09/MUGA.jpg",
+      "date": "2025-10-28",
+      "photographer": "Tom Huang",
+      "description": "The council photograph shows the clipped blue rebound boards with mesh infills, arched goal frames and backboards for basketball. Date from EXIF."
+    },
+    {
+      "url": "https://www.orchardpark.gov.uk/our-community/play-parks/",
+      "description": "The council identifies the Ring Fort Road play park by the primary school and sports facilities. The sports facilities page lists it, the skate park and multi-use games area as free to enter."
+    },
+    {
+      "url": "https://www.orchardpark.gov.uk/wp-content/uploads/sites/114/2026/06/Play-Park-Ring-Fort.jpg",
+      "date": "2025-10-28",
+      "photographer": "Tom Huang",
+      "description": "Blue grips on square timber posts, steel bars, four coloured play surfaces and rope nets match the equipment beside the pitch in the council aerial. Date from EXIF."
     }
   ],
   "assessment": {
@@ -53,6 +73,8 @@
     "The imported outlines and connecting roads fit the aerial view well. The initial pair of hipped brick ranges missed the linked roof of w262226522 and w262264245. Repeated sash windows and plain grass omitted the pavilion fittings, hire room, car park and fenced playing surfaces.",
     "The fall towards the pitch follows Environment Agency surface and terrain samples from tile TL4060. The 2025 view towards the parking spaces supersedes the older cream wall finish. The opposite service doors follow the older photograph. The north doorway positions, sign and exact location of the hire room remain estimates. The room is visible through glass and the building stays closed.",
     "The artificial pitch w191274827 follows the council photograph, with two recessed goals, yellow arcs and a separate gate. The December 2026 evidence for padel courts on w191274821 supersedes the old tennis surface. Both enclosures are bookable and have closed gates. Lighting positions, fencing heights and gate details are approximate.",
-    "The apron follows the approaches from w191274820 and w191274824. The paths w1355392697, w1355392698 and w1454287197 remain in use between the buildings and courts. The adjacent school, playground and skate park are outside this assessment."
+    "The apron follows the approaches from w191274820 and w191274824. The paths w1355392697, w1355392698 and w1454287197 remain in use between the buildings and courts.",
+    "The original grass beyond the courts missed the skate park w262265299 and games area w191274822. The skate bowl is raised to fit above the terrain, with walkable banks and stairs. Ramp profiles, surface paint and the height of the surrounding scrub are estimates from council photos and Environment Agency tile TL4060. The games area stays open between the benches.",
+    "Playground w206293321 has a private map tag. The council identifies this particular playground on Ring Fort Road as free to use. The four play surfaces and railings match both the aerial and the 2025 photograph. Two openings lead from w1355392697. Their widths and the smaller play equipment are estimates. The school boundary remains closed."
   ]
 }
