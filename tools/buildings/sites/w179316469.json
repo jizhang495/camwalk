@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Coton Road at Bridle Way, Grantchester",
+      "source": "https://www.rightmove.co.uk/house-prices/details/124af98a-c55a-4f87-a7bd-c61f6734e2b9",
+      "windows": "A low pitch of grey slate over buff brick. The street side has white casements under dark eaves, a narrow open-fronted porch, pickets and clipped hedging. The eastern house has a small brick garden gable beside a broad set of glazed doors."
+    }
+  ],
+  "issues": [
+    "The direct garden and street views show No. 47. A neighbouring rendered section and the pair of chimneys help locate the party wall. The internal split, the screened doors and openings towards the outer ends are estimates.",
+    "Comparison with the Environment Agency composite places the slate ridge about four metres nearer Coton Road than the original footprint. The model and walking collision use the same correction. Both homes remain private and closed."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/124af98a-c55a-4f87-a7bd-c61f6734e2b9",
+      "description": "The recorded sale of 47 Coton Road was in September 2023. The date of photography is not stated. The garden and elevated street photographs show the two sides of the same roof."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5214534",
+      "photographer": "JThomas",
+      "date": "2016-05-21",
+      "description": "The upper light and roof are visible beyond the flowering tree. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6982577",
+      "photographer": "John Sutton",
+      "date": "2021-10-05",
+      "description": "View back towards Bridle Way. Only a small part of the upper wall is visible through the hedge. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency TL4055, composite 1 m. The low roof has eaves of about 4.6 m and a ridge near 6.1 m. The porch, rear gable and two chimney peaks help register both views."
+    },
+    {
+      "url": "https://planindex.co.uk/planning-applications/south-cambridgeshire/26-0619-ttca",
+      "description": "South Cambridgeshire 26/0619/TTCA, June 2026. The application describes two birches near the roof. Exact positions and subsequent pruning are uncertain, so the crowns follow the photographs and the first returns."
+    }
+  ]
+}

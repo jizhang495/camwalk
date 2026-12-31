@@ -1,0 +1,37 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Salt Hill, 37 Bridle Way, Grantchester",
+      "source": "https://www.onthemarket.com/details/19367904/",
+      "windows": "The south wall has four timber-framed glazed leaves beside a high kitchen window and a second pair of glazed doors. A glazed lean-to rests against the projecting wing, beside the three quarry-brick steps. Panels on the shallow hipped roof are visible above the deep eaves."
+    },
+    {
+      "name": "Entrance court and open carport",
+      "source": "https://www.onthemarket.com/details/19367904/",
+      "windows": "The entrance returns into the corner, behind box shrubs. Opposite the front walk, brick piers and exposed timber support a shallow roof over the separate carport. A gravel drive runs between timber rails on one pasture and stock wire beside grazing sheep on the other."
+    }
+  ],
+  "issues": [
+    "The private front door stays closed. Through the garden lights, the model shows the quarry floor, ceiling beams, furniture and counter of the two visible rooms. Their dimensions and furnishings are approximate. Bedrooms and other private spaces are omitted.",
+    "Entrance planting, the boundary trees and the spacing of fence posts are estimated from the current particulars and the terrain survey. The carport stands west of the house. The mapped detached store w365390678 is east of it."
+  ],
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/19367904/",
+      "description": "The Modern House particulars. Undated garden, rear interior, entrance, aerial and drive photographs, with floor plan. Images 1, 27, 28 and 32 are the external camera references."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/17976929/",
+      "description": "Earlier details for Salt Hill describe Kenneth Capon’s original design and the later brick skin and pitched roof."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency TL4055, 1 m composite. The main ridge is about 4.6 m high, with a lower ridge above each wing. The open carport roof measures about 6 m across and 3.2 m high."
+    }
+  ]
+}

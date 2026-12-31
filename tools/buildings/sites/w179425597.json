@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "3 Bridle Way, Grantchester",
+      "source": "https://media.onthemarket.com/properties/7337777/1062891830/document-0.pdf",
+      "windows": "Pink render and plain tiles. Two flush dormers rise through the front wall either side of a low pitch over the recessed dark door. The right casement has an open top light. A trellis, timber post and clipped hedge mark the entrance."
+    }
+  ],
+  "issues": [
+    "The darker entrance reaches the mapped front edge. Side walls are recessed. The gate stays open to the garden. Later planning records mention alterations behind the house, so the older picture supports the street front only. The low wing is an estimate from the 1 m survey and the mapped footprint.",
+    "Private home. The exterior is modelled with the entrance shut."
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/7337777/1062891830/document-0.pdf",
+      "description": "Redmayne Arnold & Harris particulars for 3 Bridle Way. Front cover, PDF dated July 2019. The date of photography is not stated."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/3424005",
+      "photographer": "David P Howard",
+      "date": "2013-04-21",
+      "description": "View from the junction. Hedges obscure the ground floor but the low profile and colour are visible. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency TL4055, 1 m composite. The ridge rises just over 7 m above the ground. The low extension to the garden is close to 2.5 m."
+    },
+    {
+      "url": "https://planindex.co.uk/planning-applications/cambridge/ward/harston-comberton",
+      "description": "Application 20/05017/HFUL, December 2020, concerned changes to the rear outbuilding and conservatory. Permission alone does not establish whether either was built."
+    }
+  ]
+}

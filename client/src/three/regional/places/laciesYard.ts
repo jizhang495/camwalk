@@ -1,6 +1,7 @@
 import type { Feature } from '../../../geo'
 import { run } from '../../blocks/grantchesterCottages'
 import { rigid, type Kit } from '../../kit'
+import { foliage, leafyShrub } from '../../plants'
 import { coat } from '../homeFinish'
 import { laciesBarn } from '../laciesBarn'
 import type { Place } from '../placePainters'
@@ -71,6 +72,13 @@ function driveGate(k: Kit) {
   }
   hedge(k, privet, 1.82, 0.786, '#526631')
   hedge(k, garden, 1.843, 1.01, '#405632')
+  // The high foliage is at the barn end in the 2021 view. Dense last
+  // returns follow it down to the clipped hedge beside the open gate.
+  rigid(k, k.ground(-1926, 2484.3), () => {
+    leafyShrub(k, [-1927.65, 1.62, 2484.21], 3.547, 4.64, foliage('#3a512d'), { seed: 0.67 })
+    leafyShrub(k, [-1925.81, 0.68, 2483.54], 2.789, 3.803, foliage('#516338'), { seed: 2.36 })
+    leafyShrub(k, [-1924.63, 0.42, 2485.48], 1.954, 1.821, foliage('#455c31'), { seed: 3.99 })
+  })
 }
 
 function* paint(k: Kit) {
@@ -218,15 +226,19 @@ function backShed(k: Kit, { points: p }: Feature) {
 
 export default {
   paint,
-  ribbon(k, _f, _i, { point, half, d }) {
-    const count = Math.max(1, Math.ceil(d / 4))
-    // Use the same aggregate and texture coordinates across the drive
-    // and its aprons. The two ends run under the Coton Road surface.
-    for (let i = 0; i < count; i++) {
-      const a = point(i / count, -half, -0.009)
-      const b = point(i / count, half, -0.009)
-      const c = point((i + 1) / count, half, -0.009)
-      const e = point((i + 1) / count, -half, -0.009)
+  ribbon(k, f, i, { point, half, d }) {
+    // The centreline joins the middle of Coton Road at both ends.
+    // Stop the gravel at the 2.95 m kerb, allowing for the more acute
+    // first junction so that its outer corner also clears the road.
+    const from = i === 0 ? 3.37 / d : 0
+    const to = i === f.points.length - 2 ? 1 - 3.1 / d : 1
+    const count = Math.ceil((d * (to - from)) / 4)
+    const t = (n: number) => from + ((to - from) * n) / count
+    for (let j = 0; j < count; j++) {
+      const a = point(t(j), -half, -0.009)
+      const b = point(t(j), half, -0.009)
+      const c = point(t(j + 1), half, -0.009)
+      const e = point(t(j + 1), -half, -0.009)
       const uv = ([x, , z]: P3) => gravelUV([x, z])
       k.tri(a, b, c, 'looseGravel:#c4ab90', [uv(a), uv(b), uv(c)])
       k.tri(a, c, e, 'looseGravel:#c4ab90', [uv(a), uv(c), uv(e)])

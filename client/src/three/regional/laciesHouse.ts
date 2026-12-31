@@ -8,8 +8,8 @@ import { coat, face, panel, type Point } from './homeFinish'
 // a kitchen wing with a mansard and a half-hipped main range. The
 // light gable is visible through the drive in N Chadwick's 2016 view.
 // https://www.geograph.org.uk/photo/5019015
-export const red = coat('brick:#975039:#c19f7c:0.63')
-export const clay = coat('agedClay:#8c573d')
+export const red = coat('brick:#81422e:#a98169:0.63')
+export const clay = coat('agedClay:#633c2e')
 const lime = coat('render:#e6dec5')
 const joinery = '#ebe5d6'
 const lead = 'metal:#363535'
@@ -66,7 +66,7 @@ function front(k: Kit, a: number, b: number, h: number, centres: number[], lower
         [lowerEdge[j], upperEdge[j], upperEdge[j + 1], lowerEdge[j + 1]],
         [],
         0.022,
-        coat(j % 3 ? 'brick:#9d523c' : 'brick:#884332')
+        coat(j % 3 ? 'brick:#89442e' : 'brick:#783c2c')
       )
     k.box(x, low - 0.041, 0.017, w + 0.15, 0.078, 0.192, 'portland:#c9ad8b')
   }

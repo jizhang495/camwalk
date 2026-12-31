@@ -1,6 +1,7 @@
 import type { Feature, Vec2 } from '../../../geo'
 import { stack } from '../../blocks/grantchesterCottages'
-import type { Kit } from '../../kit'
+import { rigid, type Kit } from '../../kit'
+import { foliage, leafyShrub } from '../../plants'
 import {
   door,
   eavesBoard,
@@ -18,7 +19,9 @@ import {
 } from '../gwydirParts'
 import { coat, face, type Point } from '../homeFinish'
 import type { Place } from '../placePainters'
-import { posts } from './plans/cotonBend'
+import { gravelUV, pave } from '../placeParts'
+import { frameAt } from '../solidSpans'
+import { path, posts } from './plans/cotonBend'
 
 // D04 B789, two pairs of houses along the bend. John Sutton's winter
 // view shows the end gables through bare branches. By April 2026 the
@@ -132,7 +135,66 @@ function house(h: House) {
     })
 }
 
+// Beside No. 47 the flags run back from the broad doors and taper
+// between the borders. Local coordinates follow its corrected front.
+function patio(k: Kit) {
+  const yaw = Math.atan2(8.5, -13.8)
+  const front = frameAt([-1969.59, 2493.31], yaw)
+  const plot = (x: number, z: number) => front(x, -z)
+  pave(
+    k,
+    [
+      plot(0.814, 5.708),
+      plot(4.763, 5.708),
+      plot(5.231, 7.314),
+      plot(7.356, 10.329),
+      plot(6.197, 10.792),
+      plot(3.082, 7.721),
+      plot(0.772, 7.581),
+    ],
+    0.013,
+    'stone:#cbbc9f',
+    gravelUV
+  )
+  function shrub(u: number, v: number, width: number, height: number, colour: string) {
+    const [x, z] = plot(u, v)
+    rigid(k, k.ground(x, z), () =>
+      leafyShrub(k, [x, -0.019, z], width, height, foliage(colour), { seed: u + v, sides: 7 })
+    )
+  }
+  shrub(10.336, 9.461, 1.419, 1.362, '#496933')
+  shrub(9.231, 9.772, 1.181, 1.044, '#7f9938')
+  shrub(8.466, 9.671, 1.071, 0.612, '#637c31')
+  shrub(7.738, 9.663, 1.102, 1.274, '#465e2d')
+  shrub(6.684, 8.377, 1.054, 1.786, '#799042')
+  shrub(5.584, 7.209, 1.117, 0.943, '#587138')
+  shrub(5.116, 6.137, 0.916, 0.802, '#79904d')
+  shrub(3.889, 9.812, 1.731, 1.946, '#456628')
+  shrub(4.851, 10.732, 1.537, 0.838, '#6a883f')
+  // Two narrow timber trellises flank the light on the garden gable.
+  for (const u of [7.571, 9.39]) {
+    const [x, z] = plot(u, 9.049)
+    rigid(k, k.ground(x, z), () =>
+      k.at(x, 0, z, yaw, () => {
+        for (const dx of [-0.162, 0, 0.162]) k.box(dx, 1.263, 0, 0.024, 1.812, 0.028, oak)
+        for (let i = 0; i < 11; i++) k.box(0, 0.447 + 0.168 * i, -0.021, 0.393, 0.03, 0.016, oak)
+      })
+    )
+  }
+}
+
 export default {
+  // The street view in the 2023 particulars for No. 47 shows the
+  // separate tarmac path continuing past the garden pickets. Bring
+  // the east end down to the Bridle Way surface beside the sign.
+  *paint(k) {
+    const [a, b] = path
+    for (let i = 1; i < a.length; i++) {
+      pave(k, [a[i - 1], a[i], b[i], b[i - 1]], 0.008, 'asphalt:#736d64', gravelUV)
+      yield
+    }
+    patio(k)
+  },
   homes: {
     w179425620: house({
       left: true,

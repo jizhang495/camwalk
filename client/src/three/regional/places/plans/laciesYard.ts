@@ -33,6 +33,14 @@ export default {
   bounds: [-1952, 2457, -1890, 2499],
   ways: ['w201415364'],
   homes: ['w179316456', 'w179316458', 'w179316486'],
+  // TL4055 picks up three narrow crowns inside the drive. Estimate
+  // the pale stems from Geograph 5019015 and 6982577. The larger
+  // garden tree is already present in the district canopy survey.
+  trees: [
+    [-1926, 2484.3, 5.51, 3.63],
+    [-1921.1, 2485.4, 6.38, 2.92, 'Betula'],
+    [-1912.2, 2488.7, 5.15, 2.41, 'Betula'],
+  ],
   walls: [
     ['gate', gate, 0.09, 1.08],
     ['rail', fence, 0.083, 1.24],

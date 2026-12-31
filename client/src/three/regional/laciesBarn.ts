@@ -15,8 +15,8 @@ const eaves = 5.226,
   top = 6.974
 const black = 'weatheredOak:#282326'
 const edge = 'metal:#353439'
-const boards = ['#403938', '#413c3a', '#4c4845', '#353230', '#544d48', '#47413a', '#3e3937']
-const roof = coat('agedClay:#69604e')
+const boards = ['#322f30', '#343236', '#3a393b', '#2c2a2d', '#484342', '#383433', '#353238']
+const roof = coat('mossyClay:#564938')
 
 function hatch(k: Kit, x: number, width: number, height: number) {
   k.box(x, height / 2 - 0.124, 0.054, width + 0.124, height + 0.263, 0.097, black)
@@ -29,7 +29,7 @@ function hatch(k: Kit, x: number, width: number, height: number) {
       width / n - 0.011,
       height + 0.111,
       0.037,
-      'weatheredOak:' + ['#665b51', '#5d554e', '#554d45', '#6a625b'][i % 4]
+      'weatheredOak:' + ['#534c48', '#484546', '#434043', '#5f5857'][i % 4]
     )
   for (const s of [-1, 1]) {
     const u = x + s * width * 0.5
@@ -64,7 +64,10 @@ function side(k: Kit, east: boolean) {
       b - a,
       0.199,
       0.073,
-      'weatheredOak:' + boards[(j * 5 + Math.floor(j / 4)) % boards.length],
+      'weatheredOak:' +
+        (east
+          ? boards[(j * 5 + Math.floor(j / 4)) % boards.length]
+          : ['#524d4b', '#3f3c3c', '#464448', '#696468', '#443f42'][j % 5]),
       -0.061
     )
     if (j % 7 === 1 && j > 5)
@@ -94,7 +97,12 @@ function road(k: Kit) {
     for (let i = 0; a < length - 0.02; i++) {
       const b = Math.min(length, a + 2.411 + ((j * 13 + i * 5) % 11) * 0.291)
       const n = (j * 3 + i + Math.floor(j / 3)) % 7
-      const light = ((j * 17 + i * 29) % 23 === 1 || (j === 11 && i === 1)) && j > 1
+      // Pale repairs gather above the plinth and below the left
+      // eaves. A single row of bright boards reads as a stripe.
+      const light =
+        (j >= 16 && j <= 19 && b > 4 && b < 11.7) ||
+        (j >= 7 && j <= 9 && a > 12.8 && b < 19.1) ||
+        ((j * 17 + i * 29) % 19 === 1 && j > 1)
       k.box(
         (a + b) / 2,
         y,
@@ -102,7 +110,7 @@ function road(k: Kit) {
         b - a - 0.011,
         0.191,
         0.065,
-        'weatheredOak:' + (light ? '#817a71' : boards[n]),
+        'weatheredOak:' + (light ? ['#5f5e60', '#534f4e', '#64696b'][n % 3] : boards[n]),
         -0.095
       )
       a = b
