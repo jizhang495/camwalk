@@ -172,7 +172,7 @@ export default {
         [0.68, 0.95, 1],
       ],
       walls: { left: { upper: [[0.84, 0.9, 1, 5.1, 1.5]] } },
-      splay: { end: 'left', size: 0.96, door: true },
+      splay: { end: 'left', size: 1.24, door: true },
       shop: {
         paint: '#b02a30',
         door: 'none',
