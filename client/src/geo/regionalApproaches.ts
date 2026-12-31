@@ -9,6 +9,46 @@ function highStreetAliases(place: string) {
   return [place + ' High Street', 'High Street, ' + place, 'High St, ' + place]
 }
 
+// Numbered public frontages from tools/buildings/sites. Use the same text
+// for search and the selected pin. An unnumbered road belongs to its own
+// waypoint, so keep those descriptions in mapLabels.
+export const regionalAddresses: Record<string, string> = {
+  'The Red Bull': '11 Barton Road, Newnham',
+  'Derby Stores': '26 Derby Street, Newnham',
+  'Clark & Son Butchers': '36 Grantchester Street, Newnham',
+  'The Green Man': '59 High Street, Grantchester',
+  'The Red Lion, Grantchester': '33 High Street, Grantchester',
+  'The Blue Ball Inn, Grantchester': '57 Broadway, Grantchester',
+  'The Rupert Brooke, Grantchester': '2–4 Broadway, Grantchester',
+  'The Orchard Tea Garden': '47 Mill Way, Grantchester',
+  'The Meadow Lark': '22 Church Lane, Trumpington',
+  'Waitrose & Partners, Cambridge': '50 Hauxton Road, Trumpington',
+  'Kingsway Cambridge Lakes Golf Course': '19 Trumpington Road',
+  'First Church of Christ, Scientist': '58 Panton Street',
+  'Cambridge Central Mosque': '309–313 Mill Road',
+  Soleá: '5-7 Norfolk Street',
+  'Zhong Hua Snacks': '13 Norfolk Street',
+  'The Blue Moon': '2 Norfolk Street',
+  'All Seasons Food': '4 Norfolk Street',
+  'Eko Kitchen': '8 Norfolk Street',
+  Fu: '12 Norfolk Street',
+  'Prime Barbers': '16 Norfolk Street',
+  'Day 1': '20 Norfolk Street',
+  'Norfolk Street Dental Surgery': '24 Norfolk Street',
+  'Kings Head, Fen Ditton': '50 High Street, Fen Ditton',
+  'Fen Ditton Village Hall': '3 Church Street, Fen Ditton',
+  'Abbey Lounge': '530 Newmarket Road',
+  'The Green Dragon': '5 Water Street, Chesterton',
+  'Trinity Centre': '24 Cambridge Science Park, Milton Road',
+  'St Laurence’s Catholic Church': '91 Milton Road',
+  'The Golden Hind': '355 Milton Road',
+  'Cambridge Pianoforte Centre': '10–12 Kings Hedges Road',
+  'Hazelwood Stores': '1A Hazelwood Close',
+  Budgens: '50 Arbury Court',
+  'William Gates Building': '15 J J Thomson Avenue',
+  'Physics of Medicine': '19 J J Thomson Avenue',
+}
+
 // Address the public approach rather than e.g. a similarly named car park.
 // Preview cameras are selected in previews.ts.
 const regionAliases: Record<string, string[]> = {
@@ -54,6 +94,21 @@ const regionAliases: Record<string, string[]> = {
   Barnwell: ['Barnwell, Cambridge'],
   Chesterton: ['Chesterton, Cambridge'],
   'Orchard Park': ['Orchard Park, Cambridge'],
+  'The Green Man': ['Green Man, Grantchester'],
+  'The Blue Ball Inn, Grantchester': ['Blue Ball, Grantchester'],
+  'The Red Bull': ['Newnham Red Bull'],
+  "St Mark's (Newnham Parish Church)": ['Newnham Church'],
+  'The Green Dragon': ['Green Dragon, Chesterton'],
+  'Waitrose & Partners, Cambridge': ['Waitrose Trumpington', 'Trumpington Waitrose'],
+  'The Golden Hind': ['Golden Hind, Milton Road', '355 Milton Road, Cambridge CB4 1SP'],
+  'Cambridge Pianoforte Centre': ['Cambridge Pianoforte LLP', '10–12 Kings Hedges Road, Cambridge CB4 2PA'],
+  'Hazelwood Stores': ['Hazelwood General Stores', 'Londis Hazelwood Close'],
+  Budgens: ['Budgens Arbury Court'],
+  // Both shops share the public approach to w126246147.
+  'Carlton Terrace': ['1 Carlton Terrace', '3–4 Carlton Terrace'],
+  // The avenue is mapped with both JJ and J J on different sections.
+  'William Gates Building': ['15 JJ Thomson Avenue'],
+  'Physics of Medicine': ['19 JJ Thomson Avenue'],
   // The laboratory moved here from the buildings south of it in 2025.
   'Ray Dolby Centre': ['Cavendish Laboratory', 'Cavendish Lab'],
   'University of Cambridge Sports Centre': ['University Sports Centre', 'Cambridge University Sports Centre'],
@@ -76,14 +131,16 @@ const regionalStops = new Map<string, Viewpoint>(
 for (const block of regionalBlockViews) {
   // Per-wing developer cameras still select the correct detail packs.
   if ('partOf' in block) continue
-  const { name, pos, view, pitch, aliases } = block
+  const { name, pos, view, pitch } = block
   const prior = regionalStops.get(name)?.aliases ?? regionAliases[name] ?? []
+  const aliases = new Set([...prior, ...block.aliases])
+  if (regionalAddresses[name]) aliases.add(regionalAddresses[name])
   regionalStops.set(name, {
     name,
     pos: [pos[0], pos[1]],
     view: [view[0], view[1]],
     pitch,
-    aliases: [...new Set([...prior, ...aliases])],
+    aliases: [...aliases],
   })
 }
 // The office lobby of w455715705 faces Station Road. These five doors
