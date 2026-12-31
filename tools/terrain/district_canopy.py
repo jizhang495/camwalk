@@ -19,8 +19,11 @@ from geometry import load, polygons
 
 # Only add blocks after checking photographs and the local place plans.
 # A narrow strip beyond G006 includes the opposite riverbank at FP 11.
-BLOCKS = {'D04': ['G006', 'G035', 'B732', 'B786', 'B788', 'B789', 'B797', 'B799',
-                  'B800', 'B803', 'B804', 'B809', 'B810']}
+BLOCKS = {
+    'D04': ['G006', 'G035', 'B732', 'B786', 'B788', 'B789', 'B797', 'B799',
+            'B800', 'B803', 'B804', 'B809', 'B810'],
+    'D05': ['B808', 'B808-U3', 'B808-U5', 'B812', 'B812-U1'],
+}
 # At a newly reviewed approach keep the first pass within 40 m of the
 # photographed way. Elsewhere in these blocks leave the existing trees alone.
 APPROACHES = {
@@ -28,6 +31,11 @@ APPROACHES = {
     'B786': ('w4159701', 'w4159702'),  # Lacies Farm and Broadway, April–May 2026
     'B789': ('w4159701',),
     'B800': ('w4159701',),
+    'B808': ('w4079964',),  # Grantchester Road, Geograph 8270657 and 6526407
+    'B808-U3': ('w4079967',),  # Church Lane, The Meadow Lark
+    'B808-U5': ('w4079967',),
+    'B812': ('w4079896',),  # Maris Lane and the office grounds
+    'B812-U1': ('w4079896',),
 }
 FIRST = {
     'TL4050': 'df574d536b4d139d3b49e8107d72a7053bf74ffb564d2af0435a2bfb8534d5ad',
@@ -143,11 +151,23 @@ def grantchester():
     ]
 
 
+def trumpington():
+    # Keep planting behind Nos 2–22. Bidwells' aerial view of No 18
+    # also shows two outbuildings missing from the mapped roofs.
+    return [
+        s.LineString([(-614, 3305), (-532, 3334)]).buffer(7),
+        s.box(-596, 3298, -584, 3309),  # garage
+        s.box(-583, 3286, -563, 3297),  # studio
+        s.box(-483, 3272, -449, 3306),  # w150907263 terrace and cycle stands
+        s.box(-387, 3453, -346, 3498),  # w150899996 glass extension and ramp
+    ]
+
+
 def obstacles(region, zone):
     nearby = zone.buffer(20)
     s.prepare(nearby)
     buildings = [p for p in map(regional, region['buildings']) if nearby.intersects(p)]
-    forbidden = grantchester()
+    forbidden = grantchester() + trumpington()
     for layer, margin in [('water', 2.5), ('railReserves', 2)]:
         forbidden.extend(p.buffer(margin) for p in map(regional, region[layer]) if nearby.intersects(p))
     for layer in ['roads', 'railways']:
@@ -161,6 +181,9 @@ def obstacles(region, zone):
         forbidden.extend(s.Point(poi[key]).buffer(3) for key in ('point', 'view'))
     previous = list(points(region['trees']))
     previous.extend((x/10, z/10) for x, z, *_ in load(VEG / 'westCanopy.json'))
+    # Existing surveyed stems in meadowLarkTerrace.ts and marisLane.ts.
+    previous.extend([(-497.7, 3299.1), (-489.8, 3302.3), (-484.85, 3304.5),
+                     (-376.07, 3472.34), (-446.87, 3407.83)])
     return forbidden, buildings, previous
 
 
