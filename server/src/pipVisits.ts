@@ -3,7 +3,6 @@ import type { Server, Socket } from 'socket.io'
 import {
   pipIdleMs,
   pipUnavailable,
-  pipMaxMs,
   teamSize,
   zones,
   type ClientEvents,
@@ -15,13 +14,16 @@ import {
   type Player,
   type Room,
 } from '@camwalk/shared'
+import { pipSpeechSeconds } from '@camwalk/shared/lobby'
 import { localStory } from './concierge'
-import { askPip, pipAIReady, PipAccessError, transcribePip, validPipAudio } from './pipAI'
+import { askPip, pipAIReady, PipAccessError, PipNoSpeech, transcribePip, validPipAudio } from './pipAI'
 import { pipBudget } from './pipBudget'
 import { PipMemory, type PipScene } from './pipMemory'
 import { clientAddress } from './clientAddress'
 
 type Walker = { player: Player; room: Room; microphone?: boolean }
+// Leave time to finish a legal clip even if the final speaking event is lost.
+const speechGraceMs = (pipSpeechSeconds + 5) * 1000
 type Connection = Socket<ClientEvents, ServerEvents>
 type Turn = {
   visit: Visit
@@ -52,7 +54,6 @@ type Visit = {
   request?: AbortController
   lastVoiceFallback?: number
   idle: number
-  end: number
   timer: NodeJS.Timeout
 }
 
@@ -167,7 +168,8 @@ export function pipVisits<G extends Walker>(
   // Check on every turn and before delivery, even between heartbeat ticks.
   function check(v: Visit) {
     if (!visits.has(v.invite.id)) return false
-    if (Date.now() >= Math.min(v.idle, v.end)) {
+    const expiry = v.idle + (v.speaking.size ? speechGraceMs : 0)
+    if (Date.now() >= expiry && !v.request && !v.session.pending.some((item) => item.visit === v)) {
       leave(v.socket.id, true)
       return false
     }
@@ -239,12 +241,16 @@ export function pipVisits<G extends Walker>(
       answer(v, reply.answer, player)
     } catch (error) {
       if (!check(v) || signal.aborted) return
-      if (error instanceof PipAccessError) {
+      if (error instanceof PipNoSpeech) {
+        // A breathing sound or empty transcript is not a new conversational turn.
+        send(v, { kind: 'quiet' })
+      } else if (error instanceof PipAccessError) {
         offline(v)
         answer(v, pipUnavailable, player)
       } else send(v, { kind: 'error', text: 'I missed that. Try again, or pick a short story.' })
     } finally {
       v.request = undefined
+      v.idle = Date.now() + pipIdleMs
       s.active = undefined
       void next(s)
     }
@@ -274,7 +280,6 @@ export function pipVisits<G extends Walker>(
         revision: 0,
         ai: pipAIReady() && budget.available(),
         idle: Date.now() + pipIdleMs,
-        end: Date.now() + pipMaxMs,
         timer: setInterval(() => refresh(v), 500).unref(),
       }
       visits.set(id, v)
@@ -338,7 +343,7 @@ export function pipVisits<G extends Walker>(
       if (active) {
         v.idle = Date.now() + pipIdleMs
         v.speaking.add(sid)
-      } else v.speaking.delete(sid)
+      } else if (v.speaking.delete(sid)) v.idle = Date.now() + pipIdleMs
       if (wasSpeaking !== !!v.speaking.size) send(v, { kind: 'listening', active: !!v.speaking.size })
     })
     socket.on('pipTurn', (id, turn, revision = 0) => {
@@ -352,8 +357,7 @@ export function pipVisits<G extends Walker>(
       if (turn.kind !== 'story' && !v.ai) return answer(v, pipUnavailable, player)
       const s = v.session
       if (s.pending.length >= teamSize || s.pending.filter((item) => item.visit === v).length >= 2) {
-        if (turn.kind !== 'speech')
-          socket.emit('pipUpdate', id, { kind: 'error', text: 'Pip is busy. Please try again shortly.' })
+        socket.emit('pipUpdate', id, { kind: 'notice', text: 'Pip is busy. Please try again shortly.' })
         return
       }
       if (turn.kind !== 'story' && !budget.allow(ip)) {
@@ -373,7 +377,7 @@ export function pipVisits<G extends Walker>(
         view: gaze(player, turn.kind === 'story' ? undefined : turn.view),
         heading: Math.round(360 - (player.yaw * 180) / Math.PI) % 360,
       }
-      if (s.active && turn.kind !== 'speech') send(v, { kind: 'thinking' })
+      if (s.active) send(v, { kind: 'thinking' })
       s.pending.push({ visit: v, player, scene, story: localStory(player), turn, revision })
       void next(s)
     })

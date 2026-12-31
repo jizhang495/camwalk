@@ -9,6 +9,7 @@ type Props = {
   ai: boolean
   mic?: 'off' | 'asking' | 'live' | 'disabled'
   sharing: boolean
+  connecting?: boolean
   team: boolean
   replyTo?: string
   close: () => void
@@ -24,6 +25,7 @@ export function PipPanel({
   ai,
   mic,
   sharing,
+  connecting,
   team,
   replyTo,
   close,
@@ -39,7 +41,7 @@ export function PipPanel({
     disabled: 'Microphone unavailable',
     asking: 'Waiting for microphone permission…',
     off: 'Turn on your mic to talk to Pip',
-    live: 'OpenAI also processes speech you share.',
+    live: 'OpenAI processes shared speech. Pip resumes when you reopen it until you stop or mute.',
   }
 
   // On short screens a player may have scrolled down to the follow-up form.
@@ -113,7 +115,7 @@ export function PipPanel({
             {mic === 'live' && (
               <button onClick={share} aria-describedby={detail}>
                 {sharing ? <MicOff size={16} /> : <Mic size={16} />}
-                {sharing ? 'Stop listening' : 'Let Pip listen'}
+                {connecting ? 'Cancel mic' : sharing ? 'Stop listening' : 'Let Pip listen'}
               </button>
             )}
           </footer>

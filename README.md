@@ -61,16 +61,16 @@ Scroll up to read messages received since you joined. CamWalk keeps the latest 1
 
 ## Ask Pip
 
-Press **P** or tap the **Pip** bell at the bottom right to call your guide. Press **P** again to close Pip. Pip leaves after 45 seconds of inactivity or three minutes in total.
+Press **P** or tap the **Pip** bell at the bottom right to call your guide. Press **P** again to close Pip. Pip leaves after 45 seconds of inactivity. Speaking and waiting for an answer keep the conversation open.
 
 - **1 · Short story** picks a written story for your location. It works without an API key.
 - **2 · What am I looking at?** asks Pip to identify the view. Aim at the landmark first. Pip uses an estimate from the game camera, so the answer can be wrong. AI is off by default. In that mode, this choice and speech on a live mic trigger a temporary reply. Pip uses only the existing local speech indicator and sends no audio to OpenAI.
 
 On a team walk, Pip greets the caller and opens a dialog for the team. With AI enabled, anyone can type in **Ask Pip** or choose **2** for their own view, even with voice off. Pip answers in order. The other walkers see the asker's name beside the reply in the dialog and team chat. Guests and solo walkers have private conversations.
 
-To speak, turn on your mic and choose **Let Pip listen**. Each teammate can opt in to share their own speech for that visit, regardless of distance or voice channel. **Pip listening** appears during speech. Choose **Stop listening** to stop sharing your mic with Pip.
+To speak, turn on your mic and choose **Let Pip listen**. **Pip listening** appears during speech. Questions can last up to 20 seconds. Closing Pip stops recording. Opening your own panel again resumes listening while the same mic and walk remain active. **Stop listening**, muting, switching tabs or changing the team or mute list clears this choice. Joining a teammate’s panel always requires a fresh opt-in.
 
-**What Pip remembers.** Reopen Pip to continue the same conversation. The server keeps up to eight recent exchanges in memory for the walk. When that fills up, the next AI reply also summarizes older exchanges. A summary can miss details. Anyone on the team can ask follow-ups, so keep questions suitable for the whole team. Joining or leaving the walk clears Pip’s context and cancels pending questions. Changes to the listening group during a visit also clear memory that includes speech. Past replies already shown in chat can still be visible to their recipients.
+**What Pip remembers.** Reopen Pip to continue the same conversation. The server keeps up to 24 recent exchanges in memory for the walk. At that limit or after about 6,000 characters of dialogue, the next AI reply also summarizes older exchanges. A summary can miss details. Anyone on the team can ask follow-ups, so keep questions suitable for the whole team. Joining or leaving the walk clears Pip’s context and cancels pending questions. Changes to the listening group during a visit also clear memory that includes speech. Past replies already shown in chat can still be visible to their recipients.
 
 For [AI replies](#enable-pip-ai), the server sends OpenAI the question, the asker's display name and team slot, their in-game position, heading, activity, estimated camera view, nearby landmarks, a local story and the conversation context. Each speaker who opts in also sends short clips through the server for transcription. Screenshots, account identifiers and ordinary chat history stay out of the request. CamWalk sets `store: false` for Responses. [OpenAI’s data retention rules](https://developers.openai.com/api/docs/guides/your-data) still apply to requests already sent.
 

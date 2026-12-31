@@ -35,7 +35,8 @@ async function visit(
   t: TestContext,
   group: 'solo' | 'team' | 'trio' | 'exclusive',
   provider: 'offline' | 'limited' | number = 200,
-  beforeReply?: (signal: AbortSignal) => Promise<void>
+  beforeReply?: (signal: AbortSignal) => Promise<void>,
+  options: { transcript?: string; response?: string } = {}
 ) {
   for (const env of ['OPENAI_API_KEY', 'CAMWALK_PIP_DAILY_LIMIT']) {
     const original = process.env[env]
@@ -73,7 +74,7 @@ async function visit(
     if (endpoint === 'https://api.openai.com/v1/audio/transcriptions') {
       assert(init.body instanceof FormData)
       uploads.push(init.body)
-      return Response.json({ text: 'How tall is it?' })
+      return Response.json({ text: options.transcript ?? 'How tall is it?' })
     }
     assert.equal(endpoint, 'https://api.openai.com/v1/responses')
     assert(typeof init.body === 'string')
@@ -81,7 +82,7 @@ async function visit(
     prompts.push(JSON.parse(body.input))
     if (beforeReply) await beforeReply(init.signal!)
     if (typeof provider === 'number' && provider !== 200) return new Response('private', { status: provider })
-    const answer = 'Answer ' + prompts.length
+    const answer = options.response ?? 'Answer ' + prompts.length
     const text = body.text ? JSON.stringify({ answer, summary: 'Private walk summary' }) : answer
     return Response.json({ output: [{ type: 'message', content: [{ type: 'output_text', text }] }] })
   })
@@ -111,6 +112,26 @@ async function visit(
   const share = (socket: Walker, muted: string[] = []) => socket.emitWithAck('pipShare', id, true, muted)
   return { owner, peer, other, id, share, seen, prompts, uploads, chat, overheard, url, host }
 }
+
+test('An empty speech turn releases the panel and leaves the walk conversation alone', async (t) => {
+  const { owner, id, share, prompts, uploads } = await visit(t, 'solo', 200, undefined, { transcript: ' â€¦! ' })
+  owner.emit('voice', true, 'nearby', true)
+  assert.deepEqual(await share(owner), { revision: 0 })
+  const first = update(owner, id, 'answer')
+  owner.emit('pipTurn', id, { kind: 'view', view })
+  await first
+  const quiet = update(owner, id, 'quiet')
+  owner.emit('pipTurn', id, { kind: 'speech', audio: await speech(), view })
+  await quiet
+  const next = update(owner, id, 'answer')
+  owner.emit('pipTurn', id, { kind: 'question', text: 'Go on.', view })
+  await next
+  assert.deepEqual([uploads.length, prompts.length], [1, 2])
+  assert.deepEqual(
+    prompts[1].conversation.map((c) => c.answer),
+    ['Answer 1']
+  )
+})
 
 test('An exhausted provider account shares the temporary reply with the team without retrying', async (t) => {
   const { owner, peer, other, id, prompts, chat, overheard } = await visit(t, 'team', 429)
@@ -177,7 +198,8 @@ test('A team shares one ordered conversation across panels, recording the askerâ
 })
 
 test('Joining after all visits close clears both the summary and recent team memory', async (t) => {
-  const { owner, peer, id, prompts, chat, url, host } = await visit(t, 'team')
+  const response = 'x'.repeat(750)
+  const { owner, peer, id, prompts, chat, url, host } = await visit(t, 'team', 200, undefined, { response })
   for (let i = 0; i < 9; i++) {
     const answer = update(owner, id, 'answer')
     owner.emit('pipTurn', id, { kind: 'question', text: 'Team question ' + i })
@@ -185,8 +207,8 @@ test('Joining after all visits close clears both the summary and recent team mem
   }
   owner.emit('pipClose', id)
   await Promise.all([flush(owner), flush(peer)])
-  assert.equal(prompts[8].earlier?.length, 5)
-  assert.equal(chat.at(-1)?.text, 'Answer 9')
+  assert.equal(prompts[8].earlier?.length, 4)
+  assert.equal(chat.at(-1)?.text, response)
   assert.equal(JSON.stringify(chat).includes('Private walk summary'), false)
   const newcomer = await joinWalker(url, 'Bob', host)
   assert.equal(JSON.stringify(newcomer.room).includes('Team question'), false)
@@ -288,6 +310,82 @@ test('A quiet visit times out for the owner and ends the visible visit', async (
   t.mock.timers.reset()
   await flush(peer)
   assert.deepEqual(seen, [true, false])
+})
+
+test('Active speech prevents idle expiry and the silence countdown starts on release', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() })
+  const { owner, id, share } = await visit(t, 'solo')
+  owner.emit('voice', true, 'nearby', true)
+  assert.ok(await share(owner))
+  const begin = update(owner, id, 'listening')
+  owner.emit('pipSpeaking', id, true)
+  assert.deepEqual(await begin, { kind: 'listening', active: true })
+  const release = update(owner, id, 'listening')
+  // Queue before advancing Date so the client doesn't see an expired transport
+  // heartbeat. The server receives the release after the simulated pause.
+  owner.emit('pipSpeaking', id, false)
+  t.mock.timers.tick(pipIdleMs + 1)
+  assert.deepEqual(await release, { kind: 'listening', active: false })
+  const ended = update(owner, id, 'ended')
+  t.mock.timers.tick(pipIdleMs + 1)
+  await ended
+  t.mock.timers.reset()
+})
+
+test('A lost speech release cannot keep the visit alive forever', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() })
+  const { owner, id, share } = await visit(t, 'solo')
+  owner.emit('voice', true, 'nearby', true)
+  assert.ok(await share(owner))
+  const begin = update(owner, id, 'listening')
+  owner.emit('pipSpeaking', id, true)
+  await begin
+  const ended = update(owner, id, 'ended')
+  t.mock.timers.tick(2 * pipIdleMs)
+  await ended
+  t.mock.timers.reset()
+})
+
+test('Pip stays through a pending reply and starts the idle countdown on delivery', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.now() })
+  let finish!: () => void
+  const wait = new Promise<void>((resolve) => (finish = resolve))
+  const { owner, id } = await visit(t, 'solo', 200, () => wait)
+  const waiting = update(owner, id, 'thinking')
+  owner.emit('pipTurn', id, { kind: 'question', text: 'Tell me more.' })
+  await waiting
+  // Advance the server past both the idle limit and the former three-minute cut-off.
+  t.mock.timers.tick(4 * 60_000)
+  const answer = update(owner, id, 'answer')
+  finish()
+  await answer
+  const ended = update(owner, id, 'ended')
+  t.mock.timers.tick(pipIdleMs + 1)
+  await ended
+  t.mock.timers.reset()
+})
+
+test('Queue pressure gives the speaker a private notice without disrupting the accepted turn', async (t) => {
+  let finish!: () => void
+  const wait = new Promise<void>((resolve) => (finish = resolve))
+  const { owner, peer, id, share, prompts, uploads } = await visit(t, 'team', 200, () => wait)
+  owner.emit('voice', true, 'team', true)
+  assert.ok(await share(owner))
+  const notices: PipUpdate[] = []
+  peer.on('pipUpdate', (_, event) => {
+    if (event.kind === 'notice') notices.push(event)
+  })
+  const first = update(owner, id, 'answer')
+  const notice = update(owner, id, 'notice')
+  owner.emit('pipTurn', id, { kind: 'question', text: 'Hi' })
+  owner.emit('pipTurn', id, { kind: 'story' })
+  owner.emit('pipTurn', id, { kind: 'story' })
+  owner.emit('pipTurn', id, { kind: 'speech', audio: await speech() })
+  await notice
+  finish()
+  assert.deepEqual(await first, { kind: 'answer', text: 'Answer 1' })
+  await flush(peer)
+  assert.deepEqual([notices.length, prompts.length, uploads.length], [0, 1, 0])
 })
 
 test('A zero daily limit uses the temporary reply and disables voice uploads', async (t) => {
