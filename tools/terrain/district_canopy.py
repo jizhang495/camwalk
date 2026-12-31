@@ -19,7 +19,16 @@ from geometry import load, polygons
 
 # Only add blocks after checking photographs and the local place plans.
 # A narrow strip beyond G006 includes the opposite riverbank at FP 11.
-BLOCKS = {'D04': ['G006', 'B788', 'B797', 'B799', 'B803', 'B804', 'B809', 'B810', 'G035']}
+BLOCKS = {'D04': ['G006', 'G035', 'B732', 'B786', 'B788', 'B789', 'B797', 'B799',
+                  'B800', 'B803', 'B804', 'B809', 'B810']}
+# At a newly reviewed approach keep the first pass within 40 m of the
+# photographed way. Elsewhere in these blocks leave the existing trees alone.
+APPROACHES = {
+    'B732': ('w3997870',),  # Newnham, Geograph 7077336 and 6892937
+    'B786': ('w4159701', 'w4159702'),  # Lacies Farm and Broadway, April–May 2026
+    'B789': ('w4159701',),
+    'B800': ('w4159701',),
+}
 FIRST = {
     'TL4050': 'df574d536b4d139d3b49e8107d72a7053bf74ffb564d2af0435a2bfb8534d5ad',
     'TL4055': FIRST_HASH,
@@ -30,12 +39,24 @@ FIRST = {
 }
 
 
-def footprint(projection):
+def footprint(projection, roads):
+    wanted = {way for group in APPROACHES.values() for way in group}
+    corridors = {}
+    for row in roads:
+        uid, _, encoded = row.split(' ')
+        if uid in wanted:
+            corridors[uid] = s.LineString(points(encoded)).buffer(40)
     sites = []
     for district, ids in BLOCKS.items():
         path = ROOT / 'tools/catalogue/blocks' / f'{district}.geojson'
         areas = {uid: area for uid, area, _ in polygons(path, projection)}
-        sites.extend(areas[uid].buffer(32) if uid == 'G006' else areas[uid] for uid in ids)
+        for uid in ids:
+            site = areas[uid]
+            if uid == 'G006':
+                site = site.buffer(32)
+            if uid in APPROACHES:
+                site = site.intersection(s.union_all([corridors[w] for w in APPROACHES[uid]]))
+            sites.append(site)
     zone = s.union_all(sites)
     boundary = s.Polygon(load(ROOT / 'shared/boundary.json'))
     if not boundary.buffer(33).covers(zone):
@@ -86,14 +107,22 @@ def candidates(area, world):
                 yield score, x, z, height, radius
 
 
-def road_margin(tags):
+def road_margin(tags, way=None):
     # Keep leaning trunks and root flares clear of paths, pavements and decks.
     margins = {'motorway': 12, 'trunk': 11, 'primary': 9.5, 'secondary': 9, 'tertiary': 8,
                'residential': 7, 'living_street': 7, 'unclassified': 7, 'service': 4,
                'pedestrian': 4.5, 'track': 4, 'cycleway': 3.1, 'steps': 3.1}
     width = tags.get('width', '')
     half = float(width) / 2 if width.replace('.', '', 1).isdigit() else 0
-    return max(margins.get(tags.get('highway'), 3), half+2, 5.5 if tags.get('bridge') else 0)
+    margin = margins.get(tags.get('highway'), 3)
+    # https://www.geograph.org.uk/photo/8306521, 28 April 2026. The crown
+    # behind the black barn stands between Coton Road and the farm lane.
+    # Allow over 1.4 m beyond the 5.9 m road and its 1.88 m pavement.
+    if way == 'w4159701' and tags.get('highway') == 'tertiary':
+        margin = 6.25
+    if way == 'w108883396' and tags.get('highway') == 'service':
+        margin = 3.6  # 1.8 m beyond the edge of the private lane
+    return max(margin, half+2, 5.5 if tags.get('bridge') else 0)
 
 
 def grantchester():
@@ -106,6 +135,9 @@ def grantchester():
         s.box(-1446, 2865, -1388, 2952),  # w82623474, tea garden plan
         s.box(-1478, 2770, -1458, 2804),  # path mouth by w1259660901
         s.box(-1550, 2656, -1531, 2675),  # n3908795056 and pub green
+        s.Point(-1606.8, 2624.77).buffer(6.5),  # Old School w179316397, stem beside the gate
+        s.Point(-1630.925, 2604.234).buffer(6.5),  # King's Cottage w179316414, magnolia
+        s.Point(-1701.49, 2565.81).buffer(6.5),  # Grant Cottages w179316483
         s.box(-1533, 2795, -1494, 2812).buffer(2),  # w34617230 tower and porch
         s.Polygon([(-1523, 2643), (-1515, 2633), (-1482, 2636)]),  # w108883430 forecourt
     ]
@@ -120,10 +152,10 @@ def obstacles(region, zone):
         forbidden.extend(p.buffer(margin) for p in map(regional, region[layer]) if nearby.intersects(p))
     for layer in ['roads', 'railways']:
         for row in region[layer]:
-            _, index, encoded = row.split(' ')
+            uid, index, encoded = row.split(' ')
             line = s.LineString(points(encoded))
             if nearby.intersects(line):
-                margin = 6 if layer == 'railways' else road_margin(region['properties'][int(index)])
+                margin = 6 if layer == 'railways' else road_margin(region['properties'][int(index)], uid)
                 forbidden.append(line.buffer(margin))
     for poi in region['pois']:
         forbidden.extend(s.Point(poi[key]).buffer(3) for key in ('point', 'view'))
@@ -136,13 +168,17 @@ def generate():
     city = load(GEO / 'city.json')
     origin = city['projection']
     # Leave the core and its detailed fixtures to the existing surveys.
-    zone = footprint(origin).difference(s.box(*city['bounds'][0], *city['bounds'][1]).buffer(24))
+    core = s.box(*city['bounds'][0], *city['bounds'][1]).buffer(24)
     del city
+    region = load(GEO / 'region.json')
+    zone = footprint(origin, region['roads']).difference(core)
+    exclusions = obstacles(region, zone)
+    del region
     grid, world = transforms(origin)
     samples = sorted(candidates(s.transform(zone, grid, interleaved=False), world))
     s.prepare(zone)
     ordered = ((x, z, h, r) for _, x, z, h, r in samples)
-    return choose(ordered, zone.covers, *obstacles(load(GEO / 'region.json'), zone))
+    return choose(ordered, zone.covers, *exclusions)
 
 
 if __name__ == '__main__':
