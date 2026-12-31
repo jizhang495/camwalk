@@ -228,7 +228,8 @@ function flank(k: Kit, side: number, outerA: Vec2, outerB: Vec2, gapA: Vec2, gap
   }
   // The south arcade borrows light through a pair of lancets beside
   // the choir. The porch on the opposite side remains screened off.
-  along(k, gapA, gapB, (w) => face(k, w, base, low, side < 0 ? aislePair(3.18) : [], low, true))
+  if (side < 0) along(k, gapB, gapA, (w) => face(k, w, base, low, aislePair(w - 3.18), low, true))
+  else along(k, gapA, gapB, (w) => face(k, w, base, low, [], low, true))
 }
 
 // Gabled transepts follow the mapped splays. The northern doorway is
