@@ -12,7 +12,9 @@ import { economicsOpen } from './economicsPlan'
 import { fisherGround, fisherId } from './fisherPlan'
 import { forecourtOpen } from './forecourtPlan'
 import { grantchesterChurchGround } from './grantchesterChurchPlan'
+import { stMarksGround } from './stMarksPlan'
 import { trumpingtonChurchGround } from './trumpingtonChurchPlan'
+import { bakeHouseGround, vicarageGround } from './places/plans/bakeHouse'
 import { stairGround } from './goldingPlan'
 import { openBlocks } from './homeBlockPlan'
 import { churchillFloors } from './churchillCourtPlan'
@@ -331,7 +333,10 @@ for (const site of region.buildings)
   else if (batemanOpen.has(site)) flats.set(site, batemanOpen.get(site)!)
   else if (varsityOpen.has(site)) flats.set(site, varsityOpen.get(site)!)
   else if (site.id === 'w34617230' && site.points.length === 10) flats.set(site, grantchesterChurchGround)
+  else if (site.id === 'w174922647' && site.points.length === 16) flats.set(site, stMarksGround)
   else if (site.id === 'w150907265' && site.points.length === 18) flats.set(site, trumpingtonChurchGround)
+  else if (site.id === 'w150904765' && site.points.length === 6) flats.set(site, bakeHouseGround)
+  else if (site.id === 'w150904767' && site.points.length === 4) flats.set(site, vicarageGround)
   else if (drawnFloors.has(site)) flats.set(site, drawnFloors.get(site)!)
 /**
  * What navigation needs of each block, and of the homes over a passage: the solid parts of the
