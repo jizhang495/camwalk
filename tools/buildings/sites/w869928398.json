@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7579630",
+      "description": "Jeff Gogarty, Central Avenue towards Circus Drive. Geograph 7579630, CC BY-SA 2.0, 20 August 2023. Materials reference from the same avenue. This frontage is outside the view."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928398",
+      "description": "Mapped plan and position in the Central Avenue study at w869928380."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 40 Central Avenue. The last of four houses ends beside the turning towards no. 42. The 8.5 m ridge is well below that of the three-storey corner. Keep this lower roof visible behind the gap.",
+    "The end wall, small hedge and window spacing follow the neighbouring arrangement. TL4060 supports the height and break before no. 42. Retain private access."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7579630",
+      "description": "Jeff Gogarty, Central Avenue towards Circus Drive. Geograph 7579630, CC BY-SA 2.0, 20 August 2023. Materials reference from the same avenue. This frontage is outside the view."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/205959037",
+      "description": "Mapped plan and position in the Central Avenue study at w869928380."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 5 Central Avenue. The first house beyond the shared drive steps up to a 9.2 m deep plan under a ridge near 8.6 m. Keep the opening beside it distinct from the door at the edge of this pair.",
+    "The edge and higher pitch are surveyed. The paved approach, door colour and wider living-room window are inferred. Leave the neighbouring service way unobstructed."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/19598113/1618136967/document-0.pdf#page=1",
+      "description": "Sharman Quinney, Stanley Avenue sales particulars created 28 May 2026. Photograph undated. Numbered entrance and gable of 24 Stanley Avenue."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262605782",
+      "description": "Mapped address and footprint on w8066461."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/19598113/",
+      "description": "Listing for the end house, with four bedrooms over three storeys."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 24 Stanley Avenue. The house number and street plate are legible. Follow the raised red verges, capped stack, dark brown tile, spread stone lintels, paired white windows and flush entrance. The street turns around the narrow gable with six lights.",
+    "Keep the name plate low and the trees on the kerb side of the walk. The utility boxes, blue lamp and give-way sign follow the May 2026 particulars. Keep the brick wall beside the house private.",
+    "The photograph has corrected verticals. TL4060 gives the main roof near 10.9 m. The opposite gable windows, rear junction, garden depth and exact tree heights are estimates."
+  ]
+}

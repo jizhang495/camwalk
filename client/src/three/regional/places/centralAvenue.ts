@@ -66,16 +66,17 @@ function cornerHouse(k: Kit, site: Feature) {
   })
   const [x, z] = turn(0, 0)
   k.at(x, 0, z, turnYaw, () => {
-    k.at(2.729, 0, -4.629, 0, () =>
+    // The rainwater channel is tucked behind the raised brickwork.
+    k.at(2.729, 0, -4.695, 0, () =>
       pitched(k, {
         w: 2.74,
-        d: 4.642,
+        d: 4.606,
         eaves: eave,
         ridge,
         finish: tiles,
         wall: buff.tint,
-        over: 0.083,
-        verge: 0.078,
+        over: 0,
+        verge: 0.024,
         trim: '#82796b',
       })
     )
@@ -86,7 +87,10 @@ function cornerHouse(k: Kit, site: Feature) {
       c: P3 = [5.536, 10.052, -2.677]
     sheet(k, [[0, 8.026, 0.124], [5.536, 8.026, 0.124], b, a], buff.tint)
     sheet(k, [[5.536, 8.026, 0.124], [5.536, 8.026, -2.677], c, b], buff.tint)
-    sheet(k, [a, b, c, [0, 8.86, -2.677]], tiles)
+    const d: P3 = [0, 8.86, -2.677]
+    sheet(k, [[0, 8.026, -2.677], [0, 8.026, 0.124], a, d], buff.tint)
+    sheet(k, [[5.536, 8.026, -2.677], [0, 8.026, -2.677], d, c], buff.tint)
+    sheet(k, [a, b, c, d], tiles)
     k.rod(...a, ...b, 0.074, '#7e705f', 5)
     k.rod(...b, ...c, 0.074, '#7e705f', 5)
     stack(k, 5.209, ridge - 0.08, -4.631)
@@ -120,8 +124,8 @@ function drive(k: Kit, site: Feature) {
     pass.upper
   )
   const [x, z] = entry(1.417, -3.51)
+  sheet(k, pass.upper.map(([u, v]): P3 => [u, low, v]).reverse(), '#978771')
   k.at(x, 0, z, entryYaw, () => {
-    k.box(0, low + 0.083, 0, 2.736, 0.166, 6.982, '#978771')
     pitched(k, {
       w: 1.408,
       d: 3.494,
@@ -198,6 +202,24 @@ function flats(k: Kit, site: Feature) {
 export default {
   homes: { w869928380: cornerHouse, w205900168: drive, w206161558: flats },
   *paint(k) {
+    // TL4060 resolves a short pitched canopy between nos. 7 and 9.
+    // w206134446 already runs through the gap in the two house plans.
+    onGround(k, [192.633, -3375.41], Math.atan2(-5.9, 4.5), () => {
+      k.box(0, 2.312, 0, 3.197, 0.328, 6.612, '#b4ac9b')
+      for (const side of [-1, 1]) k.box(0, 2.605, side * 3.263, 3.196, 0.324, 0.162, buff.tint)
+      pitched(k, {
+        w: 1.597,
+        d: 3.302,
+        eaves: 2.747,
+        ridge: 4.037,
+        finish: tiles,
+        wall: buff.tint,
+        trim: '#d9d4c9',
+        over: 0.078,
+        verge: 0.03,
+      })
+    })
+    yield
     yield* paintYard(k, garden)
     onGround(k, nameBoard, turnYaw, () => {
       for (const s of [-1, 1]) k.box(0.524 * s, 0.404, 0, 0.061, 0.934, 0.056, iron)

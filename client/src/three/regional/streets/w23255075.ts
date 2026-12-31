@@ -48,18 +48,32 @@ const tall = {
 } satisfies HomeChange
 
 export default {
-  // Park in the line of the photographed row, keeping the drive at 21.9 m clear.
+  // Park between the paths to 50, 48 and 46. Leave the drive at 21.9 m clear.
   parking: [
     [2, 16.43, -1.93, 2],
-    [2, 26.32, -1.93, 3],
-    [2, 31.9, -1.93, 0],
+    [2, 28.48, -1.93, 3],
+    [2, 34, -1.93, 0],
   ],
   homes: [
     {
       type: 'flushRow',
       ...tall,
       homes: [
-        ['w205900159', 'L', { stack: 'both', leaves: '#788048' }],
+        // At 50 the path also turns towards the service drive. Leave
+        // the end of the hedge open beside the return of the railing.
+        [
+          'w205900159',
+          'L',
+          {
+            stack: 'both',
+            leaves: '#788048',
+            garden: 'open',
+            fences: [
+              ['hedge', [1.975, -3.584], [5.402, -3.579], 1.27],
+              ['rail', [-0.23, -2.963], [-0.23, -0.9], 0.92],
+            ],
+          },
+        ],
         ['w869928383', 'L', { wall: 'gault:#d5b783', leaves: '#8e914b' }],
         ['w869928382', 'L', { paint: '#393d37', leaves: '#708046' }],
         ['w869928381', 'L', { wall: 'gault:#d9be8b' }],
@@ -74,7 +88,7 @@ export default {
       stack: 'none',
       upperWindows: [
         [0.203, 0.738, 1, 4.879, 0.689],
-        [0.671, 1.461, 2, 4.974, 1.926],
+        [0.671, 1.461, 2, 4.974, 2.042],
       ],
       homes: [
         ['w869928379', 'R', { paint: '#413c33' }],

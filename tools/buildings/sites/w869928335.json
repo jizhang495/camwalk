@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/19598113/1618136967/document-0.pdf#page=1",
+      "description": "Sharman Quinney, Stanley Avenue sales particulars created 28 May 2026. Photograph undated. View along the terrace from the corner at 24."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928335",
+      "description": "Mapped address and footprint on w909787845."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 34 Stanley Avenue. The terminal 5.4 m-wide house faces the short section w909787845. The survey supports three occupied floors and a pitched roof near 11 m.",
+    "The upper render, end lights and open approach are inferred from the other end of the row. Retain a separate end wall and the existing route past it."
+  ]
+}

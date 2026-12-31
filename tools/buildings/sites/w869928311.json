@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/19598113/1618136967/document-0.pdf#page=1",
+      "description": "Sharman Quinney, Stanley Avenue sales particulars created 28 May 2026. Photograph undated. Street materials at the corner house. This frontage is outside the frame."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928311",
+      "description": "Mapped address and footprint on w8066461."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 12 Stanley Avenue. The second doorway in the four-house range. The surveyed profile reaches about 8.3 m across a 5.1 m front. Retain the roof shared with nos. 10 and 14.",
+    "Estimate the buff colour and dark door. The tree occupies the kerb strip away from the entrance."
+  ]
+}

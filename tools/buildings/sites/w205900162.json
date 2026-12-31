@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/19598113/1618136967/document-0.pdf#page=1",
+      "description": "Sharman Quinney, Stanley Avenue sales particulars created 28 May 2026. Photograph undated. Street materials at the corner house. This frontage is outside the frame."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/205900162",
+      "description": "Mapped address and footprint on w8066461."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 22 Stanley Avenue. This end has the final short ridge before the opening into the residents’ parking area. The roof reaches 8.3 m in TL4060. Keep the service drive separate from the frontage.",
+    "Estimate the warmer brick tint, porch and bed beside the entrance. Keep the approach along w205970393 clear."
+  ]
+}

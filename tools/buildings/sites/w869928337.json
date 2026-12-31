@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/19598113/1618136967/document-0.pdf#page=1",
+      "description": "Sharman Quinney, Stanley Avenue sales particulars created 28 May 2026. Photograph undated. View along the terrace from the corner at 24."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928337",
+      "description": "Mapped address and footprint on w206266813."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 30 Stanley Avenue. The last of the narrow row on this arm before the mapped road changes. The roof holds near 11 m. The pale and red rhythm continues behind the tree at the corner.",
+    "The street photograph does not resolve the individual casements. Estimate these from the nearer bays. The connected frontage continues onto w909787845."
+  ]
+}

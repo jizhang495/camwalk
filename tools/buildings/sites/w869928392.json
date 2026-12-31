@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7579630",
+      "description": "Jeff Gogarty, Central Avenue towards Circus Drive. Geograph 7579630, CC BY-SA 2.0, 20 August 2023. Materials reference from the same avenue. This frontage is outside the view."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928392",
+      "description": "Mapped plan and position in the Central Avenue study at w869928380."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/206134446",
+      "description": "Covered service drive and signed 2.1 m height limit."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 9 Central Avenue. This end of the next terrace sits 2.6 m back from no. 7. The shallower footprint is only 6.7 m deep. TL4060 still puts the ridge near 8.7 m.",
+    "The shared canopy over w206134446 meets the recessed wall. Retain its drive, with inferred higher eaves and small front planting away from the opening."
+  ]
+}

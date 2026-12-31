@@ -1,0 +1,27 @@
+{
+  "references": [
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/Ev-Z4pNTEvQQ6EOCypHG0JRviF8/Brochure/%5B0%5D/3TN9n1NsE0SSrC4W3t031Q.pdf#page=1",
+      "description": "Cheffins, Stanley Avenue particulars. The right side of the cover shows a low timber wall, pale gable and short hedge beyond the balcony range."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/206272727",
+      "description": "Mapped outbuilding adjoining the flats and facing Stanley Avenue."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/205980561",
+      "description": "Residents’ parking behind the apartment range, west of this outbuilding."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. Outbuilding next to the flats at Stanley Avenue. Keep this as a small closed timber store with a shallow gable and pale trim. The street elevation is visible at the edge of the cover photograph.",
+    "The neighbouring roof dominates the height returns along one side of the footprint. Its 8 m samples do not imply another occupied storey on this shed. Infer the roof pitch, set the ridge below 4 m and keep the hedge clear of the lane.",
+    "The ground finish on w205980561 is estimated. Follow the mapped parking outline and preserve the existing service entrance."
+  ]
+}

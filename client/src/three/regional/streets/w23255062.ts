@@ -5,7 +5,7 @@ import type { StreetStudy } from '../streetStudies'
 // passage and the exposed brick corner of no. 9 show in the sales
 // photograph at w206134439. TL4060 resolves the changes in height.
 const brick = 'gault:#c7a07e'
-const cedar = 'plank:#866b56'
+const cedar = 'plank:#705f55'
 const common = {
   edge: 3,
   wall: brick,
@@ -105,7 +105,7 @@ export default {
       garden: 'none',
       bins: false,
       yard: false,
-      homes: [['w206134439', 'R', { paint: '#902726' }]],
+      homes: [['w206134439', 'R', { paint: '#992a2a', cover: 'plain:#524739' }]],
     },
     // w206134441 stands above w206134448. See rosehipRoad.
     {

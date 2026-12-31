@@ -56,10 +56,10 @@ export const centralPassage = pass.footprint
 
 export default {
   homes: ['w869928380', 'w205900168', 'w206161558'],
-  bounds: [180, -3315, 215, -3279],
+  bounds: [180, -3379, 215, -3279],
   walls,
   trees: [
-    [194.1, -3288.63, 6.25, 4.64],
-    [199.99, -3293.22, 6.41, 4.23],
+    [194.1, -3288.63, 6.914, 6.84],
+    [199.99, -3293.22, 6.72, 6.28],
   ],
 } satisfies PlacePlan

@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/19598113/1618136967/document-0.pdf#page=1",
+      "description": "Sharman Quinney, Stanley Avenue sales particulars created 28 May 2026. Photograph undated. Street materials at the corner house. This frontage is outside the frame."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928340",
+      "description": "Mapped address and footprint on w8066461."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 2 Stanley Avenue. The opposite return to the high end of the terrace at 65 Chieftain Way. Its narrow depth of about 5 m is distinct from the houses starting at no. 4. The surveyed roof reaches almost 11 m.",
+    "The material, Juliet grille and level of the upper openings are inferred. Keep the corner clear at the junction."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://propertyauctions.io/listings/413cf4eca36ff5ba5d21a70dcffd7157",
+      "description": "Sharman Quinney via iamsold. Cover for the Vales Place auction on 12 July 2025, photograph undated. Front of the last two houses and the gable beyond the footpath."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928321",
+      "description": "Mapped address and outline for the Vales Place study at w869928319."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/206137481",
+      "description": "Paved footpath continuing from the end of the lane."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 25 Chieftain Way. This angled house ends the view along Vales Place. Keep the exposed stock gable, broad apricot panel with two pairs of lights and small hedge away from footpath w206137481.",
+    "The blue return behind the principal gable and pale copings are visible. Infer the valley, rear slopes and Chieftain Way door from the six-sided plan and the two steep ridges in TL4060. The main roof reaches about 8.3 m."
+  ]
+}

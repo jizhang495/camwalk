@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/19598113/1618136967/document-0.pdf#page=1",
+      "description": "Sharman Quinney, Stanley Avenue sales particulars created 28 May 2026. Photograph undated. Partial elevation behind the corner at 24."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928339",
+      "description": "Mapped address and footprint on w206266813."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 26 Stanley Avenue. The recess visible behind no. 24 has red brick, small first-floor lights, a pale upper band and a narrow hood. The main ridge changes direction by a right angle at the corner.",
+    "The view is very oblique. Opening centres and door colour are estimates. Use the approximately 11 m height in TL4060 rather than continuing the short roof across the avenue."
+  ]
+}

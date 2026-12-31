@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7579630",
+      "description": "Jeff Gogarty, Central Avenue towards Circus Drive. Geograph 7579630, CC BY-SA 2.0, 20 August 2023. Materials reference from the same avenue. This frontage is outside the view."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928409",
+      "description": "Mapped plan and position in the Central Avenue study at w869928380."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 20 Central Avenue. The end of the Chieftain Way bend is addressed on Central Avenue. The long face and ridge towards that street rise to approximately 11.2 m in TL4060.",
+    "The raw building outline has no type beyond building=yes. Its address, shared walls with no. 85 and the surveyed roof support a house here. Estimate openings from the other end houses and leave the corner clear."
+  ]
+}

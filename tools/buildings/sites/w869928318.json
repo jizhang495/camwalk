@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://propertyauctions.io/listings/413cf4eca36ff5ba5d21a70dcffd7157",
+      "description": "Sharman Quinney via iamsold. Cover for the Vales Place auction on 12 July 2025, photograph undated. At the far left, a narrow strip of this house."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928318",
+      "description": "Mapped address and outline for the Vales Place study at w869928319."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 3 Vales Place. The pale wall by no. 4 is just visible at the left margin of the auction cover. Preserve the 6.6 m frontage, ten-metre depth and pitch towards the 8.9 m ridge measured in TL4060.",
+    "The panel, door, glazing pattern and planted side are estimates from the adjoining house. Keep the narrow approach open."
+  ]
+}
