@@ -1,0 +1,23 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7607477",
+      "date": "2023-09-25",
+      "photographer": "Hugh Venables",
+      "description": "Court context. A row of red brick bungalows with low pitched roofs and white casements faces the service lane."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m last-return surface and terrain composite, TL4555. The long return and its crosswing both reach about 5 m above local ground."
+    }
+  ],
+  "issues": [
+    "The western return is largely outside the photograph. The roof follows the 1 m survey and its mirrored courtyard layout. House divisions, door and chimney positions and surface colours are estimated. The December 2026 outline has no individual house numbers."
+  ]
+}
