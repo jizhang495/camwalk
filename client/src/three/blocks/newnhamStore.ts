@@ -100,7 +100,10 @@ export function shop(k: Kit, entrance: Opening, displays: Opening[]) {
   k.box(x, floor + 0.995, -0.123, w, 0.15, 0.019, teal)
   k.sign(x - 0.584, floor + 0.99, -0.104, 0.95, 0.116, 'Welcome to Co-op', teal, white, 0, { height: 0.792 })
   k.box(x + 0.611, floor + 1.558, -0.141, 0.364, 0.432, 0.026, teal)
-  k.sign(x + 0.611, floor + 1.558, -0.123, 0.327, 0.378, 'Open daily\n7am to 10pm', teal, white)
+  // Holiday opening times vary. Letter each line separately.
+  // https://www.coop.co.uk/store-finder/CB3-9HY/3-grantchester-street
+  k.sign(x + 0.611, floor + 1.628, -0.123, 0.328, 0.079, 'Usual hours', teal, white, 0, { border: false })
+  k.sign(x + 0.611, floor + 1.526, -0.123, 0.328, 0.085, '7am to 10pm', teal, white, 0, { border: false })
   for (const [i, o] of displays.entries()) {
     lights(k, o, { frame: trim, parts: 2, glass })
     sill(k, o, '#ae9f89', 0.075, 0.053, 0.058)
@@ -117,5 +120,5 @@ export function shop(k: Kit, entrance: Opening, displays: Opening[]) {
   // https://www.geograph.org.uk/photo/7191671
   k.at(7.994, 3.005, -0.146, 0, () => letters(k, 0, 0, 0.245, 0.132))
   k.box(3.391, floor + 1.672, 0.038, 0.211, 0.26, 0.072, '#1e364d')
-  k.sign(3.391, floor + 1.668, 0.078, 0.191, 0.236, 'Pay\nPoint', '#f0cf56', '#152c45')
+  k.sign(3.391, floor + 1.671, 0.078, 0.191, 0.079, 'PayPoint', '#f0cf56', '#152c45')
 }
