@@ -1,0 +1,27 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "239–243 High Street, Chesterton",
+      "source": "https://capturingcambridge.org/chesterton-2/high-street-chesterton-2/229-243-151-165-high-street-chesterton/",
+      "windows": "Plain narrow domestic windows and alternating doors on the stepped return."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://capturingcambridge.org/chesterton-2/high-street-chesterton-2/229-243-151-165-high-street-chesterton/",
+      "description": "The shorter, forward portion of the terrace is visible at the right of the 231 photograph. Capturing Cambridge records the eight houses. The EA survey distinguishes a lower ridge and a narrower roof pitch here."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/16549097/",
+      "description": "No. 231 sale photograph. Pale brick, narrow openings, looped rails and stepped eastern neighbour."
+    }
+  ],
+  "issues": [
+    "The control at 231 sees only the offset end wall. The narrower mapped terrace and its eastern roof are treated separately. The westmost bay is seen at an acute angle. Unseen openings and paint colours are inferred. Private access remains unchanged."
+  ]
+}

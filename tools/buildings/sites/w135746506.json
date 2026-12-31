@@ -1,0 +1,27 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "183–193 High Street, Chesterton",
+      "source": "https://www.rightmove.co.uk/house-prices/details/7bef0c20-92d6-4eb6-b7a8-0d7548828745",
+      "windows": "Broad canted ground bays beneath a dark ledge. White upper casements have a wide group above each bay and a narrow light above the entry."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/7bef0c20-92d6-4eb6-b7a8-0d7548828745",
+      "description": "The sale photograph of No. 189 shows the roughcast wall, concrete tiles, blue and mint doors and weathered timber screen. The matching outer pairs follow the visible doors either side of 189 and three stacks at alternate party walls in the EA return."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s39060/App%20B%20Maps.pdf#page=52",
+      "description": "Cambridge City Council, Scotland Road play area map, page 52. Plot numbers and relative positions of the entrances."
+    }
+  ],
+  "issues": [
+    "The previous brick terrace had flat lower windows, plain sash openings and no front boundary. The outer door colours, end walls, blind sides and extent of the boarding are estimates. The temporary advertising board is omitted. Private access remains unchanged."
+  ]
+}

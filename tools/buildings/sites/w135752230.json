@@ -1,0 +1,27 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "207–211 High Street, Chesterton",
+      "source": "https://www.rightmove.co.uk/house-prices/details/fab6cfdf-6af7-49e3-9953-ae602dc9b551",
+      "windows": "A tall upper casement over each deeply recessed door. Shorter horizontal windows and pale meter boxes flank the entries."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/fab6cfdf-6af7-49e3-9953-ae602dc9b551",
+      "description": "The sale photograph of No. 211 and the neighbouring 213 brochure both show the footpath beside this terrace. The first two homes have rooflights in the front pitch and broad level upper returns behind the ridge in the EA survey."
+    },
+    {
+      "url": "https://fs-03.apex27.co.uk/data_a29e/listing_810079_0022_706951b7.pdf#page=1",
+      "description": "Pocock + Shaw, No. 213. Opposite view beside the public path."
+    }
+  ],
+  "issues": [
+    "The previous hipped block had no street doors, path rail or loft glazing. The side wall is set back slightly to keep the mapped footpath open. The rear loft layout and unseen parts of 207 are estimates. Private access remains unchanged."
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "201–205 High Street, Chesterton",
+      "source": "https://alto5-alto-media.s3.amazonaws.com/y6_Suj0kCc4nv7yu36B4hAo_u3c/o-wS838Euj_oLa7_Nr2UXu5FaC8/Brochure/%5B0%5D/3e1cgVkdi0ujjoR-T-hjTA.pdf#page=1",
+      "windows": "Each unit pairs a tall, divided landing window with a short horizontal one. The outer doors have a high inset light inside the recess."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://alto5-alto-media.s3.amazonaws.com/y6_Suj0kCc4nv7yu36B4hAo_u3c/o-wS838Euj_oLa7_Nr2UXu5FaC8/Brochure/%5B0%5D/3e1cgVkdi0ujjoR-T-hjTA.pdf#page=1",
+      "description": "The frontage at 201 is visible in the sale history and Cooke Curtis & Co letting particulars. The view of 205 confirms the mirrored utility boxes and the change from gravel to garden. Two recessed entries flank the pale door and sidelight at 203."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/0333c8aa-16e5-4f86-a9fa-ae5dc3bf1e6d",
+      "description": "No. 201 sale photograph. Pollard, service lane and recessed entrance."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/40b4e751-e6e9-4e94-9368-b53dad4c0d8b",
+      "description": "No. 205 sale photograph. Gravel, border and end wall facing Midhurst Close."
+    }
+  ],
+  "issues": [
+    "The previous hipped block had no entrances on the street side. The pollard beside the service lane is placed from the photo and a 4.24 m EA peak. Rear windows and planting depth are inferred. Private access remains unchanged."
+  ]
+}

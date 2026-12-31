@@ -1,0 +1,27 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "2 Midhurst Close, Chesterton",
+      "source": "https://media.onthemarket.com/properties/3760066/doc_0_0.pdf#page=1",
+      "windows": "Two tall white upper casements above the roll-up garage and entrance beside it."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/3760066/doc_0_0.pdf#page=1",
+      "description": "The right edge of the Tylers listing at No. 4 includes the adjoining garage, dark return, part of both upper lights and tiled roof. The EA survey shows the same ridge running on."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s39060/App%20B%20Maps.pdf#page=52",
+      "description": "Cambridge City Council, Scotland Road play area map, page 52. Plot numbers and relative positions of the entrances."
+    }
+  ],
+  "issues": [
+    "The previous pair had chimneys, dark brick, narrow doors and no integral garages or boarded entrance projections. The outer door, porch face, rear and side walls are inferred by reflection across the surveyed roof. Private access remains unchanged."
+  ]
+}

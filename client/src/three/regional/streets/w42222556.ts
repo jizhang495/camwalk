@@ -1,0 +1,168 @@
+import type { StreetStudy } from '../streetStudies'
+
+// High Street eastward from Thrifts Walk. The road changes ID at the
+// crossing. Keep the pairs to the west aligned with their own footway.
+export default {
+  // Height and position from the aligned canopy. The photograph places
+  // the stem by the pavement at No. 231. Move it 0.55 m in from
+  // the survey peak to clear the whole mapped footway.
+  limes: [[3, 52.578, 5.192, 8.974]],
+  homes: [
+    {
+      // No. 189. The stacks stand over pairs of bays, between alternate
+      // door pairs. The boarded front ends short of the gate on the east.
+      type: 'cottage',
+      road: 'w1131185572',
+      edge: 0,
+      depth: 8.19,
+      eaves: 5.45,
+      ridge: 8.03,
+      wall: 'dash:#ceb181',
+      sides: 'gault:#c0b18f',
+      cover: 'concrete:#755f4b',
+      crest: '#886e56',
+      gutter: '#39342f',
+      trim: '#74634e',
+      glazing: 'top',
+      stack: 'far',
+      stackWall: 'gault:#beab84',
+      stackHigh: 1.14,
+      pots: 4,
+      pipes: 'stack',
+      upperWindows: [
+        [0.201, 1.076, 2],
+        [0.675, 1.915, 3],
+      ],
+      heads: [2.49, 5.05],
+      tall: [1.53, 1.4],
+      sill: '#efeade',
+      lower: [],
+      door: 1.061,
+      doorStyle: 'panel',
+      porch: 'hood',
+      porchSize: [1.27, 0.272],
+      porchPaint: '#d9cdb7',
+      hood: '#b8a78e',
+      bay: {
+        shape: 'canted',
+        storeys: 1,
+        top: 'hood',
+        wide: 3.132,
+        out: 0.648,
+        at: 0.674,
+        lights: 3,
+        fascia: '#4f4940',
+        base: 'render:#e7e2d4',
+        paint: '#eeeadd',
+      },
+      garden: 'open',
+      drive: 'none',
+      paving: 'flags',
+      bins: false,
+      homes: [
+        [
+          'w135746506',
+          'LRLRLR',
+          {
+            each: {
+              0: { paint: '#393d43' },
+              1: { wall: 'dash:#c9ad7d', paint: '#9b5348' },
+              2: {
+                paint: '#ebeadc',
+                fences: [['fence', [2.67, -5.08], [5.696, -5.02], 1.16, '#94624b']],
+              },
+              3: {
+                paint: '#4891ab',
+                fences: [['fence', [0, -5.02], [4.029, -4.96], 1.107, '#b27054']],
+              },
+              4: {
+                paint: '#97ad9b',
+                fences: [['fence', [1.86, -4.87], [5.686, -4.87], 1.106, '#a76a50']],
+              },
+              5: { paint: '#403830', wall: 'dash:#ccb086' },
+            },
+          },
+        ],
+      ],
+    },
+    {
+      // Eight houses, w135756164 then the lower w135756151. A narrow
+      // gate and tiled strip separate each doorway from the street.
+      type: 'lintelRow',
+      edge: 0,
+      eaves: 5.722,
+      ridge: 8.016,
+      depth: 7.196,
+      wall: 'gault:#c6b38b',
+      band: 'brick:#ac5a3b',
+      bandAt: [0.816, 3.407, 5.139, 5.516],
+      bandHigh: [0.077, 0.076, 0.073, 0.087],
+      bandOn: 'front',
+      dentil: 'gault:#dccfa9',
+      cover: 'slate:#686364',
+      crest: '#776258',
+      trim: '#383432',
+      stack: 'far',
+      stackWall: 'gault:#b6a689',
+      pots: 4,
+      stackHigh: 1.235,
+      stackRows: 1,
+      heads: [2.439, 5.014],
+      tall: [1.56, 1.462],
+      upperWindows: [[0.532, 1.034, 1]],
+      lower: [[0.692, 1.041, 1]],
+      door: 0.911,
+      frame: '#eceae5',
+      lintel: 'render:#f0ece5',
+      panes: [1, 1],
+      garden: 'rail',
+      railFoot: 0.26,
+      gardenWall: 'gault:#beaa81',
+      paving: 'tiles',
+      plot: 1.254,
+      outrigger: false,
+      bins: false,
+      homes: [
+        [
+          'w135756164',
+          'RLRLR',
+          {
+            at: [3.98, 7.485, 11.108, 14.75],
+            each: {
+              0: {
+                coat: 'painted:#ebe7d8',
+                paint: '#e8e7e2',
+                garden: 'open',
+                doorStyle: 'tall',
+                glazing: 'top',
+                upperWindows: [[0.516, 1.022, 1]],
+                lower: [[0.651, 1.016, 1]],
+                stack: 'left',
+                lintel: 'painted:#ebe7d8',
+              },
+              1: { paint: '#d5c9aa' },
+              2: { paint: '#ac7442' },
+              3: { paint: '#b4bda5' },
+              4: { paint: '#24395a' },
+            },
+          },
+        ],
+        [
+          'w135756151',
+          'LRL',
+          {
+            eaves: 5.344,
+            ridge: 7.469,
+            depth: 6.804,
+            bandAt: [0.793, 3.296, 4.983],
+            bandHigh: [0.076, 0.076, 0.081],
+            wall: 'gault:#b9a47f',
+            heads: [2.339, 4.874],
+            garden: 'paved',
+            each: { 0: { paint: '#d8e0df' }, 1: { paint: '#576457' }, 2: { paint: '#726047' } },
+          },
+        ],
+      ],
+    },
+  ],
+} satisfies StreetStudy

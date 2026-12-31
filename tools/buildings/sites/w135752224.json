@@ -1,0 +1,27 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "213 and 215 High Street, Chesterton",
+      "source": "https://fs-03.apex27.co.uk/data_a29e/listing_810079_0022_706951b7.pdf#page=1",
+      "windows": "The end house has a single and a paired casement upstairs. The recessed neighbour has a front dormer with a white horizontal divider."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://fs-03.apex27.co.uk/data_a29e/listing_810079_0022_706951b7.pdf#page=1",
+      "description": "Pocock + Shaw show the end house beside the footpath and the lower dormered house behind it. The different slate and tiled roofs, black diagonal boarding, porches and front gardens are visible in both records."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/19397920/",
+      "description": "No. 215 and adjoining stepped fronts. Paired porch colours and active roof slopes."
+    }
+  ],
+  "issues": [
+    "The end door was on the wrong side and the lower dormered roof was missing. The mapped step is deeper than it appears in the photographs. The set-back and secondary roof intersection are estimated from these views and the EA survey. Private access remains unchanged."
+  ]
+}

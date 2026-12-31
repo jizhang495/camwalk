@@ -1,0 +1,27 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "217 and 219 High Street, Chesterton",
+      "source": "https://www.onthemarket.com/details/19397920/",
+      "windows": "Pale three-light groups flank narrow upper casements. The ground windows sit outside the shared entrance roof."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/19397920/",
+      "description": "The paired doors, diagonal timber, tall shared porch and eastern solar array are visible to the right of 215. The oblique 213 brochure shows the same roof from further west."
+    },
+    {
+      "url": "https://fs-03.apex27.co.uk/data_a29e/listing_810079_0022_706951b7.pdf#page=1",
+      "description": "Pocock + Shaw, No. 213. Opposite view beside the public path."
+    }
+  ],
+  "issues": [
+    "One high, pale gridded block had taken the place of the paired entrance. The right end falls outside the main photograph. The panel edges and obscured ground windows are inferred. Private access remains unchanged."
+  ]
+}

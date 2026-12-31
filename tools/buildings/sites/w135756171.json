@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Peterhouse Mews, Chesterton",
+      "source": "https://media.rightmove.co.uk/dir/property-photo/c96b7af57/92511975/c96b7af57065abbf198f12c7099586e8_max_656x437.jpeg",
+      "windows": "White, paired casements with narrow cross bars and long pale heads. The east gable has two single openings and a ground door."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/dir/property-photo/c96b7af57/92511975/c96b7af57065abbf198f12c7099586e8_max_656x437.jpeg",
+      "description": "Rightmove, photographed on 25 August 2026. Three doors and a narrow store beneath each shared slate hood, grouped windows, red courses, alternating tooth band, rooflights and slate dormers."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/16307755/1525377830/image-0-1024x1024.jpg",
+      "description": "Haart. High Street gable, dormer shape, hoods over the west entries, wall, hedge and tree."
+    },
+    {
+      "url": "https://cdn.yopa.co.uk/properties/348316/b6e9765d3652b488b9ece1b9191dabda5d35f05b_thmb_lg.JPG",
+      "description": "Yopa. Close view of the canopy at No. 7, the recessed passage, paving, rooflight and inside angle."
+    }
+  ],
+  "issues": [
+    "Both former views had regular grid sashes on an uninterrupted block with no front doors, no dormers and no street garden. The lane passage is recessed but stays closed. Roof heights follow aligned Environment Agency lidar. Opposite windows, the central dormer spacing and the west break in the ridge remain estimates. Private access remains unchanged."
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "195 and 197 High Street, Chesterton",
+      "source": "https://www.rightmove.co.uk/house-prices/details/c6220d32-8c6f-4af8-8c3b-df23722a82e5",
+      "windows": "Three dark vertical lights on each level. The iron stair turns back from the right and meets the upper glazed door on a small landing."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c6220d32-8c6f-4af8-8c3b-df23722a82e5",
+      "description": "The 197 sale record shows the later flats with separate private entrances. The gable is also visible down the service lane in the 201 rental photograph. The 1963 shop photograph concerns the earlier building."
+    },
+    {
+      "url": "https://alto5-alto-media.s3.amazonaws.com/y6_Suj0kCc4nv7yu36B4hAo_u3c/o-wS838Euj_oLa7_Nr2UXu5FaC8/Brochure/%5B0%5D/3e1cgVkdi0ujjoR-T-hjTA.pdf#page=1",
+      "description": "Cooke Curtis & Co letting particulars. A second view across the service lane."
+    },
+    {
+      "url": "https://capturingcambridge.org/chesterton-2/high-street-chesterton-2/197-high-street-chesterton/",
+      "description": "Museum of Cambridge, Capturing Cambridge. Historic chronology and address group."
+    }
+  ],
+  "issues": [
+    "The previous three-storey red block lacked a pitched gable, dark joinery and outdoor stairs. The 6.7 m gable is measured from the aligned roof, excluding the taller return to the west. The stair pitch and rear openings are estimates. Private access remains unchanged."
+  ]
+}
