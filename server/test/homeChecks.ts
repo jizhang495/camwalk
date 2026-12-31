@@ -241,7 +241,12 @@ export function closed(
   grid: number,
   k = plans.map((p) => paint([bare(p)]))
 ) {
-  const tallest = Math.max(...plans.map((p) => p.datum + p.ridge))
+  // At 3 Leys Road the main street-facing roof is lower than the rear wing.
+  const tallest = Math.max(
+    ...plans.map(
+      (p) => p.datum + Math.max(p.ridge, ...p.wings.map(({ wing }) => wing?.ridge ?? wing?.eaves ?? 0))
+    )
+  )
   for (const p of plans) {
     for (const block of [p.main, ...p.wings]) {
       for (const { ring } of slopes(p, block)) assert.ok(area(ring) > 0, name)
