@@ -2,10 +2,12 @@ import assert from 'node:assert/strict'
 import { readdir } from 'node:fs/promises'
 import { test } from 'node:test'
 import * as T from 'three'
-import { streetViewDistance } from '@camwalk/shared'
+import { streetViewDistance, terrainHeight } from '@camwalk/shared'
 import type { Feature } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
+import { Kit } from '../../client/src/three/kit'
 import { crowd } from '../../client/src/three/People'
+import bradfield from '../../client/src/three/regional/places/bradfieldCentre'
 import { districtRoster, streetCast, type StreetLife } from '../../client/src/three/life/districtRoster'
 import { motion, surveyPedestrians } from '../../client/src/three/life/pedestrians'
 import { streetClear, nearest, roadWidth } from '../../client/src/three/streetPlan'
@@ -45,6 +47,14 @@ test('Each street owns a mapped way, uses the flags or pedestrian paving and cle
     }
     for (const [i, , s] of scene.stops) assert.ok(s >= 0 && s <= roadSection(way, i).d, way.id)
     for (const p of cast) {
+      if (p.action === 'sit') {
+        // Allow furniture under a seated visitor. Keep buildings clear
+        // and check the seat height against its actual surface below.
+        assert.equal(p.length, 0)
+        assert.ok(streetClear(p.x, p.z, 0.25, true), way.id)
+        assert.ok(p.seatHeight > 0, way.id)
+        continue
+      }
       const n = Math.max(1, Math.ceil(p.length / 0.25))
       let previous = walkHeight(p.x, p.z)
       for (let j = 0; j <= n; j++) {
@@ -73,6 +83,33 @@ test('Each street owns a mapped way, uses the flags or pedestrian paving and cle
     const within = [...scene.walks, ...scene.stops].filter(([, r]) => Math.abs(r) < roadWidth(way) / 2)
     assert.ok(new Set(within.map(([, r]) => Math.sign(r))).size < 2, way.id + ' needs one side for cycles')
   }
+})
+
+test('At the lake each seated visitor has a bench beneath them', () => {
+  const visitors = streets.find(({ way }) => way.id === 'w24368897')!.cast.filter((p) => p.action === 'sit')
+  assert.ok(visitors.length)
+  const rays = new Set(
+    visitors.map(({ x, z, seatHeight }) => {
+      const origin = new T.Vector3(x, terrainHeight(x, z) + seatHeight + 0.1, z)
+      return new T.Raycaster(origin, new T.Vector3(0, -1, 0), 0, 0.12)
+    })
+  )
+  const place = new Kit()
+  for (const _ of bradfield.paint(place)) continue
+  const furniture = new T.Mesh()
+  place.visitGeometry({
+    instance(geometry, matrix) {
+      if (!rays.size) return
+      furniture.geometry = geometry
+      furniture.matrixWorld.copy(matrix)
+      for (const ray of rays) {
+        const [hit] = ray.intersectObject(furniture, false)
+        if (hit && Math.abs(hit.distance - 0.1) < 0.01) rays.delete(ray)
+      }
+    },
+    triangle() {},
+  })
+  assert.equal(rays.size, 0, 'visitor off the bench or on the wrong level')
 })
 
 test('Routes retain one compatible body across grid joins and leave the entire original walk outside view', () => {
@@ -175,6 +212,19 @@ test('A regional walk, teleport and return use the same buffers and restore all 
       way.id
     )
     people.group.children.forEach((c, i) => assert.equal((c as T.InstancedMesh).instanceMatrix, targets[i]))
+  }
+  for (const { way, cast } of streets) {
+    for (const p of cast) {
+      if (p.action !== 'sit') continue
+      visit(p.x, p.z)
+      // The hip joint sits about 10 cm above the local bench surface.
+      const hip = terrainHeight(p.x, p.z) + p.seatHeight + 0.1
+      const pose = snapshot()[0]
+      assert.ok(
+        pose.some((x, i) => i % 16 === 12 && Math.hypot(x - p.x, pose[i + 1] - hip, pose[i + 2] - p.z) < 0.012),
+        way.id
+      )
+    }
   }
   visit(8, -13)
   assert.deepEqual(snapshot(), centre)

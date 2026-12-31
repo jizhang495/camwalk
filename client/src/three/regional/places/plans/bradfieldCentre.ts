@@ -11,7 +11,7 @@ const map = ([x, z]: Vec2): Vec2 => [origin[0] + c * x + s * z, origin[1] - s * 
 
 export const start: Vec2 = [13.93, -46.85]
 export const spin = Math.acos(0.225)
-const shelter = ([x, z]: Vec2): Vec2 =>
+export const shelter = ([x, z]: Vec2): Vec2 =>
   map([start[0] + x * Math.cos(spin) + z * Math.sin(spin), start[1] - x * Math.sin(spin) + z * Math.cos(spin)])
 export const tables: Vec2[] = [
   [1.22, 2.135],

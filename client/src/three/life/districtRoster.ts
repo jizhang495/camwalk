@@ -25,6 +25,8 @@ export type StreetLife = {
     action: 'wait' | 'shop' | 'chat' | 'photo',
     turn: number,
   ][]
+  /** Fixed benches use map coordinates, yaw in radians and height above local terrain. */
+  seats?: [x: number, z: number, yaw: number, height: number][]
 }
 export type DistrictActor = { plan: Pedestrian; poseAt: ReturnType<typeof motion> }
 type Roster = Map<number, DistrictActor>
@@ -50,6 +52,7 @@ export function streetCast(way: Feature, scene: StreetLife) {
     const yaw = Math.atan2(a[0] - b[0], a[1] - b[1]) - (turn * Math.PI) / 180
     return [x, z, yaw, action]
   })
+  for (const [x, z, yaw, height] of scene.seats ?? []) stops.push([x, z, yaw, 'sit', height])
   return cast(walks, stops)
 }
 
