@@ -1,0 +1,48 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Five Trees Court",
+      "source": "https://www.geograph.org.uk/photo/7682091",
+      "windows": "The short four-house terrace faces along the entrance drive. Tall, dark windows, black doors, thin gutters and a low tile edge stand over the paved frontages."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7682091",
+      "date": "2024-01-01",
+      "photographer": "John Sutton",
+      "description": "View from Fen Road along the new block-paved entrance. Low dark tile edges, red brick gables and deep dark window surrounds were in place. The temporary fencing, plant and contractor signs have since gone."
+    },
+    {
+      "url": "https://www.cambridge.gov.uk/news/2024/03/22/cambridge-investment-partnership-completes-21-passivhaus-council-homes",
+      "date": "2024-03-22",
+      "description": "Cambridge City Council confirms completion of the new homes on Fen Road."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s66794/Appendix%204%20Passivhaus%20Pilot%20Study%20-%20Initial%20Report%20DRAFT%20V6.pdf#page=10",
+      "description": "Cambridge Investment Partnership, July 2024, sections 5.5–5.7. Four groups of two, three, three and four homes make up the court."
+    },
+    {
+      "url": "https://www.architectureplb.com/sectors/residential/fen-road-ditton-walk",
+      "description": "The project architect records March 2024 completion and describes the shortened upper glazing, deep aluminium reveals and raised eaves on the timber frames."
+    },
+    {
+      "url": "https://www.reports.hill.co.uk/annual-review/2023-24/investment-partnerships/",
+      "description": "The completed Fen Road court has a paved approach, slim lamp, low timber posts and modest areas of planting beside the entries."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s56047/Planning%20Report%20-%202100659FUL%20-%20Fen%20Road.pdf#page=3",
+      "description": "Planning application 21/00659/FUL, section 2. Four two-storey brick buildings face a shared surface that preserves pedestrian access from Fen Road to Five Trees."
+    }
+  ],
+  "issues": [
+    "The earlier pale block had repeated upper lights and no door to the shared surface. The photograph shows thin dark frames and much taller openings.",
+    "The nearest part of the long elevation, its opposite face and the private rear openings fall outside the frame. The arrangements of those openings and the distances between posts are estimates."
+  ]
+}
