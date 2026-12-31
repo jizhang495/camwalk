@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "lastVerified": "2026-12-31",
+  "frontages": [
+    {
+      "name": "The Old Stores",
+      "address": "5 High Street, Grantchester, Cambridge CB3 9NF",
+      "source": "https://www.openstreetmap.org/way/179316451",
+      "windows": "Two former display windows have three groups of pointed lights apiece. A broad set of folding doors with arched glazing stands between them. The smaller return has a low pantile roof and the right gable has four narrow upper lights in three openings."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:The_Old_Stores_-_geograph.org.uk_-_649125.jpg",
+      "photographer": "Mr Addlepated",
+      "date": "2007-12-29",
+      "description": "Full elevation from the other side of High Street. Painted brickwork, folding doors, stepped eaves, pointed heads and a vine trained across the front. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:High_Street,_Grantchester_-_geograph.org.uk_-_3423930.jpg",
+      "photographer": "David P Howard",
+      "date": "2013-04-21",
+      "description": "View from Coton Road confirming the gable, tiled roofs and ridge flue. The grille, vine, low planting and folding doors remain. Blinds screen the larger window. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The original model showed five regular bays, a blue door on the right and one hipped roof. Neither west view supports those features. The 2026 map still identifies a private house. The old displays have no trading sign, public entrance or modelled private interior.",
+    "The 2022 Environment Agency surface shows lower and higher roof ridges along the two returns. Positions differ from the mapped footprint by about 3 m. The model retains the mapped walls and collision. In the 2007 view the middle ridge starts farther left than in the game. The valleys, rear walls, secondary windows and garden edges are estimates.",
+    "The 2013 view shows warm blinds behind the right grille. No newer unobstructed photograph of the full frontage was found. The joinery, door colours, vine and hedge may have changed. Parked cars and loose logs in the old views are omitted."
+  ]
+}
