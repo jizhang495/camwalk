@@ -1,4 +1,10 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "frontages": [
     {
       "name": "Faculty of Mathematics, with both of its departments, page of 2026",
@@ -7,7 +13,13 @@
     },
     {
       "name": "East front to the terrace",
-      "source": "https://commons.wikimedia.org/wiki/File:CMS_Central_Core_01.jpg"
+      "source": "https://commons.wikimedia.org/wiki/File:CMS_Central_Core_01.jpg",
+      "windows": "Dmitry Tonkonog’s photograph of 9 August 2013 shows ten pale blinds below the zinc wave, two concrete drums with curved windows and opening lights, and the clear entrance screen. Jim Barton’s view from the cycle stands on 21 February 2019 shows the blinds retracted. https://www.geograph.org.uk/photo/6068048"
+    },
+    {
+      "name": "Pavilion A entrance and reception",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/mathematics-pavilion-a-central-core",
+      "windows": "Survey photographs dated 2 September 2024 show the timber soffit, round lights, visibility markings, ribbed mats, two groups of tan seats, glass tables and potted trees. The survey records a 98 cm automatic outer door, a 1.98 m opening between the inner sliding doors and a 1.03 m reception counter to the left, about 10 m from the entrance. The centre still directs visitors here for reception. https://www.cms.cam.ac.uk/how-find-us"
     },
     {
       "name": "Turfed roof and its edges",
@@ -17,7 +29,8 @@
   "issues": [
     "Heights, roof slopes and the raised storeys are measured from the Environment Agency 1 m lidar flown on 11 December 2019.",
     "The glass sides between the pavilions are estimated.",
-    "The survey ground of the walk is smoother than the real terrace, so the floor stands about a metre above the ground at the doors."
+    "The walk’s ground falls towards the entrance. The modelled threshold follows that lower terrain while the roof retains its surveyed height. The glass is taller than in the terrace photograph.",
+    "The inner doors remain shut. The route round both ends of the curved windscreen stays clear, with the outer door held open. The opposite end, seating positions, stair rail and reception depth are estimated. Only the foyer is modelled. The cafeteria and lower-ground rooms beyond it are omitted. https://www.cms.cam.ac.uk/centre-mathematical-sciences-1"
   ],
   "lastVerified": "2026-12-25"
 }
