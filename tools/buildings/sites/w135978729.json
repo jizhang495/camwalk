@@ -1,0 +1,19 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6717640",
+      "description": "John Sutton, 30 December 2020, CC BY-SA 2.0. In winter the lower river glazing shows beyond the bridge hedge. The step in the roof and the stack on its exposed end remain visible."
+    }
+  ],
+  "issues": [
+    "The old hipped roof, two regular rows of sashes and bare bank did not match the low house in the summer view. The east end is almost blank red brick, with an external chimney, two sloping white verges and a step between the roof planes.",
+    "The Environment Agency 1 m surface and terrain models for TL4555 put the riverside end about 3.5 m farther along the street than the mapped footprint. The long pitched return falls to a single storey. The adjusted walls leave the bank and gap to the east open.",
+    "Foliage hides much of the glazing. The street door and details of the return are estimates. The property remains closed. Boats and people in the photograph are transient."
+  ]
+}

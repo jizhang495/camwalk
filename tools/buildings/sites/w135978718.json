@@ -1,0 +1,23 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6717640",
+      "description": "John Sutton, 30 December 2020, CC BY-SA 2.0. A pale two-storey house and the projecting roof beside the garden tree appear behind winter branches."
+    },
+    {
+      "url": "https://planindex.co.uk/planning-applications/cambridge/24-0968-ttca",
+      "description": "The 2024 tree works at 12 Water Street record mature planting in the area. Species, exact canopy spread and recent pruning of the tree in the photographic view remain uncertain."
+    }
+  ],
+  "issues": [
+    "The original model got the pale masonry and broad roof direction right. It left the narrow garden wing and mature tree out, giving an unobstructed view of the full rear from across the Cam.",
+    "The Environment Agency 1 m surface and terrain models for TL4555 indicate a straight ridge, a low projection about 1.8 m deep and a roof outline about 2.8 m farther east than the map. The adjusted walls keep 1.84 m clear of w135978740.",
+    "The summer view supports the foliage screen, pale walls and white windows. The low wing, chimney and details of the obscured openings are interpreted from partial evidence. The house stays closed."
+  ]
+}
