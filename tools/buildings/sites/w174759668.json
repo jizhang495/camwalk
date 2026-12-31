@@ -1,0 +1,61 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Merton Street north cottages",
+      "address": "North side of Merton Street, between Hardwick Street and Derby Street, Newnham, Cambridge",
+      "source": "https://www.cambridge.gov.uk/media/e2zlk1ns/south-newnham-neighbourhood-plan-street-appraisal-area-a.pdf#page=7",
+      "windows": "Nos. 16 and 18 occupy the tall corner with red bands and a lead dormer. Alongside are four low cottages with white and cream painted brick, paired doors and sash windows. A buff addition ends the row. These are private homes."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6504484",
+      "photographer": "John Sutton",
+      "date": "2020-06-11",
+      "description": "East towards Grantchester Street. The first two houses have dark casements, red brick bands across the yellow stock and an arch above the upper window. Two different dormers interrupt the eaves. The row drops to pale cottages with shallow windowsills. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6013654",
+      "photographer": "John Sutton",
+      "date": "2019-01-01",
+      "description": "West towards Hardwick Street. A small street nameplate sits low down on the plain Derby Street gable. Dark pipes and the end of a dormer stand out against the roof. Pollarded trees behind the fence. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6017269",
+      "photographer": "N Chadwick",
+      "date": "2018-08-29",
+      "description": "From Grantchester Street in summer. Clipped hedge at the Derby Street corner and a wheelie bin beside the boards. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/4111493",
+      "photographer": "Hugh Venables",
+      "date": "2014-08-02",
+      "description": "The view of the club shows dark soffit and red brickwork beneath the oversailing corner on the far right. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/773671",
+      "photographer": "Sebastian Ballard",
+      "date": "2008-04-14",
+      "description": "Close oblique elevation of Nos. 8 to 14. Useful for opening positions and chimney spacing. The later appraisal and street pictures take precedence for paint, glazing and planting. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/773763",
+      "photographer": "Sebastian Ballard",
+      "date": "2008-04-14",
+      "description": "East past the institute hall. Blank west wall of the corner pair, overhanging brick course and a small rooflight on the hip. Used to complete the side elevation. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The original single buff shell had two floors, a continuous grid of windows facing both streets, a low hip at the east end and no doors. The cutaway on Hardwick Street was blocked. There was bare grass across the junction east of Derby Street.",
+    "The 2025 South Newnham street appraisal confirms the corner pair, the older cottages, the newer addition, the Ceanothus hedge at No. 12 and the boundary of 31 Grantchester Street. The close photograph on page 24 of the 2013 appraisal shows the low sashes and paired door colours. https://www.greatercambridgeplanning.org/media/5hpl4d2j/newnham-croft-conservation-area-appraisal.pdf#page=24",
+    "The 2022 Environment Agency 1 m composite shows a high western roof close to 10 m and the long 7 m cottage ridge. The entire row is offset from this survey in the map. The model keeps the street alignment of w3997874 and the mapped floor plan except at the overhanging corner.",
+    "Repeated street and 4× views on 31 December 2026 led to a lower pair of dormers, a shallower brick arch, changes to the board fence and planting and a clear view of the street plate. The sightline from the club corner now passes below the overhang. Roof returns and garden depths are less certain than the public faces.",
+    "The small plate faces Derby Street. Its lettering is inferred from the position. Thresholds, chimney pots, rear roofs, cutaway dimensions and the position of the shaded private entrance are estimates. Tree species follow the street appraisal. Crown spread and the wheeled bin position are approximate. The 2008 sale board was temporary."
+  ]
+}
