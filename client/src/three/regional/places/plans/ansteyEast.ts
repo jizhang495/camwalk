@@ -56,7 +56,7 @@ export const ansteyEastGround = new Map<string, OpenFloor>([
 ])
 
 export default {
-  bounds: [-722, 3344, -641, 3432],
+  bounds: [-709, 3360, -674, 3399],
   homes: [...ansteyEastGround.keys()],
   // The lower return behind the tall barn reaches a separate map cell.
   solids: [['rear-wing', walls(old, wing), 4.786]],
