@@ -66,6 +66,8 @@ Keep the measured slopes, eaves and ridges. Match the surface to a photograph an
 | `concrete` | `concreteTile:#766a62` | Larger interlocking tiles in straight columns |
 | `pantile` | `pantile:#ffac7a` | Rounded rolls running down to the gutter |
 
+For a close-cut thatched roof use `thatch:#61584d` on Kit triangles. The tint sets the average colour. Run U along the eaves and V up the slope in metres. The [shared grain](../../client/src/three/thatch.ts) supplies short straw ends and weathered tufts. Model the depth of the eaves, the profile of the ridge and its decorative spars separately.
+
 For weathered plain tiles on bespoke slopes, use `agedClay` for varied firing or `mossyClay` for visible green growth. Both share the aggregate maps. Lay out UVs in metres up from the eaves. Use a multiplier in direct Kit calls and a target colour in [`coat()`](../../client/src/three/regional/homeFinish.ts). The single-building GLB export keeps the mean colour of procedural tiles.
 
 The home painter models pantile rolls on small, low roofs up close. For bespoke eaves use `pantileUV` in [placeParts.ts](../../client/src/three/regional/placeParts.ts) to align each column of the scan with a modelled roll. Review clay and concrete courses in the walk.

@@ -3,6 +3,7 @@ import { paintedPanels } from './KingStreetArt'
 import { xuMosaic } from './XuPaths'
 import { releaseSurfaceWear, shelter, useStreetLevel, wallWear } from './surfaceWear'
 import { releaseWeatheredOak, weatheredOak } from './weatheredOak'
+import { thatch, thatchMap } from './thatch'
 import { RGBELoader } from 'three/examples/jsm/loaders/RGBELoader.js'
 import {
   applyPhotoCrop,
@@ -697,6 +698,10 @@ export function acceptsVertexLight(mat: T.MeshStandardMaterial) {
 export function surface(name: string, instanced = false): T.Material {
   if (isTiledRoof(name)) return tiledRoof(name)
   if (name === 'weatheredOak' && !instanced) return weatheredOak()
+  if (name === 'thatch' && !instanced) {
+    if (!maps.has(name)) maps.set(name, thatchMap())
+    return thatch(new ScanMaterial({ normalMap: maps.get(name) }))
+  }
   if (name === 'bark') {
     const colour = maps.get(barkFiles[0])
     // The loader's single brown fallback texel is for the instanced trees.
