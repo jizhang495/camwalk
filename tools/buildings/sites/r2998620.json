@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "The Belvedere, railway elevation",
+      "source": "https://www.geograph.org.uk/photo/7358819",
+      "windows": "Hugh Venables, 19 September 2022, looking south from the Hills Road end of the guided busway. The buff block has three rows of tall glazed pairs with dark shallow guards, narrower recessed windows and brown vertical piers. A pale horizontal band separates dark openings below. The roof terrace has slender metal uprights. A lower buff range leads to shorter red brick blocks with grey roof rooms."
+    },
+    {
+      "name": "The Belvedere, tower and courtyard",
+      "source": "https://media.onthemarket.com/properties/7671051/1146461236/document-0.pdf",
+      "windows": "Tylers, 2019. Balconies with projecting glass guards look into a triangular garden. Retain the courtyard glazing, the round lantern at the north corner and the separate Homerton Street lobby."
+    }
+  ],
+  "assessment": { "exterior": "detailed", "interior": "none", "materials": "customised" },
+  "lastVerified": "2026-12-31",
+  "issues": [
+    "The original railway wing had the same six levels and projecting white balcony slabs throughout. The Environment Agency TL4555 1 m surface and terrain models show roofs at about 17–18 m, 15 m and 12 m. The step positions near the ends of edges 24 and 26 are estimates within the mapped relation. The extent of the lower red brick range is clearer in the height survey than in the photograph.",
+    "The window groups closest to Hills Road, depth of the screened base, roof guard, colours and return openings are estimates. The courtyard and private apartments remain closed. The temporary lane closure in the 2022 photograph has ended.",
+    "The facade contractor records replacement cladding on the penthouse and roof pod at https://www.scfacades.co.uk/BelvedereEstate. The Growth Committee minutes of 11 March 2026 record the remediation at https://cambridgeshirepeterborough-ca.moderngov.co.uk/documents/g619/Public%20minutes%2011th-Mar-2026%2010.00%20Growth%20Committee.pdf#page=6. The existing tower silhouette is retained. The latest finish is uncertain."
+  ]
+}

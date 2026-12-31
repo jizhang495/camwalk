@@ -27,6 +27,16 @@ export const stationTracks = new Set([
   'w692798717',
   'w692798716',
   'w692798715',
+  // Hills Road bridge and its southern approach, Geograph 7171006, 17 April 2022.
+  'w208455508',
+  'w208455509',
+  'w208455521',
+  'w208455522',
+  'w311689657',
+  'w311689660',
+  'w707026741',
+  'w1196414284',
+  'w1196414285',
 ])
 
 export function stationRails(
