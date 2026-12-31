@@ -6,19 +6,27 @@ import { paintBlockPlan } from './homeBlockPaint'
 import { blockPlans } from './homeBlockPlan'
 
 // Keep the fitted roof, returns, adjoining walls and collision outline from
-// the street study. Only the near view needs an opening into the display.
-export function shopFront(k: Kit, site: Feature, edge: number, head: number, paint: (k: Kit, s: Site) => void) {
+// the street study. For a corner, draw the named sides in the coordinates
+// of the first one. Only the close view needs holes into the display.
+export function shopFront(
+  k: Kit,
+  site: Feature,
+  edge: number | readonly [number, ...number[]],
+  head: number,
+  paint: (k: Kit, s: Site) => void
+) {
   const plan = blockPlans.get(site.id)!
   if (plan.far) {
     paintBlockPlan(k, plan)
     return true
   }
+  const edges = typeof edge === 'number' ? [edge] : edge
   const [main, ...rest] = plan.volumes
   const walls = main.walls.map((w) =>
-    w.source.includes(edge) ? { ...w, foot: head, openings: [], patches: [] } : w
+    w.source.some((index) => edges.includes(index)) ? { ...w, foot: head, openings: [], patches: [] } : w
   )
   paintBlockPlan(k, { ...plan, volumes: [{ ...main, walls }, ...rest] })
-  onFront(k, site, edge, (s) => paint(k, s))
+  onFront(k, site, edges[0], (s) => paint(k, s))
   return true
 }
 

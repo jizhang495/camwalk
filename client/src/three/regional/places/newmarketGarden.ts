@@ -37,9 +37,11 @@ function bed(k: Kit, x: number, z: number, w: number, d: number) {
       const a = (i * Math.PI) / 9
       return at(x + w * r * Math.cos(a), z + d * r * Math.sin(a))
     })
-  pave(k, edge(1), -0.017, 'matte:#6d6253')
-  pave(k, edge(0.955), -0.009, 'matte:#4c402e')
-  for (let i = 0; i < 14; i++) {
+  pave(k, edge(1), -0.024, 'metal:#746c59')
+  pave(k, edge(0.978), -0.018, 'matte:#aca08a')
+  pave(k, edge(0.936), -0.011, 'metal:#655e4d')
+  pave(k, edge(0.915), -0.005, 'matte:#4c402e')
+  for (let i = 0; i < 17; i++) {
     const a = i * 2.38,
       r = i % 2 ? 0.75 : 0.53
     stand(k, at(x + w * r * Math.cos(a), z + d * r * Math.sin(a)), yaw, () => {
@@ -74,8 +76,8 @@ export default {
       -0.033,
       'asphalt:#b8a895'
     )
-    bed(k, 0.802, 6.628, 1.879, 2.308)
-    bed(k, 6.233, 7.108, 1.69, 1.709)
+    bed(k, 0.488, 6.534, 2.426, 2.291)
+    bed(k, 6.621, 7.371, 1.917, 2.043)
     bed(k, 10.691, 5.623, 1.714, 1.166)
     yield
     for (const [x, z, a] of benches) stand(k, at(x, z), yaw + a, () => bench(k))
@@ -86,10 +88,10 @@ export default {
         k.box(0, 1.22, 0, 0.532, 0.044, 0.042, dark)
       })
     stand(k, lamp, yaw, () => {
-      k.cyl(0, 2.237, 0, 0.05, 0.079, 4.686, dark, 9)
-      for (const s of [-1, 1]) k.rod(0, 4.494, 0, s * 0.223, 5.042, 0, 0.022, dark, 7)
-      k.cyl(0, 5.066, 0, 0.272, 0.26, 0.066, dark, 10)
-      k.cyl(0, 5.022, 0, 0.237, 0.176, 0.031, lampGlass, 10)
+      k.cyl(0, 1.366, 0, 0.041, 0.063, 2.86, dark, 9)
+      for (const s of [-1, 1]) k.rod(0, 2.755, 0, s * 0.166, 3.182, 0, 0.016, dark, 7)
+      k.cyl(0, 3.206, 0, 0.209, 0.205, 0.058, dark, 10)
+      k.cyl(0, 3.164, 0, 0.186, 0.123, 0.031, lampGlass, 10)
     })
   },
 } satisfies Place

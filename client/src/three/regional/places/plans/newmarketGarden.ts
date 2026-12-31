@@ -10,11 +10,11 @@ const c = Math.cos(yaw),
   s = Math.sin(yaw)
 export const at = (x: number, z: number): Vec2 => [1908.8 + x * c + z * s, -654.3 - x * s + z * c]
 export const benches = [
-  [1.223, 9.424, 0.076],
-  [5.917, 9.488, 0.161],
+  [0.103, 9.439, -0.478],
+  [6.32, 9.979, 0.439],
 ] as const
 export const tables = [2.126, 7.06, 9.161, 11.179, 13.189]
-export const lamp = at(3.78, 8.929)
+export const lamp = at(3.731, 9.251)
 export const saplings: Vec2[] = [at(0.856, 7.124), at(0.648, 4.966), at(5.642, 7.513), at(10.223, 5.982)]
 
 type Solid = [string, Quad, number]
@@ -28,7 +28,7 @@ export default {
     'Betula',
   ]),
   solids: [
-    ['light', post(lamp, 0.119), 5.127],
+    ['light', post(lamp, 0.119), 3.235],
     ...benches.map(([x, z, a], i): Solid => ['seat-' + i, plot(at(x, z), yaw + a, 2.297, 0.509), 0.493]),
     ...tables.map((x, i): Solid => ['table-' + i, plot(at(x, 0.422), yaw, 1.715, 0.457), 0.773]),
   ],
