@@ -32,7 +32,7 @@ const office = 8.124,
   lobby = 10.991
 const eaves = 5.951,
   peak = 7.938
-const brick = { tint: 'mixedStock:#f9d4ce:#a48d76:1', scale: 1, gain: 1.027 }
+const brick = { tint: 'mixedStock:#ffefe1:#a18976:0.79', scale: 1, gain: 1.189 }
 const head = coat('gault:#9d7b5b:#ae967a:1')
 const bands: [number, typeof brick][] = [[10, brick]]
 
@@ -64,15 +64,15 @@ function officeLight(k: Kit, o: Opening) {
     back = -deep - 0.282
   const l = x - w / 2,
     r = x + w / 2
-  sheet(k, l, r, low, top, back, upper ? '#6f7371' : '#3d474e')
+  sheet(k, l, r, low, top, back, upper ? '#99988c' : '#647073')
   for (const side of [-1, 1]) {
     k.box(x + (side * (w - 0.019)) / 2, y, back + 0.145, 0.019, top - low, 0.29, '#857f72')
     k.box(x, y + (side * (top - low - 0.019)) / 2, back + 0.145, w, 0.019, 0.29, '#9c9283')
   }
   const at = upper ? y + 0.041 * Math.sin(x * 4) : top - 0.196
-  k.box(x, (top + at) / 2, back + 0.075, w - 0.041, top - at, 0.018, upper ? '#e6d6b9' : '#a8a195')
+  k.box(x, (top + at) / 2, back + 0.075, w - 0.041, top - at, 0.018, upper ? '#ffebce' : '#c8c1af')
   k.box(x, at, back + 0.077, w - 0.039, 0.023, 0.031, '#787064')
-  sash(k, o, { frame: '#b6b0a4', lights: w > 0.6 ? 2 : 1, glass: clearPane })
+  sash(k, o, { frame: '#d0ccbf', lights: w > 0.6 ? 2 : 1, glass: clearPane })
   sill(k, o, '#6d655d', 0.073, 0.074, 0.067)
   upright(k, o)
 }
@@ -91,10 +91,10 @@ function front(k: Kit, s: Site) {
   const leaf = opening(5.813, 0.998, s.grade(5.813, 0) + 0.143, 2.638, 0.167)
   const windows = [...pair(1.823), ...pair(3.345), pair(5.813)[1]]
   wall(k, s, a, b, { tops: eaves, bands, ops: [...windows, leaf] }, (w) => {
-    flags(k, w, 0.664)
+    flags(k, w, 1.384)
     for (const o of windows) officeLight(k, o)
     upright(k, leaf)
-    door(k, leaf, { paint: '#55362b', frame: '#473229', over: 0.304, glass: 'glass:#463f3c' })
+    door(k, leaf, { paint: '#785041', frame: '#604337', over: 0.304, glass: 'glass:#463f3c' })
     k.box(5.217, 1.414, 0.027, 0.113, 0.286, 0.061, '#645d4d')
     k.box(5.217, 1.481, 0.062, 0.081, 0.076, 0.016, '#3b3530')
     k.box(0.798, 3.394, 0.073, 0.178, 0.217, 0.148, '#5f5145')
