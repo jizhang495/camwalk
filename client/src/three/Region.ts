@@ -172,13 +172,19 @@ function ribbon(k: Kit, { f, index, rail, start }: Span) {
         band(r - 0.025, r + 0.025, 0.001, 'marking:#d7b653', 0, limit)
       }
   } else if (dashed && f.tags.lane_markings !== 'no') {
+    // The short worn runs on Broadway and by Lacies Farm are still
+    // visible in the 2026 views cited in their street studies.
+    const worn =
+      (f.id === 'w4159702' && index >= 2 && index <= 7) ||
+      (f.id === 'w4159701' && index >= 5 && index <= 8)
     repeat(6, 1.985, 1.86, (s, t) => {
       // The kerb island at Old Field has tapered lines instead of centre dashes.
       const at = start + s * d
       if (f.id === oldFieldPaint.road && at >= oldFieldPaint.from && at < oldFieldPaint.to) return
       // The parked row opposite Clare Road and the approach to its crossing.
       if (f.id === 'w44960951' && ((index === 3 && s * d > d - 18) || (index === 4 && s * d < 87))) return
-      band(-0.055, 0.055, y + 0.006, 'marking:#d9d7c7', s, t)
+      if (worn) band(-0.039, 0.039, y + 0.006, 'marking:#8d8c82', s, t)
+      else band(-0.055, 0.055, y + 0.006, 'marking:#d9d7c7', s, t)
     })
   }
   // Drop the pavement at junctions. Keep separately modelled approaches

@@ -5,7 +5,8 @@ import type { Kit } from '../../kit'
 import { panel } from '../../wallPanel'
 import type { Place } from '../placePainters'
 import { along, gravelUV, pave, sheet, shrub, type P3 } from '../placeParts'
-import { rail } from './plans/grantchesterLacies'
+import { beside, thicket, tuft } from '../ruralParts'
+import { hedges, rail } from './plans/grantchesterLacies'
 
 // Lacies Farm, looking across Coton Road from Bridle Way, 28 April 2026.
 // https://www.geograph.org.uk/photo/8306521. The small black shed follows
@@ -30,7 +31,7 @@ function cartShed(k: Kit, { points: p }: Feature) {
       k.box(0.04, 1.07, 0.031, 0.08, 2.3, 0.051, edge)
       k.box(w / 2, height - 0.024, 0.059, w + 0.08, 0.082, 0.137, edge)
     })
-  shedRoof(k, [p[3], p[0], p[1], p[2]], height, 1.59, 'agedClay:#a85f40', tar, '#755342')
+  shedRoof(k, [p[3], p[0], p[1], p[2]], height, 1.59, 'agedClay:#875841', tar, '#755342')
 }
 
 // Close the farm bays behind the reveal. The boards stop above a deep
@@ -131,8 +132,19 @@ function* paint(k: Kit) {
     for (const y of [0.41, 0.94]) k.box(0, y, 0.067, w + 0.007, 0.104, 0.045, 'weatheredOak:#875d41')
   })
   yield
-  for (let i = 0; i < 9; i++) {
-    shrub(k, -1969.8 + i * 2.05, 2471.42 + i * 0.79, 1.067 + (i % 3) * 0.125, i % 2 ? '#7f6348' : '#68703e')
+  for (const line of hedges) {
+    thicket(k, line, 1.05, 1.14, { rough: 0.038, sprays: 1.75, size: 0.76 })
+    yield
+  }
+  for (const s of [2.65, 5.21, 6.08, 7.56, 10.08, 10.8, 11.4, 14.38, 16.19, 18.3]) {
+    const { x, z } = beside(rail, s, -0.86 + 0.38 * Math.sin(s))
+    shrub(k, x, z, 1.17 + 0.28 * Math.cos(s * 1.52), s < 9 ? '#875e40' : '#68703e')
+  }
+  yield
+  for (let i = 0; i < 112; i++) {
+    const { x, z } = beside(rail, 0.184 * i, 0.39 + 0.42 * Math.sin(8.71 * i))
+    tuft(k, x, z, 0.29 + 0.124 * Math.cos(8.227 * i), i % 4 ? '#8d974f' : '#a5aa5b')
+    if (i % 40 === 39) yield
   }
 }
 
