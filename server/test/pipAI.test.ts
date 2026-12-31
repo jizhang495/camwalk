@@ -3,6 +3,7 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test, type TestContext } from 'node:test'
+import { shortcuts } from '@camwalk/shared/controls'
 import {
   askPip,
   configurePipKey,
@@ -137,6 +138,7 @@ test('Pip grounds a brief text reply without elevating camera labels or player c
   assert.equal(body.store, false)
   assert.ok(body.max_output_tokens <= 200)
   assert.equal(body.tools, undefined)
+  for (const [key, action] of shortcuts) assert.ok(body.instructions.includes(`${key} — ${action}`))
   assert.ok(!body.instructions.includes(injection))
   const input = JSON.parse(body.input)
   assert.deepEqual(input.view, context.view)
@@ -160,6 +162,8 @@ test('Pip updates a bounded summary in the same call, keeping recent questions a
   assert.equal(requests.length, 1)
   const body = await requests[0].json()
   assert.equal(body.text.format.type, 'json_schema')
+  assert.equal(body.tools, undefined)
+  for (const [key, action] of shortcuts) assert.ok(body.instructions.includes(`${key} — ${action}`))
   assert.equal(body.store, false)
   const input = JSON.parse(body.input)
   assert.equal(input.earlier.length, 5)
