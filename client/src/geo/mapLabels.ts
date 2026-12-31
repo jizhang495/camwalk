@@ -49,6 +49,9 @@ export const addressLabels: Record<string, string> = {
   'The Red Lion, Grantchester': '33 High Street, Grantchester',
   'The Blue Ball Inn, Grantchester': '57 Broadway, Grantchester',
   'The Orchard Tea Garden': '47 Mill Way, Grantchester',
+  'The Meadow Lark': '22 Church Lane, Trumpington',
+  'Coton Countryside Reserve': 'Grass path east of the M11',
+  'The Perse Sports Centre': 'Long Road · Exterior only',
   'Downing Site': 'University of Cambridge · Downing Street entrance',
   'Social Anthropology': 'Main entrance · Free School Lane',
   'The Anchor': 'Silver Street · Riverside entrance',
@@ -164,6 +167,7 @@ const overrides: Record<string, Category> = {
   'The Red Lion, Grantchester': 'Food',
   'The Blue Ball Inn, Grantchester': 'Food',
   'The Orchard Tea Garden': 'Food',
+  'The Meadow Lark': 'Food',
   'St Andrew and St Mary (Grantchester Parish Church)': 'Sights',
   'Grantchester Meadows walk': 'Sights',
   'Chesterton Tower': 'Sights',
@@ -321,6 +325,7 @@ const overviewPins: Record<string, string> = {
   Trumpington: 'Trumpington',
   'Fen Ditton': 'Fen Ditton',
   'Grantchester Meadows walk': 'Meadows walk',
+  'Coton Countryside Reserve': 'Coton reserve',
   'Girton College': 'Girton College',
   'Fitzwilliam College': 'Fitzwilliam College',
   'Chesterton Tower': 'Chesterton Tower',
@@ -571,6 +576,7 @@ export function annotations(
       const green =
         t.leisure === 'park' ||
         t.leisure === 'garden' ||
+        t.leisure === 'nature_reserve' ||
         name === 'Coe Fen' ||
         name === 'Grantchester Meadows walk'
       const transit = t.railway === 'station'

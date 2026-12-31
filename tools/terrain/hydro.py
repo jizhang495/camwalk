@@ -39,8 +39,8 @@ def channel():
     region = json.loads((GEO / 'region.json').read_text(encoding='utf-8'))
     water = {f['id']: shapely.Polygon(f['points'], f.get('holes')) for f in city['water']
              if f['tags'].get('water') == 'river' or f['id'] == 'r1943297'}
-    # Open side channels share a continuous level and cut with the upper Cam.
-    branches = {'w875453633', 'w519411703', 'w384209892'}
+    # Open side channels and the Byron's Pool weir share the upper Cam cut.
+    branches = {'w875453633', 'w519411703', 'w384209892', 'w235466987'}
     water.update({r.split(' ')[0]: regional(r) for r in region['water']
                   if r.split(' ')[0] in branches or region['properties'][int(r.split(' ')[1])].get('water') == 'river'})
     # As in client/src/geo/region.ts, match both end points and the

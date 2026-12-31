@@ -45,6 +45,8 @@ const regionAliases: Record<string, string[]> = {
   'The Centre for Computing History': ['Computer museum', 'Computing museum', 'Center for Computing History'],
   'The Grafton': ['Grafton Centre', 'Grafton shopping centre'],
   'West Hub': ['West Cambridge', 'West Cambridge Hub'],
+  'Coton Countryside Reserve': ['Coton Reserve', 'Coton Countryside Reserve east'],
+  'The Perse Sports Centre': ['Perse Sports Centre, Long Road', 'Perse swimming pool'],
   Grantchester: ['Grantchester village', ...highStreetAliases('Grantchester')],
   Trumpington: ['Trumpington village', ...highStreetAliases('Trumpington')],
   // Fen Ditton High Street is already the full road name on w3702267.

@@ -87,7 +87,9 @@ test('Map context stays outside the playable area and joins regional roads at th
     'Huntingdon Road',
     'Newmarket Road',
     'Cherry Hinton Road',
-    'Trumpington Road',
+    // Trumpington Road now continues into the village inside the playable area.
+    'Shelford Road',
+    'Hills Road',
     'Madingley Road',
   ]) {
     assert.ok(

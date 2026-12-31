@@ -53,6 +53,7 @@ w501347128 w576816647 w1064052676 n573566827
 n3415747518 n12673949098 w28629451 w135859534 w143755559
 w674380818 w860708398 w626624817 w132852503
 n23721489 n3357906643 n18352150 n21139880 n1993437425 n21139878 n21449692
+w1112317383 w1320049449
 """.split())
 # Keep arrival and sightline separate. A footprint centroid can be in a
 # courtyard or behind the entrance. The Bridge of Sighs is viewed from
@@ -68,10 +69,16 @@ approaches = {
     'w166274632': ([164.08, 400.99], [152, 410.5]),
     'w576816647': ([-126.65, -450.8], [-114.45, -488.9]),
     'w674380818': ([2369, 801], [2377, 770]),
+    # D03/F020 Coton Countryside Reserve. Follow the grass path w27812050
+    # east of the motorway towards the junction with w1215537394.
+    'w1112317383': ([-2713.5, 144.3], [-2674.3, 164.4]),
     # High Street east pavement, looking towards the Green Man junction.
     'n23721489': ([-1531.6, 2731], [-1541, 2680]),
     # D05/B812 Trumpington. West pavement of High Street w45132758 facing Whitlocks.
     'n3357906643': ([-332.5, 3340.5], [-382.5, 3318.3]),
+    # D06/B784-01 The Perse Sports Centre. Use the public Long Road path
+    # w215386040 outside the school. See https://sportscentre.perse.co.uk/contact-us/
+    'w1320049449': ([1347, 2758.6], [1315.5, 2696.9]),
     # D08/B237 Fen Ditton. Look along High Street from footway w98957831
     # inside the crossroads. The opposite pavement is beyond the boundary.
     'n18352150': ([3811.4, -1823.2], [3778.3, -1831.3]),
@@ -210,6 +217,12 @@ def add(layer, uid, t, shape, keys):
         return
     if layer == 'roads' and uid in ('w3875326', 'w3875506'):
         shape = riverside(uid, shape)
+    if layer == 'buildings' and uid == 'w131219856':
+        # At the service court in Chesterton (B125), nearest-decimetre
+        # rounding cuts into w128399150. Round the north corner of the
+        # garages inwards by one grid step to retain the surveyed gap.
+        shape = s.Polygon([(x, -2706.4 if (x, z) == (2112.1, -2706.5) else z)
+                           for x, z in shape.exterior.coords], shape.interiors)
     if layer == 'water' and uid == 'w5235326':
         # Continue the pond to the eastern abutment of Mill Way w4159691.
         # Estimate contact from the brick wall in Geograph 6797797.
@@ -285,6 +298,10 @@ for line in args.raw.open(encoding='utf8'):
             collect('buildings', uid, t, poly, 'name building building:levels height building:material roof:shape')
     elif t.get('natural') == 'water' or t.get('waterway') == 'riverbank':
         collect('water', uid, t, poly, 'name water natural')
+    elif uid == 'w235466987' and t.get('waterway') == 'weir':
+        # Byron's Pool. Keep the mapped spillway in the channel so the
+        # sloping concrete sill has no walkable grass or bank beneath it.
+        collect('water', uid, t, poly, 'waterway')
     elif (t.get('landuse') in ('grass','meadow','farmland','forest','recreation_ground','allotments','village_green','cemetery','orchard')
           or t.get('leisure') in ('park','garden','pitch','nature_reserve','golf_course','common')
           or t.get('natural') in ('wood','grassland','scrub','heath','wetland') or t.get('amenity')=='grave_yard'):
