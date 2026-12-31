@@ -1,0 +1,20 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "61 High Street",
+      "address": "61 High Street, Grantchester, Cambridge CB3 9NF",
+      "source": "https://www.geograph.org.uk/photo/8376621",
+      "windows": "John Sutton, 3 August 2026. Pale plaster and a door with a low arch adjoin the ochre gable with two small shields. A grey canopy covers the frame below them. The paired window above, side elevation and exposed thatch are clearer in Mr Ignavy's 26 December 2025 photograph. https://www.geograph.org.uk/photo/8219397"
+    }
+  ],
+  "issues": [
+    "Chris's 11 August 2023 photograph shows blue-green and charcoal sheeting on the thatch. The turquoise cover remains visible in December 2025 and August 2026. The later state of the charcoal patch and any subsequent repairs are uncertain. The earlier view supplies the lower panels and door details hidden by a van in 2026. https://www.geograph.org.uk/photo/7565259",
+    "The Environment Agency 1 m returns suggest two ridges near 7 m with low eaves towards the back. The model follows the mapped walls. The rear windows, canopy depth, shield details, roof folds, garden planting and chimney dimensions are estimates. The private house has no public entrance or interior in play."
+  ]
+}

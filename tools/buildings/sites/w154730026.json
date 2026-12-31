@@ -1,0 +1,21 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "The Green Man",
+      "address": "59 High Street, Grantchester, Cambridge CB3 9NF",
+      "source": "https://www.thegrantchestergreenman.com/contact-us/",
+      "windows": "John Sutton, 3 August 2026. White pairs of round heads with a square light to each side, beneath the long slate porch. The dark entrance stands back under a dormer. The pub name and a tree are painted high on the north gable. Mr Ignavy's 26 December 2025 view shows the lower south gable and side noticeboard through bare branches. https://www.geograph.org.uk/photo/8376621 https://www.geograph.org.uk/photo/8219397"
+    }
+  ],
+  "issues": [
+    "The 2022 Star Pubs plan predates the 2023 reopening. CAMRA records the L-shaped bar, oak beams, log burner and snug on the left and dining room on the right. The operator still lists the pub and its events in 2026. Interior furnishings, lighting, counter dimensions and colours are estimates. The public rooms can be seen through the glass. The door stays closed in play. https://camra.org.uk/pubs/green-man-grantchester-131500 https://www.thegrantchestergreenman.com/events-and-parties/ https://www.starpubs.co.uk/-/media/project/starpubs/pubs/2302381101-green-man-cambridge/documents/i4s_green-man-v2.pdf#page=6",
+    "The Environment Agency 1 m returns suggest ridges of roughly 7, 5.6 and 6 m from north to south. Their plan differs by a few metres from the mapped walls. The model follows the game footprint and the higher centre ridge in the August photograph. Upper and rear windows, stacks and the porch depth are estimates. The hanging sign is supported from the porch to keep the mapped lane clear. Painted trees and menu boards are simplified.",
+    "The circular seat at n3908795056 is visible in August 2026 and absent in December 2025. Kerbs, crown spread, lane widths, planting and the positions of the tables are estimates."
+  ]
+}
