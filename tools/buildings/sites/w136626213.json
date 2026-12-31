@@ -1,0 +1,20 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "145 Victoria Road",
+      "address": "145 Victoria Road, Cambridge CB4 3BU",
+      "source": "https://www.rightmove.co.uk/house-prices/details/134a268b-e497-4621-b639-e287b418a052",
+      "windows": "The residential front in the sale photograph has a dark green door with a toplight, a pale canted bay, a small window over the door and a paired upper window beside it. The existing model has all of these and has been retained."
+    }
+  ],
+  "issues": [
+    "The 2014 council photograph places this house immediately west of both commercial units. The mapping of the tattoo studio appears one plot out. The studio identifies its premises at No. 143, on the adjoining outline w136626214. https://democracy.cambridge.gov.uk/documents/s26475/Local%20Centres%20Appendix%20B...pdf#page=29 https://victoriaroadtattoo.wordpress.com/about/",
+    "The sale image is undated. The old climbers, garden tree and hedge may have changed. The house remains private."
+  ]
+}

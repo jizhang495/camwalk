@@ -27,8 +27,9 @@ import type { StreetStudy } from '../streetStudies'
 // Measured: eaves, ridges, flat parts and the plan of the roofs, from the Environment
 // Agency 1 m height survey flown on 11 December 2019.
 //
-// Estimates: windows of Victoria Road Stores to the main road, all backs, and the walls of
-// Peter Maitland Court to its yard. Signs are left blank, as no photograph is recent enough.
+// Five front sashes and two separate premises at Nos. 141 and 143 Victoria Road.
+// See w136626214 for shopfronts, references and remaining uncertainties. All
+// backs and the walls of Peter Maitland Court to its yard are estimates.
 const stretten = 'w4076011'
 const gault = 'gault:#a3916d',
   stone = 'render:#e6e1d5',
@@ -195,11 +196,17 @@ export default {
         frame: white,
         walls: {
           0: ['......www', '.........'],
-          1: ['wWWw', 'XXXd'],
+          1: ['wwwww', '.....'],
           3: ['w.w', '...'],
           4: ['w', 'G'],
         },
-        widths: { 1: [1, 1, 1, 0.5] },
+        widths: { 1: [3.39, 2.475, 2.464, 2.251, 2.26] },
+        displayWindows: { 1: [0.02, 3.08] },
+        stacks: [
+          [1.06, 2.1, 2],
+          [9.73, 4.7, 6],
+        ],
+        stackWall: gault,
         sizes: { w: [0.95, 1.6, 1], W: [1.5, 1.6, 2] },
         usual: ['.'],
         canopy: 'none',

@@ -297,6 +297,7 @@ const overrides: Record<string, Category> = {
   'Old Cavendish Laboratory': 'Sights',
   'Lloyds Bank': 'Services',
   'Cambridge University Press Bookshop': 'Shops',
+  'Victoria Stores and Victoria Road Tattoo': 'Shops',
   'Sidney Sussex College': 'Colleges',
 }
 export function kind(name: string): Category {

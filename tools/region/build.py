@@ -300,6 +300,12 @@ for line in args.raw.open(encoding='utf8'):
     # the building type and drop the former operator's label (25/00417/CL2PD).
     if uid == 'w27925538' and t.get('name') == 'Apple Grove Care Home':
         del t['name']
+    # Both Victoria Road shops (141 and 143) share the corner building
+    # w136626214. The council's Local Centres Appendix B, p.29, shows the
+    # house with a bay immediately west. See the two site records.
+    if uid == 'w136626213' and t.get('name') == 'Victoria Road Tattoo' and t.get('building') == 'commercial':
+        del t['name']
+        t['building'] = 'house'
     poly = s.Polygon(p, holes)
     if uid in targets:
         places[uid] = (poly, t)
