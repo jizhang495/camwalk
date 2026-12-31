@@ -1,0 +1,17 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/2510e939-16bb-4995-af94-835cca552165",
+      "description": "Rightmove archive for 10 Highworth Avenue, listed November 2017. Exposure date unstated. The right edge of the pair appears at the left of the frame. A green door, flat hood, leaded light and brick return are visible."
+    }
+  ],
+  "issues": [
+    "12–14 Highworth Avenue now read as two homes behind short gardens on the footway. The Environment Agency 2022 samples are 5.1 m and 7.3 m. The roof, the front of the far half, the bays and the heights of the rear wings are estimates. A matched view along the pair is still needed."
+  ]
+}

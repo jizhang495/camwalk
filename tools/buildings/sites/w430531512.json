@@ -1,0 +1,17 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/26b21366-9d78-416f-97da-4e7284192901",
+      "description": "Rightmove archive for 17 Highworth Avenue, listed September 2021 to May 2022. The image has conflicting 2016 and 2021 metadata. The gabled pair opposite provides a local scale for hedges and bays. This façade is not in the photograph."
+    }
+  ],
+  "issues": [
+    "The western half of the hipped pair has a lower garden border and a darker door. The Environment Agency 2022 samples are 6.1 m and 8.3 m. The eaves are averaged with the other half. The bay shape and the extent of the drive are estimated from the street."
+  ]
+}

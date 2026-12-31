@@ -1,0 +1,17 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/26b21366-9d78-416f-97da-4e7284192901",
+      "description": "Rightmove archive for 17 Highworth Avenue, listed September 2021 to May 2022. The image has conflicting 2016 and 2021 metadata. The adjoining home at the left has a dark cornice, dark mullions, two roof lights and timber uprights in its gable."
+    }
+  ],
+  "issues": [
+    "The two adjoining houses share a single hipped roof. A wide square bay stands under timber framing beside a tall hedge. The Environment Agency 2022 returns both read 8.3 m. This agrees with the crest only. The eaves are estimated from the image. The hedge conceals the door and the backs are unseen."
+  ]
+}

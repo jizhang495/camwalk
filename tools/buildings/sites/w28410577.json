@@ -1,0 +1,17 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/d3fc4d3f-2c82-4f4c-8d06-bb3cc6a3aabb",
+      "description": "Rightmove archive for 35 Highworth Avenue, listed June 2022 to November 2022. Exposure date unstated. Low slate slope, two roof lights, two chimney stacks, timber porch framing, green gate and a planted forecourt."
+    }
+  ],
+  "issues": [
+    "A low brick front and deep canopy face the garden. The front slope has two small roof lights. The Environment Agency 2022 samples are 5.0 m and 7.8 m. The photographed canopy comes well below the height returns. Its level is estimated from the doorway, with a steeper slope behind it. The garden and rear elevation are simplified."
+  ]
+}

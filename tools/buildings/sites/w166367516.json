@@ -1,0 +1,21 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/be39ec0a-45f9-4da6-b6ce-5555eec64ccb",
+      "description": "Rightmove archive for 36 Highworth Avenue, listed April 2015 to July 2015. Exposure date unstated. The short slate slope and white wall are visible to the right of the gable."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/81d39c4e-7b93-4ad5-a787-a252deb7ef33",
+      "description": "Rightmove archive for 34 Highworth Avenue, listed December 2022 to March 2023. Exposure date unstated. A garden elevation of the brick extension with a shallow canted window below a gable."
+    }
+  ],
+  "issues": [
+    "A bungalow has a light single-storey frontage and a longer red-brick rear wing under a pitched roof. The Environment Agency 2022 samples are 3.5 m and 5.2 m. The street door and driveway are estimates. The return window is simplified and the private garden is not modelled in detail."
+  ]
+}

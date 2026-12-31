@@ -1,0 +1,17 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/7609ef7f-96ff-40a7-9dbd-380f0c6ae39b",
+      "description": "Rightmove archive for 40 Highworth Avenue, listed March 2019 to August 2019. Exposure date unstated. A distant gable and upper light appear across the street. The rest is concealed by the nearer roofs and trees."
+    }
+  ],
+  "issues": [
+    "A narrow painted detached house now stands between a garage wing and a long setback. The Environment Agency 2022 samples are 5.8 m and 7.2 m. Only the upper gable is visible across the road. The entrance position, garden edge and ground-floor bay are estimates."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/33cddadd-61be-4c89-b0f8-74d53c4bd293",
+      "description": "Rightmove exterior photograph 1 of 26 for 105 Milton Road, listed July 2025 to March 2026. The detached house and both halves of the adjacent pair are visible. The photography date is unstated."
+    },
+    {
+      "url": "https://www.greatercambridge.org.uk/news/milton-road-update-june-2024",
+      "description": "Greater Cambridge Partnership project update published 9 July 2024. Street and aerial views of the completed planting and the surrounding roofs. Exposure dates unstated."
+    }
+  ],
+  "issues": [
+    "The half beside the dark and white shop gables has a second white gable over its curved two-storey bay. It shares a roof with w176778428. The 2022 Environment Agency sample is 6.0 m and 8.3 m. The upper window over the door rests on a flared bracket. Its depth and the garden edge are estimates."
+  ]
+}

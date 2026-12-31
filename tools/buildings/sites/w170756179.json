@@ -1,0 +1,22 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/d3fc4d3f-2c82-4f4c-8d06-bb3cc6a3aabb",
+      "description": "Rightmove archive for 35 Highworth Avenue, listed June 2022 to November 2022. Exposure date unstated. The right side of the blue garage is at left. An upper room with blue casements is visible above it."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/65529a11-1ba2-4243-aca7-45dfed6d214e",
+      "date": "2017-03-15",
+      "description": "Rightmove archive for 33 Highworth Avenue, listed March 2017 to September 2017. Capture date from EXIF. A full front view with a single-storey side garage. It shows the main gable, low square bay, blue window frames and brick drive."
+    }
+  ],
+  "issues": [
+    "A white gable stands above a wide ground-floor bay. The newer view shows an upper room above the blue garage doors. The Environment Agency 2022 samples are 5.4 m and 7.0 m. The earlier image gives most of the dimensions. The extent of the later roof and the join with the gable are estimated."
+  ]
+}

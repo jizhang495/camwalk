@@ -1,0 +1,17 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/7609ef7f-96ff-40a7-9dbd-380f0c6ae39b",
+      "description": "Rightmove archive for 40 Highworth Avenue, listed March 2019 to August 2019. Exposure date unstated. Roof levels and finishes of the detached homes near the bend in the avenue. This view does not establish the subject façade."
+    }
+  ],
+  "issues": [
+    "The broad detached footprint has a hipped roof, central entrance and low planted edge. The Environment Agency 2022 samples are 6.7 m and 8.4 m. The twin lower bays, opening positions and brick finish are inferred. A direct view from the opposite pavement is still needed."
+  ]
+}

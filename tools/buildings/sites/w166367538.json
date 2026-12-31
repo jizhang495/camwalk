@@ -1,0 +1,17 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/be39ec0a-45f9-4da6-b6ce-5555eec64ccb",
+      "description": "Rightmove archive for 36 Highworth Avenue, listed April 2015 to July 2015. Exposure date unstated. A roughcast gable spans the entire front. It has one row of five small windows above the projecting bay."
+    }
+  ],
+  "issues": [
+    "The pale gable, central bay and gravel approach are distinct from the lower house alongside. The Environment Agency 2022 samples are 5.1 m and 6.5 m. The eaves are lowered to fit the visible gable. The roof pitch, side door, hedge and rear extension remain estimates."
+  ]
+}

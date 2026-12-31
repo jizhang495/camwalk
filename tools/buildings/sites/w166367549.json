@@ -1,0 +1,21 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/7609ef7f-96ff-40a7-9dbd-380f0c6ae39b",
+      "description": "Rightmove archive for 40 Highworth Avenue, listed March 2019 to August 2019. Exposure date unstated. Elevated rear exterior with an L of light brick, a hipped return, a glazed addition and a broad flat extension. The houses opposite fix the likely position."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/be39ec0a-45f9-4da6-b6ce-5555eec64ccb",
+      "description": "Rightmove archive for 36 Highworth Avenue, listed April 2015 to July 2015. Exposure date unstated. An adjacent low brick wall and flat roof appear at left beyond the white front gable."
+    }
+  ],
+  "issues": [
+    "Tall hipped wings and a low flat wing follow the deeply stepped outline. The glazed room sits in the internal corner. There is no height sample here. Roof levels, the exact address match, the unseen street entrance and the simplified shape of the conservatory are estimates."
+  ]
+}

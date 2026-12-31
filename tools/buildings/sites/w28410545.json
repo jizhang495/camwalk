@@ -1,0 +1,17 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/55b79b1c-6f24-412d-9fd6-10ce5068c24a",
+      "description": "Rightmove archive for 25 Highworth Avenue, listed August 2012 to November 2012. Exposure date unstated. Only the near return and dark eaves appear to the right of 25."
+    }
+  ],
+  "issues": [
+    "27–29 Highworth Avenue are a pair with two long wings behind a short shared main roof. The Environment Agency 2022 samples are 5.3 m and 7.6 m. Wall colours, doors and bays are estimated from the street. The property needs a direct view from across the avenue."
+  ]
+}

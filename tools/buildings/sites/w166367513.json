@@ -1,0 +1,22 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/88179114-341e-4e88-b863-09f50cb01f41",
+      "date": "2019-12-20",
+      "description": "Rightmove archive for 47 Highworth Avenue, listed January 2020 to December 2020. Capture date from EXIF. A projecting gable above a canted bay. A white entrance screen, low garage eaves, dormer and hedge extend to the left."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/7609ef7f-96ff-40a7-9dbd-380f0c6ae39b",
+      "description": "Rightmove archive for 40 Highworth Avenue, listed March 2019 to August 2019. Exposure date unstated. The pitched gable and lower slope appear in the distance beyond the hipped wing."
+    }
+  ],
+  "issues": [
+    "A rendered front with a broad projecting bay rises above a glazed entry and garage. There is no height sample. The width of the garage wing, the eaves and the rear wall are estimated. The dormer and glazed entrance are simplified."
+  ]
+}

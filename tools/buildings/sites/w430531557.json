@@ -1,0 +1,21 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/d3fc4d3f-2c82-4f4c-8d06-bb3cc6a3aabb",
+      "description": "Rightmove archive for 35 Highworth Avenue, listed June 2022 to November 2022. Exposure date unstated. The rounded bay just beyond the veranda has dark olive hanging tiles and fine horizontal courses."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/f3091c10-0126-41d9-b0cf-7fbc239170cd",
+      "description": "Rightmove archive for 41 Highworth Avenue, listed November 2020. Exposure date unstated. The upper part of the paired house appears to the left of the garage."
+    }
+  ],
+  "issues": [
+    "The first half of the tall pair beside the cottage has a curved green-grey tile apron and buff brick. The Environment Agency 2022 samples are 6.0 m and 8.5 m. The side and most of the ground floor are screened by planting. Door, lower bay and rear return positions are estimates."
+  ]
+}

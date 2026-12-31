@@ -1,0 +1,17 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/b5707ffc-d0b0-4520-85fa-b0850f4f4f65",
+      "description": "Rightmove archive for 18 Highworth Avenue, listed March 2021 to July 2021. Exposure date unstated. Both square bays and their low slate hips are visible. The nearer has red tile hanging, the farther a light rendered apron."
+    }
+  ],
+  "issues": [
+    "16–18 Highworth Avenue now have two floors beneath hipped slopes, roof lights and a common brick stack. A broad drive leads to the white door surround at 18. The Environment Agency 2022 samples are 6.5 m and 9.3 m. The sill heights, door surrounds, low rail and stepped rear additions are simplified."
+  ]
+}

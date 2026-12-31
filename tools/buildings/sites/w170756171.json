@@ -1,0 +1,21 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.pocock.co.uk/property/highworth-avenue-cambridge-cambridgeshire/",
+      "description": "Pocock & Shaw exterior of 9 Highworth Avenue. The listing on Rightmove was added on 20 August 2026. An undated photograph shows the block drive, close-boarded fence, tiled skirts and leaded top lights."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/24fd05c4-98f7-4b9b-8d59-f66acd13e248",
+      "description": "Rightmove archive for 7 Highworth Avenue, listed August 2023 to May 2024. Exposure date unstated. Gravel, paired projecting bays and yellow roughcast across the two homes."
+    }
+  ],
+  "issues": [
+    "7–9 Highworth Avenue now have separate homes with a shared hipped roof, central brick stack, cream casement frames and red tile skirts above the ground-floor bays. The block drive on the right follows the 2026 listing at 9. The Environment Agency 2022 samples are 5.6 m and 7.8 m. The side entrances, returns and rear additions are approximate. The temporary property board and parked cars are omitted."
+  ]
+}
