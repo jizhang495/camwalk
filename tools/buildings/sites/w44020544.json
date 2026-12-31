@@ -1,0 +1,39 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "landmark"
+  },
+  "frontages": [
+    {
+      "name": "Leper Chapel of St Mary Magdalene",
+      "address": "Newmarket Road, Cambridge CB5 8JJ",
+      "source": "https://cambridgeppf.org/leper-chapel/",
+      "windows": "The current garden photograph shows a high tiled nave, lower chancel, two south doors, narrow round-headed lights, mixed rubble and areas of brick repair. The approach crosses grass from the Chisholm Trail or follows steps and a path from Newmarket Road."
+    },
+    {
+      "name": "South doorway and north return",
+      "source": "https://www.cambridgeppf.org/wp-content/uploads/2025/07/leperchapelhistorybycortneygjesfjeldoctober22-compressed.pdf#page=21",
+      "windows": "Cortney Gjesfjeld’s 2019 photographs on pages 21–28 show chevrons above the shafted openings, curled iron straps, a lower side door and a bricked northern entrance. The west end has two oculi beneath a round-headed gable light. The plan on page 16 locates each opening."
+    },
+    {
+      "name": "East gable and visitor access",
+      "source": "https://cambridgeppf.org/step-free-access-at-the-leper-chapel/",
+      "windows": "The December 2026 update shows an east grille, patching along the gable, a carved horizontal band and a portable ramp inside the south doorway. The chapel usually stays closed outside special openings. The model keeps both south doors shut and omits the temporary coffee cart."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/2800130",
+      "photographer": "John Sutton",
+      "date": "2012-02-10",
+      "description": "From the south-west, showing all three gables and the closed doors. The more recent Cambridge Past, Present & Future photographs confirm the surviving details."
+    }
+  ],
+  "issues": [
+    "The original Romanesque treatment gave the chapel a hipped roof and large, repeated round-headed lights. The approach path ended at a blank wall. The new opening centres follow the photographed elevations and the south threshold meets w126619801.",
+    "The EA 1 m surface in TL4555 puts the ridge several metres farther east than the eight mapped corners. The model keeps the mapped plan. Roof pitches, string courses and carving are estimated from the photographs and height sections.",
+    "The hedge and planting on w1062471609 are approximate. The original steps w951297731, path and access restrictions remain in place."
+  ]
+}
