@@ -147,7 +147,8 @@ export function screen(k: Kit, x: number, y: number) {
 
 export function pipe(k: Kit, x: number, foot: number, top: number) {
   k.cyl(x, (top + foot) / 2, 0.115, 0.059, 0.059, top - foot, metal, 7)
-  for (const y of [1.06, 3.31, 5.49, top - 0.53]) k.box(x, y, 0.09, 0.15, 0.042, 0.19, metal)
+  for (const y of [1.06, 3.31, 5.49, top - 0.53])
+    if (y > foot && y < top) k.box(x, y, 0.09, 0.15, 0.042, 0.19, metal)
   k.box(x, top - 0.14, 0.115, 0.22, 0.33, 0.24, metal)
 }
 

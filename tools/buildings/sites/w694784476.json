@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "95 Barton Road",
+      "address": "95 Barton Road, Cambridge",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2020/P52720045.html",
+      "windows": "White multi-pane sashes across five bays and three paired lights in zinc-cheeked dormers. Narrow sidelights flank a timber door under a triangular pediment."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/2020/P52720045.html",
+      "date": "2020-05-27",
+      "description": "Cambridge 2000, view from across Barton Road. The replacement house has pale brick, a dark tiled hip and chimney stacks with corbelled caps. The return of the garage, raised beds, young trees and drive are in the foreground."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s37355/160837FUL%20-%2095%20Barton%20Road.pdf",
+      "description": "Cambridge City Council planning report 16/0837/FUL, sections 2, 8.8, 8.18 and 8.22. Main eaves 6.8 m, ridge 9.8 m and stacks around 11 m. A green roof covers the rear extension. A garage and studio at the north-east corner have a 5.75 m ridge. Side dormers include one obscure window on the west, condition 13."
+    },
+    {
+      "url": "https://www.cambridge.gov.uk/media/cugnpuhr/south-newnham-neighbourhood-plan-street-appraisal-area-b.pdf#page=9",
+      "description": "South Newnham street appraisal B records the house and the two-car garage under construction. The May 2020 view shows the finished frontage."
+    }
+  ],
+  "issues": [
+    "Dormer depth, the east return, the rear glazing, the other face of the garage and the planting are estimates. The December 2019 Environment Agency height survey locates the detached garage and low rear projection beyond the mapped rectangle.",
+    "Street-facing rooms and their fittings are illustrative. The house, garage and upper studio stay closed."
+  ],
+  "lastVerified": "2026-12-31"
+}

@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "89a Barton Road",
+      "address": "89a Barton Road, Cambridge",
+      "source": "https://www.nparchitects.co.uk/portfolios/89-barton-road-single-dwelling/",
+      "windows": "The green garage door and dark roof trim are visible beyond 89. Other openings are inferred."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.nparchitects.co.uk/portfolios/89-barton-road-single-dwelling/",
+      "date": "2017-07-02",
+      "description": "NP Architects, exterior photographs of the replacement house at 89. Its western neighbour is partly visible at right."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s21643/131360FUL%20planning%20report.pdf",
+      "description": "Cambridge planning report 13/1360/FUL, section 8.6. The height and scale of 89a are among the comparisons for the neighbouring replacement house."
+    }
+  ],
+  "issues": [
+    "Only the edge of the frontage appears in the photograph. The garage, main range, rear gable and low side projection follow the December 2019 Environment Agency height survey, fitted to the mapped outline. Openings and colours beyond the visible garage are estimates.",
+    "The house and garage stay private."
+  ],
+  "lastVerified": "2026-12-31"
+}
