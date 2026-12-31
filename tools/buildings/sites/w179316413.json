@@ -1,0 +1,40 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Boarded range south of the dovecote",
+      "source": "https://www.cowpergriffith.co.uk/anstey",
+      "windows": "The converted range has dark horizontal boards, short dark west windows and three inset rooflights on a pantiled pitch.",
+      "address": "Anstey Hall Barns, Trumpington"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=22",
+      "description": "The October 2025 draft appraisal §4.7.2 records the converted barns and the view from the west. Section 4.7.3 describes the farmhouse directly on the street."
+    },
+    {
+      "url": "https://www.theedkins.co.uk/jo/walks/listed/tradove.jpg",
+      "photographer": "Jo Edkins",
+      "date": "2019-04-18",
+      "description": "From the meadow. Two low pantiled ranges with black boarding flank the taller plastered dovecote. Its short gable and louvred vent emerge from a hipped skirt of darker tiles."
+    },
+    {
+      "url": "https://www.cowpergriffith.co.uk/anstey",
+      "description": "Cowper Griffith Architects, photographic gallery of the completed residential conversions. Views from the field and the inner courts show the different external wall finishes and retained pitched roofs."
+    },
+    {
+      "url": "https://assets.savills.com/properties/GBCARDCAD160302/CAD160302_CAD17000306.PDF#page=14",
+      "description": "The Cart Lodge description records a two-storey conversion with substantial ground-floor glazing towards the court."
+    }
+  ],
+  "issues": [
+    "The previous ordinary two-storey frontage obscured the contrast between the low boarded west wall and the taller timber courtyard side. Use the Environment Agency 1 m profile for the ridge and the field photograph for rooflight spacing. The far end and east bay widths are estimates.",
+    "The glazing facing the courtyard belongs to a private home. Doors and windows remain closed."
+  ]
+}

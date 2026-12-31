@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "The Stables and adjoining Rectory Barn",
+      "source": "https://david-miller.co.uk/projects/anstey-hall-barns/",
+      "windows": "A continuous glazed passage with three oak screens looks over the Stables garden. Timber posts support a lower slate return on the left. The opposite range has a red tiled roof."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://i0.wp.com/david-miller.co.uk/wp-content/uploads/2024/07/Anstey-hall-barns-Barn-4_04.jpg?fit=768%2C512&ssl=1",
+      "photographer": "Agnese Sanvito",
+      "description": "The finished courtyard photograph shows three lower rooflights, an upper pair, sliding timber screens, pale stone flags, gravel and rectangular planting beds."
+    },
+    {
+      "url": "https://david-miller.co.uk/news/17th-century-barn-conversion-complete/",
+      "description": "David Miller Architects announced the completed barn conversions on 15 June 2017. The architect’s gallery records the built surfaces and openings."
+    },
+    {
+      "url": "https://assets.savills.com/properties/GBCARDCAD160302/CAD160302_CAD17000306.PDF#page=16",
+      "description": "The Stables plan on pp. 16–17 shows the single-storey ranges and enclosed garden. The Rectory Barn plan on pp. 20–21 places a glazed link between the original range and the extension."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s25323/14-0159-FUL%20-%20layout%202.pdf",
+      "description": "The 2014 planning layout shows the turns in the former yard. Use this for orientation only. Completed photographs and the Environment Agency 1 m surface model take precedence."
+    }
+  ],
+  "issues": [
+    "The three-storey block hid the older barn roofs behind the farmhouse. The replacement follows each measured ridge, including the change in roof height above the glazed passage. The opening rhythm on the rear wings and the planting beds are estimated.",
+    "The matched garden photograph is a private viewpoint. No public access is implied through the screens, links or residential doors. Leave the service drives clear."
+  ]
+}
