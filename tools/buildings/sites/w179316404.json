@@ -1,0 +1,22 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "White gable beside The Footpath",
+      "address": "High Street and The Footpath, Grantchester",
+      "source": "https://www.geograph.org.uk/photo/7048576",
+      "windows": "John Sutton, 20 December 2021. Two recessed three-light windows line up over the hedge, with a round terracotta-coloured plaque between them. The upper sash has a high meeting rail, white bars and pale curtains. The tile verge runs almost flush with the gable."
+    }
+  ],
+  "issues": [
+    "The imported model kept the path alignment but gave this plot a broad brick frontage with a hipped roof. The 2022 Environment Agency TL4055 surface returns support the steep long roof, about 3 m at the eaves and 6.4 m at the ridge. Stack details, side entrances, other elevations and the plaque relief are estimates. The mapped building remains closed.",
+    "No newer close view of this entrance was found. The December 2026 map retains w1259660901 as Grantchester FP 1. The village describes the route to Newnham at https://grantchester.org.uk/visiting/getting-there/ and https://www.walksofcambridge.co.uk/grantchester-via-the-meadows confirms the sign for Newnham by the church. The manager confirms shared use on the tarmac path at https://cambridgeppf.org/grantchester-meadows/. The current timber rails, hedge profile, tree species and exact fingerpost lettering remain uncertain. The model omits the temporary yellow notice.",
+    "The two wood barriers leave a staggered opening for walkers. The nearby service drive and the restricted entrance across the street are separate. The passing groups and their timing are illustrative.",
+    "High Street has no centre line here in the 2021 photograph. Farther north, https://www.geograph.org.uk/photo/7639892 shows dashes on 30 October 2023 despite the December 2026 lane_markings=no tag on w48654407. The exact extent of the markings and changes in paving are uncertain."
+  ]
+}
