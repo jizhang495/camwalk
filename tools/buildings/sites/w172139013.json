@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "5 Luard Close",
+      "source": "https://www.herts-construction.co.uk/luard-close",
+      "windows": "Two stock-brick gables flank a recessed timber entrance. The dark two-storey box on the left contrasts with the upper window over an integral timber garage on the right. Three lights punctuate the slate. A large gridded pane lights the gallery above the flat canopy."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.herts-construction.co.uk/luard-close",
+      "description": "North Hertfordshire Construction Ltd. The completed elevation shows paired yellow-brick gables, black zinc around the projections, an oak door between sidelights, a matching garage, grey slate, three rooflights and square paving between lawns."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s56283/2100383FUL%20-%205%20Luard%20Close.pdf#page=2",
+      "description": "Cambridge City Council, 21/00383/FUL. The report specifies dark aluminium frames, Spanish slate, an integral garage and a flat rear room. The builder's photograph confirms the principal details.",
+      "date": "2021-07-29"
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s56283/2100383FUL%20-%205%20Luard%20Close.pdf#page=7",
+      "description": "Cambridge City Council, 21/00383/FUL, paragraph 8.3. The replacement at No. 3 was under construction in 2021. Its 9.1 m ridge was the height reference for No. 5.",
+      "date": "2021-07-29"
+    }
+  ],
+  "issues": [
+    "The old stone-coloured house had a narrower front, hipped roof and white door. Match the photographed gables, dark bays, oak door and planting. A framed panel represents the upper zinc box above the garage. The wing depths and garden elevation are estimates. The house and side gates stay closed."
+  ]
+}
