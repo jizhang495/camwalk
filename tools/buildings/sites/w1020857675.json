@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Hardwick House Block B",
+      "address": "Hardwick Street at Newnham Croft Street, Newnham, Cambridge",
+      "source": "https://www.darwin.cam.ac.uk/study/accommodation/off-site/",
+      "windows": "Twelve private student rooms in Darwin College’s two-storey south range. Five sash bays face Hardwick Street. Blind windows flank a glazed door on the south side. Above the chamfer, projecting brick courses carry the upper corner."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7733679",
+      "photographer": "John Sutton",
+      "date": "2024-03-24",
+      "description": "North across Newnham Croft Street. The stepped corner, blocked windows and grille in the chimney are clear. The cycle gate has a pale steel surround, with short railings further along the frontage. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.darwin.cam.ac.uk/wp-content/uploads/2023/09/Darwinian-ONLINE-Feb-2018.pdf#page=14",
+      "photographer": "Andrej Bugaski",
+      "description": "The Darwinian, February 2018, page 14. South-west corner seen across Newnham Croft Street. The pale brick, stepped corner, blank recesses, chimney caps and southern return are visible. Photograph undated."
+    }
+  ],
+  "issues": [
+    "The mapped gable reaches the centre of Newnham Croft Street. Shortened the south end and set the front back to line up with Block A and the cycle store. The two streets and pavements remain clear.",
+    "The original generic block had a square corner with clear windows all along the return. Window spacing, the roof over the eastern wing and the back of the building are estimates. Private entrances remain closed.",
+    "Compared the 2018 angle at street scale and 4× on 31 December 2026. The cut corner and chimney align closely. The front projects slightly further west and the brick joints are stronger. Used the 2024 view to refine the grille, capping and asphalt at the foot of the chamfer."
+  ]
+}

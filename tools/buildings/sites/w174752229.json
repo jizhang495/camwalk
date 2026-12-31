@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Maitland House",
+      "address": "Barton Road, Newnham, Cambridge CB3 9JY",
+      "source": "https://www.rightmove.co.uk/properties/174572063",
+      "windows": "Two-storey 1930s flats with white stucco, curved first-floor balconies, black steel casements and hipped glazed pantile roofs. Two pairs of doors open off the shared front garden."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/sglbrhgx/suburbs-and-approaches-barton-road.pdf#page=14",
+      "description": "The Architectural History Practice for Cambridge City Council, Barton Road appraisal, March 2009, page 10, lower photograph. The interwar flats face a lawn behind a low wall. The distinctive corner balconies have two slender rails. Capture date unknown."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/properties/174572063",
+      "description": "Letting advertised for May 2026. Exterior shows the white finish, dark window frames, path, lawn and shrubs. Photograph undated."
+    }
+  ],
+  "issues": [
+    "The original generic three-storey red brick block was too tall. The white two-storey wings remain in the 2026 listing. The original Crittall windows and glazed pantiles are described in the South Newnham Neighbourhood Plan evidence base, entry BL3.",
+    "The mapped front is closer to Barton Road than the 2022 Environment Agency 1 m roof survey. The shallower garden constrains the path, wall and tree locations. The returns, rear roof junctions and hidden door positions are estimates. The flats remain private.",
+    "Compared the west approach with the published photograph at street scale and 4× on 31 December 2026. The wall, steel lights and white finish now read clearly. The summer foliage obscures part of the eastern balcony, and the western return hides one door at this angle."
+  ]
+}
