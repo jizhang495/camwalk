@@ -1,0 +1,37 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "Arbury Road Baptist Church",
+      "address": "20 Arbury Road, Cambridge CB4 2JE",
+      "source": "https://arburyroadbaptist.org/contact-us/",
+      "windows": "The church faces Arbury Road. Four folded brick bays step up to the ridge. Narrow lights lie in the deep western reveals with a clerestory above the courtyard. The low archway on the left leads to the entrance across the courtyard. The undated Trust photograph shows the projecting roof, blue welcome sign and asphalt forecourt. https://camhct.uk/churches/cambridge-arbury-road-baptist-church/"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://arburyroadbaptist.org/wp-content/uploads/2026/06/38b0aa_dfb0fad621894fbb967bde44d402f6b2mv2_d_3264_2448_s_4_2.jpg",
+      "date": "2014-02-16",
+      "description": "Arbury Road Baptist Church, building hire page. The file date is from EXIF. The frontal view distinguishes the brick returns, narrow piers, roof edge and former gates."
+    },
+    {
+      "url": "https://arburyroadbaptist.org/wp-content/uploads/2026/06/38b0aa_0d68a1fb51de43959b5bc57dc00c61fdmv2_d_3264_2448_s_4_2.jpg",
+      "date": "2014-04-13",
+      "description": "Arbury Road Baptist Church, What to expect. EXIF date of the nave view. The church shows a blue floor, brown chairs, brick folds, central screen and light from the sides."
+    },
+    {
+      "url": "https://www.baptist-insurance.co.uk/grants/arbury-road-baptist-church-cambridge/",
+      "description": "September 2026 report of the refurbishment of the community spaces, including furnishing and lighting. The photograph shows pale walls, brown chairs and wall displays."
+    }
+  ],
+  "issues": [
+    "The Trust page dates from May 2021 with a February 2022 update. The church's current directions still describe a courtyard, the passage on the left and bicycle parking on the way in. The passage stays open in play while the doors stay closed. The earlier wooden barriers and row of posts are absent in the Trust photograph. https://arburyroadbaptist.org/worship/what-to-expect/ https://arburyroadbaptist.org/worship/finding-us/",
+    "The low link is absent from the mapped building outline. Environment Agency 1 m roof returns support the link and court. The western end would overlap the mapped service drive w302573259, so the arch and notice sit closer to the church to leave the drive clear. The height and position of the dark tree west of the courtyard use first returns. Its species, spread and the parked cars are estimates.",
+    "The two hall ridges and taper of the main roof follow the surface survey. The high cross is estimated from the Trust view. The eastern windows, precise grouping behind the slot lights and interior arrangement remain uncertain. The older nave and the meeting room photographs show different spaces and dates. The rear store rooms are shells."
+  ]
+}
