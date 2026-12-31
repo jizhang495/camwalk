@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "11 Scotland Road",
+      "address": "11 Scotland Road, Chesterton, Cambridge CB4 1QE",
+      "source": "https://www.rightmove.co.uk/house-prices/details/26ba5581-5cc4-4880-9800-db977f9b74b8",
+      "windows": "A listing image dated 26 February 2019 shows this end gable above a round-arched entrance. A wide low two-light window replaces the garage further round the terrace. A narrow strip of lawn and pale path divide the parking bays."
+    }
+  ],
+  "issues": [
+    "The former single-storey model hid the three floors and repeated gables. The group now follows the EA TL4555 roof profile over No. 11. The arch depth and paving pattern are estimated.",
+    "The 20 April 2005 planning report describes three storeys along the office drive and five integral garages. Photographs show the two ground-floor windows at this end. The five garages begin at No. 17. https://democracy.cambridge.gov.uk/Data/Planning/20050420/Agenda/Item%204.5%20-%20Land%20at%20Corner%20of%20Scotland%20Road.pdf#page=2"
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}
