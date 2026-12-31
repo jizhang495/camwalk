@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "verified",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "Newnham Croft Institute hall",
+      "address": "Hardwick Street at Merton Street, Newnham, Cambridge CB3 9JA",
+      "source": "https://capturingcambridge.org/wp-content/uploads/2018/12/Newnham-Croft-Social-Sports-Club-TE-Final.pdf",
+      "windows": "The 1909 hall has two tall windows, a boarded entrance and an upper vent on Hardwick Street. Rubbed red brick arches frame pale and red checkerwork. Five openings face Merton Street."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/4111493",
+      "photographer": "Hugh Venables",
+      "date": "2014-08-02",
+      "description": "Hardwick Street looking towards Merton Street. Match the flared feet of the slate roof, courses through the gable, dark screens, diagonal boarding and high side windows. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "Compared the gable, courses and roof with the 2014 photograph at street scale and 4× on 31 December 2026. The tall arch and two main window heads align. The side wall is brighter in the model and the glazing is less shaded.",
+    "The old generic two-storey house obscured the gable and blanked out the side room. This is part of the members’ club w174752205. Its entrance is in the low extension. The arched door and front privacy screens remain closed.",
+    "The club at https://www.newnhamsocialclub.uk/ describes four tables in a separate snooker room. CAMRA confirms full size tables at https://camra.org.uk/pubs/newnham-croft-social-sports-club-cambridge-199772 and lists exterior photos published in February 2026. Assigning that room to the hall, the table positions and the suspended lamps are estimates.",
+    "The ridge and window spacing follow the photograph. Roof heights in the 2022 Environment Agency 1 m survey are offset from the mapped footprint. The rear gable, vent, aerial and extent of clear side glazing remain approximate."
+  ],
+  "lastVerified": "2026-12-31"
+}

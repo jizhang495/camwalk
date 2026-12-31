@@ -46,7 +46,15 @@ export const planting: [number, number, number, string][] = [
 
 export default {
   bounds: [-647, 822, -616, 836],
-  trees: [[-643.8, 827.8, 12, 13]],
+  // The private spur ends in the Red Bull yard. Its locked gate
+  // (n14060881545) and the adjoining white screen belong to w174752202.
+  closed: ['w209556881'],
+  trees: [
+    [-643.8, 827.8, 12, 13],
+    // Bare branches at the left of 7092141. Estimate the summer crown
+    // over the pub gate from John Sutton, Geograph 7846398, August 2024.
+    [-617.1, 827.27, 7, 5.6],
+  ],
   walls: hedges.map((line, i) => ['hedge-' + i, line, 0.68, 0.68]),
   solids: [
     ['memorial', boxAt(cross, facing, 1.65, 1.65), 4.15],

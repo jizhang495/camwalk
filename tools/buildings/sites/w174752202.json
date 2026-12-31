@@ -1,0 +1,37 @@
+{
+  "assessment": {
+    "exterior": "verified",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "The Red Bull",
+      "address": "11 Barton Road, Newnham, Cambridge CB3 9JZ",
+      "source": "https://www.redbullcambridge.co.uk/index",
+      "windows": "The pub offers food, drink and accommodation. Six ground-floor sashes face Barton Road. The painted name sits in the gap between the second and third upstairs windows. The 2024 photograph shows dark joinery, flowers and an open iron sign above the pavement. The side gate is shut."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7846398",
+      "photographer": "John Sutton",
+      "date": "2024-08-10",
+      "description": "Barton Road and The Red Bull, looking east from the opposite footway. Use the stepped eaves, three brick chimneys, black plinth, lettering and flower baskets. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/4037615",
+      "photographer": "Bikeboy",
+      "date": "2014-06-07",
+      "description": "Closer view of the west gable, wall and double gates. Shows the lettering and the bull cut out between two rails. The older white window paint had changed by 2024. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "Compared the street view and 4× detail with John Sutton’s 2024 photograph on 31 December 2026. The eaves step, sign, sash spacing and three stacks line up. The tree is thinner and the far chimney less obscured. The west wall lettering and hanging baskets are approximate.",
+    "OpenStreetMap recorded the locked private gate at https://www.openstreetmap.org/node/14060881545 on 30 July 2026 and checked the pub on 10 September. The gate sits in line with the recessed frontage. The tree beside it is estimated from the 2024 summer view and the left edge of John Sutton’s February 2022 winter view of St Mark’s at https://www.geograph.org.uk/photo/7092141.",
+    "The original generic pub combined a glazed green shopfront and room backdrop with a hipped roof. Its mapped front reaches the kerb. Setting the street wall back 1.85 m keeps the walk clear and retains the rear outline. The 2022 Environment Agency 1 m survey places the roof farther south. Pitch junctions, stack heights and the service wing are estimates.",
+    "The Cambridge CAMRA listing updated on 30 March 2026 describes four handpumps and seating at both ends of a narrow wooden-floored bar. https://camra.org.uk/pubs/red-bull-cambridge-131253 The fireplace follows an older visit at https://pintsandpubs.wordpress.com/2016/12/31/cambridge-pubs-red-bull/ Furniture and colours are estimates. Only the public room is visible through the glass. Doors and the gate on private drive w209556881 stay shut."
+  ],
+  "lastVerified": "2026-12-31"
+}

@@ -1,0 +1,30 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "Newnham Croft Social and Sports Club",
+      "address": "Hardwick Street, Newnham, Cambridge CB3 9JA",
+      "source": "https://www.newnhamsocialclub.uk/",
+      "windows": "The old hall adjoins a flat-roofed yellow brick extension. A short row of high steel lights faces the street. The members’ entrance sits farther back, with a white name board beside glazed double doors."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/4111493",
+      "photographer": "Hugh Venables",
+      "date": "2014-08-02",
+      "description": "The Croft club and its 1909 hall from the opposite corner. Follow the low parapet from the hall to the glazed side entrance and the red band past the small window. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The matched 2014 street and 4× checks show the parapet, short window and red band in place. The entrance is mostly hidden from this angle. A separate view from Hardwick Street checks the name board and sightline through the closed pair of doors.",
+    "Two generic two-storey houses occupied this site. The low stepped roof follows the Hardwick Street photograph and the 2022 Environment Agency 1 m survey. The photograph shows a parapet above the roof. Its depth and the profile at the rear are estimates.",
+    "Exterior views published in February 2026 at https://camra.org.uk/pubs/newnham-croft-social-sports-club-cambridge-199772 and https://goodbeerguide.org.uk/pub/88601/show support the use of pale stock and red dressings, the entrance sign and glazed doors. The height and depth of the canopy are approximate.",
+    "The club remains members only. CAMRA describes dark panelling, white walls and two cask ales. The counter, upholstery and lights visible through the shut doors are estimates. The adjoining hall w174752222 has its own assessment."
+  ]
+}
