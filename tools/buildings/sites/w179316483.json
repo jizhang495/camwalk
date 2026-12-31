@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Grant Cottages",
+      "address": "13 Coton Road, Grantchester",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1309488",
+      "windows": "An exposed brick shaft on the Burnt Close gable, round-headed light over the low tiled extension, two attic hoods and horizontal sashes behind a clipped hedge."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6835263",
+      "photographer": "David Howard",
+      "date": "2021-05-02",
+      "description": "From the Burnt Close junction looking towards the High Street. Three shafts stand above the long thatch. The western gable, lower tiles and corner hedge are visible in silhouette. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6442061",
+      "photographer": "John Sutton",
+      "date": "2020-04-13",
+      "description": "Looking east. Cream stock brick exposed on the gable, a half-round light above the tiled addition, dark pickets, pale garden tree and tall corner hedge. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The initial brick frontage met Burnt Close with two full storeys and a shallow roof. Retain the dark entrance and add the white gable, exposed stack, tiled extension and front gardens visible from Coton Road.",
+    "The mapped western corners lie on the centre line of Burnt Close. The road surface and western edge of the roof in the 2022 Environment Agency survey place the wall about four metres east. Collision and rendering share this correction. Wall height, gate layout and hidden openings are estimates.",
+    "The listing treats the three original cottages as two homes. It describes two stacks along the ridge. Both street photographs also show a third on the gable. All three mapped plots remain private and closed."
+  ]
+}
