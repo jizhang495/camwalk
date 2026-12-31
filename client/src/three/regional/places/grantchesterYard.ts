@@ -1,5 +1,6 @@
-import { rigid, type Kit } from '../../kit'
-import { clump, foliage, leafyShrub } from '../../plants'
+import { rng } from '../../../art/pixel'
+import { absolute, rigid, type Kit } from '../../kit'
+import { clump, foliage, leafSprays, leafyShrub } from '../../plants'
 import { plate, reveal, type Pt } from '../bodleyMasonry'
 import { yaw } from '../grantchesterChurchPlan'
 import { coat } from '../homeFinish'
@@ -94,6 +95,70 @@ function monument(k: Kit, [, , kind, h]: Stone, i: number) {
   }
 }
 
+// The tree beside the noticeboard is already in the district survey.
+// The shared crown is clear underneath, but the fork in Geograph 6829491
+// carries a much lower screen of leaves, especially on the path side.
+function gateBough(k: Kit) {
+  const bark = 'weatheredOak:#574f43'
+  const leaves = foliage('#52663b')
+  const random = rng(6829491)
+  rigid(k, k.ground(-1520.5, 2779.2), () =>
+    k.at(-1520.5, 0, 2779.2, 0, () => {
+      k.rod(0, 0.46, 0, -1.49, 3.46, 0.88, 0.23, bark, 7)
+      k.rod(-1.49, 3.42, 0.88, -4.58, 5.1, 3.27, 0.142, bark, 6)
+      for (const [x, y, z, r] of [
+        [-5.03, 4, 3.82, 1.97],
+        [-5.44, 5.98, 5.03, 2.19],
+        [-5.91, 8.69, 4.85, 2.33],
+        [-4.51, 10.36, 4.29, 2.53],
+        [-2.43, 6.73, 4.53, 2.86],
+      ]) {
+        k.rod(-4.58, 5.1, 3.27, x, y, z, 0.079, bark, 6)
+        k.ball(x, y, z, r * 0.72, r * 0.76, r * 0.63, leaves.core)
+        leafSprays(k, [x, y, z], r, leaves, random, 144)
+      }
+    })
+  )
+}
+
+// June 2026, Geograph 8343096. Leave mown gaps between the daisies.
+// A few taller poppies stand out against the small pale flower heads.
+function* wildflowers(k: Kit) {
+  const random = rng(8343096)
+  for (const [cx, cz, spread] of [
+    [-1538.41, 2786.23, 0.83],
+    [-1539.65, 2787.4, 1.32],
+    [-1540.28, 2789.21, 1.37],
+    [-1539.48, 2791.3, 1.06],
+    [-1539.8, 2793.85, 1.26],
+    [-1536.3, 2795.11, 0.97],
+  ]) {
+    for (let i = 0; i < 30; i++) {
+      const a = random(2 * Math.PI),
+        r = spread * Math.sqrt(random()),
+        x = cx + r * Math.cos(a),
+        z = cz + r * Math.sin(a)
+      const poppy = random() < 0.053
+      const h = 0.23 + random(0.19) + (poppy ? 0.13 : 0)
+      absolute(k, () => {
+        const ground = k.ground(x, z)
+        clump(k, [x, ground - 0.034, z], h * 0.67, 0.39, i % 3 ? '#97aa59' : '#abb067', { seed: a, cards: 4 })
+        const px = x + Math.sin(a) * 0.083,
+          pz = z + Math.cos(a) * 0.083,
+          y = ground + h
+        const d = poppy ? 0.047 : 0.032,
+          tint = poppy ? '#ce4634' : '#f6efda'
+        k.tri([x - 0.006, ground, z], [x + 0.006, ground, z], [px, y, pz], '#808948')
+        const left: P3 = [px - d, y + 0.008, pz],
+          right: P3 = [px + d, y, pz]
+        k.tri(left, [px, y + 0.021, pz + d], right, tint)
+        k.tri(left, right, [px, y - 0.019, pz - d], tint)
+      })
+    }
+    yield
+  }
+}
+
 export default {
   ribbon(k, f, index, { point, d }) {
     // The first section starts beneath the existing High Street. Taper
@@ -124,7 +189,15 @@ export default {
       rigid(k, k.ground(x, z), () => k.at(x, 0, z, yaw, () => monument(k, stone, i)))
       if (i % 7 === 6) yield
     }
-    // These three yews retain foliage close to the ground, unlike the
+    gateBough(k)
+    yield
+    // A short pair of stakes secures the young tree west of the approach.
+    rigid(k, k.ground(-1531.08, 2794.71), () => {
+      for (const s of [-1, 1])
+        k.cyl(-1531.08 + s * 0.16, 0.58, 2794.71, 0.028, 0.031, 1.34, 'weatheredOak:#86755b', 5)
+      k.box(-1531.08, 1.15, 2794.71, 0.37, 0.047, 0.049, '#433e35')
+    })
+    // The yews retain foliage close to the ground, unlike the
     // taller trees near the road. Keep the gravel approach clear.
     for (const [x, z, h, d, genus] of yard.trees)
       if (genus === 'Taxus') {
@@ -133,21 +206,7 @@ export default {
         )
         yield
       }
-    // Taller spring growth amongst the west group (14 June 2026).
-    for (let i = 0; i < 74; i++) {
-      const x = -1541.32 + ((i * 1.352) % 4.75),
-        z = 2785.94 + ((i * 1.867) % 10.59)
-      rigid(k, k.ground(x, z), () => {
-        const h = 0.251 + (i % 4) * 0.048
-        clump(k, [x, 0, z], h, 0.721, i % 3 ? '#79904c' : '#8b9e55', { seed: 7 + i, cards: 8 })
-        clump(k, [x, 0, z], h + 0.053, 0.22, i % 13 ? '#efe2b1' : '#c95539', {
-          seed: i,
-          cards: 3,
-          spikes: true,
-        })
-      })
-      if (i % 10 === 9) yield
-    }
+    yield* wildflowers(k)
     // Low planting at the east gable of Manor Farm Lodge, clear of its drive.
     for (const [x, z, size] of [
       [-1486.95, 2809.18, 1.23],

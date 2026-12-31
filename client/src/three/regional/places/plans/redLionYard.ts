@@ -15,14 +15,16 @@ export const cars = [
 ]
 
 export default {
-  bounds: [-1522, 2632, -1464, 2650],
-  // Approximate stems from EA first returns. Keep the car park aisle,
-  // FP 2 and the north wall of w179316416 clear.
+  bounds: [-1522, 2630, -1464, 2650],
+  // Estimate the leaf-on spreads from EA TL4055 first returns and
+  // Geograph 7549766. Keep the stems clear of the car park aisle,
+  // FP 2 and the north wall of w179316416. The smaller tree in the
+  // second bed shares the planter's solid.
   trees: [
-    [-1495.78, 2646.2, 8.01, 6.2],
-    [-1484.9, 2646.25, 10.49, 8.6],
-    [-1473.7, 2645.35, 8.8, 8.1],
-    [-1465.4, 2634.5, 11.72, 9.2],
+    [-1495.78, 2646.2, 8.01, 7.53],
+    [-1484.9, 2646.25, 10.49, 9.63],
+    [-1473.7, 2645.35, 8.8, 9.11],
+    [-1465.4, 2634.5, 12.13, 11.72],
   ],
   walls: [['verge', verge, 0.79, 1.21]],
   solids: [

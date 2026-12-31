@@ -91,15 +91,20 @@ export function base(kind: Kind): Vec2 {
 }
 
 const yard = {
-  bounds: [-1558, 2756, -1477, 2832],
+  bounds: [-1556, 2767, -1477, 2832],
   ways: ['w56315561'],
-  // Dark yew canopies and two small lawn trees visible in 2023–26.
-  // The district survey supplies the taller deciduous crowns by the gate.
+  // TL4055 first returns trace a second low crown by the west yew and
+  // taller branches reaching over the south wall. Keep the established
+  // tree by the gate in the district survey. The two lawn trees stand
+  // on opposite sides of the path in Geograph 7512497 and 8343096.
   trees: [
-    [-1543.8, 2803.6, 8.97, 4.61, 'Taxus'],
-    [-1541.1, 2816.9, 8.13, 4.66, 'Taxus'],
+    [-1543.8, 2803.6, 9.1, 5.27, 'Taxus'],
+    [-1541.1, 2816.9, 8.13, 5.16, 'Taxus'],
+    [-1537.61, 2818.79, 8.26, 5.48, 'Taxus'],
+    [-1545.63, 2818.75, 14.2, 11.3],
+    [-1513.46, 2785.95, 9.48, 7.47],
     [-1494.8, 2797.25, 8.79, 6.72, 'Taxus'],
-    [-1521.3, 2792.6, 3.87, 2.7],
+    [-1521.3, 2792.6, 4.46, 3.24],
     [-1531.08, 2794.71, 3.68, 2.17],
   ],
   walls: [
