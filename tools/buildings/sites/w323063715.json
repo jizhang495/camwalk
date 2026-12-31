@@ -1,0 +1,20 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "1 Swallow Gardens",
+      "address": "1 Swallow Gardens, Chesterton, Cambridge CB4 1FU",
+      "source": "https://www.saundersboston.co.uk/our-work/view%2Cswallow-gardens_48.htm",
+      "windows": "The first west house has the screened car court on its south side and a shallow timber box projecting above the entrance."
+    }
+  ],
+  "issues": [
+    "John Sutton, 15 June 2022. The paved turning court, pale brick ground floor and boarded upper floor differ from the surrounding pitched roofs. The courtyard planting, vehicles and screen positions are estimates. https://www.geograph.org.uk/photo/7201330",
+    "The Environment Agency 1 m surface gives steps near 5.4 and 8 m across the pairs. Eaves are grouped by pair because footprints and returns do not align exactly. Rear openings, parapets and the precise roof setback are inferred. The house remains private."
+  ]
+}

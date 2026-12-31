@@ -1,0 +1,20 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "173a High Street",
+      "address": "173a High Street, Chesterton, Cambridge CB4 1NL",
+      "source": "https://www.openstreetmap.org/way/135746508",
+      "windows": "The map records a hairdresser. A cream frontage with a dark residential door and a white upper top light appears just beyond No. 169 in the architect’s view. https://www.saundersboston.co.uk/our-work/view%2Cswallow-gardens_48.htm"
+    }
+  ],
+  "issues": [
+    "The 2014 report describes replacement of the former salon at No. 171 with housing and a retail unit in the wider development. This address is separately listed as Mane Event. The current fascia is unconfirmed, so no business name appears. https://democracy.cambridge.gov.uk/documents/s27119/141467S73%20-%20Report.pdf https://www.192.com/places/cb/cb4-1/cb4-1nl/",
+    "The Environment Agency 1 m grid and retained outline indicate the two-storey scale. The brown tile tint, window proportions, mirrored styling stations, seating and stock are estimates. View through the glass only. No public access to the salon or flat."
+  ]
+}
