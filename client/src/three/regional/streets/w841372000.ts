@@ -15,9 +15,9 @@ import type { HomeChange } from '../homeTypes'
 //
 // Eaves and ridges come from the Environment Agency 1 m height survey flown on
 // 11 December 2019. It has none for w166456178, w176491754 and the higher end of
-// Albert Street, which take those of the next house. No photograph of these
-// fronts was found. The number of homes in each long outline, the order of the doors, all
-// colours, shopfronts and front gardens are estimates.
+// Albert Street, which take those of the next house. Except for No. 58, no
+// photograph of these fronts was found. The number of homes in each long
+// outline, the order of the doors, colours and front gardens are estimates.
 const gault = 'gault:#a3916d',
   stone = 'render:#e6e1d5',
   arch = 'gault:#c0ac88'
@@ -155,26 +155,41 @@ export default {
       garden: 'paved',
       homes: [['w176493195', 'C', { paint: doors[0] }]],
     },
-    // Low corner building at the end of Green's Road.
+    // The operator's photo, published by October 2026, shows a straight front, light
+    // render, a central door and separate stacks at the ends.
+    // https://www.stampsdirect.co.uk/pages/contact
     {
-      type: 'cornerShop',
+      type: 'shopRow',
       road: victoria,
       edge: 3,
       eaves: 4.6,
       ridge: 6.6,
-      wall: gault,
+      wall: 'render:#f0eee7',
+      sides: 'render:#e7e3db',
       lintel: stone,
-      heads: [2.4, 4.25],
-      tall: [1.65, 1.15],
+      heads: [2.4, 4.34],
+      tall: [1.65, 1.228],
       upperWindows: [
-        [0.3, 0.9, 1],
-        [0.72, 0.9, 1],
+        [0.26, 0.912, 1],
+        [0.78, 0.912, 1],
       ],
-      shop: { paint: '#41505c', door: 'none', round: 2.2, high: 2.7 },
-      splay: { end: 'right', size: 1.1, door: true },
+      shop: {
+        paint: '#edece4',
+        fascia: '#f0eee8',
+        ink: '#233c67',
+        text: 'Stamps Direct Cambridge',
+        door: 'middle',
+        stall: 0.426,
+        high: 2.7,
+      },
+      doorStyle: 'none',
       outrigger: false,
-      stack: 'middle',
-      homes: [['w162211000', 'R', { paint: '#41505c' }]],
+      crest: '#ab6345',
+      stack: 'both',
+      stackHigh: 0.956,
+      stackRows: 1,
+      pots: 3,
+      homes: [['w162211000', 'C', { paint: '#242534' }]],
     },
 
     // Albert Street, west side.

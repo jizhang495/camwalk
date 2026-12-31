@@ -1,0 +1,20 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Stamps Direct Cambridge",
+      "address": "58 Victoria Road, Cambridge",
+      "source": "https://www.stampsdirect.co.uk/pages/contact",
+      "windows": "The Cambridge office photo shows a straight white front, central dark door, three glazed lights on each side, two high sashes, black uprights and a projecting Rubber Stamps box. The previous survey assumed a gault corner shop with the door in a splay. Retain its measured roof height and replace the splay with the photographed front."
+    }
+  ],
+  "issues": [
+    "The operator published this image by 19 October 2026. The capture date and lens correction are unknown. The wide sash spacing, end stacks, blind lettering and dark frame follow the photo. Seasonal posters, contact numbers and opening hours are omitted.",
+    "The operator sells self-inking stamps, date stamps and traditional handle stamps. Display samples at the lower windows, stock and a counter behind the doorway are estimates. The glass permits a view of the sales area without changing the closed entrance. https://www.stampsdirect.co.uk/"
+  ]
+}
