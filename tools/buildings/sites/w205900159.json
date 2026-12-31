@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7579630",
+      "description": "Jeff Gogarty, Central Avenue towards Circus Drive, 20 August 2023. Geograph 7579630, CC BY-SA 2.0. The row of five houses turns at the pale two-sided bay."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/205900159",
+      "description": "Mapped plan and position in the Central Avenue study at w869928380."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/206272732",
+      "description": "Service entrance after the row of five."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 50 Central Avenue. The last house of the five ends at the service drive w206272732. Retain the full-height apertures below the slate eave. The outline and TL4060 confirm the common roof and change to the much taller apartment block across the gap.",
+    "Only the upper brickwork is clear behind the street trees. Infer the lower panels and planting from the better exposed houses closer to the corner. Keep the drive open."
+  ]
+}

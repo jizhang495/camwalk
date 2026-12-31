@@ -1,0 +1,31 @@
+{
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/4532981/529405443/document-0.pdf#page=1",
+      "description": "Pocock+Shaw sales particulars for 7 Rosehip Road. The cover photograph shows the numbered entrance, the shared drive and the facing returns. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/206134441",
+      "description": "Mapped footprint in the Rosehip Road study w23255062."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/4532981/529405443/document-0.pdf#page=3",
+      "description": "The particulars describe the shared drive, paved court and front and rear lights in the upper room."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/206134448",
+      "description": "Service drive beneath the building."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. Passage beside 7 Rosehip Road. Photograph and description confirm a low upper room spanning the shared drive between nos. 7 and 9. Keep the vertical cedar apron, small dormer under a folded cap and the two brick flanks. A continuous wall across this footprint would seal the working drive.",
+    "Follow the centreline from w206134445 through w206134448. Clear height, wall thickness, the rear dormer and the exact depth of the room are estimated. No rear garden or internal access is implied.",
+    "The current map independently identifies the roofed drive. The dark cedar colour and dormer trim follow the older photograph."
+  ]
+}

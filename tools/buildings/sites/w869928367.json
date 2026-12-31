@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/4532981/529405443/document-0.pdf#page=1",
+      "description": "Pocock+Shaw sales particulars for 7 Rosehip Road. Street reference for materials only. This house is outside the frame."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928367",
+      "description": "Mapped footprint in the Rosehip Road study w23255062."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 11 Rosehip Road. A clear drop in the surface model after no. 9 gives this middle house a lower, two-storey front with a ridge near 7.7 m. Its outline continues behind no. 13.",
+    "The upper boarding, opening positions and planting are estimates informed by no. 7."
+  ]
+}

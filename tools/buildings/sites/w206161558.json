@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7579630",
+      "description": "Jeff Gogarty, Central Avenue towards Circus Drive. Geograph 7579630, CC BY-SA 2.0, 20 August 2023. Partial outline behind the trees."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/206161558",
+      "description": "Mapped plan and position in the Central Avenue study at w869928380."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/206272732",
+      "description": "Service entrance after the row of five."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. Apartments beyond 50 Central Avenue. The apartment block across w206272732 from no. 50 has two roof heights. TL4060 gives the front a short transverse ridge up to 14 m and the recessed wing a ridge along the drive near 11.6 m.",
+    "The 2023 view gives a glimpse above the trees. Materials, openings and storeys are inferred from that outline, the measured rise and local housing. Keep all doors closed and leave the drive between the blocks clear."
+  ]
+}

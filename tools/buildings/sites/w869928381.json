@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7579630",
+      "description": "Jeff Gogarty, Central Avenue towards Circus Drive, 20 August 2023. Geograph 7579630, CC BY-SA 2.0. The row of five houses turns at the pale two-sided bay."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928381",
+      "description": "Mapped plan and position in the Central Avenue study at w869928380."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 44 Central Avenue. The first complete elevation left of the white corner has a black canopy door, two slit lights at the same end, paired Juliet rails and a pipe just before the junction.",
+    "Continue the ridge and stock brick into the corner house w869928380. The hedge covers the bottom of the window and the rear is out of view. The upper openings and canopy position follow the photograph."
+  ]
+}

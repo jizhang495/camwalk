@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7579630",
+      "description": "Jeff Gogarty, Central Avenue towards Circus Drive, 20 August 2023. Geograph 7579630, CC BY-SA 2.0. The row of five houses turns at the pale two-sided bay."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928380",
+      "description": "Mapped plan and position in the Central Avenue study at w869928380."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 42 Central Avenue. Both street elevations of no. 42 turn around a white corner panel. Match the dark Juliet rails on the two upper floors, narrow horizontal lights above the black entrance, low hedge and open rail on the return. Leave the gable almost blank.",
+    "The photograph shows the offset stack and sloping front parapet. TL4060 places the ridge near 11.3 m. The parapet depth, glazing divisions and rear are estimates. Retain private access."
+  ]
+}

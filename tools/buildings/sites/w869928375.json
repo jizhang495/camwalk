@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7579630",
+      "description": "Jeff Gogarty, Central Avenue towards Circus Drive. Geograph 7579630, CC BY-SA 2.0, 20 August 2023. Materials reference from the same avenue. This frontage is outside the view."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928375",
+      "description": "Mapped plan and position in the Central Avenue study at w869928380."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 29 Central Avenue. The end of this high terrace overlooks a wider gap towards Stanley Avenue. The rear roof slope in TL4060 supports a ridge near 11.9 m, similar to no. 27.",
+    "Retain the footprint and pale brick of the surrounding study. The outer return and small railed front plot are estimates. The roof survey does not resolve the full street slope."
+  ]
+}
