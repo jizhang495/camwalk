@@ -5,9 +5,11 @@ import { terrainHeight } from '@camwalk/shared'
 import type { Feature, Vec2 } from '../../geo'
 import { region } from '../../geo/region'
 import type { OpenFloor } from './homePlan'
+import { arburyCourtWalls } from './arburyCourtPlan'
 import { blueBallWalls } from './blueBallPlan'
 import { greenDragonWalls } from './greenDragonPlan'
 import { hardwickWalls } from './hardwickPlan'
+import { hardwickTerraceWalls } from './places/plans/hardwickTerrace'
 import { orchardRoom } from './places/plans/orchardTeaGarden'
 import { waitroseWalls } from './places/plans/waitrose'
 import { redLionWalls } from './redLionPlan'
@@ -33,6 +35,12 @@ type Walls = {
 }
 const walls: Record<string, Walls> = {
   ...hardwickWalls,
+  w174759673: hardwickTerraceWalls,
+  w160135092: arburyCourtWalls,
+  // The Old Master's House porch projects into the private drive.
+  w179316424: { corners: 6, cuts: [[0, 2, -1584, 2629.83, -1582.31, 2630.96, -1581.42, 2629.64]] },
+  // The angled gable of Fen Ditton village hall spans the corner of the map outline.
+  w211713419: { corners: 6, cuts: [[0, 2]] },
   w135978066: greenDragonWalls,
   w184443408: waitroseWalls,
   // Grant Cottages. The mapped west wall cuts through Burnt Close.
