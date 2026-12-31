@@ -965,11 +965,12 @@ function paintStacks(k: Kit, plan: HomePlan) {
   if (stack === 'middle') return paintStack(k, plan, wide / 2, v, top, pots)
   for (const end of stackEnds(plan)) {
     const next = joined[end]
-    // A stack on a party wall belongs to both homes. The left one builds it,
-    // unless its ridge stands lower or further back.
+    // A stack on a party wall belongs to both homes. Stepped and tapered
+    // terraces can meet at the front but have separate stacks at the ridge.
     if (k.scope === 'district' && typeof next !== 'boolean' && end === 0) {
-      const [, there] = toLocal(frame, toWorld(next.frame, [next.wide, ridgeLine(next)]))
-      const near = Math.abs(there - v) < 1 && next.datum + next.ridge > plan.datum + ridge - 0.5
+      const [across, there] = toLocal(frame, toWorld(next.frame, [next.wide, ridgeLine(next)]))
+      const near =
+        Math.abs(across) < 0.35 && Math.abs(there - v) < 1 && next.datum + next.ridge > plan.datum + ridge - 0.5
       if (near && stackEnds(next).includes(1)) continue
     }
     paintStack(k, plan, stackAt(plan, end), v, top, pots)

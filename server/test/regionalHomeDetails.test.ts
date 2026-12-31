@@ -6,7 +6,7 @@ import { coat, type Point } from '../../client/src/three/regional/homeFinish'
 import { paintBay, paintWindow, type Hole } from '../../client/src/three/regional/homeFronts'
 import { endBays, frontBays, homeSolids, planHomes, toWorld } from '../../client/src/three/regional/homePlan'
 import { homeTypes, type HomeChange } from '../../client/src/three/regional/homeTypes'
-import { paintRoof } from '../../client/src/three/regional/homeRoof'
+import { overhangs, paintRoof } from '../../client/src/three/regional/homeRoof'
 import { bayHeads, openings } from '../../client/src/three/regional/suburbanHome'
 import { occupies } from '../../client/src/three/streetPlan'
 
@@ -115,7 +115,12 @@ test('A front wing carries its own bay, with a solid under the glass and a clear
           eaves: 5.3,
           ridge: 7.2,
           roof: 'hip',
-          walls: { front: { bay: { shape: 'bow', wide: 2.4, out: 0.6 }, lower: [[0.5, 1.2]] } },
+          walls: {
+            front: {
+              bay: { shape: 'bow', wide: 2.4, out: 0.6, storeys: 2, top: 'flat' },
+              lower: [[0.5, 1.2]],
+            },
+          },
         },
         garden: 'none',
         homes: [['w165622092', 'R']],
@@ -125,6 +130,8 @@ test('A front wing carries its own bay, with a solid under the glass and a clear
   const [{ edge, bay }] = endBays(home)
   const wing = home.wings.find((w) => w.edges.includes(edge))!
   assert.deepEqual(openings(home, wing, edge), [])
+  const front = overhangs(home, wing)[wing.edges.indexOf(edge)]
+  assert.ok(Math.min(...front) > bay.out, 'both ends of the gutter clear the upper bay')
   const solids = homeSolids(home)
   const blocked = (u: number) =>
     solids.some((s) => occupies(...toWorld(home.frame, [u, edge.p[1] - 0.31]), s, 0.01))
