@@ -1,7 +1,7 @@
 import type { HomeChange } from '../homeTypes'
 import type { StreetStudy } from '../streetStudies'
 
-// D06 B774 and B780. Baldock Way south of Cavendish Avenue.
+// D06 B774, B776 and B780. Baldock Way south of Cavendish Avenue.
 // Cambridgeshire Collection, 1–11 in 1922. The stepped ends, hipped
 // returns and shallow hoods are clear. The EA 1 m surface TL4555 still
 // shows the lower outer wings and a ridge around eight metres.
@@ -50,9 +50,11 @@ const early: HomeChange = {
 }
 
 export default {
-  // Crown centres over the corner plot at No. 34 in EA TL4555.
-  // Use the local broadleaf form and keep the drive between the trees.
+  // EA TL4555 crown groups on the shared boundary at No. 15,
+  // beyond No. 11 and around the corner drive at No. 34.
   limes: [
+    [1, 48.79, 7.31, 11.02],
+    [2, 29.54, 9, 12.98],
     [2, 115.54, 6.96, 8.17],
     [2, 120.18, 16.41, 15.07],
     [2, 119.06, 21.85, 9.14],
@@ -81,6 +83,78 @@ export default {
       paint: '#62483a',
       garden: 'beds',
       homes: [['w177322321', 'L']],
+    },
+    // East side continued. The 1922 photograph resolves Nos. 7–11.
+    // The local archive also groups Nos. 13 and 15 with the earlier
+    // houses. Use the EA profile for the higher southern end of No. 15.
+    // https://capturingcambridge.org/queen-ediths/baldock-way/1-baldock-way/
+    {
+      type: 'councilPlain',
+      ...early,
+      edge: 3,
+      main: [0, 7.28],
+      depth: 5.96,
+      ridge: 8.02,
+      wall: 'dash:#d5c5ac',
+      garden: 'beds',
+      paint: '#3d4f45',
+      homes: [['w177322335', 'R']],
+    },
+    {
+      type: 'councilPlain',
+      ...early,
+      edge: 3,
+      depth: 6.24,
+      ridge: 7.91,
+      wall: 'render:#ded8c7',
+      cover: 'plain:#645047',
+      door: 5.39,
+      homes: [
+        ['w172667574', 'L', { main: [2.22, 9.12], paint: '#595d64', paving: 'block' }],
+        ['w177322324', 'R', { main: [0, 6.89], paint: '#613c2f', leaves: '#415a34' }],
+      ],
+    },
+    {
+      type: 'councilPlain',
+      ...early,
+      depth: 6.95,
+      ridge: 8.18,
+      wall: 'dash:#dfd5c1',
+      cover: 'concrete:#5d524a',
+      door: 5.65,
+      homes: [
+        [
+          'w172919373',
+          'L',
+          {
+            edge: 5,
+            main: [2.28, 9.34],
+            rear: [2.88, 3.75, 'lean'],
+            paint: '#385051',
+          },
+        ],
+        [
+          'w177322325',
+          'R',
+          {
+            edge: 3,
+            main: [0, 7.22],
+            side: {
+              eaves: 4.78,
+              ridge: 6.92,
+              roof: 'hip',
+              walls: {
+                front: {
+                  lower: [[0.5, 1.09, 2]],
+                  upper: [[0.5, 0.98, 2]],
+                },
+              },
+            },
+            paint: '#4c362e',
+            paving: 'block',
+          },
+        ],
+      ],
     },
     // Nos. 4A and 4B. The July 2006 report describes the pair with
     // parking in front, superseding the proposal for a single house.

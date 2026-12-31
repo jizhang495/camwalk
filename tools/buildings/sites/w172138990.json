@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "20 Luard Road",
+      "source": "https://www.j-architecture.com/_files/ugd/c3d746_354687f41cf44bfa97c18ea29f664774.pdf#page=7",
+      "windows": "Low paired casement groups surround a sheltered front door. The return extends behind the western end."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.j-architecture.com/_files/ugd/c3d746_354687f41cf44bfa97c18ea29f664774.pdf#page=7",
+      "description": "J Rattray Architecture, 2014 existing roof survey for 11 Luard Road. The street studies include the properties on the south side and distinguish the main pitched roofs, roof rooms and lower wings."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface survey. The local TL4555 heights above terrain give approximate eaves and ridge levels. Use the mapped walls where the returns and outline differ."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/3990659/doc_1_1.pdf",
+      "description": "Bidwells, 2017 brochure for 22 Luard Road. The cover records white walls and dark tiled roofs, with a chimney, dark accents at the windows and a gravelled forecourt. The garden description confirms trees and shrubs beside the drive."
+    }
+  ],
+  "issues": [
+    "The old regular grid placed its door at the far end. The roof is shallower than that on the eastern part of the road. Preserve the rear step and the gap to the next house.",
+    "The precise finish, entrance, paving and locations of the windows are uncertain. The photograph of No. 22 is contextual."
+  ]
+}

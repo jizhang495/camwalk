@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "10 Luard Road",
+      "source": "https://media.onthemarket.com/properties/1644724/doc_1_1.pdf#page=3",
+      "windows": "White casements beside the red door. A broad dormer rises over the drive, with two smaller windows on the reverse slope."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/1644724/doc_1_1.pdf#page=3",
+      "description": "Bidwells, 2015 particulars for 10 Luard Road. Red brick, tile, a wide dormer, red front door and hedged gravel drive. The reverse view on the cover shows two smaller dormers."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface survey. The local TL4555 heights above terrain give approximate eaves and ridge levels. Use the mapped walls where the returns and outline differ."
+    },
+    {
+      "url": "https://www.j-architecture.com/_files/ugd/c3d746_354687f41cf44bfa97c18ea29f664774.pdf#page=7",
+      "description": "J Rattray Architecture, 2014 existing roof survey for 11 Luard Road. The street studies include the properties on the south side and distinguish the main pitched roofs, roof rooms and lower wings."
+    }
+  ],
+  "issues": [
+    "The old hipped roof and repeated sashes missed the occupied roof space. The red brick and tile in the photographs, low side wing and rooms in the roof distinguish the 1950s house from the taller villas to the east.",
+    "The exact dormer positions, casement sizes, side windows and planting are estimates. The survey gives relative heights along the mapped wall."
+  ]
+}

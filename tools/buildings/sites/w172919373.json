@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "13 Baldock Way",
+      "source": "https://capturingcambridge.org/queen-ediths/baldock-way/1-baldock-way/",
+      "windows": "A narrow pair of casements faces the street from the lower end. Two larger groups frame the central entrance."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://capturingcambridge.org/queen-ediths/baldock-way/1-baldock-way/",
+      "description": "Museum of Cambridge 98/73, pictured as Nos. 1–15 on Capturing Cambridge. The archive groups the houses at the southern end with the earlier pairs to the north."
+    },
+    {
+      "url": "https://capturingcambridge.org/queen-ediths/baldock-way/baldock-way/",
+      "description": "Cambridgeshire Collection via Capturing Cambridge, 1–11 Baldock Way in 1922. The photograph shows pale walls, low hipped wings, dark brick chimney stacks, paired windows and flat door hoods. Used to interpret the surviving roof forms."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface survey. The local TL4555 heights above terrain give approximate eaves and ridge levels. Use the mapped walls where the returns and outline differ."
+    }
+  ],
+  "issues": [
+    "The previous model assigned a separate hipped roof to each half. The surveyed pair has a tiled ridge around eight metres. The north side returns deeper than No. 15 behind the main range.",
+    "The 1922 view of Nos. 1–11 informs the door hood and glazing. The current finish, garden and rear extension heights remain estimates."
+  ]
+}

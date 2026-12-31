@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "15 Baldock Way",
+      "source": "https://capturingcambridge.org/queen-ediths/baldock-way/1-baldock-way/",
+      "windows": "Narrow windows rise through two storeys at the south end of this pair. The main casements face a short drive."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://capturingcambridge.org/queen-ediths/baldock-way/1-baldock-way/",
+      "description": "Museum of Cambridge 98/73, pictured as Nos. 1–15 on Capturing Cambridge. The archive groups the houses at the southern end with the earlier pairs to the north."
+    },
+    {
+      "url": "https://capturingcambridge.org/queen-ediths/baldock-way/baldock-way/",
+      "description": "Cambridgeshire Collection via Capturing Cambridge, 1–11 Baldock Way in 1922. The photograph shows pale walls, low hipped wings, dark brick chimney stacks, paired windows and flat door hoods. Used to interpret the surviving roof forms."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface survey. The local TL4555 heights above terrain give approximate eaves and ridge levels. Use the mapped walls where the returns and outline differ."
+    }
+  ],
+  "issues": [
+    "The repeated sash frontage had no garden or change of height at the outer end. The roof returns higher at this end of the group than on the earlier houses. The survey places a tree near the shared boundary.",
+    "Estimate the door colour, glazing and extent of the block paving. The earlier group provides local context only."
+  ]
+}
