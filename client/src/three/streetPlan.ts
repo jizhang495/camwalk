@@ -352,12 +352,17 @@ function grid(features: Feature[], margin: number, width: number) {
       north = Infinity,
       east = -Infinity,
       south = -Infinity
-    for (const [x, z] of collisionRing(f)) {
-      if (x < west) west = x
-      if (x > east) east = x
-      if (z < north) north = z
-      if (z > south) south = z
-    }
+    // A porch, a station pier or a planted forecourt can reach a different
+    // cell from the mapped roof. Index all the solids tested by occupies().
+    const parts = openGround.get(f)?.solid ?? stationPiers.get(f)
+    const rings = parts ? [collisionRing(f), ...parts] : [collisionRing(f)]
+    for (const ring of rings)
+      for (const [x, z] of ring) {
+        if (x < west) west = x
+        if (x > east) east = x
+        if (z < north) north = z
+        if (z > south) south = z
+      }
     to[at] = cell(west - margin)
     to[at + 1] = cell(east + margin)
     to[at + 2] = cell(north - margin)

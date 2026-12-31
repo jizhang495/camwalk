@@ -294,7 +294,9 @@ export function navigationGrid() {
   }
   function clearLanding(id: number) {
     const fit = narrow.get(id)
-    if (fit === undefined) return true
+    // On a tile with two levels, a walkable cell can have as little as
+    // 49 cm of room even away from a marked lane. A landing needs 55 cm.
+    if (fit === undefined && !tight.has(id)) return true
     if (!fit && stacked.has(tile(id % count))) return clearAt(xAt(id), zAt(id), 0.55, id >= count)
     return fit ? streetClear(...fit, 0.55) : streetClear(xAt(id), zAt(id), 0.55)
   }
@@ -444,6 +446,8 @@ export function navigationGrid() {
         if (seen.has(to) || (dir > 3 && !openDiagonal(id, to))) return
         if (!cellCost(to, cells(tile(to)), index(to))) return
         if ((centres.has(id) || centres.has(to)) && !passesGate(id, to)) return
+        // As in route(), two tight cells can straddle a closed gate.
+        if ((tight.has(id) || tight.has(to)) && !clearStep(id, to)) return
         seen.add(to)
       })
     }
