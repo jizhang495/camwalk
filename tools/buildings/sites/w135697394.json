@@ -1,10 +1,11 @@
 {
   "assessment": {
-    "exterior": "detailed",
+    "exterior": "verified",
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
   },
+  "lastVerified": "2026-12-31",
   "references": [
     {
       "url": "https://www.radcliffeandrust.co.uk/property/house-detached-23-camside-cambridge-2/",

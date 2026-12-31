@@ -13,6 +13,7 @@ export const planting = [
   { centre: front(6.62, 3.02), width: 1.66, high: 1.86, core: 1.04, tint: '#4d602e' },
   { centre: end(7.65, 1.06), width: 2.51, high: 3.63, core: 1.59, tint: '#6a7540' },
   { centre: end(7.05, 2.37), width: 2.05, high: 3.01, core: 1.2, tint: '#844036' },
+  { centre: end(0.79, 3.04), width: 2.93, high: 3.46, core: 1.58, tint: '#597532' },
 ]
 
 // The cover photograph in the letting particulars shows hard standing
@@ -21,12 +22,12 @@ const side = frameAt([1753, -1546.4], Math.atan2(-5.9, -13.1))
 export const yard: Yard = {
   // A parked car and two beds flank the entrance in the listing
   // photograph. The separate pedestrian path stays open to its left.
-  cars: [parked(end(5.26, 2.39), end(5.47, -0.22), 6, 0.93)],
+  cars: [parked(end(5.34, 1.96), end(5.47, -0.22), 6, 0.86)],
   shrubs: [
     [...end(0.51, 1.29), 1.85, '#416134'],
-    [...end(1.46, 4.31), 1.41, '#687431'],
-    [...end(1.05, 5.54), 1.67, '#567036'],
-    [...end(6.85, 4.9), 1.09, '#808035'],
+    [...end(1.46, 4.31), 1.67, '#808739'],
+    [...end(1.05, 5.54), 1.79, '#6e792d'],
+    [...end(6.71, 4.27), 1.13, '#97913e'],
   ],
   paving: [
     {
