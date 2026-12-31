@@ -221,7 +221,13 @@ export default {
         ['w135697405', 'L', { upper: 'tile:#504c44', garden: 'beds' }],
         ['w1038236631', 'R', { porch: 'hood', paint: '#314744' }],
         ['w1038236630', 'L', { upper: 'tile:#604c3e' }],
-        ['w135697410', 'R', { upper: 'tile:#413a34', garden: 'beds', leaves: '#46542c' }],
+        // The shrub at the shared boundary is in camsideGarden. Leave
+        // the approach to the glazed porch open beside the low hedge.
+        [
+          'w135697410',
+          'R',
+          { upper: 'tile:#413a34', leaves: '#46542c', fences: [['hedge', [0.13, -3.61], [2.24, -3.65], 0.62]] },
+        ],
         ['w135697404', 'L', { wall: 'gault:#b8a37c', paint: '#425144', leaves: '#606c33', flank: 'hedge' }],
       ],
     },

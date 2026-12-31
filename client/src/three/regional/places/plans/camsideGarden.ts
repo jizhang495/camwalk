@@ -8,7 +8,7 @@ const yaw = Math.atan2(2.8, 4.5)
 export const front = frameAt([1717.6, -1452.2], yaw)
 const end = frameAt([1770.1, -1382.3], (-3 * Math.PI) / 4)
 export const planting = [
-  { centre: front(-0.16, 3.88), width: 2.26, high: 2.93, core: 0.88, tint: '#807b3d' },
+  { centre: front(0.03, 3.88), width: 2.26, high: 2.93, core: 0.78, tint: '#807b3d' },
   { centre: front(6.35, 1.71), width: 2.62, high: 3.41, core: 1.83, tint: '#405a2e' },
   { centre: front(6.62, 3.02), width: 1.66, high: 1.86, core: 1.04, tint: '#4d602e' },
   { centre: end(7.65, 1.06), width: 2.51, high: 3.63, core: 1.59, tint: '#6a7540' },
