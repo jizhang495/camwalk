@@ -15,6 +15,8 @@ import { grantchesterChurchGround } from './grantchesterChurchPlan'
 import { olemGround } from './olemPlan'
 import { stMarksGround } from './stMarksPlan'
 import { trumpingtonChurchGround } from './trumpingtonChurchPlan'
+import { ansteyGround } from './places/plans/ansteyFarm'
+import { ansteyEastGround } from './places/plans/ansteyEast'
 import { bakeHouseGround, vicarageGround } from './places/plans/bakeHouse'
 import { cottageGround } from './places/plans/trumpingtonCottages'
 import { stairGround } from './goldingPlan'
@@ -341,6 +343,8 @@ for (const site of region.buildings)
   else if (site.id === 'w150907265' && site.points.length === 18) flats.set(site, trumpingtonChurchGround)
   else if (site.id === 'w150904765' && site.points.length === 6) flats.set(site, bakeHouseGround)
   else if (site.id === 'w150904767' && site.points.length === 4) flats.set(site, vicarageGround)
+  else if (ansteyGround.has(site.id)) flats.set(site, ansteyGround.get(site.id)!)
+  else if (ansteyEastGround.has(site.id)) flats.set(site, ansteyEastGround.get(site.id)!)
   else if (site.points.length === 4 && cottageGround.has(site.id)) flats.set(site, cottageGround.get(site.id)!)
   else if (drawnFloors.has(site)) flats.set(site, drawnFloors.get(site)!)
 /**
