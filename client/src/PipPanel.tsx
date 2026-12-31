@@ -5,6 +5,7 @@ import './pip.css'
 
 type Props = {
   message: string
+  sources?: string[]
   busy: boolean
   listening: boolean
   ai: boolean
@@ -21,6 +22,7 @@ type Props = {
 
 export function PipPanel({
   message,
+  sources,
   busy,
   listening,
   ai,
@@ -63,7 +65,7 @@ export function PipPanel({
             )}
             <p role="status" className="pip-message">
               {replyTo && <strong>({replyTo}) </strong>}
-              <PipText text={message} />
+              <PipText text={message} sources={sources} />
             </p>
           </div>
           <button className="close" aria-label="Close Pip" onClick={close}>
@@ -109,7 +111,7 @@ export function PipPanel({
         {ai && (
           <footer>
             <span id={detail}>
-              OpenAI receives questions and game context.{' '}
+              OpenAI receives questions and game context. Pip may search the web for public facts.{' '}
               {team && 'Your team sees replies. Pip forgets when the team changes. '}
               {mic && hint[mic]}
             </span>

@@ -13,7 +13,7 @@ import type { Connection } from './App'
 import type { useVoice } from './voice'
 
 type Visit = { id: string; ai: boolean; host?: PipInvite; revision: number }
-type Reply = { text: string; owner?: string; name?: string }
+type Reply = { text: string; owner?: string; name?: string; sources?: string[] }
 
 export function usePip(
   socket: Connection,
@@ -169,9 +169,9 @@ export function usePip(
     return next
   }
 
-  const showReply = useCallback((owner: string, text: string) => {
+  const showReply = useCallback((owner: string, text: string, sources?: string[]) => {
     // Team chat already filters muted walkers. A reply can come from any visit.
-    const reply = { owner, text }
+    const reply = { owner, text, sources }
     if (current.current) setMessage(reply)
     setPreview((shown) => shown && { ...shown, reply })
   }, [])
@@ -321,6 +321,7 @@ export function usePip(
             revision: visit?.revision ?? 0,
             ai,
             message: reply?.text || pipGreeting(caller.name),
+            sources: reply?.sources,
             replyTo: reply?.owner === socket.id ? undefined : replyTo,
             busy,
             listening: listening || localSpeech,

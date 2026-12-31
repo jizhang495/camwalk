@@ -19,3 +19,16 @@
   padding: 8px;
   user-select: text;
 }
+.pip-text a {
+  display: inline-block;
+  max-width: 100%;
+  margin: 3px 4px 0;
+  color: #a1f4d0;
+  font-size: 0.9em;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.pip-text a:focus-visible {
+  outline: 2px solid #ffda8a;
+}

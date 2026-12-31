@@ -17,7 +17,7 @@ type Props = {
   captions: boolean
   muted: ReadonlyMap<string, string>
   togglePerson: (id: string, name: string) => void
-  showReply: (owner: string, text: string) => void
+  showReply: (owner: string, text: string, sources?: string[]) => void
   send: (text: string, scope: ChatScope) => void
   close: () => void
 }
@@ -28,7 +28,7 @@ function Message({ line, team }: { line: Chat; team: boolean }) {
       {line.scope === 'team' && <strong className="chat-tag">{team ? '[Team] ' : '[Private] '}</strong>}
       <strong>{line.pipOwner ? 'Pip (' + line.name + ')' : line.name}</strong>{' '}
       {line.pipOwner ? (
-        <PipText text={line.text} />
+        <PipText text={line.text} sources={line.sources} />
       ) : line.kind === 'rizz' ? (
         <em>{line.text}</em>
       ) : (
@@ -102,7 +102,7 @@ export function WalkChat({
     chatLog.muted = muted
     chatLog.onMessage = (line) => {
       setHistory(chatLog.lines)
-      if (line.pipOwner) showReply(line.pipOwner, line.text)
+      if (line.pipOwner) showReply(line.pipOwner, line.text, line.sources)
     }
     setHistory(chatLog.lines)
     return () => {

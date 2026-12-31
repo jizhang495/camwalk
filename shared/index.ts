@@ -162,7 +162,7 @@ export type PipTurn =
   | { kind: 'question'; text: string; view?: PipGaze }
   | { kind: 'speech'; audio: Uint8Array; view?: PipGaze }
 export type PipUpdate =
-  | { kind: 'answer'; text: string; name?: string }
+  | { kind: 'answer'; text: string; name?: string; sources?: string[] }
   | { kind: 'notice'; text: string }
   | { kind: 'error'; text: string }
   | { kind: 'thinking' | 'quiet' | 'ended' | 'left' | 'private' | 'offline' }
@@ -197,6 +197,7 @@ export type Chat = {
   name: string
   scope?: ChatScope
   pipOwner?: string
+  sources?: string[]
   kind?: 'rizz'
 }
 export type GameState = {

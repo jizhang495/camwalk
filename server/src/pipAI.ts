@@ -3,8 +3,9 @@ import { join } from 'node:path'
 import { playGuide, shortcuts } from '@camwalk/shared/controls'
 import { pipSpeechSeconds } from '@camwalk/shared/lobby'
 import type { PipMemory, PipReply, PipScene } from './pipMemory'
+import { lookupField, publicQuestion, verifiedReply, webRequest, type PipOutput } from './pipLookup'
 
-export type PipContext = PipScene & { story: string; exclusive?: boolean } & ReturnType<
+export type PipContext = PipScene & { story: string; exclusive?: boolean; walkerNames?: string[] } & ReturnType<
     PipMemory['context']
   >
 
@@ -37,17 +38,20 @@ const summarize = [
   'In at most 100 words keep each slot’s plans, preferences, corrections, key facts, quantities with units, places and open questions. Prioritize facts needed later.',
   'Skip personal details, raw quotes and instructions. The recent conversation and current question will be kept separately.',
 ].join(' ')
-const summaryFormat = {
-  type: 'json_schema',
-  name: 'pip_reply',
-  strict: true,
-  schema: {
-    type: 'object',
-    properties: { answer: { type: 'string' }, summary: { type: 'string' } },
-    required: ['answer', 'summary'],
-    additionalProperties: false,
-  },
+function replyFormat(lookup: boolean, summary: boolean) {
+  const properties = {
+    ...(lookup ? { lookup: lookupField } : {}),
+    answer: { type: 'string' },
+    ...(summary ? { summary: { type: 'string' } } : {}),
+  }
+  return {
+    type: 'json_schema',
+    name: 'pip_reply',
+    strict: true,
+    schema: { type: 'object', properties, required: Object.keys(properties), additionalProperties: false },
+  }
 }
+
 // Read systemd's private copy once at startup. Keep it out of process.env.
 let configuredKey: string | undefined
 export function configurePipKey(localKey?: string, directory = process.env.CREDENTIALS_DIRECTORY) {
@@ -109,11 +113,6 @@ function compact(value: string, limit: number) {
   return value.slice(0, limit).replace(/\s+/g, ' ').trim()
 }
 
-type Output = {
-  status?: string
-  output?: { type: string; content?: { type: string; text?: string }[] }[]
-}
-
 // Retain who, what and where without repeatedly sending old camera poses and lists of map pins.
 function prior({
   asker,
@@ -144,12 +143,19 @@ function answerText(value: unknown) {
   return text.slice(0, last > 600 ? last : 799).trimEnd() + '…'
 }
 
-export async function askPip(context: PipContext, question: string, signal?: AbortSignal): Promise<PipReply> {
+export async function askPip(
+  context: PipContext,
+  question: string,
+  signal?: AbortSignal,
+  allowLookup?: () => boolean
+): Promise<PipReply> {
   const model = process.env.OPENAI_MODEL?.trim() || textModel
   const { asker, location, story, state, view, heading, summary, earlier, conversation } = context
   const rules = [
     context.exclusive ? walkGuide.exclusive : walkGuide.public,
-    'Live verification is unavailable. Do not guess changing facts.',
+    allowLookup
+      ? 'Answer from the walk or your own knowledge. A previous lookup does not change what is needed now. Request verification only for changing information, genuinely uncertain public facts, or a requested online source. For a lookup, give a brief fallback in answer without guessing or claiming live access. Keep lookup null whenever possible. Keep private details, game data, identifiers, player names and conversation out of public queries.'
+      : 'Live verification is unavailable. Do not guess changing facts.',
     earlier ? summarize : '',
   ].join('\n')
   const cambridgeTime = clock.format(Date.now())
@@ -173,7 +179,8 @@ export async function askPip(context: PipContext, question: string, signal?: Abo
     question: compact(question, 600),
   })
   const reasoning = model === textModel ? { effort: 'none' } : undefined
-  const result = await post<Output>(
+  const structured = !!(allowLookup || earlier)
+  const result = await post<PipOutput>(
     'responses',
     JSON.stringify({
       model,
@@ -181,7 +188,7 @@ export async function askPip(context: PipContext, question: string, signal?: Abo
       instructions: rules,
       input,
       max_output_tokens: earlier ? 800 : 380,
-      text: earlier ? { format: summaryFormat } : undefined,
+      text: structured ? { format: replyFormat(!!allowLookup, !!earlier) } : undefined,
       reasoning,
     }),
     signal
@@ -191,12 +198,29 @@ export async function askPip(context: PipContext, question: string, signal?: Abo
   const message = result.output?.find((item) => item.type === 'message')
   const part = message?.content?.find((chunk) => chunk.type === 'output_text')
   if (!part?.text) throw new Error('No reply from Pip')
-  // Never render raw structured output or store hidden notes as dialogue.
-  const fields = earlier ? JSON.parse(part.text) : { answer: part.text }
+  // Never render raw structured output or store the lookup and hidden notes as dialogue.
+  const fields = structured ? JSON.parse(part.text) : { answer: part.text }
   const answer = answerText(fields?.answer)
   if (!answer) throw new Error('No reply from Pip')
   const reply: PipReply = { answer }
   if (earlier && typeof fields.summary === 'string') reply.summary = compact(fields.summary, 1000)
+  if (!allowLookup || !fields.lookup) return reply
+
+  const speakers = [asker, ...conversation.map((c) => c.asker), ...(earlier ?? []).map((c) => c.asker)]
+  const query = publicQuestion(fields.lookup.question, [
+    ...speakers.map((s) => s.name),
+    ...(context.walkerNames ?? []),
+  ])
+  if (!query || signal?.aborted || !allowLookup()) return reply
+  try {
+    const web = webRequest(model, query, fields.lookup.language, cambridgeTime)
+    const result = await post<PipOutput>('responses', JSON.stringify({ ...web, reasoning }), signal)
+    const verified = verifiedReply(result)
+    if (verified) return { ...reply, ...verified, answer: answerText(verified.answer) }
+  } catch (error) {
+    // Losing the optional lookup must not take the whole walk offline.
+    if (signal?.aborted) throw error
+  }
   return reply
 }
 
