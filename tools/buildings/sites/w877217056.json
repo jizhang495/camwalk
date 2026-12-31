@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "8 Birch Close",
+      "address": "8 Birch Close, Cambridge",
+      "source": "https://www.onthemarket.com/details/18105642/",
+      "windows": "The dark hanging tiles, pale brick, white casements and flat-roofed entrance are estimated from the October 2025 photograph of No. 15."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The TL4560 surface supports a shallow pitched roof running along the 6–10 terrace. Its placement follows the mapped 5.42 m front of w877217056."
+    },
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/xfnrP-ePUKEGHkydjjNIuLF7Xu4/Brochure/%5B0%5D/aYROQ-CF3kW8_oxv4DsZ-Q.pdf",
+      "description": "The first and third terraces have the same main finishes and entrance form, used here as a family resemblance."
+    }
+  ],
+  "issues": [
+    "The former close view looked like the backs of the houses, with large gridded lights opening onto grass and no entrance walk. No direct photograph of this address was established. The handing of the entrance, joinery, stack positions and boundaries are estimates. The home stays private."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

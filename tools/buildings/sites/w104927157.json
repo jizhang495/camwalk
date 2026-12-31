@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "House beside 201A Milton Road",
+      "address": "203 Milton Road, Cambridge",
+      "source": "https://www.tripadvisor.co.id/Hotel_Review-g186225-d2225636-Reviews-The_Cambridge_Guest_House_by_Tas-Cambridge_Cambridgeshire_England.html",
+      "windows": "The high gable to the right in the undated grey guesthouse photograph shows warm buff brick, a stack and a pale filled opening under a red brick arch. The five upper sashes along Milton Road are retained from the earlier model."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "EA TL4560. The main range runs along Milton Road with a ridge just under 8 m. The two rear parts are about 3 m and 6 m high."
+    },
+    {
+      "url": "https://capturingcambridge.org/projects/chesterton-2/milton-road/",
+      "description": "Capturing Cambridge's Milton Road index identifies the historic address of Aldreth Cottage as No. 203. The historic name is not used as evidence of present signage."
+    }
+  ],
+  "issues": [
+    "The old hipped roof and rendered walls do not match the side elevation. Retain the blue door on the right, the front window spacing and private use. The filled opening is simplified to a recessed panel. The red lintels on the front, chimney positions and rear openings are estimates."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

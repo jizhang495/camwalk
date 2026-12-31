@@ -52,7 +52,7 @@ const boundary = guards(yard)
 type Wall = NonNullable<PlacePlan['walls']>[number]
 
 export default {
-  bounds: [934, -2175, 956, -2154],
+  bounds: [935, -2175, 952, -2155],
   walls: [
     ...boundary.walls,
     ['pedestrian-gate', gate, 0.052, 1.321],

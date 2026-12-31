@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "78 Arbury Road",
+      "address": "78 Arbury Road, Cambridge CB4 2JE",
+      "source": "https://www.expedia.co.uk/Cambridge-Hotels-Arbury-Manor.h48518327.Hotel-Information",
+      "windows": "The upper floor to the right of the guesthouse in the undated Expedia photograph has plain white-framed windows in red brick. There is a skylight, brown tiled roof, substantial chimney and a pale board fence."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The TL4560 return shows a flat-topped loft over a substantial part of the back roof at about 8 m. The side of the loft is also visible above No. 82."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb4-2je.html",
+      "description": "Address and semi-detached form."
+    }
+  ],
+  "issues": [
+    "The older model broke the roof over the pair with a transverse hip and used gridded windows. The central door and private use remain. The shape of the loft at the back, lower openings and doorway behind the fence are estimates."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Berrylands garages",
+      "address": "Berrylands, off Birch Close, Cambridge",
+      "source": "https://www.greatercambridge.org.uk/news/milton-road-update-march-2024",
+      "windows": "Two blue-grey doors face the side road in the Greater Cambridge Partnership photograph, behind the sign and beyond the hedge. The side facing Birch Close is a long run of plain brickwork under a low flat roof."
+    }
+  ],
+  "issues": [
+    "The mapped range had the right depth, but the end facing Berrylands was blank and all its doors faced Birch Close. The entrance photograph fixes two doors at the end. The visible long wall is plain.",
+    "Two door positions and the roof height around 2.43 m use the March 2024 photograph. Further door positions facing the service lane and their colours are estimates from the 34 m length. The garages stay closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

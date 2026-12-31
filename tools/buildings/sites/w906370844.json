@@ -1,0 +1,21 @@
+{
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "EA TL4560 shows a shallow roof climbing from about 2.3 m near the lane to about 3.1 m towards the houses behind."
+    },
+    {
+      "url": "https://www.greatercambridge.org.uk/news/milton-road-update-march-2024",
+      "description": "The nearby garages at the corner of Birch Close and Berrylands inform the brick and door finishes. There is no direct view into this service court in the photograph."
+    }
+  ],
+  "issues": [
+    "Retain the low red brick service building and its ventilation. The entrance facing the yard is estimated. Access remains closed."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}
