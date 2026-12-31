@@ -34,8 +34,9 @@ type Bay = [x: number, width: number, entrance?: boolean]
 function elevation(k: Kit, s: Site, a: Vec2, b: Vec2, bays: Bay[], phase: number) {
   const units = bays.flatMap(([x, w, entry], i) =>
     [0, 1].map((level) => {
-      const low = (entry ? 0.145 : 0.864) + level * 2.814
-      return { o: opening(x, w, low, 2.341 + level * 2.814, 0.122), key: phase + i + level * 3, entry }
+      const isDoor = entry && (phase !== 6 || level === 0)
+      const low = (isDoor ? 0.145 : 0.864) + level * 2.814
+      return { o: opening(x, w, low, 2.341 + level * 2.814, 0.122), key: phase + i + level * 3, entry: isDoor }
     })
   )
   wall(k, s, a, b, { tops: eaves, bands, ops: units.map(({ o }) => o) }, (w) => {
@@ -69,6 +70,11 @@ function elevation(k: Kit, s: Site, a: Vec2, b: Vec2, bays: Bay[], phase: number
         k.box(o.x + 0.347, o.low + 0.963, -0.004, 0.053, 0.237, 0.084, 'metal:#cfc7b3')
         k.box(o.x, o.low - 0.071, 0.091, o.w + 0.19, 0.14, 0.424, '#766556')
       } else sill(k, o, steel, 0.066, 0.061, 0.088)
+    }
+    if (phase === 6) {
+      pipe(k, 0.218, 0.069, eaves, 0.07, '#28252a', 0.041)
+      k.box(4.029, 2.583, 0.313, 2.036, 0.117, 0.877, white)
+      for (const y of [2.628, 2.698]) k.box(4.029, y, 0.336, 2.078, 0.032, 0.891, '#d6d0c6')
     }
     if (phase === 11 || phase === 7 || phase === 15) pipe(k, w / 2, 0.02, eaves, 0.061, '#eeeae0')
   })
@@ -109,6 +115,17 @@ export default {
     if (building.points.length !== 18) return false
     onFront(k, building, 11, (s) => {
       const fronts: Record<number, Bay[]> = {
+        // Grantchester Street, behind the white garden wall.
+        // https://www.geograph.org.uk/photo/7191671
+        6: [
+          [1.613, 2.086],
+          [4.029, 1.156, true],
+          [6.173, 1.774],
+          [9.798, 1.961],
+          [12.524, 1.321],
+          [15.182, 1.674],
+          [18.202, 1.754],
+        ],
         7: [
           [1.696, 1.87],
           [4.325, 1.34],

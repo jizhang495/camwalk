@@ -1,0 +1,46 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "Co-op Food, Grantchester Street",
+      "address": "3 Grantchester Street, Newnham, Cambridge CB3 9HY",
+      "source": "https://www.coop.co.uk/store-finder/CB3-9HY/3-grantchester-street",
+      "windows": "The public entrance faces Grantchester Street beneath grey timber boarding on two posts. Four glazed bays look across a narrow forecourt. The short bay and return on Newnham Croft Street have opaque panels. The store remains closed to players. The accommodation above is private."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7191671",
+      "photographer": "John Sutton",
+      "date": "2022-06-04",
+      "description": "From Lammas Court looking south. The bare buff brick, turquoise clover, poster colours, two projecting dormers, light timber frames and neighbouring garden wall are visible. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://capturingcambridge.org/wp-content/uploads/2023/09/The-Co-op-TE-final.pdf#page=1",
+      "photographer": "T. Elliott",
+      "description": "2017 photograph reproduced on page 1 by the South Newnham Neighbourhood Forum, 24 February 2018. It shows the two support posts, flower stand, stepped entrance, short windows and side dormer. Page 2 records chilled food, juice, vegetables and groceries."
+    },
+    {
+      "url": "https://www.cambridge.gov.uk/media/e2zlk1ns/south-newnham-neighbourhood-plan-street-appraisal-area-a.pdf#page=8",
+      "description": "South Newnham street appraisal, Area A, published in 2025. Pages 6 and 8 identify the college flats, service yard, the shop and the change of branding."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s21658/131174ADV%20-%20planning%20report.pdf#page=1",
+      "description": "Planning report 13/1174/ADV, November 2013. The timber projecting gable, gault brick walls and corner position are described before the later rebranding."
+    },
+    {
+      "url": "https://newn.cam.ac.uk/sites/default/files/2026-09/welcome-to-newnham-college-info-for-ug-and-pg-freshers-mt-2026.pdf#page=11",
+      "description": "Newnham College lists the shop as a convenience store in the Michaelmas 2026 guide. The operator confirms the address, hours and PayPoint service."
+    }
+  ],
+  "issues": [
+    "The original closed apartment shell had grid windows across the entrance. Both street views and their 4× details were checked on 31 December 2026. The outline follows the two upper floors only over the entrance. Walkers can pass between the two posts up to the glazed doors.",
+    "The shop window displays, chilled food, produce, flower buckets and internal stock reflect the dated evidence. Aisle, counter and shelf positions are estimates. The service yard, upper rooms and exact rear windows are not documented in detail.",
+    "The roof heights follow the 2022 Environment Agency 1 m composite, aligned to the mapped corner as at Merton Street. The timber seams, pitch junctions, exact ramp slope and poster artwork are approximate. The temporary Jubilee bunting and the older green fascia are omitted."
+  ]
+}
