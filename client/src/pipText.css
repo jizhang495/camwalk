@@ -1,0 +1,21 @@
+.pip-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.pip-text code {
+  font:
+    0.9em/1.45 ui-monospace,
+    Consolas,
+    monospace;
+}
+.pip-text .pip-code {
+  display: block;
+  max-width: 100%;
+  overflow: auto;
+  scrollbar-width: thin;
+  white-space: pre-wrap;
+  background: #061d1db3;
+  border-radius: 8px;
+  padding: 8px;
+  user-select: text;
+}

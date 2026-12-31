@@ -136,19 +136,22 @@ test('Pip grounds a brief text reply without elevating camera labels or player c
   const body = await request.json()
   assert.equal(body.model, 'gpt-6-luna')
   assert.equal(body.store, false)
-  assert.ok(body.max_output_tokens <= 200)
+  assert.ok(body.max_output_tokens <= 400)
   assert.equal(body.tools, undefined)
   for (const [key, action] of shortcuts) assert.ok(body.instructions.includes(`${key} — ${action}`))
   assert.ok(!body.instructions.includes(injection))
   const input = JSON.parse(body.input)
-  assert.deepEqual(input.view, context.view)
+  const { x, y, z, yaw, ...labels } = context.view
+  assert.deepEqual(input.view, labels)
   assert.equal(input.location, context.location)
   assert.equal(input.story, context.story)
   assert.equal(input.state, context.state)
   assert.equal(input.question, 'What am I looking at?')
   assert.deepEqual(input.asker, scene.asker)
   assert.equal(input.heading, scene.heading)
-  assert.deepEqual(input.conversation, conversation)
+  const { view: oldView, ...exchange } = conversation[0]
+  assert.deepEqual(input.conversation, [{ ...exchange, target: oldView.target }])
+  assert.ok(input.cambridgeTime)
 })
 
 test('Pip updates a bounded summary in the same call, keeping recent questions and views intact', async (t) => {

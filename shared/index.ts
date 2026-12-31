@@ -146,6 +146,7 @@ export type PipGaze = {
   yaw: number
   pitch: number
   zoom: number
+  street?: string
   target?: string
   nearby: string[]
 }
@@ -274,7 +275,7 @@ export interface ClientEvents {
     muted: string[],
     reply: (ok: boolean | { revision: number }) => void
   ) => void
-  pipSpeaking: (id: string, active: boolean, revision?: number) => void
+  pipSpeaking: (id: string, active: boolean, revision?: number, view?: PipGaze) => void
   pipTurn: (id: string, turn: PipTurn, revision?: number) => void
   sip: () => void
   play: (type: GameType) => void

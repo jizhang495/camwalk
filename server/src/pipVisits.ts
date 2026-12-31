@@ -50,6 +50,7 @@ type Visit = {
   revision: number
   ai: boolean
   speaking: Set<string>
+  speechViews: Map<string, ReturnType<typeof snapshot> & { at: number }>
   session: Session
   request?: AbortController
   lastVoiceFallback?: number
@@ -67,9 +68,23 @@ function gaze(player: Player, view?: PipGaze): PipGaze {
     yaw,
     pitch,
     zoom: view && Number.isFinite(view.zoom) ? Math.max(0, Math.min(100, view.zoom)) : 1,
+    street: label(view?.street) || undefined,
     target: label(view?.target) || undefined,
     nearby: Array.isArray(view?.nearby) ? view.nearby.slice(0, 6).map(label).filter(Boolean) : [],
   }
+}
+
+function snapshot(player: Player, view?: PipGaze) {
+  const activity = player.punt ? 'in a punt' : player.bike ? 'cycling' : player.seated ? 'seated' : 'on foot'
+  const item = player.item
+  const scene: PipScene = {
+    asker: { name: player.name, slot: player.slot },
+    location: zones[player.zone],
+    state: item ? `${activity}, holding ${item.itemName} (${item.servings ?? 1} left)` : activity,
+    view: gaze(player, view),
+    heading: Math.round(360 - (player.yaw * 180) / Math.PI) % 360,
+  }
+  return { scene, story: localStory(player) }
 }
 
 export function pipVisits<G extends Walker>(
@@ -116,6 +131,7 @@ export function pipVisits<G extends Walker>(
       }
     }
     v.speaking.clear()
+    v.speechViews.clear()
     send(v, { kind: 'reset', revision: ++v.revision })
   }
   function withdraw(v: Visit, id: string) {
@@ -234,11 +250,26 @@ export function pipVisits<G extends Walker>(
             ? turn.text
             : 'What am I looking at?'
       if (!check(v) || signal.aborted) return
-      const reply = await askPip({ ...scene, story, ...s.memory.context() }, question, signal)
+      const reply = await askPip(
+        {
+          ...scene,
+          story,
+          exclusive: v.host.room.exclusive,
+          ...s.memory.context(),
+        },
+        question,
+        signal
+      )
       if (!check(v) || signal.aborted) return
       s.memory.remember(scene, question, reply)
       if (turn.kind === 'speech') s.spoken.add(v)
-      answer(v, reply.answer, player)
+      // Resolve the optional display token here. Exact game coordinates stay
+      // out of the AI request, its follow-ups and history.
+      const text = reply.answer.replace('[position]', () => {
+        const { x, y, z } = scene.view
+        return `(x ${x.toFixed(1)}, y ${y.toFixed(1)}, z ${z.toFixed(1)})`
+      })
+      answer(v, text, player)
     } catch (error) {
       if (!check(v) || signal.aborted) return
       if (error instanceof PipNoSpeech) {
@@ -275,6 +306,7 @@ export function pipVisits<G extends Walker>(
         members: new Map([[sid, new Set()]]),
         offers: new Set(),
         speaking: new Set(),
+        speechViews: new Map(),
         sharing: false,
         session,
         revision: 0,
@@ -325,7 +357,7 @@ export function pipVisits<G extends Walker>(
       reply({ revision: v.revision })
       refresh(v)
     })
-    socket.on('pipSpeaking', (id, active, revision = 0) => {
+    socket.on('pipSpeaking', (id, active, revision = 0, view) => {
       const v = visits.get(id)
       if (!v || !check(v) || v.revision !== revision || !v.members.has(sid) || typeof active !== 'boolean')
         return
@@ -342,6 +374,10 @@ export function pipVisits<G extends Walker>(
       const wasSpeaking = !!v.speaking.size
       if (active) {
         v.idle = Date.now() + pipIdleMs
+        if (!v.speaking.has(sid)) {
+          v.speechViews.delete(sid)
+          if (view) v.speechViews.set(sid, { ...snapshot(player, view), at: Date.now() })
+        }
         v.speaking.add(sid)
       } else if (v.speaking.delete(sid)) v.idle = Date.now() + pipIdleMs
       if (wasSpeaking !== !!v.speaking.size) send(v, { kind: 'listening', active: !!v.speaking.size })
@@ -355,6 +391,9 @@ export function pipVisits<G extends Walker>(
         if (typeof turn.text !== 'string' || !turn.text.trim() || turn.text.length > 300) return
       } else if (turn.kind !== 'story' && turn.kind !== 'view') return
       if (turn.kind !== 'story' && !v.ai) return answer(v, pipUnavailable, player)
+      // The final speaking signal can arrive before the WAV. Consume the saved view once.
+      const onset = turn.kind === 'speech' ? v.speechViews.get(sid) : undefined
+      if (onset) v.speechViews.delete(sid)
       const s = v.session
       if (s.pending.length >= teamSize || s.pending.filter((item) => item.visit === v).length >= 2) {
         socket.emit('pipUpdate', id, { kind: 'notice', text: 'Pip is busy. Please try again shortly.' })
@@ -368,17 +407,14 @@ export function pipVisits<G extends Walker>(
         return
       }
       v.idle = Date.now() + pipIdleMs
-      // Snapshot the asker before queueing. Only labels and zoom come from the
-      // client. The accepted pose, identity, activity and story come from the server.
-      const scene: PipScene = {
-        asker: { name: player.name, slot: player.slot },
-        location: zones[player.zone],
-        state: player.punt ? 'in a punt' : player.seated ? 'seated' : 'on foot',
-        view: gaze(player, turn.kind === 'story' ? undefined : turn.view),
-        heading: Math.round(360 - (player.yaw * 180) / Math.PI) % 360,
-      }
+      // Older clients send the view with the audio. In both cases the server
+      // supplies the pose, activity and story at the time of the view.
+      const { scene, story } =
+        onset && Date.now() - onset.at <= speechGraceMs
+          ? onset
+          : snapshot(player, turn.kind === 'story' ? undefined : turn.view)
       if (s.active) send(v, { kind: 'thinking' })
-      s.pending.push({ visit: v, player, scene, story: localStory(player), turn, revision })
+      s.pending.push({ visit: v, player, scene, story, turn, revision })
       void next(s)
     })
   }

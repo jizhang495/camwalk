@@ -270,15 +270,16 @@ export function usePip(
         notify(`Pip couldn’t send that. Try a shorter question, up to ${pipSpeechSeconds} seconds.`)
       },
       speaking(active) {
-        if (!stopped && socket.connected) socket.emit('pipSpeaking', id, active, revision)
+        // The player can turn away while talking or during the final pause.
+        if (!stopped && socket.connected)
+          socket.emit('pipSpeaking', id, active, revision, active ? gaze.current?.() : undefined)
       },
       audio(blob) {
-        const view = gaze.current?.()
         void blob
           .arrayBuffer()
           .then((buffer) => {
             if (stopped || current.current?.id !== id || document.hidden || !socket.connected) return
-            socket.emit('pipTurn', id, { kind: 'speech', audio: new Uint8Array(buffer), view }, revision)
+            socket.emit('pipTurn', id, { kind: 'speech', audio: new Uint8Array(buffer) }, revision)
           })
           .catch(error)
       },
