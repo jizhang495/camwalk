@@ -1,0 +1,30 @@
+{
+  "frontages": [
+    {
+      "name": "Stanley Library, Girton College",
+      "source": "https://www.girton.cam.ac.uk/conferencing/conferences/rooms/stanley-library",
+      "windows": "The College venue gallery shows the stained glass from the double doors and at close range. Two photographs dated 9 November 2021 in their filenames show the blue and gold motifs, coffered ceiling, bookcases, rugs and classroom furniture."
+    },
+    {
+      "name": "Meeting room and lawn bay",
+      "source": "https://www.girton.cam.ac.uk/sites/default/files/2020-09/StanleyLibrary.pdf",
+      "windows": "The 13.5 × 6.5 m room faces the grounds through twelve arched lights. The canted end is opposite the double doors. The plan shows an optional classroom arrangement and the piano by the entrance."
+    },
+    {
+      "name": "Old Hall and Tower Wing",
+      "source": "https://www.accessable.co.uk/girton-college/access-guides/stanley-library-and-old-hall",
+      "windows": "The access guide places the Stanley Library on the ground floor opposite Old Hall."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "issues": [
+    "The evidence for the stained lights is from inside. Their distribution among the splayed and side openings, the precise leadwork and the depth of the reveals within the mapped outline are estimates. The upper storey retains its original openings and roofs.",
+    "The room is shown in one possible arrangement. It is a private college venue and does not provide a public shortcut to Tower Wing."
+  ],
+  "lastVerified": "2026-12-31"
+}

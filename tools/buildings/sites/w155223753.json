@@ -4,10 +4,34 @@
       "name": "Girton College Library",
       "address": "Girton College, Huntingdon Road, Cambridge CB3 0JG",
       "source": "https://historicengland.org.uk/listing/the-list/list-entry/1331334",
-      "windows": "The 1931–32 library has lighter brickwork and stone dressings. The large reading-room windows rise above the archive link at Campbell Court. See the later addition in context at https://www.alliesandmorrison.com/projects/girton-library-and-archive"
+      "windows": "The 1931–32 McMorran Library has lighter brickwork and stone dressings. It connects to New Wing at the far side of the pitched reading room."
+    },
+    {
+      "name": "Campbell Court and the garden gable",
+      "source": "https://www.alliesandmorrison.com/projects/girton-library-and-archive",
+      "windows": "In the main elevation and courtyard views by Dennis Gilbert/VIEW, a single large window faces the lawn. Stone-capped buttresses divide the groups of three lights above the glazed link."
+    },
+    {
+      "name": "Upper Library",
+      "source": "https://www.girton.cam.ac.uk/sites/default/files/2025-09/FloorPlanUpperLibrarySep2025.pdf",
+      "windows": "The September 2025 plan shows eight bays on the long wall and a break in the bookcases for a central study area. The college masthead shows the timber cases, red chairs, lamps and reading desks at https://www.girton.cam.ac.uk/about-girton/library-archive/library"
+    },
+    {
+      "name": "Lower Library",
+      "source": "https://www.girton.cam.ac.uk/sites/default/files/2025-09/FloorPlanLowerLibrarySep2025.pdf",
+      "windows": "The September 2025 plan shows the connection to the Duke Building and the return into the three-storey extension."
     }
   ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "issues": [
-    "The two roofs follow the mapped return into New Wing and the 2022 EA composite range of 8.2–13.0 m. Window divisions, bay counts, truss spacing and the relative height of the shorter ridge are estimates."
-  ]
+    "The 2022 Environment Agency composite gives an 8.2–13.0 m roof range. Buttress projection, tile colour, tracery and intermediate storey heights are estimates. The extension windows and back gable are less certain than the court side.",
+    "The Upper Library comparison looks along one possible aisle position. Its furniture and timber ribs are representative. The lower stacks and the private extension are not furnished.",
+    "The library remains closed to public entry in the walk. Current access information is at https://www.girton.cam.ac.uk/about-girton/library-archive/who-can-use-library-archive"
+  ],
+  "lastVerified": "2026-12-31"
 }
