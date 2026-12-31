@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "12 Barton Road, Darwin College",
+      "address": "12 Barton Road, Cambridge",
+      "source": "https://www.darwin.cam.ac.uk/study/accommodation/off-site/",
+      "windows": "Paired timbered gables over pale upper walls. The front casements and bay are estimates."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.darwin.cam.ac.uk/study/accommodation/off-site/",
+      "description": "Darwin College identifies this as the Edwardian house next to 10 Barton Road converted to student accommodation in 2026. The kitchen and living area look onto the back garden."
+    },
+    {
+      "url": "https://www.darwin.cam.ac.uk/wp-content/uploads/2023/09/Accommodation-Handbook-23_24_0.pdf#page=17",
+      "description": "The top of the neighbouring house appears at left through trees in the photograph of 10 Barton Road. The roof and timbered gable are partly visible."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/1637/west-cambridge-conservation-area-appraisal-2011.pdf",
+      "description": "West Cambridge conservation area appraisal, 2011. Context for the Old English style houses on the north side of Barton Road."
+    }
+  ],
+  "issues": [
+    "The existing paired gables, transverse ridge, bay and path match the available context and December 2019 height survey. The timber rails were lowered below the sills and the projecting studs shortened. Trees obscure the entrance, so the openings and fence remain estimates.",
+    "No current photographs of the converted rooms were available. Student accommodation stays closed."
+  ],
+  "lastVerified": "2026-12-31"
+}

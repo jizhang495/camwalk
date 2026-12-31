@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "10 Barton Road, Darwin College",
+      "address": "10 Barton Road, Cambridge",
+      "source": "https://www.darwin.cam.ac.uk/wp-content/uploads/2023/09/Accommodation-Handbook-23_24_0.pdf#page=17",
+      "windows": "White casements of different widths below two black and white timbered gables. A red-tiled canopy runs across the tall windows of the ground floor and annexe."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.darwin.cam.ac.uk/study/accommodation/off-site/",
+      "description": "Current college guide. The ground floor has a shared kitchen and rooms opening onto the garden. A separate annexe stands to one side."
+    },
+    {
+      "url": "https://www.darwin.cam.ac.uk/wp-content/uploads/2023/09/Accommodation-Handbook-23_24_0.pdf#page=17",
+      "description": "Darwin College accommodation handbook 2023–24, section 3.7. View from the south-east, showing pale brick, dark studs and braces against plaster, gridded casements and a black boarded garage with white trim."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/gzmdolnk/south-newnham-street-appraisal-area-b.pdf#page=8",
+      "description": "South Newnham Neighbourhood Plan, street appraisal B. An independent view from the footway confirms both front gables, tall stack, low tiled canopy, garage and clipped hedge. Neither photograph dates the exposure."
+    }
+  ],
+  "issues": [
+    "The former study had the measured roof shape but placed the bay and door on opposite sides and omitted the garage. The front gables and garage follow the December 2019 Environment Agency height survey. The doorway behind the hedge, corner of the canopy and rear openings are estimates.",
+    "A shared kitchen is documented downstairs. Its front-facing position and furniture here are illustrative. Student accommodation and the garage stay closed."
+  ],
+  "lastVerified": "2026-12-31"
+}
