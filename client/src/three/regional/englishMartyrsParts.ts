@@ -351,8 +351,66 @@ export function towerPier(k: Kit, x: number, base: number, top: number, out: num
 }
 
 export const portalHole = (a: Arch) => archRing(a, 0.75, 0)
+// The main Hills Road portal has two segmental openings under a single
+// pointed head. Keep the stone trumeau between the two paths through it.
+function towerDoors(k: Kit, a: Arch) {
+  const { w, x, spring, sill } = a
+  const inner = 0.218,
+    outer = w * 0.5
+  const width = outer - inner
+  const edge = (u: number): Pt[] =>
+    Array.from({ length: 9 }, (_, i) => {
+      const t = (i - 4) / 4
+      return [u - t * (width / 2), 2.365 + 0.218 * (1 - t * t)]
+    })
+  for (const s of both) {
+    const centre = x + (s * (inner + outer)) / 2
+    const head = edge(centre)
+    const fill: Pt[] = [[centre - width / 2, spring], [centre + width / 2, spring], ...head]
+    plate(k, fill, [], -0.898, stone)
+    plate(k, fill, [], -1.044, stone)
+    ribbon(k, head, 0.089, -1.048, -0.853, mould)
+    ribbon(
+      k,
+      head.map(([u, y]) => [u, y + 0.087]),
+      0.051,
+      -0.881,
+      -0.814,
+      stone
+    )
+    // Oak leaves swung inwards with iron scroll straps.
+    k.at(x + s * outer, 0, -0.948, Math.PI / 2, () => {
+      const door: Pt[] = [[0, sill], [width, sill], ...edge(width / 2)]
+      for (const t of both) plate(k, door, [], t * 0.039, 'weatheredOak:#68462d')
+      k.box(width - 0.039, (sill + 2.36) / 2, 0, 0.076, 2.36 - sill, 0.087, oak)
+      for (const y of [0.721, 1.813]) {
+        k.box(width * 0.429, y, -s * 0.04, width * 0.82, 0.037, 0.024, dark)
+        for (const t of both) {
+          const curl: Pt[] = Array.from({ length: 11 }, (_, i) => {
+            const angle = i * 0.46
+            return [width * 0.421 + 0.195 * Math.sin(angle), y + t * 0.138 * (1 - Math.cos(angle))]
+          })
+          ribbon(k, curl, 0.025, -s * 0.041 - 0.016, -s * 0.041 + 0.016, dark)
+        }
+      }
+    })
+  }
+  k.box(x, (spring + sill) / 2, -0.938, inner * 2, spring - sill, 0.312, stone)
+  k.cyl(x, 1.068, -0.743, 0.087, 0.119, 1.831, mould, 8)
+  k.cyl(x, 2.017, -0.708, 0.209, 0.095, 0.243, mould, 8)
+  k.cyl(x, 2.579, -0.699, 0.119, 0.207, 0.928, stone, 8)
+  k.cyl(x, 3.09, -0.696, 0.093, 0.096, 0.209, stone, 8)
+  k.cyl(x, 3.367, -0.693, 0.116, 0.261, 0.323, mould, 8)
+  plate(k, foil(x, 4.139, 0.319, 6, 0, 3), [], -0.866, mould)
+  for (const s of both)
+    for (let i = 0; i < 3; i++) {
+      const u = x + s * (0.391 + i * 0.227)
+      plate(k, foil(u, 3.791 - i * 0.164, 0.121, 4, 0, 2), [], -0.864, recess)
+    }
+}
+
 /** Deep doorway under a gablet: three orders, oak leaves and a carved head. */
-export function portal(k: Kit, a: Arch, top: number) {
+export function portal(k: Kit, a: Arch, top: number, { open = false } = {}) {
   for (const [i, out] of [0.75, 0.5, 0.25].entries()) {
     const z = -0.32 * i
     reveal(k, archRing(a, out, 0), archRing(a, out - 0.25, 0), z, 0.32, stone, 0.72)
@@ -360,14 +418,28 @@ export function portal(k: Kit, a: Arch, top: number) {
   }
   const line = archLine(a, 0)
   plate(k, [[a.x + a.w / 2, a.spring], ...line.slice(1, -1), [a.x - a.w / 2, a.spring]], [], -0.9, mould)
-  for (const s of both) {
-    k.box(a.x + (s * a.w) / 4, (a.sill + a.spring) / 2, -0.93, a.w / 2 - 0.03, a.spring - a.sill, 0.08, oak)
-    for (const y of [0.25, 0.75])
-      k.box(a.x + (s * a.w) / 4, a.sill + y * (a.spring - a.sill), -0.87, a.w / 2 - 0.2, 0.09, 0.03, dark)
+  if (open) towerDoors(k, a)
+  else {
+    for (const s of both) {
+      k.box(a.x + (s * a.w) / 4, (a.sill + a.spring) / 2, -0.93, a.w / 2 - 0.03, a.spring - a.sill, 0.08, oak)
+
+      const centre = a.x + (s * a.w) / 4
+      for (const height of [0.25, 0.75]) {
+        const y = a.sill + height * (a.spring - a.sill)
+        k.box(centre, y, -0.87, a.w / 2 - 0.2, 0.061, 0.039, dark)
+        for (const t of both) {
+          const scroll: Pt[] = Array.from({ length: 10 }, (_, i) => {
+            const angle = i * 0.47
+            return [centre + s * (0.141 - 0.261 * Math.sin(angle)), y + t * 0.196 * (1 - Math.cos(angle))]
+          })
+          ribbon(k, scroll, 0.041, -0.879, -0.836, dark)
+        }
+      }
+    }
+    k.box(a.x, (a.sill + a.spring) / 2, -0.86, 0.14, a.spring - a.sill, 0.12, mould)
+    // Statue between the leaves
+    k.box(a.x, a.spring + 0.35, -0.74, 0.36, 1, 0.26, stone)
   }
-  k.box(a.x, (a.sill + a.spring) / 2, -0.86, 0.14, a.spring - a.sill, 0.12, mould)
-  // Statue between the leaves, and the gablet with its cross
-  k.box(a.x, a.spring + 0.35, -0.74, 0.36, 1, 0.26, stone)
   const half = a.w / 2 + 0.95
   const hood = archLine(a, 0.78)
   plate(
