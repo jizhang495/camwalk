@@ -173,10 +173,10 @@ export default {
     stand(sign, () => hanging(k), yaw - Math.PI / 2)
     // The timber posts sit on the garden side of the roadside piers.
     const posts = [0, 2, 4, 6].map((i) => garden(-2.741 + 4.775 * i, 9.439 + (0.87 * i) / 7))
-    for (const point of posts) stand(point, () => k.box(0, 1.783, 0, 0.146, 2.694, 0.146, '#948572'))
+    for (const point of posts) stand(point, () => k.box(0, 1.581, 0, 0.146, 2.292, 0.146, '#948572'))
     festoon(
       k,
-      posts.map((point): [Vec2, number] => [point, 3.071])
+      posts.map((point): [Vec2, number] => [point, 2.682])
     )
     yield
     stand(
