@@ -1,0 +1,37 @@
+{
+  "frontages": [
+    {
+      "name": "Waitrose & Partners, Cambridge",
+      "address": "50 Hauxton Road, Trumpington, Cambridge CB2 9FT",
+      "source": "https://www.waitrose.com/find-a-store/cambridge",
+      "windows": "The current branch directory confirms a café, welcome desk, grocery collection, accessible parking and EV charging. OpenStreetMap locates the café at n13393645795 inside the western part of the frontage."
+    },
+    {
+      "name": "Waitrose & Partners, Cambridge",
+      "address": "Car park frontage, Hauxton Road",
+      "source": "https://www.geograph.org.uk/photo/767547",
+      "windows": "Mr Ignavy, 10 April 2008. A low white canopy wraps around the car park side. The projecting glass entrance has green letters and pale metal bars. Beyond the crossing are trolley rails, striped posts and black lamps."
+    },
+    {
+      "name": "Waitrose & Partners, Cambridge",
+      "address": "East canopy, Hauxton Road",
+      "source": "https://www.geograph.org.uk/photo/4469066",
+      "windows": "Hugh Venables, 9 April 2015. The beam, narrow white posts and horizontal panel joints continue around the angled end. The 2017 CB2 193 photograph also shows a pillar box, cycle hoops, trolleys and steel sleeves on the columns. https://www.theedkins.co.uk/postboxes/display2.htm?comment=&date=2017&lat=52.1715484&locn=Waitrose+Store%2C+Hauxton+Road%2C+Cambridge&lon=0.1114588"
+    }
+  ],
+  "issues": [
+    "The standard three-storey brick façade and grass car park obscured the landmark. The model now follows the mapped roof corners and Environment Agency 1 m surface survey TL4050. The taller hipped roof at the rear is simplified. Recess depths, signs and panel spacing are estimates. The latest view of the drive does not show the entrance lettering, so the green mixed-case name follows the older views.",
+    "The shop stays closed to players. The view through the glazing follows the branch history for flowers near the doors and produce beyond. Checkout spacing, furnishings and colours are estimates. The rear sales floor and concession n13393645794 are outside this view. https://waitrosememorystore.org.uk/content/new-contributions/cambridge-651-2",
+    "The forecourt follows w4079903. Both w4079899 from Maris Lane and w221621803 towards Hauxton Road remain open. The Anstey Way stops n533790924 and n533790926 on High Street are outside the car park. Vehicle positions are illustrative. Temporary banners and parking terms are omitted. https://trumpingtonlocalhistorygroup.org/trails/trails_trail3/",
+    "Geograph, 10 August 2026, shows the crossing, both gate arms folded back along w1149911284, a twin lamp on the roundabout w294323944 and the wooded boundary w1262578709. Gate dimensions, sign backs, road paint and the positions of individual trees are estimates. The speed figure is unreadable. https://www.geograph.org.uk/photo/8382853",
+    "The yellow Chatter & Natter sign belongs to the café. Its exact table is unknown. https://thechattycafescheme.co.uk/venue/waitrose-partners-cambridge/",
+    "The charging island follows Mr Ignavy’s 12 February 2024 photograph and Shell’s eight listed connections. Pedestal spacing and the position of the rapid unit are estimates. https://www.geograph.org.uk/photo/7736067 and https://find.shell.com/gb/fuel/13002084-ev-waitrose-cambridge/en_CA"
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2026-12-31"
+}
