@@ -32,6 +32,7 @@ function vane(k: Kit) {
 export default {
   id: 'w108883412',
   name: 'The Old Mill, boarded range',
+  partOf: 'w108883420',
   view: [-1320.14, 3167.29, -1320.95, 3183.15, 3.7],
   wall,
   roof,
