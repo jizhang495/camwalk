@@ -132,9 +132,8 @@ export default {
         ],
       ],
     },
-    // South of the road, between Gough Way and Bin Brook. Nos. 97 and 111
-    // have lower service wings where the main volumes step back. The side
-    // lights at 97 follow the planning report for 95 (16/0837/FUL, 8.25–27).
+    // South side, between Gough Way and Bin Brook. No. 97 is drawn in
+    // blocks/w175888407 with the angled sweep over its garage.
     {
       type: 'detached',
       bay: false,
@@ -145,42 +144,6 @@ export default {
       paving: 'gravel',
       gutter: '#393332',
       homes: [
-        [
-          'w175888407',
-          'L',
-          {
-            edge: [1, 3],
-            eaves: 5.65,
-            ridge: 8.04,
-            wall: 'brick:#9b634d',
-            upper: 'dash:#ded9c9',
-            cover: 'plain:#735247',
-            front: { eaves: 3.14, ridge: 5.73, roof: 'lean', garage: true, paint: '#423b36' },
-            drive: 'garage',
-            door: 6.1,
-            porch: 'lean',
-            porchSize: [1.84, 0.8],
-            paint: '#384d41',
-            lower: [[0.83, 1.94, 3]],
-            upperWindows: [
-              [0.59, 0.84, 2],
-              [0.83, 1.85, 3],
-            ],
-            walls: {
-              left: {
-                door: 0.48,
-                lower: [
-                  [0.26, 1.46, 3],
-                  [0.74, 1.66, 3],
-                ],
-                upper: [
-                  [0.34, 1.5, 3],
-                  [0.72, 0.65, 1],
-                ],
-              },
-            },
-          },
-        ],
         // Bidwells' 2026 listing, frontage and aerial. Integrated garage
         // at the east end, with a second tier of lights over the landing.
         // https://www.onthemarket.com/details/19589601/
@@ -339,11 +302,12 @@ export default {
         ],
       ],
     },
-    // 99. The fitted table has no reliable range here. The metre crop
-    // gives a long ridge at 7.5 m and two short, lower wings to the lake.
-    // The western one also appears on the 2026 plan in the sale of 107.
+    // The aerial in the 2026 sale of 97 shows the red-brick south wall
+    // at 99. Wide white casements above a lower garden room with two
+    // projecting wings, each glazed down to the terrace.
+    // https://www.cheffins.co.uk/residential/property/5-bed-barton-road-cambridge-cb3-34934890
     {
-      type: 'bungalow',
+      type: 'detached',
       homes: [
         [
           'w175888402',
@@ -351,17 +315,23 @@ export default {
           {
             edge: 3,
             depth: 7.56,
-            eaves: 3.93,
+            eaves: 5.38,
             ridge: 7.53,
             roof: 'gable',
-            rear: [2.72, 3.92, 'hip'],
-            add: [{ at: [12.15, 16.66, 7.56, 13.08], wing: [2.68, 3.8, 'hip'] }],
-            cover: 'plain:#805746',
-            wall: 'brick:#a56046',
+            cover: 'agedClay:#875e4b',
+            wall: 'brick:#a86249',
+            stack: 'both',
+            stackIn: 2.76,
+            stackLong: 0.86,
+            pots: 0,
             paint: '#334354',
-            gutter: '#433d38',
+            frame: '#f1f1eb',
+            gutter: '#514943',
             garden: 'hedge',
             bins: false,
+            screen: false,
+            bay: false,
+            glazing: 'bars',
             porch: 'gable',
             porchSize: [2.1, 1.13],
             door: 9.76,
@@ -371,10 +341,63 @@ export default {
               [0.775, 2.24, 4],
               [0.924, 1.29, 2],
             ],
+            upperWindows: [
+              [0.13, 2.31, 4],
+              [0.351, 2.19, 4],
+              [0.626, 2.19, 4],
+              [0.85, 2.31, 4],
+            ],
             walls: {
-              left: { lower: [[0.57, 1.7, 3]], gable: [[0.51, 1.56, 3, 5.73, 1.18]] },
-              right: { lower: [[0.43, 1.42, 2]], gable: [[0.49, 1.56, 3, 5.73, 1.18]] },
+              left: { lower: [[0.57, 1.7, 3]], upper: [[0.51, 1.56, 3]] },
+              right: { lower: [[0.43, 1.42, 2]], upper: [[0.49, 1.56, 3]] },
+              rear: {
+                upper: [
+                  [0.14, 2.39, 4],
+                  [0.355, 2.39, 4],
+                  [0.65, 2.39, 4],
+                  [0.86, 2.39, 4],
+                ],
+              },
             },
+            rear: {
+              eaves: 2.72,
+              ridge: 3.92,
+              roof: 'hip',
+              walls: {
+                rear: { lower: [[0.5, 2.76, 4, 2.32, 2.16]] },
+                right: { lower: [[0.58, 1.93, 3, 2.32, 2.16]] },
+              },
+            },
+            add: [
+              {
+                at: [12.15, 16.66, 7.56, 13.08],
+                wing: {
+                  eaves: 2.71,
+                  ridge: 3.9,
+                  roof: 'hip',
+                  walls: {
+                    rear: { lower: [[0.5, 2.76, 4, 2.32, 2.16]] },
+                    left: { lower: [[0.58, 1.93, 3, 2.32, 2.16]] },
+                  },
+                },
+              },
+              {
+                at: [4.53, 12.15, 7.56, 9.74],
+                wing: {
+                  eaves: 2.66,
+                  ridge: 3.91,
+                  roof: 'lean',
+                  walls: {
+                    rear: {
+                      lower: [
+                        [0.22, 2.45, 4, 2.36, 2.19],
+                        [0.78, 2.45, 4, 2.36, 2.19],
+                      ],
+                    },
+                  },
+                },
+              },
+            ],
           },
         ],
       ],

@@ -593,7 +593,10 @@ export default {
         walls: { 1: ['w.w.w....', 'W.D.W.w.w'] },
       },
     ],
-    // Morrison House: white under a red hipped roof.
+    // Morrison House. The clinic's side entrance faces the car park,
+    // across the path through the existing yews. The original south
+    // entrance, white walls and red hip remain.
+    // https://www.wolfson.cam.ac.uk/wolfson-accessibility-guide-information-students
     [
       'w117302486',
       'store',
@@ -612,11 +615,18 @@ export default {
           11: ['W', 'W'],
           3: ['w', 'D'],
           5: ['w', 'w'],
-          6: ['w.w'],
+          6: ['w...w', 'w.D.w'],
           10: ['w.w.w'],
           9: ['w.w'],
           7: ['w'],
         },
+        widths: { 6: [2.4, 1.8, 2.58, 0.93, 1.93] },
+        paths: [
+          [
+            [5.58, 6.28],
+            [10.85, 6.8],
+          ],
+        ],
         stacks: [[2.6, 6, 3]],
       },
     ],

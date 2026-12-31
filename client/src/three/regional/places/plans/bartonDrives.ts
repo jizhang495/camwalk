@@ -1,6 +1,22 @@
 import type { Vec2 } from '../../../../geo'
-import { solids } from '../../laidStreet'
+import { boxAt, solids } from '../../laidStreet'
 import type { PlacePlan } from '../../places'
+import { offset } from '../../yardPlan'
+
+// The garage at 97 is used from the west side. The house frame follows
+// the 4.81 m edge on the street. The garden room and table are beyond
+// the mapped rectangle, in the 2026 Cheffins floor plan and garden view.
+export const at97 = (u: number, d: number) =>
+  offset(
+    [
+      [-1361.2, 666.1],
+      [-1365.8, 664.7],
+    ],
+    u,
+    -d
+  )
+export const table = at97(2.62, 22.45)
+export const tableYaw = Math.atan2(1.4, -4.6)
 
 // South side of w3997811. Front and aerial views of 107 in the 2026
 // Bidwells listing, https://www.onthemarket.com/details/19589601/
@@ -13,9 +29,17 @@ export const pots: Vec2[] = [
 ]
 
 export default {
-  bounds: [-1452, 628, -1397, 657],
-  solids: solids.posts('planter', pots, 0.38, 0.51),
+  bounds: [-1452, 628, -1353, 706],
+  solids: [
+    ...solids.posts('planter', pots, 0.38, 0.51),
+    ['garden-room', [at97(-2.04, 11.6), at97(0, 11.6), at97(0, 16.9), at97(-2.04, 16.9)], 2.75],
+    ['table', boxAt(table, tableYaw, 1.88, 0.91), 0.84],
+  ],
   walls: [
+    ['east-97', [at97(-4.85, -4.19), at97(-4.75, 11.17), at97(-4.18, 23.19), at97(-5.54, 38.76)], 1.11, 1.91],
+    ['west-97', [at97(15.05, 2.06), at97(14.34, 12.84), at97(13.2, 23.69), at97(11.27, 37.65)], 1.18, 1.84],
+    ['front-97', [at97(-4.66, -5.42), at97(2.16, -5.73), at97(3.12, -1.27)], 1.08, 1.68],
+    ['gate-97', [at97(10.13, 5.81), at97(14.63, 5.83)], 0.133, 1.781],
     [
       'east',
       [
@@ -60,6 +84,17 @@ export default {
     [-1368.7, 659.58, 13.5, 8.2],
     [-1377.76, 658.53, 11.7, 7.8],
     [-1393.78, 652.23, 6.2, 4.8],
+    // Trees that overlap the garden in the Cheffins view from the south.
+    [-1385.9, 685.6, 6.7, 4.4],
+    [-1380.3, 687.5, 6.1, 4.6],
+    [-1377.9, 693.4, 5.8, 4.2],
+    [-1379.8, 703.3, 13.2, 9.8],
+    [-1399.1, 704.7, 7.2, 4.6],
+    [-1384.1, 710.4, 6, 5.2],
+    [-1392.8, 716.9, 11.4, 7.4],
+    [-1397.4, 719.9, 10, 6.6],
+    [-1368.4, 706.8, 7, 4.4],
+    [-1366.9, 715.2, 8.2, 6.1],
     // Large tree inside the turn at 107. Two smaller trees at 109.
     [-1406.47, 646.48, 15.8, 13.7],
     [-1426.65, 641.31, 11, 7.6],

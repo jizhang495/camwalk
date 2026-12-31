@@ -11,6 +11,8 @@ const frame =
     offset([a, b], u, -d)
 const at95 = frame([-1335.4, 682.8], [-1354.9, 677])
 const at89 = frame([-1262.4, 699.7], [-1272.4, 696.4])
+const at91 = frame([-1292.1, 691.7], [-1304.2, 688.2])
+const at93 = frame([-1310.5, 683], [-1327.2, 677.7])
 const next = frame([-1277, 692.6], [-1290.5, 689.4])
 const plot = (at: Front, l: number, r: number, d: number, b: number): Quad => [
   at(l, d),
@@ -28,6 +30,10 @@ const blue = '#253d6b'
 // https://www.nparchitects.co.uk/portfolios/89-barton-road-single-dwelling/
 export const courts: Yard = {
   paving: [
+    // The two flat-roofed garages are beside the houses. Their drives
+    // meet the path on the south side of the road.
+    { ring: plot(at91, -0.13, 2.79, -7.91, 0.04), finish: 'aggregate:#c4ac89' },
+    { ring: plot(at93, 0.93, 4.34, -6.29, 0.03), finish: 'asphalt:#837c72' },
     {
       ring: [
         at95(2.58, -14.92),
@@ -45,6 +51,20 @@ export const courts: Yard = {
     { ring: plot(next, -0.41, 5.8, -4.23, 0), finish: 'asphalt:#867971' },
   ],
   edges: [
+    {
+      kind: 'leaves',
+      line: [at91(3.37, -6.43), at91(8.21, -6.86)],
+      height: 0.89,
+      depth: 0.63,
+      tint: '#536537',
+    },
+    {
+      kind: 'leaves',
+      line: [at93(5.32, -4.96), at93(9.92, -5.31)],
+      height: 0.84,
+      depth: 0.79,
+      tint: '#586a38',
+    },
     {
       kind: 'leaves',
       line: [at95(5.92, -14.19), at95(16.26, -14.35)],
@@ -118,10 +138,25 @@ export const courts: Yard = {
     [...at89(13.03, -1.51), 2.82, '#303638'],
   ],
 }
+// The street appraisal (Area B, p. 9) shows ironwork added since the
+// architect's photographs. Stand both pairs open inside the forecourt.
+// https://www.cambridge.gov.uk/media/cugnpuhr/south-newnham-neighbourhood-plan-street-appraisal-area-b.pdf#page=9
+export const leaves: Vec2[][] = [
+  [at89(-0.091, -4.81), at89(-0.091, -3.67)],
+  [at89(2.17, -4.91), at89(2.17, -3.77)],
+  // Fold the leaf nearest the centre pier back on itself to leave
+  // an unobstructed path from the garage drive to the front door.
+  [at89(7.61, -5.084), at89(7.77, -3.415)],
+  [at89(7.88, -3.415), at89(7.82, -5.084)],
+  [at89(14.416, -5.303), at89(14.416, -1.94)],
+]
 const barriers = guards(courts)
 export default {
   bounds: [-1357, 661, -1260, 716],
-  walls: barriers.walls,
+  walls: [
+    ...barriers.walls,
+    ...leaves.map((line, i): [string, Vec2[], number, number] => ['gate-' + i, line, 0.1, 1.34]),
+  ],
   solids: [
     ...barriers.solids,
     // These three volumes are missing from the house outlines. Close
@@ -135,5 +170,14 @@ export default {
     [...at95(13.92, -12.91), 4.49, 1.34],
     [...at89(3.03, -3.88), 3.92, 1.97],
     [...at89(7.31, -3.72), 3.42, 1.67],
+    // The broad crown at 91 overhangs the footway in the EA survey.
+    // Keep its stem between the garage paving and the path to the door.
+    [...at91(4.67, -5.98), 6.57, 5.32],
+    // The protected tree at 81 is just outside the bay. Its EA crown
+    // measures 13.6 m high. Keep the stem beside the front path.
+    // https://democracy.cambridge.gov.uk/documents/s55021/2004188HFUL%20-%20Report.pdf
+    [-1213.11, 715.18, 13.6, 8.61],
+    [-1231.43, 715.4, 8.31, 5.7],
+    [-1223, 715.4, 7.29, 4.92],
   ],
 } satisfies PlacePlan

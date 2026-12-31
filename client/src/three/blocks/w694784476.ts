@@ -134,31 +134,54 @@ function house(k: Kit, wall: Wall) {
     )
   }
   wall([span, back], [0, back], (w, base) => {
-    const lights = [-7.69, -4.61, 0, 4.61, 7.69].flatMap((x) => [
+    // The Cheffins aerial of no. 97 shows six upper sashes on this side
+    // and a row of four glazed doors beside the west extension.
+    const lights = [-7.79, -4.74, -1.59, 1.59, 4.74, 7.79].flatMap((x) => [
       hole(x, 1.37, 4.23, 1.71),
-      ...(x >= 0 ? [hole(x, 1.64, 0.41, 2.53)] : []),
+      ...(x > -2 ? [hole(x, 1.64, 0.41, 2.53)] : []),
     ])
     openWall(k, w, base, eaves, lights, brick.tint, [], 0.14, brick.gain)
     lights.forEach((h, i) => opening(k, h, i + 3))
   })
   // The survey shows the low roof extending beyond the mapped rectangle.
+  // The 2026 sale photographs of no. 97 show its russet cladding, three
+  // sliding lights and panels on the planted roof.
+  // https://www.cheffins.co.uk/residential/property/5-bed-barton-road-cambridge-cb3-34934890
   const l = 13.23,
     r = 20.33,
-    d = 15.65
+    d = 15.65,
+    rust = 'metal:#9d5035'
   for (const x of [l, r]) {
-    wall([x, x === l ? d : back], [x, x === l ? back : d], (w, base) =>
-      openWall(k, w, base, 3.72, [], brick.tint, [], 0.14, brick.gain)
-    )
+    wall([x, x === l ? d : back], [x, x === l ? back : d], (w, base) => {
+      openWall(k, w, base, 3.72, [], rust)
+      for (let j = 1; j < 5; j++) k.box((j / 5 - 0.5) * w, 1.856, 0.013, 0.018, 3.72, 0.028, '#833c26')
+    })
   }
   wall([r, d], [l, d], (w, base) => {
-    const h = hole(0, 5.89, 0.39, 2.72)
-    openWall(k, w, base, 3.73, [h], brick.tint, [], 0.14, brick.gain)
-    glass(k, h, -0.14, { lights: 6, frame: ivory, tint: 'plateGlass:#8a9da4' })
-    curtains(k, h, 0.46)
-    quad(k, h.l, h.r, h.y, h.Y, -0.32, '#282927')
+    const h = hole(0, 6.47, 0.387, 2.682)
+    openWall(k, w, base, 3.73, [h], rust)
+    glass(k, h, -0.14, { lights: 3, frame: iron, tint: 'plateGlass:#8a9da4' })
+    curtains(k, h, 0.12)
+    k.at(0, 0.386, -0.149, 0, () => {
+      lining(k, 6.76, 2.738, 3.889, '#d2ccc1', '#b5aa98')
+      k.box(1.53, 0.286, -2.41, 2.63, 0.464, 0.984, '#c4c2b9')
+      k.box(1.53, 0.744, -2.827, 2.63, 0.494, 0.196, '#b4b1a9')
+      for (const x of [0.343, 2.719]) {
+        k.box(x, 0.577, -2.382, 0.225, 0.337, 0.96, '#bab7b1')
+        k.box(x + (x > 1 ? -0.299 : 0.299), 0.727, -2.437, 0.426, 0.41, 0.217, '#688080', -0.11, 0, 0.204)
+      }
+      k.box(1.52, 0.399, -1.056, 1.49, 0.072, 0.701, '#77604b')
+      for (const x of [0.91, 2.13]) k.box(x, 0.184, -1.056, 0.113, 0.37, 0.64, iron)
+      k.at(-1.62, 0, -2.03, 0.27, () => bistro(k, '#8f7054', '#697e79'))
+    })
   })
-  k.box((l + r) / 2, 3.72, -(d + back) / 2, r - l + 0.08, 0.17, d - back + 0.08, 'zinc:#86837d')
+  k.box((l + r) / 2, 3.72, -(d + back) / 2, r - l + 0.08, 0.17, d - back + 0.08, rust)
   k.box((l + r) / 2, 3.838, -(d + back) / 2, r - l - 0.29, 0.086, d - back - 0.29, 'matte:#70734b')
+  for (const x of [l + 1.52, l + 3.14, l + 4.76])
+    for (const z of [back + 1.62, back + 2.89]) {
+      k.box(x, 3.941, -z, 1.613, 0.119, 1.252, iron)
+      k.box(x, 4.017, -z, 1.563, 0.034, 1.206, 'metal:#333238')
+    }
 }
 
 function hip(k: Kit) {

@@ -1,0 +1,26 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "93 Barton Road",
+      "address": "93 Barton Road, Cambridge",
+      "source": "https://www.cheffins.co.uk/residential/property/5-bed-barton-road-cambridge-cb3-34934890",
+      "windows": "At the right of the 2026 Cheffins aerial of no. 97, the next house past no. 95 has a steep red-brick gable, white upper casements and a separate window in the roof space."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s37355/160837FUL%20-%2095%20Barton%20Road.pdf",
+      "description": "Cambridge City Council report 16/0837/FUL for the adjoining plot, §§8.17–20. The west window to the front room at no. 93 is part of a dual aspect."
+    }
+  ],
+  "issues": [
+    "The flat east roof and the high, nearly 10 m main ridge follow the Environment Agency 1 m survey. The previous low hip covered the whole outline, including the garage.",
+    "The camera shows the west end from the garden side. The east and front window groups, brick colour, drive and doors are estimated. The dwelling stays private."
+  ],
+  "lastVerified": "2026-12-31"
+}

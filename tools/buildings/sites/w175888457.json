@@ -1,0 +1,27 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "87 Barton Road",
+      "address": "87 Barton Road, Cambridge",
+      "source": "https://www.nparchitects.co.uk/portfolios/89-barton-road-single-dwelling/",
+      "windows": "The left edge of the 2017 photographs of the replacement at no. 89 shows a high blank white gable, dark tiles over a white frontage and white casements above a projecting ground floor."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.nparchitects.co.uk/portfolios/89-barton-road-single-dwelling/",
+      "date": "2017-07-02",
+      "description": "NP Architects, The Lake House. The camera faces south. No. 87 is at the left of the street elevation. Date from EXIF."
+    }
+  ],
+  "issues": [
+    "The earlier hipped roof ran to the front edge of the mapped footprint. The Environment Agency 1 m returns show a ridge close to 8 m, the main wall set back behind a low part at the east end, and another small roof over the box window to the west.",
+    "The photographs show only the western end. The garage function, central doorway, number of lights, drive finish and planting are estimates. This home stays closed."
+  ],
+  "lastVerified": "2026-12-31"
+}
