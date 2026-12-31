@@ -112,27 +112,34 @@ test('The ground in front of a home which stands back is open up to its wall', (
     count++
     // The mapped outline begins this far in front of the wall.
     const back = p.options.setBack! + 0.4
-    // Walk up to the plain wall beside a bay, a bed or a forward part of the house.
+    // A carport can also have a pair of supports close to the back wall.
+    // Test the plain wall beside a bay, bed, projecting wing or support.
     const [x, z] = toWorld(p.frame, [p.wide / 2, 0])
     const box = { west: x - p.wide, east: x + p.wide, north: z - p.wide, south: z + p.wide }
     const forward = homePieces(box).filter(({ id }) =>
-      new RegExp(`^${p.id}-(bay|wing|main-|beds|bins)`).test(id)
+      new RegExp(`^${p.id}-(bay|wing|porch|main-|beds|bins|foot-|post-)`).test(id)
     )
-    // The last three are the ways to a door, at either end or in a recess, beside a bed or a
-    // storey over the front as wide as the rest.
-    const plain = [...[0.5, 0.25, 0.75, 0.13, 0.87].map((t) => t * p.wide), p.door].filter((at) =>
+    // A broad bay can leave just enough plain wall for a walker at either end of the gable.
+    const shoulder = radius + 0.1
+    const plain = [
+      ...[0.5, 0.25, 0.75, 0.13, 0.87].map((t) => t * p.wide),
+      p.door,
+      shoulder,
+      p.wide - shoulder,
+    ].filter((at) =>
       forward.every((part) =>
-        [0.2, 0.4, 0.6, 0.8, 1].every(
-          (t) => !occupies(...toWorld(p.frame, [at, -back * t]), part, radius + 0.1)
-        )
+        [0, 0.2, 0.4, 0.6, 0.8, 1].every((t) => !occupies(...toWorld(p.frame, [at, -back * t]), part, shoulder))
       )
     )
     if (!plain.length) {
       // A porch and a bed take up the whole front. Walk up to the porch, which holds the door.
-      const porch = homePieces(box)
-        .filter(({ id }) => id.startsWith(p.id + '-wing-'))
+      const porch = forward
+        .filter(({ id }) => id === p.id + '-porch' || id.startsWith(p.id + '-wing-'))
         .map(({ points }) => points.map((q) => toLocal(p.frame, q)))
-        .find((ring) => ring.some(([a]) => a < p.door) && ring.some(([a]) => a > p.door))
+        .find(
+          (ring) =>
+            ring.some(([, v]) => v < -0.001) && ring.some(([a]) => a < p.door) && ring.some(([a]) => a > p.door)
+        )
       assert.ok(porch, p.id + ' is closed along its whole front')
       const front = Math.min(...porch.map(([, v]) => v))
       assert.ok(front < 0, p.id)
