@@ -10,7 +10,7 @@
       "name": "Hardwick House cycle store",
       "address": "Hardwick Street, Newnham, Cambridge",
       "source": "https://www.darwin.cam.ac.uk/wp-content/uploads/2023/09/Darwinian-ONLINE-Feb-2018.pdf#page=14",
-      "windows": "A short, low section of wall and a pale gate occupy the gap between the two Darwin College ranges. The cycle store is private."
+      "windows": "A low buff brick wall, two pale doors and a dark flat canopy occupy the gap between the two Darwin College ranges. The cycle store is private."
     }
   ],
   "references": [
@@ -18,7 +18,11 @@
       "url": "https://www.geograph.org.uk/photo/7733679",
       "photographer": "John Sutton",
       "date": "2024-03-24",
-      "description": "North across Newnham Croft Street. The stepped corner, blocked windows and grille in the chimney are clear. The cycle gate has a pale steel surround, with short railings further along the frontage. CC BY-SA 2.0."
+      "description": "North across Newnham Croft Street. Pale steel surrounds in the low section of wall with short railings further along the frontage. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/0zhbwsaq/south-newnham-street-appraisal-area-a.pdf#page=3",
+      "description": "South Newnham street appraisal, Area A, page 3. The photograph from opposite the cycle store shows two separate white flush doors, buff brickwork between them, a light coping and a slot below the flat canopy. Photograph undated."
     },
     {
       "url": "https://www.darwin.cam.ac.uk/wp-content/uploads/2023/09/Darwinian-ONLINE-Feb-2018.pdf#page=14",
@@ -27,8 +31,8 @@
     }
   ],
   "issues": [
-    "Kept the mapped private access restriction from https://www.openstreetmap.org/way/1020857674. The gate stays shut. The original house roof, green double doors and deep lintel were generic.",
-    "The frontage joins the corrected walls of w1020857676 and w1020857675. Roof depth, gate width, bars and lock are estimates. The rear enclosure is hidden in the street photograph.",
-    "The first pass used a narrow gate. The clearer 2024 view looking north shows a broader pale closure between blue-grey steel posts. A direct view across the street also exposed gaps between boards at walking distance."
+    "Kept the mapped private access restriction from https://www.openstreetmap.org/way/1020857674. Both doors stay shut. The original house roof, green double doors and deep lintel were generic.",
+    "The frontage joins the corrected walls of w1020857676 and w1020857675. Roof depth, supports, door widths and locks are estimates. The rear enclosure is hidden in the street photographs.",
+    "The oblique approach from the south suggested one broad gate. Checking the frontage from across Hardwick Street against the appraisal clarified the two separate openings and the ventilated space under the canopy."
   ]
 }
