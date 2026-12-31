@@ -23,7 +23,9 @@ export const banks = [
   [6.09, 6],
   [12.62, 9],
 ] as const
-export const aisleCount = (n: number, s: number) => (s < 0 && n === 9 ? 6 : n)
+// The north-east bank ends before the outer arcade pier. Its other
+// opening contains the canopied tomb, leaving this passage to the chapel.
+export const aisleCount = (n: number, s: number) => (s < 0 && n === 9 ? 5 : n)
 export const stride = 0.849
 export const westPath: Vec2[] = [
   [-638.8, 3342.7],
@@ -73,6 +75,8 @@ export const trumpingtonChurchGround: OpenFloor = {
       atChurch(11.84, 0),
     ]),
     [atChurch(20.16, 0), atChurch(20.16, 4.36), atChurch(11.84, 4.36)],
+    [atChurch(11.84, -4.36), atChurch(16.76, -4.36), atChurch(16.76, -9.12)],
+    [atChurch(20.16, 4.36), atChurch(20.16, 9.12)],
   ],
   ceilings: [],
 }
