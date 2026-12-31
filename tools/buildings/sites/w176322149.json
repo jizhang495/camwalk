@@ -1,0 +1,24 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Colwyn Close, parking court",
+      "source": "https://democracy.cambridge.gov.uk/documents/s4052/Colwyn%20Close%20Tree%20Report%203.pdf#page=21",
+      "windows": "The council plan labels the end beyond the bend No 36. The mapped roof turns sharply here. The entrance belongs to the court on Colwyn Close. The 1 m surface shows a ridge near 7 m."
+    }
+  ],
+  "issues": [
+    "The nearest named road on the map is Thirleby Close. It runs behind a boundary and supplies no entrance in the model. The end wall is estimated."
+  ],
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s4052/Colwyn%20Close%20Tree%20Report%203.pdf#page=23",
+      "description": "Cambridge City Council tree report, December 2010. The green has low brick garden walls, short gates and roof windows set into the tiled slopes. The plan appears on page 21."
+    }
+  ]
+}

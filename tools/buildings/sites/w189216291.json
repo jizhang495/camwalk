@@ -1,0 +1,26 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Courtney Way, southern half of the white pair",
+      "source": "https://www.geograph.org.uk/photo/2855610",
+      "windows": "The photograph shows white window frames, red hips and pale upper walls. The adjoining roof sections of the TL4560 composite meet near 8.8 m. The model carries the square bay through both storeys."
+    }
+  ],
+  "issues": [
+    "The hedge masks most of the ground floor. Door colour, side paving and positions of the rear openings are estimates."
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/2855610",
+      "photographer": "David Purchase",
+      "date": "2012-03-14",
+      "description": "Looking north-east towards Castle School. The semi-detached houses are partly obscured by trees and parked cars. The photograph informs surviving details of the row."
+    }
+  ]
+}

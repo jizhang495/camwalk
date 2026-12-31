@@ -1,0 +1,24 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Colwyn Close, parking court",
+      "source": "https://democracy.cambridge.gov.uk/documents/s4052/Colwyn%20Close%20Tree%20Report%203.pdf#page=21",
+      "windows": "A narrow frontage on the diagonal run faces the parking court. The white-framed entrance follows the more clearly visible example farther east. The 1 m surface shows a ridge near 7 m."
+    }
+  ],
+  "issues": [
+    "The width comes from the mapped party lines. The porch, windows and lawn boundary are estimates."
+  ],
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s4052/Colwyn%20Close%20Tree%20Report%203.pdf#page=23",
+      "description": "Cambridge City Council tree report, December 2010. The green has low brick garden walls, short gates and roof windows set into the tiled slopes. The plan appears on page 21."
+    }
+  ]
+}

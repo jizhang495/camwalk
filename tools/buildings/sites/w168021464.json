@@ -1,0 +1,26 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Courtney Way, northern half of the white pair",
+      "source": "https://www.geograph.org.uk/photo/2855610",
+      "windows": "The broad upper casements and dark hedge follow the left side of David Purchase’s street view. The 1 m survey places the ridge around 8.8 m, shared with the next semi-detached house to the south."
+    }
+  ],
+  "issues": [
+    "The roof and upper windows carry more evidence than the entrance. The side drive and entrance finish are approximate."
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/2855610",
+      "photographer": "David Purchase",
+      "date": "2012-03-14",
+      "description": "Looking north-east towards Castle School. The semi-detached houses are partly obscured by trees and parked cars. The photograph informs surviving details of the row."
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Courtney Way, single-storey range",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Last returns over this wide stepped plan peak near 4.9 m, well below the neighbouring houses. The model replaces the full upper storey with a low hipped roof over a four-window frontage."
+    }
+  ],
+  "issues": [
+    "The 2012 view is partly screened. The wide windows, use of the wings, garden, door position and colour are estimates."
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/2855610",
+      "photographer": "David Purchase",
+      "date": "2012-03-14",
+      "description": "Looking north-east towards Castle School. The semi-detached houses are partly obscured by trees and parked cars. The photograph informs surviving details of the row."
+    }
+  ]
+}

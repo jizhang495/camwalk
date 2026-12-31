@@ -1,0 +1,25 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Presbytery behind St Laurence’s",
+      "source": "https://taking-stock.org.uk/building/cambridge-st-laurence/",
+      "windows": "Taking Stock describes the link between St Laurence’s and its presbytery. The two-storey block has a gabled roof. The TL4555 height sections put the ridge at 8.7 m, parallel to the south-east front."
+    }
+  ],
+  "issues": [
+    "The parish photographs show the link more clearly than the presbytery. Window counts, service door and tile tone are inferred. The adjacent church keeps its separate model and access."
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/2025/P61110385o.html",
+      "date": "2025-06-11",
+      "description": "Cambridge 2000. The drive and linked parish buildings supply local brick, tile and timber context."
+    }
+  ]
+}

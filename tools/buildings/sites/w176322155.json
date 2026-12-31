@@ -1,0 +1,24 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Colwyn Close, parking court",
+      "source": "https://www.onthemarket.com/details/20742895/",
+      "windows": "No 32 has a projecting glazed porch, four service cabinets beside the door, yellow brick and steep dark interlocking tiles. The lobby faces the parking court. The 1 m surface shows a ridge near 7 m."
+    }
+  ],
+  "issues": [
+    "The photograph is undated. The porch width and pitch, service cabinets, planting and parking apron are fitted by eye. Garden-side openings are approximate. The private doors remain closed."
+  ],
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s4052/Colwyn%20Close%20Tree%20Report%203.pdf#page=23",
+      "description": "Cambridge City Council tree report, December 2010. The green has low brick garden walls, short gates and roof windows set into the tiled slopes. The plan appears on page 21."
+    }
+  ]
+}
