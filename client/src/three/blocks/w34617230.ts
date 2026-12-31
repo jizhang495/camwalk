@@ -84,7 +84,7 @@ function clock(k: Kit) {
     plate(k, [at(-0.016, 0.561), at(0.016, 0.561), at(0, 0.536)], [], 0.168, gold)
     const numeral = numbers[i / 5]
     const widths = [...numeral].map((char) => (char === 'I' ? 0.029 : 0.066))
-    const w = widths.reduce((a, b) => a + b) / 2
+    const w = widths.reduce<number>((a, b) => a + b, 0) / 2
     let x = -w
     for (const [j, char] of [...numeral].entries()) {
       const mid = x + widths[j] / 2

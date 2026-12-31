@@ -32,7 +32,7 @@ const metal = 'metal:#a9adae',
   frame = 'metal:#606972',
   zinc = 'metal:#7e8b9a',
   pane = 'plateGlass:#9aadba',
-  cloth = ['#c2c8bf', '#9da6a2']
+  cloth: [string, string] = ['#c2c8bf', '#9da6a2']
 
 // The projecting window has a zinc shutter on one side. Glass wraps the
 // opposite corner. Both hands occur on the court, including at ground level.
