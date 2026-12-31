@@ -11,7 +11,7 @@ const tin = 'metal:#b6b7b1',
 
 // Angled ranks of greengrocery tubs. The fruit stands proud of the dark
 // ventilated front lip, with one handwritten price card for each variety.
-function produce(k: Kit, x: number, z: number, colours: string[]) {
+export function produce(k: Kit, x: number, z: number, colours: string[]) {
   const w = colours.length * 0.47
   k.box(x, 0.305, z, w - 0.07, 0.61, 0.78, '#795734')
   for (const y of [0.12, 0.32, 0.52]) k.box(x, y, z + 0.4, w, 0.173, 0.04, '#af8150')
@@ -47,7 +47,7 @@ function produce(k: Kit, x: number, z: number, colours: string[]) {
 
 // Double-sided shelf with a lower end cap facing Mill Road. Keep the
 // centre aisle visible above and alongside the short runs of cartons.
-function groceryAisle(k: Kit, x: number, z: number, start: number) {
+export function groceryAisle(k: Kit, x: number, z: number, start: number) {
   k.box(x, 0.69, z - 0.19, 0.076, 1.38, 3.54, '#8a8373')
   for (let row = 0; row < 4; row++) {
     const y = 0.12 + row * 0.32
