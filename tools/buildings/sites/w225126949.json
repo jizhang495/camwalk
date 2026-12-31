@@ -1,0 +1,50 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "The Box Cafe",
+      "address": "47 Norfolk Street, Cambridge CB1 2LD",
+      "source": "https://boxcafe.co.uk/",
+      "windows": "The café describes indoor and courtyard service. Double doors face the lane, below a three-light office window. Keep the café closed and the route through the court open."
+    },
+    {
+      "name": "Allia Future Business Centre",
+      "address": "47–51 Norfolk Street, Cambridge CB1 2LD",
+      "source": "https://alliaworkspace.co.uk/cambridge-norfolk-street/",
+      "windows": "The centre shows pale workspaces with timber tables, low white pendants and coloured chairs. The rear range has a blue high-level loading door and long white-framed window groups."
+    },
+    {
+      "name": "Blue Smile",
+      "address": "47–51 Norfolk Street, Cambridge CB1 2LD",
+      "source": "https://www.bluesmile.org.uk/contact-us/",
+      "windows": "Blue Smile confirms this address. Its small direction board appears beside Allia’s in the rear court photograph."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.zoopla.co.uk/to-rent/commercial/details/60234431/",
+      "description": "Zoopla listing of the rear range, blue loading doors, two signs and paired office bays."
+    },
+    {
+      "url": "https://www.firstofficehub.com/office-space/united-kingdom/cambridge/cambridge-central/allia-future-business-centre/1259",
+      "description": "First Office Hub shows the pale painted brick, double entrance and upper window of the café. The individual signs and sunshades differ between photographs."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/14257016/",
+      "description": "OnTheMarket rental photograph beside No. 53. The blue canopy, picnic tables, planter, orange blinds, double entrance and the junction with the blue doors are visible in the right of the view. File modified 17 March 2025. Capture date unknown."
+    },
+    {
+      "url": "https://www.cambridgecreativewritingcompany.com/events-1/new-year-workshopping-at-the-box-january-june",
+      "description": "Workshop photograph of The Box Cafe. Pale tables, pictures, a mirror and the two-tier counter informed the existing interior, retained here."
+    }
+  ],
+  "issues": [
+    "The council’s 2011 plan identifies the lobby, kitchen and external seating area. https://democracy.cambridge.gov.uk/documents/s8179/Appendix%20B%20-%20Box%20Cafe%20plan.pdf. The exact divisions beyond the double doors are unknown. The café tables, art, mirror and two-tier food counter have been retained across the court. Seating positions are estimates.",
+    "The office plaques show their basic shapes and colours. The older tenant names are omitted. Form the Future lists a different office at https://formthefuture.org.uk/contact-us/. No green café lettering is assumed to survive above the canopy.",
+    "The service lane remains open. The tables, tubs and canopy legs stand outside the mapped carriageway. Roof steps, the unphotographed returns and rear wall openings use the footprint, the elevation survey and local comparisons."
+  ]
+}
