@@ -20,6 +20,7 @@ import {
   wall,
 } from '../regional/regentShopParts'
 import { opening, panel, sheet, type Opening } from './botolphMasonry'
+import { mandelaHouse } from './regentNorthDisplays'
 import type { BuildingDetail } from './types'
 
 // Mandela House, council offices of 1932 to 1933 by George Banyard.
@@ -71,7 +72,6 @@ function shopWindow(k: Kit, { x, w, sill, head }: Opening, seed: number) {
     lights = w > 3 ? 3 : 1,
     middle = 2.42,
     high = head - 0.42
-  panel(k, x, (sill + head) / 2, -0.4, w, head - sill, '#59605f')
   squares(k, x, head - 0.2, z, w)
   for (const [y, h] of [
     [sill + 0.05, 0.1],
@@ -87,11 +87,15 @@ function shopWindow(k: Kit, { x, w, sill, head }: Opening, seed: number) {
     post(u, middle, high)
     const tint = posters[(seed + i * 2) % posters.length]
     if (lights > 1) {
-      panel(k, x + u * w, 1.6, -0.3, 0.86, 1.14, tint)
-      panel(k, x + u * w, 1.78, -0.29, 0.66, 0.5, posters[(seed + i + 3) % posters.length])
+      const centre = x + u * w
+      for (const side of [-1, 1]) k.box(centre + side * 0.313, 2.285, -0.3, 0.012, 0.244, 0.012, frame)
+      panel(k, centre, 1.6, -0.3, 0.86, 1.14, tint)
+      panel(k, centre, 1.78, -0.29, 0.66, 0.5, posters[(seed + i + 3) % posters.length])
+      for (let line = 0; line < 3; line++)
+        panel(k, centre, 1.415 - line * 0.095, -0.282, 0.574 - line * 0.09, 0.028, '#556374')
     }
   }
-  k.box(x, (sill + high) / 2, z - 0.02, w, high - sill, 0.008, 'plateGlass:#a1b7be')
+  panel(k, x, (sill + high) / 2, z - 0.02, w, high - sill, 'plateGlass:#a1b7be')
 }
 
 /** The cash machine fills the narrow window south of the doors. */
@@ -111,7 +115,7 @@ function entrance(k: Kit, lift: number) {
   wall(k, [l, 0], [l, back], [-0.3, 3.45], brick)
   wall(k, [r, back], [r, 0], [-0.3, 3.45], brick)
   sheet(k, [l, 3.44, back], [r, 3.44, back], [r, 3.44, 0], [l, 3.44, 0], '#c9c4b6')
-  panel(k, x, 1.55, back, w, 3.6, glass)
+  panel(k, x, 1.55, back, w, 3.6, 'plateGlass:#a1b7be')
   squares(k, x, 3.2, back + 0.05, w)
   for (const [y, h] of [
     [0.09, 0.22],
@@ -127,7 +131,6 @@ function entrance(k: Kit, lift: number) {
     if (Math.abs(u - leaf) > 1.05) k.box(u, 1.5, back + 0.06, 0.08, 2.92, 0.1, frame)
   }
   for (const s of [-1, 1]) {
-    panel(k, leaf + s * 0.47, 1.2, back + 0.12, 0.9, 2.34, 'glass:#556471')
     for (const u of [0.05, 0.94]) k.box(leaf + s * u, 1.2, back + 0.14, 0.09, 2.4, 0.07, '#2f5f92')
     k.box(leaf + s * 0.5, 0.12, back + 0.14, 0.86, 0.2, 0.07, '#2f5f92')
     k.box(leaf + s * 0.14, 1.12, back + 0.21, 0.035, 0.5, 0.05, 'metal:#c6cacb')
@@ -241,7 +244,7 @@ const model: BuildingDetail = {
       glazed.forEach((o, i) => {
         if (i === 2) {
           squares(k, o.x, 3.22, -0.12, o.w)
-          panel(k, o.x, 2.7, -0.14, o.w, 0.62, glass)
+          panel(k, o.x, 1.95, -0.14, o.w, 2.1, 'plateGlass:#a1b7be')
           for (const y of [2.98, 2.42]) k.box(o.x, y, -0.12, o.w, 0.08, 0.1, frame)
           cash(k, o.x)
         } else shopWindow(k, o, i)
@@ -253,6 +256,7 @@ const model: BuildingDetail = {
       // A heavier ledge above the windows north of the doors
       k.box(31.5, 4.55, 0.12, 7.6, 0.62, 0.3, worn)
       entrance(k, lift)
+      k.at(0, 0.085, 0, 0, () => mandelaHouse(k))
 
       // Parapet with a stone string and two short raised lengths
       k.box((bay + end) / 2, 10.42, 0.05, end - bay, 0.2, 0.14, worn)

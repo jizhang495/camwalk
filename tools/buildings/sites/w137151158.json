@@ -1,0 +1,30 @@
+{
+  "assessment": { "interior": "partial" },
+  "photoViews": [
+    "commons-152384463#shop-windows-06/city-kebab-473",
+    "commons-152384463#shop-windows-06/hi-sweety-472",
+    "commons-152921262#shop-windows-06/jiamart-471"
+  ],
+  "frontages": [
+    {
+      "name": "Jiamart",
+      "address": "67–69 Regent Street",
+      "source": "https://www.geograph.org.uk/photo/6744063"
+    },
+    {
+      "name": "Hi Sweety",
+      "address": "71A Regent Street",
+      "source": "https://commons.wikimedia.org/wiki/File:Essex_House_-_geograph.org.uk_-_6690302.jpg"
+    },
+    {
+      "name": "City Kebab",
+      "address": "73 Regent Street",
+      "source": "https://www.geograph.org.uk/photo/6690302"
+    }
+  ],
+  "issues": [
+    "Jiamart — The Essex House grocery window shows stocked wooden shelving, chilled drinks and a checkout. The adjacent tea counter at 67 in w137151161 follows the earlier model. The extent of each tenancy is uncertain.",
+    "Hi Sweety — The orange fascia, striped hood, white door and low red window band follow the 2020 Essex House photograph. An evening view in 2019 shows the bright cake case. Crêpe cake colours, box stacks and counter positions are estimates.",
+    "City Kebab — The Essex House photo places this takeaway and its black fascia beyond the bakery. The rotisseries and salad counter are estimated."
+  ]
+}

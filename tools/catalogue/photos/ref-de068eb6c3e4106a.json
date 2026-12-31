@@ -1,0 +1,45 @@
+{
+  "id": "ref-de068eb6c3e4106a",
+  "url": "https://www.varsity.co.uk/lifestyle/28215",
+  "views": {
+    "shop-windows-06/bibimbap-house-318": {
+      "name": "Bibimbap House, 60 Mill Road",
+      "targets": [
+        "w135032824"
+      ],
+      "cameraBlock": "B603",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The 2024 review includes a view of the grey shopfront and broad window.",
+      "camera": {
+        "pos": [1253.3,378.93],
+        "view": [1250.95,383.3],
+        "heading": 208.26947224221647,
+        "pitch": 0.047,
+        "vfov": 56.84211033634445,
+        "zoom": 1.4178959334938095,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 11.761687509417534
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "57e8c0077edf6a8a60d2fccea27c03181230c5b7c0a37634a87beaa52c31f8df",
+          "elevation": 10.081687509417534,
+          "at": "2026-12-31T00:02:17.415Z"
+        },
+        {
+          "version": "after",
+          "sha256": "acdc2d4cbabc66a2201bb013ec91e7a5ceec5d45968a100d0d3e4c804e85314c",
+          "elevation": 10.081687509417534,
+          "at": "2026-12-31T00:17:05.770Z"
+        }
+      ],
+      "review": {
+        "observation": "The grey shopfront and broad glazing follow the Varsity photograph. The bowl display, serving hatch, wall seating and curtain are a reconstruction."
+      }
+    }
+  }
+}

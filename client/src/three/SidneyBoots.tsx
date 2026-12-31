@@ -3,6 +3,7 @@ import { usePhoto, useProjectionCleanup } from './usePhoto'
 import { usePrepareShader } from './Optics'
 import * as T from 'three'
 import { build, disposeGroup, type Kit } from './kit'
+import { sidneyBeauty } from './blocks/bootsDisplays'
 import { buildingLevel } from './foundations'
 import { Panels } from './MarketPhoto'
 import { nightGlow } from './materials'
@@ -282,7 +283,6 @@ function doorway(k: Kit, left: number, right: number) {
 // The hanging ribbons and gift plinth in the narrow bay are partly hidden
 // by the bench and passers-by in the photograph. Model them behind the glass.
 function giftWindow(k: Kit, x: number, w: number) {
-  k.box(x, 1.621, 0.061, w, 2.1, 0.018, '#f7efde')
   k.box(x, 2.631, 0.15, w - 0.11, 0.023, 0.132, '!#fff1d5')
   for (const s of [-1, 1]) {
     k.box(x + s * (w / 2 - 0.052), 1.621, 0.138, 0.064, 2.09, 0.181, '#ddd3be')
@@ -316,15 +316,16 @@ function giftWindow(k: Kit, x: number, w: number) {
   for (const s of [-1, 1]) k.box(x + s * 0.059, 1.787, 0.152, 0.158, 0.048, 0.077, '#e0ae63', 0, 0, s * 0.579)
 }
 
-function shop(k: Kit, p: Panels, f: Panels, side: Panels, sign: Panels) {
-  // Keep the central cut-down opening and full-height entrance separate.
-  // Use unoccluded portions of the 2015 display behind the retail cards.
+function shop(k: Kit, sign: Panels) {
+  // The reflective panes remain in Reflections. Leave a clear view past
+  // the notices and ribbon display into the beauty and pharmacy counters.
+  k.at(0, 0.143, 0.076, 0, () => sidneyBeauty(k))
   for (let i = 0; i < pier.length - 1; i++) {
     const l = pier[i] + 0.194,
       r = pier[i + 1] - 0.194,
       x = (l + r) / 2,
       w = r - l
-    k.box(x, 2.054, 0.017, w, 4.112, 0.063, '#51493e')
+    k.box(x, 3.374, 0.017, w, 1.472, 0.063, '#51493e')
     k.box(x, 3.354, 0.122, w, 1.296, 0.159, '#102962')
     const row = [3, 3, 2, 1, 3, 0][i]
     const start = row === 3 ? 1031 : 3
@@ -343,12 +344,9 @@ function shop(k: Kit, p: Panels, f: Panels, side: Panels, sign: Panels) {
       k.box(r - 0.458, 3.422, 0.713, 0.091, 0.072, 0.928, lead)
       greenCross(k, r - 0.458, 3.348, 1.033, 0.587, true)
       doorway(k, l + 0.09, l + 3.25)
-      patch(p, l + 0.05, l + 3.304, 0.137, 2.628, [467, 695, 672, 695, 674, 838, 465, 837], 0.107)
       const a = l + 3.345
       const b = a + (r - a) * 0.374
       display(k, 31.478, 1.204, 3)
-      patch(side, a, b, 0.556, 2.677, [380, 334, 417, 322, 418, 457, 381, 443], 0.111)
-      patch(side, b, r, 0.556, 2.677, [417, 326, 497, 299, 496, 467, 417, 458], 0.112)
       for (const u of [a, b, b + (r - b) * 0.42, r]) k.box(u, 1.607, 0.186, 0.046, 2.179, 0.131, iron)
       k.box((a + r) / 2, 0.276, 0.122, r - a, 0.55, 0.267, ashlar)
       k.box((a + r) / 2, 0.549, 0.142, r - a, 0.069, 0.32, lead)
@@ -362,20 +360,16 @@ function shop(k: Kit, p: Panels, f: Panels, side: Panels, sign: Panels) {
       k.box(x, 0.26, 0.108, w, 0.536, 0.263, ashlar)
       k.box(x, 0.563, 0.128, w, 0.07, 0.332, bronze)
       if (i === 0) {
-        patch(f, l, r, 0.57, 2.67, [416, 335, 461, 334, 462, 389, 416, 387], 0.133)
         greenCross(k, x, 3.366, 0.261, 0.641)
       }
       if (i === 2) {
-        patch(f, l, l + w * 0.402, 0.573, 2.669, [130, 341, 162, 336, 162, 374, 131, 368], 0.122)
-        patch(f, l + w * 0.4, r, 0.575, 2.674, [202, 331, 269, 327, 269, 383, 202, 374], 0.123)
         greenCross(k, l + 0.447, 3.354, 0.258, 0.51)
       }
       if (i === 3) {
-        k.box(x, 1.621, 0.064, w, 2.1, 0.018, '#e7e3db')
         for (const dir of [-1, 1]) {
           const u = x + dir * 2.182
           k.box(u, 2.592, 0.147, 1.995, 0.033, 0.095, '!#fff3e2')
-          k.box(u, 1.655, 0.085, 1.866, 1.811, 0.019, '#495161')
+          for (const side of [-1, 1]) k.box(u + side * 0.812, 1.617, 0.117, 0.033, 2.061, 0.035, bronze)
           for (let j = 0; j < 3; j++) {
             const y = 1.149 + j * 0.454
             display(k, u, 1.703, i + dir + j, y)
@@ -492,20 +486,14 @@ function display(k: Kit, x: number, w: number, variant: number, y = 0.636) {
 }
 
 function createWall() {
-  const p = new Panels(683, 1024),
-    windows = new Panels(683, 1024)
-  const f = new Panels(640, 453),
-    side = new Panels(960, 720)
+  const windows = new Panels(683, 1024)
   const sign = new Panels(2048, 1024)
   const root = build((k) => {
     upper(k, windows)
-    shop(k, p, f, side, sign)
+    shop(k, sign)
   })
   const doc = source('boots-darwin-facade')
-  plate(root, p, doc, 0.946, 0.122)
   plate(root, windows, doc, 1, 0.112, true)
-  plate(root, f, source('boots-front'), 1.09, 0.31, true)
-  plate(root, side, source('east-cambridge'), 1.18, 0.255, true)
   const { map, onBeforeRender } = sign.paint(signAtlas)
   plate(root, sign, map, 1, 0.366, true).onBeforeRender = onBeforeRender
   addCards(root)

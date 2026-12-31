@@ -44,6 +44,9 @@ import {
   type Plan,
 } from '../regentTerraceParts'
 import { hotelLamps, hotelRail, hotelWall } from './plans/regentTerrace'
+import { jwd, nakedKitchens, slimChickens, zizzi } from './regentHotelDisplays'
+import { chickeez, cityKebab, heartea, hiSweety, inCha, jiamart, vrXtra } from './regentHopDisplays'
+import { armstrongHouse, regentGables } from './regentPieceDisplays'
 
 // East side of Regent Street from No. 37 to No. 93, with the backs and houses that face
 // Parker's Piece along Regent Terrace. Fronts to the street run from north on the left to
@@ -58,7 +61,7 @@ import { hotelLamps, hotelRail, hotelWall } from './plans/regentTerrace'
 // Estimated: Nos 12 to 17 Regent Terrace apart from their heights, the house behind Nos 43
 // to 45, the backs of Nos 55 to 57, side walls, and the present colours of the hotel back.
 // Railings and lamps of the University Arms: see ../../blocks/w970372393.ts.
-// Fascias are blank, because no source from 2025 or later names the tenants.
+// Tenant details inside the ground-floor rooms follow the more recent shop survey.
 type Paint = (k: Kit, site: Feature) => void
 const green = '#86c3b5',
   maroon = '#6b2430',
@@ -107,10 +110,13 @@ const hotel: Paint = (k, site) =>
         })
       ),
       shops: [
-        { span: [0.1, 7.5], paint: ink, doors: [6.2], pane: 1.7, sill: 0.4, stock: 2 },
-        { span: [7.6, 15.1], paint: ash, doors: [9], pane: 1.7, sill: 0.4, stock: 5 },
+        { span: [0.1, 7.5], paint: ink, doors: [6.2], pane: 1.7, sill: 0.4, clear: true },
+        { span: [7.6, 15.1], paint: ash, doors: [9], pane: 1.7, sill: 0.4, clear: true },
       ],
-      trim: (l) => band(k, l, 11.2, 0.16, 0.3, ink),
+      trim: (l) => {
+        band(k, l, 11.2, 0.16, 0.3, ink)
+        nakedKitchens(k)
+      },
     })
     body(k, {
       plan: [a, b, c, d],
@@ -322,17 +328,18 @@ const nos43to45: Paint = (k, site) =>
       shops: [
         {
           span: [0.1, w - 0.1],
-          paint: ash,
-          board: '#c9a63c',
+          paint: '#37383b',
+          board: '#9c272c',
           doors: [7.4],
           pane: 1.3,
           sill: 0.65,
           head: 2.75,
           top: 3.45,
-          stock: 3,
+          clear: true,
         },
       ],
       trim: (l) => {
+        slimChickens(k, l)
         // Slate hood over the shop
         sheet(
           k,
@@ -424,9 +431,18 @@ const nos47to53: Paint = (k, site) =>
         { at: [1.4, 3.5], w: 0.95, sill: 8, head: 9.6, look: 2 },
       ],
       shops: [
-        { span: [0.05, split - 0.05], paint: petrol, doors: [3.9], pane: 1.5, sill: 0.35, top: 3.7, stock: 1 },
+        {
+          span: [0.05, split - 0.05],
+          paint: petrol,
+          doors: [3.9],
+          pane: 1.5,
+          sill: 0.35,
+          top: 3.7,
+          clear: true,
+        },
       ],
     })
+    zizzi(k, split)
     cope(k, r[5], s, 11.6)
     body(k, {
       plan: [r[5], s, [split, -7.7], r[4]],
@@ -466,6 +482,7 @@ const nos47to53: Paint = (k, site) =>
           frame: ink,
           ledge: ink,
           deep: 0.3,
+          clear: true,
         },
       ],
       doors: [{ x: w - split - 1.7, w: 1.6, paint: '#dfe2e2', head: 2.7, deep: 0.5 }],
@@ -558,10 +575,11 @@ const nos55to57: Paint = (k, site) =>
         { at: xs, w: 0.95, sill: 7.3, head: 8.6, look: 2 },
       ],
       shops: [
-        { span: [0.05, 6.9], paint, doors: [5.7], door: ink, pane: 3.8, sill: 0.45, top: 3.6, stock: 4 },
-        { span: [6.95, 12.1], paint, doors: [11.2], pane: 2.9, sill: 0.45, top: 3.6, stock: 7 },
+        { span: [0.05, 6.9], paint, doors: [5.7], door: ink, pane: 3.8, sill: 0.45, top: 3.6, clear: true },
+        { span: [6.95, 12.1], paint, doors: [11.2], pane: 2.9, sill: 0.45, top: 3.6, clear: true },
       ],
       trim: (l) => {
+        jwd(k, l)
         band(k, l, 9.18, 0.14, 0.26, ink)
         downpipe(k, 0.12, 3.7, 9)
       },
@@ -653,9 +671,11 @@ const ravenscroft: Paint = (k, site) =>
             sill: 0.4,
             head: 2.7,
             top: 3.4,
+            clear: p === r[11],
             stock: 3,
           },
         ],
+        trim: p === r[11] ? () => chickeez(k, l) : undefined,
       })
     wall(k, r[0], r[1], [foot, top], brick)
     wall(k, r[2], r[3], [foot, top], brick)
@@ -700,9 +720,12 @@ const nos63to65: Paint = (k, site) =>
       sand = 'stock:#efdcb0'
     front(k, r[8], s, [foot, 4.4], sand, {
       lift,
-      floors: [{ at: [2.9], w: 1.5, sill: 0.9, head: 2.9, look: [2, 2] }],
-      doors: [{ x: 0.95, w: 1.2, paint: ink, head: 3, deep: 0.9 }],
-      trim: (l) => band(k, l, 4.45, 0.14, 0.12, '#3b62ab'),
+      floors: [{ at: [2.9], w: 1.5, sill: 0.9, head: 2.9, look: [2, 2], clear: true }],
+      doors: [{ x: 0.95, w: 1.2, paint: ink, head: 3, deep: 0.9, clear: true }],
+      trim: (l) => {
+        band(k, l, 4.45, 0.14, 0.12, '#3b62ab')
+        heartea(k)
+      },
     })
     front(k, s, r[0], [foot, 7.9], sand, {
       lift,
@@ -717,10 +740,13 @@ const nos63to65: Paint = (k, site) =>
           sill: 0.6,
           head: 2.7,
           top: 3.4,
-          stock: 6,
+          clear: true,
         },
       ],
-      trim: (l) => band(k, l, 7.85, 0.16, 0.24, paint),
+      trim: (l) => {
+        band(k, l, 7.85, 0.16, 0.24, paint)
+        vrXtra(k, l)
+      },
     })
     const back = [4.1, r[4][1]] as Vec2
     const plan: Plan = [s, r[0], [10.7, -12.1], back]
@@ -774,7 +800,8 @@ const no67: Paint = (k, site) =>
         { at: lights, w: 0.7, sill: 4.3, head: 6.1, look: [2, 4], ledge: paint },
         { at: [2.2], w: 1, sill: 7, head: 8.2, look: [2, 3], ledge: paint },
       ],
-      shops: [{ span: [0.05, 4.35], paint, board: '#8d2b35', doors: [3.5], pane: 1.2, sill: 0.6, stock: 2 }],
+      shops: [{ span: [0.05, 4.35], paint, board: '#8d2b35', doors: [3.5], pane: 1.2, sill: 0.6, clear: true }],
+      trim: () => inCha(k),
     })
     cope(k, r[3], r[0], 9)
     body(k, {
@@ -816,44 +843,66 @@ const essexHouse: Paint = (k, site) =>
       shops: [
         {
           span: [0.1, 7.8],
-          paint: '#e4e6e2',
+          paint: '#306445',
           board: '#3f7f5c',
           doors: [3.9],
           pane: 1.7,
           sill: 0.4,
           top: 3.7,
-          stock: 3,
+          clear: true,
         },
       ],
-      trim: bands,
+      trim: (l) => {
+        bands(l)
+        jiamart(k)
+      },
     })
     front(k, r[0], line, [foot, top], brown, {
       lift,
       floors: [...wide([1.2, 4.2], 1.05, [2, 2]), ...wide([6.9], 1.6, [3, 2])],
       shops: [
         { span: [0, 2], paint: ink, doors: [1.1], stock: 1, top: 3.7 },
+        // OpenArch's Essex House photo distinguishes the narrow bakery
+        // from the takeaway on the corner. The widths are estimates.
         {
-          span: [2.05, 8.2],
+          span: [2.05, 5.07],
           paint,
-          board: '#b5483a',
-          doors: [5],
+          board: '#b44b24',
+          doors: [4.29],
+          pier: 0.18,
+          stall: '#35373b',
+          pane: 1.35,
+          sill: 0.52,
+          top: 3.7,
+          clear: true,
+        },
+        {
+          span: [5.12, 8.2],
+          paint,
+          board: '#252529',
+          doors: [5.9],
+          pier: 0.16,
           pane: 1.4,
           sill: 0.5,
           top: 3.7,
-          blind: '#b5483a',
-          stock: 5,
+          clear: true,
         },
       ],
-      trim: bands,
+      trim: (l) => {
+        bands(l)
+        hiSweety(k)
+      },
     })
+    cityKebab(k, r[0], bend)
     bend.slice(1).forEach((q, i) => {
       const p = bend[i],
         l = length(p, q)
-      wall(k, p, q, [foot, top], brown, {
+      wall(k, p, q, [foot, 0.6], brown)
+      wall(k, p, q, [2.8, top], brown, {
         trim: () => {
           bands(l)
           for (const y of [5.3, 8.3]) lattice(k, opening(l / 2, l, y - 0.7, y + 0.7, -0.012), 1, 2)
-          panel(k, l / 2, 1.7, 0.015, l, 2.2, glass)
+          panel(k, l / 2, 1.7, 0.015, l, 2.2, 'plateGlass:#a1b7be')
           k.box(0, 1.7, 0.03, 0.07, 2.3, 0.08, ink)
           k.box(l / 2, 3.25, 0.06, l + 0.05, 0.8, 0.14, '#3a3a3a')
         },
@@ -949,10 +998,18 @@ const nos75to79: Paint = (k, site) =>
       lift,
       floors: floors(groups.flatMap(trio)),
       shops: [
-        { span: [0, 8.7], paint, doors: [5.4], pane: 1.2, sill: 0.25, stock: 1 },
-        { span: [8.75, 14.2], paint, board: '#2f4f8f', doors: [12.9], pane: 1.6, blind: '#2f5aa5', stock: 4 },
-        { span: [14.25, 19.4], paint: ash, doors: [15.4], pane: 1.6, stock: 6 },
-        { span: [19.45, 25.3], paint: '#5a3d30', doors: [23.9], pane: 1.5, stock: 2 },
+        { span: [0, 8.7], paint, doors: [5.4], pane: 1.2, sill: 0.25, clear: true },
+        {
+          span: [8.75, 14.2],
+          paint,
+          board: '#2f4f8f',
+          doors: [12.9],
+          pane: 1.6,
+          blind: '#2f5aa5',
+          clear: true,
+        },
+        { span: [14.25, 19.4], paint: ash, doors: [15.4], pane: 1.6, clear: true },
+        { span: [19.45, 25.3], paint: '#5a3d30', doors: [23.9], pane: 1.5, clear: true },
       ],
       trim: (l) => {
         dressed(l)
@@ -965,10 +1022,12 @@ const nos75to79: Paint = (k, site) =>
         for (const x of [4.4, 8.7, 13.3, 17.7, 21.7]) k.box(x, 6.45, 0.03, 0.42, 5.3, 0.08, sand)
       },
     })
+    armstrongHouse(k, turn)
     turn.slice(1).forEach((q, i) => {
       const p = turn[i],
         l = length(p, q)
-      wall(k, p, q, [foot, top], brown, {
+      wall(k, p, q, [foot, 0.2], brown)
+      wall(k, p, q, [2.8, top], brown, {
         trim: () => {
           dressed(l)
           if (i > 0 && i < 4)
@@ -978,7 +1037,7 @@ const nos75to79: Paint = (k, site) =>
               k.box(l / 2, y + 1.64, 0.05, l, 0.16, 0.14, sand)
             }
           k.box(l / 2, 0.1, 0.05, l, 0.35, 0.12, paint)
-          panel(k, l / 2, 1.5, 0.014, l, 2.6, glass)
+          panel(k, l / 2, 1.5, 0.014, l, 2.6, 'plateGlass:#a1b7be')
           k.box(0, 1.5, 0.04, 0.09, 2.7, 0.09, paint)
           k.box(l / 2, 3.15, 0.08, l + 0.04, 0.7, 0.18, paint)
         },
@@ -1022,6 +1081,7 @@ const nos81to85: Paint = (k, site) =>
       w = r[0][0],
       blue = '#2c3b66',
       wine = '#5e2632'
+    regentGables(k)
     const deep = (x: number): Vec2 => [x + 0.15, x < 5 ? -11.8 : -9.4]
     front(k, r[12], a, [foot, 9.6], cream, {
       lift,
@@ -1039,7 +1099,7 @@ const nos81to85: Paint = (k, site) =>
           sill: 0.7,
           stall: '#e4e4de',
           top: 3.7,
-          stock: 2,
+          clear: true,
         },
       ],
       trim: (l) => band(k, l, 9.6, 0.16, 0.26, blue),
@@ -1097,7 +1157,7 @@ const nos81to85: Paint = (k, site) =>
             pane: 0.8,
             rail: 2.2,
             sill: 0.45,
-            stock: 7,
+            clear: true,
             blind: wine,
           },
         ],
@@ -1125,7 +1185,7 @@ const nos81to85: Paint = (k, site) =>
           { at: [1.75, 2.7, 3.65], w: 0.75, sill: 7.7, head: 9.2, look: 1, over: 'flat', stone: red },
         ],
         shops: [
-          { span: [0.05, 5.35], paint: ink, board: paint, doors: [4.5], pane: 1.7, sill: 0.45, stock: 1 },
+          { span: [0.05, 5.35], paint: ink, board: paint, doors: [4.5], pane: 1.7, sill: 0.45, clear: true },
         ],
         trim: (l) => {
           for (const y of [4.35, 7.4]) band(k, l, y, 0.14, 0.05, red)

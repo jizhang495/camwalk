@@ -3,6 +3,8 @@ import { inscription } from '../regional/millLettering'
 import { panel as face, quad } from '../regional/millPanels'
 import { field, millSpiceTerrace } from '../regional/millSpiceTerrace'
 import { bottle, bulb, shopEntrance, taper, windowBay } from '../regional/millSpiceWindows'
+import { counter } from './displayJoinery'
+import { frontRoom, millOpening, shade } from '../regional/millTownRooms'
 import type { BuildingDetail } from './types'
 
 // The three dark recessed panels and the deep olive fascia are visible
@@ -52,17 +54,43 @@ function cabinet(k: Kit, x: number, w: number) {
   }
 }
 
-// The mirror, work shelf and chair sit to one side of the central
-// sightline through to reception.
-function station(k: Kit, x: number, w: number) {
-  face(k, x, 1.727, 0.083, w, 1.359, ash)
-  field(k, x, 1.727, 0.115, w - 0.086, 1.267, black, 'glass:#a1aaa5', 0.041)
-  k.box(x, 1.034, 0.148, w + 0.102, 0.061, 0.161, ash)
-  k.box(x, 0.739, 0.157, 0.121, 0.584, 0.089, '#8b806e')
-  k.box(x, 0.438, 0.157, 0.48, 0.037, 0.105, '#766959')
-  k.box(x, 0.723, 0.164, 0.59, 0.132, 0.16, '#54534a')
-  field(k, x, 0.928, 0.258, 0.623, 0.435, '#665e51', '#494641', 0.041)
-  for (const s of [-1, 1]) k.box(x + s * 0.348, 0.86, 0.2, 0.035, 0.163, 0.082, '#75634b')
+// The work shelf faces the chair. Keep the row towards the left clear
+// of the glazed entry so the salon can be seen along its full depth.
+function station(k: Kit) {
+  const chrome = 'metal:#aaa8a0'
+  k.box(0, 1.504, 0, 1.023, 1.288, 0.076, ash)
+  field(k, 0, 1.504, 0.058, 0.954, 1.221, black, 'glass:#a3b4b3', 0.041)
+  k.box(0, 0.898, 0.179, 1.068, 0.062, 0.321, ash)
+  for (const s of [-1, 1]) {
+    k.box(s * 0.395, 0.436, 0.109, 0.134, 0.872, 0.216, ash)
+    bottle(k, s * 0.319, 0.929, 0.208, 0.102, 0.186, s < 0 ? '#fbf3dd' : '#537563', black)
+  }
+  k.cyl(0, 0.032, 0.764, 0.274, 0.305, 0.064, chrome, 10)
+  k.cyl(0, 0.27, 0.764, 0.062, 0.062, 0.448, chrome, 8)
+  k.box(0, 0.549, 0.764, 0.604, 0.136, 0.541, black)
+  k.box(0, 0.826, 1.016, 0.62, 0.457, 0.101, '#494641', 0.143)
+  k.box(0, 1.079, 1.059, 0.285, 0.103, 0.108, '#554e49')
+  for (const s of [-1, 1]) {
+    k.box(s * 0.318, 0.651, 0.742, 0.034, 0.231, 0.183, chrome)
+    k.box(s * 0.318, 0.793, 0.742, 0.076, 0.061, 0.419, black)
+  }
+}
+
+function stylingRoom(k: Kit, w: number, window: number) {
+  frontRoom(k, 0, w, 5.978, '#ece0ca', '#a78865', () => {
+    k.at(window, 0, -1.467, 0, () => station(k))
+    k.at(w / 2 - 0.463, 0, -1.691, -Math.PI / 2, () => counter(k, 2.154, ash, oat))
+    for (const s of [-1, 1]) {
+      k.at(s * (w / 2 - 0.087), 0, -3.656, (-s * Math.PI) / 2, () => station(k))
+      k.at(s * 0.852, 0, -5.881, 0, () => station(k))
+      shade(k, s * 0.852, -4.713, 2.408, '#fff3d7')
+      const x = s * (w / 2 - 0.337)
+      k.cyl(x, 0.299, -5.286, 0.24, 0.168, 0.598, '#9b7256', 8)
+      for (let i = -1; i <= 1; i++)
+        k.ball(x + i * 0.129, 0.818, -5.286, 0.117, 0.427 - 0.099 * Math.abs(i), 0.155, '#6d8254')
+    }
+    k.box(1.458, 0.179, -0.107, 1.576, 0.358, 0.257, ash)
+  })
 }
 
 function salon(k: Kit, w: number) {
@@ -97,15 +125,15 @@ function salon(k: Kit, w: number) {
     // lettering in these three panels.
     inscription(k, i * panel, 2.59, 0.317, 0.066, ['HAIR', 'BEAUTY', 'MASSAGE'][i + 1], '#cbb69e', false, 9)
   }
-  shopEntrance(k, left, 1.077, black, 'shopWindow:#a69f8f', 2.444, 0.12, -0.025, -1)
-  windowBay(k, x, pane, 0.386, 2.427, black, 'shopWindow:#b8ad9f', 'plateGlass:#cddee0')
+  shopEntrance(k, left, 1.077, black, null, 2.444, 0.12, 0, -1)
+  windowBay(k, x, pane, 0.386, 2.427, black, null, 'plateGlass:#cddee0')
   const centre = x - 0.142
   k.box(centre, 1.409, 0.265, 0.049, 2.058, 0.081, black)
   for (const s of [-1, 1]) {
     const width = pane / 2 + s * 0.142
     field(k, centre + (s * width) / 2, 0.152, 0.265, width - 0.106, 0.249, paint, '#403e41')
   }
-  station(k, x - pane * 0.347, 0.894)
+  stylingRoom(k, w - 0.521, x - pane * 0.347)
   cabinet(k, x + pane * 0.248, pane * 0.415)
   for (const i of [-1, 0, 1]) {
     const u = x - 0.746 + i * 0.53
@@ -123,6 +151,7 @@ const model: BuildingDetail = {
   id: 'w135037191',
   name: 'ReFresh',
   aliases: ['16 Mill Road', '16A Mill Road'],
+  shopOpenings: millOpening([1101.9, 290.7], [1096.3, 287.3], 0.254, 1.294, 2.428),
   view: [1105.6, 279.16, 1099.1, 289, 3.97],
   ...millSpiceTerrace(
     {

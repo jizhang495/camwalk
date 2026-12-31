@@ -1,0 +1,45 @@
+{
+  "id": "ref-5ce179979c18d08d",
+  "url": "https://cambridgefoodies.me.uk/2024/02/02/the-grill-peri-peri-mill-road/",
+  "views": {
+    "shop-windows-06/the-grill-peri-peri-312": {
+      "name": "The Grill Peri Peri, 52 Mill Road",
+      "targets": [
+        "w135033204"
+      ],
+      "cameraBlock": "B567",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The linked page contains photographic context for this site. The camera is a separate street inspection and the room behind the glass is estimated.",
+      "camera": {
+        "pos": [1225.59,359.92],
+        "view": [1222.8,363.9],
+        "heading": 215.0306487310595,
+        "pitch": 0.047,
+        "vfov": 58.483182203347276,
+        "zoom": 1.3706327357106824,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 11.624281136989593
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "de42e0a1c053382042ba591f75684bd2f92c40ca7ec11758c1bdfa1c13db07f6",
+          "elevation": 9.944281136989593,
+          "at": "2026-12-31T00:02:12.060Z"
+        },
+        {
+          "version": "after",
+          "sha256": "7050a442a8e3209e172093941d6ffe4e2198ebd707cf78587d1b4a0b7e86772e",
+          "elevation": 9.944281136989593,
+          "at": "2026-12-31T00:11:36.228Z"
+        }
+      ],
+      "review": {
+        "observation": "The four display panes, posters and pink Happy Eats sign follow the February 2024 views. The depth of the orange lattice counter and position of the food prep area are inferred."
+      }
+    }
+  }
+}

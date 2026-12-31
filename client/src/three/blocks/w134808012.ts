@@ -20,6 +20,8 @@ import {
   upperFront,
   type Hole,
 } from '../regional/stationTerrace'
+import { bistro, counter } from './displayJoinery'
+import { stationBakes, stationCoffee } from './stationSquareShops'
 import type { BuildingDetail, Elevation } from './types'
 
 // 7 Station Road, the east end of the terrace w134808009.
@@ -74,16 +76,60 @@ function awning(k: Kit, x: number, w: number) {
   for (const u of [l + 0.03, r - 0.03]) k.rod(u, 2.3, 0.1, u, Y, Z - 0.03, 0.016, 'metal:#8e9294', 5)
 }
 
-/** Loaves and cakes on two shelves behind the glass. */
+/** Rounded loaves in the window, with scored crusts and paper tickets. */
 function goods(k: Kit, x: number, w: number) {
-  const crust = ['#b9803f', '#c99a57', '#8d5a2e', '#d8b98a']
+  const crust = ['#b9803f', '#cd9452', '#965b2c', '#d8ac74']
+  for (const s of [-1, 1]) k.box(x + s * (w / 2 - 0.03), 1.137, -0.36, 0.049, 0.816, 0.248, '#846244')
   for (const [j, y] of [0.92, 1.42].entries()) {
-    k.box(x, y - 0.03, -0.3, w, 0.04, 0.4, '#8a6b48')
+    k.box(x, y - 0.03, -0.31, w, 0.048, 0.41, '#8a6b48')
     for (let i = 0; i < 9 - j * 2; i++) {
-      const u = x + ((i + 0.5) / (9 - j * 2) - 0.5) * (w - 0.2)
-      k.box(u, y + 0.07 + (i % 3) * 0.02, -0.26, 0.2, 0.14 + (i % 3) * 0.04, 0.18, crust[(i * 3 + j) % 4], 0, i)
+      const u = x + ((i + 0.5) / (9 - j * 2) - 0.5) * (w - 0.145)
+      const r = 0.106 + j * 0.031
+      k.ball(u, y + 0.081, -0.316, r, 0.101, 0.165, crust[(i * 3 + j) % 4])
+      for (const s of [-1, 0, 1]) {
+        const z = -0.316 + s * 0.071
+        k.box(u, y + 0.18 - Math.abs(s) * 0.011, z, r * 0.78, 0.009, 0.016, '#ebce94', 0, 0.4)
+      }
+      if (i % 3 === 1) k.box(u, y - 0.029, -0.096, 0.154, 0.062, 0.012, timber)
     }
   }
+}
+
+// Keep the residential door and its passage separate. The front table
+// is visible from the small window around the corner of the awning.
+// https://www.norfolkstbakery.co.uk/find-us/
+function bakery(k: Kit) {
+  const oak = '#b18352'
+  k.box(0.6, -0.037, -3.86, 4.27, 0.074, 7.72, '#c2a589')
+  k.box(0.6, 3.202, -3.86, 4.27, 0.074, 7.72, timber)
+  k.box(-1.521, 1.586, -3.86, 0.054, 3.18, 7.72, '#e1d7bd')
+  k.box(2.612, 1.586, -4.63, 0.089, 3.18, 6.18, '#ebdec7')
+  k.box(0.6, 1.586, -7.68, 4.27, 3.18, 0.08, '#e1d7bd')
+  k.at(0.51, 0, -3.146, -1.11, () => stationBakes(k, 2.06, navy))
+  k.at(0.58, 0, -4.996, -Math.PI / 2, () => {
+    counter(k, 1.3, timber, oak)
+    k.at(-0.188, 0.94, 0, 0, () => stationCoffee(k, navy))
+  })
+  k.at(2.56, 0, -3.76, -Math.PI / 2, () => {
+    k.box(0, 1.17, -0.022, 2.838, 2.339, 0.054, navy)
+    for (const y of [0.728, 1.138, 1.548, 1.958]) {
+      k.box(0, y, 0.172, 2.82, 0.044, 0.344, oak)
+      for (let i = -4; i <= 4; i++)
+        k.ball(i * 0.3, y + 0.142, 0.185, 0.131, 0.124, 0.143, i % 2 ? '#d3995b' : '#a06a3d')
+    }
+  })
+  k.at(1.62, 0, -1.066, -0.23, () => bistro(k, oak, navy))
+  for (const x of [-0.473, 1.496]) k.at(x, 0, -6.545, 0, () => bistro(k, oak, navy))
+  for (const [x, z] of [
+    [1.68, -1.05],
+    [0.11, -3.55],
+    [0.73, -6.48],
+  ]) {
+    k.cyl(x, 2.792, z, 0.012, 0.012, 0.746, navy, 6)
+    k.cyl(x, 2.336, z, 0.064, 0.196, 0.172, navy, 10)
+    k.cyl(x, 2.242, z, 0.188, 0.188, 0.019, 'light:#ffe4b4', 10)
+  }
+  k.sign(0.42, 1.876, -7.632, 2.452, 0.53, 'Norfolk St BAKERY', navy, gold, 0, letters)
 }
 
 function front(k: Kit, elevation: Elevation, base: number) {
@@ -93,9 +139,14 @@ function front(k: Kit, elevation: Elevation, base: number) {
     door: Hole = [-2.05, step, 0.92, 2.7],
     // The shop is entered through a lobby between the door and the window.
     lobby: Hole = [-0.98, step, 0.98, 2.5]
-  pierced(k, [-w / 2, w / 2], [base, shop], [window, door, lobby], timber, { depth: 0.5, z: 0.04 })
+  pierced(k, [-w / 2, w / 2], [base, shop], [window, door, lobby], timber, {
+    depth: 0.5,
+    z: 0.04,
+    backing: false,
+  })
   // House door between dark pilasters
   k.at(door[0], step, 0, 0, () => {
+    k.box(0, 1.35, -0.312, 0.922, 2.7, 0.022, navy)
     k.box(0, 1.02, -0.26, 0.84, 2.04, 0.06, '#1e2124')
     for (const s of [-1, 1])
       for (const [y, h] of [
@@ -113,10 +164,13 @@ function front(k: Kit, elevation: Elevation, base: number) {
     k.box(x, 3.25, 0.2, 0.2, 0.46, 0.28, '#33383f')
   }
   k.at(lobby[0], step, 0, 0, () => {
-    k.box(0.02, 1.05, -0.44, 0.8, 2.1, 0.04, timber)
-    k.box(0.02, 1.25, -0.415, 0.6, 1.5, 0.02, 'glass:#4a5254')
+    k.box(0, 1.25, -0.44, 0.98, 2.5, 0.018, 'plateGlass:#a1b7be')
+    k.box(0, 0.25, -0.42, 0.98, 0.5, 0.04, timber)
+    for (const y of [2.055, 2.447]) k.box(0, y, -0.42, 0.98, 0.107, 0.044, timber)
+    for (const s of [-1, 1]) k.box(s * 0.405, 1.25, -0.42, 0.17, 2.5, 0.04, timber)
     k.box(-0.36, 1.2, -0.36, 0.14, 2.3, 0.1, '#c49a35')
   })
+  k.at(0, step, 0, 0, () => bakery(k))
   goods(k, window[0], window[2] - 0.1)
   light(k, window, 0, timber, [-0.45, 0.48], 0.74, 'plateGlass:#a1b7be')
   k.box(window[0], 0.68, 0.09, window[2] + 0.16, 0.09, 0.2, timber)
@@ -140,8 +194,8 @@ function flank(k: Kit, { w }: Elevation, base: number) {
   const display: Hole = [l + 0.85, 0.75, 0.96, 2.15],
     upper: Hole = [l + 1.4, 4.75, 0.95, 1.95],
     pair: Hole[] = [0.35, 1.45].map((x) => [x, 1.05, 0.8, 1.75])
-  pierced(k, [l, shopEnd], [base, shop], [display], timber, { z: 0.04 })
-  light(k, display, -0.04, timber, [], 0.72)
+  pierced(k, [l, shopEnd], [base, shop], [display], timber, { z: 0.04, backing: false })
+  light(k, display, -0.04, timber, [], 0.72, 'plateGlass:#a1b7be')
   k.box(display[0], 0.7, 0.09, 1.1, 0.08, 0.18, timber)
   k.box(l + back / 2, 3.24, 0.1, back - 0.12, 0.46, 0.14, navy)
   cornice(k, l + back / 2, back)

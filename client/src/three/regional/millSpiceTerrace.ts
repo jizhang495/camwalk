@@ -252,7 +252,7 @@ function flatDoor(k: Kit, x: number, { flat, flatPaint: paint }: House) {
 
 function joinery(k: Kit, w: number, { paint, flat }: House) {
   const bottom = flat === 18 ? 2.638 : 2.767
-  face(k, 0, 1.705, 0.015, w - 0.006, 3.512, paint)
+  face(k, 0, (3.461 + bottom) / 2, 0.015, w - 0.006, 3.461 - bottom, paint)
   moulding(k, 0, (3.409 + bottom) / 2, 0.317, w - 0.04, 3.409 - bottom, 0.293, paint)
   moulding(k, 0, bottom, 0.358, w - 0.033, 0.063, 0.353, paint)
   moulding(k, 0, 3.391, 0.352, w - 0.033, 0.066, 0.082, paint)

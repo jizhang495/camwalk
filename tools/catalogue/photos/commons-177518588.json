@@ -1,0 +1,57 @@
+{
+  "id": "commons-177518588",
+  "url": "https://commons.wikimedia.org/wiki/File:Shops_on_Mill_Road_-_geograph.org.uk_-_8157418.jpg",
+  "page": 177518588,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8157418"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2017-08-22",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "0ddb532300b3160c17b9f80fb1b271d19ae76cd3f81a8e027976a5f9ae574024",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Shops_on_Mill_Road_-_geograph.org.uk_-_8157418.jpg/960px-Shops_on_Mill_Road_-_geograph.org.uk_-_8157418.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-06/tanning-world-245": {
+      "name": "Tanning World, 20 The Broadway",
+      "targets": [
+        "w133501292"
+      ],
+      "cameraBlock": "B631",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The August 2017 view shows the splayed corner entrance, divided windows, palm transfers, lettered fascia and projecting lamps.",
+      "camera": {
+        "pos": [1820.757,688.09],
+        "view": [1820.505,681.967],
+        "heading": 357.64324799626615,
+        "pitch": 0.017,
+        "vfov": 62.03726630278294,
+        "zoom": 1.2761063401444288,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 12.292724863187162
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "704850fc1b334c1e0da2b8ea5b0a0dac2c41545a5148865fb65189620a4dec69",
+          "elevation": 10.612724863187163,
+          "at": "2026-12-31T00:03:13.289Z"
+        },
+        {
+          "version": "after",
+          "sha256": "71cfd16fc8e9bb86d6582d42dcee7524f018a6f6fe29257cab47b6b1359f8723",
+          "elevation": 10.612724863187163,
+          "at": "2026-12-31T00:17:03.884Z"
+        }
+      ],
+      "review": {
+        "observation": "The corner glazing follows the mapped chamfer towards Sedgwick Street. The waiting seat, reception, tanning lotions, towels and closed treatment booths are inferred. Fascia lettering is estimated."
+      }
+    }
+  }
+}

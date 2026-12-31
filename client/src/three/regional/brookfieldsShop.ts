@@ -1,4 +1,8 @@
 import type { Vec2 } from '../../geo'
+import { chiller, crates, grocery } from '../blocks/brookfieldsGroceries'
+import { counter } from '../blocks/displayJoinery'
+import { cornerRoom, glass } from '../blocks/petersfieldBars'
+import { cutFace } from './stEdmundsChapelStone'
 import type { Kit } from '../kit'
 import { under } from './baileyMewsParts'
 import { block, coat, dim, flat, ground, sheet, slope, type Coat } from './defrevilleParts'
@@ -79,9 +83,9 @@ function shopWindow(k: Kit, x: number, w: number, low: number, top: number, shee
   const rows = [0, 0.27, 0.8, 1].map((t) => low + (top - low) * t),
     z = -0.11,
     l = x - w / 2
-  sheet(k, l, l + w, low, top, z, 'glass:#3c464c')
+  sheet(k, l, l + w, low, top, z, glass)
   for (const [row, tint] of sheets)
-    for (const i of [0, 1]) sheet(k, l + (i * w) / 2 + 0.07, l + ((i + 1) * w) / 2 - 0.07, rows[row] + 0.06, rows[row + 1] - 0.06, z + 0.006, tint) // prettier-ignore
+    for (const i of [0, 1]) sheet(k, l + (i * w) / 2 + 0.07, l + ((i + 1) * w) / 2 - 0.07, rows[row] + 0.06, rows[row] + (row ? 0.154 : 0.31), z + 0.006, tint) // prettier-ignore
   for (const t of [0.035, w / 2, w - 0.035]) k.box(l + t, (low + top) / 2, z + 0.04, 0.075, top - low, 0.08, white)
   for (const [i, y] of rows.entries()) k.box(x, y + (i ? (i === 3 ? -0.035 : 0) : 0.035), z + 0.038, w - 0.02, 0.07, 0.076, white) // prettier-ignore
   k.box(x, low - 0.045, 0.05, w + 0.1, 0.09, 0.2, white)
@@ -107,21 +111,26 @@ function shopDoor(k: Kit, x: number, foot: number) {
   const z = -0.2,
     w = 0.86,
     top = foot + 2.1
-  k.box(x, (foot + 2.66) / 2, z - 0.04, 1.16, 2.66 - foot, 0.03, '#d8d3c6')
+  for (const side of both)
+    k.box(x + side * 0.54, (foot + 2.66) / 2, z - 0.04, 0.08, 2.66 - foot, 0.03, '#d8d3c6')
+  k.box(x, 2.64, z - 0.04, 1.16, 0.04, 0.03, '#d8d3c6')
   for (const s of both) k.box(x + s * (w / 2 + 0.04), (foot + 2.6) / 2, z, 0.08, 2.6 - foot, 0.1, white)
   for (const y of [top + 0.04, 2.6]) k.box(x, y, z, w + 0.16, 0.08, 0.1, white)
-  sheet(k, x - w / 2, x + w / 2, top + 0.08, 2.56, z + 0.01, 'glass:#2f373c')
-  k.box(x, (foot + top) / 2, z, w, top - foot, 0.05, '#e4e2d9')
-  const wide = 0.18
+  sheet(k, x - w / 2, x + w / 2, foot, 2.56, z - 0.012, glass)
+  const lights: Vec2[][] = []
   for (let i = -1; i <= 1; i++)
-    for (let j = 0; j < 3; j++) k.box(x + i * (wide + 0.035), foot + 1.02 + j * 0.24, z + 0.027, wide, 0.2, 0.012, 'glass:#3b454b') // prettier-ignore
+    for (let j = 0; j < 3; j++) {
+      const u = x + i * 0.215, y = foot + 1.02 + j * 0.24
+      lights.push([[u - 0.09, y - 0.1], [u + 0.09, y - 0.1], [u + 0.09, y + 0.1], [u - 0.09, y + 0.1]])
+    }
   // The fan of four panes over them.
   const at = (t: number, r: number): Vec2 => [x - Math.cos(t) * r, foot + 1.65 + Math.sin(t) * r]
   for (let i = 0; i < 4; i++) {
     const [a, b] = [(i / 4) * Math.PI + 0.06, ((i + 1) / 4) * Math.PI - 0.06]
     const [p, q, r] = [at(a, 0.29), at(b, 0.29), at((a + b) / 2, 0.06)]
-    k.tri([...r, z + 0.034], [...q, z + 0.034], [...p, z + 0.034], 'glass:#3b454b')
+    lights.push([r, q, p])
   }
+  cutFace(k, [[x - w / 2, foot], [x + w / 2, foot], [x + w / 2, top], [x - w / 2, top]], lights, '#e4e2d9', z + 0.024)
   for (const s of both) k.box(x + s * 0.2, foot + 0.4, z + 0.027, 0.3, 0.5, 0.012, '#d5d2c7')
   k.box(x, foot + 0.76, z + 0.035, 0.3, 0.06, 0.02, '#8a7448')
   k.box(x + 0.36, foot + 0.95, z + 0.05, 0.035, 0.2, 0.05, '#a98f4e')
@@ -165,6 +174,21 @@ export function cornerShop(k: Kit) {
     } }) // prettier-ignore
     // The splay with the shop door.
     const sill = Math.max(0.03, floorAt(k, site, 9.95, 0.2) + 0.05)
+    // Both display windows and the splayed leaf look into one sales floor.
+    // The two domestic sashes further east keep their curtains.
+    k.at(0, sill, 0, 0, () => {
+      const h = 2.78 - sill
+      cornerRoom(k, [
+        [4.8, -0.04], [9.14, -0.04], [10.35, -0.85], [9.73, -3.57], [9.25, -5.67], [4.8, -5.67],
+      ], 3, h, '#ded2b8', '#a19988')
+      k.at(7.36, 0, -0.64, 0, () => crates(k, 1.98, 1.17))
+      k.at(6.37, 0, -5.35, 0, () => grocery(k, 2.58, blue))
+      k.at(8.45, 0, -5.22, 0, () => chiller(k, '#9b352f'))
+      k.at(5.18, 0, -2.15, Math.PI / 2, () => grocery(k, 2.87, '#756a39'))
+      k.at(7.02, 0, -3.22, 0.32, () => counter(k, 1.85, '#537060', '#c1a16f'))
+      for (const u of [6.07, 7.67, 9.01])
+        k.box(u, h - 0.027, -2.75, 0.122, 0.054, 3.92, 'light:#fff7de')
+    })
     openWall(k, nw, west, eaves, cream, [upper(0.745, 1.02, 3.65, 5.24), { x: 0.745, w: 1.16, low: sill, top: 2.66, kind: 'own', deep: 0.22 }], { ...about, more: (w) => {
       whiteWindow(k, upper(0.745, 1.02, 3.65, 5.24), black)
       shopDoor(k, 0.745, sill)

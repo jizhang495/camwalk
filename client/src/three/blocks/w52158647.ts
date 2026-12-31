@@ -1,8 +1,10 @@
 import type { Feature, Vec2 } from '../../geo'
+import { region } from '../../geo/region'
 import type { Kit } from '../kit'
 import { recessed } from '../regional/stationCourts'
 import { face, jamb, soffit } from '../regional/stationSquareFacades'
 import { length, yawOf } from '../streetPlan'
+import { bistro } from './displayJoinery'
 import { near } from './regionalDetails'
 import type { BuildingDetail } from './types'
 
@@ -178,9 +180,23 @@ function lining(k: Kit, x: number, w: number, finish: Lining) {
 
 // The original brasserie and lounge use folding bronze-framed glazing.
 // Chairs, shaded lamps and brass-edged tables sit inside the glass line.
-function lounge(k: Kit, x: number, w: number, shade?: 'sage' | 'print', finish?: Lining) {
+function lounge(k: Kit, x: number, w: number, shade?: 'sage' | 'print', finish?: Lining, dining = false) {
   const n = Math.ceil(w / 1.44)
-  if (finish) lining(k, x, w - 0.024, finish)
+  if (dining) {
+    if (finish === 'curtain') {
+      for (const s of [-1, 1])
+        for (let i = 0; i < 4; i++)
+          k.box(
+            x + s * (w / 2 - 0.092 - i * 0.104),
+            1.58,
+            -0.782 - (i % 2) * 0.08,
+            0.111,
+            3.08,
+            0.13,
+            i % 2 ? '#c6bfaf' : '#a8a492'
+          )
+    }
+  } else if (finish) lining(k, x, w - 0.024, finish)
   else k.box(x, 1.534, -0.849, w - 0.024, 3.155, 0.057, 'cafeWindow:#664e3c')
   face(k, x, 3.684, -0.783, w, 1.259, 'glass:#385156')
   k.box(x, 2.126, 0.12, w, 4.271, 0.025, pane)
@@ -197,6 +213,7 @@ function lounge(k: Kit, x: number, w: number, shade?: 'sage' | 'print', finish?:
   for (let i = 0; i < Math.floor(w / 1.96); i++) {
     const u = x + ((i + 0.5) / Math.floor(w / 1.96) - 0.5) * w
     lamp(k, u, 2.506, -0.586)
+    if (dining) continue
     k.box(u, 0.717, -0.549, 0.943, 0.074, 0.264, brass)
     face(k, u, 0.353, -0.513, 0.076, 0.674, frame)
     face(k, u, 0.058, -0.441, 0.396, 0.082, bronze)
@@ -223,10 +240,8 @@ function lounge(k: Kit, x: number, w: number, shade?: 'sage' | 'print', finish?:
 function entrance(k: Kit) {
   // A glimpse into the book-lined lounge to the west of the fixed
   // entrance. Layered glass keeps the pair of hanging lights visible.
-  k.box(0, 1.662, -0.852, 3.186, 3.411, 0.052, 'cafeWindow:#433533')
   face(k, 0, 3.791, -0.756, 7.08, 1.038, frame)
   face(k, 2.531, 3.237, -0.857, 1.912, 0.339, frame)
-  lining(k, 2.531, 1.912, 'charcoal')
   face(k, -2.487, 1.962, -0.691, 1.853, 3.995, 'metal:#353331')
   for (let i = 0; i < 6; i++) {
     const y = 0.688 + i * 0.393
@@ -251,7 +266,6 @@ function entrance(k: Kit) {
   for (const s of [-1, 1]) {
     lamp(k, s * 1.042, 3.259, -0.39)
     jamb(k, s * 3.456, 2.136, -0.354, 1.047, 4.293, frame)
-    face(k, s * 0.903, 1.34, -0.44, 0.057, 2.629, frame)
     for (let j = 0; j < 7; j++) face(k, s * (0.192 + j * 0.192), 1.199, 0.223, 0.084, 0.056, 'metal:#dfdbce')
     k.box(s * 0.168, 1.28, 0.274, 0.043, 1.22, 0.051, brass)
     for (const y of [0.756, 1.816]) jamb(k, s * 0.168, y, 0.212, 0.145, 0.045, brass)
@@ -318,6 +332,74 @@ function screen(k: Kit) {
   for (const y of [1.154, 4.252]) soffit(k, c, y, -0.48, 6.022, 0.558, bronze)
 }
 
+// The circular counter and stools follow the hotel's gallery. The
+// spacing of the lounge, cocktail bar and dining covers is estimated.
+// https://www.claytonhotels.com/cambridge/gallery/
+function cocktailBar(k: Kit) {
+  const marble = '#eee0c4',
+    leather = '#813d37'
+  k.cyl(0, 0.534, 0, 1.377, 1.377, 1.068, marble, 24)
+  k.cyl(0, 0.087, 0, 1.398, 1.413, 0.174, brass, 24)
+  k.cyl(0, 1.063, 0, 1.479, 1.479, 0.08, brass, 24)
+  k.cyl(0, 1.124, 0, 1.49, 1.49, 0.042, '#ffefda', 24)
+  k.cyl(0, 1.667, 0, 0.36, 0.36, 1.058, bronze, 12)
+  for (const y of [1.42, 1.906, 2.415]) k.cyl(0, y, 0, 0.811, 0.811, 0.063, brass, 16)
+  for (let j = 0; j < 12; j++) {
+    k.at(0, 0, 0, (j * Math.PI) / 6, () => {
+      for (const y of [1.452, 1.938]) {
+        const tint = ['#5d734d', '#8c4625', '#b7965c'][j % 3]
+        k.cyl(0, y + 0.111, 0.628, 0.062, 0.068, 0.222, tint, 6)
+        k.cyl(0, y + 0.264, 0.628, 0.026, 0.032, 0.084, tint, 6)
+        k.cyl(0, y + 0.111, 0.628, 0.068, 0.071, 0.096, marble, 6)
+      }
+      k.box(0, 2.739, 1.194, 0.64, 0.101, 0.078, brass)
+      k.box(0, 2.68, 1.194, 0.634, 0.021, 0.064, 'light:#ffe9bb')
+      if (!(j % 3)) k.cyl(0, 2.592, 1.194, 0.028, 0.028, 2.9, brass, 6)
+      if (j % 2) return
+      k.cyl(0, 0.044, 1.832, 0.19, 0.217, 0.088, bronze, 9)
+      k.cyl(0, 0.389, 1.832, 0.038, 0.038, 0.63, brass, 7)
+      k.cyl(0, 0.734, 1.832, 0.217, 0.209, 0.117, leather, 10)
+    })
+  }
+}
+
+// One continuous dining room around the east corner. The earlier
+// panelling now sits on the back wall instead of just behind the glass.
+function brasserie(k: Kit) {
+  const sage = '#527469',
+    walnut = '#603f31'
+  k.box(3.78, -0.022, -5.568, 39.622, 0.044, 11.279, '#987259')
+  k.box(3.78, 4.067, -5.568, 39.622, 0.063, 11.279, '#e5d6bc')
+  k.box(-15.981, 2.027, -5.578, 0.113, 4.056, 11.091, walnut)
+  k.box(3.78, 2.021, -11.12, 39.622, 4.05, 0.104, walnut)
+  k.at(0, 0, -10.153, 0, () => {
+    lining(k, -8, 15.84, 'charcoal')
+    lining(k, 7.93, 15.992, 'walnut')
+    lining(k, 19.748, 7.633, 'charcoal')
+  })
+  k.at(9.95, 0, -5.883, 0, () => cocktailBar(k))
+  for (const x of [-13.91, -10.17, -6.14]) {
+    k.box(x, 0.248, -2.703, 2.21, 0.48, 0.783, sage)
+    k.box(x, 0.708, -2.981, 2.21, 0.548, 0.175, sage, -0.113)
+    for (const s of [-1, 1]) {
+      k.box(x + s * 0.733, 0.627, -2.727, 0.378, 0.373, 0.137, s > 0 ? '#b27c39' : '#803c3b', -0.286)
+      k.box(x + s * 1.029, 0.48, -2.669, 0.168, 0.442, 0.702, sage)
+    }
+    k.cyl(x, 0.284, -1.688, 0.081, 0.16, 0.568, brass, 10)
+    k.cyl(x, 0.593, -1.688, 0.481, 0.481, 0.05, '#f2e5ce', 12)
+    k.at(x, 0, -6.588, 0, () => bistro(k, walnut, sage))
+  }
+  for (const x of [6.072, 10.175, 14.21, 17.77, 20.94]) {
+    k.at(x, 0, -1.898, 0.21, () => bistro(k, walnut, sage))
+    if (x > 12) for (const z of [-5.962, -9.105]) k.at(x, 0, z, Math.PI / 2, () => bistro(k, walnut, '#773c3f'))
+  }
+  for (const x of [-12.44, -5.82, 1.04, 5.83, 14.08, 19.414]) {
+    k.cyl(x, 3.453, -4.568, 0.017, 0.017, 1.178, brass, 6)
+    k.cyl(x, 2.756, -4.568, 0.296, 0.296, 0.222, 'light:#fde2a4', 12)
+    for (const y of [2.63, 2.874]) k.cyl(x, y, -4.568, 0.322, 0.322, 0.042, brass, 12)
+  }
+}
+
 function street(k: Kit, w: number) {
   k.box(0, (top + base) / 2, -0.092, w + 0.044, top - base, 0.184, stone)
   for (let i = 0; i < 5; i++) face(k, 0, base + i * pitch + 0.038, 0.008, w, 0.013, join)
@@ -330,13 +412,14 @@ function street(k: Kit, w: number) {
       bedroom(k, s * (row === 0 ? 18.7 : 18.4), row, -s)
     }
     for (const u of [3.72, 8.38, 11.96, 16.11, w / 2 - 0.37]) pier(k, s * u, 0.748)
-    lounge(k, s * 6.05, 3.962, 'print', s < 0 ? 'charcoal' : 'walnut')
-    lounge(k, s * 10.17, 2.876, undefined, s < 0 ? 'curtain' : undefined)
-    lounge(k, s * 14.035, 3.462, 'sage', s < 0 ? undefined : 'curtain')
+    lounge(k, s * 6.05, 3.962, 'print', s < 0 ? 'charcoal' : 'walnut', true)
+    lounge(k, s * 10.17, 2.876, undefined, s < 0 ? 'curtain' : undefined, true)
+    lounge(k, s * 14.035, 3.462, 'sage', s < 0 ? undefined : 'curtain', true)
     for (let j = 0; j < 3; j++)
       face(k, s * (20.712 + j * 1.017), (top + base) / 2, 0.011, 0.014, top - base, join)
   }
-  lounge(k, 19.7, 6.47, 'sage', 'charcoal')
+  lounge(k, 19.7, 6.47, 'sage', 'charcoal', true)
+  k.at(0, 0.055, 0, 0, () => brasserie(k))
   screen(k)
   entrance(k)
 }
@@ -358,9 +441,9 @@ function east(k: Kit, w: number) {
   pier(k, corner + 0.352, 0.705)
   pier(k, corner + 4.148, 0.5)
   pier(k, slit - 1.569, 0.486)
-  lounge(k, corner + 2.304, 3.281, 'sage')
-  lounge(k, corner + 5.98, 3.278, 'print', 'walnut')
-  lounge(k, slit, 2.768, 'print', 'charcoal')
+  lounge(k, corner + 2.304, 3.281, 'sage', undefined, true)
+  lounge(k, corner + 5.98, 3.278, 'print', 'walnut', true)
+  lounge(k, slit, 2.768, 'print', 'charcoal', true)
   const rooms: (Lining | undefined)[] = [undefined, 'walnut', 'curtain', undefined, 'charcoal', 'walnut']
   for (let i = 0; i <= 6; i++) {
     const u = start + i * span
@@ -462,8 +545,14 @@ function wall(k: Kit, a: Vec2, w: number) {
   for (let i = 0; i < posts; i++) face(k, w * (i / posts - 0.5), top + 0.516, -0.061, 0.029, 0.919, zinc)
 }
 
+const id = 'w52158647'
+const shell = recessed(upper(region.buildings.find((b) => b.id === id)!), backing)
 const model: BuildingDetail = {
-  id: 'w52158647',
+  id,
+  shopOpenings: [
+    { from: shell[5], to: shell[0], head: 3.34, span: [0.14, 1] },
+    { from: shell[0], to: shell[1], head: 3.12, span: [0, 0.286] },
+  ],
   name: 'Clayton Hotel Cambridge',
   aliases: ['Tamburlaine Hotel', '27–29 Station Road'],
   view: [1235.54, 1063.12, 1231, 1042.35, 8.4],

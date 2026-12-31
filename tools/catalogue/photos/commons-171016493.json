@@ -1,0 +1,57 @@
+{
+  "id": "commons-171016493",
+  "url": "https://commons.wikimedia.org/wiki/File:Campbell_Street_-_geograph.org.uk_-_7974368.jpg",
+  "page": 171016493,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7974368"
+  ],
+  "photographer": "John Sutton",
+  "date": "2025-02-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "bd03c6cb82239cd3c7a0ec27234fa219fe08abc2a7c73b64d88fa8429271bd0b",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Campbell_Street_-_geograph.org.uk_-_7974368.jpg/960px-Campbell_Street_-_geograph.org.uk_-_7974368.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "shop-windows-06/hazell-kent-253": {
+      "name": "Hazell & Kent, 168–170 Mill Road",
+      "targets": [
+        "w133174075"
+      ],
+      "cameraBlock": "B648",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [1726.176,654.072],
+        "view": [1723.682,658.308],
+        "heading": 210.48800180028675,
+        "pitch": 0.038,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 12.579349622249607
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a158aeacdae776daeab4dc897b688f049d8792b5fececef863d6881ca3d3bbc5",
+          "elevation": 10.899349622249607,
+          "at": "2026-12-31T00:02:57.335Z"
+        },
+        {
+          "version": "after",
+          "sha256": "cd4723c9ae9c1b2809955a810039ba435627ea5b17cd7a760eaaad7c2d53ad9a",
+          "elevation": 10.899349622249607,
+          "at": "2026-12-31T00:12:15.410Z"
+        }
+      ],
+      "review": {
+        "observation": "The photograph shows the left of the sales and lettings office with hanging property cards and the adjoining Campbell Street frontage. Desks and storage behind the cards at 170 are estimates. The bay at 168 is separate."
+      }
+    }
+  }
+}

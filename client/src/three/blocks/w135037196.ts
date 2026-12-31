@@ -1,7 +1,9 @@
 import type { Kit } from '../kit'
 import { panel, quad, strip } from '../regional/millPanels'
-import { dormer, field, lead, paint, sash } from '../regional/millTownEnd'
-import { iron, pairedSashes, parade, pendant, shelf, shopDoor, yellowStock } from '../regional/millTownParade'
+import { dormer, lead, paint, sash } from '../regional/millTownEnd'
+import { iron, pairedSashes, parade, shopDoor, yellowStock } from '../regional/millTownParade'
+import { bistro, counter } from './displayJoinery'
+import { bottles, frontRoom, millOpening, shade, stool } from '../regional/millTownRooms'
 import type { BuildingDetail } from './types'
 
 // The red soldier arch and narrower opening on the left of the rebuilt
@@ -38,56 +40,58 @@ function upper(k: Kit) {
 // Slatted counter, short bottle racks and three bell shades set back from
 // the window glass. Leave the gap at the centre clear through to the pass.
 // https://fin-boys.com/
-function counter(k: Kit, w: number) {
-  const left = 0.224 - w / 2,
-    right = -left
-  for (const [x, y] of [
-    [left + 1.42, 2.163],
-    [1.683, 2.029],
-    [3.158, 2.146],
-  ])
-    pendant(k, x, y)
-  const desk = left + 2.47
-  panel(k, desk, 0.723, 0.149, 1.126, 0.656, '#534537')
-  for (let i = 0; i < 10; i++)
-    panel(k, desk + (i - 4.5) * 0.106, 0.744, 0.157, 0.069, 0.612, i % 3 ? '#9a7551' : '#b48c65')
-  shelf(k, desk, 1.067, 0.183, 1.232, '#cbab87')
-  const rack = left + 0.796
-  panel(k, rack, 1.078, 0.067, 1.399, 1.304, '#5a4737')
-  const bottles = ['#47392f', '#463e32', '#353832', '#6a5645']
-  for (let j = 0; j < 3; j++) {
-    const y = 0.558 + j * 0.387
-    shelf(k, rack, y, 0.145, 1.402, '#b88c63')
-    for (let i = 0; i < 6; i++) {
-      const x = rack + 0.211 * (i - 2.5)
-      const hue = bottles[(j * 3 + i) % 4]
-      k.box(x, y + 0.119, 0.117, 0.093, 0.201, 0.04, hue)
-      k.box(x, y + 0.247, 0.115, 0.042, 0.078, 0.022, hue)
-      panel(k, x, y + 0.116, 0.141, 0.088, 0.082, (i + j) % 3 ? '#eadcbb' : '#9f694c')
+function fishCounter(k: Kit, w: number) {
+  const oak = '#bd905f',
+    steel = 'metal:#adaba1',
+    white = '#f5ebda'
+  frontRoom(k, 0, w - 0.392, 6.86, '#d7c9b6', '#856d56', () => {
+    // Shallow bottle case and slatted host desk in the left light.
+    const rack = 1.02 - w / 2
+    k.box(rack, 0.872, -0.367, 1.409, 1.744, 0.057, '#513c31')
+    for (const s of [-1, 1]) k.box(rack + s * 0.686, 0.879, -0.205, 0.043, 1.758, 0.317, oak)
+    for (let i = 0; i < 3; i++) {
+      const y = 0.47 + i * 0.388
+      k.box(rack, y, -0.198, 1.335, 0.043, 0.305, oak)
+      bottles(k, rack, y + 0.022, -0.14, 8)
     }
-  }
-  // Stool backs under the long service counter in the right light.
-  const run = right - 0.85
-  panel(k, (right + 0.85) / 2, 0.672, 0.078, run, 0.592, '#493d31')
-  shelf(k, (right + 0.85) / 2, 0.984, 0.122, run, '#c6a77d')
-  for (const x of [1.293, 2.421, 3.594]) {
-    field(k, x, 0.777, 0.158, 0.512, 0.249, 0.026, 0.019, '#896347', '#bf9066')
-    for (const side of [-1, 1]) {
-      strip(k, x + side * 0.226, 0.681, x + side * 0.255, 0.398, 0.159, 0.034, iron)
-      quad(
-        k,
-        [x + side * 0.256, 0.652, 0.158],
-        [x + side * 0.257, 0.901, 0.158],
-        [x + side * 0.291, 0.878, 0.127],
-        [x + side * 0.294, 0.664, 0.127],
-        '#8e6240'
-      )
+    const desk = rack + 1.563
+    k.box(desk, 0.468, -0.473, 1.166, 0.936, 0.657, '#534537')
+    for (let i = 0; i < 11; i++)
+      k.box(desk + (i - 5) * 0.106, 0.471, -0.123, 0.069, 0.933, 0.044, i % 3 ? '#9a7551' : '#b48c65')
+    k.box(desk, 0.971, -0.464, 1.237, 0.076, 0.747, oak)
+    for (const z of [-1.873, -3.42, -4.809]) k.at(-2.396, 0, z, 0, () => bistro(k, '#896546', '#49595a'))
+
+    // Iced fish and salmon fillets on a steel tray. Turn the oak counter
+    // along the right wall, leaving a clear line to the kitchen pass.
+    k.box(2.56, 0.451, -1.272, 3.17, 0.902, 0.676, '#58432f')
+    k.box(2.56, 0.94, -1.272, 3.316, 0.076, 0.863, oak)
+    k.box(3.822, 0.451, -3.52, 0.64, 0.902, 3.754, '#58432f')
+    k.box(3.822, 0.94, -3.559, 0.793, 0.076, 3.707, oak)
+    for (const x of [1.293, 2.421, 3.594]) stool(k, x, -0.447, oak, '#7c5136')
+    for (const z of [-2.223, -3.231, -4.239])
+      k.at(3.038, 0, z, -Math.PI / 2, () => stool(k, 0, 0, oak, '#7c5136'))
+    k.box(2.273, 1.041, -1.315, 2.252, 0.099, 0.466, steel, 0.213)
+    k.box(2.273, 1.102, -1.301, 2.192, 0.046, 0.408, '#dce3df', 0.213)
+    for (let i = 0; i < 5; i++) {
+      const x = 1.411 + i * 0.421
+      k.ball(x, 1.153, -1.296, 0.149, 0.049, 0.08, i % 2 ? '#77939b' : '#e18a69')
+      k.tri([x - 0.098, 1.15, -1.289], [x - 0.202, 1.227, -1.332], [x - 0.202, 1.138, -1.22], '#66838d')
     }
-    panel(k, x, 0.561, 0.137, 0.531, 0.052, '#936b4a')
-  }
-  panel(k, right - 0.418, 1.218, 0.127, 0.371, 0.441, iron)
-  for (let i = 0; i < 5; i++)
-    panel(k, right - 0.418, 1.348 - 0.053 * i, 0.133, i % 2 ? 0.21 : 0.258, 0.014, '#e8d7b9')
+    k.box(3.785, 1.19, -1.149, 0.371, 0.441, 0.034, iron, -0.109)
+    for (let i = 0; i < 5; i++) panel(k, 3.785, 1.32 - 0.053 * i, -1.105, i % 2 ? 0.21 : 0.258, 0.014, white)
+    for (const x of [-2.998, 1.683, 3.158]) shade(k, x, -1.206, x === 1.683 ? 1.95 : 2.075, '#dccbb3')
+
+    k.box(0, 0.452, -5.57, 3.71, 0.904, 0.632, '#4c575a')
+    k.box(0, 0.94, -5.57, 3.83, 0.072, 0.774, steel)
+    k.box(0, 2.359, -5.61, 3.88, 0.563, 0.927, steel)
+    k.box(0, 2.068, -5.349, 3.664, 0.028, 0.153, 'light:#ffedbd')
+    for (const s of [-1, 1]) {
+      k.box(s * 1.828, 1.53, -5.243, 0.058, 1.108, 0.057, steel)
+      k.box(s * 0.876, 1.681, -6.773, 1.619, 1.274, 0.075, '#4c5454')
+      k.cyl(s * 1.278, 1.064, -5.546, 0.159, 0.159, 0.177, white, 10)
+    }
+    k.at(2.638, 0, -6.222, 0, () => counter(k, 1.38, '#7b543e', oak))
+  })
 }
 
 function fishButchery(k: Kit, w: number) {
@@ -96,10 +100,7 @@ function fishButchery(k: Kit, w: number) {
     edge = half - 0.156,
     width = edge - 0.611
   const door = 1.194
-  // Line up the open pass with the glazed door. The single backing keeps
-  // the view continuous through the two displays and all seven fanlights.
-  k.box(0.008, 1.386, 0.024, 2 * edge - 0.036, 2.716, 0.031, 'cafeWindow:#c6b494')
-  counter(k, w)
+  fishCounter(k, w)
   for (const s of [-1, 1]) {
     const x = s * (0.611 + width / 2)
     k.box(x, 0.216, 0.095, width + 0.052, 0.457, 0.232, yellowStock)
@@ -158,6 +159,7 @@ const model: BuildingDetail = {
   id: 'w135037196',
   name: 'Fin Boys',
   aliases: ['2 Mill Road', 'Fin Boys Fish Butchery'],
+  shopOpenings: millOpening([1064.6, 266.4], [1056.7, 261.4], 0.175, 0.175, 2.709),
   view: [1068, 253.91, 1060.65, 263.9, 3.3],
   ...parade([1064.6, 266.4], yellowStock, fishButchery, true),
 }

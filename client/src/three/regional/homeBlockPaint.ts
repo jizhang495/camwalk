@@ -796,6 +796,7 @@ function paintVolume(k: Kit, plan: BlockPlan, volume: Volume) {
     const phase = (a[0] * (b[0] - a[0]) + a[1] * (b[1] - a[1])) / w
     const steps = new Map<Opening, number>()
     const holes = new Map<Opening, Hole[]>()
+    const display = options.displayWindows?.[wall.source[0]]
     for (const o of wall.openings) {
       let step = o.level + 0.03
       if (!o.floor && inStreet && wall.foot === undefined) {
@@ -803,12 +804,17 @@ function paintVolume(k: Kit, plan: BlockPlan, volume: Volume) {
         step = walkHeight(x, z) - datum + 0.06
       }
       steps.set(o, step)
-      const display = !o.floor && options.displayWindows?.[wall.source[0]]
       const opening =
-        Array.isArray(display) && /[wW]/.test(o.letter) ? { ...o, low: display[0], top: display[1] } : o
+        !o.floor && Array.isArray(display) && /[wW]/.test(o.letter)
+          ? { ...o, low: display[0], top: display[1] }
+          : o
       holes.set(o, holesOf(opening, foot, step, !!wall.recess?.screen))
     }
     const all = far ? [] : [...holes.values()].flat()
+    // A single fitted shopfront can run beneath several upstairs bays.
+    // A blank ground row leaves the door and window divisions to the model.
+    if (!far && Array.isArray(display) && !wall.openings.some((o) => !o.floor))
+      all.push({ kind: 'shop', x: w / 2, w: w - 0.34, low: display[0], top: display[1], deep: 0, lights: 0 })
     // A blank, full-height run of the main brick is a solid wall. Offsetting
     // it like a panel opens a 2 cm seam at every turn and shows the upper
     // finish behind it (notably the zinc behind Robinson's stair drum).

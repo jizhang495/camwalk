@@ -25,6 +25,8 @@ import {
   lucyYakFront,
 } from './blocks/sussexOutfitters'
 import { yusufHamied } from './YusufHamied'
+import { cheesemonger, darrys, reedsHair } from './blocks/kingStreetWestShops'
+import { leiYueMun } from './blocks/kingStreetMeals'
 
 // Front walls in the eastern street survey (tools/streets/east.json).
 // Each rule applies to a specific mapped building and wall normal. Bay
@@ -593,17 +595,27 @@ export function eastFacade(
   else if (id === 'w147456496' && nz > 0.74 && z > -395 && w >= 2) blundellCourt(k, w, h, x, z, yaw)
   else if (id === 'w1476229095' && nz < -0.96 && z < -365 && w > 14) yusufHamied(k, w, x < 316)
   else if ((id === 'w1038002874' || id === 'w1037990957') && nz < -0.81 && w > 5) {
-    cover(k, w, h, buff)
+    const bar = id === 'w1037990957'
+    cover(k, w, h, buff, bar ? w : 0)
     row(k, w, 4.654, 2, 1.415)
-    shop(k, 0, w - 0.08, id === 'w1038002874' ? '#282829' : '#495355', 'restaurantWindow:#ccbfad')
+    if (bar) shop(k, 0, w - 0.08, '#495355', w < 6 ? darrys : cheesemonger)
+    else shop(k, 0, w - 0.08, '#282829', 'restaurantWindow:#ccbfad')
   } else if (id === 'w1099846444' && nz > 0.81 && w > 20) theatre(k, w, h)
   else if (id === 'w1288730359' && nz < -0.8 && w > 18) {
     passageReturn(k, w, h)
     shop(k, 0, w - 0.11, '#222123', 'glass:#514845', 'MASH', white, sans)
   } else if (id === 'w1038002873' && nx < -0.91 && w > 18) {
-    georgian(k, w, h, 'plaster:#f4ede3', 7)
-    shop(k, w * 0.245, w * 0.49, '#373231', 'restaurantWindow:#cfc1b4', 'Lei Yue Mun', trim)
-    shop(k, -w * 0.244, w * 0.481, '#434144', 'shopWindow:#d1bda2', 'REEDS')
+    const plaster = 'plaster:#f4ede3'
+    georgian(k, w, h, plaster, 7, w)
+    // Retain the two end reveals and the narrow dividing pier.
+    for (const [l, r] of [
+      [-0.5, -0.4845],
+      [-0.0035, 0],
+      [0.49, 0.5],
+    ])
+      k.box(((l + r) * w) / 2, sussexHead / 2, 0.019, (r - l) * w, sussexHead, 0.054, plaster)
+    shop(k, w * 0.245, w * 0.49, '#373231', leiYueMun, 'Lei Yue Mun', trim)
+    shop(k, -w * 0.244, w * 0.481, '#434144', reedsHair, 'REEDS')
   } else if (id === 'w147456534' && nx > 0.68 && nz > 0.47 && w > 11) {
     georgian(k, w, h, brick, Math.round(w / 3), x > 245 ? w : w * 0.75)
     if (x > 245) {

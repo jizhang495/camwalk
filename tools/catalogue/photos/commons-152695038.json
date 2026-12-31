@@ -1,0 +1,55 @@
+{
+  "id": "commons-152695038",
+  "url": "https://commons.wikimedia.org/wiki/File:Pure_Source_-_Bridge_Street_-_geograph.org.uk_-_6714342.jpg",
+  "page": 152695038,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6714342"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2020-07-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-06/pure-source-45": {
+      "name": "Pure Source, 72 Bridge Street",
+      "targets": [
+        "w965378226"
+      ],
+      "cameraBlock": "B465",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The 2020 image of Pure Source on Bridge Street is a separate view of the frontage. It does not establish the present shop layout.",
+      "camera": {
+        "pos": [109.88,-436.76],
+        "view": [107.47,-434.27],
+        "heading": 224.0646418042427,
+        "pitch": 0,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.558750014305115
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4ee57f4320b1fe8d04b902b25433f91c524e049985bae3429998134c7383c872",
+          "elevation": 3.8787500143051155,
+          "at": "2026-12-31T00:05:49.628Z"
+        },
+        {
+          "version": "after",
+          "sha256": "4037a78d011251699cc5da8a2ee601497ee3addb7a96be003b398a7af39970aa",
+          "elevation": 3.8787500143051155,
+          "at": "2026-12-31T00:14:25.357Z"
+        }
+      ],
+      "review": {
+        "observation": "The pale frontage and door retain the estimated boundary with No. 73. The arrangement of skincare bottles and boxed products inside is illustrative."
+      }
+    }
+  }
+}

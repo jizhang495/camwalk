@@ -3,6 +3,7 @@ import { ivory, millShop, sans } from '../regional/millCoopShops'
 import { bevel, locomotiveRoof } from '../regional/millLocomotive'
 import { bar, ellipse, panel, quad } from '../regional/millPanels'
 import type { Point } from '../regional/millParadeRoof'
+import { millRoom, shade } from './millCoventRooms'
 import type { BuildingDetail } from './types'
 
 // The Cheffins letting photos of No. 48 show the return and plain yellow
@@ -81,32 +82,39 @@ function showroom(k: Kit, x: number, w: number) {
   const wood = '#9e7047',
     teak = '#77462e',
     cloth = '#297865'
-  k.box(x, 1.506, 0.027, w, 2.204, 0.063, 'shopWindow:#9a8d74')
+  // Raised display floor continues into the room behind the narrow exterior sill.
+  k.box(x, 0.268, -0.652, w - 0.063, 0.449, 1.355, teak)
+  k.box(x, 0.482, -0.648, w - 0.047, 0.03, 1.381, wood)
   k.box(x, 0.463, 0.163, w - 0.017, 0.073, 0.288, wood)
   for (const s of [-1, 1]) bar(k, x + (s * w) / 2, 1.496, 0.316, 0.061, 2.232, 0.301, dark)
   const cushion = x - 0.891
-  panel(k, cushion, 1.137, 0.089, 0.53, 0.426, '#e4dfc7')
-  for (let i = 0; i < 8; i++)
-    for (let j = 0; j < 4; j++) {
-      const u = cushion - 0.256 + i * 0.064,
-        y = 0.941 + j * 0.092,
-        a = y + (i % 2) * 0.046,
-        b = y + (1 - (i % 2)) * 0.046
-      quad(
-        k,
-        [u, a, 0.095],
-        [u + 0.064, b, 0.095],
-        [u + 0.064, b + 0.031, 0.095],
-        [u, a + 0.031, 0.095],
-        '#50716b'
-      )
-    }
-  bar(k, cushion, 0.918, 0.103, 0.613, 0.051, 0.057, wood)
-  for (const s of [-1, 1]) bar(k, cushion + s * 0.239, 0.699, 0.096, 0.039, 0.433, 0.034, teak)
+  k.at(0, 0, -1.175, 0, () => {
+    k.box(cushion, 1.137, 0.023, 0.53, 0.426, 0.132, '#e4dfc7')
+    k.box(cushion, 0.918, 0.257, 0.571, 0.103, 0.435, '#d4cfae')
+    for (const s of [-1, 1]) k.box(cushion + s * 0.239, 0.699, 0.427, 0.039, 0.433, 0.042, teak)
+    for (let i = 0; i < 8; i++)
+      for (let j = 0; j < 4; j++) {
+        const u = cushion - 0.256 + i * 0.064,
+          y = 0.941 + j * 0.092,
+          a = y + (i % 2) * 0.046,
+          b = y + (1 - (i % 2)) * 0.046
+        quad(
+          k,
+          [u, a, 0.095],
+          [u + 0.064, b, 0.095],
+          [u + 0.064, b + 0.031, 0.095],
+          [u, a + 0.031, 0.095],
+          '#50716b'
+        )
+      }
+    bar(k, cushion, 0.918, 0.103, 0.613, 0.051, 0.057, wood)
+    for (const s of [-1, 1]) bar(k, cushion + s * 0.239, 0.699, 0.096, 0.039, 0.433, 0.034, teak)
+  })
   // Wood-framed upholstery and a curved crest, kept behind the outer pane.
-  k.at(x - 0.281, 0, 0, 0, () => {
+  k.at(x - 0.281, 0, -0.094, 0, () => {
     for (const s of [-1, 1]) {
       const u = s * 0.659
+      for (const z of [-0.273, 0.183]) k.cyl(u, 0.594, z, 0.056, 0.03, 0.201, teak, 8)
       quad(
         k,
         [u - 0.032, 0.48, 0.247],
@@ -131,9 +139,9 @@ function showroom(k: Kit, x: number, w: number) {
     // The front and timber edging meet along the continuous crest.
     let foot: Point | undefined, seam: Point | undefined, edge: Point | undefined
     for (const [u, v] of crest) {
-      const a: Point = [u, 0.753, 0.121],
-        b: Point = [u, v, 0.134],
-        c: Point = [u, v + 0.045, 0.161]
+      const a: Point = [u, 0.753, -0.249],
+        b: Point = [u, v, -0.288],
+        c: Point = [u, v + 0.045, -0.266]
       if (foot && seam && edge) {
         quad(k, foot, a, b, seam, cloth)
         quad(k, seam, b, c, edge, teak)
@@ -142,32 +150,79 @@ function showroom(k: Kit, x: number, w: number) {
       seam = b
       edge = c
     }
-    k.box(0, 0.706, 0.191, 1.534, 0.109, 0.192, teak)
-    k.box(0, 0.817, 0.184, 1.45, 0.125, 0.191, '#459681')
+    k.box(0, 0.706, -0.029, 1.534, 0.109, 0.632, teak)
+    k.box(0, 0.817, 0.016, 1.45, 0.125, 0.527, '#459681')
     bar(k, 0, 0.768, 0.295, 1.437, 0.016, 0.048, '#e3c193')
-    k.box(0.669, 0.97, 0.197, 0.148, 0.227, 0.141, cloth, 0, 0, -0.186)
+    k.box(0.669, 0.97, -0.013, 0.148, 0.227, 0.535, cloth, 0, 0, -0.186)
     bevel(k, 0.692, 1.07, 0.252, 0.195, 0.171, 0.035, 0.034, wood)
     panel(k, 0.692, 1.07, 0.286, 0.125, 0.101, '#488878')
   })
   // Both shelves and the fabric handles have depth against the darker room.
   const rack = x + w / 2 - 0.363
-  k.box(rack, 1.121, 0.08, 0.634, 1.332, 0.071, wood)
+  k.box(rack, 1.121, -0.124, 0.634, 1.332, 0.071, wood)
   const fabrics = ['#676765', '#d5b08a', '#6c777c', '#b56e57', '#4e5959', '#b4b29d']
   for (const y of [0.519, 0.93, 1.347]) {
     for (let i = 0; i < fabrics.length; i++) {
       const u = rack + (i - 2.5) * 0.094,
         h = 0.318 + (i % 3) * 0.017
-      panel(k, u, y + h / 2, 0.173, 0.087, h, fabrics[i])
+      k.box(u, y + h / 2, 0.047, 0.087, h, 0.252, fabrics[i])
       panel(k, u, y + 0.08, 0.188, 0.063, 0.029, ivory)
       panel(k, u, y + h - 0.054, 0.188, 0.019, 0.057, ink)
     }
-    bar(k, rack, y + 0.383, 0.198, 0.627, 0.042, 0.107, '#cba57c')
+    bar(k, rack, y + 0.383, 0.198, 0.627, 0.042, 0.297, '#cba57c')
   }
   k.box(x, 1.498, 0.306, w - 0.046, 2.206, 0.011, 'plateGlass:#ccdfdf')
   k.sign(x, 2.356, 0.326, w - 0.286, 0.186, 'Cambridge Upholsterer', 'transparent', ivory, 0, {
     height: 0.906,
     weight: 600,
   })
+}
+
+function workshop(k: Kit) {
+  const timber = '#9d7049',
+    fabric = ['#79755b', '#425b69', '#c28654', '#865751', '#d8bf91', '#2e6458']
+  millRoom(k, -1.339, 2.313, 1.402, 6.297, 2.536, '#ded1b9', '#936d4d')
+  // A maple cutting bench with a roll drawn out and hanging over the edge.
+  k.at(0.073, 0, -3.86, -0.149, () => {
+    k.box(0, 0.928, 0, 2.071, 0.061, 0.894, '#cfa16e')
+    for (const x of [-0.924, 0.924])
+      for (const z of [-0.33, 0.33]) k.box(x, 0.452, z, 0.082, 0.904, 0.082, dark)
+    k.box(0, 0.317, 0, 1.923, 0.047, 0.693, timber)
+    for (let i = 0; i < 4; i++) k.box(-0.443, 0.369 + i * 0.057, 0.031, 0.694, 0.055, 0.524, fabric[i])
+    k.box(0.46, 0.966, 0.141, 0.79, 0.016, 0.633, '#9f5941')
+    k.box(0.46, 0.729, 0.457, 0.79, 0.479, 0.012, '#9f5941')
+    for (let i = 0; i < 6; i++) panel(k, 0.124 + i * 0.134, 0.729, 0.466, 0.018, 0.479, '#e8b58e')
+    k.rod(0.046, 1.067, -0.168, 0.874, 1.067, -0.168, 0.109, '#a25d45', 10)
+    k.rod(0.013, 1.067, -0.168, 0.907, 1.067, -0.168, 0.041, '#be965d', 8)
+    // Sewing machine, throat plate, foot and small thread spool.
+    k.box(-0.532, 0.994, 0.106, 0.595, 0.068, 0.295, ivory)
+    k.box(-0.336, 1.129, 0.096, 0.166, 0.221, 0.202, '#bbb7a6')
+    k.box(-0.541, 1.269, 0.104, 0.569, 0.137, 0.233, ivory)
+    k.box(-0.757, 1.167, 0.118, 0.126, 0.127, 0.172, ivory)
+    k.cyl(-0.749, 1.069, 0.152, 0.008, 0.008, 0.089, ink, 6)
+    k.cyl(-0.433, 1.375, 0.128, 0.038, 0.038, 0.081, '#a84a3f', 8)
+    shade(k, 2.536, 0.401, honey)
+  })
+  // Bolts of cloth propped along the left wall and sample books on the rear shelves.
+  for (let i = 0; i < 7; i++) {
+    const h = 1.507 + ((i * 3) % 5) * 0.104
+    const z = -1.522 - i * 0.235
+    k.cyl(-1.088, h / 2, z, 0.107, 0.107, h, fabric[i % fabric.length], 8, 0, 0, 0.097)
+    k.cyl(-1.088 - h * 0.048, h, z, 0.047, 0.047, 0.103, timber, 8)
+    k.cyl(-1.059, h / 2 - 0.303, z, 0.11, 0.11, 0.095, ivory, 8, 0, 0, 0.097)
+  }
+  k.box(0.034, 1.093, -6.184, 2.347, 2.186, 0.07, timber)
+  for (let row = 0; row < 4; row++) {
+    const y = 0.193 + row * 0.477
+    k.box(0.034, y, -5.939, 2.349, 0.052, 0.438, '#c6a171')
+    for (let i = 0; i < 14; i++) {
+      const x = 0.034 + (i - 6.5) * 0.158,
+        h = 0.317 + ((i + row) % 3) * 0.039
+      k.box(x, y + 0.026 + h / 2, -5.922, 0.143, h, 0.336, fabric[(i + row * 2) % fabric.length])
+      panel(k, x, y + 0.129, -5.749, 0.089, 0.049, ivory)
+      panel(k, x, y + h - 0.053, -5.749, 0.024, 0.078, ink)
+    }
+  }
 }
 
 function flatDoor(k: Kit, x: number) {
@@ -211,6 +266,7 @@ const model: BuildingDetail = {
   id: 'w134951135',
   name: 'Cambridge Upholsterer',
   aliases: ['46 Mill Road'],
+  shopOpenings: [{ from: [1208.2, 355.5], to: [1204, 352.6], head: 2.602, span: [0.24, 0.957] }],
   view: [1211.71, 345.89, 1206.1, 354.05, 3.22],
   ...millShop([1208.2, 355.5], lemon, 3.581, (k, w) => {
     locomotiveRoof(k, w, 46)
@@ -236,16 +292,18 @@ const model: BuildingDetail = {
     bar(k, centre, 3.357, 0.327, 1.221, 0.039, 0.064, honey)
     k.box(centre, 2.721, 0.162, span - 0.405, 0.263, 0.342, ink)
     for (let j = 0; j < 6; j++) panel(k, centre, 2.615 + j * 0.04, 0.339, span - 0.45, 0.01, '#514f4b')
+    k.at(0, 0.064, 0, 0, () => workshop(k))
     showroom(k, centre - 0.542, pane)
     k.box(-0.129, 0.194, 0.142, pane + 0.216, 0.461, 0.302, blue)
     tiles(k, -0.129, 0.298, pane + 0.216)
     tiles(k, w / 2 - 0.106, 0.285, 0.212)
-    k.box(door, 1.296, 0.033, 1.076, 2.638, 0.09, honey)
+    for (const s of [-1, 1]) k.box(door + s * 0.483, 1.296, 0.033, 0.111, 2.638, 0.09, honey)
+    k.box(door, 0.227, 0.033, 0.88, 0.462, 0.09, honey)
+    k.box(door, 2.556, 0.033, 0.88, 0.119, 0.09, honey)
     bevel(k, door, 1.156, 0.09, 1.011, 2.178, 0.041, 0.037, lemon)
-    k.box(door, 1.476, 0.088, 0.878, 2.037, 0.051, 'shopWindow:#645748')
     bevel(k, door, 1.476, 0.158, 0.972, 2.129, 0.057, -0.047, lemon)
     bar(k, door, 2.244, 0.171, 0.952, 0.075, 0.072, ink)
-    k.box(door, 1.19, 0.143, 0.836, 1.956, 0.014, 'plateGlass:#c1cfd1')
+    k.box(door, 1.476, 0.123, 0.878, 2.037, 0.014, 'plateGlass:#c1cfd1')
     k.box(door + 0.474, 1.183, 0.187, 0.033, 0.416, 0.083, '#c2ac76')
     k.box(door, 0.334, 0.134, 0.351, 0.092, 0.126, '#ab8752')
     panel(k, door, 0.334, 0.206, 0.308, 0.035, ink)

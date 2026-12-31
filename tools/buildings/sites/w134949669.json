@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "White Swan, Mill Road front and corner",
@@ -11,13 +12,19 @@
       "address": "107–109 Mill Road, Cambridge",
       "source": "https://capturingcambridge.org/projects/sturton-town/kingston-street/",
       "windows": "The September 2021 view shows the Kingston Street side with sashes, a side door and a blocked opening under dark lintels, three upper sashes, deep eaves and two brick stacks."
+    },
+    {
+      "name": "The White Swan",
+      "address": "107–109 Mill Road",
+      "source": "https://camra.org.uk/pubs/white-swan-cambridge-131322"
     }
   ],
   "issues": [
     "The corner radius, door width, paving and fan of slates over the entrance are estimates within the mapped outline. The swan is an original interpretation of the sign.",
     "The colours follow the 2023 repaint. The August 2025 design statement for 111–113 Mill Road shows the pub in context on page 9, without dating its photographs (https://docs.planning.org.uk/20250807/179/T0BPAXDXI8Q00/ywampqkx9unhcwl4.pdf#page=9).",
     "The openings on the Kingston Street side are placed by perspective from one photograph.",
-    "The tall plain wall and lean-to north of the outline are drawn with the street."
+    "The tall plain wall and lean-to north of the outline are drawn with the street.",
+    "The White Swan — The corner doors and two rows of sashes follow the 2023 repaint. The bar, stools, taps, bottles and sports screens approximate the public rooms."
   ],
   "lastVerified": "2026-12-26"
 }

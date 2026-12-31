@@ -1,0 +1,19 @@
+{
+  "assessment": { "interior": "partial" },
+  "frontages": [
+    {
+      "name": "Caprinos Pizza",
+      "address": "83 Mill Road",
+      "source": "https://auctionhouselondon.co.uk/lot/83-and-83a-mill-road-cambridge-cambridgeshire-cb1-2aw-232653"
+    },
+    {
+      "name": "Chicken Cottage",
+      "address": "83A Mill Road",
+      "source": "https://auctionhouselondon.co.uk/lot/83-and-83a-mill-road-cambridge-cambridgeshire-cb1-2aw-232653"
+    }
+  ],
+  "issues": [
+    "Caprinos Pizza — The paired takeaway frontages follow the existing Mill Road survey. The pizza deck oven, stacks of boxes, collection counter and window seats are inferred.",
+    "Chicken Cottage — The recessed door and red frontage follow the existing model. The booth, takeaway trays, menu boards and fryer station are inferred."
+  ]
+}

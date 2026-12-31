@@ -1,0 +1,13 @@
+{
+  "assessment": { "interior": "partial" },
+  "frontages": [
+    {
+      "name": "Mill Tailor",
+      "address": "56A Mill Road",
+      "source": "https://www.openstreetmap.org/node/14417237509"
+    }
+  ],
+  "issues": [
+    "Mill Tailor — The map identifies the tailor. No shop photograph was available. A pair of dressed forms, fabric bolts, measuring counter and sewing station are inferred within the existing green frontage. The fascia lettering is an estimate."
+  ]
+}

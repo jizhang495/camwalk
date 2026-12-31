@@ -1,0 +1,45 @@
+{
+  "id": "ref-1033bd1e07b212e7",
+  "url": "https://atadesigns.com/pages/hills-barbers-cambridge-uk",
+  "views": {
+    "shop-windows-06/hills-barbers-464": {
+      "name": "Hills Barbers, 55 Hills Road",
+      "targets": [
+        "w134808011"
+      ],
+      "cameraBlock": "B679",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The design photographs show red chairs, white basins, mirrors and patterned walls. The camera is a separate street inspection.",
+      "camera": {
+        "pos": [924.46,966.2],
+        "view": [928.2,963.26],
+        "heading": 51.82924430319764,
+        "pitch": 0.055,
+        "vfov": 56.84211033634445,
+        "zoom": 1.4178959334938095,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 9.579625095725056
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d549f73851f89eade58e060647c60510f39bf0ea2bd1451709cbb8e4479bbd56",
+          "elevation": 7.899625095725057,
+          "at": "2026-12-31T00:03:58.421Z"
+        },
+        {
+          "version": "after",
+          "sha256": "8ae51aaff7b5ef54626c2a9802911013c995a25f75e335fb8e458cc1f87118a6",
+          "elevation": 7.899625095725057,
+          "at": "2026-12-31T00:13:00.476Z"
+        }
+      ],
+      "review": {
+        "observation": "The red chairs, white basins, mirrors and patterned wall follow the designer’s photographs. Station spacing and waiting bench are estimated."
+      }
+    }
+  }
+}

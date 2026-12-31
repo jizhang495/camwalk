@@ -1,3 +1,4 @@
+import { counter, lining, shelves } from './displayJoinery'
 import type { Kit } from '../kit'
 import type { BuildingDetail } from './types'
 import { pettyCuryTerrace } from './pettyCuryStone'
@@ -14,7 +15,7 @@ const collection = ['#e69891', '#b7cfc4', '#dbb9d7', '#ffc877', '#a3bfd7']
 
 // Freestanding vinyl figure and smaller boxed stock in a lit window.
 function display(k: Kit, x: number, w: number, side: number) {
-  k.box(x, 1.455, 0.07, w, 2.776, 0.089, side > 0 ? 'glass:#62353c' : 'glass:#423530')
+  for (const s of sides) k.box(x + s * (w / 2 - 0.082), 1.566, 0.129, 0.032, 2.239, 0.033, walnut)
   k.box(x, 0.209, 0.179, w, 0.377, 0.358, walnut)
   k.box(x, 0.428, 0.218, w, 0.074, 0.318, ivory)
   for (const y of [1.83, 2.256, 2.682]) {
@@ -41,8 +42,41 @@ function display(k: Kit, x: number, w: number, side: number) {
   }
 }
 
+function collectorShop(k: Kit) {
+  lining(k, 5.271, 2.709, 6.457, '#f3dbbd', '#c49b76')
+  k.box(0, 1.355, -6.337, 4.992, 2.708, 0.148, walnut)
+  k.sign(0, 1.937, -6.245, 2.883, 0.582, 'POP MART', '#c13d3b', ivory, 0, { weight: 900, border: false })
+  k.at(0, 0, -4.897, 0, () => counter(k, 3.164, walnut, ivory))
+  for (const s of sides) {
+    k.at(s * 2.227, 0, -3.403, (-s * Math.PI) / 2, () => shelves(k, 3.541, ivory, collection, 6))
+    // Round tiered plinths for boxed collections with a sample on top.
+    k.at(s * 1.373, 0, -1.754, 0, () => {
+      k.cyl(0, 0.214, 0, 0.528, 0.528, 0.428, s < 0 ? '#d47660' : '#7d9a96', 16)
+      k.cyl(0, 0.442, 0, 0.532, 0.532, 0.045, ivory, 16)
+      k.cyl(0, 0.694, 0, 0.241, 0.241, 0.466, walnut, 12)
+      for (let i = 0; i < 10; i++) {
+        const a = (i * Math.PI) / 5
+        k.at(0.388 * Math.sin(a), 0.464, 0.388 * Math.cos(a), a, () => {
+          k.box(0, 0.138, 0, 0.171, 0.276, 0.148, collection[(i + 2 + s) % 5])
+          k.ball(0, 0.166, 0.075, 0.056, 0.074, 0.008, ivory)
+          k.box(0, 0.041, 0.078, 0.113, 0.026, 0.008, frame)
+        })
+      }
+      k.cyl(0, 0.952, 0, 0.286, 0.286, 0.05, ivory, 12)
+      const fur = s > 0 ? collection[2] : collection[3]
+      k.ball(0, 1.131, 0, 0.142, 0.171, 0.148, fur)
+      k.ball(0, 1.376, 0, 0.209, 0.195, 0.198, fur)
+      for (const d of sides) {
+        k.ball(d * 0.134, 1.531, 0, 0.078, 0.084, 0.068, fur)
+        k.ball(d * 0.077, 1.366, 0.189, 0.021, 0.028, 0.019, frame)
+      }
+    })
+  }
+}
+
 export default {
   id: 'w1211951053',
+  shopOpenings: [{ from: [164.32, -125.74], to: [170.09, -126.47], span: [0.036, 0.964], head: 2.796 }],
   name: '36 Petty Cury · POP MART',
   view: [167.5, -120.69, 167.21, -126.11, 3.09],
   wall: 'brick:#d79e82',
@@ -58,13 +92,17 @@ export default {
       height: 1,
       border: false,
     })
-    k.box(0, 1.422, 0.042, 1.993, 2.81, 0.068, 'glass:#392c31')
+    k.box(0, 1.422, 0.042, 1.993, 2.81, 0.009, 'plateGlass:#c5bab4')
+    k.at(0, 0.088, 0.018, 0, () => collectorShop(k))
     k.box(0, 2.452, 0.099, 1.981, 0.114, 0.117, frame)
     k.box(0, 0.053, 0.186, 1.98, 0.108, 0.407, '#d4c2aa')
     for (const s of sides) {
       const edge = w / 2
       const width = edge - 1.263
-      display(k, s * (1.017 + width / 2), width, s)
+      const x = s * (1.017 + width / 2)
+      k.box(x, 0.228, 0.091, width, 0.446, 0.456, walnut)
+      k.box(x, 1.61, 0.298, width, 2.386, 0.01, 'plateGlass:#c5bab4')
+      k.at(0, 0, -0.336, 0, () => display(k, x, width, s))
       k.box(s * (edge - 0.127), 1.403, 0.174, 0.254, 2.806, 0.395, walnut)
       k.box(s * 0.975, 1.396, 0.188, 0.099, 2.792, 0.37, frame)
       k.box(s * 0.039, 1.26, 0.139, 0.064, 2.314, 0.084, frame)

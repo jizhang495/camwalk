@@ -1,14 +1,39 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "238 to 242 Mill Road, the old vicarage",
       "address": "238 to 242 Mill Road, Cambridge",
       "source": "https://www.geograph.org.uk/photo/1333843",
       "windows": "The view of 1 June 2009 shows the post office with the hipped house behind it, its cross wing and the red shop. The view of 23 April 2020 shows the blue front, the board and the pillar box. https://www.geograph.org.uk/photo/6451616 The view of 30 August 2021 shows the red shop with the name ACUPUNCTURE, its brick storey, the buff infill and the gate. https://capturingcambridge.org/mill-road-area/mill-road/238-mill-road/"
+    },
+    {
+      "name": "Acupuncture and Herbs",
+      "address": "238 Mill Road",
+      "source": "https://commons.wikimedia.org/wiki/File:Romsey_Town_Post_Office_-_geograph.org.uk_-_4706500.jpg"
+    },
+    {
+      "name": "Romsey Town Post Office",
+      "address": "240 Mill Road",
+      "source": "https://www.postoffice.co.uk/branch-finder/1301136/romsey-town"
     }
   ],
   "issues": [
     "The rear, the west side and the ground floor of the cross wing are estimates.",
-    "The words on the blue fascia are not readable in any picture, so only the hanging board has text."
+    "The 2020 image shows the hanging board. The August 2025 view shows a red, white and yellow fascia above a blue frame.",
+    "Acupuncture and Herbs — The red framing and high sill follow the former vicarage frontage. A timber dispensary with labelled drawers, jars and waiting seats is inferred.",
+    "Romsey Town Post Office — The blue frame, corner sign and pillar box follow the 2020 view. The lettering and red, white and yellow fascia follow the 2025 view. The raised shutters show an inferred card shop with parcels, screened counters and weighing scales."
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Post_Office_on_Mill_Road_-_geograph.org.uk_-_8157514.jpg",
+      "photographer": "Hugh Venables",
+      "date": "2025-08-28",
+      "description": "Post Office with a lettered fascia over the blue frame."
+    }
+  ],
+  "photoViews": [
+    "commons-131428494#shop-windows-06/acupuncture-and-herbs-291",
+    "commons-131428494#shop-windows-06/romsey-town-post-office-292"
   ]
 }

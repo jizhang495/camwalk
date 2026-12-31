@@ -1,0 +1,45 @@
+{
+  "id": "ref-6b4b690d5cf89bb6",
+  "url": "https://media-cdn.tripadvisor.com/media/photo-s/28/21/d9/47/pub-front.jpg",
+  "views": {
+    "shop-windows-06/the-brook-310": {
+      "name": "The Brook, 25 Brookfields",
+      "targets": [
+        "w132851029"
+      ],
+      "cameraBlock": "B646",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [2593.67,868.83],
+        "view": [2592.38,877.09],
+        "heading": 188.87642708792748,
+        "pitch": 0.04,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 4.874781302660703
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "87f1622827be621a82eb9cd67657be2e22ffcb85972aa905f7af1081f0f2b7f4",
+          "elevation": 3.1947813026607035,
+          "at": "2026-12-31T00:03:41.686Z"
+        },
+        {
+          "version": "after",
+          "sha256": "a188fd49a4275a81df439ba51aaec036a71ad54f69295636dfeb97ae1ffc2b5c",
+          "elevation": 3.1947813026607035,
+          "at": "2026-12-31T00:12:47.897Z"
+        }
+      ],
+      "review": {
+        "observation": "The lantern, paired green doors and four lights follow the pub frontage. The timber bar, table seating and games area are estimated."
+      }
+    }
+  }
+}

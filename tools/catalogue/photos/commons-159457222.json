@@ -1,0 +1,55 @@
+{
+  "id": "commons-159457222",
+  "url": "https://commons.wikimedia.org/wiki/File:Dutch%27s_Corner,_Mill_Road_-_geograph.org.uk_-_7359847.jpg",
+  "page": 159457222,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7359847"
+  ],
+  "photographer": "John Sutton",
+  "date": "2022-12-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "shop-windows-06/cafe-imperfect-impact-353": {
+      "name": "Café Imperfect Impact, 1 Dutch’s Corner, 213 Mill Road",
+      "targets": [
+        "w1093985822"
+      ],
+      "cameraBlock": "B640",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [2019.76,754.73],
+        "view": [2024.7,749.16],
+        "heading": 41.569628844936005,
+        "pitch": 0.04,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 11.836218616366384
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "576b574862343e8af19ef7407b274962815d8b053dccc821b1b5a513f04da5ba",
+          "elevation": 10.156218616366385,
+          "at": "2026-12-31T00:03:32.635Z"
+        },
+        {
+          "version": "after",
+          "sha256": "79fd3d8be4dae33e98a58b0e73a1aa0e2ce66fe5e0a6aed71162625c25361339",
+          "elevation": 10.156218616366385,
+          "at": "2026-12-31T00:12:41.117Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2022 view shows two stepped shop windows before occupation. The later café seating, plants, refill jars and counter positions are inferred."
+      }
+    }
+  }
+}

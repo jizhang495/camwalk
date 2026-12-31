@@ -1,3 +1,4 @@
+import { bistro, counter as till, lining } from './displayJoinery'
 import type { Kit } from '../kit'
 import type { BuildingDetail } from './types'
 
@@ -47,13 +48,47 @@ function counter(k: Kit, x: number) {
   k.box(x, 0.248, 0.148, 0.314, 0.041, 0.051, iron)
   k.cyl(x + 0.262, 1.116, 0.262, 0.049, 0.06, 0.237, '#af2823')
   k.cyl(x + 0.262, 1.268, 0.262, 0.015, 0.042, 0.068, '#fc6b35')
-  k.rod(x, 2.67, 0.229, x, 2.203, 0.229, 0.012, iron)
+  k.rod(x, 2.496, 0.229, x, 2.203, 0.229, 0.012, iron)
   k.cyl(x, 2.201, 0.229, 0.047, 0.071, 0.116, 'metal:#c37a3f')
   k.ball(x, 2.074, 0.229, 0.066, 0.094, 0.066, '!#ffcb6b')
 }
 
+function burritoBar(k: Kit) {
+  lining(k, 4.056, 2.471, 6.39, '#e5bb85', '#9c7455')
+  k.box(0, 1.236, -6.297, 3.885, 2.471, 0.08, turquoise)
+  for (const s of sides) {
+    k.at(s * 1.415, 0, -1.952, Math.PI / 2, () => bistro(k, wood, s < 0 ? '#dd5376' : turquoise))
+    for (const z of [-1.625, -2.313]) k.box(s * 1.82, 1.459, z, 0.053, 0.816, 0.659, iron)
+    k.box(s * 1.776, 1.406, -1.954, 0.034, 0.659, 1.184, s < 0 ? '#e74f67' : turquoise)
+  }
+  const colours = ['#ef4659', turquoise, '#fac253', '#74a23f', '#f8e3b9']
+  k.rod(-1.992, 2.427, -2.546, 1.992, 2.427, -2.546, 0.009, iron)
+  for (let i = -6; i <= 6; i++) {
+    const x = i * 0.301
+    k.tri([x - 0.139, 2.427, -2.546], [x + 0.139, 2.427, -2.546], [x, 2.21, -2.546], colours[(i + 6) % 5])
+  }
+  k.at(0, 0, -4.295, 0, () => till(k, 3.443, '#a9572d', steel))
+  for (const x of [-1.56, 0.331]) k.box(x, 1.153, -4.027, 0.034, 0.439, 0.036, steel)
+  k.box(-0.615, 1.383, -4.202, 1.947, 0.043, 0.438, steel)
+  k.box(-0.615, 1.15, -4.024, 1.845, 0.411, 0.008, 'plateGlass:#a5b8b1')
+  for (const [i, colour] of ['#8bb45e', '#cc5530', '#ffbd4e', '#faf0c3', '#853e2f', '#588439'].entries()) {
+    const x = -1.392 + i * 0.31
+    k.box(x, 0.997, -4.249, 0.299, 0.121, 0.386, steel)
+    k.box(x, 1.064, -4.244, 0.268, 0.034, 0.349, colour)
+    k.rod(x, 1.074, -4.278, x + 0.087, 1.21, -4.399, 0.012, iron)
+  }
+  for (const [i, word] of ['BURRITOS', 'TACOS', 'NACHOS'].entries()) {
+    const x = (i - 1) * 1.17
+    k.box(x, 1.736, -6.162, 1.102, 0.877, 0.073, iron)
+    k.sign(x, 1.955, -6.11, 0.962, 0.205, word, iron, colours[i], 0, letters)
+    for (let j = 0; j < 4; j++)
+      k.box(x - 0.061 * (j % 2), 1.749 - j * 0.092, -6.119, 0.783 - 0.122 * (j % 2), 0.032, 0.008, '#ecd6af')
+  }
+}
+
 export default {
   id: 'w1211951050',
+  shopOpenings: [{ from: [202.44, -134.89], to: [206.81, -136.53], span: [0.064, 0.936], head: 2.61 }],
   name: '29 Petty Cury · Nanna México',
   view: [206.37, -131.56, 204.63, -135.71, 2.88],
   wall: stone,
@@ -65,18 +100,19 @@ export default {
     casement(k, 6.93, 1.609)
     k.box(0, h - 0.081, 0.105, w, 0.162, 0.292, dress)
     k.box(0, h, 0.126, w, 0.078, 0.394, stone)
-    k.box(0, 1.85, 0.112, w, 3.7, 0.241, '#46444a')
+    k.box(0, 3.135, 0.112, w, 1.13, 0.241, '#46444a')
+    k.at(0, 0.148, 0.231, 0, () => burritoBar(k))
     k.box(0, 3.664, 0.186, w, 0.091, 0.392, dress)
-    k.box(0, 1.344, 0.151, w - 0.55, 2.688, 0.211, 'cafeWindow:#a97254')
     k.box(0, 0.074, 0.219, w - 0.491, 0.148, 0.458, '#877768')
     for (const s of sides) {
       k.box(s * (w / 2 - 0.143), 1.841, 0.213, 0.286, 3.682, 0.439, '#555054')
       k.box(s * 0.997, 1.39, 0.348, 0.064, 2.578, 0.191, iron)
-      k.box(s * 0.488, 1.389, 0.287, 0.947, 2.446, 0.046, 'glass:#594740')
+      k.box(s * 0.488, 1.389, 0.287, 0.947, 2.446, 0.009, 'plateGlass:#97abb7')
       k.box(s * 0.482, 0.258, 0.333, 0.948, 0.216, 0.058, iron)
       k.rod(s * 0.131, 0.892, 0.434, s * 0.131, 1.46, 0.434, 0.024, steel)
       for (const y of [0.918, 1.435]) k.box(s * 0.131, y, 0.377, 0.042, 0.052, 0.12, steel)
-      k.at(0, 0, 0.134, 0, () => counter(k, s * 1.522))
+      k.box(s * 1.53, 1.369, 0.318, 1.062, 2.453, 0.009, 'plateGlass:#97abb7')
+      k.at(0, 0.113, -0.287, 0, () => counter(k, s * 1.522))
     }
     k.box(0, 1.38, 0.319, 0.052, 2.567, 0.087, iron)
     k.sign(-1.527, 1.704, 0.414, 0.901, 0.207, 'BIG ASS', iron, '#ff619d', 0, letters)

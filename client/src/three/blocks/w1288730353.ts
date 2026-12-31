@@ -1,3 +1,5 @@
+import { apothecary, bathShop, jeweller, optical, restaurant } from './roseCrescentRooms'
+import { bootRoom, cheaney, loake, shoeWindow } from './roseCrescentShoes'
 import { spray } from './planting'
 import type { Kit } from '../kit'
 import type { BuildingDetail } from './types'
@@ -90,7 +92,7 @@ function canopy(k: Kit, w: number, colour: string, text: string, stripe = false)
 }
 
 function doorway(k: Kit, x: number, paint: string, width = 1.185) {
-  k.box(x, 1.415, 0.105, width, 2.83, 0.044, 'glass:#403734')
+  for (const y of [0.902, 1.423]) k.box(x + width * 0.36, y, 0.145, 0.034, 0.034, 0.078, brass)
   for (const s of sides) k.box(x + (s * width) / 2, 1.412, 0.212, 0.096, 2.824, 0.272, paint)
   for (const y of [0.204, 2.293]) k.box(x, y, 0.163, width, 0.153, 0.107, paint)
   k.box(x, 0.066, 0.192, width, 0.132, 0.412, '#aca294')
@@ -98,8 +100,13 @@ function doorway(k: Kit, x: number, paint: string, width = 1.185) {
   for (const s of sides) k.rod(x, 2.368, 0.169, x + s * width * 0.45, 2.825, 0.169, 0.018, cream)
 }
 
-function front(k: Kit, w: number, paint: string, door = 0, opening = 1.185, panel = paint) {
-  k.box(0, 1.416, 0.029, w, 2.832, 0.079, 'cafeWindow:#ab856b')
+// Keep the old backing at the vacant and non-retail bays. Elsewhere
+// the door and adjoining lights share one pane behind the joinery.
+function front(k: Kit, w: number, paint: string, door = 0, opening = 1.185, panel = paint, backed = false) {
+  if (backed) {
+    k.box(0, 1.416, 0.029, w, 2.832, 0.079, 'cafeWindow:#ab856b')
+    k.box(door, 1.415, 0.105, opening, 2.83, 0.044, 'glass:#403734')
+  } else k.box(0, 1.467, 0.105, w - 0.351, 2.694, 0.009, 'plateGlass:#9eafb9')
   k.box(0, 3.127, 0.146, w, 0.626, 0.324, panel)
   for (const y of [2.836, 3.44]) k.box(0, y, 0.185, w, 0.078, 0.428, paint)
   for (const s of sides) {
@@ -118,35 +125,6 @@ function front(k: Kit, w: number, paint: string, door = 0, opening = 1.185, pane
   }
 }
 
-function shoes(k: Kit, w: number, boot = false) {
-  for (const y of [0.733, 1.248]) {
-    k.box(0, y, 0.191, w, 0.056, 0.252, '#bc9363')
-    const n = Math.floor(w / 0.52)
-    for (let i = 0; i < n; i++) {
-      const x = ((i + 0.5) / n - 0.5) * w
-      const leather = ['#863d21', '#c17945', '#352321'][i % 3]
-      k.box(x, y + 0.055, 0.2, 0.369, 0.046, 0.145, black)
-      k.ball(x, y + 0.122, 0.2, 0.197, 0.078, 0.086, leather)
-      k.cyl(x + 0.091, y + (boot ? 0.234 : 0.163), 0.2, 0.078, 0.09, boot ? 0.282 : 0.109, leather)
-      if (boot) k.box(x + 0.084, y + 0.307, 0.279, 0.073, 0.133, 0.025, black)
-    }
-  }
-}
-
-function bottles(k: Kit, w: number, cobalt = false) {
-  for (const y of [0.811, 1.22, 1.63]) {
-    k.box(0, y, 0.183, w, 0.045, 0.213, brass)
-    const n = Math.floor(w / 0.217)
-    for (let i = 0; i < n; i++) {
-      const x = ((i + 0.5) / n - 0.5) * w
-      const colour = cobalt ? '#183c97' : ['#a6492d', '#64483b', '#dc9c36', '#762737'][i % 4]
-      k.cyl(x, y + 0.132, 0.173, 0.066, 0.066, 0.217, colour, 8)
-      k.cyl(x, y + 0.263, 0.173, 0.04, 0.04, 0.054, black, 8)
-      k.box(x, y + 0.147, 0.237, 0.081, 0.084, 0.014, cream)
-    }
-  }
-}
-
 // https://www.nealsyardremedies.com/a/stores/locations/cambridge-store
 // https://www.varsity.co.uk/news/30382
 // https://www.cheaney.co.uk/cambridge-i119
@@ -156,12 +134,12 @@ function trinityEnd(k: Kit, w: number) {
     front(k, a, blue)
     doorway(k, 0, blue)
     k.sign(0, 3.134, 0.318, 4.919, 0.431, 'NEAL’S YARD REMEDIES', blue, cream, 0, roman)
-    for (const s of sides) k.at(s * 1.718, 0, 0, 0, () => bottles(k, 2.047, true))
+    k.at(0, 0.132, 0.081, 0, () => apothecary(k, a))
   })
   // The Gardenia closed in 2025. Retain its green frontage and leaded lights.
   const green = '#245337'
   k.at(a / 2, 0, 0, 0, () => {
-    front(k, w - a, green, 1.923)
+    front(k, w - a, green, 1.923, 1.185, green, true)
     doorway(k, 1.923, green)
     k.box(-0.779, 1.222, 0.111, 4.012, 1.384, 0.062, '#635f52')
     for (let i = -4; i <= 4; i++)
@@ -175,16 +153,20 @@ function trinityEnd(k: Kit, w: number) {
 function cellini(k: Kit, w: number) {
   front(k, w, cream)
   doorway(k, 0, blue)
+  k.at(0, 0.132, 0.081, 0, () => jeweller(k, w))
   const span = (w - 1.747) / 2
   for (const s of sides)
     k.at(s * (0.655 + span / 2), 0, 0, 0, () => {
-      k.box(0, 1.015, 0.114, span, 0.923, 0.062, blue)
-      k.box(0, 0.862, 0.216, span, 0.063, 0.234, brass)
+      k.box(0, 0.481, -0.247, span, 0.698, 0.507, blue)
+      k.box(0, 1.184, -0.465, span, 0.705, 0.062, blue)
+      k.box(0, 1.538, -0.229, span, 0.031, 0.498, brass)
+      k.box(0, 1.514, -0.105, span - 0.067, 0.017, 0.068, '!#ffe6b6')
+      k.box(0, 0.862, -0.222, span, 0.063, 0.508, brass)
       for (let i = -1; i <= 1; i++) {
         const x = i * 0.548
-        k.cyl(x, 1.093, 0.213, 0.189, 0.084, 0.398, cream, 8)
-        for (const d of sides) k.rod(x + d * 0.132, 1.265, 0.345, x, 1.062, 0.359, 0.012, brass)
-        k.ball(x, 1.041, 0.356, 0.033, 0.05, 0.026, '#254581')
+        k.cyl(x, 1.093, -0.237, 0.189, 0.084, 0.398, cream, 8)
+        for (const d of sides) k.rod(x + d * 0.132, 1.265, -0.099, x, 1.062, -0.085, 0.012, brass)
+        k.ball(x, 1.041, -0.089, 0.033, 0.05, 0.026, '#254581')
       }
       canopy(k, span, blue, 'CELLINI')
     })
@@ -197,17 +179,7 @@ function optician(k: Kit, w: number) {
   const mint = '#46765b'
   front(k, w, mint, -w / 2 + 0.896)
   doorway(k, -w / 2 + 0.896, mint)
-  k.at(0.666, 0, 0, 0, () => {
-    const span = w - 1.925
-    for (const y of [0.875, 1.192, 1.509]) {
-      k.box(0, y, 0.169, span, 0.051, 0.194, cream)
-      for (let i = -2; i <= 2; i++) {
-        const x = (i * span) / 5
-        for (const s of sides) k.ball(x + s * 0.061, y + 0.083, 0.175, 0.056, 0.045, 0.027, black)
-        k.box(x, y + 0.095, 0.172, 0.071, 0.014, 0.022, black)
-      }
-    }
-  })
+  k.at(0, 0.132, 0.081, 0, () => optical(k, w))
   k.sign(0, 3.151, 0.318, w - 0.844, 0.454, 'JIMMY FAIRLY', mint, cream, 0, {
     ...roman,
     font: 'Arial',
@@ -219,11 +191,12 @@ function optician(k: Kit, w: number) {
 
 // https://www.rmwilliams.com/uk/cambridge.html
 function williams(k: Kit, w: number) {
+  k.at(0, 0.132, 0.081, 0, () => bootRoom(k, w))
   for (const s of sides)
     k.at((s * w) / 4, 0, 0, 0, () => {
       front(k, w / 2, pine)
       doorway(k, 0, pine)
-      for (const d of sides) k.at(d * (w / 8 + 0.204), 0, 0, 0, () => shoes(k, w / 4 - 0.9, true))
+      for (const d of sides) k.at(d * (w / 8 + 0.204), 0, 0, 0, () => shoeWindow(k, w / 4 - 0.9, true))
       k.sign(0, 3.123, 0.319, 3.917, 0.481, 'R.M.Williams', pine, gold, 0, {
         ...roman,
         height: 0.97,
@@ -265,6 +238,7 @@ function marketEnd(k: Kit, w: number) {
     front(k, 7.68, dark, 0, 2.365)
     doorway(k, -0.59, dark)
     doorway(k, 0.59, dark)
+    k.at(0, 0.132, 0.081, 0, () => restaurant(k))
     k.sign(0, 3.124, 0.321, 3.873, 0.512, 'McDonald’s', dark, cream, 0, {
       border: false,
       font: 'Arial',
@@ -273,13 +247,13 @@ function marketEnd(k: Kit, w: number) {
     })
     arches(k, -3.61)
     for (const s of sides) {
-      k.box(s * 2.476, 1.198, 0.19, 2.291, 0.073, 0.258, '#ad8057')
-      k.box(s * 2.476, 1.987, 0.17, 0.824, 1.052, 0.041, '#902c21')
+      for (const d of sides) k.box(s * 2.476 + d * 0.254, 2.672, -0.168, 0.012, 0.336, 0.013, black)
+      k.box(s * 2.476, 1.987, -0.168, 0.824, 1.052, 0.041, '#902c21')
       for (let i = 0; i < 5; i++)
         k.ball(
           s * 2.476,
           1.775 + i * 0.099,
-          0.205,
+          -0.119,
           0.312,
           i === 4 ? 0.136 : 0.065,
           0.063,
@@ -298,7 +272,7 @@ function marketEnd(k: Kit, w: number) {
   })
   const bay = (w - 10.57) / 2
   k.at(start + 10.57 + bay / 2, 0, 0, 0, () => {
-    front(k, bay, '#c1b5a7')
+    front(k, bay, '#c1b5a7', 0, 1.185, '#c1b5a7', true)
     doorway(k, 0, cream)
     k.sign(0, 3.112, 0.319, 0.598, 0.384, '10', '#c1b5a7', black, 0, roman)
     for (const s of sides)
@@ -314,9 +288,10 @@ function marketEnd(k: Kit, w: number) {
   k.at((w - bay) / 2, 0, 0, 0, () => {
     front(k, bay, black, 0, 1.458)
     doorway(k, 0, black, 1.458)
+    k.at(0, 0.132, 0.081, 0, () => loake(k, bay))
     k.sign(0, 3.115, 0.318, 2.537, 0.521, 'Loake', black, gold, 0, { ...roman, weight: 700, height: 1.03 })
     for (const s of sides) {
-      k.at(s * (bay / 4 + 0.277), 0, 0, 0, () => shoes(k, bay / 2 - 1.133))
+      k.at(s * (bay / 4 + 0.277), 0, 0, 0, () => shoeWindow(k, bay / 2 - 1.21))
       k.sign(s * 2.486, 3.12, 0.318, 2.277, 0.269, s < 0 ? 'SHOEMAKERS' : 'EST. 1880', black, gold, 0, roman)
     }
     lamp(k, bay / 2 - 0.246)
@@ -329,11 +304,23 @@ export default {
   view: [87.38, -243.72, 89.7, -249.21, 3.15],
   wall: 'stock:#decda7',
   roof: 'slate:#827d7a',
+  // Cut only behind the glazed bays, within the 219 mm painted end posts.
+  // The basement stairs, Gardenia, carriage doors and no. 10 retain their walls.
+  shopOpenings: [
+    { from: [66.66, -254.84], to: [78.96, -254.98], span: [0.014, 0.4844], head: 2.814 },
+    { from: [78.96, -254.98], to: [82.72, -254.22], span: [0.045, 0.955], head: 2.814 },
+    { from: [82.72, -254.22], to: [87.44, -251.31], span: [0.031, 0.969], head: 2.814 },
+    { from: [87.44, -251.31], to: [89.7, -249.21], span: [0.056, 0.944], head: 2.814 },
+    { from: [89.7, -249.21], to: [92.61, -243.72], span: [0.3396, 0.9723], head: 2.814 },
+    { from: [92.61, -243.72], to: [97.35, -231.36], span: [0.013, 0.987], head: 2.814 },
+    { from: [97.35, -231.36], to: [104.18, -205.96], span: [0.0065, 0.2855], head: 2.814 },
+    { from: [97.35, -231.36], to: [104.18, -205.96], span: [0.7075, 0.9935], head: 2.814 },
+  ],
   facade(k, { a, w, h }) {
     switch (a[0]) {
       case 63.76:
         storeys(k, w, h, 1)
-        front(k, w, cream)
+        front(k, w, cream, 0, 1.185, cream, true)
         doorway(k, 0, black)
         break
       case 66.66:
@@ -344,7 +331,8 @@ export default {
         storeys(k, w, h, 2)
         front(k, w, black, -0.989)
         doorway(k, -0.989, black)
-        k.at(0.758, 0, 0, 0, () => shoes(k, 1.791))
+        k.at(0, 0.132, 0.081, 0, () => cheaney(k, w))
+        k.at(0.758, 0, 0, 0, () => shoeWindow(k, 1.791))
         k.sign(0, 3.128, 0.319, w - 0.586, 0.395, 'JOSEPH CHEANEY & SONS', black, cream, 0, roman)
         break
       case 82.72:
@@ -355,17 +343,15 @@ export default {
         storeys(k, w, h, 1)
         front(k, w, cream, 0.708, 0.925, black)
         doorway(k, 0.708, cream, 0.925)
-        k.at(-0.577, 0, 0, 0, () => {
-          bottles(k, 1.473)
-          canopy(k, 1.54, black, 'MOLTON BROWN')
-        })
+        k.at(0, 0.132, 0.081, 0, () => bathShop(k, w))
+        k.at(-0.577, 0, 0, 0, () => canopy(k, 1.54, black, 'MOLTON BROWN'))
         k.at(0.708, 0, 0, 0, () => canopy(k, 0.982, black, 'MOLTON BROWN'))
         flowers(k, w)
         break
       case 89.7:
         storeys(k, w, h, 2)
         k.at((1.938 - w) / 2, 0, 0, 0, () => {
-          front(k, 1.938, cream, 0, 1.372, black)
+          front(k, 1.938, cream, 0, 1.372, black, true)
           doorway(k, 0, black, 1.372)
           flowers(k, 1.938)
           lamp(k, -0.791)

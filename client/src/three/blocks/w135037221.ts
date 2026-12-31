@@ -1,8 +1,10 @@
 import type { Kit } from '../kit'
 import { panel, quad, strip } from '../regional/millPanels'
 import { dormer, field, lead, paint, sash } from '../regional/millTownEnd'
-import { iron, parade, pendant, shelf, shopDoor } from '../regional/millTownParade'
+import { iron, parade, shopDoor } from '../regional/millTownParade'
 import { baySections } from '../regional/millWillisJoinery'
+import { counter } from './displayJoinery'
+import { frontRoom, millOpening, shade } from '../regional/millTownRooms'
 import type { BuildingDetail } from './types'
 
 // The eastward picture from Willis Road (uploaded December 2023) shows
@@ -95,35 +97,60 @@ function consolePost(k: Kit, x: number, side: number) {
 // equipment are an interpretation of the reported takeaway window.
 // https://ratings.food.gov.uk/business/1939005
 // https://menuweb.menu/restaurants/cambridge-1/fagito-take-away
-function coffee(k: Kit, l: number, r: number) {
-  const x = (l + r) / 2,
-    width = r - l
-  for (const u of [l + 0.645, x + 0.243, r - 0.483]) pendant(k, u, 2.131)
-  panel(k, x, 0.897, 0.103, width, 0.295, '#805334')
-  shelf(k, x, 1.049, 0.186, width, '#c79162')
-  const espresso = r - 0.861
-  field(k, espresso, 1.337, 0.124, 1.057, 0.518, 0.054, 0.043, '#71716b', '#b2aaa0')
-  panel(k, espresso, 1.307, 0.172, 0.959, 0.319, lead)
-  for (const s of [-1, 1]) {
-    panel(k, espresso + s * 0.235, 1.384, 0.184, 0.207, 0.067, '#b8b2a6')
-    panel(k, espresso + s * 0.235, 1.293, 0.186, 0.041, 0.141, '#dbc7a3')
-  }
-  for (let i = 0; i < 7; i++) {
-    const u = l + 0.216 + 0.204 * i,
-      y = 1.167 + (i % 3) * 0.016
-    quad(
-      k,
-      [u - 0.052, 1.073, 0.157],
-      [u + 0.052, 1.073, 0.157],
-      [u + 0.073, y + 0.064, 0.155],
-      [u - 0.073, y + 0.064, 0.155],
-      i % 3 === 0 ? '#adbcc0' : '#ecdfcb'
-    )
-    panel(k, u, y + 0.067, 0.16, 0.161, 0.019, '#faf1dc')
-    panel(k, u, y - 0.001, 0.161, 0.108, 0.039, '#ab7753')
-  }
-  field(k, x + 0.127, 1.291, 0.101, 0.427, 0.433, 0.021, 0.027, '#9f805e', iron)
-  for (let j = 0; j < 5; j++) panel(k, x + 0.127, 1.394 - 0.052 * j, 0.136, j % 2 ? 0.233 : 0.307, 0.014, paint)
+function coffee(k: Kit, start: number, right: number) {
+  const x = (start + right) / 2,
+    width = right - start
+  frontRoom(
+    k,
+    0,
+    right * 2,
+    4.414,
+    '#e6d7ba',
+    '#957558',
+    () => {
+      for (const u of [start + 0.645, x + 0.243, right - 0.483]) shade(k, u, -0.471, 2.046, '#c3d4d0')
+      k.box(x, 0.463, -0.429, width - 0.157, 0.926, 0.664, '#805334')
+      k.box(x, 0.964, -0.408, width - 0.087, 0.076, 0.77, '#c79162')
+      const espresso = right - 0.905
+      k.box(espresso, 1.081, -0.42, 1.04, 0.158, 0.594, lead)
+      k.box(espresso, 1.282, -0.543, 0.977, 0.245, 0.331, '#686a64')
+      k.box(espresso, 1.424, -0.421, 1.062, 0.17, 0.586, 'metal:#c7c5bc')
+      for (const s of [-1, 1]) {
+        const u = espresso + s * 0.231
+        k.box(u, 1.428, -0.119, 0.213, 0.068, 0.028, iron)
+        k.cyl(u, 1.312, -0.233, 0.044, 0.044, 0.078, lead, 8)
+        k.cyl(u, 1.211, -0.232, 0.055, 0.041, 0.099, paint, 8)
+        k.box(u, 1.164, -0.21, 0.191, 0.012, 0.136, '#e3ddd0')
+      }
+      for (let i = 0; i < 7; i++) {
+        const u = start + 0.226 + 0.204 * i,
+          h = 0.155 + (i % 3) * 0.028
+        k.cyl(u, 1.002 + h / 2, -0.21, 0.071, 0.052, h, i % 3 ? '#ecdfcb' : '#adbcc0', 8)
+        k.cyl(u, 1.013 + h, -0.21, 0.078, 0.078, 0.022, '#faf1dc', 8)
+        k.cyl(u, 1.09, -0.21, 0.067, 0.062, 0.046, '#ab7753', 8)
+      }
+      k.box(x, 1.222, -0.218, 0.435, 0.441, 0.044, iron)
+      for (let i = 0; i < 5; i++) panel(k, x, 1.337 - i * 0.057, -0.189, i % 2 ? 0.247 : 0.315, 0.018, paint)
+      k.at(-1.774, 0, -3.534, 0, () => counter(k, 1.842, dark, oak))
+      k.box(0.755, 0.47, -3.752, 3.131, 0.94, 0.774, blue)
+      k.box(0.755, 0.982, -3.752, 3.181, 0.084, 0.826, 'metal:#bab9ad')
+      for (let i = 0; i < 4; i++) {
+        const u = 0.132 + i * 0.561
+        k.box(u, 1.086, -3.611, 0.517, 0.124, 0.383, '#eee9dc')
+        for (let j = -1; j <= 1; j++)
+          k.ball(u + j * 0.14, 1.166, -3.611, 0.063, 0.08, 0.147, ['#bc6f37', '#d9a656'][i % 2])
+      }
+      for (const u of [-1.361, 0.533]) {
+        k.box(u, 2.005, -4.312, 1.729, 0.948, 0.06, dark)
+        for (let i = 0; i < 6; i++) {
+          const y = 2.329 - i * 0.124
+          panel(k, u - 0.155, y, -4.277, 0.92 + 0.179 * Math.sin(i), 0.036, i === 0 ? '#f7d477' : paint)
+          panel(k, u + 0.616, y, -4.277, 0.196, 0.036, '#f7d477')
+        }
+      }
+    },
+    0.36
+  )
 }
 
 // Front, short splayed cheek, then the recessed light. Preserve the
@@ -168,7 +195,6 @@ function shop(k: Kit, w: number) {
   const start = post + 0.124,
     width = right - start,
     x = (start + right) / 2
-  k.box(0.009, 1.391, 0.024, right - left, 2.722, 0.029, 'cafeWindow:#ad9f89')
   coffee(k, start, right)
   // The earlier takeaway photograph establishes the opening beside
   // the burgundy doorway on the adjoining plot.
@@ -220,6 +246,7 @@ const model: BuildingDetail = {
   id: 'w135037221',
   name: 'Fagito’s',
   aliases: ["Fagito's", '6A Mill Road', '6 Mill Road'],
+  shopOpenings: millOpening([1076.2, 273.9], [1071, 270.2], 0.289, 0.289, 2.716),
   view: [1080.01, 262.34, 1073.6, 272.05, 3.3],
   ...parade([1076.2, 273.9], wall, shop, true),
 }

@@ -84,10 +84,10 @@ export default {
   // One frontage per plot other than the broad paired unit. The first
   // listed edge of the corner shop looks up Mill Road, away from Mawson.
   parade: [
-    ['w135033203', { edge: 1, wall: 'stock:#d2bd96', heights: [5.7, 9.6], floors: 2, shops: ['pine'] }],
+    ['w135033203', { edge: 1, wall: 'stock:#d2bd96', heights: [5.7, 9.6], floors: 2, shops: ['bottle'] }],
     [
       'w135032821',
-      { edge: 3, wall: 'brick:#be7e66', heights: [9.4, 13], floors: 3, shops: ['black', 'pearl'] },
+      { edge: 3, wall: 'brick:#be7e66', heights: [9.4, 13], floors: 3, shops: ['ink', 'ink'] },
     ],
   ],
   // Nos. 64–68 share the setback oriels and slate roof in millSpring.
@@ -115,6 +115,7 @@ export default {
         bands: [[6.42, 0.13, 'gault:#d0b987']],
         lintel: 'render:#ddd5c3',
         walls: { 1: ['ww', 'ww', '..'], 3: ['ww', 'wn', 'wd'] },
+        displayWindows: { 1: [0, 2.42] },
         usual: ['.'],
         paths: false,
         stacks: [[4.9, 3.36, 4]],
@@ -140,6 +141,7 @@ export default {
         bands: [],
         lintel: 'render:#f1ebd8',
         walls: { 2: ['ww', '..'], 7: ['wn', 'wd'] },
+        displayWindows: { 2: [0, 2.42] },
         usual: ['.'],
         paths: false,
         bars: [

@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "50/60 Station Road",
@@ -16,11 +17,27 @@
       "name": "50/60 Station Road, east side and yard",
       "source": "https://www.geograph.org.uk/photo/8010124",
       "windows": "Spring 2025: fins on the east side and a low pale building with green glass at the rear."
+    },
+    {
+      "name": "Joe & The Juice",
+      "address": "Unit 1, 50–60 Station Road",
+      "source": "https://www.geograph.org.uk/photo/8010124"
+    },
+    {
+      "name": "Tawa Kitchen",
+      "address": "Unit 52, 50–60 Station Road",
+      "source": "https://cambridgefoodies.me.uk/2023/04/10/tawa-cambridge/"
     }
   ],
   "issues": [
     "The mapped outline is solid, so the colonnade can be seen but not entered.",
-    "The walls between the blocks, the yard front to the south and west, and the furniture of the forecourt are estimates."
+    "The walls between the blocks, the yard front to the south and west, and the furniture of the forecourt are estimates.",
+    "Joe & The Juice — The broad windows are part of the surveyed Mill Park elevation. The attribution of the north pair, sign placement, fruit display, juicing counter and lounge layout are estimates.",
+    "Tawa Kitchen — White tables, grey seating, globe lights and a peacock motif follow the 2023 interior views. The southern pair of Mill Park windows, counter and kitchen layout are inferred."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-25",
+  "photoViews": [
+    "geograph-8010124#shop-windows-06/joe-the-juice-558",
+    "ref-8ea3910b356c841e#shop-windows-06/tawa-kitchen-559"
+  ]
 }

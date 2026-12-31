@@ -1,0 +1,45 @@
+{
+  "id": "ref-92612577822c9b9d",
+  "url": "https://www.visitcambridge.org/app/uploads/2023/06/Cambridge-1024x0-c-default.jpg",
+  "views": {
+    "shop-windows-06/wex-122": {
+      "name": "wex, 11 Green Street",
+      "targets": [
+        "w1288644221"
+      ],
+      "cameraBlock": "B495",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [118.35,-299.12],
+        "view": [116.08,-302.82],
+        "heading": 328.47032173481,
+        "pitch": 0.05,
+        "vfov": 63.96381588969621,
+        "zoom": 1.2288431423613018,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 6.094212615876429
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9382891e0686e1171cd044de6f7a6c62ddb6e47706dc55abc7df279d120d3ddc",
+          "elevation": 4.414212615876429,
+          "at": "2026-12-31T00:05:38.546Z"
+        },
+        {
+          "version": "after",
+          "sha256": "fa186f833873b4c80b611bb9c4424ed843030f9963a44f98b21bf4e3d20575bc",
+          "elevation": 4.414212615876429,
+          "at": "2026-12-31T00:14:17.998Z"
+        }
+      ],
+      "review": {
+        "observation": "The equipment and brand panels remain in the two display bays. Tripods, a service desk and camera boxes form an estimated showroom behind them."
+      }
+    }
+  }
+}

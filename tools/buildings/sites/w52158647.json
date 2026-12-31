@@ -1,16 +1,26 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Clayton Hotel Cambridge",
       "address": "27–29 Station Road, Cambridge CB1 2FB",
       "source": "https://www.claytonhotels.com/cambridge/contact-us/",
       "windows": "North side of Station Road between Microsoft Research and One Station Square. Oppermann Associates’ 2019 brochure pp. 28–29 shows the original 2017 bedroom lights, pale infill, canopy grid, library shelves and suspended lights. N Chadwick’s 16 July 2023 view and July 2024 Street View confirm the Clayton canopy lettering, awnings, glazed slots and double-height screen on the east return."
+    },
+    {
+      "name": "Tamburlaine Restaurant & Bar",
+      "address": "27–29 Station Road",
+      "source": "https://www.oppermann.ie/wp-content/uploads/2019/07/Oppermann-Associates-Brochure-July-2019.pdf#page=28"
     }
   ],
   "issues": [
     "The June 2024 report for 24/00943/FUL describes seven storeys including the recessed top floor. The map and contractor give eight levels. The model follows the visible seven above ground. The storey heights and terrace depth are estimates.",
     "The original L-shaped upper wings and single-storey service yard remain. No proposed rear extension is assumed to have been built. Courtyard windows, screens, bedroom drapes and meeting-room fins are estimated from partial views.",
-    "Oppermann Associates’ 2019 brochure p. 29 shows dark panelling, fluted brass reception desks, framed pictures, walnut joinery and pale curtains. Their positions behind the windows, the shelf contents and the furniture arrangement are estimates. The canopy projection, cloth motifs and decorative west panel are approximate."
+    "Oppermann Associates’ 2019 brochure p. 29 shows dark panelling, fluted brass reception desks, framed pictures, walnut joinery and pale curtains. Their positions behind the windows, the shelf contents and the furniture arrangement are estimates. The canopy projection, cloth motifs and decorative west panel are approximate.",
+    "Tamburlaine Restaurant & Bar — The Clayton canopy, bookcases and brass desk follow the existing hotel survey. The circular bar and dining tables behind the bronze glazing are an estimated arrangement based on the hotel gallery."
   ],
-  "lastVerified": "2026-12-18"
+  "lastVerified": "2026-12-18",
+  "photoViews": [
+    "commons-168608833#shop-windows-06/tamburlaine-restaurant-bar-557"
+  ]
 }

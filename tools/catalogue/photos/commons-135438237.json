@@ -1,0 +1,56 @@
+{
+  "id": "commons-135438237",
+  "url": "https://commons.wikimedia.org/wiki/File:Shops_on_Hills_Road,_Cambridge_-_geograph.org.uk_-_5214467.jpg",
+  "page": 135438237,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5214467"
+  ],
+  "photographer": "JThomas",
+  "date": "2016-05-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "3a4a95c6f88ea2d7890d540816d273fc50b229627ca512d5fb016a9b4c2f2dcf",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Shops_on_Hills_Road%2C_Cambridge_-_geograph.org.uk_-_5214467.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "shop-windows-06/africfood-451": {
+      "name": "Africfood, 42 Hills Road",
+      "targets": [
+        "w225443055"
+      ],
+      "cameraBlock": "B649",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The white shopfront at No. 42 beside Costa belonged to Cambridge International Book Centre in May 2016. The transom, low brick plinth and tall windows are visible. A pole and barriers obscure the entrance.",
+      "camera": {
+        "pos": [814.73,766.93],
+        "view": [804.82,768.24],
+        "heading": 262.46974665201157,
+        "pitch": 0.154,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [640,480],
+        "eyeHeight": 1.68,
+        "eyeY": 8.876031081974505
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d8e3305493a711cb52c654a22a3d665ef7dd7638507c2a75714db5b1f474a6af",
+          "elevation": 7.196031081974505,
+          "at": "2026-12-31T00:07:17.147Z"
+        },
+        {
+          "version": "after",
+          "sha256": "a2d0194e5d36ff42f7bd3dbdd4a7e04aa8dccd387b97f46477643e93f266776a",
+          "elevation": 7.196031081974505,
+          "at": "2026-12-31T00:10:57.926Z"
+        }
+      ],
+      "review": {
+        "observation": "The Ounje Adun menu informed the serving pans and plated rice. The colours, hanging lamps, tables and counter inside the projecting shopfront are estimated."
+      }
+    }
+  }
+}

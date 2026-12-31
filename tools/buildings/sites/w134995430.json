@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Fancett's",
@@ -9,7 +10,11 @@
   ],
   "issues": [
     "Door lettering, menu sheets, curtain folds and the dining room are approximations. Shutter positions vary in the photographs.",
-    "The roof, stacks, rear window and eaves are scaled from photographs. Sheds partly obscure the rear ground floor."
+    "The roof, stacks, rear window and eaves are scaled from photographs. Sheds partly obscure the rear ground floor.",
+    "Fancett’s — The green blind, half curtains, brass rails, lamps and door notices follow the existing frontage. Table linen, place settings and the wine service area beyond are estimated."
   ],
-  "lastVerified": "2026-12-18"
+  "lastVerified": "2026-12-18",
+  "photoViews": [
+    "ref-e907f7c02b56c592#shop-windows-06/fancetts-338"
+  ]
 }

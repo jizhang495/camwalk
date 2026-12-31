@@ -1,9 +1,13 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { coat, dim, flat, sheet, type Point } from '../regional/homeFinish'
+import { coat, dim, flat, type Point } from '../regional/homeFinish'
 import { board, door, eavesBoard, onFront, opening, pipe, ridge, sash, sill, slope, type Bands, type Site, wall } from '../regional/gwydirParts'
 import { shopWindow } from '../regional/burleighRowParts'
 import { black, fascia, flank, grimy, keyed, lobby, pilaster, slates, sooty, strip } from '../regional/norfolkWestParts'
+import { bag, clothesRail } from './burleighClothes'
+import { counter, lining } from './displayJoinery'
+import { mannequin } from './shopDisplays'
+import { norfolkDoor } from './norfolkJoinery'
 import type { BuildingDetail } from './types'
 
 // 9 Norfolk Street, Flea Vintage. The green shopfront and its lettering are in the photograph of
@@ -23,6 +27,43 @@ const eaves = 9.85,
   back = -7,
   low = 9.4
 
+function vintage(k: Kit, floor: number) {
+  const oak = '#76482e'
+  const tweeds = ['#916336', '#475745', '#8b4039', '#465472', '#ccae81']
+  k.at(2.19, floor, -0.034, 0, () => lining(k, 4.24, 3.18 - floor, 6.62, '#c4a887', '#966d4d'))
+  // Two coat stands on a mahogany chest, separated by stacked cases.
+  k.box(2.895, (1.05 + floor) / 2, -0.534, 2.189, 1.05 - floor, 0.778, oak)
+  k.box(2.895, 1.078, -0.534, 2.235, 0.056, 0.794, '#b98e57')
+  k.at(2.88, 1.106, -0.685, 0, () => {
+    mannequin(k, -0.66, '#5c4533', false, 0)
+    mannequin(k, 0.66, '#cdb892', true, 0)
+    for (const j of [0, 1]) {
+      k.box(0, 0.123 + j * 0.241, 0.233, 0.557 - j * 0.051, 0.236, 0.38, j ? '#88533a' : '#743133')
+      for (const x of [-0.148, 0.148]) k.box(x, 0.123 + j * 0.241, 0.425, 0.038, 0.234, 0.022, '#bf975c')
+    }
+    bag(k, 0, 0.481, 0.247, '#4e653e')
+  })
+  for (const x of [2.59, 3.67]) {
+    k.rod(x, 3.18, -0.892, x, 2.679, -0.892, 0.014, black, 5)
+    k.ball(x, 2.642, -0.892, 0.094, 0.1, 0.094, 'light:#ffc170')
+  }
+  k.at(3.875, floor, -2.614, -Math.PI / 2, () => clothesRail(k, 3.182, tweeds, true))
+  k.at(0.511, floor, -3.813, Math.PI / 2, () => clothesRail(k, 2.655, tweeds.slice(1)))
+  k.at(0.123, floor + 1.178, -1.698, Math.PI / 2, () => {
+    k.box(0, 0, 0.013, 0.941, 1.863, 0.051, oak)
+    k.box(0, 0, 0.043, 0.834, 1.756, 0.022, 'glass:#b4c3bc')
+  })
+  k.at(2.128, floor, -5.69, 0, () => counter(k, 2.41, green, oak))
+  for (const y of [0.585, 0.959]) {
+    k.box(3.827, floor + y, -5.21, 0.58, 0.046, 1.451, oak)
+    for (let i = 0; i < 4; i++) {
+      const z = -4.752 - i * 0.31
+      k.box(3.791, floor + y + 0.069, z, 0.284, 0.092, 0.113, tweeds[i])
+      k.box(3.867, floor + y + 0.16, z, 0.133, 0.094, 0.115, tweeds[i])
+    }
+  }
+}
+
 function shop(k: Kit, s: Site) {
   const W = s.width,
     foot = s.foot([0, 0], [W, 0]),
@@ -31,21 +72,9 @@ function shop(k: Kit, s: Site) {
   const g = coat('painted:' + green)
   strip(k, s, [0, 0], [W, 0], [1.64, 4.1], { tops: 1.02, bands: [[99, g]] })
   k.at(0, 0, 0.02, 0, () => {
-    shopWindow(k, [1.74, 4.02], [1.12, 2.9], { frame: green, panes: 2, deep: 1, seed: 5, back: '#8a5a3c', stock: false })
-    // Coats on stands, a chest and lamps.
-    for (const [x, tint, h] of [
-      [2.2, '#4a3a30', 1.05],
-      [2.95, '#b59c74', 1.2],
-      [3.55, '#c9c6bd', 0.95],
-    ] as [number, string, number][]) {
-      k.box(x, 1.2 + h * 0.52, -0.42, 0.42, h * 0.72, 0.2, tint)
-      for (const d of [-1, 1]) k.box(x + d * 0.24, 1.2 + h * 0.5, -0.42, 0.12, h * 0.62, 0.15, dim(tint, 0.85), 0, 0, d * 0.12)
-      k.cyl(x, 1.2 + h * 0.95, -0.42, 0.05, 0.06, 0.12, '#6d5238', 6)
-    }
-    k.box(3.86, 1.55, -0.6, 0.24, 0.8, 0.3, '#7c2c2c')
-    k.ball(2.6, 2.6, -0.6, 0.1, 0.1, 0.1, 'light:#ffc170')
-    k.ball(3.7, 2.66, -0.7, 0.1, 0.1, 0.1, 'light:#ffc170')
+    shopWindow(k, [1.74, 4.02], [1.12, 2.9], { frame: green, panes: 2, clear: true })
   })
+  vintage(k, floor)
   // Boards between the window and the uprights.
   for (const x of [1.67, 4.06]) k.box(x, 2.0, -0.02, 0.16, 2.1, 0.12, green)
   k.box(2.88, 3.03, 0.02, 2.5, 0.26, 0.1, green)
@@ -54,8 +83,7 @@ function shop(k: Kit, s: Site) {
   lobby(k, [0.26, 1.18], [floor, head], 0.1, false, { foot, floor: 'stone:#8d857b' })
   k.box(0.72, (foot + floor - 0.05) / 2, 0.12, 1.1, floor - 0.05 - foot, 0.3, 'stone:#857d74')
   const o = opening(0.72, 0.92, floor, head - 0.06, 0.08)
-  door(k, o, { paint: green, frame: green, over: 0.42, kind: 'plain', step: false })
-  sheet(k, 0.38, 1.06, floor + 0.78, floor + 2.06, -0.03, 'glass:#39424a')
+  norfolkDoor(k, o, head - 0.48, green, floor + 0.78, floor + 2.06)
   k.box(0.72, head - 0.03, -0.03, 1.0, 0.1, 0.1, green)
   k.box(0.72, floor + 0.62, -0.02, 0.3, 0.06, 0.03, '#b9a673')
   board(k, 0.72, head - 0.26, -0.055, 0.3, 0.28, (c, w, h) => {

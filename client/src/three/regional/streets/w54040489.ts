@@ -10,19 +10,20 @@ import type { StreetStudy } from '../streetStudies'
 // the west side of the yard entrance has its own Mill Road painter.
 export default {
   parade: [
-    ['w133151961', { edge: 1, wall: 'stock:#b4a581', heights: [5.86, 7.8], shops: ['slate'] }],
-    ['w133151984', { edge: 3, wall: 'stock:#bba681', heights: [6.2, 7.7], shops: ['pine'] }],
-    ['w133151951', { edge: 3, wall: 'plaster:#e1daca', heights: [6, 7.7], shops: ['pearl'], casements: true }],
-    ['w133151979', { edge: 3, wall: 'stock:#b49f7b', heights: [6.2, 7.7], shops: ['gallery'] }],
-    ['w133151953', { edge: 1, wall: 'brick:#ad7961', heights: [5.7, 8.4], shops: ['moss'] }],
-    ['w133151958', { edge: 3, wall: 'stock:#b4a07d', heights: [5.7, 8.2], shops: ['blue'] }],
-    ['w133146406', { edge: 3, wall: 'stock:#b5a47d', heights: [5.6, 7.8], shops: ['blue'] }],
-    ['w133146407', { edge: 1, wall: 'stock:#b19d77', heights: [6, 8], shops: ['pearl'] }],
-    ['w133146409', { edge: 5, wall: 'plaster:#e6e1d5', heights: [5.5, 7.6], shops: ['plum', 'slate'] }],
+    ['w133151961', { edge: 1, wall: 'stock:#b4a581', heights: [5.86, 7.8], shops: ['charcoal'] }],
+    ['w133151984', { edge: 3, wall: 'stock:#bba681', heights: [6.2, 7.7], shops: ['charcoal'] }],
     [
-      'w133146410',
-      { edge: 1, wall: 'stock:#bda889', heights: [6.3, 7.6], shops: ['pine', 'red'], casements: true },
+      'w133151951',
+      { edge: 3, wall: 'plaster:#e1daca', heights: [6, 7.7], shops: ['tangerine'], casements: true },
     ],
+    ['w133151979', { edge: 3, wall: 'stock:#b49f7b', heights: [6.2, 7.7], shops: ['gallery'] }],
+    ['w133151953', { edge: 1, wall: 'brick:#ad7961', heights: [5.7, 8.4], shops: ['ink'] }],
+    ['w133151958', { edge: 3, wall: 'stock:#b4a07d', heights: [5.7, 8.2], shops: ['ink'] }],
+    ['w133146406', { edge: 3, wall: 'stock:#b5a47d', heights: [5.6, 7.8], shops: ['damson'] }],
+    ['w133146407', { edge: 1, wall: 'stock:#b19d77', heights: [6, 8], shops: ['bottle'] }],
+    ['w133146409', { edge: 5, wall: 'plaster:#e6e1d5', heights: [5.5, 7.6], shops: ['ink', 'ink'] }],
+    // The corner grocery spans both numbers with one central pair of doors.
+    ['w133146410', { edge: 1, wall: 'plaster:#e3e0d8', heights: [6.3, 7.6], shops: ['pine'], casements: true }],
   ],
   homes: [
     {
@@ -65,7 +66,16 @@ export default {
             ridge: 7.7,
             depth: 9.02,
             coat: 'painted:#ded8ce',
-            shop: { paint: '#305048', fascia: '#394643', door: 'right', round: 2.68, awning: '#687355' },
+            // John Sutton, 20 December 2023. https://www.geograph.org.uk/photo/7673927
+            shop: {
+              paint: '#e0e0d8',
+              fascia: '#e9e8e1',
+              ink: '#292b30',
+              text: 'Arthur Rank Hospice Charity',
+              door: 'right',
+              round: 2.68,
+              awning: '#687355',
+            },
             upperWindows: [
               [0.26, 1.28, 2],
               [0.73, 1.28, 2],

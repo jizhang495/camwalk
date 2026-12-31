@@ -32,6 +32,7 @@ import {
   type Hole,
 } from './homeFronts'
 import { paintGarden } from './homeGarden'
+import { hillsDining } from './hillsDining'
 import { paintModern, raised } from './homeModern'
 import {
   beside,
@@ -548,9 +549,16 @@ function paintBlock(k: Kit, plan: HomePlan, block: Block, distant: boolean, cust
           )
         return
       }
-      // An open passage leaves the wall above it hanging.
-      const base = wing?.open ?? foot
       const street = block === plan.main && edge.face === 'front'
+      // The shop additions at 36–42 Hills Road extend the ground floors
+      // of the original houses. Keep the storey above their old fronts.
+      const dining = !far && edge.face === 'front' && hillsDining[plan.id]
+      const glazed = !!dining && block.place === 'front'
+      if (glazed) {
+        const step = holes.find((o) => o.kind === 'door')?.low ?? 0.07
+        k.at(0, step, 0, 0, () => dining(k, w))
+      }
+      const base = dining && street ? 3.32 : (wing?.open ?? foot)
       const reveals = street && !far && !edge.splay ? options.reveals : undefined
       const reveal = reveals ? flat(reveals) : undefined
       const sills = distant || far ? undefined : street ? 'street' : 'plain'
@@ -566,7 +574,7 @@ function paintBlock(k: Kit, plan: HomePlan, block: Block, distant: boolean, cust
       if (options.imposts && street && !far)
         for (const o of holes) if (/round|arch/.test(o.kind)) paintImposts(k, o, w, options.imposts)
       for (const o of holes) {
-        if (distant && o.kind === 'window' && o.lights > 0) {
+        if (distant && !glazed && o.kind === 'window' && o.lights > 0) {
           distantWindow(k, plan, o)
           continue
         }
@@ -578,7 +586,8 @@ function paintBlock(k: Kit, plan: HomePlan, block: Block, distant: boolean, cust
             plan,
             o,
             paint,
-            block === plan.main && (edge.face === 'front' || !!options.allHeads)
+            block === plan.main && (edge.face === 'front' || !!options.allHeads),
+            glazed
           )
         )
           continue

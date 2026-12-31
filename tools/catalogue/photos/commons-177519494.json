@@ -1,0 +1,55 @@
+{
+  "id": "commons-177519494",
+  "url": "https://commons.wikimedia.org/wiki/File:Post_Office_on_Mill_Road_-_geograph.org.uk_-_8157514.jpg",
+  "page": 177519494,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8157514"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2025-08-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "efcb5f3c8ace70b00a6730e0e9f9d46387f990cb4bea69a26e8b47e5aad616e8",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/Post_Office_on_Mill_Road_-_geograph.org.uk_-_8157514.jpg/960px-Post_Office_on_Mill_Road_-_geograph.org.uk_-_8157514.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "shop-windows-06/coral-290": {
+      "name": "Coral, 234–236 Mill Road",
+      "targets": [
+        "w133144751"
+      ],
+      "cameraBlock": "B640",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The single blue betting shop beyond the red acupuncture shop spans Nos. 234 and 236. The low post office is on the left.",
+      "camera": {
+        "pos": [1953.788,739.903],
+        "view": [1944.644,743.952],
+        "heading": 246.11604456510344,
+        "pitch": 0.0549,
+        "vfov": 49.863540718642895,
+        "zoom": 1.65066718257571,
+        "viewSize": [960,640],
+        "eyeHeight": 1.68,
+        "eyeY": 12.418824957370754
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "002db19158e9f331b79053a6bf19cce5db6b5930c54392dfb446d945244107a7",
+          "elevation": 10.738824957370754,
+          "at": "2026-12-31T00:15:59.914Z"
+        },
+        {
+          "version": "after",
+          "sha256": "6fe40f14bb16993964d09ab6ec4464a90a26b99a44e4d73ccd4c6c17b2572d18",
+          "elevation": 10.738824957370754,
+          "at": "2026-12-31T00:12:38.560Z"
+        }
+      ],
+      "review": {
+        "observation": "The tiled blue shop and recessed entrance house a single inferred betting room with a results wall, writing stands and ticket counter."
+      }
+    }
+  }
+}

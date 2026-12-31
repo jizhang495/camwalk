@@ -4,6 +4,8 @@ import { inscription } from '../regional/millLettering'
 import { panel as face, oval, quad } from '../regional/millPanels'
 import { millSpiceTerrace } from '../regional/millSpiceTerrace'
 import { bottle, lamps, notice, shopEntrance, windowBay } from '../regional/millSpiceWindows'
+import { counter, shelves as stockWall } from './displayJoinery'
+import { frontRoom, millOpening } from '../regional/millTownRooms'
 import type { BuildingDetail } from './types'
 
 // The central arch and green square lights survive from the earlier front.
@@ -15,8 +17,57 @@ import type { BuildingDetail } from './types'
 // https://www.google.com/maps/@?api=1&map_action=pano&pano=OBjSZhYRyE54BJqLavhoOg&heading=280&pitch=2&fov=15
 const red = '#bd4248',
   cream = '#ece6dd',
-  green = '#43714e',
-  room = 'retailWindow:#b5ada4'
+  green = '#43714e'
+
+// Fresh produce leads into the spice aisle. The butcher counter described
+// by the traders is represented at the far end of this shortened view.
+function spiceAisle(k: Kit, w: number) {
+  frontRoom(
+    k,
+    0,
+    w,
+    6.426,
+    '#eae0c9',
+    '#c9bfa9',
+    () => {
+      const spice = ['#bd6730', '#b4a745', '#bf3329', '#d88c36', '#ac8252', '#688040']
+      k.at(-1.966, 0, -1.489, Math.PI / 2, () => counter(k, 2.054, red, '#d6bb93'))
+      k.at(-2.307, 0, -3.888, Math.PI / 2, () => stockWall(k, 2.473, '#755334', spice, 5))
+      k.at(1.989, 0, -3.255, -Math.PI / 2, () => stockWall(k, 2.593, '#a58853', spice, 4))
+
+      // A stepped display of spice tins and one open sack of each colour.
+      k.box(1.334, 0.305, -1.147, 1.452, 0.61, 0.76, '#884738')
+      for (let i = 0; i < 4; i++) {
+        const u = 0.809 + i * 0.346
+        k.cyl(u, 0.841, -1.039, 0.157, 0.133, 0.462, '#dac18d', 8)
+        k.cyl(u, 1.069, -1.039, 0.166, 0.166, 0.057, '#f9d69b', 8)
+        k.ball(u, 1.089, -1.039, 0.147, 0.067, 0.147, spice[i])
+        face(k, u, 0.861, -0.883, 0.14, 0.081, cream)
+      }
+      for (const y of [0.472, 0.891, 1.311]) {
+        k.box(-0.451, y, -3.488, 0.859, 0.055, 1.741, '#714b33')
+        for (let i = -2; i <= 2; i++) {
+          const x = -0.451 + i * 0.155
+          k.cyl(x, y + 0.181, -2.777, 0.066, 0.066, 0.301, spice[(i + 2 + Math.round(y * 2)) % 6], 8)
+          k.cyl(x, y + 0.342, -2.777, 0.069, 0.069, 0.025, green, 8)
+          face(k, x, y + 0.201, -2.706, 0.111, 0.098, '#f5deac')
+        }
+      }
+      k.box(-0.451, 0.783, -3.555, 0.776, 1.566, 1.189, '#a27751')
+      k.box(0.056, 0.362, -5.478, 3.597, 0.724, 0.821, red)
+      k.box(0.056, 0.749, -5.478, 3.629, 0.053, 0.866, 'metal:#b7b8b3')
+      for (let i = 0; i < 6; i++) {
+        const x = (i - 2.5) * 0.555
+        k.box(x, 0.829, -5.477, 0.53, 0.102, 0.573, cream)
+        k.box(x, 0.913, -5.477, 0.482, 0.078, 0.439, i % 2 ? '#ad5344' : '#cc8874')
+      }
+      k.box(0.056, 1.011, -5.082, 3.576, 0.47, 0.012, 'plateGlass:#b5c7c6')
+      k.box(0.056, 1.251, -5.478, 3.635, 0.053, 0.846, 'metal:#c9c9bd')
+      k.sign(0, 2.206, -6.367, 2.381, 0.336, 'Halal Butcher', green, cream, 0, { height: 0.801 })
+    },
+    0.426
+  )
+}
 
 function badge(k: Kit, w: number) {
   lamps(k, w, '#e0d9ca')
@@ -135,11 +186,12 @@ function grocer(k: Kit, w: number) {
   const opening = 0.824,
     outside = w / 2 - 0.259,
     pane = outside - opening
-  shopEntrance(k, 0, 1.176, cream, room, 2.72, 0.463, 0.014)
+  spiceAisle(k, w - 0.523)
+  shopEntrance(k, 0, 1.176, cream, null, 2.72, 0.463)
   notice(k, 0, 1.524, 0.162, 0.207, 0.268, cream, green)
   for (const s of [-1, 1]) {
     const x = s * (opening + pane / 2)
-    windowBay(k, x, pane, 0.367, 2.457, cream, room, 'plateGlass:#d7e3e0', '#416050', s === 1 ? 0.003 : -0.011)
+    windowBay(k, x, pane, 0.367, 2.457, cream, null, 'plateGlass:#d7e3e0', '#416050')
     // The third horizontal joint falls inside the projecting sill.
     for (const y of [0.073, 0.202]) face(k, x, y, 0.246, pane - 0.016, 0.005, '#627160')
     for (let i = -6; i <= 6; i++) face(k, x + (i * pane) / 14, 0.157, 0.245, 0.005, 0.356, '#627160')
@@ -180,7 +232,7 @@ function grocer(k: Kit, w: number) {
       [-0.035, 0.348, '#26322e'],
       [0.348, 0.406, cream],
       [0.406, 0.684, '#993e39'],
-      [0.684, 2.409, 'glass:#424c4d'],
+      [0.684, 2.409, 'plateGlass:#afc4be'],
       [2.409, 2.703, '#626954'],
     ] as const)
       quad(k, [a, lo, 0.175], [b, lo, 0.285], [b, hi, 0.285], [a, hi, 0.175], colour)
@@ -214,6 +266,7 @@ const model: BuildingDetail = {
   id: 'w135037203',
   name: 'Spice Gate',
   aliases: ['14 Mill Road'],
+  shopOpenings: millOpening([1096.3, 287.3], [1090.8, 283.5], 1.294, 0.254, 2.737),
   view: [1100.05, 275.56, 1093.55, 285.4, 3.97],
   ...millSpiceTerrace(
     {

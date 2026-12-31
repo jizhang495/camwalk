@@ -1,0 +1,94 @@
+{
+  "id": "commons-177558618",
+  "url": "https://commons.wikimedia.org/wiki/File:Shops_on_Mill_Road_-_geograph.org.uk_-_8157690.jpg",
+  "page": 177558618,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8157690"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2025-08-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "4551dd1dc8e76243e0459fbd092b349e23b2c60d943cd54947c2ab6e43d7bb01",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dd/Shops_on_Mill_Road_-_geograph.org.uk_-_8157690.jpg/960px-Shops_on_Mill_Road_-_geograph.org.uk_-_8157690.jpg",
+  "width": 960,
+  "height": 651,
+  "views": {
+    "shop-windows-06/rspca-bookshop-261": {
+      "name": "RSPCA Bookshop, 188 Mill Road",
+      "targets": [
+        "w1074526448"
+      ],
+      "cameraBlock": "B631",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The blue bookshop with a pale fascia stands immediately to the right of the yellow bakery. The window is partly hidden by road signs.",
+      "camera": {
+        "pos": [1810.124,686.152],
+        "view": [1800.568,689.1],
+        "heading": 252.8551479834619,
+        "pitch": 0.042,
+        "vfov": 49.45901968049632,
+        "zoom": 1.6660277218552262,
+        "viewSize": [960,641],
+        "eyeHeight": 1.68,
+        "eyeY": 12.31094978260994
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "515189575c540e9f10809d4a76a0bc3df14663612a99a639e0f9b7d2718ad6c2",
+          "elevation": 10.63094978260994,
+          "at": "2026-12-31T00:07:55.822Z"
+        },
+        {
+          "version": "after",
+          "sha256": "5c231c2220a91e410eeb963f06a829dd3c04279122afe4c6db05003551adde98",
+          "elevation": 10.63094978260994,
+          "at": "2026-12-31T00:17:02.320Z"
+        }
+      ],
+      "review": {
+        "observation": "The blue trim and pale sign follow the 2025 view. A table of secondhand hardbacks, face-out jackets and two bookcases are inferred behind the left entrance."
+      }
+    },
+    "shop-windows-06/eclipse-bakery-262": {
+      "name": "Eclipse Bakery, 190 Mill Road",
+      "targets": [
+        "w133151971"
+      ],
+      "cameraBlock": "B631",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The bakery is the yellow bay between the barber on the corner at No. 192 and the blue bookshop at No. 188.",
+      "camera": {
+        "pos": [1810.124,686.152],
+        "view": [1800.568,689.1],
+        "heading": 252.8551479834619,
+        "pitch": 0.042,
+        "vfov": 49.45901968049632,
+        "zoom": 1.6660277218552262,
+        "viewSize": [960,641],
+        "eyeHeight": 1.68,
+        "eyeY": 12.31094978260994
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "515189575c540e9f10809d4a76a0bc3df14663612a99a639e0f9b7d2718ad6c2",
+          "elevation": 10.63094978260994,
+          "at": "2026-12-31T00:07:55.823Z"
+        },
+        {
+          "version": "after",
+          "sha256": "5c231c2220a91e410eeb963f06a829dd3c04279122afe4c6db05003551adde98",
+          "elevation": 10.63094978260994,
+          "at": "2026-12-31T00:17:02.321Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2025 photograph shows the yellow bakery bay beside a separate barber at 192. The bakery stays within 190. Window stools, the pastry case, bread racks and till are estimated."
+      }
+    }
+  }
+}

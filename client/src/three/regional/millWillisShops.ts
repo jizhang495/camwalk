@@ -264,12 +264,20 @@ export function post(k: Kit, x: number, timber: string, cap: string, depth: numb
   k.box(x, 2.591, depth + 0.029, 0.136, 0.069, 0.144, cap)
 }
 
-export function shopDoor(k: Kit, x: number, w: number, timber: string, room: Interior, bottom: number) {
-  face(k, x, 1.35, 0.061, w, 2.8, timber)
+export function shopDoor(k: Kit, x: number, w: number, timber: string, room: Interior | null, bottom: number) {
   const mid = (bottom + 2.133) / 2
-  k.box(x + room.door, mid, 0.079, w - 0.118, 2.133 - bottom, 0.013, room.finish)
+  if (room) {
+    face(k, x, 1.35, 0.061, w, 2.8, timber)
+    k.box(x + room.door, mid, 0.079, w - 0.118, 2.133 - bottom, 0.013, room.finish)
+  } else {
+    for (const s of [-1, 1]) k.box(x + s * (w / 2 - 0.036), 1.364, 0.066, 0.072, 2.754, 0.07, timber)
+    k.box(x, bottom / 2, 0.068, w, bottom, 0.052, timber)
+    k.box(x, 2.188, 0.068, w, 0.116, 0.052, timber)
+    k.box(x, 2.718, 0.068, w, 0.096, 0.052, timber)
+    k.box(x, mid, 0.079, w - 0.118, 2.133 - bottom, 0.013, 'plateGlass:#afc0c3')
+  }
   bevel(k, x, mid, 0.122, w - 0.1, 2.18 - bottom, 0.032, 0.031, timber)
-  face(k, x, 2.457, 0.073, w - 0.133, 0.435, 'glass:#514d48')
+  face(k, x, 2.457, 0.073, w - 0.133, 0.435, room ? 'glass:#514d48' : 'plateGlass:#afc0c3')
   k.box(x, 0.047, 0.124, w - 0.067, 0.08, 0.156, '#8d8175')
   k.box(x - w * 0.357, 1.107, 0.144, 0.032, 0.321, 0.067, '#bc9760')
   if (bottom > 0.4) {
@@ -279,9 +287,8 @@ export function shopDoor(k: Kit, x: number, w: number, timber: string, room: Int
   }
 }
 
-// Place the room backplane against the surveyed wall and the physical
-// display in front. The visible plate and the entrance return are separate
-// from the stock so the sill and contents have depth from either pavement.
+// The estate agent still uses an interior panorama. Omit both backing
+// planes when the displays and the return look into a furnished room.
 export function display(
   k: Kit,
   side: number,
@@ -291,14 +298,14 @@ export function display(
   depth: number,
   timber: string,
   base: string,
-  room: Interior,
+  room: Interior | null,
   glazedReturn: boolean
 ) {
   const x = (a + b) / 2,
     w = b - a,
     top = 2.744,
     mid = (top + sill) / 2
-  k.box(x + (side < 0 ? room.left : room.right), mid, 0.025, w, top - sill, 0.031, room.finish)
+  if (room) k.box(x + (side < 0 ? room.left : room.right), mid, 0.025, w, top - sill, 0.031, room.finish)
   k.box(x, (sill - 0.054) / 2, depth / 2, w, sill + 0.054, depth, base)
   k.box(x, sill, depth / 2 + 0.008, w + 0.031, 0.077, depth + 0.083, timber)
   k.box(x, mid, depth - 0.016, w - 0.066, top - sill, 0.012, 'plateGlass:#acb5b2')
@@ -311,7 +318,7 @@ export function display(
     const cheek = x - side * (w / 2 - 0.017)
     face(k, cheek, mid, 0.047, 0.068, top - sill, timber)
     k.at(cheek, 0, (depth + 0.058) / 2, (-side * Math.PI) / 2, () => {
-      k.box(-side * 0.023, mid, 0.003, depth - 0.078, top - sill - 0.079, 0.019, room.finish)
+      if (room) k.box(-side * 0.023, mid, 0.003, depth - 0.078, top - sill - 0.079, 0.019, room.finish)
       k.box(-side * 0.021, mid, 0.018, depth - 0.095, top - sill - 0.102, 0.01, 'plateGlass:#a7adaf')
     })
   }

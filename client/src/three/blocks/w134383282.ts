@@ -4,6 +4,8 @@ import { coat, dim, sheet, type Point } from '../regional/homeFinish'
 import { board, door, eavesBoard, onFront, opening, pipe, ridge, sash, sill, slope, wall, type Bands, type Site } from '../regional/gwydirParts'
 import { shopWindow } from '../regional/burleighRowParts'
 import { black, cogs, fascia, lobby, pilaster, quad, slates, sooty, strip } from '../regional/norfolkWestParts'
+import { bistro, counter } from './displayJoinery'
+import { bottleShelf, clearPane, prints } from './norfolkJoinery'
 import type { BuildingDetail } from './types'
 
 // 5-7 Norfolk Street, the café at the street end: CB2 until 2020, Thrive until 2025, then Soleá.
@@ -66,6 +68,55 @@ function sprig(c: CanvasRenderingContext2D, x: number, y: number, size: number) 
 }
 const small = (h: number) => `500 ${Math.round(h)}px "Josefin Sans","Century Gothic",Futura,"Trebuchet MS",sans-serif`
 
+// The wider dining room reaches the serving hatch on the return.
+// Blue and green ceramics and white tabletops after the food photos.
+// https://cambridgefoodies.me.uk/2026/08/16/solea-greek-spanish-on-norfolk-street/
+function dining(k: Kit, floor: number) {
+  const height = 3.49 - floor
+  const plaster = '#d6b798'
+  const wood = '#905535'
+  k.box(6.11, floor - 0.02, -4.93, 11.96, 0.04, 8.3, '#ad8a69')
+  k.box(6.11, 3.51, -4.576, 11.96, 0.04, 9.008, '#e4ddcb')
+  k.box(6.11, floor + height / 2, -9.06, 11.96, height, 0.04, plaster)
+  for (const x of [2.682, 9.408]) k.box(x, floor - 0.02, -0.426, 5.06, 0.04, 0.708, '#ad8a69')
+  k.box(0.15, floor + height / 2, -4.561, 0.04, height, 8.978, plaster)
+  for (const [a, b] of [
+    [0.08, 3.89],
+    [4.962, 9.04],
+  ])
+    k.box(12.07, floor + height / 2, -(a + b) / 2, 0.04, height, b - a, plaster)
+  k.at(11.558, floor, -4.422, -Math.PI / 2, () => counter(k, 1.924, teal, white))
+  k.at(0.174, 1.929, -4.484, Math.PI / 2, () => prints(k, 5))
+  k.at(3.228, 1.971, -9.039, 0, () => prints(k, 4))
+  k.at(8.891, floor, -9.036, 0, () => bottleShelf(k, 4.197, wood))
+  k.at(8.892, floor, -6.81, 0, () => counter(k, 4.219, teal, '#dfcdaa'))
+  for (const [i, [x, z]] of [
+    [1.785, -1.081],
+    [3.781, -1.081],
+    [8.431, -1.081],
+    [10.433, -1.081],
+    [2.628, -3.707],
+    [2.628, -6.377],
+    [5.99, -4.24],
+    [9.18, -3.71],
+  ].entries()) {
+    k.at(x, floor, z, 0, () => {
+      const seat = ['#8b4039', olive, teal][i % 3]
+      bistro(k, '#eadeca', seat)
+      k.cyl(-0.097, 0.787, 0.033, 0.139, 0.1, 0.074, i % 2 ? '#416982' : '#4a8270', 10)
+      k.cyl(-0.097, 0.827, 0.033, 0.127, 0.127, 0.012, '#70934c', 9)
+      k.box(-0.09, 0.849, 0.034, 0.118, 0.035, 0.078, white, 0, -0.29)
+      k.cyl(0.086, 0.857, -0.144, 0.049, 0.064, 0.214, '#456044', 8)
+      k.cyl(0.086, 1.019, -0.144, 0.026, 0.031, 0.115, '#486147', 7)
+      if (i >= 4) {
+        k.rod(0, height, 0, 0, 2.245, 0, 0.012, black, 4)
+        k.cyl(0, 2.186, 0, 0.078, 0.281, 0.201, seat, 10)
+        k.cyl(0, 2.077, 0, 0.252, 0.221, 0.028, 'light:#ffdd9c', 10)
+      }
+    })
+  }
+}
+
 function street(k: Kit, s: Site) {
   const W = s.width,
     head = 3.45,
@@ -87,32 +138,25 @@ function street(k: Kit, s: Site) {
     k.box(8.42, 5.98, 0.05, 0.19, 0.3, 0.1, white)
   })
   // Painted brick under the windows, then the windows themselves.
-  for (const [i, [l, r]] of (
-    [
-      [0.78, 4.43],
-      [7.47, 11.35],
-    ] as Vec2[]
-  ).entries()) {
+  dining(k, floor)
+  for (const [l, r] of [[0.78, 4.43], [7.47, 11.35]]) {
     strip(k, s, [0, 0], [W, 0], [l, r], { tops: 0.92, bands: [[99, coat('painted:' + mauve)]] })
     k.at(0, 0, -0.02, 0, () => {
-      shopWindow(k, [l, r], [0.98, head], { frame: mauve, panes: 3, deep: 1.1, seed: i + 2, back: '#6d5a4a', stock: false })
+      shopWindow(k, [l, r], [0.98, head], { frame: mauve, panes: 3, clear: true })
       k.box((l + r) / 2, 3.03, -0.015, r - l, 0.06, 0.07, mauve)
       // Frosted lower glass, small tables and warm lamps.
-      sheet(k, l + 0.06, r - 0.06, 1.03, 1.55, -0.026, 'glass:#a9b6b4')
+      sheet(k, l + 0.06, r - 0.06, 1.03, 1.55, -0.026, 'plateGlass:#a9b6b4')
       for (let j = 0; j < 3; j++) {
         const x = l + 0.65 + (j * (r - l - 1.3)) / 2
-        k.box(x, 1.4, -0.6, 0.62, 0.05, 0.5, '#d8d0c2')
-        k.rod(x, 3.4, -0.6, x, 2.75, -0.6, 0.012, black, 4)
+        k.rod(x, 3.5, -0.6, x, 2.75, -0.6, 0.012, black, 4)
         k.ball(x, 2.66, -0.6, 0.12, 0.11, 0.12, 'light:#ffc777')
-        k.box(x + 0.36, 1.35, -0.75, 0.34, 0.75, 0.05, ['#7d2f2c', '#3f4e5a', '#8a6b45'][j])
       }
     })
     k.box((l + r) / 2, 0.95, 0.05, r - l + 0.06, 0.08, 0.2, white)
   }
   lobby(k, [5.25, 6.65], [floor, head], 0.75, mauve, { foot, floor: 'stone:#8c8780', tiles: ['#23262a', '#d9d6cc'] })
   const o = opening(5.95, 1.38, floor, head, 0.75)
-  door(k, o, { paint: mauve, frame: dim(mauve, 0.92), over: 0.95, kind: 'glazed', step: false })
-  sheet(k, 5.6, 6.3, floor + 0.95, floor + 2.05, -0.69, 'glass:#39424a')
+  door(k, o, { paint: mauve, frame: dim(mauve, 0.92), over: 0.95, kind: 'glazed', step: false, glass: clearPane })
   for (const [x, w] of [
     [0.41, 0.72],
     [4.84, 0.8],
@@ -226,7 +270,7 @@ function west(k: Kit, s: Site) {
       k.box(4.42, 1.66, 0.12, 1.28, 0.07, 0.3, pale)
       k.box(4.42, 3.08, 0.02, 1.3, 0.44, 0.07, pale)
       for (const d of [-0.57, 0.57]) k.box(4.42 + d, 2.28, 0.02, 0.17, 1.2, 0.07, pale)
-      sash(k, hatch, { frame: white })
+      sash(k, hatch, { frame: white, glass: clearPane })
       // Teal board with the folded awning on it.
       k.box((1.25 + w) / 2, 3.5, 0.24, w - 1.25, 0.32, 0.48, teal)
       k.box((1.2 + w) / 2, 3.69, 0.27, w - 1.15, 0.06, 0.56, dim(teal, 1.12))

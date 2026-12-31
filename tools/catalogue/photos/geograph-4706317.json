@@ -1,0 +1,45 @@
+{
+  "id": "geograph-4706317",
+  "url": "https://www.geograph.org.uk/photo/4706317",
+  "views": {
+    "shop-windows-06/the-royal-standard-305": {
+      "name": "The Royal Standard, 292 Mill Road",
+      "targets": [
+        "w134111534"
+      ],
+      "cameraBlock": "B671",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [2207.44,763.88],
+        "view": [2204.91,771.84],
+        "heading": 197.63229635777378,
+        "pitch": 0.04,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.303374943733205
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "130b47f33df8a9c8af4c90e7742bfc0144af1c52bce323737dc89e38445540ad",
+          "elevation": 6.6233749437332055,
+          "at": "2026-12-31T00:03:34.847Z"
+        },
+        {
+          "version": "after",
+          "sha256": "810bd05dd4343e339bb4d3368f1af5bf85220ebeeb045ea0bde51c5bdccaa45d",
+          "elevation": 6.6233749437332055,
+          "at": "2026-12-31T00:12:43.165Z"
+        }
+      ],
+      "review": {
+        "observation": "The two splayed windows, curtains and central door follow the existing pub model. The amber lamps, benches, beer engines and bottle display are inferred."
+      }
+    }
+  }
+}

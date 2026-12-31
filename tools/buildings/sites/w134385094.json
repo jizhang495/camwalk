@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "The Blue Moon",
@@ -8,6 +9,10 @@
     }
   ],
   "issues": [
-    "EA heights of 4.6 m and 7.5 m cover a long outline. The taller street range, lower rear pitch, storey split, door and opening positions, lamps and colours are estimated. The banners represent the photographed period. CAMRA confirms the address and records a temporary closure for redecoration as of 25 December 2026. The facade reflects the earlier photographs. https://camra.org.uk/pubs/blue-moon-cambridge-131216"
+    "EA heights of 4.6 m and 7.5 m cover a long outline. The taller street range, lower rear pitch, storey split, door and opening positions, lamps and colours are estimated. The banners represent the photographed period. CAMRA confirms the address and records a temporary closure for redecoration as of 25 December 2026. The facade reflects the earlier photographs. https://camra.org.uk/pubs/blue-moon-cambridge-131216",
+    "The Blue Moon — The 2023 views place the two gridded windows beneath the asymmetric Norfolk Street gable and split the name across three Staffordshire Street bays. The banners reflect a separate view. The arrangement of the bars, clock, stage, instruments and lamps is estimated."
+  ],
+  "photoViews": [
+    "commons-168713007#shop-windows-06/the-blue-moon-370"
   ]
 }

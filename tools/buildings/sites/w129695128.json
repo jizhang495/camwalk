@@ -6,6 +6,16 @@
       "address": "258 to 268 Mill Road, Cambridge",
       "source": "https://www.geograph.org.uk/photo/8391534",
       "windows": "Hugh Venables, 19 August 2026, shows 264 to 268 as Romsey Supermarket. Glazed returns flank the recessed double doors. Containers stand above the window bands and roundels. Each of the three houses has a single sash and a pair, with two panes per leaf. A narrow high opening faces Romsey Terrace. The view of 25 July 2024 shows Salon 262 and Relevant, that of 30 August 2021 also The Children’s Society at 258. https://www.geograph.org.uk/photo/7830706 https://capturingcambridge.org/mill-road-area/mill-road/262-mill-road/ The wall on Romsey Terrace shows on 3 October 2020. https://www.geograph.org.uk/photo/6927577"
+    },
+    {
+      "name": "The Children’s Society",
+      "address": "258 Mill Road",
+      "source": "https://capturingcambridge.org/mill-road-area/mill-road/262-mill-road/"
+    },
+    {
+      "name": "Romsey Supermarket",
+      "address": "264–268 Mill Road",
+      "source": "https://commons.wikimedia.org/wiki/File:Romsey_Supermarket,_Mill_Road_-_geograph.org.uk_-_8391534.jpg"
     }
   ],
   "issues": [
@@ -15,12 +25,16 @@
     "Charles Matthews, 18 November 2019, https://commons.wikimedia.org/wiki/File:Relevant_Record_Mill_Road_Cambridge.jpg shows the wooden ledge, notice and screened lower pane at No. 260. John Sutton, 25 July 2024, shows two lights above the frosted strip at No. 262. The positions and depths of private rooms behind both businesses are unknown.",
     "The café at 260 follows the street-level room described by Cambridge Edition, 30 August 2019, with band posters, fairy lights and mixed seating. https://cambsedition.co.uk/community/15-reasons-to-love-mill-road/ The vinyl sales area downstairs is outside this view. https://www.relevantrecordcafe.co.uk/pages/about-us The 16.45 m public room depth, table layout, service counter and artwork are estimates. This is a period view, trading status is uncertain.",
     "The Salon 262 gallery at https://www.salon262.co.uk/about shows mirrors, glass shelves and black chairs. The salon reaches the existing yard door. Reception, product stock, wash station and mirror positions are estimates. Both ground-floor rooms share their street doors and glazing with the exterior. Public access stays closed.",
-    "In August 2026 scaffolding stood before 262. Its front is drawn as in July 2024. The scaffolding is left out."
+    "In August 2026 scaffolding stood before 262. Its front is drawn as in July 2024. The scaffolding is left out.",
+    "The Children’s Society — The white split windows and paired door follow the 2021 view. The rail, toys, bookcase and second-hand clothing display are inferred.",
+    "Romsey Supermarket — Recessed double doors with angled glass returns, window bands, jars and bottles follow the August 2026 photograph. Produce crates, checkout desks, grocery aisles and butcher counter behind them are inferred."
   ],
   "photoViews": [
+    "commons-200241890#shop-windows-06/romsey-supermarket-294",
     "commons-200241890#streets-m/mu08",
     "commons-200241890#streets-m/mu08-4x",
     "commons-84168974#shop-windows/relevant-record",
-    "geograph-7830706#shop-windows/salon-262"
+    "geograph-7830706#shop-windows/salon-262",
+    "ref-220f832909ddd6cf#shop-windows-06/the-childrens-society-293"
   ]
 }

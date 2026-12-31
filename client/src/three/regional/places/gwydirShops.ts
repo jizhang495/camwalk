@@ -21,6 +21,7 @@ import {
   wall,
   type Opening,
 } from '../gwydirShopParts'
+import { cantab, prana, seoul, takeaway } from '../gwydirWindowRooms'
 import type { Place } from '../placePainters'
 import { gardenWall, pave, sheet, stack, type P3 } from '../placeParts'
 import { gardenLine } from './plans/gwydirShops'
@@ -32,7 +33,7 @@ import { gardenLine } from './plans/gwydirShops'
 // Outlines: OpenStreetMap. Eaves and ridges: Environment Agency 1 m lidar.
 // Garden wall of No. 97: Keith Edkins, 2008, https://www.geograph.org.uk/photo/664222
 // Estimated: storey heights, window sizes, all rear and yard walls, the goods
-// in the windows. The shop colours are those of 2021, so no tenant is named.
+// in the windows. The shop colours and fascia boards remain those of 2021.
 
 const gault = 'stock:#efe6cf',
   slate = 'slate:#868b93'
@@ -70,16 +71,16 @@ function corner(k: Kit, site: Feature) {
       floor,
       foot,
       transom: 2.3,
-      seed: 1,
-      room: [0.05, w - 0.3],
+      room: 'fitted',
       bays: [
         { at: [0.36, 1.32], solid: '#3b3440' },
-        { at: [1.62, 2.95], stock: 'cafe', cols: 1 },
+        { at: [1.62, 2.95], cols: 1 },
         { at: [3.02, 4.42], door: 2, recess: 0.5 },
-        { at: [4.49, 5.82], stock: 'goods', cols: 1 },
+        { at: [4.49, 5.82], cols: 1 },
         { at: [6.08, 6.92], door: 1 },
       ],
     })
+    k.at(0, floor + 0.03, 0, 0, () => prana(k, top - floor - 0.03, w))
     const wide = [...triple(4.95, 4.6, 1.75), ...triple(4.95, 7.75, 1.7)]
     facade(k, [0, w], [top, high], gault, [
       ...row([1.85], { y: 4.6, w: 0.9, h: 1.75, ...trim }),
@@ -111,9 +112,8 @@ function corner(k: Kit, site: Feature) {
       floor,
       foot,
       transom: 2.3,
-      room: [0.3, 3.4],
-      seed: 4,
-      bays: [{ at: [0.36, 3.14], stock: 'cafe', cols: 2 }],
+      room: 'fitted',
+      bays: [{ at: [0.36, 3.14], cols: 2 }],
       ends: [true, true],
     })
     facade(k, [0, 3.5], [top, high], gault)
@@ -177,18 +177,19 @@ function crimson(k: Kit, site: Feature) {
       shade: '#6d1a2c',
       fascia: '#a83a55',
       transom: 2.25,
-      seed: 3,
+      room: 'fitted',
       bays: [
         { at: [0.32, 1.26], solid: '#2f8a86' },
-        { at: [1.56, 3.3], stock: 'salon', cols: 2 },
+        { at: [1.56, 3.3], cols: 2 },
         { at: [3.38, 4.34], door: 1, recess: 0.6 },
-        { at: [4.42, 6.3], stock: 'goods', cols: 2 },
+        { at: [4.42, 6.3], cols: 2 },
       ],
     })
     facade(k, [0, w], [top, high], brick, [
       { x: 1.3, y: 4.55, w: 0.9, h: 1.7, sill: stone },
       { x: 1.3, y: 7.5, w: 0.9, h: 1.6, sill: stone },
     ])
+    k.at(0, floor + 0.03, 0, 0, () => cantab(k, top - floor - 0.03))
     heads(k, [[1.3, 0.9]], 6.25)
     heads(k, [[1.3, 0.9]], 9.1)
     canted(k, 4.3, {
@@ -239,16 +240,17 @@ function white(k: Kit, site: Feature) {
       board: 0.45,
       paint: '#e7cfc6',
       shade: '#c9a99f',
-      seed: 6,
+      room: 'fitted',
       consoles: false,
       bays: [
-        { at: [0.32, 2.2], stock: 'goods', cols: 2, sill: 0.35 },
+        { at: [0.32, 2.2], cols: 2, sill: 0.35 },
         { at: [2.3, 3.25], door: 1, recess: 0.5 },
-        { at: [3.35, 4.7], stock: 'goods', cols: 1, sill: 0.35 },
-        { at: [5, 7.6], stock: 'goods', cols: 3, sill: 0.35 },
-        { at: [7.7, 9.12], stock: 'blind', cols: 1, sill: 0.35 },
+        { at: [3.35, 4.7], cols: 1, sill: 0.35 },
+        { at: [5, 7.6], cols: 3, sill: 0.35 },
+        { at: [7.7, 9.12], cols: 1, sill: 0.35 },
       ],
     })
+    k.at(0, floor + 0.03, 0, 0, () => seoul(k, top - floor - 0.03))
     facade(k, [9.4, w], [foot, high], plaster, [
       { x: 10.45, y: floor, w: 0.95, h: 2.45, kind: 'door', paint: '#3a3d41', frame: '#5b5d5f' },
     ])
@@ -489,9 +491,9 @@ function eightyThree(k: Kit, site: Feature) {
       ...shop,
       paint: '#d8d2c4',
       span: [0.1, 4],
-      seed: 2,
+      room: 'fitted',
       bays: [
-        { at: [0.36, 2.5], stock: 'grocery', cols: 2 },
+        { at: [0.36, 2.5], cols: 2 },
         { at: [2.6, 3.72], door: 1, recess: 0.4 },
       ],
     })
@@ -500,12 +502,14 @@ function eightyThree(k: Kit, site: Feature) {
       paint: '#b9402c',
       shade: '#7d2a1d',
       span: [4.1, w - 0.1],
-      seed: 5,
+      room: 'fitted',
       bays: [
         { at: [4.36, 5.36], door: 1, recess: 0.4 },
-        { at: [5.46, w - 0.36], stock: 'grocery', cols: 2 },
+        { at: [5.46, w - 0.36], cols: 2 },
       ],
     })
+    k.at(2.05, floor + 0.03, 0, 0, () => takeaway(k, top - floor - 0.03, true))
+    k.at(6.062, floor + 0.03, 0, 0, () => takeaway(k, top - floor - 0.03, false))
     for (const [a, b] of [
       [0, 0.1],
       [4, 4.1],

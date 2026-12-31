@@ -1,0 +1,56 @@
+{
+  "id": "commons-121351118",
+  "url": "https://commons.wikimedia.org/wiki/File:Hills_Road_and_%27The_Catholic%27_-_geograph.org.uk_-_3656308.jpg",
+  "page": 121351118,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3656308"
+  ],
+  "photographer": "John Sutton",
+  "date": "2013-09-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "5eba69a251c64819e7048fa626e15597a49fd2a25f4f7b2933ff506ec69979ea",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/6/66/Hills_Road_and_%27The_Catholic%27_-_geograph.org.uk_-_3656308.jpg",
+  "width": 919,
+  "height": 1024,
+  "views": {
+    "shop-windows-06/tawa-bites-453": {
+      "name": "Tawa Bites, 48 Hills Road",
+      "targets": [
+        "w225443049"
+      ],
+      "cameraBlock": "B649",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "Looking north along Hills Road in September 2013. The small shop at No. 48 is on the left under the dark awning, immediately beyond the pharmacy and before the pale salon. This view predates Tawa Bites.",
+      "camera": {
+        "pos": [843.79,820.21],
+        "view": [838.44,811.76],
+        "heading": 327.6606229202593,
+        "pitch": 0.093,
+        "vfov": 36.838563335873644,
+        "zoom": 2.3040808919274407,
+        "viewSize": [919,1024],
+        "eyeHeight": 1.68,
+        "eyeY": 9.029999904632568
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6a1b0c8e99d5f13b79d6e0057c34ad7e0c4ae6b5b12acbbb089ea029b97d8474",
+          "elevation": 7.349999904632568,
+          "at": "2026-12-31T00:07:22.112Z"
+        },
+        {
+          "version": "after",
+          "sha256": "2550a145d8e42084c88c4a7d397fe455cc927e437e500c92fa74a02391f141b1",
+          "elevation": 7.349999904632568,
+          "at": "2026-12-31T00:11:02.796Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2013 photo shows an earlier tenant under the dark awning next to the pharmacy. A 2023 review describes a small restaurant with marble tables. The sweet case, griddle and seating positions are estimates."
+      }
+    }
+  }
+}

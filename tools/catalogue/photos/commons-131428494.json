@@ -1,0 +1,93 @@
+{
+  "id": "commons-131428494",
+  "url": "https://commons.wikimedia.org/wiki/File:Romsey_Town_Post_Office_-_geograph.org.uk_-_4706500.jpg",
+  "page": 131428494,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4706500"
+  ],
+  "photographer": "JThomas",
+  "date": "2015-10-15",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "c615f75cb4a1f83112911bd36df003c90a043f5cc6b94cd5e2ad4a3bac3f05fd",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/f/f9/Romsey_Town_Post_Office_-_geograph.org.uk_-_4706500.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "shop-windows-06/acupuncture-and-herbs-291": {
+      "name": "Acupuncture and Herbs, 238 Mill Road",
+      "targets": [
+        "w129695484"
+      ],
+      "cameraBlock": "B637",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The corner building with red joinery stands directly to the right of the post office. The 2015 view predates the blue post office frame.",
+      "camera": {
+        "pos": [1926.714,733.689],
+        "view": [1930.628,742.891],
+        "heading": 156.95789738625922,
+        "pitch": 0.1106,
+        "vfov": 36.11105256794478,
+        "zoom": 2.3538254075941816,
+        "viewSize": [640,480],
+        "eyeHeight": 1.68,
+        "eyeY": 12.55901868867874
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e9c3d14040816430df83912ff2be35964bec02f1f3ea30da6897bc7eadf802d4",
+          "elevation": 10.879018688678741,
+          "at": "2026-12-31T00:15:58.656Z"
+        },
+        {
+          "version": "after",
+          "sha256": "c10124ac293c182320d7ae37609ae37c01abeeb2fa28a607247219c76d60a511",
+          "elevation": 10.879018688678741,
+          "at": "2026-12-31T00:12:36.423Z"
+        }
+      ],
+      "review": {
+        "observation": "The red framing and high sill follow the former vicarage frontage. A timber dispensary with labelled drawers, jars and waiting seats is inferred."
+      }
+    },
+    "shop-windows-06/romsey-town-post-office-292": {
+      "name": "Romsey Town Post Office, 240 Mill Road",
+      "targets": [
+        "w129695484"
+      ],
+      "cameraBlock": "B637",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The 2015 view shows the red and white post office board beside the red acupuncture shop. The blue fascia follows the later photographs of the same unit.",
+      "camera": {
+        "pos": [1926.714,733.689],
+        "view": [1930.628,742.891],
+        "heading": 156.95789738625922,
+        "pitch": 0.1106,
+        "vfov": 36.11105256794478,
+        "zoom": 2.3538254075941816,
+        "viewSize": [640,480],
+        "eyeHeight": 1.68,
+        "eyeY": 12.55901868867874
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "288d1d6e2bfe7ef098fb8fc3bc101b1fe6106943128d746cbb717efa2e5a6007",
+          "elevation": 10.879018688678741,
+          "at": "2026-12-31T00:07:42.425Z"
+        },
+        {
+          "version": "after",
+          "sha256": "c10124ac293c182320d7ae37609ae37c01abeeb2fa28a607247219c76d60a511",
+          "elevation": 10.879018688678741,
+          "at": "2026-12-31T00:12:36.426Z"
+        }
+      ],
+      "review": {
+        "observation": "The blue frame, corner sign and pillar box follow the 2020 view. The lettering and red, white and yellow fascia follow the 2025 view. The raised shutters show an inferred card shop with parcels, screened counters and weighing scales."
+      }
+    }
+  }
+}

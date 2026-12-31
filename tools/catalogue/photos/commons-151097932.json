@@ -1,0 +1,135 @@
+{
+  "id": "commons-151097932",
+  "url": "https://commons.wikimedia.org/wiki/File:Mill_Road_Broadway,_nearer_normal_-_geograph.org.uk_-_6532364.jpg",
+  "page": 151097932,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6532364"
+  ],
+  "photographer": "John Sutton",
+  "date": "2020-07-10",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "ab59ee8591af48694b15b6c4a51ac6d3ccc4620e2588bf0cd47e3895e4b89754",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Mill_Road_Broadway%2C_nearer_normal_-_geograph.org.uk_-_6532364.jpg/960px-Mill_Road_Broadway%2C_nearer_normal_-_geograph.org.uk_-_6532364.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "shop-windows-06/black-cat-cafe-236": {
+      "name": "Black Cat Café, 2 The Broadway",
+      "targets": [
+        "w133500177"
+      ],
+      "cameraBlock": "B631",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The 2020 image shows the café beneath a dark fascia and striped awning, with tables on the pavement.",
+      "camera": {
+        "pos": [1760.541,663.197],
+        "view": [1762.5,659.3],
+        "heading": 26.688419321273727,
+        "pitch": 0.017,
+        "vfov": 62.03726630278294,
+        "zoom": 1.2761063401444288,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 12.607359519635803
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f656dfc949af4c4b8650be4d885c6f3b1193f85010a2bcd7eb91842433ff3a08",
+          "elevation": 10.927359519635804,
+          "at": "2026-12-31T00:03:00.776Z"
+        },
+        {
+          "version": "after",
+          "sha256": "26b2876afab6bab35bba2a36e9dfce0e83e8ce3a768ce8339f205feaf6e05229",
+          "elevation": 10.927359519635804,
+          "at": "2026-12-31T00:16:54.537Z"
+        }
+      ],
+      "review": {
+        "observation": "The existing black frontage now looks onto timber café tables, half booths and a cake and espresso counter. Table numbers and fit-out are estimated from the café descriptions. Fascia lettering is estimated."
+      }
+    },
+    "shop-windows-06/halls-of-cambridge-238": {
+      "name": "Halls of Cambridge, 6 The Broadway",
+      "targets": [
+        "w133500168"
+      ],
+      "cameraBlock": "B631",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "Halls of Cambridge is the narrow blue shop to the right of the tree. Leaves obscure part of the fascia.",
+      "camera": {
+        "pos": [1770.822,666.819],
+        "view": [1772.5,663.45],
+        "heading": 26.47654778577015,
+        "pitch": 0.017,
+        "vfov": 62.03726630278294,
+        "zoom": 1.2761063401444288,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 12.578688558521492
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3223ebc481d22a2180701f7575f23a3e223e6d4f0187b8459b53785f6b3ff736",
+          "elevation": 10.898688558521492,
+          "at": "2026-12-31T00:03:01.798Z"
+        },
+        {
+          "version": "after",
+          "sha256": "66e69d696d521626f8fc6871ec81d49940f8f6306b646405c969bb7c78cc0ccb",
+          "elevation": 10.898688558521492,
+          "at": "2026-12-31T00:16:55.255Z"
+        }
+      ],
+      "review": {
+        "observation": "The retained doorway and shop window reveal padlocks, a key board, a cutting machine and safes. The equipment and slatwall arrangement are inferred. Fascia lettering is estimated."
+      }
+    },
+    "shop-windows-06/the-barber-shop-239": {
+      "name": "The Barber Shop, 7 The Broadway",
+      "targets": [
+        "w133500174"
+      ],
+      "cameraBlock": "B631",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The barber pole and cream-framed shopfront are on the right beside Halls of Cambridge. The 2020 view does not establish the room inside.",
+      "camera": {
+        "pos": [1775.276,668.254],
+        "view": [1776.9,665.25],
+        "heading": 28.39621076454489,
+        "pitch": 0.017,
+        "vfov": 62.03726630278294,
+        "zoom": 1.2761063401444288,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 12.567794110709519
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4b15e27c131722906ae738ab5048c05f22506fbe106441de76667060a1262a8f",
+          "elevation": 10.88779411070952,
+          "at": "2026-12-31T00:03:02.644Z"
+        },
+        {
+          "version": "after",
+          "sha256": "7476ce2b976888c18e0b561c9f64d6585f9075ae3f3a9a19ab1863c406fd026a",
+          "elevation": 10.88779411070952,
+          "at": "2026-12-31T00:16:55.980Z"
+        }
+      ],
+      "review": {
+        "observation": "Behind the blue frontage, a window bench faces the two barber stations and a display of grooming products. The positions of the chairs and mirrors are estimates. Fascia lettering is estimated."
+      }
+    }
+  }
+}

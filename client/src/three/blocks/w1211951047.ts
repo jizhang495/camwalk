@@ -1,3 +1,5 @@
+import { adviceDesk, brochures } from './andrewDisplays'
+import { lining } from './displayJoinery'
 import type { Kit } from '../kit'
 import type { BuildingDetail } from './types'
 import { pettyCuryTerrace } from './pettyCuryStone'
@@ -38,8 +40,29 @@ function plane(k: Kit, x: number, y: number) {
   }
 }
 
+function travelCentre(k: Kit, width: number) {
+  const oak = 'weatheredOak:#b28157'
+  lining(k, width, 2.746, 7.036, '#e1c7a0', '#6d6e70')
+  k.box(0, 1.927, -6.939, 6.671, 1.238, 0.094, iron)
+  k.box(0, 1.322, -6.883, 6.65, 0.048, 0.023, '!#efa552')
+  for (const [i, label] of ['ASIA', 'AFRICA', 'AMERICAS', 'AUSTRALIA'].entries()) {
+    const x = (i - 1.5) * 1.579
+    k.at(0, 0, -7.122, 0, () => travelPoster(k, x, 1.819, i % 2 === 0))
+    k.sign(x, 2.341, -6.872, 1.27, 0.21, label, iron, ivory, 0, { border: false, weight: 700 })
+  }
+  for (const s of sides) {
+    for (const d of [2.72, 5.431]) {
+      k.at(s * 1.829, 0, -d, -s * 0.303, () => adviceDesk(k, oak, '#6f3426'))
+      k.rod(s * 1.829, 2.733, -d, s * 1.829, 2.33, -d, 0.016, iron)
+      k.ball(s * 1.829, 2.212, -d, 0.182, 0.162, 0.182, '!#ffdf9e')
+    }
+    k.at(s * 1.147, 0, -1.115, -s * 0.293, () => brochures(k, '#5b9ba8', '#e79733'))
+  }
+}
+
 export default {
   id: 'w1211951047',
+  shopOpenings: [{ from: [155.61, -124.49], to: [164.32, -125.74], span: [0.023, 0.864], head: 2.856 }],
   name: '37–38 Petty Cury · Trailfinders',
   view: [158.32, -118.27, 159.97, -125.12, 3.22],
   wall: 'brick:#d79e82',
@@ -50,7 +73,8 @@ export default {
     const edge = w / 2
     k.cyl(edge - 0.074, 6.8, 0.248, 0.066, 0.066, 6.54, iron)
     for (const y of [4.62, 5.24, 7.09, 8.91]) k.cyl(edge - 0.074, y, 0.248, 0.087, 0.087, 0.083, iron)
-    k.box(0, 1.45, 0.031, w, 2.9, 0.103, 'glass:#353335')
+    k.at(-0.54, 0.109, 0.067, 0, () => travelCentre(k, w - 1.513))
+    k.box(-0.54, 1.464, 0.111, 1.824, 2.79, 0.01, 'plateGlass:#acb8ba')
     k.box(0, 0.055, 0.186, w, 0.106, 0.411, '#c9bca3')
     k.box(0, 3.247, 0.181, w, 0.792, 0.404, iron)
     for (const y of [2.873, 3.651]) k.box(0, y, 0.211, w, 0.084, 0.475, iron)
@@ -76,6 +100,7 @@ export default {
       const jamb = entry + s * 0.957
       const span = edge - 1.764
       const x = jamb + (s * span) / 2
+      k.box(x, 1.654, 0.315, span, 2.403, 0.009, 'plateGlass:#acb8ba')
       k.box(x, 0.284, 0.166, span, 0.423, 0.331, iron)
       k.box(x, 0.501, 0.191, span, 0.051, 0.371, '#71675e')
       k.box(x, 2.631, 0.148, span - 0.12, 0.047, 0.112, '!#ffeabc')
@@ -88,7 +113,6 @@ export default {
         travelPoster(k, u, 1.812, s === d)
       }
       k.box(jamb, 1.458, 0.162, 0.126, 2.841, 0.315, iron)
-      k.box(entry + s * 0.462, 1.27, 0.104, 0.876, 2.198, 0.037, 'glass:#494348')
       k.box(entry + s * 0.036, 1.26, 0.141, 0.063, 2.29, 0.114, iron)
       for (const y of [0.157, 2.412]) k.box(entry + s * 0.472, y, 0.164, 0.946, 0.105, 0.101, iron)
       k.rod(entry + s * 0.141, 0.826, 0.224, entry + s * 0.141, 1.436, 0.224, 0.019, 'metal:#dbcdab')

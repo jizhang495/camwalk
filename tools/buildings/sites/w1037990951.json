@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Yippee Noodle Bar",
@@ -19,9 +20,18 @@
       "name": "Tindalls",
       "address": "15–21 King Street",
       "source": "https://www.tindalls.co.uk/"
+    },
+    {
+      "name": "Post Office",
+      "address": "11 King Street",
+      "source": "https://www.royalmail.com/find-locations/post-office/king-street-cb1-1lh"
     }
   ],
   "issues": [
-    "The four shop widths and materials are estimates. Check the partitions against street-level photographs."
+    "The four shop widths and materials are estimates. Check the partitions against street-level photographs.",
+    "yippee! noodle bar — Retains the projecting red lanterns and twin pulls. The long timber tables, bowls, stools and lit kitchen pass are an interpretation of a noodle bar.",
+    "Post Office — Retains the red frontage and projecting sign. The stepped card rack and suspended envelope board follow the previous window. The parcel storage, stationery and screened counters are inferred.",
+    "King’s Dough — The menu informs the panuozzo and wrap trays. The lit counter, bread shelves, prep area and green finishes are estimates behind the existing off-centre entrance. See https://kingsdough.co.uk/pdf/digital-menu.pdf.",
+    "Tindalls — The framed window display now rests on easels above low plinths. The paint displays, paper stacks and back counter are inferred. The unsigned eastern unit is separate."
   ]
 }

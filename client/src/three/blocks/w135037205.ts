@@ -2,6 +2,8 @@ import type { Kit } from '../kit'
 import { bistro } from '../regional/millCoventShops'
 import { cafeRoof, guestGableRoof, guestShop } from '../regional/millGuestGables'
 import { arc, band, face, field, hungLight, quad, repeatPanels, type Point } from '../regional/millGuestRelief'
+import { bistro as seating, counter as till, lining } from './displayJoinery'
+import { menu } from './millCoventRooms'
 import type { BuildingDetail } from './types'
 
 // June 2011, p.29. The return lights are *curved*, with four sashes in
@@ -63,9 +65,9 @@ function oriel(k: Kit) {
 // https://www.millmediterraneancoffeespot.co.uk/
 // https://cambridgefoodies.me.uk/2025/02/18/mill-mediterranean-coffee-spot-mill-road/
 function counter(k: Kit, width: number) {
-  k.box(-0.24, 0.763, 0.114, width - 0.537, 0.544, 0.123, '#a68256')
+  k.box(-0.24, 0.528, -0.179, width - 0.537, 1.012, 0.708, '#a68256')
   repeatPanels(k, -0.236, 0.743, 0.181, 25, 0.147, 0.017, 0.428, '#684b31')
-  k.box(-0.24, 1.058, 0.137, width - 0.476, 0.082, 0.163, '#73472c')
+  k.box(-0.24, 1.058, -0.171, width - 0.476, 0.082, 0.779, '#73472c')
   for (const i of [-1, 0, 1]) {
     const x = 0.087 + i * 0.592
     k.box(x, 1.129, 0.127, 0.516, 0.058, 0.158, '#ebddcc')
@@ -90,7 +92,7 @@ function counter(k: Kit, width: number) {
     }
   }
   // Espresso machine and cups at the end of the bar.
-  k.box(-1.398, 1.314, 0.106, 0.747, 0.434, 0.15, 'metal:#aea39a')
+  k.box(-1.398, 1.314, -0.045, 0.747, 0.434, 0.452, 'metal:#aea39a')
   k.box(-1.398, 1.334, 0.183, 0.681, 0.172, 0.051, '#4c3e34')
   for (const x of [-1.632, -1.409, -1.19]) {
     k.box(x, 1.405, 0.204, 0.114, 0.065, 0.048, 'metal:#c9c3b9')
@@ -103,6 +105,16 @@ function counter(k: Kit, width: number) {
   for (const x of [-1.601, -1.473, -1.345, -1.217]) k.cyl(x, 1.579, 0.134, 0.054, 0.044, 0.098, cream, 8)
   k.box(0, 1.321, 0.113, 1.975, 0.031, 0.104, 'metal:#bdaf90')
   for (const s of [-1, 1]) k.box(s * 0.956, 1.212, 0.109, 0.032, 0.234, 0.054, 'metal:#908570')
+  // A second tier of syrup cakes and alternating Greek pies inside the case.
+  k.box(0, 1.207, 0.223, 1.865, 0.216, 0.008, 'plateGlass:#d2dfd9')
+  k.box(0, 1.317, -0.044, 1.892, 0.013, 0.536, 'plateGlass:#c3d6d6')
+  for (let i = -2; i <= 2; i++) {
+    const x = i * 0.327
+    k.cyl(x, 1.351, -0.076, 0.118, 0.091, 0.054, '#f1ddd1', 10)
+    k.cyl(x, 1.416, -0.076, 0.099, 0.104, 0.087, i % 2 ? '#945936' : '#ddac65', 10)
+    k.cyl(x, 1.468, -0.076, 0.098, 0.099, 0.019, i % 2 ? '#c69562' : '#edd9a3', 10)
+    for (const dx of [-0.043, 0.043]) k.ball(x + dx, 1.484, -0.051, 0.02, 0.011, 0.028, '#705039')
+  }
   // Three shallow pendant shades inside the window reveal.
   for (const i of [-1, 0, 1]) {
     const x = (i * width) / 3
@@ -127,7 +139,7 @@ function frontage(k: Kit, w: number) {
   const span = w - 1.04,
     opening = span - 1.586,
     home = 0.52 - w / 2
-  const glass = 'cafeWindow:#b2a987'
+  const glass = 'plateGlass:#cbdbd4'
   // The dark panel door is separate from the green business entrance.
   k.box(home, 1.424, 0.041, 1.031, 2.886, 0.096, '#201f25')
   k.box(home, 1.104, 0.105, 0.84, 2.218, 0.069, '#1d2730')
@@ -142,16 +154,35 @@ function frontage(k: Kit, w: number) {
 
   k.at(0.52, 0, 0, 0, () => {
     const door = span / 2 - 0.794
-    k.box(0, 1.373, 0.017, span, 2.879, 0.046, green)
-    k.box(door, 1.138, 0.076, 1.139, 2.294, 0.113, shade)
+    k.at(0, 0.047, 0, 0, () => {
+      lining(k, span - 0.408, 2.761, 6.96, '#dfd7b5', '#aa8971')
+      for (const z of [-2.316, -4.273]) {
+        k.at(1.633, 0, z, -0.077, () => seating(k, '#b77a47', '#748d52'))
+      }
+      k.at(-1.757, 0, -3.358, Math.PI / 2, () => till(k, 3.151, '#617545', '#d6b884'))
+      k.at(-0.464, 2.005, -6.831, 0, () => menu(k, ['PASTRIES', 'COFFEE', 'TEA'], '#394633', '#795038'))
+      // Coffee tins and takeaway cups above a low pine dresser.
+      k.box(-0.482, 0.488, -6.477, 3.483, 0.976, 0.684, '#876342')
+      k.box(-0.482, 0.998, -6.477, 3.558, 0.044, 0.727, cream)
+      for (let i = 0; i < 9; i++) {
+        const x = -1.93 + i * 0.35,
+          h = 0.243 + (i % 3) * 0.065
+        k.cyl(x, 1.02 + h / 2, -6.374, 0.123, 0.113, h, [shade, '#bd763b', '#9a4f29'][i % 3], 8)
+        k.cyl(x, 1.04 + h, -6.374, 0.126, 0.126, 0.04, cream, 8)
+        face(k, x, 1.169, -6.25, 0.111, 0.067, cream)
+      }
+    })
+    // Stiles, bottom rail and overlight frame leave the private entrance separate.
+    for (const s of [-1, 1]) k.box(door + s * 0.526, 1.406, 0.076, 0.09, 2.813, 0.113, shade)
+    k.box(door, 0.284, 0.076, 1.006, 0.57, 0.113, shade)
+    k.box(door, 2.212, 0.076, 1.018, 0.18, 0.113, shade)
     k.box(door, 1.344, 0.137, 0.971, 1.564, 0.039, glass)
-    k.box(door, 2.588, 0.124, 0.979, 0.559, 0.056, 'glass:#5e695d')
+    k.box(door, 2.588, 0.124, 0.979, 0.559, 0.017, glass)
     k.box(door, 0.313, 0.156, 0.981, 0.402, 0.087, green)
     k.box(door + 0.493, 1.18, 0.197, 0.038, 0.456, 0.145, 'metal:#b7a48a')
     k.box(door, 0.019, 0.141, 1.157, 0.064, 0.284, 'stone:#a69d8a')
     const x = -0.566
-    k.box(x, 1.593, 0.052, opening, 2.369, 0.021, glass)
-    k.at(x, 0, 0, 0, () => counter(k, opening))
+    k.at(x, 0, -0.411, 0, () => counter(k, opening))
     k.box(x, 1.643, 0.246, opening, 2.337, 0.017, 'plateGlass:#acbbc3')
     k.box(x, 0.213, 0.133, opening, 0.516, 0.257, green)
     for (const s of [-1, 1]) {
@@ -198,6 +229,7 @@ const model: BuildingDetail = {
   id: 'w135037205',
   name: 'Mill Mediterranean Coffee Spot',
   aliases: ['32 Mill Road', '32A Mill Road'],
+  shopOpenings: [{ from: [1147.1, 320.4], to: [1141.2, 316.6], head: 2.8, span: [0.177, 0.968] }],
   view: [1150.54, 307.58, 1144.15, 318.5, 3.98],
   ...guestShop({ front: [1147.1, 320.4], wall }, (k, w) => {
     for (const s of [-1, 1]) {

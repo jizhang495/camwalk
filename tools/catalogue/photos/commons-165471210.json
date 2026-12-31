@@ -1,0 +1,55 @@
+{
+  "id": "commons-165471210",
+  "url": "https://commons.wikimedia.org/wiki/File:Mill_Road_shops_-_geograph.org.uk_-_7673927.jpg",
+  "page": 165471210,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7673927"
+  ],
+  "photographer": "John Sutton",
+  "date": "2023-12-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "80f8ebf50af71d6b566f18f53ba69a4825359124ca154e92159a7e92d168e23f",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Mill_Road_shops_-_geograph.org.uk_-_7673927.jpg/960px-Mill_Road_shops_-_geograph.org.uk_-_7673927.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "shop-windows-06/londis-283": {
+      "name": "Londis, 218–220 Mill Road",
+      "targets": [
+        "w133146410"
+      ],
+      "cameraBlock": "B637",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The Londis sign turns the corner into Hope Street. A foreground tree obscures part of the pavement in the game.",
+      "camera": {
+        "pos": [1913.235,724.468],
+        "view": [1903.464,722.343],
+        "heading": 282.2696425472549,
+        "pitch": 0.0816,
+        "vfov": 40.44924970900173,
+        "zoom": 2.0827709683079485,
+        "viewSize": [960,960],
+        "eyeHeight": 1.68,
+        "eyeY": 12.615494956255205
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "282a86db134b815088b16cd54f3a5993f831111568b47f6233b1f54cddb1ea19",
+          "elevation": 10.935494956255205,
+          "at": "2026-12-31T00:15:56.515Z"
+        },
+        {
+          "version": "after",
+          "sha256": "e68a78fcccfb47ccb9d19a6174bb1392adc61736d050dc3d838d1da93f032b8b",
+          "elevation": 10.935494956255205,
+          "at": "2026-12-31T00:12:33.125Z"
+        }
+      ],
+      "review": {
+        "observation": "The corner sign and Hope Street window follow the 2023 view. The produce stand, checkout, snack shelves and chilled section behind them are estimated."
+      }
+    }
+  }
+}

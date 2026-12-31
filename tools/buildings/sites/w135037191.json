@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "ReFresh",
@@ -16,7 +17,8 @@
   "issues": [
     "The view from Willis Road uploaded in December 2023 shows a bluer shopfront. The April 2026 view takes precedence. https://capturingcambridge.org/mill-road-area/mill-road/7-mill-road-waverley-house/",
     "Vehicles and the oblique angle obscure part of the lower shop. Existing entrance and display positions are retained. Door recess, station layout, product mix and lettering are approximate. Text on the three small panels was indistinct. Hair, beauty and massage reflect the services on the salon website.",
-    "The slate roof follows the July 2021 survey. The 6.4 m eaves, 8.83 m ridge, stack and pot dimensions and rear service openings are estimates. https://capturingcambridge.org/wp-content/uploads/2023/12/Mill-Road-South-Side.pdf#page=84"
+    "The slate roof follows the July 2021 survey. The 6.4 m eaves, 8.83 m ridge, stack and pot dimensions and rear service openings are estimates. https://capturingcambridge.org/wp-content/uploads/2023/12/Mill-Road-South-Side.pdf#page=84",
+    "ReFresh — The dark glazing bars, product cabinet and white shades follow the salon photograph. Positions of the styling chairs, mirrors and reception desk are inferred."
   ],
   "lastVerified": "2026-12-18"
 }

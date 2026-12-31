@@ -1,4 +1,5 @@
 import type { BuildingDetail } from './types'
+import { cameras, sandwichCafe } from './greenNorthDisplays'
 import { door, jamb, pane, pipe, sans, sash, shop, stone, upper, white } from '../GreenNorth'
 
 // The alley door of Marvin's is cut across the corner. The OSM frontage
@@ -11,12 +12,23 @@ export default {
   name: "Marvin's Sandwiches",
   aliases: ['Marvins', '12 Green Street'],
   view: [113.06, -295.17, 110.47, -299.38, 2.51],
+  shopOpenings: [
+    { from: [105.82, -302.99], to: [107.953, -299.359], head: 2.91 },
+    { from: [107.953, -299.359], to: [109.715, -298.918], head: 2.91 },
+    { from: [109.715, -298.918], to: [118.89, -304.55], head: 2.91 },
+  ],
   shell(b) {
     return { ...b, points: [...b.points.slice(0, -1), [107.953, -299.359], [109.715, -298.918]] }
   },
   facade(k, { x, z, w, h }) {
     if (x > 108 && x < 109.5 && z > -300 && w < 2) {
-      shop(k, w, red, 'cafeWindow:#d1ab85')
+      shop(k, w, red)
+      k.box(0, -0.068, 0.02, w, 0.234, 0.222, stone)
+      for (const s of [-1, 1]) {
+        k.box(s * 0.744, 1.453, 0.091, 0.362, 2.907, 0.208, red)
+        k.box(s * 0.712, 1.449, 0.235, 0.117, 1.832, 0.091, '#a4201b')
+        k.box(s * 0.712, 1.449, 0.283, 0.066, 1.713, 0.019, red)
+      }
       door(k, 0, 1.154, red, 0.12)
       k.sign(0, 3.195, 0.283, 1.284, 0.368, 'MARVIN’S', 'transparent', white, 0, { ...sans, tracking: 0.001 })
       k.sign(0, 2.685, 0.183, 0.365, 0.208, '12', 'transparent', '#ecc68b', 0, sans)
@@ -34,9 +46,24 @@ export default {
     const span = front ? 4.167 : w
     k.at(front ? (span - w) / 2 : 0, 0, 0, 0, () => {
       upper(k, span, h, 'stock:#c2a884', front ? 1 : 2, true, false)
-      shop(k, span - 0.015, red, 'restaurantWindow:#f3c592')
+      shop(k, span - 0.015, red)
+      k.box(0, -0.068, 0.02, span, 0.234, 0.222, stone)
+      for (const s of [-1, 1]) {
+        k.box(s * (span / 2 - 0.144), 1.456, 0.04, 0.292, 2.912, 0.112, red)
+        k.box(s * (span / 2 - 0.247), 1.463, 0.243, 0.118, 2.936, 0.06, 'stock:#66544b')
+      }
+      if (front) k.at(-span / 2, 0.119, 0, 0, () => sandwichCafe(k))
       pane(k, 0, span - 0.551, white, 0.512, 4)
       k.box(0, 0.219, 0.289, span - 0.489, 0.444, 0.043, '#2e2e2d')
+      for (let i = -9; i <= 9; i++) k.box(i * 0.099, 0.221, 0.321, 0.031, 0.427, 0.029, 'metal:#494342')
+      k.box(0, 0.474, 0.342, span - 0.527, 0.059, 0.105, red)
+      k.box(0, 0.334, -0.158, span - 0.518, 0.429, 0.354, '#bd9b75')
+      k.box(0, 0.543, -0.158, span - 0.518, 0.044, 0.357, white)
+      for (const s of [-1, 1]) {
+        k.cyl(s * 1.376, 0.682, -0.128, 0.112, 0.089, 0.236, '#a14c37', 9)
+        for (const n of [-1, 0, 1])
+          k.ball(s * 1.376 + n * 0.067, 0.897 - n * n * 0.076, -0.128, 0.074, 0.137, 0.064, '#536b3c')
+      }
       k.sign(0, 3.195, 0.282, 1.282, 0.351, 'MARVIN’S', 'transparent', white, 0, { ...sans, tracking: 0.001 })
       for (const s of [-1, 1]) {
         k.sign(1.232 * s, 3.195, 0.283, 0.879, 0.127, 'SANDWICHES', 'transparent', white, 0, sans)
@@ -52,9 +79,10 @@ export default {
       const len = w - span,
         black = '#201f20'
       upper(k, len, h, 'stock:#b9a58a', 3, true)
-      // Keep the parallax room subdued. The product lettering and equipment
-      // live in the physical window rather than a mirrored shop panorama.
-      shop(k, len - 0.013, black, 'shopWindow:#72675b')
+      shop(k, len - 0.013, black)
+      k.box(0, -0.068, 0.02, len, 0.234, 0.222, stone)
+      for (const s of [-1, 1]) k.box(s * (len / 2 - 0.147), 1.459, 0.041, 0.301, 2.917, 0.117, black)
+      k.at(0, 0.168, 0.073, 0, () => cameras(k))
       door(k, 0, 1.328, black, 0.169)
       k.sign(0, 3.191, 0.28, 1.274, 0.406, 'wex', '#f4f3f0', '#161523', 0, { ...sans, height: 0.79 })
       for (const s of [-1, 1]) {
@@ -83,11 +111,12 @@ export default {
         k.cyl(dx, 2.19, 0.229, 0.077, 0.077, 0.017, 'glass:#263542', 12, Math.PI / 2)
         for (let j = 0; j < 3; j++)
           k.box(dx, 2.004 - j * 0.043, 0.182, 0.426 - j * 0.044, 0.012, 0.006, s === 1 ? white : black)
-        // Stepped camera and zoom-lens displays fit between the room backing
-        // at 86 mm and the inside face of the plate glass at 249 mm.
-        k.box(dx, 0.993, 0.117, bay, 0.558, 0.05, '#343437')
-        k.box(dx, 1.273, 0.167, bay, 0.042, 0.15, 'metal:#69686a')
-        k.box(dx, 1.245, 0.225, bay - 0.048, 0.021, 0.022, '!#ffedd1')
+        // The high tier carries the lenses behind the lower row of cameras.
+        k.box(dx, 0.439, -0.178, bay, 0.537, 0.446, black)
+        k.box(dx, 0.688, -0.092, bay, 0.062, 0.576, 'metal:#69686a')
+        k.box(dx, 0.993, -0.174, bay, 0.558, 0.323, '#343437')
+        k.box(dx, 1.273, -0.071, bay, 0.042, 0.481, 'metal:#69686a')
+        k.box(dx, 1.245, 0.159, bay - 0.048, 0.021, 0.022, '!#ffedd1')
         for (let i = -2; i <= 2; i++) {
           const u = dx + i * 0.368
           const body = i === s ? 'metal:#999a93' : black
@@ -99,12 +128,13 @@ export default {
           k.box(u, 0.759, 0.185, 0.192, 0.088, 0.039, '#ded9c8')
           const height = 0.152 + (((i + 2 + s) % 3) + 1) * 0.057
           const barrel = i === s * 2 ? '#ddd9c7' : 'metal:#29292c'
-          k.cyl(u, 1.292 + height / 2, 0.168, 0.069, 0.059, height, barrel, 12)
-          k.cyl(u, 1.281 + height, 0.168, 0.071, 0.071, 0.027, black, 12)
-          k.cyl(u, 1.245 + height, 0.168, 0.07, 0.07, 0.012, s > 0 ? '#a34937' : '#c7a255', 12)
+          k.cyl(u, 1.292 + height / 2, -0.064, 0.069, 0.059, height, barrel, 12)
+          k.cyl(u, 1.281 + height, -0.064, 0.071, 0.071, 0.027, black, 12)
+          k.cyl(u, 1.245 + height, -0.064, 0.07, 0.07, 0.012, s > 0 ? '#a34937' : '#c7a255', 12)
         }
       }
     })
+    k.box(-w * 0.5 + span, 1.456, 0.107, 0.241, 2.913, 0.264, 'stock:#776154')
     pipe(k, -w * 0.5 + span, h)
     return true
   },

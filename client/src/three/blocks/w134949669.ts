@@ -15,6 +15,8 @@ import {
   wall,
   type Opening,
 } from '../regional/kingstonTerraces'
+import { backBar, bench, millRoom, pendant } from '../regional/millRoadWindowRooms'
+import { counter } from './displayJoinery'
 import { pave, sheet, type P3 } from '../regional/placeParts'
 import { at } from '../regional/places/plans/kingstonStreet'
 import { cutFace } from '../regional/stEdmundsChapelStone'
@@ -37,6 +39,7 @@ const eaves = 6.5,
   lowRidge = 8.1,
   band = 3.3
 const { cream, teal, board, trim } = swanPaint
+const clear = 'plateGlass:#b0c8c8'
 const frame = '#e5e4d9',
   gold = '#e2bd71'
 
@@ -47,7 +50,7 @@ const sash = (x: number, y: number, w: number, h: number, rest: Partial<Opening>
   h,
   frame,
   sill: trim,
-  glass: ['glass:#35404a', drawn],
+  glass: y < band ? [clear, clear] : ['glass:#35404a', drawn],
   ...rest,
 })
 const up = ([x, z]: Vec2, y: number): P3 => [x, y, z]
@@ -150,7 +153,7 @@ function swan(k: Kit, x: number) {
 function doors(k: Kit, x: number, y: number, w: number, depth = 0.18) {
   k.at(x, y, -depth, 0, () => {
     const paint = '#345653'
-    lights(k, w, 2.7, paint, 2, 'glass:#35454b', 2.1)
+    lights(k, w, 2.7, paint, 2, clear, 2.1)
     bar(k, [-w / 2 + 0.065, w / 2 - 0.065], [0.85, 0.94], [0.01, 0.057], paint, 'tb')
     for (const s of [-1, 1]) {
       const mid = (s * w) / 4,
@@ -165,6 +168,86 @@ function doors(k: Kit, x: number, y: number, w: number, depth = 0.18) {
     }
   })
   bar(k, [x - w / 2 - 0.09, x + w / 2 + 0.09], [y - 0.3, y], [-depth, 0.14], 'stone:#b9b2a4', 'lrt')
+}
+
+// The two arms of the counter face Kingston Street and Mill Road.
+// High tables and hand pulls are estimated from the pub descriptions.
+// https://pubs.cambridge-camra.org.uk/viewnode.php?id=1754
+// https://www.pubsgalore.co.uk/pubs/2750/
+const ink = '#272728',
+  steel = 'metal:#bac3c2',
+  creamLabel = '#fff1d6'
+function taps(k: Kit) {
+  const brass = 'metal:#c79750'
+  k.box(0, 0.024, 0, 0.719, 0.048, 0.277, brass)
+  for (let j = -1; j <= 1; j++) {
+    const x = j * 0.214
+    k.cyl(x, 0.14, -0.043, 0.032, 0.043, 0.186, brass, 8)
+    k.box(x, 0.202, 0.021, 0.051, 0.046, 0.129, brass)
+    k.cyl(x, 0.166, 0.084, 0.012, 0.012, 0.098, steel, 6)
+    k.cyl(x, 0.304, -0.043, 0.036, 0.019, 0.177, ink, 8)
+    k.cyl(x, 0.221, 0.102, 0.065, 0.065, 0.021, ['#9c2740', '#20453e', '#cea15e'][j + 1], 8, Math.PI / 2)
+    k.box(x, 0.22, 0.116, 0.085, 0.031, 0.008, creamLabel)
+  }
+}
+
+function sports(k: Kit) {
+  k.box(0, 1.9, 0, 1.396, 0.808, 0.076, ink)
+  k.box(0, 1.9, 0.041, 1.33, 0.75, 0.008, '!#47764b')
+  k.box(0, 1.9, 0.046, 0.011, 0.596, 0.007, frame)
+  for (const s of [-1, 1]) {
+    k.box(0.559 * s, 1.9, 0.046, 0.012, 0.608, 0.007, frame)
+    k.box(0, 1.9 + 0.296 * s, 0.046, 1.116, 0.012, 0.007, frame)
+    for (let i = -2; i <= 2; i++)
+      k.box(
+        s * (0.171 + 0.071 * Math.cos(i + s)),
+        1.9 + i * 0.091,
+        0.052,
+        0.026,
+        0.045,
+        0.009,
+        s === 1 ? '!#ef6046' : frame
+      )
+  }
+  k.box(-0.362, 2.163, 0.056, 0.284, 0.046, 0.008, ink)
+}
+
+function taproom(k: Kit, ring: Vec2[], h: number) {
+  millRoom(k, ring, [ring.length - 2, ring.length - 1], h, '#928069', '#704b34')
+  for (const x of [-3.584, 0.178, 3.736]) k.box(x, h - 0.08, -4.247, 0.174, 0.16, 8.315, '#483128')
+  const wood = '#895332'
+  k.at(2.084, 0, -3.93, 0, () => {
+    counter(k, 4.85, '#274747', wood)
+    k.at(-0.868, 0.94, 0, 0, () => taps(k))
+  })
+  k.at(0, 0, -5.93, -Math.PI / 2, () => {
+    counter(k, 3.35, '#274747', wood)
+    k.at(-0.592, 0.94, 0, 0, () => taps(k))
+  })
+  k.at(2.93, 0, -5.994, 0, () => backBar(k, 2.84))
+  k.at(1.303, 0, -6.328, -Math.PI / 2, () => backBar(k, 2.354))
+  for (const z of [-3.979, -6.254]) {
+    k.at(-3.651, 0, z, 0, () => {
+      k.cyl(0, 0.47, 0, 0.045, 0.084, 0.94, ink, 8)
+      k.box(0, 0.976, 0, 0.82, 0.072, 0.746, wood)
+      for (const s of [-1, 1]) {
+        k.cyl(s * 0.157, 1.096, 0, 0.055, 0.042, 0.168, s < 0 ? '#a4531a' : '#cc8837', 8)
+        k.cyl(s * 0.157, 1.19, 0, 0.057, 0.055, 0.02, creamLabel, 8)
+        k.cyl(0, 0.318, s * 0.669, 0.054, 0.131, 0.636, ink, 8)
+        k.cyl(0, 0.669, s * 0.669, 0.213, 0.214, 0.066, '#80332f', 10)
+      }
+      pendant(k, 0, 0, h - 0.16, 'metal:#ac7645')
+    })
+  }
+  k.at(7.133, 0, -2.021, -Math.PI / 2, () => bench(k, 2.55, '#80332f'))
+  for (const z of [-1.402, -2.68]) {
+    k.cyl(6.292, 0.355, z, 0.057, 0.087, 0.71, ink, 8)
+    k.box(6.292, 0.741, z, 0.796, 0.062, 0.8, wood)
+    pendant(k, 6.292, z, h, '#335843')
+  }
+  k.at(-3.333, 0, -8.393, 0, () => sports(k))
+  k.at(7.44, 0, -4.696, -Math.PI / 2, () => sports(k))
+  for (const x of [0.552, 2.053, 3.33]) pendant(k, x, -3.916, h, '#335843')
 }
 
 // Mitred offsets keep both ends of each fascia and soffit together,
@@ -307,6 +390,13 @@ export default {
         [sash(3.5, 4.2, 1.1, 1.75), sash(8.15, 4.35, 1, 1.6), sash(10.75, 4.3, 1.15, 1.7)]
       )
       doors(k, 5.45, lift, 1.1)
+      // Express the actual rounded corner in a frame centred on this door.
+      const dx = (p3[0] - p2[0]) / w,
+        dz = (p3[1] - p2[1]) / w
+      const room = walls.map(
+        ([x, z]): Vec2 => [dx * (x - p2[0]) + dz * (z - p2[1]) - 5.45, dx * (z - p2[1]) - dz * (x - p2[0])]
+      )
+      k.at(5.45, lift, 0, 0, () => taproom(k, room, 3.184 - lift))
       sign(k, 4.79, 4.2)
       roundel(k)
       bar(k, [signEnd, w], [3.27, 3.35], [0, 0.04], board, 'tb')

@@ -2,6 +2,8 @@ import type { Kit } from '../kit'
 import { coventShop } from '../regional/millCoventShops'
 import { casements, dormerSlope, profile, twoLights } from '../regional/coventGardenJunction'
 import { oval, panel as face, quad, strip as stroke } from '../regional/millPanels'
+import { bistro } from './displayJoinery'
+import { millRoom, shade } from './millCoventRooms'
 import type { BuildingDetail } from './types'
 
 // Lucy Walker's 2017 view records the empty fixing holes in the old board,
@@ -130,16 +132,58 @@ function display(k: Kit, x: number, width: number, side: number) {
   k.box(x + side * (width / 2 - 0.036), 1.35, 0.267, 0.077, 2.751, 0.543, green)
 }
 
-// The open-plan room is continuous across the windows. Fit a small counter
-// and table behind the glass, ahead of the shared parallax backdrop.
+function bottle(k: Kit, x: number, y: number, z: number, tint: string) {
+  k.cyl(x, y + 0.089, z, 0.041, 0.041, 0.178, tint, 8)
+  k.cyl(x, y + 0.198, z, 0.017, 0.041, 0.042, tint, 8)
+  k.cyl(x, y + 0.252, z, 0.017, 0.017, 0.071, tint, 8)
+  k.cyl(x, y + 0.092, z, 0.043, 0.043, 0.081, '#e7d8ae', 8)
+  k.cyl(x, y + 0.284, z, 0.019, 0.019, 0.023, brass, 8)
+}
+
+function diningRoom(k: Kit) {
+  millRoom(k, -2.694, 2.687, 2.538, 8.612, 2.603, '#807262', '#805640')
+  // Paired covers beneath brass lamps, with a clear central sightline to the pass.
+  for (const side of [-1, 1]) {
+    for (const z of side < 0 ? [-3.176, -5.021] : [-1.339, -3.307, -5.193]) {
+      k.at(side * 1.422, 0, z, side * 0.101, () => {
+        bistro(k, '#ad7a4f', '#763b38')
+        shade(k, 2.603, 0.502, brass)
+        for (const s of [-1, 1]) {
+          k.cyl(0.201 * s, 0.767, -0.058, 0.096, 0.085, 0.032, '#cac2ad', 10)
+          k.box(0.201 * s, 0.796, -0.058, 0.067, 0.025, 0.134, green)
+        }
+        k.cyl(-0.062, 0.819, 0.083, 0.037, 0.044, 0.138, '#967954', 8)
+        k.ball(-0.062, 0.911, 0.087, 0.018, 0.042, 0.02, 'light:#ffcb77')
+      })
+    }
+  }
+  // Warm shelves flank the dark tiled opening of the kitchen.
+  k.box(-0.129, 1.394, -8.504, 4.596, 2.418, 0.115, '#34433e')
+  for (let row = 0; row < 3; row++) {
+    const y = 1.051 + row * 0.432
+    k.box(-1.664, y, -8.228, 1.37, 0.044, 0.453, '#d6af76')
+    for (let i = 0; i < 8; i++) bottle(k, -2.241 + 0.163 * i, y + 0.022, -8.213, i % 3 ? '#394941' : '#74372d')
+  }
+  k.box(0.576, 2.19, -8.083, 2.972, 0.503, 0.739, 'metal:#b08868')
+  k.box(0.576, 1.91, -7.761, 2.779, 0.059, 0.054, 'light:#ffdfaa')
+  k.box(-0.064, 0.468, -6.673, 4.469, 0.936, 0.761, '#654139')
+  k.box(-0.064, 0.966, -6.673, 4.575, 0.061, 0.864, '#d4c6b0')
+  for (let i = 0; i < 4; i++) {
+    const x = -1.742 + 1.086 * i
+    for (let j = 0; j < 4; j++) k.cyl(x, 1.014 + j * 0.027, -6.62, 0.131, 0.107, 0.032, '#eee2cd', 10)
+    k.cyl(x + 0.297, 1.038, -6.664, 0.101, 0.062, 0.089, green, 8)
+  }
+}
+
+// The two low cabinets sit behind the paper bag display.
 // https://www.squaremeal.co.uk/restaurants/vanderlyle_25364
-function shop(k: Kit, w: number) {
-  const door = -0.886
-  k.box(0, 1.313, -0.702, w - 0.022, 2.735, 1.51, 'restaurantWindow:#4a382b')
+function cabinets(k: Kit) {
   for (const [x, width] of [
-    [-2.179, 1.218],
+    [-2.057, 1.148],
     [0.946, 1.27],
   ]) {
+    k.box(x, 0.478, -0.22, width, 0.817, 0.544, x < 0 ? green : '#693937')
+    k.box(x, 0.887, -0.227, width + 0.042, 0.055, 0.593, '#b39164')
     face(k, x, 0.211, 0.061, width - 0.064, 0.299, '#352d24')
     face(k, x, 0.596, 0.066, width, 0.632, x < 0 ? '#2b413a' : '#7a4540')
     face(k, x, 0.89, 0.071, width + 0.048, 0.058, '#b39164')
@@ -168,12 +212,14 @@ function shop(k: Kit, w: number) {
       for (let i = -3; i <= 3; i++) face(k, x + i * 0.171, 0.576, 0.073, 0.014, 0.539, '#633d39')
       face(k, x, 0.316, 0.076, width, 0.028, '#b08167')
     }
-    for (const d of [-0.276, 0.123, 0.357]) {
-      face(k, x + d, 1.018, 0.085, 0.057, 0.206, '#385043')
-      face(k, x + d, 1.149, 0.085, 0.022, 0.056, '#516553')
-      face(k, x + d, 1.015, 0.093, 0.049, 0.078, '#e7d8ae')
-    }
+    for (const d of [-0.276, 0.123, 0.357]) bottle(k, x + d, 0.915, -0.022, '#385043')
   }
+}
+
+function shop(k: Kit, w: number) {
+  const door = -0.886
+  k.at(0, 0.068, 0, 0, () => diningRoom(k))
+  k.at(0, 0, -0.391, 0, () => cabinets(k))
   // Off-centre double leaf and three full height sidelights.
   k.box(-0.167, 1.35, 0.269, 0.202, 2.735, 0.554, green)
   k.box(door, 1.361, 0.117, 1.255, 2.585, 0.013, 'plateGlass:#bccec6')
@@ -223,6 +269,7 @@ const model: BuildingDetail = {
   id: 'w135037190',
   name: 'Vanderlyle',
   aliases: ['38 Mill Road', '40 Mill Road', '38–40 Mill Road', 'Barneys'],
+  shopOpenings: [{ from: [1168.9, 334.4], to: [1163.8, 331.5], head: 2.668, span: [0.038, 0.962] }],
   view: [1177.6, 323.62, 1166.35, 332.95, 3.72],
   ...coventShop({ front: [1168.9, 334.4], wall: stock, eaves: 6.164, ridge: 8.594, end: 'both' }, vanderlyle),
 }

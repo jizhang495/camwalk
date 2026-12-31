@@ -1,0 +1,84 @@
+{
+  "id": "ref-0de327ba734fb3fd",
+  "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=pvJ2yjfgDhL-BJsuU7FSsw&heading=232&pitch=7",
+  "views": {
+    "shop-windows-06/misu-314": {
+      "name": "Misù, 54A Mill Road",
+      "targets": [
+        "w135033205"
+      ],
+      "cameraBlock": "B603",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [1232.99,365.82],
+        "view": [1230.4,369.275],
+        "heading": 216.85662859107515,
+        "pitch": 0.047,
+        "vfov": 55.665746906965666,
+        "zoom": 1.4533433318311548,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 11.66884377837181
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bebcf2e6da3b17bc9aac6beb3660295016955f3222f72caddaae2690758eb02d",
+          "elevation": 9.98884377837181,
+          "at": "2026-12-31T00:02:13.883Z"
+        },
+        {
+          "version": "after",
+          "sha256": "02c6988fc043e25caa4d1ad104e44fe74eceb1b58cbf6fcb399d460f264d0a81",
+          "elevation": 9.98884377837181,
+          "at": "2026-12-31T00:11:37.676Z"
+        }
+      ],
+      "review": {
+        "observation": "Red joinery, a black sign and a pavement table follow the April 2026 frontage. The layered cakes, coffee machine, seating and room depth are illustrative."
+      }
+    },
+    "shop-windows-06/petersfield-pharmacy-315": {
+      "name": "Petersfield Pharmacy, 56 Mill Road",
+      "targets": [
+        "w135033202"
+      ],
+      "cameraBlock": "B603",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [1237.57,368.28],
+        "view": [1234.3,371.95],
+        "heading": 221.7012991388355,
+        "pitch": 0.047,
+        "vfov": 56.05286221422311,
+        "zoom": 1.441527532385373,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 11.73046862721443
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8834a02c271bab635416999d5de328f374fa6a3cd6a35d5f49f193623becb6b3",
+          "elevation": 10.05046862721443,
+          "at": "2026-12-31T00:02:14.694Z"
+        },
+        {
+          "version": "after",
+          "sha256": "3e700751f6965c6b3f4dc342171664807286f71b0f772ba3b94c63c8a741e826",
+          "elevation": 10.05046862721443,
+          "at": "2026-12-31T00:17:07.882Z"
+        }
+      ],
+      "review": {
+        "observation": "The teal entrance, projecting bay and fluted transom follow the street views. The dispensary, stock and shelving behind the notices are inferred."
+      }
+    }
+  }
+}

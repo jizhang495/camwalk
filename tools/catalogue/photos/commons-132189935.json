@@ -1,0 +1,94 @@
+{
+  "id": "commons-132189935",
+  "url": "https://commons.wikimedia.org/wiki/File:New_and_closed_shops,_Mill_Road_-_geograph.org.uk_-_4805786.jpg",
+  "page": 132189935,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4805786"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2015-11-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "7297c01651c6f9ddfaf73f0001f7693acf7aebfbc43012afdfd39ed620994b09",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/New_and_closed_shops%2C_Mill_Road_-_geograph.org.uk_-_4805786.jpg/960px-New_and_closed_shops%2C_Mill_Road_-_geograph.org.uk_-_4805786.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-06/arthur-rank-hospice-charity-shop-284": {
+      "name": "Arthur Rank Hospice Charity Shop, 222 Mill Road",
+      "targets": [
+        "w133144746"
+      ],
+      "cameraBlock": "B637",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "Only a narrow part of the charity shop is visible, at the far right of this 2015 view. The traffic signal hides part of the glass.",
+      "camera": {
+        "pos": [1914.832,723.874],
+        "view": [1906.154,728.843],
+        "heading": 240.20466102036897,
+        "pitch": 0.026,
+        "vfov": 44.51173159343615,
+        "zoom": 1.8750492140511053,
+        "viewSize": [960,720],
+        "eyeHeight": 1.68,
+        "eyeY": 12.563849864959716
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "43faf27e89afe1f860a995ff0c2f56f15e0a25ba15ba0b01499160469e6e59c0",
+          "elevation": 10.883849864959716,
+          "at": "2026-12-31T00:15:57.269Z"
+        },
+        {
+          "version": "after",
+          "sha256": "5638f1769ae5a93c1a04b75cb82168841fcea4ce505f668534b619daa0d0faa3",
+          "elevation": 10.883849864959716,
+          "at": "2026-12-31T00:12:33.961Z"
+        }
+      ],
+      "review": {
+        "observation": "The partial 2015 view establishes the charity shop on the corner. Lighter frames follow the 2023 view. Rail positions, gift cabinet and timber till are inferred."
+      }
+    },
+    "shop-windows-06/ecigwizard-286": {
+      "name": "Ecigwizard, 226 Mill Road",
+      "targets": [
+        "w133144749"
+      ],
+      "cameraBlock": "B637",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The black fascia and blue lettering are in the centre of the image, beside the former Simple shop.",
+      "camera": {
+        "pos": [1914.832,723.874],
+        "view": [1906.154,728.843],
+        "heading": 240.20466102036897,
+        "pitch": 0.026,
+        "vfov": 44.51173159343615,
+        "zoom": 1.8750492140511053,
+        "viewSize": [960,720],
+        "eyeHeight": 1.68,
+        "eyeY": 12.563849864959716
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "43faf27e89afe1f860a995ff0c2f56f15e0a25ba15ba0b01499160469e6e59c0",
+          "elevation": 10.883849864959716,
+          "at": "2026-12-31T00:15:57.271Z"
+        },
+        {
+          "version": "after",
+          "sha256": "5638f1769ae5a93c1a04b75cb82168841fcea4ce505f668534b619daa0d0faa3",
+          "elevation": 10.883849864959716,
+          "at": "2026-12-31T00:12:33.964Z"
+        }
+      ],
+      "review": {
+        "observation": "The black fascia and blue lettering follow the earlier Ecigwizard photograph. The counter, glass cases and rows of small boxes are inferred. The existing rail remains one bay farther west."
+      }
+    }
+  }
+}

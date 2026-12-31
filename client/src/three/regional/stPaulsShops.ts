@@ -3,6 +3,8 @@ import { band, quoins } from '../blocks/w40964578'
 import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
 import { length } from '../streetPlan'
+import { coopHills } from './hillsShopRooms'
+import { pokeStop } from './hillsTakeaways'
 import {
   arched,
   chimney,
@@ -55,45 +57,6 @@ const sidesOf = (
   )
 }
 
-/** Goods on shelves behind a sheet of glass. X runs from l to r, Y from b to t. */
-function display(k: Kit, l: number, r: number, b: number, t: number, seed: number) {
-  const w = r - l,
-    x = (l + r) / 2,
-    back = -0.5
-  flat(k, l, r, b, t, back, '#6d6a63')
-  sheet(
-    k,
-    [
-      [l, b, 0],
-      [r, b, 0],
-      [r, b, back],
-      [l, b, back],
-    ],
-    '#625f58'
-  )
-  for (const s of [-1, 1]) k.box(x + (s * w) / 2, (b + t) / 2, back / 2, 0.02, t - b, -back, '#625f58')
-  const tones = ['#5f7048', '#94814f', '#7f4a3c', '#4c6476', '#9a958a', '#5f4c3d']
-  for (let i = 0; i < 3; i++) {
-    const y = b + 0.12 + i * 0.52
-    k.box(x, y, back + 0.2, w - 0.12, 0.03, 0.34, '#8d8a83')
-    const n = Math.max(3, Math.round(w / 0.36))
-    for (let j = 0; j < n; j++) {
-      const high = 0.2 + (((i * 5 + j * 3 + seed) * 7) % 5) * 0.045
-      k.box(
-        x + ((j + 0.5) / n - 0.5) * (w - 0.2),
-        y + high / 2,
-        back + 0.22,
-        (w / n) * 0.72,
-        high,
-        0.2,
-        tones[(i * 2 + j + seed) % 6]
-      )
-    }
-  }
-  k.box(x, t - 0.08, back + 0.25, w * 0.8, 0.03, 0.08, '!#f3efe0')
-  flat(k, l, r, b, t, -0.03, 'plateGlass:#a1b7be')
-}
-
 /** Shopfront below a blank board. Panes are limits along the wall. */
 function shopfront(
   k: Kit,
@@ -106,26 +69,27 @@ function shopfront(
     panes: Vec2[]
     door?: number
     riser?: number
-    stock?: boolean
+    pane?: string
+    sliders?: number
     board?: Vec2
   }
 ) {
-  const { paint, frame = paint, panes, door, riser = 0.5, stock, board = [3.05, 3.75] } = shop
+  const { paint, frame = paint, panes, door, riser = 0.5, pane = glass, sliders, board = [3.05, 3.75] } = shop
   const head = board[0] - 0.1
   const holes = panes.map(([l, r]) => rect((l + r) / 2, riser, r - l, head - riser))
   if (door !== undefined) holes.push(rect(door, step, 1, head - step))
+  if (sliders !== undefined) holes.push(rect(sliders, step, 1.6, head - step))
   plate(k, rect(w / 2, base, w, board[0] - base), holes, 0, paint)
-  panes.forEach(([l, r], i) => {
-    if (stock) display(k, l, r, riser, head, i + 1)
-    else flat(k, l, r, riser, head, -0.12, glass)
+  for (const [l, r] of panes) {
+    flat(k, l, r, riser, head, sliders === undefined ? -0.12 : -0.03, pane)
     const n = Math.max(1, Math.round((r - l) / 1.25))
     for (let j = 0; j <= n; j++)
       k.box(l + ((r - l) * j) / n, (riser + head) / 2, -0.02, 0.06, head - riser, 0.12, frame)
     for (const y of [riser, head]) k.box((l + r) / 2, y, 0, r - l + 0.06, 0.07, 0.16, frame)
-    if (!stock) k.box((l + r) / 2, 2.35, -0.02, r - l, 0.05, 0.1, frame)
-  })
+    if (sliders === undefined) k.box((l + r) / 2, 2.35, -0.02, r - l, 0.05, 0.1, frame)
+  }
   if (door !== undefined) {
-    flat(k, door - 0.5, door + 0.5, step, head, -0.14, glass)
+    flat(k, door - 0.5, door + 0.5, step, head, -0.14, pane)
     k.box(door, step + 0.4, -0.1, 0.86, 0.72, 0.06, paint)
     for (const s of [-1, 1]) k.box(door + s * 0.45, (step + head) / 2, -0.08, 0.1, head - step, 0.1, paint)
     for (const y of [step + 2.12, head - 0.04]) k.box(door, y, -0.08, 1, 0.09, 0.1, paint)
@@ -210,6 +174,7 @@ function corner(k: Kit, site: Feature, south: boolean) {
   // Rounded corner, flank, second flank of No. 19, rear and front, by edge
   const [turn, flank, back, rear, front] = south ? [0, 1, 2, 3, 5] : [3, 2, -1, 1, 4]
   const paint = south ? green : 'enamel:#4a3f3c'
+  const pane = south ? 'plateGlass:#adc2bf' : glass
   sidesOf(k, site, eaves, (i, w, base, step) => {
     if (i === front) {
       const panes: Vec2[] = south
@@ -221,7 +186,8 @@ function corner(k: Kit, site: Feature, south: boolean) {
             [0.3, 2.6],
             [2.9, w - 0.35],
           ]
-      shopfront(k, w, base, step(1), { paint, panes })
+      shopfront(k, w, base, step(1), { paint, panes, pane })
+      if (south) k.at(0, step(3) + 0.03, 0, 0, () => pokeStop(k))
       if (south)
         k.sign(w / 2, 3.4, 0.125, 2.4, 0.42, 'Poke Stop', '#24382f', '#efe9d6', 0, {
           border: false,
@@ -231,13 +197,13 @@ function corner(k: Kit, site: Feature, south: boolean) {
         })
       upper(k, w, [w * 0.25, w * 0.75])
     } else if (i === turn) {
-      shopfront(k, w, base, step(w / 2), { paint, panes: [], door: w / 2 })
+      shopfront(k, w, base, step(w / 2), { paint, panes: [], door: w / 2, pane })
       upper(k, w, [w / 2])
     } else if (i === flank) {
       // The shop turns the corner for one window. Brick follows.
       const near = south ? [0, 3.9] : [w - 3.4, w]
       k.at(near[0], 0, 0, 0, () =>
-        shopfront(k, near[1] - near[0], base, 0, { paint, panes: [[0.3, near[1] - near[0] - 0.3]] })
+        shopfront(k, near[1] - near[0], base, 0, { paint, panes: [[0.3, near[1] - near[0] - 0.3]], pane })
       )
       const [l, r] = south ? [near[1], w] : [0, near[0]],
         door = south ? 6.4 : 5.4,
@@ -361,7 +327,8 @@ function coop(k: Kit, site: Feature) {
         frame: mullion,
         riser: 0.35,
         board: [3, 3.85],
-        stock: true,
+        pane: 'plateGlass:#a1b7be',
+        sliders: 6.62,
         panes: [
           [0.5, 3],
           [3.3, 5.75],
@@ -371,8 +338,12 @@ function coop(k: Kit, site: Feature) {
       })
       // Sliding doors
       const y = step(6.6)
-      k.box(6.62, (y + 2.9) / 2, 0.01, 1.6, 2.9 - y, 0.04, mullion)
-      for (const s of [-1, 1]) k.box(6.62 + s * 0.38, y + 1.15, 0.035, 0.68, 2.1, 0.02, glass)
+      k.at(0, y, 0, 0, () => coopHills(k, w, 3.065 - y))
+      flat(k, 5.82, 7.42, y, 2.9, 0.01, 'plateGlass:#a1b7be')
+      for (const x of [5.86, 6.62, 7.38]) k.box(x, y + 1.15, 0.035, 0.08, 2.3, 0.047, mullion)
+      for (const v of [0.05, 2.25]) k.box(6.62, y + v, 0.035, 1.6, 0.1, 0.047, mullion)
+      k.box(6.62, (y + 5.2) / 2, 0.014, 1.6, 0.6 - y, 0.04, mullion)
+      k.sign(8.458, 3.411, 0.146, 2.76, 0.196, 'Welcome to Hills Road’s Co-op', 'transparent', white)
       k.box(w / 2, 3.16, 0.13, w - 0.2, 0.07, 0.02, '#2f97a8')
       k.box(9.4, 3.55, 0.125, 1.8, 0.4, 0.02, '#565962')
       wall(k, [0, w, 3.85, top], cream, [
@@ -416,6 +387,7 @@ function coop(k: Kit, site: Feature) {
         [
           { ring: rect(door, y, 1, 2.1), frame: white, glass: 'matte:#3d4247', deep: 0.12 },
           plain(4.8, 1, 1.1, 1.5),
+          { ring: rect(w - 1.6, 0.6, 2.2, 2.2), frame: grey, glass: 'plateGlass:#a1b7be', deep: 0.05 },
           ...[1.2, 3.4, 5.6].map((x) => plain(x, 4, 1, 1.5)),
           ...[4.75, 7.6].flatMap((v) => [9.3, 13].map((x) => segment(x, v, v > 5 ? 1.7 : 1.95))),
         ]
@@ -423,8 +395,9 @@ function coop(k: Kit, site: Feature) {
       for (const v of [4.75, 7.6]) for (const x of [9.3, 13]) ledge(x, v)
       // The shopfront turns the corner.
       k.box(w - 1.6, 3.42, 0.06, 3.2, 0.85, 0.12, grey)
-      k.box(w - 1.6, (base + 3) / 2, 0.02, 3.2, 3 - base, 0.05, grey)
-      flat(k, w - 2.7, w - 0.5, 0.6, 2.8, 0.05, glass)
+      for (const s of [-1, 1]) k.box(w - 1.6 + 1.35 * s, (base + 3) / 2, 0.02, 0.5, 3 - base, 0.05, grey)
+      k.box(w - 1.6, (base + 0.6) / 2, 0.02, 2.2, 0.6 - base, 0.05, grey)
+      k.box(w - 1.6, 2.9, 0.02, 2.2, 0.2, 0.05, grey)
       quoins(k, w, -1, [3.9, 9.6], 'paintedStock:#d2c7ab')
       k.box(joint - 0.1, 3, 0.06, 0.09, 6, 0.09, 'metal:#33363a')
       return

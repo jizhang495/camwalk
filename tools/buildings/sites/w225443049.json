@@ -1,0 +1,22 @@
+{
+  "assessment": { "interior": "partial" },
+  "photoViews": [
+    "commons-121351118#shop-windows-06/tawa-bites-453"
+  ],
+  "frontages": [
+    {
+      "name": "Tawa Bites",
+      "address": "48 Hills Road",
+      "source": "https://cambridgefoodies.me.uk/2023/06/14/tawa-bites-hills-road/"
+    },
+    {
+      "name": "GFT Davies & Co.",
+      "address": "50 Hills Road",
+      "source": "https://www.nhs.uk/services/pharmacy/gft-davies-and-co/XFRH66"
+    }
+  ],
+  "issues": [
+    "Tawa Bites — The 2013 photo shows an earlier tenant under the dark awning next to the pharmacy. A 2023 review describes a small restaurant with marble tables. The sweet case, griddle and seating positions are estimates.",
+    "GFT Davies & Co. — The pharmacy listing confirms the location. The dispensary counter, cross, waiting seat and runs of toiletries behind the blue frontage are inferred."
+  ]
+}

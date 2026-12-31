@@ -1,0 +1,56 @@
+{
+  "id": "commons-149281238",
+  "url": "https://commons.wikimedia.org/wiki/File:Hilary%27s_Greengrocers_and_Catharine_Street_-_geograph.org.uk_-_6422666.jpg",
+  "page": 149281238,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6422666"
+  ],
+  "photographer": "John Sutton",
+  "date": "2020-03-24",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "bf186fc8fd4895d851b8084bdeef6d0586879b408f7885a4c381fe04cf7ade07",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Hilary%27s_Greengrocers_and_Catharine_Street_-_geograph.org.uk_-_6422666.jpg/960px-Hilary%27s_Greengrocers_and_Catharine_Street_-_geograph.org.uk_-_6422666.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "shop-windows-06/hilarys-348": {
+      "name": "Hilary’s, 175A Mill Road",
+      "targets": [
+        "w133641320"
+      ],
+      "cameraBlock": "B659",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The greengrocer at the corner of Catharine Street in March 2020. Three rows of produce sit under the deep green awning. Strong shade hides the rear of the shop.",
+      "camera": {
+        "pos": [1880.879,716.797],
+        "view": [1882.357,708.294],
+        "heading": 9.860688227034643,
+        "pitch": 0.0712,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [960,960],
+        "eyeHeight": 1.68,
+        "eyeY": 12.447737567663193
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fd04c0d12765e86116e1cc2be15f1491f40e996edbb3906acbb547a49504794a",
+          "elevation": 10.767737567663193,
+          "at": "2026-12-31T00:07:41.251Z"
+        },
+        {
+          "version": "after",
+          "sha256": "ee84c72fb26ee89255340d235d9c925b03ae6bdd33037c2919ac12be715dee02",
+          "elevation": 10.767737567663193,
+          "at": "2026-12-31T00:11:17.490Z"
+        }
+      ],
+      "review": {
+        "observation": "The green awning, fruit signs, brick return, pair of rooflights and arched lettering follow John Sutton’s 2020 and 2026 photos. The stepped trestles sit inside the closed glass to keep the pavement clear. The scales and rear shelving are inferred."
+      }
+    }
+  }
+}

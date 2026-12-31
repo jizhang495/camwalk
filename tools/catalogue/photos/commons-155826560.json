@@ -1,0 +1,57 @@
+{
+  "id": "commons-155826560",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_Bee_-_Green_Street_-_geograph.org.uk_-_7023902.jpg",
+  "page": 155826560,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7023902"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2021-10-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "967cb28718129f445b19e6fe9dd639091dea0cf1ee6e65825cb0de1760af83e6",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Cambridge_Bee_-_Green_Street_-_geograph.org.uk_-_7023902.jpg/960px-Cambridge_Bee_-_Green_Street_-_geograph.org.uk_-_7023902.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-06/cloud-co-128": {
+      "name": "Cloud & Co, 14 Green Street",
+      "targets": [
+        "w1288648570"
+      ],
+      "cameraBlock": "B495",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "No. 14 is the recessed white door to the right of the downpipe. The plant shop occupies the wider window at the left. This 2021 view does not show the salon interior.",
+      "camera": {
+        "pos": [103.237,-287.986],
+        "view": [99.349,-292.652],
+        "heading": 320.1968446164573,
+        "pitch": 0.0261,
+        "vfov": 55.25694819254068,
+        "zoom": 1.4659862372381411,
+        "viewSize": [960,720],
+        "eyeHeight": 1.68,
+        "eyeY": 6.09731882739067
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "363cdfd7cd7b9fbcda5b42d1053b2cf9575afc9dce0013aa0c6528c557ce1ef0",
+          "elevation": 4.4173188273906705,
+          "at": "2026-12-31T00:07:00.423Z"
+        },
+        {
+          "version": "after",
+          "sha256": "47816e323838378c6e2dcf90e25160eb5b601f6d2d5b7c30938679ff9c88360e",
+          "elevation": 4.4173188273906705,
+          "at": "2026-12-31T00:10:41.094Z"
+        }
+      ],
+      "review": {
+        "observation": "The white recessed No. 14 door beside the downpipe appears in the 2021 photograph before the salon tenancy. The display faces the lane around the banded brick corner. Cloud & Co shows three wash chairs beneath a lit arch. The placement, finishes and styling stations are estimates."
+      }
+    }
+  }
+}

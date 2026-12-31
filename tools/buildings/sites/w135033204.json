@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "The Grill Peri Peri",
@@ -12,7 +13,11 @@
     "The operator identifies No. 52 at https://thegrillperiperi.co.uk/locations. The 25 November 2026 map entry reverses the word order at https://www.openstreetmap.org/node/9856902387.",
     "David Betts’ 2014 view at https://capturingcambridge.org/mill-road-area/mill-road/52-mill-road/ and the 2 July 2021 survey at https://capturingcambridge.org/wp-content/uploads/2023/12/Mill-Road-South-Side.pdf#page=78 help separate the older shop joinery from the present signs.",
     "The 15 May 2026 view of No. 50 at https://cambridgefoodies.me.uk/2026/05/15/big-grill-mediterranean-opens-on-mill-road/ shows the 52A number plate and service lines on the passage wall. The plate is decorative. No further entrance is modelled.",
-    "The 6.43 m parapet and joinery dimensions are estimates. Lettering, printed offers and the dining room are approximations. The passage and service side lack measured elevations."
+    "The 6.43 m parapet and joinery dimensions are estimates. Lettering, printed offers and the dining room are approximations. The passage and service side lack measured elevations.",
+    "The Grill Peri Peri — The four display panes, posters and pink Happy Eats sign follow the February 2024 views. The depth of the orange lattice counter and position of the food prep area are inferred."
   ],
-  "lastVerified": "2026-12-18"
+  "lastVerified": "2026-12-18",
+  "photoViews": [
+    "ref-5ce179979c18d08d#shop-windows-06/the-grill-peri-peri-312"
+  ]
 }

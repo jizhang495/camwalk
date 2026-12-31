@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Spring Restaurant",
@@ -9,10 +10,12 @@
   ],
   "issues": [
     "The 9 January 2025 design statement describes the setback bays and retained extract. The proposed works do not confirm the present paintwork or continued trading. https://docs.planning.org.uk/20250313/179/SSRHKZDXI9X00/ujz649uy6elzr4ke.pdf#page=2",
-    "The three plots share an estimated 2.66 m upper setback and 5.39 m eaves under a 7.48 m ridge, informed by the local EA surface. Stack depths, rear joinery, lettering, seasonal paper decorations and table layout are approximate. The movable pavement board is omitted."
+    "The three plots share an estimated 2.66 m upper setback and 5.39 m eaves under a 7.48 m ridge, informed by the local EA surface. Stack depths, rear joinery, lettering, seasonal paper decorations and table layout are approximate. The movable pavement board is omitted.",
+    "Spring Restaurant — The red door, paper decorations, window menus, banquette and lamps follow the 2019 photograph. The tables, timber dado and service area behind them are inferred."
   ],
   "lastVerified": "2026-12-29",
   "photoViews": [
+    "commons-151157248#shop-windows-06/spring-restaurant-320",
     "commons-151157248#streets-n/nu05",
     "commons-151157248#streets-n/nu05-4x"
   ]

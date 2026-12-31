@@ -1,8 +1,20 @@
 {
+  "assessment": { "interior": "partial" },
   "photoViews": [
     "commons-125542010#entrances/en-green-4x",
     "commons-125542010#entrances/en03",
     "commons-125542010#frontages/fr-green",
-    "commons-125542010#frontages/fr-green-4x"
+    "commons-125542010#frontages/fr-green-4x",
+    "ref-d435fafa947bab44#shop-windows-06/harriet-kelsall-123"
+  ],
+  "frontages": [
+    {
+      "name": "Harriet Kelsall",
+      "address": "6-7 Green Street",
+      "source": "https://images.hkjewellery.co.uk/media/2901/hkjewellery-cambridge-design-studio.jpg"
+    }
+  ],
+  "issues": [
+    "Harriet Kelsall — The leaded transom and projecting case remain beside the separate passage. Lit necklace stands, jewellery counters and the consultation area are approximate."
   ]
 }

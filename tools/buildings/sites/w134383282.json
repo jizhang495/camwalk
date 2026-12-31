@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Soleá",
@@ -9,6 +10,10 @@
   ],
   "issues": [
     "Heights are scaled from the photographs and agree with the 2019 height survey, which also gives the rear wing and its ridge.",
-    "The walls and windows towards Caroline Place, the furniture behind the glass and the extent of the planter to the south and west are estimates."
+    "The walls and windows towards Caroline Place, the furniture behind the glass and the extent of the planter to the south and west are estimates.",
+    "Soleá — The mauve bays, olive sprig fascia and side hatch follow the January 2026 frontage. The arrangement of tables, coloured ceramics, lamps, prints and wine shelves is inferred."
+  ],
+  "photoViews": [
+    "ref-f89ac33a36cdfad0#shop-windows-06/solea-365"
   ]
 }

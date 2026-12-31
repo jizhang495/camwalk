@@ -1,0 +1,57 @@
+{
+  "id": "commons-152921262",
+  "url": "https://commons.wikimedia.org/wiki/File:Jiamart_-_geograph.org.uk_-_6744063.jpg",
+  "page": 152921262,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6744063"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2019-11-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "88635f010f6c46aaeb4e3ac06b735fd08b1b8cf2384b60289b3144efb4aabdd3",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Jiamart_-_geograph.org.uk_-_6744063.jpg/960px-Jiamart_-_geograph.org.uk_-_6744063.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "shop-windows-06/jiamart-471": {
+      "name": "Jiamart, 67–69 Regent Street",
+      "targets": [
+        "w137151158"
+      ],
+      "cameraBlock": "B604",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [596.575,379.416],
+        "view": [602.056,376.112],
+        "heading": 58.918019367348165,
+        "pitch": 0.043,
+        "vfov": 56.05286221422311,
+        "zoom": 1.441527532385373,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.594353138506413
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f76eb198d3f913a05eb01217ae5a16b68c351304e6c828e9cecdfb7ec687c1ef",
+          "elevation": 6.914353138506414,
+          "at": "2026-12-31T00:04:35.573Z"
+        },
+        {
+          "version": "after",
+          "sha256": "5321b85e55de88021dcd0366643afd37ca3c5c13d8c9a6cfb5e4a2da3a6e8610",
+          "elevation": 6.914353138506414,
+          "at": "2026-12-31T00:13:31.479Z"
+        }
+      ],
+      "review": {
+        "observation": "The Essex House grocery window shows stocked wooden shelving, chilled drinks and a checkout. The adjacent tea counter at 67 in w137151161 follows the earlier model. The extent of each tenancy is uncertain."
+      }
+    }
+  }
+}

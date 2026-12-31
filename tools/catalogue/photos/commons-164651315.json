@@ -1,0 +1,55 @@
+{
+  "id": "commons-164651315",
+  "url": "https://commons.wikimedia.org/wiki/File:Mill_Rd_-_geograph.org.uk_-_7640091.jpg",
+  "page": 164651315,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7640091"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2023-03-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "6537fb2b435c2f436b24d6ad430cc61174a0b7cda077c4bf9fbaffb3976547d6",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/da/Mill_Rd_-_geograph.org.uk_-_7640091.jpg/960px-Mill_Rd_-_geograph.org.uk_-_7640091.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "shop-windows-06/zidans-piri-piri-272": {
+      "name": "Zidan’s Piri Piri, 214–216 Mill Road",
+      "targets": [
+        "w133146409"
+      ],
+      "cameraBlock": "B631",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The orange fascia and shutter between Londis and Limoncello predate the current display. Two vehicles hide the lower frontage.",
+      "camera": {
+        "pos": [1840.205,695.267],
+        "view": [1848.316,701.115],
+        "heading": 125.79145959366161,
+        "pitch": -0.0053,
+        "vfov": 24.933123585247394,
+        "zoom": 3.47077292920393,
+        "viewSize": [960,641],
+        "eyeHeight": 1.68,
+        "eyeY": 12.255137245078473
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "46b934a8c6b0220d8d0f8865fc25ebeb89a11dcc3e2b0c32c8b5f4948ed6eb18",
+          "elevation": 10.575137245078473,
+          "at": "2026-12-31T00:07:38.554Z"
+        },
+        {
+          "version": "after",
+          "sha256": "0abe8debf53e19ca6d56614ad320d9176936bac09c3713b89492e40e844e6a51",
+          "elevation": 10.575137245078473,
+          "at": "2026-12-31T00:11:15.844Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2023 photograph shows an earlier orange fascia and shutter between Londis and Limoncello. The red Zidan’s board, booth seating, sauce bottles, grill and menu boards are estimates for the later tenant. Both existing doors look down the same aisle."
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "ref-8ea3910b356c841e",
+  "url": "https://cambridgefoodies.me.uk/2023/04/10/tawa-cambridge/",
+  "views": {
+    "shop-windows-06/tawa-kitchen-559": {
+      "name": "Tawa Kitchen, Unit 52, 50–60 Station Road",
+      "targets": [
+        "w731796259"
+      ],
+      "cameraBlock": "B709-U1",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The 2023 article includes an interior view. The inspection camera is outside the building.",
+      "camera": {
+        "pos": [1254.83,1107.718],
+        "view": [1248.419,1109.385],
+        "heading": 255.42461183864975,
+        "pitch": 0.04,
+        "vfov": 69.8522490978469,
+        "zoom": 1.0988693484577023,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 10.721199692726142
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "85ea0b7afa553bd4e634137100b5f2f7658011bf5fbdc1b82143e6be4647d5eb",
+          "elevation": 9.041199692726142,
+          "at": "2026-12-31T00:16:03.204Z"
+        },
+        {
+          "version": "after",
+          "sha256": "810a41a803d18996530a598e8ebd5a6dde71ce8e3020dfecaf54e3e93d2b3d6d",
+          "elevation": 9.041199692726142,
+          "at": "2026-12-31T00:12:55.209Z"
+        }
+      ],
+      "review": {
+        "observation": "White tables, grey seating, globe lights and a peacock motif follow the 2023 interior views. The southern pair of Mill Park windows, counter and kitchen layout are inferred."
+      }
+    }
+  }
+}

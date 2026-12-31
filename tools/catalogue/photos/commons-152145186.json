@@ -1,0 +1,55 @@
+{
+  "id": "commons-152145186",
+  "url": "https://commons.wikimedia.org/wiki/File:Little_Seoul_-_geograph.org.uk_-_6654733.jpg",
+  "page": 152145186,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6654733"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2019-04-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "shop-windows-06/little-seoul-498": {
+      "name": "Little Seoul, 108 Regent Street",
+      "targets": [
+        "w191546265"
+      ],
+      "cameraBlock": "B600-04",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The 2019 image of Little Seoul is a separate view of the frontage. It does not establish the present shop layout.",
+      "camera": {
+        "pos": [654.223,496.638],
+        "view": [650.337,499.319],
+        "heading": 235.39772070683364,
+        "pitch": 0.031,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.43
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f654d54d23a3adcb41365ff9f59a1e5ff8a2b2150565fc8373b6ecf3bd8a0bcd",
+          "elevation": 6.75,
+          "at": "2026-12-31T00:04:14.097Z"
+        },
+        {
+          "version": "after",
+          "sha256": "430446f79465fd42592eca35c09d94918b8b4627697bb14e1b9195eb914b36ab",
+          "elevation": 6.75,
+          "at": "2026-12-31T00:13:14.021Z"
+        }
+      ],
+      "review": {
+        "observation": "The restaurant is downstairs. The red entrance shows an estimated landing and descending handrail beside a food display. The private door stays separate and the basement dining room is out of sight."
+      }
+    }
+  }
+}

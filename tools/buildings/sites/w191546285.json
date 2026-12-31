@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Mandela House",
@@ -26,12 +27,21 @@
       "name": "Mandela House, south-east of Hobson House",
       "source": "https://archaeologydataservice.ac.uk/archiveDS/archiveDownload?t=arch-1124-1%2Fdissemination%2Fpdf%2Fpreconst1-387729_1.pdf#page=5",
       "windows": "The archaeological survey of Hobson House places the council offices on its south-east side and dates them to 1934."
+    },
+    {
+      "name": "Cambridge City Council",
+      "address": "4 Regent Street",
+      "source": "https://www.geograph.org.uk/photo/6025067"
     }
   ],
   "issues": [
     "Window and fascia heights are estimated against the surveyed parapet at 11.1 m.",
     "The rear, the light wells and the plant room finish are estimates. No photograph of them was found.",
-    "The cash machine was last seen in photographs of about 2018 to 2020."
+    "The cash machine was last seen in photographs of about 2018 to 2020.",
+    "Cambridge City Council — The curved sign, blue entrance screen and cash machine follow the Mandela House survey. The advice desks, leaflets, kiosks and waiting seats are an estimated arrangement."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-26",
+  "photoViews": [
+    "commons-143123265#shop-windows-06/cambridge-city-council-484"
+  ]
 }

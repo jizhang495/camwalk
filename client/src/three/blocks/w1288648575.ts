@@ -1,4 +1,5 @@
 import type { BuildingDetail } from './types'
+import { gifts } from './greenSouthDisplays'
 import { front, upper, soot, display, fascia, door, cream } from '../GreenSouth'
 
 // https://www.40greenstreet.com/
@@ -11,14 +12,20 @@ export default {
   view: [153.28, -323.79, 156.28, -318.86, 3.18],
   wall: soot,
 
+  shopOpenings: [{ from: [159.34, -320.77], to: [153.23, -316.94], span: [0.25, 0.94], head: 2.672 }],
   facade(k, face) {
     const { w } = face
     if (!front(face)) return false
     upper(k, face, [-0.334, 0.049, 0.318])
     const paint = '#373943',
       frame = '#5a5540',
-      room = 'shopWindow:#d3a576'
-    k.box(0, 1.717, 0.02, w, 3.409, 0.055, 'plaster:#efebe3')
+      room = 'plateGlass:#b6a586'
+    const render = 'plaster:#efebe3'
+    k.box(0, 3.046, 0.02, w, 0.751, 0.055, render)
+    k.box(-2.72, 1.341, 0.02, 1.772, 2.681, 0.055, render)
+    k.box(3.389, 1.341, 0.02, 0.434, 2.681, 0.055, render)
+    k.box(0, -0.068, -0.019, w, 0.244, 0.202, '#716256')
+    gifts(k)
     k.box(-2.581, 1.351, 0.081, 1.451, 2.69, 0.082, '#6c9988')
     for (const s of [-1, 1]) {
       const x = -2.581 + s * 0.304

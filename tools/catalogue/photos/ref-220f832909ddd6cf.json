@@ -1,0 +1,46 @@
+{
+  "id": "ref-220f832909ddd6cf",
+  "url": "https://capturingcambridge.org/mill-road-area/mill-road/262-mill-road/",
+  "date": "2021-08-30",
+  "views": {
+    "shop-windows-06/the-childrens-society-293": {
+      "name": "The Children’s Society, 258 Mill Road",
+      "targets": [
+        "w129695128"
+      ],
+      "cameraBlock": "B673",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The linked page contains photographic context for this site. The camera is a separate street inspection and the room behind the glass is estimated.",
+      "camera": {
+        "pos": [1981.345,758.582],
+        "view": [1981.491,762.848],
+        "heading": 178.03986870915435,
+        "pitch": 0.037,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 12.277115109079087
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a3f73e16b64b52055f032bb7765710d14a95f5eec97f229dfedf65f038a45221",
+          "elevation": 10.597115109079088,
+          "at": "2026-12-31T00:03:31.498Z"
+        },
+        {
+          "version": "after",
+          "sha256": "e46a8e05b905b645cb2c81e21edef4e0427c802e2ea6a28fa772a4d9d842c107",
+          "elevation": 10.597115109079088,
+          "at": "2026-12-31T00:12:40.218Z"
+        }
+      ],
+      "review": {
+        "observation": "The white split windows and paired door follow the 2021 view. The rail, toys, bookcase and second-hand clothing display are inferred."
+      }
+    }
+  }
+}

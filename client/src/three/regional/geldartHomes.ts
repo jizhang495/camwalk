@@ -15,6 +15,7 @@ import {
   type Door,
   type Light,
 } from './geldartParts'
+import { mbHair, ohayo } from './millBridgeDisplays'
 import type { Place } from './placePainters'
 import { pitched, sheet, threshold, walls, type P3 } from './placeParts'
 
@@ -126,14 +127,16 @@ function sushiBox(k: Kit, site: Feature) {
     const l = -w / 2,
       r = w / 2,
       door = l + 0.72,
-      window = 0.72
+      window = 0.72,
+      floor = ground(k, site, face)(door) + 0.09
+    k.at(0, floor, 0, 0, () => ohayo(k, w, 2.93 - floor))
     facade(
       k,
       [l, r],
       [base, top],
       render,
-      [{ x: window, sill: 0.9, w: 1.8, h: 1.75, head: '', casement: '#2b2e30', lights: 1 }],
-      [{ x: door, w: 0.85, h: 2.35, paint: '#1d1f21', glazed: true, head: '' }],
+      [{ x: window, sill: 0.9, w: 1.8, h: 1.75, head: '', casement: '#2b2e30', lights: 1, clear: true }],
+      [{ x: door, w: 0.85, h: 2.35, paint: '#1d1f21', glazed: 'clear', head: '' }],
       ground(k, site, face)
     )
     k.box((door + 0.45 + r) / 2, 0.3, 0.012, r - door - 0.45, 0.52, 0.04, plinth)
@@ -333,6 +336,7 @@ function hairdresser(k: Kit, site: Feature) {
     lights,
     head: '',
     casement: trim,
+    clear: sill < head,
   })
   walls(k, site, eaves, (face, base, i) => {
     const { w } = face,
@@ -351,7 +355,12 @@ function hairdresser(k: Kit, site: Feature) {
     const pier = i ? r - 0.18 : l + 0.18
     k.box(pier, (base + head) / 2, -0.18, 0.36, head - base, 0.36, modern)
     if (!i) return
+    k.at(0, base + 0.1, 0, 0, () => mbHair(k, w, head - base - 0.1, cut))
     k.box(-0.15, 3.35, 0.03, 1.35, 1.2, 0.06, '#17181a')
+    k.sign(-0.15, 3.35, 0.063, 1.13, 0.81, 'MB', '#17181a', '#f0ede6', 0, {
+      font: 'Georgia,serif',
+      border: false,
+    })
     k.box(0.75, 2.62, 0.02, 1.1, 0.16, 0.03, '#efece2')
     k.sign(0.75, 2.62, 0.037, 1.06, 0.13, '157 MILL ROAD', '#efece2', '#23262a', 0, {
       font: 'Arial,sans-serif',
@@ -359,9 +368,15 @@ function hairdresser(k: Kit, site: Feature) {
       border: false,
     })
     k.at(r - cut / 2, 0, -cut, 0, () => {
-      patch(k, [-cut / 2, cut / 2], [base, head], modern)
-      k.box(0, base + 1.2, 0.04, 0.96, 2.3, 0.06, trim)
-      k.box(0, base + 1.3, 0.075, 0.74, 1.9, 0.02, glass)
+      for (const s of [-1, 1]) {
+        k.box(s * (cut / 4 + 0.24), (base + head) / 2, -0.05, cut / 2 - 0.48, head - base, 0.1, modern)
+        k.box(s * 0.425, base + 1.2, 0.04, 0.11, 2.3, 0.06, trim)
+      }
+      k.box(0, base + 0.2, 0.04, 0.74, 0.3, 0.06, trim)
+      k.box(0, base + 2.3, 0.04, 0.74, 0.1, 0.06, trim)
+      k.box(0, (head + base + 2.35) / 2, -0.05, 0.96, head - base - 2.35, 0.1, modern)
+      patch(k, [-0.37, 0.37], [base + 0.35, base + 2.25], 'plateGlass:#a1b7be', 0.04)
+      k.box(0.415, base + 1.22, 0.102, 0.036, 0.324, 0.066, 'metal:#b9b4a6')
       sheet(
         k,
         [

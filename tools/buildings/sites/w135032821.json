@@ -1,0 +1,13 @@
+{
+  "assessment": { "interior": "partial" },
+  "frontages": [
+    {
+      "name": "Ocean Supermarket",
+      "address": "58 Mill Road",
+      "source": "https://ocean-supermarket-1.wheree.com/"
+    }
+  ],
+  "issues": [
+    "Ocean Supermarket — The existing two bays share one supermarket. A produce display, packet aisles and chilled wall cases are a reconstruction with estimated positions and finishes. The fascia lettering is an estimate."
+  ]
+}

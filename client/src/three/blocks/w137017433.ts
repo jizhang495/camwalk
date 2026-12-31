@@ -1,4 +1,8 @@
+import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
+import { panel } from '../wallPanel'
+import { roseDisplay, roseRoom } from './roseCrescentDisplays'
+import type { ShopOpening } from './shopBacking'
 import type { BuildingDetail } from './types'
 
 // St Michael's Court forms the whole inside of the bend. Its stair oriels
@@ -9,6 +13,7 @@ const limestone = 'stone:#e2d3b9'
 const honey = 'stone:#caba9f'
 const shadow = 'stone:#ad9b83'
 const lead = 'metal:#464444'
+const pane = 'plateGlass:#a3bbc1'
 const gilt = 'metal:#d3a55b'
 const ink = '#19181a'
 const ivory = '#fff4db'
@@ -49,9 +54,27 @@ function college(k: Kit, w: number, h: number, bays: number, oriel = -1) {
   }
 }
 
-function portal(k: Kit, frame: string) {
-  k.box(0, 1.083, 0.053, 1.23, 2.166, 0.091, 'glass:#55493f')
-  k.cyl(0, 2.16, 0.053, 0.613, 0.613, 0.091, 'glass:#50443a', 24, Math.PI / 2)
+// Keep both college stair doors shut against the masonry. The shops have
+// clear fanlights beneath the same stone arches.
+function portal(k: Kit, frame: string, shop = false) {
+  if (shop) {
+    panel(k, 0, 1.14, 0.087, 1.18, 2.05, pane)
+    k.box(0, 0.011, -0.11, 1.18, 0.181, 0.212, shadow)
+    for (let i = 0; i < 12; i++) {
+      const a = (i * Math.PI) / 12
+      const b = ((i + 1) * Math.PI) / 12
+      const x = -0.59 * Math.cos(a),
+        y = 2.16 + 0.61 * Math.sin(a)
+      const u = -0.59 * Math.cos(b),
+        v = 2.16 + 0.61 * Math.sin(b)
+      k.tri([0, 2.16, 0.087], [u, v, 0.087], [x, y, 0.087], pane)
+      k.tri([x, y, 0], [u, v, 0], [u, 2.79, 0], limestone)
+      k.tri([x, y, 0], [u, 2.79, 0], [x, 2.79, 0], limestone)
+    }
+  } else {
+    k.box(0, 1.083, 0.053, 1.23, 2.166, 0.091, 'glass:#55493f')
+    k.cyl(0, 2.16, 0.053, 0.613, 0.613, 0.091, 'glass:#50443a', 24, Math.PI / 2)
+  }
   for (const s of sides) {
     k.box(s * 0.724, 1.08, 0.128, 0.23, 2.16, 0.276, limestone)
     k.box(s * 0.581, 1.08, 0.122, 0.07, 2.16, 0.062, frame)
@@ -104,45 +127,34 @@ const units = [
   ['The Little Gift Shop', 'ON THE CORNER', '#24414a', ivory],
 ]
 
-function display(k: Kit, w: number, unit: number) {
-  const colours = ['#ed6322', '#cf3332', '#72a79d', '#f4cf6a', '#eee2c9', '#8377a1']
-  const n = Math.max(2, Math.floor(w / (unit === 3 ? 0.52 : 0.33)))
-  for (let row = 0; row < 3; row++) {
-    const y = 0.617 + row * 0.466
-    k.box(0, y - 0.021, 0.235, w, 0.042, 0.33, unit >= 5 ? '#71412d' : ivory)
-    for (let i = 0; i < n; i++) {
-      const x = ((i + 0.5) / n - 0.5) * w
-      const tint = colours[(row * 2 + i) % colours.length]
-      if (unit === 3) {
-        k.cyl(x, y + 0.08, 0.247, 0.157, 0.138, 0.16, tint)
-        k.cyl(x, y + 0.181, 0.247, 0.128, 0.168, 0.044, tint)
-        k.cyl(x, y + 0.22, 0.247, 0.035, 0.029, 0.034, ink)
-        for (const s of sides) k.box(x + s * 0.168, y + 0.142, 0.247, 0.088, 0.028, 0.114, tint)
-      } else if (unit === 0) {
-        k.cyl(x, y + 0.051, 0.262, 0.112, 0.107, 0.102, i % 2 ? '#c98959' : '#663c30')
-        k.ball(x, y + 0.105, 0.262, 0.111, 0.063, 0.109, row ? ivory : tint)
-        k.ball(x, y + 0.172, 0.262, 0.039, 0.045, 0.041, '#be253b')
-      } else if (unit >= 5 || (unit === 2 && i % 2)) {
-        k.box(x, y + 0.117, 0.242, 0.266, 0.234, 0.182, unit === 2 ? ivory : tint)
-        k.box(x, y + 0.117, 0.336, 0.043, 0.234, 0.012, unit === 2 ? ink : gilt)
-        k.box(x, y + 0.142, 0.337, 0.266, 0.035, 0.012, unit === 2 ? ink : gilt)
-      } else {
-        const h = 0.17 + 0.061 * ((i + row) % 3)
-        k.cyl(x, y + h / 2, 0.247, 0.078, 0.078, h, unit === 1 ? tint : '#dbb672')
-        k.box(x, y + h / 2, 0.322, 0.114, 0.106, 0.022, ivory)
-        if (unit === 4) {
-          for (const d of [-0.053, 0, 0.053]) k.rod(x, y + h, 0.247, x + d, y + h + 0.146, 0.247, 0.006, ink)
-        } else k.cyl(x, y + h + 0.03, 0.247, 0.04, 0.04, 0.06, unit === 2 ? 'metal:#dbcfc1' : ink)
-      }
-    }
+// Window projections clear the original wall only between their jambs.
+// The bend interrupts the parade twice with stone college entrances.
+function openings(from: Vec2, to: Vec2, units: (number | null)[]) {
+  const length = Math.hypot(to[0] - from[0], to[1] - from[1])
+  const w = length / units.length
+  const cuts: ShopOpening[] = []
+  function cut(x: number, width: number, head: number) {
+    cuts.push({ from, to, head, span: [(x - width / 2) / length, (x + width / 2) / length] })
   }
+  units.forEach((unit, i) => {
+    if (unit === null) return
+    if (unit === 6) {
+      cut(i * w + 1.941, 3.208, 2.451)
+      cut((i + 1) * w - 2.114, 1.218, 2.681)
+    } else {
+      const centre = (i + 0.5) * w
+      const span = (w - 2.21) / 2
+      cut(centre, 1.18, 2.79)
+      for (const s of sides) cut(centre + s * (0.882 + span / 2), span, 2.451)
+    }
+  })
+  return cuts
 }
 
 // The left-hand L'Occitane window in the street photograph is a single
 // oversized perfume flacon with folded golden rays behind it.
 function perfume(k: Kit, w: number) {
   const amber = 'metal:#d99124'
-  k.box(0, 1.44, 0.121, w, 1.746, 0.048, 'glass:#ad8661')
   k.box(0, 0.616, 0.245, w, 0.084, 0.377, '#edbc62')
   for (let i = -14; i <= 14; i++) {
     const a = i * 0.125
@@ -170,11 +182,11 @@ function perfume(k: Kit, w: number) {
 function windowBay(k: Kit, w: number, unit: number, side: number) {
   const [name, line, bg, fg] = units[unit]
   const metal = unit === 2 ? ink : lead
-  k.box(0, 0.267, 0.164, w, 0.53, 0.341, honey)
+  k.box(0, 0.224, 0.062, w, 0.616, 0.545, honey)
   k.box(0, 0.543, 0.23, w + 0.092, 0.084, 0.509, metal)
-  k.box(0, 1.551, 0.052, w, 2.012, 0.076, unit ? 'shopWindow:#d4b593' : 'cafeWindow:#cba781')
+  panel(k, 0, 1.518, 0.44, w, 1.866, pane)
   for (const s of sides) {
-    k.box((s * w) / 2, 1.742, 0.214, 0.031, 2.317, 0.396, 'glass:#71808a')
+    k.box((s * w) / 2, 1.518, 0.213, 0.012, 1.866, 0.426, pane)
     k.box((s * w) / 2, 1.742, 0.431, 0.043, 2.317, 0.042, metal)
   }
   k.box(0, 2.681, 0.22, w, 0.46, 0.429, bg)
@@ -194,19 +206,20 @@ function windowBay(k: Kit, w: number, unit: number, side: number) {
   )
   if (line) k.sign(0, 2.541, 0.444, w - 0.109, 0.14, line, bg, fg, 0, { ...serif, tracking: 0.155 })
   if (unit === 1 && side === -1) perfume(k, w - 0.029)
-  else display(k, w - 0.072, unit)
+  else k.at(0, 0.585, 0.2, 0, () => roseDisplay(k, w - 0.072, unit, side))
 }
 
 // The relief above the entrance to no. 18 is flanked by winged
 // figures. Capturing Cambridge documents both the shield and surround.
 // https://cms.capturingcambridge.org/wp-content/uploads/2018/01/Screenshot-2022-01-02-at-12.03.02.jpg
 function giftDoor(k: Kit) {
-  k.box(0, 1.359, 0.034, 1.415, 2.714, 0.063, 'shopWindow:#dec6a8')
+  panel(k, 0, 1.428, 0.064, 1.218, 2.506, pane)
+  k.box(0, 0.023, -0.115, 1.218, 0.212, 0.212, shadow)
   k.box(0, 0.071, 0.215, 1.548, 0.123, 0.458, 'portland:#c2b396')
   for (const y of [0.197, 2.233, 2.681]) k.box(0, y, 0.096, 1.353, 0.083, 0.087, lead)
   for (const s of sides) {
     k.box(s * 0.609, 1.362, 0.096, 0.078, 2.631, 0.093, lead)
-    k.box(s * 0.694, 1.351, 0.215, 0.054, 2.669, 0.396, 'glass:#838476', 0, 0.282 * s)
+    k.box(s * 0.694, 1.351, 0.215, 0.054, 2.669, 0.396, pane, 0, 0.282 * s)
     k.box(s * 0.817, 1.407, 0.202, 0.174, 2.744, 0.412, honey)
     for (const y of [0.147, 0.247, 2.581, 2.706]) k.box(s * 0.816, y, 0.263, 0.223, 0.1, 0.428, limestone)
     for (let i = 0; i < 8; i++) k.box(s * 0.825, 0.397 + i * 0.281, 0.413, 0.165, 0.006, 0.014, shadow)
@@ -320,9 +333,10 @@ function littleGiftShop(k: Kit, w: number) {
   })
 }
 function boutique(k: Kit, w: number, unit: number) {
+  k.at(0, unit === 6 ? 0.133 : 0.105, -0.031, 0, () => roseRoom(k, w, unit))
   if (unit === 6) return littleGiftShop(k, w)
   const [name, , bg, fg] = units[unit]
-  portal(k, unit === 2 ? ink : lead)
+  portal(k, unit === 2 ? ink : lead, true)
   const span = (w - 2.21) / 2
   for (const s of sides) k.at(s * (0.882 + span / 2), 0, 0, 0, () => windowBay(k, span, unit, s))
   blade(k, unit === 5 ? 'MAGICAL GIFTS' : name, bg, fg)
@@ -334,6 +348,11 @@ export default {
   name: '12–18 Rose Crescent',
   view: [101.53, -210.8, 94.17, -218.52, 3.27],
   wall: limestone,
+  shopOpenings: [
+    ...openings([98.18, -204.62], [91.73, -227.83], [0, 1, 2, 3]),
+    ...openings([91.73, -227.83], [86.43, -241.35], [4, null]),
+    ...openings([76.58, -248.42], [50.13, -252.64], [null, 5, 6]),
+  ],
   roof: 'slate:#8e9099',
   facade(k, { w, h, yaw, z }) {
     if (yaw > 1.8 && yaw < 1.9) {

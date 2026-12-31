@@ -1,0 +1,46 @@
+{
+  "id": "ref-e489be2ec5c5cbe3",
+  "url": "https://thesushico.com/wp-content/uploads/2026/12/cambridge-1024x576.jpg",
+  "views": {
+    "shop-windows-06/the-sushi-co-47": {
+      "name": "The Sushi Co, 1–2 Bridge Street",
+      "targets": [
+        "w965378228",
+        "w965378227"
+      ],
+      "cameraBlock": "B484",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [124.155,-415.513],
+        "view": [125.67,-423.78],
+        "heading": 10.384722832315617,
+        "pitch": 0,
+        "vfov": 44.182474313044715,
+        "zoom": 1.8905279113250797,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.785949908852577
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "00b3857a25861003ec5b778e89b5769fef0c7e65ab687b1e6f3bba88b7b49b38",
+          "elevation": 4.105949908852577,
+          "at": "2026-12-31T00:05:46.206Z"
+        },
+        {
+          "version": "after",
+          "sha256": "70e5a22046a416b973c4101decd9c0b32005d889151c7ad6fdaab7add8d062df",
+          "elevation": 4.105949908852577,
+          "at": "2026-12-31T00:14:22.879Z"
+        }
+      ],
+      "review": {
+        "observation": "The photograph shows black frames, pale posts, pendant shades and timber window tables continuing along Jesus Lane. The positions of the ordering screens, collection counter and seating behind them are estimates."
+      }
+    }
+  }
+}

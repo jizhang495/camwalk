@@ -3,6 +3,8 @@ import { inscription } from '../regional/millLettering'
 import { panel as face, oval, quad } from '../regional/millPanels'
 import { field, millSpiceTerrace } from '../regional/millSpiceTerrace'
 import { bulb, lamps, notice, ribbon, shopEntrance, taper, windowBay } from '../regional/millSpiceWindows'
+import { bistro, counter as till } from './displayJoinery'
+import { frontRoom, millOpening, shade } from '../regional/millTownRooms'
 import type { BuildingDetail } from './types'
 
 // September 2026 upload. Blue-black joinery, five brass lights, two banks
@@ -15,8 +17,7 @@ import type { BuildingDetail } from './types'
 const blue = '#395876',
   tin = 'metal:#4275a0',
   iron = 'metal:#35383d',
-  white = '#f9edd7',
-  room = 'restaurantWindow:#584939'
+  white = '#f9edd7'
 function cafeTable(k: Kit, x: number) {
   k.cyl(x, 0.702, 0.808, 0.329, 0.329, 0.048, tin, 14)
   for (const s of [-1, 1]) {
@@ -33,13 +34,12 @@ function cafeTable(k: Kit, x: number) {
   }
 }
 
-// Show the plate edges behind the privacy screen. Each stack has one
-// back and a stepped profile rising towards the glass.
+// Stepped rims on stacks of plates behind the privacy screen.
 function plates(k: Kit, x: number, count: number, tint: string) {
-  k.box(x, 0.834 + count * 0.021, 0.153, 0.219, count * 0.043, 0.082, tint)
   for (let i = 0; i < count; i++) {
-    const y = 0.829 + i * 0.043
-    face(k, x, y + 0.037, 0.199, 0.236, 0.008, '#b5a794')
+    const y = 0.858 + i * 0.043
+    k.cyl(x, y, 0.059, 0.12, 0.098, 0.043, tint, 10)
+    k.cyl(x, y + 0.02, 0.059, 0.122, 0.122, 0.008, '#b5a794', 10)
   }
 }
 
@@ -48,7 +48,7 @@ function counter(k: Kit, x: number, pane: number) {
     right = x + pane / 4
   // Cane counter front on the left and a blue-grey privacy band in
   // front of stacks of dishes on the right.
-  k.box(left + 0.228, 0.629, 0.124, pane / 2 - 0.487, 0.653, 0.11, '#89532e')
+  k.box(left + 0.228, 0.493, -0.137, pane / 2 - 0.487, 0.819, 0.632, '#89532e')
   const length = pane / 2 - 0.523
   for (let i = 0; i < 15; i++) {
     const u = left + 0.228 + ((i - 7) * length) / 15
@@ -62,7 +62,7 @@ function counter(k: Kit, x: number, pane: number) {
       ['#edb46b', '#db994d', '#d79950'][i % 3]
     )
   }
-  k.box(left + 0.167, 0.972, 0.154, pane / 2 - 0.377, 0.107, 0.175, '#d6c8ab')
+  k.box(left + 0.167, 0.972, -0.13, pane / 2 - 0.377, 0.107, 0.743, '#d6c8ab')
   for (const i of [-1, 0, 1]) {
     const u = left + 0.488 + i * 0.204
     taper(k, u, 1.087, 0.161, 0.081, 0.059, 0.134, '#eee9d6')
@@ -79,35 +79,27 @@ function counter(k: Kit, x: number, pane: number) {
   }
   oval(k, tubs - 0.086, 1.656, 0.269, 0.181, 0.182, '#e1bb6a', 10)
   oval(k, tubs - 0.086, 1.656, 0.273, 0.139, 0.139, '#403538', 10)
-  k.box(right, 0.794, 0.146, pane / 2 - 0.083, 0.089, 0.184, '#a6a096')
-  face(k, right, 0.533, 0.121, pane / 2 - 0.126, 0.403, '#6b726e')
+  k.box(right, 0.794, -0.123, pane / 2 - 0.083, 0.089, 0.722, '#a6a096')
+  k.box(right, 0.421, -0.129, pane / 2 - 0.126, 0.672, 0.603, '#6b726e')
   for (let j = -2; j <= 2; j++)
     plates(k, right + j * 0.267, 4 + ((j + 2) % 3), j === 0 || j === -1 ? '#a0644a' : '#f8f1df')
   face(k, right, 1.31, 0.269, pane / 2 - 0.1, 0.012, '#b4b9ae')
+}
+
+function grill(k: Kit, x: number, pane: number) {
+  const left = x - pane / 4,
+    right = x + pane / 4
   // Rotary spit and a brushed steel extractor with a chequered lip.
   const spit = right + 0.357
-  face(k, spit - 0.095, 1.479, 0.082, 0.976, 1.298, '#393434')
+  k.box(spit - 0.095, 0.464, -0.113, 0.972, 0.758, 0.807, '#706e66')
+  k.box(spit - 0.095, 1.479, -0.185, 0.976, 1.329, 0.103, '#393434')
   k.box(spit, 1.451, 0.128, 0.028, 1.23, 0.026, '#c3b7a9')
-  k.box(right + 0.24, 2.37, 0.12, pane / 2 - 0.612, 0.575, 0.074, '#706e66')
-  // Irregular tapered layers above the dishes, with a narrow lit edge.
+  k.box(right + 0.24, 2.574, -0.043, pane / 2 - 0.612, 0.843, 0.4, '#706e66')
   for (let i = 0; i < 13; i++) {
-    const width = 0.135 + 0.029 * Math.sin(i * 1.73) - Math.max(0, i - 8) * 0.013
-    const y = 1.26 + i * 0.034,
-      z = 0.165 + 0.021 * Math.cos(i * 0.347)
-    for (const s of [-1, 1]) {
-      const u = spit + s * width,
-        v = spit + s * (width + 0.016 * Math.sin(i * 0.92))
-      quad(
-        k,
-        [spit, y, z + 0.055],
-        [u, y + 0.01, z],
-        [v, y + 0.047, z],
-        [spit, y + 0.034, z + 0.055],
-        ['#cf8841', '#b3713d', '#e4b368', '#eda864'][(i + (s === 1 ? 2 : 0)) % 4]
-      )
-    }
+    const r = 0.135 + 0.019 * Math.sin(i * 1.73) - Math.max(0, i - 8) * 0.013
+    k.cyl(spit, 1.261 + i * 0.035, 0.131, r, r, 0.036, ['#cf8841', '#b3713d', '#e4b368', '#eda864'][i % 4], 8)
   }
-  k.box(right + 0.242, 2.035, 0.133, pane / 2 - 0.594, 0.521, 0.123, '#9a9890')
+  k.box(right + 0.242, 2.035, -0.054, pane / 2 - 0.594, 0.521, 0.497, '#9a9890')
   face(k, right + 0.242, 1.81, 0.201, pane / 2 - 0.602, 0.027, '#d4cebd')
   for (let i = -4; i <= 4; i++)
     for (let j = 0; j < 4; j++) {
@@ -119,7 +111,7 @@ function counter(k: Kit, x: number, pane: number) {
   // The shelves stop short of the opening to the kitchen on the right.
   const clock = left - 0.082,
     partition = left + 0.132
-  face(k, partition, 1.571, 0.078, 1.084, 1.472, '#372f2b')
+  k.box(partition, 1.184, -0.034, 1.084, 2.198, 0.224, '#372f2b')
   face(k, partition, 2.225, 0.096, 1.111, 0.125, '#6f5e51')
   face(k, partition, 2.159, 0.108, 1.121, 0.025, '#aa9880')
   face(k, partition - 0.174, 1.53, 0.086, 0.018, 1.216, '#6b5b51')
@@ -145,6 +137,28 @@ function counter(k: Kit, x: number, pane: number) {
       [clock + 0.077 * s, 1.801, 0.144],
       white
     )
+}
+
+function diningRoom(k: Kit, w: number, x: number, pane: number) {
+  k.at(0, 0, -0.256, 0, () => counter(k, x, pane))
+  k.at(0, 0, -1.113, 0, () => grill(k, x, pane))
+  frontRoom(k, 0.032, w - 0.58, 6.283, '#efddc0', '#a79477', () => {
+    k.at(1.697, 0, -2.609, -Math.PI / 2, () => till(k, 1.715, blue, '#dfd1a9'))
+    for (const z of [-2.72, -4.916]) {
+      k.at(-1.412, 0, z, Math.PI / 2, () => bistro(k, '#7f5333', blue))
+      shade(k, -1.412, z, 2.172, '#c09256')
+    }
+    k.at(0.982, 0, -4.968, 0, () => bistro(k, '#7f5333', blue))
+    k.box(0, 0.609, -6.166, 4.046, 1.218, 0.119, blue)
+    k.box(0, 1.246, -6.119, 4.074, 0.054, 0.196, '#936338')
+    for (let i = -3; i <= 3; i++) {
+      const u = i * 0.507
+      oval(k, u, 1.899, -6.226, 0.396, 0.396, '#8f6439', 12)
+      oval(k, u, 1.899, -6.212, 0.349, 0.349, white, 12)
+      oval(k, u, 1.899, -6.201, 0.267, 0.267, i % 2 ? blue : '#ac5837', 8)
+      oval(k, u, 1.899, -6.191, 0.178, 0.178, white, 4)
+    }
+  })
   for (const s of [-1, 1]) {
     const centre = x + (s * pane) / 4
     for (let i = -2; i <= 2; i++) bulb(k, centre + i * 0.113, 1.993, 0.241, 2.664)
@@ -213,7 +227,6 @@ function returnLight(k: Kit, start: number, run: number) {
     length = Math.hypot(run, depth)
   k.box(start + 0.028, 1.522, 0.109, 0.056, 2.295, 0.163, blue)
   k.at(start + run / 2, 0, 0.281 - depth / 2, -Math.atan2(depth, run), () => {
-    face(k, 0, 1.529, -0.022, length, 2.256, '#433b34')
     k.box(0, 1.523, 0, length + 0.016, 2.253, 0.007, 'plateGlass:#bdcfce')
     face(k, 0, 2.641, 0.012, length + 0.006, 0.046, blue)
     notice(k, 0.026, 1.591, 0.008, 0.188, 0.329, '#f6e9d3', '#674b32')
@@ -231,16 +244,16 @@ function kanZaman(k: Kit, w: number) {
     run = 0.368,
     front = x + run / 2
   const door = 0.721 - w / 2
-  shopEntrance(k, door, 1.018, blue, room, 2.212, 0.5, 0.029)
+  shopEntrance(k, door, 1.018, blue, null, 2.212, 0.5)
   k.box(door, 2.489, 0.13, 1.02, 0.574, 0.218, blue)
   field(k, door, 2.479, 0.271, 0.737, 0.466, blue, '#202937')
   k.box(x + pane / 4, 1.062, 0.26, pane / 2 - 0.1, 0.494, 0.01, 'plateGlass:#becac3')
   returnLight(k, x - pane / 2, run)
-  windowBay(k, front, pane - run, 0.377, 2.666, blue, room, 'plateGlass:#ced7d6', '#443435', 0.021)
+  windowBay(k, front, pane - run, 0.377, 2.666, blue, null, 'plateGlass:#ced7d6', '#443435')
   k.box(x, 2.718, 0.168, pane, 0.129, 0.252, blue)
   k.box(x, 1.506, 0.287, 0.05, 2.327, 0.07, blue)
   tileJoints(k, front, 0.244, pane - run, 10)
-  counter(k, x, pane)
+  diningRoom(k, w, x, pane)
   notice(k, x - pane * 0.342, 1.573, 0.293, 0.178, 0.263, '#64977d', '#41483a')
   transfer(k, x - pane * 0.229)
   k.sign(0.288, 3.061, 0.328, 1.857, 0.485, 'Kan Zaman', 'transparent', white, 0, {
@@ -277,6 +290,7 @@ const model: BuildingDetail = {
   id: 'w135037214',
   name: 'Kan Zaman',
   aliases: ['20 Mill Road', '22 Mill Road'],
+  shopOpenings: millOpening([1112.8, 297.8], [1107.8, 294.7], 0.254, 1.294, 2.66),
   view: [1116.8, 286.41, 1110.3, 296.25, 3.97],
   ...millSpiceTerrace(
     {

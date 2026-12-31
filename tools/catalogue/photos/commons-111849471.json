@@ -1,0 +1,52 @@
+{
+  "id": "commons-111849471",
+  "url": "https://commons.wikimedia.org/wiki/File:3_Bridge_Street,_Cambridge.jpg",
+  "page": 111849471,
+  "photographer": "Smb1001",
+  "date": "2021-10-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "width": 960,
+  "height": 1280,
+  "views": {
+    "shop-windows-06/soho-fine-art-44": {
+      "name": "Soho Fine Art, 3 Bridge Street",
+      "targets": [
+        "w965378225"
+      ],
+      "cameraBlock": "B471-U3",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The 2021 image of 3 Bridge Street, Cambridge is a separate view of the frontage. It does not establish the present shop layout.",
+      "camera": {
+        "pos": [112.75,-430.48],
+        "view": [116.01,-432.52],
+        "heading": 57.96303147013691,
+        "pitch": 0,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.628937497735023
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "191d664a3340dd84f9491734bb149cd146877ef37f48d3ee07e7a7b1ab0dc210",
+          "elevation": 3.948937497735023,
+          "at": "2026-12-31T00:05:47.749Z"
+        },
+        {
+          "version": "after",
+          "sha256": "c8e4e20157ad659ee130f043d264f3ff06496ffe749888df06478622570eda19",
+          "elevation": 3.948937497735023,
+          "at": "2026-12-31T00:14:23.644Z"
+        }
+      ],
+      "review": {
+        "observation": "The gallery occupies the shorter Bridge Street elevation beside the bend. Its dark shopfront and display positions are inferred. The abstract pictures are original designs."
+      }
+    }
+  }
+}

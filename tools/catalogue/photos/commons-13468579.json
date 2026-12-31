@@ -1,0 +1,55 @@
+{
+  "id": "commons-13468579",
+  "url": "https://commons.wikimedia.org/wiki/File:D%27Arry%27s_Wine_Shop,_King_Street_-_geograph.org.uk_-_797770.jpg",
+  "page": 13468579,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/797770"
+  ],
+  "photographer": "Keith Edkins",
+  "date": "2007-11-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "shop-windows-06/darrys-158": {
+      "name": "d’Arry’s, 2–4 King Street",
+      "targets": [
+        "w1037990957"
+      ],
+      "cameraBlock": "B473",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The 2007 image of D'Arry's Wine Shop, King Street is a separate view of the frontage. It does not establish the present shop layout.",
+      "camera": {
+        "pos": [285.2,-371.9],
+        "view": [288.95,-364.3],
+        "heading": 153.73729841489853,
+        "pitch": 0.04,
+        "vfov": 66,
+        "zoom": 1.1815799445781747,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 4.5943749654293065
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f631cb0752f73b19a40cbe419c72f577bfd7805ed4c07a7e8caae1edcd15dce2",
+          "elevation": 2.9143749654293067,
+          "at": "2026-12-31T00:05:57.167Z"
+        },
+        {
+          "version": "after",
+          "sha256": "e85b88e4fd89affdf9c0122d2617135ee04ee39eeef92b7a5009b0052a675683",
+          "elevation": 2.9143749654293067,
+          "at": "2026-12-31T00:14:32.732Z"
+        }
+      ],
+      "review": {
+        "observation": "Both angled window runs retain their separate doors. The bar, cheese wheels, wine display and dining furniture are indicative of the venue and The Cheesemonger sharing this address."
+      }
+    }
+  }
+}

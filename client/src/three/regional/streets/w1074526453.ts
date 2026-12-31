@@ -5,8 +5,11 @@ import type { StreetStudy } from '../streetStudies'
 // at the Sedgwick corner and the little gabled house on Catharine.
 // 175 and 175A as in the 2015–16 Mill Road History Project survey
 // https://capturingcambridge.org/wp-content/uploads/2016/01/175_Mill_Road_1st-ed-2016-01-12.pdf#page=7
-// Buff brick, two upper casements, paired roof lights, string course
-// and pale gable. Colours and rear windows approximate. No tenant signs.
+// John Sutton, 19 January 2026. The slate roof runs over both shops.
+// No. 175 has three upper casements on Mill Road. The two roof lights
+// belong to 175A, with its upper windows in the Catharine Street gable.
+// The shared eaves, ridge and string course heights are estimates.
+// https://www.geograph.org.uk/photo/8236578
 export default {
   homes: [
     {
@@ -16,37 +19,58 @@ export default {
       outrigger: false,
       doorStyle: 'none',
       wall: 'gault:#bda983',
-      heads: [2.5, 5.1],
-      band: 'brick:#9d654d',
-      bandAt: [3.02],
-      bandHigh: 0.13,
+      eaves: 4.95,
+      ridge: 7.15,
+      stack: 'none',
+      heads: [2.5, 4.69],
       glazing: 'top',
-      upperWindows: [
-        [0.25, 1.26, 2],
-        [0.75, 1.26, 2],
-      ],
       homes: [
         [
           'w133641317',
           'L',
           {
-            eaves: 5.5,
-            ridge: 7.6,
-            shop: { paint: '#314e6b', fascia: '#294d76', door: 'left', high: 2.94, stall: 0.48 },
-            loft: ['lights'],
+            upperWindows: [
+              [0.19, 0.87, 1, 4.69, 1.19],
+              [0.5, 0.87, 1, 4.69, 1.19],
+              [0.81, 0.87, 1, 4.69, 1.19],
+            ],
+            frame: '#392d29',
+            wall: 'painted:#61bbab',
+            paint: '#218d83',
+            shop: {
+              paint: '#218d83',
+              fascia: '#f6f2e7',
+              ink: '#992d2d',
+              door: 'left',
+              high: 2.94,
+              stall: 0.48,
+              text: 'CUT PRICE CARPETS',
+            },
           },
         ],
         [
           'w133641320',
           'R',
           {
-            eaves: 5.6,
-            ridge: 7.6,
-            shop: { paint: '#37544a', fascia: '#e0d8c7', door: 'right', awning: '#325543', high: 2.94 },
-            sides: 'painted:#e4decf',
-            walls: { right: { upper: [[0.45, 1.16, 2]] } },
-            stack: 'door',
-            pots: 4,
+            upperWindows: [],
+            loft: ['lights'],
+            roofLights: [0.35, 0.745],
+            band: 'gault:#9d8058',
+            bandAt: [3.82],
+            bandHigh: 0.13,
+            cogged: 'band',
+            paint: '#155842',
+            shop: { paint: '#155842', fascia: '#155842', door: 'right', high: 2.94, round: 2.6 },
+            sides: 'gault:#c4ad83',
+            walls: {
+              right: {
+                door: 0.607,
+                gable: [
+                  [0.287, 1.04, 1, 5.11, 1.11],
+                  [0.649, 0.68, 1, 5.11, 1.11],
+                ],
+              },
+            },
           },
         ],
       ],
@@ -119,7 +143,10 @@ export default {
   ],
   parade: [
     ['w133641322', { edge: 3, wall: 'stock:#ccba96', heights: [6, 8.2], shops: ['pine'] }],
-    ['w133641313', { edge: 3, wall: 'brick:#ac7959', heights: [5.8, 8.1], shops: ['red'], casements: true }],
+    [
+      'w133641313',
+      { edge: 3, wall: 'paintedStock:#dedbd2', heights: [5.8, 8.1], shops: ['cycle'], casements: true },
+    ],
     ['w133641311', { edge: 3, wall: 'stock:#c1ad87', heights: [5.8, 7.8], shops: ['slate'] }],
   ],
 } satisfies StreetStudy

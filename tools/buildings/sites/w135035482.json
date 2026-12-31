@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Rotana Big Grill",
@@ -10,7 +11,11 @@
   "issues": [
     "David Betts’ 2014 elevation at https://capturingcambridge.org/mill-road-area/mill-road/50-mill-road/ predates the new restaurant. The undated view from No. 48’s listing for 5 August 2026 also shows the new frontage and the alarm between the sashes at https://www.rightmove.co.uk/properties/773401063556017.",
     "The 25 November 2026 map name at https://www.openstreetmap.org/way/135035482 agrees with the photographed sign. The Food Standards Agency still used Rotana Cafe in January 2026 at https://ratings.food.gov.uk/business/1473817.",
-    "The 7.19 m parapet, sash and pier dimensions and positions of lamps and seating are estimates. The roof behind the parapet stays flat. The service wall and joinery are unverified."
+    "The 7.19 m parapet, sash and pier dimensions and positions of lamps and seating are estimates. The roof behind the parapet stays flat. The service wall and joinery are unverified.",
+    "Rotana Big Grill — The dated frontage shows the paired glass doors, two menu cases and hanging lamps. The pale timber seating, central aisle and open grill are an estimate from the dining photographs."
   ],
-  "lastVerified": "2026-12-18"
+  "lastVerified": "2026-12-18",
+  "photoViews": [
+    "ref-094ed8a6ba57cc76#shop-windows-06/rotana-big-grill-311"
+  ]
 }

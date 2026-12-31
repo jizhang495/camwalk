@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Penguin Dry Cleaners",
@@ -10,13 +11,15 @@
   "issues": [
     "The April 2026 close view guides the 1 HOUR CLEANING and PENGUIN DRY CLEANERS boards. The lettering, end emblems and small qualifier are approximations. https://www.google.com/maps/@?api=1&map_action=pano&pano=wn-8kzUaTWNFklNt6yzxWQ&heading=169.18&pitch=10&fov=49 https://millroadtraders.wordpress.com/2013/11/15/penguin-dry-cleaners/",
     "Keith Edkins’s 25 December 2020 photograph shows the dark centre behind the glazed doors. Reflections obscure the room. The shallow returns, backing colours and pale stock brick in the shade above the shop are estimates. https://www.geograph.org.uk/photo/6713827",
-    "The 5.88 m eaves and 7.52 m ridge are estimated from the pair with No 36A. The model places garment rails and counters in the two side windows to leave the entrance clear. Their layout, depth, notices and the rear service openings are inferred."
+    "The 5.88 m eaves and 7.52 m ridge are estimated from the pair with No 36A. The model places garment rails and counters in the two side windows to leave the entrance clear. Their layout, depth, notices and the rear service openings are inferred.",
+    "Penguin Dry Cleaners — The paired green doors and two white sign bands frame the collection counter. The hanging clothes follow the 2026 view. Garment tags and cleaning machines are inferred."
   ],
   "lastVerified": "2026-12-28",
   "photoViews": [
     "commons-152691895#photo-first/p033",
     "commons-152691895#regional-second/p033",
     "commons-152691895#regional-second/p033-close",
-    "commons-152691895#regional-second/p033-shop"
+    "commons-152691895#regional-second/p033-shop",
+    "commons-152691895#shop-windows-06/penguin-dry-cleaners-300"
   ]
 }

@@ -1,0 +1,55 @@
+{
+  "id": "commons-127936928",
+  "url": "https://commons.wikimedia.org/wiki/File:Christian_Science_Reading_Room_-_geograph.org.uk_-_4303141.jpg",
+  "page": 127936928,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4303141"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2014-10-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "width": 430,
+  "height": 640,
+  "views": {
+    "shop-windows-06/christian-science-reading-room-493": {
+      "name": "Christian Science Reading Room, 96 Regent Street",
+      "targets": [
+        "w191546280"
+      ],
+      "cameraBlock": "B600-04",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The 2014 image of Christian Science Reading Room is a separate view of the frontage. It does not establish the present shop layout.",
+      "camera": {
+        "pos": [636.055,462.019],
+        "view": [631.071,464.133],
+        "heading": 247.01541649610232,
+        "pitch": 0.031,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.331095144680258
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "af978e9c56d64e0a16389f7257a60fa45a7a484ea4bfa492759af773ad5d35bc",
+          "elevation": 6.651095144680259,
+          "at": "2026-12-31T00:04:18.579Z"
+        },
+        {
+          "version": "after",
+          "sha256": "26b0f31e39c1ab68525750c1d963e2bfe9c936db70f9078b43c8fcdcbb5fb403",
+          "elevation": 6.651095144680259,
+          "at": "2026-12-31T00:13:18.051Z"
+        }
+      ],
+      "review": {
+        "observation": "The turquoise frame and central door follow the existing frontage. Display copies, periodicals, storage and the computer desk are an interpretation of the reading room’s services."
+      }
+    }
+  }
+}

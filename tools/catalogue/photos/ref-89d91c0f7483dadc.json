@@ -1,0 +1,45 @@
+{
+  "id": "ref-89d91c0f7483dadc",
+  "url": "https://www.love-cambridge.com/wp-content/uploads/2025/12/Petty-Cury-scaled.jpg",
+  "views": {
+    "shop-windows-06/trailfinders-405": {
+      "name": "Trailfinders, 37–38 Petty Cury",
+      "targets": [
+        "w1211951047"
+      ],
+      "cameraBlock": "B548",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [159.611,-119.205],
+        "view": [159.43,-125.038],
+        "heading": 358.2226625272804,
+        "pitch": 0.035,
+        "vfov": 62.03726630278294,
+        "zoom": 1.2761063401444288,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.7824311639070505
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1c69e5447bfb3978a7a6f4fc3304263063d12a3243ff3251110c820ccb8850da",
+          "elevation": 4.102431163907051,
+          "at": "2026-12-31T00:05:06.753Z"
+        },
+        {
+          "version": "after",
+          "sha256": "16e7c94c8f0b6108af152d52b62fcf5370e836262b0dc090faa64957596a212a",
+          "elevation": 4.102431163907051,
+          "at": "2026-12-31T00:13:55.492Z"
+        }
+      ],
+      "review": {
+        "observation": "The travel posters hang ahead of the glassed-in room. The consultation desks, brochure stands and destinations inside are estimates. The separate narrow door on the right remains private."
+      }
+    }
+  }
+}

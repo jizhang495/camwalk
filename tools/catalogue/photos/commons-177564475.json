@@ -1,0 +1,58 @@
+{
+  "id": "commons-177564475",
+  "url": "https://commons.wikimedia.org/wiki/File:Shops_on_Mill_Road_-_geograph.org.uk_-_8158577.jpg",
+  "page": 177564475,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8158577"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2020-08-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "7cf6a7b5e4b0029efba6708e88cb925baa3200a92bbf201d21550c0fd4f37eae",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Shops_on_Mill_Road_-_geograph.org.uk_-_8158577.jpg/960px-Shops_on_Mill_Road_-_geograph.org.uk_-_8158577.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "shop-windows-06/cycle-king-352": {
+      "name": "Cycle King, 195–199 Mill Road",
+      "targets": [
+        "w129700126",
+        "w129700125"
+      ],
+      "cameraBlock": "B640",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The August 2020 view shows both yellow and red shopfronts, the projecting sign, hoops and bike stands. The estate agency on the left is separate.",
+      "camera": {
+        "pos": [1965.08,747.56],
+        "view": [1967.29,741.81],
+        "heading": 21.024155366103855,
+        "pitch": 0.04,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 12.348249688148499
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "70ecd975a18aef6a48a8134ee9f7420c6fab33234f70e5f11f329aaed0130bcb",
+          "elevation": 10.6682496881485,
+          "at": "2026-12-31T00:03:30.715Z"
+        },
+        {
+          "version": "after",
+          "sha256": "a799bf38c6628457cd372cedeb09f00ca63938d5d08f38c7250dde6fcf7d8d3b",
+          "elevation": 10.6682496881485,
+          "at": "2026-12-31T00:12:39.436Z"
+        }
+      ],
+      "review": {
+        "observation": "The red and yellow frontage and bicycle hoops follow the 2021 view. Bicycle stands, helmets and workshop fittings inside are inferred."
+      }
+    }
+  }
+}

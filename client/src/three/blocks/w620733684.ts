@@ -15,6 +15,9 @@ import {
 } from '../regional/millRoadWork'
 import { sheet } from '../regional/homeFinish'
 import type { Kit } from '../kit'
+import { menuPanel } from '../regional/millTenisonDisplays'
+import { chiller, crates, grocery } from './brookfieldsGroceries'
+import { counter, lining } from './displayJoinery'
 import { displayCase } from './shopDisplays'
 import type { BuildingDetail } from './types'
 
@@ -57,6 +60,47 @@ function notice(k: Kit, x: number, y: number, w: number, h: number, z: number, t
   k.box(x, y, z + 0.012, w - 0.06, h - 0.06, 0.02, tint)
 }
 
+// One shared sales floor. The grocery and sandwich fittings are estimates.
+// The two shop boards and the notices retain the colours in the street study.
+function salesFloor(k: Kit, h: number) {
+  k.at(6.22, 0, -0.04, 0, () => lining(k, 12.12, h, 5.75, '#e0dac9', '#b9b6a6'))
+  k.at(1.01, 0, -2.02, Math.PI / 2, () => counter(k, 1.94, dark, '#baada0'))
+  k.at(2.31, 0, -5.49, 0, () => grocery(k, 3.65, scarlet))
+  k.at(5.63, 0, -0.88, 0, () => crates(k, 2.07, 0.86))
+  for (const x of [4.79, 6.46]) k.at(x, 0, -3.77, 0, () => chiller(k, scarlet))
+  k.at(7.67, 0, -2.09, -Math.PI / 2, () => grocery(k, 2.91, scarlet))
+
+  // A short sandwich line under the green board. Salad pans sit behind
+  // the angled screen, with bread in trays stacked against the wall.
+  k.at(10.33, 0, -2.56, 0, () => {
+    counter(k, 3.02, green, '#ccc7b8')
+    for (let i = 0; i < 6; i++) {
+      const x = -1.24 + i * 0.287
+      k.box(x, 0.977, 0.045, 0.267, 0.074, 0.409, 'metal:#bbc0bd')
+      k.box(
+        x,
+        1.023,
+        0.045,
+        0.232,
+        0.024,
+        0.362,
+        ['#9ba846', '#bc4e39', '#657b39', '#e2af48', '#994730', '#e8d594'][i]
+      )
+    }
+    k.box(-0.51, 1.238, 0.204, 1.931, 0.632, 0.012, 'plateGlass:#b7cdd2', -0.32)
+    for (const x of [-1.457, 0.435]) k.box(x, 1.238, 0.204, 0.038, 0.632, 0.031, dark, -0.32)
+    k.box(-0.51, 1.542, 0.105, 1.948, 0.045, 0.042, '#9f9d82')
+  })
+  k.box(10.42, h / 2, -3.98, 3.54, h, 0.118, '#dbd4bf')
+  for (const x of [9.31, 10.42, 11.53]) menuPanel(k, x, 1.95, -3.88, 1.02, green)
+  for (let i = 0; i < 2; i++) {
+    const y = 1.12 + i * 0.234
+    k.box(10.36, y, -3.71, 2.94, 0.025, 0.389, dark)
+    for (let j = 0; j < 6; j++)
+      k.ball(9.18 + j * 0.467, y + 0.09, -3.68, 0.196, 0.078, 0.107, j % 2 ? '#c88245' : '#daa456')
+  }
+}
+
 function shopfront(k: Kit, floor: (u: number) => number) {
   const base = Math.min(floor(1), floor(11.5)) - 0.12
   const pier = (a: number, b: number, z: number, tint: string, high = 2.95) =>
@@ -68,37 +112,28 @@ function shopfront(k: Kit, floor: (u: number) => number) {
   pier(6.95, 9.3, 0.02, grey)
   pier(11.95, 12.36, 0.02, grey)
   pier(12.36, wide, 0.05, '#dcd9d0')
-  // Door bay: a red panel, the open leaf and the glazed one beside it.
+  // The paired leaves are shut, with the red panel retained on the left.
   const step = Math.max(0, floor(2))
-  k.box(1.88, 1.4, -0.75, 3.3, 3, 0.05, '#3b3734')
+  const glass = 'plateGlass:#acbfc5'
+  k.at(0, step + 0.017, 0, 0, () => salesFloor(k, 2.87 - step))
   for (const x of [0.25, 3.5]) k.box(x, 1.45, -0.4, 0.04, 2.9, 0.75, '#b8b5ad')
   k.box(1.88, step - 0.07, -0.35, 3.3, 0.16, 0.86, 'stone:#a7a097')
   deck(k, 0.24, 3.52, 0, 0.75, 2.9, '#cfccc4')
-  k.box(0.72, step + 0.36, -0.1, 0.92, 0.72, 0.09, grey)
+  k.box(0.72, (2.6 + base) / 2, -0.129, 0.94, 2.6 - base, 0.065, grey)
+  k.box(2.51, (step + 0.02 + base) / 2, -0.135, 1.96, step + 0.02 - base, 0.072, grey)
   notice(k, 0.72, step + 1.55, 0.86, 1.6, -0.08, '#a3242b')
   k.box(1.36, 1.4 + step / 2, -0.12, 0.34, 2.8 - step, 0.1, '#737b86')
-  k.box(2.02, step + 1.15, -0.62, 0.98, 2.3, 0.03, '#26221f')
-  for (let i = 0; i < 4; i++) {
-    k.box(1.98, step + 0.45 + i * 0.44, -0.55, 0.7, 0.03, 0.16, '#cdbb86')
-    for (let j = 0; j < 5; j++)
-      k.box(
-        1.72 + j * 0.13,
-        step + 0.56 + i * 0.44,
-        -0.53,
-        0.1,
-        0.19,
-        0.1,
-        ['#c9a13c', '#a63a2c', '#d8d2c0', '#5d7a4a'][(i + j) % 4]
-      )
+  for (const side of [-1, 1]) {
+    const x = 2.51 + side * 0.49
+    framed(k, opening(x, 0.98, step + 0.02, 2.5, 0.12), {
+      paint: frame,
+      glass,
+      bars: [0.95],
+      bar: 0.09,
+      solid: [{ from: 0, to: 0.85, tint: frame }],
+    })
+    k.box(x - side * 0.375, step + 1.24, -0.019, 0.042, 0.44, 0.04, 'metal:#9da6a8')
   }
-  const leaf = opening(3.0, 0.98, step + 0.02, 2.5, 0.12)
-  framed(k, leaf, {
-    paint: frame,
-    bars: [0.95],
-    bar: 0.09,
-    solid: [{ from: 0, to: 0.85, tint: frame }],
-    seed: 2,
-  })
   notice(k, 3.02, step + 1.75, 0.36, 0.5, -0.08, '#dfe2dc')
   k.box(2.3, 2.6, -0.1, 2.4, 0.2, 0.1, frame)
   // White shutter box over the door bay.
@@ -106,7 +141,7 @@ function shopfront(k: Kit, floor: (u: number) => number) {
   for (const y of [2.66, 2.76, 2.86]) k.box(1.86, y, 0.302, 3.6, 0.012, 0.01, '#bdbbb4')
   // Broad display window.
   k.at(5.62, Math.max(0, floor(5.6)), -0.33, 0, () => {
-    displayCase(k, 2.62, 2.72, '#9aa0a8', 'shelves', 3)
+    displayCase(k, 2.62, 2.72, '#9aa0a8', 'clear', 3)
     k.box(0, 1.55, 0.335, 0.05, 2.3, 0.05, frame)
   })
   for (const x of [4.3, 6.95]) k.box(x, 1.4, -0.16, 0.04, 2.9, 0.34, '#c9cbcd')
@@ -125,7 +160,7 @@ function shopfront(k: Kit, floor: (u: number) => number) {
     lights: [1, 1.05, 1],
     bars: [0.45, 1.9],
     bar: 0.075,
-    seed: 6,
+    glass,
   })
   k.box(10.62, side + 0.13, -0.05, 2.62, 0.14, 0.12, '#8e2f30')
   k.box(10.62, 2.72, -0.06, 2.62, 0.22, 0.2, '#d8d6cf')

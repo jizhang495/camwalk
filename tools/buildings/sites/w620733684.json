@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "301 to 305 Mill Road",
@@ -11,11 +12,20 @@
       "address": "301 to 305 Mill Road, Cambridge",
       "source": "https://www.geograph.org.uk/photo/4805797",
       "windows": "Hugh Venables, 29 November 2015: door bay with an open leaf, framed notices on the grey wall, white window frames with grey sills and slate roof with a dark ridge."
+    },
+    {
+      "name": "One Stop",
+      "address": "301–305 Mill Road",
+      "source": "https://www.geograph.org.uk/photo/6938867"
     }
   ],
   "issues": [
-    "The tenants are not verified. The names on the boards changed between 2015 and 2021 and the map has another one, so both boards, the notices and the display are blank.",
-    "Widths of the bays are scaled from oblique views. The display shelves, the size of the two dishes, the rear windows and the low store behind are estimates."
+    "The tenants are uncertain. The signs changed between 2015 and 2021. The shelves and grocery display illustrate the later mapped use.",
+    "Widths of the bays are scaled from oblique views. The display shelves, the size of the two dishes, the rear windows and the low store behind are estimates.",
+    "One Stop — The painted piers, notices and colour boards follow the existing model. The grocery shelves, cold drinks and sandwich counter are inferred."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-25",
+  "photoViews": [
+    "geograph-6938867#shop-windows-06/one-stop-356"
+  ]
 }

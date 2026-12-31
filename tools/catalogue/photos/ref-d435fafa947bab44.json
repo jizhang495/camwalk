@@ -1,0 +1,45 @@
+{
+  "id": "ref-d435fafa947bab44",
+  "url": "https://images.hkjewellery.co.uk/media/2901/hkjewellery-cambridge-design-studio.jpg",
+  "views": {
+    "shop-windows-06/harriet-kelsall-123": {
+      "name": "Harriet Kelsall, 6-7 Green Street",
+      "targets": [
+        "w1288644222"
+      ],
+      "cameraBlock": "B495",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [137.72,-311.06],
+        "view": [135.77,-314.5],
+        "heading": 330.4528135190849,
+        "pitch": 0.05,
+        "vfov": 57.65197229176575,
+        "zoom": 1.394264334602246,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 6.118496027371263
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "58eb0b01e3cda57445743c1ec7f98fe714e9348c8603690fac396489f8f24ee5",
+          "elevation": 4.438496027371263,
+          "at": "2026-12-31T00:05:40.737Z"
+        },
+        {
+          "version": "after",
+          "sha256": "380cdf5c51404c8c59c15b4a6065c3fad16790a87a90d8cd37239a106318b75f",
+          "elevation": 4.438496027371263,
+          "at": "2026-12-31T00:14:19.702Z"
+        }
+      ],
+      "review": {
+        "observation": "The leaded transom and projecting case remain beside the separate passage. Lit necklace stands, jewellery counters and the consultation area are approximate."
+      }
+    }
+  }
+}

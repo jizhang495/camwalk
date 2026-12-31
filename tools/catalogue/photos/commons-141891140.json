@@ -1,0 +1,55 @@
+{
+  "id": "commons-141891140",
+  "url": "https://commons.wikimedia.org/wiki/File:Cho_Mee,_Mill_Rd_-_geograph.org.uk_-_5889693.jpg",
+  "page": 141891140,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5889693"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2018-04-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "width": 960,
+  "height": 638,
+  "views": {
+    "shop-windows-06/cho-mee-341": {
+      "name": "Cho Mee, 108–110 Mill Road",
+      "targets": [
+        "w134995423"
+      ],
+      "cameraBlock": "B606",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The 2018 image of Cho Mee, Mill Rd is a separate view of the frontage. It does not establish the present shop layout.",
+      "camera": {
+        "pos": [1480.33,521.63],
+        "view": [1477.04,529.5],
+        "heading": 202.6870346470609,
+        "pitch": 0.07,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 12.2560315400362
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c36f9f4a84ed41aaba0d4c35f794fa48f92c9fc7eae5530c0336d413d925855d",
+          "elevation": 10.576031540036201,
+          "at": "2026-12-31T00:02:45.810Z"
+        },
+        {
+          "version": "after",
+          "sha256": "3cd435764391f2c49991f2fbe72b7c9a2c4808290f67d8fa9f8cfcbf1e644dbd",
+          "elevation": 10.576031540036201,
+          "at": "2026-12-31T00:12:05.468Z"
+        }
+      ],
+      "review": {
+        "observation": "The matching green fronts and turned columns remain. One inferred grocery floor connects the two entrances, with stacked packets, sauce bottles, produce trays and a till."
+      }
+    }
+  }
+}

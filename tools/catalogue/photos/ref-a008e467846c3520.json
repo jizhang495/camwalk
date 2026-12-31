@@ -1,0 +1,45 @@
+{
+  "id": "ref-a008e467846c3520",
+  "url": "https://capturingcambridge.org/mill-road-area/mill-road/298-mill-road/",
+  "views": {
+    "shop-windows-06/modest-308": {
+      "name": "Modest, 298 Mill Road",
+      "targets": [
+        "w134111533"
+      ],
+      "cameraBlock": "B671",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The linked page contains photographic context for this site. The camera is a separate street inspection and the room behind the glass is estimated.",
+      "camera": {
+        "pos": [2237.44,769.26],
+        "view": [2235.3,773.79],
+        "heading": 205.286339870027,
+        "pitch": 0.04,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 7.904124862551681
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6147bfb203c284b3a47ede2308380b5152b776670b340f83f3952d13ee9d2197",
+          "elevation": 6.224124862551681,
+          "at": "2026-12-31T00:03:37.989Z"
+        },
+        {
+          "version": "after",
+          "sha256": "68ab9819ffb7c2131d9bff126bf15ba0ccd3fd12192193ae67c898aa1cad0ac5",
+          "elevation": 6.224124862551681,
+          "at": "2026-12-31T00:12:45.468Z"
+        }
+      ],
+      "review": {
+        "observation": "The wider and narrower lights flank the numbered leaf as in the existing frontage. The long dresses, folded scarves and hanging stock are estimates."
+      }
+    }
+  }
+}

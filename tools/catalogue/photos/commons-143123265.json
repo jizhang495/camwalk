@@ -1,0 +1,55 @@
+{
+  "id": "commons-143123265",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_City_Council_-_geograph.org.uk_-_6025067.jpg",
+  "page": 143123265,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6025067"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2018-08-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "width": 960,
+  "height": 638,
+  "views": {
+    "shop-windows-06/cambridge-city-council-484": {
+      "name": "Cambridge City Council, 4 Regent Street",
+      "targets": [
+        "w191546285"
+      ],
+      "cameraBlock": "B600-03",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [483.329,189.385],
+        "view": [477.834,192.467],
+        "heading": 240.71308714523153,
+        "pitch": 0.015,
+        "vfov": 60.2127346673136,
+        "zoom": 1.3233695379275556,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.216519356032611
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2be992f5e9c9b58bb570659224cee1624bfe1a8460b9232ee751fa34496d6fe3",
+          "elevation": 6.536519356032612,
+          "at": "2026-12-31T00:04:52.658Z"
+        },
+        {
+          "version": "after",
+          "sha256": "9f35d1de273f1f65f8675bad7cf67996741d881039dcf9b7cbd3d9ad1b3439d1",
+          "elevation": 6.536519356032612,
+          "at": "2026-12-31T00:13:44.558Z"
+        }
+      ],
+      "review": {
+        "observation": "The curved sign, blue entrance screen and cash machine follow the Mandela House survey. The advice desks, leaflets, kiosks and waiting seats are an estimated arrangement."
+      }
+    }
+  }
+}

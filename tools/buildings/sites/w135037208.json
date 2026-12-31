@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Noodles Plus +",
@@ -10,7 +11,11 @@
   "issues": [
     "The 24 May 2025 inspection and outline give 24. The restaurant pin uses 24A, retained as a search alias. https://ratings.food.gov.uk/business/1472879 and https://www.openstreetmap.org/node/9856902397",
     "Keith Edkins, 25 December 2020, shows the upper windows of Nos 24 and 26 clearly above the closed shop. https://www.geograph.org.uk/photo/6713879 The 2011 appraisal compares their curved four-sash bays and raised dormers with Nos 32 and 34. https://www.greatercambridgeplanning.org/media/wpuf0qxn/mill-road-conservation-area-appraisal.pdf#page=33",
-    "Shop stock, notices and dish pictures are schematic. The oriel radius, attic width, 6.4 m eaves, 8.83 m ridge and rear openings are estimates. The narrow recess beside the shared pier is shown without assuming another entrance."
+    "Shop stock, notices and dish pictures are schematic. The oriel radius, attic width, 6.4 m eaves, 8.83 m ridge and rear openings are estimates. The narrow recess beside the shared pier is shown without assuming another entrance.",
+    "Noodles Plus + — The two illustrated menus, brushed metal door, lime paint and bamboo baskets follow the trader and kitchen photographs. Positions of the prep station and tables are inferred."
   ],
-  "lastVerified": "2026-12-18"
+  "lastVerified": "2026-12-18",
+  "photoViews": [
+    "commons-152692229#shop-windows-06/noodles-plus-282"
+  ]
 }

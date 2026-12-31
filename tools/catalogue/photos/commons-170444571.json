@@ -67,6 +67,45 @@
           }
         }
       }
+    },
+    "shop-windows-06/flannels-160": {
+      "name": "Flannels, 24–32 King Street",
+      "targets": [
+        "w13219655"
+      ],
+      "cameraBlock": "B470",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [365.7,-375.52],
+        "view": [364.7,-365.82],
+        "heading": 185.88598783302825,
+        "pitch": 0.04,
+        "vfov": 63.47220800000531,
+        "zoom": 1.2406589418070835,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 4.559750020802021
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f2d87c6c15665cedb7937b16d9885972cdab148cab55c02fbd9e8b2b39ea0617",
+          "elevation": 2.879750020802021,
+          "at": "2026-12-31T00:06:04.469Z"
+        },
+        {
+          "version": "after",
+          "sha256": "e008dc5dd74ddd2693c2cd38656fda8c30cad5916eebad49e46fd609f34e2978",
+          "elevation": 2.879750020802021,
+          "at": "2026-12-31T00:14:40.399Z"
+        }
+      ],
+      "review": {
+        "observation": "The later King Street photograph informs the retained shopfront and blades. Mannequins, bag displays, clothing rails and folded stock are estimates behind the stone piers."
+      }
     }
   }
 }

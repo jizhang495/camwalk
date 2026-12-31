@@ -1,0 +1,45 @@
+{
+  "id": "ref-eecc585911f279ad",
+  "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=kDKgX2K48oLrqacfi1PbGA&heading=213&pitch=11",
+  "views": {
+    "shop-windows-06/fagitos-275": {
+      "name": "Fagito’s, 6A Mill Road",
+      "targets": [
+        "w135037221"
+      ],
+      "cameraBlock": "B609-07",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [1076.3,268.26],
+        "view": [1073.6,272.05],
+        "heading": 215.4661117793388,
+        "pitch": 0.035,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 10.656874911785128
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8dbbabe4d406671df3c112279aad444238918099c0c429a68e8ea0c79479c1b8",
+          "elevation": 8.976874911785128,
+          "at": "2026-12-31T00:02:32.002Z"
+        },
+        {
+          "version": "after",
+          "sha256": "2df5c49ac6cc330d89a6a89856c5bbef078aad02d4ae1c98610110f6b3b947a4",
+          "elevation": 8.976874911785128,
+          "at": "2026-12-31T00:11:54.551Z"
+        }
+      ],
+      "review": {
+        "observation": "The timber serving light, blue-grey joinery and pointed pilasters follow the street model. The coffee equipment, menu and takeaway counter layout are inferred."
+      }
+    }
+  }
+}

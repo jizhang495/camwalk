@@ -1,9 +1,12 @@
 import type { Vec2 } from '../../geo'
+import { region } from '../../geo/region'
 import type { Kit } from '../kit'
-import { face, grocery, jamb, ribs, soffit } from '../regional/stationSquareFacades'
+import { face, jamb, ribs, soffit } from '../regional/stationSquareFacades'
 import { limestone, recessed } from '../regional/stationCourts'
 import { stationArcade } from '../regional/stationSquare'
 import { length, yawOf } from '../streetPlan'
+import { lining, shelves } from './displayJoinery'
+import { stationSquareShop } from './stationSquareShops'
 import { near } from './regionalDetails'
 import type { BuildingDetail } from './types'
 
@@ -122,75 +125,22 @@ function cafeTable(k: Kit, x: number) {
   }
 }
 
-// Back bar, low display case and window counters are behind the glass,
-// independent of the surveyed tables, seats and thresholds outside.
-function counter(k: Kit, x: number, w: number, i: number) {
+// Surveyed hanging campaigns, safety bands and window pendants.
+function windowGraphics(k: Kit, x: number, w: number, i: number) {
   const cafe = i < 2,
     greggs = i === 2 || i === 3,
     pret = i === 5 || i === 6
-  const colour = cafe
-    ? 'metal:#694738'
-    : greggs
-      ? 'metal:#315785'
-      : pret
-        ? 'metal:#8c3e46'
-        : i === 4
-          ? 'metal:#64a83a'
-          : 'metal:#d56822'
-  const oak = 'metal:#c79f71'
-  const side = i % 2 ? 1 : -1
-  const service = i === 2 || i === 4 || i === 7
-  const centre = x + side * 2.018
-  const width = 1.819
-  if (service || cafe) {
-    face(k, centre, 0.461, -2.732, width, 0.843, cafe ? bronze : colour)
-    face(k, centre, 0.128, -2.692, width, 0.176, frame)
-    const rows = i === 7 ? 5 : 3
-    for (let j = 0; j < rows; j++) {
-      const y = 0.849 + j * 0.233
-      k.box(centre, y, -2.757, width - 0.022, 0.051, 0.369, oak)
-      for (let n = 0; n < 4; n++) {
-        const u = centre + width * ((n + 0.5) / 4 - 0.5)
-        const seed = (i * 3 + j + n) % 5
-        const pack = [oak, 'metal:#e8c276', 'metal:#d3d4ba', colour, 'metal:#c38851'][seed]
-        const h = 0.116 + (seed % 4) * 0.018
-        const z = -2.68 + 0.014 * (n % 3)
-        face(k, u, y + h / 2 + 0.021, z, 0.405, h, pack)
-      }
-      ribs(k, centre, y + 0.087, -2.634, width, 0.041, j % 2 ? 'grate:#5c5347' : 'grate:#eddfc4', 8, true)
-    }
-    for (const s of [-1, 1]) {
-      const h = 0.76 + 0.233 * rows
-      jamb(k, centre + (s * width) / 2, h / 2, -2.728, 0.361, h, bronze)
-      face(k, centre + (s * width) / 2, h / 2, -2.547, 0.035, h, frame)
-    }
-  }
-  if (!service) {
-    const span = pret ? 2.01 : 1.781,
-      u = x - side * 2.119
-    face(k, u, 0.982, -2.578, span, 0.078, pret ? colour : oak)
-    soffit(k, u, 1.021, -2.721, span, 0.281, oak)
-    for (const s of [-1, 1]) {
-      const seat = u + s * span * 0.255
-      face(k, u + s * span * 0.392, 0.499, -2.821, 0.072, 1, frame)
-      face(k, seat, 0.681, -2.528, 0.408, 0.072, colour)
-      soffit(k, seat, 0.719, -2.69, 0.411, 0.323, oak)
-      for (const skew of [-1, 1]) {
-        face(k, seat + skew * 0.157, 0.35, -2.549, 0.038, 0.697, bronze)
-        jamb(k, seat + skew * 0.157, 0.643, -2.69, 0.296, 0.054, bronze)
-      }
-      face(k, seat, 0.249, -2.553, 0.337, 0.038, bronze)
-    }
-  }
+  const colour = greggs ? '#315785' : pret ? '#8c3e46' : i === 4 ? '#64a83a' : '#d56822'
   const bar = pret ? 0.997 : greggs ? 1.99 : 2.681
   if (!cafe)
     for (const s of [-1, 1]) face(k, x + s * (w / 4 + 0.516), bar, -2.481, w / 2 - 1.032, 0.053, colour)
   for (const s of [-1, 1]) {
     const u = x + s * 2.336
+    if (i === 7 && s === 1) face(k, x + w / 3, 1.594, -2.65, w / 3, 3.18, '#561e34')
     if (greggs || i === 7 || i === 4) {
       const width = i === 7 ? 1.332 : 0.814
-      face(k, u, 1.674, -2.52, width + 0.074, 1.249, stone)
-      face(k, u, 1.674, -2.511, width, 1.172, colour)
+      face(k, u, 1.674, -2.52, width + 0.074, 1.249, i === 7 ? '#f5ba42' : stone)
+      face(k, u, 1.674, -2.511, width, 1.172, i === 7 ? '#70243d' : colour)
       // Illustrative campaign graphics in hanging sleeves.
       const y = 1.802
       for (let n = 0; n < 10; n++) {
@@ -224,30 +174,23 @@ function counter(k: Kit, x: number, w: number, i: number) {
         face(k, u, 1.243 + j * 0.095, -2.484, width * (j ? 0.62 : 0.433), 0.031, stone)
       for (const side of [-1, 1]) face(k, u + side * width * 0.351, 2.813, -2.536, 0.016, 1.064, bronze)
     } else {
-      face(k, u, 2.836, -2.744, 0.024, 1.051, frame)
-      k.tri([u - 0.188, 2.117, -2.713], [u + 0.188, 2.117, -2.713], [u, 2.402, -2.759], cafe ? bronze : colour)
-      face(k, u, 2.098, -2.724, 0.338, 0.042, '!#ffe6bb')
+      k.cyl(u, 2.785, -2.938, 0.011, 0.011, 0.783, frame, 5)
+      k.cyl(u, 2.248, -2.938, 0.046, 0.189, 0.291, cafe ? bronze : colour, 10)
+      k.cyl(u, 2.096, -2.938, 0.173, 0.173, 0.016, 'light:#ffe6bb', 10)
     }
   }
 }
 
 function shop(k: Kit, x: number, w: number, i: number) {
   const name = shops[i]
-  const display = i < 2 || i === 4 ? 'cafeWindow:#685647' : 'cafeWindow:#524a43'
   const span = w - 1.381
-  k.box(x, 2.48, -3.106, w, 5.06, 0.183, stone)
+  k.box(x, 4.095, -3.106, w, 1.83, 0.183, stone)
+  for (const s of [-1, 1]) k.box(x + (s * (w + span)) / 4, 1.565, -3.106, (w - span) / 2, 3.23, 0.183, stone)
   face(k, x, 5.98, -3.086, w, 2.06, glazing)
   for (let j = -2; j <= 2; j++) face(k, x + (j * w) / 6, 5.98, -3.034, 0.063, 2.018, frame)
   face(k, x, 4.944, -3.007, w, 0.114, bronze)
   // Projecting glass vitrine on the recessed back wall. The opaque
   // signage rail is inside it, leaving a clear strip above the letters.
-  if (i === 7) grocery(k, x, -2.993, span, 1, true, 'Sainsbury')
-  else {
-    // Vary the backing depth to show the counter and seating areas of
-    // the same café interior through adjoining display windows.
-    const inset = [2.98, 2.98, 2.945, 3.002, 3.012, 2.985, 3.045][i]
-    k.box(x, 1.612, -inset, span - 0.024, 3.259, 0.09, display)
-  }
   k.box(x, 2.257, -2.448, span - 0.018, 4.474, 0.021, 'plateGlass:#9aafc0')
   face(k, x, 3.598, -2.766, span, 0.841, 'metal:#534f46')
   face(k, x, 4.23, -2.897, span, 0.526, 'glass:#627e88')
@@ -262,8 +205,11 @@ function shop(k: Kit, x: number, w: number, i: number) {
   }
   soffit(k, x, 4.513, -2.726, span, 0.613, frame)
   for (const y of [0.083, 4.499]) face(k, x, y, -2.422, span, 0.086, frame)
-  counter(k, x, span, i)
-  if (i !== 1 && i !== 3 && i !== 6) doors(k, x, -2.41)
+  windowGraphics(k, x, span, i)
+  if (i !== 1 && i !== 3 && i !== 6) {
+    doors(k, x, -2.41)
+    k.at(x, 0.045, -2.46, 0, () => stationSquareShop(k, i, w))
+  }
   const colour = i === 4 ? '#a2dd45' : i === 7 ? '#ff9346' : '#fff8e6'
   const greggs = i === 2 || i === 3
   if (i === 6) {
@@ -473,7 +419,22 @@ function side(k: Kit, w: number, north: boolean) {
     // width projects past the skewed north wall into the walking line.
     const trim = i === 0 && !north ? 0.078 : 0
     k.box(x - step / 2 + trim / 2, 9, -0.31, 0.58 - trim, 18.18, 0.72, stone)
-    face(k, x, 3.47, -0.678, step, 7.064, stone)
+    if (north && i === 0) {
+      // The lettering and long light tracks on the north return are
+      // visible in https://www.geograph.org.uk/photo/7845204
+      // Keep these chillers clear of the aisle behind the main doors.
+      face(k, x, 5.07, -0.678, step, 3.864, stone)
+      for (const s of [-1, 1]) face(k, x + s * (step / 2 - 0.253), 1.538, -0.678, 0.506, 3.2, stone)
+      k.at(x, 0.06, -0.36, 0, () => {
+        lining(k, step - 1, 3.08, 1.35, '#e1ded4', '#aea69b')
+        for (const z of [-0.3, -0.64, -0.98]) {
+          k.box(0, 2.876, z, step - 1.29, 0.049, 0.057, frame)
+          k.box(0, 2.845, z, step - 1.36, 0.022, 0.061, 'light:#f4ecd6')
+        }
+        for (const u of [-2.58, 0, 2.58])
+          k.at(u, 0, -0.86, 0, () => shelves(k, 2.56, '#454545', ['#bd5736', '#6b9365', '#d3ae6c', '#729bb8']))
+      })
+    } else face(k, x, 3.47, -0.678, step, 7.064, stone)
     const service = !north && i === 1,
       span = step - 1.011
     if (service) {
@@ -481,10 +442,12 @@ function side(k: Kit, w: number, north: boolean) {
       for (const s of [-1, 1]) face(k, x + (s * span) / 3, 2.184, -0.282, 0.066, 4.317, frame)
     } else {
       if (north) {
-        if (i === 0) grocery(k, x, -0.637, span, 2, false, 'Sainsbury')
-        else {
-          ribs(k, x, 1.597, -0.637, span, 3.212, 'grate:#71797c', 9)
-        }
+        if (i === 0) {
+          k.sign(x - 0.977, 3.692, -0.248, 3.758, 0.68, 'Sainsbury’s', 'transparent', '#ff9346', 0, {
+            border: false,
+          })
+          k.sign(x + 1.933, 3.692, -0.248, 1.853, 0.68, 'Local', 'transparent', '#fff8e6', 0, { border: false })
+        } else ribs(k, x, 1.597, -0.637, span, 3.212, 'grate:#71797c', 9)
         face(k, x, 3.741, -0.621, span, 1.254, 'glass:#486373')
         k.box(x, 2.177, -0.343, span - 0.018, 4.372, 0.027, 'plateGlass:#92a7b3')
       } else face(k, x, 2.177, -0.409, span, 4.376, 'glass:#52667a')
@@ -498,8 +461,15 @@ function side(k: Kit, w: number, north: boolean) {
   }
 }
 
+const id = 'w455715705'
+const [south, north, yard] = recessed(region.buildings.find((b) => b.id === id)!, 3.2)
 const model: BuildingDetail = {
-  id: 'w455715705',
+  id,
+  shopOpenings: [
+    { from: south, to: north, head: 3.18 },
+    // The last bay extends past the inset corner of the office block.
+    { from: north, to: yard, head: 3.18, span: [0, 0.3] },
+  ],
   name: 'One Station Square',
   aliases: ['1 Station Square', '1 The Square'],
   view: [1285.2, 1077.6, 1290.2, 1056.85, 6.8],

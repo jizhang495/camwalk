@@ -17,8 +17,12 @@ import { paintOtherHome } from './regional/otherHomes'
 import { paintCivic } from './regional/civic'
 import { paintWorkplace } from './regional/workplaces'
 import { arcadeReturn, paintRow, type ShopRoom } from './regional/parade'
+import { millEven178Rooms } from './regional/millEven178'
+import { millTailor, oceanProduce, oceanTills } from './blocks/millTailorAndOcean'
 import { cambsAntiques, hiveAntiques } from './blocks/dalesAntiques'
+import { lifeOnABike } from './regional/millOddDisplays'
 import { paintCastle, periLeft, periRight, yori } from './regional/stAndrewDisplays'
+import { londis, londisReturn } from './regional/romseyGrocers'
 import { paintStructure } from './regional/structures'
 import { garageRoof, paintGarage } from './regional/garages'
 import { pavedFront, shopPaving } from './regional/shopPaving'
@@ -28,13 +32,20 @@ import { suburbanHomes } from './regional/suburbanHome'
 import { flatBlocks } from './regional/homeBlockPaint'
 import { estate } from './regional/estatePlan'
 import { scenery } from './regional/scenery'
+import { millEvenRooms } from './regional/millEvenDisplays'
 
 // Keep drawing code out of the street surveys used by navigation.
 const paradeRooms: Record<string, ShopRoom[]> = {
+  ...millEven178Rooms,
+  w133146410: [londis],
+  w133641313: [lifeOnABike],
   w134415814: [hiveAntiques],
   w134415817: [cambsAntiques],
+  w135033203: [millTailor],
+  w135032821: [oceanProduce, oceanTills],
   w191568704: [yori],
   w191568710: [periLeft, periRight],
+  ...millEvenRooms,
 }
 
 const duplicates = duplicateOutlines(region.buildings)
@@ -118,6 +129,7 @@ export function regionalBuilding(k: Kit, footprint: Feature, front?: Vec2, pavem
         const profile = k.scope === 'building' || bottom > 0 ? undefined : wallProfile(a, v, level, bottom)
         const base = profile?.base ?? bottom
         const start = ring === loop ? a : v
+        if (b.id === 'w133146410' && start === b.points[0]) return londisReturn(k, w, h, base, tint)
         const shops = parade && start === b.points[parade.edge]
         const rooms = shops ? paradeRooms[b.id] : undefined
         // The Castle faces the adjoining wall of its parade.

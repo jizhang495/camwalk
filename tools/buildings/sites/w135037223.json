@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "5 Blends Coffee House",
@@ -9,7 +10,11 @@
   ],
   "issues": [
     "The undated corner view shows three brass lamps per face, two white shop windows, a diagonal entrance and a street plate. https://dynamic-media-cdn.tripadvisor.com/media/photo-o/14/a4/47/c4/5-blends-coffee-house.jpg The front view at https://static.where-e.com/United_Kingdom/5-Blends-Coffee-House_a54fb5af53ffe5a04b1942e3d87e07f7.jpg shows the copper lettering, chalkboards and window counter. Grinder and cake arrangements follow the counter photograph at https://dynamic-media-cdn.tripadvisor.com/media/photo-o/14/f4/4d/07/5-blends-coffee-house.jpg",
-    "Eaves at 6.15 m, ridge at 8.44 m, cheek angles, menu marks, counter locations, lamp height, rear openings and sash spacing along Covent Garden are estimates. Movable barriers, seats and seasonal flags are omitted to keep the existing pavement clear."
+    "Eaves at 6.15 m, ridge at 8.44 m, cheek angles, menu marks, counter locations, lamp height, rear openings and sash spacing along Covent Garden are estimates. Movable barriers, seats and seasonal flags are omitted to keep the existing pavement clear.",
+    "5 Blends Coffee House — The corner view shows two display windows sharing a diagonal door. The five coffee grinders and cake stand follow counter photographs. Seating and bar placement are estimates."
   ],
-  "lastVerified": "2026-12-18"
+  "lastVerified": "2026-12-18",
+  "photoViews": [
+    "ref-a75e073b89e2ecf1#shop-windows-06/5-blends-coffee-house-302"
+  ]
 }

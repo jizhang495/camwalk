@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Nip In",
@@ -9,7 +10,11 @@
   ],
   "issues": [
     "The June 2011 appraisal on printed page 43 and the July 2021 street drawing document the unequal casements and white single sash dormers below pointed dark verges. Their shop graphics predate the current fit-out. https://www.greatercambridgeplanning.org/media/wpuf0qxn/mill-road-conservation-area-appraisal.pdf#page=47 https://capturingcambridge.org/wp-content/uploads/2023/12/Mill-Road-South-Side.pdf#page=82",
-    "The undated property photograph shows an aisle with strip lighting between the produce stand and the bakery window. https://www.onthemarket.com/details/16528440/ The existing 6.4 m eaves and 8.83 m ridge are estimates. The shelf layout, stock, window graphics and chimney details are illustrative. The narrow passage remains open and the service elevation is inferred."
+    "The undated property photograph shows an aisle with strip lighting between the produce stand and the bakery window. https://www.onthemarket.com/details/16528440/ The existing 6.4 m eaves and 8.83 m ridge are estimates. The shelf layout, stock, window graphics and chimney details are illustrative. The narrow passage remains open and the service elevation is inferred.",
+    "Nip In — Retains the pavement stand and bakery transfer. Strip lighting follows the photographed aisle. The shelving, loaves and till layout are inferred."
   ],
-  "lastVerified": "2026-12-18"
+  "lastVerified": "2026-12-18",
+  "photoViews": [
+    "ref-8e64a5e639a465db#shop-windows-06/nip-in-296"
+  ]
 }

@@ -1,0 +1,52 @@
+{
+  "id": "commons-122127619",
+  "url": "https://commons.wikimedia.org/wiki/File:4_Bridge_Street,_Cambridge.jpg",
+  "page": 122127619,
+  "photographer": "Smb1001",
+  "date": "2022-08-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "width": 960,
+  "height": 1280,
+  "views": {
+    "shop-windows-06/sevenwolves-43": {
+      "name": "Sevenwolves, 4 Bridge Street",
+      "targets": [
+        "w965378225"
+      ],
+      "cameraBlock": "B471-U2",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The 2022 image of 4 Bridge Street, Cambridge is a separate view of the frontage. It does not establish the present shop layout.",
+      "camera": {
+        "pos": [106.45,-439.16],
+        "view": [109.39,-441.64],
+        "heading": 49.85111609530196,
+        "pitch": 0,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.5501874816417684
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f3ff481478e0782cecb5c6076d0e8941777a3975791a2ccf749c307eeba4084b",
+          "elevation": 3.8701874816417687,
+          "at": "2026-12-31T00:05:50.494Z"
+        },
+        {
+          "version": "after",
+          "sha256": "ea29554bd1373eb4db37dc073d8d4ba04925771d9756d50ffdbd6029cbc12bf9",
+          "elevation": 3.8701874816417687,
+          "at": "2026-12-31T00:14:26.153Z"
+        }
+      ],
+      "review": {
+        "observation": "The doorway follows the existing menswear stop. The glazed bays, dark paint, dressed figures, coat rails and stacks of knitwear are estimated."
+      }
+    }
+  }
+}

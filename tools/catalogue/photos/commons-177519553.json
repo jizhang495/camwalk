@@ -1,0 +1,132 @@
+{
+  "id": "commons-177519553",
+  "url": "https://commons.wikimedia.org/wiki/File:Shops_on_Mill_Road_-_geograph.org.uk_-_8157519.jpg",
+  "page": 177519553,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8157519"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2025-08-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "c06578c50e0cb7714e5f4868d5db1025d49aeb36d4bdba07af633d9d894a7fac",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Shops_on_Mill_Road_-_geograph.org.uk_-_8157519.jpg/960px-Shops_on_Mill_Road_-_geograph.org.uk_-_8157519.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "shop-windows-06/bamboo-hairdressing-267": {
+      "name": "Bamboo Hairdressing, 202 Mill Road",
+      "targets": [
+        "w133151953"
+      ],
+      "cameraBlock": "B631",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The salon is the second shop to the right of the antiques centre, under a dark sign with pale lettering.",
+      "camera": {
+        "pos": [1852.897,702.161],
+        "view": [1842.925,702.905],
+        "heading": 265.73313007619834,
+        "pitch": 0.072,
+        "vfov": 49.76964082471095,
+        "zoom": 1.6542119224094445,
+        "viewSize": [960,641],
+        "eyeHeight": 1.68,
+        "eyeY": 12.264556572556495
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "976aeac89668460b8be5e651dd88d97666933d1376048b129485f183dd4a27be",
+          "elevation": 10.584556572556496,
+          "at": "2026-12-31T00:07:58.105Z"
+        },
+        {
+          "version": "after",
+          "sha256": "56186b672b2441dc1aacc2479c5e63b71ff6100472d6636decd4cf524083b58a",
+          "elevation": 10.584556572556496,
+          "at": "2026-12-31T00:12:28.732Z"
+        }
+      ],
+      "review": {
+        "observation": "The dark sign and pale lettering follow the 2025 photograph. The reception desk, hair products, styling chairs and opposing mirrors are inferred."
+      }
+    },
+    "shop-windows-06/himalaya-268": {
+      "name": "Himalaya, 204 Mill Road",
+      "targets": [
+        "w133151958"
+      ],
+      "cameraBlock": "B631",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The shop between the antiques centre and the salon is screened. The August 2025 view does not confirm a gift shop here.",
+      "camera": {
+        "pos": [1852.897,702.161],
+        "view": [1842.925,702.905],
+        "heading": 265.73313007619834,
+        "pitch": 0.072,
+        "vfov": 49.76964082471095,
+        "zoom": 1.6542119224094445,
+        "viewSize": [960,641],
+        "eyeHeight": 1.68,
+        "eyeY": 12.264556572556495
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "976aeac89668460b8be5e651dd88d97666933d1376048b129485f183dd4a27be",
+          "elevation": 10.584556572556496,
+          "at": "2026-12-31T00:07:58.107Z"
+        },
+        {
+          "version": "after",
+          "sha256": "56186b672b2441dc1aacc2479c5e63b71ff6100472d6636decd4cf524083b58a",
+          "elevation": 10.584556572556496,
+          "at": "2026-12-31T00:12:28.733Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2025 photograph shows No. 204 screened. A plain dark fascia is retained. Folded textiles, hanging scarves and brass bowls represent the catalogued gift shop, whose occupancy at that date is uncertain."
+      }
+    },
+    "shop-windows-06/the-old-chemist-shop-antiques-centre-269": {
+      "name": "The Old Chemist Shop Antiques Centre, 206 Mill Road",
+      "targets": [
+        "w133178877"
+      ],
+      "cameraBlock": "B631",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The antiques centre is at the left, beneath the deep projecting sign. The interior is in shadow.",
+      "camera": {
+        "pos": [1852.897,702.161],
+        "view": [1842.925,702.905],
+        "heading": 265.73313007619834,
+        "pitch": 0.072,
+        "vfov": 49.76964082471095,
+        "zoom": 1.6542119224094445,
+        "viewSize": [960,641],
+        "eyeHeight": 1.68,
+        "eyeY": 12.264556572556495
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "976aeac89668460b8be5e651dd88d97666933d1376048b129485f183dd4a27be",
+          "elevation": 10.584556572556496,
+          "at": "2026-12-31T00:07:58.108Z"
+        },
+        {
+          "version": "after",
+          "sha256": "56186b672b2441dc1aacc2479c5e63b71ff6100472d6636decd4cf524083b58a",
+          "elevation": 10.584556572556496,
+          "at": "2026-12-31T00:12:28.734Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2025 photograph confirms the lettering above the old mahogany cases and tiled risers. The clock, lamp, china, prints and counter are estimates."
+      }
+    }
+  }
+}

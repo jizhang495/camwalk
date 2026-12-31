@@ -1,0 +1,45 @@
+{
+  "id": "ref-321e5b9889c74db1",
+  "url": "https://cambridgefoodies.me.uk/wp-content/uploads/2025/04/Messenger_creation_EB676399-25E5-4579-A40E-475767B631CE.jpeg",
+  "views": {
+    "shop-windows-06/noshe-280": {
+      "name": "Noshe, 18 Mill Road",
+      "targets": [
+        "w135037192"
+      ],
+      "cameraBlock": "B609-07",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The linked page contains photographic context for this site. The camera is a separate street inspection and the room behind the glass is estimated.",
+      "camera": {
+        "pos": [1107.29,288.17],
+        "view": [1104.42,292.41],
+        "heading": 214.09355226103744,
+        "pitch": 0.035,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 10.940281289219856
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "93ee89783ef7277840f29bffd17710843ddfdaba57cbdd53082924139db2f388",
+          "elevation": 9.260281289219856,
+          "at": "2026-12-31T00:02:28.250Z"
+        },
+        {
+          "version": "after",
+          "sha256": "0a46872516a980254046b5c18970776127f3ab6ea10e8d1d02125578bf4136e6",
+          "elevation": 9.260281289219856,
+          "at": "2026-12-31T00:11:50.945Z"
+        }
+      ],
+      "review": {
+        "observation": "The patterned fascia, window counter and coffee roaster follow the review photographs. The rear seating, textiles and serving area are estimated."
+      }
+    }
+  }
+}

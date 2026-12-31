@@ -30,7 +30,7 @@ export function casement(k: Kit, x: number, y: number, w: number, h: number, fra
 
 type Shop = {
   paint: string
-  room: string
+  room: string | ((k: Kit, w: number) => void)
   label?: string
   ink?: string
   serif?: boolean
@@ -38,8 +38,8 @@ type Shop = {
   pub?: boolean
 }
 
-/** Shop elevations share a single parallax room per unit. The door is set back
- * from the projecting window frames and replaces a bay, never a pasted panel. */
+/** Recess the door behind the window frames. A fitted room starts at
+ * the top of its stone threshold. The unsigned bay retains its backing. */
 export function storefront(
   k: Kit,
   w: number,
@@ -48,7 +48,12 @@ export function storefront(
   const door = (entrance - 0.5) * w
   const opening = pub ? 1.63 : 1.38
   const sill = pub ? 0.82 : 0.41
-  k.box(0, 1.45, 0.021, w, 2.9, 0.052, room)
+  if (typeof room === 'string') k.box(0, 1.45, 0.021, w, 2.9, 0.052, room)
+  else {
+    k.at(0, 0.147, 0.055, 0, () => room(k, w - 0.1))
+    k.box(0, 2.687, 0.079, w, 0.068, 0.164, paint)
+    k.box(0, -0.052, -0.032, w, 0.365, 0.124, stone)
+  }
   k.box(0, 3.056, 0.123, w, 0.643, 0.266, paint)
   k.box(0, 3.418, 0.195, w, 0.106, 0.415, paint)
   k.box(0, 3.492, 0.202, w, 0.042, 0.443, 'metal:#4d4942')

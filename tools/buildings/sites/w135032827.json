@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Al Casbah",
@@ -8,6 +9,7 @@
     }
   ],
   "issues": [
-    "The frontage proportions, exact joinery, lettering, counter, upper windows and rear service access are estimates. Heights follow the local EA survey range adjusted for the stepped parade."
+    "The frontage proportions, exact joinery, lettering, counter, upper windows and rear service access are estimates. Heights follow the local EA survey range adjusted for the stepped parade.",
+    "Al Casbah — Mill Road Bridges documents the window grill. The charcoal bed, skewers, hood dimensions and seating beyond the blue frame are estimated. See https://mill-road.com/foudil-rerizani/."
   ]
 }

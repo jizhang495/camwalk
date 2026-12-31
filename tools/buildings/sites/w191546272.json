@@ -1,0 +1,19 @@
+{
+  "assessment": { "interior": "partial" },
+  "frontages": [
+    {
+      "name": "haart",
+      "address": "64 Regent Street",
+      "source": "https://www.haart.co.uk/branch-finder/cambridge-estate-agents/"
+    },
+    {
+      "name": "Seven Days",
+      "address": "66 Regent Street",
+      "source": "https://www.opentable.co.uk/r/seven-days"
+    }
+  ],
+  "issues": [
+    "haart — Purple fascia and listing cards left of the door follow the branch photograph. The suspended property sheets, sales desks and waiting area have estimated dimensions.",
+    "Seven Days — The grey restaurant frontage stays in place. Estimated interior with timber screens, set dining tables, bamboo steamers and red hanging lamps."
+  ]
+}

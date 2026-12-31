@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "One Station Square",
@@ -35,12 +36,39 @@
       "address": "On The Square, Station Road, Cambridge CB1 2JW",
       "source": "https://stores.sainsburys.co.uk/6201/cambridge-station-road-local",
       "windows": "Bay 8 beside the north return. October 2024 Street View shows the orange lettering and suspended window displays. The August 2026 brochure confirms its position at the end of the arcade."
+    },
+    {
+      "name": "Pret A Manger",
+      "address": "Unit 4, 1 Station Square",
+      "source": "https://commons.wikimedia.org/wiki/File:Piazza_outside_Cambridge_Station_-_geograph.org.uk_-_5314861.jpg"
     }
   ],
   "issues": [
     "The 2013 planning report for 12/1608/FUL gives 22.5 m to the occupied roof, 24.6 m with plant and a 2.5 m setback to shop windows. Fin thickness, the plant enclosure and service fittings on the less visible north and west walls are estimated.",
     "Caffè Nero and Sainsbury’s use the Station Road postal address CB1 2JW. The office, Greggs, Wasabi and Pret use CB1 2GA. The August 2026 elevation places all five shops on the same frontage.",
-    "The arcade still follows the surveyed walk behind the piers. The revolving doors are static. Joinery, shelf contents, display graphics and the interiors beyond the glazing are illustrative. The blade signs simplify the lettering."
+    "The arcade still follows the surveyed walk behind the piers. The revolving doors are static. Joinery, shelf contents, display graphics and the interiors beyond the glazing are illustrative. The blade signs simplify the lettering.",
+    "Caffè Nero — The surveyed two bays keep the outside tables and window seating. The espresso bar, coffee sacks and lounge furniture behind them are estimated.",
+    "Greggs — The signs and hanging posters follow the arcade survey. The illuminated bake trays, sandwich fridge, oven bank and seating in the second bay are inferred.",
+    "Wasabi — The green fascia and hanging displays remain in the single central bay. The sushi chillers, hot food service and seating are estimated.",
+    "Pret A Manger — The two displays keep the star, lettering, pendant lights and window seating. The sandwich fridges, red coffee counter and further tables are estimates.",
+    "Sainsbury’s Local — The 2017 view shows the maroon window panel, orange lettering and hanging posters. The north sign and light tracks follow the 2023 view. The arrangement of produce crates, tills and chilled aisles is inferred."
   ],
-  "lastVerified": "2026-12-18"
+  "lastVerified": "2026-12-18",
+  "references": [
+    {
+      "url": "https://cb1community.org.uk/wp-content/uploads/2023/02/greggs-station-square-cambridge.jpg",
+      "description": "Greggs frontage in the station arcade. The counters, ovens and seating inside are estimates."
+    },
+    {
+      "url": "https://commons.wikimedia.org/?curid=168714096",
+      "description": "The north elevation in 2023, with the Sainsbury’s sign and lighting tracks."
+    }
+  ],
+  "photoViews": [
+    "commons-136386038#shop-windows-06/pret-a-manger-563",
+    "commons-136386038#shop-windows-06/sainsburys-local-564",
+    "commons-136386038#shop-windows-06/wasabi-562",
+    "commons-158874565#shop-windows-06/greggs-561",
+    "ref-2d85c6f3d79c910d#shop-windows-06/caffe-nero-560"
+  ]
 }

@@ -1,0 +1,45 @@
+{
+  "id": "ref-201abb8cc2820e43",
+  "url": "https://capturingcambridge.org/petersfield/station-road/7-station-road-leicester-house/",
+  "views": {
+    "shop-windows-06/norfolk-street-bakery-556": {
+      "name": "Norfolk Street Bakery, 7 Station Road",
+      "targets": [
+        "w134808012"
+      ],
+      "cameraBlock": "B679",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The linked page contains photographic context for this site. The camera is a separate street inspection and the room behind the glass is estimated.",
+      "camera": {
+        "pos": [965.326,992.687],
+        "view": [965.673,988.82],
+        "heading": 5.127625725253495,
+        "pitch": 0,
+        "vfov": 57.65197229176575,
+        "zoom": 1.394264334602246,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 9.748790846467017
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d6c996cffd5d796ec21a8120184460890522be53768aa41f6a38dcdad7ec52ad",
+          "elevation": 8.068790846467017,
+          "at": "2026-12-31T00:03:54.639Z"
+        },
+        {
+          "version": "after",
+          "sha256": "dd67c6e970d7393a1b26c91cfea62295205dd487fe3aade217f2d9967e092d11",
+          "elevation": 8.068790846467017,
+          "at": "2026-12-31T00:12:57.241Z"
+        }
+      ],
+      "review": {
+        "observation": "The corner glazing, navy boards and dark awning follow the October 2026 frontage. Loaves, pastries, the coffee counter and seating are inferred."
+      }
+    }
+  }
+}

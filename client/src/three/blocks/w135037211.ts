@@ -3,6 +3,8 @@ import { bevel, panel as face, strip as stripe } from '../regional/millPanels'
 import { ovalBorder } from '../regional/millWillisJoinery'
 import { paintedLine } from '../regional/millLettering'
 import { display, post, privateDoor, shopDoor, willisShop } from '../regional/millWillisShops'
+import { bistro, counter } from './displayJoinery'
+import { bottles, frontRoom, millOpening, shade } from '../regional/millTownRooms'
 import type { BuildingDetail } from './types'
 
 // The 2017 existing elevation and the restaurant photo agree on the
@@ -15,8 +17,72 @@ const white = '#f4f2e9',
   charcoal = '#404556',
   gold = '#eabc62',
   etch = '#cee4df'
-// Beam ceiling and dining tables behind the two large etched lights.
-const room = { finish: 'restaurantWindow:#2f221a', left: -0.046, door: -0.017, right: 0.003 }
+
+// A banded barrel by the host stand, crockery and ornaments behind the
+// small tables. The view between the tables continues through to the bar.
+// https://cambridgefoodies.me.uk/2024/07/12/tu-casa-tapas-on-mill-road/
+function tapas(k: Kit, x: number, w: number) {
+  const wood = '#64422e',
+    tomato = '#a34732'
+  frontRoom(k, x, w, 6.317, '#deb981', '#91654a', () => {
+    for (const z of [-0.59, -2.563, -4.511]) {
+      k.box(0, 2.825, z, w, 0.17, 0.196, '#59402f')
+      for (const side of [-1, 1]) {
+        if (z === -0.59) {
+          for (const dx of [-0.323, 0.323]) shade(k, side * 1.294 + dx, z, 2.274, '#bb8153')
+        } else shade(k, side * 1.191, z, 2.24, '#bb8153')
+      }
+    }
+    for (const s of [-1, 1]) {
+      const u = s * 1.331
+      for (const z of s === 1 ? [-3.136] : [-1.183, -3.136]) {
+        k.at(u, 0, z, Math.PI / 2, () => bistro(k, wood, '#593b32'))
+        k.cyl(u, 0.773, z + 0.139, 0.117, 0.086, 0.046, '#edc483', 10)
+        k.cyl(u, 0.798, z + 0.139, 0.089, 0.089, 0.009, tomato, 10)
+      }
+      k.box(s * (w / 2 - 0.074), 1.58, -2.584, 0.102, 0.092, 4.62, wood)
+      for (const z of [-0.873, -2.241, -3.619]) {
+        const a = s * (w / 2 - 0.135)
+        k.cyl(a, 1.798, z, 0.146, 0.146, 0.062, '#fff2de', 10, 0, 0, Math.PI / 2)
+        k.cyl(
+          a - s * 0.035,
+          1.798,
+          z,
+          0.085,
+          0.085,
+          0.015,
+          z === -2.241 ? tomato : charcoal,
+          10,
+          0,
+          0,
+          Math.PI / 2
+        )
+      }
+    }
+    // Tapered staves and dark hoops of the barrel just inside the right light.
+    for (const s of [-1, 1]) {
+      k.cyl(
+        1.281,
+        0.459 + s * 0.229,
+        -0.868,
+        s < 0 ? 0.342 : 0.286,
+        s < 0 ? 0.286 : 0.342,
+        0.459,
+        '#965e39',
+        12
+      )
+      k.cyl(1.281, 0.459 + s * 0.306, -0.868, 0.317, 0.317, 0.065, charcoal, 12)
+    }
+    k.cyl(1.281, 0.459, -0.868, 0.347, 0.347, 0.056, charcoal, 12)
+    k.cyl(1.281, 0.935, -0.868, 0.348, 0.348, 0.034, wood, 12)
+    k.box(1.266, 0.981, -0.855, 0.331, 0.056, 0.251, '#f2e0c6', 0, -0.19)
+    k.at(-0.253, 0, -4.906, 0, () => counter(k, 3.061, tomato, wood))
+    for (const y of [1.117, 1.572]) {
+      k.box(0, y, -6.109, 3.358, 0.056, 0.322, wood)
+      for (const side of [-1, 1]) bottles(k, side * 0.735, y + 0.028, -6.042, 8)
+    }
+  })
+}
 
 // The two printed sprays are mirrored. Draw the outlines of the leaves in
 // the plane of the signboard, keeping the fascia visible through the petals.
@@ -75,7 +141,8 @@ function restaurant(k: Kit, w: number) {
     pixelsPerMetre: 258,
   })
   privateDoor(k, right + 0.644, 0.952, '#9e254b', '#672331')
-  shopDoor(k, entry, 0.981, white, room, 0.198)
+  tapas(k, entry, right - left - 0.195)
+  shopDoor(k, entry, 0.981, white, null, 0.198)
   // Air grille over the door and the dark glazed menu case.
   face(k, entry, 2.464, 0.092, 0.417, 0.349, '#d7c5a7')
   for (let row = 0; row < 7; row++) face(k, entry, 2.601 - row * 0.045, 0.098, 0.385, 0.028, '#5f5247')
@@ -103,18 +170,7 @@ function restaurant(k: Kit, w: number) {
     fan(k, pier - s * 0.664)
     const a = s < 0 ? left + 0.116 : entry + 0.49,
       b = s < 0 ? entry - 0.49 : right - 0.116
-    const x = display(k, s, a, b, 0.415, 0.227, white, white, room, false)
-    // Warm lights and a timber lower rail seen behind the window transfer.
-    for (const offset of [-0.323, 0.323]) {
-      face(k, x + offset, 2.526, 0.116, 0.013, 0.413, '#392f26')
-      k.tri(
-        [x + offset, 2.359, 0.126],
-        [x + offset - 0.086, 2.233, 0.126],
-        [x + offset + 0.086, 2.233, 0.126],
-        '#d7a975'
-      )
-      face(k, x + offset, 2.224, 0.129, 0.124, 0.029, '!#ffe8b3')
-    }
+    const x = display(k, s, a, b, 0.415, 0.227, white, white, null, false)
     face(k, x, 0.532, 0.128, b - a - 0.059, 0.127, '#3c3027')
     k.box(x, 0.208, 0.232, b - a - 0.087, 0.288, 0.033, white)
     roundel(k, x)
@@ -124,6 +180,7 @@ const model: BuildingDetail = {
   id: 'w135037211',
   name: 'Tu Casa',
   aliases: ['Tu Casa Tapas Restaurant', '8 Mill Road'],
+  shopOpenings: millOpening([1080.9, 277.1], [1076.2, 273.9], 0.243, 1.271, 2.733),
   view: [1085.04, 265.66, 1078.55, 275.5, 3.3],
   ...willisShop({ number: 8, front: [1080.9, 277.1], bay: white, span: 1.391, dormer: 1.794 }, restaurant),
 }

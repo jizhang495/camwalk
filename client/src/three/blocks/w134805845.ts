@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../geo'
 import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
+import { booth, bottleRack, cornerRoom, pendant } from '../regional/hillsDisplay'
 import {
   arched,
   deck,
@@ -14,6 +15,7 @@ import {
   type Opening,
 } from '../regional/hillsVillas'
 import { pitched, sheet, stack, walls } from '../regional/placeParts'
+import { counter } from './displayJoinery'
 import type { BuildingDetail } from './types'
 import { band } from './w40964578'
 
@@ -28,7 +30,7 @@ const black = 'paintedStock:#343437',
   gloss = 'enamel:#26272b',
   white = '#efeee8',
   ink = '#2a2a2c',
-  glass = 'glass:#3a4348',
+  glass = 'plateGlass:#95a9ac',
   gault = 'stock:#fff4dc',
   slate = 'slate:#ced4dc',
   gilt = '#a89150'
@@ -231,19 +233,16 @@ function doorway(k: Kit, x: number, step: number, t: number) {
   k.box(x, step - 0.04, 0.12, 1.2, 0.12, 0.36, 'stone:#d8d4ca')
   for (const s of [-1, 1]) k.box(x + s * 0.54, step + h / 2, 0.03, 0.09, h, 0.1, white)
   for (const y of [t, step + 2.08]) k.box(x, y, 0.03, 1.17, 0.08, 0.1, white)
-  for (const s of [-1, 1])
-    for (const [b, d] of [
-      [0.2, 0.62],
-      [1, 0.86],
-    ])
-      k.box(x + s * 0.21, step + b + d / 2, -0.1, 0.32, d, 0.03, 'enamel:#3a3b40')
+  k.box(x, step + 0.51, -0.1, 0.94, 1.02, 0.055, gloss)
+  for (const s of [-1, 1]) k.box(x + s * 0.21, step + 0.51, -0.063, 0.32, 0.62, 0.03, 'enamel:#3a3b40')
+  strokes(k, x, step + 0.97, -0.108, drawings[2], 0.012, '#c7b994')
   k.box(x + 0.38, step + 1, -0.06, 0.05, 0.14, 0.06, 'metal:#b9a566')
   return {
     ring: rect(x, step, 1, h),
     rows: [2.08 / h],
     deep: 0.12,
     frame: gloss,
-    glass: gloss,
+    glass,
     lining: white,
     bar: 0.06,
   }
@@ -251,6 +250,78 @@ function doorway(k: Kit, x: number, step: number, t: number) {
 const globe = (k: Kit, x: number) => {
   k.box(x, 2.92, 0.1, 0.05, 0.05, 0.2, ink)
   k.ball(x, 2.9, 0.26, 0.17, 0.17, 0.17, '#f4f2ea')
+}
+
+// Timber floor and tiled bar from the CAMRA description. The positions
+// of the benches, the Latin American colours and the beer taps are estimates.
+// https://camra.org.uk/pubs/emperor-cambridge-131476
+function saloon(k: Kit) {
+  const oak = '#845437',
+    teal = '#39534f',
+    brass = 'metal:#c09a55'
+  cornerRoom(
+    k,
+    [
+      [-1.95, -4.3],
+      [-1.58, -1.23],
+      [0, -0.03],
+      [12.2, -0.03],
+      [11.88, -7.03],
+      [-2.17, -7.03],
+    ],
+    3,
+    3.1,
+    '#ac7954',
+    '#885838'
+  )
+  for (const x of [1.6, 5.3, 9]) {
+    k.box(x, 3.02, -3.55, 0.16, 0.16, 6.94, '#583725')
+    pendant(k, x, -1.42, 2.94, brass)
+    pendant(k, x, -4.24, 2.94, teal)
+  }
+  for (const x of [2.4, 4.94, 7.48]) k.at(x, 0, -6.84, 0, () => bottleRack(k, 2.5, 4, '#68422e'))
+  k.at(4.93, 0, -5.29, 0, () => {
+    counter(k, 6, '#f6e4c7', oak)
+    const tiles = ['#276473', '#d49536', '#913c31', '#395462']
+    for (let j = 0; j < 18; j++) {
+      const x = (j - 8.5) * 0.32
+      for (const side of [-1, 1]) {
+        const y = 0.47 + side * 0.163
+        k.box(x, y, 0.319, 0.31, 0.316, 0.01, tiles[(j + side + 1) % 4])
+        k.box(x, y, 0.328, 0.134, 0.134, 0.01, '#fff0cb', 0, 0, Math.PI / 4)
+      }
+    }
+    k.rod(-2.89, 0.15, 0.44, 2.89, 0.15, 0.44, 0.028, brass, 8)
+    for (const x of [-2.77, 0, 2.77]) k.box(x, 0.15, 0.36, 0.035, 0.035, 0.16, brass)
+    k.box(-0.52, 1.33, 0, 1.43, 0.055, 0.055, brass)
+    for (const x of [-1.13, 0.09]) k.cyl(x, 1.12, 0, 0.037, 0.046, 0.37, brass, 8)
+    for (let j = 0; j < 5; j++) {
+      const x = -1.04 + 0.26 * j
+      k.box(x, 1.29, 0.054, 0.034, 0.21, 0.06, brass)
+      k.cyl(x, 1.37, 0.089, 0.075, 0.075, 0.033, tiles[j % 4], 10, Math.PI / 2)
+    }
+  })
+  for (const x of [2.73, 4.34, 6.93]) {
+    k.cyl(x, 0.04, -4.43, 0.15, 0.22, 0.08, '#3a3530', 8)
+    k.cyl(x, 0.376, -4.43, 0.042, 0.042, 0.605, brass, 8)
+    k.cyl(x, 0.7, -4.43, 0.21, 0.208, 0.076, teal, 10)
+  }
+  // The lane windows look diagonally down this end of the room.
+  for (const [x, z, yaw] of [
+    [2.24, -0.46, Math.PI],
+    [4.9, -0.46, Math.PI],
+    [11.32, -2.2, -Math.PI / 2],
+    [11.32, -5, -Math.PI / 2],
+    [-1.32, -5.5, Math.PI / 2],
+  ]) {
+    k.at(x, 0, z, yaw, () => {
+      booth(k, 2.12, teal)
+      for (const u of [-0.5, 0.22]) {
+        k.cyl(u, 0.9, 0.72, 0.048, 0.035, 0.2, '#d2923b', 8)
+        k.cyl(u, 1.01, 0.72, 0.048, 0.048, 0.02, white, 8)
+      }
+    })
+  }
 }
 
 function front(k: Kit, w: number, base: number, step: number) {
@@ -280,6 +351,30 @@ function front(k: Kit, w: number, base: number, step: number) {
     })),
   ])
   for (const group of groups) trim(k, group[0][0], group.at(-1)![1])
+  // Etched crests and one poster in the June 2021 photograph.
+  for (const x of [2.31, 5.6, 9.95]) {
+    strokes(
+      k,
+      x,
+      2.3,
+      -0.108,
+      [
+        ring(0, 0, 0.194, 12),
+        [
+          [-0.32, 0.2],
+          [-0.18, 0.13],
+          [0, 0.26],
+          [0.18, 0.13],
+          [0.32, 0.2],
+        ],
+      ],
+      0.013,
+      '#b8b5a5'
+    )
+    k.sign(x, 2.3, -0.1, 0.33, 0.11, 'EMPEROR', 'transparent', '#ddd8c7', 0, { border: false })
+  }
+  k.sign(6.1, 1.45, -0.105, 0.58, 0.57, 'TAPAS', '#f6ce52', '#812d1d', 0, { height: 0.18 })
+  k.at(0, step + 0.02, 0, 0, () => saloon(k))
   k.box(w / 2, 3.4, 0.05, w, 0.8, 0.1, gloss)
   for (const y of [2.98, 3.84]) k.box(w / 2, y, 0.09, w + 0.04, 0.09, 0.2, gloss)
   k.sign(6.7, 3.4, 0.112, 3.6, 0.62, 'The Emperor', 'transparent', gilt, 0, {

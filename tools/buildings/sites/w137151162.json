@@ -1,0 +1,19 @@
+{
+  "assessment": { "interior": "partial" },
+  "frontages": [
+    {
+      "name": "Heartea Cherry",
+      "address": "63 Regent Street",
+      "source": "https://bobalista.com/bubble-tea-shops/heartea-cherry"
+    },
+    {
+      "name": "VRXtra Cambridge",
+      "address": "65 Regent Street",
+      "source": "https://vrxtra.com/cambridge/location/"
+    }
+  ],
+  "issues": [
+    "Heartea Cherry — The single-storey bay keeps its high window sill and inset door. Pastel milk teas, a pair of stools and tea urns are inferred from the café menu.",
+    "VRXtra Cambridge — The café and check-in share the mansard bay. Espresso machine, blue lights and a headset on display suggest the VR floor above. The ground-floor arrangement is estimated."
+  ]
+}

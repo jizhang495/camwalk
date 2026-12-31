@@ -16,7 +16,10 @@ import {
 import { barbers } from '../regional/millRoadEastPlan'
 import { boards, cover, forecourt, holeOf, joinery, plotAt, type Light } from '../regional/millRoadEastParts'
 import { bar, opening, painted, pipe, rect, slope, wall } from '../regional/millRoadWork'
-import { letters, shopfront } from '../regional/romseyShopParts'
+import { letters, plate, shopfront } from '../regional/romseyShopParts'
+import { counter, shelves } from './displayJoinery'
+import { cornerRoom, pendant } from './petersfieldBars'
+import { clothesRail } from './paradeDisplays'
 import type { BuildingDetail } from './types'
 
 // 294 Mill Road, the western half: a white shop box, the bay above it, the door of
@@ -77,16 +80,47 @@ const model: BuildingDetail = {
         fascia: white,
         riser: '#e3e1da',
         sill: 0.5,
-        stock: 'none',
-        room: '#6f7272',
+        // Both windows look into the one room returning to the recessed door.
+        room: () => {},
       } as const
       const foot = plot.foot(s0, s2)
+      // Keep the old two-colour trim at the foot. The 2021 tenant's
+      // printed care-agency panels have gone from the display area.
       const vinyl = (l: number, r: number) =>
         film(k, l, r, [
-          [step + 0.6, step + 1.8, blue],
-          [step + 1.83, step + 2.03, orange],
+          [step + 0.6, step + 0.73, blue],
+          [step + 0.74, step + 0.78, orange],
           [head - 0.26, head - 0.08, '#b5683a'],
         ])
+      k.at(0, step, 0, 0, () => {
+        cornerRoom(k, [
+          [5.08, -0.02], [7.69, -0.02], [8.37, -0.73], [8.37, -1.51],
+          [9.67, -1.47], [9.67, -5.35], [5.08, -5.35],
+        ], 4, head - step, '#dbc09e', '#906b4e')
+        const walnut = '#5a392d', gold = 'metal:#bd9043'
+        k.at(6.18, 0, -4.97, 0, () => clothesRail(k, 1.86, ['#743b49', '#37423b', '#d8b376', '#423651'], 0.67))
+        k.at(8.41, 0, -5.11, 0, () => shelves(k, 1.93, walnut, ['#39443d', '#ad7c48', '#78312f', '#543f55']))
+        k.at(7.73, 0, -3.19, 0, () => counter(k, 1.78, walnut, '#f3dfbd'))
+        // Three graduated tiers of boxed gifts, cut-glass scents and gold caps.
+        for (let row = 0; row < 3; row++) {
+          const y = 0.83 + row * 0.26, z = -0.32 - row * 0.29
+          k.box(6.6, y / 2, z, 2.31, y, 0.28, walnut)
+          k.box(6.6, y - 0.025, z + 0.148, 2.31, 0.032, 0.017, gold)
+          for (let i = 0; i < 7; i++) {
+            const x = 5.65 + i * 0.314
+            const tint = ['#316258', '#975256', '#c99546', '#42324a'][(row + i) % 4]
+            if ((i + row) % 3 === 0) {
+              k.box(x, y + 0.13, z, 0.22, 0.26, 0.18, tint)
+              k.box(x, y + 0.13, z + 0.094, 0.021, 0.26, 0.009, gold)
+            } else {
+              k.cyl(x, y + 0.079, z, 0.072, 0.096, 0.158, tint, 6)
+              k.cyl(x, y + 0.186, z, 0.045, 0.034, 0.056, gold, 7)
+              k.box(x, y + 0.086, z + 0.081, 0.083, 0.071, 0.013, white)
+            }
+          }
+        }
+        for (const x of [6.05, 7.22, 8.63]) pendant(k, x, -2, head - step, gold)
+      })
       wall(plot, {
         p: s0,
         q: s1,
@@ -104,13 +138,6 @@ const model: BuildingDetail = {
             ],
           })
           vinyl(0.22, w - 0.1)
-          // Panels of small print, too small to read from the street.
-          for (const x of [0.62, 1.98])
-            for (let i = 0; i < 7; i++)
-              k.box(x + (i % 3) * 0.03, step + 1.6 - i * 0.12, 0, 0.44 - (i % 3) * 0.06, 0.028, 0.008, '#cfe4ea')
-          k.box(1.33, step + 1.2, 0, 0.36, 0.4, 0.01, '#e9ecec')
-          k.box(1.33, step + 1.27, 0.006, 0.26, 0.2, 0.01, blue)
-          k.box(1.33, step + 0.84, 0, 0.34, 0.2, 0.01, orange)
         },
       })
       wall(plot, {
@@ -122,8 +149,6 @@ const model: BuildingDetail = {
         dress: (w) => {
           shopfront(k, { ...common, foot, span: [0, w], units: [{ w: 1, kind: 'glass', plain: true }] })
           vinyl(0.1, w - 0.1)
-          for (let i = 0; i < 7; i++)
-            k.box(w / 2, step + 1.6 - i * 0.12, 0, 0.55, 0.028, 0.008, '#cfe4ea')
           k.box(w / 2, 3.08, 0.148, 0.5, 0.42, 0.012, blue)
           k.box(w / 2, 2.95, 0.156, 0.5, 0.1, 0.012, '#e9f2f4')
         },
@@ -185,17 +210,14 @@ const model: BuildingDetail = {
         holes: [door],
         dress: (w) => {
           const z = -0.1
-          k.box(door.x, (flat + 2.82) / 2, z - 0.03, 0.86, 2.82 - flat, 0.02, '#4d565c')
+          k.box(door.x, (flat + 2.82) / 2, z - 0.03, 0.86, 2.82 - flat, 0.014, plate)
           for (const s of [-1, 1]) k.box(door.x + s * 0.4, (flat + 2.82) / 2, z, 0.07, 2.82 - flat, 0.07, white)
           k.box(door.x, 2.28, z, 0.8, 0.08, 0.07, white)
           k.box(door.x, 2.79, z, 0.8, 0.07, 0.07, white)
           k.box(door.x, 2.54, z - 0.01, 0.72, 0.42, 0.02, '#dfe1dd')
           letters(k, '294 B', [door.x, 2.54, z + 0.012], [0.44, 0.17], ['transparent', '#3a3d40'], { height: 0.9 })
-          k.box(door.x, flat + 1.74, z - 0.01, 0.7, 0.78, 0.02, blue)
-          k.box(door.x, flat + 1.62, z + 0.004, 0.42, 0.3, 0.01, '#23262b')
-          k.box(door.x, flat + 0.68, z - 0.01, 0.7, 1.2, 0.02, orange)
-          for (let i = 0; i < 6; i++)
-            k.box(door.x, flat + 1.12 - i * 0.12, z + 0.003, 0.44 - (i % 2) * 0.1, 0.03, 0.008, '#f3e6d6')
+          k.box(door.x, flat + 0.34, z - 0.01, 0.72, 0.68, 0.04, white)
+          k.box(door.x, flat + 0.71, z, 0.72, 0.06, 0.07, blue)
           k.box(door.x - 0.31, flat + 1.05, z + 0.05, 0.03, 0.3, 0.05, 'metal:#c0c2c1')
           k.box(door.x, flat - 0.05, 0.0, 0.9, 0.1, 0.3, 'stone:#a49e93')
           // Meter box, a camera and the plinth.

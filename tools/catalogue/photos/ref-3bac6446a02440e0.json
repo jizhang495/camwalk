@@ -1,0 +1,45 @@
+{
+  "id": "ref-3bac6446a02440e0",
+  "url": "https://capturingcambridge.org/mill-road-area/mill-road/44-mill-road-the-locomotive/",
+  "views": {
+    "shop-windows-06/marvins-sandwiches-mill-road-303": {
+      "name": "Marvin's Sandwiches, Mill Road, 44 Mill Road",
+      "targets": [
+        "w134951127"
+      ],
+      "cameraBlock": "B567",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The linked page contains photographic context for this site. The camera is a separate street inspection and the room behind the glass is estimated.",
+      "camera": {
+        "pos": [1203.77,345.24],
+        "view": [1200.14,350.16],
+        "heading": 216.4200872246189,
+        "pitch": 0.025,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 11.575968756079671
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2fdbad0257e80dac0c56fb98883e5177403bdb3fd4d3b2f27d414ae3083f759e",
+          "elevation": 9.895968756079672,
+          "at": "2026-12-31T00:02:09.421Z"
+        },
+        {
+          "version": "after",
+          "sha256": "f96820386fe3ab97c3bf484871ddc7e3279bd60e2905d41f733c6cd90f514fb2",
+          "elevation": 9.895968756079672,
+          "at": "2026-12-31T00:11:34.045Z"
+        }
+      ],
+      "review": {
+        "observation": "The red and white frontage and transom grids follow Simon Middleton’s 2026 photograph. Window seats, a sandwich case and coffee equipment are inferred."
+      }
+    }
+  }
+}

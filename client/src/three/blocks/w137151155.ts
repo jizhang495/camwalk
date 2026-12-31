@@ -2,6 +2,7 @@ import type { Vec2 } from '../../geo'
 import { sheet, type P3 } from '../regional/placeParts'
 import { fronted, wall } from '../regional/regentShopParts'
 import { band, front, ink, spread, stacks, volume, type Floor } from '../regional/regentTerraceParts'
+import { grainHopBar } from './grainHopBar'
 import type { BuildingDetail } from './types'
 
 // Grain & Hop Store, a pub between Regent Street and Regent Terrace. The brick works of the
@@ -33,6 +34,7 @@ const block: BuildingDetail = {
       const bays: Floor[] = [
         {
           at: low,
+          clear: true,
           w: 2,
           sill: 0.85,
           head: 2.4,
@@ -57,8 +59,9 @@ const block: BuildingDetail = {
       front(k, a, r[7], [foot, eaves], brick, {
         lift,
         floors: bays,
-        doors: [{ x: door, w: 1.3, paint: ink, head: 2.4, deep: 0.35 }],
+        doors: [{ x: door, w: 1.3, paint: ink, head: 2.4, deep: 0.35, clear: true }],
         trim: (l) => {
+          grainHopBar(k, l, low, door)
           // Brick piers between the bays
           for (let i = 0; i <= 8; i++)
             k.box(

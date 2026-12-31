@@ -1,0 +1,57 @@
+{
+  "id": "commons-153217014",
+  "url": "https://commons.wikimedia.org/wiki/File:Hills_Road,_1_Cambridge_Place_-_geograph.org.uk_-_6767185.jpg",
+  "page": 153217014,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6767185"
+  ],
+  "photographer": "John Sutton",
+  "date": "2021-03-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "3c959468eb08e64263942f77dee28b4ccfa1343b3921475f80196ca07c6d1ab4",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Hills_Road%2C_1_Cambridge_Place_-_geograph.org.uk_-_6767185.jpg/960px-Hills_Road%2C_1_Cambridge_Place_-_geograph.org.uk_-_6767185.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "shop-windows-06/smashburger-460": {
+      "name": "Smashburger, 27 Hills Road",
+      "targets": [
+        "w134799577"
+      ],
+      "cameraBlock": "B669",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [823.5,795.31],
+        "view": [830.3,785.8],
+        "heading": 35.56616331190679,
+        "pitch": 0.2,
+        "vfov": 54.90610633362529,
+        "zoom": 1.4769749307227182,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.965343884825705
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "11fb14e59d58df861f2a01b601ea84013e0a09fc5b90f80191705c1bb14f6b80",
+          "elevation": 7.285343884825705,
+          "at": "2026-12-31T00:08:05.643Z"
+        },
+        {
+          "version": "after",
+          "sha256": "6f1c5394d0c9daf863d3875f92e82f7cb0de46a94b43b2bca7987f2f5955ab4b",
+          "elevation": 7.285343884825705,
+          "at": "2026-12-31T00:13:03.905Z"
+        }
+      ],
+      "review": {
+        "observation": "The recessed corner and pig mural predate the burger shop. Red booth seats, trays and the menu counter are an estimate for the current use."
+      }
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "ref-046a04e4c55899ca",
+  "url": "https://capturingcambridge.org/mill-road-area/mill-road/st-philip/",
+  "views": {
+    "shop-windows-06/st-philips-community-lounge-351": {
+      "name": "St Philip’s Community Lounge, 185 Mill Road",
+      "targets": [
+        "w133631854"
+      ],
+      "cameraBlock": "B673",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The linked page contains photographic context for this site. The camera is a separate street inspection and the room behind the glass is estimated.",
+      "camera": {
+        "pos": [1928.55,737.43],
+        "view": [1930.67,728.64],
+        "heading": 13.559814222260172,
+        "pitch": 0.04,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 12.562218725085259
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c1c3bcd555d4ee9c2963d0dd093069130ec3af9832e8790f1f722b09a410787c",
+          "elevation": 10.88221872508526,
+          "at": "2026-12-31T00:03:28.693Z"
+        },
+        {
+          "version": "after",
+          "sha256": "7b287893d614adfaaaffdf7c89930d00818e10b1616592b9e6bdab68df318a2f",
+          "elevation": 10.88221872508526,
+          "at": "2026-12-31T00:12:37.272Z"
+        }
+      ],
+      "review": {
+        "observation": "The long window and glazed lobby follow the church centre model. The tea counter, community noticeboard and seating are inferred."
+      }
+    }
+  }
+}

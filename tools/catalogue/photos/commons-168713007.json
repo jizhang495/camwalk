@@ -1,0 +1,56 @@
+{
+  "id": "commons-168713007",
+  "url": "https://commons.wikimedia.org/wiki/File:Blue_Moon_-_geograph.org.uk_-_7845086.jpg",
+  "page": 168713007,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7845086"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2023-07-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "fc931f1d291cf3d078a122d342f180f0e0182dff25b08ace4392ae04be6eef44",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Blue_Moon_-_geograph.org.uk_-_7845086.jpg/960px-Blue_Moon_-_geograph.org.uk_-_7845086.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "shop-windows-06/the-blue-moon-370": {
+      "name": "The Blue Moon, 2 Norfolk Street",
+      "targets": [
+        "w134385094"
+      ],
+      "cameraBlock": "B517",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The gable faces Norfolk Street. A painted sign hangs above the low multipane windows, with a white-framed bay and low rail on the right.",
+      "camera": {
+        "pos": [1322.442,-79.811],
+        "view": [1314.187,-86.304],
+        "heading": 308.1869479679244,
+        "pitch": 0.1116,
+        "vfov": 52.189955062172615,
+        "zoom": 1.5666568485162018,
+        "viewSize": [960,641],
+        "eyeHeight": 1.68,
+        "eyeY": 8.399140501648185
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b90e2f4e1961e437a199706b2fb12a3524bec306e72ab0bf5a922cb6b8b81a93",
+          "elevation": 6.7191405016481855,
+          "at": "2026-12-31T00:07:48.863Z"
+        },
+        {
+          "version": "after",
+          "sha256": "86476c1d13138f6da29eb7d3ec2bd43c564915646482c5048b65a5a142c3cf7b",
+          "elevation": 6.7191405016481855,
+          "at": "2026-12-31T00:16:44.524Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2023 views place the two gridded windows beneath the asymmetric Norfolk Street gable and split the name across three Staffordshire Street bays. The banners reflect a separate view. The arrangement of the bars, clock, stage, instruments and lamps is estimated."
+      }
+    }
+  }
+}

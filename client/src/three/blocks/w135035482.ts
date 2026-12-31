@@ -2,7 +2,9 @@ import type { Kit } from '../kit'
 import { ivory, sans } from '../regional/millCoopShops'
 import { vinyl } from '../regional/millLettering'
 import { ellipse, panel, quad } from '../regional/millPanels'
-import { black, glazedDoor, pendant, room, surround, windmillShop } from '../regional/millWindmillRow'
+import { banquette, charcoal, diningTable } from '../regional/millRoadTables'
+import { glazedDoor, pendant, surround, windmillShop } from '../regional/millWindmillRow'
+import { counter, lining } from './displayJoinery'
 import type { BuildingDetail } from './types'
 
 // The 15 May 2026 front-on and interior views show the sawtooth header
@@ -79,40 +81,54 @@ function board(k: Kit, x: number) {
   }
 }
 
-// Pale curved backs, oxblood seats and dark pedestal tables. The short
-// depth of the window display leaves the existing pavement clear.
+// Pale dining chairs and oxblood seats seen in the two window bays.
 function seating(k: Kit, x: number) {
-  for (const s of [-1, 1]) {
-    const u = x + s * 0.424
-    for (const d of [-1, 1]) {
-      const a = u + d * 0.202,
-        b = u + d * 0.163
-      quad(
-        k,
-        [a - 0.016, 0.151, 0.156],
-        [a + 0.016, 0.151, 0.156],
-        [b + 0.023, 0.91, 0.174],
-        [b - 0.023, 0.91, 0.174],
-        '#cfb596'
-      )
+  k.at(x, 0, -0.76, 0, () => {
+    diningTable(k, 0.78, '#382e27')
+    for (const s of [-1, 1]) {
+      k.at(s * 0.537, 0, 0, -s * 1.4, () => {
+        const beech = '#d3bc9c'
+        for (const leg of [-1, 1]) {
+          k.box(leg * 0.17, 0.22, 0.166, 0.035, 0.44, 0.035, beech)
+          k.box(leg * 0.17, 0.423, -0.167, 0.035, 0.846, 0.035, beech)
+        }
+        k.box(0, 0.46, 0, 0.414, 0.063, 0.408, '#843838')
+        k.box(0, 0.825, -0.2, 0.434, 0.177, 0.051, beech, -0.148)
+      })
     }
-    quad(
-      k,
-      [u - 0.193, 0.766, 0.167],
-      [u + 0.191, 0.766, 0.167],
-      [u + 0.223, 0.932, 0.16],
-      [u - 0.224, 0.932, 0.16],
-      '#d3bc9c'
-    )
-    panel(k, u, 0.514, 0.148, 0.394, 0.063, '#843838')
-    panel(k, u, 0.461, 0.151, 0.387, 0.033, '#b69572')
+  })
+}
+
+// The kitchen position and rear booths are inferred. The two runs of
+// tables leave a sightline from the centre doors to the brass-trimmed till.
+function bigGrill(k: Kit, w: number) {
+  lining(k, w, 2.84, 6.94, '#dfc9a7', '#8e765f')
+  for (const s of [-1, 1]) {
+    const side = s * (w / 2 - 0.063)
+    k.box(side, 0.6, -3.49, 0.039, 1.13, 6.78, '#58362b')
+    k.box(side, 1.16, -3.49, 0.082, 0.054, 6.79, '#b58251')
   }
-  k.box(x, 0.785, 0.118, 0.666, 0.043, 0.156, '#342c27')
-  panel(k, x, 0.46, 0.15, 0.089, 0.619, black)
-  panel(k, x, 0.172, 0.174, 0.38, 0.038, black)
-  panel(k, x + 0.037, 0.869, 0.134, 0.075, 0.133, '#dac5a1')
-  for (const dx of [-0.015, 0.012, 0.033]) panel(k, x + 0.037 + dx, 0.956, 0.138, 0.011, 0.069, '#d6d6c9')
-  for (const p of [-0.355, 0, 0.355]) pendant(k, x + p, 2.112 + Math.abs(p) * 0.179)
+  for (const z of [-2.57, -4.48]) {
+    k.at(-2.326, 0, z, Math.PI / 2, () => banquette(k, 1.76, '#863b36'))
+    k.at(-1.574, 0, z, Math.PI / 2, () => diningTable(k, 1.21, '#402e25'))
+    k.at(-1.574, 0, z, Math.PI / 2, () => pendantAtTable(k))
+  }
+  k.at(1.96, 0, -3.101, -Math.PI / 2, () => charcoal(k, 2.32, 2.84))
+  k.at(0.17, 0, -5.65, 0, () => counter(k, 3.03, '#674737', '#373332'))
+  k.box(0.17, 1.607, -6.84, 3.224, 1.039, 0.076, '#40352d')
+  for (const x of [-0.861, 0.17, 1.201]) {
+    k.box(x, 1.638, -6.794, 0.957, 0.927, 0.038, '#211f1e')
+    panel(k, x, 1.952, -6.769, 0.541, 0.069, '#faaf58')
+    for (let j = 0; j < 6; j++) {
+      const y = 1.801 - j * 0.092
+      panel(k, x - 0.083, y, -6.768, j % 2 ? 0.425 : 0.55, 0.023, '#ead9bc')
+      panel(k, x + 0.32, y, -6.768, 0.092, 0.023, '#e5a556')
+    }
+  }
+}
+
+function pendantAtTable(k: Kit) {
+  for (const p of [-0.355, 0, 0.355]) pendant(k, p, 2.112 + Math.abs(p) * 0.179)
 }
 
 const model: BuildingDetail = {
@@ -120,11 +136,12 @@ const model: BuildingDetail = {
   name: 'Rotana Big Grill',
   aliases: ['50 Mill Road', 'Big Grill'],
   view: [1222.05, 353.01, 1216.8, 360.65, 3.41],
+  shopOpenings: [{ from: [1219.6, 362.5], to: [1214, 358.8], span: [0.094, 0.906], head: 2.73 }],
   ...windmillShop([1219.6, 362.5], red, 7.193, (k, w) => {
     parapet(k, w)
     const pier = 0.665,
       width = w / 2 - pier - 1.035
-    room(k, 0, w - 2 * pier + 0.02, 2.743, 'restaurantWindow:#745746')
+    k.at(0, 0.043, 0.036, 0, () => bigGrill(k, w - 2 * pier + 0.02))
     surround(k, w, pier, 3.563, navy, rim)
     const face = w - pier * 2
     k.box(0, 3.143, 0.238, face, 0.663, 0.067, '#474b55')
@@ -154,16 +171,17 @@ const model: BuildingDetail = {
       k.box(x, 1.45, 0.224, width - 0.008, 2.559, 0.012, 'plateGlass:#bfced5')
       k.box(s * 1.041, 1.415, 0.161, 0.065, 2.661, 0.173, navy)
       k.box(s * (1.035 + width - 0.023), 1.441, 0.168, 0.063, 2.635, 0.153, navy)
-      seating(k, x)
+      k.at(0, 0.043, 0, 0, () => seating(k, x))
+      k.at(x, 0.043, -0.837, 0, () => pendantAtTable(k))
       if (s < 0) {
         const u = x - 0.545
-        panel(k, u, 0.332, 0.101, 0.18, 0.307, '#6e5751')
+        k.cyl(u, 0.227, -0.168, 0.125, 0.086, 0.368, '#6e5751', 8)
         for (let j = -4; j < 5; j++) {
           const a = u + j * 0.047
           k.tri(
-            [u - 0.024, 0.443, 0.11 + j * 0.003],
-            [a, 0.96 - Math.abs(j) * 0.061, 0.126 + j * 0.003],
-            [u + 0.024, 0.443, 0.11 + j * 0.003],
+            [u - 0.024, 0.394, -0.153 + j * 0.016],
+            [a, 0.96 - Math.abs(j) * 0.061, -0.19 + j * 0.016],
+            [u + 0.024, 0.394, -0.153 + j * 0.016],
             j % 2 ? '#3c503b' : '#636648'
           )
         }

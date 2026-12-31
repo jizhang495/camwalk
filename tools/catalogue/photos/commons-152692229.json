@@ -1,0 +1,55 @@
+{
+  "id": "commons-152692229",
+  "url": "https://commons.wikimedia.org/wiki/File:Mill_Road_revisited_(6)_-_geograph.org.uk_-_6713879.jpg",
+  "page": 152692229,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6713879"
+  ],
+  "photographer": "Keith Edkins",
+  "date": "2020-12-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-06/noodles-plus-282": {
+      "name": "Noodles Plus +, 24 Mill Road",
+      "targets": [
+        "w135037208"
+      ],
+      "cameraBlock": "B609-07",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The December 2020 view shows the upper windows of Nos. 24 and 26. The shutter obscures the restaurant.",
+      "camera": {
+        "pos": [1118.78,295.49],
+        "view": [1115.85,299.85],
+        "heading": 213.9018249866246,
+        "pitch": 0.035,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 10.97618767619133
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e60ce34227772ee17ee10c2b2f8c9a9db70ad7f7986bb650bc02c786f1ce5817",
+          "elevation": 9.29618767619133,
+          "at": "2026-12-31T00:02:26.462Z"
+        },
+        {
+          "version": "after",
+          "sha256": "463a33aea42947cae34e03adf555979a4207232835693b76a68cbfbb849daf0f",
+          "elevation": 9.29618767619133,
+          "at": "2026-12-31T00:11:49.521Z"
+        }
+      ],
+      "review": {
+        "observation": "The two illustrated menus, brushed metal door, lime paint and bamboo baskets follow the trader and kitchen photographs. Positions of the prep station and tables are inferred."
+      }
+    }
+  }
+}

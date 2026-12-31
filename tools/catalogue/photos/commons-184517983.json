@@ -1,0 +1,96 @@
+{
+  "id": "commons-184517983",
+  "url": "https://commons.wikimedia.org/wiki/File:Some_Mill_Road_shops_-_geograph.org.uk_-_8236578.jpg",
+  "page": 184517983,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8236578"
+  ],
+  "photographer": "John Sutton",
+  "date": "2026-01-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "dec8f313058d2883bc07d743b2370998a5555165d716013165073b40b990bf68",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Some_Mill_Road_shops_-_geograph.org.uk_-_8236578.jpg/960px-Some_Mill_Road_shops_-_geograph.org.uk_-_8236578.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "shop-windows-06/life-on-a-bike-346": {
+      "name": "Life on a Bike, 171 Mill Road",
+      "targets": [
+        "w133641313"
+      ],
+      "cameraBlock": "B631",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [1862.074,705.821],
+        "view": [1863.835,700.663],
+        "heading": 18.85048969129781,
+        "pitch": 0.02,
+        "vfov": 58.90703028802593,
+        "zoom": 1.3588169362649007,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 12.323653310954573
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "aec9b5c3fefc5aeb7d02da1868cd9c3e506a4281eb3814aef604589ea0b4b248",
+          "elevation": 10.643653310954573,
+          "at": "2026-12-31T00:03:19.119Z"
+        },
+        {
+          "version": "after",
+          "sha256": "952f4997e3d604165445167de520fb2c724689647bf9819eb8f391c0641682cd",
+          "elevation": 10.643653310954573,
+          "at": "2026-12-31T00:12:29.531Z"
+        }
+      ],
+      "review": {
+        "observation": "The pale wall and dark fascia follow the January 2026 view. A closer 2021 view shows the central single door. The bicycle stands, workshop bench and accessories are inferred."
+      }
+    },
+    "shop-windows-06/cut-price-carpets-347": {
+      "name": "Cut Price Carpets, 175 Mill Road",
+      "targets": [
+        "w133641317"
+      ],
+      "cameraBlock": "B631",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [1872.714,710.536],
+        "view": [1874.664,705.287],
+        "heading": 20.379997958116235,
+        "pitch": 0.02,
+        "vfov": 59.33650441600494,
+        "zoom": 1.347001136819119,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 12.402656145691871
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ae4c7231fc17360d232f73d471739bb382560e2f31d94874fca7722a6ff42e0c",
+          "elevation": 10.722656145691872,
+          "at": "2026-12-31T00:03:19.955Z"
+        },
+        {
+          "version": "after",
+          "sha256": "e866d5ce88baa7553342b10d2cfc84edf351d086e080daac2778681e4e87652d",
+          "elevation": 10.722656145691872,
+          "at": "2026-12-31T00:12:31.234Z"
+        }
+      ],
+      "review": {
+        "observation": "The turquoise frontage follows the January 2026 view. The 2015 survey shows hanging samples. The carpet and vinyl rolls, colours and sample stands are estimated."
+      }
+    }
+  }
+}

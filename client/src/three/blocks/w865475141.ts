@@ -20,6 +20,8 @@ import {
 import { lid } from '../regional/sturtonParts'
 import { forecourt, gable, slates } from '../regional/norfolkCorners'
 import { bakery } from '../regional/norfolkCornersPlan'
+import { counter, lining } from './displayJoinery'
+import { clearPane, foodCase, loaf, menu, norfolkDoor } from './norfolkJoinery'
 import type { BuildingDetail } from './types'
 
 // 89 Norfolk Street, the shop at the west end of the terrace of 91 to 103.
@@ -44,17 +46,51 @@ const eaves = 5,
 const [A, B, C, D] = bakery.ring
 const back = A[1] - deep
 
+// Counter service at the original bakery. Inside the black-framed
+// display the short case turns the corner to meet a longer run of trays.
+// https://www.arcanisa.com/post/the-old-norfolk-street-bakery
+function bakehouse(k: Kit, h: number) {
+  const oak = '#885231'
+  k.at(1.894, 0, -0.12, 0, () => lining(k, 3.629, h, 6.616, '#d9c8ab', '#957357'))
+  k.at(2.334, 0, -0.673, 0, () => foodCase(k, 3, true))
+  k.at(3.015, 0, -2.767, -Math.PI / 2, () => foodCase(k, 5, true))
+  k.at(3.015, 0, -5.514, -Math.PI / 2, () => counter(k, 1.97, '#dfd9c4', oak))
+  k.at(1.894, 1.967, -6.662, 0, () => menu(k, 2.994, 'Bread  ·  Sandwiches  ·  Coffee'))
+  // A tilted row of baguettes above the bread baskets.
+  k.at(0.117, 0, -4.499, Math.PI / 2, () => {
+    k.box(0, 0.391, 0.223, 3.51, 0.782, 0.442, oak)
+    for (const [i, y] of [0.792, 1.163, 1.534].entries()) {
+      k.box(0, y, 0.216, 3.525, 0.045, 0.438, oak)
+      k.box(0, y + 0.042, 0.412, 3.519, 0.048, 0.034, '#c18a48')
+      for (let j = 0; j < 9; j++) {
+        const x = (j - 4) * 0.368
+        if (i < 2) loaf(k, x, y + 0.023, 0.232, i + j)
+        else {
+          k.rod(x, y + 0.065, 0.314, x + 0.128, y + 0.621, 0.113, 0.059, j % 2 ? '#dc9947' : '#bd7634', 8)
+          k.rod(x + 0.144, y + 0.069, 0.289, x + 0.223, y + 0.518, 0.105, 0.056, '#cc8d3f', 8)
+        }
+      }
+    }
+  })
+  for (const z of [-0.785, -2.53, -4.16]) {
+    k.rod(2.491, h, z, 2.491, 2.184, z, 0.012, black, 4)
+    k.cyl(2.491, 2.113, z, 0.083, 0.195, 0.145, black, 9)
+    k.cyl(2.491, 2.029, z, 0.17, 0.144, 0.037, 'light:#ffda91', 9)
+  }
+}
+
 function front(k: Kit, s: Site) {
   const y = s.grade(0.5, -1.2) + 0.06
   const entry = opening(0.6, 0.84, y, 2.5, 0.12, '#dddcd6'),
     shop = opening(2.28, 2.36, 0.58, 2.76, 0.12, black),
     upper = [1.08, 2.66].map((x) => opening(x, 0.74, 3.42, 4.84, 0.07, black))
   wall(k, s, A, B, { tops: eaves, bands, ops: [entry, shop, ...upper] }, (w) => {
-    door(k, entry, { paint: '#e4e4e0', frame: '#e4e4e0', over: 0.3, kind: 'plain', step: '#8d8a83' })
-    sheet(k, 0.33, 0.87, y + 0.42, 2.02, 0.055 - entry.deep, 'glass:#4e5f61')
+    k.at(0, y, 0, 0, () => bakehouse(k, 2.79 - y))
+    norfolkDoor(k, entry, 2.2, '#e4e4e0', y + 0.42, 2.02)
+    k.box(0.6, y - 0.075, 0.02 - entry.deep / 2, entry.w + 0.12, 0.17, entry.deep + 0.22, '#8d8a83')
     sheet(k, 0.42, 0.72, y + 1.1, y + 1.5, 0.058 - entry.deep, '#d7d6cf')
     k.box(0.6, y + 0.24, 0.05 - entry.deep, 0.24, 0.05, 0.02, '#b5994e')
-    lights(k, shop, { frame: black, parts: 3, glass: 'glass:#767d7f' })
+    lights(k, shop, { frame: black, parts: 3, glass: clearPane })
     k.box(2.28, 0.5, 0.02, 2.42, 0.16, 0.05, black)
     for (const o of upper) {
       sash(k, o, { frame: black, lights: 1, glass: o.x < 2 ? 'glass:#8d9291' : 'glass:#3a4448' })

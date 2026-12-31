@@ -1,0 +1,45 @@
+{
+  "id": "ref-d63ebbf9976405ec",
+  "url": "https://img4.restaurantguru.com/r39a-72-China-design-2026-10-3.jpg",
+  "views": {
+    "shop-windows-06/72-china-418": {
+      "name": "@72.China, 72 Regent Street",
+      "targets": [
+        "w972907161"
+      ],
+      "cameraBlock": "B600-04",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [602,395.64],
+        "view": [596.121,398.683],
+        "heading": 242.63368855797484,
+        "pitch": 0.035,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.497000125646593
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "501e110a93d0da986d92f0931b9192f41d97ca57b53766f52f52b4bee72f15ec",
+          "elevation": 6.817000125646594,
+          "at": "2026-12-31T00:04:31.963Z"
+        },
+        {
+          "version": "after",
+          "sha256": "fdb9f9556bba29abb6c2569318fe0c6f5331e81df3e66da2d01d70f7d514f617",
+          "elevation": 6.817000125646594,
+          "at": "2026-12-31T00:13:28.319Z"
+        }
+      ],
+      "review": {
+        "observation": "The hotpot tables use the individual inset hobs and black chairs recorded in the interior reference. Their spacing, pendant positions and the serving line are estimates."
+      }
+    }
+  }
+}

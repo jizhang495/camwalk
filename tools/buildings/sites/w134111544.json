@@ -1,16 +1,26 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "294 Mill Road",
       "address": "294 Mill Road, Cambridge",
       "source": "https://capturingcambridge.org/mill-road-area/mill-road/294-mill-road/",
       "windows": "Mill Road, 30 August 2021, eastern half: pair of sashes and one wide sash under red arches, toothed red corners, a purple shopfront with a red fascia lettered Barber, a striped pole, and lead between its higher roof and the western half."
+    },
+    {
+      "name": "UR Barber",
+      "address": "294 Mill Road",
+      "source": "https://capturingcambridge.org/mill-road-area/mill-road/294-mill-road/"
     }
   ],
   "issues": [
     "Positions on the front were measured in the 2021 view and are good to about 0.15 m. Roof heights follow the height survey of 11 December 2019.",
     "The sides and the back of the yard range are hidden from the street. Their windows are estimates. The low room at its south end is seen only in the height survey.",
-    "The word Barber dates from 30 August 2021. OpenStreetMap still has a barber here in December 2026."
+    "The word Barber dates from 30 August 2021. OpenStreetMap still has a barber here in December 2026.",
+    "UR Barber — The purple joinery, barber pole and strip of portraits follow the 2021 frontage. The dark chairs, mirror stations and waiting bench are inferred."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-26",
+  "photoViews": [
+    "ref-33885f8c9836dec2#shop-windows-06/ur-barber-306"
+  ]
 }

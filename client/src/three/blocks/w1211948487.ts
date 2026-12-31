@@ -1,5 +1,8 @@
 import type { Kit } from '../kit'
-import { marketOne } from './marketHillCorner'
+import { adviceDesk } from './andrewDisplays'
+import { counter } from './displayJoinery'
+import { room, stripLight } from './fitzSouthRooms'
+import { eyewear, marketOne } from './marketHillCorner'
 import type { BuildingDetail } from './types'
 
 // 39–41 Petty Cury turns the corner into 1 Market Hill. The west
@@ -88,8 +91,58 @@ function gable(k: Kit, x: number, half: number, height: number) {
   })
 }
 
+// Continue the display floor through the chamfer onto Market Hill.
+// Its rear wall stops just before the adjoining Stazione stair lobby.
+function showroom(k: Kit) {
+  room(
+    k,
+    [
+      [-8.526, 8.426],
+      [-8.617, 1.477],
+      [-6.744, -0.096],
+      [6.611, -0.096],
+      [6.046, 8.426],
+    ],
+    3,
+    2.427,
+    '#e9e6df',
+    '#bcaca0'
+  )
+  for (const x of [-6.5, -3.5, 0, 2.9, 5.53]) stripLight(k, x, 2.425, 4.229, 6.45)
+  k.box(-1.386, 1.205, -8.308, 11.787, 2.41, 0.085, blue)
+  k.sign(-0.124, 1.812, -8.243, 3.856, 0.518, 'Optical Express', 'transparent', cream, 0, {
+    weight: 700,
+    border: false,
+  })
+  k.at(-0.073, 0, -6.429, 0, () => counter(k, 3.623, cream, blue))
+  for (const x of [-6.13, -2.873, 3.154])
+    k.at(x, 0, -3.26, x < -5 ? -0.997 : -x * 0.107, () => adviceDesk(k, '#c9a789', blue))
+  // Illuminated eye chart on the partition beside the fitting station.
+  k.box(4.879, 1.253, -5.624, 1.265, 2.311, 0.096, blue)
+  k.box(4.879, 1.443, -5.562, 1.034, 1.493, 0.048, '!#fffbe7')
+  for (const [i, row] of ['E', 'F P', 'T O Z', 'L P E D', 'P E C F D'].entries()) {
+    const h = 0.296 - 0.052 * i
+    k.sign(
+      4.879,
+      1.986 - i * (0.372 - 0.027 * i),
+      -5.529,
+      0.424 + 0.112 * i,
+      h,
+      row,
+      'transparent',
+      '#232529',
+      0,
+      { border: false, weight: 800 }
+    )
+  }
+  for (const x of [-5.89, -3.479, 3.173]) {
+    k.box(x, 0.223, -7.87, 2.282, 0.446, 0.567, cream)
+    k.at(0, -0.158, -8.157, 0, () => eyewear(k, x, 2.266))
+  }
+}
+
 function shop(k: Kit, w: number, corner: boolean) {
-  k.box(0, 1.326, 0.108, w, 2.591, 0.15, 'shopWindow:#b9b6ab')
+  k.box(0, 1.356, 0.297, w - 0.404, 2.424, 0.01, 'plateGlass:#adc1c1')
   k.box(0, 0.125, 0.159, w, 0.25, 0.24, lead)
   k.box(0, 3.078, 0.193, w, 1.037, 0.456, '#f5f5f1')
   for (const y of [2.593, 3.532]) k.box(0, y, 0.244, w + 0.096, 0.092, 0.483, chalk)
@@ -103,18 +156,21 @@ function shop(k: Kit, w: number, corner: boolean) {
     if (Math.abs(x) !== 4.402) k.box(x, 3.061, 0.366, 0.232, 0.831, 0.138, cream)
   }
   if (corner) {
+    eyewear(k, 0, 1.762)
     lettering(k, 0, 1.812, 'Optical &', 3.246)
     lettering(k, 0, 1.265, 'Laser', 2.855)
   } else {
     lettering(k, 0, 1.429, '39 – 41')
-    k.box(0, 1.354, 0.229, 2.462, 2.451, 0.123, 'glass:#596362')
+    k.at(0, 0.146, 0, 0, () => showroom(k))
     k.box(0, 1.331, 0.32, 0.084, 2.319, 0.084, lead)
     for (const s of sides) {
       lettering(k, s * 3.943, 3.602, 'Optical Express')
       k.box(s * 0.108, 1.13, 0.369, 0.039, 0.537, 0.046, lead)
-      k.box(s * 3.059, 1.341, 0.232, 0.78, 1.286, 0.089, '#e9e8e1')
-      k.box(s * 3.059, 1.551, 0.29, 0.647, 0.679, 0.065, '#62979d')
-      for (let j = 0; j < 3; j++) k.box(s * 3.059, 1.096 - 0.082 * j, 0.299, 0.537, 0.039, 0.093, blue)
+      eyewear(k, s * 5.425, 1.835)
+      for (const u of [2.738, 3.381]) k.rod(s * u, 1.934, -0.173, s * u, 2.532, -0.173, 0.009, lead)
+      k.box(s * 3.059, 1.341, -0.173, 0.78, 1.286, 0.089, '#e9e8e1')
+      k.box(s * 3.059, 1.551, -0.115, 0.647, 0.679, 0.065, '#62979d')
+      for (let j = 0; j < 3; j++) k.box(s * 3.059, 1.096 - 0.082 * j, -0.106, 0.537, 0.039, 0.093, blue)
       for (const x of [2.9, 5.38]) k.box(s * x, 2.276, 0.251, 2.114, 0.054, 0.121, lead)
     }
   }
@@ -122,7 +178,12 @@ function shop(k: Kit, w: number, corner: boolean) {
 
 export default {
   id: 'w1211948487',
-  shopOpenings: [{ from: [140.04, -135.09], to: [140.35, -125.36], span: [0.054, 0.228], head: 2.5 }],
+  shopOpenings: [
+    { from: [140.04, -135.09], to: [140.35, -125.36], span: [0.054, 0.228], head: 2.5 },
+    { from: [140.04, -135.09], to: [140.35, -125.36], span: [0.302, 0.981], head: 2.58 },
+    { from: [140.35, -125.36], to: [142.23, -123.92], span: [0.11, 0.89], head: 2.566 },
+    { from: [142.23, -123.92], to: [155.61, -124.49], span: [0.016, 0.984], head: 2.566 },
+  ],
   name: 'Optical Express · 39–41 Petty Cury',
   view: [148.13, -116.812, 148.85, -124.196, 5.12],
   wall: brick,

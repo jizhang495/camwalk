@@ -1,0 +1,45 @@
+{
+  "id": "ref-87b1adda03f32a42",
+  "url": "https://www.formatdesigns.co.uk/projects/the-wine-rooms-cambridge",
+  "views": {
+    "shop-windows-06/the-wine-rooms-465": {
+      "name": "The Wine Rooms, 57 Hills Road",
+      "targets": [
+        "w134808010"
+      ],
+      "cameraBlock": "B679",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The project photographs show the bottle wall and ladder inside. The game camera looks in from the street.",
+      "camera": {
+        "pos": [926.67,970.25],
+        "view": [931.04,968.45],
+        "heading": 67.61327088897087,
+        "pitch": 0.055,
+        "vfov": 56.84211033634445,
+        "zoom": 1.4178959334938095,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 9.616437560617923
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4fd9d873ff61f68e368533cfe5fc38ae28d2026db4864592b40e6c5852a50ead",
+          "elevation": 7.936437560617923,
+          "at": "2026-12-31T00:03:57.652Z"
+        },
+        {
+          "version": "after",
+          "sha256": "c32fe8348a7a5224e3a3067b1ba6295dd0d347f0fddc900d6463a591afe64563",
+          "elevation": 7.936437560617923,
+          "at": "2026-12-31T00:12:59.613Z"
+        }
+      ],
+      "review": {
+        "observation": "The bottle wall and ladder follow the designer’s project. The tasting tables, lighting and service counter are estimated behind the existing awning."
+      }
+    }
+  }
+}

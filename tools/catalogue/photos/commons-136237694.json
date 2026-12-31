@@ -1,0 +1,95 @@
+{
+  "id": "commons-136237694",
+  "url": "https://commons.wikimedia.org/wiki/File:Superdry_Store_-_Petty_Cury_-_geograph.org.uk_-_5293051.jpg",
+  "page": 136237694,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5293051"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2017-02-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "fd5c89e372c246dde570c3ecfe36fb8e8c9bc9d3a447108860ca738e5bb41ad6",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/0/05/Superdry_Store_-_Petty_Cury_-_geograph.org.uk_-_5293051.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "shop-windows-06/halifax-399": {
+      "name": "Halifax, 32–33 Petty Cury",
+      "targets": [
+        "w1211951057"
+      ],
+      "cameraBlock": "B548",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The Halifax cash machine and poster window appear on the left beside the Superdry entrance.",
+      "camera": {
+        "pos": [185.61,-124.65],
+        "view": [184.8,-129.815],
+        "heading": 351.08719593432795,
+        "pitch": 0.035,
+        "vfov": 62.03726630278294,
+        "zoom": 1.2761063401444288,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.550937484502793
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5c80ccf1e022ff65804083013e451cec1d13a6925adb02dd300f0f3ce08217ac",
+          "elevation": 3.870937484502793,
+          "at": "2026-12-31T00:05:02.939Z"
+        },
+        {
+          "version": "after",
+          "sha256": "8ff8452bd3436b7b26072a1c0910290861ae876634f19ea342a2d496db7800bf",
+          "elevation": 3.870937484502793,
+          "at": "2026-12-31T00:13:51.878Z"
+        }
+      ],
+      "review": {
+        "observation": "The central ironwork, poster bay and exterior cash machine remain. The glass doors behind the grille, reception desk and banking hall fittings are estimates."
+      }
+    },
+    "shop-windows-06/superdry-402": {
+      "name": "Superdry, 30–31 Petty Cury",
+      "targets": [
+        "w1211951042"
+      ],
+      "cameraBlock": "B548",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "Red letters stand above the dark entrance and paired display windows. The cash machine belongs to the neighbouring shop on the left.",
+      "camera": {
+        "pos": [188.526,-126.408],
+        "view": [189.828,-131.104],
+        "heading": 15.496419108726286,
+        "pitch": -0.0489,
+        "vfov": 82.87014387845959,
+        "zoom": 0.8692883652261632,
+        "viewSize": [640,480],
+        "eyeHeight": 1.68,
+        "eyeY": 5.543237455129623
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "11187b1c844bf3dfd29a1f23478fa172cbb379d34f60f236f0c1a2d0450e7570",
+          "elevation": 3.8632374551296236,
+          "at": "2026-12-31T00:07:06.312Z"
+        },
+        {
+          "version": "after",
+          "sha256": "140094eb316a9d2a25b90064f86fb3f046205fc158e109c392ffa8ab0b7b61d6",
+          "elevation": 3.8632374551296236,
+          "at": "2026-12-31T00:10:46.674Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2017 photo informs the recessed double doors, dark surrounds and warm lamps. The later white fascia and gold window lettering remain. The brick-lined sales area, clothes rails and stacked denim behind the mannequins are inferred."
+      }
+    }
+  }
+}

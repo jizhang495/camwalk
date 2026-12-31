@@ -1,0 +1,23 @@
+{
+  "assessment": { "interior": "partial" },
+  "photoViews": [
+    "commons-182501045#shop-windows-06/marvins-121",
+    "ref-92612577822c9b9d#shop-windows-06/wex-122"
+  ],
+  "frontages": [
+    {
+      "name": "Marvin’s",
+      "address": "12 Green Street",
+      "source": "https://commons.wikimedia.org/wiki/File:Marvin%27s_-_Green_Street_-_geograph.org.uk_-_8218664.jpg"
+    },
+    {
+      "name": "wex",
+      "address": "11 Green Street",
+      "source": "https://www.visitcambridge.org/app/uploads/2023/06/Cambridge-1024x0-c-default.jpg"
+    }
+  ],
+  "issues": [
+    "Marvin’s — The corner and two window runs look into one café with a chequered floor, red seats and black pendants. The sandwich display, menu and counter positions are estimates.",
+    "wex — The equipment and brand panels remain in the two display bays. Tripods, a service desk and camera boxes form an estimated showroom behind them."
+  ]
+}

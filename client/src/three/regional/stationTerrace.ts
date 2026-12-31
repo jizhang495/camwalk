@@ -28,14 +28,19 @@ export function panel(k: Kit, x: number, y: number, X: number, Y: number, z: num
   quad(k, [x, y, z], [X, y, z], [X, Y, z], [x, Y, z], finish)
 }
 
-/** A wall round its openings, with their reveals and a dark sheet behind them. */
+/** A wall round its openings, with their reveals and an optional dark sheet behind them. */
 export function pierced(
   k: Kit,
   [x, X]: Vec2,
   [y, Y]: Vec2,
   holes: Hole[],
   finish: string,
-  { depth = 0.11, z = 0, lining = finish }: { depth?: number; z?: number; lining?: string } = {}
+  {
+    depth = 0.11,
+    z = 0,
+    lining = finish,
+    backing = true,
+  }: { depth?: number; z?: number; lining?: string; backing?: boolean } = {}
 ) {
   const rows = [y, Y, ...holes.flatMap(([, low, , h]) => [low, low + h])]
     .filter((v) => v >= y && v <= Y)
@@ -45,7 +50,7 @@ export function pierced(
     if (high - low < 1e-3) continue
     for (const [a, b] of gaps(holes, [x, X], (low + high) / 2)) panel(k, a, low, b, high, z, finish)
   }
-  if (holes.length) panel(k, x, y, X, Y, z - depth - 0.03, '#25282a')
+  if (holes.length && backing) panel(k, x, y, X, Y, z - depth - 0.03, '#25282a')
   const back = z - depth - 0.03
   for (const [u, low, w, h] of holes) {
     const [l, r, t] = [u - w / 2, u + w / 2, low + h]

@@ -18,8 +18,17 @@ const styles = {
   plum: { paint: '#6a3447', goods: 'folds', stripe: '#ddc3a6' },
   moss: { paint: '#546450', goods: 'home', shade: true },
   red: { paint: '#a32e2c', goods: 'fashion', stripe: '#f6e8cf' },
+  cycle: { paint: '#383839', goods: 'clear' },
   gallery: { paint: '#353537', goods: 'prints', stripe: '#c1a168' },
   black: { paint: '#2e3133', goods: 'shelves', stripe: '#dbcba0' },
+  // Mill Road. The individual room painters supply the signs and stock.
+  charcoal: { paint: '#29292a', goods: 'clear', shade: true },
+  tangerine: { paint: '#b85520', goods: 'clear' },
+  damson: { paint: '#6c263a', goods: 'clear' },
+  bottle: { paint: '#213e36', goods: 'clear' },
+  ink: { paint: '#333439', goods: 'clear' },
+  cobalt: { paint: '#243873', goods: 'clear' },
+  yellow: { paint: '#d1ad2b', goods: 'clear' },
 } satisfies Record<string, Style>
 export type ShopStyle = keyof typeof styles
 const coping = 'stone:#dac5a3'
@@ -106,11 +115,13 @@ export function shopUnit(
   i: number,
   threshold: (x: number) => number,
   head = 3.42,
-  room?: ShopRoom
+  room?: ShopRoom,
+  lettered = false
 ) {
   const { paint, goods, stripe, shade }: Style = styles[style]
-  const centre = w > 6.43
-  const opening = centre ? 1.78 : 1.228
+  const double = w > 6.43
+  const centre = double || style === 'cycle'
+  const opening = double ? 1.78 : 1.228
   const door = centre ? 0 : (i % 2 ? 1 : -1) * (w / 2 - opening / 2 - 0.243)
   const step = threshold(door)
   const h = head - 0.665
@@ -119,9 +130,14 @@ export function shopUnit(
   k.box(0, h + 0.027, 0.168, w, 0.098, 0.377, paint)
   if (stripe)
     for (const s of [-1, 1]) k.box(0, head - 0.343 + s * 0.205, 0.299, w - 0.168, 0.029, 0.032, stripe)
-  if (shade) awning(k, w - 0.308, paint, stripe)
-  else if (i % 3 === 1) bracket(k, 0.574 - w / 2, paint, goods, stripe ?? '#ddd0b6')
-  else if (i % 3 !== 0 || !stripe) k.at(0, head - 0.343, 0.305, 0, () => emblem(k, goods, stripe ?? '#d8c9ab'))
+  if (goods === 'clear') {
+    if (shade) k.at(0, -0.192, 0, 0, () => awning(k, w - 0.308, paint))
+  } else if (shade) awning(k, w - 0.308, paint, stripe)
+  else if (!lettered) {
+    if (i % 3 === 1) bracket(k, 0.574 - w / 2, paint, goods, stripe ?? '#ddd0b6')
+    else if (i % 3 !== 0 || !stripe)
+      k.at(0, head - 0.343, 0.305, 0, () => emblem(k, goods, stripe ?? '#d8c9ab'))
+  }
   k.at(0, step, 0, 0, () => {
     const top = h - step
     if (room) {
@@ -129,7 +145,7 @@ export function shopUnit(
       // Close the recess between a single leaf and the outer pier.
       if (!centre) k.box(Math.sign(door) * (w / 2 - 0.222), top / 2, 0.078, 0.056, top, 0.144, paint)
     }
-    k.at(door, 0, 0, 0, () => glazedEntrance(k, opening, top, paint, centre, !!room))
+    k.at(door, 0, 0, 0, () => glazedEntrance(k, opening, top, paint, double, !!room))
     for (const side of [-1, 1]) {
       const limit = side * (w / 2 - 0.209)
       const edge = door + (side * opening) / 2

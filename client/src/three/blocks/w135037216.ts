@@ -3,6 +3,7 @@ import { bevel, consoleBracket, disc, handle } from '../regional/millGuestJoiner
 import { smallPrint } from '../regional/millLettering'
 import { millOrielShop } from '../regional/millOrielParade'
 import { ellipse, panel, quad, strip } from '../regional/millPanels'
+import { lining, shelves } from './displayJoinery'
 import type { BuildingDetail } from './types'
 
 // The frontage and window treatments are based on the east end of the
@@ -85,22 +86,9 @@ function fascia(k: Kit, w: number) {
 }
 
 function entrance(k: Kit) {
-  k.box(0, 1.286, 0.034, 1.704, 2.622, 0.067, black)
-  // Align the aisle in the shared retail panorama with the clear leaf.
-  // Carry the backing behind both jambs, keeping the door on its axis.
-  k.box(0.05, 1.207, 0.082, 1.694, 2.358, 0.019, 'retailWindow:#867960')
-  // Foreshorten the ribbed entrance mat into the aisle. Paint it on
-  // the room side of the glass to leave the threshold clear.
-  quad(k, [-0.46, 0.106, 0.096], [0.46, 0.106, 0.096], [0.271, 0.866, 0.096], [-0.271, 0.866, 0.096], '#524d44')
-  quad(
-    k,
-    [-0.392, 0.108, 0.099],
-    [0.392, 0.108, 0.099],
-    [0.226, 0.804, 0.099],
-    [-0.226, 0.804, 0.099],
-    '#6d6659'
-  )
-  for (const y of [0.285, 0.466, 0.608, 0.725]) panel(k, 0, y, 0.102, 0.826 - 0.48 * y, 0.011, '#4b453d')
+  k.box(0, 2.465, 0.034, 1.704, 0.22, 0.067, black)
+  k.box(0, 0.008, 0.054, 1.608, 0.053, 0.148, black)
+  for (const s of [-1, 1]) k.box(s * 0.634, 1.186, 0.12, 0.319, 2.229, 0.011, 'plateGlass:#d3d9d3')
   k.box(0, 1.187, 0.121, 0.901, 2.248, 0.011, 'plateGlass:#c3c2bd')
   for (const s of [-1, 1]) {
     k.box(s * 0.45, 1.169, 0.123, 0.069, 2.305, 0.083, silver)
@@ -129,19 +117,18 @@ function entrance(k: Kit) {
 }
 
 function provisions(k: Kit, w: number) {
-  // A few irregular runs of packets, jars and price cards behind the
-  // window. Use the shared deeper interior in the gaps between the bays.
+  for (const s of [-1, 1]) k.box(s * (w / 2 - 0.065), 0.919, -0.057, 0.043, 1.838, 0.392, '#855831')
   const step = (w - 0.151) / 10
   for (let j = 0; j < 3; j++) {
     const y = 0.551 + j * 0.42
-    k.box(0, y, 0.122, w - 0.104, 0.063, 0.157, wood)
+    k.box(0, y, -0.036, w - 0.104, 0.063, 0.473, wood)
     panel(k, 0, y + 0.014, 0.204, w - 0.096, 0.021, '#d3a676')
     for (let i = 0; i < 10; i++) {
       const x = step * (i - 4.5),
         d = (Math.floor(i / 3) + j * 2) % 7,
         h = 0.198 + (((i % 3) * 7 + j * 4) % 5) * 0.026
       const pigment = d === 6 ? '#c7ad80' : fruit[d]
-      panel(k, x, y + 0.034 + h / 2, 0.164, step - 0.021, h, pigment)
+      k.box(x, y + 0.034 + h / 2, 0.027, step - 0.021, h, 0.274, pigment)
       if (i % 3 === 2) panel(k, x + step * 0.399, y + 0.033 + h / 2, 0.168, 0.029, h, '#725438')
       if ((i + j) % 3) {
         panel(k, x - 0.011, y + 0.067 + h / 2, 0.171, step - 0.077, 0.078, '#dac895')
@@ -154,10 +141,11 @@ function provisions(k: Kit, w: number) {
   }
   for (const s of [-1, 1]) {
     const x = s * w * 0.255
-    k.box(x, 1.809, 0.101, w * 0.459, 0.21, 0.087, '#805631')
+    k.box(x, 1.809, -0.071, w * 0.459, 0.21, 0.431, '#805631')
     for (let i = 0; i < 7; i++) {
       const u = x + (i - 3) * 0.194
-      disc(k, u, 1.965, 0.139 + (i % 2) * 0.005, 0.111, fruit[(i + s + 1) % fruit.length], 0.055)
+      k.ball(u, 1.966, 0.033, 0.101, 0.087, 0.091, fruit[(i + s + 1) % fruit.length])
+      k.ball(u, 2.002, -0.14, 0.095, 0.1, 0.099, fruit[(i + s + 2) % fruit.length])
       if (i % 2) disc(k, u - 0.079, 1.884, 0.157, 0.094, fruit[(i + s + 2) % fruit.length], 0.046)
       strip(k, u - 0.061, 1.993, u - 0.026, 2.016, 0.148, 0.023, '#ddad6c')
     }
@@ -166,8 +154,9 @@ function provisions(k: Kit, w: number) {
 }
 
 function counter(k: Kit, w: number) {
-  k.box(0, 0.74, 0.109, w - 0.12, 0.509, 0.134, '#807469')
-  k.box(0, 1.031, 0.11, w - 0.063, 0.061, 0.167, silver)
+  k.box(0, 0.518, -0.292, w - 0.12, 0.966, 0.802, '#807469')
+  k.box(0, 1.031, -0.245, w - 0.063, 0.061, 0.847, silver)
+  k.box(0, 1.155, -0.192, w - 0.135, 0.188, 0.623, '#8b6346')
   panel(k, 0, 1.164, 0.134, w - 0.136, 0.185, '!#d6bb88')
   const step = (w - 0.139) / 4
   for (let j = 0; j < 4; j++) {
@@ -193,14 +182,47 @@ function counter(k: Kit, w: number) {
     }
     panel(k, x, 1.176, 0.15, step - 0.096, 0.065, '#96543b')
   }
-  panel(k, -0.253, 1.626, 0.117, 0.832, 0.535, '#908170')
+  k.box(-0.253, 1.179, -0.049, 0.212, 0.237, 0.181, black)
+  k.box(-0.253, 1.626, 0.02, 0.832, 0.535, 0.192, '#908170')
   panel(k, -0.253, 1.626, 0.131, 0.738, 0.43, '#2f2d29')
-  panel(k, -0.253, 1.332, 0.152, 0.163, 0.163, '#68635a')
+  k.box(-0.253, 1.332, 0.047, 0.163, 0.163, 0.21, '#68635a')
   k.box(0, 1.277, 0.105, w - 0.13, 0.064, 0.151, silver)
 }
 
 function supermarket(k: Kit, w: number) {
   const width = (w - 2.294) / 2
+  // A central unobstructed aisle between the checkout and greengrocer.
+  k.at(0, 0.035, 0, 0, () => {
+    lining(k, w - 0.608, 2.54, 7.85, '#c7baa4', '#b4a790')
+    k.box(0, 0.009, -0.745, 1.004, 0.018, 1.442, '#615b52')
+    for (let i = 0; i < 9; i++) k.box(0, 0.02, -0.13 - 0.149 * i, 0.937, 0.004, 0.021, '#443e39')
+    for (const side of [-1, 1]) {
+      k.at(side * 1.349, 0, -4.02, (-side * Math.PI) / 2, () => shelves(k, 3.31, '#594637', fruit, 5))
+      k.at(side * 3.143, 0, -3.34, 0, () => shelves(k, 1.96, '#67513c', [...fruit].reverse()))
+      k.box(side * 1.348, 2.507, -2.316, 0.041, 0.085, 0.041, silver)
+      k.box(side * 1.348, 2.31, -2.316, 0.938, 0.326, 0.064, black)
+      k.sign(side * 1.348, 2.313, -2.278, 0.867, 0.226, side < 0 ? 'GROCERY' : 'BAKERY', 'transparent', white)
+    }
+    k.at(0, 0, -7.601, 0, () => shelves(k, 3.67, '#3b3938', ['#dcd0af', '#805046', '#a09e6e', '#8c5c43'], 5))
+    // Tiered bins within the right-hand bay, behind the glass shelves.
+    for (let j = 0; j < 3; j++) {
+      const z = -0.654 - j * 0.425,
+        height = 0.87 + j * 0.209
+      k.box(2.63, height / 2, z, 3.04, height, 0.418, wood)
+      for (let i = 0; i < 15; i++) {
+        k.ball(
+          1.26 + 0.196 * i,
+          height + 0.058,
+          z,
+          0.098,
+          0.091,
+          0.122,
+          fruit[(Math.floor(i / 4) + 2 * j) % fruit.length]
+        )
+      }
+    }
+  })
+  k.box(0, 2.631, 0.119, w - 0.531, 0.162, 0.271, black)
   entrance(k)
   for (const s of [-1, 1]) {
     const post = s * (w / 2 - 0.149)
@@ -210,18 +232,13 @@ function supermarket(k: Kit, w: number) {
     k.box(post, 0.24, 0.139, 0.302, 0.548, 0.262, putty)
     consoleBracket(k, post, 0.273, white, putty)
     k.at(s * (0.852 + width / 2), 0, 0, 0, () => {
-      // The checkout looks past a shelf end. The stock on the other
-      // side hides most of the internal shelving beyond the fruit stand.
-      const offset = s < 0 ? -0.052 : 0.016
-      k.box(offset, 1.506, 0.035, width + 0.024, 2.169, 0.061, 'retailWindow:#514d3c')
       k.box(0, 0.182, 0.107, width, 0.481, 0.218, putty)
       for (const i of [-1, 1]) k.box((i * width) / 4, 0.193, 0.221, width / 2 - 0.081, 0.325, 0.026, white)
       ellipse(k, -s * width * 0.286, 0.185, 0.238, 0.135, 0.133, black, 12)
       for (let i = -2; i <= 2; i++)
         panel(k, -s * width * 0.286, 0.185 + 0.037 * i, 0.241, 0.218 - 0.027 * Math.abs(i), 0.01, '#5a5853')
       k.box(0, 0.441, 0.119, width, 0.089, 0.263, silver)
-      if (s > 0) provisions(k, width)
-      else counter(k, width)
+      k.at(0, 0, -0.137, 0, () => (s > 0 ? provisions(k, width) : counter(k, width)))
       k.box(0, 1.518, 0.238, width - 0.062, 2.079, 0.013, 'plateGlass:#d5d9cf')
       for (const u of [-1, 0, 1]) k.box(u * (width / 2 - 0.021), 1.49, 0.182, 0.051, 2.156, 0.165, silver)
       k.box(0, 2.287, 0.185, width, 0.044, 0.171, silver)
@@ -234,6 +251,7 @@ const model: BuildingDetail = {
   id: 'w135037216',
   name: 'Brothers',
   aliases: ['28 Mill Road', 'Brothers supermarket'],
+  shopOpenings: [{ from: [1132.8, 310.9], to: [1124.8, 305.8], head: 2.56, span: [0.033, 0.967] }],
   view: [1135.3, 298.51, 1128.8, 308.35, 3.97],
   ...millOrielShop(28, [1132.8, 310.9], supermarket),
 }

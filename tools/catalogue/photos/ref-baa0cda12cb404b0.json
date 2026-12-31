@@ -1,0 +1,45 @@
+{
+  "id": "ref-baa0cda12cb404b0",
+  "url": "https://www.nakedkitchens.com/blog/behind-the-build-cambridge-showroom",
+  "views": {
+    "shop-windows-06/naked-kitchens-475": {
+      "name": "Naked Kitchens, 39 Regent Street",
+      "targets": [
+        "w137151163"
+      ],
+      "cameraBlock": "B600-04",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The showroom photographs illustrate finishes and joinery. The window view is a separate inspection.",
+      "camera": {
+        "pos": [542.887,295.33],
+        "view": [551.046,290.868],
+        "heading": 61.326600118729175,
+        "pitch": 0.043,
+        "vfov": 62.98732679194983,
+        "zoom": 1.2524747412528652,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.665619213271988
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "af675c7662d5246c02634ec3b118edb956bbf5a0415d0eacee5ba8cd9921687a",
+          "elevation": 6.985619213271988,
+          "at": "2026-12-31T00:04:50.286Z"
+        },
+        {
+          "version": "after",
+          "sha256": "3636ee580a0b14c3a69b5b12075e44112e203310dc36319f73444d79a758bf28",
+          "elevation": 6.985619213271988,
+          "at": "2026-12-31T00:13:42.870Z"
+        }
+      ],
+      "review": {
+        "observation": "One showroom behind both 37–39 bays, with contrasting fitted kitchens, islands, taps and colour samples inspired by the maker’s account. Display positions are estimated."
+      }
+    }
+  }
+}

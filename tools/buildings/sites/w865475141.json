@@ -1,13 +1,23 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "89 Norfolk Street",
       "address": "89 Norfolk Street, Cambridge",
       "source": "https://capturingcambridge.org/petersfield/norfolk-street/89-norfolk-street/",
       "windows": "Capturing Cambridge shows the shop front and its fascia on 11 September 2020."
+    },
+    {
+      "name": "Norfolk Street Bakery",
+      "address": "89 Norfolk Street",
+      "source": "https://capturingcambridge.org/petersfield/norfolk-street/89-norfolk-street/"
     }
   ],
   "issues": [
-    "The lettering is that of 2020 and may have changed. The front stands 1.5 m behind the mapped edge. The gable over the passage and the back are estimates."
+    "The lettering is that of 2020 and may have changed. The front stands 1.5 m behind the mapped edge. The gable over the passage and the back are estimates.",
+    "Norfolk Street Bakery — The white entrance, three black-framed lights and fascia follow the September 2020 photo. Bread racks, a wooden glazed pastry case with custard tarts and a dark menu board are an estimated arrangement."
+  ],
+  "photoViews": [
+    "ref-408be07d03fa51f0#shop-windows-06/norfolk-street-bakery-371"
   ]
 }

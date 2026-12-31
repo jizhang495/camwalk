@@ -1,0 +1,131 @@
+{
+  "id": "commons-154713979",
+  "url": "https://commons.wikimedia.org/wiki/File:Mill_Rd_-_geograph.org.uk_-_6927597.jpg",
+  "page": 154713979,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6927597"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2020-10-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "7fc55b43d8b21a2b873db641542479cd2c0b0fd0799d451e014520b97f50e62d",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Mill_Rd_-_geograph.org.uk_-_6927597.jpg/960px-Mill_Rd_-_geograph.org.uk_-_6927597.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "shop-windows-06/notun-bangla-bazar-263": {
+      "name": "Notun Bangla Bazar, 194 Mill Road",
+      "targets": [
+        "w133151961"
+      ],
+      "cameraBlock": "B631",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The green and white grocer’s sign is on the left, beyond the café tables. The street view does not establish the layout inside.",
+      "camera": {
+        "pos": [1838.131,698.037],
+        "view": [1828.204,696.834],
+        "heading": 276.9096758032563,
+        "pitch": -0.024,
+        "vfov": 38.30185483248573,
+        "zoom": 2.2095544963611866,
+        "viewSize": [960,641],
+        "eyeHeight": 1.68,
+        "eyeY": 12.21720639193058
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "dbbcc148f195ad580ab53282415a8dcf96282350c81ff636958eeb68353026f1",
+          "elevation": 10.53720639193058,
+          "at": "2026-12-31T00:07:56.994Z"
+        },
+        {
+          "version": "after",
+          "sha256": "696e0d32041f91e279cf75abb6d394a8929c5aa6512a5567bc9f5d4f5724eb98",
+          "elevation": 10.53720639193058,
+          "at": "2026-12-31T00:12:27.939Z"
+        }
+      ],
+      "review": {
+        "observation": "The green fascia, round sign and dark awning follow the 2020 photograph. The stepped fruit crates, grocery aisle and refrigerated meat display are inferred."
+      }
+    },
+    "shop-windows-06/196-264": {
+      "name": "196, 196 Mill Road",
+      "targets": [
+        "w133151984"
+      ],
+      "cameraBlock": "B659",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "No. 196 has a dark blind between the orange café and green and white grocery sign. Pavement tables and chairs partly obscure the lower glazing.",
+      "camera": {
+        "pos": [1837.469,700.567],
+        "view": [1827.725,698.319],
+        "heading": 282.99118117523227,
+        "pitch": -0.0402,
+        "vfov": 31.293640004271367,
+        "zoom": 2.7396112594989557,
+        "viewSize": [960,641],
+        "eyeHeight": 1.68,
+        "eyeY": 12.227181429982185
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bc833d2b3351d4e39279390c6ce6e3cb9ea90c40fcedf1743831eb0999bd28ab",
+          "elevation": 10.547181429982185,
+          "at": "2026-12-31T00:07:37.725Z"
+        },
+        {
+          "version": "after",
+          "sha256": "24ebe84db00ae64c8b5a2711489eb39c0357d6979af96046aa283c2b8fecebd8",
+          "elevation": 10.547181429982185,
+          "at": "2026-12-31T00:11:15.105Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2020 view shows dark trim, a black canopy and small pale numbers. The brass footrail, cocktail glasses, backlit spirits shelves and table settings are inferred. The pavement stays clear."
+      }
+    },
+    "shop-windows-06/cafe-blue-sage-265": {
+      "name": "Café Blue Sage, 198 Mill Road",
+      "targets": [
+        "w133151951"
+      ],
+      "cameraBlock": "B631",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The orange café is at the left edge beside the pavement tables. Part of its entrance is outside the frame.",
+      "camera": {
+        "pos": [1838.131,698.037],
+        "view": [1828.204,696.834],
+        "heading": 276.9096758032563,
+        "pitch": -0.024,
+        "vfov": 38.30185483248573,
+        "zoom": 2.2095544963611866,
+        "viewSize": [960,641],
+        "eyeHeight": 1.68,
+        "eyeY": 12.21720639193058
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "dbbcc148f195ad580ab53282415a8dcf96282350c81ff636958eeb68353026f1",
+          "elevation": 10.53720639193058,
+          "at": "2026-12-31T00:07:56.997Z"
+        },
+        {
+          "version": "after",
+          "sha256": "696e0d32041f91e279cf75abb6d394a8929c5aa6512a5567bc9f5d4f5724eb98",
+          "elevation": 10.53720639193058,
+          "at": "2026-12-31T00:12:27.943Z"
+        }
+      ],
+      "review": {
+        "observation": "The orange frame, black tiles, rolled canopy and herbs reflect the 2020 view. The yellow counter, table settings and stocking are estimates."
+      }
+    }
+  }
+}

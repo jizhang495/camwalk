@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "1 Bridge Street, corner of Jesus Lane",
@@ -16,11 +17,20 @@
       "address": "1–2 Bridge Street, Cambridge",
       "source": "https://thesushico.com/wp-content/uploads/2026/12/cambridge-1024x576.jpg",
       "windows": "The restaurant photograph dated 12 December 2026 shows ivory posts on grey feet, black glazed doors, timber tables, pendant shades and the cream fascia continuing along Jesus Lane. Address checked at https://thesushico.com/cambridge-2/ and https://ratings.food.gov.uk/business/2017495."
+    },
+    {
+      "name": "The Sushi Co",
+      "address": "1–2 Bridge Street",
+      "source": "https://thesushico.com/wp-content/uploads/2026/12/cambridge-1024x576.jpg"
     }
   ],
   "issues": [
     "The round front, its entrance returns and the weather vane are simplified. The arcade depth, hidden roof junctions, stock and fittings are estimated. No adjoining shop walls have been moved.",
-    "Both trading faces use simplified lettering based on the current photograph. The glazed returns and entrance have a shallower setback than in the photographs to match the mapped solid footprint along the posts. The arcade has no through route."
+    "Both trading faces use simplified lettering based on the current photograph. The glazed returns and entrance have a shallower setback than in the photographs to match the mapped solid footprint along the posts. The arcade has no through route.",
+    "The Sushi Co — The photograph shows black frames, pale posts, pendant shades and timber window tables continuing along Jesus Lane. The positions of the ordering screens, collection counter and seating behind them are estimates."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-26",
+  "photoViews": [
+    "ref-e489be2ec5c5cbe3#shop-windows-06/the-sushi-co-47"
+  ]
 }

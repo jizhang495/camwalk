@@ -21,6 +21,7 @@ import {
   type Opening,
 } from './hillsVillas'
 import { sheet, walls, type P3 } from './placeParts'
+import { hiFiRoom, hiFiWindow } from './richerSounds'
 import { walkFronts } from './places/plans/cambridgePlace'
 
 // Homes of Cambridge Place and St Paul's Walk. In each frame +X runs left to
@@ -394,7 +395,7 @@ export function dazeley(k: Kit, site: Feature) {
   })
 }
 const splayAt = { hills: 10.35, lane: 1.15 }
-/** Dark shopfront under the brick, with boxed stock on shelves behind clear glass. */
+/** The two glazed elevations meet at the splayed entrance. */
 function shopfront(k: Kit, w: number, base: number, hills: boolean) {
   const [l, r] = hills ? [0.25, splayAt.hills] : [splayAt.lane, w - 0.25],
     piers = hills ? [l, 3, 3.35, 5.9, 6.25, 8.3, r] : [l, 2.9, 4.7, 4.95, r]
@@ -410,28 +411,8 @@ function shopfront(k: Kit, w: number, base: number, hills: boolean) {
   k.box((l + r) / 2, 2.55, -0.1, r - l, 0.06, 0.1, '#2a2e31')
   for (const x of hills ? [0.12, 3.17, 6.07] : [w - 0.12])
     k.box(x, 1.5 + base / 2, -0.08, 0.26, 3.1 - base, 0.2, black)
-  // The shop itself.
-  flat(k, 0, w, base, 3.1, -1.65, '#4a4541')
-  k.at(hills ? 0.03 : w - 0.03, 0, hills ? 0 : -1.65, hills ? Math.PI / 2 : -Math.PI / 2, () =>
-    flat(k, 0, 1.65, base, 3.1, 0, '#4a4541')
-  )
-  const next = rng(hills ? 5 : 9)
-  k.box((l + r) / 2, 0.02, -0.9, r - l, 0.04, 1.5, '#6d675f')
-  for (const y of [0.75, 1.35, 1.95]) k.box((l + r) / 2, y, -1.45, r - l, 0.04, 0.36, '#7b6a55')
-  for (let x = l + 0.5; x < r - 0.3; x += 0.55 + next(0.35))
-    for (const y of [0.05, 0.77, 1.37]) {
-      const h = 0.26 + next(0.26)
-      if (next() > 0.25)
-        k.box(
-          x,
-          y + h / 2,
-          -1.4,
-          0.24 + next(0.2),
-          h,
-          0.26,
-          ['#25282b', '#5a4030', '#b9b3a8', '#33302e'][Math.floor(next(4))]
-        )
-    }
+  hiFiWindow(k, hills)
+  if (hills) k.at(0, 0.08, 0, 0, () => hiFiRoom(k))
 }
 /** The door across the corner, under the overhanging brick. */
 function splay(k: Kit, site: Feature) {
@@ -445,7 +426,7 @@ function splay(k: Kit, site: Feature) {
     w = Math.hypot(to[0] - from[0], to[1] - from[1])
   deck(k, [from, a, to], 3.1, '#3c4043', true)
   onSite(k, from, to, () => {
-    flat(k, 0, w, 0.06, 3.1, -0.12, shade)
+    flat(k, 0, w, 0.06, 3.1, -0.12, 'plateGlass:#a1b7be')
     for (const x of [0.04, 0.3, w - 0.3, w - 0.04]) k.box(x, 1.55, -0.08, 0.07, 3.1, 0.1, '#7f868c')
     for (const y of [0.08, 2.3]) k.box(w / 2, y, -0.08, w, 0.09, 0.1, '#7f868c')
     k.box(w - 0.42, 1.15, -0.03, 0.04, 0.5, 0.05, 'metal:#c9ccce')

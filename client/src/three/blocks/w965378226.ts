@@ -3,6 +3,8 @@ import { streetThreshold } from '../coreFrontage'
 import type { Kit } from '../kit'
 import { shopReveal } from '../trinityReveal'
 import { panel } from '../wallPanel'
+import { passageRoom } from './allSaintsDisplays'
+import type { ShopOpening } from './shopBacking'
 import type { BuildingDetail, Elevation } from './types'
 
 // North side from the surgery towards Bridge Street. The mapped footprint
@@ -74,41 +76,16 @@ function board(k: Kit, x: number, unit: number) {
   }
 }
 
-// Keep small displays in front of the parallax room but behind its outer pane.
-function display(k: Kit, unit: number, span: number) {
-  if (unit === 4) {
-    for (const x of [-0.31, -0.136, 0.16, 0.326]) {
-      k.box(x * span, 0.611, 0.136, 0.414, 0.174, 0.146, '#906244')
-      for (let i = -1; i <= 1; i++)
-        k.box(x * span + i * 0.116, 0.732, 0.127, 0.098, 0.109, 0.109, i ? mustard : cream)
-    }
-  } else if (unit === 5) {
-    for (const [i, n] of [2, 1, 3, 2, 1].entries()) {
-      for (let j = 0; j < n; j++) {
-        const x = (i - 2) * 0.152 * span,
-          y = 0.616 + 0.184 * j
-        k.box(x, y, 0.139, 0.278, 0.184, 0.132, '#e7b5af')
-        panel(k, x, y + 0.037, 0.209, 0.279, 0.017, brass)
-      }
-    }
-    for (const x of [-0.366, -0.185, 0.185, 0.366]) panel(k, x * span, 1.511, 0.248, 0.012, 1.808, '#d8bf8e')
-    for (const y of [0.607, 1.267, 2.403]) panel(k, 0, y, 0.249, span, 0.014, '#d8bf8e')
-  } else if (unit === 6 || unit === 73) {
-    const tiers = unit === 6 ? 3 : 2
-    for (let row = 0; row < tiers; row++) {
-      const y = 0.536 + row * 0.385
-      k.box(0, y, 0.126, span, 0.027, 0.188, cream)
-      for (let j = 0; j < 6; j++) {
-        const x = ((j - 2.5) * span) / 6
-        k.box(x, y + 0.093, 0.141, 0.274, 0.159, 0.072, unit === 6 ? '#c5b491' : ink, -0.25)
-        panel(k, x, y + 0.112, 0.196, 0.063, 0.036, (row + j) % 2 ? brass : cream)
-      }
-    }
-  } else if (unit === 7) {
-    k.box(0, 0.782, 0.131, span, 0.516, 0.171, 'stock:#d0b590')
-    k.box(0, 1.068, 0.139, span, 0.061, 0.186, 'portland:#f0e7db')
-    for (const side of [-1, 1]) k.box(side * 0.36 * span, 1.332, 0.143, 0.174, 0.468, 0.113, '#c89266')
-  }
+// Stop each cut inside the end pilasters. The blank return above the
+// basement grating and the blind ground-floor bays at No. 73 stay solid.
+function openings(shops: Shop[], from: [number, number], to: [number, number]): ShopOpening[] {
+  const w = Math.hypot(to[0] - from[0], to[1] - from[1])
+  return shops.map(({ left, right }) => ({
+    from,
+    to,
+    span: [(left + 0.07) / w, (right - 0.07) / w],
+    head: 2.641,
+  }))
 }
 
 function shop(k: Kit, face: Elevation, { unit, left, right, paint, doorRight }: Shop) {
@@ -131,8 +108,15 @@ function shop(k: Kit, face: Elevation, { unit, left, right, paint, doorRight }: 
   }
   k.box(centre, (base + sill) / 2, 0.116, span, sill - base, 0.247, unit === 4 ? brick : paint)
   k.box(centre, sill - 0.028, 0.145, span, 0.056, 0.296, paint)
-  k.box(centre, (head + sill) / 2, 0.019, span, head - sill, 0.045, 'shopWindow:#b99e84')
-  k.at(centre, 0, 0, 0, () => display(k, unit, span))
+  const floor = step + 0.1
+  k.at(mid, floor, 0, 0, () =>
+    passageRoom(k, unit, width - 0.16, head - floor, centre - mid, span, sill - floor)
+  )
+  if (unit === 5) {
+    for (const x of [-0.366, -0.185, 0.185, 0.366])
+      panel(k, centre + x * span, 1.511, 0.248, 0.012, 1.808, '#d8bf8e')
+    for (const y of [0.607, 1.267, 2.403]) panel(k, centre, y, 0.249, span, 0.014, '#d8bf8e')
+  }
   k.box(centre, (head + sill) / 2, 0.242, span, head - sill, 0.008, 'plateGlass:#adc3c5')
   const lights = unit === 5 || unit === 6 ? 3 : 2
   for (let i = 1; i < lights; i++)
@@ -142,18 +126,23 @@ function shop(k: Kit, face: Elevation, { unit, left, right, paint, doorRight }: 
   k.at(axis, step, 0, 0, () => {
     shopReveal(k, 0, [0.506, 0.054], [0.596, 0.282], head - step, paint, 0.21)
     if (k.scope === 'district') k.box(0, -0.064, 0.137, 1.19, 0.146, 0.277, 'portland:#a1998d')
-    const height = head - step - 0.11
-    k.box(0, 0.11 + height / 2, 0.029, 1.034, height, 0.053, paint)
-    if (unit === 5 || unit === 6) {
+    const panelled = unit === 5 || unit === 6
+    const bottom = panelled ? 1.878 : 0.547
+    const top = head - step - 0.115
+    k.box(0, (bottom + 0.1) / 2, 0.029, 1.034, bottom - 0.1, 0.053, paint)
+    for (const side of [-1, 1])
+      k.box(side * 0.458, (top + bottom) / 2, 0.029, 0.118, top - bottom, 0.053, paint)
+    k.box(0, top + 0.058, 0.029, 1.034, 0.116, 0.053, paint)
+    panel(k, 0, (bottom + top) / 2, 0.029, 0.8, top - bottom, 'plateGlass:#aab7b6')
+    if (panelled) {
       for (const y of [0.626, 1.428]) {
         for (const x of [-0.201, 0.201]) k.box(x, y, 0.06, 0.325, 0.562, 0.027, paint)
       }
       k.box(0, 0.986, 0.091, 0.253, 0.071, 0.044, brass)
       k.box(0.29, 1.127, 0.09, 0.066, 0.066, 0.061, brass)
-      k.box(0, (1.849 + height) / 2, 0.061, 0.759, height - 1.966, 0.022, 'glass:#554e49')
     } else {
-      k.box(0, 1.405, 0.057, 0.801, 1.716, 0.026, 'glass:#4e4948')
-      k.box(-0.353, 1.119, 0.098, 0.036, 0.281, 0.066, brass)
+      k.box(0, 2.261, 0.03, 0.802, 0.076, 0.055, paint)
+      k.box(-0.408, 1.119, 0.098, 0.036, 0.281, 0.092, brass)
     }
   })
   k.box(mid, head + 0.207, 0.137, width, 0.422, 0.288, unit === 4 ? mustard : paint)
@@ -227,6 +216,10 @@ export default {
   aliases: cheese.aliases,
   view: [...cheese.pos, ...cheese.view, 1.68],
   wall: brick,
+  shopOpenings: [
+    ...openings(passage, [85.5, -408.44], [111.85, -428.13]),
+    ...openings(bridge, [111.85, -428.13], [106.29, -435.93]),
+  ],
   facade(k, face) {
     const onPassage = face.a[0] === 85.5 && face.b[0] === 111.85
     if (!onPassage && !(face.a[0] === 111.85 && face.b[0] === 106.29)) return false

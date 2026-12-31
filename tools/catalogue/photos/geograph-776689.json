@@ -1,0 +1,45 @@
+{
+  "id": "geograph-776689",
+  "url": "https://www.geograph.org.uk/photo/776689",
+  "views": {
+    "shop-windows-06/mill-road-mini-market-309": {
+      "name": "Mill Road Mini Market, 1–3 Brookfields",
+      "targets": [
+        "w132851012"
+      ],
+      "cameraBlock": "B652",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [2522.53,854.45],
+        "view": [2523.68,860.78],
+        "heading": 169.703119022568,
+        "pitch": 0.04,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.581281187236303
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bb65c8470e4088267f8b041af6e287b22bb91a3064b59426b6d94047a09796ee",
+          "elevation": 3.901281187236303,
+          "at": "2026-12-31T00:03:40.760Z"
+        },
+        {
+          "version": "after",
+          "sha256": "0c5166a89cbec72161a0fe5a0c83ddf45ed8cedfbf0759ae507b0bb4253e2ed9",
+          "elevation": 3.901281187236303,
+          "at": "2026-12-31T00:12:47.189Z"
+        }
+      ],
+      "review": {
+        "observation": "Two white windows with blue signs and a half-glazed door follow the 2008 corner view. The produce, grocery shelves and till positions are estimates."
+      }
+    }
+  }
+}

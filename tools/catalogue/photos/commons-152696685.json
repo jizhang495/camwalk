@@ -1,0 +1,55 @@
+{
+  "id": "commons-152696685",
+  "url": "https://commons.wikimedia.org/wiki/File:Hill_St._in_All_Saints_Passage_-_geograph.org.uk_-_6714515.jpg",
+  "page": 152696685,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6714515"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2020-07-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "width": 768,
+  "height": 1024,
+  "views": {
+    "shop-windows-06/hill-st-40": {
+      "name": "Hill St., 5 All Saints’ Passage",
+      "targets": [
+        "w965378226"
+      ],
+      "cameraBlock": "B484",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The 2020 image of Hill St. in All Saints Passage is a separate view of the frontage. It does not establish the present shop layout.",
+      "camera": {
+        "pos": [94.8,-411.6],
+        "view": [94.24,-414.97],
+        "heading": 350.56525034976556,
+        "pitch": 0,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.7016744217970325
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b84246e5a61cb2c958dc7497e678237e87793cfd3dc53fd19f7d61f78200acde",
+          "elevation": 4.021674421797033,
+          "at": "2026-12-31T00:05:53.333Z"
+        },
+        {
+          "version": "after",
+          "sha256": "59c1f2a4938a8c5c31a12f61d87f0e04f0147c98caff892676ba410e92b58bb2",
+          "elevation": 4.021674421797033,
+          "at": "2026-12-31T00:14:28.603Z"
+        }
+      ],
+      "review": {
+        "observation": "The dark frontage retains its brass grid and panelled right door. The chocolates, ribboned boxes and sales counter are an interpretation of the chocolatier."
+      }
+    }
+  }
+}

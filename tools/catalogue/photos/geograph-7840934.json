@@ -1,0 +1,45 @@
+{
+  "id": "geograph-7840934",
+  "url": "https://www.geograph.org.uk/photo/7840934",
+  "views": {
+    "shop-windows-06/mill-road-butchers-247": {
+      "name": "Mill Road Butchers, 114 Mill Road",
+      "targets": [
+        "w135009407"
+      ],
+      "cameraBlock": "B690-U5",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [1498.19,536.73],
+        "view": [1498.58,542.35],
+        "heading": 176.0303224157999,
+        "pitch": 0.07,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 12.280000381469726
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6ffd7944dc3b8ab338caccc560361d916d63802045107e902c6c958f3b454687",
+          "elevation": 10.600000381469727,
+          "at": "2026-12-31T00:02:48.352Z"
+        },
+        {
+          "version": "after",
+          "sha256": "78e84ebe618acfbff439f9ac22030d46bc229a548afc006cababc18ad2b4b9c0",
+          "elevation": 10.600000381469727,
+          "at": "2026-12-31T00:12:07.801Z"
+        }
+      ],
+      "review": {
+        "observation": "The navy frames and splayed corner door follow the existing frontage. The tiled room, glazed meat case, chopping block and hanging sausage rail are estimates."
+      }
+    }
+  }
+}

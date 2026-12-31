@@ -1,0 +1,45 @@
+{
+  "id": "ref-fc8a445d5d98e7a6",
+  "url": "https://woodgreen.org.uk/our-shops/cambridge-charity-shop/",
+  "views": {
+    "shop-windows-06/woodgreen-charity-shop-355": {
+      "name": "Woodgreen Charity Shop, 41 Mill Road",
+      "targets": [
+        "w134912762"
+      ],
+      "cameraBlock": "B603",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The shop photograph shows the window mannequins and green dividers. The rear layout is inferred.",
+      "camera": {
+        "pos": [1192.5,339.3],
+        "view": [1196.4,333.3],
+        "heading": 33.02386755579727,
+        "pitch": 0.035,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 11.574062405824662
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "03d8dc6b3e31b12f5da6cb3e43a5c9f61fd18b5d997a10c88626e10e9dbb7efd",
+          "elevation": 9.894062405824663,
+          "at": "2026-12-31T00:02:20.207Z"
+        },
+        {
+          "version": "after",
+          "sha256": "5805565d7e2f2deb9394e4e3b874777d1d1142c71b441c889f88f6d5bafb27d0",
+          "elevation": 9.894062405824663,
+          "at": "2026-12-31T00:11:43.413Z"
+        }
+      ],
+      "review": {
+        "observation": "Three dressed forms, the green dividers and paired window lights follow the shop photograph. The clothes rails, book shelves and till seen behind them are estimates."
+      }
+    }
+  }
+}

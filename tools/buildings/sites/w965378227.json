@@ -30,14 +30,21 @@
       "address": "5–7 Jesus Lane, Cambridge",
       "source": "https://www.primocycles.co.uk/content/slider/cambridge-s-premier-bike-shops-1286074206_sized.jpg",
       "windows": "The retailer’s undated homepage photograph shows pale timber flooring, two tiers of bikes at the back, staggered white platforms, slatwall accessories and a plywood till desk. The photograph does not identify which Cambridge branch it shows."
+    },
+    {
+      "name": "The Sushi Co",
+      "address": "Jesus Lane return, 1 Bridge Street",
+      "source": "https://thesushico.com/wp-content/uploads/2026/12/cambridge-1024x576.jpg"
     }
   ],
   "issues": [
     "The two shop widths and break between Gault and painted stock are estimated from the views and the service way w1564004574. The gate is shut to agree with the mapped solid footprint.",
-    "The north yard openings, chimneys, slate pitches and the section tucked behind the former baths are estimated from court clearances and the surveyed 12 m ridge. The showroom depth of 8.86 m, stock and arrangement behind the Jesus Lane display are estimates. The model keeps the neighbouring drive and house entrance separate."
+    "The north yard openings, chimneys, slate pitches and the section tucked behind the former baths are estimated from court clearances and the surveyed 12 m ridge. The showroom depth of 8.86 m, stock and arrangement behind the Jesus Lane display are estimates. The model keeps the neighbouring drive and house entrance separate.",
+    "The Sushi Co — The dining room continues along Jesus Lane from the rounded corner of 1 Bridge Street. The glazed return, timber tables and pendant lamps belong to the restaurant. The cycle shop further along the row is separate."
   ],
   "lastVerified": "2026-12-29",
   "photoViews": [
-    "ref-b288b75860dd4884#shop-windows/primo"
+    "ref-b288b75860dd4884#shop-windows/primo",
+    "ref-e489be2ec5c5cbe3#shop-windows-06/the-sushi-co-47"
   ]
 }

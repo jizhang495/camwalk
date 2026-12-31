@@ -1,0 +1,169 @@
+{
+  "id": "commons-177519533",
+  "url": "https://commons.wikimedia.org/wiki/File:Shops_on_Mill_Road_-_geograph.org.uk_-_8157517.jpg",
+  "page": 177519533,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8157517"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2025-08-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "148163dd34a628984fe32970db9daab0ffc81b3ca931ef7e61335fa302ac224a",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Shops_on_Mill_Road_-_geograph.org.uk_-_8157517.jpg/960px-Shops_on_Mill_Road_-_geograph.org.uk_-_8157517.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "shop-windows-06/liutaio-music-cafe-285": {
+      "name": "Liutaio Music Cafe, 224 Mill Road",
+      "targets": [
+        "w133144748"
+      ],
+      "cameraBlock": "B637",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The dark music café is to the right of Ecigwizard, just before the lighter corner building. The room is not visible in detail.",
+      "camera": {
+        "pos": [1925.062,731.452],
+        "view": [1915.633,734.782],
+        "heading": 250.54852336947323,
+        "pitch": 0.1215,
+        "vfov": 47.883305548888345,
+        "zoom": 1.728178826940038,
+        "viewSize": [960,640],
+        "eyeHeight": 1.68,
+        "eyeY": 12.564181109905242
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2502fd38e76111090431e12fa6640d93618701cf6c515e390672793578d8e417",
+          "elevation": 10.884181109905242,
+          "at": "2026-12-31T00:15:57.978Z"
+        },
+        {
+          "version": "after",
+          "sha256": "492139524e785fb3033a552b37707cb547f8ad10647a8c662115d28d0027bdb7",
+          "elevation": 10.884181109905242,
+          "at": "2026-12-31T00:12:35.625Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2025 street view shows the music café obliquely beyond Ecigwizard. The instruments, piano and seating are inferred from the café’s own description. The existing landing stays at this end of the row."
+      }
+    },
+    "shop-windows-06/natural-health-thai-oriental-287": {
+      "name": "Natural Health Thai Oriental, 228 Mill Road",
+      "targets": [
+        "w133144745"
+      ],
+      "cameraBlock": "B637",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The lime-green shop is to the right of the fish and chip shop and to the left of Ecigwizard.",
+      "camera": {
+        "pos": [1925.062,731.452],
+        "view": [1915.633,734.782],
+        "heading": 250.54852336947323,
+        "pitch": 0.1215,
+        "vfov": 47.883305548888345,
+        "zoom": 1.728178826940038,
+        "viewSize": [960,640],
+        "eyeHeight": 1.68,
+        "eyeY": 12.564181109905242
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2502fd38e76111090431e12fa6640d93618701cf6c515e390672793578d8e417",
+          "elevation": 10.884181109905242,
+          "at": "2026-12-31T00:15:57.978Z"
+        },
+        {
+          "version": "after",
+          "sha256": "492139524e785fb3033a552b37707cb547f8ad10647a8c662115d28d0027bdb7",
+          "elevation": 10.884181109905242,
+          "at": "2026-12-31T00:12:35.626Z"
+        }
+      ],
+      "review": {
+        "observation": "The lime fascia and white door follow the street photograph. A waiting bench, booking desk and rolled towels are inferred. Treatment rooms remain private."
+      }
+    },
+    "shop-windows-06/jays-traditional-fish-n-chips-288": {
+      "name": "Jay’s Traditional Fish N Chips, 230 Mill Road",
+      "targets": [
+        "w133144752"
+      ],
+      "cameraBlock": "B637",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The fish and chip shop is the black and white frontage between the dry cleaner and the lime-green salon.",
+      "camera": {
+        "pos": [1925.062,731.452],
+        "view": [1915.633,734.782],
+        "heading": 250.54852336947323,
+        "pitch": 0.1215,
+        "vfov": 47.883305548888345,
+        "zoom": 1.728178826940038,
+        "viewSize": [960,640],
+        "eyeHeight": 1.68,
+        "eyeY": 12.564181109905242
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2502fd38e76111090431e12fa6640d93618701cf6c515e390672793578d8e417",
+          "elevation": 10.884181109905242,
+          "at": "2026-12-31T00:15:57.979Z"
+        },
+        {
+          "version": "after",
+          "sha256": "492139524e785fb3033a552b37707cb547f8ad10647a8c662115d28d0027bdb7",
+          "elevation": 10.884181109905242,
+          "at": "2026-12-31T00:12:35.627Z"
+        }
+      ],
+      "review": {
+        "observation": "The black trim, white fascia and fish-shaped sign follow the 2025 view. The heated display, fryer canopy and seating are inferred."
+      }
+    },
+    "shop-windows-06/takeaway-289": {
+      "name": "Broadway Drycleaners, 232 Mill Road",
+      "targets": [
+        "w133144753"
+      ],
+      "cameraBlock": "B637",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "Broadway Drycleaners has a white fascia and dark green frames between the betting shop and the fish and chip shop.",
+      "camera": {
+        "pos": [1925.062,731.452],
+        "view": [1915.633,734.782],
+        "heading": 250.54852336947323,
+        "pitch": 0.1215,
+        "vfov": 47.883305548888345,
+        "zoom": 1.728178826940038,
+        "viewSize": [960,640],
+        "eyeHeight": 1.68,
+        "eyeY": 12.564181109905242
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2502fd38e76111090431e12fa6640d93618701cf6c515e390672793578d8e417",
+          "elevation": 10.884181109905242,
+          "at": "2026-12-31T00:15:57.979Z"
+        },
+        {
+          "version": "after",
+          "sha256": "492139524e785fb3033a552b37707cb547f8ad10647a8c662115d28d0027bdb7",
+          "elevation": 10.884181109905242,
+          "at": "2026-12-31T00:12:35.628Z"
+        }
+      ],
+      "review": {
+        "observation": "The green double doors and Broadway Drycleaners sign remain in the August 2025 view. Garment rails, tagged coats and laundry machines are inferred. The proposed takeaway conversion is unconfirmed."
+      }
+    }
+  }
+}

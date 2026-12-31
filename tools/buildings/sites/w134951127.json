@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Marvin’s Sandwiches, Mill Road",
@@ -10,7 +11,11 @@
   "issues": [
     "The 29 August 2026 inspection at https://ratings.food.gov.uk/business/1923812 and the mapped business at https://www.openstreetmap.org/way/134951127 confirm No. 44. The branch qualifier distinguishes it from 12 Green Street.",
     "The council’s 2014 history at https://democracy.cambridge.gov.uk/documents/s26827/Enforcement%2044%20Mill%20Road%20Appendix%20B.pdf records the 1999 shopfront application and rear additions. Later changes to the service yard are unverified.",
-    "The 3.58 m extension, 3.81 m setback, upper eaves of about 5.72 and 5.14 m, chimneys, equipment and yard openings are estimates. The decorative vinyls use original food and drink motifs. The room, lettering and notices are approximate."
+    "The 3.58 m extension, 3.81 m setback, upper eaves of about 5.72 and 5.14 m, chimneys, equipment and yard openings are estimates. The decorative vinyls use original food and drink motifs. The room, lettering and notices are approximate.",
+    "Marvin's Sandwiches, Mill Road — The red and white frontage and transom grids follow Simon Middleton’s 2026 photograph. Window seats, a sandwich case and coffee equipment are inferred."
   ],
-  "lastVerified": "2026-12-18"
+  "lastVerified": "2026-12-18",
+  "photoViews": [
+    "ref-3bac6446a02440e0#shop-windows-06/marvins-sandwiches-mill-road-303"
+  ]
 }

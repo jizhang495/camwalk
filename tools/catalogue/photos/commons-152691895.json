@@ -272,6 +272,84 @@
           "status": "local"
         }
       ]
+    },
+    "shop-windows-06/zis-piri-piri-299": {
+      "name": "Zi's Piri Piri, 36A Mill Road",
+      "targets": [
+        "w135037197"
+      ],
+      "cameraBlock": "B609-07",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [1159.15,324],
+        "view": [1156.7,327.25],
+        "heading": 217.0106732336036,
+        "pitch": 0.025,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 11.42999976158142
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "974540b57976a7de9376a28874bc6d354b79448007c52454e75815fcc611526e",
+          "elevation": 9.749999761581421,
+          "at": "2026-12-31T00:02:23.458Z"
+        },
+        {
+          "version": "after",
+          "sha256": "e2a7b99fed2f046b13fb0a8ddfb4199f13a97f2c3e40537873ab1d608765790f",
+          "elevation": 9.749999761581421,
+          "at": "2026-12-31T00:11:46.327Z"
+        }
+      ],
+      "review": {
+        "observation": "The yellow item seen through the window is interpreted as a sauce bottle. Tables, warmers and a rear grill are estimates behind the burgundy shopfront."
+      }
+    },
+    "shop-windows-06/penguin-dry-cleaners-300": {
+      "name": "Penguin Dry Cleaners, 36 Mill Road",
+      "targets": [
+        "w135037194"
+      ],
+      "cameraBlock": "B609-07",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [1163.79,327.27],
+        "view": [1161.55,330.15],
+        "heading": 217.87498365109835,
+        "pitch": 0.025,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 11.470874722599984
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7862f68779ff7322b8a4b586e29411e4b8b2a53ad536ed652d76440008757b60",
+          "elevation": 9.790874722599984,
+          "at": "2026-12-31T00:02:22.700Z"
+        },
+        {
+          "version": "after",
+          "sha256": "0e78cb62d93cc84deb1f20b329a4825e7a3f98801cd1325627f953e571735a7e",
+          "elevation": 9.790874722599984,
+          "at": "2026-12-31T00:11:45.604Z"
+        }
+      ],
+      "review": {
+        "observation": "The paired green doors and two white sign bands frame the collection counter. The hanging clothes follow the 2026 view. Garment tags and cleaning machines are inferred."
+      }
     }
   }
 }

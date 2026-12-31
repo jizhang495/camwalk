@@ -1,0 +1,94 @@
+{
+  "id": "commons-152384353",
+  "url": "https://commons.wikimedia.org/wiki/File:Gourmet_Burger_Kitchen_-_Closed_-_geograph.org.uk_-_6690287.jpg",
+  "page": 152384353,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6690287"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2020-09-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "ad92d6bca4ed3cfe3076d352c20ba27b10b28c918b7ff8f486b7640831a4ec3b",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Gourmet_Burger_Kitchen_-_Closed_-_geograph.org.uk_-_6690287.jpg/960px-Gourmet_Burger_Kitchen_-_Closed_-_geograph.org.uk_-_6690287.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-06/slim-chickens-476": {
+      "name": "Slim Chickens, 43–45 Regent Street",
+      "targets": [
+        "w137151165"
+      ],
+      "cameraBlock": "B600-04",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "43–45 Regent Street in September 2020, showing the former Gourmet Burger Kitchen signage. The broad left display, recessed doorway, narrower right window and shallow slate canopy predate Slim Chickens.",
+      "camera": {
+        "pos": [555.841,321.56],
+        "view": [565.721,317.494],
+        "heading": 67.63094944771132,
+        "pitch": 0.0706,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [960,720],
+        "eyeHeight": 1.68,
+        "eyeY": 8.652018891155718
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "19932d02891e5c62ce92e0aac3418d811ba381f469b7a5d37c1337e4e653eb65",
+          "elevation": 6.972018891155718,
+          "at": "2026-12-31T00:07:10.080Z"
+        },
+        {
+          "version": "after",
+          "sha256": "090c074bc6517b56bfa31a9db10e8a46af063ae32bb0af45703da5068ce14b35",
+          "elevation": 6.972018891155718,
+          "at": "2026-12-31T00:10:49.933Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2020 photo shows the former Gourmet Burger Kitchen under the slate hood. Slim Chickens booths and soda dispenser are based on a January 2025 opening review. Finishes, red signage and counter positions are estimated."
+      }
+    },
+    "shop-windows-06/zizzi-477": {
+      "name": "Zizzi, 47–53 Regent Street",
+      "targets": [
+        "w137151151"
+      ],
+      "cameraBlock": "B600-04",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "Zizzi is to the right of the former Gourmet Burger Kitchen. The fit behind the glazing is estimated.",
+      "camera": {
+        "pos": [563.352,331.54],
+        "view": [571.169,327.08],
+        "heading": 60.29302160987061,
+        "pitch": 0.043,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.802078269059647
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ff11f01dd7f6189f4075deb5186093ac9e75fa3f9085fdc40554afec5cb82b19",
+          "elevation": 7.122078269059648,
+          "at": "2026-12-31T00:04:46.019Z"
+        },
+        {
+          "version": "after",
+          "sha256": "69bb44270b31dcd62825df982944c0dd1540c5812f40ece933ea08c0a0972b7d",
+          "elevation": 7.122078269059648,
+          "at": "2026-12-31T00:13:39.760Z"
+        }
+      ],
+      "review": {
+        "observation": "The narrow entrance and four casements share a dining room with a yellow pizza oven and teal counter inspired by restaurant photos. Equipment positions are estimated. The offices keep their own door. The photo only shows the narrow bay."
+      }
+    }
+  }
+}

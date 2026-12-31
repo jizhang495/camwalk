@@ -58,7 +58,9 @@ test('Each opposite-pavement view picks out the correct display and leaves the p
       }
       k.box = (_x, _y, _z, width, height, depth, material) => {
         assert.ok(width > 0 && height > 0 && depth > 0, model.id + ' has an invalid box')
-        if (material.includes('Window:')) panes++
+        // A cut through the masonry needs real glazing. The estate agent
+        // still uses a panoramic window against the uncut wall.
+        if (model.shopOpenings ? material.startsWith('plateGlass:') : material.includes('Window:')) panes++
       }
       assert.equal(model.facade!(k, { a, b, x, z, w, h: model.eaves!, yaw }), true)
       if (!panes) {

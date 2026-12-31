@@ -103,6 +103,45 @@
         }
       ],
       "review": "fr01"
+    },
+    "shop-windows-06/parkers-tavern-483": {
+      "name": "Parker’s Tavern, Regent Street",
+      "targets": [
+        "w970372393"
+      ],
+      "cameraBlock": "B577",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [519.186,223.58],
+        "view": [522.674,221.24],
+        "heading": 56.1434634298555,
+        "pitch": 0.015,
+        "vfov": 60.2127346673136,
+        "zoom": 1.3233695379275556,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.36509393072128
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "68bfa577674c6e9e5fd2163ef2a3df2e95baf8334b4c48ed32ae4f78f54962ed",
+          "elevation": 6.68509393072128,
+          "at": "2026-12-31T00:04:51.807Z"
+        },
+        {
+          "version": "after",
+          "sha256": "880221dfe4ddbc2e88bff11afa43dec455bf06dc0221cda62ec795bcd25f586f",
+          "elevation": 6.68509393072128,
+          "at": "2026-12-31T00:13:43.801Z"
+        }
+      ],
+      "review": {
+        "observation": "The right-hand green doors keep the crossed bars in the 2023 photograph. Positions of the host stand, library hearth and tea tables behind the glass are inferred from hotel photographs."
+      }
     }
   }
 }

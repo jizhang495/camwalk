@@ -14,6 +14,8 @@ import { shopfront } from '../regional/gwydirShopParts'
 import { coat, flat } from '../regional/homeFinish'
 import { boxAlong, lid } from '../regional/sturtonParts'
 import { casement, edgeless, posters, sashAt, shopGap, slabs, white } from '../regional/thodayCornerParts'
+import { cyclePlinth, helmets } from './cycleKingShowroom'
+import { lining, shelves } from './displayJoinery'
 import type { BuildingDetail } from './types'
 
 // 197 and 199 Mill Road: pale gault brick over two shops, with long flat rooms behind. The
@@ -62,10 +64,13 @@ function front(k: Kit, s: Site) {
       }
     )
   )
-  const split = 5.55
+  const split = 5.55,
+    first = s.grade(2.5, 0.3) + 0.05,
+    second = s.grade(8, 0.3) + 0.05
   shopfront(k, {
     span: [0.02, split],
-    floor: s.grade(2.5, 0.3) + 0.05,
+    floor: first,
+    room: 'fitted',
     foot,
     top: 3.12,
     board: 0.72,
@@ -76,21 +81,27 @@ function front(k: Kit, s: Site) {
     consoles: false,
     ends: [false, false],
     seed: 2,
-    back: '#8f8a80',
     bays: [
       { at: [0.42, 1.36], solid: '#55575d' },
       { at: [1.5, 2.3], solid: '#55575d' },
       { at: [2.5, 5.35], sill: 0.42, cols: 2 },
     ],
   })
+  k.at(0, first, 0, 0, () => {
+    k.at(2.95, 0, 0, 0, () => lining(k, 5.08, 3.12 - first, 4.33, '#b2aba1', '#786d60'))
+    cyclePlinth(k, 3.87, -1.14, 0.13, 5, 0.69)
+    cyclePlinth(k, 2.05, -2.64, -0.82, 6, 0.1)
+    k.at(3.91, 0, -4.18, 0, () => helmets(k))
+  })
   posters(k, [
-    [3.2, 1.35, 0.6, 1.25],
-    [4.7, 1.35, 0.6, 1.25],
+    [3.2, 1.89, 0.52, 0.71],
+    [4.7, 1.89, 0.52, 0.71],
   ])
   k.box(0.2, (foot + 3.12) / 2, 0.055, 0.38, 3.12 - foot, 0.03, '#17181a')
   shopfront(k, {
     span: [split + 0.02, w - 0.02],
-    floor: s.grade(8, 0.3) + 0.05,
+    floor: second,
+    room: 'fitted',
     foot,
     top: 3.12,
     board: 0.6,
@@ -100,12 +111,19 @@ function front(k: Kit, s: Site) {
     transom: 2.3,
     consoles: false,
     seed: 6,
-    back: '#9a948a',
     bays: [
-      { at: [5.95, 7.85], sill: 0.5, cols: 2, stock: 'blind' },
+      { at: [5.95, 7.85], sill: 0.5, cols: 2 },
       { at: [8, 8.95], door: 1, recess: 0.4 },
-      { at: [9.1, 10.7], sill: 0.5, cols: 2, stock: 'blind' },
+      { at: [9.1, 10.7], sill: 0.5, cols: 2 },
     ],
+  })
+  k.at(0, second, 0, 0, () => {
+    k.at((w + split - 0.1) / 2, 0, 0, 0, () =>
+      lining(k, w - split - 0.28, 3.12 - second, 4.1, '#c7c0ac', '#827971')
+    )
+    cyclePlinth(k, 6.89, -1.44, 0.54, 8, 0.61)
+    cyclePlinth(k, 9.81, -1.46, -0.91, 7, 0.5)
+    k.at(8.48, 0, -3.87, 0, () => shelves(k, 3.68, '#dedbd0', ['#30353d', '#c24030', '#bdb8a3', '#cd9e3b']))
   })
   for (const y of [3.17, 3.79]) k.box(split / 2, y, 0.125, split - 0.1, 0.03, 0.012, '#e9e6d6')
 }

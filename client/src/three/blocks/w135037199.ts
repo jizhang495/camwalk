@@ -2,6 +2,8 @@ import type { Kit } from '../kit'
 import { panel, strip } from '../regional/millPanels'
 import { dormer, lead } from '../regional/millTownEnd'
 import { iron, pairedSashes, parade, shelf, shopDoor, yellowStock } from '../regional/millTownParade'
+import { counter } from './displayJoinery'
+import { frontRoom, millOpening } from '../regional/millTownRooms'
 import type { BuildingDetail } from './types'
 
 // No. 4, the premises after the move from No. 46. The charity's close-up
@@ -132,6 +134,56 @@ function notice(k: Kit, x: number, y: number, z: number, w: number) {
     panel(k, x, y + (0.21 - i * 0.121) * w, z + 0.005, (0.744 - 0.183 * (i % 2)) * w, 0.035 * w, '#81817d')
 }
 
+// The shop also sells maps, prints and music. The aisle arrangement is
+// inferred behind the photographed window cases. Group related spines
+// together on the less visible runs, with a few books turned face out.
+function bookcase(k: Kit, w: number, rows: number, seed: number) {
+  const height = 0.135 + rows * 0.314,
+    timber = '#b38857'
+  k.box(0, height / 2, -0.128, w, height, 0.04, '#544538')
+  for (const side of [-1, 1]) k.box(side * (w / 2 - 0.02), height / 2, 0, 0.04, height, 0.303, timber)
+  k.box(0, height - 0.018, 0, w, 0.036, 0.309, timber)
+  const n = Math.round(w / 0.134),
+    pitch = (w - 0.082) / n
+  for (let row = 0; row < rows; row++) {
+    const y = 0.093 + 0.314 * row
+    k.box(0, y, 0, w - 0.078, 0.035, 0.284, timber)
+    // Solid runs of books with coloured spine panels on the distant cases.
+    if (w > 1) k.box(0, y + 0.121, 0.016, w - 0.085, 0.206, 0.193, '#504137')
+    for (let i = 0; i < n; i++) {
+      const x = pitch * (i - (n - 1) / 2),
+        index = seed + row * 7 + i * 3,
+        h = 0.202 + (index % 5) * 0.017
+      const tint = covers[index % covers.length]
+      if (w > 1 && i % 4 !== 1) panel(k, x, y + 0.018 + h / 2, 0.115, pitch * 0.968, h, tint)
+      else k.box(x, y + 0.018 + h / 2, 0.021, pitch * 0.968, h, 0.196, tint)
+      if (index % 4 === 1) panel(k, x, y + h - 0.034, 0.125, pitch * 0.76, 0.027, '#f0e1c6')
+    }
+  }
+}
+
+function aisles(k: Kit, x: number, width: number) {
+  frontRoom(k, x, width, 6.38, '#eee0bd', '#866959', () => {
+    for (const s of [-1, 1]) {
+      const u = s * 1.562
+      k.at(u, 0, -6.157, 0, () => bookcase(k, 3.03, 6, s + 3))
+      k.box(u, 2.178, -6.22, 1.392, 0.253, 0.076, iron)
+      k.sign(u, 2.178, -6.176, 1.267, 0.199, s < 0 ? 'Fiction' : 'History', 'transparent', yellow, 0, {
+        height: 0.87,
+      })
+      const island = -0.432 + s * 1.025
+      k.at(island, 0, -3.34, (-s * Math.PI) / 2, () => bookcase(k, 2.816, 4, s + 6))
+      k.at(island, 0, -1.751, 0, () => bookcase(k, 0.569, 4, s + 9))
+      for (let i = 0; i < 3; i++)
+        k.box(island, 1.404 + 0.034 * i, -1.826, 0.284, 0.034, 0.21, covers[i + 2 - s], 0, 0.071 * i)
+    }
+    k.at(-width / 2 + 0.211, 0, -2.574, Math.PI / 2, () => bookcase(k, 3.713, 6, 5))
+    k.at(width / 2 - 0.445, 0, -3.389, -Math.PI / 2, () => counter(k, 2.043, '#413730', '#c39e73'))
+    k.box(-0.576, 0.715, -0.156, width - 1.244, 1.43, 0.338, '#5f5042')
+    k.box(-0.576, 1.447, -0.145, width - 1.223, 0.034, 0.357, '#b49161')
+  })
+}
+
 function bookshop(k: Kit, w: number) {
   pairedSashes(k, 0, 2)
   dormer(k, 0, 'brick', yellowStock, 3)
@@ -141,9 +193,7 @@ function bookshop(k: Kit, w: number) {
     width = right - left
   const x = (left + right) / 2,
     entry = right + 0.595
-  // Offset the room behind the display to bring the book-lined wall
-  // into view. The projecting jamb hides its outer edge.
-  k.box(x + 0.55, 1.382, 0.029, width + 1.104, 2.71, 0.032, 'shopWindow:#c7b197')
+  aisles(k, x + 0.586, width + 1.166)
   books(k, left, right)
   k.box(x, 0.119, 0.09, width - 0.018, 0.284, 0.207, yellowStock)
   k.box(x, 0.266, 0.138, width + 0.035, 0.087, 0.264, iron)
@@ -201,6 +251,7 @@ const model: BuildingDetail = {
   id: 'w135037199',
   name: 'Amnesty Bookshop',
   aliases: ['4 Mill Road', 'Books for Amnesty'],
+  shopOpenings: millOpening([1071, 270.2], [1064.6, 266.4], 0.341, 0.566, 2.729),
   view: [1070.31, 255.81, 1067.8, 268.3, 3.3],
   ...parade([1071, 270.2], yellowStock, bookshop),
 }

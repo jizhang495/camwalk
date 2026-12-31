@@ -1,0 +1,43 @@
+{
+  "assessment": { "interior": "partial" },
+  "frontages": [
+    {
+      "name": "Audika",
+      "address": "48 Regent Street",
+      "source": "https://www.audika.co.uk/hearing-aids-centre/cambridgeshire/audika-cambridge"
+    },
+    {
+      "name": "Salon 52",
+      "address": "52 Regent Street",
+      "source": "https://www.treatwell.co.uk/place/iwona-salon-52/"
+    },
+    {
+      "name": "Warhammer",
+      "address": "54 Regent Street",
+      "source": "https://thehobbywarehouse.co.uk/venues/warhammer-cambridge/"
+    },
+    {
+      "name": "Dukels",
+      "address": "56 Regent Street",
+      "source": "https://www.visitcambridge.org/place/dukels-ltd/"
+    },
+    {
+      "name": "The Box Room Board Game Café",
+      "address": "58 Regent Street",
+      "source": "https://archive.thetab.com/uk/cambridge/2022/04/19/we-visited-the-box-room-cambridges-first-board-game-cafe-160390"
+    },
+    {
+      "name": "Abbotts",
+      "address": "60 Regent Street",
+      "source": "https://www.accessable.co.uk/countrywide/abbotts/access-guides/abbotts-cambridge"
+    }
+  ],
+  "issues": [
+    "Audika — The doorway is estimated within the north wing glazing. Hearing aid cases, a teal reception desk and the waiting chairs represent the public area only.",
+    "Salon 52 — The existing north wing door remains centred between two display windows. Lit styling stations, waiting seats, reception and product shelves are inferred from the salon use.",
+    "Warhammer — The recessed unit beside the college passage has an estimated layout of boxed kits, paint racks and demonstration tables with model terrain.",
+    "Dukels — Wig heads in the recessed display windows and shelves of hair products reflect the shop range. Stock positions and the street level sales floor are estimates.",
+    "The Box Room Board Game Café — The wing retains its offset entry. Orange seats, board games, a library of boxes and the rear café counter follow the reported use with estimated positions.",
+    "Abbotts — The desk rows, waiting seats and rear mortgage area follow the access survey. The position of the single door, listing cards and precise desk spacing are estimated."
+  ]
+}

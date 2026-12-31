@@ -7,8 +7,7 @@ import { ellipse, jamb, panel, quad } from './millPanels'
 import type { Point } from './millParadeRoof'
 
 // The row on either side of the old windmill site, Nos 50–56 Mill Road.
-// Keep slender strips and inlaid details in one mesh per finish. The room
-// surfaces stay instanced so their projected interiors retain parallax.
+// Keep slender strips and inlaid details in one mesh per finish.
 // https://capturingcambridge.org/wp-content/uploads/2015/09/The-Mill-in-Mill-Road-first_edn_rev-2015-09-24.pdf#page=27
 export const black = '#252326'
 const nickel = '#c1bfb5'
@@ -106,12 +105,6 @@ export function surround(
   }
 }
 
-// A single backing behind the door light, fanlight and main window avoids
-// switching the interior panorama in the middle of a frontage.
-export function room(k: Kit, x: number, w: number, h: number, tint: string) {
-  k.box(x, h / 2, 0.012, w, h + 0.042, 0.032, tint)
-}
-
 export function glazedDoor(
   k: Kit,
   x: number,
@@ -127,6 +120,7 @@ export function glazedDoor(
   for (const s of [-1, 1]) jamb(k, x + s * (w / 2 - 0.042), 0.044 + h / 2, 0.11, 0.084, h, 0.126, paint)
   k.box(x, 2.279, 0.116, w, 0.106, 0.117, paint)
   k.box(x, (2.231 + base) / 2, 0.085, w - 0.162, 2.231 - base, 0.013, 'plateGlass:#c0cfdb')
+  if (!sharedFanlight) k.box(x, 2.527, 0.085, w - 0.162, 0.395, 0.013, 'plateGlass:#c0cfdb')
   const handle = x + pull * (w / 2 - 0.096)
   k.box(handle, 1.115, 0.186, 0.062, 0.379, 0.075, nickel)
   panel(k, handle, 1.103, 0.228, 0.031, 0.298, '#5f5751')

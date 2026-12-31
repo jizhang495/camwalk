@@ -1,0 +1,56 @@
+{
+  "id": "geograph-4472322",
+  "url": "https://commons.wikimedia.org/wiki/File:Darwin's_former_lodgings_-_geograph.org.uk_-_4472322.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4472322"
+  ],
+  "photographer": "Tiger",
+  "date": "2015-05-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "67d038e99762b6e03e72e6043685b176e890dd794bea563edf3ff23cee12fec0",
+  "repoPath": "client/public/sidney-south/boots-darwin-facade.jpg",
+  "width": 683,
+  "height": 1024,
+  "views": {
+    "shop-windows-06/boots-406": {
+      "name": "Boots, Sidney Street entrance · 28 Petty Cury",
+      "targets": [
+        "w229676051"
+      ],
+      "cameraBlock": "B516",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The May 2015 view records the Sidney Street side. It does not establish the arrangement behind the glazing or the appearance of the Petty Cury entrance.",
+      "camera": {
+        "pos": [235.37,-192.864],
+        "view": [229.042,-189.802],
+        "heading": 244.17853469864963,
+        "pitch": 0.035,
+        "vfov": 62.03726630278294,
+        "zoom": 1.2761063401444288,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 4.633000047709793
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3d126a7cc61baa37c0f83cadb5e025011593c0bf5285baa233e93cd52057e50c",
+          "elevation": 2.953000047709793,
+          "at": "2026-12-31T00:06:07.043Z"
+        },
+        {
+          "version": "after",
+          "sha256": "b5d8790a17bdbb1c8a753e213112b838f6ba8b3a3cceba687d629c341f3f991c",
+          "elevation": 2.953000047709793,
+          "at": "2026-12-31T00:14:42.532Z"
+        }
+      ],
+      "review": {
+        "observation": "The Sidney Street doorway, pharmacy cross and gift window follow the local facade photograph. Both street elevations have estimated beauty counters, aisles and signage behind the glass. The two displays account for the higher Petty Cury entrance."
+      }
+    }
+  }
+}

@@ -1,6 +1,10 @@
 import type { Kit } from '../kit'
-import { fascia, field, millGables } from '../regional/millGables'
+import { tableForTwo, wineRack } from '../regional/millBarnabasFittings'
+import { fasciaFrame, field, millGables } from '../regional/millGables'
 import { panel, quad, strip } from '../regional/millPanels'
+import { pendant } from '../regional/millTenisonShops'
+import { counter, lining } from './displayJoinery'
+import { framedPrint } from './shopDisplays'
 import type { BuildingDetail } from './types'
 
 // 96A. The name is written on the glass, under a plain green blind.
@@ -49,13 +53,34 @@ function lobby(k: Kit) {
   for (const s of [-1, 1]) panel(k, x + s * 0.146, 2.434, 0.092, 0.242, 0.217, '#e3e0d2')
 }
 
+// The separate stair lobby takes the last metre of frontage. The dining
+// room behind the half-curtains and its service position are estimates.
+function diningRoom(k: Kit) {
+  const walnut = '#674331'
+  lining(k, 4.44, 2.69, 7.74, '#ecd6b6', '#956a49')
+  for (const s of [-1, 1]) {
+    k.box(s * 2.163, 0.51, -3.83, 0.034, 0.96, 7.54, green.shade)
+    k.box(s * 2.146, 1.01, -3.83, 0.07, 0.054, 7.56, walnut)
+    for (let i = 0; i < 3; i++) {
+      const z = -1.05 - i * 1.68 - (s > 0 ? 0.36 : 0)
+      k.at(s * 1.31, 0, z, 0, () => tableForTwo(k, walnut, '#fff3d9', '#b68959'))
+      pendant(k, s * 1.31, z, 2.69, 0.77, '#b68b51')
+      k.at(s * 2.179, 0, z, (-s * Math.PI) / 2, () => framedPrint(k, 0, 1.72, 0, 0.67, 0.85, i + 1))
+    }
+  }
+  k.at(-0.42, 0, -6.02, 0, () => counter(k, 2.86, green.body, walnut))
+  k.at(-0.42, 0, -7.55, 0, () => wineRack(k, 2.45, walnut))
+  k.box(1.53, 1.05, -7.67, 0.91, 2.1, 0.044, green.body)
+  k.box(1.53, 1.57, -7.64, 0.42, 0.62, 0.023, '#aa997e')
+}
+
 function bistro(k: Kit, w: number) {
-  fascia(k, w, green, false)
+  fasciaFrame(k, w, green, false)
+  k.at(door, 0.04, 0.117, 0, () => diningRoom(k))
   // The blind finishes just before the white door. Its angled canvas
   // and a narrow roll cast a shadow across the upper vent lights.
   k.box(door, 3.064, 0.418, 4.41, 0.684, 0.046, green.body, -0.102)
   k.box(door, 2.725, 0.445, 4.43, 0.061, 0.121, green.edge)
-  k.box(door, 1.527, 0.055, 4.493, 2.443, 0.043, 'restaurantWindow:#715c4e')
   for (const x of [-1.817, 0.922]) {
     // The transoms and a brass curtain rail sit on opposite sides
     // of the lower glass. Leave the clear strip above the curtain.
@@ -65,6 +90,7 @@ function bistro(k: Kit, w: number) {
     for (const s of [-1, 1]) field(k, x + s * 0.409, 0.279, 0.313, 0.737, 0.487, green)
     k.box(x, 0.619, 0.223, 1.697, 0.077, 0.255, green.edge)
     k.box(x, 2.135, 0.226, 1.695, 0.083, 0.173, green.body)
+    k.box(x, 2.445, 0.17, 1.606, 0.546, 0.01, 'plateGlass:#a0b5b0')
     panel(k, x, 2.445, 0.267, 0.082, 0.533, green.body)
     panel(k, x, 2.584, 0.221, 1.546, 0.049, green.edge)
     for (const s of [-1, 1]) strip(k, x + s * 0.765, 2.211, x + s * 0.632, 2.54, 0.171, 0.019, green.shade)
@@ -123,6 +149,7 @@ function bistro(k: Kit, w: number) {
 
 const model: BuildingDetail = {
   id: 'w134995430',
+  shopOpenings: [{ from: [1447.6, 511.1], to: [1442.7, 508], head: 2.73, span: [0.041, 0.802] }],
   name: "Fancett's",
   aliases: ['96A Mill Road'],
   view: [1450.4, 500.7, 1445.15, 509.55, 4.05],

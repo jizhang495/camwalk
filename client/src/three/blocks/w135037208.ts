@@ -3,6 +3,8 @@ import { bevel, consoleBracket, disc, handle } from '../regional/millGuestJoiner
 import { smallPrint } from '../regional/millLettering'
 import { millOrielShop } from '../regional/millOrielParade'
 import { ellipse, panel, strip } from '../regional/millPanels'
+import { bistro, counter } from './displayJoinery'
+import { frontRoom, millOpening, shade } from '../regional/millTownRooms'
 import type { BuildingDetail } from './types'
 
 // March 2015, 2021 and April 2026. The two picture panels, brushed metal
@@ -93,29 +95,67 @@ function menu(k: Kit, x: number, flip: boolean) {
   }
 }
 
-// Thin interior layers are kept behind the same plate. A reflected view
-// through the frosted film gives way to a clear band above the menu.
-function kitchen(k: Kit, x: number, w: number) {
-  k.box(x, 1.35, 0.039, w, 2.462, 0.055, 'restaurantWindow:#899477')
-  panel(k, x, 2.295, 0.072, w, 0.458, '#769c38')
-  panel(k, x, 2.027, 0.076, w, 0.111, '#43552f')
-  panel(k, x + 0.184, 1.823, 0.078, 2.42, 0.29, '#677a39')
-  panel(k, x + 0.192, 1.873, 0.084, 1.369, 0.12, '#302925')
-  for (const dx of [-1.417, 1.394]) {
-    panel(k, x + dx, 2.102, 0.088, 0.169, 0.828, '#769430')
-    panel(k, x + dx, 2.373, 0.09, 0.268, 0.249, '#882c1c')
-    disc(k, x + dx, 2.373, 0.094, 0.094, '#d9b679', 0.007, 8)
+// The perforated bamboo steamers at the front are seen over the frosted
+// menu film. Stack them at different heights, leaving one tray uncovered.
+function steamers(k: Kit, x: number, z: number, levels: number, open = false) {
+  for (let i = 0; i < levels; i++) {
+    const y = 1.351 + i * 0.116
+    k.cyl(x, y, z, 0.175, 0.175, 0.115, i % 2 ? '#a66a3b' : '#c48b55', 12)
+    k.cyl(x, y + 0.046, z, 0.18, 0.18, 0.022, '#e6ba7b', 12)
+    k.box(x + 0.088, y, z + 0.153, 0.037, 0.114, 0.017, '#8b5832', 0, 0.523)
   }
-  for (const dx of [-0.732, 0.719]) panel(k, x + dx, 2.361, 0.097, 1.038, 0.043, '!#f5e5bb')
-  for (let i = 0; i < 4; i++) {
-    const u = x - 1.465 + i * 0.343
-    for (let j = 0; j < 3 - (i % 2); j++) {
-      const v = 1.505 + j * 0.093
-      panel(k, u, v, 0.119, 0.314, 0.087, j % 2 ? '#a46539' : '#c08c5c')
-      panel(k, u, v + 0.027, 0.125, 0.317, 0.014, '#e1bc82')
-      panel(k, u + 0.139, v, 0.126, 0.022, 0.087, '#84502e')
+  const y = 1.294 + levels * 0.116
+  if (open) {
+    for (let i = 0; i < 5; i++) {
+      const a = (i * (Math.PI * 2)) / 5
+      k.ball(x + 0.09 * Math.sin(a), y + 0.033, z + 0.09 * Math.cos(a), 0.048, 0.045, 0.048, '#f6e7c0')
     }
+  } else {
+    k.cyl(x, y + 0.012, z, 0.161, 0.177, 0.024, '#e3bb7b', 12)
+    k.box(x, y + 0.053, z, 0.087, 0.061, 0.037, '#956039')
   }
+}
+
+function dumplingBar(k: Kit, x: number, w: number) {
+  frontRoom(
+    k,
+    x,
+    w,
+    6.906,
+    '#bdd272',
+    '#a38c76',
+    () => {
+      k.box(-1.119, 0.621, -0.779, 3.443, 1.242, 0.754, green)
+      k.box(-1.119, 1.266, -0.779, 3.498, 0.054, 0.793, silver)
+      for (let i = 0; i < 6; i++) steamers(k, -2.532 + i * 0.409, -0.729, 3 - (i % 3), i === 5)
+      k.at(1.494, 0, -0.912, Math.PI, () => counter(k, 1.617, '#648140', silver))
+      for (const z of [-3.204, -5.246]) {
+        for (const u of [-2.481, -1.488, 2.13]) {
+          k.at(u, 0, z, Math.PI / 2, () => bistro(k, '#98663e', '#6f4331'))
+          k.cyl(u, 0.796, z - 0.099, 0.132, 0.082, 0.092, '#fff2df', 10)
+          for (const s of [-1, 1])
+            k.box(u + 0.044, 0.848, z - 0.088 + s * 0.017, 0.308, 0.011, 0.011, '#a94529', 0, 0.211)
+        }
+        for (const u of [-1.985, 2.13]) shade(k, u, z, 2.212, '#b8482d')
+      }
+      // Green surround at the pass, light strips and red/gold motifs from
+      // the kitchen photograph. The apron stops short of the clear aisle.
+      k.box(-0.578, 1.416, -6.802, 3.481, 2.818, 0.118, '#769c38')
+      k.box(-0.578, 1.485, -6.713, 2.448, 1.104, 0.089, '#473b34')
+      k.box(-0.578, 0.918, -6.454, 2.614, 0.093, 0.602, silver)
+      for (const s of [-1, 1]) {
+        const u = -0.578 + s * 1.431
+        k.box(u, 2.203, -6.719, 0.318, 0.338, 0.089, '#882c1c')
+        disc(k, u, 2.203, -6.664, 0.115, '#d9b679', 0.007, 8)
+        k.box(-0.578 + s * 0.607, 1.982, -6.599, 1.033, 0.052, 0.116, 'light:#fff6c4')
+        k.cyl(-0.578 + s * 0.847, 1.071, -6.361, 0.161, 0.103, 0.215, '#e8e3d2', 10)
+      }
+    },
+    0.162
+  )
+}
+
+function kitchen(k: Kit, x: number, w: number) {
   k.box(x, 1.417, 0.105, w, 0.069, 0.147, silver)
   panel(k, x, 0.768, 0.186, w, 1.19, '#a9c8be')
   panel(k, x, 0.767, 0.204, 1.294, 0.806, '#7ac19e')
@@ -155,7 +195,10 @@ function noodles(k: Kit, w: number) {
     edge = door - 0.621,
     pane = edge - left,
     x = left + pane / 2
-  k.box(0, 1.737, 0.025, w - 0.015, 3.514, 0.049, green)
+  dumplingBar(k, (left + right) / 2, right - left - 0.045)
+  k.box(0, 2.973, 0.025, w - 0.015, 1.042, 0.049, green)
+  k.box(-w / 2 + 0.323, 1.211, 0.025, 0.631, 2.479, 0.049, green)
+  k.box(w / 2 - 0.115, 1.211, 0.025, 0.215, 2.479, 0.049, green)
   // The little recessed return and console are separate from the opening.
   panel(k, -w / 2 + 0.226, 1.673, 0.067, 0.415, 3.369, charcoal)
   consoleBracket(k, -w / 2 + 0.161, 0.264, '#e5dfd2', '#bdb9a9')
@@ -167,8 +210,7 @@ function noodles(k: Kit, w: number) {
   kitchen(k, x, pane)
   k.box(x, 0.065, 0.144, pane, 0.198, 0.236, green)
   k.box(x, 0.172, 0.191, pane, 0.058, 0.166, silver)
-  k.box(door, 1.264, 0.068, 1.242, 2.616, 0.053, charcoal)
-  k.box(door, 1.135, 0.108, 1.068, 2.217, 0.042, 'restaurantWindow:#83937d')
+  k.box(door, 2.411, 0.068, 1.242, 0.322, 0.053, charcoal)
   k.box(door, 1.129, 0.167, 1.038, 2.141, 0.012, 'plateGlass:#afbfb7')
   for (const s of [-1, 1]) k.box(door + s * 0.559, 1.147, 0.148, 0.079, 2.288, 0.112, silver)
   for (const y of [0.056, 1.096, 2.246]) k.box(door, y, 0.161, 1.136, 0.112, 0.117, silver)
@@ -185,6 +227,7 @@ const model: BuildingDetail = {
   id: 'w135037208',
   name: 'Noodles Plus +',
   aliases: ['24 Mill Road', '24A Mill Road'],
+  shopOpenings: millOpening([1118.9, 301.9], [1112.8, 297.8], 0.64, 0.229, 2.496),
   view: [1122.35, 290.01, 1115.85, 299.85, 3.97],
   ...millOrielShop(24, [1118.9, 301.9], noodles),
 }

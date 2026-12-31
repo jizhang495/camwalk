@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Cambridge Upholsterer",
@@ -10,7 +11,8 @@
   "issues": [
     "The operator’s studio photograph at https://www.cambridgeupholsterer.co.uk/ shows a green chaise, chevron upholstery, timber shelves and fabric sample books. Their arrangement in the front glass and the window lettering are estimates.",
     "Simon Middleton’s 2026 photograph at https://capturingcambridge.org/mill-road-area/mill-road/44-mill-road-the-locomotive/ shows the panelled door beside No. 44, with a round plaque that appears to read 44. The model retains both existing entrance positions, with the panelled door by No. 48 and the shop entrance by No. 44. The roundel is left unnumbered.",
-    "The letting lists 5 August 2026 availability. Its photographs are undated. The 3.46 m setback, 5.94 m eaves, roof pitch, chimney, return artwork and yard openings are approximate."
+    "The letting lists 5 August 2026 availability. Its photographs are undated. The 3.46 m setback, 5.94 m eaves, roof pitch, chimney, return artwork and yard openings are approximate.",
+    "Cambridge Upholsterer — Preserves the yellow shopfront, tiled stall and chair mural. The green chaise, chevrons and sample books follow the studio photograph. The cutting table and fabric displays are estimates."
   ],
   "lastVerified": "2026-12-18"
 }

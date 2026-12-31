@@ -1,0 +1,94 @@
+{
+  "id": "commons-152384463",
+  "url": "https://commons.wikimedia.org/wiki/File:Essex_House_-_geograph.org.uk_-_6690302.jpg",
+  "page": 152384463,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6690302"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2020-09-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "3d111d2b15a2c680ff51017c2a3afcd0b230069f37d17423de8e9c1e5eae519a",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Essex_House_-_geograph.org.uk_-_6690302.jpg/960px-Essex_House_-_geograph.org.uk_-_6690302.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-06/hi-sweety-472": {
+      "name": "Hi Sweety, 71A Regent Street",
+      "targets": [
+        "w137151158"
+      ],
+      "cameraBlock": "B600-04",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "Hi Sweety appears on the right between the Essex House entrance and City Kebab. Its orange fascia, white-framed door and cake decal are visible in September 2020. Jiamart was boarded up at the time.",
+      "camera": {
+        "pos": [591.869,383.08],
+        "view": [603.608,378.507],
+        "heading": 68.71629156492202,
+        "pitch": 0.1868,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [960,720],
+        "eyeHeight": 1.68,
+        "eyeY": 8.636109936767976
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8b58a2238bcfa021d5857f487e904fb96614068856f27013a9229bb502091f66",
+          "elevation": 6.956109936767977,
+          "at": "2026-12-31T00:07:10.882Z"
+        },
+        {
+          "version": "after",
+          "sha256": "63ca0e7e054619f5aed6dcc9d7727894c5b81a2a7a3d83aecd2181e111f1d5c6",
+          "elevation": 6.956109936767977,
+          "at": "2026-12-31T00:10:51.509Z"
+        }
+      ],
+      "review": {
+        "observation": "The orange fascia, striped hood, white door and low red window band follow the 2020 Essex House photograph. An evening view in 2019 shows the bright cake case. Crêpe cake colours, box stacks and counter positions are estimates."
+      }
+    },
+    "shop-windows-06/city-kebab-473": {
+      "name": "City Kebab, 73 Regent Street",
+      "targets": [
+        "w137151158"
+      ],
+      "cameraBlock": "B604",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The City Kebab fascia is at the far right. The window is partly obscured by parked motorcycles.",
+      "camera": {
+        "pos": [603.563,389.307],
+        "view": [608.069,386.917],
+        "heading": 62.05834623939552,
+        "pitch": 0.043,
+        "vfov": 54.90610633362529,
+        "zoom": 1.4769749307227182,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.567185869869235
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "359fd1d9e96a1b66c75a0e58a189b6a8400d9faf07068a6c179cc47647010e06",
+          "elevation": 6.887185869869235,
+          "at": "2026-12-31T00:04:32.699Z"
+        },
+        {
+          "version": "after",
+          "sha256": "d5c961135053d6b4377f3d931aaea5841232e5d3570c5f4eabc448af6e8c3cfa",
+          "elevation": 6.887185869869235,
+          "at": "2026-12-31T00:13:29.047Z"
+        }
+      ],
+      "review": {
+        "observation": "The Essex House photo places this takeaway and its black fascia beyond the bakery. The rotisseries and salad counter are estimated."
+      }
+    }
+  }
+}

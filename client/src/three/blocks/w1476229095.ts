@@ -60,6 +60,14 @@ export default {
   id: 'w1476229095',
   name: 'Yusuf Hamied Court from Hobson Street',
   view: [269.45, -290.93, 305.85, -309.1, 8.6],
+  // The gallery ends short of the fourth, unsigned shop. The two
+  // middle cuts meet under Kimchili's continuous window at the bend.
+  shopOpenings: [
+    { from: [329.25, -367.94], to: [312.84, -368.09], head: 2.766, span: [0.284, 0.74] },
+    { from: [329.25, -367.94], to: [312.84, -368.09], head: 2.766, span: [0.8, 1] },
+    { from: [312.84, -368.09], to: [297.3, -366.48], head: 2.766, span: [0, 0.225] },
+    { from: [312.84, -368.09], to: [297.3, -366.48], head: 2.766, span: [0.257, 0.981] },
+  ],
   facade(k, { x, z, w, h }) {
     // Only edge 2. Keep the King Street shops in EastFrontages and the
     // existing shell elsewhere around the court.

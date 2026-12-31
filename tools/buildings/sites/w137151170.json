@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "The Prince Regent",
@@ -17,7 +18,11 @@
   ],
   "issues": [
     "The upper windows, both sides and the back are estimated.",
-    "The colours are older than the work of 2021."
+    "The colours are older than the work of 2021.",
+    "The Prince Regent — Three arched windows, the white sign, lanterns and projecting board follow N Chadwick’s 2021 view. The two right windows are compressed to fit the surveyed width. Moss-coloured booths, round sconces and the bar arrangement are inferred from pub photographs."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-25",
+  "photoViews": [
+    "commons-157750507#shop-windows-06/the-prince-regent-491"
+  ]
 }

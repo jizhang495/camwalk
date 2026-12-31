@@ -1,6 +1,8 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { dormer, from, lean, plain, quoins, red, wing, type Home } from './glissonVillas'
+import { expressCorner, expressNorth } from './hillsExpress'
+import { smashburger } from './hillsTakeaways'
 import { plate } from './hillsVillas'
 import { sheet, type P3 } from './placeParts'
 import {
@@ -90,6 +92,7 @@ function shopfront(
     riser = frame,
     door,
     blank,
+    film,
   }: {
     low?: number
     top: number
@@ -99,10 +102,12 @@ function shopfront(
     /** The bay that holds the door. */
     door?: number
     blank?: string
+    film?: boolean
   }
 ) {
   const w = (r - l) / bays
-  tile(k, (l + r) / 2, (low + top) / 2, 0.02, r - l, top - low, pane)
+  tile(k, (l + r) / 2, (low + top) / 2, 0.02, r - l, top - low, blank ? pane : 'plateGlass:#adbfca')
+  if (film) tile(k, (l + r) / 2, top - 0.31, 0.032, r - l, 0.58, '#dedbc9')
   k.box((l + r) / 2, low / 2 - 0.15, 0.04, r - l, low + 0.3, 0.12, riser)
   k.box((l + r) / 2, low + 0.03, 0.08, r - l, 0.08, 0.2, frame)
   k.box((l + r) / 2, top - 0.04, 0.06, r - l, 0.1, 0.12, frame)
@@ -110,15 +115,19 @@ function shopfront(
   tile(k, (l + r) / 2, top - 0.62, 0.05, r - l, 0.05, frame)
   for (let i = 0; i < bays; i++) {
     const x = l + (i + 0.5) * w
-    if (i === door) {
+    if (i === door && !blank) {
+      k.box(x, low / 2, 0.116, w - 0.12, low, 0.041, frame)
+      for (const side of [-1, 1]) k.box(x + side * (w / 2 - 0.13), 1.14, 0.09, 0.12, 2.28, 0.05, frame)
+      k.box(x, 2.19, 0.091, w - 0.14, 0.16, 0.05, frame)
+      k.box(x + w / 2 - 0.2, 1.1, 0.14, 0.03, 0.4, 0.04, 'metal:#b9b4a6')
+    } else if (i === door) {
       k.box(x, 1.12, 0.09, w - 0.14, 2.3, 0.05, frame)
       tile(k, x, 1.36, 0.12, w - 0.38, 1.5, pane)
       k.box(x + w / 2 - 0.2, 1.1, 0.14, 0.03, 0.4, 0.04, 'metal:#b9b4a6')
     } else if (blank) tile(k, x, (low + top - 0.62) / 2, 0.035, w - 0.16, top - low - 0.72, blank)
     else {
       k.box(x, low / 2, 0.11, w - 0.3, low * 0.55, 0.03, riser)
-      // Low displays stand behind the glass.
-      tile(k, x, low + 0.42, 0.03, w - 0.3, 0.5, ['#5d5a52', '#6b5d4c', '#4c545a'][i % 3])
+      if (film) tile(k, x, low + 0.203, 0.035, w - 0.11, 0.28, '#dad8c9')
     }
   }
 }
@@ -221,7 +230,7 @@ export const twentySeven = from(6, yellow, (k) => {
   )
   // No. 31 comes forward to the pavement.
   const front = floors.map((y) => lights(1.63, y, 3))
-  face(k, [9.5, 0], [12.76, 0], { top: tall, holes: front }, () => mullions(k, front))
+  face(k, [9.5, 0], [12.76, 0], { base: 3, top: tall, holes: front }, () => mullions(k, front))
   face(k, [9.5, back], [9.5, 0], { base: 4.4, top: tall })
   const half = (rear + back) / 2,
     steep = (peak - tall) / -half
@@ -281,6 +290,8 @@ export const twentySeven = from(6, yellow, (k) => {
 
   // Shops. The corner of No. 27 is open under its fascia and stands on a post.
   const ledge = 4.55
+  k.at(0, 0.08, 0, 0, () => smashburger(k))
+  k.at(8.66, 0.08, -0.014, 0, () => expressNorth(k))
   k.at(0, 0, -0.3, 0, () =>
     shopfront(k, [0.95, 4.5], { top: 3.15, bays: 3, frame: charcoal, door: 2, low: 0.75 })
   )
@@ -289,8 +300,13 @@ export const twentySeven = from(6, yellow, (k) => {
   )
   // The flank returns to the side of the shop behind the post.
   face(k, north(back), [1, back], { top: 4.4, finish: 'paintedStock:#6c6a68' })
+  k.box(4.55, 1.42, -0.16, 0.106, 3.44, 0.37, charcoal)
   k.box(0.16, 1.45, -0.18, 0.13, 3.3, 0.13, charcoal)
   k.box(2.28, 3.52, -1, 4.62, 0.72, 2.36, '#e6e4de')
+  k.sign(2.28, 3.52, 0.19, 3.35, 0.5, 'SMASHBURGER', 'transparent', '#a12e2e', 0, {
+    border: false,
+    height: 0.7,
+  })
   k.box(2.24, 3.94, -0.96, 4.86, 0.14, 2.6, charcoal)
   k.box(2.28, 4.24, -1.06, 4.56, 0.5, 2.24, '#4a4f54')
   face(k, [4.6, 0], [9.5, 0], { base: 3.8, top: ledge, finish: 'stock:#b79a6d' })
@@ -318,7 +334,7 @@ export const twentySeven = from(6, yellow, (k) => {
   k.box(7.62, 1.35, 0.03, 0.92, 1.15, 0.06, 'metal:#a7abad')
   k.box(7.62, 1.5, 0.065, 0.6, 0.55, 0.03, '#3a5f8c')
   k.box(7.62, 1.02, 0.09, 0.66, 0.2, 0.1, 'metal:#8d9294')
-  shopfront(k, [9.1, 12.4], { top: 3, bays: 3, frame: '#8b9196', riser: 'stone:#cfc7b4', door: 1 })
+  shopfront(k, [9.1, 12.4], { top: 3, bays: 3, frame: '#8b9196', riser: 'stone:#cfc7b4', door: 1, film: true })
   k.box(8.68, 3.42, 0.06, 8.1, 0.86, 0.2, navy)
   k.sign(8.3, 3.42, 0.165, 3, 0.5, 'Tesco Express', navy, '#eceae4', 0, {
     font: 'Arial,sans-serif',
@@ -453,27 +469,33 @@ const thirtyThreeSide = from(1, yellow, (k) => {
   // A shop window at the corner, a panelled door, then plain rooms under orange arches
   const windows = [2.1, 6.1].flatMap((x) => floors.map((y) => lights(x, y, 3))),
     wingWindows = [9.7, 12.4, 15.1].flatMap((x) => floors.map((y) => single(x, y + 0.1)))
+  // Masonry resumes beyond the glazed return onto Glisson Road.
+  face(k, [4.5, 0], end, {
+    top: 3.1,
+    holes: [
+      { x: 0.9, y: 0.12, w: 1, h: 2.7, door: '#33383d', sill: false },
+      single(2.9, 1.05, 1.05, 1.8),
+      single(5.2, 1.05, 1.05, 1.8),
+      { x: 7.9, y: 0.12, w: 1, h: 2.5, door: '#5a6268', sill: false, arch: [0.26, ...rubbed] },
+      single(10.6, 1.05, 1.05, 1.8),
+    ],
+  })
   face(
     k,
     east,
     end,
     {
+      base: 3.1,
       top: tall,
-      holes: [
-        ...windows,
-        ...wingWindows,
-        { x: 5.4, y: 0.12, w: 1, h: 2.7, door: '#33383d', sill: false },
-        single(7.4, 1.05, 1.05, 1.8),
-        single(9.7, 1.05, 1.05, 1.8),
-        { x: 12.4, y: 0.12, w: 1, h: 2.5, door: '#5a6268', sill: false, arch: [0.26, ...rubbed] },
-        single(15.1, 1.05, 1.05, 1.8),
-      ],
+      holes: [...windows, ...wingWindows],
       bands: [[4.3, 0.16, '#c9bd9f']],
     },
     () => {
       mullions(k, windows)
-      shopfront(k, [0.2, 4.5], { top: 3.1, bays: 4, frame: '#3a3e42', riser: '#d2cec2', blank: '#cfccc2' })
-      k.box(2.35, 3.5, 0.08, 4.6, 0.7, 0.22, '#6d7379')
+      shopfront(k, [0.2, 4.5], { top: 3.1, bays: 4, frame: '#3a3e42', riser: '#d2cec2', film: true })
+      k.box(0.1, 1.4, 0, 0.2, 3.4, 0.12, navy)
+      k.box(2.35, 3.5, 0.08, 4.6, 0.7, 0.22, navy)
+      k.sign(2.35, 3.5, 0.2, 3.14, 0.55, 'Tesco Express', navy, white, 0, { border: false })
       k.box(2.35, 3.9, 0.12, 4.7, 0.1, 0.32, '#5f656a')
       for (const x of [4.75, 8.5]) pipe(k, x, tall - 0.3)
     }
@@ -515,16 +537,26 @@ const thirtyThreeSide = from(1, yellow, (k) => {
 const thirtyThreeFront = from(6, yellow, (k) => {
   const w = 14.36,
     windows = floors.flatMap((y) => [lights(2, y, 3), lights(5.2, y, 2), lights(9, y, 3), lights(12.2, y, 2)])
-  face(k, [0, 0], [w, 0], { top: tall, holes: windows, bands: [[4.3, 0.16, '#c9bd9f']] }, () => {
+  k.at(0, 0.08, 0, 0, () => expressCorner(k))
+  face(k, [0, 0], [w, 0], { base: 3.1, top: tall, holes: windows, bands: [[4.3, 0.16, '#c9bd9f']] }, () => {
     mullions(k, windows)
     const grey = '#8b9196'
-    shopfront(k, [0.35, 6.9], { top: 3.1, bays: 5, frame: grey, door: 2, blank: '#8f9da1' })
-    shopfront(k, [7.35, 14], { top: 3.1, bays: 5, frame: grey, door: 3, blank: '#8f9da1' })
+    shopfront(k, [0.35, 6.9], { top: 3.1, bays: 5, frame: grey, door: 2, film: true })
+    shopfront(k, [7.35, 14], { top: 3.1, bays: 5, frame: grey, door: 3, film: true })
     for (const x of [0.17, 7.12, w - 0.18]) {
       k.box(x, 1.6, 0.08, 0.34, 3.6, 0.2, '#7b8187')
       k.box(x, 3.32, 0.14, 0.42, 0.22, 0.3, '#7b8187')
     }
-    k.box(w / 2, 3.58, 0.08, w, 0.6, 0.2, '#6d7379')
+    k.box(w - 0.08, 1.42, 0, 0.16, 3.44, 0.18, navy)
+    // Cream transoms and projecting Post Office sign, Geograph 6430609.
+    k.box(w / 2, 3.58, 0.08, w, 0.6, 0.2, navy)
+    k.sign(2.6, 3.58, 0.19, 1.99, 0.53, 'TESCO', navy, '#e03b37', 0, { border: false })
+    k.sign(4.76, 3.58, 0.19, 2.24, 0.53, 'express', navy, white, 0, { border: false })
+    k.box(7.12, 3.12, 0.55, 0.102, 0.73, 0.76, white)
+    for (const side of [-1, 1])
+      k.at(7.12 + side * 0.055, 3.12, 0.55, (side * Math.PI) / 2, () => {
+        k.sign(0, 0, 0.003, 0.69, 0.37, 'Post Office', '#bc272a', white, 0, { border: false })
+      })
     k.box(w / 2, 3.93, 0.14, w + 0.1, 0.1, 0.34, '#5f656a')
     pipe(k, 7.12, tall - 0.3, 4)
   })

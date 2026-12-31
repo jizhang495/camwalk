@@ -333,7 +333,19 @@ export const doors =
     const z = -(o.deep ?? 0.1),
       w = o.w - 0.11,
       dark = '#23262b'
-    k.box(o.x, o.y + solid / 2, z + 0.03, w, solid, 0.03, paint)
+    // Where the light continues down behind the leaves, cut out their
+    // top panels. The solid lower panels and muntins retain their relief.
+    const clear = glazed?.startsWith('plateGlass:')
+    if (clear) {
+      const [a, b] = rows[rows.length - 1]
+      k.box(o.x, o.y + (a * high) / 2, z + 0.03, w, a * high, 0.03, paint)
+      k.box(o.x, o.y + (solid + b * high) / 2, z + 0.03, w, solid - b * high, 0.03, paint)
+      for (let i = 0; i < leaves; i++)
+        for (const side of [-1, 1]) {
+          const x = o.x + ((i + 0.5) / leaves - 0.5) * w + side * (w / leaves / 2 - 0.06)
+          k.box(x, o.y + ((a + b) * high) / 2, z + 0.03, 0.12, (b - a) * high, 0.03, paint)
+        }
+    } else k.box(o.x, o.y + solid / 2, z + 0.03, w, solid, 0.03, paint)
     if (solid > high) {
       k.box(o.x, o.y + high, z + 0.055, w, 0.06, 0.05, paint)
       for (let i = 0; i < 2 * leaves; i++)
@@ -354,7 +366,7 @@ export const doors =
         const tall = (b - a) * high,
           y = o.y + ((a + b) / 2) * high
         if (glazed && j === rows.length - 1) {
-          k.box(x, y, z + 0.047, one - 0.24, tall, 0.014, glazed)
+          if (!clear) k.box(x, y, z + 0.047, one - 0.24, tall, 0.014, glazed)
           return
         }
         k.box(x, y, z + 0.047, one - 0.2, tall, 0.012, dark)

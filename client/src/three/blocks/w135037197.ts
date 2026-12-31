@@ -3,6 +3,8 @@ import { coventShop } from '../regional/millCoventShops'
 import { bar, ellipse, panel, quad, slates } from '../regional/millPanels'
 import type { Point } from '../regional/millParadeRoof'
 import { chimney, sashLight } from '../regional/millPenguin'
+import { bistro } from './displayJoinery'
+import { menu, millRoom } from './millCoventRooms'
 import type { BuildingDetail } from './types'
 
 // April 2026, west end of the lower pair. The hip follows the brick corners
@@ -264,31 +266,39 @@ function counter(k: Kit, w: number) {
     divider = door - 0.625
   const span = divider - left,
     centre = (divider + left) / 2
-  // Keep the entrance in deeper shade than the counter under the menu boards.
-  panel(k, 0, 1.364, 0.018, w - 0.399, 2.749, '#211e20')
-  panel(k, centre, 1.59, 0.029, span, 1.4, '#3a3432')
-  // Dark soffit, menu displays and a slatted return beside the recessed
-  // door. Keep the view through the counter and across the entrance.
-  panel(k, 0, 2.492, 0.042, w - 0.514, 0.421, '#544541')
-  panel(k, door + 0.371, 1.147, 0.048, 0.432, 2.291, '#80654f')
-  for (let i = 0; i < 5; i++) panel(k, door + 0.171 + i * 0.083, 1.148, 0.06, 0.014, 2.294, '#4f3a31')
-  for (const x of [-2.119, -1.198]) {
-    panel(k, x, 1.908, 0.05, 0.87, 0.426, '#332a2a')
-    panel(k, x, 2.042, 0.061, 0.762, 0.062, '#b46750')
-    for (let i = 0; i < 6; i++)
-      panel(k, x + 0.057 - (i % 2) * 0.249, 1.833 + 0.051 * Math.floor(i / 2), 0.066, 0.187, 0.017, '#d9c8ab')
-    panel(k, x + 0.297, 1.891, 0.067, 0.108, 0.14, '#b88557')
-    for (const u of [-0.21, 0.21]) panel(k, x + u, 2.21, 0.054, 0.014, 0.186, '#343432')
-  }
+  // A service line visible past the dark counter and the yellow bottle.
+  k.at(0, 0.062, 0, 0, () => {
+    millRoom(k, -2.744, 2.751, 2.368, 6.603, 2.656, '#c7a886', '#76635a')
+    k.at(-1.777, 0, -2.251, 0, () => bistro(k, timber, maroon))
+    k.at(1.314, 0, -3.19, 0, () => bistro(k, timber, maroon))
+    k.at(-0.169, 2.134, -6.449, 0, () => menu(k, ['CHICKEN', 'BURGERS', 'SIDES'], '#382828', '#9e3830'))
+    k.box(-0.212, 0.468, -5.694, 4.431, 0.936, 0.86, 'metal:#887d72')
+    k.box(-0.212, 0.967, -5.694, 4.497, 0.062, 0.914, 'metal:#ccc2b5')
+    // Ribbed grill under a warming shelf, with takeaway tubs and sauce dispensers.
+    k.box(-1.147, 1.056, -5.619, 1.893, 0.121, 0.591, '#423932')
+    for (let i = 0; i < 18; i++) k.box(-1.99 + 0.099 * i, 1.132, -5.619, 0.022, 0.033, 0.563, iron)
+    for (let i = 0; i < 6; i++) {
+      const x = -1.875 + 0.288 * i
+      k.ball(x, 1.195, -5.59, 0.113, 0.067, 0.156, i % 2 ? '#ae5031' : '#df873c')
+      k.cyl(x + 2.219, 1.132, -5.435, 0.082, 0.084, 0.268, i % 2 ? '#c23e23' : '#e7ae35', 8)
+      k.cyl(x + 2.219, 1.307, -5.435, 0.017, 0.078, 0.082, ivory, 8)
+    }
+    for (const s of [-1, 1]) k.box(-1.147 + s * 0.978, 1.285, -5.631, 0.038, 0.578, 0.043, iron)
+    k.box(-1.147, 1.598, -5.636, 2.068, 0.104, 0.65, iron)
+    k.box(-1.147, 1.524, -5.341, 1.948, 0.045, 0.056, 'light:#ffc372')
+    for (let j = 0; j < 4; j++) k.box(2.473 + 0.014 * j, 1.323, -3.126 + j * 0.277, 0.092, 2.646, 0.074, timber)
+  })
+  k.box(centre, 2.498, -0.061, span, 0.418, 0.219, '#544541')
+  k.box(centre, 0.504, -0.263, span - 0.036, 0.882, 0.647, '#684530')
   panel(k, centre, 0.682, 0.068, span - 0.032, 0.508, '#826249')
   for (let i = 1; i < 21; i++) panel(k, left + (i * span) / 21, 0.677, 0.074, 0.029, 0.484, '#533b2f')
-  bar(k, centre, 0.949, 0.131, span, 0.071, 0.109, '#d4c4ac')
+  bar(k, centre, 0.949, 0.131, span, 0.071, 0.752, '#d4c4ac')
   // Small yellow bottle just beyond the centre mullion in the 2020 view.
   const bottle = centre + 0.199
   k.cyl(bottle, 1.075, 0.082, 0.042, 0.042, 0.181, '#dba732', 8)
   k.cyl(bottle, 1.193, 0.082, 0.02, 0.02, 0.055, '#f0bf42', 8)
   panel(k, bottle, 1.085, 0.126, 0.063, 0.058, '#a74231')
-  for (const x of [-1.474, 0.165, 1.668]) {
+  for (const x of [-1.618, -0.251, 0.989]) {
     for (const i of [-1, 0, 1]) {
       const y = 2.487 + i * 0.157
       panel(k, x + i * 0.106, y, 0.063, 0.147 + i * 0.025, 0.036, '!#f6e1b5')
@@ -300,7 +310,7 @@ function counter(k: Kit, w: number) {
   panel(k, 0.671, 1.262, 0.173, 0.34, 0.059, '#242e2d')
   panel(k, 0.782, 1.267, 0.184, 0.053, 0.011, '!#84bd92')
   // Small stacks of folded takeaway cartons, behind the first pane.
-  k.box(-2.12, 1.153, 0.083, 0.327, 0.335, 0.084, '#705036')
+  k.box(-2.12, 1.153, -0.022, 0.327, 0.335, 0.294, '#705036')
   for (let i = 0; i < 5; i++) {
     const x = -2.12 + Math.sin(i) * 0.02,
       y = 1.018 + i * 0.068
@@ -349,6 +359,7 @@ const model: BuildingDetail = {
   id: 'w135037197',
   name: "Zi's Piri Piri",
   aliases: ['36A Mill Road', 'Zis Piri Piri'],
+  shopOpenings: [{ from: [1159.3, 328.8], to: [1154.1, 325.7], head: 2.709, span: [0.052, 0.951] }],
   view: [1162.84, 314.78, 1156.7, 327.25, 3.42],
   ...coventShop({ front: [1159.3, 328.8], wall: stock, eaves: 5.88, ridge: 7.52, end: 'west' }, chickenShop),
 }

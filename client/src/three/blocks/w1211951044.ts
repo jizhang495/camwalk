@@ -1,3 +1,4 @@
+import { counter, lining } from './displayJoinery'
 import type { Kit } from '../kit'
 import type { BuildingDetail } from './types'
 
@@ -38,14 +39,18 @@ function blade(k: Kit, x: number) {
 }
 
 function display(k: Kit, x: number, w: number, left: boolean) {
-  k.box(x, 1.381, 0.058, w, 2.68, 0.107, 'glass:#635b52')
+  k.box(x, 1.536, 0.346, w, 2.357, 0.01, 'plateGlass:#b6b6ad')
+  for (const s of sides) k.box(x + s * (w / 2 - 0.044), 1.451, 0.124, 0.036, 2.129, 0.038, iron)
   k.box(x, 0.204, 0.158, w, 0.401, 0.321, claret)
   for (const y of [0.425, 1.164, 2.439]) k.box(x, y, 0.218, w, 0.047, 0.216, white)
   k.box(x, 2.391, 0.213, w - 0.064, 0.043, 0.089, '!#ffefcb')
+  k.box(x, 2.077, 0.187, w - 0.072, 0.316, 0.056, trim)
   const label = left ? 'WATCH REPAIRS' : 'KEY CUTTING'
   k.sign(x, 2.077, 0.221, w - 0.107, 0.313, label, white, claret, 0, { ...type, font: 'Arial' })
   for (let i = 0; i < 5; i++) {
     const u = x + ((i + 0.5) / 5 - 0.5) * w
+    k.box(u, 0.492, 0.171, 0.198, 0.088, 0.125, '#b6a389')
+    k.rod(u, 1.654, 0.152, u, 1.943, 0.175, 0.009, brass)
     k.box(u, 0.757, 0.185, 0.21, 0.441, 0.088, i % 2 ? '#423233' : '#914035')
     k.box(u, 0.637, 0.235, 0.157, 0.115, 0.023, trim)
     if (left) {
@@ -64,8 +69,45 @@ function display(k: Kit, x: number, w: number, left: boolean) {
   }
 }
 
+function workshop(k: Kit) {
+  lining(k, 5.269, 2.611, 4.956, '#efe8d2', '#9c8f83')
+  k.at(0, 0, -2.534, 0, () => counter(k, 3.499, claret, 'weatheredOak:#ac774c'))
+  k.box(-0.176, 1.409, -4.857, 2.578, 1.994, 0.084, iron)
+  k.sign(-0.176, 2.176, -4.793, 2.334, 0.308, 'KEY CUTTING', claret, white, 0, type)
+  for (let row = 0; row < 4; row++) {
+    const y = 1.869 - row * 0.246
+    k.box(-0.173, y, -4.798, 2.393, 0.043, 0.057, trim)
+    for (let j = 0; j < 12; j++) {
+      const x = -1.26 + j * 0.198
+      const metal = (j + row) % 4 ? brass : 'metal:#cdc8be'
+      k.cyl(x, y - 0.033, -4.748, 0.054, 0.054, 0.082, metal, 8, Math.PI / 2)
+      k.box(x, y - 0.116, -4.748, 0.033, 0.142, 0.058, metal)
+    }
+  }
+  // Cutter with a guarded brass wheel, paired clamps and black hand knob.
+  k.box(-0.814, 1.017, -2.578, 0.774, 0.154, 0.471, iron)
+  k.box(-0.918, 1.219, -2.714, 0.522, 0.312, 0.206, '#37828c')
+  k.cyl(-0.849, 1.308, -2.588, 0.147, 0.147, 0.084, brass, 14, Math.PI / 2)
+  k.box(-0.872, 1.427, -2.59, 0.406, 0.109, 0.227, '#37828c')
+  for (const x of [-1.051, -0.688]) k.box(x, 1.142, -2.438, 0.144, 0.103, 0.124, trim)
+  k.rod(-0.501, 1.078, -2.524, -0.351, 1.353, -2.419, 0.019, trim)
+  k.ball(-0.351, 1.353, -2.419, 0.055, 0.055, 0.055, iron)
+  // Shoes waiting for collection.
+  for (let row = 0; row < 4; row++) {
+    const y = 0.467 + row * 0.398
+    k.box(1.866, y, -4.581, 1.293, 0.044, 0.61, '#a47a59')
+    for (let j = 0; j < 6; j++) {
+      const x = 1.351 + j * 0.203
+      const colour = ['#754433', '#2c2925', '#875639'][(row + Math.floor(j / 2)) % 3]
+      k.ball(x, y + 0.104, -4.521, 0.084, 0.077, 0.207, colour)
+      k.box(x, y + 0.154, -4.613, 0.148, 0.154, 0.178, colour)
+    }
+  }
+}
+
 export default {
   id: 'w1211951044',
+  shopOpenings: [{ from: [170.09, -126.47], to: [175.47, -127.44], span: [0.017, 0.983], head: 2.727 }],
   name: '35 Petty Cury · Timpson',
   view: [170.85, -121.56, 172.78, -126.96, 3.08],
   wall: brick,
@@ -89,7 +131,8 @@ export default {
     })
     k.sign(0, 2.947, 0.371, 2.83, 0.212, 'The Quality Service People', claret, white, 0, type)
     blade(k, -w / 2 + 0.207)
-    k.box(0, 1.369, 0.046, 1.324, 2.74, 0.097, 'glass:#514449')
+    k.box(0, 1.369, 0.125, 1.324, 2.74, 0.01, 'plateGlass:#b6b6ad')
+    k.at(0, 0.11, 0.042, 0, () => workshop(k))
     k.box(0, 0.055, 0.172, w, 0.11, 0.344, '#c2b5a3')
     for (const s of sides) {
       const span = w / 2 - 0.811

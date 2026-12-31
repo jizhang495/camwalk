@@ -6,7 +6,7 @@
     "type": "Feature",
     "id": "B603",
     "properties": {
-      "photoViews": ["commons-151157248#shop-windows-05/mr-taco-321","commons-151157248#streets-n/nu05","commons-151157248#streets-n/nu05-4x"],
+      "photoViews": ["commons-151157248#shop-windows-05/mr-taco-321","commons-151157248#shop-windows-06/spring-restaurant-320","commons-151157248#streets-n/nu05","commons-151157248#streets-n/nu05-4x","ref-094ed8a6ba57cc76#shop-windows-06/rotana-big-grill-311","ref-0de327ba734fb3fd#shop-windows-06/misu-314","ref-0de327ba734fb3fd#shop-windows-06/petersfield-pharmacy-315","ref-3bac6446a02440e0#shop-windows-06/marvins-sandwiches-mill-road-303","ref-5ce179979c18d08d#shop-windows-06/the-grill-peri-peri-312","ref-a75e073b89e2ecf1#shop-windows-06/5-blends-coffee-house-302","ref-de068eb6c3e4106a#shop-windows-06/bibimbap-house-318","ref-fc8a445d5d98e7a6#shop-windows-06/woodgreen-charity-shop-355"],
       "name": "Mill Road shops by Mawson Road",
       "category": "retail",
       "description": "The commercial frontage includes a supermarket, Petersfield Pharmacy, restaurants and smaller shops.",
@@ -328,7 +328,7 @@
     "type": "Feature",
     "id": "B609-07",
     "properties": {
-      "photoViews": ["commons-152691895#photo-first/p033","commons-152691895#regional-second/p033","commons-152691895#regional-second/p033-close","commons-152691895#regional-second/p033-shop"],
+      "photoViews": ["commons-152691895#photo-first/p033","commons-152691895#regional-second/p033","commons-152691895#regional-second/p033-close","commons-152691895#regional-second/p033-shop","commons-152691895#shop-windows-06/penguin-dry-cleaners-300","commons-152691895#shop-windows-06/zis-piri-piri-299","commons-152692229#shop-windows-06/noodles-plus-282","ref-321e5b9889c74db1#shop-windows-06/noshe-280","ref-442602fd0e35520b#shop-windows-06/arjuna-wholefoods-277","ref-8e64a5e639a465db#shop-windows-06/nip-in-296","ref-a75e073b89e2ecf1#shop-windows-06/5-blends-coffee-house-302","ref-af25e14e18b4937b#shop-windows-06/kan-zaman-281","ref-eecc585911f279ad#shop-windows-06/fagitos-275","ref-ef540d5418e4fe49#shop-windows-06/mill-mediterranean-coffee-spot-297","ref-fe4a5a054c68b5e0#shop-windows-06/brothers-295"],
       "name": "Mill Road shops by Covent Garden",
       "category": "retail",
       "description": "The frontage includes cafés, restaurants, food shops and bicycle services.",
@@ -914,6 +914,7 @@
     "type": "Feature",
     "id": "B648",
     "properties": {
+      "photoViews": ["commons-171016493#shop-windows-06/hazell-kent-253","commons-177558636#shop-windows-06/botany-foodie-254","commons-177558636#shop-windows-06/cake-box-255","commons-177558636#shop-windows-06/romsey-mill-charity-shop-256"],
       "name": "Stockwell Street · Campbell Street",
       "category": "residential",
       "buildings": {
@@ -962,6 +963,7 @@
     "type": "Feature",
     "id": "B649",
     "properties": {
+      "photoViews": ["commons-121351118#shop-windows-06/tawa-bites-453","commons-122596456#shop-windows-06/costa-coffee-450","commons-135438237#shop-windows-06/africfood-451","commons-149329976#shop-windows-06/tesco-express-461","commons-153217014#shop-windows-06/smashburger-460","commons-154540415#shop-windows-06/richer-sounds-459","commons-155225352#shop-windows-06/co-op-455","commons-156495521#shop-windows-06/the-emperor-458"],
       "name": "Cambridge Place · Glisson Road",
       "category": "residential",
       "buildings": {
@@ -1028,7 +1030,7 @@
     "type": "Feature",
     "id": "B651",
     "properties": {
-      "photoViews": ["commons-141891118#shop-windows-05/the-devonshire-arms-96","commons-144041499#landmarks/p041","commons-144041499#landmarks/p041-1x","commons-144041499#landmarks/p041-4x","commons-144041499#photo-first/p041","commons-168714047#courts/ct14","commons-168714047#courts/ct14-4x","commons-168714047#courts/ct14-fit","ref-5deacad2ead5235c#shop-windows-05/scholars-cafe-bar-95","ref-64e7e2c2f15cd35e#shop-windows/taank","ref-a95b33fd9689c6f7#shop-windows/al-amin"],
+      "photoViews": ["commons-141891118#shop-windows-05/the-devonshire-arms-96","commons-141891140#shop-windows-06/cho-mee-341","commons-144041499#landmarks/p041","commons-144041499#landmarks/p041-1x","commons-144041499#landmarks/p041-4x","commons-144041499#photo-first/p041","commons-168714047#courts/ct14","commons-168714047#courts/ct14-4x","commons-168714047#courts/ct14-fit","commons-177564512#shop-windows-06/culinaris-337","ref-5deacad2ead5235c#shop-windows-05/scholars-cafe-bar-95","ref-64e7e2c2f15cd35e#shop-windows/taank","ref-a95b33fd9689c6f7#shop-windows/al-amin","ref-e907f7c02b56c592#shop-windows-06/fancetts-338"],
       "name": "Devonshire Road · St Barnabas Court",
       "category": "residential",
       "buildings": {
@@ -1107,7 +1109,7 @@
     "type": "Feature",
     "id": "B655",
     "properties": {
-      "photoViews": ["commons-168608014#highstreets/hu13","commons-168608014#highstreets/hu13-4x"],
+      "photoViews": ["commons-158594898#shop-windows-06/gregs-cycles-260","commons-168608014#highstreets/hu13","commons-168608014#highstreets/hu13-4x","commons-177558618#shop-windows-06/eclipse-bakery-262","commons-177558618#shop-windows-06/rspca-bookshop-261"],
       "name": "Cockburn Street · Mill Road",
       "category": "residential",
       "buildings": {
@@ -1212,6 +1214,7 @@
     "type": "Feature",
     "id": "B659",
     "properties": {
+      "photoViews": ["commons-149281238#shop-windows-06/hilarys-348","commons-154713979#shop-windows-06/196-264","commons-154713979#shop-windows-06/cafe-blue-sage-265","commons-154713979#shop-windows-06/notun-bangla-bazar-263","commons-154890777#shop-windows-06/blds-270","commons-154890777#shop-windows-06/limoncello-271","commons-164651315#shop-windows-06/zidans-piri-piri-272","commons-165471210#shop-windows-06/londis-283","commons-177519553#shop-windows-06/bamboo-hairdressing-267","commons-177519553#shop-windows-06/himalaya-268","commons-177519553#shop-windows-06/the-old-chemist-shop-antiques-centre-269"],
       "name": "Hope Street · Mill Road",
       "category": "residential",
       "buildings": {
@@ -1463,7 +1466,7 @@
     "type": "Feature",
     "id": "B669",
     "properties": {
-      "photoViews": ["commons-143416156#landmarks/p057","commons-143416156#landmarks/p057-1x","commons-143416156#landmarks/p057-4x","commons-143416156#photo-first/p057","commons-152380710#streets-k/kx11","commons-152380710#streets-k/kx11-4x"],
+      "photoViews": ["commons-108216495#shop-windows-06/dominos-pizza-448","commons-121351118#shop-windows-06/tawa-bites-453","commons-122596435#shop-windows-06/the-cambridge-oven-452","commons-122596456#shop-windows-06/costa-coffee-450","commons-135438237#shop-windows-06/africfood-451","commons-143416156#landmarks/p057","commons-143416156#landmarks/p057-1x","commons-143416156#landmarks/p057-4x","commons-143416156#photo-first/p057","commons-149329976#shop-windows-06/tesco-express-461","commons-152380710#streets-k/kx11","commons-152380710#streets-k/kx11-4x","commons-153217014#shop-windows-06/smashburger-460","commons-154540415#shop-windows-06/richer-sounds-459","commons-155225352#shop-windows-06/co-op-455","commons-156495521#shop-windows-06/the-emperor-458"],
       "name": "Norwich Street · Russell Street",
       "category": "residential",
       "description": "The homes around Norwich Street and Russell Street are grouped separately from St Pauls CofE VA Primary School.",
@@ -1541,6 +1544,7 @@
     "type": "Feature",
     "id": "B671",
     "properties": {
+      "photoViews": ["geograph-4706317#shop-windows-06/the-royal-standard-305","ref-33885f8c9836dec2#shop-windows-06/jawharah-307","ref-33885f8c9836dec2#shop-windows-06/ur-barber-306","ref-a008e467846c3520#shop-windows-06/modest-308"],
       "name": "Marmora Road · Mill Road",
       "category": "residential",
       "buildings": {
@@ -1632,7 +1636,7 @@
     "type": "Feature",
     "id": "B673",
     "properties": {
-      "photoViews": ["commons-168608014#highstreets/hu13","commons-168608014#highstreets/hu13-4x","commons-200241890#streets-m/mu08","commons-200241890#streets-m/mu08-4x","commons-84168974#shop-windows/relevant-record","geograph-7830706#shop-windows/salon-262"],
+      "photoViews": ["commons-131428494#shop-windows-06/acupuncture-and-herbs-291","commons-131428494#shop-windows-06/romsey-town-post-office-292","commons-132189935#shop-windows-06/arthur-rank-hospice-charity-shop-284","commons-132189935#shop-windows-06/ecigwizard-286","commons-168608014#highstreets/hu13","commons-168608014#highstreets/hu13-4x","commons-177519494#shop-windows-06/coral-290","commons-177519533#shop-windows-06/jays-traditional-fish-n-chips-288","commons-177519533#shop-windows-06/liutaio-music-cafe-285","commons-177519533#shop-windows-06/natural-health-thai-oriental-287","commons-177519533#shop-windows-06/takeaway-289","commons-200241890#shop-windows-06/romsey-supermarket-294","commons-200241890#streets-m/mu08","commons-200241890#streets-m/mu08-4x","commons-84168974#shop-windows/relevant-record","geograph-7830706#shop-windows/salon-262","ref-046a04e4c55899ca#shop-windows-06/st-philips-community-lounge-351","ref-220f832909ddd6cf#shop-windows-06/the-childrens-society-293"],
       "name": "Argyle Street · Coleridge Road",
       "category": "residential",
       "buildings": {
@@ -1876,7 +1880,7 @@
     "type": "Feature",
     "id": "B676",
     "properties": {
-      "photoViews": ["commons-131835739#heldout-100/r-e04","commons-139149349#finishes/f08","commons-142150005#heldout-100/r-e04-support-2","commons-163771499#heldout-100/r-e04-support-1"],
+      "photoViews": ["commons-131835739#heldout-100/r-e04","commons-139149349#finishes/f08","commons-142150005#heldout-100/r-e04-support-2","commons-163771499#heldout-100/r-e04-support-1","geograph-6938867#shop-windows-06/one-stop-356"],
       "name": "Suez Road & Madras Road",
       "category": "residential",
       "description": "Terraced rows and pairs of houses are common around Suez Road. Median house footprints range from 34 to 39 m² across the original blocks.",
@@ -2003,7 +2007,7 @@
     "type": "Feature",
     "id": "B679",
     "properties": {
-      "photoViews": ["commons-119676276#heldout-100/r-s24","commons-13067649#horizon/photowest","commons-133073301#photo-first/p071","commons-133179982#heldout-100/r-s24-support-1","commons-141208643#entrances/en-select","commons-141208643#photo-first/p061","commons-163327321#horizon/photowest-support"],
+      "photoViews": ["commons-119676276#heldout-100/r-s24","commons-13067649#horizon/photowest","commons-133073301#photo-first/p071","commons-133179982#heldout-100/r-s24-support-1","commons-141208643#entrances/en-select","commons-141208643#photo-first/p061","commons-163327321#horizon/photowest-support","ref-1033bd1e07b212e7#shop-windows-06/hills-barbers-464","ref-201abb8cc2820e43#shop-windows-06/norfolk-street-bakery-556","ref-87b1adda03f32a42#shop-windows-06/the-wine-rooms-465"],
       "name": "Tenison Avenue · George Pateman Court",
       "category": "residential",
       "description": "The homes around Tenison Avenue and George Pateman Court are grouped separately from St. Andrew's College Cambridge.",
@@ -2312,6 +2316,7 @@
     "type": "Feature",
     "id": "B683",
     "properties": {
+      "photoViews": ["geograph-776689#shop-windows-06/mill-road-mini-market-309","ref-6b4b690d5cf89bb6#shop-windows-06/the-brook-310"],
       "name": "Natal Road · Montreal Road",
       "category": "residential",
       "buildings": {
@@ -2496,7 +2501,7 @@
     "type": "Feature",
     "id": "B690-U3",
     "properties": {
-      "photoViews": ["commons-164785255#horizon/photosquare","commons-170119122#horizon/photosquare-support"],
+      "photoViews": ["commons-136386038#shop-windows-06/pret-a-manger-563","commons-136386038#shop-windows-06/sainsburys-local-564","commons-136386038#shop-windows-06/wasabi-562","commons-158874565#shop-windows-06/greggs-561","commons-164785255#horizon/photosquare","commons-168608833#shop-windows-06/tamburlaine-restaurant-bar-557","commons-170119122#horizon/photosquare-support","ref-2d85c6f3d79c910d#shop-windows-06/caffe-nero-560"],
       "name": "Station Square and Station Road frontage",
       "category": "retail",
       "description": "The Clayton Hotel, Station Square shops and adjoining commercial frontage.",
@@ -2540,6 +2545,7 @@
     "type": "Feature",
     "id": "B690-U5",
     "properties": {
+      "photoViews": ["geograph-7840934#shop-windows-06/mill-road-butchers-247"],
       "name": "Mill Road shops",
       "category": "retail",
       "description": "Adjacent food shops and café frontage at the Mill Road junction.",
@@ -2558,7 +2564,7 @@
     "type": "Feature",
     "id": "B690-U6",
     "properties": {
-      "photoViews": ["commons-107248374#photo-first/p065","commons-127936441#photo-first/p039","commons-127936441#regional-second/p039","commons-127936441#regional-second/p039-heads","commons-13067649#horizon/outer-1x","commons-13067649#horizon/outer-4x","commons-13067649#horizon/photowest","commons-13067649#horizon/play-station-1x","commons-13067649#horizon/play-station-4x","commons-13067649#horizon/player-station","commons-13067649#horizon/station-1x","commons-13067649#horizon/station-4x","commons-13067649#horizon/walk-east-1x","commons-13067649#horizon/walk-west-1x","commons-13067649#horizon/walk-west-4x","commons-135640277#photo-first/p072","commons-135640277#regional-second/p072","commons-163327321#horizon/photowest-support","commons-164785255#horizon/photosquare","commons-170119122#horizon/photosquare-support","geograph-5241975#pilot/station-2017","geograph-7447122#pilot/station-2023"],
+      "photoViews": ["commons-107248374#photo-first/p065","commons-127936441#photo-first/p039","commons-127936441#regional-second/p039","commons-127936441#regional-second/p039-heads","commons-13067649#horizon/outer-1x","commons-13067649#horizon/outer-4x","commons-13067649#horizon/photowest","commons-13067649#horizon/play-station-1x","commons-13067649#horizon/play-station-4x","commons-13067649#horizon/player-station","commons-13067649#horizon/station-1x","commons-13067649#horizon/station-4x","commons-13067649#horizon/walk-east-1x","commons-13067649#horizon/walk-west-1x","commons-13067649#horizon/walk-west-4x","commons-135640277#photo-first/p072","commons-135640277#regional-second/p072","commons-136386038#shop-windows-06/sainsburys-local-564","commons-158874565#shop-windows-06/greggs-561","commons-163327321#horizon/photowest-support","commons-164785255#horizon/photosquare","commons-170119122#horizon/photosquare-support","geograph-5241975#pilot/station-2017","geograph-7447122#pilot/station-2023"],
       "name": "Cambridge railway station · 1",
       "category": "transport",
       "group": "Cambridge railway station",
@@ -3161,7 +3167,7 @@
     "type": "Feature",
     "id": "B709-U1",
     "properties": {
-      "photoViews": ["commons-13067649#horizon/photowest","commons-133179927#photo-first/p031","commons-163327321#horizon/photowest-support"],
+      "photoViews": ["commons-13067649#horizon/photowest","commons-133179927#photo-first/p031","commons-163327321#horizon/photowest-support","geograph-8010124#shop-windows-06/joe-the-juice-558","ref-8ea3910b356c841e#shop-windows-06/tawa-kitchen-559"],
       "name": "Station Road offices",
       "category": "office",
       "description": "Office and business buildings from Kett House to 50–60 Station Road.",

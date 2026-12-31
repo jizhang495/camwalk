@@ -1,0 +1,45 @@
+{
+  "id": "ref-2a6ce0d91c2d4807",
+  "url": "https://global-static.popmart.com/globalAdmin/1747708514780____1____.JPEG",
+  "views": {
+    "shop-windows-06/pop-mart-397": {
+      "name": "POP MART, 36 Petty Cury",
+      "targets": [
+        "w1211951053"
+      ],
+      "cameraBlock": "B548",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [167.2,-120.964],
+        "view": [167.205,-126.105],
+        "heading": 0.05572433519552078,
+        "pitch": 0.035,
+        "vfov": 62.03726630278294,
+        "zoom": 1.2761063401444288,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.722950163841247
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "10e6aeb043e921362d758d53d63e5c63f7faf75c29ecda6bdee8a1ec4a0bd7e8",
+          "elevation": 4.0429501638412475,
+          "at": "2026-12-31T00:05:05.724Z"
+        },
+        {
+          "version": "after",
+          "sha256": "0cccd107907952b547123e9c52606dfe173db1529575a76ce97c2ac18ae481fc",
+          "elevation": 4.0429501638412475,
+          "at": "2026-12-31T00:13:54.614Z"
+        }
+      ],
+      "review": {
+        "observation": "The two illuminated figure displays frame the glazed entrance. Tiered blind boxes, collector stands and the rear checkout are inferred."
+      }
+    }
+  }
+}

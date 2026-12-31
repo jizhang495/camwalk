@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Bibimbap House",
@@ -8,6 +9,10 @@
     }
   ],
   "issues": [
-    "The frontage proportions, exact joinery, lettering, counter, upper windows and rear service access are estimates. Heights follow the local EA survey range adjusted for the stepped parade."
+    "The frontage proportions, exact joinery, lettering, counter, upper windows and rear service access are estimates. Heights follow the local EA survey range adjusted for the stepped parade.",
+    "Bibimbap House — The grey shopfront and broad glazing follow the Varsity photograph. The bowl display, serving hatch, wall seating and curtain are a reconstruction."
+  ],
+  "photoViews": [
+    "ref-de068eb6c3e4106a#shop-windows-06/bibimbap-house-318"
   ]
 }

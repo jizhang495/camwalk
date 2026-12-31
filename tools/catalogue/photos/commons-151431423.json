@@ -1,0 +1,94 @@
+{
+  "id": "commons-151431423",
+  "url": "https://commons.wikimedia.org/wiki/File:Mill_Road_Co-op_and_the_area%27s_heritage_-_geograph.org.uk_-_6591786.jpg",
+  "page": 151431423,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6591786"
+  ],
+  "photographer": "John Sutton",
+  "date": "2020-09-04",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "width": 768,
+  "height": 1024,
+  "views": {
+    "shop-windows-06/co-op-349": {
+      "name": "Co-op, 177–181 Mill Road",
+      "targets": [
+        "w133637628"
+      ],
+      "cameraBlock": "B637",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [1897.664,722.382],
+        "view": [1902.133,716.425],
+        "heading": 36.877591452634874,
+        "pitch": 0.02,
+        "vfov": 60.2127346673136,
+        "zoom": 1.3233695379275556,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 12.517643942356107
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f6b6b0a0437b404c26f02c81b971d433d74bdc8b0462a720ff6528bdb5b8c0b1",
+          "elevation": 10.837643942356108,
+          "at": "2026-12-31T00:03:22.710Z"
+        },
+        {
+          "version": "after",
+          "sha256": "41e90b9e93ae5b2a9178c1f0658224441a10c7955ea088036cfae9169913bb37",
+          "elevation": 10.837643942356108,
+          "at": "2026-12-31T00:12:32.230Z"
+        }
+      ],
+      "review": {
+        "observation": "Keeps Unity Court’s canopy, leaf print and grey window frames. The fresh produce stands, grocery aisles and self checkout layout are estimates."
+      }
+    },
+    "shop-windows-06/mill-road-pharmacy-350": {
+      "name": "Mill Road Pharmacy, 183 Mill Road",
+      "targets": [
+        "w133637628"
+      ],
+      "cameraBlock": "B637",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [1916.792,729.821],
+        "view": [1919.294,723.39],
+        "heading": 21.258673913126586,
+        "pitch": 0.02,
+        "vfov": 61.57185375172949,
+        "zoom": 1.2879221395902103,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 12.56997477149963
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f28de3ec33dc26754eec350d3f845f391e597735af7822b3712d65c8660c165c",
+          "elevation": 10.889974771499631,
+          "at": "2026-12-31T00:03:26.375Z"
+        },
+        {
+          "version": "after",
+          "sha256": "c09af4d3d0ef7bfe5b957db4182dc8c7a32c53c4f279bc368baf53e4b52b4c8b",
+          "elevation": 10.889974771499631,
+          "at": "2026-12-31T00:12:34.805Z"
+        }
+      ],
+      "review": {
+        "observation": "Retains the Well fascia photographed in 2020. The prescription desk, white shelving, health products and waiting chairs are inferred."
+      }
+    }
+  }
+}

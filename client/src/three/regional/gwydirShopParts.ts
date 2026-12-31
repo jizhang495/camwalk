@@ -595,8 +595,8 @@ export type Shop = {
   /** Height of the transom above the floor. */
   transom?: number
   bays: Bay[]
-  /** Without a room, display windows get opaque glass. */
-  room?: Vec2 | false
+  /** 'fitted' leaves the room to the caller and glazes the closed doors too. */
+  room?: Vec2 | 'fitted' | false
   depth?: number
   consoles?: boolean
   dentils?: boolean
@@ -612,8 +612,8 @@ export function shopfront(k: Kit, shop: Shop) {
   const [l, r] = span,
     w = r - l,
     x = (l + r) / 2
-  const room = shop.room === false ? undefined : (shop.room ?? [l + 0.04, r - 0.04])
-  if (room) {
+  const room = shop.room ?? [l + 0.04, r - 0.04]
+  if (room && room !== 'fitted') {
     const [a, b] = room,
       back = -(shop.depth ?? 1.3),
       tint = shop.back ?? '#a79b88'
@@ -710,8 +710,14 @@ export function shopfront(k: Kit, shop: Shop) {
           leaf = n / bay.door!
         for (let j = 0; j < bay.door!; j++)
           k.at((j - (bay.door! - 1) / 2) * leaf, 0, 0, 0, () => {
-            panel(k, 0, h / 2, 0.01, leaf, h, paint)
-            panel(k, 0, h * 0.6, 0.016, leaf - 0.24, h * 0.66, 'glass:#4b5a63')
+            if (room === 'fitted') {
+              k.box(0, h * 0.135, 0.01, leaf, h * 0.27, 0.026, paint)
+              k.box(0, h * 0.965, 0.01, leaf, h * 0.07, 0.026, paint)
+              k.box(0, h * 0.6, 0.016, leaf - 0.18, h * 0.66, 0.008, pane)
+            } else {
+              panel(k, 0, h / 2, 0.01, leaf, h, paint)
+              panel(k, 0, h * 0.6, 0.016, leaf - 0.24, h * 0.66, 'glass:#4b5a63')
+            }
             for (const s of [-1, 1]) k.box((s * (leaf - 0.09)) / 2, h / 2, 0.03, 0.09, h, 0.05, paint)
             k.box(0, h * 0.13, 0.026, leaf - 0.3, h * 0.17, 0.03, shade)
             k.box(
@@ -725,8 +731,10 @@ export function shopfront(k: Kit, shop: Shop) {
             )
           })
         if (top - head > 0.15) {
-          panel(k, 0, h + (top - head) / 2, 0.012, n, top - head, 'glass:#52616a')
+          panel(k, 0, h + (top - head) / 2, 0.012, n, top - head, room === 'fitted' ? pane : 'glass:#52616a')
           k.box(0, h, 0.03, n, 0.07, 0.06, paint)
+        } else if (room === 'fitted' && top > head) {
+          k.box(0, h + (top - head) / 2, 0.01, n, top - head, 0.026, paint)
         }
       })
     } else {
@@ -736,8 +744,10 @@ export function shopfront(k: Kit, shop: Shop) {
       k.box(c, (foot + sill) / 2, -0.05, n, sill - foot, 0.12, shop.riser ?? shade)
       k.box(c, sill + 0.02, -0.03, n, 0.07, 0.18, paint)
       if (room) {
-        k.box(c, sill - 0.02, -0.36, n - 0.04, 0.05, 0.5, '#9a8263')
-        k.at(c, sill, 0, 0, () => display(k, n - 0.1, h, bay.stock ?? 'bare', seed + i))
+        if (room !== 'fitted') {
+          k.box(c, sill - 0.02, -0.36, n - 0.04, 0.05, 0.5, '#9a8263')
+          k.at(c, sill, 0, 0, () => display(k, n - 0.1, h, bay.stock ?? 'bare', seed + i))
+        }
         k.box(c, sill + h / 2, -0.06, n, h, 0.008, pane)
       } else panel(k, c, sill + h / 2, -0.05, n, h, 'glass:#4a565e')
       for (let j = 1; j < cols; j++) k.box(a + (j / cols) * n, sill + h / 2, -0.035, 0.05, h, 0.07, paint)

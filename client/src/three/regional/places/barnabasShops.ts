@@ -25,9 +25,12 @@ import {
   wall,
   type Quad,
 } from '../gwydirShopParts'
+import { choMeeMarket, culinaris } from '../millBarnabasMarkets'
+import { chaiiology, curryQueen, goldenStitches, seafoodKitchen } from '../millBarnabasRooms'
 import { bedouin, bedouinSign, bedouinWindow } from '../millBedouin'
-import { cresting, fascia, millGables } from '../millGables'
+import { cresting, fasciaFrame, millGables } from '../millGables'
 import { shopRoof } from '../millParadeRoof'
+import { pane } from '../millTenisonShops'
 import type { Place } from '../placePainters'
 import { pave, sheet, stack, type P3 } from '../placeParts'
 
@@ -218,14 +221,15 @@ function dark(k: Kit, site: Feature) {
       paint: wood,
       shade: '#5e4022',
       transom: 2.1,
-      seed: 7,
+      room: 'fitted',
       consoles: false,
       bays: [
-        { at: [0.36, 2.35], stock: 'cafe', cols: 2, sill: 0.35 },
+        { at: [0.36, 2.35], cols: 2, sill: 0.35 },
         { at: [2.45, 3.45], door: 1, recess: 0.35 },
-        { at: [3.55, w - 0.36], stock: 'goods', cols: 2, sill: 0.35 },
+        { at: [3.55, w - 0.36], cols: 2, sill: 0.35 },
       ],
     })
+    k.at(w / 2, floor + 0.03, 0, 0, () => chaiiology(k, top - floor - 0.03))
     facade(k, [0, w], [top, eaves], white)
     sheet(
       k,
@@ -367,6 +371,7 @@ function bank(k: Kit, site: Feature) {
       cols: 3,
       rows: [0.7],
       frame: '#4c4038',
+      glass: pane,
       depth: 0.2,
       sill: trim,
     }))
@@ -391,14 +396,31 @@ function bank(k: Kit, site: Feature) {
       { x: w / 2, y: floor, w: 1.5, h: 3, arch: 0.75, kind: 'open', depth: 0.35, head: trim },
     ])
     k.at(w / 2, floor, -0.34, 0, () => {
-      panel(k, 0, 1.5, 0, 1.5, 3, '#4c3526')
-      panel(k, 0, 2.6, 0.012, 1.3, 0.7, 'glass:#4a5660')
+      const oak = '#4c3526'
+      // The paired leaves end at the spring of the masonry arch.
+      const p = (j: number): P3 => [
+        0.75 * Math.cos((j * Math.PI) / 10),
+        2.25 + 0.75 * Math.sin((j * Math.PI) / 10),
+        0,
+      ]
+      for (let i = 0; i < 10; i++) {
+        k.tri([0, 2.25, 0], p(i), p(i + 1), pane)
+        k.rod(...p(i), ...p(i + 1), 0.036, oak, 6)
+      }
+      k.box(0, 2.22, 0, 1.5, 0.08, 0.06, oak)
       for (const s of [-1, 1]) {
-        k.box(s * 0.35, 1.35, 0.02, 0.56, 1.4, 0.04, '#5d4230')
-        panel(k, s * 0.35, 1.5, 0.045, 0.42, 0.95, 'glass:#4a5660')
+        const x = s * 0.35
+        k.box(x, 0.5125, 0, 0.42, 1.025, 0.05, oak)
+        k.box(x, 0.67, 0.035, 0.545, 0.53, 0.03, '#5d4230')
+        k.box(x, 2.078, 0, 0.42, 0.206, 0.05, oak)
+        k.box(x, 1.5, 0.016, 0.42, 0.95, 0.008, pane)
+        k.box(s * 0.07, 1.09, 0, 0.14, 2.18, 0.05, oak)
+        k.box(s * 0.655, 1.09, 0, 0.19, 2.18, 0.067, oak)
+        k.box(s * 0.083, 1.128, 0.047, 0.03, 0.251, 0.057, 'metal:#bca47a')
       }
     })
     k.box(w / 2, floor + 0.02, 0, 1.8, 0.12, 0.6, 'stone:#b5ad9d')
+    k.at(w, floor + 0.08, 0, yawOf(p4, p5) - yawOf(p2, p4), () => culinaris(k, 3.23 - floor))
     k.box(w / 2, 3.82, 0.13, w + 0.1, 0.16, 0.34, trim)
     facade(k, [0, w], [ground, eaves], brick)
     canted(k, w / 2, {
@@ -497,11 +519,17 @@ const row104 = millGables({
   downpipe: '#45484a',
   shop(k, w) {
     const red = '#b2322c'
-    fascia(k, w, { body: '#26282a', shade: '#17191a', edge: '#5a5d5f' })
+    fasciaFrame(k, w, { body: '#26282a', shade: '#17191a', edge: '#5a5d5f' })
     cresting(k, 10, w / 21, 0.1, 3.46, 3.62, 0.47, '#26282a')
-    k.at(-1.45, 0, 0.02, 0, () => displayCase(k, 1.95, 2.7, '#3a3230', 'home', 2))
-    k.at(-0.02, 0.05, 0.02, 0, () => glazedEntrance(k, 0.88, 2.65, red, false))
-    k.at(1.45, 0, 0.02, 0, () => displayCase(k, 1.95, 2.7, red, 'shelves', 5))
+    k.at(0, 0.05, 0.2, 0, () => goldenStitches(k))
+    k.box(0, 2.721, 0.144, 4.88, 0.054, 0.259, '#26282a')
+    for (const s of [-1, 1]) {
+      k.box(s * 0.45, 1.35, 0.122, 0.072, 2.7, 0.208, red)
+      k.box(s * 2.466, 1.35, 0.144, 0.083, 2.7, 0.282, '#26282a')
+    }
+    k.at(-1.45, 0, 0.02, 0, () => displayCase(k, 1.95, 2.7, '#3a3230', 'clear', 2))
+    k.at(-0.02, 0.05, 0.02, 0, () => glazedEntrance(k, 0.88, 2.65, red, false, true))
+    k.at(1.45, 0, 0.02, 0, () => displayCase(k, 1.95, 2.7, red, 'clear', 5))
   },
 })
 function gabled(k: Kit, site: Feature) {
@@ -511,7 +539,9 @@ function gabled(k: Kit, site: Feature) {
     m4 = towards(p4, p5, 8.46)
   k.at(0, k.scope === 'building' ? 0 : terrainHeight(1447.6, 511.1) - foundationLevel(site), 0, 0, () => {
     wall(k, site, p3, p4, (w, foot) => {
-      facade(k, [0, w], [foot, 6.36], 'stock:#fffef5')
+      facade(k, [0, w], [foot, 6.36], 'stock:#fffef5', [
+        { x: w / 2, y: 0, w: 4.84, h: 2.7, kind: 'open', depth: 0.045 },
+      ])
       k.at(w / 2, 0, 0, 0, () => {
         row104.facade!(k, { a: p3, b: p4, w, h: 6.36, x: 0, z: 0, yaw: 0 })
         // The shared gable turns this slope face down, so it cannot be seen from the east.
@@ -557,13 +587,13 @@ function narrow(k: Kit, site: Feature) {
       fascia: '#1f2122',
       transom: 2.15,
       riser: '#8d7a64',
-      seed: 8,
-      back: '#8b6f57',
+      room: 'fitted',
       bays: [
         { at: [0.36, 1.36], door: 1, recess: 0.5 },
-        { at: [1.5, 4.95], stock: 'cafe', cols: 5, sill: 0.8 },
+        { at: [1.5, 4.95], cols: 5, sill: 0.8 },
       ],
     })
+    k.at(0, floor, 0, 0, () => curryQueen(k, top - floor))
     awning(k, [0.4, 4.95], 2.98, 1.1, 0.5, green)
     facade(k, [0, w], [top, eaves], gault, [
       { x: 1.35, y: 4.05, w: 0.95, h: 1.6, sill: stone, head: stone, splay: 0.12 },
@@ -646,28 +676,28 @@ function choMee(k: Kit, site: Feature) {
       shade: deep,
       dentils: true,
       riser: '#343331',
-      back: '#c3bba8',
+      room: 'fitted' as const,
     }
     shopfront(k, {
       ...shop,
       span: [0.03, 6.2],
-      seed: 1,
       bays: [
-        { at: [0.36, 2.3], stock: 'grocery', cols: 1 },
+        { at: [0.36, 2.3], cols: 1 },
         { at: [2.42, 3.92], door: 2, recess: 0.75 },
-        { at: [4.04, 5.86], stock: 'grocery', cols: 1 },
+        { at: [4.04, 5.86], cols: 1 },
       ],
     })
     shopfront(k, {
       ...shop,
       span: [6.22, w - 0.03],
-      seed: 4,
       bays: [
-        { at: [6.56, 8.7], stock: 'grocery', cols: 1 },
+        { at: [6.56, 8.7], cols: 1 },
         { at: [8.82, 9.86], door: 1, recess: 0.75 },
-        { at: [9.98, w - 0.36], stock: 'grocery', cols: 1 },
+        { at: [9.98, w - 0.36], cols: 1 },
       ],
     })
+    k.box(6.21, (foot + top) / 2, -0.074, 0.028, top - foot, 0.075, deep)
+    k.at(0, floor, 0, 0, () => choMeeMarket(k, w, top - floor))
     // Turned columns beside each entrance.
     for (const x of [2.36, 3.98, 8.76, 9.92]) {
       k.cyl(x, floor + 1.85, 0.07, 0.035, 0.05, 2.5, green, 8)
@@ -885,6 +915,7 @@ function devonshire(k: Kit, site: Feature) {
     transom: 2.2,
     consoles: false,
     ends: [false, false] as [boolean, boolean],
+    room: 'fitted' as const,
   }
   const upper = { frame: red, sill: band, head: band }
   const bands = (w: number) => {
@@ -901,13 +932,12 @@ function devonshire(k: Kit, site: Feature) {
       span: [0, w - 0.03],
       floor,
       foot,
-      seed: 2,
-      room: [0.5, w - 0.1],
       bays: [
-        { at: [0.2, 3.3], stock: 'cafe', cols: 3 },
+        { at: [0.2, 3.3], cols: 3 },
         { at: [3.6, 4.6], solid: '#7c2f2a' },
       ],
     })
+    k.at(-1.2, floor + 0.03, 0, 0, () => seafoodKitchen(k, top - floor - 0.03))
     facade(k, [0, w], [top, eaves], brick, sashes([1.3, 3.8]))
     bands(w)
     k.rod(w - 0.1, 3.6, 0.08, w - 0.1, eaves, 0.08, 0.045, iron, 6)
@@ -919,7 +949,6 @@ function devonshire(k: Kit, site: Feature) {
       span: [0, w],
       floor,
       foot,
-      room: false,
       bays: [{ at: [w / 2 - 0.55, w / 2 + 0.55], door: 2 }],
     })
     facade(k, [0, w], [top, eaves], brick, [
@@ -935,9 +964,7 @@ function devonshire(k: Kit, site: Feature) {
       span: [w - 4, w],
       floor,
       foot,
-      seed: 6,
-      room: [w - 3.9, w - 0.5],
-      bays: [{ at: [w - 3.7, w - 0.2], stock: 'cafe', cols: 3 }],
+      bays: [{ at: [w - 3.7, w - 0.2], cols: 3 }],
     })
     facade(k, [0, w - 4], [foot, top], brick, [
       { x: 1.2, y: 0.05, w: 1, h: 2.4, kind: 'door', paint: '#7c2f2a' },

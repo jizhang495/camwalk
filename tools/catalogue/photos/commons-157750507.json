@@ -1,0 +1,56 @@
+{
+  "id": "commons-157750507",
+  "url": "https://commons.wikimedia.org/wiki/File:Prince_Regent_-_geograph.org.uk_-_7199991.jpg",
+  "page": 157750507,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7199991"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2021-12-24",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "a79682b5d0dc47ebe47f61eef0170edeb2ffdee2d21561bf3e0aa0123a31f5ee",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Prince_Regent_-_geograph.org.uk_-_7199991.jpg/960px-Prince_Regent_-_geograph.org.uk_-_7199991.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "shop-windows-06/the-prince-regent-491": {
+      "name": "The Prince Regent, 91 Regent Street",
+      "targets": [
+        "w137151170"
+      ],
+      "cameraBlock": "B600-04",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The 2021 view shows the low brick frontage between taller neighbours. The cream sign hangs over the central entrance, with barred windows to either side.",
+      "camera": {
+        "pos": [628.324,450.174],
+        "view": [640.203,450.178],
+        "heading": 90.0192931315255,
+        "pitch": 0.1271,
+        "vfov": 49.48682672304269,
+        "zoom": 1.6649642999051057,
+        "viewSize": [960,641],
+        "eyeHeight": 1.68,
+        "eyeY": 8.239687443077562
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "528e1a5aabf51a79f995a69d713571b24bc868c4e2e1300d6d893a69637a8e56",
+          "elevation": 6.5596874430775625,
+          "at": "2026-12-31T00:07:12.381Z"
+        },
+        {
+          "version": "after",
+          "sha256": "838c5d98628cbea080979920492b629f92209af698b26da3e000d4d46c0a19ec",
+          "elevation": 6.5596874430775625,
+          "at": "2026-12-31T00:10:53.076Z"
+        }
+      ],
+      "review": {
+        "observation": "Three arched windows, the white sign, lanterns and projecting board follow N Chadwick’s 2021 view. The two right windows are compressed to fit the surveyed width. Moss-coloured booths, round sconces and the bar arrangement are inferred from pub photographs."
+      }
+    }
+  }
+}
