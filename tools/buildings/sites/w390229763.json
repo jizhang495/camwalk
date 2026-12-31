@@ -1,0 +1,105 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "Deafblind UK",
+      "address": "Unit 1, Orchard House, Unwin Square, Cambridge",
+      "source": "https://deafblind.org.uk/get-involved/our-shops/",
+      "windows": "The current charity shop at the west end replaces earlier Barnardo’s signage. A clothing rail, window mannequin, shelving and till suggest the opening stock. Their exact positions are estimates."
+    },
+    {
+      "name": "The Tiffin Truck",
+      "address": "Units 2 and 3, Orchard House, Unwin Square, Cambridge",
+      "source": "https://thetiffintruck.co.uk/contact.php",
+      "windows": "The contact page identifies Orchard Park. Two shop bays share the restaurant frontage. Table positions, pendant lights and counter are estimates."
+    },
+    {
+      "name": "Tesco Express",
+      "address": "Unit 4, Orchard House, Unwin Square, Cambridge",
+      "source": "https://www.tesco.com/store-locator/cambridge/unwin-square",
+      "windows": "The earlier One Stop sign in the long view has gone. Keep the broad glazed centre under the coloured panels. The produce crates, chiller, till and aisle ends are illustrative."
+    },
+    {
+      "name": "Sharman Quinney",
+      "address": "Unit 5, Orchard House, Unwin Square, Cambridge",
+      "source": "https://www.sharmanquinney.co.uk/branches/orchard-park-cambridge",
+      "windows": "In the October 2023 street view, lit rows of property cards hang behind the dark-framed glass below navy and lime panels. Desks and screens behind them are estimates."
+    },
+    {
+      "name": "Barbers@Unit6",
+      "address": "Unit 6, Orchard House, Unwin Square, Cambridge",
+      "source": "https://www.fresha.com/en-GB/a/barbers-unit6-cambridge-unit-6-unwin-square-wj1xj515",
+      "windows": "Fresha now lists this name at the former Lewis’ Barbershop. The shop image shows four chairs on black mats, ring lamps, a boarded wall, tall mirrors and an orange waiting bench. Retain the lower frosting seen from the pavement."
+    },
+    {
+      "name": "Pizza Hut Delivery",
+      "address": "Unit 7, Orchard House, Unwin Square, Cambridge",
+      "source": "https://ratings.food.gov.uk/business/1433316/pizza-hut-cambridge",
+      "windows": "The October 2023 photo shows a red counter and wall menus through the shop window, with a delivery sign projecting at right angles. Details of the work area are estimates."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/f604c22b-3784-4dbd-9236-bdb129048261",
+      "description": "Rightmove archive, 27 Orchard House, 12 October 2023 from EXIF. Use the eastern shops to locate the piers, cedar spandrels, glass balconies, cycle hoops and green bin. The barber’s trading name has since changed.",
+      "date": "2023-10-12"
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/0d9db894-e3e8-423c-bec7-36e9b6eab176",
+      "description": "Rightmove archive, 8 Orchard House, undated. Wide daylight view across the green with the two low roofs, coloured panels and stepped ends. The former shops establish openings only. Pale benches and blue posts flank the grass."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/f9f7af7c-b5fb-41b3-a43c-f4d7c73b2888",
+      "description": "Rightmove archive, 17 Orchard House, undated. Looking from beside the hotel towards the staggered western stair, glazed landings and planting."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/9175d077-4d4c-4cc0-9ec3-deff85c5013d",
+      "description": "Rightmove archive, 14 Orchard House, undated. Closer angle on the cream balcony bay, the first three shop windows and the frontage paving."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/8abd5579-a4e3-40fd-9d00-5a194c27dc5c",
+      "description": "Rightmove archive, 25 Orchard House, undated. The rear view identifies the salmon render around the communal stair, entrance hood, exposed landings and lower service wing."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6515631",
+      "description": "N Chadwick, Geograph 6515631, 15 February 2019, CC BY-SA 2.0. Dusk view for the upper roof line and paths across Unwin Square.",
+      "date": "2019-02-15",
+      "photographer": "N Chadwick"
+    },
+    {
+      "url": "https://www.fresha.com/a/lewis-barbershop-cambridge-unit-6-unwin-square-hnzczjrk",
+      "description": "Fresha, Barbers@unit6, undated. Photograph looking along the four workstations with suspended lights, a black ceiling and two doorways at the back."
+    },
+    {
+      "url": "https://ratings.food.gov.uk/business/1784027/the-tiffin-truck-cambridge",
+      "description": "Food Standards Agency entry for the current restaurant."
+    },
+    {
+      "url": "https://www.linkedin.com/posts/deafblind-uk_do-you-work-for-an-organisation-that-operates-activity-7402755005117652992-DVgq",
+      "description": "Deafblind UK announcement of the Orchard Park shop opening. Frames the expected use of the window display."
+    },
+    {
+      "url": "https://ratings.food.gov.uk/business/1784025/orchard-park-coffee-cambridge",
+      "description": "A food registration for Orchard Park Coffee also gives Unit 6. No separate shop window is established by the available photographs."
+    },
+    {
+      "url": "https://www.ubereats.com/gb/store/pizza-hut-delivery-cambridge-north/hLbRB4QLRVOXcoIEozXAZg",
+      "description": "Cambridge North Pizza Hut delivery listing corroborates the use of the east end."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4060. The last returns give roughly 11 m at the ends, shallow ridges at 12.8 m, a 15 m central ridge and a 4.2 m service roof."
+    }
+  ],
+  "issues": [
+    "The original three-storey block placed office windows across the full shopfront. Keep the brick scale and broad alignment. Use the individual balconies, raised centre, set-back corners and glazed shops from the photographs. The previous shop interior was an empty shell. No ground-floor display was in place.",
+    "All six storefronts stay closed. The estimated interiors are visible through glass. The flats and rear stairs are private. The western rear stair follows the photographed eastern one. The length of the eastern service apron beside Spindle Close, the roof transitions and exact colours are estimated.",
+    "Current business listings take precedence over older names. Shop signs follow the present names and approximate the layout. No customer details, prices, sale notices or former branding are reproduced.",
+    "Green furniture and planting are estimated from the daylight and dusk views. Keep w390229765, w390229766, w490878047, w490878048, w1524865165 and cross paths w1539770159 to w1539770164 open. Keep both service approaches w490876679 and w490876680 clear."
+  ]
+}
