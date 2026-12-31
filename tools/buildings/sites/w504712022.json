@@ -1,0 +1,28 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Chedworth Street terrace",
+      "address": "South side of Chedworth Street, Newnham, Cambridge",
+      "source": "https://www.cambridge.gov.uk/media/e2zlk1ns/south-newnham-neighbourhood-plan-street-appraisal-area-a.pdf#page=11",
+      "windows": "The left bay is painted warm grey. The door is dark blue. A pair of small rooflights sits in line with the neighbours. These are private homes."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridge.gov.uk/media/e2zlk1ns/south-newnham-neighbourhood-plan-street-appraisal-area-a.pdf#page=11",
+      "description": "South Newnham street appraisal, Area A, published in 2025. Page 11 shows the paired houses, the second bay on Grantchester Street, the rooflights and the gate and sign in the low garden wall. The text dates the replacement of the old school here to 1992."
+    }
+  ],
+  "issues": [
+    "Street and 4× checks on 31 December 2026 showed the sign and bay levels close to the appraisal. The roof occupies less of the frame. The planting was set further behind the masonry with a paler edge over the coping.",
+    "The original frontage had flat dark brickwork, wide sashes and an open lawn. The 2025 street appraisal shows the lighter brick, canted bays, red headers, low wall and mature planting of this 1992 terrace. Both doors stay closed.",
+    "The street photo crops the left side. Bay depth, the division between houses and the far rooflight position are estimates.",
+    "Roof heights follow the 2022 Environment Agency 1 m composite. The main slope is offset from the centre of the mapped footprint. The back elevation and exact colours are estimates."
+  ]
+}
