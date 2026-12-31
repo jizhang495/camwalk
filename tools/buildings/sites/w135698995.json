@@ -1,0 +1,29 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Church Street, Chesterton",
+      "source": "https://democracy.cambridge.gov.uk/Data/Environment%20Scrutiny%20Committee/20090623/Agenda/Item%2017%20-%20CHESTERTON%20CONSERVATION%20AREA%20APPRAISAL_2.pdf#page=31",
+      "windows": "The farther front rises one step behind the nearer entrance line. Estimated casements and a plain door follow the measured return in the footprint."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/Data/Environment%20Scrutiny%20Committee/20090623/Agenda/Item%2017%20-%20CHESTERTON%20CONSERVATION%20AREA%20APPRAISAL_2.pdf#page=31",
+      "description": "Cambridge City Council, Chesterton appraisal submitted in June 2009. The far left edge of figure 37 shows the white door, sloping porch roof and red brick adjoining the row of four cottages. The rest of the pair is outside the camera frame."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/5zpfllyt/chesterton-ferry-lane-conservation-area-appraisal-final-may-2022.pdf#page=21",
+      "description": "The May 2022 Chesterton and Ferry Lane appraisal, paragraph 4.4.30, identifies the four nineteenth-century cottages at 26–29 Church Street and the chimney breasts of the east gable."
+    }
+  ],
+  "issues": [
+    "This front is outside the council photograph. Only the mass and entrance projection are supported by the mapped footprint and Environment Agency profile. The neighbouring red brick, pale door, glazing and garden finish provide estimates.",
+    "The cottages next door have separate Victorian detailing. Their sash pattern and ornamental brick arches are omitted here. The private entrance remains closed."
+  ]
+}

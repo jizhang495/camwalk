@@ -30,6 +30,92 @@ export default {
     [3, 3.13, 1.885, 4],
   ],
   homes: [
+    // Stepped pair east of the nineteenth-century row. The left edge of
+    // figure 37 shows red brick and a short return over a white door.
+    // Both porches follow their own mapped projection. The windows on
+    // the hidden fronts are estimates, as is the farther door colour.
+    {
+      type: 'infill',
+      edge: [2, 4],
+      roof: 'gable',
+      eaves: 5.725,
+      ridge: 7.052,
+      wall: 'brick:#9c684d',
+      cover: 'concrete:#64544b',
+      trim: '#51463a',
+      pipe: '#333738',
+      drive: 'none',
+      paving: 'concrete',
+      garden: 'beds',
+      doorStyle: 'none',
+      door: 0.742,
+      glazing: 'plain',
+      frame: '#e9e5dc',
+      sill: '#9b6545',
+      front: {
+        eaves: 2.228,
+        ridge: 2.542,
+        roof: 'lean',
+        cover: 'plain:#69584b',
+        trim: '#403734',
+        paint: '#eeece4',
+        walls: { front: { door: 0.5 }, left: {}, right: {} },
+      },
+      lower: [[0.672, 1.899, 3]],
+      upperWindows: [
+        [0.195, 0.966, 2, 4.986, 0.814],
+        [0.675, 1.795, 3, 4.987, 1.098],
+      ],
+      homes: [
+        ['w135698998', 'R', { garden: 'hedge', leaves: '#607046' }],
+        ['w135698995', 'R'],
+      ],
+    },
+    // Nos. 26–29, east first. One sash per floor, red brick arches,
+    // a grey slate roof and two pairs of doors. See Figure 37 of the
+    // June 2009 appraisal above, and the May 2022 appraisal §4.4.30.
+    // https://www.greatercambridgeplanning.org/media/5zpfllyt/chesterton-ferry-lane-conservation-area-appraisal-final-may-2022.pdf#page=21
+    // The first blue and red doors are photographed. The other colours
+    // and the exact garden divisions are estimates.
+    {
+      type: 'plainRow',
+      edge: 2,
+      eaves: 5.525,
+      ridge: 7.442,
+      roof: 'gable',
+      depth: 7.012,
+      overhang: 0.129,
+      cover: 'slate:#656166',
+      wall: 'gault:#ac9d8d:#88786c:0.29',
+      arch: 'segment',
+      lintel: 'brick:#b16447',
+      heads: [2.177, 4.863],
+      tall: [1.575, 1.404],
+      lower: [[0.636, 0.924, 1]],
+      upperWindows: [[0.623, 0.891, 1]],
+      panes: [2, 1],
+      door: 0.731,
+      doorStyle: 'panel',
+      pipes: 'stack',
+      stackWall: 'gault:#998469',
+      stackBand: 'gault:#ae9979',
+      stackHigh: 1.048,
+      stackLong: 1.266,
+      pots: 6,
+      potColour: '#bdad94',
+      outrigger: { two: 1.827, one: 1.894, wide: 2.056 },
+      garden: 'wall',
+      gardenWall: 'gault:#96836b',
+      divider: 'hedge',
+      dividerHigh: 0.474,
+      paving: 'flags',
+      homes: [
+        ['w878027588', 'R', { paint: '#283e61', loft: ['light'], roofLights: [0.285], leaves: '#726a51' }],
+        ['w878027589', 'L', { paint: '#944135', garden: 'beds' }],
+        ['w878027590', 'R', { paint: '#33465d', garden: 'hedge', leaves: '#455733' }],
+        ['w135699013', 'L', { paint: '#384c38', garden: 'privet' }],
+      ],
+    },
     {
       type: 'redArchRow',
       edge: 2,
