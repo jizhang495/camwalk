@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "65 Carisbrooke Road",
+      "address": "65 Carisbrooke Road, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/bb2bfc26-f38a-4955-bbe6-3659431ee509",
+      "windows": "The 2025 listing shows a light ground floor with a white half-glazed door and terracotta hanging tiles. The exposed end pier and shared gutter separate this frontage from the darker No. 63. Timber panels turn with the public path."
+    },
+    {
+      "name": "Cambridge City Council, tree works order 02225, page 17",
+      "source": "https://www.cambridge.gov.uk/media/sqjbrirj/tree-work-schedule-2225-compressed.pdf#page=17",
+      "windows": "The broad tree to the right of the end house in the 2025 photo corresponds to the Norway maple recorded beside No. 63. Its estimated trunk lies clear of the turn in w932155229."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "A section through the centre of the outline peaks at about 7.1 m. Treat the roof as continuous with w906588817."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The angled boundary has been shortened to preserve clearance on w932155231 and w119563851. Rear window sizes and roof finish are estimated."
+  ]
+}

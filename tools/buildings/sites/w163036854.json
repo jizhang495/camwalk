@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "32 Carisbrooke Road",
+      "address": "32 Carisbrooke Road, Cambridge",
+      "source": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/Ev-Z4pNTEvQQ6EOCypHG0JRviF8/Brochure/%5B0%5D/MIHLEPacckWvpI1uLRmErw.pdf#page=1",
+      "windows": "No. 32 is legible on the left brick pier in the Cheffins brochure. A white fanlight door, small high light and wide three-part window sit below a lower tiled slope. The timber upper wall has two separate lights. The flat garage is set back beside the adjoining one at No. 34."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Crest near 7.2 m, rear slope stepping down after about 6 m in the inner section. The party line and roof profiles agree with the adjoining No. 30."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The brochure is undated. The small lower rooflight, wall lantern and planting are simplified. The conservatory footprint follows the written description with estimated dimensions."
+  ]
+}

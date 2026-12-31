@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "22 Belmore Close",
+      "address": "22 Belmore Close, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/e65ae6e3-f079-4e47-9c2a-7bd08c74d59c",
+      "windows": "The archive photograph shows a pale boarded upper storey, a broad lower window beside two sheltered entrances, buff brick divisions and a white picket boundary. The terrace faces Warwick Road."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The TL4060 section carries the crest at about 7.2 m. A low continuation near 2.5 m above ground suggests a rear addition."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Only the older 2008 listing is available for the exact frontage. The paired entrance screen is simplified to brick returns to leave both approaches passable. Recent joinery and garden changes are unknown."
+  ]
+}

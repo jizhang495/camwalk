@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "20 Belmore Close",
+      "address": "20 Belmore Close, Cambridge",
+      "source": "https://www.rightmove.co.uk/properties/88245123",
+      "windows": "Hockeys, May 2026 listing of an end house elsewhere on Belmore Close. A single-storey flat-topped projection stands before a higher tiled ridge. The broad windows and brick division at the end follow that precedent."
+    },
+    {
+      "name": "Published floor plan",
+      "source": "https://www.rightmove.co.uk/house-prices/details/e65ae6e3-f079-4e47-9c2a-7bd08c74d59c",
+      "windows": "White boarding on adjacent homes in the older frontage view of No. 22 guides the colour on the main wall."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The return in the outline projects about 2.2 m toward Warwick Road. Low readings over that part precede the principal rise to about 7.2 m, on the same line as w906588789."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The photograph is a local precedent. The precise front finish, door arrangement, hedge and rear openings are inferred."
+  ]
+}

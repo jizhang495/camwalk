@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "21 Belmore Close",
+      "address": "21 Belmore Close, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/e65ae6e3-f079-4e47-9c2a-7bd08c74d59c",
+      "windows": "Right of No. 22 in the archival view. White boarding and a broad casement return to the brick pier. Both entrances stand beneath the same low flat cover."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The peak is about 7.2 m above ground with a shallow roof falling to both sides. It lines up with the next two houses."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The older photograph establishes the arrangement. The canopy returns, glazing pattern and planting are estimates. The shared screen is simplified to leave both doors clear."
+  ]
+}

@@ -21,6 +21,121 @@ export default {
     [6, 1, 11, 'lamp'],
   ],
   homes: [
+    // Carisbrooke Road 61–65 face the footpaths beside Warwick Road.
+    // The 2023 and 2025 listing photos show red tile hanging behind deep
+    // warm brick piers, small top lights and timber fences at the paths.
+    // https://www.rightmove.co.uk/house-prices/details/a6c9a3cd-846e-4876-b788-ec21ac258702
+    // https://www.rightmove.co.uk/house-prices/details/bb2bfc26-f38a-4955-bbe6-3659431ee509
+    {
+      type: 'lowSemi',
+      edge: 3,
+      eaves: 5.5,
+      ridge: 7.23,
+      cover: 'concrete:#554c42',
+      crest: '#6a6153',
+      gutter: '#d7d4c8',
+      trim: '#e9e5da',
+      wall: 'brick:#b68460',
+      sides: 'brick:#9c5842',
+      patches: [
+        [0.497, 4.13, 2.49, 5.44, 'tile:#964132'],
+        [0.053, 0.55, 0.06, 5.44, 'brick:#8e4838'],
+        [0.953, 0.49, 0.06, 5.44, 'brick:#8e4838'],
+      ],
+      glazing: 'mixed',
+      porch: 'none',
+      doorStyle: 'half',
+      door: 1.12,
+      drive: 'none',
+      paving: 'flags',
+      garden: 'fence',
+      divider: 'fence',
+      dividerHigh: 1.23,
+      plot: 4.48,
+      lower: [[0.692, 2.28, 3, 2.21, 1.18]],
+      upperWindows: [
+        [0.245, 1.16, 1, 4.94, 1.05],
+        [0.745, 1.67, 2, 4.94, 1.12],
+      ],
+      stack: 'left',
+      stackWall: 'brick:#8d5844',
+      stackHigh: 0.65,
+      pots: 1,
+      homes: [
+        ['w906588818', 'R', { paint: '#413839', garden: 'hedge', cover: 'concrete:#80654b' }],
+        [
+          'w906588817',
+          'L',
+          {
+            paint: '#473733',
+            doorStyle: 'panel',
+            garden: 'open',
+            fences: [
+              ['fence', [1.98, -2.08], [5.16, -2.08], 1.04, '#78634f'],
+              ['fence', [5.16, -2.08], [5.16, -0.84], 1.11, '#78634f'],
+            ],
+          },
+        ],
+        [
+          'w906588816',
+          'L',
+          {
+            paint: '#e9e7dd',
+            wall: 'brick:#ceaa83',
+            // The footpath w932155231 turns at w119563851. Cut across
+            // the corner of the garden and leave the public fork open.
+            fences: [
+              ['fence', [1.98, -2.06], [2.47, -2.06], 1.12, '#725948'],
+              ['fence', [2.47, -2.06], [4.76, -0.46], 1.12, '#725948'],
+            ],
+            patches: [
+              [0.498, 4.17, 2.49, 5.44, 'tile:#aa4b35'],
+              [0.053, 0.55, 0.06, 5.44, 'brick:#925340'],
+              [0.953, 0.49, 0.06, 5.44, 'brick:#925340'],
+            ],
+            flank: 'fence',
+            plot: 2.54,
+          },
+        ],
+      ],
+    },
+    // Nos. 22 and 23 continue the white boarding of Belmore Close 20–21
+    // on w1069421948. The entrances of 21 and 22 share a flat canopy.
+    // https://www.rightmove.co.uk/house-prices/details/e65ae6e3-f079-4e47-9c2a-7bd08c74d59c
+    {
+      type: 'lowSemi',
+      edge: 3,
+      eaves: 5.41,
+      ridge: 7.24,
+      cover: 'concrete:#61594d',
+      wall: 'brick:#9f7a56',
+      gutter: '#d5d1c9',
+      trim: '#dedcd4',
+      patches: [[0.51, 4.79, 2.56, 5.37, 'board:#dcded8']],
+      glazing: 'mixed',
+      porch: 'hood',
+      porchSize: [4.64, 1.56],
+      porchShared: true,
+      porchFoot: 'far',
+      door: 1.01,
+      lower: [[0.667, 2.39, 3, 2.26, 1.31]],
+      upperWindows: [
+        [0.221, 1.31, 2],
+        [0.682, 1.91, 2],
+      ],
+      garden: 'picket',
+      divider: 'hedge',
+      drive: 'none',
+      paving: 'concrete',
+      homes: [
+        [
+          'w906588790',
+          'R',
+          { paint: '#404f52', stack: 'far', pots: 2, add: [{ at: [0.13, 5.21, 8.7, 11.47], wing: 2.56 }] },
+        ],
+        ['w906588788', 'L', { paint: '#e3e4de', leaves: '#52613b', garden: 'hedge', porchSize: [1.98, 1.23] }],
+      ],
+    },
     // The school bungalow faces the independent service drive rather
     // than presenting a second public entrance on Carisbrooke Road.
     {

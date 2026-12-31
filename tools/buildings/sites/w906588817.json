@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "63 Carisbrooke Road",
+      "address": "63 Carisbrooke Road, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/a6c9a3cd-846e-4876-b788-ec21ac258702",
+      "windows": "The 2023 listing view shows a dark door on the left, a broad three-light window beside it, red hanging tiles between darker brick piers and two smaller windows above. A paved path passes through a timber front boundary."
+    },
+    {
+      "name": "Cambridge City Council, tree works order 02225, page 17",
+      "source": "https://www.cambridge.gov.uk/media/sqjbrirj/tree-work-schedule-2225-compressed.pdf#page=17",
+      "windows": "The schedule lists a Norway maple beside No. 63. A separate TL4060 first-return crown rises to 8.71 m on this green. The position and spread of the trunk are estimated from the crown and the view of No. 65."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The north-east end of the terrace rises to about 7.2 m. The shared ridge follows the long line through Nos. 61–65, perpendicular to the party walls."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The temporary property board has been omitted. Garden lengths follow the mapped footpaths near Warwick Road. Rear materials and exact fence ends are estimated."
+  ]
+}

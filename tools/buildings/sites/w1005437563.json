@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Eastern entrance wing on Carisbrooke Road",
+      "source": "https://www.onthemarket.com/details/15723103/",
+      "windows": "Hockeys shows a two-storey projecting bay with a tiled panel and dark horizontal boarding above brickwork. The side entrance has a separate low pitched roof. The two returns meet w1005437548 and w1005437549."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The main roof reaches about 7.2 m above ground in the TL4060 returns. A low secondary volume corresponds to the short side projection on the outline."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The bay depth, upper return and rear glazing are estimates. The planted strip and screen near the door are not surveyed."
+  ]
+}

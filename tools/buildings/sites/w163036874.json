@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "36 Carisbrooke Road",
+      "address": "36 Carisbrooke Road, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/1af5de76-0eba-4bfb-a81d-0f88d5db27a7",
+      "windows": "The January 2023 archive at No. 40 shows the left-handed plan. The lower slope and wide dormer join across the party wall to the right of the door."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The inner slope rises to 7.1 m, agreeing with the 7.1–7.5 m ridge next door. Lower returns on the end are partly screened."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "No direct view of this particular door was found. The garden boundary, door trim, living-room projection and window widths are inferred from Nos. 38 and 40."
+  ]
+}

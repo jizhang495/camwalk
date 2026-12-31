@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Carisbrooke Road, return on the north side of the shared path",
+      "source": "https://www.onthemarket.com/details/15723103/",
+      "windows": "The entrance on this gable faces w1005437561 across the branch of w1005437554 and w1005437555. Use the two-storey boarded and tile-hung bay visible in the nearby Hockeys image."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The crest reaches 7.2 m on the inner section. The lower returns lie against the entrance wing shown in plan."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "A neighbouring maisonette supplies the cladding, return door type and small lights. The exact window spacing and rear projection are estimates."
+  ]
+}

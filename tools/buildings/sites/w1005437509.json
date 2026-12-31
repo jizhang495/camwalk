@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "South gable on Chatsworth Avenue",
+      "source": "https://www.onthemarket.com/details/16757992/",
+      "windows": "The opposite half of the Cheffins pair. Openings follow the pale panel rhythm on the first half, in reverse. The side doors face w1005437496 and w1005437497."
+    },
+    {
+      "name": "Chatsworth Avenue, approach to No. 4 in the July 2026 archive",
+      "source": "https://www.rightmove.co.uk/house-prices/details/d1058b2c-f420-4891-9d81-3737ba2a0361",
+      "windows": "This end of the paired façade lies behind a hedge at left in the image. The small two-light casement sits at the outer corner beyond the wide window and the pale panel."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The catalogue does not carry a height fit for this half. TL4060 still shows the ridge near 7.6 m across the shared wall, continuing that of w1005437508."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Canopies, door colours and the openings on the less visible south gable are inferred from the north gable."
+  ]
+}

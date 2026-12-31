@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Carisbrooke Road, north end of the upper maisonettes",
+      "source": "https://www.onthemarket.com/details/15723103/",
+      "windows": "The mapped double entrance return beside w1005437557 and w1005437558 repeats the low tiled gable shown by Hockeys farther south. Broad square bays and dark boards follow that street pattern."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Both main cuts reach about 7.2–7.4 m. A single ridge spans the front and continues to w1005437560."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The reference is a related pair, with orientation set by the paths. Window divisions, tint and rear elevations are inferred."
+  ]
+}
