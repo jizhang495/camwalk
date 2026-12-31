@@ -4,7 +4,7 @@ import { region } from '../../client/src/geo/region'
 import type { Kit } from '../../client/src/three/kit'
 import { coat, type Point } from '../../client/src/three/regional/homeFinish'
 import { paintBay, paintWindow, type Hole } from '../../client/src/three/regional/homeFronts'
-import { frontBays, homeSolids, planHomes, toWorld } from '../../client/src/three/regional/homePlan'
+import { endBays, frontBays, homeSolids, planHomes, toWorld } from '../../client/src/three/regional/homePlan'
 import { homeTypes, type HomeChange } from '../../client/src/three/regional/homeTypes'
 import { paintRoof } from '../../client/src/three/regional/homeRoof'
 import { bayHeads, openings } from '../../client/src/three/regional/suburbanHome'
@@ -102,6 +102,34 @@ test('A garage door takes its own colour and leaves the front door alone', () =>
     [undefined, undefined],
     ['garage', '#7a5238'],
   ])
+})
+
+test('A front wing carries its own bay, with a solid under the glass and a clear approach beside it', () => {
+  const [home] = planHomes([
+    {
+      way: region.roads.find((f) => f.id === 'w37632869')!,
+      row: {
+        type: 'wingPair',
+        edge: [5, 1],
+        front: {
+          eaves: 5.3,
+          ridge: 7.2,
+          roof: 'hip',
+          walls: { front: { bay: { shape: 'bow', wide: 2.4, out: 0.6 }, lower: [[0.5, 1.2]] } },
+        },
+        garden: 'none',
+        homes: [['w165622092', 'R']],
+      },
+    },
+  ])
+  const [{ edge, bay }] = endBays(home)
+  const wing = home.wings.find((w) => w.edges.includes(edge))!
+  assert.deepEqual(openings(home, wing, edge), [])
+  const solids = homeSolids(home)
+  const blocked = (u: number) =>
+    solids.some((s) => occupies(...toWorld(home.frame, [u, edge.p[1] - 0.31]), s, 0.01))
+  assert.ok(blocked(edge.p[0] + bay.centre))
+  assert.ok(!blocked(home.door))
 })
 
 test('A squared outline with a rear wing and an added part is guarded once a piece', () => {

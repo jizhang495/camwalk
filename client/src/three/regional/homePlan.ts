@@ -1399,16 +1399,21 @@ export const longest = (block: Block, face: Edge['face']) => {
   const long = ({ p, q }: Edge) => Math.hypot(q[0] - p[0], q[1] - p[1])
   return block.edges.filter((e) => e.face === face).sort((a, b) => long(b) - long(a))[0] as Edge | undefined
 }
-/** Bays on the end walls and the rear wall, each with its centre along that wall. */
-export const endBays = ({ options, main }: HomePlan): { edge: Edge; bay: PlacedBay }[] =>
-  (['left', 'right', 'rear'] as const).flatMap((face) => {
-    const bay = options.walls?.[face]?.bay,
-      edge = longest(main, face)
-    if (!bay || !edge) return []
-    const long = Math.hypot(edge.q[0] - edge.p[0], edge.q[1] - edge.p[1])
-    const whole = fullBay(options.bay, bay)
-    return [{ edge, bay: { ...whole, centre: (whole.at ?? 0.5) * long } }]
-  })
+/** A named wall's bay is measured along that wall, including on a projecting front wing. */
+export function endBays({ options, main, wings }: HomePlan) {
+  const bays: { edge: Edge; bay: PlacedBay; eaves?: number }[] = []
+  function add(block: Block, face: Edge['face'], bay?: Partial<Bay>) {
+    if (!bay) return
+    const edge = longest(block, face)
+    if (!edge) return
+    const whole = fullBay(block === main ? options.bay : undefined, bay)
+    const centre = (whole.at ?? 0.5) * lengthOf(edge)
+    bays.push({ edge, bay: { ...whole, centre }, eaves: block.wing?.eaves })
+  }
+  for (const face of ['left', 'right', 'rear'] as const) add(main, face, options.walls?.[face]?.bay)
+  for (const part of wings) if (part.place === 'front') add(part, 'front', part.wing?.walls?.front?.bay)
+  return bays
+}
 
 export const lengthOf = ({ p, q }: Pick<Edge, 'p' | 'q'>) => Math.hypot(q[0] - p[0], q[1] - p[1])
 /** Something stands against this part of the wall. X runs along the edge. */
@@ -2037,13 +2042,13 @@ export function homeSolids(p: HomePlan) {
       2.6
     )
   )
-  for (const { edge, bay } of endBays(p)) {
+  for (const [i, { edge, bay }] of endBays(p).entries()) {
     const { p: a, q: b } = edge
     const long = Math.hypot(b[0] - a[0], b[1] - a[1])
     const du = (b[0] - a[0]) / long,
       dv = (b[1] - a[1]) / long
     guard(
-      'bay-' + edge.face,
+      edge.face === 'front' ? 'bay-wing-' + i : 'bay-' + edge.face,
       bayRing(bay, bay.centre).map(([t, out]): Vec2 => [a[0] + t * du + out * dv, a[1] + t * dv - out * du]),
       2.6
     )

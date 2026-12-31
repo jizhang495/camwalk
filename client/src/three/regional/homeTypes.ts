@@ -77,7 +77,7 @@ export type WallPlan = {
   gable?: Window[]
   /** Centre of a door. */
   door?: number
-  /** Bay on an end wall or the rear wall of the main block, centred at `at`. It cannot have a gable. */
+  /** Bay on a main end or rear wall, or the front of a projecting wing. Centred at `at`, without a gable. */
   bay?: Partial<Bay>
   /** White name board: lettering, centre along the wall, height of its middle, width and ink. */
   board?: [text: string, at: number, y: number, wide: number, ink: Hex]

@@ -180,7 +180,7 @@ export function openings(plan: HomePlan, block: Block, edge: Edge, inStreet = tr
   }
   // Openings named in the street file take the place of the usual ones.
   const planned = (about: WallPlan, upper: number) => {
-    const bay = block === plan.main && endBays(plan).find((e) => e.edge === edge)?.bay
+    const bay = about.bay && endBays(plan).find((e) => e.edge === edge)?.bay
     const behind = (x: number, wd: number, floor: number) =>
       bay && bay.storeys >= floor && Math.abs(x - bay.centre) < (wd + bay.wide - 0.1) / 2
     if (about.door !== undefined) {
@@ -1075,11 +1075,12 @@ export function paintHome(k: Kit, plan: HomePlan, distant = false, customWall?: 
     for (const bay of frontBays(plan))
       if (!terraceBay(k, plan, bay, ground, bayHeads(plan, bay)))
         paintBay(k, plan, bay, ground, bayHeads(plan, bay))
-    for (const { edge, bay } of endBays(plan))
+    for (const { edge, bay, eaves: wingEaves } of endBays(plan))
       alongEdge(k, edge.p, edge.q, () => {
-        const heads = bayHeads(plan, bay)
-        if (edge.face !== 'rear' || !terraceBay(k, plan, bay, ground, heads))
-          paintBay(k, plan, bay, ground, heads)
+        const home = wingEaves === undefined ? plan : { ...plan, eaves: wingEaves }
+        const heads = bayHeads(home, bay)
+        if (edge.face !== 'rear' || !terraceBay(k, home, bay, ground, heads))
+          paintBay(k, home, bay, ground, heads)
       })
     paintStacks(k, plan)
     if (!far) paintPipes(k, plan, eaves)
