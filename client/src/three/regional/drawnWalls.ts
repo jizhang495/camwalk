@@ -7,16 +7,26 @@ import { region } from '../../geo/region'
 import type { OpenFloor } from './homePlan'
 import { arburyCourtWalls } from './arburyCourtPlan'
 import { blueBallWalls } from './blueBallPlan'
+import { cavendishMoleWalls } from './cavendishMole'
+import { chestertonWmcWalls } from './chestertonWmcPlan'
 import { greenDragonWalls } from './greenDragonPlan'
 import { hardwickWalls } from './hardwickPlan'
+import { broadwayWalls } from './places/plans/broadwayCottages'
+import { centralPassage } from './places/plans/centralAvenue'
 import { chedworthWallRings } from './places/plans/chedworthWall'
+import { clubCourtPassage, clubCourtShop, clubCourtTerrace } from './places/plans/chestertonClubCourt'
 import { grantchesterBaysWalls } from './places/plans/grantchesterBays'
+import { grantchesterWestWalls } from './places/plans/grantchesterWest'
 import { gardenWalls } from './places/plans/grantchesterGardens'
 import { hardwickTerraceWalls } from './places/plans/hardwickTerrace'
 import { hardwickWestWalls } from './places/plans/hardwickWest'
 import { marmaladePassage } from './places/plans/marmaladeLane'
 import { mertonNorthWalls } from './places/plans/mertonNorth'
+import { daisyWalls } from './places/plans/mertonSouth'
+import { coopWalls } from './places/plans/newnhamCoop'
 import { orchardRoom } from './places/plans/orchardTeaGarden'
+import { pearlPassage } from './places/plans/pearlClose'
+import { rosehipPassage } from './places/plans/rosehipRoad'
 import { waitroseWalls } from './places/plans/waitrose'
 import { bankCornerWalls, bankGableWalls } from './places/plans/waterStreetBank'
 import { redLionWalls } from './redLionPlan'
@@ -42,12 +52,24 @@ type Walls = {
 }
 const walls: Record<string, Walls> = {
   ...hardwickWalls,
+  ...broadwayWalls,
   ...chedworthWallRings,
   ...grantchesterBaysWalls,
+  ...grantchesterWestWalls,
   ...gardenWalls,
   ...hardwickWestWalls,
   w174759673: hardwickTerraceWalls,
   w174759668: mertonNorthWalls,
+  w175664018: daisyWalls,
+  w174752196: coopWalls,
+  w172294727: cavendishMoleWalls,
+  w135762171: chestertonWmcWalls,
+  w135762174: clubCourtPassage,
+  w135762183: clubCourtTerrace,
+  w135762179: clubCourtShop,
+  w135700039: pearlPassage,
+  w206134441: rosehipPassage,
+  w205900168: centralPassage,
   w668066608: marmaladePassage,
   w135978729: bankCornerWalls,
   w135978718: bankGableWalls,
