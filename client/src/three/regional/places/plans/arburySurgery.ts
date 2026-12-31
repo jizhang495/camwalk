@@ -69,13 +69,13 @@ type Solid = NonNullable<PlacePlan['solids']>[number]
 const obstacles = guards(yard)
 export default {
   bounds: [709, -2452, 748, -2403],
-  // The enclosed western garden is part of the mapped solid. The
-  // tree group follows the EA TL4560 first returns above that corner.
+  // The western enclosure is part of the mapped surgery. Keep stems
+  // on the verge under the EA TL4560 crowns that overhang its wall.
   trees: [
-    [...at(-12.78, 7.613), 4.638, 4.264],
-    [...at(-9.181, 5.137), 4.531, 3.544],
-    [...at(-5.787, 9.459), 5.813, 4.813],
-    [...at(-6.531, 5.768), 5.224, 3.834],
+    [...at(-14.936, 8.22), 4.198, 4.264],
+    [...at(-13.651, 5.35), 4.876, 4.123],
+    [...at(-10.048, 3.207), 4.084, 3.544],
+    [...at(-5.884, 4.219), 5.323, 4.813],
     [...at(26.623, -2.067), 8.946, 8.448],
     [...at(32.948, -3.029), 5.319, 3.647],
   ],
