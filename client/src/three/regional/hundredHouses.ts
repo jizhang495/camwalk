@@ -38,8 +38,8 @@ export function bay(k: Kit) {
     const screen = (w: number, n: number) => {
       for (let i = 0; i < n; i++) {
         const x = w * ((i + 0.5) / n - 0.5)
-        k.box(x, 1.348, -0.039, w / n, 2.132, 0.022, i % 2 ? '#a5b3ad' : '#adb7b7')
-        k.box(x, 1.348, 0, w / n, 2.165, 0.015, 'plateGlass:#759295')
+        k.box(x, 1.348, -0.039, w / n, 2.132, 0.022, i % 2 ? '#778584' : '#7c888d')
+        k.box(x, 1.348, 0, w / n, 2.165, 0.015, 'plateGlass:#617780')
       }
       for (let i = 0; i <= n; i++) k.box(w * (i / n - 0.5), 1.348, 0.013, 0.075, 2.174, 0.086, frame)
       for (const y of [0.252, 2.422]) k.box(0, y, 0.015, w + 0.09, 0.071, 0.09, frame)

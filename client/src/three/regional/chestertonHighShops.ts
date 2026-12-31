@@ -26,8 +26,10 @@ function cooler(k: Kit) {
     for (let j = 0; j < 5; j++) {
       const x = (j - 2) * 0.147
       const h = i > 2 ? 0.261 : 0.178
-      k.box(x, y + 0.014 + h / 2, 0.412, 0.126, h, 0.103, cans[(j + i * 3) % cans.length])
-      panel(k, x, y + h * 0.64, 0.466, 0.088, 0.036, cream)
+      const tint = cans[(j + i * 3) % cans.length]
+      k.cyl(x, y + 0.014 + h / 2, 0.412, 0.054, 0.059, h, tint, 6)
+      k.cyl(x, y + h + 0.021, 0.412, 0.044, 0.051, 0.014, steel, 6)
+      panel(k, x, y + h * 0.64, 0.47, 0.072, 0.033, cream)
     }
   }
   k.box(0, 1.04, 0.497, 0.847, 1.725, 0.008, glass)
@@ -61,16 +63,23 @@ const smallFry: ShopRoom = (k, w, h, door, opening) => {
   const right = corner + opening
   const depth = 5.818
   lining(k, w - 0.117, h, depth, 'paintedStock:#e2c88e', '#8e8170')
+  // The left wall is the exposed end of the building. Bring the
+  // painted lining in beyond the return of the outside brick.
+  k.box(left + 0.118, h / 2, -depth / 2, 0.121, h, depth, 'paintedStock:#e3c994')
   k.sign(0, h + 0.316, 0.319, 2.962, 0.44, 'SMALL FRY', 'transparent', cream, 0, { border: false })
   k.at((left + corner) / 2, 0, 0.291, 0, () => fryWindow(k, corner - left, h))
-  k.at(corner, 0, -0.208, Math.PI / 2, () => {
-    fryWindow(k, 0.998, h)
+  k.at(corner, 0, -0.307, Math.PI / 2, () => {
+    fryWindow(k, 1.196, h)
     k.sign(0, 1.941, 0.009, 0.681, 0.105, 'SMALL FRY', 'transparent', '#af392d', 0, { border: false })
     panel(k, 0, 1.881, 0.012, 0.672, 0.005, '#af392d')
   })
-  k.at(corner + opening / 2, 0, -0.793, 0, () => glazedEntrance(k, opening, h, ink, false, true))
+  k.box(corner, 0.916, 0.291, 0.092, 0.053, 0.092, ink)
+  k.box(corner, 0.947, 0.291, 0.081, 0.018, 0.081, 'weatheredOak:#757a79')
+  k.box(corner, 0.725, 0.291, 0.045, 0.068, 0.046, ink)
+  k.box(corner, (h + 0.942) / 2, 0.291, 0.061, h - 0.942, 0.059, ink)
+  k.at(corner + opening / 2, 0, -0.991, 0, () => glazedEntrance(k, opening, h, ink, false, true))
   k.box((left - w / 2) / 2, h / 2, 0.121, 0.143, h, 0.384, ink)
-  k.box((right + w / 2) / 2, h / 2, -0.24, w / 2 - right, h, 1.084, ink)
+  k.box((right + w / 2) / 2, h / 2, -0.339, w / 2 - right, h, 1.282, ink)
   k.box(0, -0.044, 0.139, w, 0.071, 0.307, 'stone:#ac9d83')
   k.box(0, h - 0.023, 0.131, w, 0.047, 0.323, ink)
   k.box(0, h - 0.077, -depth / 2, 0.219, 0.154, depth, '#a5907f')
@@ -79,6 +88,24 @@ const smallFry: ShopRoom = (k, w, h, door, opening) => {
   k.at(left + 0.095, 0, -3.259, Math.PI / 2, () => {
     k.box(0, 0.481, 0.339, 2.853, 0.962, 0.673, steel)
     k.box(0, 1.017, 0.41, 2.616, 0.088, 0.675, '#855429')
+    for (const x of [-0.95, -0.318, 0.318, 0.95]) {
+      k.box(x, 1.081, 0.477, 0.598, 0.049, 0.401, steel)
+      for (let j = -1; j <= 1; j++) {
+        const height = j ? 0.075 : 0.114
+        k.box(
+          x + 0.132 * j,
+          1.1 + height / 2,
+          0.529,
+          0.151,
+          height,
+          0.218,
+          j ? '#cc8639' : '#e9ab49',
+          0,
+          j * 0.17
+        )
+      }
+    }
+    for (const x of [-1.305, 0, 1.305]) k.box(x, 1.296, 0.719, 0.024, 0.521, 0.024, steel, -0.309)
     k.box(0, 1.296, 0.719, 2.639, 0.52, 0.009, glass, -0.309)
     k.box(0, 1.565, 0.336, 2.768, 0.076, 0.662, steel)
     k.box(0, 1.517, 0.556, 2.702, 0.012, 0.071, 'light:#ffce7a')
@@ -95,10 +122,17 @@ const smallFry: ShopRoom = (k, w, h, door, opening) => {
     }
   })
   k.at(1.783, 0, -5.366, 0, () => cooler(k))
-  k.box(-1.161, 1.068, -5.736, 1.279, 2.136, 0.063, '#473930')
+  k.box(-1.161, 1.068, -5.736, 1.279, 2.136, 0.063, '#463931')
+  panel(k, -1.161, 1.578, -5.699, 1.124, 0.952, 'glass:#414748')
+  k.box(-1.161, 1.067, -5.641, 1.265, 0.043, 0.162, steel)
+  k.box(-0.881, 0.594, -5.679, 0.216, 0.04, 0.068, steel)
   k.at(0.274, h - 0.4, -5.741, 0, () => {
     k.cyl(0, 0, 0, 0.205, 0.205, 0.06, steel, 20, Math.PI / 2)
     k.cyl(0, 0, 0.034, 0.187, 0.187, 0.015, cream, 20, Math.PI / 2)
+    for (let i = 0; i < 12; i++) {
+      const t = (i * Math.PI) / 6
+      k.box(0.159 * Math.cos(t), 0.159 * Math.sin(t), 0.044, 0.023, 0.008, 0.004, ink, 0, 0, t)
+    }
     k.box(0.052, -0.036, 0.047, 0.151, 0.013, 0.009, ink, 0, 0, -0.601)
     k.box(0.026, 0.036, 0.047, 0.011, 0.099, 0.009, ink, 0, 0, -0.62)
   })

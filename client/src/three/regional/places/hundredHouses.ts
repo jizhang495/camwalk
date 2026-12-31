@@ -67,10 +67,27 @@ export default {
       'flags:#b59d87'
     )
     along(k, west, 2.816, (w) => hoops(k, w))
+    // A narrow band of pale setts separates the looped ironwork from
+    // the drive. Run under the entrance paving and the raised footway.
+    pave(
+      k,
+      [
+        at(-7.543, -18.441),
+        at(-6.473, -18.441),
+        at(-6.473, 0.953),
+        at(-4.682, 1.453),
+        at(11.161, 2.172),
+        at(11.126, 3.176),
+        at(-6.314, 2.442),
+        at(-7.543, 1.781),
+      ],
+      -0.018,
+      'setts:#ded2ba'
+    )
     yield
     along(k, front, 2.693, (w) => hoops(k, w))
     for (const p of sign) stand(k, p, yaw, () => k.box(0, 0.933, 0, 0.055, 1.934, 0.068, iron))
-    stand(k, at(-3.924, 1.465), yaw - 0.044, () => {
+    stand(k, at(-3.924, 1.465), yaw - 0.432, () => {
       for (const a of [0, Math.PI])
         k.at(0, 1.849, 0, a, () => {
           oval(k, 0, 0, 0.038, 1.484, 0.913, iron)
