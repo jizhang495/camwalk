@@ -1,0 +1,19 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Church Farm Offices",
+      "source": "https://www.trumpingtongroup.com/property/commercial/church-farm-offices-maris-lane-trumpington-cambridgeshire-cb",
+      "windows": "The court view shows white-framed lights on the red brick lower wall and dormers in the tiled mansard. An open recess shelters the end entrance."
+    }
+  ],
+  "issues": [
+    "The 2010 conservation appraisal describes a 1979 red brick mansard on the street edge as Enterprise House. That name appears on a different footprint in the December 2026 map. The Environment Agency survey and the estate’s Church Farm letting image support the roof form and long narrow range here. https://www.greatercambridgeplanning.org/media/zw0ljwfy/trumpington-conservation-area-appraisal.pdf#page=23",
+    "The 2026 marketing image carries a sparkle mark and may be retouched. The porch depths, street elevation and bay spacing are estimates. No business signs or public access have been inferred."
+  ]
+}
