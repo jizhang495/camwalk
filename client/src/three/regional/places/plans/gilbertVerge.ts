@@ -20,7 +20,7 @@ export default {
   ways,
   unraised: ways,
   mouths: { w4072511: lane, w4072331: lane, w4072327: lane, w4076011: lane, w4076005: lane },
-  bounds: [-166, -1962, -125, -1940],
+  bounds: [-166, -1961, -130, -1941],
   solids: [
     ['vent', post(vent, 0.4), 10.27],
     ['south-lamp', post(south, 0.18), 7.8],

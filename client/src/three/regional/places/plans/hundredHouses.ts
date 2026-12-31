@@ -16,7 +16,7 @@ export const columns = [5.59, 9.855, 14.12, 18.385]
 export const office = { from: 5.43, to: 18.56, out: 1.875 }
 type Solid = NonNullable<PlacePlan['solids']>[number]
 export default {
-  bounds: [1492, -1625, 1521, -1597],
+  bounds: [1494, -1617, 1521, -1597],
   walls: [
     ['west', west, 0.076, 1.033],
     ['front', front, 0.076, 1.033],
