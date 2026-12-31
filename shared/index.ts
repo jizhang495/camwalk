@@ -150,7 +150,6 @@ export type PipGaze = {
   nearby: string[]
 }
 export const pipIdleMs = 45_000
-export const pipMaxMs = 180_000
 export function pipGreeting(name: string) {
   return `What's up, ${name}? I'm all ears.`
 }
@@ -163,8 +162,9 @@ export type PipTurn =
   | { kind: 'speech'; audio: Uint8Array; view?: PipGaze }
 export type PipUpdate =
   | { kind: 'answer'; text: string; name?: string }
+  | { kind: 'notice'; text: string }
   | { kind: 'error'; text: string }
-  | { kind: 'thinking' | 'ended' | 'left' | 'private' | 'offline' }
+  | { kind: 'thinking' | 'quiet' | 'ended' | 'left' | 'private' | 'offline' }
   | { kind: 'reset'; revision: number }
   | { kind: 'listening'; active: boolean }
 // The two directions can differ when only one teammate has selected team voice.

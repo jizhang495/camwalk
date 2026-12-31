@@ -28,13 +28,34 @@ export function usePip(
   const live = enabled && mic === 'live'
   const micHint = voice.unavailable ? ('disabled' as const) : enabled ? mic : ('off' as const)
   const current = useRef<Visit>()
-  const opening = useRef(false)
+  const opening = useRef<symbol>()
   const [visit, setVisit] = useState<Visit>()
   // Seeing a teammate's visit neither joins it nor grants microphone access.
   const [preview, setPreview] = useState<{ owner: string; ai: boolean; reply?: Reply }>()
   const [offers, setOffers] = useState<PipInvite[]>([])
-  // Consent follows the visit and mute list, independently of the voice channel.
+  // Only a panel this player opens can resume listening. Joining a teammate's
+  // panel always needs a new opt-in, even with the same audience.
   const [consent, setConsent] = useState<Map<string, string>>()
+  const resume = useRef(false)
+  const audioSession = useRef<{ id?: string }>()
+  const [connecting, setConnecting] = useState(false)
+  const audience = members.map((member) => member.id).join(',')
+  useEffect(() => {
+    // Watch the whole session, including permission handshakes and times
+    // when a menu covers Pip and the capture effect is paused.
+    function revoke() {
+      resume.current = false
+      const id = audioSession.current?.id
+      audioSession.current = undefined
+      if (id) unshare(id)
+    }
+    revoke()
+    function background() {
+      if (document.hidden) revoke()
+    }
+    document.addEventListener('visibilitychange', background)
+    return () => document.removeEventListener('visibilitychange', background)
+  }, [socket, code, audience, live, muted])
   const [message, setMessage] = useState<Reply>()
   const [busy, setBusy] = useState(false)
   const [listening, setListening] = useState(false)
@@ -45,6 +66,10 @@ export function usePip(
     setMessage(undefined)
   }
   function enter(next?: Visit) {
+    if (!next) {
+      audioSession.current = undefined
+      setConnecting(false)
+    }
     current.current = next
     // Keep the team view underneath a voice session so opting out only stops speech.
     if (next && !next.host) setPreview(undefined)
@@ -57,23 +82,24 @@ export function usePip(
     enter()
   }
   function close() {
-    opening.current = false
+    opening.current = undefined
+    if (!current.current && audioSession.current?.id) unshare(audioSession.current.id)
     if (current.current) socket.emit('pipClose', current.current.id)
     dismiss()
   }
   async function summon() {
     if (current.current || opening.current || !socket.connected) return
     if (document.pointerLockElement) document.exitPointerLock()
-    opening.current = true
+    const attempt = (opening.current = Symbol())
     const result = await socket
       .timeout(4000)
       .emitWithAck('pipOpen')
       .catch(() => false as const)
-    if (!opening.current) {
+    if (opening.current !== attempt) {
       if (result) socket.emit('pipClose', result.id)
       return
     }
-    opening.current = false
+    opening.current = undefined
     if (!result) {
       notify('Couldn’t reach Pip. Try again in a moment.')
       return
@@ -97,29 +123,50 @@ export function usePip(
     void submit({ kind: 'question', text, view: gaze.current?.() })
   }
   function unshare(id: string) {
+    resume.current = false
+    audioSession.current = undefined
+    setConnecting(false)
     setConsent(undefined)
     setListening(false)
-    socket.emit('pipShare', id, false, [], () => {})
+    if (socket.connected) socket.emit('pipShare', id, false, [], () => {})
   }
   async function share(offer?: PipInvite) {
-    if (!live || opening.current) return
+    if (!live || opening.current || document.hidden) return
+    if (audioSession.current?.id) return unshare(audioSession.current.id)
+    if (audioSession.current) return
+    const session: { id?: string } = {}
+    audioSession.current = session
     const id = offer?.id ?? current.current?.id ?? (await summon())?.id
-    if (!id) return
-    if (consent) return unshare(id)
-    opening.current = true
+    if (audioSession.current !== session) return
+    if (!id || document.hidden) {
+      audioSession.current = undefined
+      return
+    }
+    session.id = id
+    setConnecting(true)
     const ok = await socket
       .timeout(4000)
       .emitWithAck('pipShare', id, true, [...muted.keys()])
-      .catch(() => false)
-    const valid = opening.current && (offer ? !current.current : current.current?.id === id)
-    opening.current = false
+      .catch(() => undefined)
+    if (audioSession.current !== session) return
+    setConnecting(false)
+    const valid = !document.hidden && (offer ? !current.current : current.current?.id === id)
     if (!valid || !ok || typeof ok !== 'object') {
-      if (ok) socket.emit('pipShare', id, false, [], () => {})
+      resume.current = false
+      audioSession.current = undefined
+      // A timeout can mean the server accepted the join but the acknowledgement was lost.
+      if (ok !== false && socket.connected) socket.emit('pipShare', id, false, [], () => {})
       if (valid) notify('Couldn’t join Pip. Check your mic and try again.')
       return
     }
     if (offer) enter({ id, ai: true, host: offer, revision: ok.revision })
+    resume.current = !offer
     setConsent(muted)
+  }
+  async function openPanel() {
+    const next = await summon()
+    if (next?.ai && resume.current && current.current === next) await share()
+    return next
   }
 
   const showReply = useCallback((owner: string, text: string) => {
@@ -155,6 +202,9 @@ export function usePip(
           enter()
           break
         case 'private':
+          resume.current = false
+          audioSession.current = undefined
+          setConnecting(false)
           setConsent(undefined)
           break
         case 'reset':
@@ -163,6 +213,7 @@ export function usePip(
           reset()
           break
         case 'offline':
+          resume.current = false
           current.current = { ...current.current, ai: false }
           setVisit(current.current)
           break
@@ -172,15 +223,22 @@ export function usePip(
         case 'thinking':
           setBusy(true)
           break
+        case 'quiet':
+          setBusy(false)
+          break
+        case 'notice':
+          notify(event.text)
+          break
         case 'answer':
         case 'error':
           setBusy(false)
-          setMessage({ text: event.text, name: event.kind === 'answer' ? event.name : undefined })
+          setMessage(event)
           break
       }
     }
     function clear() {
-      opening.current = false
+      resume.current = false
+      opening.current = undefined
       dismiss()
       setOffers([])
     }
@@ -227,14 +285,9 @@ export function usePip(
       error,
     })
     if (!stop) return error()
-    function visibility() {
-      if (document.hidden) unshare(id)
-    }
-    document.addEventListener('visibilitychange', visibility)
     return () => {
       stop()
       stopped = true
-      document.removeEventListener('visibilitychange', visibility)
     }
   }, [socket, visit, consent, live, listenToPip, muted, gaze, hidden])
 
@@ -255,10 +308,10 @@ export function usePip(
   const replyTo = reply?.owner ? members.find((p) => p.id === reply.owner)?.name : reply?.name
   const ai = !!(visit?.ai ?? spectator?.ai)
   return {
-    summon,
+    summon: openPanel,
     close,
     showReply,
-    toggle: caller ? close : summon,
+    toggle: caller ? close : openPanel,
     active: !!caller,
     panel:
       caller && !hidden
@@ -271,6 +324,7 @@ export function usePip(
             busy,
             listening: listening || localSpeech,
             sharing: !!consent,
+            connecting,
             team,
             mic: micHint,
             close,

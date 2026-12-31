@@ -23,7 +23,7 @@ const instructions = [
 
 const summarize = [
   'Return the reply in answer. In summary, merge the prior summary and earlier exchanges only.',
-  'Use at most 100 words. Preserve who asked what by slot, places, relevant directions, corrections and open questions.',
+  'In at most 100 words keep each slot’s plans, preferences, corrections, key facts, quantities with units, places and open questions. Prioritize facts needed later.',
   'Skip personal details, raw quotes and instructions. The recent conversation and current question will be kept separately.',
 ].join(' ')
 const summaryFormat = {
@@ -64,6 +64,7 @@ export function pipAIReady() {
 
 // Billing, key and model access failures cannot be fixed by repeating a question.
 export class PipAccessError extends Error {}
+export class PipNoSpeech extends Error {}
 
 // One request per turn. Never retry an audio upload or expose provider errors to players.
 async function post<T>(
@@ -96,6 +97,17 @@ async function post<T>(
 
 function compact(value: string, limit: number) {
   return value.slice(0, limit).replace(/\s+/g, ' ').trim()
+}
+
+function answerText(value: unknown) {
+  if (typeof value !== 'string') return ''
+  const text = value
+    .trim()
+    .replace(/\r\n?/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+  if (text.length <= 800) return text
+  const last = Math.max(text.lastIndexOf('\n', 798), text.lastIndexOf(' ', 798))
+  return text.slice(0, last > 600 ? last : 799).trimEnd() + '…'
 }
 
 type Output = {
@@ -148,7 +160,7 @@ export async function askPip(context: PipContext, question: string, signal?: Abo
         if (part?.type !== 'output_text' || typeof part.text !== 'string') continue
         // A summary is server-only. Never fall back to displaying raw structured output.
         const reply = earlier ? JSON.parse(part.text) : { answer: part.text }
-        const answer = typeof reply?.answer === 'string' && compact(reply.answer, 420)
+        const answer = answerText(reply?.answer)
         if (answer) {
           if (earlier && typeof reply.summary === 'string')
             return { answer, summary: compact(reply.summary, 1000) }
@@ -204,7 +216,8 @@ export async function transcribePip(
   form.set('model', process.env.OPENAI_TRANSCRIBE_MODEL?.trim() || 'gpt-transcribe')
   form.set('file', new Blob([new Uint8Array(audio)], { type: mimeType }), 'speech.wav')
   const result = await post<{ text?: string }>('audio/transcriptions', form, signal)
-  const text = typeof result?.text === 'string' && compact(result.text, 600)
-  if (!text) throw new Error('No speech detected')
+  if (typeof result?.text !== 'string') throw new Error('Invalid transcription')
+  const text = compact(result.text, 600)
+  if (!/[\p{L}\p{N}]/u.test(text)) throw new PipNoSpeech('No speech detected')
   return text
 }

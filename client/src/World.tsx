@@ -9,7 +9,7 @@ import { DroppedItems } from './three/MarketLife'
 import { bicycleFleet } from './three/bicycleFleet'
 import { ParkedBicycles } from './three/ParkedBicycles'
 import { Footprints, Plus, Settings } from 'lucide-react'
-import { pipMaxMs, type PipGaze, type Player, type Pose, type Room, type ServerEvents } from '@camwalk/shared'
+import type { PipGaze, Player, Pose, Room, ServerEvents } from '@camwalk/shared'
 import { type Connection } from './App'
 import type { CameraPreferences } from './CameraSettings'
 import { chime } from './sound'
@@ -109,8 +109,8 @@ function Visitor({
   useEffect(() => {
     const visit: ServerEvents['pipVisit'] = (id, active) => {
       if (id !== player.id) return
-      // Clear an orphaned visit shortly after the server's time limit.
-      ages.current.pipUntil = active ? (performance.now() + pipMaxMs) / 1000 + 5 : -Infinity
+      // The server ends the visit after inactivity. A conversation can stay open while walking.
+      ages.current.pipUntil = active ? Infinity : -Infinity
     }
     // Someone arriving mid-conversation sees Pip without hearing another bell.
     visit(player.id, !!player.pip)

@@ -11,8 +11,11 @@ export type PipScene = {
 type Exchange = PipScene & { question: string; answer: string }
 export type PipReply = { answer: string; summary?: string }
 
-const maxExchanges = 8
-const keepRecent = 3
+// A walk with many short follow-ups shouldn't discard context as often as
+// one with long explanations. Cap both dialogue size and per-turn metadata.
+const maxExchanges = 24
+const maxDialogueChars = 6000
+const keepRecent = 4
 
 // One instance per unchanged walk. Compaction is part of a normal answer, so a story
 // never triggers an API call and a cancelled turn cannot change the summary.
@@ -21,7 +24,9 @@ export class PipMemory {
   private recent: Exchange[] = []
 
   context() {
-    const full = this.recent.length === maxExchanges
+    const chars = this.recent.reduce((n, t) => n + t.question.length + t.answer.length, 0)
+    const full =
+      this.recent.length === maxExchanges || (this.recent.length > keepRecent && chars >= maxDialogueChars)
     return {
       summary: this.summary,
       earlier: full ? this.recent.slice(0, -keepRecent) : undefined,
