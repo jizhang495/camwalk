@@ -292,8 +292,8 @@ test('Barton Road is open across both former boundaries opposite the Red Bull', 
   assert.ok(withinCity(-785.5, -2354, 10)) // Former Darwin Green fence joint
 })
 test('Repeated jumps at the western perimeter joint keep the capsule inside', () => {
-  // Approach squarely on open ground. At a glancing bend repeated jumps
-  // can slide along the rail and away from the vertex without crossing it.
+  // Hit the joint from open ground. A glancing contact can carry the
+  // player along either rail on subsequent jumps.
   const joint: Vec2 = [-2825.3, -2382.2]
   const start = insetCityPoint(...joint, 2.8)
   const speed = 7.3 / distance(joint, start)
@@ -302,14 +302,17 @@ test('Repeated jumps at the western perimeter joint keep the capsule inside', ()
   for (const held of [false, true]) {
     const { p } = land(start)
     let high = 0
+    let nearestJoint = Infinity
     for (let i = 0; i < 150; i++) {
       motor.move(player, capsule, p, dx, dz, 'variable', held)
       world.step()
       high = Math.max(high, p.y - walkHeight(p.x, p.z))
+      nearestJoint = Math.min(nearestJoint, distance([p.x, p.z], joint))
       assert.ok(withinCity(p.x, p.z, radius))
+      if (i >= 30) assert.ok(!withinCity(p.x, p.z, 0.5), 'Lost contact with the perimeter')
     }
     assert.ok(Math.abs(high - (held ? 1.29 : 0.8)) < 0.15, 'Unexpected jump height ' + high)
-    assert.ok(distance([p.x, p.z], joint) < 0.5)
+    assert.ok(nearestJoint < 0.5, 'Missed the joint by ' + nearestJoint)
   }
 })
 test('Pins along the private Bridge of Sighs lead to its public viewpoint', () => {
