@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "The Railyard, round end towards Cambridge station",
+      "source": "https://www.geograph.org.uk/photo/8331486",
+      "windows": "John Sutton, 1 June 2026. Three narrow panelled openings follow the curve on each upper storey. Four tiers sit in buff brick below a lighter zinc top floor. The ground floor has broader glazing."
+    },
+    {
+      "name": "The Railyard, Station Place",
+      "source": "https://www.geograph.org.uk/photo/7845218",
+      "windows": "N Chadwick, 17 July 2023. Narrow side panels and deep grey reveals repeat down the long elevation. Glazing is grouped in pairs in places."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The June 2026 view supports keeping the return and regular bays in the July 2023 photograph. Shop signs in the older image have not been assumed current. Bay divisions, panel widths and the railway side are approximate.",
+    "The university describes The Railyard as managed student accommodation. Keep the original student entrance and access limits. https://www.aru.ac.uk/student-life/accommodation/accommodation-in-cambridge/the-railyard"
+  ]
+}

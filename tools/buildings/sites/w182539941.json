@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "Crick House, Mill Park",
+      "source": "https://www.geograph.org.uk/photo/7903451",
+      "windows": "John Sutton, 19 October 2024. Tall glazed stairs project from the buff brick wall above the pavement. Narrow red courses cross the lower brickwork and run in a pair beneath the zinc top floor. The room windows are recessed, with very dark side panels."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "N Chadwick's view south on Station Place on 3 March 2023 confirms the narrow red courses, dark panels and projecting glass at the north end. https://www.geograph.org.uk/photo/7646184",
+    "The mapped rectangle simplifies the stepped footprint. The Environment Agency 2022 composite for TL4555 places the roof about 18.4 m above the model datum and its west edge several metres inside the outline. Keep the 18.5 m parapet from 10/0810/REM, the single private entrance and the existing pavement. Stair widths, projections and spacing are estimates."
+  ]
+}
