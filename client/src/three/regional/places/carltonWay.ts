@@ -29,6 +29,7 @@ const iron = 'enamel:#343433'
 function balcony(k: Kit, l: number, r: number, y: number) {
   const w = r - l
   k.box((l + r) / 2, y - 0.08, 0.68, w, 0.16, 1.5, 'stone:#e1dfd7')
+  k.box((l + r) / 2, y - 0.08, 1.44, w, 0.17, 0.04, 'enamel:#f2efe8')
   const rail = (span: number) => {
     for (const h of [0.11, 0.97]) k.box(0, y + h, 0, span, 0.035, 0.036, iron)
     const n = Math.round(span / 0.17)
@@ -85,6 +86,10 @@ export default {
     rigid(k, k.ground(x, z), () =>
       k.at(115.1, 0, -1939.9, frontYaw, () => {
         k.box(7.2, 2.56, 0.61, 3.23, 0.14, 1.41, 'stone:#ebe8dd')
+        k.box(7.2, 2.56, 1.32, 3.23, 0.2, 0.05, 'enamel:#f2efe8')
+        // Two columns of flat numbers beside the first entrance.
+        for (const [i, label] of ['1 2', '3 4', '5 6'].entries())
+          k.sign(5.5, 1.38 + i * 0.17, 0.025, 0.34, 0.17, label, '#f3efe4', '#302e2c')
         balcony(k, 14.77, 23.3, 2.74)
         balcony(k, 14.77, 20.23, 5.43)
       })
@@ -93,29 +98,40 @@ export default {
     yield
     for (const line of rails) {
       along(k, line, 2.1, (w, _, last) => {
-        for (const h of [0.1, 0.71]) k.box(0, h, 0, w, 0.026, 0.022, iron)
+        for (const h of [0.1, 0.624]) k.box(0, h, 0, w, 0.026, 0.022, iron)
         const n = Math.round(w / 0.15)
-        for (let i = 0; i < n; i++) k.box((i / n - 0.5) * w, 0.4, 0, i ? 0.014 : 0.041, 0.88, 0.02, iron)
-        if (last) k.box(w / 2, 0.4, 0, 0.04, 0.88, 0.04, iron)
+        for (let i = 0; i < n; i++) k.box((i / n - 0.5) * w, 0.32, 0, i ? 0.014 : 0.041, 0.8, 0.02, iron)
+        if (last) k.box(w / 2, 0.32, 0, 0.04, 0.8, 0.04, iron)
       })
     }
     rigid(k, k.ground(...board), () =>
       k.at(board[0], 0, board[1], frontYaw, () => {
-        for (const u of [-0.7, 0.7]) k.box(u, 0.24, 0, 0.06, 0.75, 0.07, iron)
-        k.box(0, 0.48, 0, 1.37, 0.25, 0.056, iron)
-        k.sign(0, 0.48, 0.032, 1.33, 0.21, 'CARLTON COURT', '#e5dfd2', '#282a27')
+        for (const u of [-0.7, 0.7]) k.box(u, 0.37, 0, 0.06, 0.98, 0.07, iron)
+        k.box(0, 0.74, 0, 1.37, 0.25, 0.056, iron)
+        k.sign(0, 0.74, 0.032, 1.33, 0.21, 'CARLTON COURT', '#e5dfd2', '#282a27')
       })
     )
     yield
+    // Narrow beds stop short of the dogleg paths to the entrance doors.
     for (const [u, v, size] of [
-      [0.9, 0.65, 0.72],
-      [1.9, 0.81, 0.8],
-      [3.3, 0.74, 0.52],
-      [4.57, 0.78, 0.59],
-      [10.12, 1.78, 0.44],
-      [17.2, 1.3, 0.4],
+      [0.78, 0.73, 1.08],
+      [1.47, 0.91, 0.97],
+      [2.09, 0.69, 1.05],
+      [2.83, 0.81, 0.83],
+      [3.36, 0.75, 1.09],
+      [4.06, 0.81, 1.2],
+      [4.75, 0.79, 0.85],
+      [1.33, 1.48, 0.58],
+      [2.26, 1.36, 0.71],
+      [3.52, 1.38, 0.72],
+      [10.29, 0.7, 0.81],
+      [10.92, 0.56, 0.74],
+      [11.59, 0.71, 0.92],
+      [12.44, 0.73, 0.93],
+      [13.32, 0.66, 0.68],
+      [14.1, 0.52, 0.73],
       [26.3, 0.47, 0.65],
     ])
-      shrub(k, ...front(u, v), size)
+      shrub(k, ...front(u, v), size, size > 0.8 ? '#5c793b' : '#7d9145')
   },
 } satisfies Place

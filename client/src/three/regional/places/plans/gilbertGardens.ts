@@ -8,6 +8,6 @@ export const gate: [Vec2, Vec2] = [
 ]
 
 export default {
-  bounds: [1, -1934, 49, -1916],
+  bounds: [1, -1934, 49, -1915],
   walls: [['side-gate', gate, 0.08, 1.66]],
 } satisfies PlacePlan

@@ -265,6 +265,7 @@ export default {
         wall: 'gault:#cdb393',
         cover: 'concrete:#67574c',
         frame: '#f4f3ee',
+        door: '#f6f4ed',
         gutter: '#e8e5d9',
         trim: '#f2efe8',
         glazing: 'plain',
@@ -276,7 +277,7 @@ export default {
           D: [2.6, 2.36, 3],
         },
         walls: { 2: ['WwgwWFgw', 'WwDwWWDw'], 1: ['Wns'], 4: ['sWW'], 0: ['WnsWwWsnW'] },
-        widths: { 2: [3.53, 2.25, 2.84, 2.54, 3.2, 5.96, 2.92, 4.66] },
+        widths: { 2: [3.53, 2.12, 2.99, 2.52, 3.2, 5.96, 3.01, 4.57] },
         recesses: { 2: { deep: 0.1, sill: 0.06 } },
         stacks: [
           [14.8, 2.1, 0],

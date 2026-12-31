@@ -9,9 +9,9 @@ export const frontYaw = Math.atan2(-23.9, -14.4)
 export const northYaw = Math.atan2(-7.1, 11.9)
 export const front = frameAt([115.1, -1939.9], frontYaw)
 export const north = frameAt([109.5, -1946.1], northYaw)
-export const board = front(7.65, 5.88)
+export const board = front(7.65, 6.36)
 export const rails: [Vec2, Vec2][] = [
-  [front(-0.24, 8.5), front(11.14, 6.13)],
+  [front(-0.24, 8.94), front(11, 6.47)],
   [front(15.36, 5.22), front(27.41, 2.65)],
 ]
 const street = ['w4072327']
@@ -21,13 +21,13 @@ export default {
   ways: street,
   unraised: street,
   walls: [
-    ['north-rail', rails[0], 0.11, 0.86],
-    ['south-rail', rails[1], 0.11, 0.86],
+    ['north-rail', rails[0], 0.11, 0.72],
+    ['south-rail', rails[1], 0.11, 0.72],
   ],
   solids: [
     ['canopy-left', post(north(4.45, 1.91), 0.114), 2.25],
     ['canopy-right', post(north(6.75, 1.91), 0.114), 2.25],
-    ['court-name', plot(board, frontYaw, 1.47, 0.1), 0.64],
+    ['court-name', plot(board, frontYaw, 1.47, 0.1), 0.87],
   ],
   // Local peaks in the 2022 EA first returns. The council report from
   // April 2006 identifies the ash by the garage drive and garden birches.
