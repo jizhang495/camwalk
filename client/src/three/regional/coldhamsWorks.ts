@@ -23,7 +23,7 @@ type Shed = {
   sheet: string
   shutter: string
   roof?: string
-  walls: Record<number, string>
+  walls: Record<number, string | ((k: Kit, width: number, base: number, ground: (u: number) => number) => void)>
   lights?: number
 }
 
@@ -180,6 +180,7 @@ export function works(spec: Shed) {
                   a[0] + ((b[0] - a[0]) * u - (b[1] - a[1]) * 0.3) / w,
                   a[1] + ((b[1] - a[1]) * u + (b[0] - a[0]) * 0.3) / w
                 ) - bed.level
+          if (typeof code === 'function') return code(k, w, base, ground)
           const holes = code ? bays(k, spec, code, w, ground) : []
           const tops: Vec2[] = [
             [0, height(p[1])],

@@ -1,6 +1,7 @@
 import type { Place } from '../placePainters'
 import { pave } from '../placeParts'
 import { works } from '../coldhamsWorks'
+import { showroom } from '../newmarketShowroom'
 
 // OSM 16 December 2026: loading courts, frontages and service accesses.
 // EA 2022 composite: local eaves / ridge ranges. Only w133378407 and
@@ -38,7 +39,7 @@ export default {
       sheet: dark,
       shutter: 'enamel:#246e72',
       lights: 4,
-      walls: { 0: 'P.G.L', 1: '', 2: 'SSDSS', 3: '' },
+      walls: { 0: 'P.G.L', 1: '', 2: showroom, 3: '' },
     }),
     w42232575: works({
       eave: 3,

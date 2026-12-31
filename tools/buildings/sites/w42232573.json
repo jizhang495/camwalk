@@ -1,0 +1,37 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Sofology",
+      "address": "Unit 5b, Cambridge Retail Park, Newmarket Road, Cambridge CB5 8WR",
+      "source": "https://www.sofology.co.uk/stores/cambridge",
+      "windows": "Two full-height banks of clear glass, a central pair of doors and an elevated dark panel. The opening sits on the original axis facing footway w922956873."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridgeretailpark.co.uk/wp-content/uploads/2023/11/B1055_CRP_Map.pdf",
+      "description": "Retail park plan, November 2023. Unit 5b occupies the bay next to Halfords."
+    },
+    {
+      "url": "https://cambridgeretailpark.co.uk/stores/sofology/",
+      "description": "Current retail park directory."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6883138",
+      "description": "Hugh Venables, 25 June 2021, Geograph 6883138, CC BY-SA 2.0. Frontage and position relative to neighbouring units."
+    },
+    {
+      "url": "https://cambridgeretailpark-future.com/wp-content/uploads/2024/06/230-NMR-Banners-June-2024.pdf",
+      "description": "Railpen’s June 2024 consultation photographs show an unbroken parapet across the units from a distance."
+    }
+  ],
+  "issues": [
+    "The dated Cambridge photograph shows a continuous glazed front next to the sports store. The operator’s undated website image shows masonry and a deep gabled arch, inconsistent with this row. Use the operator for the address and retail use only.",
+    "The earlier shed had dark cladding over four low windows. Keep its four roof lights on each slope, blind party walls, shutter and delivery openings. The screen over the existing ridge, glazing divisions, soft furnishings and lights are estimates. The display is viewed through the locked shopfront."
+  ]
+}
