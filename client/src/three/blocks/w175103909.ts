@@ -2,6 +2,8 @@ import { terrain, type Kit } from '../kit'
 import { curtains, glass, plane, quad, upright } from '../regional/clareHallParts'
 import { paintBlockPlan } from '../regional/homeBlockPaint'
 import { blockPlans, type Opening } from '../regional/homeBlockPlan'
+import { toWorld } from '../regional/homePlan'
+import { shrub } from '../regional/placeParts'
 import { strip } from '../regional/wallFrame'
 import { hole } from '../regional/wychfieldParts'
 import { bistro, lining } from './displayJoinery'
@@ -68,6 +70,15 @@ function truss(k: Kit, o: Opening, l: number, r: number, eaves: number, ridge: n
     k.box(u, (base + y) / 2, 0.053, 0.118, y - base, 0.086, oak)
   }
   for (const u of [a - 0.045, b + 0.045]) k.box(u, (low + top) / 2, 0.04, 0.096, top - low, 0.09, white)
+  const paneZ = 0.061 - o.deep
+  for (const t of [0.33, 0.67]) {
+    const y = low + (top - low) * t
+    quad(k, a, b, y - 0.018, y + 0.018, paneZ, white)
+  }
+  for (let i = 0; i < o.lights; i++) {
+    const u = a + ((i + 0.5) * w) / o.lights
+    quad(k, u - 0.016, u + 0.016, low, top, paneZ, white)
+  }
   k.box(x, top + 0.057, 0.064, w + 0.23, 0.12, 0.12, oak)
   k.box(mid, (top + ridge) / 2, 0.062, 0.125, ridge - top, 0.09, oak)
   for (const s of [-1, 1]) {
@@ -95,6 +106,17 @@ function kitchen(k: Kit) {
   lining(k, 4.53, 2.86, 4.2, '#c5bba9', 'wood:#a98867')
   k.box(0, 0.44, -3.84, 4.3, 0.87, 0.61, '#ddd8cf')
   k.box(0, 0.9, -3.84, 4.4, 0.06, 0.65, 'wood:#a77652')
+  for (const x of [-1.8, -0.48, 0.18, 0.84, 1.5]) {
+    k.box(x, 0.48, -3.522, 0.635, 0.752, 0.036, '#e6e0d5')
+    k.box(x, 0.757, -3.479, 0.176, 0.022, 0.052, oak)
+  }
+  const steel = 'metal:#9ea5ab'
+  k.box(0.76, 0.941, -3.842, 0.81, 0.02, 0.461, steel)
+  k.box(0.76, 0.951, -3.822, 0.722, 0.014, 0.362, '#575d5f')
+  k.cyl(0.76, 1.088, -4.027, 0.023, 0.026, 0.299, steel, 7)
+  k.box(0.76, 1.225, -3.934, 0.046, 0.045, 0.229, steel)
+  k.cyl(-0.39, 1.078, -3.811, 0.091, 0.13, 0.29, '#7c4940', 8)
+  k.cyl(-0.39, 1.234, -3.811, 0.08, 0.095, 0.032, oak, 8)
   for (const x of [-1.67, -1.04, 1.04, 1.67]) {
     k.box(x, 1.88, -3.95, 0.61, 0.75, 0.34, '#dfd9c9')
     k.box(x - 0.19, 1.64, -3.77, 0.13, 0.024, 0.03, oak)
@@ -198,7 +220,18 @@ export default {
       annexe(k)
       garage(k)
     })
-    if (k.scope === 'district')
+    if (k.scope === 'district') {
+      for (const [u, size] of [
+        [5.89, 0.55],
+        [6.59, 0.81],
+        [7.19, 0.64],
+        [9.65, 0.78],
+        [10.37, 0.88],
+        [13.66, 0.59],
+      ]) {
+        const [sx, sz] = toWorld(plan.frame, [u, -0.65])
+        shrub(k, sx, sz, size, u > 8 ? '#667744' : '#5b6841')
+      }
       terrain(k, () =>
         k.at(x, 0, z, yaw, () =>
           k.convexGround(
@@ -213,6 +246,7 @@ export default {
           )
         )
       )
+    }
     return true
   },
 } satisfies BuildingDetail
