@@ -1,0 +1,79 @@
+{
+  "frontages": [
+    {
+      "name": "Common House",
+      "address": "Marmalade Lane, Orchard Park, Cambridge",
+      "source": "https://www.marmaladelane.co.uk/",
+      "windows": "The Lane sees dark brick, a folded metal upper floor and a blue rooflight. Three pairs of glazed doors face the residents’ garden under a shallow balcony."
+    },
+    {
+      "name": "Graham Road, Topper Street and Marmalade Lane",
+      "source": "https://www.vandersanden.com/en-uk/marmalade-lane-cambridge",
+      "windows": "Mole Architects varied the width, gable and brick colour. Pale fixed surrounds and a low horizontal bar frame the tall windows. The narrow neighbouring stair window has a dark surround."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://find-an-architect.architecture.com/mole-architects-ltd/cambridge/marmalade-lane-cohousing",
+      "description": "Mole Architects describe 42 homes, the Common House and the shared garden. Several mapped outlines contain more than one dwelling."
+    },
+    {
+      "url": "https://www.tcpa.org.uk/learning-from-cambridgeshire-three-key-strategies-at-five-sites/",
+      "description": "Town and Country Planning Association visit in June 2025, published 22 July 2025. The photograph looking along the Lane shows the denser planting, photovoltaic modules, dormers and timber and brick stores. The residents describe the newer cable drum tables and chairs on their own site."
+    },
+    {
+      "url": "https://www.cambridgecarbonfootprint.org/wp-content/uploads/2023/10/Marmalade-Lane-2023-case-study_FINAL.pdf#page=2",
+      "description": "The 2023 Cambridge Carbon Footprint case study identifies the air-source units and changes to domestic solar generation. A proposed Common House installation is unconfirmed."
+    },
+    {
+      "url": "https://www.marmaladelane.co.uk/uploads/development/gallery/gallery-01.jpg",
+      "description": "View past no. 8 to the standing seams, deep lantern, mesh doors, steel post lights and covered corner."
+    },
+    {
+      "url": "https://www.marmaladelane.co.uk/uploads/development/gallery/gallery-02.jpg",
+      "description": "Warm timber linings and orange doors at nos. 7 and 8. The upper windows have a lower transom. White pipes drain to the planting strip."
+    },
+    {
+      "url": "https://www.marmaladelane.co.uk/uploads/development/images/community-the-lane-680.jpg",
+      "photographer": "David Butler",
+      "description": "Looking east along the pedestrian lane. Low brick seats, openings between planted beds and horizontal screens at the south-facing garden doors."
+    },
+    {
+      "url": "https://www.marmaladelane.co.uk/uploads/development/gallery/gallery-05.jpg",
+      "description": "The contrasting gables, perforated store, low wall and Graham Road plate at the western end of the Lane."
+    },
+    {
+      "url": "https://www.marmaladelane.co.uk/uploads/development/gallery/gallery-08.jpg",
+      "description": "View from the crossing towards six gables, two visible attic windows and the horizontal bands of projecting headers on the flats."
+    },
+    {
+      "url": "https://www.marmaladelane.co.uk/uploads/development/gallery/gallery-07a.jpg",
+      "description": "The buff and red gables have contrasting porches, one with a circular window. The grilles outside screen the heat pumps."
+    },
+    {
+      "url": "https://www.marmaladelane.co.uk/uploads/development/gallery/gallery-10.jpg",
+      "description": "The timber store beside Starr End, white gable and upper door, stepped grey wall, balcony rails and paving up to the east wing."
+    },
+    {
+      "url": "https://www.marmaladelane.co.uk/uploads/development/gallery/gallery-06.jpg",
+      "description": "Garden side of the Common House. Light handrails, three paired doors, two lower windows, a metal upper storey with a dark red return and inset balconies of the east wing."
+    },
+    {
+      "url": "https://www.marmaladelane.co.uk/uploads/development/images/community-common-house-680.jpg",
+      "description": "The residents show the double-height room, pale timber walls, blue upper walls, long shelf lights, central pendant, dark brick hearth and shared dining table."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B012. The map already placed the homes and route well. The original massing varied from one to three storeys along each terrace and lacked the entrance recesses, stores and the lantern. House and apartment heights are estimated from Environment Agency TL4560 surface returns and photographs.",
+    "The south side of the Lane comprises w668066623, w668066626, w668066628, w668066630, w668066632, w668066634, w668066635. The Lane w668066637 and spur w668066604 remain public. The end gate, Common House w647065055, shared garden w668066606 and homes remain private, as the community requests. Only the shared room visible through the garden doors is furnished.",
+    "The east wing w668066608 retains the covered corner on a square pier. The short south block w668066659 and the Graham Road gables w668066610, w668066612, w668066614, w668066616, w668066618, w668066622 share the same trim and thresholds.",
+    "D11 B008. The Topper Street row w668066639, w668066641, w668066643, w668066644, w668066646, w668066648, w668066650, w668066652, w668066653, w668066655, w668066657 and w647065053 faces away from the Lane. Southern dormers, planting and fenced rear thresholds frame the public walking route. The final, wider unit w647065053 carries the white gable and balcony at Starr End.",
+    "The community credits gallery images collectively to David Butler and Jonny Anstead, TOWN. Most photographs are undated. Modelled finishes combine those views with the 2025 update. Exact solar arrays, private rear bays, inaccessible planting and movable furniture are estimates. Photographs serve as references only."
+  ]
+}
