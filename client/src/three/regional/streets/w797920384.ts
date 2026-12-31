@@ -12,5 +12,7 @@ export default {
     [1, -1, 'asphalt:#928d83'],
     [1, 1, 'asphalt:#88847c'],
   ],
-  posts: [[0, 1, 6.92, 'limit', 0.42, 4.9]],
+  // The exact station is uncertain. Use the first raised stretch north of
+  // the drive, clear of both dropped kerbs at the Coton Road junction.
+  posts: [[1, 1, 6.25, 'limit', 0.42, 4.9]],
 } satisfies StreetStudy
