@@ -1,0 +1,32 @@
+{
+  "assessment": { "exterior": "detailed", "interior": "partial", "materials": "customised" },
+  "frontages": [
+    {
+      "name": "1 King's Road (Darwin College)",
+      "address": "1 King's Road, Cambridge",
+      "source": "https://www.darwin.cam.ac.uk/study/accommodation/flats/",
+      "windows": "Cream painted brick above a black plinth. The old white-framed entrance faces across the corner. A corbelled bay faces Barton Road and tall small-pane casements light the rooms on King's Road."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.darwin.cam.ac.uk/study/accommodation/flats/",
+      "description": "Darwin College's flats guide, updated August 2026. Photograph of the corner and the darker brick extension above a covered parking bay. Also shows a signal and the 20 mph sign. Exposure date unknown."
+    },
+    {
+      "url": "https://www.darwin.cam.ac.uk/wp-content/uploads/2023/09/Accommodation-Handbook-23_24_0.pdf#page=20",
+      "description": "Darwin accommodation handbook 2023–24, pages 20–21. The plan of flat 1 places the table by the bay window between the kitchen and the seating area. The corner opening is closed."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/gzmdolnk/south-newnham-street-appraisal-area-b.pdf#page=8",
+      "description": "South Newnham street appraisal. The Hat and Feathers has been converted into Darwin College accommodation."
+    }
+  ],
+  "issues": [
+    "The former model correctly had two storeys. The cut corner, bay, courses, stacks and range over parking were missing. The EA 1 m profile gives a ridge near 7.7 m and a lower eaves line on the east of the rear wing.",
+    "The angle of the chamfer, rear openings and stack heights are estimates. The private parking recess is shallow. Neither the parking area nor the flats are open to the player.",
+    "Only the front living space is furnished. Colours and furnishings are approximate. No pub signs survive in the reference.",
+    "The crossing follows n570062315 on w55217343. The exact pole positions and the extent of the asphalt at the junction with w3997892 are estimated."
+  ],
+  "lastVerified": "2026-12-31"
+}
