@@ -13,6 +13,27 @@ export type KerbFit = {
 }
 
 export const residentialKerbs: Record<string, KerbFit | undefined> = {
+  // Merton Street runs west. The surveyed fronts are only 1.88 m from
+  // the mapped line on the south, 5.7 m on the north. Keep both footways
+  // and a 4.82 m carriageway between them. Ease the kerbs by West View.
+  w3997874: {
+    kerbs: [
+      [0, 0],
+      [2.21, 0.44, -0.54],
+      [0, 0],
+    ],
+    bends: {
+      0: [
+        [6.5, 1.97, 1.17, -0.06],
+        [14, 2.27, 1.19, -0.07],
+        [40, 2.27, 1.19, -0.07],
+        [49, 2.27, 1.19, -0.51],
+        [86, 2.27, 1.19, -0.51],
+        [96, 2.21, 0.44, -0.54],
+      ],
+    },
+  },
+
   // Barton Road. No. 1 Millington Road (w174922648) is only 4.36 m
   // from the mapped centre at the east corner. Leave a 1.42 m walk
   // there and return to the full width by the drive to St Mark's.
