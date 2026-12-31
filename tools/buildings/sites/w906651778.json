@@ -1,0 +1,38 @@
+{
+  "frontages": [
+    {
+      "name": "140 Gilbert Road",
+      "address": "140 Gilbert Road, Cambridge CB4 3PB",
+      "source": "https://www.openstreetmap.org/way/906651778",
+      "windows": "The December 2026 outline spans about 6.5 m along the frontage. East half of the pair with 142. A peach apron and white leaded panes sit below the wider hip. The roof falls steeply to a glazed storm door. Lower returns continue over a garden room."
+    },
+    {
+      "name": "140 Gilbert Road roof profile",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite of 2022. The 90th percentile of 85 last returns above terrain within the mapped outline is 7.1 m. The main ridge is estimated at 7.59 m."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb4-3pb.html",
+      "description": "Rightmove sale archive, 140 Gilbert Road. Photograph date unknown. Small leaded panes, a peach-coloured apron and dark red eaves beside a shared dormer and the low glazed entrance."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb4-3pb.html",
+      "description": "Rightmove sale archive, 142 Gilbert Road. Photograph date unknown. White bay apron and outer hip. Two broad dormers rise above adjacent tiled entrance slopes. The west door is numbered."
+    },
+    {
+      "url": "https://assets.savills.com/properties/GBCARSCAS230172/CAS230172_RPT23060931.PDF#page=1",
+      "description": "Savills, 2023 particulars for 140 Gilbert Road. Dark buff brick, leaded timber windows, glazed storm porch, low wall and a gated side drive."
+    }
+  ],
+  "issues": [
+    "The 2023 particulars describe a storm porch and garden room. The extent of later work and the party line between the dormers are uncertain. The archive does not date the photograph. Opening dimensions, garden depth and later alterations are estimated. Private interiors remain closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

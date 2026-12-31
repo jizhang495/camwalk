@@ -1,0 +1,34 @@
+{
+  "frontages": [
+    {
+      "name": "18 Carlton Way",
+      "address": "18 Carlton Way, Cambridge CB4 2BZ",
+      "source": "https://www.openstreetmap.org/way/137012797",
+      "windows": "The December 2026 outline spans about 7.8 m along the frontage. Deep detached plan with a tiled hip and broad white bay. A concrete entrance passes between the brick garden wall ends. The screened entrance faces the public house."
+    },
+    {
+      "name": "18 Carlton Way roof profile",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite of 2022. The 90th percentile of 82 last returns above terrain within the mapped outline is 7.4 m. The main ridge is estimated at 7.78 m."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb4-2bz.html",
+      "description": "Rightmove sale archive, 16 Carlton Way. Photograph date unknown. Front gable, warm stock brick, white casements, an entrance under a shallow flat canopy, green garage door and paved front."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb4-2bz.html",
+      "description": "Rightmove sale archive, 14 Carlton Way. Photograph date unknown. A small rear view shows the pale brick and tiled hip beyond the garden."
+    }
+  ],
+  "issues": [
+    "Window positions, materials and planting are estimated from the nearby street photographs. The house numbers follow the sequence from the council description at No. 10. Private interiors remain closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

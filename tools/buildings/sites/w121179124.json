@@ -1,0 +1,47 @@
+{
+  "frontages": [
+    {
+      "name": "Carlton Court, west block",
+      "address": "Carlton Court, Carlton Way, Cambridge CB4 2BX",
+      "source": "https://www.openstreetmap.org/way/121179124",
+      "windows": "The December 2026 outline spans about 27.9 m along the frontage. The white stair screens rise through the two upper storeys above their own ground entrances. The first has a slab canopy, the second a deeper landing below two unequal balconies. The footpaths cross the lawn between the doors."
+    },
+    {
+      "name": "Carlton Court, west block roof profile",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite of 2022. The 90th percentile of 285 last returns above terrain within the mapped outline is 10.6 m. The main ridge is estimated at 10.95 m."
+    },
+    {
+      "name": "Shared entrance paths",
+      "source": "https://www.openstreetmap.org/way/137017668",
+      "windows": "A path crosses the front lawn to both stairs. Keep the opening beside w1535204146 free of railings."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb4-2bx.html",
+      "description": "Rightmove sale archive, Carlton Court, No. 7. Photograph date unknown. Street view. The shared entrance to Nos. 1–6 stands behind the name board. A broad white slab shelters the outer stair to the south."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb4-2bx.html",
+      "description": "Rightmove sale archive, Carlton Court, No. 6. Photograph date unknown. Raised photograph of the longer wing. Two white stair screens, hipped roof and unequal balconies face the lawn."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb4-2bx.html",
+      "description": "Rightmove sale archive, Carlton Court, No. 10. Photograph date unknown. View along the entrance paths. The short building has a buff gable and darker frames. A glazed canopy shelters its recessed door."
+    },
+    {
+      "url": "https://www.grayandtoynbee.com/property/34580733/cb4/cambridge/carlton-way/flat/3-bedrooms",
+      "description": "Gray & Toynbee, Carlton Way. Communal hallway with controlled access, gardens, parking and garages."
+    }
+  ],
+  "issues": [
+    "The two stair positions and openings are estimated from the published views and approach paths. Side and rear elevations have incomplete coverage. Communal doors remain closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "frontages": [
+    {
+      "name": "Carlton Way, west pair beside the path to the pub",
+      "address": "Carlton Way, Cambridge",
+      "source": "https://www.openstreetmap.org/way/121179218",
+      "windows": "The December 2026 outline spans about 12.8 m along the frontage. The last west pair before the Carlton Arms has a lower, shallower roof and short door canopies. The asphalt path forks directly outside the houses. Leave both entrances free of hedges."
+    },
+    {
+      "name": "Carlton Way, west pair beside the path to the pub roof profile",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite of 2022. The 90th percentile of 83 last returns above terrain within the mapped outline is 6.2 m. The main ridge is estimated at 6.52 m."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb4-2by.html",
+      "description": "Rightmove sale archive, 5 Carlton Way. Photograph date unknown. Pale brick, dark downpipes, a broad ground-floor canopy, long white casements and a brick wall beside the pavement."
+    }
+  ],
+  "issues": [
+    "The outline and roof survey support a pair. Window positions, materials and planting are estimated from the nearby street photographs. Private interiors remain closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

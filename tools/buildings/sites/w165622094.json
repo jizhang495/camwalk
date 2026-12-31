@@ -1,0 +1,36 @@
+{
+  "frontages": [
+    {
+      "name": "132 Gilbert Road",
+      "address": "132 Gilbert Road, Cambridge CB4 3PB",
+      "source": "https://www.openstreetmap.org/way/165622094",
+      "windows": "The December 2026 outline spans about 6.7 m along the frontage. Detached hip between the white pair and the wider red house. The camera at 134 shows the brick side and dark eaves. A lower canted bay and simple canopy face the separate walk."
+    },
+    {
+      "name": "132 Gilbert Road roof profile",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite of 2022. The 90th percentile of 56 last returns above terrain within the mapped outline is 7.0 m. The main ridge is estimated at 7.36 m."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb4-3pb.html",
+      "description": "Rightmove sale archive, 134 Gilbert Road. Photograph date unknown. Red brick, white canted bay under a deep hip, a dark front door below a flowering climber and a lower east room."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7000154",
+      "photographer": "David Howard",
+      "date": "2021-10-24",
+      "description": "Local comparison across Gilbert Road. A red brick pair with a hipped roof, canted bays and glazed upper lights."
+    }
+  ],
+  "issues": [
+    "The neighbouring street photograph only shows the side and roof edge. Window positions, materials and planting are estimated from the nearby street photographs. Private interiors remain closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}
