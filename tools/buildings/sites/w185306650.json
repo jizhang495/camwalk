@@ -1,0 +1,40 @@
+{
+  "frontages": [
+    {
+      "name": "Cambridge Gurdwara",
+      "address": "150 Arbury Road, Cambridge CB4 2JD",
+      "source": "https://www.cambridgegurdwara.org/contact/",
+      "windows": "The white entrance porch faces Arbury Road. On the car park side, a tall yellow brick gable gives way to dark horizontal boards and a two-line name flanked by Khanda emblems. Broad windows and glazed doors sit below the sign."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/8179852",
+      "date": "2025-10-25",
+      "description": "Hugh Venables, Geograph, CC BY-SA 2.0. Eastern elevation, high brick gable, dark boarding, lettering, rear doors, fencing, parking notice and vehicle access from Arbury Court. Also shows the neighbouring gallery and end mural on w160135092."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6544242",
+      "date": "2020-07-21",
+      "description": "John Sutton, Geograph, CC BY-SA 2.0. From Arbury Road, showing the unequal steel roof pitches, low front wing, entrance, flags, dark timber pales and planting."
+    },
+    {
+      "url": "https://www.cambridgegurdwara.org/history/",
+      "description": "The operator describes establishment and formal opening in January 2013. Its current programme continues to list worship, classes and langar."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s20439/Gurdwara%20and%20Buchan%20Street%20Neighbourhood%20Centre.pdf#page=3",
+      "description": "Cambridge City Council, section 3.4. Places the prayer area at the front, the communal space towards the rear and the kitchen alongside it."
+    },
+    {
+      "url": "https://www.sjcs.co.uk/news/form-4-visit-cambridge-gurdwara",
+      "description": "St John’s College School describes the prayer and langar halls, serving counter and floor seating during an early visit. Three photographs show a dark timber canopy, red drapery, gold trim, cream walls and a radiator below a curtained window."
+    }
+  ],
+  "issues": [
+    "The earlier two-storey model repeated domestic windows beneath a single hip. EA TL4560 heights support a ridge around 6.7 m and a much lower front range. Dimensions of the porch, western return, rear service space and window reveals remain approximate.",
+    "The October 2025 photograph takes precedence for the car park side. Two flags mark the front porch in the older road view. Current flag count and fence positions are uncertain. The former pub signs and unreadable restrictions are omitted.",
+    "The carpet, partitions, position of the canopy and counter seen through the lower glazing are estimates. The school photographs show the early interior, with no recent survey available. The mapped closed gameplay boundary is unchanged.",
+    "The access from w4075954 and the footways w1194721199, w4075951 and w723918744 remain clear. The illustrative parked car, collection containers and planting are based on photographs. Tree heights and centres use first returns, with estimated crown sizes."
+  ]
+}

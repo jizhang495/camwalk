@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "Good Shepherd Church Hall",
+      "address": "Mansel Way, Cambridge CB4 2ET",
+      "source": "https://www.achurchnearyou.com/church/13788/",
+      "windows": "The hall faces the parking court beside the Parish Church of the Good Shepherd. A broad dark-framed window and side door sit below the hip. Three square windows precede the recessed entrance. The taller hall has high strip windows."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridge.gov.uk/media/udedrovj/good-shepherd-church-hall-01-720.jpg",
+      "description": "Cambridge City Council, Good Shepherd Church Hall polling station. Exterior from the parking spaces, hipped side range, brickwork, door recess, upper glazing, planting and yellow transfer strips. File metadata dated 21 March 2023. The original capture date is unconfirmed."
+    },
+    {
+      "url": "https://www.jbs.cam.ac.uk/wp-content/uploads/2020/08/2020-ccsi-reachely-casestudy-good-shepherd-chesterton.pdf#page=5",
+      "description": "Dr Timur Alexandrov, REACH Ely, University of Cambridge, 2020. The photograph on PDF page 5 shows the hall windows along the garden. The foodbank photograph on page 13 suggests light folding tables and green doors. Separate dates unknown."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/dkhny11b/city-delegation-minutes-31st-march-2026.pdf#page=4",
+      "description": "Greater Cambridge Shared Planning Service, 31 March 2026. Application 25/04092/FUL proposes a new link to the church."
+    }
+  ],
+  "issues": [
+    "The generic three-storey block previously hid the church from the garden. The EA TL4560 survey suggests a single storey below a 3 m parapet and a taller hall at about 4.4 m. Rear elevations, interior layout and window spacing outside the photographs remain estimates.",
+    "There is a view through dark-framed windows into the hall. Furnishings stand in for a community event layout. The original closed gameplay boundary stays in place.",
+    "No completed extension or solar installation was confirmed. Keep the footway w310647201 to the adjacent church w136405618 and the accessible parking aisle clear. The transfer markings, planted beds and garden path are estimated from the two oblique photographs."
+  ]
+}
