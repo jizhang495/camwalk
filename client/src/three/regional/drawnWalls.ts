@@ -11,15 +11,23 @@ import { cavendishMoleWalls } from './cavendishMole'
 import { chestertonWmcWalls } from './chestertonWmcPlan'
 import { greenDragonWalls } from './greenDragonPlan'
 import { hardwickWalls } from './hardwickPlan'
+import { furnessWalls, keelsonWalls } from './hillsPavilions'
 import { broadwayWalls } from './places/plans/broadwayCottages'
 import { centralPassage } from './places/plans/centralAvenue'
 import { chedworthWallRings } from './places/plans/chedworthWall'
-import { clubCourtPassage, clubCourtShop, clubCourtTerrace } from './places/plans/chestertonClubCourt'
+import {
+  clubCourtPassage,
+  clubCourtRear,
+  clubCourtShop,
+  clubCourtTerrace,
+} from './places/plans/chestertonClubCourt'
+import { ferryWalls } from './places/plans/ferryLane'
 import { grantchesterBaysWalls } from './places/plans/grantchesterBays'
 import { grantchesterWestWalls } from './places/plans/grantchesterWest'
 import { gardenWalls } from './places/plans/grantchesterGardens'
 import { hardwickTerraceWalls } from './places/plans/hardwickTerrace'
 import { hardwickWestWalls } from './places/plans/hardwickWest'
+import { lammasEndWall } from './places/plans/lammasEnd'
 import { marmaladePassage } from './places/plans/marmaladeLane'
 import { mertonNorthWalls } from './places/plans/mertonNorth'
 import { daisyWalls } from './places/plans/mertonSouth'
@@ -27,6 +35,7 @@ import { coopWalls } from './places/plans/newnhamCoop'
 import { orchardRoom } from './places/plans/orchardTeaGarden'
 import { pearlPassage } from './places/plans/pearlClose'
 import { rosehipPassage } from './places/plans/rosehipRoad'
+import { valesPassage } from './places/plans/valesPlace'
 import { waitroseWalls } from './places/plans/waitrose'
 import { bankCornerWalls, bankGableWalls } from './places/plans/waterStreetBank'
 import { redLionWalls } from './redLionPlan'
@@ -50,10 +59,17 @@ type Walls = {
    */
   above?: [low: number, high: number, outline?: number | number[]][]
 }
+// St Mary's, Fen Ditton. End the soffit on the two jambs. Extending
+// the ring to the adjacent map corners folds it back over the sill.
+const southPorch = [
+  3527.936, -1948.831, 3527.813, -1949.392, 3526.858, -1949.187, 3525.986, -1953.152, 3529.923, -1954.018,
+  3530.795, -1950.053, 3529.845, -1949.839, 3529.97, -1949.269,
+]
 const walls: Record<string, Walls> = {
   ...hardwickWalls,
   ...broadwayWalls,
   ...chedworthWallRings,
+  ...ferryWalls,
   ...grantchesterBaysWalls,
   ...grantchesterWestWalls,
   ...gardenWalls,
@@ -62,27 +78,27 @@ const walls: Record<string, Walls> = {
   w174759668: mertonNorthWalls,
   w175664018: daisyWalls,
   w174752196: coopWalls,
+  w174752184: lammasEndWall,
   w172294727: cavendishMoleWalls,
   w135762171: chestertonWmcWalls,
   w135762174: clubCourtPassage,
   w135762183: clubCourtTerrace,
   w135762179: clubCourtShop,
+  w135762185: clubCourtRear,
   w135700039: pearlPassage,
   w206134441: rosehipPassage,
   w205900168: centralPassage,
+  w869928316: valesPassage,
   w668066608: marmaladePassage,
+  w172818203: keelsonWalls,
+  w213570710: furnessWalls,
   w135978729: bankCornerWalls,
   w135978718: bankGableWalls,
   // The south porch of St Mary's in Fen Ditton ends at the inner oak door.
   w67191891: {
     corners: 12,
-    cuts: [
-      [
-        2, 3, 3527.936, -1948.831, 3527.813, -1949.392, 3526.858, -1949.187, 3525.986, -1953.152, 3529.923,
-        -1954.018, 3530.795, -1950.053, 3529.845, -1949.839, 3529.97, -1949.269,
-      ],
-    ],
-    above: [[2.63, 5.81, 0]],
+    cuts: [[2, 3, ...southPorch]],
+    above: [[2.63, 5.81, southPorch]],
   },
   w160135092: arburyCourtWalls,
   // The Old Master's House porch projects into the private drive.

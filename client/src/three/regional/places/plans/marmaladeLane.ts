@@ -41,11 +41,14 @@ export const flatsYaw = Math.atan2(4.3, 8.3),
   flats = frameAt([685, -3481.2], flatsYaw)
 export const pier = flats(9.014, 0.328),
   passage = 2.36
+const returnWall = [...flats(5.15, 3.578), ...flats(5.15, 0)]
 export const marmaladePassage = {
   corners: 8,
-  cuts: [[5, 7, ...flats(5.15, 3.578), ...flats(5.15, 0)]],
+  cuts: [[5, 7, ...returnWall]],
   parts: [plot(pier, flatsYaw, 0.654, 0.654).flat()],
-  above: [[passage, 9.46, 0]] as [number, number, number][],
+  // The soffit stops at the return. Following the map to the far end
+  // of the north wall would trace the same edge twice in reverse.
+  above: [[passage, 9.46, [...returnWall, 693.3, -3485.5, 694.9, -3482.3]]] as [number, number, number[]][],
 }
 
 type Fitting = { at: Vec2; yaw: number }
