@@ -18,9 +18,10 @@ export default {
   // signed 20 mph limit and nine trees n14116167253 through n14116167261.
   // Keep the original stems and leave the crossing w971155028 clear.
   tarmac: true,
-  // Return the tarmac to both kerbs at Histon Road and the crossing.
+  // The Histon Road junction drops the kerb for 4.6 m. Keep its 1.5 m
+  // ramp and the separate crossing free of the grass strip.
   verges: [
-    [0, -1, 2.12, 11.52],
+    [0, -1, 6.12, 11.52],
     [1, -1, 1.28, 10.02],
   ],
   walks: [

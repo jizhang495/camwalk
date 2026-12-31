@@ -115,10 +115,10 @@ export default {
     [19, -1, 'asphalt:#948e86'],
     [20, -1, 'asphalt:#948e86'],
   ],
-  // The lamp at the bend is behind the footway. Parked cars are
+  // Both lamps stand just behind the kerb. Parked cars are
   // illustrative, both on this side to keep a clear lane through.
   posts: [
-    [19, -1, 21.34, 'lamp', 2.05, 5.64],
+    [19, -1, 21.34, 'lamp', 0.25, 5.64],
     [20, -1, 17.48, 'lamp', 0.25, 5.64],
   ],
   parking: [
@@ -132,7 +132,8 @@ export default {
     [20, 1, 20.6, 25.17, 8.34, 21.72],
     [20, 1, 26.2, 29.19],
     [20, 1, 39.85, 44.6],
-    [20, 1, 53.11, 56.81],
+    // Leave the full 3 m drive at No. 116 and the path at No. 118 clear.
+    [20, 1, 58.43, 61.84],
   ],
   homes: [
     // Nos. 102 and 104 share a single ridge and a stack above the
