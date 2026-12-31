@@ -13,27 +13,31 @@ const trims = ['#b6a48c', '#a49177', '#ac977e', '#968775', '#b4a485', '#93816c']
 
 // Raised cover strips cast narrow shadows across the vertical cladding.
 // The windows have deep reveals and project only slightly past the strips.
-function boards(k: Kit, l: number, r: number, h: number) {
+function boards(k: Kit, l: number, r: number, top: number | ((x: number) => number)) {
   const n = Math.round((r - l) / 0.153)
   for (let i = 0; i < n; i++) {
     const x = l + ((r - l) * (i + 0.5)) / n
+    const h = typeof top === 'number' ? top : top(x)
     panel(k, x - 0.036, h / 2, 0.008, 0.033, h, '#65564a')
-    k.box(
-      x,
-      h / 2,
-      0.017,
-      0.047,
-      h,
-      0.038,
-      'weatheredOak:' + trims[(i * 13 + Math.floor(i / 7)) % trims.length]
-    )
+    // Both edges stand proud of the boards. The reverse and ends
+    // are buried in the wall, eaves and plinth.
+    const tint = 'weatheredOak:' + trims[(i * 13 + Math.floor(i / 7)) % trims.length]
+    panel(k, x, h / 2, 0.036, 0.047, h, tint)
+    for (const side of [-1, 1]) {
+      const u = x + side * 0.0235
+      const z = side < 0 ? 0 : 0.036
+      const a: P3 = [u, 0, z],
+        c: P3 = [u, h, 0.036 - z]
+      k.tri(a, [u, 0, 0.036 - z], c, tint)
+      k.tri(a, c, [u, h, z], tint)
+    }
   }
 }
 
 function opening(k: Kit, x: number, base: number, w: number, top: number, door = false) {
   const mid = (base + top) / 2,
     h = top - base
-  k.box(x, mid, 0.031, w, h, 0.066, door ? '#686560' : glazed)
+  panel(k, x, mid, 0.064, w, h, door ? '#686560' : glazed)
   const frame = door ? '#65594b' : sash
   for (const s of [-1, 1]) k.box(x + s * (w / 2 - 0.029), mid, 0.071, 0.058, h, 0.081, frame)
   k.box(x, top - 0.037, 0.074, w, 0.074, 0.074, dark)
@@ -116,6 +120,14 @@ function roof(k: Kit, [l, r, b, f]: House['front'], garden: boolean) {
       [u, rear, b],
     ]
     sheet(k, u === l ? end : end.reverse(), wood)
+    const side = u === l ? -1 : 1
+    k.at(u, 0, 0, (side * Math.PI) / 2, () => {
+      boards(k, side < 0 ? b : -f, side < 0 ? f : -b, (x) => {
+        const z = -side * x
+        const slope = z > ridge ? (top - front) / (f - ridge) : (top - rear) / (ridge - b)
+        return top - Math.abs(z - ridge) * slope - 0.078
+      })
+    })
     for (const [v, y] of [
       [b, rear],
       [f, front],

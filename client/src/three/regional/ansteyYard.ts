@@ -9,7 +9,7 @@ function walks(k: Kit) {
   const e = timber[0].frame.at,
     s = timber[1].frame.at
   const slabs = 'flags:#e5d6bf',
-    blocks = 'herringbone:#ddc6ad'
+    blocks = 'herringbone:#decfc2'
   pave(k, [e(0.122, 0), e(28.742, 0), e(28.742, 1.239), e(0.122, 1.239)], 0.041, slabs)
   pave(k, [s(2.934, 0), s(30.19, 0), s(30.19, 1.727), s(2.934, 1.727)], 0.041, slabs)
   pave(
@@ -22,7 +22,7 @@ function walks(k: Kit) {
       s(8.141, 5.589),
       s(3.924, 5.584),
       e(5.18, 9.731),
-      gate[1],
+      gate[2],
       e(1.331, 1.239),
       e(26.799, 1.239),
       s(2.934, 0),
@@ -30,7 +30,7 @@ function walks(k: Kit) {
     0.019,
     blocks
   )
-  pave(k, [gate[0], gate[1], e(1.331, 1.239), e(0.181, 1.239)], 0.026, 'looseGravel:#998268', gravelUV)
+  pave(k, [gate[1], gate[2], e(1.331, 1.239), e(0.181, 1.239)], 0.026, 'looseGravel:#998268', gravelUV)
   pave(
     k,
     [s(4.929, 0.127), s(7.062, 0.127), s(7.062, 1.652), s(4.929, 1.652)],
@@ -77,7 +77,7 @@ function plants(k: Kit) {
         const stem = large || i === 0 || i === 3
         if (stem) k.cyl(0, h + 0.293, 0, 0.023, 0.022, 0.667, '#624b39', 6)
         const radius = large ? 0.468 : 0.239
-        leafyShrub(k, [0, h + (stem ? 0.516 : 0), 0], radius * 2, radius, bay, {
+        leafyShrub(k, [0, h + (stem ? 0.516 : 0), 0], radius * 2.5, radius * 1.19, bay, {
           seed: 61 + i,
           cards: 56,
           size: radius * 0.626,
@@ -88,6 +88,12 @@ function plants(k: Kit) {
   const e = timber[0].frame.at,
     s = timber[1].frame.at
   for (const [i, [x, z]] of [
+    e(0.856, 2.38),
+    e(0.873, 3.185),
+    e(0.947, 4.069),
+    e(1.625, 4.649),
+    e(2.587, 4.901),
+    e(2.838, 4.323),
     e(1.425, 2.532),
     e(2.794, 3.473),
     e(1.74, 3.808),
@@ -98,10 +104,10 @@ function plants(k: Kit) {
     s(13.234, 0.814),
   ].entries()) {
     rigid(k, k.ground(x, z), () =>
-      leafyShrub(k, [x, 0, z], 0.7 + (i % 3) * 0.143, 0.484, foliage(i % 2 ? '#799049' : '#706134'), {
+      leafyShrub(k, [x, 0, z], 0.966 + (i % 3) * 0.148, 0.649, foliage(i % 2 ? '#799049' : '#706134'), {
         seed: 291 + i,
-        cards: 73,
-        size: 0.234,
+        cards: 95,
+        size: 0.29,
       })
     )
   }

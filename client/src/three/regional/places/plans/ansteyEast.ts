@@ -71,7 +71,7 @@ export const screen = [
   s(24.05, -17.42),
   s(16.983, -18.024),
 ]
-export const gate = [e(0.126, 4.831), e(3.869, 5.814)]
+export const gate = [e(0.126, 0.014), e(0.126, 4.831), e(3.869, 5.814)]
 export const seat = e(10.657, 0.531)
 export const pots = [
   e(5.131, 0.646),
