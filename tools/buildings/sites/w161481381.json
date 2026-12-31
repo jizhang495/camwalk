@@ -1,4 +1,5 @@
 {
+  "assessment": { "exterior": "detailed", "interior": "partial", "materials": "customised" },
   "frontages": [
     {
       "name": "Salje Building",
@@ -7,6 +8,30 @@
       "windows": "Photographs of September 2010 show projecting zinc window boxes in four bays on two floors, a metal storey under louvred eaves, and a zinc corner bay to the north-east."
     }
   ],
-  "issues": ["The south end and part of the east side are estimates."],
-  "lastVerified": "2026-12-25"
+  "references": [
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/2010/P91218309.html",
+      "date": "2010-09-12",
+      "description": "Front Court shortly after completion. The birches were still young. The upper lights are offset from the lower oriels. Three ventilators rise above the louvres."
+    },
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/2010/P91718334.html",
+      "date": "2010-09-17",
+      "description": "Timber decks, glazed stair and the oblique zinc wall with its two corner lights. The temporary construction barrier has gone in the college view."
+    },
+    {
+      "url": "https://www.clarehall.cam.ac.uk/wp-content/uploads/2022/09/Salje-Building-student-gallery-and-floor-plans.pdf",
+      "description": "The college gallery published in September 2022 shows the west front, the continuous gravel bed, the glazed corner of a study window, desk, bed and orange lamps. Photographs undated."
+    },
+    {
+      "url": "https://www.clarehall.cam.ac.uk/wp-content/uploads/2022/09/Salje-Building-gallery-and-floor-plans.pdf",
+      "description": "Clare Hall's residential gallery published in September 2022. The north-east view shows the mature planting, louvred rooflights and balcony screens. The flats have a living area beside the projecting window. Photographs undated."
+    }
+  ],
+  "issues": [
+    "The south end, part of the east side, balcony depths and stair glazing are estimates. The December 2019 Environment Agency first returns reach about 12 m at the ventilators above a 10 m ridge.",
+    "Curtains screen most windows. Two representative studies and the sitting area of the corner flat are visible through glass. Furniture and curtain positions are approximate. The accommodation remains private.",
+    "Tree sizes on w161481560 and stem positions on w161481510 are estimated from the college galleries and the first returns. The stair approaches w161481394, w161481400 and w161481407 follow the underlying terrain."
+  ],
+  "lastVerified": "2026-12-31"
 }

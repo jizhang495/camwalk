@@ -61,6 +61,28 @@ export function fill(
   }
 }
 
+/** Paired curtains behind the glazing, drawn across a fraction of the opening. */
+export function curtains(
+  k: Kit,
+  { l, r, y, Y }: Hole,
+  closed: number,
+  [light, shadow] = ['#c6bfae', '#9d9b92']
+) {
+  const width = (closed * (r - l)) / 2
+  const n = Math.ceil(width / 0.12)
+  for (const start of [l, r - width]) {
+    for (let i = 0; i < n; i++) {
+      const a = start + (i * width) / n
+      const b = start + ((i + 1) * width) / n
+      const c = (a + b) / 2
+      k.tri([a, y, -0.21], [c, y, -0.17], [c, Y, -0.17], light)
+      k.tri([a, y, -0.21], [c, Y, -0.17], [a, Y, -0.21], light)
+      k.tri([c, y, -0.17], [b, y, -0.21], [b, Y, -0.21], shadow)
+      k.tri([c, y, -0.17], [b, Y, -0.21], [c, Y, -0.17], shadow)
+    }
+  }
+}
+
 /** Upright seams of sheet metal between two heights. */
 export function seams(
   k: Kit,
@@ -70,10 +92,22 @@ export function seams(
   Y: number,
   z: number,
   paint: string,
-  step = 0.6
+  step = 0.6,
+  holes: Hole[] = []
 ) {
   const n = Math.max(1, Math.round((r - l) / step))
-  for (let i = 0; i <= n; i++) k.box(l + ((r - l) * i) / n, (y + Y) / 2, z + 0.012, 0.03, Y - y, 0.03, paint)
+  for (let i = 0; i <= n; i++) {
+    const x = l + ((r - l) * i) / n
+    let bottom = y
+    const span = (top: number) => {
+      if (top > bottom) k.box(x, (bottom + top) / 2, z + 0.012, 0.03, top - bottom, 0.03, paint)
+    }
+    for (const h of holes.filter((h) => x > h.l && x < h.r).sort((a, b) => a.y - b.y)) {
+      span(Math.min(h.y, Y))
+      bottom = Math.max(bottom, h.Y)
+    }
+    span(Y)
+  }
 }
 
 /** Slab with its middle in plan, from y to Y. */
