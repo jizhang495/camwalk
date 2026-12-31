@@ -20,7 +20,7 @@ const leaves = ['#465f5a', '#8e9b98', '#49576b', '#7c4540', '#d4d2c3']
 export function garagePlan(b: Feature, front?: Vec2) {
   const t = b.tags,
     use = t.building
-  const kind = use === 'greenhouse' ? 'glasshouse' : use
+  const kind = use === 'greenhouse' || use === 'conservatory' ? 'glasshouse' : use
   if (kind !== 'garage' && kind !== 'garages' && kind !== 'parking' && kind !== 'glasshouse') return
   const deck = kind === 'parking',
     glazed = kind === 'glasshouse',

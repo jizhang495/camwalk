@@ -175,6 +175,10 @@ function profile(b: Feature): Kind | undefined {
       return Math.hypot(u - x, v - z) > limit
     })
   switch (t.building) {
+    // Cambridge North's metal panels and dark glazed bands, January 2022.
+    // https://thebeautyoftransport.com/2022/01/19/a-fearsome-beauty-cambridge-north-station-cambridgeshire-uk/
+    case 'train_station':
+      return 'curtain'
     case 'commercial':
       if (/Car Sales|John Banks/.test(t.name)) return 'showroom'
       if (t['roof:shape'] === 'flat' || Number(t['building:levels']) >= 4 || longerThan(29)) return 'office'

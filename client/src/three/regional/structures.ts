@@ -25,7 +25,16 @@ export function namedUse(b: Feature) {
   return use ? { ...b, tags: { ...b.tags, building: use } } : b
 }
 
-const utilities = new Set(['plant', 'service', 'toilets', 'hut', 'shed', 'outbuilding', 'cabin'])
+const utilities = new Set([
+  'plant',
+  'pumping_station',
+  'service',
+  'toilets',
+  'hut',
+  'shed',
+  'outbuilding',
+  'cabin',
+])
 const coping = 'stone:#d1c6af',
   iron = 'metal:#393e3c',
   pale = 'stone:#e5d8bb',
@@ -63,6 +72,7 @@ function form(b: Feature) {
   if (b.id === 'w1064072659') return 'locke'
   if (
     t.building === 'plant' ||
+    t.building === 'pumping_station' ||
     t.building === 'service' ||
     /\b(?:Substation|Telephone Exchange|Signal Box)\b/i.test(t.name)
   )
@@ -84,6 +94,29 @@ function form(b: Feature) {
 
 export function structurePlan(b: Feature) {
   const { tags: t } = b
+  // EA 1 m composite, Fen Road w290057996 and w305551778. Ridges 2.81–2.86 m.
+  // Estimate pale cladding, wide end windows and the dark raised skirt from
+  // comparable 12-foot units. No individual model or household is inferred.
+  // https://www.sblcaravancentre.co.uk/12-foot-and-larger-caravans
+  if (t.building === 'static_caravan') {
+    const wall = Number.parseInt(b.id.slice(1)) % 3 ? 'metal:#e6dcc3' : 'metal:#c1cab7'
+    return { kind: 'caravan' as const, wall, storeys: 1, eaves: 2.54, roofRise: 0.3, roof: 'metal:#8b8e85' }
+  }
+  // Marquees at the Queen Edith and Cambridge Rugby. Fabric and pitch estimated.
+  // https://cambridgerugby.co.uk/events-space/
+  if (t.building === 'tent')
+    return { kind: 'tent' as const, wall: '#e4decf', storeys: 1, eaves: 2.14, roofRise: 1.08, roof: '#eee8da' }
+  // The EA returns over the derelict range behind Trumpington Village Hall
+  // still show a continuous shallow roof at 3.3–3.65 m. Keep it closed.
+  if (t.building === 'ruins')
+    return {
+      kind: 'ruins' as const,
+      wall: 'brick:#ab846e',
+      storeys: 1,
+      eaves: 3.38,
+      roofRise: 0.24,
+      roof: 'metal:#787975',
+    }
   if (t.building !== 'yes' && !utilities.has(t.building)) return
   const kind = form(b)
   const [x, z] = b.points[0]
@@ -138,6 +171,27 @@ export function structurePlan(b: Feature) {
 }
 
 type Plan = NonNullable<ReturnType<typeof structurePlan>>
+
+function caravan(k: Kit, { w, h }: Elevation, front: boolean) {
+  const trim = '#f3f0e4'
+  k.box(0, 0.18, 0.019, w, 0.38, 0.066, iron)
+  k.box(0, h - 0.045, 0.04, w, 0.11, 0.133, trim)
+  if (w < 1) return
+  const end = w < 5.2,
+    n = end ? 1 : Math.max(2, Math.round(w / 2.8)),
+    step = w / n
+  for (let i = 0; i < n; i++) {
+    const x = (i + 0.5) * step - w / 2,
+      door = front && !end && i === Math.floor(n / 2)
+    const wide = end ? step * 0.79 : door ? 0.89 : 1.25
+    const high = end ? 1.31 : 0.97,
+      y = h - 0.275 - high / 2
+    k.box(x, door ? 1.34 : y, 0.038, wide, door ? 1.98 : high, 0.093, trim)
+    k.box(x, y, 0.096, wide - 0.115, high - 0.12, 0.042, panes)
+    if (door) k.box(x - 0.319, 1.247, 0.116, 0.117, 0.039, 0.057, iron)
+    else k.box(x, y, 0.121, 0.044, high - 0.1, 0.032, trim)
+  }
+}
 
 function louvre(k: Kit, x: number, y: number, w: number, n: number) {
   k.box(x, y, 0.057, w, n * 0.098 + 0.084, 0.122, iron)
@@ -303,6 +357,18 @@ export function paintStructure(
   const { kind } = plan,
     { w, h } = face
   if (kind === 'library') return paintLibrary(k, face)
+  if (kind === 'caravan') return caravan(k, face, facade)
+  if (kind === 'tent') {
+    const n = Math.max(1, Math.round(w / 2.6))
+    k.box(0, h - 0.099, 0.029, w, 0.221, 0.123, '#f6f0e5')
+    for (let i = 0; i < n; i++) {
+      const x = w * ((i + 0.5) / n - 0.5)
+      k.box(x, h * 0.54, 0.018, (w / n) * 0.77, h * 0.56, 0.052, 'glass:#a3aaa5')
+      k.box(x, h * 0.54, 0.047, 0.05, h * 0.58, 0.046, plan.wall)
+    }
+    return
+  }
+  if (kind === 'ruins') return k.box(0, h - 0.072, 0.067, w, 0.154, 0.17, iron)
   const plinth = face.ground?.plinth ?? 0
   k.box(0, 0.143 + plinth / 2, 0.021, w, 0.305 - plinth, 0.12, 'stone:#948978')
   k.box(0, h - 0.061, 0.037, w, 0.152, 0.182, coping)
