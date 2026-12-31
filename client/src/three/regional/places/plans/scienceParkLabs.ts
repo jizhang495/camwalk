@@ -82,7 +82,7 @@ function table([x, z]: Vec2, i: number): Solid {
 }
 
 export default {
-  bounds: [2059, -3359, 2105, -3289],
+  bounds: [2062, -3356, 2099, -3289],
   trees: [
     [...service([43.67, 1.86]), 11.42, 6.29],
     [...service([31.344, 5.284]), 12.08, 7.366],

@@ -24,7 +24,7 @@ export const north = [
 export const fence = [cottage(-0.02, 0.125), cottage(4.721, 1.724), cottage(6.57, 1.148)]
 export const porchWall = [fence[2], cottage(7.871, 1.117), cottage(7.972, -2.987)]
 export default {
-  bounds: [-1664, 2429, -1630, 2448],
+  bounds: [-1660, 2430, -1630, 2448],
   walls: [
     ['wall', boundary, 0.336, 1.763],
     ['south', south, 0.097, 1.45],

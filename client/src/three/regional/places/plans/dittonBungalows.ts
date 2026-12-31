@@ -25,7 +25,7 @@ export const car = {
 }
 
 export default {
-  bounds: [2798, -1136, 2833, -1107],
+  bounds: [2798, -1136, 2833, -1106],
   solids: [
     ...carSolids([car]),
     ['birch', post(birch, 0.34), 6],

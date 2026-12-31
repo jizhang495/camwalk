@@ -120,7 +120,7 @@ export const northGate = [clock.at(-32.915, -19.931), clinics.at(-31.071, -17.67
 type Solid = NonNullable<PlacePlan['solids']>[number]
 
 export default {
-  bounds: [-546, 3399, -426, 3491],
+  bounds: [-540, 3417, -431, 3477],
   homes: [...ansteyHallGround.keys()],
   trees: [
     [...p(33.11, 16.68), 17.94, 13.658],

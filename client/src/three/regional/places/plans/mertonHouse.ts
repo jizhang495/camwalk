@@ -12,7 +12,7 @@ export const right = [at(6.79, 8.891), at(17.708, 9.566), at(27.938, 10.013)]
 export const turn = [right[2], at(36.405, 10.628), at(36.644, 5.286), at(34.229, 2.492)]
 export const gate = [left[1], right[0]]
 export default {
-  bounds: [-1649, 2434, -1595, 2496],
+  bounds: [-1647, 2439, -1613, 2486],
   // The meadow remains open in front of the bend. These crowns follow
   // first returns near the far end of the wire fence and the public path.
   // The eastern field oak and canopy at the bend are placed separately.
