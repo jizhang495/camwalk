@@ -1,0 +1,69 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "accessible",
+    "materials": "customised",
+    "priority": "landmark"
+  },
+  "frontages": [
+    {
+      "name": "St Andrew and St Mary (Grantchester Parish Church)",
+      "address": "High Street, Grantchester",
+      "source": "https://church.grantchester.org.uk/",
+      "windows": "The parish describes a church normally open to visitors. Its name reverses the dedication in Historic England entry 1309436. From the permissive footway w56315561 the player can enter the timber north porch, cross beneath the west gallery and reach the nave, south aisle and chancel. The tower stays closed."
+    },
+    {
+      "name": "West tower, south aisle and chancel",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1309436",
+      "windows": "The listing distinguishes the fieldstone and clunch walls from the dressed chancel, the three stages of the tower, paired belfry openings, glazed west doorway, brick infill in the north porch gable and the south arcade. Compare the five lights in the east gable with John Sutton’s photograph of 7 November 2025."
+    },
+    {
+      "name": "Nave and organ gallery",
+      "source": "https://www.geograph.org.uk/photo/7565229",
+      "windows": "Chris’s interior views of 11 August 2023 show a timber gallery with a central passage, green organ case, stone arcade on the south, open timber roof, tiled aisle between pews and a dark pulpit on the north side of the chancel arch. The opposite view is https://www.geograph.org.uk/photo/7565235."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/8343096",
+      "photographer": "Alan Hughes",
+      "date": "2026-06-14",
+      "description": "North porch and approach past the square pedestal, shingled spire behind the parapet, tower dressings and summer growth in the churchyard."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/8343095",
+      "photographer": "Alan Hughes",
+      "date": "2026-06-14",
+      "description": "Black dial with gilt rim, Roman IIII and gold hands. The game holds the photographed time."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/8188434",
+      "photographer": "John Sutton",
+      "date": "2025-11-07",
+      "description": "East tracery, contrasting masonry above the window, two tablets, coping, cross, churchyard wall and the lodge."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7565218",
+      "photographer": "Chris",
+      "date": "2023-08-11",
+      "description": "Carved upper arches, divided lower panels and a short flight with turned balusters on the north pulpit."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7565241",
+      "photographer": "Chris",
+      "date": "2023-08-11",
+      "description": "The nave floor has a herringbone strip between borders of red and black tiles. The memorial inscription is omitted."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6829491",
+      "photographer": "David Howard",
+      "date": "2021-05-02",
+      "description": "The gravel path meets a low wall, three-panel noticeboard and hedge at the High Street gate."
+    }
+  ],
+  "issues": [
+    "The imported footprint produced a solid shallow-roofed church without its tower or north porch. The 1 m Environment Agency composite for TL4055 and the north-west and east photographs locate the tower north-east of the long narrow projection on w34617230. The building and collision plan follow the measured roofs. The map keeps its surveyed outline.",
+    "The walking floor follows the terrain, which falls towards the altar. The gallery, arcade, benches, stalls and pulpit are scaled from photographs. The east glass suggests the colours and tracery without reproducing individual figures. Internal details of the tower and vestry are omitted.",
+    "The open porch represents ordinary visiting hours. The noticeboard retains the church name without time-sensitive notices. Monuments on w56315563 are anonymous estimates and do not identify individual graves. The small trees and seasonal growth are approximate."
+  ]
+}
