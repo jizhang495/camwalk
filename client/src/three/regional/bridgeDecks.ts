@@ -1,7 +1,7 @@
 import { terrainHeight } from '@camwalk/shared'
 import type { Feature, Vec2 } from '../../geo'
 import { region } from '../../geo/region'
-import { length } from '../streetPlan'
+import { bridgePavements, length } from '../roadPlan'
 import { buckinghamFloors } from './buckinghamDecks'
 import { courtFloors } from './chapelCourtLevels'
 import { chapelWalkFloors } from './chapelCourtPlan'
@@ -161,7 +161,7 @@ const profiles: Profile[] = [
     start: 33,
     end: 5,
   }, // Green Dragon
-  // Upstream of Mill Pond. Keep the game water plane at zero.
+  // Upstream of Mill Pond. The central crossings retain their game datum.
   // Western Fen Causeway. Project the staggered footway, carriageway
   // and cycleway onto a common 32.3 m span. The 7.37–7.41 m ODN road
   // must stay level across the lanes. Meet the raised pavement at the
@@ -197,6 +197,27 @@ const profiles: Profile[] = [
   { lanes: [{ id: 'w3993093' }], levels: [1.75, 3.58], start: 0 },
   { lanes: [{ id: 'w104111894' }], levels: [3.58, 3.61, 3.64, 3.64, 3.6] },
   { lanes: [{ id: 'w104111897' }], levels: [3.6, 1.75], end: 0 },
+  // Grantchester FP11. Fit the shallow timber camber to the two banks.
+  { lanes: [{ id: 'w103994052' }], levels: [2, 2.1, 2.15, 2.16, 2.14], start: 0, end: 0 },
+  // Mill Way. Carry the pond-side footway across both mill races.
+  // The west ramp must reach ground before the turn onto w24992680.
+  {
+    lanes: [{ id: 'w4159691', before: ['w178165853'], after: ['w4159692'] }],
+    levels: [3.72, 3.81, 3.4],
+    start: 16,
+    end: 5.15,
+    walks: bridgePavements.w4159691,
+  },
+  // Brasley. TL4050 DSM rises eastwards from 9.70 to 10.04 m ODN.
+  // The coarse survey smooths both approaches down by about 0.8 m.
+  // Follow the lower ties to keep the east footpath junction accessible.
+  {
+    lanes: [{ id: 'w4079962' }],
+    levels: [3.84, 3.91, 3.9, 3.78, 3.55],
+    start: 0,
+    end: 0,
+    walks: bridgePavements.w4079962,
+  },
   // Railway crossings. Leave the guided busway and cycle path below
   // Hills Road. Keep the mapped side paths and fill the remaining
   // pavement widths from the same section used on the adjoining street.
@@ -465,6 +486,7 @@ function makeDeck(roads: Map<string, Feature>, profile: Profile) {
       // Only the first three bays span the busway. The measured street
       // crown continues climbing towards the railway above this level soffit.
       if (first.way.id === 'w1558210078' && t >= 0 && t <= 3 / 8) return hillsRoadSoffit
+      if (first.way.id === 'w4079962') return y - 0.57
       if (fen && t > 0 && t < 1) return fenCausewayArch.height(t)
       if (arch !== undefined) {
         const u = (2 * (t - arch)) / (1 - arch) - 1

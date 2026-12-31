@@ -1,6 +1,6 @@
 import type { Feature, Vec2 } from '../../geo'
 import { region } from '../../geo/region'
-import { gateAxis, length, roadWidth } from '../roadPlan'
+import { gateAxis, length, majorFootway, roadWidth } from '../roadPlan'
 import { pathJoints } from './pathJoints'
 import { unraised } from './places'
 import { residentialKerbs, type KerbFit } from './residentialKerbs'
@@ -174,7 +174,7 @@ const behindVerge: Record<string, number | undefined> = { w4076056: 2.95, w40760
 export const footWidth = (f: Feature) =>
   behindVerge[f.id] ??
   studies.get(f.id)?.footway ??
-  (/^(primary|secondary|tertiary)$/.test(f.tags.highway) ? 1.88 : localFootway)
+  (/^(primary|secondary|tertiary)$/.test(f.tags.highway) ? majorFootway : localFootway)
 const node = ([x, z]: Vec2) => Math.round(x * 10) * 131072 + Math.round(z * 10)
 export const clearance = 4.6,
   ramp = 1.5

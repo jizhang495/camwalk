@@ -97,7 +97,7 @@ import { region } from '../geo/region'
 import shore from '../geo/terrainShore.json'
 import { xuZhimo } from '../geo/xuZhimo'
 import { target, type Place } from './layout'
-import { length, nearest, roadWidth, yawOf } from './roadPlan'
+import { bridgePavements, length, majorFootway, nearest, roadWidth, yawOf } from './roadPlan'
 
 export { gateAxis, gatePavement, length, nearest, roadWidth, yawOf } from './roadPlan'
 
@@ -621,11 +621,17 @@ export function railApproach(x: number, z: number): Vec2 | undefined {
   return [x + d * s, z + d * c]
 }
 export function regionalCrossing(x: number, z: number, margin: number, accept?: (way: Feature) => boolean) {
-  return regionalDecks(x, z)?.some(
-    (f) =>
-      (!accept || accept(f)) &&
-      f.points.some((v, i) => i > 0 && nearest(x, z, v, f.points[i - 1]) < (roadWidth(f) * 0.5 + margin) ** 2)
-  )
+  return regionalDecks(x, z)?.some((f) => {
+    if (accept && !accept(f)) return false
+    const half = roadWidth(f) * 0.5 + margin
+    const walks = bridgePavements[f.id] ?? 0
+    return f.points.some((b, i) => {
+      if (!i) return false
+      const a = f.points[i - 1]
+      const side = (b[0] - a[0]) * (z - a[1]) < (b[1] - a[1]) * (x - a[0]) ? 1 : 2
+      return nearest(x, z, a, b) < (half + (walks & side ? majorFootway : 0)) ** 2
+    })
+  })
 }
 const lowWalls = city.walls
   .filter((w) => ['w95406723', 'w95406726', 'w147488083', 'w158932507', clareBank.id].includes(w.id))
