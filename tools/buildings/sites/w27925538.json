@@ -1,0 +1,38 @@
+{
+  "frontages": [
+    {
+      "name": "5 High Street, East Chesterton",
+      "address": "5 High Street, East Chesterton, Cambridge CB4 1NQ",
+      "source": "https://consultations.greatercambridgeplanning.org/sites/gcp/files/2026-08/Development%20Strategy%20Topic%20Paper%20Appendix%2012_Meeting%20the%20specialist%20housing%20needs%20of%20older%20people%20and%20those%20with%20disabilities.pdf#page=4",
+      "windows": "Pairs of low white casements. A red brick course runs below the upper windows and round the taller central crossing. White glazed doors under a tiled canopy face the drive."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://consultations.greatercambridgeplanning.org/sites/gcp/files/2026-08/Development%20Strategy%20Topic%20Paper%20Appendix%2012_Meeting%20the%20specialist%20housing%20needs%20of%20older%20people%20and%20those%20with%20disabilities.pdf#page=4",
+      "description": "Greater Cambridge Development Strategy Topic Paper Appendix 12, August 2026, page 4 section 2.3. The change from a 90-bed care home to student accommodation was recorded as complete in 2024/25."
+    },
+    {
+      "url": "https://www.cqc.org.uk/location/1-19898670774",
+      "description": "Care Quality Commission archive for Apple Grove Care Home, dated 16 February 2026. The former care home name on the map is out of date."
+    },
+    {
+      "url": "https://www.liveincaredirect.org/providers/27111-the-cambridge-care-home.php",
+      "description": "Live-in Care Direct, undated photograph of The Cambridge Care Home before conversion. The entrance canopy, bay positions, brick bands and contrasting fascia are visible. Exterior fabric reference only. The original use and any former signage are superseded."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/223426061",
+      "description": "The forecourt is reached by the short service aisle w223426061, ending outside the covered approach. The building itself is w27925538."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D10 B309. The initial model placed the corners of the entrance court and the main footprint correctly. It lacked the raised crossing, the portico and the surviving bands of red brick. Correct the roof around each of the four arms using Environment Agency TL4555 surface heights.",
+    "The front photograph predates the change of use. Carry the permanent exterior forms forward provisionally. The small return windows, positions of roof valleys, forecourt surfacing and extent of accessible bay markings are estimates. The walking line stays open between the columns. All residential doors remain closed."
+  ]
+}
