@@ -124,7 +124,7 @@ export const exit = e(11.34, 1.139)
 export const exitYaw = east.yaw + Math.PI / 2
 
 export default {
-  bounds: [-5, -3461, 109, -3383],
+  bounds: [2, -3460, 99, -3386],
   homes: [...houses, ...apartments, ...stores].map(({ id }) => id),
   walls: [...lowWalls, ...hedges],
   solids: [

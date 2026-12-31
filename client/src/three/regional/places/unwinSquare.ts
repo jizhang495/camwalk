@@ -1,5 +1,5 @@
 import type { Kit } from '../../kit'
-import { foliage, leafyShrub } from '../../plants'
+import { clump, foliage, leafyShrub } from '../../plants'
 import { stand } from '../parkerFurniture'
 import type { Place } from '../placePainters'
 import { gardenWall, pave } from '../placeParts'
@@ -32,15 +32,33 @@ function frontGarden(k: Kit, h: House, i: number) {
   const a = offset - 0.556,
     b = offset + 0.556
   pave(k, [point(a, 0.02), point(b, 0.02), point(b, d + 0.156), point(a, d + 0.156)], -0.004, 'flags:#cab890')
-  // Plant the part behind the pier. Keep the private door path open.
-  if (h.id === seat.id || h.form === 'timber') return
+  if (h.id === seat.id) return
+  // Only a narrow strip remains beside the turn at the two timber ends.
+  if (h.form === 'timber') {
+    stand(k, point(offset + 1.075, 0.323), h.yaw, () => {
+      clump(k, [0, 0.016, 0], 0.66, 0.49, '#7c9343', { spikes: true })
+    })
+    return
+  }
+  // Hanging baskets at Nos. 19 and 21 in both views down the west row.
+  if (h.id === 'w721265464' || h.id === 'w721265465') {
+    for (const side of [-1, 1]) {
+      stand(k, point(offset + side * 0.991, 0.326), h.yaw, () => {
+        k.box(0, 2.205, -0.15, 0.024, 0.024, 0.373, '#272625')
+        k.box(0, 1.997, 0, 0.015, 0.428, 0.015, '#272625')
+        k.cyl(0, 1.714, 0, 0.165, 0.072, 0.163, '#5d392a', 7)
+        leafyShrub(k, [0, 1.754, 0], 0.446, 0.283, foliage('#829b49'), { cards: 25, size: 0.146 })
+      })
+    }
+  }
+  // Plant behind the pier, clear of the door path.
   for (let n = 0; n < 3; n++) {
-    const tint = ['#586932', '#8b9943', '#727f41', '#606d3f', '#80442c'][(i * 2 + n) % 5]
+    const tint = ['#879747', '#a9b152', '#8b9d4a', '#9ba04e', '#899158'][(i * 2 + n) % 5]
     stand(k, point(w - 0.656 - n * 0.647, d * 0.526), h.yaw, () => {
-      leafyShrub(k, [0, 0.028, 0], Math.min(0.752, d * 0.69), 0.382 + ((i + n) % 4) * 0.118, foliage(tint), {
+      leafyShrub(k, [0, 0.028, 0], Math.min(1.04, d * 0.89), 0.466 + ((i + n) % 4) * 0.102, foliage(tint), {
         seed: i * 11 + n + 41,
-        cards: 33,
-        size: 0.187,
+        cards: 41,
+        size: 0.264,
       })
     })
   }
@@ -82,7 +100,12 @@ export default {
       yield
     }
     for (const [, line, width, height] of hedges) {
-      thicket(k, line, width, height, { size: 0.196, rough: 0.126, sprays: 9 })
+      thicket(k, line, width, height, {
+        core: ['#818d46', '#859853', '#869454'],
+        size: 0.283,
+        rough: 0.038,
+        sprays: 12,
+      })
       yield
     }
     bench(k)

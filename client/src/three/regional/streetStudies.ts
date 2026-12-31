@@ -33,7 +33,11 @@ export type StreetStudy = {
   // right (+1) follow the mapped direction, as for verges below.
   // The flags finish here lays small transverse blocks in 100 mm courses.
   // Where the path is mapped separately, grass can run right up to the kerb.
-  walks?: [segment: number, side: -1 | 1, finish: `${'asphalt' | 'flags' | 'grass'}:#${string}`][]
+  walks?: [
+    segment: number,
+    side: -1 | 1,
+    finish: `${'asphalt' | 'flags' | 'grass' | 'herringbone'}:#${string}`,
+  ][]
   // Grass at the kerb of the footway: segment, side (1 is right of the mapped
   // direction), metres along it, and the height of a birch in the middle or at
   // another place along the segment.

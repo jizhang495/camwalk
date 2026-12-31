@@ -12,6 +12,7 @@ const eave = 5.681
 const ridge = 9.267
 const tall = 8.467
 const edge = 0.219
+const projection = edge + 0.083
 const middle = depth / 2
 const slope = (ridge - eave) / (middle + edge)
 const pitchHeight = (d: number) => eave + slope * (edge + d)
@@ -73,9 +74,10 @@ function pair(k: Kit, w: number, left: boolean) {
   const lo = left ? w / 2 : 0
   const hi = left ? w : w / 2
   const centre = (lo + hi) / 2
-  k.box(centre, tall / 2 - 0.27, -2.082, w / 2, tall + 0.54, 4.487, plaster)
-  hip(k, left ? lo - 0.155 : lo, left ? hi : hi + 0.155, axis, 0.322, -4.64, tall, 10.116)
-  k.at(centre, 0, 0.162, 0, () => {
+  // The rendered bay projects beyond the neighbouring pair of gutters.
+  k.box(centre, tall / 2 - 0.27, (projection - middle) / 2, w / 2, tall + 0.54, middle + projection, plaster)
+  hip(k, left ? lo - 0.155 : lo, left ? hi : hi + 0.155, axis, projection + 0.155, -4.64, tall, 10.116)
+  k.at(centre, 0, projection, 0, () => {
     for (let i = 0; i < 3; i++) casement(k, 0, 0.899 + 2.744 * i, 0.857, 1.177, 7 + i)
   })
 }
@@ -117,7 +119,7 @@ export function unwinHouse(k: Kit, h: House) {
       panel(k, x + (left ? -0.844 : 0.844), 0.82, 0.018, 0.391, 0.544, 'enamel:#f8f3e9')
       for (const side of [-1, 1]) panel(k, x + side * 0.864, 2.44, 0.019, 0.133, 0.151, '#bba173')
       if (form === 'pair')
-        k.cyl(left ? w - 0.31 : 0.31, 2.183, 0.206, 0.071, 0.071, 0.086, pipe, 7, Math.PI / 2)
+        k.cyl(left ? w - 0.31 : 0.31, 2.183, projection + 0.043, 0.071, 0.071, 0.086, pipe, 7, Math.PI / 2)
     }
     // The private gardens are only glimpsed from the side passages.
     face(k, [w, depth], [0, depth], () => {

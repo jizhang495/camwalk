@@ -4,7 +4,7 @@ import type { Kit } from '../kit'
 
 // The brick, slate and white mouldings are shared by both sides.
 // https://www.rightmove.co.uk/house-prices/details/a4f0313f-46a9-487c-ae30-5ad1a3b4e871
-export const brick = 'gault:#fdddaa'
+export const brick = 'stock:#ffe5bb:#c6b79d:0.67'
 export const plaster = 'render:#f5e7cf'
 export const slate = 'slate:#6b6c71'
 export const trim = '#ede8dd'
@@ -20,22 +20,30 @@ export function casement(k: Kit, x: number, sill: number, w: number, h: number, 
 export function boards(k: Kit, x: number, w: number, bottom: number, top: number, pale = false) {
   const n = Math.ceil((top - bottom) / 0.164)
   const tones = pale
-    ? ['#d0a383', '#d5aa89', '#cda17e', '#d7ac8c']
-    : ['#956e50', '#977754', '#865e47', '#9a734f']
+    ? ['#e5b68a', '#e8bd96', '#dfb38c', '#edc19c']
+    : ['#b48b6c', '#bc976e', '#ab8564', '#c19a78']
   const h = (top - bottom) / n
   panel(k, x, (bottom + top) / 2, 0.008, w, top - bottom, '#67523e')
-  for (let i = 0; i < n; i++)
-    panel(
-      k,
-      x,
-      bottom + (i + 0.5) * h,
-      0.012,
-      w,
-      h - 0.009,
-      'weatheredOak:' + tones[i % tones.length],
-      0.92,
-      0.78
-    )
+  // Oak grain follows V, along the length of each plank.
+  for (let i = 0; i < n; i++) {
+    const y = bottom + i * h
+    const z = y + h - 0.008
+    const a: Point = [x - w / 2, y, 0.012]
+    const b: Point = [x + w / 2, y, 0.012]
+    const c: Point = [x + w / 2, z, 0.012]
+    const d: Point = [x - w / 2, z, 0.012]
+    const tint = 'weatheredOak:' + tones[i % tones.length]
+    k.tri(a, b, c, tint, [
+      [y, 0],
+      [y, w],
+      [z, w],
+    ])
+    k.tri(a, c, d, tint, [
+      [y, 0],
+      [z, w],
+      [z, 0],
+    ])
+  }
 }
 
 export function door(k: Kit, x: number, colour: string, left: boolean) {

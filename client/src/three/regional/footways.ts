@@ -287,12 +287,15 @@ export function raisedFootway(
       } else quad(capA, backA, backB, capB, asphalt)
     } else if (widening || finish.startsWith('asphalt:') || finish.startsWith('grass:')) {
       if (!widening) quad(capA, backA, backB, capB, finish)
-    } else if (finish.startsWith('flags:')) {
-      // Transverse concrete blocks. The procedural 450 mm courses become
-      // 100 mm courses with 150–247 mm lengths across the pavement.
-      const span = (width - 0.17) * 3
-      const u0 = a * 4.5
-      const u1 = b * 4.5
+    } else if (finish.startsWith('flags:') || finish.startsWith('herringbone:')) {
+      // Keep the bond aligned with the kerb. Shrink the 450 mm flag
+      // courses to narrow transverse blocks. Herringbone is already
+      // at paving brick scale and needs only the distance along the way.
+      const transverse = finish.startsWith('flags:')
+      const span = (width - 0.17) * (transverse ? 3 : 1)
+      const scale = transverse ? 4.5 : 1
+      const u0 = a * scale
+      const u1 = b * scale
       k.tri(capA, backA, backB, finish, [
         [0, u0],
         [span, u0],
