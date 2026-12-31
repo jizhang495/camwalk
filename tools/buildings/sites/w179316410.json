@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Grape House",
+      "address": "10 Coton Road, Grantchester, Cambridge CB3 9NH",
+      "source": "https://www.geograph.org.uk/photo/6441748",
+      "windows": "Three shuttered windows above, a green door with a rectangular fanlight and two windows at ground level. Trained vines cross the front below the shutters."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6441748",
+      "description": "John Sutton, 13 April 2020. The photograph looks across Coton Road at the two houses and their adjoining gravel drive. It shows three upper sash windows at No. 10 and two broader windows on the gable of No. 8."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1331092",
+      "description": "The statutory entry dates the villa to 1836. It records a double pile with a low hipped slate roof, flanking end stacks, twelve-pane sashes and a panelled door."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/nm3pc3wx/grantchester-conservation-area-appraisal-1999.pdf#page=13",
+      "description": "South Cambridgeshire’s 1999 appraisal describes the house and illustrates its appearance on Coton Road. The statutory entry takes precedence over the appraisal’s label."
+    }
+  ],
+  "issues": [
+    "The earlier red brick house had five upper windows and a door at the far left. The central entrance, three shuttered sashes and two end stacks set the photographed villa apart.",
+    "The hedge conceals the lower windows. The inner roof valley, side and rear lights and garden gate are estimates. This private building remains closed."
+  ]
+}

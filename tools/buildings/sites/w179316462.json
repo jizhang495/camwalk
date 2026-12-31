@@ -1,0 +1,30 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Barn Cottage",
+      "address": "8 Coton Road, Grantchester, Cambridge CB3 9NH",
+      "source": "https://www.geograph.org.uk/photo/6441748",
+      "windows": "Two broad white-framed windows sit on the right of a narrow gable. Painted boarding spans the triangle beneath red tiles. The door and shallow canopy are to the left."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6441748",
+      "description": "John Sutton, 13 April 2020. The photograph looks across Coton Road at the two houses and their adjoining gravel drive. It shows three upper sash windows at No. 10 and two broader windows on the gable of No. 8."
+    },
+    {
+      "url": "https://www.atlasgardens.co.uk/property-management/",
+      "description": "The public address corroborates the name and number. It does not establish public access or signage at the house."
+    }
+  ],
+  "issues": [
+    "The earlier house had a pale rendered front beneath a low hip. The photograph shows a high boarded gable, one wide upper window and a small canopy on the left. The parked vehicle in the photograph would obstruct the mapped service drive w201415363, so the route is kept clear.",
+    "The higher brickwork and narrow gable are directly visible across the road. The garden side and the roofs behind the ridge are estimates. The door stays closed."
+  ]
+}
