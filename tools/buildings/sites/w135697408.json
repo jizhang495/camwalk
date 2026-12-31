@@ -1,0 +1,18 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.radcliffeandrust.co.uk/property/house-detached-23-camside-cambridge-2/",
+      "description": "Radcliffe & Rust, listing updated 2 December 2025. The photographed pair at the other end of the shared drive provides a local reference for brick, casements, tiles and dark trim."
+    }
+  ],
+  "issues": [
+    "The detached group turns to face the shared access. Environment Agency 1 m returns for TL4555 rise to about 8.2 m, with a lower projection in front and a narrower roof than the map suggests.",
+    "The door hand, porch and garage are inferred from the nearer pair. No direct street photograph of this house was located. Access remains private."
+  ]
+}

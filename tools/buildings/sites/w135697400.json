@@ -1,0 +1,18 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/16132401/",
+      "description": "Bush & Co, undated. The recessed end house on the northern side of the green illustrates the local hanging tiles, stock brick and casements. Used as a comparison only."
+    }
+  ],
+  "issues": [
+    "The last short bay terminates the southern row. The end house has an open approach and the same low roof section as the group opposite. Entrance, glazing and hanging tile shade are estimates.",
+    "The southern row faces the pedestrian path across the green. Its roof profile agrees with the houses opposite. Roof heights use the Environment Agency 1 m surface and terrain models for TL4555. No direct view of this frontage was available. The house remains closed."
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "High Street by Thrift’s Walk",
+      "source": "https://www.greatercambridgeplanning.org/media/5zpfllyt/chesterton-ferry-lane-conservation-area-appraisal-final-may-2022.pdf#page=26",
+      "windows": "Chesterton and Ferry Lane appraisal, May 2022, paragraph 4.4.52. Four early twentieth-century gault brick houses with ground-floor bays."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/FAn1mkNhII8ntQx_mkIGzzOI-Ik/Brochure/%5B0%5D/rNTu1puhfUiImrkwHQEpPg.pdf#page=1",
+      "description": "Redmayne Arnold & Harris, undated letting particulars for 144 High Street, cover photograph. Shows the front, open side passage, low walls and adjoining clinic."
+    }
+  ],
+  "issues": [
+    "The end of the terrace faces Thrift’s Walk, but the four doors and square ground-floor bays face High Street. The end house has an enclosed porch with a pale green leaf. Its neighbour has an open gabled canopy. The photograph shows red courses, pale dentils and an uninterrupted slate ridge.",
+    "Environment Agency 1 m surface and terrain data for TL4555 put the ridge at about 7.5 m. The windows beyond the left edge of the image, back elevations and exact stack positions are estimates. All four houses remain closed."
+  ]
+}

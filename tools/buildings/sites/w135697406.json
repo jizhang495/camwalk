@@ -1,0 +1,18 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/16132401/",
+      "description": "Bush & Co, undated. The recessed end house on the northern side of the green illustrates the local hanging tiles, stock brick and casements. Used as a comparison only."
+    }
+  ],
+  "issues": [
+    "The mapped west end includes part of the turning pavement. Roof returns begin about two metres in. The wall is set farther back to allow walking room on both arms and the rear corner meets the adjoining house. The broad living room window and three upper openings are estimates.",
+    "Near the road bend, the survey shows the same shallow roof section as the houses on the green. Roof heights use the Environment Agency 1 m surface and terrain models for TL4555. No direct view of this frontage was available. The house remains closed."
+  ]
+}

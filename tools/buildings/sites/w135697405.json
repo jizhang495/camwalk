@@ -1,0 +1,18 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/16132401/",
+      "description": "Bush & Co, undated. The recessed end house on the northern side of the green illustrates the local hanging tiles, stock brick and casements. Used as a comparison only."
+    }
+  ],
+  "issues": [
+    "This is the end of the north row nearest the road. The 5.2 m frontage and 6.3 m roof peak agree with the other short spans. The left porch and planted margin are inferred.",
+    "The northern row faces the pedestrian path. Its shallow pitched roofs replace the flat caps in the earlier model. Roof heights use the Environment Agency 1 m surface and terrain models for TL4555. No direct view of this frontage was available. The house remains closed."
+  ]
+}
