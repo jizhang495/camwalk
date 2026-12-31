@@ -2,6 +2,8 @@ import type { Kit } from '../kit'
 import { coventShop } from '../regional/millCoventShops'
 import { bar, bevel, panel, quad } from '../regional/millPanels'
 import { sashLight, stopEnd } from '../regional/millPenguin'
+import { counter } from './displayJoinery'
+import { millRoom } from './millCoventRooms'
 import type { BuildingDetail } from './types'
 
 // April 2026. The shirts on stands in the 2009 view have given way to
@@ -53,26 +55,46 @@ function signage(k: Kit, w: number) {
   })
 }
 
-function garments(k: Kit, w: number) {
-  // The central passage reads darker than the side windows in Keith
-  // Edkins's 25 Dec 2020 view. Estimate shallow returns behind the glass.
-  // https://www.geograph.org.uk/photo/6713827
-  panel(k, 0, 1.448, 0.026, w, 2.827, '#48463e')
-  panel(k, 0, 1.074, 0.034, 1.5, 1.84, '#202524')
-  bevel(k, 0, 1.074, 0.114, 1.66, 2, 0.08, 0.08, '#3b403b')
+function cleaningRoom(k: Kit) {
+  millRoom(k, -2.387, 2.385, 2.186, 5.822, 2.759, '#d4d4c4', '#9e9c8e')
+  k.at(-0.184, 0, -2.876, 0, () => counter(k, 2.334, green, '#cac1a8'))
+  for (let i = 0; i < 4; i++) {
+    k.box(-0.689, 0.966 + i * 0.053, -2.875, 0.518, 0.052, 0.337, i % 2 ? '#8299af' : white, 0, i * 0.036)
+    panel(k, -0.784, 0.966 + i * 0.053, -2.681, 0.094, 0.041, '#f7eacc')
+  }
+  // Two enamel-fronted cleaning machines and a high rail of bagged suits.
+  for (const x of [-1.654, -0.557]) {
+    k.box(x, 0.703, -5.17, 1.055, 1.406, 0.989, '#bbbcb7')
+    k.box(x, 1.245, -4.649, 0.894, 0.156, 0.057, '#52595b')
+    panel(k, x + 0.211, 1.246, -4.61, 0.235, 0.072, '#abe0dc')
+    k.cyl(x, 0.689, -4.661, 0.369, 0.369, 0.126, 'metal:#e3e1d8', 12, Math.PI / 2)
+    k.cyl(x, 0.689, -4.581, 0.287, 0.297, 0.056, '#2b3942', 12, Math.PI / 2)
+    k.box(x, 1.44, -5.156, 1.093, 0.069, 1.094, white)
+  }
+  k.box(1.082, 2.147, -4.615, 2.069, 0.036, 0.039, 'metal:#b3b5b0')
+  for (const s of [-1, 1]) k.box(1.082 + s * 0.964, 2.459, -4.615, 0.027, 0.602, 0.028, ink)
+  for (let i = 0; i < 10; i++) {
+    const x = 0.217 + i * 0.189
+    k.box(x, 2.062, -4.615, 0.016, 0.187, 0.021, ink)
+    k.at(x, 1.952, -4.613, 0.388, () => {
+      const fabric = ['#4f6273', '#7c7266', '#afa89d', '#504d58'][i % 4]
+      k.box(0, -0.668, 0, 0.141, 1.186, 0.493, fabric)
+      for (const s of [-1, 1]) k.box(0, -0.045, 0.102 * s, 0.139, 0.091, 0.246, fabric, 0.386 * s)
+      k.box(-0.047, -0.56, 0.25, 0.018, 0.961, 0.008, '#c9cbc4')
+      k.box(0.008, -0.2, 0.257, 0.094, 0.132, 0.008, i % 3 ? white : '#d1a868')
+    })
+  }
+}
+
+function garments(k: Kit) {
   for (const s of [-1, 1]) {
     const x = s * 1.619
-    panel(k, x, 1.794, 0.051, 1.483, 0.023, '#a9a79d')
+    k.box(x, 1.794, 0.032, 1.483, 0.023, 0.047, '#a9a79d')
     panel(k, x, 1.801, 0.064, 1.483, 0.008, '#d6d8cd')
-    for (const j of [-1, 1]) panel(k, x + j * 0.683, 1.922, 0.049, 0.018, 0.251, '#797772')
-    // Tops and side reveals enclose each counter against the back wall.
-    panel(k, x, 0.453, 0.093, 1.461, 0.697, '#638779')
-    for (const j of [-1, 1]) {
-      const end = x + j * 0.7305
-      quad(k, [end, 0.104, 0.093], [end, 0.104, 0.026], [end, 0.801, 0.026], [end, 0.801, 0.093], '#3d5a52')
-    }
+    for (const j of [-1, 1]) k.box(x + j * 0.683, 2.297, 0.042, 0.018, 1.021, 0.022, '#797772')
+    k.box(x, 0.428, -0.18, 1.461, 0.746, 0.546, '#638779')
     panel(k, x, 0.465, 0.099, 1.407, 0.441, '#deded6')
-    bar(k, x, 0.822, 0.126, 1.49, 0.049, 0.088, '#978f83')
+    bar(k, x, 0.822, 0.126, 1.49, 0.049, 0.617, '#978f83')
   }
   const cloth = ['#536379', '#aca59a', '#574d4b', '#584955', '#3f485a', '#ddd4bf', '#72655f']
   for (let i = 0; i < 12; i++) {
@@ -83,6 +105,8 @@ function garments(k: Kit, w: number) {
     const shoulder = 0.106 + 0.014 * Math.cos(i * 2.97),
       lean = Math.sin(i * 2.65) * 0.052,
       bottom = x + lean
+    k.box(x + lean * 0.5, (hem + 1.603) / 2, z - 0.152, 0.154, 1.603 - hem, 0.302, shade)
+    k.box(x, 1.618, z - 0.142, 0.129, 0.095, 0.261, shade)
     panel(k, x, 1.744, z - 0.005, 0.01, 0.112, '#c5b99d')
     k.tri([x - shoulder, 1.608, z], [x, 1.715, z], [x + shoulder, 1.608, z], shade)
     quad(
@@ -116,9 +140,12 @@ function garments(k: Kit, w: number) {
   for (let i = 0; i < 3; i++) {
     const x = -1.392 + Math.sin(i * 2) * 0.026,
       y = 0.874 + i * 0.057
-    bar(k, x, y, 0.141, 0.377, 0.056, 0.045, i % 2 ? '#c6c4b8' : '#8293a8')
+    bar(k, x, y, 0.141, 0.377, 0.056, 0.262, i % 2 ? '#c6c4b8' : '#8293a8')
     panel(k, x + 0.03, y, 0.148, 0.037, 0.056, '#fcf3df')
   }
+}
+
+function notices(k: Kit) {
   // Small collection notices low on the right pane.
   for (const [i, tint] of ['#b8b4a1', '#708290', '#993e33'].entries()) {
     const x = 1.146 + i * 0.202
@@ -138,10 +165,13 @@ function cleaners(k: Kit, w: number) {
     k.box(x, 3.618, 0.094, width + 0.142, 0.108, 0.206, '#d8d1c4')
     panel(k, x, 5.302, 0.058, width + 0.058, 0.046, '#5b5349')
   }
-  garments(k, w - 0.381)
+  k.at(0, 0.061, 0, 0, () => cleaningRoom(k))
+  k.at(0, 0, -0.571, 0, () => garments(k))
+  bevel(k, 0, 1.074, 0.114, 1.66, 2, 0.08, 0.08, '#3b403b')
+  notices(k)
   signage(k, w)
   // Continuous transom glass behind the centre post and glazing bars.
-  k.box(0, 2.666, 0.151, 1.682, 0.339, 0.017, 'glass:#798882')
+  k.box(0, 2.666, 0.151, 1.682, 0.339, 0.017, 'plateGlass:#c4cfca')
   const width = w / 2 - 1.074
   for (const s of [-1, 1]) {
     const x = s * (w / 2 - 0.115)
@@ -150,7 +180,7 @@ function cleaners(k: Kit, w: number) {
     const centre = s * (0.838 + width / 2)
     k.box(centre, 1.075, 0.173, width - 0.038, 1.975, 0.01, 'plateGlass:#a8b9b9')
     bar(k, centre, 0.107, 0.234, width, 0.138, 0.234, green)
-    k.box(centre, 2.673, 0.154, width, 0.348, 0.018, 'glass:#8e9b99')
+    k.box(centre, 2.673, 0.154, width, 0.348, 0.018, 'plateGlass:#c7d1cf')
     k.box(s * 0.419, 1.059, 0.149, 0.803, 1.971, 0.01, 'plateGlass:#b0c0bf')
     // The lower white panels belong to the individual leaves, visible
     // below the handles in Keith Edkins's 25 December 2009 photograph.
@@ -175,6 +205,7 @@ const model: BuildingDetail = {
   id: 'w135037194',
   name: 'Penguin Dry Cleaners',
   aliases: ['36 Mill Road'],
+  shopOpenings: [{ from: [1163.8, 331.5], to: [1159.3, 328.8], head: 2.819, span: [0.043, 0.957] }],
   view: [1164.84, 316.62, 1161.55, 330.15, 3.36],
   ...coventShop(
     { front: [1163.8, 331.5], wall: 'stock:#e4e9ed:#b4ab9d:0.84', eaves: 5.88, ridge: 7.52, end: 'east' },

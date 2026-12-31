@@ -70,15 +70,15 @@ export default {
   // 774e0cc2a. EA 2022 composite heights except w133151966, matched
   // to the next eaves. Fascias, contents and leases are illustrative.
   parade: [
-    ['w133151966', { edge: 1, wall: 'stock:#b8a783', heights: [5.6, 7.85], shops: ['pine'] }],
-    ['w133151967', { edge: 1, wall: 'stock:#a39473', heights: [5.2, 7.8], shops: ['slate', 'ochre'] }],
+    ['w133151966', { edge: 1, wall: 'stock:#b8a783', heights: [5.6, 7.85], shops: ['bottle'] }],
+    ['w133151967', { edge: 1, wall: 'stock:#a39473', heights: [5.2, 7.8], shops: ['ink', 'ochre'] }],
     ['w133151983', { edge: 1, wall: 'plaster:#dfd9cb', heights: [5.8, 7.6], shops: ['blue'] }],
     ['w133151981', { edge: 3, wall: 'stock:#b09d78', heights: [5.7, 7.7], shops: ['plum'] }],
     [
       'w1074526448',
-      { edge: 1, wall: 'brick:#99684f', heights: [6.5, 8.6], shops: ['gallery'], casements: true },
+      { edge: 1, wall: 'brick:#99684f', heights: [6.5, 8.6], shops: ['cobalt'], casements: true },
     ],
-    ['w133151971', { edge: 1, wall: 'stock:#bba788', heights: [7.7, 8.7], shops: ['berry'] }],
+    ['w133151971', { edge: 1, wall: 'stock:#bba788', heights: [7.7, 8.7], shops: ['yellow'] }],
     ['w133151976', { edge: 3, wall: 'stock:#c2af8d', heights: [7.6, 8.6], shops: ['black'], casements: true }],
   ],
 } satisfies StreetStudy

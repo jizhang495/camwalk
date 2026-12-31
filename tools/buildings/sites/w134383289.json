@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Flea Vintage",
@@ -9,6 +10,10 @@
   ],
   "issues": [
     "The heads may have been repainted since 2020: the photograph of 2026 cuts them off.",
-    "The back rooms and their windows are estimates. Their heights come from the 2019 height survey."
+    "The back rooms and their windows are estimates. Their heights come from the 2019 height survey.",
+    "Flea Vintage — The green joinery and gold lettering follow the January 2026 view. The raised coat display, rail of mixed jackets, mirror, shoes and till are estimates."
+  ],
+  "photoViews": [
+    "ref-651171ff7db6b6ca#shop-windows-06/flea-vintage-366"
   ]
 }

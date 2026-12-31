@@ -1,4 +1,5 @@
 import type { Feature, Vec2 } from '../../geo'
+import { millParkShops } from '../blocks/millParkShops'
 import { rigid, terrain, type Kit } from '../kit'
 import { length, yawOf } from '../streetPlan'
 import { cycleStand, shrub, threshold, walls } from './placeParts'
@@ -92,7 +93,16 @@ function woven(k: Kit, w: number, { levels, top, bays, deep = 0.8, ends = [] }: 
   k.box(0, top - 0.25, -deep / 2, w, 0.5, deep, pale)
 }
 /** Stone ground storey with broad dark windows above a black plinth. */
-function stonework(k: Kit, [l, r]: Span, base: number, high: number, bays: number, wide: number, [b, t]: Span) {
+function stonework(
+  k: Kit,
+  [l, r]: Span,
+  base: number,
+  high: number,
+  bays: number,
+  wide: number,
+  [b, t]: Span,
+  millPark = false
+) {
   const holes = bays ? row([l + 0.6, r - 0.6], bays, wide) : []
   pierced(k, [l, r], [base, high], [b, t], holes, 0.35, pale)
   courses(k, [l, r], [3.25], 0.025, joint, holes, [b, t])
@@ -102,7 +112,8 @@ function stonework(k: Kit, [l, r]: Span, base: number, high: number, bays: numbe
     const mid = (x + holes[i][1]) / 2
     pane(k, [mid - 0.012, mid + 0.012], [0.45, high], 0.006, joint)
   })
-  for (const gap of holes)
+  if (millPark) millParkShops(k, holes)
+  for (const gap of millPark ? holes.slice(2, 4) : holes)
     glaze(k, gap, [b, t], -0.35, { frame: dark, glass: 'glass:#3c4b50', bars: [0.33, 0.67] })
 }
 
@@ -211,7 +222,7 @@ export function fiftySixty(k: Kit, site: Feature) {
   })
   wall(k, p[4], p[5], (w) => {
     woven(k, w, { ...east, bays: 25 }, 1)
-    stonework(k, [-w / 2, w / 2], base, soffitAt, 6, 5.2, [0.45, 5.6])
+    stonework(k, [-w / 2, w / 2], base, soffitAt, 6, 5.2, [0.45, 5.6], true)
   })
   // Stone tower beside the front, with the address in bronze
   wall(k, p[5], p[6], (w) => {

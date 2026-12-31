@@ -1,0 +1,54 @@
+{
+  "assessment": { "interior": "partial" },
+  "photoViews": [
+    "commons-153703753#shop-windows-06/the-little-gift-shop-on-the-corner-140",
+    "geograph-5293036#shop-windows-06/jo-malone-london-143",
+    "geograph-5293036#shop-windows-06/loccitane-144"
+  ],
+  "frontages": [
+    {
+      "name": "The Little Gift Shop on the Corner",
+      "address": "18 Rose Crescent",
+      "source": "https://capturingcambridge.org/centre/trinity-street/18-rose-crescent-the-little-gift-shop-on-the-corner/"
+    },
+    {
+      "name": "The Department of Magical Gifts",
+      "address": "17 Rose Crescent",
+      "source": "https://thedepartmentofmagicalgifts.co.uk/contact-us"
+    },
+    {
+      "name": "Le Creuset",
+      "address": "15 Rose Crescent",
+      "source": "https://www.lecreuset.co.nz/en_NZ/stores/cop004.html"
+    },
+    {
+      "name": "Jo Malone London",
+      "address": "14 Rose Crescent",
+      "source": "https://www.geograph.org.uk/photo/5293036"
+    },
+    {
+      "name": "L'Occitane",
+      "address": "13 Rose Crescent",
+      "source": "https://www.geograph.org.uk/photo/5293036"
+    },
+    {
+      "name": "Dulcis",
+      "address": "12 Rose Crescent",
+      "source": "https://dulcis-cambridge.co.uk/"
+    },
+    {
+      "name": "Freckleface",
+      "address": "16 Rose Crescent · photographed frontage",
+      "source": "https://www.visitcambridge.org/place/freckleface-home-fragrance/"
+    }
+  ],
+  "issues": [
+    "The Little Gift Shop on the Corner — The corner relief, projecting lantern sign and offset entrance are retained. The display of bears, mugs and cards and the position of the gift counter are estimates.",
+    "The Department of Magical Gifts — The burgundy fascias flank the central arched entrance. The dark timber fittings, potion bottles, stacked volumes and pointed hat are an interpretation of the shop theme.",
+    "Le Creuset — The orange fascias and projecting bays are retained. The layout of the enamel cookware, mugs and kitchen island is inferred.",
+    "Jo Malone London — The street reference covers Rose Crescent. The black frames and ivory lettering carry through to the display. Ribboned boxes, colognes and a tester table are estimates.",
+    "L'Occitane — The street reference covers Rose Crescent. The left window retains its large amber flacon and folded golden rays. The hand creams, bottles, lavender and shelving beyond the glass are estimates.",
+    "Dulcis — The pale green pastry shop frontage and its central stone arch are retained. The pastries, gelato counter, coffee machine and café tables are an inferred layout.",
+    "Freckleface — The cream frontage and the adjoining college door are retained. Amber reed diffusers, candle jars and a wax melt table are an inferred arrangement."
+  ]
+}

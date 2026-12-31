@@ -1,0 +1,56 @@
+{
+  "id": "commons-182501045",
+  "url": "https://commons.wikimedia.org/wiki/File:Marvin%27s_-_Green_Street_-_geograph.org.uk_-_8218664.jpg",
+  "page": 182501045,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8218664"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2025-12-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "7734b309d44409157e66840fa2508545d97d55b20f3786c68094ff0e32f5b2f0",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Marvin%27s_-_Green_Street_-_geograph.org.uk_-_8218664.jpg/960px-Marvin%27s_-_Green_Street_-_geograph.org.uk_-_8218664.jpg",
+  "width": 960,
+  "height": 1265,
+  "views": {
+    "shop-windows-06/marvins-121": {
+      "name": "Marvin’s, 12 Green Street",
+      "targets": [
+        "w1288644221"
+      ],
+      "cameraBlock": "B495",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The curved corner has a red doorway between two glazed runs. The game view crops the roof and more of the pavement.",
+      "camera": {
+        "pos": [107.19,-292.53],
+        "view": [108.834,-299.1385],
+        "heading": 13.969924214326909,
+        "pitch": 0.425,
+        "vfov": 72.23432399637382,
+        "zoom": 1.0516061506745753,
+        "viewSize": [640,844],
+        "eyeHeight": 1.68,
+        "eyeY": 6.1000727803171735
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ef8d994f80290ae007b9f83c7ca25b9ea48200cac33f8b675818192ce3d1fe7b",
+          "elevation": 4.420072780317174,
+          "at": "2026-12-31T00:08:13.293Z"
+        },
+        {
+          "version": "after",
+          "sha256": "a110075300cfb934749042521efc01d9cb5a28d5ccf7b9810652bd4140e94e2e",
+          "elevation": 4.420072780317174,
+          "at": "2026-12-31T00:14:16.732Z"
+        }
+      ],
+      "review": {
+        "observation": "The corner and two window runs look into one café with a chequered floor, red seats and black pendants. The sandwich display, menu and counter positions are estimates."
+      }
+    }
+  }
+}

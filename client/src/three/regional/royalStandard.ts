@@ -1,4 +1,13 @@
 import type { Vec2 } from '../../geo'
+import {
+  bar as aleBar,
+  breweryMirror,
+  cornerRoom,
+  hearth,
+  pendant,
+  roundTable,
+  settle,
+} from '../blocks/petersfieldBars'
 import type { Kit } from '../kit'
 import { strip } from './barnabasChurch'
 import { coat } from './homeFinish'
@@ -19,7 +28,7 @@ import {
 } from './romseyLandmarkParts'
 import type { P3 } from './placeParts'
 import { bar, pub, pubHouse } from './romseyLandmarksPlan'
-import { gutter, letters, lid, pipe, run, shopfront } from './romseyShopParts'
+import { gutter, letters, lid, pipe, plate, run, shopfront } from './romseyShopParts'
 
 // The Royal Standard at 292 Mill Road: white house of two storeys and an attic with a steep gable
 // on curved braces, and a bar with dark timber and glazed bricks before it.
@@ -207,9 +216,41 @@ function barFront(k: Kit) {
     sill: 0.98,
     riser: glazed.tint,
     transom: 2.28,
-    room: '#75644f',
-    stock: 'seats' as const,
+    // The canted windows share the same room as the centre pair.
+    room: () => {},
   }
+  // The curtains follow the angled frames, with upholstered window
+  // seats behind them. Bar position and the hearth are estimates.
+  k.at(0, common.floor, 0, 0, () => {
+    const ceiling = head - common.floor
+    cornerRoom(
+      k,
+      [
+        [-3.38, -0.77],
+        [-1.94, 1.02],
+        [6.34, 1.02],
+        [7.68, -0.77],
+        [7.68, -5.75],
+        [-3.38, -5.75],
+      ],
+      3,
+      ceiling,
+      '#b69270',
+      '#785239'
+    )
+    k.at(2.94, 0, -5.68, 0, () => aleBar(k, 4.66, '#50332b', 6, 'BELGIAN BEER'))
+    k.at(-1.45, 0, -5.67, 0, () => hearth(k, ceiling, '#8d5141'))
+    k.at(6.38, 1.61, -5.68, 0, () => breweryMirror(k, 1.97, 'CRAFT ALE'))
+    for (const x of [-0.08, 4.99]) {
+      k.at(x, 0, 0.78, Math.PI, () => settle(k, 1.84, '#813a40'))
+      k.at(x, 0, -0.38, 0, () => roundTable(k, '#653435'))
+      pendant(k, x, -0.38, ceiling, 'metal:#b18041')
+    }
+    for (const x of [-2.22, 6.55]) {
+      k.at(x, 0, -2.32, Math.PI / 2, () => roundTable(k, '#59705a'))
+      pendant(k, x, -2.32, ceiling, '#74452d')
+    }
+  })
   const curtain = (list: number[]) => {
     for (const x of list) {
       k.box(x, 2.0, -0.12, 0.3, 1.8, 0.04, '#cfc7af')
@@ -233,26 +274,33 @@ function barFront(k: Kit) {
     curtain([0.5, w - 0.5])
   })
   face(bar[2], bar[3], (w) => {
-    const units = [
-      { w: 0.24, kind: 'solid' },
-      { w: 3.3, kind: 'glass', lights: 3 },
-      { w: 0.28, kind: 'solid' },
-      { w: 1.35, kind: 'solid' },
-      { w: 0.28, kind: 'solid' },
-      { w: w - 5.69, kind: 'glass', lights: 3 },
-      { w: 0.24, kind: 'solid' },
-    ] as const
-    shopfront(k, { ...common, span: [0, w], units: [...units] })
-    // The door is a glazed leaf under a light, in a timber frame.
+    // Keep the narrower panelled pair and its transom between the two
+    // shopfronts. Carry the fascia across the opening above the light.
+    for (const [a, b, left, right] of [
+      [0, 3.895, 0.24, 0.355],
+      [5.095, w, 0.355, 0.24],
+    ])
+      shopfront(k, {
+        ...common,
+        span: [a, b],
+        units: [
+          { w: left, kind: 'solid' },
+          { w: b - a - left - right, kind: 'glass', lights: 3 },
+          { w: right, kind: 'solid' },
+        ],
+      })
     const door: Gap = { x: 4.495, y: 0.02, w: 1.2, h: head - 0.1, deep: -0.02 }
+    k.box(door.x, (high + head - 0.08) / 2, -0.05, door.w, high - head + 0.08, 0.38, timber)
+    k.box(door.x, high + 0.03, -0.03, door.w, 0.07, 0.5, 'metal:#4b4a48')
+    k.box(door.x, foot / 2, 0.04, door.w, 0.04 - foot, 0.206, timber)
     k.at(0, 0, 0.1, 0, () =>
       doors({
         paint: '#33302f',
         frame: timber,
         leaves: 2,
         high: 2.12,
-        light: 'glass:#4d5a55',
-        glazed: 'glass:#39434a',
+        light: plate,
+        glazed: plate,
       })(k, door)
     )
     base(0, 3.82)

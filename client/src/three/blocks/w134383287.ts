@@ -5,6 +5,8 @@ import { board, door, eavesBoard, onFront, opening, pipe, ridge, sash, sill, slo
 import { dormer } from '../regional/gwydirShopParts'
 import { shopWindow } from '../regional/burleighRowParts'
 import { black, lobby, slates, sooty } from '../regional/norfolkWestParts'
+import { bistro, counter, lining } from './displayJoinery'
+import { menu, norfolkDoor } from './norfolkJoinery'
 import type { BuildingDetail } from './types'
 
 // 13 Norfolk Street, the narrow house between two taller ones. Zhong Hua Snacks with its round sign
@@ -21,11 +23,65 @@ const eaves = 6.3,
   mid = -5.05,
   low = 6.6
 
+// Two tables on the left and a clear view of the steamers through
+// the door between the food pictures. Lamp count and positions inferred.
+// https://cambridgefoodies.me.uk/2026/03/19/xiao-spots-zhong-hua-snacks-norfolk-street/
+function dining(k: Kit, floor: number) {
+  const wood = '#865234'
+  const bamboo = '#d6a362'
+  k.at(2.075, floor, -0.047, 0, () => {
+    lining(k, 3.894, 3.02 - floor, 7.616, '#ddc9aa', '#a68264')
+    for (const z of [-1.519, -3.95]) {
+      k.at(-0.761, 0, z, 0, () => {
+        bistro(k, wood, '#ae764e')
+        k.cyl(-0.124, 0.792, 0.036, 0.138, 0.091, 0.084, white, 10)
+        k.cyl(-0.124, 0.835, 0.036, 0.123, 0.123, 0.008, '#ca8c42', 10)
+        for (const s of [-1, 1]) k.rod(-0.147, 0.838, 0.058, -0.269 + s * 0.026, 0.968, -0.021, 0.007, wood, 4)
+        k.box(0.063, 0.763, -0.181, 0.312, 0.026, 0.135, wood)
+        for (let i = -1; i <= 1; i++) {
+          k.cyl(0.063 + i * 0.098, 0.851, -0.181, 0.038, 0.041, 0.15, i === 1 ? '#a42e1b' : '#37272a', 8)
+          k.cyl(0.063 + i * 0.098, 0.943, -0.181, 0.024, 0.024, 0.035, i ? white : '#a42f2f', 7)
+        }
+        k.rod(0, 3.02 - floor, 0, 0, 2.461, 0, 0.012, black, 4)
+        k.cyl(0, 2.281, 0, 0.113, 0.234, 0.362, bamboo, 12)
+        for (let j = 0; j < 5; j++)
+          k.cyl(0, 2.116 + j * 0.081, 0, 0.233 - j * 0.027, 0.243 - j * 0.027, 0.031, '#956139', 12)
+        k.cyl(0, 2.094, 0, 0.224, 0.218, 0.018, 'light:#ffdc8b', 12)
+      })
+    }
+    k.at(0, 0, -5.761, 0, () => counter(k, 3.172, wood, '#d4a36a'))
+    // Bamboo baskets in three stacks, with an open one showing dumplings.
+    for (let i = 0; i < 3; i++) {
+      const x = -1.155 + i * 0.451
+      for (let j = 0; j <= i; j++) {
+        const y = 0.94 + j * 0.152
+        k.cyl(x, y + 0.076, -5.731, 0.184, 0.184, 0.152, bamboo, 12)
+        k.cyl(x, y + 0.138, -5.731, 0.19, 0.19, 0.021, wood, 12)
+      }
+      if (!i)
+        for (const a of [0, 1.57, 3.14, 4.71])
+          k.ball(x + 0.101 * Math.sin(a), 1.126, -5.731 + 0.101 * Math.cos(a), 0.063, 0.05, 0.058, '#fff0cc')
+    }
+    for (const x of [-1.1, 1.1]) k.rod(x, 3.02 - floor, -5.76, x, 2.473, -5.76, 0.013, black, 5)
+    k.at(0, 2.173, -5.76, 0, () => menu(k, 2.747, 'Zhong Hua Snacks'))
+    for (const y of [1.125, 1.525]) {
+      k.box(0, y - 0.02, -7.394, 3.417, 0.04, 0.354, wood)
+      for (let i = 0; i < 8; i++) {
+        const x = 0.396 * (i - 3.5)
+        const h = i % 3 === 0 ? 0.228 : 0.156
+        k.cyl(x, y + h / 2, -7.401, 0.155, 0.106, h, white, 9)
+        k.cyl(x, y + h - 0.038, -7.401, 0.152, 0.147, 0.015, blue, 9)
+      }
+    }
+  })
+}
+
 function shop(k: Kit, s: Site) {
   const W = s.width,
     foot = s.foot([0, 0], [W, 0]),
     floor = s.grade(2.1, 0.3) + 0.1,
     head = 2.98
+  dining(k, floor)
   for (const [i, [l, r]] of (
     [
       [0.3, 1.52],
@@ -34,7 +90,7 @@ function shop(k: Kit, s: Site) {
   ).entries()) {
     k.box((l + r) / 2, (foot + 0.5) / 2, 0.02, r - l, 0.5 - foot, 0.12, blue)
     sheet(k, l + 0.12, r - 0.12, 0.12, 0.4, 0.084, dim(blue, 0.84))
-    shopWindow(k, [l, r], [0.5, head], { frame: blue, panes: 1, deep: 0.8, seed: i, back: '#b98f63', stock: false })
+    shopWindow(k, [l, r], [0.5, head], { frame: blue, panes: 1, clear: true })
     k.box((l + r) / 2, 2.32, -0.01, r - l, 0.07, 0.1, blue)
     // Pictures of dishes stuck to the glass.
     const x = (l + r) / 2
@@ -53,8 +109,7 @@ function shop(k: Kit, s: Site) {
   }
   lobby(k, [1.52, 2.54], [floor, head], 0.16, false, { foot, floor: 'stone:#8d857b' })
   const o = opening(2.03, 1.02, floor, head, 0.12)
-  door(k, o, { paint: blue, frame: blue, over: head - 2.32, kind: 'plain', step: false })
-  sheet(k, 1.7, 2.36, floor + 0.35, floor + 2.0, -0.07, 'glass:#3a3a36')
+  norfolkDoor(k, o, 2.32, blue, floor + 0.35, 2.095)
   for (const x of [0.15, W - 0.17]) {
     k.box(x, (foot + 3.02) / 2, 0.04, 0.3, 3.02 - foot, 0.16, blue)
     sheet(k, x - 0.08, x + 0.08, 0.6, 2.6, 0.124, dim(blue, 0.84))

@@ -41,6 +41,8 @@ function signs(id: string, model?: BuildingDetail) {
     []
   let frame = new Matrix4()
   let wallYaw = 0
+  const wall = new Vector3()
+  const outward = new Vector3()
   const kit = {
     scope: 'district',
     box() {},
@@ -57,6 +59,8 @@ function signs(id: string, model?: BuildingDetail) {
     sign(...args: Parameters<Kit['sign']>) {
       const [x, y, z, , , text, , , yaw = 0] = args
       const p = new Vector3(x, y, z).applyMatrix4(frame)
+      // Counter numbers and other interior signs sit behind the frontage.
+      if (p.dot(outward) < wall.dot(outward)) return
       const n = new Vector3(Math.sin(yaw), 0, Math.cos(yaw)).transformDirection(frame)
       result.push({ text, x: p.x, y: p.y, z: p.z, nx: n.x, nz: n.z, wallYaw })
     },
@@ -78,6 +82,8 @@ function signs(id: string, model?: BuildingDetail) {
     const x = (a[0] + b[0]) / 2,
       z = (a[1] + b[1]) / 2
     wallYaw = yaw
+    wall.set(x, 0, z)
+    outward.set(Math.sin(yaw), 0, Math.cos(yaw))
     kit.at(x, 0, z, yaw, () => {
       if (!model?.facade?.(kit, { a, b, x, z, w, h, yaw })) eastFacade(kit, id, w, h, x, z, yaw)
     })

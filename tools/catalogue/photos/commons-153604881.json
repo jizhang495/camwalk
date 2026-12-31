@@ -1,0 +1,57 @@
+{
+  "id": "commons-153604881",
+  "url": "https://commons.wikimedia.org/wiki/File:Open_Air_-_Green_Street_-_geograph.org.uk_-_6815560.jpg",
+  "page": 153604881,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6815560"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2021-04-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "01d99ab926c23037e37262145d06def2606be39e7086d6d8bdafdc18baeb8885",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Open_Air_-_Green_Street_-_geograph.org.uk_-_6815560.jpg/960px-Open_Air_-_Green_Street_-_geograph.org.uk_-_6815560.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-06/oska-129": {
+      "name": "OSKA, 29 Green Street",
+      "targets": [
+        "w1288648572"
+      ],
+      "cameraBlock": "B484",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "No. 29 is on the left. The April 2021 photograph shows dark grey joinery, central glazed double doors, a projecting box sign and two clothes displays.",
+      "camera": {
+        "pos": [105.99,-292.47],
+        "view": [107.67,-289.35],
+        "heading": 151.69924423399357,
+        "pitch": 0.05,
+        "vfov": 54.533415194194305,
+        "zoom": 1.4887907301685,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 6.096784358480292
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d3f83b6d414ba1da192bc64cec6f63cb12d65d88085cc06dd1fbaacb496913d2",
+          "elevation": 4.416784358480292,
+          "at": "2026-12-31T00:05:35.991Z"
+        },
+        {
+          "version": "after",
+          "sha256": "b4beda2b853694f4af78f16834a5e45cfea840ee8b6f2ab36c71faaef717b960",
+          "elevation": 4.416784358480292,
+          "at": "2026-12-31T00:14:15.853Z"
+        }
+      ],
+      "review": {
+        "observation": "The double doors and two tailor forms remain at the street edge. Nearby garment rails, a folded knitwear table and the till are inferred."
+      }
+    }
+  }
+}

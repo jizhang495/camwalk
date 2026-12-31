@@ -23,6 +23,7 @@ import { flags, floor, quilt, type Spot } from '../regentRoad'
 import { roadSection } from '../roadSection'
 import { strip } from '../ruralParts'
 import { harveyJones } from './harveyJones'
+import { cancerResearch } from './parkersCharity'
 import plan, { benches, boundary, court, gate, piers, seats, shelter } from './plans/downingFirstCourt'
 
 // First Court of Downing College, the gates on Regent Street, the East Lodge garden
@@ -428,14 +429,7 @@ const buff = 'stock:#e4cfca',
   tint = 'glass:#43505a'
 
 /** Street front of shops below ribbed brick piers. `lift` is the pavement above the floor. */
-function shops(
-  k: Kit,
-  w: number,
-  lift: number,
-  floors: Vec2[],
-  eaves: number,
-  firstBay?: (k: Kit, width: number) => void
-) {
+function shops(k: Kit, w: number, lift: number, floors: Vec2[], eaves: number, parkers = false) {
   const n = 3,
     bay = w / n,
     up = (h: number) => h + lift
@@ -448,21 +442,24 @@ function shops(
   wall(k, [0, 0], [w, 0], [up(3.8), eaves], buff, windows, () => {
     for (const o of windows) lightSash(k, o, { across: 3, up: 1, rail: false, frame: bronze, tint })
   })
-  // At 44 the left-hand bay looks into a full showroom. Keep the backing
-  // to the neighbouring cases behind their shared bronze jamb.
-  const start = firstBay ? bay : 0
-  if (firstBay) k.at(0, lift, 0, 0, () => firstBay(k, bay))
-  panel(k, (w + start) / 2, up(1.55), -0.3, w - start, 3.6, 'matte:#2b2826')
+  if (parkers)
+    k.at(0, lift, 0, 0, () => {
+      harveyJones(k, bay)
+      cancerResearch(k, bay)
+    })
+  else panel(k, w / 2, up(1.55), -0.3, w, 3.6, 'matte:#2b2826')
   k.box(w / 2, up(3.5), -0.06, w, 0.82, 0.5, bronze)
-  for (let i = firstBay ? 1 : 0; i < n; i++) {
+  for (let i = parkers ? 1 : 0; i < n; i++) {
     const x = (i + 0.5) * bay,
       wide = bay - 0.36
     if (i === 1) {
-      for (const s of [-1, 1])
-        k.at(x + s * (wide / 4 + 0.27), up(0.4), -0.28, 0, () =>
-          shallowDisplay(k, wide / 2 - 0.62, 2.55, i + floors.length)
-        )
-      panel(k, x, up(1.25), -0.2, 0.92, 2.4, tint)
+      if (!parkers) {
+        for (const s of [-1, 1])
+          k.at(x + s * (wide / 4 + 0.27), up(0.4), -0.28, 0, () =>
+            shallowDisplay(k, wide / 2 - 0.62, 2.55, i + floors.length)
+          )
+        panel(k, x, up(1.25), -0.2, 0.92, 2.4, tint)
+      }
       for (const s of [-1, 1]) k.box(x + s * 0.5, up(1.45), -0.16, 0.08, 2.9, 0.12, bronze)
       k.box(x, up(2.5), -0.16, 1, 0.08, 0.12, bronze)
       k.box(x - 0.36, up(1.1), -0.12, 0.03, 0.5, 0.05, 'metal:#a9adad')
@@ -470,14 +467,14 @@ function shops(
         k.box(x + s * (wide / 4 + 0.27), up(0.12), -0.14, wide / 2 - 0.5, 0.62, 0.3, bronze)
       continue
     }
-    k.at(x, up(0.4), -0.28, 0, () => shallowDisplay(k, wide - 0.1, 2.65, i + floors.length))
+    if (!parkers) k.at(x, up(0.4), -0.28, 0, () => shallowDisplay(k, wide - 0.1, 2.65, i + floors.length))
     k.box(x, up(0.12), -0.14, wide, 0.62, 0.3, bronze)
     k.box(x, up(1.7), -0.12, 0.06, 2.7, 0.08, bronze)
   }
   for (let i = 0; i <= n; i++) {
     const x = Math.min(w - 0.24, Math.max(0.24, i * bay)),
       half = i % n ? 0.42 : 0.24
-    if (!firstBay || i > 1) k.box(x, up(1.4), -0.1, half * 1.2, 3.4, 0.4, bronze)
+    if (!parkers || i > 1) k.box(x, up(1.4), -0.1, half * 1.2, 3.4, 0.4, bronze)
     else if (i === 1) k.box(x + 0.126, up(1.4), -0.1, 0.252, 3.4, 0.4, bronze)
     // Pale corbel below narrow ribs of brick
     k.box(x, up(3.74), 0.16, half * 2 + 0.06, 0.92, 0.36, sill)
@@ -585,7 +582,7 @@ function parkersHouse(k: Kit, site: Feature) {
         [7.9, 10.4],
       ],
       eaves + 0.2,
-      harveyJones
+      true
     )
     regular(k, ring[3], ring[4], eaves, sills, -0.6, 4)
     regular(k, ring[4], ring[5], rear, sills.slice(0, 2), -0.6)

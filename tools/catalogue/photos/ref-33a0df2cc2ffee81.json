@@ -1,0 +1,123 @@
+{
+  "id": "ref-33a0df2cc2ffee81",
+  "url": "https://commons.wikimedia.org/wiki/File:10-16_Lensfield_Road,_Cambridge.jpg",
+  "views": {
+    "shop-windows-06/lan-hong-house-430": {
+      "name": "Lan Hong House, 10 Lensfield Road",
+      "targets": [
+        "w972902644"
+      ],
+      "cameraBlock": "B600-04",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [653.569,544.728],
+        "view": [650.749,542.977],
+        "heading": 301.8370550410817,
+        "pitch": 0.035,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.379999809265136
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "37c0e64ad878e53cb30c4efcb4db27f9378292af3a94b72ce4cdf838e15df278",
+          "elevation": 6.699999809265137,
+          "at": "2026-12-31T00:04:12.139Z"
+        },
+        {
+          "version": "after",
+          "sha256": "4e17930cb3dc91fcf73cff86db35e48cce4e521332dc91eccf99ddd88da7cb26",
+          "elevation": 6.699999809265137,
+          "at": "2026-12-31T00:13:12.366Z"
+        }
+      ],
+      "review": {
+        "observation": "The cottage retains its sash and doorway. A short waiting bench, backlit menu and collection counter are inferred behind the street wall."
+      }
+    },
+    "shop-windows-06/golden-house-431": {
+      "name": "Golden House, 12 Lensfield Road",
+      "targets": [
+        "w972902640"
+      ],
+      "cameraBlock": "B600-04",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [652.144,549.289],
+        "view": [648.315,547.08],
+        "heading": 299.98120756380484,
+        "pitch": 0.035,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.434548414481498
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e6b294c5b2f51d9661b2a6a20af2c999efe935c409c76070093545b6cc7174e3",
+          "elevation": 6.754548414481498,
+          "at": "2026-12-31T00:04:11.089Z"
+        },
+        {
+          "version": "after",
+          "sha256": "5a839bd59aabd40ea096bc89168c6494326341c978592ee7ee5259f788547d0a",
+          "elevation": 6.754548414481498,
+          "at": "2026-12-31T00:13:11.629Z"
+        }
+      ],
+      "review": {
+        "observation": "The two cottage sash openings and the door remain in place. The small dining table, menu and green counter with takeaway cartons are estimated."
+      }
+    },
+    "shop-windows-06/the-kimono-nail-studio-432": {
+      "name": "The Kimono Nail Studio, 16–18 Lensfield Road",
+      "targets": [
+        "w972902643"
+      ],
+      "cameraBlock": "B600-04",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [647.06,560.724],
+        "view": [641.729,556.799],
+        "heading": 306.3627154073179,
+        "pitch": 0.035,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.358849973440172
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "31eca7787c28e65fa4726492d4d57d19bb1e2adeaff5dfe3bf6f3157384ab299",
+          "elevation": 6.6788499734401725,
+          "at": "2026-12-31T00:04:10.332Z"
+        },
+        {
+          "version": "after",
+          "sha256": "1ee41eac197a632317792c6b0e2968f6a76a826f765850c1272b09c3fc01e25c",
+          "elevation": 6.6788499734401725,
+          "at": "2026-12-31T00:13:10.936Z"
+        }
+      ],
+      "review": {
+        "observation": "The existing timber shopfront remains separate from the stair. Paired pedicure chairs, a reception desk, manicure benches and polish racks are an inferred fit within the shallow cottage."
+      }
+    }
+  }
+}

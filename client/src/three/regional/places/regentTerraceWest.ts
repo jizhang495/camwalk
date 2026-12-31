@@ -1,8 +1,12 @@
 import type { Feature, Vec2 } from '../../../geo'
+import * as west from '../regentWestDisplays'
 import { opening, panel } from '../../blocks/botolphMasonry'
 import type { Kit } from '../../kit'
 import type { Place } from '../placePainters'
 import { sheet } from '../placeParts'
+import { abbotts, audika, haart } from './regentOffices'
+import { dukels, salon52, thomasWilliam } from './regentHair'
+import { boxRoom, lockhouse, sevenDays, warhammer } from './regentLeisure'
 import {
   ash,
   band,
@@ -28,6 +32,7 @@ import {
   white,
   zinc,
   type Plan,
+  type Shop,
 } from '../regentTerraceParts'
 import {
   ellipse,
@@ -43,6 +48,7 @@ import {
   volume,
   wall,
 } from '../regentShopParts'
+import * as gableRooms from '../regentGableDisplays'
 
 // West side of Regent Street from No. 38 to Lensfield Road, and a cottage in Lensfield Road.
 // Numbers run down from left to right, as the fronts face east. Outlines: OpenStreetMap.
@@ -53,8 +59,8 @@ import {
 // Ages and listing: Historic Core Appraisal, Regent Street, 2016.
 // https://www.greatercambridgeplanning.org/media/1539/historic-core-appraisal-2016-regent-street.pdf
 // Estimated: window sizes, every rear wall, the goods in the windows, and paint colours
-// that changed after the photographs. Fascias are blank, because no source from 2025 or
-// later names the tenants.
+// that changed after the photographs. Lettering on the occupied shops is an estimate
+// based on the more recent tenant records in the individual room studies.
 const red = '#8e2630',
   navy = '#2f4a7c',
   bronze = 'metal:#3a3633',
@@ -75,6 +81,19 @@ const battcock: Paint = (k, site) =>
       const w = Math.hypot(q[0] - p[0], q[1] - p[1]),
         bay = w / n
       const xs = spread(n, 0, w)
+      // Retain the lodge doors serving 46, 50 and 62. Split the long
+      // lights for the single doors of 48 and 60 inside their own bays.
+      const unit = (l: number, r: number, x: number, room?: Shop['room']): Shop => ({
+        span: [l, r],
+        doors: [x],
+        room,
+        paint: '#3b3835',
+        head: 3,
+        top: 3.8,
+        pier: 0.2,
+        piers: stone,
+        stock: n,
+      })
       const oriel = xs.filter((_, i) => i % 2 === 1 && !shut.includes(i)),
         plain = xs.filter((x) => !oriel.includes(x))
       front(k, p, q, [foot, eaves], buff, {
@@ -92,18 +111,15 @@ const battcock: Paint = (k, site) =>
             thin: true,
           }))
         ),
-        shops: [
-          {
-            span: [0.1, w - 0.1],
-            paint: '#3b3835',
-            doors: xs.filter((_, i) => i % 3 === 1),
-            head: 3,
-            top: 3.8,
-            pier: 0.4,
-            piers: stone,
-            stock: n,
-          },
-        ],
+        shops:
+          n === 8
+            ? [
+                unit(0.1, 8.7, xs[1], salon52),
+                unit(8.7, 14.72, xs[4]),
+                unit(14.72, 20.36, xs[5], audika),
+                unit(20.36, w - 0.1, xs[7]),
+              ]
+            : [unit(0.1, 7.64, xs[1]), unit(7.64, 13.55, 11.04, abbotts), unit(13.55, w - 0.1, xs[4], boxRoom)],
         trim: () => {
           for (const x of oriel) {
             // Two storeys of glass in a metal frame, standing out from the wall
@@ -169,7 +185,7 @@ const battcock: Paint = (k, site) =>
               doors: [(t - l) / 2],
               head: 3,
               top: 3.7,
-              stock: l > 1 ? 2 : 5,
+              room: l > 1 ? warhammer : dukels,
             },
           ],
         })
@@ -296,7 +312,7 @@ const nos64to66: Paint = (k, site) =>
         { at: xs, w: 1.1, sill: 7.6, head: 9, look: 2, over: 'splay', stone: 'stock:#b9ad97' },
       ],
       shops: [
-        { span: [0, 9], paint: ash, doors: [6.4], pane: 1.5, sill: 0.25, stock: 1 },
+        { span: [0, 9], paint: ash, doors: [6.4], pane: 1.5, sill: 0.25, room: sevenDays },
         {
           span: [9.1, 18.1],
           paint: paint,
@@ -305,7 +321,7 @@ const nos64to66: Paint = (k, site) =>
           pane: 0.55,
           rail: 1.7,
           sill: 0.45,
-          stock: 3,
+          room: haart,
         },
       ],
       trim: () => downpipe(k, 9.05, 3.6, 9.4),
@@ -340,7 +356,7 @@ const no68: Paint = (k, site) =>
           pane: 1,
           board: gault,
           piers: gault,
-          stock: 2,
+          room: thomasWilliam,
         },
       ],
       trim: () => k.box(3, 3.65, 0.06, 2.9, 0.75, 0.08, '#5c4034'),
@@ -374,6 +390,7 @@ const no70: Paint = (k, site) =>
           span: [0.1, 9.2],
           paint,
           doors: [1.1, 7.6],
+          privateDoors: [1.1],
           door: ink,
           piers: ash,
           rail: 2.3,
@@ -381,7 +398,7 @@ const no70: Paint = (k, site) =>
           head: 2.95,
           top: 3.75,
           pane: 1.9,
-          stock: 4,
+          room: lockhouse,
         },
       ],
     })
@@ -424,12 +441,23 @@ const gables: Paint = (k, site) =>
           { at: xs, w: w - 0.3, sill: 7.9, head: 9.45, look: [2, 2], ledge: i ? paint : stone },
         ],
         shops: i
-          ? [{ span: [0, 9.6], paint: ink, doors: [1, 8.5], pane: 2.6, sill: 0.6, stock: 1 }]
+          ? [
+              {
+                span: [0, 9.6],
+                paint: ink,
+                doors: [1, 8.5],
+                privateDoors: [8.5],
+                pane: 2.6,
+                sill: 0.6,
+                room: gableRooms.china72,
+              },
+            ]
           : [
-              { span: [0, 3.1], paint: navy, doors: [0.9], pane: 0.7, stock: 0 },
-              { span: [3.15, 6.3], paint: ink, board: '#6e2630', doors: [5.4], pane: 0.8, stock: 2 },
+              { span: [0, 3.1], paint: navy, doors: [0.9], privateDoors: [0.9], pane: 0.7, clear: true },
+              { span: [3.15, 6.3], paint: ink, board: '#6e2630', doors: [5.4], pane: 0.8, clear: true },
             ],
         trim: (len) => {
+          if (!i) k.at(3.85, 0, -0.2, 0, () => gableRooms.handt(k))
           for (const x of xs)
             for (const [y, h, half] of [
               [5.55, 2.1, w / 2 + 0.1],
@@ -550,8 +578,15 @@ const nos82to84: Paint = (k, site) =>
         { at: xs, w: 1, sill: 7.1, head: 8.4, look: 2 },
       ],
       shops: [
-        { span: [0, 6], paint: red, doors: [4.6], pane: 0.75, rail: 2.3, sill: 0.5, stock: 5 },
-        { span: [6.9, 12.2], paint: '#e6dcbf', board: ink, doors: [11.2], pane: 1.9, stock: 1 },
+        { span: [0, 6], paint: red, doors: [4.6], pane: 0.75, rail: 2.3, sill: 0.5, room: gableRooms.rougamo },
+        {
+          span: [6.9, 12.2],
+          paint: '#e6dcbf',
+          board: ink,
+          doors: [11.2],
+          pane: 1.9,
+          room: gableRooms.topNails,
+        },
       ],
       doors: [{ x: 6.45, w: 0.8, paint: ink, head: 2.4 }],
       trim: () => {
@@ -602,7 +637,7 @@ const no86: Paint = (k, site) =>
           stall: '#7a5c42',
           sill: 0.8,
           pane: 1.5,
-          stock: 3,
+          room: gableRooms.kungWoo,
         },
       ],
       trim: (w) => band(k, w, 9.98, 0.13, 0.22, ink),
@@ -635,10 +670,11 @@ const no88: Paint = (k, site) =>
           paint: orange,
           board: '#4d6f9a',
           doors: [2.6, 7.6],
+          privateDoors: [7.6],
           pane: 0.62,
           rail: 1.7,
           sill: 0.45,
-          stock: 6,
+          room: gableRooms.bould,
         },
       ],
       trim: (w) => {
@@ -703,8 +739,16 @@ const strips: Paint = (k, site) =>
     front(k, r[5], r[6], [foot, 3.6], clad, {
       lift,
       shops: [
-        { span: [0.15, 7.3], paint: '#5d4a3b', board: '#b9ab90', doors: [2.4], pane: 1.9, sill: 0.3, stock: 2 },
-        { span: [10.6, 16.6], paint: '#3f3631', doors: [15.2], pane: 2.2, sill: 0.5, stock: 6 },
+        {
+          span: [0.15, 7.3],
+          paint: '#5d4a3b',
+          board: '#b9ab90',
+          doors: [2.4],
+          pane: 1.9,
+          sill: 0.3,
+          room: gableRooms.lab,
+        },
+        { span: [10.6, 16.6], paint: '#3f3631', doors: [15.2], pane: 2.2, sill: 0.5, room: gableRooms.lab },
       ],
       doors: [{ x: 8.9, w: 1.5, paint: ash, deep: 1.1, head: 2.6 }],
       trim: () => k.box(10.2, 1.55, 0.6, 0.42, 3.5, 0.42, clad),
@@ -750,7 +794,17 @@ const no94: Paint = (k, site) =>
         ledge: false as const,
         deep: 0.08,
       })),
-      shops: [{ span: [3.3, 7.5], paint: ink, board: '#5f6b7c', doors: [6.7], sill: 0.2, pane: 1.5, stock: 1 }],
+      shops: [
+        {
+          span: [3.3, 7.5],
+          paint: ink,
+          board: '#5f6b7c',
+          doors: [6.7],
+          sill: 0.2,
+          pane: 1.5,
+          room: west.wangHotPot,
+        },
+      ],
       doors: [{ x: 1.6, w: 1.7, paint: '#33302e', deep: 0.9, head: 2.7 }],
     })
     cope(k, r[1], r[2], 11.1, brick)
@@ -786,7 +840,17 @@ const no96: Paint = (k, site) =>
         { at: [1.6, 4.2], w: 0.95, sill: 4.4, head: 6.4, look: 3, over: 'splay' },
         { at: [1.6, 4.2], w: 0.95, sill: 7.5, head: 9.2, look: 3, over: 'splay' },
       ],
-      shops: [{ span: [0, 5.7], paint: '#5fa9ad', doors: [2.85], door: ash, pane: 1.4, sill: 0.4, stock: 7 }],
+      shops: [
+        {
+          span: [0, 5.7],
+          paint: '#5fa9ad',
+          doors: [2.85],
+          door: ash,
+          pane: 1.4,
+          sill: 0.4,
+          room: west.readingRoom,
+        },
+      ],
       trim: (w) => {
         band(k, w, 10.26, 0.14, 0.34, paint)
         for (let x = 0.2; x < w; x += 0.36) k.box(x, 10.1, 0.12, 0.14, 0.2, 0.22, paint)
@@ -821,7 +885,7 @@ const no98: Paint = (k, site) =>
         { at: xs, w: 1.15, sill: 4.5, head: 6.9, look: 1, over: 'key' },
         { at: xs, w: 1.15, sill: 8.4, head: 10.5, look: 1, over: 'key' },
       ],
-      shops: [{ span: [0, 7.4], paint: '#7f2a2c', doors: [6.3], pane: 1.5, sill: 0.5, stock: 0 }],
+      shops: [{ span: [0, 7.4], paint: '#7f2a2c', doors: [6.3], pane: 1.5, sill: 0.5, room: west.rocca }],
       trim: (w) => {
         band(k, w, 7.95, 0.12, 0.08, stone)
         band(k, w, 11.7, 0.12, 0.12, gault)
@@ -867,7 +931,7 @@ const no100: Paint = (k, site) =>
           head: 2.5,
           top: 3,
           board: '#57463a',
-          stock: 2,
+          room: west.oliveGrove,
         },
       ],
       trim: (w) => {
@@ -985,7 +1049,7 @@ const no104: Paint = (k, site) =>
           pane: 1.7,
           sill: 0.35,
           top: 3.6,
-          stock: 4,
+          room: west.oldBicycleShop,
         },
       ],
       trim: (w) => {
@@ -1040,9 +1104,17 @@ const nos106to110: Paint = (k, site) =>
           pane: 0.6,
           rail: 1.7,
           sill: 0.5,
-          stock: 3,
+          room: west.jiChicken,
         },
-        { span: [5.3, 10], paint: '#a02a31', doors: [6.2, 9.1], pane: 0.8, sill: 0.6, stock: 5 },
+        {
+          span: [5.3, 10],
+          paint: '#a02a31',
+          doors: [6.2, 9.1],
+          pane: 0.8,
+          sill: 0.6,
+          privateDoors: [6.2],
+          room: west.littleSeoul,
+        },
         {
           span: [10.1, 16.1],
           paint: ash,
@@ -1051,7 +1123,7 @@ const nos106to110: Paint = (k, site) =>
           door: '#a58a4e',
           pane: 1.7,
           sill: 0.55,
-          stock: 1,
+          room: west.houseThai,
         },
       ],
       trim: (w) => {

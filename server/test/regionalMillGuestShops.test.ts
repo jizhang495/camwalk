@@ -84,22 +84,29 @@ test('The blue tables and chairs sit against the glazing, clear of both entrance
   let frame = new Matrix4()
   const project = (x: number, z: number) => new Vector3(x, 0, z).applyMatrix4(frame)
   const panes: { left: Vector3; right: Vector3 }[] = []
-  const doors: { left: number; right: number }[] = []
+  const doors: { left: number; right: number; top: number }[] = []
   const posts: { left: number; right: number; back: number; front: number }[] = []
   const place = (x: number, z: number, radius: number) => {
     const p = project(x, z)
-    furniture.push({ x: p.x, z: p.z, radius })
+    // The room behind the shopfront also contains round dining tables.
+    if (p.z + radius > 0) furniture.push({ x: p.x, z: p.z, radius })
   }
   k.sign = () => {}
-  // Project the two full-height lights and both door leaves into the
-  // frontage plane. The shorter privacy screen is inside the counter.
+  // The flat has a solid door. The shop leaf is assembled from a lower
+  // panel and a pane between stiles, so measure its width at the panel.
+  const doorGlass: { left: number; right: number; bottom: number; top: number }[] = []
   k.box = (x, y, z, w, h, d, finish) => {
-    if (h < 2 || y > 1.6) return
+    if (y > 1.6) return
     const left = project(x - w / 2, z),
       right = project(x + w / 2, z)
-    if (finish.startsWith('plateGlass:')) panes.push({ left, right })
-    else if (y < 1.2 && w > 0.8 && w < 1) doors.push({ left: left.x, right: right.x })
-    else if (w < 0.09 && d > 0.07)
+    if (Math.max(left.z, right.z) < 0) return
+    if (finish.startsWith('plateGlass:')) {
+      if (h >= 2) panes.push({ left, right })
+      else if (y + h / 2 > 2)
+        doorGlass.push({ left: left.x, right: right.x, bottom: y - h / 2, top: y + h / 2 })
+    } else if (w > 0.8 && w < 1 && y - h / 2 < 0.05 && h > 0.3)
+      doors.push({ left: left.x, right: right.x, top: y + h / 2 })
+    else if (h >= 2 && w < 0.09 && d > 0.07)
       posts.push({ left: left.x, right: right.x, back: left.z - d / 2, front: left.z + d / 2 })
   }
   k.cyl = (x, _y, z, r) => {
@@ -127,6 +134,11 @@ test('The blue tables and chairs sit against the glazing, clear of both entrance
     'The corner post must capture both pane ends'
   )
   assert.equal(doors.length, 2)
+  assert.equal(doorGlass.length, 1)
+  const [shop, flat] = doors.sort((a, b) => a.left - b.left)
+  const [glass] = doorGlass
+  assert.ok(flat.top > 2 && glass.top > 2)
+  assert.ok(glass.left >= shop.left && glass.right <= shop.right && Math.abs(glass.bottom - shop.top) < 0.01)
   assert.equal(furniture.length, 6)
   for (const item of furniture) {
     const left = item.x - item.radius,

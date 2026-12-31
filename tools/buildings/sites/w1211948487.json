@@ -1,7 +1,5 @@
 {
-  "assessment": {
-    "interior": "partial"
-  },
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Stazione",
@@ -19,7 +17,8 @@
   "issues": [
     "The west elevation follows Smb1001’s 27 October 2021 photograph of 1–3 Market Hill. The oriel projections, relief and partially obscured displays are estimates.",
     "The 14 March 2026 inspection records Stazione at 2A Market Hill. The game keeps this alias and the existing exterior stop beside No. 2.",
-    "Stazione — The navy entrance keeps its five fanlights and brass pulls. Glazing the upper door panels is an interpretation of the photographed panelled doors. A lit menu hangs above a host desk beside the handrail to the downstairs restaurant. The lobby layout is estimated."
+    "Stazione — The navy entrance keeps its five fanlights and brass pulls. Glazing the upper door panels is an interpretation of the photographed panelled doors. A lit menu hangs above a host desk beside the handrail to the downstairs restaurant. The lobby layout is estimated.",
+    "Optical Express — White pilasters and the coastal graphic frame the Market Hill windows. The connecting corner, eyewear stands, fitting desks and test chart are estimated. The neighbouring Stazione lobby remains separate."
   ],
   "lastVerified": "2026-12-28",
   "photoViews": [

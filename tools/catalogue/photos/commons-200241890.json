@@ -103,6 +103,44 @@
         }
       ],
       "review": "mu08"
+    },
+    "shop-windows-06/romsey-supermarket-294": {
+      "name": "Romsey Supermarket, 264–268 Mill Road",
+      "targets": [
+        "w129695128"
+      ],
+      "cameraBlock": "B640",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "Romsey Supermarket at Nos. 264–268, beside Romsey Terrace. Angled glass returns flank the recessed doors. Jars and bottles sit above the window bands.",
+      "camera": {
+        "pos": [2012.1,751.27],
+        "view": [2006.0046998072794,760.4268179822808],
+        "heading": 213.65,
+        "pitch": 0.119,
+        "vfov": 49.320000000000014,
+        "zoom": 1.6713610896383557,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.68,
+        "eyeY": 11.85718730926515
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1f75e05003a88c2d6fa4ca16853a0a66b123ce5794cfee650e1cda19631e3879",
+          "elevation": 10.17718730926515,
+          "at": "2026-12-31T00:07:43.759Z"
+        },
+        {
+          "version": "after",
+          "sha256": "6e26c476095f563921fad70c4364fd67388b11b043c6a6f1d9ba16ac425b085f",
+          "elevation": 10.17718730926515,
+          "at": "2026-12-31T00:11:21.538Z"
+        }
+      ],
+      "review": {
+        "observation": "Recessed double doors with angled glass returns, window bands, jars and bottles follow the August 2026 photograph. Produce crates, checkout desks, grocery aisles and butcher counter behind them are inferred."
+      }
     }
   }
 }

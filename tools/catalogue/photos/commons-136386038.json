@@ -1,0 +1,134 @@
+{
+  "id": "commons-136386038",
+  "url": "https://commons.wikimedia.org/wiki/File:Piazza_outside_Cambridge_Station_-_geograph.org.uk_-_5314861.jpg",
+  "page": 136386038,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5314861"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2017-02-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "0c3b9a28a7b5cc189f6099af077e1e1567f3478108d2c64bf9320afcfd56c62a",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Piazza_outside_Cambridge_Station_-_geograph.org.uk_-_5314861.jpg/960px-Piazza_outside_Cambridge_Station_-_geograph.org.uk_-_5314861.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-06/wasabi-562": {
+      "name": "Wasabi, Unit 3, 1 Station Square",
+      "targets": [
+        "w455715705"
+      ],
+      "cameraBlock": "B690-U3",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The part of the Wasabi shop at the far left shows lettering, a projecting sign and a high counter.",
+      "camera": {
+        "pos": [1327.063,1025.25],
+        "view": [1321.718,1022.99],
+        "heading": 292.9198599916856,
+        "pitch": 0.05,
+        "vfov": 57.65197229176575,
+        "zoom": 1.394264334602246,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 12.126093544363975
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b310011233125ad72272a978cc2f6f3e30c1ee2bebd8f945e341fc8f11a00903",
+          "elevation": 10.446093544363976,
+          "at": "2026-12-31T00:03:48.591Z"
+        },
+        {
+          "version": "after",
+          "sha256": "b1c68cc1742e7928b82705bc36ef11ae1939e4c435427783530b139325e1bbac",
+          "elevation": 10.446093544363976,
+          "at": "2026-12-31T00:12:52.653Z"
+        }
+      ],
+      "review": {
+        "observation": "The green fascia and hanging displays remain in the single central bay. The sushi chillers, hot food service and seating are estimated."
+      }
+    },
+    "shop-windows-06/pret-a-manger-563": {
+      "name": "Pret A Manger, Unit 4, 1 Station Square",
+      "targets": [
+        "w455715705"
+      ],
+      "cameraBlock": "B690-U3",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The two Pret bays occupy the middle of the photograph. Bicycle stands obscure the pavement seating area.",
+      "camera": {
+        "pos": [1331.379,1017.783],
+        "view": [1325.717,1014.298],
+        "heading": 301.61258336102696,
+        "pitch": 0.05,
+        "vfov": 57.65197229176575,
+        "zoom": 1.394264334602246,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 12.129999809265136
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8a25b46c22fa62259153e23ce044bbe6d1a097f7702fb4129902055a60bbfc9c",
+          "elevation": 10.449999809265137,
+          "at": "2026-12-31T00:03:47.677Z"
+        },
+        {
+          "version": "after",
+          "sha256": "fc65bd9bcfb5e5bf6f18619498324c23252bf0ef03f294720e39f212994c391f",
+          "elevation": 10.449999809265137,
+          "at": "2026-12-31T00:12:51.944Z"
+        }
+      ],
+      "review": {
+        "observation": "The two displays keep the star, lettering, pendant lights and window seating. The sandwich fridges, red coffee counter and further tables are estimates."
+      }
+    },
+    "shop-windows-06/sainsburys-local-564": {
+      "name": "Sainsbury’s Local, 1 Station Square",
+      "targets": [
+        "w455715705"
+      ],
+      "cameraBlock": "B690-U6",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The maroon panel and store lettering are visible between the arcade piers on the right. Bicycle stands hide part of the low glazing.",
+      "camera": {
+        "pos": [1350.585,1013.439],
+        "view": [1330.294,1010.523],
+        "heading": 278.17793018601026,
+        "pitch": -0.0118,
+        "vfov": 56.39763758920687,
+        "zoom": 1.4311296288730853,
+        "viewSize": [960,720],
+        "eyeHeight": 1.68,
+        "eyeY": 12.265893685162066
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "75bb094d4b4b2fe848d2c187ed64db53a38fc02880fee39a7e1ccd45a56c4553",
+          "elevation": 10.585893685162066,
+          "at": "2026-12-31T00:07:26.049Z"
+        },
+        {
+          "version": "after",
+          "sha256": "1378d1e391510ca2c0e9b3969fdb491c906e4ca821abb6f998a333c570164789",
+          "elevation": 10.585893685162066,
+          "at": "2026-12-31T00:11:06.118Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2017 view shows the maroon window panel, orange lettering and hanging posters. The north sign and light tracks follow the 2023 view. The arrangement of produce crates, tills and chilled aisles is inferred."
+      }
+    }
+  }
+}

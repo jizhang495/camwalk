@@ -1,0 +1,23 @@
+{
+  "assessment": { "interior": "partial" },
+  "photoViews": [
+    "commons-111849471#shop-windows-06/soho-fine-art-44",
+    "commons-122127619#shop-windows-06/sevenwolves-43"
+  ],
+  "frontages": [
+    {
+      "name": "Sevenwolves",
+      "address": "4 Bridge Street",
+      "source": "https://capturingcambridge.org/centre/bridge-street/4-bridge-street/"
+    },
+    {
+      "name": "Soho Fine Art",
+      "address": "3 Bridge Street",
+      "source": "https://sohofineart.co.uk/gallery/cambridge/"
+    }
+  ],
+  "issues": [
+    "Sevenwolves — The doorway follows the existing menswear stop. The glazed bays, dark paint, dressed figures, coat rails and stacks of knitwear are estimated.",
+    "Soho Fine Art — The gallery occupies the shorter Bridge Street elevation beside the bend. Its dark shopfront and display positions are inferred. The abstract pictures are original designs."
+  ]
+}

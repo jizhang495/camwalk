@@ -1,0 +1,55 @@
+{
+  "id": "commons-156495639",
+  "url": "https://commons.wikimedia.org/wiki/File:Old_Bicycle_Shop,_Regent_Street_-_geograph.org.uk_-_7061655.jpg",
+  "page": 156495639,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7061655"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2021-06-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "shop-windows-06/old-bicycle-shop-496": {
+      "name": "Old Bicycle Shop, 104 Regent Street",
+      "targets": [
+        "w191546288"
+      ],
+      "cameraBlock": "B600-04",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The 2021 image of Old Bicycle Shop, Regent Street is a separate view of the frontage. It does not establish the present shop layout.",
+      "camera": {
+        "pos": [650.056,484.278],
+        "view": [644.081,487.952],
+        "heading": 238.41283305342424,
+        "pitch": 0.031,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.393368610262872
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1a8a6476c875b1c842f12c37a00a2433c9252d934d58ee0195c1a3b27d29cd77",
+          "elevation": 6.713368610262872,
+          "at": "2026-12-31T00:04:16.022Z"
+        },
+        {
+          "version": "after",
+          "sha256": "7c8b8b1542d65c4ae799f6f9e156c2a07fc765c635df355d3bffc5a17ea85e22",
+          "elevation": 6.713368610262872,
+          "at": "2026-12-31T00:13:15.757Z"
+        }
+      ],
+      "review": {
+        "observation": "Two shop doors, the flower trough and street bench frame a single pub room. The side bar follows the property description. Tap and stool spacing, wall cycle and seating are estimates."
+      }
+    }
+  }
+}

@@ -19,6 +19,8 @@ import {
   white,
 } from '../regional/thodayCornerParts'
 import { hoops, pillars } from '../regional/thodayCornersPlan'
+import { cyclePlinth, workshop } from './cycleKingShowroom'
+import { lining } from './displayJoinery'
 import type { BuildingDetail } from './types'
 
 // 195 Mill Road: a brown gault house with red arches over its windows and a tiled mansard
@@ -129,9 +131,11 @@ function front(k: Kit, s: Site) {
       }
     )
   )
+  const floor = s.grade(3.5, 0.3) + 0.05
   shopfront(k, {
     span: [0.02, w - 0.02],
-    floor: s.grade(3.5, 0.3) + 0.05,
+    floor,
+    room: 'fitted',
     foot: s.foot([0, 0], [w, 0]),
     top: shop,
     board: 0.92,
@@ -142,7 +146,6 @@ function front(k: Kit, s: Site) {
     consoles: false,
     ends: [false, true],
     seed: 3,
-    back: '#8f8a80',
     bays: [
       { at: [0.5, 1.42], door: 1, recess: 0.1 },
       { at: [1.56, 2.85], sill: 0.42, cols: 1 },
@@ -150,9 +153,15 @@ function front(k: Kit, s: Site) {
       { at: [5.92, 6.72], solid: '#55575d' },
     ],
   })
+  k.at(0, floor, 0, 0, () => {
+    k.at(w / 2 + 0.13, 0, 0, 0, () => lining(k, w - 0.48, shop - floor, 4.65, '#cbc1ac', '#70685e'))
+    cyclePlinth(k, 4.47, -1.01, -0.095, 2, 0.62)
+    cyclePlinth(k, 2.37, -1.56, 0.91, 4, 0.46)
+    workshop(k)
+  })
   posters(k, [
-    [2.5, 0.95, 0.56, 1.25],
-    [4.75, 0.95, 0.72, 1.3],
+    [2.56, 1.49, 0.43, 0.63],
+    [4.79, 1.73, 0.52, 0.42],
   ])
   for (const [x, w] of [
     [1.85, 0.36],

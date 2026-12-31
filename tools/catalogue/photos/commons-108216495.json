@@ -1,0 +1,57 @@
+{
+  "id": "commons-108216495",
+  "url": "https://commons.wikimedia.org/wiki/File:Shops_on_Hills_Road_-_geograph.org.uk_-_2450421.jpg",
+  "page": 108216495,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/2450421"
+  ],
+  "photographer": "Sandy B",
+  "date": "2011-06-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "25d926048817f8db72ac84d4ad55bffd50f4b98aaf2fef157605fffb38bc2b1c",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Shops_on_Hills_Road_-_geograph.org.uk_-_2450421.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "shop-windows-06/dominos-pizza-448": {
+      "name": "Domino’s Pizza, 32–34 Hills Road",
+      "targets": [
+        "w225443051"
+      ],
+      "cameraBlock": "B669",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The 2011 corner view shows the blue fascia on both streets beneath the boarded upper windows. It is not evidence of the later fit-out.",
+      "camera": {
+        "pos": [798.18,745.61],
+        "view": [791.95,748.8],
+        "heading": 242.8858048123564,
+        "pitch": 0.05,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.810031269192695
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "efeff6ccc331b621768b643d5b9e907567fe11f9a3c9ee006323847c0b27dd4e",
+          "elevation": 7.1300312691926955,
+          "at": "2026-12-31T00:04:07.747Z"
+        },
+        {
+          "version": "after",
+          "sha256": "35a9c1865f3b87461840c2d75801ba00427e9299562095dfe14a2e4497c50375",
+          "elevation": 7.1300312691926955,
+          "at": "2026-12-31T00:13:08.374Z"
+        }
+      ],
+      "review": {
+        "observation": "The shop photograph informed the drinks and stacked boxes. The collection counter and twin steel oven slots are estimates."
+      }
+    }
+  }
+}

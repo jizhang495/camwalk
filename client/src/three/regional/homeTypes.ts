@@ -110,6 +110,8 @@ export type Bay = {
   lights?: number
   /** Ground-floor tint for a glazed bay. Covers casements or just the lower sliding sash. */
   lowerGlass?: Hex
+  /** Transparent ground-floor sashes for a fitted room in a terrace bay. */
+  clearLower?: boolean
   /** Width of the stone piers at the corners and between two narrow sashes in front. For `sash` glazing. */
   pier?: number
   /** Gently curved heads over its sashes. For a bay with a `pier`, or one with `thrift`. */

@@ -35,6 +35,7 @@ export type Light = {
   /** Side by side casements in this colour instead of a sash. */
   casement?: string
   lights?: number
+  clear?: boolean
   /** Glass laid on one board, for casements that walkers see only from afar. */
   flat?: boolean
 }
@@ -44,7 +45,7 @@ export type Door = {
   h?: number
   paint: string
   fan?: boolean
-  glazed?: boolean
+  glazed?: boolean | 'clear'
   head?: string
 }
 
@@ -73,7 +74,7 @@ export function facade(
       ],
       finish
     )
-    for (const { x, sill, w, h, head = joinery, casement, lights: n = 2, flat } of lights) {
+    for (const { x, sill, w, h, head = joinery, casement, lights: n = 2, flat, clear } of lights) {
       const u = x - mid
       if (casement && flat) {
         k.box(u, sill + h / 2, -0.07, w, h, 0.05, casement)
@@ -83,7 +84,8 @@ export function facade(
           patch(k, [l + 0.035, l + bay - 0.035], [sill + 0.07, sill + h - 0.07], glass, -0.042)
         }
       } else if (casement) {
-        k.box(u, sill + h / 2, -0.085, w - 0.04, h - 0.04, 0.02, glass)
+        if (clear) patch(k, [u - w / 2, u + w / 2], [sill, sill + h], 'plateGlass:#a1b7be', -0.085)
+        else k.box(u, sill + h / 2, -0.085, w - 0.04, h - 0.04, 0.02, glass)
         for (let i = 0; i <= n; i++)
           k.box(u + (i / n - 0.5) * (w - 0.07), sill + h / 2, -0.06, 0.075, h, 0.07, casement)
         for (const y of [0.035, h - 0.035]) k.box(u, sill + y, -0.058, w, 0.07, 0.07, casement)
@@ -95,10 +97,27 @@ export function facade(
       const u = x - mid,
         y = steps[i],
         leaf = fan ? h - 0.38 : h - 0.06
-      k.box(u, y + h / 2, -0.09, w, h, 0.03, frame)
-      k.box(u, y + leaf / 2, -0.06, w - 0.12, leaf, 0.05, paint)
-      if (fan) k.box(u, y + h - 0.18, -0.07, w - 0.14, 0.26, 0.03, glass)
-      if (glazed) k.box(u, y + leaf * 0.7, -0.03, w - 0.42, leaf * 0.36, 0.02, glass)
+      if (glazed === 'clear') {
+        for (const s of [-1, 1]) {
+          k.box(u + s * (w / 2 - 0.03), y + h / 2, -0.09, 0.06, h, 0.03, frame)
+          k.box(u + s * (w / 2 - 0.135), y + leaf / 2, -0.06, 0.15, leaf, 0.05, paint)
+        }
+        k.box(u, y + h - 0.03, -0.09, w - 0.12, 0.06, 0.03, frame)
+        k.box(u, y + leaf * 0.26, -0.06, w - 0.42, leaf * 0.52, 0.05, paint)
+        k.box(u, y + leaf * 0.94, -0.06, w - 0.42, leaf * 0.12, 0.05, paint)
+        patch(
+          k,
+          [u - w / 2 + 0.21, u + w / 2 - 0.21],
+          [y + leaf * 0.52, y + leaf * 0.88],
+          'plateGlass:#a1b7be',
+          -0.06
+        )
+      } else {
+        k.box(u, y + h / 2, -0.09, w, h, 0.03, frame)
+        k.box(u, y + leaf / 2, -0.06, w - 0.12, leaf, 0.05, paint)
+        if (fan) k.box(u, y + h - 0.18, -0.07, w - 0.14, 0.26, 0.03, glass)
+        if (glazed) k.box(u, y + leaf * 0.7, -0.03, w - 0.42, leaf * 0.36, 0.02, glass)
+      }
       k.box(u + w * 0.33, y + 0.98, -0.025, 0.04, 0.09, 0.05, 'metal:#b9b4a6')
       k.box(u, y - 0.12, 0.08, w + 0.1, 0.24, 0.36, 'stone:#bdb5a6')
       if (head) k.box(u, y + h + 0.11, -0.02, w + 0.2, 0.22, 0.08, head)

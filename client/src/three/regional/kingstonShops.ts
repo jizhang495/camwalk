@@ -1,6 +1,7 @@
 import type { Feature, Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 
+import { phoneHub } from './millBridgeDisplays'
 import { panel } from '../wallPanel'
 import {
   bar,
@@ -16,6 +17,7 @@ import {
   wall,
   type Opening,
 } from './kingstonTerraces'
+import { moda, scottsCorner, scottsDining } from './kingstonWindowRooms'
 import { sheet, type P3 } from './placeParts'
 import { at } from './places/plans/kingstonStreet'
 
@@ -47,10 +49,9 @@ type Shopfront = {
   frame: string
   fascia: string
   units: Unit[]
-  /** Wall behind the display. */
-  back?: string
+  /** A shallow display lining, or false if the premises supply a complete room. */
+  back?: string | false
   sign?: string
-  tables?: boolean
   boardHeight?: number
 }
 /** Timber shopfront between two stations, with a lit room behind the glass. */
@@ -75,7 +76,7 @@ export function shopfront(k: Kit, foot: number, spec: Shopfront) {
     if (kind === 'door') {
       bar(k, [a, b], [foot, floor + 0.03], [-0.3, 0.02], 'stone:#a8a297', 't')
       k.at(mid, floor + 0.03, -0.3, 0, () => {
-        lights(k, w, head - floor - 0.03, frame, 1, 'glass:#4a4b48', 2.15)
+        lights(k, w, head - floor - 0.03, frame, 1, back ? 'glass:#4a4b48' : plate, 2.15)
         bar(k, [-w / 2 + 0.06, w / 2 - 0.06], [0.05, 0.42], [0, 0.04], frame, 't')
         k.rod(w * 0.32, 0.85, 0.09, w * 0.32, 1.25, 0.09, 0.014, 'metal:#b9b4a6', 6)
       })
@@ -91,68 +92,63 @@ export function shopfront(k: Kit, foot: number, spec: Shopfront) {
     bar(k, [a, b], [foot, sill], [0, 0.02], frame)
     panel(k, mid, (floor + sill) / 2 + 0.03, 0.032, w - 0.24, sill - floor - 0.16, paint ?? '#463e35')
     bar(k, [a, b], [sill, sill + 0.06], [-0.06, 0.08], frame, 't')
-    const z = -0.95,
-      p = a + 0.45,
-      q = b - 0.45,
-      y = sill + 0.02
-    // The room narrows, so that rooms either side of a corner stay apart.
-    sheet(
-      k,
-      [
-        [p, y, z],
-        [q, y, z],
-        [q, head, z],
-        [p, head, z],
-      ],
-      back
-    )
-    sheet(
-      k,
-      [
-        [a, y, -0.06],
-        [p, y, z],
-        [p, head, z],
-        [a, head, -0.06],
-      ],
-      back
-    )
-    sheet(
-      k,
-      [
-        [q, y, z],
-        [b, y, -0.06],
-        [b, head, -0.06],
-        [q, head, z],
-      ],
-      back
-    )
-    sheet(
-      k,
-      [
-        [a, y, -0.06],
-        [b, y, -0.06],
-        [q, y, z],
-        [p, y, z],
-      ],
-      '#7a6045'
-    )
-    sheet(
-      k,
-      [
-        [p, head, z],
-        [q, head, z],
-        [b, head, -0.06],
-        [a, head, -0.06],
-      ],
-      '#b7b0a0'
-    )
-    if (spec.tables)
-      for (let i = 0; i < Math.round(w / 1.5); i++) {
-        const x = a + ((i + 0.5) * w) / Math.round(w / 1.5)
-        k.box(x, sill + 0.24, -0.45, 0.8, 0.05, 0.5, '#b98d5b')
-        k.cyl(x, 2.42, -0.45, 0.04, 0.15, 0.16, 'metal:#d4d0c4', 8)
-        panel(k, x, 2.32, -0.6, 0.16, 0.05, '!#ffdca0')
-      }
+    if (back) {
+      const z = -0.95,
+        p = a + 0.45,
+        q = b - 0.45,
+        y = sill + 0.02
+      // The room narrows, so that rooms either side of a corner stay apart.
+      sheet(
+        k,
+        [
+          [p, y, z],
+          [q, y, z],
+          [q, head, z],
+          [p, head, z],
+        ],
+        back
+      )
+      sheet(
+        k,
+        [
+          [a, y, -0.06],
+          [p, y, z],
+          [p, head, z],
+          [a, head, -0.06],
+        ],
+        back
+      )
+      sheet(
+        k,
+        [
+          [q, y, z],
+          [b, y, -0.06],
+          [b, head, -0.06],
+          [q, head, z],
+        ],
+        back
+      )
+      sheet(
+        k,
+        [
+          [a, y, -0.06],
+          [b, y, -0.06],
+          [q, y, z],
+          [p, y, z],
+        ],
+        '#7a6045'
+      )
+      sheet(
+        k,
+        [
+          [p, head, z],
+          [q, head, z],
+          [b, head, -0.06],
+          [a, head, -0.06],
+        ],
+        '#b7b0a0'
+      )
+    }
     panel(k, mid, (sill + head) / 2, -0.02, w, head - sill, plate)
     for (let i = 0; i <= n; i++) {
       const x = a + (w * i) / n,
@@ -203,7 +199,7 @@ function yard(
 }
 
 const raised = '#39372f'
-const scotts = { frame: timber, fascia: timber, back: 'stock:#8f8068', tables: true }
+const scotts = { frame: timber, fascia: timber, back: false } as const
 
 const surround = (k: Kit, x: number) => {
   for (const s of [-0.59, 0.59]) bar(k, [x + s - 0.1, x + s + 0.1], [4.05, 5.4], [0, 0.022], raised, 'lr')
@@ -228,6 +224,8 @@ function no111(k: Kit, site: Feature) {
       ],
       sign: "SCOTT'S ALL DAY",
     })
+    const level = grade(k, site, w) + 0.03
+    k.at(0, level, 0, 0, () => scottsCorner(k, w, head - level))
     gutter(k, w)
     k.rod(w - 0.1, 3.7, 0.08, w - 0.1, eaves, 0.08, 0.045, iron, 6)
   })
@@ -337,6 +335,8 @@ function no113(k: Kit, site: Feature) {
       ],
       sign: "SCOTT'S ALL DAY",
     })
+    const level = grade(k, site, 0) + 0.03
+    k.at(0, level, 0, 0, () => scottsDining(k, w, head - level))
     gutter(k, w)
   })
   const [l, r] = [at(201.8, -8.79), at(201.8, -14.4)],
@@ -374,7 +374,7 @@ function no115(k: Kit, site: Feature) {
     shopfront(k, foot, {
       frame: black,
       fascia: black,
-      back: '#b9b4a8',
+      back: false,
       span: [0, w],
       floor,
       units: [
@@ -385,6 +385,7 @@ function no115(k: Kit, site: Feature) {
         { span: [w - 0.2, w], kind: 'solid' },
       ],
     })
+    k.at(mid, floor + 0.03, 0, 0, () => moda(k, head - floor - 0.03))
     // Short awning on two arms.
     const canvas = 'matte:#4c4a48'
     sheet(
@@ -430,8 +431,11 @@ function no117(k: Kit, site: Feature) {
   wall(k, site, p6, p0, (w, foot) => {
     const floor = grade(k, site, w / 2)
     facade(k, box4([0, w], [head, eaves]), white, [window(w * 0.56, 4.25, 1.05, 1.45)])
+    k.at(0, floor + 0.03, 0, 0, () => phoneHub(k, head - floor - 0.03))
     shopfront(k, foot, {
       ...front,
+      back: false,
+      sign: 'CAMBRIDGE PHONE HUB',
       span: [0, w],
       floor,
       units: [

@@ -1,0 +1,45 @@
+{
+  "id": "ref-2b10afa12fcf2470",
+  "url": "https://images.squarespace-cdn.com/content/v1/56e2cc3b3c44d8b14facf5b0/1581083471581-3I67QOW1838ZOLVN543E/BB_CAM-0292.jpeg",
+  "views": {
+    "shop-windows-06/bould-brothers-coffee-424": {
+      "name": "Bould Brothers Coffee, 88 Regent Street",
+      "targets": [
+        "w191546273"
+      ],
+      "cameraBlock": "B600-04",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [621.448,433.156],
+        "view": [616.252,436.096],
+        "heading": 240.4979565039668,
+        "pitch": 0.035,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.334362535953524
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c1c35ebbeeceba2bef7db76f183e62f75c6a0c8aa08127775426972bd258aec7",
+          "elevation": 6.654362535953524,
+          "at": "2026-12-31T00:04:22.761Z"
+        },
+        {
+          "version": "after",
+          "sha256": "2daaa73073f6c1822b05776191c6caebcc08bf6061b1ef5b606d8c7ade085351",
+          "elevation": 6.654362535953524,
+          "at": "2026-12-31T00:13:21.054Z"
+        }
+      ],
+      "review": {
+        "observation": "The counter at left, banquette opposite, dark circular tables and orange stools follow the café reference. The espresso equipment and exact spacing are estimates."
+      }
+    }
+  }
+}

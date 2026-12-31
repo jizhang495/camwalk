@@ -2,7 +2,8 @@ import type { Kit } from '../kit'
 import { ivory, sans, slate } from '../regional/millCoopShops'
 import { panel, slates } from '../regional/millPanels'
 import type { Point } from '../regional/millParadeRoof'
-import { glazedDoor, pot, room, surround, windmillShop } from '../regional/millWindmillRow'
+import { glazedDoor, pot, surround, windmillShop } from '../regional/millWindmillRow'
+import { counter, lining, shelves } from './displayJoinery'
 import type { BuildingDetail } from './types'
 
 // Existing block plan and elevations on BBS 13504/08c and 06c, November
@@ -87,7 +88,7 @@ function upstairs(k: Kit, w: number) {
 // https://www.google.com/maps/@?api=1&map_action=pano&pano=pvJ2yjfgDhL-BJsuU7FSsw&heading=232&pitch=7
 function prism(k: Kit, span: number, cols: number) {
   const step = span / cols
-  panel(k, 0, 2.488, 0, span, 0.493, 'glass:#9daea9')
+  panel(k, 0, 2.488, 0, span, 0.493, 'plateGlass:#9daea9')
   for (let i = 0; i < cols; i++) {
     const u = step * (i - cols / 2)
     if (i % 8) panel(k, u, 2.489, 0.012, 0.013, 0.494, '#6a7978')
@@ -120,7 +121,7 @@ function display(k: Kit, width: number) {
     for (let i = 0; i < 9; i++) {
       const x = (i - 4) * 0.298 - 0.079,
         h = 0.219 + 0.044 * ((i * 5 + j) % 4)
-      panel(k, x, y + 0.018 + h / 2, 0.182, 0.245, h, i % 3 ? '#ebe5dd' : '#cdcdbf')
+      k.box(x, y + 0.018 + h / 2, 0.117, 0.245, h, 0.13, i % 3 ? '#ebe5dd' : '#cdcdbf')
       panel(k, x, y + h - 0.077, 0.191, 0.247, 0.081, colours[(i + 2 * j) % 5])
     }
   }
@@ -157,6 +158,45 @@ function display(k: Kit, width: number) {
   }
 }
 
+// The back counter and centre island are inferred behind the window notices.
+function dispensary(k: Kit, w: number) {
+  const cartons = ['#a8cdc7', ivory, '#97bdd0', '#d69471', '#8b90b0', trim]
+  lining(k, w, 2.797, 6.462, '#d0e2db', '#abaea3')
+  for (const s of [-1, 1])
+    k.at(s * (w / 2 - 0.229), 0, -2.574, (-s * Math.PI) / 2, () => {
+      shelves(k, 3.214, trim, cartons, 6)
+      k.box(0, 2.192, 0, 3.214, 0.184, 0.321, paint)
+      k.box(0, 2.074, 0.159, 3.174, 0.029, 0.055, 'light:#fcf8df')
+    })
+  k.at(0, 0, -6.231, 0, () => shelves(k, 4.041, ivory, [trim, '#b6ccc8', '#a7baca', ivory], 7))
+  k.at(-0.19, 0, -4.944, 0, () => counter(k, 3.716, paint, trim))
+  k.box(-0.19, 2.383, -5.248, 3.419, 0.432, 0.187, dark)
+  k.sign(-0.19, 2.38, -5.146, 2.113, 0.207, 'PRESCRIPTIONS', 'transparent', ivory, 0, sans)
+  for (const s of [-1, 1]) {
+    const x = -0.19 + s * 1.418
+    panel(k, x, 2.38, -5.145, 0.261, 0.092, ivory)
+    panel(k, x, 2.38, -5.141, 0.092, 0.261, ivory)
+    k.box(x, 2.704, -5.249, 0.022, 0.211, 0.025, '#777d7e')
+  }
+  // The low centre shelf leaves the prescription sign visible from outside.
+  k.at(0.089, 0, -2.846, 0, () => {
+    k.box(0, 0.696, 0, 0.276, 1.392, 1.976, '#d9d8c7')
+    for (let j = 0; j < 4; j++) {
+      const y = 0.154 + j * 0.321
+      k.box(0, y, 0.114, 0.779, 0.035, 2.198, trim)
+      for (let i = -2; i <= 2; i++)
+        for (const s of [-1, 1])
+          k.box(s * 0.258, y + 0.135, i * 0.391, 0.225, 0.231, 0.357, cartons[(i + j + 2) % cartons.length])
+      for (let i = -2; i <= 2; i++) {
+        const x = i * 0.144
+        k.cyl(x, y + 0.129, 1.091, 0.048, 0.059, 0.224, cartons[(i + j + 2) % cartons.length], 6)
+        k.cyl(x, y + 0.253, 1.091, 0.031, 0.037, 0.034, dark, 6)
+      }
+    }
+    k.box(0, 1.394, 0.114, 0.8, 0.069, 2.207, paint)
+  })
+}
+
 function pharmacy(k: Kit, w: number) {
   const door = 0.768 - w / 2,
     left = door + 0.536,
@@ -177,7 +217,7 @@ function pharmacy(k: Kit, w: number) {
     [0.127, 0.372],
   ])
     panel(k, cross, 3.146, 0.269 + h * 0.011, u, h, paint)
-  room(k, 0, w - 0.415, 2.734, 'shopWindow:#72908c')
+  k.at(0, 0.044, 0.036, 0, () => dispensary(k, w - 0.414))
   glazedDoor(k, door, 1.093, paint, 1, 0.543)
   panel(k, door, 2.527, 0.127, 0.972, 0.394, dark)
   k.sign(door, 2.527, 0.138, 0.553, 0.283, '56', 'transparent', ivory, 0, { ...sans, height: 1.129 })
@@ -228,6 +268,7 @@ const model: BuildingDetail = {
   name: 'Petersfield Pharmacy',
   aliases: ['56 Mill Road'],
   view: [1239.17, 364.3, 1234.3, 371.95, 3.35],
+  shopOpenings: [{ from: [1236.4, 373.4], to: [1232.2, 370.5], span: [0.038, 0.962], head: 2.73 }],
   ...windmillShop([1236.4, 373.4], stock, 3.603, (k, w) => {
     upstairs(k, w)
     pharmacy(k, w)

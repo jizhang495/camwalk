@@ -1,0 +1,19 @@
+{
+  "assessment": { "interior": "partial" },
+  "frontages": [
+    {
+      "name": "Reeds Hair",
+      "address": "44 Hobson Street",
+      "source": "https://www.reedshair.com/contact/reeds-hair-cambridge/"
+    },
+    {
+      "name": "Lei Yue Mun",
+      "address": "40–42 Hobson Street",
+      "source": "https://leiyuemunchinesecambridge.co.uk/contact.html"
+    }
+  ],
+  "issues": [
+    "Reeds Hair — The northern REEDS bay keeps its seven windows and central handle. Lit styling mirrors, black hydraulic chairs, reception and coloured retail bottles are an estimate from its use as a salon.",
+    "Lei Yue Mun — The model uses the signed southern bay, despite the wider inspection address. The dim sum service, round tables, pendant shades and timber screens are inferred. See https://ratings.food.gov.uk/business/1878668."
+  ]
+}

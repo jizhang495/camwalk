@@ -18,12 +18,14 @@ import {
   slates,
   stack,
   wallTo,
-  type Front,
 } from './romseyShopParts'
 import { hedge } from './placeParts'
+import { oval } from './millPanels'
+import { bettingShop, broadway, chippy, ecigwizard, liutaio, wellness } from './romseySlateRooms'
+import { acupuncture, postOfficeFascia, romseyPostOffice } from './romseyVicarageRooms'
 import { hedgeLine, infill, landing, pillarBox, slateRange, vicarage } from './romseyShopsPlan'
 
-// 226 to 242 Mill Road. 226 to 236 are one slate range whose front gardens were
+// 224 to 242 Mill Road. 224 to 236 are one slate range whose front gardens were
 // filled with flat shops: the upper windows look over the shop roofs. 238 to 242
 // is the vicarage of 1903 with a post office and a shop before it.
 // 2018 to 2023: https://capturingcambridge.org/mill-road-area/mill-road/234-mill-road/
@@ -251,7 +253,14 @@ function tiles(k: Kit, l: number, r: number, low: number, high: number) {
 
 const coral = '#232c84'
 const paint: Record<string, (k: Kit, home: Home) => void> = {
-  // 236, half of the betting shop.
+  // The six leases under this ridge are 224, 226, 228, 230, 232,
+  // and the double-width 234–236. The music café sits between
+  // No. 222 on the corner and the electronics shop. The outer two bays
+  // are wider than each of the four middle ones. Divisions estimated.
+  // https://www.liutaiomusiccafe.co.uk/
+  // https://mapcarta.com/N307458935
+  // https://millroadtraders.wordpress.com/2015/03/10/ecigwizard/
+  // 234–236, the betting shop.
   w133144751(k, home) {
     const [a, b] = home.span,
       floor = pavement(k, slateRange, 5)
@@ -259,7 +268,16 @@ const paint: Record<string, (k: Kit, home: Home) => void> = {
     range(k, home, foot(k))
     gable(k, 0, weathered, foot(k))
     shopfront(k, {
-      ...blue(k, [a, b], floor),
+      span: [a, b],
+      floor,
+      foot: foot(k),
+      head: 2.62,
+      top: 3.4,
+      frame: coral,
+      fascia: coral,
+      sill: 0.35,
+      transom: 2.3,
+      room: bettingShop,
       units: [
         { w: 0.5, kind: 'solid' },
         { w: 3.9, kind: 'glass', lights: 2 },
@@ -299,30 +317,10 @@ const paint: Record<string, (k: Kit, home: Home) => void> = {
     roof(k, slates, [q, e, y], [p, e, y], [mid, apex, crown])
     stack(k, [9.45, crest + 0.1], [6.9, 9.35], [0.72, 1.45], 3, smoked, buffPot, 2)
   },
-  // 234, the other half.
+  // 232, green double doors and a pale fascia.
   w133144753(k, home) {
     const [a, b] = home.span,
-      floor = pavement(k, slateRange, 12)
-    boxShop(k, home, coping)
-    range(k, home, foot(k))
-    shopfront(k, {
-      ...blue(k, [a, b], floor),
-      units: [
-        { w: 0.3, kind: 'solid' },
-        { w: 1.9, kind: 'glass', lights: 1 },
-        { w: 0.35, kind: 'solid' },
-        { w: 1.0, kind: 'door' },
-        { w: 1.3, kind: 'glass' },
-        { w: 0.35, kind: 'solid' },
-      ],
-    })
-    tiles(k, a + 0.01, a + 0.29, floor + 0.1, 2.6)
-    halfWing(k, 14.79, 10.56, 15.5, 5, 6.7, weathered)
-  },
-  // 232, dark green under a pale fascia.
-  w133144752(k, home) {
-    const [a, b] = home.span,
-      floor = pavement(k, slateRange, 17.3),
+      floor = pavement(k, slateRange, 12),
       green = '#25382f'
     boxShop(k, home, coping)
     range(k, home, foot(k))
@@ -331,32 +329,41 @@ const paint: Record<string, (k: Kit, home: Home) => void> = {
       floor,
       foot: foot(k),
       head: 2.62,
-      top: 3.42,
+      top: 3.39,
       frame: green,
       fascia: '#d9d8d2',
       sill: 0.22,
       transom: 2.2,
-      room: '#75746a',
-      stock: 'shelves',
+      room: broadway,
       units: [
         { w: 0.2, kind: 'solid' },
-        { w: 1.75, kind: 'glass', lights: 2 },
-        { w: 1.1, kind: 'door', double: true, back: 0.35 },
-        { w: 1.75, kind: 'glass', lights: 2 },
+        { w: 1.655, kind: 'glass', lights: 2 },
+        { w: 1.48, kind: 'door', double: true, back: 0.35 },
+        { w: 1.655, kind: 'glass', lights: 2 },
         { w: 0.2, kind: 'solid' },
       ],
     })
-    halfWing(k, 14.79, 18.05, 17.4, 5, 6.7, weathered)
-    // The wing of 234 is shorter, so the party wall shows beyond it.
-    wallTo(k, [14.82, 17.4], [14.8, 15.6], [foot(k), 6.66], weathered)
-    lowRoom(k, [14.84, 18.02], [17.4, 18.95], [2.6, 2.2])
-    stack(k, [19.7, crest + 0.1], [6.9, 9.3], [0.72, 1.45], 3, smoked, buffPot, 2)
+    // Front names and the black repaint at No. 230, Hugh Venables,
+    // 28 August 2025. https://www.geograph.org.uk/photo/8157517
+    letters(
+      k,
+      'BROADWAY DRYCLEANERS',
+      [(a + b) / 2, 3.015, 0.152],
+      [4.938, 0.598],
+      ['transparent', '#242828'],
+      {
+        font: 'Georgia,serif',
+        tracking: 0.042,
+        height: 0.9,
+      }
+    )
+    halfWing(k, 14.79, 10.56, 15.5, 5, 6.7, weathered)
   },
-  // 230, bright blue: narrow slots beside three lights with round corners.
-  w133144745(k, home) {
+  // 230, narrow slots beside three lights with round corners.
+  w133144752(k, home) {
     const [a, b] = home.span,
-      floor = pavement(k, slateRange, 22),
-      bright = '#3b9cc9'
+      floor = pavement(k, slateRange, 17.3),
+      black = '#212124'
     boxShop(k, home, coping)
     range(k, home, foot(k))
     shopfront(k, {
@@ -364,18 +371,17 @@ const paint: Record<string, (k: Kit, home: Home) => void> = {
       floor,
       foot: foot(k),
       head: 2.62,
-      top: 3.35,
-      frame: bright,
+      top: 3.42,
+      frame: black,
       fascia: '#dfe2e0',
       sill: 0.78,
       transom: 2.44,
-      room: '#a3a095',
-      stock: 'seats',
+      room: chippy,
       units: [
         { w: 0.5, kind: 'solid' },
-        { w: 2.7, kind: 'glass', lights: 3, panels: '#eef0ee', plain: true },
-        { w: 1.0, kind: 'door', paint: bright },
-        { w: 0.6, kind: 'solid' },
+        { w: 2.645, kind: 'glass', lights: 3, panels: '#303033', plain: true },
+        { w: 1.25, kind: 'door', paint: black },
+        { w: 0.615, kind: 'solid' },
       ],
     })
     for (const x of [a + 0.25, b - 0.3]) {
@@ -383,11 +389,56 @@ const paint: Record<string, (k: Kit, home: Home) => void> = {
       panel(k, x, floor + 1.55, 0.1295, 0.15, 1.32, dark)
     }
     // Round corners at the top of the lights.
+    const paneWidth = 2.645 / 3
     for (let i = 0; i < 3; i++)
       for (const s of [-1, 1]) {
-        const x = a + 0.5 + (i + 0.5) * 0.9 + s * 0.42
-        k.tri([x, 2.6, 0.02], [x - s * 0.17, 2.6, 0.02], [x, 2.43, 0.02], bright)
+        const x = a + 0.5 + (i + 0.5) * paneWidth + s * (paneWidth / 2 - 0.03)
+        k.tri([x, 2.6, 0.02], [x - s * 0.17, 2.6, 0.02], [x, 2.43, 0.02], black)
       }
+    const centre = (a + b) / 2
+    oval(k, centre, 3.012, 0.15, 1.506, 0.672, black, 22)
+    k.tri([centre - 0.49, 3.01, 0.151], [centre - 1.03, 3.295, 0.151], [centre - 1.03, 2.727, 0.151], black)
+    letters(k, 'JAY’S', [centre, 3.019, 0.155], [1.03, 0.32], ['transparent', white], { font: 'Georgia,serif' })
+    letters(k, 'TRADITIONAL', [a + 0.798, 2.952, 0.15], [1.274, 0.196], ['transparent', black])
+    letters(k, 'FISH & CHIPS', [a + 0.798, 2.775, 0.15], [1.272, 0.196], ['transparent', black])
+    halfWing(k, 14.79, 18.05, 17.4, 5, 6.7, weathered)
+    // The wing of 232 is shorter, so the party wall shows beyond it.
+    wallTo(k, [14.82, 17.4], [14.8, 15.6], [foot(k), 6.66], weathered)
+    lowRoom(k, [14.84, 18.02], [17.4, 18.95], [2.6, 2.2])
+    stack(k, [19.7, crest + 0.1], [6.9, 9.3], [0.72, 1.45], 3, smoked, buffPot, 2)
+  },
+  // 228, lime green with its door to the east.
+  w133144745(k, home) {
+    const [a, b] = home.span,
+      floor = pavement(k, slateRange, 22),
+      lime = '#a3c845'
+    boxShop(k, home, coping)
+    range(k, home, foot(k))
+    shopfront(k, {
+      span: [a, b],
+      floor,
+      foot: foot(k),
+      head: 2.55,
+      top: 3.35,
+      frame: '#ecebe4',
+      fascia: lime,
+      riser: lime,
+      sill: 0.72,
+      transom: 2.06,
+      room: wellness,
+      units: [
+        { w: 0.25, kind: 'solid', paint: lime },
+        { w: 1.25, kind: 'door' },
+        { w: 0.1, kind: 'solid', paint: lime },
+        { w: 2.55, kind: 'glass', lights: 2 },
+        { w: 0.65, kind: 'solid', paint: lime },
+      ],
+    })
+    letters(k, 'Natural Health', [(a + b) / 2, 2.972, 0.15], [3.918, 0.538], ['transparent', white], {
+      font: 'Georgia,serif',
+      height: 0.893,
+      weight: 500,
+    })
     halfWing(k, 24.6, 21.1, 17.4, 4.9, 6.4, stockBrick)
     // An open yard with a store across its end.
     const [l, r] = [21, 24.5],
@@ -425,43 +476,46 @@ const paint: Record<string, (k: Kit, home: Home) => void> = {
     )
     lowRoom(k, [l, r], [22.5, 26], [2.35, 2.35], true)
   },
-  // 228, lime green with its door to the east.
+  // 226, black with blue lettering.
   w133144749(k, home) {
     const [a, b] = home.span,
       floor = pavement(k, slateRange, 27),
-      lime = '#a3c845'
+      black = '#1d1e21'
     boxShop(k, home, coping)
     range(k, home, foot(k))
     shopfront(k, {
       span: [a, b],
       floor,
       foot: foot(k),
-      head: 2.55,
+      head: 2.69,
       top: 3.45,
-      frame: '#ecebe4',
-      fascia: lime,
-      riser: lime,
-      sill: 0.72,
-      transom: 2.06,
-      room: '#b7b09f',
-      stock: 'shelves',
+      frame: black,
+      fascia: black,
+      sill: 0.14,
+      transom: 2.34,
+      room: ecigwizard,
       units: [
-        { w: 0.25, kind: 'solid', paint: lime },
-        { w: 0.95, kind: 'door' },
-        { w: 0.1, kind: 'solid', paint: lime },
-        { w: 3.05, kind: 'glass', lights: 2 },
-        { w: 0.65, kind: 'solid', paint: lime },
+        { w: 0.31, kind: 'solid' },
+        { w: 1.44, kind: 'glass', lights: 2 },
+        { w: 1.25, kind: 'door', paint: '#c9ccce' },
+        { w: 1.73, kind: 'glass', lights: 2 },
+        { w: 0.27, kind: 'solid' },
       ],
+    })
+    letters(k, 'ecigwizard', [27.1, 3.07, 0.152], [3.35, 0.62], ['transparent', '#53b4dc'], {
+      height: 0.78,
+      tracking: -0.02,
     })
     halfWing(k, 24.6, 27.75, 17.4, 4.9, 6.4, stockBrick)
     lowRoom(k, [24.63, 27.75], [17.4, 19], [2.5, 2])
     stack(k, [29.5, crest + 0.1], [6.9, 9.3], [0.72, 1.45], 3, smoked, buffPot, 2)
   },
-  // 226, black, with a landing of chequered plate before its door.
+  // 224, music café. Dark frame, gold letters and a door at the left.
+  // https://weur-cdn.menuweb.menu/storage/media/companies_menu_pdf/93459794/liutaio-music-cafe-cambridge-menu.pdf#page=3
   w133144748(k, home) {
     const [a, b] = home.span,
       floor = pavement(k, slateRange, 33) + landing.high,
-      black = '#1d1e21'
+      black = '#282322'
     boxShop(k, home, black)
     range(k, home, 2.7)
     gable(k, 36.65, weathered, 2.7)
@@ -473,23 +527,24 @@ const paint: Record<string, (k: Kit, home: Home) => void> = {
       top: 3.88,
       frame: black,
       fascia: black,
-      sill: 0.14,
-      transom: 2.5,
-      room: '#4b4d52',
-      stock: 'shelves',
+      sill: 0.54,
+      transom: 2.3,
+      room: liutaio,
       units: [
-        { w: 0.35, kind: 'solid' },
-        { w: 1.55, kind: 'glass', lights: 1, plain: true },
-        { w: 1.5, kind: 'glass', lights: 2 },
-        { w: 1.05, kind: 'door', paint: '#c9ccce' },
-        { w: 1.6, kind: 'glass', lights: 2 },
-        { w: 0.7, kind: 'solid' },
+        { w: 0.34, kind: 'solid' },
+        { w: 1.25, kind: 'door' },
+        { w: 0.19, kind: 'solid' },
+        { w: 2.4, kind: 'glass', lights: 2 },
+        { w: 0.16, kind: 'solid' },
+        { w: 2.37, kind: 'glass', lights: 2 },
+        { w: 0.34, kind: 'solid' },
       ],
     })
-    letters(k, 'ecigwizard', [32.3, 3.4, 0.152], [3.6, 0.7], ['transparent', '#53b4dc'], {
-      height: 0.78,
-      tracking: -0.02,
+    letters(k, 'LIUTAIO MUSIC CAFE', [33.125, 3.34, 0.152], [5.52, 0.57], ['transparent', '#daba76'], {
+      height: 0.76,
+      tracking: 0.035,
     })
+    // Retain the surveyed landing and its handrail at this end of the row.
     ramp(k, floor)
     // Long flat rooms reach to the back of the plot.
     const w = (d: number) => 36.65 - 0.035 * d,
@@ -532,20 +587,6 @@ const paint: Record<string, (k: Kit, home: Home) => void> = {
     )
   },
 }
-const blue = (k: Kit, span: Vec2, floor: number): Omit<Front, 'units'> => ({
-  span,
-  floor,
-  foot: foot(k),
-  head: 2.62,
-  top: 3.4,
-  frame: coral,
-  fascia: coral,
-  sill: 0.35,
-  transom: 2.3,
-  room: '#3c434d',
-  stock: 'posters',
-})
-
 /** Single-storey room behind a wing. The first height is at the wing. */
 function lowRoom(k: Kit, [l, r]: Vec2, [near, far]: Vec2, [high, low]: Vec2, all = false) {
   const side = (from: Vec2, to: Vec2, a: number, b: number) =>
@@ -666,14 +707,13 @@ export function oldVicarage(k: Kit, site: Feature) {
       floor,
       foot: f,
       head: 2.5,
-      top: 3.12,
+      top: 3.404,
       frame: navy,
       fascia: navy,
       riser: green,
       sill: 0.5,
       transom: 2.2,
-      room: '#a9a292',
-      stock: 'shelves',
+      room: romseyPostOffice,
       units: [
         { w: 0.5, kind: 'solid', paint: green },
         { w: 0.12, kind: 'solid' },
@@ -684,17 +724,7 @@ export function oldVicarage(k: Kit, site: Feature) {
         { w: 0.12, kind: 'solid' },
       ],
     })
-    k.box(split / 2, 2.62, 0.16, split - 0.1, 0.2, 0.06, '#c22c33')
-    // Hanging board, seen along the pavement from both sides.
-    k.box(0.12, 3.2, 0.68, 0.07, 0.78, 0.8, '#eceae4')
-    for (const s of [-1, 1])
-      k.sign(0.12 + s * 0.041, 3.2, 0.68, 0.76, 0.5, 'POST OFFICE', '#c1272f', '#f6f4ee', (s * Math.PI) / 2, {
-        font: 'Arial,Helvetica,sans-serif',
-        weight: 700,
-        height: 0.24,
-        border: false,
-        pixelsPerMetre: 400,
-      })
+    postOfficeFascia(k, split)
     postBox(k)
     // Shop under a brick storey with a parapet.
     const high = 5.8
@@ -748,8 +778,7 @@ export function oldVicarage(k: Kit, site: Feature) {
       riser: buff,
       sill: 1.02,
       transom: 2.24,
-      room: '#c6bda8',
-      stock: 'seats',
+      room: acupuncture,
       units: [
         { w: 0.28, kind: 'solid' },
         { w: 2.85, kind: 'glass', lights: 4 },

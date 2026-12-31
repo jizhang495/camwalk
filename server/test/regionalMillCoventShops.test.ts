@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { Matrix4, Vector3 } from 'three'
 import { region } from '../../client/src/geo/region'
 import type { BuildingDetail, Elevation } from '../../client/src/three/blocks/types'
 import nipIn from '../../client/src/three/blocks/w135037195'
@@ -102,19 +103,27 @@ test('The two café tables and their chairs stay within the window bays, away fr
     let centre = 0,
       width = 0
     const seats: { x: number; z: number; r: number }[] = []
-    // Seats and panes share the retail bay origin, shifted by the flat door.
-    k.box = (x, _y, _z, w, _h, _d, tint) => {
-      if (tint.startsWith('cafeWindow:') && w > 2) {
-        centre = x
+    // Measure the street furniture against the actual display pane. An indoor
+    // table also has a local z of zero, several metres behind the frontage.
+    let frame = new Matrix4()
+    const position = (x: number, z: number) => new Vector3(x, 0, z).applyMatrix4(frame)
+    k.box = (x, _y, z, w, _h, _d, tint) => {
+      if (tint.startsWith('plateGlass:') && w > 2 && position(x, z).z > 0) {
+        centre = position(x, z).x
         width = w
       }
     }
-    k.at = (x, _y, z, _yaw, draw) => {
-      if (z > 0.6) seats.push({ x, z, r: 0.286 })
+    k.at = (x, y, z, yaw, draw) => {
+      const chair = position(x, z)
+      if (chair.z > 0.6) seats.push({ x: chair.x, z: chair.z, r: 0.286 })
+      const parent = frame
+      frame = parent.clone().multiply(new Matrix4().makeRotationY(yaw).setPosition(x, y, z))
       draw()
+      frame = parent
     }
     k.cyl = (x, _y, z, r) => {
-      if (r > 0.25) seats.push({ x, z, r })
+      const table = position(x, z)
+      if (r > 0.25 && table.z > 0) seats.push({ x: table.x, z: table.z, r })
     }
     shop.facade!(k, elevation(shop, shop === mill ? 2 : 4))
     assert.equal(seats.length, 3)

@@ -4,10 +4,31 @@ import { coat, dim, face, panel, sheet, type Coat, type Point } from './homeFini
 import type { Hole } from './homeFronts'
 import { doorWidth, type Edge, type HomePlan } from './homePlan'
 import { cellarTop, stepsOf } from './homeTerracePlan'
+import { cambridgeOven, davies, maisonClement, pizzaCentral, studio30, tawaBites } from './hillsShopRooms'
+import { cutPriceCarpets, hilarys } from './millOddDisplays'
+import { novo } from './norfolkSalon'
+import { kimono } from './regentGableFittings'
+import { arthurRank } from './romseyCharities'
 
 // Shopfronts, front steps and cellar windows of the terraces.
 
-const glass = 'glass:#2b3640'
+// One room per lease, drawn from the left of its front opening. Return
+// windows look into that same space. The glass sits 120 mm behind the brick.
+type ShopRoom = (k: Kit, w: number, h: number, door: number) => void
+const rooms: Record<string, ShopRoom> = {
+  w133144746: arthurRank,
+  w133641317: cutPriceCarpets,
+  w133641320: hilarys,
+  'w134383283-2': novo,
+  'w225443049-0': davies,
+  'w225443049-1': tawaBites,
+  'w225443050-0': studio30,
+  'w225443050-1': maisonClement,
+  w225443051: pizzaCentral,
+  'w225443053-1': cambridgeOven,
+  w972902643: kimono,
+}
+
 /** Glass of a shop along the front, beside the house door, or round the free end of the building. */
 export function shopOpening(plan: HomePlan, edge: Edge, w: number, sill: number): Hole | undefined {
   const { options, wide, door, joined } = plan
@@ -81,6 +102,8 @@ export function paintShop(k: Kit, plan: HomePlan, { x, w, low, top, deep }: Hole
     : face === 'front' && !inSplay
       ? (shop.door ?? 'middle')
       : 'none'
+  const room = plan.far ? undefined : rooms[plan.id]
+  const glass = room ? 'plateGlass:#a1b7be' : 'glass:#2b3640'
   if (plan.far) {
     sheet(k, l, r, low - 0.1, over, z, glass)
     sheet(k, l, r, low - 0.1, low + stall, z + 0.02, paint)
@@ -90,6 +113,7 @@ export function paintShop(k: Kit, plan: HomePlan, { x, w, low, top, deep }: Hole
   const half = 0.5
   const at = place === 'left' ? l + 0.16 + half : place === 'right' ? r - 0.16 - half : x
   const doors: Vec2[] = place !== 'none' && w > 1.35 ? [[at - half, at + half]] : []
+  if (room && face === 'front') k.at(l, low, 0, 0, () => room(k, w, head - low, at - l))
   // Pilasters at both ends carry the fascia.
   for (const u of [l + 0.08, r - 0.08]) {
     k.box(u, (low - 0.1 + head) / 2, 0.02, 0.16, head - low + 0.1, 0.08, paint)
@@ -116,7 +140,13 @@ export function paintShop(k: Kit, plan: HomePlan, { x, w, low, top, deep }: Hole
     from = b
   }
   for (const [a, b] of doors) {
-    sheet(k, a, b, low, low + 2.08, z, door)
+    if (room) {
+      // Only the rails and stiles are timber. Keep the original lower panel.
+      k.box(at, low + 0.36, z, b - a, 0.72, 0.047, door)
+      k.box(at, low + 2.01, z, b - a, 0.14, 0.047, door)
+      for (const u of [a + 0.065, b - 0.065]) k.box(u, low + 1.33, z, 0.13, 1.22, 0.047, door)
+      k.box(b - 0.12, low + 1.05, z - 0.04, 0.035, 0.24, 0.05, 'metal:#b7b2a4')
+    } else sheet(k, a, b, low, low + 2.08, z, door)
     sheet(k, a + 0.13, b - 0.13, low + 0.72, low + 1.94, z + 0.006, glass)
     sheet(k, a, b, low + 2.08, over, z, glass)
     for (const u of [a + 0.03, b - 0.03]) sheet(k, u - 0.03, u + 0.03, low, head, z + 0.03, paint)

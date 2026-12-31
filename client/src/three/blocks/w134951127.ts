@@ -2,6 +2,8 @@ import type { Kit } from '../kit'
 import { ivory, millShop, sans } from '../regional/millCoopShops'
 import { bevel, locomotiveRoof } from '../regional/millLocomotive'
 import { bar, panel, quad } from '../regional/millPanels'
+import { bistro, counter } from './displayJoinery'
+import { espresso, menu, millRoom, shade } from './millCoventRooms'
 import type { BuildingDetail } from './types'
 
 // Former Locomotive. Simon Middleton's 2026 photograph shows 12/6/12
@@ -97,13 +99,16 @@ function coffee(
 function entrance(k: Kit) {
   for (const s of [-1, 1]) {
     const x = s * 0.391
-    k.box(x, 1.16, 0.082, 0.767, 2.221, 0.098, red)
+    k.box(x, 0.594, 0.082, 0.767, 1.089, 0.098, red)
+    k.box(x, 2.215, 0.082, 0.767, 0.126, 0.098, red)
+    for (const j of [-1, 1]) k.box(x + j * 0.328, 1.646, 0.082, 0.111, 1.026, 0.098, red)
     for (const n of [-1, 1]) field(k, x + n * 0.154, 0.677, 0.139, 0.264, 0.691)
-    k.box(x, 1.646, 0.141, 0.55, 1.026, 0.038, 'cafeWindow:#867263')
+    k.box(x, 1.646, 0.141, 0.55, 1.026, 0.014, 'plateGlass:#d1dddf')
     bevel(k, x, 1.646, 0.181, 0.62, 1.102, 0.039, -0.026, shadow)
     bar(k, x, 0.248, 0.168, 0.739, 0.052, 0.073, shadow)
     for (const y of [0.278, 1.943]) panel(k, s * 0.093, y, 0.173, 0.174, 0.03, iron)
   }
+  k.box(0, 2.758, 0.147, 1.613, 0.884, 0.013, 'plateGlass:#cfdeee')
   // Narrow horizontal letter plate, brass catch and notices behind the glass.
   k.box(0.399, 1.047, 0.17, 0.306, 0.086, 0.046, brass)
   panel(k, 0.399, 1.052, 0.2, 0.251, 0.033, iron)
@@ -134,18 +139,67 @@ function endBoard(k: Kit, x: number) {
   for (const s of [-1, 1]) marvins(k, u + s * 0.044, 2.881, 0.66, 0.511, 0.161, (s * Math.PI) / 2)
 }
 
+function sandwichCase(k: Kit) {
+  k.box(0, 0.458, 0, 3.677, 0.916, 0.838, red)
+  k.box(0, 0.924, 0, 3.716, 0.053, 0.913, 'metal:#c2b8a4')
+  for (const y of [0.968, 1.228]) {
+    k.box(0, y, 0.056, 3.632, 0.031, 0.543, ivory)
+    for (let i = 0; i < 9; i++) {
+      const x = (i - 4) * 0.396
+      const crust = i % 2 ? '#cc914c' : '#e8bb79'
+      k.ball(x, y + 0.046, 0.124, 0.172, 0.046, 0.081, crust)
+      k.box(x, y + 0.081, 0.126, 0.322, 0.022, 0.154, i % 2 ? '#8c9c42' : '#d98053')
+      k.box(x, y + 0.098, 0.142, 0.306, 0.018, 0.153, i % 3 ? '#f8cc73' : '#a83c31')
+      k.ball(x, y + 0.127, 0.128, 0.177, 0.054, 0.089, crust)
+      if (i % 2 === 0) panel(k, x, y + 0.02, 0.348, 0.105, 0.051, '#d0b784')
+    }
+  }
+  for (const x of [-1.792, 0, 1.792]) k.box(x, 1.211, 0.36, 0.033, 0.557, 0.058, iron)
+  k.box(0, 1.221, 0.382, 3.647, 0.531, 0.012, 'plateGlass:#c9d5c6')
+  k.box(0, 1.513, 0.095, 3.689, 0.051, 0.638, iron)
+  k.box(0, 1.479, 0.333, 3.579, 0.019, 0.041, 'light:#ffe4b7')
+}
+
+function sandwichBar(k: Kit) {
+  millRoom(k, -4.728, 3.991, 3.571, 7.731, 3.071, '#e4d5bb', '#a58368')
+  // Red bench backs above the panelled stalls of the former pub.
+  for (const side of [-1, 1]) {
+    const x = side < 0 ? -2.908 : 2.471,
+      span = side < 0 ? 3.48 : 2.826
+    k.box(x, 0.234, -0.514, span, 0.468, 0.657, '#864530')
+    k.box(x, 0.496, -0.514, span, 0.09, 0.696, '#a3392f')
+    k.box(x, 0.867, -0.224, span, 0.823, 0.132, '#7a332c')
+    k.box(x, 1.302, -0.224, span, 0.056, 0.176, '#ba8963')
+    for (let i = 0; i < 7; i++)
+      k.box(x + (i * span) / 7 - (span * 3) / 7, 0.894, -0.156, span / 7 - 0.037, 0.691, 0.031, '#9d3c37')
+    for (const z of [-1.879, -3.706]) k.at(x, 0, z, side * 0.053, () => bistro(k, '#9a704d', red))
+    for (const offset of [-0.733, 0.733]) k.at(x + offset, 0, -1.486, 0, () => shade(k, 3.071, 0.724, red))
+  }
+  k.at(-1.744, 0, -5.55, 0, () => sandwichCase(k))
+  k.at(1.569, 0, -5.573, 0, () => counter(k, 2.897, '#c73231', ivory))
+  k.at(0.823, 0.94, -5.571, 0, () => espresso(k, iron))
+  k.at(-0.632, 2.144, -7.614, 0, () => menu(k, ['SANDWICHES', 'SIDES', 'COFFEE'], '#383232', red))
+  // A pile of takeaway cups on the right, below the red lettering.
+  for (const i of [0, 1, 2]) {
+    const x = 2.541 + 0.152 * i,
+      h = 0.217 + i * 0.067
+    k.cyl(x, 0.94 + h / 2, -5.548, 0.064, 0.047, h, ivory, 8)
+    k.cyl(x, 1.019, -5.548, 0.06, 0.056, 0.057, red, 8)
+  }
+  k.sign(2.247, 2.167, -7.678, 1.928, 0.611, 'MARVIN’S', red, ivory, 0, sans)
+}
+
 const model: BuildingDetail = {
   id: 'w134951127',
   name: "Marvin's Sandwiches, Mill Road",
   aliases: ['44 Mill Road', 'The Locomotive', 'Marvin’s Mill Road'],
+  shopOpenings: [{ from: [1204, 352.6], to: [1195.6, 347.3], head: 3.181, span: [0.024, 0.895] }],
   view: [1206.75, 342.49, 1199.8, 349.95, 3.23],
   ...millShop([1204, 352.6], brick, 3.576, (k, w) => {
     locomotiveRoof(k, w, 44)
     const left = w / 2 - 1.254,
       right = w / 2 - 2.067
-    // A single room behind the lower windows and the high small panes
-    // keeps the reflected horizon continuous along the former pub front.
-    k.box(-0.407, 2.123, 0.034, w - 1.24, 2.184, 0.076, 'cafeWindow:#8a7565')
+    k.at(0, 0.114, 0, 0, () => sandwichBar(k))
     k.box(0, 3.355, 0.097, w, 0.348, 0.221, red)
     bar(k, 0, 3.496, 0.311, w - 0.024, 0.039, 0.337, '#b9b6ae')
     k.box(0, 3.543, 0.172, w - 0.012, 0.073, 0.408, ivory)
@@ -171,12 +225,6 @@ const model: BuildingDetail = {
         0,
         { ...sans, tracking: 0.16, height: 0.87 }
       )
-      // The right-hand bench is hidden by the opaque window vinyl.
-      if (s < 0)
-        for (const dx of [-0.853, 0.54]) {
-          panel(k, x + dx, 1.194, 0.093, 0.515, 0.216, '#563c31')
-          bar(k, x + dx, 1.279, 0.121, 0.538, 0.039, 0.036, '#a68a6c')
-        }
       k.box(x, 2.102, 0.147, span - 0.017, 2.176, 0.013, 'plateGlass:#cfdeee')
       if (s > 0) {
         panel(k, x, 1.477, 0.163, span, 0.773, '#e2e8ef')

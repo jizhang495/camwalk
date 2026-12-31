@@ -47,7 +47,8 @@ function sash(
   panes: Panes,
   frame: string,
   seed: number,
-  lowerGlass?: PlacedBay['lowerGlass']
+  lowerGlass?: PlacedBay['lowerGlass'],
+  clear = false
 ) {
   const f = Math.min(0.055, w * 0.09),
     [l, r, mid, top] = [x - w / 2, x + w / 2, low + h * 0.5, low + h]
@@ -58,8 +59,8 @@ function sash(
     const upper = b > low
     // The room behind the lower sash runs on behind the upper one, and the leaf of a door behind its
     // frame. A slit between two sheets shows the sky from below or along the wall.
-    const height = t - b + (upper ? 0 : 0.08)
-    const tint = !upper && lowerGlass ? 'glass:' + lowerGlass : room(seed)
+    const height = t - b + (upper || clear ? 0 : 0.08)
+    const tint = clear ? 'plateGlass:#a1b7be' : !upper && lowerGlass ? 'glass:' + lowerGlass : room(seed)
     windowGlass(k, x, b + height / 2, at - 0.016, w, height, seed, !upper, tint)
     sheet(k, l, l + f, b, t, at, frame)
     sheet(k, r - f, r, b, t, at, frame)
@@ -195,12 +196,12 @@ function head(k: Kit, plan: HomePlan, o: Hole, wall: Coat, door = false) {
 }
 
 /** Leaf, frame and fanlight. Y is the threshold and Z the back of the leaf. */
-function doorLeaf(k: Kit, plan: HomePlan, o: Hole, colour: string) {
+function doorLeaf(k: Kit, plan: HomePlan, o: Hole, colour: string, clear: boolean) {
   const { options } = plan
   const { x, w, low, top } = o
   const z = -o.deep,
     frame = options.frame ?? white
-  const style = o.style ?? options.doorStyle ?? 'panel'
+  const style = o.style ?? (clear && options.doorStyle === 'none' ? 'half' : options.doorStyle) ?? 'panel'
   const [l, r] = [x - w / 2, x + w / 2]
   const f = 0.065,
     tall = Math.min(2.02, top - low - 0.07)
@@ -209,18 +210,32 @@ function doorLeaf(k: Kit, plan: HomePlan, o: Hole, colour: string) {
   sheet(k, l + f, r - f, top - f, top, z + 0.05, frame)
   if (top - low > tall + 0.2) {
     sheet(k, l + f, r - f, low + tall, low + tall + 0.06, z + 0.05, frame)
-    sheet(k, l, r, low + tall, top, z + 0.03, 'glass:#4a5966')
+    sheet(k, l, r, low + tall, top, z + 0.03, clear ? 'plateGlass:#a1b7be' : 'glass:#4a5966')
   } else if (top - low > tall + 0.07) sheet(k, l + f, r - f, low + tall, top - f + 0.01, z + 0.048, frame)
   const [a, b] = [l + f, r - f],
     front = z + 0.022
-  sheet(k, l, r, low, Math.min(top, low + tall + 0.05), front, colour)
+  const head = Math.min(top, low + tall + 0.05)
+  if (clear && style === 'half') {
+    sheet(k, l, r, low, low + 1, front, colour)
+    sheet(k, l, r, low + tall - 0.16, head, front, colour)
+    sheet(k, l, a + 0.12, low + 1, low + tall - 0.16, front, colour)
+    sheet(k, b - 0.12, r, low + 1, low + tall - 0.16, front, colour)
+  } else sheet(k, l, r, low, head, front, colour)
   // Two sheets make a sunk panel with a lit edge.
   const sunk = (u0: number, u1: number, y0: number, y1: number) => {
     sheet(k, u0, u1, low + y0, low + y1, front + 0.004, dim(colour, 0.68))
     sheet(k, u0 + 0.02, u1 - 0.012, low + y0 + 0.012, low + y1 - 0.024, front + 0.008, colour)
   }
   const pane = (u0: number, u1: number, y0: number, y1: number) =>
-    sheet(k, u0, u1, low + y0, low + y1, front + 0.005, 'glass:#4b5a66')
+    sheet(
+      k,
+      u0,
+      u1,
+      low + y0,
+      low + y1,
+      front + 0.005,
+      clear && style === 'half' ? 'plateGlass:#a1b7be' : 'glass:#4b5a66'
+    )
   const m = (a + b) / 2
   const sides: Vec2[] = [
     [a + 0.09, m - 0.04],
@@ -269,7 +284,14 @@ const paints = [
  * One door or window of a terrace with its head, sill and step. False hands it back to the other
  * painters, which know passages, porches and garage doors.
  */
-export function terraceOpening(k: Kit, plan: HomePlan, o: Hole, paint: (y: number) => Coat, front: boolean) {
+export function terraceOpening(
+  k: Kit,
+  plan: HomePlan,
+  o: Hole,
+  paint: (y: number) => Coat,
+  front: boolean,
+  clear = false
+) {
   const { options, seed } = plan
   const { frame = white, sill = '#ddd8ca', glazing = 'sash' } = options
   const { x, w, low, top, deep, lights } = o
@@ -288,7 +310,8 @@ export function terraceOpening(k: Kit, plan: HomePlan, o: Hole, paint: (y: numbe
         const each = middle ? pane * (i === 1 ? 1.8 : 0.6) : pane
         const at = x + (i - (lights - 1) / 2) * (middle ? pane * 1.2 + 0.12 : pane + 0.12)
         if (o.plain) plainSash(k, at, low, each, h, -deep, frame, n + i)
-        else sash(k, at, low, each, h, -deep, each < 0.6 ? [1, 1] : panesOf(plan), frame, n + i)
+        else
+          sash(k, at, low, each, h, -deep, each < 0.6 ? [1, 1] : panesOf(plan), frame, n + i, undefined, clear)
         // As deep as the wall, or daylight shows past it from the side.
         if (i) bar(k, at - each / 2 - 0.06, low + h / 2, -deep / 2 - 0.01, 0.14, h, deep, sill)
       }
@@ -303,7 +326,7 @@ export function terraceOpening(k: Kit, plan: HomePlan, o: Hole, paint: (y: numbe
     return true
   }
   if ((o.kind !== 'door' && o.kind !== 'round') || (o.style ?? options.doorStyle) === 'garage') return false
-  doorLeaf(k, plan, o, o.colour ?? options.paint ?? paints[seed % paints.length])
+  doorLeaf(k, plan, o, o.colour ?? options.paint ?? paints[seed % paints.length], clear)
   if (o.kind === 'round') {
     const ring = coat(options.ring ?? options.lintel ?? options.wall ?? 'gault'),
       r = w / 2
@@ -461,7 +484,8 @@ export function terraceBay(
             w < 0.75 ? [1, 1] : panesOf(plan),
             frame,
             seed + i + j + floor * 3,
-            floor ? undefined : bay.lowerGlass
+            floor ? undefined : bay.lowerGlass,
+            !floor && bay.clearLower
           )
         }
         k.box(l / 2, sill - 0.035, 0.01, l + 0.06, 0.07, 0.16, stone)

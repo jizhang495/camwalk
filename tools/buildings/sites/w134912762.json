@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Woodgreen Charity Shop",
@@ -16,7 +17,11 @@
   "issues": [
     "The charity uses No. 41 for the combined premises. The operator photo has an upload date only. Shelving and outfits approximate that display. The animal marks are simple geometric drawings.",
     "October 2024 Street View shows the two front gables and the Mackenzie Road return with two display windows, a round arch over closed grey panels, paired dark windows and red brick heads. https://www.google.com/maps/@?api=1&map_action=pano&pano=AI0aryZ3dT6NJ27QdEdw1g&heading=82&pitch=11 The garage range and adjacent attic light beyond this gable fall outside the surveyed return.",
-    "Roof and stack heights, rear lights, arch dimensions and interior depth are estimates. The 1.255 × 0.65 m east grille sits near the back of the mapped wall because the setback in the 2011 report exceeds the length of this elevation."
+    "Roof and stack heights, rear lights, arch dimensions and interior depth are estimates. The 1.255 × 0.65 m east grille sits near the back of the mapped wall because the setback in the 2011 report exceeds the length of this elevation.",
+    "Woodgreen Charity Shop — Three dressed forms, the green dividers and paired window lights follow the shop photograph. The clothes rails, book shelves and till seen behind them are estimates."
   ],
-  "lastVerified": "2026-12-18"
+  "lastVerified": "2026-12-18",
+  "photoViews": [
+    "ref-fc8a445d5d98e7a6#shop-windows-06/woodgreen-charity-shop-355"
+  ]
 }

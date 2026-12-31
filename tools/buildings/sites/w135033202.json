@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Petersfield Pharmacy",
@@ -10,7 +11,11 @@
   "issues": [
     "The October 2010 Suzy Oakes Collection photograph at https://capturingcambridge.org/mill-road-area/mill-road/56-mill-road/ shows the former black fascia, detailed transom divisions, poster positions and white casements. The operator at https://petersfieldpharmacy.co.uk/about-us and the NHS at https://www.nhs.uk/services/pharmacy/petersfield-pharmacy/FAN68 confirm the address.",
     "The existing plans and elevations on BBS 13504/08c and 06c, dated 6 November 2013, show the flat shop extension, long slate pitch and chimney on the right at https://democracy.cambridge.gov.uk/documents/g2391/Public%20reports%20pack%2010th-Apr-2014%2019.00%20East%20Area%20Committee.pdf?T=10#page=99. Only No. 56’s portion of the roof is modelled. The proposed redevelopment is excluded.",
-    "The 2.12 m setback, 5.29 m eaves, 8.06 m ridge and bay depth are estimates. Posters and stock are illustrative. The rear openings and service fittings are unverified."
+    "The 2.12 m setback, 5.29 m eaves, 8.06 m ridge and bay depth are estimates. Posters and stock are illustrative. The rear openings and service fittings are unverified.",
+    "Petersfield Pharmacy — The teal entrance, projecting bay and fluted transom follow the street views. The dispensary, stock and shelving behind the notices are inferred."
   ],
-  "lastVerified": "2026-12-18"
+  "lastVerified": "2026-12-18",
+  "photoViews": [
+    "ref-0de327ba734fb3fd#shop-windows-06/petersfield-pharmacy-315"
+  ]
 }

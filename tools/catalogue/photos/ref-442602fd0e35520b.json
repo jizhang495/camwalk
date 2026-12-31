@@ -1,0 +1,45 @@
+{
+  "id": "ref-442602fd0e35520b",
+  "url": "https://images.squarespace-cdn.com/content/v1/60e974f1eef18751fa147b80/1656069405312-AEZ2JKKS0GJNXSW98BCV/20220624_120825.jpg",
+  "views": {
+    "shop-windows-06/arjuna-wholefoods-277": {
+      "name": "Arjuna Wholefoods, 12 Mill Road",
+      "targets": [
+        "w135037193"
+      ],
+      "cameraBlock": "B609-07",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [1091.2,279.02],
+        "view": [1089.02,282.33],
+        "heading": 213.36931073968714,
+        "pitch": 0.035,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 10.781937698125837
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8ca2e8d4ed3e90fe6f297667eeaf108ec9ee95b6fdd9c11c604ee3c5a3bd2e3c",
+          "elevation": 9.101937698125838,
+          "at": "2026-12-31T00:02:30.578Z"
+        },
+        {
+          "version": "after",
+          "sha256": "3b7175d087488a2aae47d5b3d6c6250f0852974c0569e004471b8918f96b592f",
+          "elevation": 9.101937698125838,
+          "at": "2026-12-31T00:11:53.145Z"
+        }
+      ],
+      "review": {
+        "observation": "The stall, green tiles, pendant lights and notices follow the co-op’s June 2022 photograph. The produce crates, grocery shelves and refill bins are an inferred layout."
+      }
+    }
+  }
+}

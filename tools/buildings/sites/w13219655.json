@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Morresi Hair Stylist",
@@ -15,18 +16,26 @@
       "name": "Christ’s College New Court, the Typewriter",
       "source": "https://www.geograph.org.uk/photo/7018193",
       "windows": "Robert Lamb, 13 November 2021. From the foot of the south stair, seven central bays per tier under projecting pale hoods, taller side bays, two service heads and an eastern flue. The lower entrance has double glass doors beneath a terrace with clipped shrubs. A short railing turns back into the recessed gallery west of the lobby."
+    },
+    {
+      "name": "Morresi",
+      "address": "20 King Street",
+      "source": "https://democracy.cambridge.gov.uk/documents/s70361/Sub-Committee%20Hearing%20Report%20-%20King%20Street%20Hairstylists.pdf#page=1"
     }
   ],
   "issues": [
     "The two documented addresses do not identify every bay of New Court. Unconfirmed units remain unnamed.",
     "The 2023 photograph predates Flannels. Bay divisions, clerestory returns, individual blade positions, window displays and the lower western end are estimates.",
-    "The south ranges step down to the surveyed garden terraces. The service flue, hood projections, glazing divisions and concealed side walls are estimated. The west gallery return, supports and partly concealed eastern shrub follow the 2021 view. Their positions are approximate. The external stair and separate low approach meet different levels."
+    "The south ranges step down to the surveyed garden terraces. The service flue, hood projections, glazing divisions and concealed side walls are estimated. The west gallery return, supports and partly concealed eastern shrub follow the 2021 view. Their positions are approximate. The external stair and separate low approach meet different levels.",
+    "Morresi — The stone piers and off-centre door remain. The existing window mirrors are set back into styling stations with hydraulic chairs. Reception and retail displays are estimates.",
+    "Flannels — The later King Street photograph informs the retained shopfront and blades. Mannequins, bag displays, clothing rails and folded stock are estimates behind the stone piers."
   ],
   "photoViews": [
     "commons-155685322#collegelanes/ix06",
     "commons-155685322#collegelanes/ix06-4x",
     "commons-165015683#collegelanes/ix-king-shop",
     "commons-165015683#highstreets/hu09",
-    "commons-165015683#highstreets/hu09-4x"
+    "commons-165015683#highstreets/hu09-4x",
+    "commons-170444571#shop-windows-06/flannels-160"
   ]
 }

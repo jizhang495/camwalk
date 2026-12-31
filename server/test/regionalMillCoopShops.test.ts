@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { Vector3 } from 'three'
 import { region } from '../../client/src/geo/region'
 import type { BuildingDetail } from '../../client/src/three/blocks/types'
 import coop from '../../client/src/three/blocks/w134951136'
@@ -77,22 +78,22 @@ test('No. 48 retains only its number and keeps the freestanding post inside its 
 test('The two businesses at 54 share one gable with the café and outdoor seating on the east', () => {
   const k = new Kit(),
     signs = new Map<string, number>()
-  let dx = 0,
-    table = 0
-  k.at = (x, _y, _z, _yaw, draw) => {
-    dx += x
-    draw()
-    dx -= x
-  }
-  k.sign = (x, _y, _z, _w, _h, text) => {
-    signs.set(text, dx + x)
+  const tables: number[] = []
+  const position = (x: number, y: number, z: number) => new Vector3(x, y, z).applyMatrix4(k['base'])
+  k.sign = (x, y, z, _w, _h, text) => {
+    signs.set(text, position(x, y, z).x)
   }
   k.cyl = (x, y, z, r) => {
-    if (y > 1 || r < 0.28) return
-    table = dx + x
-    assert.ok(z + r < 1.2 && z - r > 0.3)
+    if (r < 0.28) return
+    // Measure in façade coordinates. Only tables wholly indoors can be
+    // ignored when checking that the pavement and entrance stay clear.
+    const centre = position(x, y, z)
+    if (centre.y > 1 || centre.z + r <= 0) return
+    tables.push(centre.x)
+    assert.ok(centre.z + r < 1.2 && centre.z - r > 0.3)
   }
   pair.facade!(k, faces(pair)[1])
   assert.ok(signs.get('Misù')! < 0 && signs.get('MR HO')! > 0)
-  assert.ok(table < signs.get('Misù')!)
+  assert.ok(tables.length > 0)
+  for (const x of tables) assert.ok(x < signs.get('Misù')!)
 })

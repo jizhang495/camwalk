@@ -1,0 +1,45 @@
+{
+  "id": "ref-e907f7c02b56c592",
+  "url": "https://www.botanicplace.com/images/location/gallery2/11.jpg",
+  "views": {
+    "shop-windows-06/fancetts-338": {
+      "name": "Fancett’s, 96A Mill Road",
+      "targets": [
+        "w134995430"
+      ],
+      "cameraBlock": "B651",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [1447.76,506.64],
+        "view": [1445.49,509.76],
+        "heading": 216.03829102588455,
+        "pitch": 0.07,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 12.119499940872192
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d59a71fcaa0aa3105d232963ebeb682062f98bb8ea1081073d0ec78716233635",
+          "elevation": 10.439499940872192,
+          "at": "2026-12-31T00:02:42.957Z"
+        },
+        {
+          "version": "after",
+          "sha256": "bb190ef9b984a19c5ad0dc97a7ae3e9752b0c0659f6d65b43adbda9f6a80051b",
+          "elevation": 10.439499940872192,
+          "at": "2026-12-31T00:12:02.943Z"
+        }
+      ],
+      "review": {
+        "observation": "The green blind, half curtains, brass rails, lamps and door notices follow the existing frontage. Table linen, place settings and the wine service area beyond are estimated."
+      }
+    }
+  }
+}

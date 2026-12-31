@@ -1,0 +1,55 @@
+{
+  "id": "commons-153703753",
+  "url": "https://commons.wikimedia.org/wiki/File:Trinity_Street_west_fa%C3%A7ade_of_18_Rose_Crescent,_Cambridge_-_geograph.org.uk_-_6821050.jpg",
+  "page": 153703753,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6821050"
+  ],
+  "photographer": "Jo and Steve Turner",
+  "date": "2016-07-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "width": 960,
+  "height": 1440,
+  "views": {
+    "shop-windows-06/the-little-gift-shop-on-the-corner-140": {
+      "name": "The Little Gift Shop on the Corner, 18 Rose Crescent",
+      "targets": [
+        "w137017433"
+      ],
+      "cameraBlock": "B495",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The 2016 image of Trinity Street west façade of 18 Rose Crescent, Cambridge is a separate view of the frontage. It does not establish the present shop layout.",
+      "camera": {
+        "pos": [54.94,-255.33],
+        "view": [54.52,-251.94],
+        "heading": 187.06260267041563,
+        "pitch": 0.02,
+        "vfov": 85.70570919991847,
+        "zoom": 0.8271059612047222,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.742562658786773
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9008afa743cd36188a4f2b9fac8ba116b91d9bbb8a7f406494100b9c3f05c88b",
+          "elevation": 4.062562658786773,
+          "at": "2026-12-31T00:05:29.918Z"
+        },
+        {
+          "version": "after",
+          "sha256": "b34e0a10c72284f485e9f6b77b0c6a8ac97201c5f8f555f307a0e09120c4dc96",
+          "elevation": 4.062562658786773,
+          "at": "2026-12-31T00:14:10.592Z"
+        }
+      ],
+      "review": {
+        "observation": "The corner relief, projecting lantern sign and offset entrance are retained. The display of bears, mugs and cards and the position of the gift counter are estimates."
+      }
+    }
+  }
+}

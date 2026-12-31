@@ -1,0 +1,45 @@
+{
+  "id": "ref-408be07d03fa51f0",
+  "url": "https://capturingcambridge.org/petersfield/norfolk-street/89-norfolk-street/",
+  "views": {
+    "shop-windows-06/norfolk-street-bakery-371": {
+      "name": "Norfolk Street Bakery, 89 Norfolk Street",
+      "targets": [
+        "w865475141"
+      ],
+      "cameraBlock": "B535",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The linked page contains photographic context for this site. The camera is a separate street inspection and the room behind the glass is estimated.",
+      "camera": {
+        "pos": [1426.8,-57.68],
+        "view": [1426.17,-52],
+        "heading": 186.32912009783144,
+        "pitch": 0.045,
+        "vfov": 48.25209461499984,
+        "zoom": 1.7132909196383532,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 10.073499760627746
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fb7072af0ba4adc158fbb925e63c60aa2ea167c0474e507c98977f2585fe68c3",
+          "elevation": 8.393499760627746,
+          "at": "2026-12-31T00:02:07.722Z"
+        },
+        {
+          "version": "after",
+          "sha256": "4c1a16069d6aa2f62c8b348167a1ff613b9d7c8f088abc00b263996de9006e16",
+          "elevation": 8.393499760627746,
+          "at": "2026-12-31T00:11:32.357Z"
+        }
+      ],
+      "review": {
+        "observation": "The white entrance, three black-framed lights and fascia follow the September 2020 photo. Bread racks, a wooden glazed pastry case with custard tarts and a dark menu board are an estimated arrangement."
+      }
+    }
+  }
+}

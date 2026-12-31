@@ -12,6 +12,8 @@ import {
   weathered,
   white,
 } from '../regional/millRoad294'
+import { hairCare, stylingChair } from '../regional/millTenisonDisplays'
+import { counter, lining } from './displayJoinery'
 import { barbers } from '../regional/millRoadEastPlan'
 import { cover, forecourt, holeOf, joinery, plotAt, type Light } from '../regional/millRoadEastParts'
 import { bar, painted, pipe, rect, slope, stack, wall } from '../regional/millRoadWork'
@@ -76,8 +78,21 @@ const model: BuildingDetail = {
             fascia,
             sill: 0.55,
             transom: 2.32,
-            stock: 'seats',
-            room: '#59534c',
+            room(k, width, h) {
+              k.at(width / 2, 0, 0, 0, () => lining(k, width - 0.08, h, 4.9, '#ad9981', '#776a61'))
+              // Reflected light behind the portrait strip. Chairs and seating inferred.
+              for (const [i, x] of [0.81, 2.21, 3.61].entries())
+                k.at(x, 0, -4.85, 0, () => stylingChair(k, true, i % 2 ? 0.6 : -0.19))
+              k.at(0.23, 0, -1.52, Math.PI / 2, () => hairCare(k, true))
+              k.at(2.4, 0, -1.79, 0, () => counter(k, 1.19, '#482e33', '#a4754b'))
+              // A short padded bench inside the window, facing the mirrors.
+              k.box(1.52, 0.23, -0.49, 2.03, 0.46, 0.52, '#38292b')
+              for (const x of [0.84, 1.52, 2.2]) {
+                k.box(x, 0.48, -0.53, 0.67, 0.1, 0.47, '#753b47')
+                k.box(x, 0.72, -0.24, 0.67, 0.48, 0.11, '#753b47', 0.15)
+              }
+              k.box(3.59, 0.008, -0.58, 0.89, 0.016, 0.8, '#38333a')
+            },
             units: [
               { w: 0.16, kind: 'solid' },
               { w: 2.85, kind: 'glass' },

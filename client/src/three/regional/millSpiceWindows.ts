@@ -3,8 +3,7 @@ import type { Point } from './millParadeRoof'
 import { panel as face, oval, quad } from './millPanels'
 
 // Conventional timber framing around the four quite different windows.
-// Keep the room in one instance behind the projecting cabinets. The
-// existing interior material supplies the deeper view and its parallax.
+// A null backdrop leaves a clear view into the room behind the cabinet.
 export function windowBay(
   k: Kit,
   x: number,
@@ -12,7 +11,7 @@ export function windowBay(
   base: number,
   top: number,
   paint: string,
-  room: string,
+  room: string | null,
   pane: string,
   plinth = paint,
   backdrop = 0
@@ -20,7 +19,7 @@ export function windowBay(
   const y = (top + base) / 2
   // The panorama sampled by the interior material depends on the centre
   // of its backing. Crop to an aisle or counter within the framing.
-  k.box(x + backdrop, y, 0.042, w - 0.054, top - base - 0.034, 0.045, room)
+  if (room) k.box(x + backdrop, y, 0.042, w - 0.054, top - base - 0.034, 0.045, room)
   k.box(x, base / 2 - 0.026, 0.121, w, base + 0.052, 0.237, plinth)
   k.box(x, base - 0.005, 0.157, w + 0.011, 0.069, 0.312, paint)
   face(k, x, base - 0.07, 0.251, w, 0.029, '#242027')
@@ -34,17 +33,23 @@ export function shopEntrance(
   x: number,
   w: number,
   paint: string,
-  room: string,
+  room: string | null,
   head: number,
   base: number,
-  backdrop: number,
+  backdrop = 0,
   pier: -1 | 0 | 1 = 0
 ) {
-  face(k, x, 1.366, 0.023, w, 2.787, '#19171a')
   const panelTop = Math.min(2.241, head - 0.03)
-  // Retain the existing axis and door leaf under the different heads.
-  k.box(x, 1.135, 0.106, w - 0.102, 2.315, 0.052, paint)
-  k.box(x + backdrop, (panelTop + base) / 2 - 0.021, 0.141, w - 0.161, panelTop - base - 0.084, 0.026, room)
+  if (room) {
+    face(k, x, 1.366, 0.023, w, 2.787, '#19171a')
+    k.box(x, 1.135, 0.106, w - 0.102, 2.315, 0.052, paint)
+    k.box(x + backdrop, (panelTop + base) / 2 - 0.021, 0.141, w - 0.161, panelTop - base - 0.084, 0.026, room)
+  } else {
+    k.box(x, base / 2, 0.106, w - 0.09, base, 0.052, paint)
+    k.box(x, (panelTop + base) / 2, 0.141, w - 0.161, panelTop - base, 0.012, 'plateGlass:#bacbca')
+    k.box(x, head - 0.028, 0.112, w - 0.092, 0.068, 0.102, paint)
+    for (const s of [-1, 1]) k.box(x + s * (w / 2 - 0.092), head / 2, 0.104, 0.084, head, 0.089, paint)
+  }
   if (base > 0.25) k.box(x, base / 2, 0.147, w - 0.23, base - 0.131, 0.042, paint)
   for (const s of [-1, 1]) {
     // At 16A and 18 the outer jamb lies entirely inside the painted pier.
@@ -53,7 +58,15 @@ export function shopEntrance(
     face(k, x + s * (w / 2 - 0.076), panelTop / 2, 0.173, 0.009, panelTop - 0.106, '#202025')
   }
   if (head > 2.33) {
-    face(k, x, (head + panelTop) / 2, 0.116, w - 0.107, head - panelTop - 0.058, 'glass:#4c5352')
+    face(
+      k,
+      x,
+      (head + panelTop) / 2,
+      0.116,
+      w - 0.107,
+      head - panelTop - 0.058,
+      room ? 'glass:#4c5352' : 'plateGlass:#bacbca'
+    )
     k.box(x, panelTop, 0.12, w - 0.068, 0.052, 0.126, paint)
   }
   const handle = x + w / 2 - 0.114

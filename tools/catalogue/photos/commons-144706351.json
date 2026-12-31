@@ -1,0 +1,55 @@
+{
+  "id": "commons-144706351",
+  "url": "https://commons.wikimedia.org/wiki/File:Mill_Road_Bridge_closure_-_from_the_east_-_geograph.org.uk_-_6214281.jpg",
+  "page": 144706351,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6214281"
+  ],
+  "photographer": "John Sutton",
+  "date": "2019-07-18",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "shop-windows-06/ohayo-sushi-344": {
+      "name": "Ohayo Sushi, 139 Mill Road",
+      "targets": [
+        "w133964147"
+      ],
+      "cameraBlock": "B570",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [1700.18,635.725],
+        "view": [1701.71,632.132],
+        "heading": 23.06566284836032,
+        "pitch": 0.02,
+        "vfov": 56.05286221422311,
+        "zoom": 1.441527532385373,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 12.718868073165572
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "450beb07feabf1e79938737bb483b906232421c5f26e635bec25367946b248f7",
+          "elevation": 11.038868073165572,
+          "at": "2026-12-31T00:02:54.537Z"
+        },
+        {
+          "version": "after",
+          "sha256": "e33727f07625ab0bf60672cefe3eed9642105c91fb5b7cd811e4833ddf9c9abf",
+          "elevation": 11.038868073165572,
+          "at": "2026-12-31T00:12:13.201Z"
+        }
+      ],
+      "review": {
+        "observation": "Retains the orange window sign and the black glazed door in the low extension. The sushi trays, window stools and preparation counter are estimated."
+      }
+    }
+  }
+}

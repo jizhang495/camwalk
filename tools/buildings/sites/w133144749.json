@@ -1,13 +1,18 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
-      "name": "228 Mill Road",
-      "address": "228 Mill Road, Cambridge",
+      "name": "Ecigwizard",
+      "address": "226 Mill Road, Cambridge",
       "source": "https://capturingcambridge.org/mill-road-area/mill-road/228-mill-road/",
-      "windows": "Lime green front with a white door to the east on 30 August 2021. The view of 21 December 2023 shows the same front with another board, so the fascia stays blank."
+      "windows": "The view of 30 August 2021 shows a black front and the Ecigwizard name. The lettering is still visible in the 21 December 2023 photograph at https://capturingcambridge.org/mill-road-area/mill-road/234-mill-road/"
     }
   ],
   "issues": [
-    "The wings behind are drawn from the outline and the 2019 height survey, their windows are estimates."
+    "The wings behind are drawn from the outline and the 2019 height survey, their windows are estimates.",
+    "Ecigwizard — The black fascia and blue lettering follow the earlier Ecigwizard photograph. The counter, glass cases and rows of small boxes are inferred. The existing rail remains one bay farther west."
+  ],
+  "photoViews": [
+    "commons-132189935#shop-windows-06/ecigwizard-286"
   ]
 }

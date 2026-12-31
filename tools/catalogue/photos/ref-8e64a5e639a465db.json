@@ -1,0 +1,45 @@
+{
+  "id": "ref-8e64a5e639a465db",
+  "url": "https://www.onthemarket.com/details/16528440/",
+  "views": {
+    "shop-windows-06/nip-in-296": {
+      "name": "Nip In, 30 Mill Road",
+      "targets": [
+        "w135037195"
+      ],
+      "cameraBlock": "B609-07",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The undated property photograph shows a lit aisle between the produce display and bakery window.",
+      "camera": {
+        "pos": [1140.46,309.65],
+        "view": [1137.15,313.99],
+        "heading": 217.33178106251046,
+        "pitch": 0.025,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 11.214562295079233
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a286eba5affb0cf6139e52a231ebbda8c39304a08b8035f9d4997734d47e5e87",
+          "elevation": 9.534562295079233,
+          "at": "2026-12-31T00:02:25.048Z"
+        },
+        {
+          "version": "after",
+          "sha256": "f84ce4e33aa9400707d988d60bb6c78a1c394bd4cfb6ca52ca8eaa80d735765a",
+          "elevation": 9.534562295079233,
+          "at": "2026-12-31T00:11:47.971Z"
+        }
+      ],
+      "review": {
+        "observation": "Retains the pavement stand and bakery transfer. Strip lighting follows the photographed aisle. The shelving, loaves and till layout are inferred."
+      }
+    }
+  }
+}

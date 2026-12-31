@@ -19,6 +19,8 @@ import {
   prism,
   sash,
 } from './devonshireParts'
+import { butcherWindow, millButchers, mudeys } from './millDevonshireDisplays'
+import { pane } from './millTenisonShops'
 import { glazed, sheet, type P3 } from './placeParts'
 import { cantedBay } from './terraceDetails'
 
@@ -42,26 +44,15 @@ const footing = (site: Feature, floor: number) =>
 function shopWindow(k: Kit, from: number, to: number) {
   const x = (from + to) / 2,
     w = to - from
-  k.box(x, 1.7, -0.39, w, 1.9, 0.02, '#8f8b84')
   k.box(x, 0.4, -0.2, w, 0.86, 0.4, navy)
   k.box(x, 0.42, 0.005, w - 0.2, 0.52, 0.02, '#b3924d')
   k.box(x, 0.42, 0.012, w - 0.25, 0.47, 0.02, '#e9e7e0')
-  k.box(x, 1.02, -0.27, w - 0.1, 0.36, 0.2, '#e7e4dc')
-  for (let i = 0; i < Math.round(w / 0.42); i++)
-    k.box(
-      from + 0.32 + i * 0.42,
-      1.27,
-      -0.26,
-      0.3,
-      0.14,
-      0.16,
-      ['#5d7f45', '#a8493c', '#c9b48a', '#8c3a34'][i % 4]
-    )
+  k.at(x, 0, 0, 0, () => butcherWindow(k, w - 0.05))
   k.box(x, 0.86, 0.01, w, 0.07, 0.1, navy)
   k.box(x, 2.18, -0.02, w, 0.06, 0.06, navy)
   for (const u of [from + 0.03, x, to - 0.03])
     k.box(u, u === x ? 2.42 : 1.75, -0.02, 0.06, u === x ? 0.5 : 1.8, 0.06, navy)
-  k.box(x, 1.78, -0.05, w, 1.8, 0.01, 'plateGlass:#a1b7be')
+  k.box(x, 1.78, -0.05, w, 1.8, 0.01, pane)
 }
 
 /** No. 114, whose navy front turns the corner below square brick walls. */
@@ -73,7 +64,12 @@ function cornerShop(k: Kit, site: Feature) {
       wall = 0.22,
       deep = 7.5,
       side = w - wall
-    mass(k, [-0.05, w - 0.42], [0.42, deep], [base, 3], white)
+    // Keep the return to No. 116, the upper shell and the solid rear.
+    // Both runs of navy windows look into the same room under the splay.
+    mass(k, [-0.05, w - 0.42], [0.42, deep], [2.7, 3], white)
+    mass(k, [-0.05, 0.218], [0.42, 5.77], [base, 2.7], white)
+    mass(k, [-0.05, w - 0.42], [5.77, deep], [base, 2.7], white)
+    k.at(0, 0.05, 0, 0, () => millButchers(k, w))
     mass(k, [0, side], [wall, deep - 0.05], [3, 6], dark)
     // Half-hipped towards Devonshire Road.
     const eaves = 6,
@@ -166,14 +162,20 @@ function cornerShop(k: Kit, site: Feature) {
       k.sign(3, 3.03, 0.146, 2.9, 0.42, 'MILL ROAD BUTCHERS', navy, '#c23a2e', 0, lettering)
     })
     edge(k, ...splay, (n) => {
-      k.box(n / 2, (2.7 + base) / 2, -0.09, n, 2.7 - base, 0.1, white)
-      for (const x of [0.09, n - 0.09]) k.box(x, (2.7 + base) / 2, -0.04, 0.16, 2.7 - base, 0.12, white)
-      k.box(n / 2, 1.3, -0.02, 0.86, 2.6, 0.06, navy)
-      k.box(n / 2, 2.37, 0.015, 0.7, 0.36, 0.02, 'glass:#46505a')
+      for (const x of [0.09, n - 0.09]) k.box(x, (2.7 + base) / 2, -0.04, 0.164, 2.7 - base, 0.12, white)
+      k.box(n / 2, 2.65, -0.09, 0.86, 0.1, 0.1, white)
+      k.box(n / 2, 0.3375, -0.02, 0.86, 0.675, 0.06, navy)
+      k.box(n / 2, 2.108, -0.02, 0.86, 0.166, 0.06, navy)
+      k.box(n / 2, 2.575, -0.02, 0.86, 0.05, 0.06, navy)
+      k.box(n / 2, 2.37, -0.016, 0.7, 0.36, 0.01, pane)
+      k.box(n / 2, 1.35, -0.02, 0.12, 1.35, 0.06, navy)
       for (const s of [-1, 1]) {
-        k.box(n / 2 + s * 0.18, 1.35, 0.015, 0.24, 1.35, 0.02, 'glass:#5b666c')
+        k.box(n / 2 + s * 0.39, 2.37, -0.02, 0.08, 0.36, 0.06, navy)
+        k.box(n / 2 + s * 0.365, 1.35, -0.02, 0.13, 1.35, 0.06, navy)
+        k.box(n / 2 + s * 0.18, 1.35, -0.016, 0.24, 1.35, 0.01, pane)
         k.box(n / 2 + s * 0.18, 0.4, 0.015, 0.26, 0.4, 0.02, '#26304a')
       }
+      k.box(n / 2 + 0.35, 1.08, 0.035, 0.03, 0.23, 0.051, 'metal:#ac8a5b')
       k.box(n / 2, -0.02, 0.1, 1, 0.12, 0.36, 'stone:#d9d2c4')
       k.cyl(n / 2, 3.05, 0.15, 0.17, 0.17, 0.03, '#6b5a3c', 12, Math.PI / 2)
     })
@@ -225,7 +227,15 @@ function boxShop(k: Kit, site: Feature) {
   fronted(k, site, 1, row, (w) => {
     const wall = 0.22,
       deep = 7.45
-    mass(k, [0, w], [wall, deep], [base, 6], dark)
+    mass(k, [0, w], [wall, deep], [2.72, 6], dark)
+    mass(k, [0.121, w - 0.121], [wall, wall + 0.09], [2.25, 2.72], dark)
+    for (const span of [
+      [0, 0.121],
+      [w - 0.121, w],
+    ] as Vec2[])
+      mass(k, span, [wall, 5.78], [base, 2.72], dark)
+    mass(k, [0, w], [5.78, deep], [base, 2.72], dark)
+    k.at(0, 0.054, 0, 0, () => mudeys(k, w))
     pitch(k, { u: [0, w], d: [wall, deep + 0.05], eaves: 6, ridge: 8.8, finish: slate, over: 0.2 })
     acrossStack(k, w, 3.85, [7.6, 10.9], dark, 6, buff, [0.8, 1.45])
     k.at(0, 0, -wall, 0, () => {
@@ -238,32 +248,22 @@ function boxShop(k: Kit, site: Feature) {
     mass(k, [0.05, w - 0.05], [-out - 0.14, wall], [2.72, 2.86], '#d9d7cf')
     mass(k, [0.05, w - 0.05], [-out - 0.04, wall], [2.25, 2.72], '#e8e6df')
     k.box(w / 2, 2.68, out + 0.06, w - 0.1, 0.07, 0.04, blue)
-    mass(k, [0.08, w - 0.08], [-out, wall], [base, 0.5], '#e4e2da')
-    // Goods on two shelves behind clear glass.
-    k.box(w / 2, 1.4, -wall + 0.02, w - 0.2, 1.75, 0.03, '#75706a')
-    for (const y of [0.62, 1.32]) {
-      k.box(w / 2 + 0.6, y, 0.12, w - 1.5, 0.05, 0.3, '#c9b48a')
-      for (let i = 0; i < 8; i++)
-        k.box(
-          1.6 + i * 0.44,
-          y + 0.16 + (i % 3) * 0.03,
-          0.12,
-          0.3,
-          0.27 + (i % 3) * 0.06,
-          0.2,
-          ['#a98a5c', '#7f8a68', '#97695a', '#cfc8b2', '#56707f'][(i * 3 + Math.round(y)) % 5]
-        )
-    }
+    mass(k, [0.08, w - 0.08], [-out, wall], [base, 0.054], '#e4e2da')
+    mass(k, [1.14, w - 0.08], [-out, wall], [0.054, 0.5], '#e4e2da')
     for (const x of [0.12, 1.14, 2.45, 3.8, w - 0.12]) k.box(x, 1.36, out - 0.03, 0.09, 1.78, 0.09, blue)
-    k.box(w / 2, 0.52, out - 0.03, w - 0.16, 0.06, 0.1, blue)
-    k.box(w / 2 + 0.52, 1.4, out - 0.04, w - 1.3, 1.7, 0.01, 'plateGlass:#a1b7be')
-    k.box(0.63, 1.12, out - 0.03, 0.88, 2.2, 0.05, blue)
-    k.box(0.63, 1.35, out, 0.66, 1.4, 0.02, 'glass:#5b666c')
-    for (const [u, s] of [
-      [0.08, -1],
-      [w - 0.08, 1],
-    ])
-      flank(k, u, s, -out / 2 + 0.1, () => k.box(0, 1.4, 0, 0.7, 1.7, 0.03, 'glass:#5b666c'))
+    k.box(w / 2 + 0.52, 0.52, out - 0.03, w - 1.2, 0.06, 0.1, blue)
+    k.box(w / 2 + 0.52, 1.4, out - 0.04, w - 1.3, 1.7, 0.01, pane)
+    k.box(0.62, 0.352, out - 0.03, 1.04, 0.596, 0.05, blue)
+    for (const x of [0.225, 1.035]) k.box(x, 1.35, out - 0.03, 0.15, 1.4, 0.05, blue)
+    k.box(0.63, 2.15, out - 0.03, 0.98, 0.2, 0.05, blue)
+    k.box(0.63, 1.35, out - 0.03, 0.66, 1.4, 0.01, pane)
+    k.box(1.022, 1.13, out + 0.02, 0.035, 0.33, 0.058, 'metal:#b6bdc1')
+    for (const u of [0.08, w - 0.08]) {
+      k.box(u, 1.4, 0.187, 0.012, 1.7, 0.812, pane)
+      k.box(u, 1.375, -0.212, 0.115, 1.75, 0.07, blue)
+      k.box(u, 0.519, 0.187, 0.056, 0.062, 0.812, blue)
+    }
+    k.box(0.08, 0.27, 0.187, 0.056, 0.443, 0.812, '#e4e2da')
     // Rear openings, seen from the yard.
     k.at(w, 0, -deep, Math.PI, () => {
       glazed(k, 1.4, 3.7, 1, 1.2)

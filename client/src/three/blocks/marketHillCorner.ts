@@ -295,6 +295,25 @@ function stazione(k: Kit, x: number, w: number) {
   for (let i = 0; i < 5; i++) panel(k, x - 0.967, 1.559 - i * 0.08, 0.416, 0.277, 0.016, '#636468')
 }
 
+export function eyewear(k: Kit, x: number, span: number) {
+  for (const side of sides) k.box(x + side * span * 0.398, 1.399, 0.119, 0.027, 2.243, 0.049, lead)
+  k.box(x, 2.421, 0.146, span * 0.78, 0.023, 0.099, '!#ffeed5')
+  for (let i = 0; i < 4; i++) {
+    const y = 0.669 + i * 0.393
+    k.box(x, y, 0.178, span * 0.84, 0.051, 0.194, '#ded7c9')
+    for (let j = -1; j <= 1; j++) {
+      const u = x + j * span * 0.23
+      const rim = (i + j) % 2 ? '#201f1d' : '#975942'
+      for (const s of sides) {
+        k.box(u + s * 0.062, y + 0.106, 0.226, 0.1, 0.073, 0.018, rim)
+        panel(k, u + s * 0.062, y + 0.106, 0.238, 0.079, 0.053, 'glass:#a7b6bc')
+      }
+      k.box(u, y + 0.112, 0.223, 0.034, 0.014, 0.019, rim)
+      k.box(u, y + 0.07, 0.17, 0.063, 0.098, 0.088, '#a19382')
+    }
+  }
+}
+
 function optician(k: Kit, x: number, w: number, coast: boolean) {
   k.box(x, 3.043, 0.212, w, 0.931, 0.407, white)
   if (coast) fasciaBracket(k, x + w / 2, white)
@@ -306,7 +325,8 @@ function optician(k: Kit, x: number, w: number, coast: boolean) {
   k.box(x, 0.148, 0.128, w, 0.296, 0.256, lead)
   k.box(x, 0.302, 0.163, w, 0.081, 0.337, white)
   for (const s of sides) k.box(x + s * (w / 2 - 0.107), 1.401, 0.175, 0.213, 2.36, 0.304, white)
-  const span = w - 0.407
+  const opening = w - 0.407
+  const span = coast ? opening * 0.68 : opening
   if (coast) {
     // Reinterpret the dated coastal display as graphic planes. Omit
     // the advertising claim and all copy from the temporary campaign.
@@ -329,24 +349,9 @@ function optician(k: Kit, x: number, w: number, coast: boolean) {
     }
     k.box(x, 0.687, 0.14, span, 0.679, 0.095, '#153c7c')
   } else {
-    k.box(x, 1.45, 0.068, span, 2.286, 0.077, '#594d43')
-    k.box(x, 2.421, 0.146, span * 0.78, 0.023, 0.099, '!#ffeed5')
-    for (let i = 0; i < 4; i++) {
-      const y = 0.669 + i * 0.393
-      k.box(x, y, 0.178, span * 0.84, 0.051, 0.194, '#ded7c9')
-      for (let j = -1; j <= 1; j++) {
-        const u = x + j * 0.627
-        const rim = (i + j) % 2 ? '#201f1d' : '#975942'
-        for (const s of sides) {
-          k.box(u + s * 0.062, y + 0.106, 0.226, 0.1, 0.073, 0.018, rim)
-          panel(k, u + s * 0.062, y + 0.106, 0.238, 0.079, 0.053, 'glass:#a7b6bc')
-        }
-        k.box(u, y + 0.112, 0.223, 0.034, 0.014, 0.019, rim)
-        k.box(u, y + 0.07, 0.17, 0.063, 0.098, 0.088, '#a19382')
-      }
-    }
+    eyewear(k, x, span)
   }
-  k.box(x, 1.452, 0.289, span, 2.287, 0.009, 'plateGlass:#a0bdc5')
+  k.box(x, 1.452, 0.289, opening, 2.287, 0.009, 'plateGlass:#a0bdc5')
 }
 
 // Trace the silhouette and raised rim of the arms, leaving the unresolvable

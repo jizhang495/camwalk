@@ -1,0 +1,45 @@
+{
+  "id": "ref-f89ac33a36cdfad0",
+  "url": "https://capturingcambridge.org/petersfield/norfolk-street/1-7-norfolk-street/",
+  "views": {
+    "shop-windows-06/solea-365": {
+      "name": "Soleá, 5–7 Norfolk Street",
+      "targets": [
+        "w134383282"
+      ],
+      "cameraBlock": "B517",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The linked page contains photographic context for this site. The camera is a separate street inspection and the room behind the glass is estimated.",
+      "camera": {
+        "pos": [1156.8,-122.05],
+        "view": [1153.7,-113.8],
+        "heading": 200.59409022030823,
+        "pitch": 0.05,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.950624908804892
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "66b894125ca806c1eae23aedab19109c2d0ec97a1e25bf632d6bee3255aadfd4",
+          "elevation": 7.270624908804892,
+          "at": "2026-12-31T00:02:05.921Z"
+        },
+        {
+          "version": "after",
+          "sha256": "ef5fd6cf29386ce7d16a3e7bbddd60b7e9d78ec9d8d312ce2a1e20861b1e13bf",
+          "elevation": 7.270624908804892,
+          "at": "2026-12-31T00:11:30.746Z"
+        }
+      ],
+      "review": {
+        "observation": "The mauve bays, olive sprig fascia and side hatch follow the January 2026 frontage. The arrangement of tables, coloured ceramics, lamps, prints and wine shelves is inferred."
+      }
+    }
+  }
+}

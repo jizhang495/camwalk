@@ -2,6 +2,7 @@ import type { Kit } from '../kit'
 import { guestGableRoof, guestShop } from '../regional/millGuestGables'
 import { arc, band, face, field, quad, repeatPanels, type Point } from '../regional/millGuestRelief'
 import { grocerLabel as label } from '../regional/millLettering'
+import { counter, lining, shelves } from './displayJoinery'
 import type { BuildingDetail } from './types'
 
 // April 2026. The shop is left of the passage when viewed from Mill Road.
@@ -116,7 +117,7 @@ function display(k: Kit, x: number, width: number, left: boolean) {
   // The opaque bakery transfer screens the bottom three shelves on the right.
   for (let row = left ? 0 : 3; row < 4; row++) {
     const y = 0.384 + 0.342 * row
-    k.box(x, y, 0.126, width - 0.105, 0.055, 0.124, '#755035')
+    k.box(x, y, -0.042, width - 0.105, 0.055, 0.46, '#755035')
     // Larger packs behind the pavement stand. The last two spaces on this
     // side are covered by the long orange notices beside the entrance.
     const n = left && row < 3 ? 12 : 15
@@ -127,14 +128,13 @@ function display(k: Kit, x: number, width: number, left: boolean) {
         (Math.floor(i / 2) + 3 * row) % 7
       ]
       const height = 0.176 + 0.02 * (i % 3) + 0.041 * Math.sin(i * 1.24 + row * 1.973)
-      k.box(u, y + height / 2 + 0.023, 0.123, pitch * 0.83, height, 0.095, colour)
+      k.box(u, y + height / 2 + 0.023, 0.052, pitch * 0.83, height, 0.237, colour)
       face(k, u, y + 0.11, 0.175, pitch * 0.694, i % 3 === 0 ? 0.077 : 0.053, i % 2 ? '#cfb48a' : cream)
     }
   }
   k.box(x, 2.257, 0.147, width - 0.115, 0.027, 0.139, '#ddd9c6')
   if (left) {
-    // The stock bank sits forward of the aisle behind the left display.
-    k.box(x, 1.39, -0.319, width, 2.428, 0.751, 'retailWindow:#676d65')
+    for (const s of [-1, 1]) k.box(x + s * (width / 2 - 0.072), 0.986, -0.089, 0.042, 1.972, 0.171, '#654022')
     const u = x - width / 2 + 0.364
     face(k, u, 1.672, 0.202, 0.518, 0.699, '#c9572d')
     for (let i = 0; i < 3; i++) face(k, u, 1.532 + 0.12 * i, 0.205, 0.348, 0.034, '#ede2b0')
@@ -143,6 +143,7 @@ function display(k: Kit, x: number, width: number, left: boolean) {
       face(k, x + width / 2 - 0.214, 0.699 + i * 0.131, 0.249, 0.253, 0.033, '#ead7a5')
     rack(k, x)
   } else {
+    k.box(x, 0.827, -0.108, width - 0.122, 1.112, 0.318, '#765744')
     // Wheat-coloured loaves and white flour on the lower window transfer.
     face(k, x, 0.861, 0.196, width - 0.096, 1.134, '#603328')
     face(k, x, 0.493, 0.201, width - 0.096, 0.369, '#c68849')
@@ -198,24 +199,49 @@ function display(k: Kit, x: number, width: number, left: boolean) {
 // The property photograph shows a dark aisle between the two glazed
 // showcases. A short return of shelving stands just inside each jamb.
 function aisle(k: Kit, door: number, w: number) {
-  k.box(0.345, 1.29, -0.095, w - 2.25, 2.61, 0.28, 'retailWindow:#797565')
-  k.box(door, 1.189, 0.141, 1.038, 2.242, 0.01, 'plateGlass:#a4b4b9')
-  for (const s of [-1, 1]) {
-    const x = door + s * 0.443
-    face(k, x, 0.989, 0.054, 0.166, 1.452, '#413b34')
-    for (let i = 0; i < 4; i++) {
-      const y = 0.392 + i * 0.35
-      k.box(x, y + 0.016, 0.085, 0.187, 0.034, 0.091, '#aa8a65')
-      const tint = ['#bbae66', '#6d864e', '#bf6a43', '#bd9b61'][(i + (s < 0 ? 1 : 0)) % 4]
-      k.box(x, y + 0.143, 0.092, 0.111, 0.22, 0.055, tint)
-      face(k, x, y + 0.168, 0.124, 0.069, 0.065, cream)
+  const stock = ['#b05a44', '#bc8c45', '#698053', '#8e4130', '#d5be80', '#50644f']
+  k.at(0.345, 0.06, 0, 0, () => {
+    lining(k, w - 2.208, 2.54, 7.66, '#afaa9f', '#c4bdb1')
+    k.at(-1.991, 0, -1.375, 0, () => counter(k, 1.816, charcoal, '#c0ac8e'))
+    for (const s of [-1, 1]) {
+      // Strip lights above a dark passage between shelf ends.
+      k.box(s * 0.566, 2.495, -3.814, 0.116, 0.067, 5.97, 'light:#fff8d9')
+      k.at(s * 1.025, 0, -4.598, (-s * Math.PI) / 2, () => shelves(k, 3.797, '#635540', stock, 5))
+      k.at(s * 2.837, 0, -4.477, (-s * Math.PI) / 2, () => shelves(k, 3.26, charcoal, stock))
     }
+    k.at(0, 0, -7.403, 0, () => shelves(k, 3.61, edge, ['#be9c49', '#43644f', '#8c4539', '#93b3b7'], 5))
+    // Baguettes upright in bins with kraft sleeves behind the bakery transfer.
+    k.at(2.08, 0, -0.96, 0, () => {
+      k.box(0, 0.57, 0, 1.671, 1.14, 0.682, '#ab7048')
+      for (let j = 0; j < 3; j++) {
+        const x = (j - 1) * 0.548
+        k.box(x, 1.224, 0.219, 0.54, 0.224, 0.071, '#cd9967')
+        for (let i = 0; i < 4; i++) {
+          const u = x + (i - 1.5) * 0.112,
+            h = 0.556 + 0.053 * ((i + j) % 3)
+          k.cyl(u, 1.131 + h / 2, 0, 0.054, 0.04, h, j === 1 ? '#d69553' : '#e3ab6a', 7, -0.122)
+          k.ball(u, 1.128 + h, -0.035, 0.054, 0.087, 0.054, j === 1 ? '#d69553' : '#e3ab6a')
+          k.cyl(u, 1.276, 0.016, 0.055, 0.05, 0.28, '#cbac83', 7, -0.122)
+        }
+      }
+    })
+    k.sign(2.075, 2.167, -0.921, 1.457, 0.244, 'BAKERY', '#a04b24', cream)
+    for (const u of [1.457, 2.691]) k.box(u, 2.413, -0.925, 0.015, 0.249, 0.015, edge)
+  })
+  k.box(door, 1.189, 0.141, 1.038, 2.242, 0.01, 'plateGlass:#a4b4b9')
+  k.box(door, 2.488, 0.138, 1.165, 0.191, 0.01, 'plateGlass:#c6d1cf')
+  for (const s of [-1, 1]) {
+    // Face the packets into the central aisle behind the two stock windows.
+    k.at(door + s * 0.808, 0, -0.783, (-s * Math.PI) / 2, () => {
+      k.box(0, 0.925, -0.145, 0.675, 1.73, 0.063, '#564335')
+      for (let i = 0; i < 4; i++) {
+        const y = 0.392 + i * 0.35
+        k.box(0, y + 0.016, 0.019, 0.68, 0.034, 0.273, '#aa8a65')
+        for (const j of [-1, 0, 1])
+          k.at(j * 0.209, y + 0.033, 0.084, 0, () => packet(k, stock[i + (s < 0 ? 1 : 0)]))
+      }
+    })
   }
-  for (const [y, z, width] of [
-    [2.157, 0.119, 0.551],
-    [1.967, 0.063, 0.296],
-  ])
-    face(k, door, y, z, width, 0.027, '#fff9da')
 }
 
 // The large orange slab capitals sit inside a cream keyline. Draw both
@@ -332,9 +358,10 @@ function fascia(k: Kit, w: number) {
 
 function nipIn(k: Kit, w: number) {
   upstairs(k, w)
-  k.box(0, 1.317, 0.011, w, 2.681, 0.041, edge)
+  k.box(0, 2.616, 0.091, w, 0.084, 0.237, edge)
   const home = 0.52 - w / 2,
     paint = '#151e3a'
+  k.box(home, 1.317, 0.011, 1.04, 2.681, 0.041, edge)
   k.box(home, 1.158, 0.066, 0.872, 2.329, 0.078, paint)
   for (const y of [0.481, 1.117, 1.756]) field(k, home, y, 0.109, 0.717, 0.551, 0.036, paint, '#101426')
   k.box(home, 2.408, 0.084, 0.887, 0.19, 0.099, 'glass:#46494f')
@@ -366,6 +393,7 @@ const model: BuildingDetail = {
   id: 'w135037195',
   name: 'Nip In',
   aliases: ['30 Mill Road', 'Nip In Supermarket'],
+  shopOpenings: [{ from: [1141.2, 316.6], to: [1133.9, 311.9], head: 2.58, span: [0.169, 0.91] }],
   view: [1143.77, 303.62, 1137.55, 314.25, 3.9],
   ...guestShop({ front: [1141.2, 316.6], wall, end: 'west' }, nipIn),
 }

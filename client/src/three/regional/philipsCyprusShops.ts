@@ -1,4 +1,8 @@
 import type { Feature, Vec2 } from '../../geo'
+import { foldingTable } from '../blocks/burleighClothes'
+import { counter, lining } from '../blocks/displayJoinery'
+import { clothesRail } from '../blocks/paradeDisplays'
+import { mannequin } from '../blocks/shopDisplays'
 import type { Kit } from '../kit'
 import { panel } from '../wallPanel'
 import { bar, box4, facade, lights, pane, sash, type Opening } from './kingstonTerraces'
@@ -417,8 +421,7 @@ const front298 = (f: number, base: number): Front => ({
   fascia: '#e4e6ea',
   riser: lime,
   sill: 0.84,
-  room: '#6f6a60',
-  stock: 'shelves',
+  room: modest,
   units: [
     { w: 0.26, kind: 'solid', paint: lime },
     { w: 2.66, kind: 'glass', lights: 2, plain: true },
@@ -427,6 +430,34 @@ const front298 = (f: number, base: number): Front => ({
     { w: 0.24, kind: 'solid', paint: lime },
   ],
 })
+
+// Long gowns in the two broad lights of 298, folded scarves in the
+// narrow one. Plinths, stock and rail positions are inferred.
+function modest(k: Kit, w: number, h: number) {
+  const palette = ['#394f4b', '#944556', '#d3a275', '#8b777d', '#2c2d39', '#a4947c']
+  const gold = 'metal:#c49751'
+  k.at(w / 2, 0, 0, 0, () => lining(k, w - 0.24, h, 4.76, '#e5d7c5', '#92725a'))
+  k.at(1.62, 0, -4.36, 0, () => clothesRail(k, 2.54, palette, 0.15))
+  k.at(w - 0.52, 0, -2.79, -Math.PI / 2, () => clothesRail(k, 2.11, palette, 0.28))
+  k.at(1.8, 0, -2.65, 0, () => counter(k, 1.86, '#6b584a', '#dbc8a5'))
+  k.at(4.45, 0, -0.54, 0, () => foldingTable(k, 0.92, palette, '#ae875d'))
+  for (const [i, x] of [0.89, 2.24].entries()) {
+    const base = 0.43 + i * 0.085,
+      fabric = palette[i],
+      scarf = palette[i + 2]
+    k.at(x, 0, -0.6, i ? -0.19 : 0.13, () => {
+      k.cyl(0, base / 2, 0, 0.362, 0.365, base, '#d7c2a0', 12)
+      k.cyl(0, base - 0.045, 0, 0.37, 0.37, 0.02, gold, 12)
+      k.at(0, base, -0.215, 0, () => mannequin(k, 0, fabric, true, 0))
+      k.cyl(0, base + 0.554, 0, 0.151, 0.289, 0.973, fabric, 10)
+      k.cyl(0, base + 0.561, 0, 0.251, 0.257, 0.036, gold, 10)
+      k.cyl(0, base + 1.47, 0, 0.113, 0.187, 0.169, scarf, 9)
+      k.ball(0, base + 1.659, -0.032, 0.125, 0.151, 0.112, scarf)
+      k.box(0.065, base + 1.227, 0.149, 0.107, 0.419, 0.036, scarf, -0.03, 0, 0.164)
+      k.cyl(0.01, base + 1.377, 0.175, 0.024, 0.024, 0.02, gold, 6, Math.PI / 2)
+    })
+  }
+}
 
 /** Canted window over the shop, on a moulded foot. */
 function oriel(k: Kit, x: number, low: number, high: number) {

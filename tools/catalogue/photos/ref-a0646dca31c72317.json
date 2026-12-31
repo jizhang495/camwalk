@@ -1,0 +1,45 @@
+{
+  "id": "ref-a0646dca31c72317",
+  "url": "https://lid.zoocdn.com/645/430/9071351b44166d6f16697af3abe29483ee05b7c4.jpg",
+  "views": {
+    "shop-windows-06/cantab-millennium-360": {
+      "name": "CanTab Millennium, 95 Mill Road",
+      "targets": [
+        "w134913963"
+      ],
+      "cameraBlock": "B586",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [1411.8,479.25],
+        "view": [1414.05,475.2],
+        "heading": 29.054604099077096,
+        "pitch": 0.035,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 12.02765662252903
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6bb2e2fc655842dfb2abfffadb8c8d058762f648d75a23308e5650cce882e2ab",
+          "elevation": 10.34765662252903,
+          "at": "2026-12-31T00:02:40.208Z"
+        },
+        {
+          "version": "after",
+          "sha256": "a464ad186a7a50dc05916af327912d9714beb3cf7cf91bc74d0be6b486d3142d",
+          "elevation": 10.34765662252903,
+          "at": "2026-12-31T00:12:00.628Z"
+        }
+      ],
+      "review": {
+        "observation": "Computer displays occupy the two red shop windows. The repair counter, monitor bench and boxed parts on the side walls are inferred."
+      }
+    }
+  }
+}

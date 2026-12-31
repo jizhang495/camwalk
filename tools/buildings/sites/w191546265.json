@@ -1,0 +1,28 @@
+{
+  "assessment": { "interior": "partial" },
+  "frontages": [
+    {
+      "name": "The House Authentic Thai",
+      "address": "106 Regent Street",
+      "source": "https://restaurantguru.com/The-House-Authentic-Thai-Cuisine-Cambridge-England"
+    },
+    {
+      "name": "Little Seoul",
+      "address": "108 Regent Street",
+      "source": "https://wanderlog.com/place/details/3691090/little-seoul-restaurant"
+    },
+    {
+      "name": "Ji The Chicken Shop",
+      "address": "110 Regent Street",
+      "source": "https://propertyauctions.io/listings/1be0a1e1968b2390a0e41e5d94ed3452"
+    }
+  ],
+  "issues": [
+    "The House Authentic Thai — The north bay beside the pub keeps its gold door. The wood panelling, lanterns and table settings interpret the restaurant interior. Positions and colours are estimated.",
+    "Little Seoul — The restaurant is downstairs. The red entrance shows an estimated landing and descending handrail beside a food display. The private door stays separate and the basement dining room is out of sight.",
+    "Ji The Chicken Shop — The yellow lettering sits on the blue shopfront at the south end. A takeaway counter, hot cabinet, drinks, bags and waiting bench are inferred for the tapering room."
+  ],
+  "photoViews": [
+    "commons-152145186#shop-windows-06/little-seoul-498"
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "id": "commons-154890777",
+  "url": "https://commons.wikimedia.org/wiki/File:Mill_Road_shops_-_geograph.org.uk_-_6944686.jpg",
+  "page": 154890777,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6944686"
+  ],
+  "photographer": "John Sutton",
+  "date": "2021-08-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "7b3acb9c7cafc1910b46188ea7c5074b3a8d50f7d0bbfe0d11b2b20d1d59e342",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/Mill_Road_shops_-_geograph.org.uk_-_6944686.jpg/960px-Mill_Road_shops_-_geograph.org.uk_-_6944686.jpg",
+  "width": 960,
+  "height": 768,
+  "views": {
+    "shop-windows-06/blds-270": {
+      "name": "BLD’s, 210 Mill Road",
+      "targets": [
+        "w133146406"
+      ],
+      "cameraBlock": "B631",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The breakfast café has a white board and burgundy frame to the right of Limoncello. The camera uses a wider crop.",
+      "camera": {
+        "pos": [1869.54,709.539],
+        "view": [1859.567,710.277],
+        "heading": 265.76783762304774,
+        "pitch": 0.15,
+        "vfov": 50.40196370134736,
+        "zoom": 1.6305803235178808,
+        "viewSize": [960,641],
+        "eyeHeight": 1.68,
+        "eyeY": 12.381934338271616
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3392815f52165681f19675f785333c07f6ba0a449bbfedd8861170908ac1db11",
+          "elevation": 10.701934338271617,
+          "at": "2026-12-31T00:07:59.892Z"
+        },
+        {
+          "version": "after",
+          "sha256": "56faf44b18011b9b0f9390b39a9e3bbec23de3008e9baddb4088a52a712dedde",
+          "elevation": 10.701934338271617,
+          "at": "2026-12-31T00:12:30.389Z"
+        }
+      ],
+      "review": {
+        "observation": "The burgundy frame and two-line café sign follow the 2021 view. The breakfast tables, drinks shelf and counter positions are estimates."
+      }
+    },
+    "shop-windows-06/limoncello-271": {
+      "name": "Limoncello, 212 Mill Road",
+      "targets": [
+        "w133146407"
+      ],
+      "cameraBlock": "B631",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The green fascia and pavement display sit between the orange shutter and the breakfast café. The camera uses a wider crop.",
+      "camera": {
+        "pos": [1869.54,709.539],
+        "view": [1859.567,710.277],
+        "heading": 265.76783762304774,
+        "pitch": 0.15,
+        "vfov": 50.40196370134736,
+        "zoom": 1.6305803235178808,
+        "viewSize": [960,641],
+        "eyeHeight": 1.68,
+        "eyeY": 12.381934338271616
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3392815f52165681f19675f785333c07f6ba0a449bbfedd8861170908ac1db11",
+          "elevation": 10.701934338271617,
+          "at": "2026-12-31T00:07:59.894Z"
+        },
+        {
+          "version": "after",
+          "sha256": "56faf44b18011b9b0f9390b39a9e3bbec23de3008e9baddb4088a52a712dedde",
+          "elevation": 10.701934338271617,
+          "at": "2026-12-31T00:12:30.392Z"
+        }
+      ],
+      "review": {
+        "observation": "The green board, pale lettering, divided fanlights and warm bulbs follow the 2021 photograph. The display of cheeses, salami, wine and pasta and the dining layout are estimated."
+      }
+    }
+  }
+}

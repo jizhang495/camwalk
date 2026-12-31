@@ -1,0 +1,57 @@
+{
+  "id": "commons-122596456",
+  "url": "https://commons.wikimedia.org/wiki/File:Costa,_Hills_Rd_-_geograph.org.uk_-_3758323.jpg",
+  "page": 122596456,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3758323"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2013-10-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "6b033c0f94928b71a44f229ef1f57d2368e3fe27221038d703ae5e434631c88c",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Costa%2C_Hills_Rd_-_geograph.org.uk_-_3758323.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "shop-windows-06/costa-coffee-450": {
+      "name": "Costa Coffee, 40 Hills Road",
+      "targets": [
+        "w225443055"
+      ],
+      "cameraBlock": "B649",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The red fascia and lowered canopy dominate the centre bay. The street inspection shows a wider area from squarely across the road.",
+      "camera": {
+        "pos": [812.2,758.9],
+        "view": [800.7,764.4],
+        "heading": 244.44003482817618,
+        "pitch": 0.138,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [640,430],
+        "eyeHeight": 1.68,
+        "eyeY": 8.884687440395355
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4eef7ce17f65a6f74f4a80f698a832c32c5b495476d6713bce591f80ed9bf4bf",
+          "elevation": 7.204687440395356,
+          "at": "2026-12-31T00:08:06.674Z"
+        },
+        {
+          "version": "after",
+          "sha256": "c363a2582d52e77cbcd451da8e9b90f8314fe19621f5c8ecfa30aaca3b8a1480",
+          "elevation": 7.204687440395356,
+          "at": "2026-12-31T00:13:06.176Z"
+        }
+      ],
+      "review": {
+        "observation": "The cake cabinet, espresso station and burgundy seating inside the projecting bay are estimates."
+      }
+    }
+  }
+}

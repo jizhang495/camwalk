@@ -16,6 +16,7 @@ import { malcolmMass } from './MalcolmStreet'
 import { walks, underStorey, coveredWalk } from './coveredWalks'
 import { eastFacade } from './EastFrontages'
 import { sussexOpenings } from './blocks/sussexShops'
+import { kingWestOpenings } from './blocks/kingStreetWestShops'
 import { surveyHeight, surveyLift } from '../geo/heights'
 import { trinityFront, trinityHeight } from './TrinityPhoto'
 import { benetEaves, benetFront, benetShopOpenings, paintEagle } from './BenetStreet'
@@ -352,6 +353,7 @@ const districtOpenings: Record<string, ShopOpening[]> = {
   ...southSidneyOpenings,
   ...trinityOpenings,
   ...sussexOpenings,
+  ...kingWestOpenings,
   w136330946: millShopOpenings,
   w1211951052: wasabiOpenings,
 }

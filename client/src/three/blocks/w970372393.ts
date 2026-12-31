@@ -19,7 +19,8 @@ import {
   type Floor,
 } from '../regional/regentTerraceParts'
 import { length, yawOf } from '../streetPlan'
-import { at, mix, panel } from './botolphMasonry'
+import { at, masonry, mix, opening, panel } from './botolphMasonry'
+import { parkersTavern } from './regentNorthDisplays'
 import type { BuildingDetail } from './types'
 
 // University Arms, the hotel between Regent Street, Park Terrace and Parker's Piece. The tall
@@ -191,7 +192,7 @@ function doric(k: Kit, x: number, rear = false) {
   k.box(x, top + 1.046, z, 1.72, 0.09, depth + 0.38, bed)
 }
 
-function hotelDoor(k: Kit, x: number, plaque: string) {
+function hotelDoor(k: Kit, x: number, plaque: string, tavern: boolean) {
   const green = 'enamel:#20513e'
   const trim = '#376852'
   const head = 4.48
@@ -217,17 +218,31 @@ function hotelDoor(k: Kit, x: number, plaque: string) {
   // The glazed squares in the leaves have crossed bars. The dark
   // semicircle above continues their spacing either side of the mullion.
   const pane = (u: number, y: number, size: number) => {
-    panel(k, u, y, back + 0.01, size + 0.075, size + 0.075, '#102d25')
-    panel(k, u, y, back + 0.019, size, size, 'glass:#20363a')
+    const clear = tavern && y < head
+    if (!clear) panel(k, u, y, back + 0.01, size + 0.075, size + 0.075, '#102d25')
+    panel(
+      k,
+      u,
+      y,
+      clear ? back - 0.034 : back + 0.019,
+      size,
+      size,
+      clear ? 'plateGlass:#a1b7be' : 'glass:#20363a'
+    )
     panel(k, u, y, back + 0.028, 0.028, size, trim)
     panel(k, u, y, back + 0.029, size, 0.028, trim)
     for (const s of [-1, 1]) k.box(u, y, back + 0.047, 0.033, size * 1.39, 0.032, trim, 0, 0, (s * Math.PI) / 4)
   }
-  panel(k, x, (low + head) / 2, back, 2.04, head - low, green)
+  const centres = [1.37, 2.62, 3.85]
+  if (tavern) {
+    // Six actual lights cut through the right pair of green leaves.
+    const lights = [-0.51, 0.51].flatMap((u) => centres.map((y) => opening(u, 0.62, y - 0.31, y + 0.31, 0.034)))
+    k.at(x, 0, back, 0, () => masonry(k, 2.04, low, head, green, lights, '#102d25'))
+  } else panel(k, x, (low + head) / 2, back, 2.04, head - low, green)
   panel(k, x, (head + 0.59) / 2, back + 0.021, 0.029, head - 0.59, '#132e24')
   for (const s of [-1, 1]) {
     const u = x + s * 0.51
-    for (const y of [1.37, 2.62, 3.85]) pane(u, y, 0.62)
+    for (const y of centres) pane(u, y, 0.62)
     pane(u, spring + 0.471, 0.7)
     k.box(x + s * 1.104, (head + 0.52) / 2, 0.045, 0.168, head - 0.52, 0.183, ashlar)
     k.box(x + s * 0.086, 1.78, back + 0.059, 0.037, 0.36, 0.058, bronze)
@@ -757,7 +772,17 @@ function regentFace(k: Kit, a: Vec2, b: Vec2, top: number, side: 'north' | 'driv
   if (side !== 'drive') {
     front(k, a, b, [low, 4.4], brick, {
       floors: [
-        { at: windows, w: 1.44, sill: 1.45, head: 3.96, look: [3, 3], over: 'arch', stone: ashlar, thin: true },
+        {
+          at: windows,
+          w: 1.44,
+          sill: 1.45,
+          head: 3.96,
+          look: [3, 3],
+          over: 'arch',
+          stone: ashlar,
+          thin: side === 'north',
+          clear: side === 'south',
+        },
       ],
     })
     rows.push([4.95, 7.53], [8.86, 10.78])
@@ -774,7 +799,8 @@ function regentFace(k: Kit, a: Vec2, b: Vec2, top: number, side: 'north' | 'driv
     lining: '#b6a284',
     trim: (l) => {
       for (const [i, x] of entries.entries()) {
-        hotelDoor(k, x, i ? '#e1ae36' : '#52998c')
+        hotelDoor(k, x, i ? '#e1ae36' : '#52998c', i === 2)
+        if (i === 2) k.at(0, 0.18, 0, 0, () => parkersTavern(k))
         if (i) doric(k, (entries[i - 1] + x) / 2, true)
       }
       for (const { x, sill, head } of sashes) hotelSash(k, x, sill, head)
@@ -873,7 +899,7 @@ function newWings(k: Kit, r: Vec2[]) {
     line = r.slice(5, 10),
     base = 0.35
   const levels: Omit<Floor, 'at' | 'w'>[] = [
-    { sill: base + 0.9, head: base + 3.4, look: [3, 4], over: 'round', stone: lime, thin },
+    { sill: base + 0.9, head: base + 3.4, look: [3, 4], over: 'round', stone: lime, clear: true },
     { sill: base + 4.6, head: base + 6.9, look: 2, thin },
     { sill: base + 8.1, head: base + 9.9, look: 2, thin },
   ]

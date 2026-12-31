@@ -1,0 +1,57 @@
+{
+  "id": "commons-152384423",
+  "url": "https://commons.wikimedia.org/wiki/File:Please_translate_-_geograph.org.uk_-_6690299.jpg",
+  "page": 152384423,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6690299"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2020-09-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "f3c6d1d4a31791919c18f3ec16d134fc970d4937ac93011bb032e2674a67139f",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/24/Please_translate_-_geograph.org.uk_-_6690299.jpg/960px-Please_translate_-_geograph.org.uk_-_6690299.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-06/jwd-hand-pulled-noodle-bar-478": {
+      "name": "JWD Hand-pulled Noodle Bar, 55–57 Regent Street",
+      "targets": [
+        "w137151176"
+      ],
+      "cameraBlock": "B600-04",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [573.402,347.943],
+        "view": [580.435,344.131],
+        "heading": 61.54158943438193,
+        "pitch": 0.043,
+        "vfov": 60.65969785035037,
+        "zoom": 1.311553738481774,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.78099994239211
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d79eaad75270a66a3b1166ef7f928b3d6d4debd953c96576bae14e9eb95589ca",
+          "elevation": 7.100999942392111,
+          "at": "2026-12-31T00:04:42.751Z"
+        },
+        {
+          "version": "after",
+          "sha256": "b17fd723276c2a3bedbe33bf6406623a015d6d44a5dd9e4a2a17104bf0d14aa8",
+          "elevation": 7.100999942392111,
+          "at": "2026-12-31T00:13:37.534Z"
+        }
+      ],
+      "review": {
+        "observation": "Ordering screens and food collection reflect the opening review. Bench seats, hanging lanterns and noodle bowls span the two shopfronts in an estimated layout. The 2020 photo predates JWD."
+      }
+    }
+  }
+}

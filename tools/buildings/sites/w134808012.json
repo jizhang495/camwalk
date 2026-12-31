@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Norfolk Street Bakery",
@@ -13,11 +14,13 @@
   ],
   "issues": [
     "The rear, the goods in the window and the yard door are estimates.",
-    "The side over the drive has fewer openings here than may exist further back, where no photograph was found."
+    "The side over the drive has fewer openings here than may exist further back, where no photograph was found.",
+    "Norfolk Street Bakery — The corner glazing, navy boards and dark awning follow the October 2026 frontage. Loaves, pastries, the coffee counter and seating are inferred."
   ],
   "lastVerified": "2026-12-25",
   "photoViews": [
     "commons-13067649#horizon/photowest",
-    "commons-163327321#horizon/photowest-support"
+    "commons-163327321#horizon/photowest-support",
+    "ref-201abb8cc2820e43#shop-windows-06/norfolk-street-bakery-556"
   ]
 }

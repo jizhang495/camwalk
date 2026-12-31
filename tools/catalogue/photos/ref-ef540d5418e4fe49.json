@@ -1,0 +1,45 @@
+{
+  "id": "ref-ef540d5418e4fe49",
+  "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=KSRiDCDXsVSSsxljsgWJNQ&heading=191&pitch=19&fov=90",
+  "views": {
+    "shop-windows-06/mill-mediterranean-coffee-spot-297": {
+      "name": "Mill Mediterranean Coffee Spot, 32 Mill Road",
+      "targets": [
+        "w135037205"
+      ],
+      "cameraBlock": "B609-07",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [1146.59,314.65],
+        "view": [1143.75,318.24],
+        "heading": 218.34704013183406,
+        "pitch": 0.025,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 11.296218558549882
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f800b5c7749f0acba81f3bb50c0c0b2a0102d29354be7ec78b8619a9021a68f8",
+          "elevation": 9.616218558549882,
+          "at": "2026-12-31T00:02:24.332Z"
+        },
+        {
+          "version": "after",
+          "sha256": "a666bbb65908441fe3f2752b935642860ad3fc465c7a76fd9f9392bae3112161",
+          "elevation": 9.616218558549882,
+          "at": "2026-12-31T00:11:47.159Z"
+        }
+      ],
+      "review": {
+        "observation": "The separate dark door and fluted green frame follow the 2026 panorama. The pastry case, coffee bar and seating are an interpretation of the café."
+      }
+    }
+  }
+}

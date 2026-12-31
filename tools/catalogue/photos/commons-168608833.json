@@ -1,0 +1,55 @@
+{
+  "id": "commons-168608833",
+  "url": "https://commons.wikimedia.org/wiki/File:Clayton_Hotel_-_geograph.org.uk_-_7836240.jpg",
+  "page": 168608833,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7836240"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2023-07-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "width": 684,
+  "height": 1024,
+  "views": {
+    "shop-windows-06/tamburlaine-restaurant-bar-557": {
+      "name": "Tamburlaine Restaurant & Bar, 27–29 Station Road",
+      "targets": [
+        "w52158647"
+      ],
+      "cameraBlock": "B690-U3",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The 2023 image of Clayton Hotel is a separate view of the frontage. It does not establish the present shop layout.",
+      "camera": {
+        "pos": [1237.755,1051.884],
+        "view": [1239.258,1043.919],
+        "heading": 10.686091932261832,
+        "pitch": 0.05,
+        "vfov": 57.65197229176575,
+        "zoom": 1.394264334602246,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 11.735122085273266
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1c6b7c2b1a78fa1d851814a8dfa38977e06c15951e3026c9483c3e7552cda513",
+          "elevation": 10.055122085273267,
+          "at": "2026-12-31T00:03:52.705Z"
+        },
+        {
+          "version": "after",
+          "sha256": "0ea53ec57b341f8ceed0c97e2f67a16a264b6c3b0e7bef97bb998d738d59de43",
+          "elevation": 10.055122085273267,
+          "at": "2026-12-31T00:12:55.941Z"
+        }
+      ],
+      "review": {
+        "observation": "The Clayton canopy, bookcases and brass desk follow the existing hotel survey. The circular bar and dining tables behind the bronze glazing are an estimated arrangement based on the hotel gallery."
+      }
+    }
+  }
+}

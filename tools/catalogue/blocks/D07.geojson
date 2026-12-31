@@ -1727,7 +1727,7 @@
     "type": "Feature",
     "id": "B517",
     "properties": {
-      "photoViews": ["commons-128019510#photo-first/p040","commons-13876689#architecture/a08","commons-13876689#architecture/a08-b","commons-13876689#architecture/a08-c"],
+      "photoViews": ["commons-128019510#photo-first/p040","commons-13876689#architecture/a08","commons-13876689#architecture/a08-b","commons-13876689#architecture/a08-c","commons-168713007#shop-windows-06/the-blue-moon-370","ref-651171ff7db6b6ca#shop-windows-06/flea-vintage-366","ref-a62454803ae485d2#shop-windows-06/zhong-hua-snacks-367","ref-f89ac33a36cdfad0#shop-windows-06/solea-365"],
       "name": "Norfolk Street",
       "category": "residential",
       "description": "Terraced rows and flats are common around Norfolk Street. Median house footprints range from 37 to 43 m² across the original blocks.",
@@ -2128,6 +2128,7 @@
     "type": "Feature",
     "id": "B535",
     "properties": {
+      "photoViews": ["ref-408be07d03fa51f0#shop-windows-06/norfolk-street-bakery-371"],
       "name": "Edward Street & Upper Gwydir Street",
       "category": "residential",
       "description": "Terraced rows are common around Edward Street. Median house footprints range from 32 to 40 m² across the original blocks.",
@@ -2357,7 +2358,7 @@
     "type": "Feature",
     "id": "B543",
     "properties": {
-      "photoViews": ["ref-134c4b1d2437ac70#shop-windows-05/tesco-express-178"],
+      "photoViews": ["ref-134c4b1d2437ac70#shop-windows-05/tesco-express-178","ref-651171ff7db6b6ca#shop-windows-06/flea-vintage-366","ref-a62454803ae485d2#shop-windows-06/zhong-hua-snacks-367","ref-f89ac33a36cdfad0#shop-windows-06/solea-365"],
       "name": "St Matthew's Primary School",
       "category": "school",
       "description": "The main school, hall and east schoolroom form a school complex with some adjoining terraces.",
@@ -2998,7 +2999,7 @@
     "type": "Feature",
     "id": "B567",
     "properties": {
-      "photoViews": ["commons-163322492#streets-m/mu07","commons-163322492#streets-m/mu07-4x"],
+      "photoViews": ["commons-163322492#streets-m/mu07","commons-163322492#streets-m/mu07-4x","ref-094ed8a6ba57cc76#shop-windows-06/rotana-big-grill-311","ref-3bac6446a02440e0#shop-windows-06/marvins-sandwiches-mill-road-303","ref-5ce179979c18d08d#shop-windows-06/the-grill-peri-peri-312","ref-fc8a445d5d98e7a6#shop-windows-06/woodgreen-charity-shop-355"],
       "name": "Anglia Ruskin University (Cambridge Campus)",
       "category": "university",
       "group": "Anglia Ruskin University",
@@ -3078,6 +3079,7 @@
     "type": "Feature",
     "id": "B570",
     "properties": {
+      "photoViews": ["commons-144706351#shop-windows-06/ohayo-sushi-344","commons-177558636#shop-windows-06/botany-foodie-254","geograph-7142969#shop-windows-06/mb-hair-studio-345","geograph-7639977#shop-windows-06/the-earl-of-beaconsfield-343"],
       "name": "Clara Rackham Street and Cavendish Road",
       "category": "residential",
       "buildings": {
@@ -3934,7 +3936,7 @@
     "type": "Feature",
     "id": "B586",
     "properties": {
-      "photoViews": ["commons-129001816#shop-windows-05/hot-numbers-coffee-391","commons-13534520#horizon/gwydir","commons-13534520#masonry/gwydir","commons-137274790#landmarks/p049","commons-137274790#landmarks/p049-1x","commons-137274790#landmarks/p049-4x","commons-137274790#landmarks/p049-display","commons-137274790#photo-first/p049","commons-151156772#shop-windows-05/international-food-store-334","commons-152690578#shop-windows-05/cam-cycles-332","commons-152690578#shop-windows-05/hungarian-soul-333","commons-152690590#shop-windows-05/bacchanalia-331","commons-152690590#shop-windows-05/hungrill-330","commons-152690618#shop-windows-05/mazah-at-eighty-six-329","commons-152690698#shop-windows-05/rubiaceae-coffee-328","commons-152690698#shop-windows-05/small-green-327","commons-152690722#shop-windows-05/sainsburys-local-326","commons-152690905#shop-windows-05/layali-beirut-324","commons-152690948#shop-windows-05/pieros-hairdressing-323","commons-157510589#shop-windows-05/bedouin-335","commons-158389731#shop-windows-05/the-cambridge-blue-386","commons-191925149#shop-windows-05/the-alexandra-arms-390","geograph-664222#pilot/gw-shop","ref-008f0649058a73a2#shop-windows-05/the-hive-392","ref-21f3352b18c7240d#shop-windows-05/cambs-antiques-centre-393","ref-752ffa7f6abc88ed#pilot/gw-04","ref-e57c2fc711905bcb#shop-windows-05/dz-barber-studio-325","ref-e8348abe6e6005fa#pilot/gw-02"],
+      "photoViews": ["commons-129001816#shop-windows-05/hot-numbers-coffee-391","commons-13534520#horizon/gwydir","commons-13534520#masonry/gwydir","commons-137274790#landmarks/p049","commons-137274790#landmarks/p049-1x","commons-137274790#landmarks/p049-4x","commons-137274790#landmarks/p049-display","commons-137274790#photo-first/p049","commons-151156772#shop-windows-05/international-food-store-334","commons-152690578#shop-windows-05/cam-cycles-332","commons-152690578#shop-windows-05/hungarian-soul-333","commons-152690590#shop-windows-05/bacchanalia-331","commons-152690590#shop-windows-05/hungrill-330","commons-152690618#shop-windows-05/mazah-at-eighty-six-329","commons-152690698#shop-windows-05/rubiaceae-coffee-328","commons-152690698#shop-windows-05/small-green-327","commons-152690722#shop-windows-05/sainsburys-local-326","commons-152690905#shop-windows-05/layali-beirut-324","commons-152690948#shop-windows-05/pieros-hairdressing-323","commons-157510589#shop-windows-05/bedouin-335","commons-158389731#shop-windows-05/the-cambridge-blue-386","commons-191925149#shop-windows-05/the-alexandra-arms-390","geograph-664222#pilot/gw-shop","ref-008f0649058a73a2#shop-windows-05/the-hive-392","ref-21f3352b18c7240d#shop-windows-05/cambs-antiques-centre-393","ref-408be07d03fa51f0#shop-windows-06/norfolk-street-bakery-371","ref-752ffa7f6abc88ed#pilot/gw-04","ref-a0646dca31c72317#shop-windows-06/cantab-millennium-360","ref-e57c2fc711905bcb#shop-windows-05/dz-barber-studio-325","ref-e8348abe6e6005fa#pilot/gw-02"],
       "name": "Gwydir Street · Ditchburn Place",
       "category": "residential",
       "description": "Terraces on Gwydir and Norfolk streets surround the Enterprise Centre. Check the workshop and Mill Road frontages.",
@@ -4154,7 +4156,7 @@
     "type": "Feature",
     "id": "B598",
     "properties": {
-      "photoViews": ["commons-151157248#shop-windows-05/mr-taco-321","commons-151157248#streets-n/nu05","commons-151157248#streets-n/nu05-4x","commons-152690948#shop-windows-05/carlos-bbq-322"],
+      "photoViews": ["commons-151157248#shop-windows-05/mr-taco-321","commons-151157248#shop-windows-06/spring-restaurant-320","commons-151157248#streets-n/nu05","commons-151157248#streets-n/nu05-4x","commons-152690948#shop-windows-05/carlos-bbq-322"],
       "name": "Perowne Street · Mill Road",
       "category": "residential",
       "buildings": {
@@ -4644,7 +4646,7 @@
     "type": "Feature",
     "id": "B606",
     "properties": {
-      "photoViews": ["commons-129001816#shop-windows-05/hot-numbers-coffee-391","commons-168713868#shop-windows-05/the-kingston-arms-387-ref","ref-d334f672cd0f4e72#shop-windows-05/the-kingston-arms-387"],
+      "photoViews": ["commons-129001816#shop-windows-05/hot-numbers-coffee-391","commons-141891140#shop-windows-06/cho-mee-341","commons-168713868#shop-windows-05/the-kingston-arms-387-ref","ref-d334f672cd0f4e72#shop-windows-05/the-kingston-arms-387"],
       "name": "Kingston Street · Mill Road",
       "category": "residential",
       "buildings": {
@@ -5119,7 +5121,7 @@
     "type": "Feature",
     "id": "B631",
     "properties": {
-      "photoViews": ["ref-fd8631e165588bed#shop-windows/monarch"],
+      "photoViews": ["commons-149281238#shop-windows-06/hilarys-348","commons-151097932#shop-windows-06/black-cat-cafe-236","commons-151097932#shop-windows-06/halls-of-cambridge-238","commons-151097932#shop-windows-06/the-barber-shop-239","commons-154713979#shop-windows-06/cafe-blue-sage-265","commons-154713979#shop-windows-06/notun-bangla-bazar-263","commons-154890777#shop-windows-06/blds-270","commons-154890777#shop-windows-06/limoncello-271","commons-156954154#shop-windows-06/tradizioni-244","commons-158594898#shop-windows-06/gregs-cycles-260","commons-164651315#shop-windows-06/zidans-piri-piri-272","commons-177518588#shop-windows-06/tanning-world-245","commons-177519553#shop-windows-06/bamboo-hairdressing-267","commons-177519553#shop-windows-06/himalaya-268","commons-177519553#shop-windows-06/the-old-chemist-shop-antiques-centre-269","commons-177558618#shop-windows-06/eclipse-bakery-262","commons-177558618#shop-windows-06/rspca-bookshop-261","commons-184517983#shop-windows-06/cut-price-carpets-347","commons-184517983#shop-windows-06/life-on-a-bike-346","ref-fd8631e165588bed#shop-windows/monarch"],
       "name": "Sedgwick Street near Cavendish Road",
       "category": "residential",
       "description": "Terraced rows are common around Sedgwick Street. Median house footprints range from 36 to 47 m² across the original blocks.",
@@ -5232,7 +5234,7 @@
     "type": "Feature",
     "id": "B637",
     "properties": {
-      "photoViews": ["commons-13509284#architecture/a11","commons-13509284#shop-windows-05/the-empress-525"],
+      "photoViews": ["commons-131428494#shop-windows-06/acupuncture-and-herbs-291","commons-131428494#shop-windows-06/romsey-town-post-office-292","commons-132189935#shop-windows-06/arthur-rank-hospice-charity-shop-284","commons-132189935#shop-windows-06/ecigwizard-286","commons-13509284#architecture/a11","commons-13509284#shop-windows-05/the-empress-525","commons-151431423#shop-windows-06/co-op-349","commons-151431423#shop-windows-06/mill-road-pharmacy-350","commons-165471210#shop-windows-06/londis-283","commons-177519533#shop-windows-06/jays-traditional-fish-n-chips-288","commons-177519533#shop-windows-06/liutaio-music-cafe-285","commons-177519533#shop-windows-06/natural-health-thai-oriental-287","commons-177519533#shop-windows-06/takeaway-289","ref-046a04e4c55899ca#shop-windows-06/st-philips-community-lounge-351"],
       "name": "Thoday Street · Catharine Street",
       "category": "residential",
       "buildings": {
@@ -5285,7 +5287,7 @@
     "type": "Feature",
     "id": "B640",
     "properties": {
-      "photoViews": ["commons-200241890#streets-m/mu08","commons-200241890#streets-m/mu08-4x","geograph-7830706#shop-windows/salon-262"],
+      "photoViews": ["commons-159457222#shop-windows-06/cafe-imperfect-impact-353","commons-177519494#shop-windows-06/coral-290","commons-177564475#shop-windows-06/cycle-king-352","commons-200241890#shop-windows-06/romsey-supermarket-294","commons-200241890#streets-m/mu08","commons-200241890#streets-m/mu08-4x","geograph-7830706#shop-windows/salon-262"],
       "name": "Ross Street near Mill Road",
       "category": "residential",
       "description": "Terraced rows are common around Ross Street. Median house footprints range from 42 to 48 m² across the original blocks.",
@@ -5482,6 +5484,7 @@
     "type": "Feature",
     "id": "B646",
     "properties": {
+      "photoViews": ["ref-6b4b690d5cf89bb6#shop-windows-06/the-brook-310"],
       "name": "Brooks Road · Seymour Street",
       "category": "residential",
       "buildings": {
@@ -5610,6 +5613,7 @@
     "type": "Feature",
     "id": "B652",
     "properties": {
+      "photoViews": ["geograph-6938867#shop-windows-06/one-stop-356","geograph-776689#shop-windows-06/mill-road-mini-market-309"],
       "name": "Brookfields Hospital",
       "category": "residential",
       "buildings": {

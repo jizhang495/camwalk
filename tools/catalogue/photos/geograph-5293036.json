@@ -1,0 +1,87 @@
+{
+  "id": "geograph-5293036",
+  "url": "https://www.geograph.org.uk/photo/5293036",
+  "photographer": "Mr Addlepated",
+  "date": "2017-02-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "views": {
+    "shop-windows-06/jo-malone-london-143": {
+      "name": "Jo Malone London, 14 Rose Crescent",
+      "targets": [
+        "w137017433"
+      ],
+      "cameraBlock": "B495",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "An oblique view along Rose Crescent in February 2017. The street photograph does not verify the present tenant or interior.",
+      "camera": {
+        "pos": [97.94,-220.14],
+        "view": [94.15,-219.13],
+        "heading": 255.07799254086368,
+        "pitch": 0.02,
+        "vfov": 65.4802364505289,
+        "zoom": 1.1933957440239564,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.817000045776367
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a3ec154c3bab6bf142e024711ab9bef090d79524caf8d3d56f9336956ae28ffb",
+          "elevation": 4.137000045776367,
+          "at": "2026-12-31T00:05:15.710Z"
+        },
+        {
+          "version": "after",
+          "sha256": "8f6de1c7c64dc6bff937e788dafdb7eece336644dd2752379ce8ed99fd35f65a",
+          "elevation": 4.137000045776367,
+          "at": "2026-12-31T00:14:00.652Z"
+        }
+      ],
+      "review": {
+        "observation": "The street reference covers Rose Crescent. The black frames and ivory lettering carry through to the display. Ribboned boxes, colognes and a tester table are estimates."
+      }
+    },
+    "shop-windows-06/loccitane-144": {
+      "name": "L'Occitane, 13 Rose Crescent",
+      "targets": [
+        "w137017433"
+      ],
+      "cameraBlock": "B495",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "An oblique view along Rose Crescent in February 2017. The street photograph does not verify the present tenant or interior.",
+      "camera": {
+        "pos": [99.69,-214.38],
+        "view": [95.76,-213.32],
+        "heading": 254.90537325677678,
+        "pitch": 0.02,
+        "vfov": 63.96381588969621,
+        "zoom": 1.2288431423613018,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.796812468767166
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ecfc8932e2b68df8b973385c8106d52a148440d6131acd186a321048aa28cceb",
+          "elevation": 4.116812468767166,
+          "at": "2026-12-31T00:05:14.795Z"
+        },
+        {
+          "version": "after",
+          "sha256": "f7848233afac769115837676569a57052919580acd743e6f2e4d1eec0d52c05a",
+          "elevation": 4.116812468767166,
+          "at": "2026-12-31T00:13:59.808Z"
+        }
+      ],
+      "review": {
+        "observation": "The street reference covers Rose Crescent. The left window retains its large amber flacon and folded golden rays. The hand creams, bottles, lavender and shelving beyond the glass are estimates."
+      }
+    }
+  }
+}

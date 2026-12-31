@@ -1,7 +1,8 @@
 import type { Kit } from '../kit'
 import { vinyl } from '../regional/millLettering'
 import { ellipse, jamb, panel, quad } from '../regional/millPanels'
-import { black, glazedDoor, pendant, room, surround, windmillShop } from '../regional/millWindmillRow'
+import { black, glazedDoor, pendant, surround, windmillShop } from '../regional/millWindmillRow'
+import { bistro, lining } from './displayJoinery'
 import type { BuildingDetail } from './types'
 
 // Simon Tompkins, 2 February 2024. The dark paired casements each have
@@ -163,8 +164,13 @@ function poster(k: Kit, x: number, i: number) {
 
 // Both February 2024 photographs show the orange diamond mesh beneath
 // the counter. The end is visible through the door, back from the sill.
-function counter(k: Kit, door: number) {
-  const x = door - 0.332
+function counter(k: Kit) {
+  const x = 0
+  k.box(0, 0.61, -1.718, 0.781, 1.22, 3.5, '#282126')
+  k.box(0, 1.245, -1.689, 0.849, 0.063, 3.471, coal)
+  k.box(0.396, 0.791, -1.716, 0.015, 0.791, 3.383, '#ad4822')
+  for (let i = 0; i < 9; i++) k.box(0.411, 0.79, -0.18 - i * 0.38, 0.018, 0.793, 0.033, '#f98d42')
+  k.box(0.209, 1.397, -0.046, 0.222, 0.227, 0.166, black)
   quad(
     k,
     [x - 0.396, 0.407, 0.032],
@@ -176,12 +182,10 @@ function counter(k: Kit, door: number) {
   panel(k, x, 0.834, 0.036, 0.782, 0.808, '#282126')
   panel(k, x, 0.883, 0.04, 0.786, 0.71, '#ec6829')
   panel(k, x, 0.883, 0.044, 0.739, 0.661, '#742d1d')
-  // The left portion falls behind the offer board and the door jamb.
-  // Clip each diagonal at the frame and keep both rows behind the glass.
+  // Clip each diagonal at the lip of the orange frame.
   for (const s of [-1, 1]) {
     const z = 0.05 + s * 0.002
-    // The stall riser hides the lowest two descending strips.
-    for (let i = s < 0 ? -9 : -11; i <= 11; i++) {
+    for (let i = -11; i <= 11; i++) {
       const y = 0.884 + i * 0.046
       const a = Math.max(-0.37, (0.553 - y) * 2),
         b = Math.min(0.37, (1.213 - y) * 2),
@@ -198,11 +202,48 @@ function counter(k: Kit, door: number) {
   panel(k, x + 0.209, 1.466, 0.049, 0.192, 0.106, '#9ad7ea')
 }
 
+// Continue the window-end lattice counter alongside the aisle. The grill
+// hood, heat lamps, sauce bottles and rear tables are estimated.
+function periPeri(k: Kit, w: number, door: number) {
+  lining(k, w, 2.84, 6.32, '#b3957e', '#423b39')
+  k.at(door - 1.401, 0, -0.812, 0, () => {
+    counter(k)
+    for (const [i, sauce] of ['#dd7522', '#b52d24', '#efa934', '#9e3524'].entries()) {
+      const u = -0.276 + 0.118 * i
+      k.cyl(u, 1.385, -0.38, 0.042, 0.045, 0.217, sauce, 8)
+      k.cyl(u, 1.527, -0.38, 0.009, 0.036, 0.067, '#f7dbae', 6)
+    }
+    for (let i = 0; i < 5; i++)
+      k.box(-0.049, 1.314 + 0.066 * i, -1.063, 0.385, 0.063, 0.356, i % 2 ? '#e6c38d' : '#b24b24')
+  })
+  k.at(-w / 2 + 0.513, 0, -2.347, Math.PI / 2, () => {
+    k.box(0, 0.493, 0, 2.945, 0.986, 0.707, 'metal:#716d69')
+    k.box(0, 1.056, 0, 2.862, 0.144, 0.677, '#2f2927')
+    k.box(0, 1.557, -0.368, 2.95, 1.129, 0.074, 'metal:#bcb9ad')
+    k.box(0, 2.195, 0, 3.086, 0.239, 0.843, 'metal:#93918a')
+    k.box(0, 2.568, -0.114, 2.61, 0.509, 0.58, '#595351')
+    k.box(0, 2.053, 0.302, 2.674, 0.044, 0.094, 'light:#ffd595')
+    for (let i = -3; i <= 3; i++) {
+      k.box(i * 0.356, 1.178, 0.024, 0.294, 0.092, 0.336, 'metal:#a8a391')
+      k.ball(i * 0.356, 1.234, 0.024, 0.13, 0.066, 0.143, i % 2 ? '#b15828' : '#dc7c30')
+    }
+  })
+  for (const x of [-1.166, 1.166]) k.at(x, 0, -5.372, 0, () => bistro(k, '#bc8861', '#8b332c'))
+  for (let i = -2; i <= 2; i++) {
+    const u = i * 0.865
+    k.box(u, 1.784, -6.247, 0.846, 0.99, 0.052, '#38211e')
+    ellipse(k, u, 1.881, -6.212, 0.293, 0.221, '#bd5b31')
+    ellipse(k, u, 1.948, -6.205, 0.246, 0.132, gold)
+    panel(k, u, 1.447, -6.205, 0.481, 0.044, '#f4d6ae')
+  }
+}
+
 const model: BuildingDetail = {
   id: 'w135033204',
   name: 'The Grill Peri Peri',
   aliases: ['52 Mill Road', 'Peri Peri - The Grill'],
   view: [1225.59, 355.44, 1222.8, 363.9, 3.5],
+  shopOpenings: [{ from: [1225.1, 365.3], to: [1220.5, 362.5], span: [0.039, 0.961], head: 2.73 }],
   ...windmillShop([1225.1, 365.3], 'brick:#ffd9a9', 6.428, (k, w) => {
     k.box(0, 6.414, 0.026, w, 0.103, 0.178, '#7c7063')
     for (const s of [-1, 1]) casement(k, s * 1.044 - 0.112)
@@ -215,9 +256,7 @@ const model: BuildingDetail = {
     lettering(k, w)
     blade(k, w / 2 - 0.291)
     passage(k, w)
-    // Frame the bright service aisle in the shared interior panorama.
-    room(k, 0.0268, w - 2 * pier + 0.087, 2.764, 'cafeWindow:#e9dfda')
-    counter(k, door)
+    k.at(0, 0.044, 0.04, 0, () => periPeri(k, w - 2 * pier + 0.046, door))
     glazedDoor(k, door, 1.05, coal, -1, 0.239)
     panel(k, door, 0.139, 0.167, 0.369, 0.088, '#b9a277')
     panel(k, door, 1.753, 0.108, 0.351, 0.511, '#d96433')
@@ -235,11 +274,16 @@ const model: BuildingDetail = {
       panel(k, x, 0.438, 0.172, pane - 0.144, 0.459, coal)
       panel(k, x, 0.652, 0.181, pane - 0.145, 0.032, black)
       if (i > 0) {
-        for (const s of [-1, 1]) pendant(k, x + s * 0.244, 2.398 + 0.061 * s)
+        k.at(0, 0, -0.512, 0, () => {
+          for (const s of [-1, 1]) pendant(k, x + s * 0.244, 2.398 + 0.061 * s)
+        })
         poster(k, x - (i === 3 ? 0.068 : 0), i)
       } else {
-        panel(k, x, 1.796, 0.059, pane - 0.014, 1.875, 'plaster:#50734d')
-        k.sign(x, 1.978, 0.091, pane - 0.196, 0.361, 'Happy Eats', 'transparent', '#ff9bb4', 0, script)
+        // Suspend the green sign behind the glass with a gap over the
+        // smaller offer notice, looking through to the prep area.
+        for (const side of [-1, 1]) k.box(x + side * 0.283, 2.542, -0.278, 0.012, 0.68, 0.012, coal)
+        k.box(x, 1.978, -0.278, pane - 0.064, 0.477, 0.067, 'plaster:#50734d')
+        k.sign(x, 1.978, -0.237, pane - 0.196, 0.361, 'Happy Eats', 'transparent', '#ff9bb4', 0, script)
         panel(k, x + 0.125, 1.163, 0.117, 0.431, 0.591, black)
         ellipse(k, x + 0.125, 1.18, 0.123, 0.149, 0.143, '#7b4064')
         panel(k, x + 0.125, 1.362, 0.121, 0.342, 0.031, gold)

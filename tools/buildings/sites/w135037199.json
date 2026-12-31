@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Amnesty Bookshop",
@@ -10,7 +11,8 @@
   "issues": [
     "https://www.geograph.org.uk/photo/6713959 shows the full elevation in December 2020. The 2014 traders’ association image of Books for Amnesty at No. 46 is a different premises.",
     "April 2026 Street View at https://www.google.com/maps/@?api=1&map_action=pano&pano=kDKgX2K48oLrqacfi1PbGA&heading=213&pitch=11 shows the yellow left panel, white lettering and candle at the right. Glazing divisions follow the clearer frontal photograph from Amnesty. Later changes are uncertain.",
-    "The window display, book jackets, prints, notices and candle motif are simplified. The entrance depth, upper brickwork, roof pitch and rear windows are estimates."
+    "The window display, book jackets, prints, notices and candle motif are simplified. The entrance depth, upper brickwork, roof pitch and rear windows are estimates.",
+    "Amnesty Bookshop — The yellow blind, notices, two rows of book jackets and large prints follow the charity’s shop photograph. The rear bookcases, display islands and checkout are inferred."
   ],
   "lastVerified": "2026-12-18"
 }

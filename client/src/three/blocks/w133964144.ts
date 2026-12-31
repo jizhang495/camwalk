@@ -5,6 +5,10 @@ import { beam, plane } from '../regional/conduitShell'
 import { black, gable, leanTo, patch } from '../regional/geldartParts'
 import { along, sheet, walls, type P3 } from '../regional/placeParts'
 import { pierced } from '../regional/stEdmundsHomes'
+import { panel } from '../wallPanel'
+import { bistro, counter } from './displayJoinery'
+import { backBar } from './regentShopRooms'
+import { framedPrint } from './shopDisplays'
 import type { BuildingDetail } from './types'
 
 // The Earl of Beaconsfield, 133 Mill Road, at the corner of Great Eastern Street.
@@ -27,7 +31,8 @@ const brick = 'brick:#8f8a90',
   board = 'matte:#1c2529',
   gilt = '#d9bd79',
   lead = 'metal:#7c8080',
-  pane = 'glass:#333c45'
+  pane = 'glass:#333c45',
+  plate = 'plateGlass:#a1b7be'
 const eaves = 6.35,
   slope = 1.11,
   over = 0.35,
@@ -35,12 +40,14 @@ const eaves = 6.35,
   /** Where the brick begins. A fascia hides this joint towards the junction. */
   joint = 2.95
 
-type Pane = { x: number; sill: number; w: number; h: number; lights: number; post: string }
+type Pane = { x: number; sill: number; w: number; h: number; lights: number; post: string; clear?: boolean }
 /** Leaded casements side by side. */
-function leaded(k: Kit, { x, sill, w, h, lights, post }: Pane, z = -0.1) {
+function leaded(k: Kit, { x, sill, w, h, lights, post, clear }: Pane, z = -0.1) {
   const y = sill + h / 2,
     bay = w / lights
-  k.box(x, y, z, w, h, 0.02, pane)
+  // The high service light at the yard end of Great Eastern Street is screened.
+  if (clear) panel(k, x, y, z, w, h, plate)
+  else k.box(x, y, z, w, h, 0.02, pane)
   for (let i = 0; i <= lights; i++)
     k.box(x + i * bay - w / 2, y, z + 0.045, i % lights ? 0.1 : 0.05, h, 0.08, post)
   for (const s of [-1, 1]) k.box(x, y + s * (h / 2 - 0.025), z + 0.04, w, 0.05, 0.07, post)
@@ -160,7 +167,7 @@ function dormer(k: Kit) {
     high = 8.72
   const depth = (y: number) => -(y - eaves) / slope
   k.box(0, 7.62, front - 0.05, 1.488, 1.06, 0.1, ivory)
-  leaded(k, { x: 0, sill: 7.24, w: 1.24, h: 0.82, lights: 2, post: ivory }, front + 0.01)
+  leaded(k, { x: 0, sill: 7.24, w: 1.24, h: 0.82, lights: 2, post: ivory, clear: true }, front + 0.01)
   k.box(0, 7.16, front + 0.05, 1.6, 0.1, 0.2, ivory)
   for (const s of [-1, 1]) {
     const cheek: P3[] = [
@@ -252,11 +259,64 @@ function eave(k: Kit, a: Vec2, b: Vec2) {
   })
 }
 
+// The taproom shares three aspects. Keep the corner open from the Mill
+// Road booths to Great Eastern Street, with the bar across the back.
+function taproom(k: Kit) {
+  const oak = '#613a27',
+    brass = 'metal:#bc955d'
+  k.box(-0.969, 1.355, -5.576, 7.768, 2.71, 0.073, '#865844')
+  k.box(-0.94, 0.499, -5.527, 7.756, 0.998, 0.044, oak)
+  k.box(2.881, 1.35, -2.778, 0.061, 2.7, 5.556, '#ad8964')
+  k.box(2.84, 0.49, -2.778, 0.076, 0.98, 5.556, oak)
+  k.at(2.826, 1.685, -2.365, -Math.PI / 2, () => framedPrint(k, 0, 0, 0, 1.345, 0.9, 2))
+  k.at(-0.76, 0, -5.369, 0, () => backBar(k, 3.27, oak))
+  k.at(-0.767, 0, -3.971, 0, () => counter(k, 4.045, oak, '#a36f3e'))
+  k.rod(-2.746, 0.16, -3.542, 1.208, 0.16, -3.542, 0.022, brass)
+  for (const x of [-2.603, -0.767, 1.069]) k.rod(x, 0.16, -3.542, x, 0.16, -3.702, 0.02, brass, 6)
+  for (let i = 0; i < 4; i++) {
+    const x = -2.017 + 0.374 * i
+    k.cyl(x, 1.045, -3.91, 0.035, 0.05, 0.21, brass, 7)
+    k.cyl(x, 1.3, -3.91, 0.033, 0.021, 0.311, i % 2 ? '#302620' : ivory, 7)
+    k.cyl(x, 1.206, -3.867, 0.093, 0.093, 0.038, brass, 10, Math.PI / 2)
+    k.cyl(x, 1.206, -3.845, 0.073, 0.073, 0.011, ['#a74028', '#446754', ivory, '#a1772f'][i], 10, Math.PI / 2)
+    k.cyl(x, 1.47, -3.91, 0.042, 0.038, 0.04, brass, 7)
+  }
+  for (const x of [-2.224, -1.265, -0.309]) {
+    k.cyl(x, 0.323, -3.124, 0.059, 0.106, 0.646, oak, 8)
+    k.cyl(x, 0.675, -3.124, 0.221, 0.219, 0.091, '#69312a', 10)
+    k.cyl(x, 0.043, -3.124, 0.163, 0.218, 0.086, black, 8)
+  }
+  k.box(-1.19, 0.234, -0.452, 2.77, 0.468, 0.58, '#723631')
+  k.box(-1.19, 0.706, -0.132, 2.77, 0.633, 0.136, '#652d28')
+  k.at(-1.19, 0, -1.247, 0, () => bistro(k, oak, '#7a392f'))
+  k.at(-3.88, 0, -3.01, Math.PI / 2, () => bistro(k, oak, '#355346'))
+  for (const [x, z] of [
+    [-3.881, -3.01],
+    [-1.192, -1.247],
+    [-1.582, -3.971],
+    [0.538, -3.971],
+  ]) {
+    k.box(x, 2.433, z, 0.018, 0.555, 0.018, brass)
+    k.cyl(x, 2.065, z, 0.064, 0.229, 0.184, '#435142', 10)
+    k.cyl(x, 1.965, z, 0.219, 0.219, 0.022, 'light:#ffcb80', 10)
+  }
+  k.box(1.636, 1.642, -5.465, 1.187, 1.18, 0.086, oak)
+  panel(k, 1.636, 1.642, -5.416, 1.092, 1.083, board)
+  k.sign(1.636, 1.996, -5.411, 0.96, 0.209, 'REAL ALES', '#1c2529', ivory, 0, text)
+  for (let i = 0; i < 4; i++) {
+    panel(k, 1.484, 1.765 - i * 0.152, -5.41, i % 2 ? 0.59 : 0.485, 0.023, ivory)
+    panel(k, 1.961, 1.765 - i * 0.152, -5.41, 0.145, 0.022, gilt)
+  }
+}
+
 /** Mill Road front, from the chamfer to No. 135. */
 function millRoad(k: Kit, w: number, base: number) {
+  k.at(0, 0.21, 0, 0, () => taproom(k))
   const l = -w / 2,
     door = 1.85
-  part(k, [l, 1.1], [base, joint], white, [{ x: -0.9, sill: 1.25, w: 2.2, h: 1.35, lights: 4, post: ivory }])
+  part(k, [l, 1.1], [base, joint], white, [
+    { x: -0.9, sill: 1.25, w: 2.2, h: 1.35, lights: 4, post: ivory, clear: true },
+  ])
   part(
     k,
     [1.1, w / 2],
@@ -282,10 +342,15 @@ function millRoad(k: Kit, w: number, base: number) {
     [door + 0.6, w / 2],
   ])
   // Deep doorway with panelled leaves at the back
-  k.box(door, 1.42, -0.58, 1.15, 2.46, 0.05, '#15171a')
+  k.box(door, 2.525, -0.58, 1.15, 0.25, 0.05, '#15171a')
   for (const s of [-1, 1]) {
-    k.box(door + s * 0.27, 1.3, -0.54, 0.48, 2.2, 0.05, '#22262a')
-    k.box(door + s * 0.27, 1.75, -0.51, 0.3, 0.8, 0.02, pane)
+    const x = door + s * 0.27
+    k.box(x, 0.775, -0.54, 0.54, 1.15, 0.05, '#22262a')
+    k.box(x, 2.275, -0.54, 0.54, 0.25, 0.05, '#22262a')
+    for (const t of [-1, 1]) k.box(x + t * 0.21, 1.75, -0.54, 0.12, 0.8, 0.05, '#22262a')
+    panel(k, x, 1.75, -0.54, 0.3, 0.8, plate)
+    k.box(door + s * 0.555, 1.3, -0.57, 0.04, 2.2, 0.08, '#15171a')
+    k.box(door + s * 0.094, 1.225, -0.479, 0.044, 0.225, 0.076, 'metal:#be9658')
     k.box(door + s * 0.615, 1.42, 0.02, 0.09, 2.5, 0.12, tar)
   }
   k.box(door, 2.72, 0.02, 1.32, 0.14, 0.12, tar)
@@ -310,7 +375,7 @@ function millRoad(k: Kit, w: number, base: number) {
 /** The corner cut off at the junction, with the figure. */
 function chamfer(k: Kit, w: number, base: number) {
   part(k, [-w / 2, w / 2], [base, joint], white, [
-    { x: 0, sill: 1.25, w: 1.15, h: 1.35, lights: 2, post: ivory },
+    { x: 0, sill: 1.25, w: 1.15, h: 1.35, lights: 2, post: ivory, clear: true },
   ])
   part(k, [-w / 2, w / 2], [joint, eaves], brick, [])
   dress(k, [[0, 1.25, 1.15]], [])
@@ -330,7 +395,7 @@ function sideStreet(k: Kit, w: number, base: number) {
     { x: -3.9, sill: 0.05, w: 0.95, h: 2.2, lights: 0, post: '' },
     { x: -2.5, sill: 0.05, w: 0.95, h: 2.2, lights: 0, post: '' },
     { x: -1.2, sill: 1.85, w: 0.5, h: 0.65, lights: 1, post: ivory },
-    { x: 4.75, sill: 1.2, w: 1.1, h: 1.35, lights: 2, post: ivory },
+    { x: 4.75, sill: 1.2, w: 1.1, h: 1.35, lights: 2, post: ivory, clear: true },
   ])
   part(k, [-r, r], [joint, eaves], brick, first)
   dress(
@@ -376,7 +441,11 @@ const model: BuildingDetail = {
   roofRise: 0,
   mass(k, site) {
     if (site.points.length !== 7) return false
-    const [A, B, , , , F, G] = site.points
+    const [A, B, C, , , F, G] = site.points
+    const side: Vec2 = [G[0] + (F[0] - G[0]) / 3, G[1] + (F[1] - G[1]) / 3]
+    const floor = (y: number) => [A, B, C, side, G].map(([x, z]): P3 => [x, y, z])
+    sheet(k, floor(0.21), 'weatheredOak:#835839')
+    sheet(k, floor(2.92).reverse(), '#dfc7a1')
     walls(k, site, eaves, ({ w }, base, i) => {
       if (i === 0) return millRoad(k, w, base)
       if (i === 5) return sideStreet(k, w, base)

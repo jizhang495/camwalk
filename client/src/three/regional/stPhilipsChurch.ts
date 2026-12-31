@@ -1,4 +1,7 @@
 import type { Vec2 } from '../../geo'
+import { bistro, counter } from '../blocks/displayJoinery'
+import { cornerRoom, pendant, settle } from '../blocks/petersfieldBars'
+import { planter } from './millTenisonDisplays'
 import { later, type Kit } from '../kit'
 import { buttress as stoneButtress, gable as coping, strip } from './barnabasChurch'
 import { coat, flat } from './homeFinish'
@@ -25,7 +28,7 @@ import {
   type Gap,
 } from './romseyLandmarkParts'
 import { annexe, buttress, cafe, church, nave, porch, transepts } from './romseyLandmarksPlan'
-import { gutter, lid, pipe } from './romseyShopParts'
+import { gutter, lid, pipe, plate } from './romseyShopParts'
 
 // St Philip's Church on the corner of Mill Road and Thoday Street. The nave, porch and transepts are
 // of 1889 to 1891, the café and lobby before them and the rooms to the west of 2011 and 2012.
@@ -719,7 +722,7 @@ function centre(k: Kit) {
     speckle(k, [0, w], [0, 0.6], [], 23)
     course(k, [0, w], 0.6, 0.075, red)
     k.box(w / 2, 0.71, -0.02, w, 0.06, 0.2, brown)
-    k.box(w / 2, (0.74 + head) / 2, -0.1, w, head - 0.74, 0.03, 'glass:#4d565a')
+    k.box(w / 2, (0.74 + head) / 2, -0.1, w, head - 0.74, 0.01, plate)
     for (let i = 0; i <= bays * 2; i++) {
       const x = Math.min(w - 0.04, Math.max(0.04, (i / (bays * 2)) * w)),
         wide = i % 2 ? 0.05 : 0.09
@@ -803,7 +806,7 @@ function centre(k: Kit) {
   // Lobby: a glazed corner, then the doors.
   const frame = (a: Vec2, b: Vec2, foot0: number, posts: number[], rails: number[]) =>
     wall(k, a, b, { foot, top: foot0, coat: pale }, (w) => {
-      k.box(w / 2, (foot0 + head) / 2, -0.06, w, head - foot0, 0.02, 'glass:#4d565a')
+      k.box(w / 2, (foot0 + head) / 2, -0.06, w, head - foot0, 0.01, plate)
       for (const x of posts)
         k.box(
           Math.min(w - 0.035, Math.max(0.035, x * w)),
@@ -819,6 +822,74 @@ function centre(k: Kit) {
   frame([r, -lobby.front], [lobby.to, -lobby.front], 0.7, [0, 1], [0.73, 1.35, 1.95, head - 0.03])
   frame([lobby.to, -lobby.front], [lobby.to, -door.front], 0.7, [0, 1], [0.73, 1.35, 1.95, head - 0.03])
   const level = k.scope === 'building' ? 0 : 0.14
+  // The deep part of the lounge is west of the nave wall. The
+  // stepped entrance and servery occupy the shallower strip in front.
+  k.at(0, level, 0, 0, () => {
+    const ceiling = head - level
+    cornerRoom(
+      k,
+      [
+        [west + 0.09, glass - 0.05],
+        [l + 0.05, glass - 0.05],
+        [l + 0.05, gable.front - 0.05],
+        [r - 0.06, gable.front - 0.05],
+        [r - 0.06, lobby.front - 0.03],
+        [lobby.to - 0.03, lobby.front - 0.03],
+        [lobby.to - 0.03, door.front - 0.03],
+        [door.to - 0.04, door.front - 0.03],
+        [door.to - 0.04, 0.09],
+        [-0.08, 0.09],
+        [-0.08, -3.84],
+        [west + 0.09, -3.84],
+      ],
+      7,
+      ceiling,
+      '#e2d6b9',
+      '#ac926b'
+    )
+    const oak = '#a7794e'
+    k.at(-3.38, 0, -3.75, 0, () => settle(k, 3.63, '#556b76'))
+    for (const x of [-4.61, -2.29, 0.05]) {
+      k.at(x, 0, 1.17, -0.1, () => bistro(k, oak, x < -3 ? '#6a8090' : '#aa5843'))
+      pendant(k, x, 1.17, ceiling, '#b29055')
+      planter(k, x - 0.13, 0.75, 1.15, 0.064, 3)
+    }
+    k.at(-1.68, 0, -1.73, 0.24, () => bistro(k, oak, '#6a8090'))
+    k.at(-4.02, 0, -1.78, 0, () => counter(k, 2.5, '#7c8674', oak))
+    // Steel tea urn with black handles, spigot and a line of mugs.
+    k.cyl(-4.83, 1.176, -1.76, 0.154, 0.156, 0.47, 'metal:#c2c2bc', 10)
+    k.cyl(-4.83, 1.432, -1.76, 0.117, 0.163, 0.044, brown, 10)
+    k.box(-4.83, 1.093, -1.58, 0.038, 0.063, 0.104, brown)
+    for (const s of [-1, 1]) k.box(-4.83 + s * 0.17, 1.33, -1.76, 0.066, 0.06, 0.105, brown)
+    for (let i = 0; i < 4; i++) {
+      const x = -4.51 + i * 0.181
+      k.cyl(x, 0.996, -1.64, 0.055, 0.047, 0.112, '#fbefe0', 8)
+      k.box(x + 0.056, 1.001, -1.64, 0.032, 0.053, 0.017, '#fbefe0')
+    }
+    // Pinned notices on the lounge wall and beside the church entrance.
+    for (const [x, z, w] of [
+      [-3.11, -3.73, 2.21],
+      [5.36, 0.17, 1.21],
+    ]) {
+      k.box(x, 1.53, z, w, 0.93, 0.054, brown)
+      k.box(x, 1.53, z + 0.034, w - 0.068, 0.865, 0.024, '#b78e62')
+      for (let i = 0; i < 4; i++) {
+        const u = x + (i - 1.5) * w * 0.221
+        k.box(
+          u,
+          1.55 + (i % 2 ? 0.11 : -0.14),
+          z + 0.05,
+          0.196 * w,
+          0.44,
+          0.008,
+          ['#e9ba81', '#f7f4e7', '#9ec3c3', '#ebdfb4'][i],
+          0,
+          0,
+          (i - 1) * 0.038
+        )
+      }
+    }
+  })
   const pair: Gap = {
     x: 0.72,
     y: level,
@@ -834,8 +905,8 @@ function centre(k: Kit) {
         [0.04, 0.12],
         [0.16, 0.95],
       ],
-      glazed: 'glass:#4d565a',
-      light: 'glass:#4d565a',
+      glazed: plate,
+      light: plate,
     }),
   }
   wall(k, [lobby.to, -door.front], [door.to, -door.front], { foot, top: head, coat: flat(brown), gaps: [pair] })

@@ -1,0 +1,45 @@
+{
+  "id": "ref-f68ebd173ef74f4b",
+  "url": "https://www.maidenheadplanning.co.uk/image/20200108-mercado-central-exterior-036-patricia-niven.jpg",
+  "views": {
+    "shop-windows-06/mercado-central-124": {
+      "name": "Mercado Central, 24 Green Street",
+      "targets": [
+        "w1288644225"
+      ],
+      "cameraBlock": "B484",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [77.06,-279.02],
+        "view": [77.52,-274.46],
+        "heading": 174.23964935914876,
+        "pitch": 0.05,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 6.0025001829862585
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "225ad626be9c8ce2f328302adceb50c1401260dccea2864f043e5f68ff33b66d",
+          "elevation": 4.322500182986259,
+          "at": "2026-12-31T00:05:31.887Z"
+        },
+        {
+          "version": "after",
+          "sha256": "062ea198e9dea9786513719401943fb828c6c4a58e737f6951d65371ab873a91",
+          "elevation": 4.322500182986259,
+          "at": "2026-12-31T00:14:12.380Z"
+        }
+      ],
+      "review": {
+        "observation": "The indigo surround, paired windows and fanlight frame a restaurant. Tables set with plates, wine shelves and a timber bar are inferred."
+      }
+    }
+  }
+}

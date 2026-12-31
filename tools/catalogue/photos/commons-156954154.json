@@ -1,0 +1,58 @@
+{
+  "id": "commons-156954154",
+  "url": "https://commons.wikimedia.org/wiki/File:Mill_Road_and_The_Broadway_-_geograph.org.uk_-_7127218.jpg",
+  "page": 156954154,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7127218"
+  ],
+  "photographer": "John Sutton",
+  "date": "2022-03-24",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "691a2251c90fe5d1c284293fddd8def487376c4752c00d235e6405e6d0c2a72a",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Mill_Road_and_The_Broadway_-_geograph.org.uk_-_7127218.jpg/960px-Mill_Road_and_The_Broadway_-_geograph.org.uk_-_7127218.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-06/tradizioni-244": {
+      "name": "Tradizioni, 18–19 The Broadway",
+      "targets": [
+        "w133501297",
+        "w133501293"
+      ],
+      "cameraBlock": "B631",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The Tradizioni sign appears just right of the telephone box. The adjacent bay was empty in March 2022. This view does not establish the later extent of the restaurant.",
+      "camera": {
+        "pos": [1809.923,686.709],
+        "view": [1812.898,680.255],
+        "heading": 24.747549042580147,
+        "pitch": 0.017,
+        "vfov": 62.03726630278294,
+        "zoom": 1.2761063401444288,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 12.31394662386179
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7728ae4eb22f5b830e47c85fd2142d6dd56e70c41339bae5d52921c3989b41d0",
+          "elevation": 10.63394662386179,
+          "at": "2026-12-31T00:03:11.748Z"
+        },
+        {
+          "version": "after",
+          "sha256": "18e099ca9c9db138ac46e94dd9ad82c3c09bb1443d737560f71f3d7ab2ef719b",
+          "elevation": 10.63394662386179,
+          "at": "2026-12-31T00:17:03.135Z"
+        }
+      ],
+      "review": {
+        "observation": "The two mapped frontages at 18 and 19 show the same Italian restaurant. Dining tables, wine, pasta shelves and the pizza oven are an estimated fit-out. Fascia lettering is estimated."
+      }
+    }
+  }
+}

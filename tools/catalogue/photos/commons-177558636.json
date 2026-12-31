@@ -1,0 +1,134 @@
+{
+  "id": "commons-177558636",
+  "url": "https://commons.wikimedia.org/wiki/File:Shops_on_Mill_Road_-_geograph.org.uk_-_8157693.jpg",
+  "page": 177558636,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8157693"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2025-08-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "c4163aa5ec9641f26929084b531d87a04a56f6669de5ae05719cc6b2a00a3f3e",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Shops_on_Mill_Road_-_geograph.org.uk_-_8157693.jpg/960px-Shops_on_Mill_Road_-_geograph.org.uk_-_8157693.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "shop-windows-06/botany-foodie-254": {
+      "name": "Botany Foodie, 172 Mill Road",
+      "targets": [
+        "w133175138"
+      ],
+      "cameraBlock": "B570",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "No. 172 is the right-hand shop with a striped awning and produce display. Cake Box is in the centre and the charity shop on the left.",
+      "camera": {
+        "pos": [1747.322,652.967],
+        "view": [1742.447,661.698],
+        "heading": 209.177037926874,
+        "pitch": 0.1241,
+        "vfov": 53.75857444474724,
+        "zoom": 1.5138402249935572,
+        "viewSize": [960,640],
+        "eyeHeight": 1.68,
+        "eyeY": 12.501565898001191
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0646fc2e2a3ba7426001ffc10a985d9559e0003c437e84e3085f96be4747a844",
+          "elevation": 10.821565898001191,
+          "at": "2026-12-31T00:07:32.992Z"
+        },
+        {
+          "version": "after",
+          "sha256": "e2a25b5cc75f53a586f97b09618af870925ea759713567346a23809fddd42536",
+          "elevation": 10.821565898001191,
+          "at": "2026-12-31T00:11:11.186Z"
+        }
+      ],
+      "review": {
+        "observation": "Gold frames, green valance, three shelves of pastries and the menu board follow 2025 photographs. The Campbell Street return has a flower garland. The breakfast spread and booth spacing are estimates."
+      }
+    },
+    "shop-windows-06/cake-box-255": {
+      "name": "Cake Box, 174 Mill Road",
+      "targets": [
+        "w133175143"
+      ],
+      "cameraBlock": "B648",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The cake shop is the middle unit under the red awning. The view does not establish its layout.",
+      "camera": {
+        "pos": [1741.521,661.777],
+        "view": [1739.818,666.174],
+        "heading": 201.1718604662156,
+        "pitch": 0.038,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 12.628030628857166
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f72dd38b8eeb14cbf11cd0e36d24c3c55dd14d0df5ef981d3d95c1f394771bc8",
+          "elevation": 10.948030628857166,
+          "at": "2026-12-31T00:02:58.751Z"
+        },
+        {
+          "version": "after",
+          "sha256": "94b92efe5ec06cdfbc831d543067a975cac7e1ff8687f684d8ab26ef73efc289",
+          "elevation": 10.948030628857166,
+          "at": "2026-12-31T00:16:53.063Z"
+        }
+      ],
+      "review": {
+        "observation": "The window lettering and tiered celebration cake follow the centre shop in the photograph. The return case, icing and collection boxes are illustrative."
+      }
+    },
+    "shop-windows-06/romsey-mill-charity-shop-256": {
+      "name": "Romsey Mill Charity Shop, 176 Mill Road",
+      "targets": [
+        "w133175145"
+      ],
+      "cameraBlock": "B648",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The charity shop is on the left under a white fascia. Its stock and room depth are estimates.",
+      "camera": {
+        "pos": [1746.589,662.576],
+        "view": [1744.933,667.03],
+        "heading": 200.39516586739637,
+        "pitch": 0.038,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 12.583559568822384
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fa8a513daffa2a94af3d29197cfa4586704d34169dfb0f21e0c88faada87cf10",
+          "elevation": 10.903559568822384,
+          "at": "2026-12-31T00:02:59.861Z"
+        },
+        {
+          "version": "after",
+          "sha256": "3e0944df2651abd6baf0aba42e270d5913ad668a7fce99289532285bb55a3772",
+          "elevation": 10.903559568822384,
+          "at": "2026-12-31T00:16:53.789Z"
+        }
+      ],
+      "review": {
+        "observation": "The green tiled base, door notices and low row of soft toys reflect the left shop in the photograph. The clothing rails, mannequins and china are estimates of the donated stock."
+      }
+    }
+  }
+}

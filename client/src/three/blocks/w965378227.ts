@@ -5,7 +5,7 @@ import { pierced, type Hole } from '../regional/quaysideParts'
 import { along, strip } from '../regional/wallFrame'
 import { panel } from '../wallPanel'
 import { boarded, iron, lintel, pipe, pots, sash, slate, white } from './corfieldCourt'
-import { blond, butter, fascia, frame, pilaster, restaurant } from './jesusLaneCorner'
+import { blond, butter, fascia, frame, laneDining, laneFloor, pilaster, restaurant } from './jesusLaneCorner'
 import type { BuildingDetail } from './types'
 
 // North side of Jesus Lane from Bridge Street to the former baths.
@@ -326,18 +326,26 @@ function gaultRow(k: Kit) {
   k.box(gaultWidth / 2, 3.56, 0.051, gaultWidth, 0.082, 0.141, head)
   for (const x of [0.091, 8.903, 13.676, gaultWidth - 0.14]) pipe(k, x, eaves)
   k.box(gaultWidth / 2, 9.535, 0.047, gaultWidth, 0.114, 0.194, iron)
+  k.at(0, laneFloor, 0, 0, () => laneDining(k))
   k.at(0.135, 0, 0, 0, () => {
     fascia(k, span, 6.357)
     const piers = [0.251, 4.469, 8.819, 11.596, 13.146]
     for (let i = 0; i < 3; i++) {
-      k.at(piers[i], 0, -0.071, 0, () => restaurant(k, piers[i + 1] - piers[i], i === 2 ? 1 : 2, i === 2))
+      k.at(piers[i], 0, -0.071, 0, () =>
+        restaurant(k, piers[i + 1] - piers[i], i === 2 ? 1 : 2, i === 2, laneFloor)
+      )
     }
     for (const x of piers) pilaster(k, x)
     const x = 12.391
-    k.box(x, 1.159, -0.281, 1.45, 3.13, 0.148, butter)
-    k.box(x, 1.214, -0.157, 0.944, 2.397, 0.05, frame)
-    panel(k, x, 1.383, -0.118, 0.753, 1.892, 'glass:#43494a')
+    for (const s of sides) {
+      k.box(x + s * 0.592, 1.159, -0.281, 0.271, 3.13, 0.148, butter)
+      k.box(x + s * 0.421, 1.214, -0.157, 0.102, 2.397, 0.058, frame)
+    }
+    k.box(x, 2.511, -0.226, 0.947, 0.374, 0.293, frame)
+    k.box(x, 0.111, -0.184, 0.944, 0.664, 0.112, frame)
+    panel(k, x, 1.383, -0.157, 0.753, 1.892, 'plateGlass:#adb8bb')
     k.box(x - 0.339, 1.132, -0.076, 0.042, 0.493, 0.078, 'metal:#a6916b')
+    for (const y of [0.931, 1.333]) k.box(x - 0.339, y, -0.121, 0.03, 0.032, 0.081, 'metal:#a6916b')
     k.box(x, 0.049, -0.023, 1.22, 0.128, 0.378, 'portland:#baaa90')
     for (const u of [0.19, 13.182]) k.box(u, 3.06, 0.12, 0.139, 0.747, 0.226, butter)
     k.box(0.202, 3.152, 0.428, 0.085, 0.74, 0.716, frame)
@@ -416,7 +424,14 @@ export default {
         k,
         [
           [0, -0.68],
-          [w, -0.68],
+          // Shared dining room with the rounded corner of No. 1 Bridge Street.
+          ...(k.scope === 'district'
+            ? ([
+                [w - 6.44, -0.68],
+                [w - 6.44, 2.604],
+                [w, 2.604],
+              ] as Vec2[])
+            : ([[w, -0.68]] as Vec2[])),
           [w, eaves],
           [w - 0.69, 11.343],
           [w - 4.563, ridge],

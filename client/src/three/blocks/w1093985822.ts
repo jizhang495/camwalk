@@ -5,6 +5,10 @@ import { onEdge, type Site } from '../regional/gwydirParts'
 import { dutch } from '../regional/hollandPlan'
 import { coat, dim, face, panel, shaded, sheet, type Point } from '../regional/homeFinish'
 import { vergeLine } from '../regional/rossParts'
+import { menuPanel, planter, trailingVine } from '../regional/millTenisonDisplays'
+import { bakes, espresso } from './botolphCoffee'
+import { bistro, counter } from './displayJoinery'
+import { cornerRoom, glass as shopGlass, pendant, settle } from './petersfieldBars'
 import type { BuildingDetail } from './types'
 
 // Dutch's Corner, two shops below six flats, by CDC Studio for HTS Estates, 2022. The
@@ -127,7 +131,7 @@ const shop = (from: number, to: number, top: number, bars: number[] = []): Item 
       bars,
       head: 0.36,
       deep: 0.2,
-      glass: 'glass:#7d918a',
+      glass: shopGlass,
     })
     k.box(o.x, o.low + 0.02, -0.02, o.w, 0.07, 0.3, '#a8a39a')
   },
@@ -229,6 +233,68 @@ function across(k: Kit, x: number, points: Vec2[], tint: string) {
   }
 }
 
+// The shop wraps the step between the first two bays. The photographs of
+// the shell predate occupation. The café and refill fittings are inferred.
+// https://www.htsestates.co.uk/news/welcome-cafe-imperfect-impact-2
+function impact(k: Kit, s: Site) {
+  const floor = s.grade(B + 1, two + 0.35) + 0.03
+  k.at(0, floor, 0, 0, () => {
+    const ceiling = 2.84 - floor,
+      sage = '#496e5e',
+      wood = '#b99165'
+    cornerRoom(
+      k,
+      [
+        [0.52, one - 0.09],
+        [B + 0.05, one - 0.09],
+        [B + 0.05, two - 0.09],
+        [C - 0.39, two - 0.09],
+        [C - 0.39, 7.76],
+        [0.52, 7.76],
+      ],
+      3,
+      ceiling,
+      '#e4dcc3',
+      '#b49c7c'
+    )
+    k.at(3.12, 0, 7.9, 0, () => settle(k, 4.1, sage))
+    for (const x of [2.22, 4.27]) {
+      k.at(x, 0, 10.9, 0.24, () => bistro(k, wood, '#bb734d'))
+      pendant(k, x, 10.9, ceiling, '#bd8c51')
+      planter(k, x - 0.12, 0.75, 10.9, 0.058, 1)
+    }
+    // The taller plants sit behind the jambs and leave the door clear.
+    planter(k, 1.16, 0, 11.36, 0.157, 0, 1.19)
+    planter(k, 10.95, 0, 14.45, 0.191, 1, 1.28)
+    k.at(8.75, 0, 13.99, 0, () => bistro(k, wood, sage))
+    k.at(9.36, 0, 11.52, 0, () => counter(k, 4.22, sage, wood))
+    k.at(9.46, 0.94, 11.52, 0, () => espresso(k, '#e8dfc8'))
+    k.at(8.07, 0.94, 11.52, 0, () => bakes(k))
+    for (const x of [8.27, 9.68, 10.97]) pendant(k, x, 11.67, ceiling, sage)
+    // Bulk dry goods in jars with wooden lids, on the end wall.
+    k.at(11.74, 0, 13.06, -Math.PI / 2, () => {
+      for (let j = 0; j < 3; j++) {
+        const y = 0.79 + j * 0.424
+        k.box(0, y - 0.023, 0.158, 1.88, 0.046, 0.303, wood)
+        for (let i = 0; i < 7; i++) {
+          const x = (i - 3) * 0.25,
+            hue = ['#e5bd79', '#ba653d', '#814a37', '#8f9755'][(i + j) % 4]
+          k.cyl(x, y + 0.134, 0.145, 0.097, 0.096, 0.268, hue, 8)
+          k.cyl(x, y + 0.285, 0.145, 0.101, 0.101, 0.034, wood, 8)
+          k.box(x, y + 0.139, 0.241, 0.128, 0.08, 0.012, cream)
+        }
+      }
+    })
+    k.box(9.38, 1.01, 9.37, 4.48, 2.02, 0.09, '#d7cdb8')
+    for (const x of [8.53, 10.26]) menuPanel(k, x, 1.67, 9.45, 1.55, sage)
+    k.box(9.38, 2.05, 9.45, 4.56, 0.06, 0.32, wood)
+    for (const x of [7.44, 11.3]) {
+      planter(k, x, 2.08, 9.49, 0.118, 0)
+      trailingVine(k, x, 2.22, 9.66, 1)
+    }
+  })
+}
+
 function fronts(k: Kit, s: Site) {
   // First bay: a shop window and a wide window, both beside fields of brick.
   bay(
@@ -252,7 +318,7 @@ function fronts(k: Kit, s: Site) {
     s,
     1,
     [
-      door(0.5, 1.5, 2.85, { glass: dusk }),
+      door(0.5, 1.5, 2.85, { glass: shopGlass }),
       shop(1.75, 5.35, 2.85),
       pier(5.35, 6.45, 2.85),
       window(0.45, 1.75, 3.35, 5.75, { bars: [0.65], glass: dusk }),
@@ -752,6 +818,7 @@ export default {
   mass: (k, b) => {
     onLine(k, b, b.points[dutch.from], b.points[dutch.to], (s) => {
       fronts(k, s)
+      impact(k, s)
       flanks(k, s)
       rear(k, s)
       roofs(k, s)

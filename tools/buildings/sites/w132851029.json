@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "The Brook",
@@ -9,7 +10,11 @@
   ],
   "issues": [
     "The north face follows edge 1 of https://www.openstreetmap.org/way/132851029. The EA regional survey gives 4.9 m eaves and 8.4 m ridge. The west gable joins the Brookfields terrace at w132851028.",
-    "Joinery divisions, exact paint and lettering, pots, and the east and yard windows are estimates. CAMRA lists an earlier exterior from August 2017 at https://camra.org.uk/pubs/brook-cambridge-131440."
+    "Joinery divisions, exact paint and lettering, pots, and the east and yard windows are estimates. CAMRA lists an earlier exterior from August 2017 at https://camra.org.uk/pubs/brook-cambridge-131440.",
+    "The Brook — The lantern, paired green doors and four lights follow the pub frontage. The timber bar, table seating and games area are estimated."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-26",
+  "photoViews": [
+    "ref-6b4b690d5cf89bb6#shop-windows-06/the-brook-310"
+  ]
 }

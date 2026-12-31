@@ -1,3 +1,4 @@
+import { ShapeUtils, Vector2 } from 'three'
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { pitch, plate, rect, type Point } from '../regional/magdaleneRiver'
@@ -5,7 +6,17 @@ import { pierced, type Hole } from '../regional/quaysideParts'
 import { along, strip } from '../regional/wallFrame'
 import { panel } from '../wallPanel'
 import { iron, lintel, pots, sash, slate, white } from './corfieldCourt'
-import { blond, butter, fascia, frame, pilaster, restaurant } from './jesusLaneCorner'
+import {
+  blond,
+  butter,
+  collection,
+  cornerFloor,
+  diningFloor,
+  fascia,
+  frame,
+  pilaster,
+  restaurant,
+} from './jesusLaneCorner'
 import type { BuildingDetail } from './types'
 
 // 1 Bridge Street / Jesus Lane. Geograph 1732495 (2010) shows the posts,
@@ -49,8 +60,9 @@ function post(k: Kit, x: number, numbered = false) {
 }
 
 function entrance(k: Kit, w: number) {
-  k.box(w / 2, 1.287, -0.773, w, 2.63, 0.112, frame)
-  k.box(w / 2, 1.427, -0.691, w - 0.176, 2.236, 0.084, 'glass:#414049')
+  k.box(w / 2, 0.069, -0.773, w, 0.474, 0.112, frame)
+  k.box(w / 2, 2.561, -0.691, w, 0.109, 0.101, frame)
+  panel(k, w / 2, 1.427, -0.691, w - 0.162, 2.236, 'plateGlass:#a9b5bb')
   k.box(w / 2, 0.926, -0.625, w - 0.068, 0.16, 0.083, frame)
   k.box(w / 2, 0.27, -0.593, w + 0.173, 0.099, 0.263, frame)
   for (const s of sides) {
@@ -168,16 +180,28 @@ export default {
         along(k, run[i - 1], run[i], (w) => {
           if (w > 4) restaurant(k, w, 2, run === right)
           else {
-            // Short sections around the bow share a plinth and dark glass.
+            // Faceted return panes continue the view around the bow.
             k.box(w / 2, 0.086, -0.086, w + 0.01, 1.145, 0.189, 'portland:#d1b988')
             k.box(w / 2, 0.674, -0.013, w + 0.018, 0.073, 0.194, frame)
-            k.box(w / 2, 1.656, -0.062, w + 0.002, 1.943, 0.062, 'glass:#373638')
+            panel(k, w / 2, 1.656, -0.062, w + 0.002, 1.943, 'plateGlass:#adb8bb')
             k.box(w / 2, 2.559, -0.048, w + 0.038, 0.163, 0.187, frame)
             k.box(0, 1.601, -0.037, 0.077, 1.933, 0.121, frame)
           }
         })
     }
 
+    // Floor and ceiling follow the bowed panes rather than the outer
+    // row of posts. Keep the step on the street side of the closed door.
+    const room = [p[4], ...reveal, ...right, p[5]]
+    const point = (i: number, y: number): Point => [room[i][0], y, room[i][1]]
+    for (const [a, b, c] of ShapeUtils.triangulateShape(
+      room.map(([x, z]) => new Vector2(x, z)),
+      []
+    )) {
+      k.tri(point(a, cornerFloor), point(c, cornerFloor), point(b, cornerFloor), diningFloor)
+      k.tri(point(a, 2.607), point(b, 2.607), point(c, 2.607), '#e1c79f')
+    }
+    along(k, p[1], p[0], () => k.at(0, cornerFloor, 0, 0, () => collection(k)))
     const pinkWest: Vec2 = [121.909, -425.436],
       pinkEast: Vec2 = [129.776, -425.565]
     const edge = [p[4], pinkWest, ...arc, pinkEast, p[0], p[5]]
@@ -188,7 +212,12 @@ export default {
         b = edge[(i + 1) % edge.length]
       const party = i >= edge.length - 2
       along(k, a, b, (w) => {
-        if (party) plate(k, rect(0, -0.78, w, parapet), [], blond)
+        if (i === edge.length - 2 && k.scope === 'district') {
+          // The public room continues through the first 6.44 m of the
+          // party wall into w965378227. Keep both standalone masses closed.
+          plate(k, rect(0, 2.607, w, parapet), [], blond)
+          plate(k, rect(6.44, -0.78, w, 2.607), [], blond)
+        } else if (party) plate(k, rect(0, -0.78, w, parapet), [], blond)
         else attic(k, w, i > 0 && i < edge.length - 3, w > 1.585)
       })
       pitch(

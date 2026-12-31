@@ -4,6 +4,7 @@ import type { BuildingDetail } from './types'
 import { christsNewCourt, kingStreetShell } from './christsNewCourt'
 import { casement } from './kingStreet'
 import { mannequin } from './shopDisplays'
+import { flannels, morresi } from './kingStreetCourtShops'
 
 // New Court viewed from the east and square on, Mr Ignavy, 1 June 2023.
 // https://www.geograph.org.uk/photo/7662534
@@ -210,6 +211,7 @@ function grille(k: Kit, x: number) {
 // the closing-sale notices and temporary banners in the 2023 view.
 function shelves(k: Kit, x: number, w: number, folds: boolean) {
   k.box(x, 0.336, 0.165, w, 0.317, 0.262, '#968471')
+  if (folds) for (const s of [-1, 1]) k.box(x + s * (w / 2 - 0.017), 0.721, 0.157, 0.034, 0.431, 0.24, rail)
   for (let level = 0; level < 2; level++) {
     const y = 0.519 + level * 0.412
     k.box(x, y, 0.157, w + 0.026, 0.049, 0.266, '#c3ae8a')
@@ -243,7 +245,7 @@ function display(k: Kit, left: number, right: number, tenant?: 'FLANNELS' | 'MOR
   for (let i = 0; i < panes; i++) {
     const at = left + ((i + 0.5) * w) / panes
     k.box(at, 2.235, 0.165, 0.129, 0.033, 0.111, 'light:#fff0c7')
-    k.box(at, 1.191, 0.061, 0.044, 2.02, 0.049, '#837362')
+    if (!tenant) k.box(at, 1.191, 0.061, 0.044, 2.02, 0.049, '#837362')
   }
   if (tenant === 'MORRESI') return
   if (!tenant) {
@@ -265,7 +267,7 @@ function display(k: Kit, left: number, right: number, tenant?: 'FLANNELS' | 'MOR
   }
   const at = left + w * (left < 0 ? 0.566 : 0.595)
   k.box(at, 0.246, 0.155, 1.057, 0.135, 0.282, '#d5c19e')
-  k.at(0, 0, -0.031, 0, () => mannequin(k, at, left < 0 ? '#65768a' : '#dbbf9b', left > 0, 0.314))
+  k.at(0, 0, -0.106, 0, () => mannequin(k, at, left < 0 ? '#65768a' : '#dbbf9b', left > 0, 0.314))
   if (left < 0) shelves(k, right - 0.883, 1.142, true)
   else shelves(k, left + 2.878, 0.893, true)
 }
@@ -273,13 +275,19 @@ function display(k: Kit, left: number, right: number, tenant?: 'FLANNELS' | 'MOR
 function shop(k: Kit, w: number, door: number, piers: number[], tenant?: 'FLANNELS' | 'MORRESI') {
   const salon = tenant === 'MORRESI'
   const limit = w / 2
-  panel(k, door - 0.69, door + 0.69, 0, head, 0.022, flat('#423c38'), 0, 0.31, 0.74)
+  if (tenant) {
+    k.at(0, 0.089, 0.106, 0, () => {
+      if (salon) morresi(k, w - 0.536)
+      else flannels(k, w - 0.536)
+    })
+    for (const s of [-1, 1]) k.box(s * (limit - 0.144), 1.166, 0.079, 0.288, 2.36, 0.206, '#534e49')
+  } else panel(k, door - 0.69, door + 0.69, 0, head, 0.022, flat('#423c38'), 0, 0.31, 0.74)
   k.box(0, -0.07, 0.146, w, 0.214, 0.308, 'stone:#81796d')
   k.box(0, head - 0.069, 0.169, w, 0.137, 0.357, '#373532')
   for (const side of [-1, 1]) {
     const left = side < 0 ? -limit : door + 0.69
     const right = side < 0 ? door - 0.69 : limit
-    panel(k, left, right, 0, head, 0.022, flat(salon ? '#867662' : '#655949'), 0, 0.28, 0.87)
+    if (!tenant) panel(k, left, right, 0, head, 0.022, flat('#655949'), 0, 0.28, 0.87)
     display(k, left, right, tenant)
     k.box(door + side * 0.69, 1.198, 0.218, 0.062, 2.35, 0.207, rail)
     k.box(door + side * 0.07, 1.101, 0.236, 0.034, 0.611, 0.073, 'metal:#e1d7c5')
@@ -289,15 +297,6 @@ function shop(k: Kit, w: number, door: number, piers: number[], tenant?: 'FLANNE
   k.box(door, 1.198, 0.193, 0.035, 2.33, 0.05, rail)
   k.box(door, 2.16, 0.192, 1.378, 0.037, 0.065, rail)
   k.box(door, 0.051, 0.168, 1.377, 0.077, 0.297, rail)
-  if (salon) {
-    for (const u of [0, 0.32]) {
-      const x = u * w
-      k.box(x, 1.564, 0.083, 0.972, 1.209, 0.05, 'metal:#a69274')
-      k.box(x, 1.564, 0.114, 0.913, 1.148, 0.012, 'glass:#74808a')
-      k.box(x, 0.937, 0.098, 1.286, 0.069, 0.08, '#4b3a2f')
-      k.box(x, 0.94, 0.135, 0.652, 0.447, 0.015, '#282526')
-    }
-  }
   if (tenant)
     k.sign(0, 2.29, 0.353, salon ? 1.61 : 1.25, 0.216, tenant, '#242426', '#fff9eb', 0, {
       font: salon ? 'Georgia,serif' : 'Arial,sans-serif',
@@ -336,6 +335,10 @@ export default {
   name: 'New Court · King Street shops',
   view: [348, -374, 344, -367.2, 3.3],
   shell: kingStreetShell,
+  shopOpenings: [
+    { from: [356.4, -367.54], to: [340.58, -368.07], head: 2.342, span: [0.516, 0.984] },
+    { from: [372.86, -365.63], to: [356.4, -367.54], head: 2.342, span: [0.015, 0.985] },
+  ],
   extra: christsNewCourt,
   facade(k, { w, h, x, z, yaw }) {
     // The south face of the cut lies inside the stepped court.

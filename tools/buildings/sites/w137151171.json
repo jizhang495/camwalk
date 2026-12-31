@@ -1,0 +1,25 @@
+{
+  "assessment": { "interior": "partial" },
+  "frontages": [
+    {
+      "name": "Kutchenhaus",
+      "address": "81 Regent Street",
+      "source": "https://uk.kutchenhaus.com/store-finder/cambridge"
+    },
+    {
+      "name": "De Luca Cucina & Bar",
+      "address": "83 Regent Street",
+      "source": "https://www.delucacucina.co.uk/venue-offerings/restaurant-bar/"
+    },
+    {
+      "name": "Two Treasure",
+      "address": "85 Regent Street",
+      "source": "https://myfoodhunt.com/2026/03/29/two-treasures-hand-pulled-noodle-bar-in-cambridge/"
+    }
+  ],
+  "issues": [
+    "Kutchenhaus — Charcoal cabinets, pale splashback and timber breakfast top follow the showroom gallery. The widths, appliance spacing and island position are inferred.",
+    "De Luca Cucina & Bar — The curved red bar, wine shelves and dining tables draw on the restaurant photographs. Bar length, lighting and seating positions beneath the awning are estimates.",
+    "Two Treasure — The visible noodle pass, bowls and prep trays draw on the dining account. The counter width, bench seating and lamps are estimated."
+  ]
+}

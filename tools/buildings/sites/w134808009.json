@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "The Fat Lounge",
@@ -22,7 +23,8 @@
   ],
   "issues": [
     "The bays west of the bend, the rear and its low corner room are estimated or left out.",
-    "Eaves, ridge and stacks come from lidar of 11 December 2019 and are set level with the shops on Hills Road."
+    "Eaves, ridge and stacks come from lidar of 11 December 2019 and are set level with the shops on Hills Road.",
+    "The Fat Lounge — The banded grey frontage and signed window remain. The bar to the left and darts to the right follow CAMRA. The brass taps, tables, lighting and lane spacing are estimates."
   ],
   "lastVerified": "2026-12-25"
 }

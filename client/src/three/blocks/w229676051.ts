@@ -1,4 +1,5 @@
 import { streetThreshold } from '../coreFrontage'
+import { pettyCuryBeauty } from './bootsDisplays'
 import type { Kit } from '../kit'
 import type { BuildingDetail } from './types'
 
@@ -134,6 +135,12 @@ function cosmetics(k: Kit, x: number) {
 const id = 'w229676051'
 export default {
   id,
+  shopOpenings: [
+    { from: [206.81, -136.53], to: [220.57, -141.44], span: [0.032, 0.968], head: 3.109 },
+    // SidneyBoots supplies the opposite windows only in the street scene.
+    { from: [243.34, -166.12], to: [225.3, -196], span: [0.007, 0.082], head: 2.665, districtOnly: true },
+    { from: [243.34, -166.12], to: [225.3, -196], span: [0.235, 0.99], head: 2.665, districtOnly: true },
+  ],
   name: 'Boots · Petty Cury',
   view: [211.59, -133.6, 213.69, -138.99, 3.31],
   facade(k, face) {
@@ -147,7 +154,7 @@ export default {
     const lift = (step * 2) / 3
     const scale = (1.137 - lift) / 1.137
     const foot = k.scope === 'district' ? 0.08 : 0
-    k.box(0, 1.351 + lift / 2, 0.034, w, 2.702 + lift, 0.097, 'retailWindow:#eee9ea')
+    k.at(0, step + 0.057, 0.061, 0, () => pettyCuryBeauty(k, 2.607 + lift - step))
     k.box(0, 3.194 + lift / 2, 0.123, w, 1.137 - lift, 0.277, navy)
     k.at(0, 3.19 + lift / 2, 0.281, 0, () => tablet(k, 0.83 * scale, 0.501 * scale))
     for (const s of sides) {
@@ -176,13 +183,30 @@ export default {
         k.box(x, 0.157 + base - foot / 2, 0.341, 0.647, 0.314 + foot, 0.697, relief)
         k.box(x, 1.339 + base, 0.674, 0.294, 0.135, 0.029, 'metal:#534136')
       }
-      k.box(s * 0.988, 1.286 + (step + lift) / 2, 0.124, 1.969, 2.573 + lift - step, 0.063, 'glass:#615353')
+      k.box(
+        s * 0.988,
+        1.286 + (step + lift) / 2,
+        0.124,
+        1.988,
+        2.573 + lift - step,
+        0.009,
+        'plateGlass:#b8c9c9'
+      )
       k.box(s * 0.996, 1.268 + (step + lift) / 2, 0.183, 0.069, 2.527 + lift - step, 0.077, iron)
       k.box(s * 1.47, 1.429 + step, 0.197, 0.862, 0.109, 0.037, navy)
       k.box(s * 0.494, 1.428 + step, 0.199, 0.89, 0.078, 0.04, '#e2ceaa')
       const stall = streetThreshold(k, id, face, s * 4.637, 0.46)
       k.box(s * 4.637, 0.148 + stall - foot / 2, 0.229, 4.059, 0.296 + foot, 0.484, iron)
-      k.at(0, stall, 0, 0, () => cosmetics(k, s * 4.437))
+      k.box(
+        s * 4.637,
+        1.462 + (stall + lift) / 2,
+        0.428,
+        4.059,
+        2.359 + lift - stall,
+        0.009,
+        'plateGlass:#b8c9c9'
+      )
+      k.at(0, stall, -0.223, 0, () => cosmetics(k, s * 4.437))
       for (const x of [3.455, 5.405])
         k.box(s * x, 1.468 + (lift + stall) / 2, 0.425, 0.069, 2.339 + lift - stall, 0.098, iron)
       k.box(s * 4.644, 2.373 + lift, 0.262, 4.119, 0.042, 0.236, '!#fff2c7')

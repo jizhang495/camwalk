@@ -4,6 +4,7 @@ import type { Elevation } from '../blocks/types'
 import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
 import { length, yawOf } from '../streetPlan'
+import { paradeRoom } from './hillsParadeRooms'
 import { beside } from './madingleyRoad'
 import { sheet, threshold, walls, type P3 } from './placeParts'
 import {
@@ -28,8 +29,7 @@ import {
 // 55 to 59 Hills Road, one terrace with 1 to 7 Station Road, about 1870. It shares
 // their levels, brick and upper floors. Heights: Environment Agency 1 m lidar
 // composite, 2022. Colours and openings of the shops: photographs of June 2021 and
-// March 2023. The rear and the panes of the shops are estimates. The boards are
-// blank, because no evidence of the tenants from 2025 or later was checked.
+// March 2023. The rear, pane sizes and the tenant lettering are estimates.
 // https://www.geograph.org.uk/photo/7049686
 // https://www.geograph.org.uk/photo/7646237
 // https://greatercambridgeplanning.org/media/3q2l5vvm/suburbs-and-approaches-hills-road.pdf
@@ -128,7 +128,9 @@ const shops: Record<string, Shop> = {
 }
 export const parade = Object.keys(shops)
 
-/** Timber shopfront under a blank board, between brackets. */
+const tenants = ['BOULD BROTHERS', 'HILLS BARBERS', 'THE WINE ROOMS', 'MEXUK', 'MEXUK']
+
+/** Timber shopfront between brackets. */
 function shopfront(k: Kit, shop: Shop, w: number, base: number, step: (x: number) => number) {
   const { paint, fascia, door, glass, flats, riser = 0.55, awning } = shop
   const head = 2.85,
@@ -136,7 +138,11 @@ function shopfront(k: Kit, shop: Shop, w: number, base: number, step: (x: number
   const lights = glass.map(([a, b]): Hole => [(a + b) / 2, riser, b - a, head - riser])
   const entry: Hole = [door, low, 1, head - low],
     private_: Hole[] = flats === undefined ? [] : [[flats, step(flats), 0.82, 2.5]]
-  pierced(k, [-w / 2, w / 2], [base, deck], [...lights, entry, ...private_], paint, { depth: 0.2 })
+  pierced(k, [-w / 2, w / 2], [base, deck], [...lights, entry, ...private_], paint, {
+    depth: 0.2,
+    backing: false,
+  })
+  paradeRoom(k, shop.order, low + 0.03)
   for (const hole of lights) {
     const [x, y, a] = hole
     const n = Math.max(1, Math.round(a / 0.95))
@@ -147,18 +153,19 @@ function shopfront(k: Kit, shop: Shop, w: number, base: number, step: (x: number
       paint,
       Array.from({ length: n - 1 }, (_, i) => ((i + 1) / n - 0.5) * a),
       0.8,
-      'glass:#3c4547'
+      'plateGlass:#a9bec4'
     )
     k.box(x, y - 0.03, 0.03, a + 0.12, 0.08, 0.16, paint)
     k.box(x, (y + base) / 2 + 0.08, 0.012, a - 0.14, y - base - 0.35, 0.02, fascia)
   }
   k.at(door, low, 0, 0, () => {
-    light(k, [0, 0, 1, head - low], -0.2, paint, [], 0.78, 'glass:#333b3e')
+    light(k, [0, 0, 1, head - low], -0.2, paint, [], 0.78, 'plateGlass:#a9bec4')
     k.box(0, 0.32, -0.16, 0.9, 0.56, 0.05, paint)
     k.box(0.36, 1.05, -0.12, 0.03, 0.4, 0.04, 'metal:#b9b4a6')
     k.box(0, -0.05, 0, 1.04, 0.12, 0.36, 'stone:#a59d90')
   })
   for (const [x, y] of private_) {
+    panel(k, x - 0.41, y, x + 0.41, y + 2.5, -0.23, '#25282a')
     k.box(x, y + 1, -0.17, 0.78, 2, 0.05, fascia)
     for (const s of [-1, 1])
       for (const v of [0.5, 1.4]) k.box(x + s * 0.18, y + v, -0.14, 0.26, 0.7, 0.02, paint)
@@ -167,6 +174,23 @@ function shopfront(k: Kit, shop: Shop, w: number, base: number, step: (x: number
   }
   // Board, cornice and the pilasters with their console brackets
   k.box(0, 3.2, 0.07, w - 0.36, 0.52, 0.14, fascia)
+  k.sign(
+    0,
+    3.2,
+    0.149,
+    shop.order > 2 ? 2.02 : w - 1.12,
+    0.427,
+    tenants[shop.order],
+    'transparent',
+    '#f3e6cb',
+    0,
+    {
+      border: false,
+      weight: shop.order === 2 ? 500 : 700,
+      height: 0.68,
+      font: shop.order === 2 ? 'Georgia,serif' : 'Arial,sans-serif',
+    }
+  )
   k.box(0, 2.9, 0.09, w - 0.36, 0.07, 0.18, paint)
   k.box(0, 3.53, 0.14, w - 0.02, 0.1, 0.3, paint)
   k.box(0, 3.62, 0.1, w - 0.02, 0.08, 0.2, 'metal:#8a8d8e')

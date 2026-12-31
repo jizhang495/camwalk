@@ -1,3 +1,5 @@
+import { counter, lining, shelves } from './displayJoinery'
+import { handsetBench } from './pettyCuryFittings'
 import type { Kit } from '../kit'
 import type { BuildingDetail } from './types'
 
@@ -51,7 +53,7 @@ function phone(k: Kit, x: number, y: number, size: number) {
 
 function display(k: Kit) {
   const colours = ['#ffb23b', '#233448', '#cbcece', '#6da5c9', '#ce454f', '#e3cbc5', '#444955']
-  k.box(-1.05, 1.41, 0.068, 2.09, 2.78, 0.12, 'glass:#a5b3bc')
+  for (const x of [-1.995, -0.101]) k.box(x, 1.317, 0.131, 0.028, 2.282, 0.037, '#a09b94')
   k.box(-1.05, 2.68, 0.195, 2.08, 0.047, 0.13, '!#fffde7')
   for (let row = 0; row < 6; row++) {
     const y = 0.236 + 0.361 * row
@@ -68,6 +70,7 @@ function display(k: Kit) {
 
 export default {
   id: 'w1211951056',
+  shopOpenings: [{ from: [175.47, -127.44], to: [180.05, -128.61], span: [0.055, 0.945], head: 2.81 }],
   name: '34 Petty Cury · Fone World',
   view: [179.03, -123.51, 177.76, -128.03, 3.38],
   wall: '#f6efdd',
@@ -94,8 +97,33 @@ export default {
     phone(k, -0.154, 3.475, 0.524)
     k.sign(0.982, 3.475, 0.321, 1.729, 0.595, 'WORLD', red, white, 0, type)
     k.sign(0, 2.993, 0.321, 2.82, 0.189, 'Smart Phone & Tablet Specialist', red, white, 0, type)
-    display(k)
-    k.box(1.045, 1.408, 0.04, 2.091, 2.786, 0.071, 'phoneWindow:#b4c4cc')
+    k.at(0, 0.078, 0.102, 0, () => {
+      lining(k, 4.17, 2.72, 5.67, '#e9e9e7', '#b09d8d')
+      k.box(0, 2.191, -5.547, 3.931, 0.516, 0.159, red)
+      k.sign(0, 2.191, -5.459, 2.791, 0.248, 'FONE WORLD', red, white, 0, type)
+      k.at(0.432, 0, -3.683, 0, () => counter(k, 2.426, white, red))
+      k.at(-1.178, 0, -1.787, Math.PI / 2, () => handsetBench(k, red, true))
+      k.at(-1.802, 0, -4.157, Math.PI / 2, () =>
+        shelves(k, 2.371, white, [red, '#5776a2', '#c4b390', '#292537'], 5)
+      )
+      // Stacked spares drawers and a bench-mounted magnifier.
+      k.box(0.126, 0.951, -5.398, 3.217, 1.902, 0.342, '#493e48')
+      for (let i = 0; i < 4; i++)
+        for (let j = 0; j < 9; j++) {
+          const x = 0.126 + (j - 4) * 0.349
+          const y = 1.064 + i * 0.229
+          k.box(x, y, -5.216, 0.331, 0.211, 0.041, '#afa69a')
+          k.box(x, y, -5.192, 0.143, 0.046, 0.016, white)
+        }
+      k.rod(-0.387, 0.94, -3.897, -0.437, 1.51, -3.897, 0.023, '#282c34')
+      k.rod(-0.437, 1.51, -3.897, -0.178, 1.394, -3.716, 0.022, '#282c34')
+      k.cyl(-0.127, 1.366, -3.657, 0.118, 0.118, 0.048, red, 12, 0.439)
+      k.cyl(-0.127, 1.34, -3.67, 0.096, 0.096, 0.016, '!#ffffef', 12, 0.439)
+    })
+    k.at(0, 0, -0.075, 0, () => display(k))
+    k.box(-1.05, 1.477, 0.263, 2.09, 2.656, 0.01, 'plateGlass:#afc6cf')
+    k.box(1.045, 1.408, 0.157, 2.091, 2.786, 0.01, 'plateGlass:#afc6cf')
+    for (const y of [0.703, 1.657]) k.box(1.7, y, 0.206, 0.038, 0.031, 0.098, 'metal:#d4d1c1')
     for (const x of [0.44, 1.04, 1.64]) k.box(x, 2.662, 0.104, 0.38, 0.047, 0.085, '!#fff4cc')
     for (const x of [-2.087, 0, 1.812, 2.09]) k.box(x, 1.403, 0.202, 0.087, 2.81, 0.271, red)
     k.box(-1.05, 0.128, 0.184, 2.1, 0.169, 0.252, red)

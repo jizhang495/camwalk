@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Brothers",
@@ -9,7 +10,11 @@
   ],
   "issues": [
     "Advance Architecture drawing L100, 14 April 2020, attached to licensing item 20/33/Lic, shows an inward-opening leaf facing an open aisle between the counter on the viewer’s left and the fruit stand on the right. https://democracy.cambridge.gov.uk/documents/s49973/Appendix%202%20-%20Plans.pdf and https://democracy.cambridge.gov.uk/mgAi.aspx?ID=23883 It is a proposed plan. The aisle depth, entrance mat, stock, printed graphics, lettering and sidelights are interpretive.",
-    "The 6.4 m eaves, 8.83 m ridge, chimney height, passage service details and yard openings are estimates. The passage remains clear and the surveyed footprint takes precedence over the back rooms on the licensing drawing."
+    "The 6.4 m eaves, 8.83 m ridge, chimney height, passage service details and yard openings are estimates. The passage remains clear and the surveyed footprint takes precedence over the back rooms on the licensing drawing.",
+    "Brothers — The proposed 2020 L100 layout places checkout on the left and produce on the right. The aisle shelving, fruit crates and rear stock are estimates."
   ],
-  "lastVerified": "2026-12-18"
+  "lastVerified": "2026-12-18",
+  "photoViews": [
+    "ref-fe4a5a054c68b5e0#shop-windows-06/brothers-295"
+  ]
 }

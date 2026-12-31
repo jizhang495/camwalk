@@ -1,0 +1,56 @@
+{
+  "id": "commons-154540415",
+  "url": "https://commons.wikimedia.org/wiki/File:New_flats_on_Hills_Road_-_geograph.org.uk_-_6911142.jpg",
+  "page": 154540415,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6911142"
+  ],
+  "photographer": "John Sutton",
+  "date": "2021-07-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "3455e6980b6049fc21ad56122a496d518ca01d04a78eac6fffd4e269fc4ea25e",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/New_flats_on_Hills_Road_-_geograph.org.uk_-_6911142.jpg/960px-New_flats_on_Hills_Road_-_geograph.org.uk_-_6911142.jpg",
+  "width": 960,
+  "height": 768,
+  "views": {
+    "shop-windows-06/richer-sounds-459": {
+      "name": "Richer Sounds, 25 Hills Road",
+      "targets": [
+        "w134805843"
+      ],
+      "cameraBlock": "B669",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The new corner unit at No. 25 in July 2021, before Richer Sounds moved in. Full-height glazing wraps around a recessed corner door between The Emperor and Cambridge Place.",
+      "camera": {
+        "pos": [824.34,792.92],
+        "view": [825.15,782.95],
+        "heading": 4.644721605133725,
+        "pitch": 0.274,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [960,768],
+        "eyeHeight": 1.68,
+        "eyeY": 8.957875106334686
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "329bf9a5b2021ee41f471f2b796b42290f8af51ddf9d2915588af80a28b09c31",
+          "elevation": 7.277875106334687,
+          "at": "2026-12-31T00:07:19.562Z"
+        },
+        {
+          "version": "after",
+          "sha256": "c90f250a4c5f54f31254d918dc1cf0a1c31899937e0428c857abfd9d7a83f44f",
+          "elevation": 7.277875106334687,
+          "at": "2026-12-31T00:11:00.277Z"
+        }
+      ],
+      "review": {
+        "observation": "The rebuilt glass corner and splayed door follow the 2021 photograph. A 2014 photograph of the former shop across the street inspired the blue sill lights and hi-fi stacks. The listening area is estimated."
+      }
+    }
+  }
+}

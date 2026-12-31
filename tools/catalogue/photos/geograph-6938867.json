@@ -1,0 +1,45 @@
+{
+  "id": "geograph-6938867",
+  "url": "https://www.geograph.org.uk/photo/6938867",
+  "views": {
+    "shop-windows-06/one-stop-356": {
+      "name": "One Stop, 301–305 Mill Road",
+      "targets": [
+        "w620733684"
+      ],
+      "cameraBlock": "B676",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [2322.24,793.38],
+        "view": [2322.69,785.78],
+        "heading": 3.388556990725533,
+        "pitch": 0.04,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 7.2969375205040015
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "deb85c51146a160ade4bec3f9cd9843c623c699941ef4cc45a41d2769afb754a",
+          "elevation": 5.616937520504002,
+          "at": "2026-12-31T00:03:39.606Z"
+        },
+        {
+          "version": "after",
+          "sha256": "6df982a81d30780bd4fce06a13c89d674fa1581d568760dc4ec161aa648b5719",
+          "elevation": 5.616937520504002,
+          "at": "2026-12-31T00:12:46.395Z"
+        }
+      ],
+      "review": {
+        "observation": "The painted piers, notices and colour boards follow the existing model. The grocery shelves, cold drinks and sandwich counter are inferred."
+      }
+    }
+  }
+}

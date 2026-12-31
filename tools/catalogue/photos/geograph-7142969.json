@@ -1,0 +1,45 @@
+{
+  "id": "geograph-7142969",
+  "url": "https://www.geograph.org.uk/photo/7142969",
+  "views": {
+    "shop-windows-06/mb-hair-studio-345": {
+      "name": "MB Hair Studio, 157 Mill Road",
+      "targets": [
+        "w133494119"
+      ],
+      "cameraBlock": "B570",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [1748.413,638.41],
+        "view": [1748.489,633.913],
+        "heading": 0.9682154203802043,
+        "pitch": 0.02,
+        "vfov": 58.483182203347276,
+        "zoom": 1.3706327357106824,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 12.370062366127966
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8bd1c7a057353c999f8e63363a3c59a08e9373c6b816695e22200e1dbbc04cf1",
+          "elevation": 10.690062366127966,
+          "at": "2026-12-31T00:03:45.456Z"
+        },
+        {
+          "version": "after",
+          "sha256": "dd358ea31e1463839902c1d84c842f5c75264879c62ec04ff71d4520138d00c4",
+          "elevation": 10.690062366127966,
+          "at": "2026-12-31T00:12:50.299Z"
+        }
+      ],
+      "review": {
+        "observation": "Recessed entrance and narrow side lights in the existing brick corner. Placement of styling chairs, mirrors, products and reception is inferred."
+      }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "commons-115626986",
+  "url": "https://commons.wikimedia.org/wiki/File:Regent_Street_2012_(13)_-_geograph.org.uk_-_3238298.jpg",
+  "page": 115626986,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3238298"
+  ],
+  "photographer": "Keith Edkins",
+  "date": "2012-11-22",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-06/cancer-research-uk-434": {
+      "name": "Cancer Research UK, 42 Regent Street",
+      "targets": [
+        "w191546277"
+      ],
+      "cameraBlock": "B600-04",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [548.674,302.285],
+        "view": [543.466,304.859],
+        "heading": 243.69959257376632,
+        "pitch": 0.038,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.629999809265136
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c000ad0383fca4275e23c9261bc2e2ecd08f1cc1ee6034f953945bb1129291cb",
+          "elevation": 6.949999809265137,
+          "at": "2026-12-31T00:04:49.279Z"
+        },
+        {
+          "version": "after",
+          "sha256": "40e749bd37d91853b0bc8dbf583461c7ce7edf160a7fe3579b42fdb11115f805",
+          "elevation": 6.949999809265137,
+          "at": "2026-12-31T00:13:42.123Z"
+        }
+      ],
+      "review": {
+        "observation": "The two bronze bays beside Harvey Jones retain their central glazed door. The donation desk, charity clothing rails, mannequins and second-hand books are an inferred arrangement."
+      }
+    }
+  }
+}

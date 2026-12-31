@@ -1,0 +1,56 @@
+{
+  "id": "commons-158594898",
+  "url": "https://commons.wikimedia.org/wiki/File:Mill_Road_-_Cambridge_-_geograph.org.uk_-_7286703.jpg",
+  "page": 158594898,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7286703"
+  ],
+  "photographer": "Anthony Parkes",
+  "date": "2022-09-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "65a8114f7643a4485151ffb8cec4147149bab2e062769afb04fd6f9b267874c8",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Mill_Road_-_Cambridge_-_geograph.org.uk_-_7286703.jpg/960px-Mill_Road_-_Cambridge_-_geograph.org.uk_-_7286703.jpg",
+  "width": 960,
+  "height": 559,
+  "views": {
+    "shop-windows-06/gregs-cycles-260": {
+      "name": "Greg’s Cycles, 186 Mill Road",
+      "targets": [
+        "w133151981"
+      ],
+      "cameraBlock": "B631",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The cycle shop lies between a blue bookshop and pink frontage. A row of bicycles and a freestanding sign stand in front of the bay.",
+      "camera": {
+        "pos": [1781.486,673.114],
+        "view": [1787.407,681.173],
+        "heading": 143.69503173144903,
+        "pitch": 0.137,
+        "vfov": 55.901300008788816,
+        "zoom": 1.4461356941692278,
+        "viewSize": [960,559],
+        "eyeHeight": 1.68,
+        "eyeY": 12.482050198554992
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "84c7575c76eee538305273549448a7054173e528d0bbadbe8fce702b072c1e6c",
+          "elevation": 10.802050198554992,
+          "at": "2026-12-31T00:07:34.130Z"
+        },
+        {
+          "version": "after",
+          "sha256": "a321aaf7be4aa16db29b71d800599abe19bff947ae9446fd017064491e1e354e",
+          "elevation": 10.802050198554992,
+          "at": "2026-12-31T00:16:47.990Z"
+        }
+      ],
+      "review": {
+        "observation": "The cream fascia, red trim and window notices follow the 2022 cycle shop. The bikes, tools and bench vice are estimated. The neighbouring café’s blue surround is an estimate for a later tenancy. Retained the existing entrance position."
+      }
+    }
+  }
+}

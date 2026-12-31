@@ -1,0 +1,45 @@
+{
+  "id": "ref-ef2cb87b1a18df22",
+  "url": "https://www.tomhowley.co.uk/tom-howley-showroom-cambridge/",
+  "views": {
+    "shop-windows-06/tom-howley-485": {
+      "name": "Tom Howley, 75 Regent Street",
+      "targets": [
+        "w137151157"
+      ],
+      "cameraBlock": "B604",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The showroom tour illustrates the kitchen doors and island. The camera is a separate street inspection.",
+      "camera": {
+        "pos": [607.789,400.308],
+        "view": [613.693,397.036],
+        "heading": 61.00475607487488,
+        "pitch": 0.015,
+        "vfov": 60.2127346673136,
+        "zoom": 1.3233695379275556,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.477718932032584
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d29afdfeb940873f24429f24fd3384d234de8ed954ced7fde9731cab9e725b7e",
+          "elevation": 6.797718932032584,
+          "at": "2026-12-31T00:04:30.248Z"
+        },
+        {
+          "version": "after",
+          "sha256": "fc318b5cc9fd58047d09a562751cd6a0673b171bbc887d2c05d049153382ed32",
+          "elevation": 6.797718932032584,
+          "at": "2026-12-31T00:13:26.807Z"
+        }
+      ],
+      "review": {
+        "observation": "The grey Hartford island and framed kitchen doors draw on the showroom tour. The arrangement behind the curved corner glass and position of the range are estimated."
+      }
+    }
+  }
+}

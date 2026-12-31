@@ -1,0 +1,84 @@
+{
+  "id": "ref-33885f8c9836dec2",
+  "url": "https://capturingcambridge.org/mill-road-area/mill-road/294-mill-road/",
+  "views": {
+    "shop-windows-06/ur-barber-306": {
+      "name": "UR Barber, 294 Mill Road",
+      "targets": [
+        "w134111544"
+      ],
+      "cameraBlock": "B671",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The linked page contains photographic context for this site. The camera is a separate street inspection and the room behind the glass is estimated.",
+      "camera": {
+        "pos": [2225.53,767.71],
+        "view": [2224.66,772.83],
+        "heading": 189.64369475672126,
+        "pitch": 0.04,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.061781312823287
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fc6d2ce33f29e96bdfe6aa84eb64d0f403fe1258c2704b5df0e79c822c5c0c8d",
+          "elevation": 6.381781312823287,
+          "at": "2026-12-31T00:03:36.860Z"
+        },
+        {
+          "version": "after",
+          "sha256": "c368acaeccaacde7901c1093fa5eb0926d75e83cc5665b40b08b325deb6305dc",
+          "elevation": 6.381781312823287,
+          "at": "2026-12-31T00:12:44.710Z"
+        }
+      ],
+      "review": {
+        "observation": "The purple joinery, barber pole and strip of portraits follow the 2021 frontage. The dark chairs, mirror stations and waiting bench are inferred."
+      }
+    },
+    "shop-windows-06/jawharah-307": {
+      "name": "Jawharah, 294B Mill Road",
+      "targets": [
+        "w134111531"
+      ],
+      "cameraBlock": "B671",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The linked page contains photographic context for this site. The camera is a separate street inspection and the room behind the glass is estimated.",
+      "camera": {
+        "pos": [2220.79,765.74],
+        "view": [2220.27,772.96],
+        "heading": 184.1194528663049,
+        "pitch": 0.04,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.12718758404255
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "76ebcd5a1e55b4541f51688777d45f2527383e6c021286d634dcb3d4f37eb5e0",
+          "elevation": 6.447187584042551,
+          "at": "2026-12-31T00:03:35.945Z"
+        },
+        {
+          "version": "after",
+          "sha256": "8637878b3d5eb5e995ac8c0029fd8096c5752be417b033f57d7dc6adb0a5b827",
+          "elevation": 6.447187584042551,
+          "at": "2026-12-31T00:12:43.932Z"
+        }
+      ],
+      "review": {
+        "observation": "The white canted window and separate 294B door follow the 2021 photograph, when this was a care agency. The later perfume bottles, books and scarves are inferred."
+      }
+    }
+  }
+}

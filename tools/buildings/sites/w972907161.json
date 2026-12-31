@@ -1,0 +1,22 @@
+{
+  "assessment": { "interior": "partial" },
+  "photoViews": [
+    "ref-d63ebbf9976405ec#shop-windows-06/72-china-418"
+  ],
+  "frontages": [
+    {
+      "name": "@72.China",
+      "address": "72 Regent Street",
+      "source": "https://img4.restaurantguru.com/r39a-72-China-design-2026-10-3.jpg"
+    },
+    {
+      "name": "H&T Pawnbrokers",
+      "address": "76 Regent Street",
+      "source": "https://handt.co.uk/pages/cambridge"
+    }
+  ],
+  "issues": [
+    "@72.China — The hotpot tables use the individual inset hobs and black chairs recorded in the interior reference. Their spacing, pendant positions and the serving line are estimates.",
+    "H&T Pawnbrokers — One pawnbroker behind the two existing display bays. The lit window cases, watches, necklace stands and supervised counter are inferred from the business."
+  ]
+}

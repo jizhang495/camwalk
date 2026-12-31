@@ -1,0 +1,29 @@
+{
+  "assessment": { "interior": "partial" },
+  "photoViews": [
+    "commons-155826560#shop-windows-06/cloud-co-128",
+    "commons-160835934#shop-windows-06/cafe-au-chocolat-126"
+  ],
+  "frontages": [
+    {
+      "name": "Café au Chocolat",
+      "address": "16-17 Green Street",
+      "source": "https://www.geograph.org.uk/photo/7416908"
+    },
+    {
+      "name": "Goldrush",
+      "address": "15 Green Street",
+      "source": "https://www.love-cambridge.com/hidden-gems/meet-the-owners/meet-david/"
+    },
+    {
+      "name": "Cloud & Co",
+      "address": "14 Green Street",
+      "source": "https://cloudandcocambridge.co.uk/about-us"
+    }
+  ],
+  "issues": [
+    "Café au Chocolat — The blue projecting windows and recessed doors enclose the cake shelves and gift boxes. Additional tables, coffee equipment and the chocolate counter are inferred.",
+    "Goldrush — Timber joinery, greenery and a hanging rail frame the vintage shop. The mix of clothes, packed rails and folded denim are estimated.",
+    "Cloud & Co — The white recessed No. 14 door beside the downpipe appears in the 2021 photograph before the salon tenancy. The display faces the lane around the banded brick corner. Cloud & Co shows three wash chairs beneath a lit arch. The placement, finishes and styling stations are estimates."
+  ]
+}

@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Earl of Beaconsfield, Mill Road front",
@@ -23,12 +24,21 @@
     {
       "name": "Earl of Beaconsfield, reopened in January 2026",
       "source": "https://camra.org.uk/pubs/earl-of-beaconsfield-cambridge-131473"
+    },
+    {
+      "name": "The Earl of Beaconsfield",
+      "address": "133 Mill Road",
+      "source": "https://www.geograph.org.uk/photo/7639977"
     }
   ],
   "issues": [
     "Eaves, ridge and roof slope come from 1 m lidar. Heights of openings, dormers and stack tops are estimated from photographs.",
     "No photograph shows the yard, the north lean-to or the rear at close range. Their form follows the mapped outline and lidar.",
-    "The date of the present building is not recorded here."
+    "The date of the present building is not recorded here.",
+    "The Earl of Beaconsfield — Retains the leaded lights around the corner and the deep paired entrance. The bar, ales, wood panelling, lamps and seating are an interpretation of the pub."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-25",
+  "photoViews": [
+    "geograph-7639977#shop-windows-06/the-earl-of-beaconsfield-343"
+  ]
 }

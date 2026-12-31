@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Zi's Piri Piri",
@@ -10,13 +11,15 @@
   "issues": [
     "Keith Edkins’s 25 December 2020 photograph shows dark glazing and a small yellow item just to the right of the central mullion. Its shape as a bottle, its position on the counter and the interior colours are estimates. Reflections obscure the room. The shared pale stock brick above these shops is an estimate from the shaded upper walls. https://www.geograph.org.uk/photo/6713827",
     "The June 2024 view shows two large panes, a transom above the right entrance, lights and notices. The lettering, projecting sign, lighting and interior displays are approximations. https://www.google.com/maps/@?api=1&map_action=pano&pano=CIHM0ogKEICAgICLxqmt_wE&heading=211&pitch=13&fov=81",
-    "The 5.88 m eaves, 7.52 m ridge, oriel projection and chimney dimensions are estimates. The rear service openings are inferred. Keith Edkins’s 25 December 2009 photograph records the low roof and oriel before the change of tenant. https://www.geograph.org.uk/photo/1633064"
+    "The 5.88 m eaves, 7.52 m ridge, oriel projection and chimney dimensions are estimates. The rear service openings are inferred. Keith Edkins’s 25 December 2009 photograph records the low roof and oriel before the change of tenant. https://www.geograph.org.uk/photo/1633064",
+    "Zi's Piri Piri — The yellow item seen through the window is interpreted as a sauce bottle. Tables, warmers and a rear grill are estimates behind the burgundy shopfront."
   ],
   "lastVerified": "2026-12-28",
   "photoViews": [
     "commons-152691895#photo-first/p033",
     "commons-152691895#regional-second/p033",
     "commons-152691895#regional-second/p033-close",
-    "commons-152691895#regional-second/p033-shop"
+    "commons-152691895#regional-second/p033-shop",
+    "commons-152691895#shop-windows-06/zis-piri-piri-299"
   ]
 }

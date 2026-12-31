@@ -1,0 +1,45 @@
+{
+  "id": "ref-a62454803ae485d2",
+  "url": "https://capturingcambridge.org/petersfield/norfolk-street/13-norfolk-street/",
+  "views": {
+    "shop-windows-06/zhong-hua-snacks-367": {
+      "name": "Zhong Hua Snacks, 13 Norfolk Street",
+      "targets": [
+        "w134383287"
+      ],
+      "cameraBlock": "B517",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The linked page contains photographic context for this site. The camera is a separate street inspection and the room behind the glass is estimated.",
+      "camera": {
+        "pos": [1171.55,-114.05],
+        "view": [1169.27,-108.44],
+        "heading": 202.11766632698726,
+        "pitch": 0.065,
+        "vfov": 49.76964082471095,
+        "zoom": 1.6542119224094445,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.51171885758638
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "00e78936a5d0cabb24304801832eb1a081f3c1869bf62603711250573b803a62",
+          "elevation": 6.831718857586381,
+          "at": "2026-12-31T00:02:04.423Z"
+        },
+        {
+          "version": "after",
+          "sha256": "de461a059e46080455756cfbd7fb2701cf7a1e8c1e2f562556ce64ae786a63df",
+          "elevation": 6.831718857586381,
+          "at": "2026-12-31T00:11:29.287Z"
+        }
+      ],
+      "review": {
+        "observation": "The pale blue frame, menu pictures and round projecting sign follow the 2020 frontage. Woven pendants, bamboo steamers and condiment trays furnish an estimated narrow dining room."
+      }
+    }
+  }
+}

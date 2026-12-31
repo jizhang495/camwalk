@@ -1,0 +1,57 @@
+{
+  "id": "commons-122596435",
+  "url": "https://commons.wikimedia.org/wiki/File:Hills_Rd_-_geograph.org.uk_-_3758320.jpg",
+  "page": 122596435,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3758320"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2013-10-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "059cafa01a819effb3b38cd911dae769d1fd6a741497eba1cc66e9401f2cccfd",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/79/Hills_Rd_-_geograph.org.uk_-_3758320.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "shop-windows-06/the-cambridge-oven-452": {
+      "name": "The Cambridge Oven, 44 Hills Road",
+      "targets": [
+        "w225443053"
+      ],
+      "cameraBlock": "B669",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The shop below the projecting upper window has a pink fascia and pavement tables. This October 2013 view predates the bakery.",
+      "camera": {
+        "pos": [810.4,772.3],
+        "view": [805.88,774.66],
+        "heading": 242.42986281766758,
+        "pitch": 0.05,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.875937460660934
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c30c65c44454eeb432d9d351558a0100c7cc1533d0006dad51bf625d699285a9",
+          "elevation": 7.195937460660934,
+          "at": "2026-12-31T00:04:04.087Z"
+        },
+        {
+          "version": "after",
+          "sha256": "097f0a6e30265497ac4f1de30105961fa448dc40889e358a051f784a5b13ea03",
+          "elevation": 7.195937460660934,
+          "at": "2026-12-31T00:13:05.431Z"
+        }
+      ],
+      "review": {
+        "observation": "The bakery occupies the northern bay beside the private studio. The dark pastry tickets, window bench and bread rack positions are estimated from counter photographs."
+      }
+    }
+  }
+}

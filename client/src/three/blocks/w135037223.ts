@@ -3,6 +3,8 @@ import type { Point } from '../regional/millParadeRoof'
 import { coventShop } from '../regional/millCoventShops'
 import { casements, profile, twoLights } from '../regional/coventGardenJunction'
 import { oval, panel as face, strip as stroke } from '../regional/millPanels'
+import { counter as service, bistro } from './displayJoinery'
+import { espresso, menu as houseMenu, shade } from './millCoventRooms'
 import type { BuildingDetail } from './types'
 
 // The two window faces wrap the entrance on Covent Garden. The central
@@ -17,8 +19,7 @@ const blue = '#435966',
   white = '#f3f0e9',
   brass = 'metal:#edc370',
   iron = 'metal:#464548',
-  lead = 'metal:#b6b5b0',
-  coffee = 'cafeWindow:#533e31'
+  lead = 'metal:#b6b5b0'
 
 function swanNecks(k: Kit, pitch: number) {
   const lamps = [-pitch, 0, pitch]
@@ -72,7 +73,7 @@ function counter(k: Kit, x: number, w: number, front: boolean) {
   // bean hoppers behind the cups, with a cake stand in the front window.
   // https://dynamic-media-cdn.tripadvisor.com/media/photo-o/14/f4/4d/07/5-blends-coffee-house.jpg
   // https://static.where-e.com/United_Kingdom/5-Blends-Coffee-House_a54fb5af53ffe5a04b1942e3d87e07f7.jpg
-  k.box(x, 1.142, 0.299, w, 0.145, 0.264, '#d3a669')
+  k.box(x, 1.142, 0.145, w, 0.145, 0.572, '#d3a669')
   face(k, x, 1.077, 0.437, w, 0.021, '#8e673e')
   for (const s of [-1, 1]) {
     const u = x + s * w * 0.247
@@ -83,26 +84,39 @@ function counter(k: Kit, x: number, w: number, front: boolean) {
       face(k, px, y, 0.173, 0.041, 0.061, '#4e3c2b')
       oval(k, px, y - 0.071, 0.179, 0.061, 0.096, '!#ffbe6c', 6)
     }
-    for (const j of [-1, 1]) stroke(k, u + j * 0.184, 0.341, u + j * 0.114, 0.793, 0.287, 0.034, '#302c25')
-    face(k, u, 0.767, 0.296, 0.329, 0.043, '#705538')
-    face(k, u, 0.454, 0.292, 0.261, 0.022, '#32312d')
+    k.box(u, 0.572, -0.047, 0.091, 1.021, 0.091, '#765234')
+    // High stools tucked under the counter, on the room side of the sill.
+    k.cyl(u, 0.823, -0.423, 0.181, 0.185, 0.053, '#905b35', 10)
+    for (const a of [-1, 1])
+      for (const b of [-1, 1])
+        k.rod(
+          u + a * 0.172,
+          0.066,
+          -0.423 + b * 0.172,
+          u + a * 0.104,
+          0.808,
+          -0.423 + b * 0.104,
+          0.019,
+          iron,
+          6
+        )
+    k.box(u, 0.374, -0.263, 0.289, 0.022, 0.026, iron)
     for (let i = 0; i < (s < 0 ? 2 : 3); i++) {
       const v = u + (i - 1) * 0.16,
         y = 1.211 + (i === 1 && s > 0 ? 0.057 : 0)
-      if (i === 1 && s > 0) face(k, v, 1.248, 0.283, 0.116, 0.065, '#ddd2b6')
-      profile(k, v, y, 0.312, 0.052, y + 0.141, 0.312, 0.067, i === 1 ? '#bd5942' : '#ded3b7')
-      face(k, v, y + 0.141, 0.32, 0.14, 0.017, white)
+      if (i === 1 && s > 0) k.cyl(v, 1.248, 0.236, 0.055, 0.059, 0.065, '#ddd2b6', 8)
+      k.cyl(v, y + 0.071, 0.247, 0.067, 0.052, 0.142, i === 1 ? '#bd5942' : '#ded3b7', 8)
+      k.cyl(v, y + 0.141, 0.247, 0.069, 0.074, 0.017, white, 8)
       face(k, v, y + 0.084, 0.32, 0.108, 0.025, '#a34a36')
     }
   }
   if (front) {
-    face(k, x, 1.31, 0.282, 0.352, 0.196, '#986238')
-    for (const s of [-1, 1]) {
-      stroke(k, x + s * 0.209, 1.225, x + s * 0.19, 1.425, 0.304, 0.011, '#f6efe0')
-      stroke(k, x + s * 0.19, 1.425, x, 1.503, 0.304, 0.011, '#f6efe0')
-    }
-    face(k, x, 1.229, 0.316, 0.49, 0.026, '#d3c8b5')
-    oval(k, x, 1.516, 0.306, 0.044, 0.037, white, 8)
+    k.cyl(x, 1.229, 0.08, 0.229, 0.23, 0.022, white, 12)
+    k.cyl(x, 1.313, 0.08, 0.172, 0.178, 0.148, '#986238', 12)
+    k.cyl(x, 1.396, 0.08, 0.174, 0.174, 0.019, '#e7c098', 12)
+    k.cyl(x, 1.323, 0.08, 0.192, 0.22, 0.185, 'plateGlass:#d2dfd8', 12)
+    k.cyl(x, 1.456, 0.08, 0.047, 0.194, 0.082, 'plateGlass:#d2dfd8', 12)
+    k.ball(x, 1.511, 0.08, 0.035, 0.024, 0.035, white)
     k.sign(x, 1.144, 0.441, 0.804, 0.154, 'CAFE', 'transparent', '#6d432c', 0, {
       font: 'Arial',
       height: 0.92,
@@ -112,12 +126,12 @@ function counter(k: Kit, x: number, w: number, front: boolean) {
   } else {
     for (let i = -2; i <= 2; i++) {
       const u = x + i * 0.216
-      face(k, u, 1.363, 0.234, 0.146, 0.315, '#343031')
+      k.box(u, 1.363, 0.133, 0.146, 0.315, 0.202, '#343031')
       face(k, u, 1.448, 0.246, 0.109, 0.088, '#baa680')
       face(k, u, 1.371, 0.249, 0.081, 0.041, '#171819')
-      profile(k, u, 1.51, 0.238, 0.042, 1.71, 0.234, 0.094, i % 2 ? '#72492b' : '#694634')
+      k.cyl(u, 1.61, 0.141, 0.094, 0.042, 0.2, i % 2 ? '#72492b' : '#694634', 8)
       stroke(k, u - 0.026, 1.531, u - 0.064, 1.69, 0.244, 0.012, '#d8b48c')
-      face(k, u, 1.713, 0.25, 0.202, 0.032, '#241d1b')
+      k.cyl(u, 1.713, 0.141, 0.101, 0.101, 0.032, '#241d1b', 8)
     }
   }
 }
@@ -149,7 +163,6 @@ function coffeeWindow(k: Kit, w: number, side: -1 | 1) {
   })
   swanNecks(k, w * 0.302)
   k.box(x, 0.134, 0.252, span, 0.355, 0.561, blue)
-  k.box(x, 1.515, 0.056, span, 2.427, 0.079, coffee)
   counter(k, x, span, front)
   k.box(x, 1.517, 0.487, span - 0.026, 2.419, 0.013, 'plateGlass:#bccdca')
   for (const s of [-1, 1]) {
@@ -210,7 +223,7 @@ function cornerDoor(k: Kit) {
   k.box(-0.274, 3.151, 0.273, 0.554, 0.812, 0.555, blue)
   k.box(-0.284, 3.557, 0.285, 0.583, 0.054, 0.583, lead)
   k.at(-0.124, 0, 0.124, -Math.PI / 4, () => {
-    k.box(0, 1.361, 0.025, 1.146, 2.742, 0.062, coffee)
+    k.box(0, 0.025, -0.112, 1.117, 0.081, 0.479, blue)
     k.box(0, 1.383, 0.092, 1.071, 2.672, 0.018, 'plateGlass:#bbcec3')
     for (const s of [-1, 1]) {
       k.box(s * 0.551, 1.354, 0.103, 0.126, 2.788, 0.176, white)
@@ -277,7 +290,46 @@ function oriel(k: Kit) {
   }
 }
 
+// The window counters, brass lights and oblique door share one corner room.
+// Leave the side open as far as the end of the painted Covent Garden return.
+function cornerRoom(k: Kit) {
+  const oak = '#ba8654',
+    plaster = '#d8c9ae'
+  for (const [y, colour] of [
+    [-0.023, '#957256'],
+    [2.703, plaster],
+  ] as const) {
+    k.box(-0.22, y, -2.485, 6.716, 0.046, 5.386, colour)
+    k.box(0.044, y, -6.39, 6.188, 0.046, 2.424, colour)
+  }
+  k.box(0.041, 1.34, -7.583, 6.207, 2.68, 0.047, plaster)
+  k.box(-3.029, 1.34, -6.381, 0.062, 2.68, 2.421, plaster)
+  k.box(-3.276, 1.34, -5.156, 0.588, 2.68, 0.047, blue)
+  k.box(3.116, 1.34, -3.782, 0.044, 2.68, 7.631, plaster)
+  k.at(-0.522, 0, -5.618, 0, () => service(k, 4.332, blue, oak))
+  k.at(-1.612, 0.94, -5.611, 0, () => espresso(k, 'metal:#b9aaa0'))
+  k.at(-0.611, 1.976, -7.494, 0, () => houseMenu(k, ['ESPRESSO', 'BLENDS', 'CAKES'], '#334552', '#905539'))
+  for (let i = 0; i < 3; i++) {
+    const x = -0.767 + i * 0.287
+    k.cyl(x, 1.112, -5.633, 0.108, 0.102, 0.344, i % 2 ? '#644533' : '#855b3f', 8)
+    k.cyl(x, 1.303, -5.633, 0.111, 0.111, 0.038, brass, 8)
+    face(k, x, 1.13, -5.515, 0.135, 0.084, white)
+  }
+  for (const [x, z, yaw] of [
+    [1.812, -1.894, -0.113],
+    [1.794, -3.647, 0.066],
+    [-1.349, -3.21, Math.PI / 2],
+  ]) {
+    k.at(x, 0, z, yaw, () => {
+      bistro(k, oak, blue)
+      shade(k, 2.68, 0.411, brass)
+    })
+  }
+  for (const x of [-1.84, 0.79]) k.box(x, 2.66, -5.236, 1.468, 0.04, 0.076, 'light:#ffdfa2')
+}
+
 function fiveBlends(k: Kit, w: number) {
+  k.at(0, 0.066, 0, 0, () => cornerRoom(k))
   coffeeWindow(k, w, -1)
   face(k, w / 2 - 0.409, 0.389, 0.559, 0.669, 0.778, '#2d3a42')
   face(k, w / 2 - 0.409, 0.361, 0.567, 0.636, 0.722, blue)
@@ -296,6 +348,10 @@ const model: BuildingDetail = {
   id: 'w135037223',
   name: '5 Blends Coffee House',
   aliases: ['42 Mill Road', 'Five Blends Coffee House'],
+  shopOpenings: [
+    { from: [1174.8, 337.7], to: [1168.9, 334.4], head: 2.736, span: [0, 0.878] },
+    { from: [1167.2, 350.9], to: [1174.8, 337.7], head: 2.736, span: [0.689, 1] },
+  ],
   view: [1179.6, 324.79, 1171.85, 336.05, 3.83],
   ...coventShop(
     {

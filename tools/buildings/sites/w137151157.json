@@ -1,0 +1,28 @@
+{
+  "assessment": { "interior": "partial" },
+  "photoViews": [
+    "ref-ef2cb87b1a18df22#shop-windows-06/tom-howley-485"
+  ],
+  "frontages": [
+    {
+      "name": "Tom Howley",
+      "address": "75 Regent Street",
+      "source": "https://www.tomhowley.co.uk/tom-howley-showroom-cambridge/"
+    },
+    {
+      "name": "Kim’s Bulgogi",
+      "address": "77 Regent Street",
+      "source": "https://cambridgefoodies.me.uk/2026/09/24/kims-bulgogi-regent-street/"
+    },
+    {
+      "name": "Smart Services",
+      "address": "79 Regent Street",
+      "source": "https://www.visitcambridge.org/place/smart-service/"
+    }
+  ],
+  "issues": [
+    "Tom Howley — The grey Hartford island and framed kitchen doors draw on the showroom tour. The arrangement behind the curved corner glass and position of the range are estimated.",
+    "Kim’s Bulgogi — The ordering counter and café window bar share a room behind both entrances. The arrangement of trays, stools, menu and shelving is inferred from the customer account.",
+    "Smart Services — Phone cases, laptop and print equipment reflect the listed repair services. The red and white accessory display and workbench arrangement are estimates."
+  ]
+}

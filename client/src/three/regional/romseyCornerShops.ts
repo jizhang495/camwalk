@@ -24,6 +24,8 @@ import {
   wallTo,
 } from './romseyShopParts'
 import { cafe, cafeLedge, salon } from './romseyRooms'
+import { childrensSociety } from './romseyCharities'
+import { romseyMarket } from './romseyGrocers'
 import { cornerShop, cut, gaultRange } from './romseyShopsPlan'
 
 // 258 to 270 Mill Road, on both sides of the mouth of Romsey Terrace.
@@ -497,12 +499,7 @@ function supermarket(k: Kit, floor: number) {
   const span = house * 3,
     mid = span / 2,
     f = foot(k)
-  // Unlike the smaller shops next door the back of this display is
-  // continuous, so the shelves are visible through the angled reveals.
-  panel(k, mid, 1.4, -1.89, span, 3.2, '#736b60')
-  for (const x of [0.067, span - 0.058]) k.box(x, 1.4, -0.95, 0.067, 3.2, 1.89, '#9d988c')
-  k.box(mid, 2.935, -0.97, span - 0.066, 0.08, 1.9, '#756c5f')
-  k.box(mid, floor - 0.055, -1.17, span - 0.066, 0.093, 1.42, '#64594c')
+  k.at(0, floor, 0, 0, () => romseyMarket(k, span, 2.9 - floor))
   // Recess the diffusers into their housings. Only a slim underside is lit.
   for (const [x, z] of [
     [1.65, -1.52],
@@ -514,48 +511,6 @@ function supermarket(k: Kit, floor: number) {
   ]) {
     k.box(x, 2.846, z, 0.742, 0.102, 0.37, '#514e47')
     k.box(x, 2.79, z, 0.689, 0.013, 0.28, 'light:#e8d9b6')
-  }
-  // The bright bands and dark rectangular reflections move with the eye.
-  // Use the usual street-facing glass on the backs of the displays, keeping
-  // the printed panes, splayed sidelights and doors transparent in front.
-  for (const [l, r] of [
-    [0.22, 5.77],
-    [5.89, 7.35],
-    [7.46, 9.36],
-    [9.48, 14.97],
-  ]) {
-    const z = -1.846
-    quad(
-      k,
-      [l, 0, z],
-      [r, 0, z],
-      [r, 2.54, z],
-      [l, 2.54, z],
-      l > 7 && l < 9 ? 'streetWindow:#544a40' : 'streetWindow:#818482',
-      ([x]) => [x - 1.42, 15]
-    )
-    k.box((l + r) / 2, 2.577, z, r - l, 0.09, 0.071, '#60584c')
-  }
-  // Leave a sightline down the entrance through two banks of shelving.
-  for (const x of [1.45, 4.02, 6.26, 10.51, 12.36, 14.22]) {
-    k.box(x, 0.45, -1.59, 1.766, 0.918, 0.43, '#746654')
-    for (const y of x < 7 ? [0.91, 1.38] : [0.91, 1.38, 1.85]) {
-      k.box(x, y, -1.59, 1.811, 0.04, 0.46, '#93836e')
-      for (let i = 0; i < 7; i++) {
-        const kind = (i + Math.round(y * 11 + x * 3)) % 5
-        if (kind === 4) continue
-        const h = 0.197 + kind * 0.037
-        panel(
-          k,
-          x - 0.755 + i * 0.25,
-          y + 0.02 + h / 2,
-          -1.53,
-          0.211,
-          h,
-          ['#954f34', '#697347', '#c0a16c', '#b89478'][kind]
-        )
-      }
-    }
   }
 
   bar(k, [-0.008, 0.407], [f, 2.91], [-0.33, 0.06], shopPaint, 'lr')
@@ -672,8 +627,7 @@ function fronts(k: Kit) {
     fascia: clean,
     sill: 0.3,
     transom: 2.2,
-    room: '#b9b2a3',
-    stock: 'shelves',
+    room: childrensSociety,
     units: [
       { w: 0.12, kind: 'solid' },
       { w: 0.85, kind: 'glass', lights: 1 },

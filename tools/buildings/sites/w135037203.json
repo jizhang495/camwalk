@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Spice Gate",
@@ -11,7 +12,8 @@
     "The 23 October 2024 inspection confirms the trading name and address. https://ratings.food.gov.uk/business/1764570/spice-gate-cambridge",
     "The separate red entrance to the left follows the 25 November 2026 address pin https://www.openstreetmap.org/node/14417237516. The depth of the splayed recess is compressed to fit the existing frontage. Lettering, stock and the room beyond the displays are approximate.",
     "The white canted bay and timber truss follow the view from Willis Road uploaded in December 2023 https://capturingcambridge.org/mill-road-area/mill-road/7-mill-road-waverley-house/ and April 2026 Street View https://www.google.com/maps/@?api=1&map_action=pano&pano=OBjSZhYRyE54BJqLavhoOg&heading=280&pitch=2&fov=15",
-    "Eaves at 6.4 m, ridge at 8.83 m, dormer dimensions and rear service details are estimates. No measured elevation or rear photograph was found."
+    "Eaves at 6.4 m, ridge at 8.83 m, dormer dimensions and rear service details are estimates. No measured elevation or rear photograph was found.",
+    "Spice Gate — The segmental arch, green overlights, red fruit rack and packaged goods follow the shopfront references. The placement of the spice shelves and chilled butcher counter is estimated."
   ],
   "lastVerified": "2026-12-18"
 }

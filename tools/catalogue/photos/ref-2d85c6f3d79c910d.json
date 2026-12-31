@@ -1,0 +1,45 @@
+{
+  "id": "ref-2d85c6f3d79c910d",
+  "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=AZ7gwGlUr-Q_Fs0-QJUBGg&heading=295&pitch=5",
+  "views": {
+    "shop-windows-06/caffe-nero-560": {
+      "name": "Caffè Nero, Unit 1, 1 Station Square",
+      "targets": [
+        "w455715705"
+      ],
+      "cameraBlock": "B690-U3",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [1314.456,1054.564],
+        "view": [1308.837,1050.988],
+        "heading": 302.4731716247866,
+        "pitch": 0.05,
+        "vfov": 57.65197229176575,
+        "zoom": 1.394264334602246,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 12.092162164926528
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4450da9cdeec8ba90d7ce113fd9f2402e34d8499f68c45556daf7b8e7c297e44",
+          "elevation": 10.412162164926528,
+          "at": "2026-12-31T00:03:49.647Z"
+        },
+        {
+          "version": "after",
+          "sha256": "fef57e62070c85743b5081bdee75de73a5b5e41b1b322b076fb2c2b3e6c34e40",
+          "elevation": 10.412162164926528,
+          "at": "2026-12-31T00:12:53.382Z"
+        }
+      ],
+      "review": {
+        "observation": "The surveyed two bays keep the outside tables and window seating. The espresso bar, coffee sacks and lounge furniture behind them are estimated."
+      }
+    }
+  }
+}

@@ -1,9 +1,11 @@
 import type { Kit } from '../kit'
 import type { Point } from '../regional/millParadeRoof'
 import { inscription } from '../regional/millLettering'
-import { panel as face, oval, quad } from '../regional/millPanels'
+import { panel as face, oval } from '../regional/millPanels'
 import { field, millSpiceTerrace } from '../regional/millSpiceTerrace'
 import { bulb, notice, shopEntrance, windowBay } from '../regional/millSpiceWindows'
+import { bistro, counter } from './displayJoinery'
+import { frontRoom, millOpening, shade, stool } from '../regional/millTownRooms'
 import type { BuildingDetail } from './types'
 
 // Tompkins' opening review and its April 2025 frontispiece show a cream
@@ -82,16 +84,15 @@ function nameboard(k: Kit, w: number) {
 function coffeeBar(k: Kit, x: number, w: number) {
   // Slender front counter, three bar seats and the copper-coloured
   // tile panel at its return. The dark roaster sits below the flue.
-  k.box(x, 1.041, 0.157, w - 0.279, 0.114, 0.164, '#d4a56e')
+  k.box(x, 1.041, -0.047, w - 0.279, 0.114, 0.572, '#d4a56e')
   face(k, x, 1.073, 0.244, w - 0.341, 0.017, '#edc28d')
+  for (const s of [-1, 1]) k.box(x + s * (w / 2 - 0.226), 0.53, -0.075, 0.102, 0.908, 0.411, '#735036')
   for (const i of [-1, 0, 1]) {
-    const px = x + 0.251 + i * w * 0.235
-    k.box(px, 0.496, 0.13, 0.057, 0.469, 0.039, '#735036')
-    k.box(px, 0.716, 0.156, 0.403, 0.089, 0.083, '#945f46')
-    field(k, px, 0.888, 0.178, 0.532, 0.366, '#785344', '#454548', 0.049)
+    const px = x + 0.326 + i * w * 0.231
+    k.at(px, 0.085, -0.723, Math.PI, () => stool(k, 0, 0, '#785344', '#454548'))
   }
   const u = x - w / 2 + 0.514
-  face(k, u, 1.805, 0.079, 0.832, 1.711, '#9f5741')
+  k.box(u, 1.805, -0.019, 0.832, 1.711, 0.196, '#9f5741')
   for (let j = 0; j < 3; j++)
     for (let i = 0; i < 5; i++) {
       const a = u + (i - 2) * 0.153,
@@ -109,33 +110,66 @@ function coffeeBar(k: Kit, x: number, w: number) {
   for (let i = 0; i < 4; i++) bulb(k, x - 0.671 + i * 0.476, 2.229 - (i % 2) * 0.087, 0.197, 2.671)
   for (const i of [-1, 1]) {
     const px = x + i * 0.744
-    oval(k, px + 0.049, 1.186, 0.184, 0.066, 0.061, '#fff0d5', 8)
-    oval(k, px + 0.053, 1.186, 0.187, 0.038, 0.031, '#83694f', 8)
-    k.box(px, 1.111, 0.174, 0.168, 0.016, 0.121, '#ead4bf')
-    for (const s of [-1, 1])
-      quad(
-        k,
-        [px, 1.118, 0.223],
-        [px + s * 0.036, 1.118, 0.181],
-        [px + s * 0.059, 1.22, 0.181],
-        [px, 1.22, 0.231],
-        '#faedd4'
-      )
-    oval(k, px, 1.22, 0.216, 0.111, 0.013, '#7a5245', 8)
+    k.cyl(px, 1.108, 0.109, 0.096, 0.096, 0.02, '#ead4bf', 10)
+    k.cyl(px, 1.169, 0.109, 0.058, 0.036, 0.102, '#faedd4', 10)
+    k.cyl(px, 1.221, 0.109, 0.049, 0.049, 0.004, '#7a5245', 10)
+    oval(k, px + 0.063, 1.172, 0.104, 0.065, 0.063, '#fff0d5', 8)
   }
+}
+
+// Low, carpeted platforms with cushions in the dining room beyond the
+// coffee bar. Extend the border colours from the woven fascia inside.
+// https://cambridgefoodies.me.uk/2024/09/27/noshe-afghan-cuisine-comes-to-mill-road-%F0%9F%87%A6%F0%9F%87%AB/
+function dining(k: Kit, w: number) {
+  frontRoom(
+    k,
+    0,
+    w,
+    6.403,
+    '#e5ca9e',
+    '#986c4d',
+    () => {
+      k.at(-2.174, 0, -2.372, Math.PI / 2, () => counter(k, 2.821, '#7e4030', '#d4a56e'))
+      k.at(1.673, 0, -2.766, Math.PI / 2, () => bistro(k, '#754837', '#844132'))
+      k.box(-2.172, 1.124, -1.824, 0.537, 0.362, 0.799, 'metal:#aea89d')
+      k.box(-1.898, 1.119, -1.824, 0.034, 0.202, 0.676, paint)
+      for (const s of [-1, 1]) {
+        const x = s * 1.384 - 0.182
+        k.box(x, 0.126, -5.167, 1.938, 0.252, 2.228, '#6b4132')
+        k.box(x, 0.271, -5.167, 1.964, 0.064, 2.277, red)
+        k.box(x, 0.524, -5.975, 1.916, 0.444, 0.561, '#914831')
+        for (let i = -2; i <= 2; i++)
+          k.box(x + i * 0.372, 0.884, -5.947, 0.358, 0.321, 0.207, i % 2 ? ink : gold, -0.225, 0, i * 0.04)
+        k.box(x, 0.491, -4.867, 0.718, 0.376, 0.433, '#603c2b')
+        k.box(x, 0.712, -4.867, 1.251, 0.066, 0.739, '#b77543')
+        shade(k, x, -4.879, 2.118, '#b5793f')
+        k.box(x, 1.917, -6.329, 1.468, 1.443, 0.032, red)
+        face(k, x, 1.917, -6.303, 1.341, 1.302, ink)
+        for (let j = -1; j <= 1; j++)
+          for (let i = -1; i <= 1; i++) {
+            const u = x + 0.408 * i,
+              v = 1.917 + 0.398 * j
+            oval(k, u, v, -6.294, 0.361, 0.369, gold, 4)
+            oval(k, u, v, -6.287, 0.241, 0.263, (i + j) % 2 ? red : cream, 4)
+          }
+      }
+    },
+    0.47
+  )
 }
 
 function noshe(k: Kit, w: number) {
   const x = -0.563,
     pane = w - 1.656
-  windowBay(k, x, pane, 0.278, 2.668, paint, 'cafeWindow:#af8b71', 'plateGlass:#d9e1dc', paint, -0.02)
+  dining(k, w - 0.531)
+  windowBay(k, x, pane, 0.278, 2.668, paint, null, 'plateGlass:#d9e1dc')
   k.box(x, 1.446, 0.267, 0.071, 2.402, 0.101, paint)
-  coffeeBar(k, x, pane)
+  k.at(0, 0, -0.207, 0, () => coffeeBar(k, x, pane))
   face(k, x, 0.095, 0.247, pane - 0.028, 0.261, cream)
   inscription(k, x, 0.124, 0.255, 0.114, 'CAMBRIDGE', ink, false, 12)
   face(k, x, -0.01, 0.253, pane, 0.037, red)
   const door = w / 2 - 0.767
-  shopEntrance(k, door, 1.126, paint, 'cafeWindow:#80695a', 2.287, 0.378, 0.0085, 1)
+  shopEntrance(k, door, 1.126, paint, null, 2.287, 0.378, 0, 1)
   k.box(door, 2.479, 0.145, 1.129, 0.389, 0.253, paint)
   field(k, door, 2.474, 0.298, 0.968, 0.266, '#696664', '#37363b')
   const open = x + pane * 0.338
@@ -152,6 +186,7 @@ const model: BuildingDetail = {
   id: 'w135037192',
   name: 'Noshe',
   aliases: ['18 Mill Road'],
+  shopOpenings: millOpening([1107.8, 294.7], [1101.9, 290.7], 1.294, 0.254, 2.64),
   view: [1111.35, 282.86, 1104.85, 292.7, 3.97],
   ...millSpiceTerrace(
     {

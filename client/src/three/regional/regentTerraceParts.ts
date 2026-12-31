@@ -1,7 +1,7 @@
 import type { Vec2 } from '../../geo'
 import { opening, panel, sheet as quad, type Opening } from '../blocks/botolphMasonry'
 import { sashWindow, type SashLights } from '../blocks/sashWindow'
-import { shallowDisplay } from '../blocks/shopDisplays'
+import { glazedEntrance, shallowDisplay } from '../blocks/shopDisplays'
 import type { Kit } from '../kit'
 import { length, yawOf } from '../streetPlan'
 import { sheet, stack, type P3 } from './placeParts'
@@ -58,8 +58,18 @@ export type Floor = {
   flat?: boolean
   /** Flat bars in a real opening, for large buildings with many windows. */
   thin?: boolean
+  /** A fixed lattice looking into a furnished room. */
+  clear?: boolean
 }
-export type Door = { x: number; w?: number; head?: number; paint: string; deep?: number; light?: boolean }
+export type Door = {
+  x: number
+  w?: number
+  head?: number
+  paint: string
+  deep?: number
+  light?: boolean
+  clear?: boolean
+}
 export type Shop = {
   span: Vec2
   paint: string
@@ -77,16 +87,24 @@ export type Shop = {
   rail?: number
   blind?: string
   stock?: number
+  /** Clear glazing, with fittings supplied by the elevation. */
+  clear?: boolean
+  /** Centre of the span, on the floor 0.2 m in. Doors recess another 0.45 m. */
+  room?: (k: Kit, width: number) => void
+  /** Keep these doors to the flats opaque. */
+  privateDoors?: number[]
 }
 
 /** Centres of n equal bays between two distances. */
 export const spread = (n: number, l: number, r: number) =>
   Array.from({ length: n }, (_, i) => l + ((i + 0.5) * (r - l)) / n)
 
+const plate = 'plateGlass:#a1b7be'
+
 function dress(
   k: Kit,
   o: Opening,
-  { look = 1, frame = paint, over, stone: tint = stone, ledge = tint, thin }: Floor,
+  { look = 1, frame = paint, over, stone: tint = stone, ledge = tint, thin, clear }: Floor,
   finish: string
 ) {
   const { x, w, sill, head, depth } = o,
@@ -96,7 +114,7 @@ function dress(
       flush(k, x, sill, w, h, ...(typeof look === 'number' ? ([look, look > 2 ? 4 : 2] as Vec2) : look), frame)
     )
   else if (typeof look === 'number') sashWindow(k, x, sill + h / 2, -depth, w, h, look, frame)
-  else lattice(k, o, look[0], look[1], frame)
+  else lattice(k, o, look[0], look[1], frame, clear ? plate : undefined)
   if (ledge && thin) {
     const [l, r, y] = [x - w / 2 - 0.1, x + w / 2 + 0.1, sill + 0.008]
     quad(k, [l, y - 0.12, 0.12], [r, y - 0.12, 0.12], [r, y, 0.12], [l, y, 0.12], ledge)
@@ -137,6 +155,11 @@ export function leaf(k: Kit, { x, w, sill, head, depth }: Opening, tint: string,
   k.box(x + w / 2 - 0.14, 1.05, z + 0.1, 0.04, 0.22, 0.06, 'metal:#b9a77d')
 }
 
+function glazedLeaf(k: Kit, o: Opening, tint: string) {
+  k.at(o.x, 0, -o.depth - 0.08, 0, () => glazedEntrance(k, o.w, o.head, tint, o.w > 1.5, true))
+  if (o.sill < 0) panel(k, o.x, o.sill / 2, -o.depth, o.w, -o.sill, tint)
+}
+
 /** Shopfront with blank fascia, stall riser, stock behind the glass and recessed doors. */
 function shop(k: Kit, s: Shop, low: number, lift: number) {
   const {
@@ -155,6 +178,7 @@ function shop(k: Kit, s: Shop, low: number, lift: number) {
     rail = 0,
     blind,
     stock = 0,
+    room,
   } = s
   const mid = (l + r) / 2,
     w = r - l,
@@ -170,11 +194,14 @@ function shop(k: Kit, s: Shop, low: number, lift: number) {
     holes: [...lights, ...entries].map((o) => ({ ...o, x: o.x - l })),
     lining: tint,
   })
+  const clear = s.clear || !!room
+  if (room) k.at(mid, 0, -0.2, 0, () => room(k, w - 0.2))
   for (const [i, o] of lights.entries()) {
     const h = head - sill,
       n = Math.max(1, Math.round(o.w / pane)),
       y = (sill + head) / 2
-    k.at(o.x, sill, -0.2, 0, () => shallowDisplay(k, o.w, h, stock + i))
+    if (clear) panel(k, o.x, y, -0.106, o.w, h, plate)
+    else k.at(o.x, sill, -0.2, 0, () => shallowDisplay(k, o.w, h, stock + i))
     for (let j = 0; j <= n; j++)
       k.box(o.x + (j / n - 0.5) * (o.w - 0.06), y, -0.07, j % n ? 0.045 : 0.06, h, 0.07, tint)
     for (const v of [sill + 0.03, head - 0.03, ...(rail ? [rail] : [])])
@@ -183,7 +210,8 @@ function shop(k: Kit, s: Shop, low: number, lift: number) {
     if (stall !== tint) panel(k, o.x, (sill - 0.05 + low) / 2, 0.012, o.w, sill - 0.05 - low, stall)
   }
   for (const o of entries) {
-    leaf(k, o, door)
+    if (clear && !s.privateDoors?.includes(o.x)) glazedLeaf(k, o, door)
+    else leaf(k, o, door)
     floor(k, lift, [o.x - 0.48, o.x + 0.48], [0, -0.65], 'flags:#b9b4a8')
   }
   for (const x of [l + pier / 2, r - pier / 2]) {
@@ -249,7 +277,8 @@ export function front(
         for (const x of at)
           flush(k, x, sill, w, head - sill, ...(typeof look === 'number' ? ([look, 2] as Vec2) : look), frame)
     for (const o of entries) {
-      leaf(k, o, o.d.paint, o.d.light)
+      if (o.d.clear) glazedLeaf(k, o, o.d.paint)
+      else leaf(k, o, o.d.paint, o.d.light)
       floor(k, lift, [o.x - o.w / 2, o.x + o.w / 2], [0, -o.depth], 'flags:#b9b4a8')
     }
     trim?.(w)

@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Boots",
@@ -6,5 +7,11 @@
       "source": "https://www.boots.com/stores/85-cambridge-petty-cury-cb2-3nd",
       "windows": "The Petty Cury entrance has three gabled bays. Its pavement lies about half a metre above the separately modelled Sidney Street elevation. Door, display and fascia heights are estimated below the continuous stone course."
     }
+  ],
+  "photoViews": [
+    "geograph-4472322#shop-windows-06/boots-406"
+  ],
+  "issues": [
+    "Boots — The Sidney Street doorway, pharmacy cross and gift window follow the local facade photograph. Both street elevations have estimated beauty counters, aisles and signage behind the glass. The two displays account for the higher Petty Cury entrance."
   ]
 }

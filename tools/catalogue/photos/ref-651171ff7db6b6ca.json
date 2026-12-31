@@ -1,0 +1,45 @@
+{
+  "id": "ref-651171ff7db6b6ca",
+  "url": "https://capturingcambridge.org/petersfield/norfolk-street/9-norfolk-street/",
+  "views": {
+    "shop-windows-06/flea-vintage-366": {
+      "name": "Flea Vintage, 9 Norfolk Street",
+      "targets": [
+        "w134383289"
+      ],
+      "cameraBlock": "B517",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The linked page contains photographic context for this site. The camera is a separate street inspection and the room behind the glass is estimated.",
+      "camera": {
+        "pos": [1163.8,-116.3],
+        "view": [1161.5,-110.95],
+        "heading": 203.2631855026426,
+        "pitch": 0.06,
+        "vfov": 51.37907895426518,
+        "zoom": 1.5951329251805357,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.723750020861617
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6fe5457be45e844f549e6135c104d5ac8a588d061dc4e775ff8f9b097bbaba84",
+          "elevation": 7.0437500208616175,
+          "at": "2026-12-31T00:02:05.167Z"
+        },
+        {
+          "version": "after",
+          "sha256": "cccdc3061b4c3f0c2731a16148b47d023d02c0cbcf74788afa3dbcb1ef448152",
+          "elevation": 7.0437500208616175,
+          "at": "2026-12-31T00:11:29.983Z"
+        }
+      ],
+      "review": {
+        "observation": "The green joinery and gold lettering follow the January 2026 view. The raised coat display, rail of mixed jackets, mirror, shoes and till are estimates."
+      }
+    }
+  }
+}

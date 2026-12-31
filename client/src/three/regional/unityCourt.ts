@@ -21,6 +21,7 @@ import {
 } from './romseyLandmarkParts'
 import type { P3 } from './placeParts'
 import { coopBins, coopStands, planters, unity } from './romseyLandmarksPlan'
+import { millRoadPharmacy, romseyCoop } from './unityCourtDisplays'
 import { gutter, letters, lid, pipe, run, shopfront } from './romseyShopParts'
 
 // Unity Court on Mill Road, from Catharine Street to St Philip's: white and beige houses over the
@@ -99,8 +100,7 @@ function shops(k: Kit) {
       fascia: ribbed,
       sill: 0.16,
       transom: 2.36,
-      room: '#a9a69a',
-      stock: 'shelves',
+      room: romseyCoop,
       units: [
         { w: 0.5, kind: 'solid' },
         { w: 3.7, kind: 'glass', lights: 3 },
@@ -161,8 +161,7 @@ function shops(k: Kit) {
       sill: 0.55,
       transom: 2.6,
       riser: '#262a33',
-      room: '#c9ccca',
-      stock: 'posters',
+      room: millRoadPharmacy,
       units: [
         { w: 0.5, kind: 'solid' },
         { w: 2.9, kind: 'glass', lights: 2, plain: true },

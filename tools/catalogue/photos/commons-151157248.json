@@ -148,6 +148,42 @@
       "review": {
         "observation": "The blue frame, pastry case and two opal lamps follow the February 2019 café. The later taco service is inferred, including a red table, menu boards and a vented griddle hood."
       }
+    },
+    "shop-windows-06/spring-restaurant-320": {
+      "name": "Spring Restaurant, 66 Mill Road",
+      "targets": [
+        "w135032823"
+      ],
+      "cameraBlock": "B598",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "camera": {
+        "pos": [1269.1,383.64],
+        "view": [1262.0942549379108,392.1205386695077],
+        "heading": 219.56000000000023,
+        "pitch": 0.093,
+        "vfov": 41.9,
+        "zoom": 2.0041810089991974,
+        "viewSize": [1024,684],
+        "eyeY": 11.636995887756346
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d86c705b7d75b144ad79e8d068739073c82aa7ca3feaad7f17476f1c7d3641f8",
+          "absoluteEye": 11.636995887756346,
+          "at": "2026-12-31T00:02:18.983Z"
+        },
+        {
+          "version": "after",
+          "sha256": "ae01b30e8d210320a0236aba1f417400111d31296669880bd4d8e8523b817a99",
+          "absoluteEye": 11.636995887756346,
+          "at": "2026-12-31T00:11:42.377Z"
+        }
+      ],
+      "review": {
+        "observation": "The red door, paper decorations, window menus, banquette and lamps follow the 2019 photograph. The tables, timber dado and service area behind them are inferred."
+      }
     }
   }
 }

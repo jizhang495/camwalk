@@ -1,14 +1,18 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
-      "name": "230 Mill Road",
-      "address": "230 Mill Road, Cambridge",
+      "name": "Natural Health Thai Oriental",
+      "address": "228 Mill Road, Cambridge",
       "source": "https://capturingcambridge.org/mill-road-area/mill-road/228-mill-road/",
-      "windows": "Bright blue front with three lights over white panels on 30 August 2021. An undated picture shows its lights with round corners, the slots beside them and two upper windows under dark lintels. https://capturingcambridge.org/mill-road-area/mill-road/230-mill-road/"
+      "windows": "A lime-green fascia and white door to the east are visible on 30 August 2021. The board changed by December 2023. Its later lettering is uncertain."
     }
   ],
   "issues": [
-    "The name on the fascia is only partly readable, so it stays blank.",
-    "The yard, its store and the wing are drawn from the outline and the 2019 height survey."
+    "The yard, its store and the wing are drawn from the outline and the 2019 height survey.",
+    "Natural Health Thai Oriental — The lime fascia and white door follow the street photograph. A waiting bench, booking desk and rolled towels are inferred. Treatment rooms remain private. See https://www.fresha.com/en-GB/lvp/natural-health-thai-oriental-cambridge-mill-road-gn0ooy."
+  ],
+  "photoViews": [
+    "commons-177519533#shop-windows-06/natural-health-thai-oriental-287"
   ]
 }

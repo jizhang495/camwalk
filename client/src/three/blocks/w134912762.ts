@@ -1,6 +1,8 @@
 import type { BuildingDetail } from './types'
 import type { Kit } from '../kit'
 import type { Point } from '../regional/millParadeRoof'
+import { counter, shelves } from './displayJoinery'
+import { millRoom } from '../regional/millRoadWindowRooms'
 import { near } from './regionalDetails'
 import { iron, rowRoof, slate, stack } from '../regional/millNorth'
 import { dormerSlope, profile, twoLights } from '../regional/coventGardenJunction'
@@ -94,7 +96,6 @@ function outfit(k: Kit, style: number) {
 
 function entrance(k: Kit, x: number) {
   // Glazed leaf, metal kickplate, notices and a pull handle on the east.
-  k.box(x, 1.368, 0.116, 1.333, 2.523, 0.05, 'glass:#424e44')
   face(k, x - 0.52, 0.566, 0.237, 0.225, 0.422, deep)
   for (let i = 0; i < 3; i++) face(k, x - 0.514, 0.652 - i * 0.055, 0.242, 0.164 - i * 0.021, 0.011, white)
   k.box(x, 0.147, 0.207, 1.347, 0.264, 0.081, white)
@@ -136,7 +137,61 @@ function badge(k: Kit, x: number, y: number, z: number, r: number) {
     )
 }
 
+// Estimate the rails and donations behind the operator's window photograph.
+// The Mackenzie Road lights look across this same room.
+function donations(k: Kit, w: number) {
+  const cloth = ['#47617a', '#944051', '#c28b52', '#567969', '#d2b69c', '#59566c']
+  const rail = (x: number, z: number, yaw: number) =>
+    k.at(x, 0, z, yaw, () => {
+      for (const s of [-1, 1]) {
+        k.box(s * 0.91, 0.79, 0, 0.035, 1.58, 0.035, steel)
+        k.box(s * 0.91, 0.035, 0, 0.057, 0.07, 0.65, steel)
+      }
+      k.box(0, 1.57, 0, 1.85, 0.036, 0.036, steel)
+      for (let i = 0; i < 14; i++) {
+        const u = (i - 6.5) * 0.121
+        const h = 0.73 + ((i * 3) % 5) * 0.063
+        const tint = cloth[i % cloth.length]
+        k.box(u, 1.516, 0, 0.016, 0.1, 0.018, steel)
+        k.box(u, 1.47 - h / 2, 0, 0.104, h, 0.414, tint)
+        k.box(u, 1.254, 0.202, 0.095, 0.38, 0.119, tint, -0.12)
+      }
+    })
+  millRoom(
+    k,
+    [
+      [-w / 2, 0],
+      [w / 2 - 0.23, 0],
+      [4.25, -5.55],
+      [-5.47, -5.55],
+    ],
+    [1, 2],
+    2.87,
+    paint,
+    '#ae9980'
+  )
+  for (const x of [-3.82, -1.29, 1.27, 3.75]) {
+    k.box(x, 2.835, -2.64, 0.138, 0.07, 4.45, steel)
+    k.box(x, 2.793, -2.64, 0.114, 0.014, 4.39, 'light:#fff7de')
+  }
+  rail(-2.93, -2.17, 0.12)
+  rail(-0.55, -3.37, Math.PI / 2)
+  rail(1.42, -5.11, 0)
+  k.at(-4.05, 0, -5.34, 0, () => shelves(k, 2.56, white, cloth, 5))
+  k.at(3.12, 0, -2.95, 0, () => counter(k, 2.15, deep, white))
+  k.sign(3.13, 1.94, -5.53, 1.26, 0.342, 'Till', deep, white)
+  k.sign(-4.08, 2.31, -5.53, 1.56, 0.312, 'Books & CDs', deep, white)
+  // A low table of donated pottery faces the return.
+  k.box(-4.75, 0.385, -2.29, 0.67, 0.77, 1.76, white)
+  for (let i = 0; i < 7; i++) {
+    const z = -3 + 0.237 * i
+    k.cyl(-4.78, 0.853, z, 0.087, 0.048, 0.166, cloth[i % cloth.length], 8)
+    k.cyl(-4.78, 0.935, z, 0.076, 0.076, 0.004, '#473e34', 8)
+  }
+}
+
 function shop(k: Kit, w: number) {
+  k.at(0, 0.082, 0, 0, () => donations(k, w))
   const pitch = 1.635
   k.box(0, 3.181, 0.139, w, 1.026, 0.311, render)
   let left = -w / 2
@@ -156,7 +211,6 @@ function shop(k: Kit, w: number) {
       const right = x - 0.709
       k.box((left + right) / 2, 1.296, 0.138, right - left, 2.747, 0.314, render)
       left = x + 0.709
-      k.box(x, 1.407, 0.051, 1.424, 2.64, 0.077, 'shopWindow:#7d755f')
       for (const s of [-1, 1]) {
         face(k, x + 0.683 * s, 1.398, 0.237, 0.062, 2.564, white)
         face(k, x + 0.654 * s, 1.398, 0.233, 0.021, 2.555, '#8d8c80')
@@ -166,42 +220,51 @@ function shop(k: Kit, w: number) {
       else {
         k.box(x, 0.066, 0.154, 1.443, 0.196, 0.349, render)
         k.box(x, 0.172, 0.147, 1.413, 0.045, 0.241, '#b4a688')
-        face(k, x, 2.491, 0.121, 0.884, 0.032, '!#ffe3ad')
-        if (side < 0 && i < 2) {
-          // Short return dividers with the green lining visible behind
-          // the western lights. Retain a view down the shop between them.
-          face(k, x - 0.23, 0.637, 0.139, 0.88, 0.901, '#cdc9bb')
-          face(k, x - 0.23, 1.795, 0.139, 0.88, 1.423, '#6b8533')
-          for (let line = 0; line < 5; line++)
-            face(k, x - 0.628, 1.129 + line * 0.233, 0.145, 0.023, 0.184, deep)
-          face(k, x + 0.21, 1.788, 0.146, 0.017, 1.407, cream)
-          face(k, x - 0.222, 1.077, 0.152, 0.91, 0.041, white)
-          for (let j = 0; j < 5; j++) {
-            const u = x - 0.419 + j * 0.108
-            const height = 0.266 + 0.031 * ((j + i) % 3)
-            face(k, u, 0.193 + height / 2, 0.179, 0.097, height, [cream, deep, '#a17352'][(j + 2 * i) % 3])
-            face(k, u, 0.413, 0.185, 0.074, 0.028, white)
-          }
-        } else {
-          k.at(x + (i === 2 && side > 0 ? -0.168 : 0), 0, 0, 0, () => outfit(k, side < 0 ? 0 : i))
-          if (i === 1 && side > 0) {
-            face(k, x - 0.472, 0.268, 0.178, 0.134, 0.147, '#976142')
-            for (let j = -1; j < 2; j++)
-              stroke(k, x - 0.463, 0.346, x - 0.46 + j * 0.085, 0.44 - j * j * 0.036, 0.18, 0.032, '#617745')
-            for (const s of [-1, 1]) oval(k, x + s * 0.083, 0.237, 0.187, 0.152, 0.076, '#aa8358', 7)
-          }
-          if (i === 2 && side > 0) {
-            face(k, x + 0.395, 1.795, 0.215, 0.408, 0.656, '#d4a256')
-            face(k, x + 0.395, 1.59, 0.221, 0.408, 0.246, green)
-            for (const s of [-1, 1]) {
-              oval(k, x + 0.097 * s + 0.391, 1.923, 0.221, 0.13, 0.182, s === 1 ? '#976447' : '#604638')
-              face(k, x + 0.097 * s + 0.391, 1.788, 0.225, 0.161, 0.137, s === 1 ? '#5f8781' : '#ab443a')
+        k.box(x, 0.135, -0.266, 1.414, 0.119, 0.61, white)
+        k.box(x, 2.523, -0.24, 0.931, 0.034, 0.145, steel)
+        for (const s of [-1, 1]) k.box(x + s * 0.374, 2.595, -0.117, 0.025, 0.119, 0.275, steel)
+        k.box(x, 2.491, -0.24, 0.884, 0.032, 0.135, 'light:#ffe3ad')
+        k.at(0, 0, -0.456, 0, () => {
+          if (side < 0 && i < 2) {
+            // Short return dividers with the green lining visible behind
+            // the western lights. Retain a view down the shop between them.
+            k.box(x - 0.23, 0.637, 0.106, 0.88, 0.901, 0.066, '#cdc9bb')
+            k.box(x - 0.23, 1.795, 0.106, 0.88, 1.423, 0.066, '#6b8533')
+            for (let line = 0; line < 5; line++)
+              face(k, x - 0.628, 1.129 + line * 0.233, 0.145, 0.023, 0.184, deep)
+            face(k, x + 0.21, 1.788, 0.146, 0.017, 1.407, cream)
+            face(k, x - 0.222, 1.077, 0.152, 0.91, 0.041, white)
+            for (let j = 0; j < 5; j++) {
+              const u = x - 0.419 + j * 0.108
+              const height = 0.266 + 0.031 * ((j + i) % 3)
+              face(k, u, 0.193 + height / 2, 0.179, 0.097, height, [cream, deep, '#a17352'][(j + 2 * i) % 3])
+              face(k, u, 0.413, 0.185, 0.074, 0.028, white)
             }
-            face(k, x + 0.395, 1.591, 0.226, 0.261, 0.011, white)
-            for (const j of [0, 1])
-              face(k, x + 0.414, 1.551 - j * 0.029, 0.226, 0.226 - j * 0.084, 0.013, '#e9cca1')
+          } else {
+            const u = x + (i === 2 && side > 0 ? -0.168 : 0)
+            k.at(u, 0, 0, 0, () => outfit(k, side < 0 ? 0 : i))
+            k.box(u, 0.212, 0.027, 0.45, 0.036, 0.181, iron)
+            k.cyl(u, 1.083, 0.024, 0.024, 0.025, 1.716, steel, 6)
+            k.ball(u, 1.621, 0.047, 0.214, 0.343, 0.102, i === 2 && side > 0 ? '#aa8266' : cream)
+            if (i === 1 && side > 0) {
+              face(k, x - 0.472, 0.268, 0.178, 0.134, 0.147, '#976142')
+              for (let j = -1; j < 2; j++)
+                stroke(k, x - 0.463, 0.346, x - 0.46 + j * 0.085, 0.44 - j * j * 0.036, 0.18, 0.032, '#617745')
+              for (const s of [-1, 1]) oval(k, x + s * 0.083, 0.237, 0.187, 0.152, 0.076, '#aa8358', 7)
+            }
+            if (i === 2 && side > 0) {
+              face(k, x + 0.395, 1.795, 0.215, 0.408, 0.656, '#d4a256')
+              face(k, x + 0.395, 1.59, 0.221, 0.408, 0.246, green)
+              for (const s of [-1, 1]) {
+                oval(k, x + 0.097 * s + 0.391, 1.923, 0.221, 0.13, 0.182, s === 1 ? '#976447' : '#604638')
+                face(k, x + 0.097 * s + 0.391, 1.788, 0.225, 0.161, 0.137, s === 1 ? '#5f8781' : '#ab443a')
+              }
+              face(k, x + 0.395, 1.591, 0.226, 0.261, 0.011, white)
+              for (const j of [0, 1])
+                face(k, x + 0.414, 1.551 - j * 0.029, 0.226, 0.226 - j * 0.084, 0.013, '#e9cca1')
+            }
           }
-        }
+        })
       }
       k.box(x, 1.397, 0.224, 1.341, 2.497, 0.012, 'plateGlass:#c4d4d2')
     }
@@ -275,7 +338,13 @@ function gable(k: Kit, x: number, h: number) {
 function mackenzie(k: Kit, w: number) {
   const shopWidth = 4.586,
     center = (w - shopWidth) / 2
-  k.box(center + 0.087, 1.81, 0.062, shopWidth + 0.174, 3.766, 0.153, render)
+  k.box(center + 0.087, 3.197, 0.062, shopWidth + 0.174, 0.992, 0.153, render)
+  k.box(center + 0.087, 0.031, 0.062, shopWidth + 0.174, 0.214, 0.153, render)
+  k.box(center, 1.42, 0.062, 0.43, 2.57, 0.153, render)
+  for (const s of [-1, 1]) {
+    const width = shopWidth / 2 - 1.645 + (s > 0 ? 0.174 : 0)
+    k.box(center + s * (1.645 + width / 2), 1.42, 0.062, width, 2.57, 0.153, render)
+  }
   k.box(center, 3.215, 0.184, 3.39, 0.568, 0.106, green)
   badge(k, center - 1.364, 3.215, 0.243, 0.219)
   k.sign(center + 0.233, 3.207, 0.248, 2.877, 0.464, 'woodgreen', 'transparent', white, 0, {
@@ -285,11 +354,11 @@ function mackenzie(k: Kit, w: number) {
   })
   for (const s of [-1, 1]) {
     const u = center + s * 0.93
-    k.box(u, 1.427, 0.145, 1.437, 2.573, 0.057, '#918c78')
-    k.box(u, 1.43, 0.18, 1.333, 2.472, 0.031, 'shopWindow:#8d8a71')
+    k.box(u, 1.427, 0.164, 1.437, 2.573, 0.012, 'plateGlass:#c4d4d2')
+    for (const y of [0.166, 2.683]) k.box(u, y, 0.145, 1.437, 0.057, 0.057, paint)
     k.box(u, 0.129, 0.16, 1.543, 0.095, 0.178, paint)
-    face(k, u - 0.361, 1.816, 0.202, 0.589, 1.468, '#83984c')
-    face(k, u - 0.361, 0.644, 0.202, 0.589, 0.866, '#d6cfc1')
+    k.box(u - 0.361, 1.816, -0.24, 0.589, 1.468, 0.051, '#83984c')
+    k.box(u - 0.361, 0.644, -0.24, 0.589, 0.866, 0.051, '#d6cfc1')
     for (const j of [-1, 1]) face(k, u + j * 0.647, 1.411, 0.208, 0.042, 2.504, white)
   }
   k.sign(w / 2 - 1.145, 3.825, 0.053, 1.919, 0.197, 'MACKENZIE ROAD', white, '#302f2b', 0, {
@@ -355,6 +424,10 @@ const model: BuildingDetail = {
   view: [1185.36, 339.71, 1196.4, 333.3, 4.2],
   wall,
   roof: slate,
+  shopOpenings: [
+    { from: [1191.6, 330.1], to: [1201.2, 336.5], head: 2.67 },
+    { from: [1197.3, 322.4], to: [1191.6, 330.1], span: [0.547, 0.951], head: 2.707 },
+  ],
   roofRise: 0,
   eaves: 6.79,
   extra(k, b, h) {

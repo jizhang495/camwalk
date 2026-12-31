@@ -1,0 +1,29 @@
+{
+  "assessment": { "interior": "partial" },
+  "frontages": [
+    {
+      "name": "Golpo",
+      "address": "36–38 Hills Road",
+      "source": "https://www.thefork.co.uk/restaurant/golpo-bengal-cafe-restaurant-r818986"
+    },
+    {
+      "name": "Costa Coffee",
+      "address": "40 Hills Road",
+      "source": "https://commons.wikimedia.org/wiki/File:Costa,_Hills_Rd_-_geograph.org.uk_-_3758323.jpg"
+    },
+    {
+      "name": "Africfood",
+      "address": "42 Hills Road",
+      "source": "https://africfoodrestaurant.co.uk/?page_id=1032"
+    }
+  ],
+  "issues": [
+    "Golpo — The two narrow fronts retain their glazed sashes. The placement of the oak tables, green seating, plants and pendant lamps is estimated.",
+    "Costa Coffee — The cake cabinet, espresso station and burgundy seating inside the projecting bay are estimates.",
+    "Africfood — The Ounje Adun menu informed the serving pans and plated rice. The colours, hanging lamps, tables and counter inside the projecting shopfront are estimated."
+  ],
+  "photoViews": [
+    "commons-122596456#shop-windows-06/costa-coffee-450",
+    "commons-135438237#shop-windows-06/africfood-451"
+  ]
+}

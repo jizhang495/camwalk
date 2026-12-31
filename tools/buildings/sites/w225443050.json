@@ -1,0 +1,19 @@
+{
+  "assessment": { "interior": "partial" },
+  "frontages": [
+    {
+      "name": "Maison Clement",
+      "address": "28 Hills Road",
+      "source": "https://maisonclement.co.uk/locations/"
+    },
+    {
+      "name": "Studio 30",
+      "address": "30 Hills Road",
+      "source": "https://booksy.com/en-gb/140485_studio-30-barbers_barber_148251_cambridge"
+    }
+  ],
+  "issues": [
+    "Maison Clement — The glazed corner serves both Hills Road and Coronation Street. The bench, pastry case, baguette bins and floor finish are estimated from bakery references.",
+    "Studio 30 — Behind the green centre door, the chair stations, hot towel stack, lit mirrors and reception counter are inferred from the listed services."
+  ]
+}

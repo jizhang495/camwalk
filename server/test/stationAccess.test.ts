@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import { spawn } from '@camwalk/shared'
 import R from '@dimforge/rapier3d-compat'
+import { Matrix4, Vector3 } from 'three'
 import type { Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
 import { distance, resolveWaypoint } from '../../client/src/geo/walkingRoute'
@@ -24,23 +25,31 @@ function frontage(model: typeof one) {
   const columns: Vec2[] = [],
     bays: Vec2[] = [],
     furniture: Vec2[] = []
-  k.at = (x, _y, z, yaw, paint) => {
-    const c = Math.cos(yaw),
-      s = Math.sin(yaw)
-    const point = (u: number, v: number): Vec2 => [x + c * u + s * v, z - s * u + c * v]
-    k.box = (u, y, v, w, h, d) => {
-      if ((model === four && w === 1.99 && h === 2.62) || (model === one && w === 0.047 && h === 2.56)) {
-        doors.push({ at: (du, dv) => point(u + du, v + dv), dir: [-s, -c] })
-      }
-      if ((model === one && h === 18.18) || (model === four && h === 7.08 && w === 0.58))
-        columns.push(point(u, v))
-      if (model === four && h === 3.258) bays.push(point(u, v + 0.85))
-      if (w > 3 && y > 0.3 && y < 0.6 && h < 0.15 && d > 0.5) furniture.push(point(u, v))
-    }
-    k.cyl = (u, y, v) => {
-      if (y === 0.77 || y === 0.46) furniture.push(point(u, v))
-    }
+  // Compose nested shop fittings in the wall's frame and restore it
+  // before recording the next pier. Doors keep their own frame for later.
+  let frame = new Matrix4()
+  k.at = (x, y, z, yaw, paint) => {
+    const before = frame
+    frame = frame.clone().multiply(new Matrix4().makeRotationY(yaw).setPosition(x, y, z))
     paint()
+    frame = before
+  }
+  function point(x: number, z: number, transform = frame): Vec2 {
+    const p = new Vector3(x, 0, z).applyMatrix4(transform)
+    return [p.x, p.z]
+  }
+  k.box = (u, y, v, w, h, d) => {
+    if ((model === four && w === 1.99 && h === 2.62) || (model === one && w === 0.047 && h === 2.56)) {
+      const wall = frame
+      doors.push({ at: (du, dv) => point(u + du, v + dv, wall), dir: [-wall.elements[8], -wall.elements[10]] })
+    }
+    if ((model === one && h === 18.18) || (model === four && h === 7.08 && w === 0.58))
+      columns.push(point(u, v))
+    if (model === four && h === 3.258) bays.push(point(u, v + 0.85))
+    if (w > 3 && y > 0.3 && y < 0.6 && h < 0.15 && d > 0.5) furniture.push(point(u, v))
+  }
+  k.cyl = (u, y, v) => {
+    if (y === 0.77 || y === 0.46) furniture.push(point(u, v))
   }
   model.extra!(k, building, model.eaves!)
   return { doors, columns, bays, furniture }

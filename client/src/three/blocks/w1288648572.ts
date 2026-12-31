@@ -1,4 +1,5 @@
 import type { BuildingDetail } from './types'
+import { boutique } from './greenSouthDisplays'
 import { front, upper, soot, blade, display, door, fascia, brass } from '../GreenSouth'
 
 // https://gb.oska.com/en/shops/
@@ -10,12 +11,15 @@ export default {
   view: [104.67, -294.28, 107.67, -289.35, 3.16],
   wall: soot,
 
+  shopOpenings: [{ from: [109.54, -290.35], to: [105.8, -288.34], span: [0.03, 0.97], head: 2.672 }],
   facade(k, face) {
     const { w } = face
     if (!front(face)) return false
     upper(k, face, [-0.224, 0.224])
     const navy = '#343842',
-      room = 'retailWindow:#e2c5ae'
+      room = 'plateGlass:#a6ada9'
+    k.box(0, -0.068, -0.019, w, 0.244, 0.202, '#716256')
+    k.at(0, 0.154, 0.026, 0, () => boutique(k))
     fascia(k, 0, w, navy, 'OSKA')
     k.box(0, 2.537, 0.141, w, 0.232, 0.214, navy)
     door(k, 0, 1.46, navy, room)
@@ -26,19 +30,22 @@ export default {
       // Tailors' forms behind the outer stiles. Leave the doors clear.
       const x = side * 1.463,
         cloth = side < 0 ? '#be9560' : '#7b8c81'
-      k.box(x, 0.346, 0.149, 0.395, 0.079, 0.105, brass)
-      k.rod(x, 0.359, 0.151, x, 1.907, 0.151, 0.03, '#c8ab82')
-      k.cyl(x, 1.934, 0.15, 0.058, 0.075, 0.08, '#c8ab82')
-      k.ball(x, 1.688, 0.15, 0.242, 0.138, 0.06, cloth)
-      k.box(x, 1.472, 0.146, 0.397, 0.365, 0.115, cloth)
-      for (const d of [-1, 1]) {
-        k.box(x + d * 0.262, 1.49, 0.148, 0.118, 0.468, 0.12, cloth, 0, 0, 0.235 * d)
-        k.box(x + d * 0.079, 1.721, 0.209, 0.065, 0.231, 0.025, '#dbcfb9', 0, 0, -0.57 * d)
-        k.box(x + d * 0.1, 0.918, 0.146, 0.159, 0.662, 0.097, '#323436')
-      }
-      k.box(x, 1.257, 0.146, 0.46, 0.182, 0.127, cloth)
-      for (let j = 0; j < 4; j++) k.ball(x, 1.502 - j * 0.089, 0.212, 0.011, 0.011, 0.01, brass)
-      k.box(x, 2.347, 0.143, 0.235, 0.035, 0.081, '!#f1cd8f')
+      k.box(x, 0.231, -0.207, 0.742, 0.153, 0.511, '#b99b77')
+      k.at(0, 0, -0.554, -side * 0.132, () => {
+        k.box(x, 0.346, 0.149, 0.395, 0.079, 0.105, brass)
+        k.rod(x, 0.359, 0.151, x, 1.907, 0.151, 0.03, '#c8ab82')
+        k.cyl(x, 1.934, 0.15, 0.058, 0.075, 0.08, '#c8ab82')
+        k.ball(x, 1.688, 0.15, 0.242, 0.138, 0.06, cloth)
+        k.box(x, 1.472, 0.146, 0.397, 0.365, 0.115, cloth)
+        for (const d of [-1, 1]) {
+          k.box(x + d * 0.262, 1.49, 0.148, 0.118, 0.468, 0.12, cloth, 0, 0, 0.235 * d)
+          k.box(x + d * 0.079, 1.721, 0.209, 0.065, 0.231, 0.025, '#dbcfb9', 0, 0, -0.57 * d)
+          k.box(x + d * 0.1, 0.918, 0.146, 0.159, 0.662, 0.097, '#323436')
+        }
+        k.box(x, 1.257, 0.146, 0.46, 0.182, 0.127, cloth)
+        for (let j = 0; j < 4; j++) k.ball(x, 1.502 - j * 0.089, 0.212, 0.011, 0.011, 0.01, brass)
+      })
+      k.box(x, 2.347, -0.03, 0.235, 0.035, 0.081, '!#f1cd8f')
     }
     k.sign(0.354, 0.392, 0.201, 0.273, 0.122, '29', 'transparent', '#deb577')
     blade(k, w / 2 - 0.191, 3.612, navy, 'OSKA')

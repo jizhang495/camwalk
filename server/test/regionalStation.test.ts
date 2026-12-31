@@ -87,7 +87,11 @@ test('Shop pins face the right displays, independently of the Station Road lobby
   for (const [query, sign] of shops) {
     const place = resolveWaypoint(query)!
     const pin = physicalPosition(place)
-    assert.ok(distance(pin, signs.get(sign)![0]) < 0.15, query)
+    // A name may also appear on the coffee bar or on a second bay.
+    assert.ok(
+      signs.get(sign)?.some((at) => distance(pin, at) < 0.15),
+      query
+    )
     assert.deepEqual(publicApproach(pin), place.pos)
     assert.ok(occupies(...place.pos, arcade), query + ' must land on the paved square')
   }

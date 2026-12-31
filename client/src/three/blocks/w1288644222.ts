@@ -1,4 +1,5 @@
 import type { BuildingDetail } from './types'
+import { jeweller } from './greenNorthDisplays'
 import {
   arch,
   bracket,
@@ -23,6 +24,10 @@ export default {
   name: 'Harriet Kelsall Bespoke Jewellery',
   aliases: ['Harriet Kelsall', '6 Green Street', '7 Green Street', '6-7 Green Street'],
   view: [137.3, -309.68, 134.86, -313.98, 2.48],
+  shopOpenings: [
+    { from: [131.08, -311.84], to: [137.31, -315.36], span: [0.47, 1], head: 2.91 },
+    { from: [137.31, -315.36], to: [137.94, -315.73], span: [0, 0.64], head: 2.91 },
+  ],
   facade(k, { w, h, yaw }) {
     if (w < 7 || Math.cos(yaw) < 0.81) return false
     const stock = 'stock:#cdb692',
@@ -47,7 +52,11 @@ export default {
     k.ball(-2.879, 1.194, 0.185, 0.041, 0.043, 0.041, brass)
     pipe(k, -0.91, h)
     k.at(1.554, 0, 0, 0, () => {
-      shop(k, 4.72, charcoal, 'shopWindow:#b59a7a')
+      shop(k, 4.72, charcoal)
+      k.box(0, -0.068, 0.02, 4.72, 0.234, 0.222, stock)
+      for (const s of [-1, 1]) k.box(s * 2.193, 1.457, 0.036, 0.338, 2.914, 0.154, charcoal)
+      k.box(1.078, 1.459, 0.157, 0.095, 2.918, 0.207, charcoal)
+      k.at(0, 0.236, 0.079, 0, () => jeweller(k))
       door(k, 1.611, 0.996, charcoal, 0.237)
       pane(k, -0.52, 3.073, charcoal, 0.642, 1)
       k.box(-0.52, 2.466, 0.279, 3.098, 0.07, 0.108, charcoal)
@@ -58,14 +67,19 @@ export default {
       for (let i = -5; i <= 5; i++) k.box(-0.52 + i * 0.109, 0.293, 0.344, 0.022, 0.379, 0.036, dark)
       k.sign(-0.53, 3.227, 0.272, 2.077, 0.211, 'HARRIET KELSALL', 'transparent', white, 0, letters)
       k.sign(-0.53, 3.029, 0.274, 1.453, 0.114, 'BESPOKE JEWELLERY', 'transparent', white, 0, sans)
-      for (let i = 0; i < 5; i++) {
-        const x = -1.69 + 0.582 * i,
-          y = 0.75 + 0.118 * (2 - Math.abs(2 - i))
-        k.box(x, (y + 0.641) / 2, 0.17, 0.437, y - 0.641, 0.155, '#c5b598')
-        k.cyl(x, y + 0.128, 0.167, 0.089, 0.143, 0.251, '#423c39', 9)
-        k.ball(x, y + 0.133, 0.269, 0.035, 0.045, 0.03, brass)
-        for (const s of [-1, 1]) k.rod(x, y + 0.133, 0.258, x + s * 0.088, y + 0.254, 0.21, 0.006, brass)
-      }
+      k.box(-0.52, 0.433, -0.214, 3.012, 0.396, 0.47, 'weatheredOak:#80482d')
+      k.box(-0.52, 0.638, -0.12, 3.011, 0.051, 0.703, '#e6d6bf')
+      k.box(-0.52, 2.395, 0.133, 2.997, 0.031, 0.084, 'light:#ffe7b6')
+      k.at(0, 0.028, -0.296, 0, () => {
+        for (let i = 0; i < 5; i++) {
+          const x = -1.69 + 0.582 * i,
+            y = 0.75 + 0.118 * (2 - Math.abs(2 - i))
+          k.box(x, (y + 0.641) / 2, 0.17, 0.437, y - 0.641, 0.155, '#c5b598')
+          k.cyl(x, y + 0.128, 0.167, 0.089, 0.143, 0.251, '#423c39', 9)
+          k.ball(x, y + 0.133, 0.269, 0.035, 0.045, 0.03, brass)
+          for (const s of [-1, 1]) k.rod(x, y + 0.133, 0.258, x + s * 0.088, y + 0.254, 0.21, 0.006, brass)
+        }
+      })
       k.at(-1.82, 0.937, 0, 0, () => {
         bracket(k, 0, 'HARRIET KELSALL', charcoal, white, 'BESPOKE JEWELLERY')
         for (const s of [-1, 1]) {

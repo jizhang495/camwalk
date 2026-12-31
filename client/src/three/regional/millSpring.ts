@@ -1,5 +1,6 @@
 import { ShapeUtils, Vector2 } from 'three'
 import type { Feature, Vec2 } from '../../geo'
+import { counter, lining } from '../blocks/displayJoinery'
 import { foundationLevel } from '../foundations'
 import { terrain, type Kit } from '../kit'
 import { length } from '../streetPlan'
@@ -20,6 +21,7 @@ import {
 } from './defrevilleParts'
 import { clip, heightAt, toLocal, type Plane } from './homePlan'
 import { bevel, oval } from './millPanels'
+import { banquette, diningTable } from './millRoadTables'
 import { cafe, clothing } from './millSpringDisplays'
 import { chimney, climb, eavesOn, pitched, roofAt } from './mitchamsParts'
 
@@ -319,27 +321,47 @@ function menus(k: Kit) {
   }
 }
 
-// Stage a narrow strip of the restaurant behind the pane. The light menu
-// sits on the inside of the glass. The chairs, table and banquette sit back.
+// The window photograph shows the front table and banquette. Repeat
+// the timber dado and upholstered seating as far as the service counter,
+// stopping before the setback in the return wall.
 function dining(k: Kit, width: number) {
   const x = (1.24 + width - 0.11) / 2,
     w = width - 1.35
   const oak = '#825032'
-  // Timber dado, recessed passage and a run of pale wall above. Keep the
-  // darker leaf well back so that the eye first meets the glass and paper.
-  k.box(0.7, 1.21, -1.461, 0.904, 2.44, 0.035, '#48392f')
-  k.box(x, 0.567, -1.448, w, 1.138, 0.087, '#5e4030')
-  k.box(x, 1.16, -1.41, w, 0.081, 0.124, oak)
-  k.box(x, 2.036, -1.459, w, 1.68, 0.062, '#9d917f')
-  k.box(2.014, 1.26, -1.388, 1.333, 2.55, 0.065, '#42362d')
-  for (const u of [1.344, 2.695]) k.box(u, 1.26, -1.349, 0.068, 2.564, 0.084, oak)
-  for (const u of [3.066, 3.635, 4.175]) {
-    k.box(u, 1.876, -1.403, 0.469, 0.973, 0.088, '#695749')
-    k.box(u, 1.876, -1.362, 0.411, 0.914, 0.019, 'glass:#5a5146')
+  k.at(width / 2, 0, 0.012, 0, () => lining(k, width - 0.117, 3.25, 6.574, '#bdb5a5', '#655c54'))
+  for (const u of [0.123, width - 0.123]) {
+    k.box(u, 0.567, -3.272, 0.047, 1.138, 6.481, '#5e4030')
+    k.box(u, 1.16, -3.272, 0.082, 0.081, 6.481, oak)
   }
-  k.box(3.94, 0.59, -0.823, 0.64, 0.275, 1.23, '#802124')
-  k.box(4.183, 1.008, -0.83, 0.14, 0.61, 1.22, '#983035')
-  k.box(3.92, 0.912, -0.296, 0.59, 0.446, 0.126, '#a63234')
+  k.box(0.711, 1.21, -6.492, 0.951, 2.44, 0.035, '#48392f')
+  k.box(x, 0.567, -6.448, w, 1.138, 0.087, '#5e4030')
+  k.box(x, 1.16, -6.41, w, 0.081, 0.124, oak)
+  k.box(2.014, 1.26, -6.388, 1.333, 2.55, 0.065, '#42362d')
+  for (const u of [1.344, 2.695]) k.box(u, 1.26, -6.349, 0.068, 2.564, 0.084, oak)
+  for (const u of [3.018, 3.53, 4.034]) {
+    k.box(u, 1.876, -6.403, 0.469, 0.973, 0.088, '#695749')
+    k.box(u, 1.876, -6.352, 0.411, 0.914, 0.019, 'glass:#5a5146')
+  }
+  k.at(2.253, 0, -5.575, 0, () => {
+    counter(k, 2.049, '#77372b', oak)
+    // Stacked bamboo steamers and a pair of teacups at the pass.
+    for (let i = 0; i < 3; i++) {
+      k.cyl(-0.649, 0.982 + 0.089 * i, 0, 0.179, 0.175, 0.084, '#d3a566', 12)
+      k.cyl(-0.649, 1.019 + 0.089 * i, 0, 0.188, 0.188, 0.021, '#936235', 12)
+    }
+    for (const u of [-0.231, -0.073]) k.cyl(u, 0.992, 0.096, 0.061, 0.042, 0.104, white, 8)
+  })
+  for (const z of [-2.338, -4.051]) {
+    k.at(3.948, 0, z, -Math.PI / 2, () => banquette(k, 1.669, '#983035'))
+    k.at(3.17, 0, z, -Math.PI / 2, () => diningTable(k, 1.171, oak))
+    k.cyl(3.17, 2.796, z, 0.012, 0.012, 0.91, iron, 6)
+    k.cyl(3.17, 2.289, z, 0.071, 0.136, 0.107, '#91613c', 10)
+    k.cyl(3.17, 2.231, z, 0.133, 0.133, 0.018, 'light:#ffd698', 10)
+  }
+  k.box(3.94, 0.18, -0.823, 0.576, 0.36, 1.206, '#59362b')
+  k.box(3.94, 0.447, -0.823, 0.64, 0.174, 1.23, '#802124')
+  k.box(4.183, 0.893, -0.83, 0.14, 0.78, 1.22, '#983035')
+  k.box(3.92, 0.819, -0.296, 0.59, 0.595, 0.126, '#a63234')
   k.box(3.92, 1.119, -0.281, 0.617, 0.047, 0.145, '#c85045')
   for (const u of [3.766, 4.014])
     k.box(u, 0.935, -0.214, 0.272, 0.327, 0.047, u < 3.9 ? '#b53934' : '#c2473f', 0.14)
@@ -349,6 +371,7 @@ function dining(k: Kit, width: number) {
   for (const u of [2.362, 2.834]) {
     k.box(u, 0.476, -0.445, 0.425, 0.06, 0.35, '#513022')
     k.box(u, 0.93, -0.267, 0.455, 0.087, 0.061, oak)
+    for (const side of [-1, 1]) k.box(u + side * 0.184, 0.225, -0.589, 0.038, 0.45, 0.038, oak)
     for (let i = -2; i <= 2; i++) {
       const side = Math.abs(i) === 2
       k.box(u + i * 0.094, side ? 0.505 : 0.71, -0.27, side ? 0.036 : 0.023, side ? 0.962 : 0.456, 0.028, oak)
@@ -361,7 +384,7 @@ function dining(k: Kit, width: number) {
   for (const u of [1.86, t]) {
     k.cyl(u, 2.748, -1.157, 0.009, 0.009, 1.004, iron, 6)
     k.cyl(u, 2.246, -1.157, 0.06, 0.109, 0.097, '#91613c', 10)
-    k.cyl(u, 2.196, -1.157, 0.098, 0.099, 0.017, '#ffd698', 10)
+    k.cyl(u, 2.196, -1.157, 0.098, 0.099, 0.017, 'light:#ffd698', 10)
   }
   menus(k)
   // A large central paper diamond flanked by two smaller red and gilt knots.
@@ -405,15 +428,17 @@ function dining(k: Kit, width: number) {
 
 function shop(k: Kit, width: number, unit: Unit) {
   if (unit === 68) return cafe(k, width)
-  const mid = width / 2
-  k.box(mid, -0.184, -0.751, width - 0.122, 0.368, 1.55, '#655c54')
-  k.box(mid, 3.282, -0.758, width - 0.121, 0.064, 1.51, '#c7c3b8')
-  k.box(mid, 1.625, -1.531, width - 0.116, 3.25, 0.062, '#705342')
-  for (const side of [0.037, width - 0.037]) {
-    k.box(side, 1.625, -0.77, 0.06, 3.25, 1.5, '#bdb5a5')
-    k.box(side, -0.18, -0.081, 0.084, 0.36, 0.187, '#84786a')
+  if (unit === 64) {
+    const mid = width / 2
+    k.box(mid, -0.184, -0.751, width - 0.122, 0.368, 1.55, '#655c54')
+    k.box(mid, 3.282, -0.758, width - 0.121, 0.064, 1.51, '#c7c3b8')
+    k.box(mid, 1.625, -1.531, width - 0.116, 3.25, 0.062, '#705342')
+    for (const side of [0.037, width - 0.037]) {
+      k.box(side, 1.625, -0.77, 0.06, 3.25, 1.5, '#bdb5a5')
+      k.box(side, -0.18, -0.081, 0.084, 0.36, 0.187, '#84786a')
+    }
+    return clothing(k, width)
   }
-  if (unit === 64) return clothing(k, width)
   for (const side of [0.05, width - 0.05]) {
     k.box(side, 1.296, 0.018, 0.102, 2.605, 0.148, white)
     k.box(side, 3.38, -1.298, 0.094, 0.158, 2.672, 'metal:#78787a')

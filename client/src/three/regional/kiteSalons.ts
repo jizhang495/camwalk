@@ -56,7 +56,7 @@ function retail(k: Kit, wood: string) {
   }
 }
 
-function styling(k: Kit, frame: string, seat: string, round = false) {
+export function styling(k: Kit, frame: string, seat: string, round = false) {
   if (round) {
     k.cyl(0, 1.6, 0.042, 0.556, 0.556, 0.066, frame, 24, Math.PI / 2)
     k.cyl(0, 1.6, 0.08, 0.521, 0.521, 0.018, 'glass:#b6c9ce', 24, Math.PI / 2)
@@ -72,7 +72,7 @@ function styling(k: Kit, frame: string, seat: string, round = false) {
   k.at(0, 0, 1.02, 0, () => chair(k, seat))
 }
 
-function basin(k: Kit) {
+export function basin(k: Kit) {
   k.box(0, 0.36, 0.32, 0.42, 0.72, 0.43, dark)
   k.cyl(0, 0.8, 0.32, 0.308, 0.201, 0.19, cream, 10)
   k.cyl(0, 0.898, 0.32, 0.255, 0.255, 0.008, '#a3adb0', 10)

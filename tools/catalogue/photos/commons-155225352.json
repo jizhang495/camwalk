@@ -1,0 +1,57 @@
+{
+  "id": "commons-155225352",
+  "url": "https://commons.wikimedia.org/wiki/File:Hills_Road_Co-Op_-_geograph.org.uk_-_6963994.jpg",
+  "page": 155225352,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6963994"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2020-10-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "7f713709ef4119f9b4ea97cc0853ca4d6fbc63f5616a334b3bbb407fccce7f2e",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Hills_Road_Co-Op_-_geograph.org.uk_-_6963994.jpg/960px-Hills_Road_Co-Op_-_geograph.org.uk_-_6963994.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "shop-windows-06/co-op-455": {
+      "name": "Co-op, 52 Hills Road",
+      "targets": [
+        "w225443054"
+      ],
+      "cameraBlock": "B649",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The shop occupies the broad grey corner front at the left. The game view is wider and does not show all the pavement.",
+      "camera": {
+        "pos": [829.9,798.13],
+        "view": [819.6,799.44],
+        "heading": 262.75178183032057,
+        "pitch": 0.208,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [960,609],
+        "eyeHeight": 1.68,
+        "eyeY": 8.974156418442726
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5150aa9fda18bcd3d8d6154846d0ae3182f0f871efcb088227387512b83828de",
+          "elevation": 7.294156418442727,
+          "at": "2026-12-31T00:08:04.471Z"
+        },
+        {
+          "version": "after",
+          "sha256": "8e2d246c4620ee4ba455b814275965e0764d7956a5ae4ea45a4d2f55a59869c3",
+          "elevation": 7.294156418442727,
+          "at": "2026-12-31T00:13:03.081Z"
+        }
+      ],
+      "review": {
+        "observation": "The corner shop retains the grey frontage and sliding door pair. The self-checkouts, stocked shelves, chillers and till layout are estimates."
+      }
+    }
+  }
+}

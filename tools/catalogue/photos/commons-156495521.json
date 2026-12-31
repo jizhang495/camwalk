@@ -1,0 +1,55 @@
+{
+  "id": "commons-156495521",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Emperor_-_geograph.org.uk_-_7061629.jpg",
+  "page": 156495521,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7061629"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2021-06-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "sha256": "041dd3a979e2446fc4af9360fb78abf0586016e82ba2aa28282ac0d37285d59d",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/The_Emperor_-_geograph.org.uk_-_7061629.jpg/960px-The_Emperor_-_geograph.org.uk_-_7061629.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "shop-windows-06/the-emperor-458": {
+      "name": "The Emperor, 21 Hills Road",
+      "targets": [
+        "w134805845"
+      ],
+      "cameraBlock": "B669",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The Emperor in June 2021. White globes flank the door, and white frames surround three groups of dark windows. The neighbouring shop was behind scaffolding.",
+      "camera": {
+        "pos": [809.83,774.12],
+        "view": [817.71,767.96],
+        "heading": 51.98433951598099,
+        "pitch": 0.26,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [960,641],
+        "eyeHeight": 1.68,
+        "eyeY": 8.879843742549419
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5b0c7c72cc01941c7813e2f1ffa86a58f4d8f52c97675ea775731211ba7cba0c",
+          "elevation": 7.199843742549419,
+          "at": "2026-12-31T00:07:16.368Z"
+        },
+        {
+          "version": "after",
+          "sha256": "9fb75360ed3438bc5c932a79f3bcf27a0131d8448cfc222323b47d1aec9faa09",
+          "elevation": 7.199843742549419,
+          "at": "2026-12-31T00:10:57.175Z"
+        }
+      ],
+      "review": {
+        "observation": "White framed lights, etched roundels and the yellow poster follow the 2021 photograph. The tiled bar, taps and banquettes are inferred from the pub description."
+      }
+    }
+  }
+}

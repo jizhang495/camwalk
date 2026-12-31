@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "University Arms, Parker's Piece front",
@@ -22,18 +23,25 @@
       "address": "Regent Street, Cambridge",
       "source": "https://commons.wikimedia.org/wiki/File:University_Arms_Hotel_-_geograph.org.uk_-_7494898.jpg",
       "windows": "Mark Percy, 23 May 2023. The sunlit arcade has fluted shafts, stepped capitals, radial stone joints and two bronze wall lights. Behind it are green double doors with crossed glazing bars and semicircular fanlights. Spaced letters, closely set dentils and a copper crest run above the arches. Pale curtains show through the upper sashes below a stepped cornice. An arched dormer rises behind the south return."
+    },
+    {
+      "name": "Parker’s Tavern",
+      "address": "Regent Street",
+      "source": "https://commons.wikimedia.org/wiki/File:University_Arms_Hotel_-_geograph.org.uk_-_7494898.jpg"
     }
   ],
   "issues": [
     "Sizes of windows and mouldings are estimated from photographs.",
     "The arch springing, shaft profiles, lamp positions, door reveals, upper sash spacing, dormer setback and shaded joinery colour are estimates. The street view obscures parts of the rear columns and small plaques.",
     "The copper profiles, finial heights, roof folds, glazing bars and planter spacing are estimates. Backlighting limits colour comparison. The cap positions allow for the offset between the survey and the mapped walls.",
-    "Most of the Park Terrace front, the north-east windows behind Hobbs Pavilion and the roofs behind the parapets are estimated. Two light wells are covered."
+    "Most of the Park Terrace front, the north-east windows behind Hobbs Pavilion and the roofs behind the parapets are estimated. Two light wells are covered.",
+    "Parker’s Tavern — The right-hand green doors keep the crossed bars in the 2023 photograph. Positions of the host stand, library hearth and tea tables behind the glass are inferred from hotel photographs."
   ],
   "lastVerified": "2026-12-29",
   "photoViews": [
     "commons-162980922#frontages/fr-arms-4x",
     "commons-162980922#frontages/fr01",
+    "commons-162980922#shop-windows-06/parkers-tavern-483",
     "commons-163322483#streets-n/nu06",
     "commons-163322483#streets-n/nu06-4x",
     "commons-169123758#streets-l/lu03",

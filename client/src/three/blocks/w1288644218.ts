@@ -1,4 +1,5 @@
 import { drain, ivory } from '../GreenBend'
+import { browStudio } from './greenBendDisplays'
 import type { BuildingDetail } from './types'
 
 // https://historicengland.org.uk/listing/the-list/list-entry/1126222
@@ -14,6 +15,10 @@ export default {
   eaves: 5.96,
   wall: 'plaster:#f0e7d8',
   roof: 'slate:#7b8065',
+  shopOpenings: [
+    { from: [74.2, -274.13], to: [71.93, -273.91], span: [0.129, 1], head: 2.498 },
+    { from: [71.93, -273.91], to: [69.94, -273.55], span: [0, 0.81], head: 2.498 },
+  ],
   facade(_k, { w, yaw }) {
     return w < 2.5 && Math.cos(yaw) < -0.92
   },
@@ -23,7 +28,8 @@ export default {
       const iron = 'metal:#2e302d'
       const ink = '#252927'
       const type = { font: 'Arial', weight: 400, height: 0.9, tracking: 0.13 }
-      k.box(0, h / 2, 0.047, 4.282, h, 0.134, 'plaster:#f4ebd9')
+      k.box(0, (h + 2.479) / 2, 0.047, 4.282, h - 2.479, 0.134, 'plaster:#f4ebd9')
+      k.at(-0.082, 0.137, 0.126, 0, () => browStudio(k))
       k.box(0, h - 0.044, 0.147, 4.312, 0.098, 0.232, iron)
       // Flat-capped dormer with two eight-light casements.
       k.box(0, h + 0.71, -0.909, 1.395, 1.474, 1.182, ivory)
@@ -42,7 +48,15 @@ export default {
         k.box(x, 4.574, 0.237, width, 0.049, 0.064, paint)
       }
 
-      k.box(0, 1.576, 0.165, 4.199, 3.115, 0.092, paint)
+      k.box(0, 2.523, 0.165, 4.199, 0.116, 0.092, paint)
+      k.box(0, -0.047, 0.093, 4.199, 0.236, 0.203, paint)
+      k.box(-0.596, 0.332, 0.12, 2.47, 0.543, 0.182, paint)
+      for (const [x, width] of [
+        [-1.968, 0.351],
+        [0.751, 0.289],
+        [1.91, 0.416],
+      ])
+        k.box(x, 1.276, 0.112, width, 2.486, 0.194, paint)
       k.box(0, 0.075, 0.199, 4.192, 0.112, 0.103, iron)
       k.box(0, 2.879, 0.235, 4.248, 0.638, 0.192, paint)
       k.box(0, 3.224, 0.225, 4.274, 0.086, 0.316, 'stone:#b3aa98')
@@ -56,7 +70,7 @@ export default {
 
       // Clear three-bay display. Only the door is frosted. The interior
       // behind the table and small plants is an approximation.
-      k.box(-0.596, 1.541, 0.206, 2.431, 1.876, 0.061, 'shopWindow:#564f41')
+      k.box(-0.596, 1.541, 0.206, 2.431, 1.876, 0.012, 'plateGlass:#b2b7af')
       k.box(-0.596, 0.556, 0.247, 2.565, 0.097, 0.237, ivory)
       k.box(-0.596, 1.934, 0.261, 2.434, 0.036, 0.063, paint)
       for (const s of [-1, 1]) {
@@ -68,12 +82,15 @@ export default {
           k.ball(x + j * 0.046, 0.806 - j * j * 0.034, 0.292, 0.038, 0.093, 0.031, '#4c6640')
       }
       k.sign(-0.596, 1.771, 0.284, 0.582, 0.218, 'CSL', 'transparent', '#d9cdb6', 0, type)
-      k.box(-0.596, 0.988, 0.242, 0.711, 0.046, 0.052, '#907964')
-      k.cyl(-0.596, 0.796, 0.248, 0.024, 0.027, 0.382, iron)
       // Door and letter plate on the right next to the rainwater pipe.
-      k.box(1.278, 1.306, 0.217, 1.196, 2.506, 0.113, ivory)
-      k.box(1.278, 1.302, 0.277, 0.978, 2.339, 0.035, paint)
-      k.box(1.278, 1.789, 0.302, 0.741, 1.147, 0.039, 'glass:#54534b')
+      for (const s of [-1, 1]) {
+        k.box(1.278 + s * 0.544, 1.306, 0.217, 0.108, 2.506, 0.113, ivory)
+        k.box(1.278 + s * 0.428, 1.302, 0.261, 0.122, 2.339, 0.068, paint)
+      }
+      k.box(1.278, 0.671, 0.254, 0.738, 1.09, 0.081, paint)
+      k.box(1.278, 2.448, 0.254, 0.738, 0.178, 0.081, paint)
+      k.box(1.278, 1.789, 0.256, 0.741, 1.147, 0.013, 'plateGlass:#909b99')
+      k.box(1.278, 1.52, 0.268, 0.741, 0.607, 0.009, 'glass:#abaeaa')
       k.box(1.278, 1.086, 0.323, 0.329, 0.098, 0.062, 'metal:#bcb9ae')
       for (const x of [1.067, 1.489]) k.box(x, 0.612, 0.297, 0.347, 0.678, 0.025, ivory)
       k.rod(0.829, 1.231, 0.352, 0.829, 1.419, 0.352, 0.018, 'metal:#847c71')

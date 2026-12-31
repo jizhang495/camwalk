@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Fin Boys",
@@ -10,7 +11,8 @@
   "issues": [
     "Keith Edkins’s Christmas 2020 photograph predates the present business and establishes the upper windows, gables and shop divisions. See https://www.geograph.org.uk/photo/6713959. The Food Standards Agency identifies the current premises at https://ratings.food.gov.uk/business/1473490.",
     "April 2026 Street View at https://www.google.com/maps/@?api=1&map_action=pano&pano=_YoFm-dKXek49JfVYEvb4w&heading=191&pitch=10 shows the door, inscriptions and upper openings. The round device on the entrance is simplified.",
-    "The restaurant backdrop, display contents, glazing depth, side and rear walls, stock brick shade and chimney proportions are estimates. The door remains on the original centre line."
+    "The restaurant backdrop, display contents, glazing depth, side and rear walls, stock brick shade and chimney proportions are estimates. The door remains on the original centre line.",
+    "Fin Boys — The bottle rack, slatted woodwork, pendant lights and right-hand stools follow the frontage photograph. The kitchen pass, dining tables and return of the counter are estimated."
   ],
   "lastVerified": "2026-12-18"
 }

@@ -1,0 +1,13 @@
+{
+  "assessment": { "interior": "partial" },
+  "frontages": [
+    {
+      "name": "The Pizza Company",
+      "address": "178 Mill Road",
+      "source": "https://the-pizzacompany.co.uk/"
+    }
+  ],
+  "issues": [
+    "The Pizza Company — The centre doors and painted bays are inherited estimates. Fascia lettering, double deck oven, pizza boxes and takeaway counter illustrate the use at 178."
+  ]
+}

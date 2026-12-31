@@ -1,0 +1,45 @@
+{
+  "id": "ref-094ed8a6ba57cc76",
+  "url": "https://cambridgefoodies.me.uk/2026/05/15/big-grill-mediterranean-opens-on-mill-road/",
+  "views": {
+    "shop-windows-06/rotana-big-grill-311": {
+      "name": "Rotana Big Grill, 50 Mill Road",
+      "targets": [
+        "w135035482"
+      ],
+      "cameraBlock": "B567",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The linked page contains photographic context for this site. The camera is a separate street inspection and the room behind the glass is estimated.",
+      "camera": {
+        "pos": [1219.31,355.72],
+        "view": [1216.8,360.65],
+        "heading": 206.98190883026635,
+        "pitch": 0.047,
+        "vfov": 57.65197229176575,
+        "zoom": 1.394264334602246,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 11.60453096210957
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e5b195a530568caac7abfe096da27323f3234c16f2c5011c63d815e6a3019ba2",
+          "elevation": 9.92453096210957,
+          "at": "2026-12-31T00:02:11.290Z"
+        },
+        {
+          "version": "after",
+          "sha256": "b808fcd2cec18544d48b54456ffdf656549e61257c33303d05b3e6548ffeefc0",
+          "elevation": 9.92453096210957,
+          "at": "2026-12-31T00:11:35.481Z"
+        }
+      ],
+      "review": {
+        "observation": "The dated frontage shows the paired glass doors, two menu cases and hanging lamps. The pale timber seating, central aisle and open grill are an estimate from the dining photographs."
+      }
+    }
+  }
+}

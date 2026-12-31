@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "The Cambridge Cheese Company",
@@ -30,11 +31,46 @@
       "name": "72 Bridge Street",
       "source": "https://historicengland.org.uk/listing/the-list/list-entry/1126230",
       "windows": "The pale upper face continues the plastered row from No. 71. Door and shop divisions at the shared corner are inferred."
+    },
+    {
+      "name": "Hill St.",
+      "address": "5 All Saints’ Passage",
+      "source": "https://cambsedition.co.uk/food-drink/the-sweet-spot/"
+    },
+    {
+      "name": "Grace's Accessories",
+      "address": "6 All Saints’ Passage",
+      "source": "https://assets.savills.com/properties/GB1134L371064/4a848f2b246cbbe68e6cb54b38f5b12c-6-all-saints-passage.pdf"
+    },
+    {
+      "name": "Jack’s Gelato",
+      "address": "7 All Saints’ Passage",
+      "source": "https://www.greatercambridgeplanning.org/media/s41a5lct/all-saints-passage.pdf#page=3"
+    },
+    {
+      "name": "Pure Source",
+      "address": "72 Bridge Street",
+      "source": "https://www.puresourceonline.com/"
+    },
+    {
+      "name": "Serena Jewellery",
+      "address": "73 Bridge Street",
+      "source": "https://www.serenajewellery.com/pages/contact-us"
     }
   ],
   "issues": [
     "See docs/places/bridge-approaches.md for dated address evidence and the separate map pins. The 2016 Cambridge Historic Core Appraisal of All Saints’ Passage, pages 1–3, records the shop row and earlier signage. Current tenants are uncertain where sources disagree.",
-    "The window centres, parapet steps, extent of No. 73 and basement rails are estimates. The room views and displays suggest depth. Their stock and unlettered board designs are illustrative."
+    "The window centres, parapet steps, extent of No. 73 and basement rails are estimates. The display rooms keep the existing openings. Their stock and layouts are illustrative.",
+    "The Cambridge Cheese Company — The blue and ochre shopfront and projecting board remain. The arrangement of the stacked wheels, preserves and deli case is inferred. See https://www.greatfoodclub.co.uk/business/the-cambridge-cheese-company/.",
+    "Hill St. — The dark frontage retains its brass grid and panelled right door. The chocolates, ribboned boxes and sales counter are an interpretation of the chocolatier.",
+    "Grace's Accessories — The cream frontage and right-hand door follow the 2025 letting particulars. The bags and jewellery displays are inferred and the current tenant is uncertain.",
+    "Jack’s Gelato — The ochre counter window and left door remain. The flavour pans, cones and menu boards are inferred for this branch.",
+    "Pure Source — The pale frontage and door retain the estimated boundary with No. 73. The arrangement of skincare bottles and boxed products inside is illustrative.",
+    "Serena Jewellery — The shop remains on Bridge Street with a blind wall on the passage. The velvet necklace stands, earring cards and illuminated cases are inferred."
   ],
-  "lastVerified": "2026-12-20"
+  "lastVerified": "2026-12-20",
+  "photoViews": [
+    "commons-152695038#shop-windows-06/pure-source-45",
+    "commons-152696685#shop-windows-06/hill-st-40"
+  ]
 }

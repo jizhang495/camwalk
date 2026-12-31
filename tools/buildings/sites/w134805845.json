@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "The Emperor",
@@ -15,7 +16,11 @@
     "The paint follows the view of June 2021.",
     "The drawings on the panels are simplified to a few strokes.",
     "The mapped front stands about 1.4 m forward of the lidar. The model keeps to the outline.",
-    "The rear wing is not on the map. Its size follows 1 m lidar and its openings are estimates."
+    "The rear wing is not on the map. Its size follows 1 m lidar and its openings are estimates.",
+    "The Emperor — White framed lights, etched roundels and the yellow poster follow the 2021 photograph. The tiled bar, taps and banquettes are inferred from the pub description."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-25",
+  "photoViews": [
+    "commons-156495521#shop-windows-06/the-emperor-458"
+  ]
 }

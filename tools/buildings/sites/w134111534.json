@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "The Royal Standard",
@@ -9,6 +10,10 @@
   ],
   "issues": [
     "The yard side is known only from the height survey of December 2019. Its windows and doors are estimates.",
-    "The lettering is that of 2015. The view of 2026 shows only the words at the west end."
+    "The lettering is that of 2015. The view of 2026 shows only the words at the west end.",
+    "The Royal Standard — The two splayed windows, curtains and central door follow the existing pub model. The amber lamps, benches, beer engines and bottle display are inferred."
+  ],
+  "photoViews": [
+    "geograph-4706317#shop-windows-06/the-royal-standard-305"
   ]
 }

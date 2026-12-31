@@ -1,0 +1,45 @@
+{
+  "id": "ref-a75e073b89e2ecf1",
+  "url": "https://dynamic-media-cdn.tripadvisor.com/media/photo-o/14/a4/47/c4/5-blends-coffee-house.jpg",
+  "views": {
+    "shop-windows-06/5-blends-coffee-house-302": {
+      "name": "5 Blends Coffee House, 42 Mill Road",
+      "targets": [
+        "w135037223"
+      ],
+      "cameraBlock": "B603",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [1180.44,334.42],
+        "view": [1174.46,337.89],
+        "heading": 239.87479708373542,
+        "pitch": 0.025,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 11.560249637365342
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "dbcee8b7a091a692ab9281a5d866acdb64cba59d3a5bb3e86d0a53d4e7459ff1",
+          "elevation": 9.880249637365342,
+          "at": "2026-12-31T00:02:21.070Z"
+        },
+        {
+          "version": "after",
+          "sha256": "643d70f7c9d59fe2d2ac4f3abe39fd6712ce4b84b12e4e7b948c2a165b36387e",
+          "elevation": 9.880249637365342,
+          "at": "2026-12-31T00:11:44.154Z"
+        }
+      ],
+      "review": {
+        "observation": "The corner view shows two display windows sharing a diagonal door. The five coffee grinders and cake stand follow counter photographs. Seating and bar placement are estimates."
+      }
+    }
+  }
+}

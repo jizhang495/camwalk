@@ -1,0 +1,45 @@
+{
+  "id": "ref-fe4a5a054c68b5e0",
+  "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=9MJFbkVf530SselkJ_60Fw&heading=218&pitch=11&fov=80",
+  "views": {
+    "shop-windows-06/brothers-295": {
+      "name": "Brothers, 28 Mill Road",
+      "targets": [
+        "w135037216"
+      ],
+      "cameraBlock": "B609-07",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [1132.33,303.64],
+        "view": [1128.8,308.35],
+        "heading": 216.85042915202501,
+        "pitch": 0.025,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 11.095593646764755
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "67d322cd6522f0c26fff26d5da7d74de4ffc314242fe7bea82d7a1db8b22974e",
+          "elevation": 9.415593646764755,
+          "at": "2026-12-31T00:02:25.757Z"
+        },
+        {
+          "version": "after",
+          "sha256": "05168964770f172b8f7fe3246764899f1fb6d9f84163c1178ecac086bcf7e65b",
+          "elevation": 9.415593646764755,
+          "at": "2026-12-31T00:11:48.735Z"
+        }
+      ],
+      "review": {
+        "observation": "The proposed 2020 L100 layout places checkout on the left and produce on the right. The aisle shelving, fruit crates and rear stock are estimates."
+      }
+    }
+  }
+}

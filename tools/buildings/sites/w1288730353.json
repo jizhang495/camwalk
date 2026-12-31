@@ -1,0 +1,58 @@
+{
+  "assessment": { "interior": "partial" },
+  "frontages": [
+    {
+      "name": "Neal’s Yard Remedies",
+      "address": "1 Rose Crescent",
+      "source": "https://www.nealsyardremedies.com/a/stores/locations/cambridge-store"
+    },
+    {
+      "name": "Joseph Cheaney & Sons",
+      "address": "3 Rose Crescent",
+      "source": "https://www.cheaney.co.uk/cambridge-i119"
+    },
+    {
+      "name": "Cellini",
+      "address": "4 Rose Crescent",
+      "source": "https://cellini.co.uk/contact-us"
+    },
+    {
+      "name": "Molton Brown",
+      "address": "5 Rose Crescent",
+      "source": "https://www.locaji.co.uk/cambridgeshire/cambridge/molton-brown-cambridge/343445/"
+    },
+    {
+      "name": "Jimmy Fairly",
+      "address": "6 Rose Crescent",
+      "source": "https://www.jimmyfairly.com/en-gb/pages/stores/cambridge"
+    },
+    {
+      "name": "R.M.Williams",
+      "address": "7–8 Rose Crescent",
+      "source": "https://www.rmwilliams.com/uk/cambridge.html"
+    },
+    {
+      "name": "McDonald's",
+      "address": "9 Rose Crescent",
+      "source": "https://www.mcdonalds.com/gb/en-gb/location/cambridge/cambridge/9-rose-crescent/8260451.html"
+    },
+    {
+      "name": "Loake",
+      "address": "11 Rose Crescent",
+      "source": "https://cambsedition.co.uk/community/loake-cambridge-opening/"
+    }
+  ],
+  "issues": [
+    "Neal’s Yard Remedies — Blue joinery and cobalt bottles follow the existing frontage. The layout of the timber apothecary drawers, tester island and boxed remedies is estimated.",
+    "Joseph Cheaney & Sons — The narrow black frontage retains its offset door. Leather lace-ups, shoe boxes and a padded fitting bench suggest the shop behind it. Their arrangement is inferred.",
+    "Cellini — The awnings, flower box and blue-backed necklace displays come from the existing frontage. The arrangement of illuminated showcases and jewellery trays is estimated.",
+    "Molton Brown — The black canopies and offset cream door follow the frontage model. Coloured bath products, a tester basin and a gift display are inferred for this narrow bay.",
+    "Jimmy Fairly — The striped canopy and green frames retain the separate basement entrance next door. Spectacle trays, a mirror and the fitting desk are an estimated arrangement.",
+    "R.M.Williams — Both green frontages are retained. One estimated room connects them with elastic-sided boots, leather fitting seats and a clothing rail. This view favours the southern door.",
+    "McDonald's — The paired green doors, arches and burger displays retain the established frontage. The arrangement of menu screens, order kiosks and window seats is inferred within the shallow footprint.",
+    "Loake — The black shopfront and central entrance follow the existing model. The leather shoe display, fitting chairs and shoebox storage are estimated and stop clear of the end wall."
+  ],
+  "photoViews": [
+    "commons-181891305#shop-windows-06/cellini-134"
+  ]
+}

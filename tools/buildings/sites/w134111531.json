@@ -1,16 +1,26 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "294 Mill Road, west part",
       "address": "294B Mill Road, Cambridge",
       "source": "https://capturingcambridge.org/mill-road-area/mill-road/294-mill-road/",
       "windows": "Mill Road, 30 August 2021, western half: canted bay with three sashes, one sash over the white door of 294B, a white shop box with a splayed end, a plain brick gable with one small window, an aerial, a blue gate and a tall board fence."
+    },
+    {
+      "name": "Jawharah",
+      "address": "294B Mill Road",
+      "source": "https://capturingcambridge.org/mill-road-area/mill-road/294-mill-road/"
     }
   ],
   "issues": [
     "Positions on the front were measured in the 2021 view and are good to about 0.15 m. The heights of roof and gable follow the height survey of 11 December 2019.",
     "The printed film dates from 30 August 2021, and its words are shown as lines. The board then read Profad Care Agency. The present tenant is unknown, so the board is blank in its white of 2021.",
-    "The windows of the yard range towards the west are estimates."
+    "The windows of the yard range towards the west are estimates.",
+    "Jawharah — The white canted window and separate 294B door follow the 2021 photograph, when this was a care agency. The later perfume bottles, books and scarves are inferred."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-26",
+  "photoViews": [
+    "ref-33885f8c9836dec2#shop-windows-06/jawharah-307"
+  ]
 }

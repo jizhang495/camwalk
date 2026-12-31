@@ -1,0 +1,45 @@
+{
+  "id": "geograph-8010124",
+  "url": "https://www.geograph.org.uk/photo/8010124",
+  "views": {
+    "shop-windows-06/joe-the-juice-558": {
+      "name": "Joe & The Juice, Unit 1, 50–60 Station Road",
+      "targets": [
+        "w731796259"
+      ],
+      "cameraBlock": "B709-U1",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [1260.976,1082.296],
+        "view": [1254.564,1083.963],
+        "heading": 255.42678819519733,
+        "pitch": 0.04,
+        "vfov": 69.8522490978469,
+        "zoom": 1.0988693484577023,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 11.341149754524212
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "34499b326209db16d351fe2717c173161cf50f18e573604a971fb0c019c1264c",
+          "elevation": 9.661149754524212,
+          "at": "2026-12-31T00:16:02.416Z"
+        },
+        {
+          "version": "after",
+          "sha256": "4d44a8ae3fe5aa29d6c3cf74a24322bb9b306c307276ce19a3f36f289d826a28",
+          "elevation": 9.661149754524212,
+          "at": "2026-12-31T00:12:54.432Z"
+        }
+      ],
+      "review": {
+        "observation": "The broad windows are part of the surveyed Mill Park elevation. The attribution of the north pair, sign placement, fruit display, juicing counter and lounge layout are estimates."
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "geograph-7639977",
+  "url": "https://www.geograph.org.uk/photo/7639977",
+  "photographer": "N Chadwick",
+  "date": "2023-03-03",
+  "views": {
+    "shop-windows-06/the-earl-of-beaconsfield-343": {
+      "name": "The Earl of Beaconsfield, 133 Mill Road",
+      "targets": [
+        "w133964144"
+      ],
+      "cameraBlock": "B570",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [1686.325,628.048],
+        "view": [1689.34,623.814],
+        "heading": 35.45438606373074,
+        "pitch": 0.02,
+        "vfov": 58.90703028802593,
+        "zoom": 1.3588169362649007,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 12.940059213697914
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "af130c91d139ef06a2e706b8b25c41ad0cd2b8758acab9d2128ee804d06960d0",
+          "elevation": 11.260059213697915,
+          "at": "2026-12-31T00:02:53.778Z"
+        },
+        {
+          "version": "after",
+          "sha256": "069b9fb8939f4a8244fbed303ce7afe5d75e8be16b09d8e3c12e73cdf3d565df",
+          "elevation": 11.260059213697915,
+          "at": "2026-12-31T00:12:12.470Z"
+        }
+      ],
+      "review": {
+        "observation": "Retains the leaded lights around the corner and the deep paired entrance. The bar, ales, wood panelling, lamps and seating are an interpretation of the pub."
+      }
+    }
+  }
+}

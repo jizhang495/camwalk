@@ -1,4 +1,6 @@
 import type { Kit } from './kit'
+import { corpusGallery, princeTaproom } from './blocks/kingStreetCourtShops'
+import { kimchili } from './blocks/kingStreetMeals'
 
 // Christ's College, w1476229095. Bidwells' February 2025 letting plan
 // (p.3) gives the four street units as 11.90, 7.20, 8.80 and 4.00 m.
@@ -11,7 +13,16 @@ const frame = '#465f7e',
   cobalt = '#153978',
   pale = 'portland:#e5dcca',
   steel = 'metal:#424543',
-  glass = 'glass:#778591'
+  glass = 'glass:#778591',
+  shopHead = 2.766
+
+// Use one pane across each bank, behind the existing door and window
+// frames. The sill closes the thin strip above the sloping pavement.
+function windowBank(k: Kit, span: number, z: number, room: (k: Kit, w: number) => void) {
+  k.box(0, 1.418, z, span, 2.716, 0.009, 'plateGlass:#c5d4da')
+  k.box(0, -0.089, z - 0.044, span, 0.372, 0.186, 'stone:#928878')
+  k.at(0, 0.1, z - 0.012, 0, () => room(k, span - 0.022))
+}
 
 function sash(k: Kit, x: number, y: number, z: number, w: number, h: number, trim: string) {
   k.box(x, y, z, w + 0.126, h + 0.094, 0.113, trim)
@@ -51,7 +62,8 @@ function bow(k: Kit, x: number) {
 // cobalt fascia. The name is applied in white to the outer windows.
 // https://camra.org.uk/pubs/handsome-prince-cambridge-199489
 function prince(k: Kit) {
-  k.box(0, 3.471, 0.03, 11.904, 6.942, 0.121, 'plaster:#b4cae6')
+  k.box(0, (6.942 + shopHead) / 2, 0.03, 11.904, 6.942 - shopHead, 0.121, 'plaster:#b4cae6')
+  for (const s of [-1, 1]) k.box(5.807 * s, shopHead / 2, 0.03, 0.29, shopHead, 0.121, 'plaster:#b4cae6')
   k.box(0, 6.935, 0.085, 11.982, 0.119, 0.28, pale)
   k.box(0, 7.795, -1.774, 11.84, 2.587, 2.416, 'brick:#c4a69b')
   k.box(0, 9.121, -1.633, 11.95, 0.123, 2.848, 'slate:#766e67')
@@ -84,7 +96,7 @@ function prince(k: Kit) {
     ])
       k.box(x, y, 0.259, w, h, 0.267, y < 6 ? chalk : blue)
   }
-  k.box(0, 1.403, 0.121, 11.324, 2.765, 0.043, 'restaurantWindow:#afa497')
+  windowBank(k, 11.324, 0.121, princeTaproom)
   k.box(0, 3.126, 0.201, 11.455, 0.692, 0.219, cobalt)
   for (const y of [2.268, 2.773]) k.box(0, y, 0.174, 11.323, 0.057, 0.101, frame)
   entrance(k, frame, 0.823, 0.218)
@@ -107,17 +119,16 @@ function modernUnit(k: Kit, w: number, use: 'kimchili' | 'corpus' | 'shop') {
   const kim = use === 'kimchili',
     art = use === 'corpus'
   const trim = kim ? '#2f353a' : '#595d5b'
-  k.box(0, 1.766, 0.026, w, 3.533, 0.095, pale)
   const span = w - (art ? 1.303 : 0.45)
-  k.box(
-    0,
-    1.406,
-    0.103,
-    span,
-    2.781,
-    0.049,
-    kim ? 'restaurantWindow:#b68e77' : art ? 'glass:#ced2d0' : 'shopWindow:#c2c3b8'
-  )
+  if (use === 'shop') {
+    k.box(0, 1.766, 0.026, w, 3.533, 0.095, pale)
+    k.box(0, 1.406, 0.103, span, 2.781, 0.049, 'shopWindow:#c2c3b8')
+  } else {
+    k.box(0, (3.533 + shopHead) / 2, 0.026, w, 3.533 - shopHead, 0.095, pale)
+    for (const s of [-1, 1])
+      k.box((s * (w + span)) / 4, shopHead / 2, 0.026, (w - span) / 2, shopHead, 0.095, pale)
+    windowBank(k, span, 0.103, kim ? kimchili : corpusGallery)
+  }
   k.box(0, 3.116, 0.16, span, 0.675, 0.123, trim)
   const half = use === 'shop' ? 0.591 : 0.952
   entrance(k, trim, half, 0.186)
@@ -139,7 +150,7 @@ function modernUnit(k: Kit, w: number, use: 'kimchili' | 'corpus' | 'shop') {
 export function yusufHamied(k: Kit, w: number, west: boolean) {
   const remaining = west ? w - 11.9 : w
   const u = west ? -w / 2 + remaining / 2 : 0
-  k.box(u, 3.452, 0.015, remaining, 6.894, 0.065, pale)
+  k.box(u, (6.899 + shopHead) / 2, 0.015, remaining, 6.899 - shopHead, 0.065, pale)
   k.box(u, 6.853, 0.103, remaining, 0.133, 0.241, pale)
   const n = west ? 1 : 5
   for (let i = 0; i < n; i++) {

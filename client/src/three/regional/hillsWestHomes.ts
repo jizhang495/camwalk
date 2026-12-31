@@ -3,6 +3,7 @@ import { plainSash } from '../blocks/sashWindow'
 import type { Kit } from '../kit'
 import { length, yawOf } from '../streetPlan'
 import { lid } from './forumFrame'
+import { littlePetra } from './hillsDining'
 import { pitched, sheet, stack, type P3 } from './placeParts'
 import { panel } from './westCambridgeLabs'
 
@@ -303,7 +304,7 @@ const painted = 'paintedStock:#f3f1ea',
 function shopfront(k: Kit, a: number, b: number, tint: string, door: number) {
   const x = (a + b) / 2,
     w = b - a
-  k.box(x, 1.55, 0.015, w, 3.3, 0.05, dark)
+  panel(k, x, 1.79, 0.026, w, 2.52, 'plateGlass:#a1b7be')
   k.box(x, 0.24, 0.07, w, 0.62, 0.1, tint)
   k.box(x, 3.36, 0.12, w + 0.1, 0.66, 0.2, tint)
   k.box(x, 3.72, 0.16, w + 0.2, 0.08, 0.32, tint)
@@ -311,10 +312,11 @@ function shopfront(k: Kit, a: number, b: number, tint: string, door: number) {
   for (let i = 0; i <= n; i++)
     k.box(a + (i / n) * w, 1.55, 0.07, i % n ? 0.08 : 0.3, 3.1, i % n ? 0.08 : 0.14, tint)
   k.box(x, 2.55, 0.06, w, 0.07, 0.07, tint)
-  // Pale interior seen low in the windows
-  panel(k, x, 0.95, 0.045, w - 0.4, 0.7, 'glass:#8c8b80')
-  k.box(door, 1.15, 0.08, 0.95, 2.3, 0.06, tint)
-  panel(k, door, 1.4, 0.115, 0.68, 1.5, dark)
+  // Rail and stiles around the glazed upper part of the door.
+  k.box(door, 0.325, 0.08, 0.95, 0.65, 0.06, tint)
+  k.box(door, 2.225, 0.08, 0.95, 0.15, 0.06, tint)
+  for (const s of [-1, 1]) k.box(door + s * 0.4075, 1.4, 0.08, 0.135, 1.5, 0.06, tint)
+  k.box(door + 0.391, 1.066, 0.148, 0.039, 0.42, 0.076, 'metal:#cfa866')
 }
 
 /** Nos 56 to 60, the last of the old west side, in white painted brick. */
@@ -337,7 +339,17 @@ export function gabledShops(k: Kit, site: Feature) {
       half(0, deep / 2, eaves, ridge)
       half(deep / 2, deep, ridge, eaves)
     }
-    wall(k, at(link, 0), at(w, 0), eaves, painted)
+    wall(k, at(link, 0), at(w, 0), eaves, painted, 3.03)
+    // Three glazed shop bays flank the separate school stair. Only
+    // retain brickwork at the sides, above the lights and below the sill.
+    wall(k, at(0, 0), at(w, 0), 0.55, painted)
+    for (const [a, b] of [
+      [0, 0.3],
+      [7.6, 7.9],
+      [13, 15.1],
+      [19.9, w],
+    ])
+      wall(k, at(a, 0), at(b, 0), 3.03, painted, 0.55)
     gableEnd(w, true, painted, foot)
     gableEnd(link, false, roughcast, 3.4)
     wall(k, at(w, deep), at(link, deep), eaves, painted, 3.3)
@@ -440,7 +452,7 @@ export function gabledShops(k: Kit, site: Feature) {
     })
 
     // Lower part towards Charter House, with a room set back over the shop
-    wall(k, at(0, 0), at(link, 0), 4, painted)
+    wall(k, at(0, 0), at(link, 0), 4, painted, 3.03)
     wall(k, at(0, 1.7), at(link, 1.7), 5.3, painted, 3.8)
     sheet(k, [up(0, 3.95, 0), up(link, 3.95, 0), up(link, 3.95, 1.7), up(0, 3.95, 1.7)], 'matte:#6f6d69')
     sheet(k, [up(0, 5.2, 1.5), up(link, 5.2, 1.5), up(link, 8, 6), up(0, 8, 6)], slate)
@@ -450,6 +462,7 @@ export function gabledShops(k: Kit, site: Feature) {
     })
 
     const l = -w / 2
+    k.at(l, 0, 0, 0, () => littlePetra(k))
     shopfront(k, l + 0.3, l + 7.6, 'matte:#4c4a48', l + 6.8)
     shopfront(k, l + 7.9, l + 13, 'matte:#2c2927', l + 8.6)
     k.box(l + 14.05, 1.6, 0.03, 1.8, 3.6, 0.08, white)

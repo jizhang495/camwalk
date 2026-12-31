@@ -1,0 +1,55 @@
+{
+  "id": "commons-182501050",
+  "url": "https://commons.wikimedia.org/wiki/File:Knoops_-_Green_Street_-_geograph.org.uk_-_8218665.jpg",
+  "page": 182501050,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8218665"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2025-12-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-06/knoops-131": {
+      "name": "Knoops, 28 Green Street",
+      "targets": [
+        "w1288648592"
+      ],
+      "cameraBlock": "B484",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The 2025 image of Knoops on Green Street is a separate view of the frontage. It does not establish the present shop layout.",
+      "camera": {
+        "pos": [97.93,-289.34],
+        "view": [101.51,-285.72],
+        "heading": 135.31830661145096,
+        "pitch": 0.041,
+        "vfov": 59.77170504466436,
+        "zoom": 1.3351853373733371,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 6.0686468361660335
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "67fdeb87ba5caeaa6a4667050da218f8050622044a061afec261e3f4079fc0d5",
+          "elevation": 4.388646836166034,
+          "at": "2026-12-31T00:05:33.825Z"
+        },
+        {
+          "version": "after",
+          "sha256": "34a2b666a4de1bbdcf31799bebb4217d0d3caddf577a57a636aae0934b27285e",
+          "elevation": 4.388646836166034,
+          "at": "2026-12-31T00:14:14.128Z"
+        }
+      ],
+      "review": {
+        "observation": "The corner door, two windows and separate 28A entrance follow the existing shopfront. The chocolate selection, mixing counter and lane window seats share one inferred room."
+      }
+    }
+  }
+}

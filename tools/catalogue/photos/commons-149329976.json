@@ -1,0 +1,56 @@
+{
+  "id": "commons-149329976",
+  "url": "https://commons.wikimedia.org/wiki/File:Tesco_Express_-_geograph.org.uk_-_6430609.jpg",
+  "page": 149329976,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6430609"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2018-10-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "39661a5d7b04173518e1049fb3487c9b2b7a37f48557cb6f2f367e3b7db5cebc",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Tesco_Express_-_geograph.org.uk_-_6430609.jpg/960px-Tesco_Express_-_geograph.org.uk_-_6430609.jpg",
+  "width": 960,
+  "height": 710,
+  "views": {
+    "shop-windows-06/tesco-express-461": {
+      "name": "Tesco Express, 29–33 Hills Road",
+      "targets": [
+        "w134799572"
+      ],
+      "cameraBlock": "B669",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "Tesco Express at the corner of Glisson Road in October 2018. A dark fascia, Post Office sign and pale window coverings run along the frontage. Food imagery covers the splayed corner.",
+      "camera": {
+        "pos": [838.22,821.94],
+        "view": [840.78,812.27],
+        "heading": 14.828108524146899,
+        "pitch": 0.202,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [960,710],
+        "eyeHeight": 1.68,
+        "eyeY": 9.02999990463257
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "83a1aefbd9dbe8d2a97efef8bfc6081e1740a1218ace4d1b68cf74e9d997a104",
+          "elevation": 7.34999990463257,
+          "at": "2026-12-31T00:07:21.270Z"
+        },
+        {
+          "version": "after",
+          "sha256": "17abd30c830c1bf7982ed581067a591eca60f7778fe4815738f3f6800b18ab56",
+          "elevation": 7.34999990463257,
+          "at": "2026-12-31T00:11:01.976Z"
+        }
+      ],
+      "review": {
+        "observation": "The navy fascia, cream transoms and projecting Post Office sign follow the 2018 photograph. Clearer glass reveals the estimated produce section, checkout and chiller displays."
+      }
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "commons-160806838",
+  "url": "https://commons.wikimedia.org/wiki/File:Yori_BBQ_coming_soon_-_geograph.org.uk_-_7414764.jpg",
+  "page": 160806838,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7414764"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2023-02-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "shop-windows-06/yori-125": {
+      "name": "Yori, 38–39 Green Street",
+      "targets": [
+        "w1288648569"
+      ],
+      "cameraBlock": "B484",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [145.1,-317.68],
+        "view": [147.55,-313.56],
+        "heading": 149.2617355325729,
+        "pitch": 0.05,
+        "vfov": 76.08058785119131,
+        "zoom": 0.9807113539998848,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 6.039625053927302
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "051542b717b59c6ce3825cf2919a3a9fdaa5be3a71cb3d6ece3e69af16fb244d",
+          "elevation": 4.359625053927302,
+          "at": "2026-12-31T00:05:42.435Z"
+        },
+        {
+          "version": "after",
+          "sha256": "65e21fe0a02978885060927ff8702d90edd9e1c069197f71c304811c12ef41d5",
+          "elevation": 4.359625053927302,
+          "at": "2026-12-31T00:14:20.633Z"
+        }
+      ],
+      "review": {
+        "observation": "Three red timber bays overlook a Korean dining room. Grills, individual extract ducts, side dishes and the rear counter are estimates."
+      }
+    }
+  }
+}

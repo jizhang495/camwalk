@@ -4,6 +4,8 @@ import { length, yawOf } from '../../streetPlan'
 import { spray } from '../../blocks/planting'
 import { face as upward } from '../eddingtonGround'
 import { awning, canted, facade } from '../gwydirShopParts'
+import { botanyFoodie, botanyGarland, botanyMenu, bravo, cakeBox, grillhouse } from '../millEvenCafes'
+import { hazellKent, romseyMill } from '../millEvenShops'
 import { parkedCar } from '../parking'
 import type { Place } from '../placePainters'
 import { along, boardFence, gardenWall, hedge, pave, sheet, shrub, type P3 } from '../placeParts'
@@ -151,8 +153,7 @@ function light(
   }
 }
 
-type Goods = 'cards' | 'shelves' | 'flowers' | 'cakes' | 'cafe'
-type Bay = { at: Vec2; sill?: number; door?: boolean; recess?: number; cols?: number; goods?: Goods }
+type Bay = { at: Vec2; sill?: number; door?: boolean; recess?: number; cols?: number }
 type Front = {
   span: Vec2
   floor: number
@@ -162,18 +163,14 @@ type Front = {
   riser?: string
   /** Height of a rail across every bay. */
   transom?: number
-  back?: string
-  seed?: number
+  room: 'flowers' | ((k: Kit, width: number, height: number) => void)
 }
-const wares = ['#a3594c', '#c2a566', '#6a8268', '#5f7690', '#e2dbc9', '#84687a', '#b58763', '#87979a']
-
-/** Flush shopfront: a shallow lit room behind clear glass, in one opening of the wall. */
+/** One room per frontage, set out from the left jamb at the finished floor. */
 function glassfront(
   k: Kit,
-  { span: [l, r], floor, top, paint, bays, riser = paint, transom, back = '#a99c86', seed = 0 }: Front
+  { span: [l, r], floor, top, paint, bays, riser = paint, transom, room }: Front
 ): Opening {
-  const deep = 0.1,
-    room = -1.7
+  const deep = 0.1
   return {
     x: (l + r) / 2,
     y: footing,
@@ -182,26 +179,9 @@ function glassfront(
     deep,
     lining: paint,
     fill(z) {
-      pane(k, [l, r], [floor, top], room, back)
-      const across = (x: number, turn: number) =>
-        k.at(x, 0, (z + room) / 2, (turn * Math.PI) / 2, () =>
-          pane(k, [room / 2 - z / 2, z / 2 - room / 2], [floor, top], 0, shade(back, 0.9))
-        )
-      across(l, 1)
-      across(r, -1)
-      const level = (y: number, finish: string, up: boolean) => {
-        const p: P3[] = [
-          [l, y, z],
-          [r, y, z],
-          [r, y, room],
-          [l, y, room],
-        ]
-        sheet(k, up ? p : p.reverse(), finish)
-      }
-      level(floor + 0.01, '#7b6a56', true)
-      level(top - 0.01, '#ddd7ca', false)
-      k.box((l + r) / 2, top - 0.05, -0.95, (r - l) * 0.8, 0.04, 0.1, '!#fff0cf')
-      for (const [i, bay] of bays.entries()) {
+      if (room === 'flowers') flowerWindow(k, l, r, floor, top, z)
+      else k.at(l, floor + 0.01, z, 0, () => room(k, r - l, top - floor - 0.01))
+      for (const bay of bays) {
         const [a, b] = bay.at,
           x = (a + b) / 2,
           n = b - a
@@ -221,7 +201,8 @@ function glassfront(
           pane(k, [u, v], [floor + 0.32, head], d + 0.02, clear)
           rim(k, [a, b], [floor + 0.03, head], 0.1, d + 0.04, paint)
           pane(k, [u, v], [floor + 0.12, floor + 0.34], d + 0.04, shade(paint, 0.8))
-          if (top - head > 0.15) pane(k, [a, b], [head, top], d + 0.03, 'glass:#52616a')
+          if (top - head > 0.15)
+            pane(k, [a, b], [head, top], d + 0.03, room === 'flowers' ? 'glass:#52616a' : clear)
           k.box(b - 0.16, floor + 1.05, d + 0.08, 0.03, 0.32, 0.04, 'metal:#b9b4a6')
           continue
         }
@@ -229,7 +210,6 @@ function glassfront(
           cols = bay.cols ?? Math.max(1, Math.round(n / 1.4))
         k.box(x, (footing + sill) / 2, z + 0.03, n, sill - footing, 0.1, riser)
         k.box(x, sill + 0.02, z + 0.05, n + 0.04, 0.05, 0.16, paint)
-        stockWindow(k, bay.goods ?? 'shelves', [a, b], sill, top, seed + i)
         pane(k, [a, b], [sill, top], z + 0.02, clear)
         for (let j = 1; j < cols; j++)
           k.box(a + (n * j) / cols, (sill + top) / 2, z + 0.035, 0.05, top - sill, 0.06, paint)
@@ -250,85 +230,60 @@ function glassfront(
     },
   }
 }
-function stockWindow(k: Kit, goods: Goods, [a, b]: Vec2, sill: number, top: number, seed: number) {
-  const n = b - a,
-    x = (a + b) / 2,
-    h = top - sill,
-    tint = (i: number) => wares[(seed * 3 + i * 5) % wares.length]
-  if (goods === 'cards') {
-    // Lit cards hang in columns, as estate agents show them.
-    const cols = Math.max(2, Math.round(n / 0.52))
-    for (let i = 0; i < cols; i++)
-      for (let j = 0; j < 3; j++) {
-        const [u, v] = [a + ((i + 0.5) * n) / cols, sill + 0.3 + j * 0.56]
-        if (v > top - 0.25) continue
-        pane(k, [u - 0.17, u + 0.17], [v - 0.21, v + 0.21], -0.26, '#e9eff1')
-        pane(
-          k,
-          [u - 0.14, u + 0.14],
-          [v - 0.02, v + 0.18],
-          -0.254,
-          ['#7d9bb0', '#9aa889', '#b49a82'][(i + j) % 3]
-        )
-      }
-    return
+
+/** The shallower bucket display at No. 160, under the flat roof. */
+function flowerWindow(k: Kit, l: number, r: number, floor: number, top: number, z: number) {
+  const room = -1.7,
+    back = '#cfc8b8'
+  pane(k, [l, r], [floor, top], room, back)
+  const across = (x: number, turn: number) =>
+    k.at(x, 0, (z + room) / 2, (turn * Math.PI) / 2, () =>
+      pane(k, [room / 2 - z / 2, z / 2 - room / 2], [floor, top], 0, shade(back, 0.9))
+    )
+  across(l, 1)
+  across(r, -1)
+  const level = (y: number, finish: string, up: boolean) => {
+    const p: P3[] = [
+      [l, y, z],
+      [r, y, z],
+      [r, y, room],
+      [l, y, room],
+    ]
+    sheet(k, up ? p : p.reverse(), finish)
   }
+  level(floor + 0.01, '#7b6a56', true)
+  level(top - 0.01, '#ddd7ca', false)
+  k.box((l + r) / 2, top - 0.05, -0.95, (r - l) * 0.8, 0.04, 0.1, '!#fff0cf')
+  const a = 0.86,
+    n = 2.64,
+    x = a + n / 2,
+    sill = floor + 0.36
   k.box(x, sill - 0.03, -0.42, n - 0.04, 0.05, 0.6, '#9a8263')
-  if (goods === 'flowers') {
-    // Buckets of cut flowers in two tiers
-    const count = Math.round(n / 0.34)
-    for (let i = 0; i < count; i++) {
-      const u = a + ((i + 0.5) * n) / count,
-        y = sill + (i % 2) * 0.4,
-        z = i % 2 ? -0.62 : -0.32
-      k.cyl(u, y + 0.13, z, 0.12, 0.09, 0.26, i % 3 ? '#8b9296' : '#4d5a5c', 7)
-      spray(k, u, y + 0.24, z - 0.1, 0.27)
-      for (let j = 0; j < 5; j++) {
-        const [v, w] = [u + (((j * 0.618) % 1) - 0.5) * 0.3, y + 0.36 + ((j * 0.37) % 1) * 0.2]
-        k.box(
-          v,
-          w,
-          z + 0.09,
-          0.07,
-          0.07,
-          0.05,
-          ['#e9a3b5', '#f3ead2', '#e8b53f', '#b9516b'][(i * 3 + (j % 2)) % 4],
-          0,
-          0,
-          j
-        )
-      }
-    }
-    k.box(x, sill + 0.19, -0.68, n - 0.1, 0.36, 0.3, '#9a8263')
-    return
-  }
-  if (goods === 'cafe') {
-    k.box(x, 0.6, -1.35, n * 0.8, 1.1, 0.4, '#7a5236')
-    for (let i = 0; i < Math.round(n / 0.9); i++) {
-      const u = a + 0.45 + i * 0.9
-      k.rod(u, top, -0.8, u, top - 0.5, -0.8, 0.01, black, 4)
-      k.cyl(u, top - 0.56, -0.8, 0.05, 0.14, 0.14, '!#ffd9a0', 8)
-    }
-    pane(k, [x - n * 0.36, x + n * 0.36], [sill + 0.6, sill + 1.35], -1.68, '#5b3a2a')
-    return
-  }
-  const cakes = goods === 'cakes',
-    count = Math.max(3, Math.round(n / 0.3))
-  for (const [j, y] of [0, 0.55, 1.08].slice(0, h > 1.7 ? 3 : 2).entries()) {
-    if (j) k.box(x, sill + y - 0.02, -0.6, n - 0.1, 0.03, 0.3, cakes ? '#e4dfd6' : '#8d7a60')
-    for (let i = 0; i < count; i++) {
-      const size = cakes ? 0.12 + ((i + j) % 2) * 0.05 : 0.16 + ((i * 7 + seed + j) % 4) * 0.06
+  // Buckets of cut flowers in two tiers
+  const count = Math.round(n / 0.34)
+  for (let i = 0; i < count; i++) {
+    const u = a + ((i + 0.5) * n) / count,
+      y = sill + (i % 2) * 0.4,
+      z = i % 2 ? -0.62 : -0.32
+    k.cyl(u, y + 0.13, z, 0.12, 0.09, 0.26, i % 3 ? '#8b9296' : '#4d5a5c', 7)
+    spray(k, u, y + 0.24, z - 0.1, 0.27)
+    for (let j = 0; j < 5; j++) {
+      const [v, w] = [u + (((j * 0.618) % 1) - 0.5) * 0.3, y + 0.36 + ((j * 0.37) % 1) * 0.2]
       k.box(
-        a + ((i + 0.5) * n) / count,
-        sill + y + size / 2,
-        j ? -0.6 : -0.36,
-        (n / count) * 0.76,
-        size,
-        0.2,
-        cakes ? ['#f1d9d3', '#e9e2cf', '#8c5a44', '#e6b8c4'][(i + j * 2) % 4] : tint(i + j)
+        v,
+        w,
+        z + 0.09,
+        0.07,
+        0.07,
+        0.05,
+        ['#e9a3b5', '#f3ead2', '#e8b53f', '#b9516b'][(i * 3 + (j % 2)) % 4],
+        0,
+        0,
+        j
       )
     }
   }
+  k.box(x, sill + 0.19, -0.68, n - 0.1, 0.36, 0.3, '#9a8263')
 }
 
 /** Rooflight on a slope that starts at the eaves, by its middle. */
@@ -662,10 +617,9 @@ function flowers(k: Kit, site: Feature) {
         paint: teal,
         transom: 1.82,
         riser: teal,
-        back: '#cfc8b8',
-        seed: 2,
+        room: 'flowers',
         bays: [
-          { at: [0.86, 3.5], sill: 0.36, cols: 3, goods: 'flowers' },
+          { at: [0.86, 3.5], sill: 0.36, cols: 3 },
           { at: [3.6, 4.42], door: true, recess: 0.8 },
         ],
       }),
@@ -761,10 +715,9 @@ function cafe(k: Kit, site: Feature) {
         top: 2.5,
         paint: '#4a3527',
         riser: '#6b4a33',
-        back: '#a8793f',
-        seed: 1,
+        room: bravo,
         bays: [
-          { at: [0.32, 3.55], sill: 0.45, cols: 3, goods: 'cafe' },
+          { at: [0.32, 3.55], sill: 0.45, cols: 3 },
           { at: [3.65, 4.68], door: true },
         ],
       }),
@@ -800,10 +753,9 @@ function grill(k: Kit, site: Feature) {
         top: 2.5,
         paint: '#dcd8cd',
         riser: '#c9c3b4',
-        back: '#d8d0bf',
-        seed: 5,
+        room: grillhouse,
         bays: [
-          { at: [0.32, 2.45], sill: 0.75, cols: 2, goods: 'cafe' },
+          { at: [0.32, 2.45], sill: 0.75, cols: 2 },
           { at: [2.55, 3.58], door: true },
         ],
       }),
@@ -907,11 +859,11 @@ function agentCorner(k: Kit, site: Feature) {
         top: 2.62,
         paint: black,
         transom: 2.12,
-        back: '#dcdcd6',
+        room: hazellKent,
         bays: [
-          { at: [0.35, 2.75], sill: 0.35, cols: 2, goods: 'cards' },
+          { at: [0.35, 2.75], sill: 0.35, cols: 2 },
           { at: [2.85, 3.75], door: true, recess: 0.35 },
-          { at: [3.85, 4.72], sill: 0.35, cols: 1, goods: 'cards' },
+          { at: [3.85, 4.72], sill: 0.35, cols: 1 },
         ],
       }),
       sash(k, 1.25, 3.7, 0.95, 1.6, blackSill),
@@ -921,6 +873,10 @@ function agentCorner(k: Kit, site: Feature) {
     letters(k, [1, 3.05, 0.154], [1.5, 0.3], '168 – 170 MILL RD', navy, '#e8ebf2', {
       font: 'Georgia,serif',
       height: 0.62,
+    })
+    letters(k, [3.256, 3.079, 0.154], [2.681, 0.303], 'HAZELL & KENT', navy, '#e8ebf2', {
+      font: 'Georgia,serif',
+      height: 0.86,
     })
     letters(k, [3.1, 2.78, 0.154], [2.4, 0.22], 'LETTINGS   SALES', navy, '#e8ebf2', {
       height: 0.72,
@@ -1010,21 +966,17 @@ function deli(k: Kit, site: Feature) {
         top: 2.5,
         paint: amber,
         riser: yellow,
-        back: '#8d6a48',
-        seed: 3,
+        room: (k, _, h) => botanyFoodie(k, w - 0.22, h),
         bays: [
           { at: [0.24, 1.2], door: true },
-          { at: [1.32, 5.23], sill: 0.42, cols: 3, goods: 'shelves' },
+          { at: [1.32, 5.23], sill: 0.42, cols: 3 },
         ],
       }),
       pairSash(k, 2),
       pairSash(k, 4.4),
     ])
     for (const x of [2, 4.4]) soldiers(k, x, 5.45, 0.95)
-    // Menu pictures beside the window
-    k.box(5.9, 1.3, 0.03, 0.8, 2.3, 0.06, '#ebe9e2')
-    for (const [i, tint] of ['#c98a4b', '#b5603a', '#d0a55c'].entries())
-      pane(k, [5.55, 6.25], [0.55 + i * 0.6, 1.05 + i * 0.6], 0.066, tint)
+    botanyMenu(k)
     const [out, drop, y] = [1.45, 0.42, 2.95],
       green = '#1f4a38'
     awning(k, [0.05, w - 0.02], y, out, drop, '#b24a3a')
@@ -1036,6 +988,17 @@ function deli(k: Kit, site: Feature) {
     letters(k, [w * 0.19, y - drop - 0.12, 0.19 + out], [1.7, 0.2], 'BREAKFAST   LUNCH', green, '#f2efe4', {
       height: 0.62,
     })
+    letters(
+      k,
+      [w * 0.81, y - drop - 0.12, 0.19 + out],
+      [1.92, 0.2],
+      'CAFÉ   NUTS   PRODUCTS OF TURKEY',
+      green,
+      '#f2efe4',
+      {
+        height: 0.62,
+      }
+    )
     pairRoof(k, w, -7.6)
     pairDormer(k, 1.7)
     rooflight(k, 3.7, 1.9, eaves, (crest - eaves) / run)
@@ -1043,7 +1006,7 @@ function deli(k: Kit, site: Feature) {
     // White gable to Campbell Street
     side(k, ring, 1, (n) => {
       masonry(k, [0, n], [footing, eaves], white, [
-        light(k, 1.95, 0.95, 2.1, 1.35, { cols: [0.5], frame: amber, deep: 0.08, glass: 'glass:#5a5148' }),
+        light(k, 1.95, 0.95, 2.1, 1.35, { cols: [0.5], frame: amber, deep: 0.08, glass: clear }),
       ])
       poly(
         k,
@@ -1056,6 +1019,7 @@ function deli(k: Kit, site: Feature) {
         0,
         white
       )
+      botanyGarland(k)
       k.box(1.35, 3.35, 0.014, 1.5, 0.24, 0.028, '#efeee8')
       letters(k, [1.35, 3.35, 0.032], [1.46, 0.2], 'CAMPBELL STREET', '#f0efe9', '#22231f', { height: 0.58 })
     })
@@ -1079,11 +1043,10 @@ function cakes(k: Kit, site: Feature) {
         top: 2.5,
         paint: purple,
         riser: yellow,
-        back: '#e2d3dc',
-        seed: 6,
+        room: cakeBox,
         bays: [
           { at: [0.36, 1.3], door: true },
-          { at: [1.42, 4.36], sill: 0.42, cols: 2, goods: 'cakes' },
+          { at: [1.42, 4.36], sill: 0.42, cols: 2 },
         ],
       }),
       pairSash(k, 1.87),
@@ -1096,6 +1059,7 @@ function cakes(k: Kit, site: Feature) {
     letters(k, [2.35, y - drop - 0.1, 0.176 + out], [1.5, 0.2], 'cakebox.com', maroon, '#f6f1ea', {
       height: 0.86,
     })
+    letters(k, [0.47, y - drop - 0.1, 0.176 + out], [0.34, 0.189], '174', maroon, '#f6f1ea')
     pairRoof(k, w, -7.54)
     pairDormer(k, 1.93)
     rooflight(k, 4, 1.9, eaves, (crest - eaves) / run)
@@ -1174,12 +1138,11 @@ function charity(k: Kit, site: Feature) {
         paint: '#1f2123',
         riser: tile,
         transom: 2.22,
-        back: '#b7ad9c',
-        seed: 4,
+        room: romseyMill,
         bays: [
           { at: [0.32, 1.24], door: true, recess: 0.15 },
-          { at: [1.4, 1.98], sill: 0.55, cols: 1, goods: 'shelves' },
-          { at: [2.06, 4.95], sill: 0.55, cols: 2, goods: 'shelves' },
+          { at: [1.4, 1.98], sill: 0.55, cols: 1 },
+          { at: [2.06, 4.95], sill: 0.55, cols: 2 },
         ],
       }),
     ])

@@ -1,14 +1,26 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
-      "name": "232 Mill Road",
-      "address": "232 Mill Road, Cambridge",
-      "source": "https://capturingcambridge.org/mill-road-area/mill-road/228-mill-road/",
-      "windows": "Dark green front with a double door under a pale fascia on 30 August 2021. The storey above is painted cream."
+      "name": "Jay’s Traditional Fish N Chips",
+      "address": "230 Mill Road, Cambridge",
+      "source": "https://capturingcambridge.org/mill-road-area/mill-road/230-mill-road/",
+      "windows": "The three windows with rounded corners, side slots and white panels follow the earlier blue shopfront also seen on 30 August 2021 at https://capturingcambridge.org/mill-road-area/mill-road/228-mill-road/. The shop was repainted black by August 2025."
     }
   ],
   "issues": [
-    "The name on the fascia is only partly readable, so it stays blank.",
-    "The wing behind is drawn from the outline and the 2019 height survey, its windows are estimates."
+    "The wing behind is drawn from the outline and the 2019 height survey, its windows are estimates.",
+    "Jay’s Traditional Fish N Chips — The black trim, white fascia and fish-shaped sign follow the 2025 view. The heated display, fryer canopy and seating are inferred. See https://ratings.food.gov.uk/business/1846085/jays-traditional-fish-n-chips-cambridge."
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Shops_on_Mill_Road_-_geograph.org.uk_-_8157517.jpg",
+      "photographer": "Hugh Venables",
+      "date": "2025-08-28",
+      "description": "The black fish and chip shop at No. 230 and the dry cleaner at No. 232."
+    }
+  ],
+  "photoViews": [
+    "commons-177519533#shop-windows-06/jays-traditional-fish-n-chips-288"
   ]
 }

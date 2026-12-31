@@ -1,0 +1,45 @@
+{
+  "id": "ref-af25e14e18b4937b",
+  "url": "https://kanzaman.co.uk/wp-content/uploads/2026/09/shop01.jpg",
+  "views": {
+    "shop-windows-06/kan-zaman-281": {
+      "name": "Kan Zaman, 22 Mill Road",
+      "targets": [
+        "w135037214"
+      ],
+      "cameraBlock": "B609-07",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [1113.01,292.82],
+        "view": [1110.72,296.51],
+        "heading": 211.823581247156,
+        "pitch": 0.035,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 10.95815635740757
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d1a3c7395efde4feda37826c4bd41b64d12e676eec3291bb824d00bb78e468cc",
+          "elevation": 9.278156357407571,
+          "at": "2026-12-31T00:02:27.280Z"
+        },
+        {
+          "version": "after",
+          "sha256": "e66609cecf4123e4e2b978f5be2d40ff959240df4b0bf96ea9799d37bb3d4862",
+          "elevation": 9.278156357407571,
+          "at": "2026-12-31T00:11:50.241Z"
+        }
+      ],
+      "review": {
+        "observation": "The slatted counter, dishes, hanging bulbs, clock and patterned hood follow the shopfront photograph. The depth of the grill, rear seating and service area is estimated."
+      }
+    }
+  }
+}

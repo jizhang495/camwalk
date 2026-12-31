@@ -1,3 +1,6 @@
+import { counter, lining } from './displayJoinery'
+import { adviceDesk, brochures } from './andrewDisplays'
+import { bench } from './pettyCuryFittings'
 import type { Kit } from '../kit'
 import type { BuildingDetail } from './types'
 import { bankReturn } from './pettyCuryBoundary'
@@ -81,20 +84,62 @@ function upper(k: Kit, w: number, h: number) {
   }
 }
 
+function serviceHall(k: Kit) {
+  // The stone return beside the entrance covers the mapped party wall.
+  // A separate window seat sits in the part of the bank beyond it.
+  k.at(-0.001, 0.067, 0.035, 0, () => {
+    lining(k, 4.802, 2.582, 6.563, '#e4e1db', '#929aa0')
+    k.box(0, 1.31, -6.468, 4.704, 2.599, 0.085, blue)
+    mark(k, -1.142, 1.858, -6.379, 0.163)
+    k.sign(0.226, 1.813, -6.384, 2.204, 0.429, 'nationwide', blue, white, 0, letter)
+    k.at(-0.414, 0, -4.909, 0, () => counter(k, 3.258, '#c69667', white))
+    k.at(-1.594, 0, -2.069, Math.PI / 2, () => adviceDesk(k, '#dab98d', '#285499'))
+    k.at(1.79, 0, -1.122, -0.32, () => brochures(k, blue, '#e8593e'))
+    k.box(2.303, 1.498, -3.349, 0.067, 1.194, 1.94, '#9f6847')
+    for (let j = 0; j < 5; j++) {
+      const u = -4.062 + j * 0.353
+      k.box(
+        2.259,
+        1.622 - (j % 2) * 0.205,
+        u,
+        0.016,
+        0.437,
+        0.301,
+        [white, '#ceca8c', '#a7cfe2'][j % 3],
+        (j - 2) * 0.098
+      )
+    }
+  })
+  k.box(2.658, 1.321, 0.03, 0.541, 2.642, 0.126, '#dcdad3')
+  k.at(3.728, 0.067, 0.042, 0, () => {
+    lining(k, 1.701, 2.582, 3.426, '#dce7e9', '#929aa0')
+    k.at(0.412, 0, -1.597, -Math.PI / 2, () => bench(k, '#2f5c9c'))
+    k.box(0, 1.451, -3.321, 1.239, 1.472, 0.065, blue)
+    mark(k, -0.034, 1.637, -3.25, 0.321)
+    k.cyl(-0.328, 0.223, -1.199, 0.172, 0.203, 0.446, '#f5f0de', 12)
+    k.cyl(-0.328, 0.438, -1.199, 0.363, 0.346, 0.056, '#c89861', 16)
+    k.box(-0.346, 0.493, -1.185, 0.248, 0.054, 0.337, white, 0, 0.31)
+  })
+}
+
 function branch(k: Kit, w: number) {
-  k.box(0, 1.33, 0.036, w, 2.66, 0.079, 'shopWindow:#807363')
+  serviceHall(k)
+  k.box(1.129, 1.336, 0.072, 6.833, 2.649, 0.009, 'plateGlass:#a9bbc2')
+  k.box(1.129, 0.041, 0.073, 6.833, 0.082, 0.195, steel)
   k.box(-w * 0.352, 1.33, 0.082, w * 0.236, 2.66, 0.082, 'glass:#89acab')
   cashpoint(k, -w * 0.348)
   for (const s of [-1, 1]) {
     k.box(s * (w / 2 - 0.164), 1.33, 0.106, 0.326, 2.66, 0.223, '#dcdad3')
     k.box(0.893 + s * 0.761, 1.33, 0.127, 0.093, 2.66, 0.157, '#434749')
-    k.box(0.893 + s * 0.423, 1.26, 0.094, 0.758, 2.525, 0.068, 'glass:#484846')
+    k.box(0.893 + s * 0.083, 1.11, 0.208, 0.044, 0.589, 0.061, steel)
+    for (const y of [0.84, 1.39]) k.box(0.893 + s * 0.083, y, 0.149, 0.039, 0.035, 0.149, steel)
   }
   for (const y of [0.062, 2.551]) k.box(0.893, y, 0.16, 1.577, 0.104, 0.105, steel)
   k.box(0.893, 1.297, 0.141, 0.036, 2.537, 0.085, steel)
-  k.box(-0.864, 1.276, 0.124, 0.917, 1.17, 0.073, '#163f58')
-  k.sign(-0.864, 1.452, 0.18, 0.841, 0.146, 'Going, going,', '#163f58', white, 0, letter)
-  k.sign(-0.864, 1.304, 0.18, 0.841, 0.151, 'nowhere.', '#163f58', '#ff6549', 0, letter)
+  for (const x of [-1.231, -0.497]) k.rod(x, 1.841, -0.141, x, 2.649, -0.141, 0.009, steel)
+  k.box(-0.864, 1.276, -0.141, 0.917, 1.17, 0.073, '#163f58')
+  k.sign(-0.864, 1.452, -0.088, 0.841, 0.146, 'Going, going,', '#163f58', white, 0, letter)
+  k.sign(-0.864, 1.304, -0.088, 0.841, 0.151, 'nowhere.', '#163f58', '#ff6549', 0, letter)
   for (const y of [0.896, 1.516])
     for (let x = -2.144; x < 4.435; x += 0.103)
       k.cyl(x, y, 0.214, 0.027, 0.027, 0.013, '#bec9c8', 8, Math.PI / 2)
@@ -109,6 +154,7 @@ function branch(k: Kit, w: number) {
 
 export default {
   id: 'w1211951043',
+  shopOpenings: [{ from: [220.57, -141.44], to: [227.7, -144.01], span: [0.332, 0.993], head: 2.64 }],
   name: '26–27 Petty Cury · Nationwide',
   view: [224.21, -138.63, 225.15, -143.09, 3.28],
   wall: stock,

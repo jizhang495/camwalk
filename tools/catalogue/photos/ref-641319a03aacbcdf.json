@@ -1,0 +1,45 @@
+{
+  "id": "ref-641319a03aacbcdf",
+  "url": "https://img02.restaurantguru.com/cc1b-Rougamo-Cambridge-interior.jpg",
+  "views": {
+    "shop-windows-06/1-1-rougamo-422": {
+      "name": "1+1 Rougamo, 84 Regent Street",
+      "targets": [
+        "w191546270"
+      ],
+      "cameraBlock": "B600-04",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [613.76,422.538],
+        "view": [609.91,424.605],
+        "heading": 241.76939975902442,
+        "pitch": 0.035,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 8.446651627579126
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fd528c63d3feddf3fbd1ef99ce46557b8f9b144c009b226da861da45e42aa63e",
+          "elevation": 6.766651627579126,
+          "at": "2026-12-31T00:04:26.611Z"
+        },
+        {
+          "version": "after",
+          "sha256": "d8940cb576fb3a1c09cf102df6b961456d64b5de9b326d4e2c4c3dc5d9c7653b",
+          "elevation": 6.766651627579126,
+          "at": "2026-12-31T00:13:23.835Z"
+        }
+      ],
+      "review": {
+        "observation": "Red seating and brown tables follow the interior reference. The spacing, noodle bowls and rear collection counter are estimated."
+      }
+    }
+  }
+}

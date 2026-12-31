@@ -1,0 +1,57 @@
+{
+  "id": "commons-158874565",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_Station_Square_-_geograph.org.uk_-_7317331.jpg",
+  "page": 158874565,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7317331"
+  ],
+  "photographer": "John Sutton",
+  "date": "2022-10-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "73b2d9aabc40e547e2ffcd24622f859c4222d1690c06b8603e6aa2f57dfc0b22",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Cambridge_Station_Square_-_geograph.org.uk_-_7317331.jpg/960px-Cambridge_Station_Square_-_geograph.org.uk_-_7317331.jpg",
+  "width": 960,
+  "height": 960,
+  "views": {
+    "shop-windows-06/greggs-561": {
+      "name": "Greggs, Unit 2, 1 Station Square",
+      "targets": [
+        "w455715705"
+      ],
+      "cameraBlock": "B690-U6",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The relevant bay is at the extreme left of the square. The crop and passing pedestrians hide much of the shop. This photograph supports the colonnade and location only.",
+      "camera": {
+        "pos": [1337.059,1091.116],
+        "view": [1331.119,1008.731],
+        "heading": 355.87608159537274,
+        "pitch": 0.0149,
+        "vfov": 36.59351481048338,
+        "zoom": 2.320623011151535,
+        "viewSize": [960,960],
+        "eyeHeight": 1.68,
+        "eyeY": 11.850646817505368
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5d4a23e05fc034a3cace6e5815279fce37d91731c975f34dc42626ef43e4f612",
+          "elevation": 10.170646817505368,
+          "at": "2026-12-31T00:07:27.179Z"
+        },
+        {
+          "version": "after",
+          "sha256": "319a36e15ee4f3bb8b3c6b5c9424406091da083d06d9987a12d71f4f509d9891",
+          "elevation": 10.170646817505368,
+          "at": "2026-12-31T00:11:07.090Z"
+        }
+      ],
+      "review": {
+        "observation": "The signs and hanging posters follow the arcade survey. The illuminated bake trays, sandwich fridge, oven bank and seating in the second bay are inferred."
+      }
+    }
+  }
+}

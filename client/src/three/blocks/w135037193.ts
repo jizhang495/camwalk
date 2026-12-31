@@ -2,6 +2,8 @@ import type { Kit } from '../kit'
 import { panel as face, quad } from '../regional/millPanels'
 import { paintedLine } from '../regional/millLettering'
 import { display, privateDoor, shopDoor, willisShop } from '../regional/millWillisShops'
+import { counter, shelves } from './displayJoinery'
+import { frontRoom, millOpening } from '../regional/millTownRooms'
 import type { BuildingDetail } from './types'
 
 // The co-op's dated picture shows a yellow three-panel fascia, fine green
@@ -14,9 +16,48 @@ const yellow = '#f7d65d',
   letter = '#153f2d',
   dark = '#2a3028',
   sage = '#97ad87'
-// The common interior gives a dark wall to the left, a clear aisle
-// through the door and stocked shelves behind the three pendants.
-const room = { finish: 'shopWindow:#2a2518', left: -0.003, door: 0, right: -0.01 }
+
+function groceries(k: Kit, entry: number, w: number) {
+  const wood = '#995f3d',
+    foods = ['#729353', '#c77b48', '#e5c67c', '#adb768', '#588f86', '#b65e58']
+  frontRoom(k, entry, w, 5.797, '#ece6cd', '#ae8d68', () => {
+    k.at(-1.486, 0, -1.512, Math.PI / 2, () => counter(k, 1.881, green, '#c89f6f'))
+    for (const s of [-1, 1])
+      k.at(s * (w / 2 - 0.246), 0, -3.722, (-s * Math.PI) / 2, () => shelves(k, 2.295, wood, foods, 5))
+    // Open crates step up towards the inside of the shop.
+    for (let row = 0; row < 3; row++) {
+      const z = -0.693 - row * 0.446,
+        h = 0.586 + 0.33 * row
+      k.box(1.25, h / 2, z, 1.124, h, 0.422, green)
+      for (const s of [-1, 1]) {
+        const x = 1.25 + s * 0.278
+        k.box(x, h + 0.088, z, 0.541, 0.176, 0.408, '#c49659')
+        face(k, x, h + 0.088, z + 0.208, 0.169, 0.082, '#fff6d3')
+        for (let i = 0; i < 5; i++)
+          k.ball(
+            x + ((i % 3) - 1 + (i > 2 ? 0.5 : 0)) * 0.156,
+            h + (i > 2 ? 0.282 : 0.207),
+            z + (i > 2 ? -0.091 : 0.065),
+            0.081,
+            0.098,
+            0.084,
+            ['#e9a343', '#77a150', '#a7352f', '#cc782b', '#719655', '#b3bf5f'][row * 2 + (s + 1) / 2]
+          )
+      }
+    }
+    k.box(0, 0.479, -5.362, 3.394, 0.958, 0.677, wood)
+    k.box(0, 0.978, -5.362, 3.462, 0.04, 0.715, '#d6af7c')
+    k.box(0, 1.446, -5.711, 3.296, 0.896, 0.069, 'metal:#999788')
+    for (let i = 0; i < 8; i++) {
+      const x = (i - 3.5) * 0.399
+      k.box(x, 1.528, -5.507, 0.352, 0.667, 0.35, ['#9a6037', '#c6a862', '#9b8245', '#ce8c4a'][i % 4])
+      k.box(x, 1.879, -5.507, 0.368, 0.044, 0.37, green)
+      k.box(x, 1.126, -5.408, 0.076, 0.155, 0.161, dark)
+      face(k, x, 1.522, -5.326, 0.209, 0.119, '#ffebbb')
+    }
+    k.sign(0, 2.171, -5.742, 1.393, 0.28, 'Refills', green, '#fcf0c1', 0, { height: 0.77 })
+  })
+}
 
 function fascia(k: Kit, w: number) {
   k.box(0, 3.108, 0.128, w - 0.031, 0.662, 0.243, yellow)
@@ -88,8 +129,8 @@ function wholefoods(k: Kit, w: number) {
     entry = (left + right) / 2
   fascia(k, w)
   privateDoor(k, right + 0.56, 0.821, yellow, green)
-  shopDoor(k, entry, 0.926, yellow, room, 0.192)
-  face(k, entry, 2.459, 0.089, 0.771, 0.404, 'glass:#524c3e')
+  groceries(k, entry, right - left - 0.204)
+  shopDoor(k, entry, 0.926, yellow, null, 0.192)
   k.box(entry, 2.697, 0.158, 0.198, 0.043, 0.132, dark)
   k.box(entry, 2.648, 0.161, 0.153, 0.077, 0.102, '#e5c991')
   for (const s of [-1, 1]) face(k, entry + s * 0.04, 2.651, 0.218, 0.012, 0.076, dark)
@@ -102,7 +143,7 @@ function wholefoods(k: Kit, w: number) {
     k.box(post, 2.516, 0.217, 0.198, 0.049, 0.198, green)
     const a = s < 0 ? left + 0.108 : entry + 0.451,
       b = s < 0 ? entry - 0.451 : right - 0.117
-    const cx = display(k, s, a, b, 0.538, 0.219, yellow, '#214739', room, true)
+    const cx = display(k, s, a, b, 0.538, 0.219, yellow, '#214739', null, true)
     face(k, cx, 2.658, 0.212, b - a - 0.057, 0.097, green)
     face(k, cx, 2.658, 0.216, 0.021, 0.108, yellow)
     face(k, cx, 2.593, 0.219, b - a - 0.074, 0.023, yellow)
@@ -126,6 +167,8 @@ function wholefoods(k: Kit, w: number) {
         face(k, cx + offset, 2.553, 0.145, 0.014, 0.132, green)
         face(k, cx + offset, 2.487, 0.151, 0.055, 0.044, '!#ffe9ae')
       }
+    for (const side of [-1, 1])
+      k.box(cx + side * ((b - a) / 2 - 0.067), 0.976, 0.071, 0.032, 0.817, 0.136, '#6c5141')
     shelf(k, cx, b - a - 0.123, s < 0 ? 0.717 : 1.301, s + 1)
     if (s < 0) {
       face(k, cx + 0.309, 0.157, 0.227, 0.264, 0.106, '#8b9c80')
@@ -167,6 +210,7 @@ const model: BuildingDetail = {
   id: 'w135037193',
   name: 'Arjuna Wholefoods',
   aliases: ['12 Mill Road'],
+  shopOpenings: millOpening([1090.8, 283.5], [1086.4, 280.6], 0.241, 1.12, 2.727),
   view: [1095.05, 272.26, 1088.6, 282.05, 3.3],
   ...willisShop({ number: 12, front: [1090.8, 283.5], bay: yellow, span: 1.828, dormer: 1.643 }, wholefoods),
 }

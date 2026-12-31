@@ -1,0 +1,55 @@
+{
+  "id": "commons-181891305",
+  "url": "https://commons.wikimedia.org/wiki/File:Cellini_-_Rose_Crescent_-_geograph.org.uk_-_8212127.jpg",
+  "page": 181891305,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8212127"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2025-10-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-06/cellini-134": {
+      "name": "Cellini, 4 Rose Crescent",
+      "targets": [
+        "w1288730353"
+      ],
+      "cameraBlock": "B509-U1",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The 2025 image of Cellini on Rose Crescent is a separate view of the frontage. It does not establish the present shop layout.",
+      "camera": {
+        "pos": [83.16,-249.65],
+        "view": [85.08,-252.76],
+        "heading": 31.689661400566933,
+        "pitch": 0.041,
+        "vfov": 61.57185375172949,
+        "zoom": 1.2879221395902103,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.82037505865097
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4ba095e4bb8130dec5b55f78cdb38a11e2e8547ed518178354b669df3aca181b",
+          "elevation": 4.14037505865097,
+          "at": "2026-12-31T00:05:23.728Z"
+        },
+        {
+          "version": "after",
+          "sha256": "82a48256a452052e9f54e8d5ec11c4bd4b24de126b9df643a46920d4edc058a5",
+          "elevation": 4.14037505865097,
+          "at": "2026-12-31T00:14:06.825Z"
+        }
+      ],
+      "review": {
+        "observation": "The awnings, flower box and blue-backed necklace displays come from the existing frontage. The arrangement of illuminated showcases and jewellery trays is estimated."
+      }
+    }
+  }
+}

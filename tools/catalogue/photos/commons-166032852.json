@@ -1,0 +1,55 @@
+{
+  "id": "commons-166032852",
+  "url": "https://commons.wikimedia.org/wiki/File:CSL_-_Green_Street_-_geograph.org.uk_-_7725457.jpg",
+  "page": 166032852,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7725457"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2023-11-18",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "width": 960,
+  "height": 1242,
+  "views": {
+    "shop-windows-06/csl-brows-beauty-120": {
+      "name": "CSL Brows & Beauty, 23 Green Street",
+      "targets": [
+        "w1288644218"
+      ],
+      "cameraBlock": "B484",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The camera is a separate street inspection. The source gives context only.",
+      "camera": {
+        "pos": [71.67,-277.37],
+        "view": [72.15,-273.85],
+        "heading": 172.23483398157464,
+        "pitch": 0.05,
+        "vfov": 55.665746906965666,
+        "zoom": 1.4533433318311548,
+        "viewSize": [900,620],
+        "eyeHeight": 1.68,
+        "eyeY": 5.984500120207667
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4bbd2761f4d653df4740a9b62e1f30f33c05987e69572843d6225d6f6d28e258",
+          "elevation": 4.304500120207667,
+          "at": "2026-12-31T00:05:30.975Z"
+        },
+        {
+          "version": "after",
+          "sha256": "e04316b47096dea411048682bdc3892a3fc6d7e8438b758fb59bc7b7009e2fe7",
+          "elevation": 4.304500120207667,
+          "at": "2026-12-31T00:14:11.489Z"
+        }
+      ],
+      "review": {
+        "observation": "The three lights, plants and frosted door follow the existing frontage. The treatment chair, makeup table, wall mirror and product shelves are estimates."
+      }
+    }
+  }
+}

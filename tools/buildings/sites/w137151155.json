@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Grain & Hop Store",
@@ -17,7 +18,8 @@
   ],
   "issues": [
     "All sides away from Regent Terrace are estimated.",
-    "The present colours and signs are estimated. The front was photographed before the work of 2021."
+    "The present colours and signs are estimated. The front was photographed before the work of 2021.",
+    "Grain & Hop Store — The Regent Terrace windows retain their divisions. A green bar, copper tanks, taps and window tables draw on operator and refit photos. Their spacing and the room depth are estimates."
   ],
   "lastVerified": "2026-12-25"
 }

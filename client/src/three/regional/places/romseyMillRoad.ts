@@ -3,7 +3,9 @@ import type { Feature } from '../../../geo'
 import type { Kit } from '../../kit'
 import { glazedEntrance, displayCase } from '../../blocks/shopDisplays'
 import { sashWindow } from '../../blocks/sashWindow'
+import { broadwayRooms } from '../millBroadwayRooms'
 import { shopUnit, type ShopStyle } from '../parade'
+import { antiquesRoom } from '../millEvenDisplays'
 import type { Place } from '../placePainters'
 import { glazed, houseDoor, pitched, stack, threshold, walls, type P3 } from '../placeParts'
 
@@ -28,7 +30,7 @@ const steel = 'metal:#343b40'
 // John Sutton's view east, 22 Nov 2012, https://www.geograph.org.uk/photo/3233585
 // and the striped blind in https://www.cheffins.co.uk/commercial-property/property/3-the-broadway-cambridge-cambridgeshire-cb1-3ah-204642
 // Flat tops step with the EA 2022 composite. The upper rhythm, rear
-// entrances and individual shop finishes are estimates. No tenant labels.
+// entrances and individual shop finishes are estimates.
 function broadway(
   h: number,
   front: number,
@@ -42,9 +44,22 @@ function broadway(
     deck(k, site, h - 0.18, '#686b6b')
     walls(k, site, h, (face, base, i) => {
       const { w } = face
-      k.box(0, (base + h) / 2, -0.102, w + 0.015, h - base, 0.204, brick)
       const splay = i === corner?.[0]
       const side = i === corner?.[1]
+      const clear = !!broadwayRooms[unit] && (i === front || splay || side)
+      // Leave the outer wall above each glazed shop and the masonry
+      // returns around the two windows facing Sedgwick Street.
+      const bottom = clear ? (side ? 2.47 : 2.59) : base
+      k.box(0, (bottom + h) / 2, -0.102, w + 0.015, h - bottom, 0.204, brick)
+      if (clear) {
+        const sill = side ? 0.51 : splay ? 0.26 : threshold(k, site, face, 0) - 0.018
+        if (sill > base) k.box(0, (base + sill) / 2, -0.102, w, sill - base, 0.204, brick)
+        if (side || splay) {
+          const pier = side ? 0.091 * w : 0.17
+          for (const s of [-1, 1])
+            k.box((s * (w - pier)) / 2, (sill + bottom) / 2, -0.102, pier, bottom - sill, 0.204, brick)
+        }
+      }
       if (i !== front && i !== rear && !splay && !side) return
       k.box(0, h - 0.04, -0.077, w + 0.04, 0.12, 0.344, coping)
       const level = (x: number) => threshold(k, site, face, x)
@@ -79,11 +94,25 @@ function broadway(
         const trim = unit === 1 ? '#3d4043' : '#375049'
         k.box(0, 2.955, 0.127, w, 0.611, 0.296, trim)
         k.box(0, 2.627, 0.128, w, 0.083, 0.333, coping)
+        if (clear)
+          k.sign(0, 2.955, 0.286, w * 0.798, 0.409, 'Tanning World', 'transparent', '#ffdf9e', 0, {
+            font: 'Arial, sans-serif',
+            height: 0.867,
+            tracking: 0.084,
+          })
         if (splay) {
           const y = level(0)
-          k.at(0, y, 0, 0, () => displayCase(k, w - 0.33, 2.59 - y, trim, 'prints', unit))
+          k.at(0, y, 0, 0, () => displayCase(k, w - 0.33, 2.59 - y, trim, clear ? 'clear' : 'prints', unit))
+          if (clear)
+            for (const s of [-1, 1])
+              k.box(s * (w / 2 - 0.168), (2.59 + y) / 2, 0.131, 0.071, 2.59 - y, 0.276, trim)
         } else {
-          glazed(k, 0, 0.51, w * 0.819, 1.96, { frame: trim, lights: 4, transom: 0.8 })
+          glazed(k, 0, 0.51, w * 0.819, 1.96, {
+            frame: trim,
+            glass: clear ? 'plateGlass:#a1b7be' : undefined,
+            lights: 4,
+            transom: 0.8,
+          })
           k.box(0, 0.204, 0.035, w, 0.573, 0.108, 'stone:#676867')
         }
         return
@@ -91,7 +120,10 @@ function broadway(
       const width = w / styles.length
       styles.forEach((style, n) => {
         const x = (n + 0.5) * width - w / 2
-        k.at(x, 0, 0, 0, () => shopUnit(k, width, style, unit + n, (u) => level(u + x), 3.26))
+        const room = broadwayRooms[unit + n]
+        k.at(x, 0, 0, 0, () =>
+          shopUnit(k, width, style, unit + n, (u) => level(u + x), 3.26, room, !!room)
+        )
       })
       if (unit === 3) {
         const span = w - 0.37
@@ -153,7 +185,8 @@ function store(k: Kit, site: Feature) {
 // photographs and description of the early pharmacy front, pp 8–10
 // https://capturingcambridge.org/wp-content/uploads/2015/09/206_Mill_Road_2nd_edn.pdf
 // Retain the two mahogany cases, tiled stall risers and centre door.
-// Back rooms, stack positions and contents approximate. No trade name.
+// Antique Centre board in https://www.geograph.org.uk/photo/8157519
+// Back rooms, stack positions and contents approximate.
 function oldChemist(k: Kit, site: Feature) {
   const brick = 'stock:#b39f79'
   const mahogany = '#653c30'
@@ -166,7 +199,15 @@ function oldChemist(k: Kit, site: Feature) {
     const depth = 9.74
     const wall = (x: number, top: number, z: number, width: number, deep: number) =>
       k.box(x, (base + top) / 2, z, width, top - base, deep, brick)
-    wall(0, 5.6, -depth / 2, w, depth)
+    // Keep the full upper storey, both party walls and the rear rooms.
+    // Only the sales floor behind the mahogany cases is hollow.
+    const sales = 6.65
+    const ceiling = 2.56
+    wall(0, 5.6, -(depth + sales) / 2, w, depth - sales)
+    k.box(0, (5.6 + ceiling) / 2, -sales / 2, w, 5.6 - ceiling, sales, brick)
+    for (const side of [-1, 1]) wall(side * (w / 2 - 0.083), ceiling, -sales / 2, 0.166, sales)
+    const y = threshold(k, site, face, 0)
+    if (y - 0.02 > base) wall(0, y - 0.02, -sales / 2, w - 0.332, sales)
     k.at(0, 0, -depth / 2, 0, () => {
       pitched(k, {
         w: w / 2,
@@ -208,16 +249,16 @@ function oldChemist(k: Kit, site: Feature) {
       k.box(x, 3.447, 0.062, 1.34, 0.114, 0.18, coping)
       k.box(x, 5.166, 0.036, 1.42, 0.205, 0.084, 'brick:#926047')
     }
-    const y = threshold(k, site, face, 0)
-    const height = 2.56 - y
+    const height = ceiling - y
     const door = 1.14
     const width = (w - door) / 2 - 0.242
     k.at(0, y, 0, 0, () => {
-      glazedEntrance(k, door, height, mahogany, false)
+      antiquesRoom(k, w - 0.332, height, sales, mahogany)
+      glazedEntrance(k, door, height, mahogany, false, true)
       for (const s of [-1, 1]) {
         const x = s * (door / 2 + 0.078 + width / 2)
         k.at(x, 0, 0, 0, () => {
-          displayCase(k, width, height, mahogany, 'shelves', 2 + s)
+          displayCase(k, width, height, mahogany, 'clear', 2 + s)
           k.box(0, 0.137, 0.292, width, 0.459, 0.044, '#83958b')
           for (let r = 0; r < 3; r++)
             for (let n = 0; n < 9; n++)
@@ -239,6 +280,14 @@ function oldChemist(k: Kit, site: Feature) {
       }
     })
     k.box(0, 2.848, 0.169, w, 0.58, 0.343, board)
+    k.sign(0, 2.986, 0.349, 2.742, 0.154, 'The Old Chemist Shop', 'transparent', '#e1d6be', 0, {
+      border: false,
+      weight: 500,
+    })
+    k.sign(0, 2.796, 0.349, 3.325, 0.278, 'ANTIQUE CENTRE', 'transparent', '#e1d6be', 0, {
+      border: false,
+      weight: 500,
+    })
     for (const y of [2.595, 3.141]) k.box(0, y, 0.201, w + 0.03, 0.079, 0.45, mahogany)
     k.box(0, 3.21, 0.189, w + 0.074, 0.079, 0.484, 'metal:#47494a')
   })

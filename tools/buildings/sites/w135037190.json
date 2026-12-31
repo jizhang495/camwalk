@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Vanderlyle",
@@ -10,7 +11,8 @@
   "issues": [
     "Alex Rushmer described finding the outline of the old name behind the illuminated sign during the 2019 refurbishment. https://cambsedition.co.uk/food-drink/chef-s-table-introducing-vanderlyle/",
     "April 2026 Street View still shows the faded BARNEYS fascia. https://www.google.com/maps/@?api=1&map_action=pano&pano=fR4cDqdtkxDSaE-AbTDyjw&heading=224&pitch=11 The undated photograph at https://www.hoteles.com/go/england/great-restaurants-cambridge shows the recessed dark doors, thin glazing sections, two alarms, hanging bags and lights. The illustration at https://www.squaremeal.co.uk/restaurants/vanderlyle_25364 informs the counter colours and recessed lighting.",
-    "The mapped 5.87 m width compresses both displays. Eaves at 6.16 m, ridge at 8.59 m, reveal depth, chimney and dormer sizes, tiny lettering, table positions and rear service openings are estimates. The namestone is represented by two lines of tooling."
+    "The mapped 5.87 m width compresses both displays. Eaves at 6.16 m, ridge at 8.59 m, reveal depth, chimney and dormer sizes, tiny lettering, table positions and rear service openings are estimates. The namestone is represented by two lines of tooling.",
+    "Vanderlyle — Preserves the old BARNEYS sign, recessed doors and illuminated branches with paper bags. Wine racks, set tables and the open kitchen pass are illustrative."
   ],
   "lastVerified": "2026-12-18"
 }

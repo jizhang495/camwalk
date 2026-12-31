@@ -1,14 +1,26 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
-      "name": "234 Mill Road",
-      "address": "234 Mill Road, Cambridge",
-      "source": "https://capturingcambridge.org/mill-road-area/mill-road/238-mill-road/",
-      "windows": "West half of the blue tiled betting shop on 30 August 2021 and 21 December 2023."
+      "name": "Broadway Drycleaners",
+      "address": "232 Mill Road, Cambridge",
+      "source": "https://capturingcambridge.org/mill-road-area/mill-road/228-mill-road/",
+      "windows": "The 2021 picture shows double doors beneath a pale fascia. The planning report at https://democracy.cambridge.gov.uk/documents/s66999/2402473FUL%20232%20Mill%20Road%20Ctte%20Report.pdf concerns a proposed takeaway. The August 2025 photograph shows the dry cleaner."
     }
   ],
   "issues": [
-    "Where the front of 236 ends and that of 234 begins is an estimate: the shop covers both.",
-    "The wing behind is drawn from the outline and the 2019 height survey."
+    "The wing behind is drawn from the outline and the 2019 height survey.",
+    "Broadway Drycleaners — The green double doors and Broadway Drycleaners sign remain in the August 2025 view. Garment rails, tagged coats and laundry machines are inferred. The proposed takeaway conversion is unconfirmed."
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Shops_on_Mill_Road_-_geograph.org.uk_-_8157517.jpg",
+      "photographer": "Hugh Venables",
+      "date": "2025-08-28",
+      "description": "The black fish and chip shop at No. 230 and the dry cleaner at No. 232."
+    }
+  ],
+  "photoViews": [
+    "commons-177519533#shop-windows-06/takeaway-289"
   ]
 }

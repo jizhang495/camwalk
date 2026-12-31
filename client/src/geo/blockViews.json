@@ -479,6 +479,7 @@
   {"id":"w95406725","name":"Gonville and Caius · Cockerell Building","pos":[-96.12,-164.013],"view":[-89.09,-163.97],"pitch":0.5052,"aliases":["Gonville and Caius College Library and Archives","Gonville and Caius","Cockerell Building"],"connected":true},
   {"id":"w95406730","name":"Michaelhouse","pos":[35.1,-211.2],"view":[42.53,-222.1],"pitch":0.2572,"aliases":["St Michael"],"connected":true},
   {"id":"w95412331","name":"Cockcroft north elevation","pos":[151.154,48.529],"view":[160.613,71.41],"pitch":0.28,"aliases":["Cockcroft Building"],"connected":false},
+  {"id":"w965378225","name":"3–4 Bridge Street","pos":[109.2,-436.8],"view":[110.02,-440.63],"pitch":0,"aliases":[],"connected":true},
   {"id":"w965378226","name":"The Cambridge Cheese Company","pos":[90,-408],"view":[89.96,-411.77],"pitch":0,"aliases":["4 All Saints’ Passage","4A All Saints’ Passage"],"connected":true},
   {"id":"w965378227","name":"Gault and white brick row at 1–7 Jesus Lane","pos":[145.72,-428.861],"view":[143.212,-437.914],"pitch":0.2718,"aliases":[],"connected":true},
   {"id":"w965378228","name":"1 Bridge Street at the Jesus Lane corner","pos":[124.155,-415.513],"view":[124.951,-423.735],"pitch":0.3865,"aliases":[],"connected":true},
