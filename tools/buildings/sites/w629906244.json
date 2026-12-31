@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2026-12-31",
+  "frontages": [
+    {
+      "name": "East Anglia’s Children’s Hospices",
+      "address": "125 Milton Road, Cambridge CB4 1XE",
+      "source": "https://www.each.org.uk/our-shops/",
+      "windows": "Clothing rails behind the display glass and a sales counter at the back of the window bay."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6835259",
+      "description": "David Howard, 2 May 2021, CC BY-SA 2.0. The Wilco end shop steps down at the corner. Brick parapets, white piers and three long lights above each shop follow the bend."
+    },
+    {
+      "url": "https://www.each.org.uk/app/uploads/2023/02/Featured-images-2.png",
+      "description": "Shop image from the EACH branch directory, undated. The upload path reads February 2023. The left door is set well behind the right display."
+    }
+  ],
+  "issues": [
+    "The uniform blue shopfront hid the deep grey threshold and the projecting right display. The August 2026 map still records EACH at 125. The shop photograph supplies the sign and the two doors. The balloon display was temporary.",
+    "The side door and shop stay closed. The garments, jewellery display and sales counter are estimates based on the stock visible in the photograph. The rear and the depth of the recess are uncertain."
+  ]
+}

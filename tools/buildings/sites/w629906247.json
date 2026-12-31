@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2026-12-31",
+  "frontages": [
+    {
+      "name": "Cam Home & Garden",
+      "address": "127 Milton Road, Cambridge CB4 1XE",
+      "source": "https://camhomeandgarden.co.uk/",
+      "windows": "The business photographs show fine dark transom bars above a broad shop window, a deep central doorway, hand tools and shelves of garden supplies."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6835259",
+      "description": "David Howard, 2 May 2021, CC BY-SA 2.0. The Wilco end shop steps down at the corner. Brick parapets, white piers and three long lights above each shop follow the bend."
+    },
+    {
+      "url": "https://www.cambridgecyrenians.org.uk/articles/free-compost",
+      "description": "Cambridge Cyrenians, Compost Donations. Stock in the deep windows includes plants, timber shelving and bags. The file name suggests 2 May 2023."
+    },
+    {
+      "url": "https://camhomeandgarden.co.uk/wp-content/uploads/2021/04/CamHome-LO-RES-9582.jpg",
+      "description": "Cam Home & Garden photograph dated 3 March 2021 in the image metadata. It confirms dark shop frames, square transom lights and tools by the glass."
+    }
+  ],
+  "issues": [
+    "The earlier blank frontage omitted the central recessed entry, square transoms and broad stock displays. The August 2026 map names the garden shop at 127. The building outline is wider than the photographed three-light bay. The left return, roof profile and extra light above the stock are estimates.",
+    "The window bays, timber stands and plant trays represent the visible shop only. The indoor arrangement, seasonal planting and extent of the outdoor display vary. Leave the door closed and the approach clear."
+  ]
+}

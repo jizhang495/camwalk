@@ -1,0 +1,41 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2026-12-31",
+  "frontages": [
+    {
+      "name": "Cambridge Floral Designs",
+      "address": "139 Milton Road, Cambridge CB4 1XE",
+      "source": "https://www.cambridgefloraldesigns.co.uk/",
+      "windows": "The florist lists 139. The map reports 137 and 139. The earlier photograph shows the broad fascia over an enclosure of two stock windows."
+    },
+    {
+      "name": "Art of Flooring",
+      "address": "141 Milton Road, Cambridge CB4 1XE",
+      "source": "https://artofflooring.co.uk/",
+      "windows": "Red fascia, white reveal and a dark window display. The operator’s pictures show display boards and a chevron-pattern timber floor."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/4825742",
+      "description": "Hugh Venables, 13 December 2015, CC BY-SA 2.0. The paired casements, white brickwork and double chimney line predate the present tenants."
+    },
+    {
+      "url": "https://artofflooring.co.uk/wp-content/uploads/2026/03/art-of-flooring-cambridge-showroom-and-installation-van.jpg",
+      "description": "The operator’s photograph shows a red board below the white first floor. March 2026 appears in the upload path. The exposure date is unknown."
+    },
+    {
+      "url": "https://artofflooring.co.uk/wp-content/uploads/2025/09/Art-of-Flooring-Showroom.webp",
+      "description": "Art of Flooring showroom, undated. The September 2025 upload shows tidy rows of angled timber samples and a long sales counter."
+    }
+  ],
+  "issues": [
+    "The earlier shop display repeated a single decorative room across both addresses. The 2015 view shows a different business at the right. The current florist gives number 139 and the map entry of 18 May 2025 gives 137 and 139. The neighbouring house at 137 has been left alone.",
+    "The white brickwork and roof follow the street photograph. Signs use current business names. The division of the two shops, florist’s fascia colour, internal sample display and flower arrangements are estimates. Both shops are closed in the game."
+  ]
+}

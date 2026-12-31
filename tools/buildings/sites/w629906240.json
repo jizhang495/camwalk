@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2026-12-31",
+  "frontages": [
+    {
+      "name": "Wilco Motor Spares",
+      "address": "119 Milton Road, Cambridge CB4 1XE",
+      "source": "https://www.cambridge.co.uk/listings/3037/",
+      "windows": "Tall glazed white end bay and low strip of shop windows. The two yellow sections of the board sit over the entrance. Bicycles at the window reflect the March 2024 works photograph."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6835259",
+      "description": "David Howard, 2 May 2021, CC BY-SA 2.0. The Wilco end shop steps down at the corner. Brick parapets, white piers and three long lights above each shop follow the bend."
+    },
+    {
+      "url": "https://www.greatercambridge.org.uk/news/milton-road-update-february-2024",
+      "description": "Greater Cambridge Partnership project update published 7 March 2024. The public works picture shows the first shops in the run, Wilco’s glazed end bay and the red café awning."
+    },
+    {
+      "url": "https://cambridge.cylex-uk.co.uk/company/wilco-motor-spares-27221015.html",
+      "description": "The December 2026 trade listing and the August 2026 map entry identify Wilco at 119."
+    }
+  ],
+  "issues": [
+    "The white corner display reaches past the upper storey. The projecting brickwork, parapet depth and end wall are estimated from oblique views. The left bay and pavement are separate from the service drive.",
+    "The bicycles, shelves of supplies and till are visible through the closed windows. The exact layout and current poster designs are uncertain. The yellow fascia uses the trading name on the August 2026 map."
+  ]
+}
