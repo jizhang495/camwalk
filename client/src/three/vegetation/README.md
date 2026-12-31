@@ -27,6 +27,49 @@ estimates on dry ground under the surveyed crowns. Their outer branches can
 overhang the Cam. The two regional corrections in `regionalTreePoint` preserve
 the source coordinates and ordering in the generated map.
 
+## District survey
+
+The [district generator](../../../../tools/terrain/district_canopy.py)
+applies the western crown measurements to selected
+[catalogue blocks](../../../../tools/catalogue/README.md). Grantchester is
+the first group. It includes the village, the meadows and 32 m around G006
+so the opposite bank of the Cam is visible from FP 11. This margin has
+no effect on the playable boundary.
+
+The [meadow gates, February 2024](https://www.geograph.org.uk/photo/7753757)
+show the trees grouped on the field boundaries. Keep the pasture open
+between them. [FP 11 in July 2026](https://www.geograph.org.uk/photo/8362257)
+shows taller growth over the far bank and a distinct willow at the bridge.
+That willow, the [pub green tree, August 2026](https://www.geograph.org.uk/photo/8376621)
+and the [tea garden, May 2023](https://www.geograph.org.uk/photo/7495218)
+have separate place plans. First and last returns help distinguish trees
+from roofs. A broad peak can cover several trunks, and the survey misses
+small, narrow or recently planted trees. Use dated views and local plans
+for those, including low growth beneath the crowns.
+
+Use the [terrain environment](../../../../tools/terrain/README.md#rebuild)
+with the current regional map, cached terrain, last returns, OSTN15 and
+western crowns. Save the EA 2022 first-return archives for
+[TL4055](https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_first_return_dsm/2022/1/TL4055)
+and [TL4050](https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_first_return_dsm/2022/1/TL4050)
+as `client/src/three/vegetation/.venv/<tile>.zip`. The generator checks
+their hashes and reads overlapping 512 m windows offline.
+
+```powershell
+tools/heights/.venv/Scripts/python.exe -B tools/terrain/district_canopy.py
+tools/heights/.venv/Scripts/python.exe -B tools/terrain/district_canopy.py --check
+tools/heights/.venv/Scripts/python.exe -B tools/terrain/test_district_canopy.py
+```
+
+For the next district, open it in the regional map, review its local
+plans and add the selected block IDs to `BLOCKS`. Reserve space for
+unmapped paths, furniture and planted trees alongside the Grantchester
+exclusions. Cache the matching first-return tiles, then rebuild and review
+the approaches. Each `districtCanopy.json` row holds X, Z, height and
+radius in decimetres. Rebuild after changes to the local streets, water,
+buildings or mapped trees. The shared tree list supplies the renderer,
+horizon painter, atlas, collision and pedestrian routes.
+
 ## Regional crowns
 
 A regional tree with both `height` and `diameter_crown` fills its surveyed size.

@@ -2,7 +2,7 @@ import { Vector3 } from 'three'
 import { rng } from '../../client/src/art/pixel'
 import type { Marker, Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
-import { centreTrees, regionalTreePoint, westernTrees } from '../../client/src/geo/trees'
+import { centreTrees, regionalTreePoint, surveyedTrees } from '../../client/src/geo/trees'
 import { homertonLimes } from '../../client/src/three/regional/homerton'
 import { placeTrees } from '../../client/src/three/regional/places'
 import { collegeTrees } from '../../client/src/three/regional/stEdmundsPlan'
@@ -28,7 +28,7 @@ export function canopyCells(outerWood: typeof import('../../client/src/three/Reg
     const point = regionalTreePoint(p)
     at(point).push({ id: 'r' + (i + 1), point, tags: {} })
   })
-  for (const tree of westernTrees) at(tree.point).push(tree)
+  for (const tree of surveyedTrees) at(tree.point).push(tree)
   homertonLimes.forEach((point, i) =>
     at(point).push({ id: 'h' + (148113995 + i), point, tags: { height: '14' } })
   )
