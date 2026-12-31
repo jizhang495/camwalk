@@ -84,13 +84,13 @@ export default {
     for (const [i, [x, z, a]] of tubs.entries()) stand(k, at(x, z), yaw + a, () => planter(k, i))
     yield
     stand(k, hedge, yaw, () => {
-      k.box(0, 0.281, 0, 7.924, 0.991, 1.083, '#435236')
+      k.box(0, 0.143, 0, 7.817, 0.738, 0.898, 'foliage:#4d6639')
       for (let j = 0; j < 10; j++)
         leafyShrub(
           k,
-          [0.791 * (j - 4.5), 0.106, 0],
-          1.231,
-          0.864 + (j % 3) * 0.081,
+          [0.791 * (j - 4.5), 0.137, j % 2 ? 0.089 : -0.075],
+          1.367,
+          0.972 + (j % 3) * 0.081,
           foliage(j % 2 ? '#687848' : '#53683c'),
           { seed: j, cards: 56 }
         )

@@ -23,7 +23,9 @@ export default {
         front: 6,
         eaves: 3.9,
         ridge: 6.2,
-        roof: 'gable',
+        // Gable towards Majestic, rising behind the lower forecourt screen.
+        roof: 'hip',
+        gableEnd: 'right',
         ridges: 'along',
         bars: [
           { edge: 6, deep: 15.34, more: [0.56, 2.72] },
