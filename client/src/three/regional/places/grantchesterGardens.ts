@@ -37,26 +37,21 @@ function* pickets(k: Kit, line: Vec2[], h: number, tint: string) {
 // along the garden from the south. /6277567 and /6472385.
 function rose(k: Kit, [x, z]: Vec2, seed: number) {
   rigid(k, k.ground(x, z), () => {
-    leafyShrub(k, [x, -0.028, z], 1.154, 1.437, foliage('#839643'), { seed, cards: 35 })
+    leafyShrub(k, [x, -0.028, z], 1.154, 1.483, foliage('#7a903c'), { seed, cards: 61, size: 0.368 })
     for (let i = 0; i < 7; i++) {
       const a = seed + i * 2.41,
-        h = 1.146 + 0.202 * Math.cos(i)
-      k.ball(
-        x + 0.413 * Math.cos(a),
-        h,
-        z + 0.376 * Math.sin(a),
-        0.066,
-        0.054,
-        0.059,
-        i % 3 ? '#bc456c' : '#d98397'
-      )
+        h = 1.108 + 0.193 * Math.cos(i),
+        u = x + 0.321 * Math.cos(a),
+        v = z + 0.315 * Math.sin(a)
+      k.rod(x, 0.432, z, u, h, v, 0.011, '#66753b', 4)
+      k.ball(u, h, v, 0.044, 0.039, 0.041, i % 3 ? '#bc456c' : '#d98397')
     }
   })
 }
 
 export default {
   *paint(k) {
-    clippedHedge(k, yew, 3.891, 1.277, '#78834b')
+    clippedHedge(k, yew, 3.734, 1.277, '#78834b')
     clippedHedge(k, back, 1.277, 0.783, '#8d9d58')
     clippedHedge(k, garden, 0.776, 0.74, '#849c50')
     clippedHedge(k, returnHedge, 1.279, 0.772, '#83984a')
@@ -68,13 +63,16 @@ export default {
       0.018,
       'brick:#966d57'
     )
-    for (const u of [1.978, 3.442, 5.324, 6.459, 9.958, 11.277, 12.234])
-      shrub(k, ...white(u, 0.816), 0.548 + 0.155 * Math.sin(u))
-    for (const u of [4.288, 6.318, 11.663, 13.829]) rose(k, white(u, 4.676), u * 3)
+    for (const u of [1.978, 3.442, 4.162, 5.324, 6.459, 7.493, 9.958, 11.277, 12.234])
+      shrub(k, ...white(u, 0.816), 0.664 + 0.177 * Math.sin(u))
+    shrub(k, ...white(3.583, 1.426), 1.564)
+    for (const u of [5.172, 12.526, 13.573, 14.553]) rose(k, white(u, 4.676), u * 3)
     yield
     clippedHedge(k, north, 1.393, 0.784, '#808c45')
     clippedHedge(k, south, 1.233, 0.803, '#84944d')
     clippedHedge(k, end, 1.459, 0.855, '#798847')
+    shrub(k, ...millers(9.346, 0.973), 2.422, '#728149')
+    shrub(k, ...millers(-0.881, 2.782), 1.911, '#5a7047')
     yield* pickets(k, northGate, 1.047, '#82745c')
     yield* pickets(k, southGate, 1.047, '#82745c')
     for (const [u, v] of [

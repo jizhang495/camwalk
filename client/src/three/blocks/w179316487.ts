@@ -64,6 +64,8 @@ function facade(k: Kit, w: number) {
     lights(k, x, 1.993, 1.178, 1.154, 4, cream)
     k.box(x, 2.075, 0.084, 1.459, 0.062, 0.168, '#a39880')
     for (const s of [-1, 1]) {
+      // The right jamb of the central sash meets the porch.
+      if (x === 7.27 && s === 1) continue
       k.box(x + s * 0.904, 1.417, 0.055, 0.521, 1.142, 0.092, '#aba392')
       k.box(x + s * 0.904, 1.417, 0.104, 0.448, 1.071, 0.036, '#c1b8a6')
     }
@@ -112,8 +114,16 @@ function thatch(k: Kit, w: number) {
   half(a, b, 5.646)
   k.at(w, 0, -depth, Math.PI, () => half(w - b, w - a, w - 5.646))
   k.rod(a, high[0] + 0.053, high[1], b, high[0] + 0.053, high[1], 0.119, 'thatch:#5b5143', 8)
-  stack(k, 5.646, high[1], 8.683, 2, 'stock:#978069')
-  const x = w - 0.525
+  stack(k, 5.646, high[1], 8.908, 2, 'stock:#c6af92')
+  for (const side of [-1, 1]) {
+    const mid = 5.646 + side * 0.158
+    k.cyl(mid, 9.198, high[1], 0.106, 0.127, 0.273, '#ac7355', 8)
+    k.cyl(mid, 9.32, high[1], 0.129, 0.129, 0.063, '#a15f43', 8)
+    k.cyl(mid, 9.353, high[1], 0.093, 0.093, 0.013, '#49342e', 8)
+  }
+  // Set the stack behind the taper of the southern gable. The lower
+  // courses of brickwork are hidden under the straw on the road side.
+  const x = w - 0.765
   k.box(x, 7.237, high[1], 0.891, 2.367, 0.813, 'stock:#ae9f88')
   for (const y of [7.493, 8.074, 8.366]) k.box(x, y, high[1], 1.007, 0.109, 0.924, 'stock:#c9b79d')
   for (const s of [-1, 1]) {

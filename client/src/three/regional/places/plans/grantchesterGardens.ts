@@ -44,7 +44,7 @@ export const gardenWalls = {
   w200837896: covered(frameAt([-1521.9, 2747], Math.atan2(-3.7, 0.4)), -1),
 }
 
-export const yew = [white(13.69, 0.924), white(15.945, 0.943), white(16.022, -1.542)]
+export const yew = [white(13.737, 0.924), white(15.863, 0.943), white(15.882, -1.043)]
 export const back = [white(0.682, 0.426), white(0.786, 5.523), white(8.105, 5.48)]
 export const wicket = [back[2], white(9.265, 5.477)]
 export const garden = [wicket[1], white(15.587, 5.462)]
@@ -58,7 +58,7 @@ export const southGate = [south[1], end[0]]
 export default {
   bounds: [-1536, 2707, -1520, 2755],
   walls: [
-    ['yew', yew, 1.277, 3.891],
+    ['yew', yew, 1.277, 3.734],
     ['north', back, 0.783, 1.277],
     ['wicket', wicket, 0.108, 1.021],
     ['low', garden, 0.74, 0.776],
