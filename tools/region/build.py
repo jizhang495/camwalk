@@ -276,6 +276,11 @@ for line in args.raw.open(encoding='utf8'):
     if kind == 'line':
         if t.get('indoor') or t.get('tunnel') == 'yes':
             continue
+        # Grayling Close runs south-east in this extract. The raised walk
+        # is on the house side, opposite the flush apron of the garages.
+        # https://www.geograph.org.uk/photo/7391804 (January 2023)
+        if uid == 'w4008121' and t.get('sidewalk') == 'left' and p[-1][1] > p[0][1]:
+            t['sidewalk'] = 'right'
         if t.get('highway') and t['highway'] not in ('no','proposed','construction','corridor','platform','raceway'):
             collect('roads', uid, t, s.LineString(p),
                 'name highway width bridge surface access foot sidewalk oneway junction lane_markings')
@@ -290,6 +295,11 @@ for line in args.raw.open(encoding='utf8'):
         continue
     if len(p) < 4:
         continue
+    # East Chesterton, 5 High Street. Greater Cambridge's 2026 Development
+    # Strategy, appendix 12 §2.3, records student use from 2024/25. Keep
+    # the building type and drop the former operator's label (25/00417/CL2PD).
+    if uid == 'w27925538' and t.get('name') == 'Apple Grove Care Home':
+        del t['name']
     poly = s.Polygon(p, holes)
     if uid in targets:
         places[uid] = (poly, t)
@@ -365,8 +375,16 @@ for uid in sorted(places):
 output = destination / 'region.json'
 if (geo / 'region.json').exists():
     previous = load(geo / 'region.json')
-    prior = {tuple(t.items()): i for i, t in enumerate(previous['properties'])}
-    tags = dict.fromkeys(sorted(tags, key=lambda t: prior.get(t, len(prior))))
+    # Reuse holes left by retired names and changed tags. Simply sorting
+    # by the old index renumbers every later row when a business closes.
+    slots = [None] * len(tags)
+    for i, old in enumerate(previous['properties'][:len(tags)]):
+        key = tuple(old.items())
+        if key in tags:
+            slots[i] = key
+    kept = set(slots)
+    additions = (t for t in tags if t not in kept)
+    tags = [next(additions) if t is None else t for t in slots]
     # Tree IDs seed the shape and colour of each crown. Keep the old points
     # in their original slots when new districts add earlier OSM nodes.
     order = {tuple(p): i for i, p in enumerate(points(previous['trees']))}

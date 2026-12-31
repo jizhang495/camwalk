@@ -5106,7 +5106,7 @@
         "w26987085": ["residential"],
         "w26987087": ["residential"],
         "w26987088": ["residential"],
-        "w27925538": ["health","residential"],
+        "w27925538": ["residential"],
         "w28410616": [],
         "w28410617": [],
         "w28410620": ["health"],
@@ -5152,7 +5152,7 @@
       },
       "evidence": {
         "w26986887": "building=college · amenity=school",
-        "w27925538": "amenity=nursing_home · building=residential",
+        "w27925538": "Student accommodation from 2024/25 · 25/00417/CL2PD · Greater Cambridge 2026 Development Strategy Topic Paper appendix 12 §2.3",
         "w28410620": "n21137151 amenity=doctors"
       }
     },
