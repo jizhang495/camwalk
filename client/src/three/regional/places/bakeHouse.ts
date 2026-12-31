@@ -1,5 +1,6 @@
+import { rng } from '../../../art/pixel'
 import { rigid, type Kit } from '../../kit'
-import { foliage, leafyShrub } from '../../plants'
+import { foliage, leafSprays } from '../../plants'
 import type { Place } from '../placePainters'
 import { gardenWall, gravelUV, pave } from '../placeParts'
 import { thicket } from '../ruralParts'
@@ -64,18 +65,25 @@ function apron(k: Kit) {
 // The churchyard plan already supplies the tall tree and its trunk.
 // The EA crown spreads over the drive above head height on both sides.
 function driveCanopy(k: Kit) {
-  for (const [u, v, d, h] of [
-    [12.685, -21.44, 11.473, 11.875],
-    [9.357, -23.615, 6.608, 7.614],
-    [14.592, -20.387, 6.923, 8.308],
+  const random = rng(20417)
+  const [a, b] = front(12.679, -21.422)
+  for (const [u, v, y, r] of [
+    [12.7, -21.98, 10.92, 3.88],
+    [10.03, -23.15, 8.78, 3.69],
+    [14.52, -24.27, 9.76, 3.67],
+    [9.18, -23.72, 5.92, 2.94],
+    [12.37, -19.06, 7.22, 3.51],
+    [15.38, -20.81, 6.41, 3.48],
+    [11.97, -25.52, 5.37, 2.47],
+    [9.87, -20.58, 6.24, 2.56],
   ]) {
     const [x, z] = front(u, v)
-    rigid(k, k.ground(x, z), () =>
-      leafyShrub(k, [x, 2.971, z], d, h, foliage(u > 12 ? '#47643f' : '#3b5834'), {
-        cards: 102,
-        seed: v,
-      })
-    )
+    const leaves = foliage(y > 7 ? '#67804e' : '#50663e')
+    rigid(k, k.ground(a, b), () => {
+      k.rod(a, y * 0.629, b, x, y, z, 0.082, 'bark:#514331', 6)
+      k.ball(x, y, z, r * 0.772, r * 0.709, r * 0.787, leaves.core)
+      leafSprays(k, [x, y, z], r, leaves, random, 89)
+    })
   }
 }
 

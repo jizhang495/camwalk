@@ -49,7 +49,7 @@ export const bed = [house(1.226, 2.491), house(2.517, 2.697), house(3.55, 2.416)
 export const garden = [house(9.732, 0.06), house(9.732, 7.646), house(19.484, 8.861)]
 
 export default {
-  bounds: [-596, 3330, -561, 3384],
+  bounds: [-598, 3326, -562, 3380],
   walls: [
     ['yard', yardWall, 0.31, 1.337],
     ['porch', [front(-12.463, 0), front(-12.463, 2.335)], 0.283, 2.461],

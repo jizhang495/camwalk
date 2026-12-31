@@ -69,6 +69,15 @@ function roof(k: Kit) {
       plainSash(k, 0, 8.58, 0.011, 0.831, 0.932)
     })
   }
+  // Two low, lead-capped dormers also show on the garden slope in
+  // the 2010 appraisal, behind the higher parapet of the canted bay.
+  for (const x of [5.867, 8.911]) {
+    k.at(x, 0, -7.766, Math.PI, () => {
+      k.box(0, 8.613, -0.563, 1.237, 1.146, 1.154, 'render:#d9d3c2')
+      k.box(0, 9.184, -0.478, 1.341, 0.121, 1.351, 'metal:#615b4f')
+      glazed(k, 0, 8.319, 0.962, 0.782, { frame: joinery, lights: 3, transom: 0.5 })
+    })
+  }
   stack(k, 0.166, -1.578, 12.041, 5)
   stack(k, 11.371, -4.136, 12.286, 10)
 }
@@ -142,7 +151,17 @@ function westFront(k: Kit) {
   }
 }
 
+function gardenSash(k: Kit, x: number, y: number, w: number) {
+  plainSash(k, x, y, 0.014, w, 1.93)
+  for (const side of [-1, 1]) {
+    panel(k, x + (side * w) / 6, y, 0.077, 0.026, 1.844, joinery)
+    panel(k, x, y + side * 0.48, 0.078, w - 0.079, 0.025, joinery)
+  }
+  k.box(x, y - 1.003, 0.025, w + 0.14, 0.097, 0.211, coping)
+}
+
 function rearBay(k: Kit) {
+  const gault = 'stock:#ffe5b8:#cbbb94:0.7'
   const points = [
     [5.392, -8.49],
     [6.371, -10.13],
@@ -154,9 +173,10 @@ function rearBay(k: Kit) {
       [x, z] = points[i]
     const w = Math.hypot(x - u, z - v)
     k.at((u + x) / 2, 0, (v + z) / 2, Math.atan2(v - z, x - u), () => {
-      k.box(0, 3.877, -0.094, w, 8.47, 0.192, brick)
-      k.box(0, 7.405, 0, w + 0.03, 0.145, 0.093, red)
-      for (const y of [2.34, 5.774]) plainSash(k, 0, y, 0.014, i === 1 ? 1.636 : 1.055, 1.93)
+      k.box(0, 3.877, -0.094, w, 8.47, 0.192, gault)
+      k.box(0, 7.405, 0, w + 0.03, 0.145, 0.093, gault)
+      k.box(0, 8.091, 0, w + 0.057, 0.077, 0.122, coping)
+      for (const y of [2.34, 5.774]) gardenSash(k, 0, y, i === 1 ? 1.636 : 1.055)
     })
   }
   sheet(k, points.map(([x, z]): P3 => [x, 8.117, z]).reverse(), 'metal:#777776')
@@ -193,7 +213,10 @@ export default {
       }
       k.at(width / 2, 0, -depth, Math.PI, () => {
         for (const x of [-6.46, -4.193, 4.013, 6.285])
-          for (const y of [2.324, 5.816]) plainSash(k, x, y, 0.012, 1.161, 1.987)
+          for (const y of [2.324, 5.816]) {
+            gardenSash(k, x, y, 1.161)
+            panel(k, x, y + 1.069, 0.014, 1.519, 0.199, red)
+          }
       })
       rearBay(k)
       k.box(-1.69, 1.818, -2.891, 3.38, 4.332, 4.279, brick)
