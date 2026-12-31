@@ -1,0 +1,29 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "references": [
+    {
+      "url": "https://cambridgeretailpark-future.com/wp-content/uploads/2024/06/230-NMR-Banners-June-2024.pdf#page=3",
+      "description": "Railpen, June 2024. The photographs face the blank corrugated street wall and show the projecting forecourt barrier, gabled roof and small side door."
+    },
+    {
+      "url": "https://assets.savills.com/properties/GB0405L55992/cb900fc37963d734394cf06fa87f3373_230_Newmarket_Road.pdf",
+      "description": "Savills letting particulars. The forecourt has two separate glazed entrances, a roller shutter and a shallow ramp. The view back towards the doors shows red steel and pale roof panels."
+    },
+    {
+      "url": "https://floorgiants.co.uk/contact",
+      "description": "The retailer’s branch list omits Cambridge. The current occupant is unconfirmed."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s68264/24-03088-FUL%20230%20Newmarket%20Road.pdf",
+      "description": "Cambridge City Council report on 24/03088/FUL, 5 March 2025. The address identifies the site. The approved office development is excluded pending evidence of construction."
+    }
+  ],
+  "issues": [
+    "Keep the mapped warehouse and its closed entrances. Omit the former green signs and removable merchandise. The condition of the shutter and the visibility of the structural steel are estimates.",
+    "The earlier model glazed the long road face and put the ridge across it. The photographs place the gable at the short forecourt entrance. The roof behind the main ridge and the precise slope of the ramp are estimated."
+  ]
+}

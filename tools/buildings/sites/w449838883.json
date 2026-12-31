@@ -1,0 +1,41 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Nando’s",
+      "address": "Unit 11b, Cambridge Retail Park, Newmarket Road, Cambridge CB5 8JL",
+      "source": "https://www.nandos.co.uk/restaurants/cambridge-retail-park",
+      "windows": "The glass entrance faces the end of the footway. The operator confirms outdoor seating, plant fibre cushions, mycelium shades and a roof with 97 solar panels."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridgeretailpark.co.uk/wp-content/uploads/2023/11/B1055_CRP_Map.pdf",
+      "description": "Retail park plan, November 2023. The restaurant occupies a detached pavilion by the car park."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7346502",
+      "description": "Hugh Venables, 9 January 2022, Geograph 7346502, CC BY-SA 2.0. View across the parking bays."
+    },
+    {
+      "url": "https://www.viritopia.com/case-studies/nandos-cambridge",
+      "description": "Viritopia, installer of the planted wall. The illuminated sign sits over living foliage."
+    },
+    {
+      "url": "https://www.bioregional.com/projects-and-services/case-studies/how-we-helped-nandos-achieve-ska-gold-rating-highly-sustainable-fit-out",
+      "description": "Bioregional’s account of the original fit-out. Details refer to the 2017 project."
+    },
+    {
+      "url": "https://www.rateyournandos.com/restaurant/cambridge-retail-park",
+      "description": "Rate Your Nando’s, visitor photographs IMG_2533 and IMG_2537. Glass canopy, timber planters, transom lettering, black track lighting, pendant shades and high side window."
+    }
+  ],
+  "issues": [
+    "The earlier orange pavilion had a small canopy and opaque windows. The existing roof height, service openings, rooftop plant and restricted access remain. The door aligns with footway w916180480.",
+    "Green wall heights, foliage, slats, sign outlines and steel canopy dimensions are estimated from the installer and parking photographs. The module layout, seating plan, kitchen counter, pendant spacing, planter arrangement and hedge species are estimates. The dining room is seen through closed windows."
+  ]
+}
