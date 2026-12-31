@@ -20,11 +20,29 @@
       "name": "North approach",
       "source": "https://chapel.chu.cam.ac.uk/wp-content/uploads/2024/10/Michaelmas-Term-Card-2024.pdf",
       "windows": "Michaelmas 2024 service information for visitors. The camera looks along the last stretch of mapped college path w148248070."
+    },
+    {
+      "name": "North entrance and memorial bell",
+      "source": "https://www.chu.cam.ac.uk/timeline/sudden-end-to-the-first-mastership/",
+      "windows": "The college identifies the bell as coming from HMS Hermes. Jim Barton’s February 2019 photograph shows the open timber frame, three fascia boards, recessed double door, plaque and narrow leaded window."
+    },
+    {
+      "name": "Chapel visitor information",
+      "source": "https://chapel.chu.cam.ac.uk/",
+      "windows": "The chapel’s current directions describe a paved approach from the Private Road and a walk from the Porters’ Lodge. The real chapel normally welcomes visitors for quiet reflection."
     }
   ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "issues": [
-    "The height of the porch, beam and lantern sections, west glazing divisions and slit spacing are estimated. The coloured panes are simplified.",
-    "The last approach is a private college path. Retain it for review and use the Porters’ Lodge as the visitor destination."
+    "The bell frame, doorway and ramp dimensions are estimated from the north approach. The plaque text is condensed and the leadwork is indicative. Planting varies seasonally.",
+    "The 1 m survey distinguishes the raised arms from the lower flanks. Beam ends, lantern sections, west glazing divisions and the other slit windows remain approximate.",
+    "In game the porch is open to the closed chapel doors. Both approach paths are mapped as private. Keep the Porters’ Lodge as the visitor destination.",
+    "The tree belt on the north and west verges uses crown centres and heights estimated from the Environment Agency 1 m composite, TL4055. Species and exact trunk positions remain uncertain."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-31"
 }
