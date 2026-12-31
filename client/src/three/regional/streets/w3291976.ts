@@ -1,4 +1,5 @@
 import type { HomeChange } from '../homeTypes'
+import { eastBlocks, eastHomes } from '../sedleyEast'
 import { southBlocks, southHomes } from '../sedleySouth'
 import type { StreetStudy } from '../streetStudies'
 
@@ -43,6 +44,7 @@ export default {
   // https://democracy.cambridge.gov.uk/Data/Planning/20030416/Agenda/C021207FP%20Land%20to%20rear%2C%204%20Sedley%20Taylor%20Road.pdf
   blocks: [
     ...southBlocks,
+    ...eastBlocks,
     [
       'w172138978',
       'councilFlats',
@@ -106,6 +108,9 @@ export default {
     [3, 12.12, 7.83, 8.1],
     [3, 45.12, 7.66, 5.9],
     [3, 98.12, 7.67, 8.2],
+    [3, 112.76, 9.1, 8.9],
+    [3, 297.12, 6.29, 5],
+    [4, 52.32, 8.13, 12.2],
   ],
   homes: [
     // The return steps at the north end of No. 4. Keep the entrance
@@ -625,5 +630,6 @@ export default {
       homes: [['w172139040', 'L']],
     },
     ...southHomes,
+    ...eastHomes,
   ],
 } satisfies StreetStudy

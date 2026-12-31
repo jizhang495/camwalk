@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "42 Sedley Taylor Road",
+      "source": "https://www.rightmove.co.uk/house-prices/cb2-8pn.html",
+      "windows": "The wider elevation has a black-framed dormer and dark divided lights across both floors. A slim window sits over the entrance. The narrow road return has two paired windows."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb2-8pn.html",
+      "description": "Rightmove, 42 Sedley Taylor Road. Undated archived lead image listed beside the 10 Oct 2019 transaction. The broad elevation has buff brick, dark small-pane windows, a flat-topped box dormer, tiled roof and a door opening to a clipped garden."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/Data/South%20Area%20Committee/20050303/Agenda/Item%208.3%20-%20Land%20to%20the%20rear%20of%2042%20Sedley%20Taylor%20Road%2C%20Queen%20Edith%E2%80%99s.pdf#page=1",
+      "date": "2005-03-03",
+      "description": "Cambridge City Council report, 05/0029/FUL. Pages 1–2 describe the older detached house, the narrow link to a single-storey annex and a plan to separate them. The reported 4.3 m ridge matches the later surface survey."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface survey. The local TL4555 heights above terrain give approximate eaves and ridge levels. Use the mapped walls where the returns and outline differ."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/8271500",
+      "date": "2026-03-14",
+      "description": "Mr Ignavy, looking north towards the junction with Luard Road. Location and direction supply context at the northern end of the street."
+    }
+  ],
+  "issues": [
+    "The old low-contrast model missed the difference between the older house and the low annex. The broad photographed elevation best fits the long south garden wall. Exact orientation, the short road-facing wall and hedge lengths are estimates. Retain the gap and keep the service lane open."
+  ]
+}

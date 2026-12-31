@@ -1,7 +1,13 @@
 import { path } from '../adamsRoadParts'
 import type { Place } from '../placePainters'
-import { along, hedge } from '../placeParts'
+import { along, hedge, pave } from '../placeParts'
+import { frameAt } from '../solidSpans'
 import { door, hedgeLine, rail, west } from './plans/sedleyBow'
+
+// Opposite, the garage of No. 25 is 6.4 m behind the street wall.
+// Turn from the entrance drive, clear of the lime and No. 24's lane.
+// https://media.onthemarket.com/properties/4010239/doc_1_1.pdf#page=1
+const apron = frameAt([1145.2, 2642.9], Math.atan2(-7, 0.5))
 
 // Low boundary in Jo Edkins' street photograph. Estimate the
 // gate position and drive edge. Leave both sides of the hedge open.
@@ -18,5 +24,21 @@ export default {
       for (const y of [0.29, 0.69]) k.box(0, y, 0, length, 0.089, 0.057, oak)
       for (let j = 0; j < 9; j++) k.box(((j + 0.5) / 9 - 0.5) * length, 0.435, 0.049, 0.113, 0.84, 0.05, oak)
     })
+    yield
+    pave(
+      k,
+      [
+        apron(7.12, -6.34),
+        apron(12.92, -6.34),
+        apron(12.43, 1.09),
+        apron(10.37, 3.14),
+        apron(7.86, 6.23),
+        apron(5.86, 5.12),
+        apron(5.86, 0.93),
+        apron(7.12, 0.46),
+      ],
+      -0.024,
+      'herringbone:#b9a493'
+    )
   },
 } satisfies Place

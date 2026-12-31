@@ -16,7 +16,7 @@ export const gates = [
 export const lights = [at(2.58, 7.23), at(7.04, 7.69), at(8.83, 9.21), at(11.95, 3.79)]
 
 export default {
-  bounds: [1179, 2322, 1306, 2359],
+  bounds: [1179, 2326, 1304, 2357],
   walls: [
     ['east-gate', gates[0], 0.11, 1.72],
     ['west-gate', gates[1], 0.11, 1.72],

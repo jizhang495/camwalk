@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "37 Sedley Taylor Road",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The lower north range has paired lights. A wide upper group and small attic window sit above the entrance and sitting-room window in the south gable."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface survey. The local TL4555 heights above terrain give approximate eaves and ridge levels. Use the mapped walls where the returns and outline differ."
+    },
+    {
+      "url": "https://docs.planning.org.uk/20240719/179/SGRJ9SDXLRX00/dvaq5g3db1t7422l.pdf#page=1",
+      "description": "Hayden’s 2024 arboricultural survey for a proposed annexe in the garden of No. 37. The proposal does not establish a new building."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/Data/South%20Area%20Committee/20070802/Agenda/Agenda.pdf#page=151",
+      "date": "2007-08-02",
+      "description": "Cambridge City Council, South Area Committee. The site description records the red-tiled shallow gault house at No. 31 and the character of the detached houses set behind large gardens along this street."
+    }
+  ],
+  "issues": [
+    "The survey suggests that only the southern part of the long front rises to the upper floor. Keep the step up at the rear and omit the proposed garden annexe. The brick, door and window positions remain approximate."
+  ]
+}

@@ -33,7 +33,7 @@ export const hedgeLine = [west(22.59, 6.64), west(28.32, 6.64), west(28.32, 8.12
 export const rail = [west(28.62, 6.43), west(34.66, 6.43)]
 export const door = front(centre, 1.13)
 export default {
-  bounds: [1111, 2644, 1129, 2660],
+  bounds: [1111, 2644, 1153, 2660],
   walls: [
     ['privet', hedgeLine, 0.69, 1.04],
     ['fence', rail, 0.14, 0.91],

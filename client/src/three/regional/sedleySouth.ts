@@ -273,8 +273,10 @@ export const southHomes: HomeRow[] = [
     paving: 'block',
     homes: [['w172139047', 'R']],
   },
-  // The measured front step and broad southern shoulder share a
-  // short return roof on the garden side.
+  // The archive frontage at No. 27 locates the gable on the high
+  // strip in the EA survey. The tile apron separates the two tiers
+  // of pale casements. The taller stair light sits in the return.
+  // https://www.rightmove.co.uk/house-prices/cb2-8pn.html
   {
     type: 'detached',
     ...villa,
@@ -288,37 +290,39 @@ export const southHomes: HomeRow[] = [
       roof: 'cross',
       walls: {
         front: {
-          lower: [
-            [0.265, 1.81, 3],
-            [0.723, 1.69, 2],
-          ],
+          lower: [[0.723, 2.13, 3]],
           upper: [
-            [0.28, 1.65, 2],
-            [0.744, 1.62, 2],
+            [0.246, 1.16, 2, 4.92, 2.31],
+            [0.723, 2.08, 3],
           ],
         },
       },
     },
     rear: [3.35, 5.08, 'hip'],
-    wall: 'brick:#986045',
-    cover: 'plain:#745044',
-    stack: 'left',
-    stackIn: 1.94,
-    gables: [{ at: 0.731, wide: 4.15, top: 7.32, wall: 'dash:#e0d6bd' }],
-    door: 3.36,
-    porch: 'hood',
-    paint: '#415444',
-    lower: [
-      [0.143, 1.44, 2],
-      [0.731, 2.58, 4],
-    ],
-    upperWindows: [
-      [0.143, 1.41, 2],
-      [0.354, 1.04, 1],
-      [0.731, 2.18, 3],
-    ],
-    drive: 'none',
-    paving: 'flags',
+    wall: 'brick:#985239',
+    cover: 'plain:#705043',
+    stack: 'right',
+    stackIn: 1.54,
+    gables: [{ at: 0.709, wide: 4.32, top: 7.57, wall: 'brick:#99563a' }],
+    bay: {
+      shape: 'canted',
+      at: 0.709,
+      wide: 2.81,
+      out: 0.68,
+      storeys: 2,
+      top: 'flat',
+      apron: 'tile:#9d5036',
+      lights: 4,
+    },
+    door: 8.9,
+    porch: 'recess',
+    doorStyle: 'panel',
+    paint: '#6d3929',
+    lower: [[0.224, 2.93, 0]],
+    upperWindows: [],
+    garden: 'open',
+    drive: 'full',
+    paving: 'gravel',
     homes: [['w172138955', 'L']],
   },
   {
