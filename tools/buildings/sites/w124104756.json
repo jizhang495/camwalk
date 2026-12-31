@@ -1,0 +1,42 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2026-12-31",
+  "frontages": [
+    {
+      "name": "Hazelwood Stores",
+      "address": "1A Hazelwood Close, Cambridge CB4 3SN",
+      "source": "https://www.londis.co.uk/our-stores/hazelwood-general-stores",
+      "windows": "A single brick gable with an arched recess faces Walnut Tree Way. Four dark-framed lights include a single entrance. A green and yellow stripe crosses the lower panels. The cash machine faces west."
+    },
+    {
+      "name": "Hazelwood Close Post Office",
+      "address": "1A Hazelwood Close, Cambridge CB4 3SN",
+      "source": "https://www.postoffice.co.uk/branch-finder/2841134/hazelwood-close",
+      "windows": "The branch shares the shop entrance. Red discs identify the branch at the gable and on the glazing. The local counter shares the retail till."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.locaji.co.uk/cambridgeshire/cambridge/londis/95688/",
+      "description": "Locaji gallery, images 1 and 4, credited there to Google. Undated, all rights reserved. Day and night photographs show the Hazelwood Stores Ltd sign, low roof, lights, notice case, two grey bollards and red box on a pedestal. Image 2 shows the earlier Londis fascia and full west return."
+    },
+    {
+      "url": "https://www.postofficeviews.co.uk/national-consultation-team/hazelwood-close-cb4-3sn-284113/supporting_documents/Hazelwood%20Close%20CB4%203SN%20%20%20Information%20Letter.pdf",
+      "description": "Post Office announcement of the new local branch opening on 22 February 2019. Describes an open-plan, low-screened service point at the retail counter."
+    },
+    {
+      "url": "https://ratings.food.gov.uk/business/1706238",
+      "description": "Food Standards Agency record for Hazelwood Stores, 1 Hazelwood Close. Current trading name corroborates the green board in the later photographs."
+    }
+  ],
+  "issues": [
+    "The former model was a two-storey house. The shop retains the surveyed footprint and closed access. The eaves, ridge, doorway depth, rear service door and spacing of the fixtures are estimates. The back and east elevations lack a clear photograph.",
+    "The gallery dates are unknown. The post-office signs identify the newer views. The earlier Londis fascia, temporary offers and street display boards are omitted.",
+    "The shallow display contains a retail and postal counter, parcel scales and grocery shelves. Its layout and stock are inferred. Interior rooms behind it are omitted."
+  ]
+}
