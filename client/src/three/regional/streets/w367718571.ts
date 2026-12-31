@@ -51,35 +51,43 @@ export default {
         usual: ['w', 's'],
       },
     ],
-    // Warehouse, 3–5 Coldhams Lane. Railpen's June 2024 consultation notes
-    // the change of use. Keep the paired sheds and the small angled entrance
-    // against the lane. Exact roof junctions and clerestories inferred.
-    // https://cambridgeretailpark-future.com/wp-content/uploads/2024/06/230-NMR-Banners-June-2024.pdf
+    // Keep the two long sheds. The brick office has five matching pairs
+    // of windows and a flat roof. The door is at the end of w1321885376,
+    // on the Henley Way side. See the matched photo and Cam Skate visit
+    // details in the record for w171931910.
     [
       'w171931910',
       'store',
       {
         front: 3,
-        eaves: 4.3,
-        ridge: 5.6,
+        eaves: 4.157,
+        ridge: 5.587,
         roof: 'gable',
         cover: 'zinc:#797c7d',
         bars: [
           { at: [-0.15, 42.85, -0.16, 16], ridges: 'along' },
           { at: [0.05, 24.95, 13.9, 28.15], ridges: 'along' },
-          { edge: 10, deep: 10, more: [0.3, 0.2], roof: 'flat', eaves: 4.15 },
+          { edge: 10, deep: 7.817, more: [0.3, 0.2], roof: 'flat', eaves: 5.574, parapet: 0.283 },
         ],
-        wall: 'brick:#89543e',
-        bands: [[3.84, 0.76, 'zinc:#696c69']],
+        wall: 'zinc:#bebfba',
         head: 3.25,
         trim: '#383c3b',
         gutter: '#323736',
         frame: '#344242',
         garageDoor: '#494e51',
-        door: '#43605a',
-        canopy: 'slab',
-        slab: '#394d4b',
-        walls: { 0: ['.G'], 2: ['.ss.'], 3: ['.s.s.G...s.d'], 4: ['.s..'], 7: ['s.ss'], 10: ['XDXW.'] },
+        door: '#254966',
+
+        widths: {
+          0: [2.462, 4.114],
+          2: [3.804, 3.23, 8.629],
+          3: [6.73, 5.102, 13.12, 3.81, 13.87],
+          7: [2.761, 3.861, 2.789, 2.804],
+          10: [3.519, 3.01, 3.01, 3.01, 3.105],
+        },
+        sizes: { W: [1.536, 1.614, 1], G: [3.397, 3.418, 1] },
+        walls: { 0: ['.D'], 2: ['.d.'], 3: ['.G.d.'], 4: ['.s.G'], 7: ['sGs.'], 10: ['WWWWW'] },
+        clad: { 0: ['aa'], 9: ['a'], 10: ['aaaaa'] },
+        finishes: { a: 'brick:#966b54' },
       },
     ],
   ],

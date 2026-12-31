@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Henley Way offices",
+      "address": "Henley Way, Cambridge CB1 3EH",
+      "source": "https://assets.savills.com/properties/GB254CPA23343/Henley%20Way%2C%20Cambridge.pdf#page=3",
+      "windows": "Pale opening lights above narrow, high security windows. The low window band turns the corner towards a loading bay. Paired doors with side panes face the customer parking area."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://assets.savills.com/properties/GB254CPA23343/Henley%20Way%2C%20Cambridge.pdf#page=3",
+      "description": "Savills, January 2019 particulars, undated photographs. The office and sliding gate show the stepped flat roofs, amber brick returns, inset shutter, glazing pattern, projecting brick and concrete lintel, guards and bins."
+    },
+    {
+      "url": "https://assets.savills.com/properties/GB254CPA23343/Henley%20Way%2C%20Cambridge.pdf#page=2",
+      "description": "The schedule places two floors of office and storage space next to a warehouse, with three loading shutters across the site. Customer parking adjoins the entrance."
+    },
+    {
+      "url": "https://cambridgeahead.co.uk/wp-content/uploads/2025/05/Railpen_CircularEconomy-compressed_1.pdf#page=7",
+      "description": "Railpen presentation, May 2025. The 2024 reuse schedule lists flooring and ceiling fittings sent to Henley Way, CB1 3EH. The exact storage bay and present occupier are uncertain."
+    }
+  ],
+  "issues": [
+    "The earlier model showed a gabled building with a garage entrance on the yard side. The photographed lobby faces the retail park. A low shutter stands beside it. No current occupant is assumed.",
+    "The Environment Agency 2022 1 m surface composite, TL4555, supports a flat office roof about 5.75 m above the foundation and a lower bay about 4.4 m. The central roof enclosure is estimated.",
+    "A shallow lobby, plain inner doors and desk are visible through real openings. Their arrangement, hidden returns, road markings and gate position are estimates. Both floors remain closed."
+  ]
+}
