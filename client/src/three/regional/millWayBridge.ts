@@ -8,7 +8,7 @@ import type { regionalDeck } from './bridgeDecks'
 // https://www.geograph.org.uk/photo/7753773  Mr Ignavy, 11 February 2024
 type Point = [number, number, number]
 type Deck = NonNullable<ReturnType<typeof regionalDeck>>
-const wall = 'mixedStock:#e3dfce:#a0957e:0.69'
+const wall = 'mixedStock:#e5e6d8:#acae9f:0.59'
 const damp = 'mixedStock:#9c9b85:#797660:0.68'
 const coping = 'castConcrete:#777367'
 const iron = 'metal:#725044'
@@ -54,6 +54,10 @@ function arches(k: Kit, w: number, height: (x: number) => number, start: number,
     const shade = 'stock:#4a463e'
     pier(0, left[0])
     pier(right[0], w)
+    // A wet stone sill at the lip hides the sliver of bank between the
+    // wider opening and the narrower mapped channel.
+    const sill = ([x, , z]: Point): Point => [x, 2.071, z]
+    quad(sill(left), sill(right), sill(r), sill(l), 'stone:#272a25')
     quad(foot(left[0]), [l[0], 1.68, l[2]], l, left, shade)
     quad(foot(right[0]), right, r, [r[0], 1.68, r[2]], shade)
     for (let i = 0; i < count; i++) {
@@ -105,8 +109,13 @@ export function millWayBridge(k: Kit, deck: Deck) {
           k.box(mid, level(mid) + y, side * z, span / Math.cos(pitch) + 0.018, h, depth, finish, 0, 0, pitch)
         if (!pond) {
           // High garden boundary on the mill side, right against the lane.
-          band(-0.17, 0.13, 3.78, 0.32, wall)
+          const brick = 'mixedStock:#b3b4a6:#777773:0.62'
+          band(-0.17, 0.13, 3.78, 0.32, brick)
           band(1.75, 0.13, 0.092, 0.36, coping)
+          if (cut) {
+            k.box(cut + 0.15, level(cut) - 0.17, -2.13, 0.32, 3.78, 4.22, brick)
+            k.box(cut + 0.15, level(cut) + 1.75, -2.13, 0.36, 0.092, 4.26, coping)
+          }
           return
         }
         k.at(cut, 0, 0, 0, () => arches(k, span, (x) => level(x + cut), Math.max(start, -5.5), end))

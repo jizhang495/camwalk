@@ -1,0 +1,20 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Mill Way garage and annexe",
+      "source": "https://www.geograph.org.uk/photo/7174370",
+      "windows": "John Sutton, 17 May 2022, CC BY-SA 2.0. A two-light white casement in the eastern gable, broad cream bargeboards and dark lapped boards extending below the eaves. A pale garage door and stock brickwork show between the clipped hedges."
+    }
+  ],
+  "issues": [
+    "The June 2026 particulars for Mill House, 79 Mill Way, describe a garage and annexe. The association with this footprint is inferred from its position beside the house and the survey height. The private building stays closed. https://auctions.savills.co.uk/auctions/23-june-2026-225/the-mill-house-79-mill-way-grantchester-cambridge-cb3-9nd-23212 https://www.onthemarket.com/details/17720248/",
+    "The EA survey supports a ridge near 5.7 m. The eaves follow the photographed verge. The roof finish, far gable, garage opening behind foliage and side cladding are estimated. The old east approach gives a second view of the pale door. https://www.geograph.org.uk/photo/4262641",
+    "The imported garage was a flat brick box with no upper window. The new gable aligns horizontally with the 2022 photograph, but sits about 25 pixels high in the full 1,280-pixel frame. Deck level and eye height are estimated. The small light on the south wall follows the west approach. https://www.geograph.org.uk/photo/5054720"
+  ]
+}

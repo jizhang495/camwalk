@@ -13,6 +13,20 @@ export type KerbFit = {
 }
 
 export const residentialKerbs: Record<string, KerbFit | undefined> = {
+  // Mill Way, Grantchester. Keep the first ten metres at the width of
+  // the bridge ramp. The near corner of garage w201277396 is only 3.25 m
+  // from the mapped line. Leave just over a metre for the pavement there,
+  // then widen again past the far corner. See streets/w4159692.
+  w4159692: {
+    kerbs: [
+      [0, 0],
+      [0.42, -0.7, -0.8],
+      [0.36, -0.5, -0.74],
+      [0, 0],
+    ],
+    bends: { 0: [[10, 0, 0]] },
+  },
+
   // Shelly Row, at the bank and rail of w1587154165. Leave 2.75–2.93 m
   // in front of the cottages, then return before the bend at Nos 8–10.
   w141699666: {

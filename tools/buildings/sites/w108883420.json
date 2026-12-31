@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "landmark"
+  },
+  "frontages": [
+    {
+      "name": "Grantchester Mill",
+      "address": "80 Mill Way, Grantchester, Cambridgeshire CB3 9NB",
+      "source": "https://www.geograph.org.uk/photo/6797797",
+      "windows": "John Sutton, 5 April 2021, CC BY-SA 2.0. The upper wall facing the pond has two short paired casements below two inset dormers and a blocked opening near the east end. The west range has taller sashes and a white bay. The brick stack projects from the blank upper gable."
+    },
+    {
+      "name": "East approach along Mill Way",
+      "source": "https://www.geograph.org.uk/photo/4262641",
+      "windows": "John Sutton, 30 November 2014, CC BY-SA 2.0. Three short pots, corbels under the stack and two low windows just visible behind the garden wall. The same roof profile and stack remain visible in the 2021 view."
+    },
+    {
+      "name": "West gable and garden wing",
+      "source": "https://www.geograph.org.uk/photo/5054720",
+      "windows": "John Sutton, 30 July 2016, CC BY-SA 2.0. Paired tall sashes below a plain gable, a shallow projecting window by the road and a much lower hipped slate roof to the south."
+    }
+  ],
+  "issues": [
+    "The historic watermill burnt down in 1928. The name follows the OSM detached house w108883420. Its doors remain closed. The separate building w108883412 also carries No. 80. No. 79 across the road is Mill House. https://capturingcambridge.org/places-in-south-cambridgeshire/grantchester-places-in-south-cambridgeshire/grantchester-watermill/ https://historicengland.org.uk/listing/the-list/list-entry/1309403",
+    "The 1 m EA survey supports the higher east range, shorter west ridge and much lower rear wing. Roof breaks, chimney heights and glazing bars follow the 2013, 2018 and 2021 pond views. The eastern step has no tall roof return, so its low cap is an estimate. The rear openings, concealed lower wall, entrance position, bay depth and private garden remain uncertain. https://www.geograph.org.uk/photo/3423726 https://www.geograph.org.uk/photo/5832788",
+    "The original house had a single hip and repeated red brickwork. The fitted east and pond views support the broken roof and hanging stack. The road horizon and eye height are approximate. The west view also shows a detached outbuilding outside the house footprint.",
+    "The 2013 view by David P Howard shows unequal arches in Mill Way bridge w4159691. The openings are estimated at 0.9 and 4.1 m wide. Their centres differ from the mapped w236045186 and w236045185 channels. The reveals angle back to those channels. A third small drain farther east falls beyond the mapped pond edge. https://www.geograph.org.uk/photo/3423726",
+    "Mr Ignavy's photograph of 11 February 2024 confirms a single flat iron handrail over dark coping. The water was in flood. The model uses ordinary pond levels. The bridge crown, stonework, ramp lengths and location of the end posts are approximate. https://www.geograph.org.uk/photo/7753773"
+  ]
+}
