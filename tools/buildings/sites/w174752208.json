@@ -1,0 +1,50 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Lammas Court",
+      "address": "14 Grantchester Street, Newnham, Cambridge CB3 9HY",
+      "source": "https://housingcare.org/housing-care/facility-info-14453-lammas-court-newnham-england",
+      "windows": "A long band of dark cladding runs under the eaves. A three-light box projects above the entrance canopy. A row of windows meets the recessed door at ground level. The low wall steps down beside the entrance path."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/qmdhk1wj/south-newnham-evidence-base-for-development-policies.pdf#page=36",
+      "description": "The South Newnham Neighbourhood Plan evidence base, March 2024, page 36. View east across Grantchester Street. The split garden wall, green screen, projecting porch and joined roof are visible. Photographer and date are unknown."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s68149/Appendix%201%20-%20South%20Newnham%20NP%20-%20Made%20Version%20-%20Feb%202025.pdf#page=50",
+      "description": "South Newnham Neighbourhood Plan, February 2025, section 7.5.1. The 1982 development provides 24 homes and shared facilities."
+    },
+    {
+      "url": "https://www.cambridge.gov.uk/media/e2zlk1ns/south-newnham-neighbourhood-plan-street-appraisal-area-a.pdf#page=9",
+      "description": "South Newnham street appraisal published in 2025, pages 8–9. The wall of the former hockey field and the trees conceal much of the housing from Grantchester Street."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7353944",
+      "photographer": "John Sutton",
+      "date": "2022-12-01",
+      "description": "Looking north in winter. The trees, pitched roof, low planting and the garden wall appear at the right edge of the street beyond the end house. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/174752208",
+      "description": "OpenStreetMap contributors. The survey records an angled second wing, a link and the shallow projections along the street and garden sides."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/209786204",
+      "description": "OpenStreetMap contributors. The western line of the private garden and the angled return beside Lammas Field."
+    }
+  ],
+  "issues": [
+    "The earlier building had three floors, a flat parapet and repeated dark windows. The street photograph shows two floors, a long pitched roof, lower projecting rooms and a screened garden in front.",
+    "The 2022 Environment Agency 1 m composite shows two main ridges about 7.7 m high and a lower link at the bend. The front and back rooms have separate low roofs. The lower link and the concealed end of the second wing are estimates.",
+    "The timber colour, individual panes, screened garden, roof materials and concealed window positions are estimates. The mature trees follow high first returns near the garden boundary. The trunks sit back inside the plot.",
+    "The flats and shared rooms are private. The street entrance remains closed."
+  ]
+}

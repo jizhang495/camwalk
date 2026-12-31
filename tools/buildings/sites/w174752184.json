@@ -1,0 +1,43 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Grantchester Street, No. 22",
+      "address": "22 Grantchester Street, Newnham, Cambridge CB3 9HY",
+      "source": "https://www.greatercambridgeplanning.org/media/5hpl4d2j/newnham-croft-conservation-area-appraisal.pdf#page=26",
+      "windows": "Two-storey brick home with an asymmetric tiled roof, a blank north gable and a short hedge. The front faces Grantchester Street behind a narrow garden."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/5054749",
+      "photographer": "John Sutton",
+      "date": "2016-07-30",
+      "description": "Looking south down Grantchester Street. The left edge shows the low buff wall, thick hedge, planted return, shade under the robinia and the partly obscured gable. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6458193",
+      "photographer": "John Sutton",
+      "date": "2020-04-30",
+      "description": "Looking north past the second terrace in spring. The robinia and the planted break beyond No. 24 frame the right side of the street. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.cambridge.gov.uk/media/e2zlk1ns/south-newnham-neighbourhood-plan-street-appraisal-area-a.pdf#page=8",
+      "description": "South Newnham street appraisal, Area A, published in 2025, pages 8–9. Describes the development by Granta Housing Society, family homes and retained street walls."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/174752184",
+      "description": "OpenStreetMap contributors. The survey records No. 22 and the shared outline of the adjoining houses. The three addresses are on Grantchester Street."
+    }
+  ],
+  "issues": [
+    "The generic red brick house had four north windows, a chimney and a threshold on the pavement. The road-facing wall moves back about 1.7 m to restore the garden and the interval between the measured ridges. The rear and shared wall remain against No. 20.",
+    "The 2022 Environment Agency 1 m composite shows three roof peaks about 7.7 m high with a longer slope to the west. The front and back pitches rise about 0.46 m per metre. The measured ridge offsets between houses are about 3.4 m and 3.2 m.",
+    "The photographs show the garden edge more clearly than the windows. Casement divisions, exact brick colour, thresholds and garden entrances are estimates. The houses remain private."
+  ]
+}

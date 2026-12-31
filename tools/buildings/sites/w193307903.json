@@ -1,0 +1,56 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Grantchester Street, No. 16",
+      "address": "16 Grantchester Street, Newnham, Cambridge CB3 9HY",
+      "source": "https://www.openstreetmap.org/way/193307903",
+      "windows": "Two white casements at first-floor level. The larger one stands near the south gable. Buff brickwork and a low hedge continue from Lammas Court."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/qmdhk1wj/south-newnham-evidence-base-for-development-policies.pdf#page=36",
+      "description": "The South Newnham Neighbourhood Plan evidence base, March 2024, page 36. View east across Grantchester Street. The split garden wall, green screen, projecting porch and joined roof are visible. Photographer and date are unknown."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s68149/Appendix%201%20-%20South%20Newnham%20NP%20-%20Made%20Version%20-%20Feb%202025.pdf#page=50",
+      "description": "South Newnham Neighbourhood Plan, February 2025, section 7.5.1. The 1982 development provides 24 homes and shared facilities."
+    },
+    {
+      "url": "https://www.cambridge.gov.uk/media/e2zlk1ns/south-newnham-neighbourhood-plan-street-appraisal-area-a.pdf#page=9",
+      "description": "South Newnham street appraisal published in 2025, pages 8–9. The wall of the former hockey field and the trees conceal much of the housing from Grantchester Street."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7353944",
+      "photographer": "John Sutton",
+      "date": "2022-12-01",
+      "description": "Looking north in winter. The trees, pitched roof, low planting and the garden wall appear at the right edge of the street beyond the end house. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5054749",
+      "photographer": "John Sutton",
+      "date": "2016-07-30",
+      "description": "Facing south from Newnham Croft Street. Part of a street nameplate appears on the low wall at the left edge, on this side of the entrance to Lammas Field. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/193307903",
+      "description": "OpenStreetMap contributors. The survey records No. 16 adjoining the sheltered housing and the line of its south gable."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/209786204",
+      "description": "OpenStreetMap contributors. The western line of the private garden and the angled return beside Lammas Field."
+    }
+  ],
+  "issues": [
+    "The earlier red brick house had a separate hipped roof and four square windows on bare lawn. The photograph shows a shared roof and a high hedge along the low wall.",
+    "The 2022 Environment Agency 1 m composite shows the house and the adjacent accommodation sharing a ridge about 7.7 m high. The footprint and south gable retain their surveyed positions.",
+    "The camera fit places the partly visible street plate in front of the southern hedge. Its full lettering and length are estimates.",
+    "The lower windows and door are largely hidden by the hedge. Their divisions, the brick tint and the private rear are estimates. The house remains closed."
+  ]
+}

@@ -110,8 +110,11 @@ function cottages(k: Kit, s: Site, y: number) {
     const a = ring[i - 1],
       b = ring[i],
       w = Math.hypot(b[0] - a[0], b[1] - a[1])
-    const ops = a[0] - b[0] > 2.43 ? [opening(w / 2, 1.08, y + 0.854, y + 2.341)] : []
-    const upper = i === 2 ? opening(1.361, 1.129, y + 3.588, y + 5.179, 0.061) : undefined
+    // The blue return clears the main wall by only 8–13 cm. Keep
+    // both sashes in front of it across the slightly skewed face.
+    const reveal = i === 2 ? 0.061 : undefined
+    const ops = a[0] - b[0] > 2.43 ? [opening(w / 2, 1.08, y + 0.854, y + 2.341, reveal)] : []
+    const upper = i === 2 ? opening(1.361, 1.129, y + 3.588, y + 5.179, reveal) : undefined
     if (upper) ops.push(upper)
     wall(
       k,
