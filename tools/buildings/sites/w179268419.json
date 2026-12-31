@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Anstey Hall, lean-to along the east court",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1478793",
+      "windows": "Long slate slope over storage doors. A tall rear wall slopes down in steps at the entrance end."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6807782",
+      "photographer": "John Sutton",
+      "date": "2021-04-15",
+      "description": "Geograph 6807782, CC BY-SA 2.0. The iron gate frames the open stable arch. The tower and long low building lie to the left. The road runs through the arch."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1478793",
+      "description": "Historic England 1478793 distinguishes the two service courtyards, their contrasting brickwork, the clock stable, the coach house and 1888 water tower."
+    }
+  ],
+  "issues": [
+    "The earlier multi-storey block was too high beside the iron gates. The Environment Agency grid and 2021 photograph show a sloping silhouette, high at the back. Garage doors on the sheltered side are estimated. The condition of the separate greenhouses is uncertain.",
+    "Keep the lean-to and domestic rooms closed. The adjoining gault wall ends at the iron post short of the service drive."
+  ]
+}

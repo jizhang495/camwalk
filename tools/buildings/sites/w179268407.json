@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Anstey Hall, low addition east of the lodge",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1478793",
+      "windows": "A low dormer and gutter turn into the taller red brick gable on Maris Lane. The opposite slope looks into the east court."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/AnsteyHall_1397_0515.jpg",
+      "date": "2015-05-15",
+      "photographer": "Andrew Roberts",
+      "description": "Trumpington Local History Group photograph of the Maris Lane frontage. The EXIF date is 15 May 2015. The banded brick piers and green doors give the spacing of the entrance."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1478793",
+      "description": "Historic England 1478793 distinguishes the cartshed on the north of the west court from the gault ranges in the east courtyard and the later addition beside the lodge."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1478099",
+      "description": "Historic England 1478099 records the half-hipped gables, banded arches, gated entrance and domestic use. The courtyard piers belong to the lodge entry."
+    }
+  ],
+  "issues": [
+    "The tall generic corner obscured the lodge and ran too close to the road. Use the two short ridges in the Environment Agency surface model and the photographed east eaves. Recess the front edge beside w4079896 to retain the pavement. The further openings are estimates.",
+    "The older outbuilding inventory records commercial use in the courtyard. No signage or public access is assumed."
+  ]
+}

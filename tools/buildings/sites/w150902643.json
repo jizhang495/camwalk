@@ -1,0 +1,41 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "landmark"
+  },
+  "frontages": [
+    {
+      "name": "Anstey Hall Lodge, Maris Lane",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1478099",
+      "windows": "The upper pair of slim casements sits inside a white trefoil. A single lower casement adjoins the open arches and a recessed private door."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/AnsteyHall_1397_0515.jpg",
+      "date": "2015-05-15",
+      "photographer": "Andrew Roberts",
+      "description": "Trumpington Local History Group photograph of the Maris Lane frontage. The EXIF date is 15 May 2015. The banded brick piers and green doors give the spacing of the entrance."
+    },
+    {
+      "url": "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/AnsteyHall_1395_0515.jpg",
+      "date": "2015-05-13",
+      "photographer": "Andrew Roberts",
+      "description": "The separate close view dates to 13 May 2015. It shows the trefoil and shield with 1865 in the roundel. The published readings of the initials differ."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1478099",
+      "description": "Historic England 1478099 records the half-hipped gables, banded arches, gated entrance and domestic use. The courtyard piers belong to the lodge entry."
+    },
+    {
+      "url": "https://acp.planninginspectorate.gov.uk/ViewDocument.aspx?fileid=64788578#page=1",
+      "description": "The Planning Inspectorate dismissed appeal APP/Q0505/W/25/3361632 on 17 December 2025. The proposal for retirement accommodation does not establish a new entrance."
+    }
+  ],
+  "issues": [
+    "The former box had three equal bays and no arches. Fit the clipped north and west gables, central chimneys and short rear wing to the Environment Agency surface model. The two real arches open into the tiled recess behind a closed garden gate. The 1865 shield retains the date without choosing between the conflicting initials.",
+    "The wall, gate and two stone-capped piers follow the lane photograph. Keep the narrow public pavement clear and the domestic rooms closed. Roof depth, the covered entrance and the unphotographed south door are estimates."
+  ]
+}

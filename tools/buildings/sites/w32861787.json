@@ -1,0 +1,47 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "landmark"
+  },
+  "frontages": [
+    {
+      "name": "Anstey Hall, north entrance",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1331876",
+      "windows": "Nine original bays with stone surrounds and heavy glazing bars. The extension has four lighter bays and three dormers. A curved sash window faces the garden."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/AnsteyHall_5537_0525.jpg",
+      "date": "2025-05-22",
+      "photographer": "Andrew Roberts",
+      "description": "Trumpington Local History Group visit on 22 May 2025. Two narrow conifers flank the pedimented entrance. The view confirms the upper sash pattern and broad pale gravel apron."
+    },
+    {
+      "url": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=15",
+      "description": "Greater Cambridge Shared Planning, October 2025 draft appraisal, p. 15. The caption says south. The Ionic columns, six-panelled door, nine plus four bays and dormer pattern identify this as the north entrance across the lawn. Capture date unknown."
+    },
+    {
+      "url": "https://s3.britishlistedbuildings.co.uk/lbimg/101/331/876/101331876-8956-800.jpg",
+      "description": "British Listed Buildings photograph 8956, undated. Three dormers sit above four bays. A low projection under two roof slopes covers the rightmost lower bay."
+    },
+    {
+      "url": "https://moviemakers.guide/wp-content/gallery/anstey-hall/hall_4.jpg",
+      "description": "Movie Makers Guide location photograph, undated. The garden terrace has a bowed sash window with an iron railing, climbing flowers, an arched side door and two-window end wings."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1331876",
+      "description": "Historic England 1331876 describes the north entrance, earlier nine-bay range, later east bays and the south bow added in 1909."
+    },
+    {
+      "url": "https://acp.planninginspectorate.gov.uk/ViewDocument.aspx?fileid=64788578#page=1",
+      "description": "The Planning Inspectorate dismissed appeal APP/Q0505/W/25/3361632 on 17 December 2025. The proposal for retirement accommodation does not establish a new entrance."
+    }
+  ],
+  "issues": [
+    "The former shallow roof and three rows of broad panes missed the split in the façade. The Environment Agency roof profile and two north views place the ridges and dormers. Separate the Ionic centre bay, paired hips and later east wing. The garden bow, chimney group spacing, concealed valley and clipped planting are estimates.",
+    "The group visit was by invitation. The hall, stairway and garden door stay closed. Retain the path through the low wall and the existing service route w32861783 beyond it. The appeal decision does not establish a new public entrance."
+  ]
+}
