@@ -46,12 +46,15 @@ export const outline: Vec2[] = [
   [-26.01, 6.63],
 ]
 const octagon: Vec2[] = [...side, [back, 7.35]]
+// Sample the open side more closely on either side of the runout, so
+// both shoulders still ease down into the shallow centre of the bank.
+const runout = [7.35, 5.1, 3.15, 1.48, 0.025, -1.43, -3.04, -5.02]
 const rays = octagon.flatMap(([x, z], j) => {
   const [u, v] = octagon[(j + 1) % octagon.length]
-  const n = [4, 3, 3, 3, 2, 2, 5, 10][j]
+  const n = [4, 3, 3, 3, 2, 2, 3, runout.length][j]
   return Array.from({ length: n }, (_, i) => {
     const a = x + ((u - x) * i) / n,
-      b = z + ((v - z) * i) / n
+      b = x === back && u === back ? runout[i] : z + ((v - z) * i) / n
     const dx = a + 0.305,
       dz = b - 0.472
     const r = Math.hypot(dx / 3.86, dz / 4.013)
@@ -64,11 +67,12 @@ const rays = octagon.flatMap(([x, z], j) => {
       b,
       edge: at(a, b, y),
       strip: [
-        ring(0.308, 0),
-        ring(0.491, 0.066),
-        ring(0.678, 0.274),
-        ring(0.824, 0.559),
-        ring(0.948, 0.862),
+        // Near-equal areas keep short facets out of the walking mesh
+        // while resolving the tighter curve near the coping.
+        ring(0.35, 0),
+        ring(0.59, 0.151),
+        ring(0.757, 0.421),
+        ring(0.888, 0.706),
         ring(1, 1),
         at(a, b, y),
       ],
@@ -76,7 +80,7 @@ const rays = octagon.flatMap(([x, z], j) => {
   })
 })
 
-export const coping = rays.map((r) => r.strip[5])
+export const coping = rays.map((r) => r.strip[4])
 export const paintedBank = rays.slice(14, 18).map(({ strip }) => strip.slice(1, 5))
 export const drain = at(-0.305, 0.472, basin)
 for (const [i, { strip }] of rays.entries()) {
@@ -128,7 +132,7 @@ export const banks = [
   [-16.464, 8.279, 2.687, 2.522, 1.026],
 ]
 for (const [q, [x, z, w, d, h]] of banks.entries()) {
-  const n = q === 2 ? 16 : 12
+  const n = q === 2 ? 10 : 12
   const row = (i: number) => {
     const t = (i * Math.PI * 2) / n,
       du = Math.cos(t),
@@ -139,7 +143,8 @@ for (const [q, [x, z, w, d, h]] of banks.entries()) {
         v = z + r * dv * d * k
       return at(u, v, ground(u, v) + lift * h)
     }
-    return [ramp(0.21, 1), ramp(0.463, 0.767), ramp(0.799, 0.171), ramp(1, 0)]
+    if (q === 2) return [ramp(0.46, 1), ramp(0.779, 0.299), ramp(1, 0)]
+    return [ramp(0.278, 1), ramp(0.463, 0.767), ramp(0.799, 0.171), ramp(1, 0)]
   }
   for (let i = 0; i < n; i++) {
     const a = row(i),
@@ -168,7 +173,7 @@ export const thicket = [
 export const rail = [skate(stairLeft, 7.35), skate(stairLeft, 11.64)]
 export const wall = [skate(stairRight, 7.111), skate(stairRight, 11.947)]
 export default {
-  bounds: [-214, -3429, -169, -3388],
+  bounds: [-209, -3422, -172, -3390],
   walls: [
     ['boundary', [...timber, ...side.slice(1).map(([u, v]) => skate(u, v))], 0.139, 1.346],
     ['thicket', thicket, 1.934, 2.566],

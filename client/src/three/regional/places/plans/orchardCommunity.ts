@@ -40,14 +40,17 @@ export const roundabout = at(-19.36, -14.73)
 export const rocker = at(-13.11, -8.31)
 export const beam = at(-16.1, -10.15)
 export const spring = at(-21.47, -8.77)
-const southGate = at(-16.36, -25.363)
+// Centre the opening on the short paved spur w206275199. Fold the
+// yellow leaf against the rail, leaving the full footway clear.
+const southGate = at(-21.73, -24.66)
+const hinge = at(-19.33, -24.89)
 const westGate = at(-31.46, -6.44)
 export default {
-  bounds: [252, -3338, 298, -3265],
+  bounds: [256, -3326, 296, -3269],
   walls: [
-    ['green', [park[0], park[1], park[2], park[3]], 0.078, 1.06],
+    ['green', [hinge, park[0], park[1], park[2], park[3]], 0.078, 1.06],
     ['south', [westGate, park[4], park[5], park[6], southGate], 0.078, 1.06],
-    ['short-gate', [park[0], at(-14.55, -25.682)], 0.072, 1.06],
+    ['short-gate', [hinge, at(-17.72, -25.25)], 0.072, 1.06],
     ['wide-gate', [park[3], at(-28.77, -4.925)], 0.072, 1.06],
   ],
   solids: [
@@ -88,7 +91,7 @@ export default {
     [...at(-34.33, -4.927), 5.7, 4.44],
     [...at(-33.79, -18.41), 6.78, 5.29],
     [...at(-26.706, -25.82), 7.6, 6.58],
-    [...at(-20.184, -25.308), 6.14, 5.42],
+    [...at(-17.43, -24.64), 6.14, 5.42],
     [...at(5.751, -8.613), 6.826, 4.689],
   ],
 } satisfies PlacePlan
