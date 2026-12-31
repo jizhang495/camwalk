@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "119 High Street",
+      "address": "119 High Street, Chesterton, Cambridge CB4 1NL",
+      "source": "https://www.rightmove.co.uk/house-prices/details/347c72f6-5f14-4339-95b7-4a3c11748965",
+      "windows": "The undated haart photograph shows the left end of the pair. Pale render contrasts with red quoins, a red door below a flat porch, a side wing, a low bay and a red tiled hip roof. A straight path crosses the lawn."
+    }
+  ],
+  "issues": [
+    "The original model had no street door and a low separate hip. The pair now shares a ridge near 7.8 m in the EA TL4555 survey. The wing returns, door depth and planting are estimates. The plot stops before Martin’s Stile Lane w437668381, with no new public entrance."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

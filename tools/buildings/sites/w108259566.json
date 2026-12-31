@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "40 Scotland Road",
+      "address": "40 Scotland Road, Chesterton, Cambridge CB4 1QG",
+      "source": "https://www.openstreetmap.org/way/108259566",
+      "windows": "No. 40 is the right-hand half of a pair facing Scotland Road, with a gap to No. 38. A canted bay at the party side and an outer porch follow the photographed pair to the south-west."
+    }
+  ],
+  "issues": [
+    "The hipped roof now meets No. 42 at an estimated ridge of 7.6 m from the EA TL4555 profile. The drive surface, red trim and blue-grey entrance are inferred from the street. No dated close view of this house was found."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

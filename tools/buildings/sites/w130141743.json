@@ -1,0 +1,33 @@
+{
+  "frontages": [
+    {
+      "name": "Small Fry",
+      "address": "97 High Street, Chesterton, Cambridge CB4 1NJ",
+      "source": "https://wanderlog.com/place/details/1478696/small-fry",
+      "windows": "The black corner mullion separates a broad window from a short clear return. Red square tiles run beneath the sill and into the recess. Inside are a stainless range, red menus, a counter, cream brick, a round clock and cold drinks. The window notices suggest August 2025, but the photographs are undated."
+    },
+    {
+      "name": "Hairdresser",
+      "address": "99 High Street, Chesterton, Cambridge CB4 1NJ",
+      "source": "https://www.fresha.com/lvp/jane-seymour-hair-fashions-high-street-chesterton-jb2D5A",
+      "windows": "n9175592037 and the directory agree on a salon. The two chairs along the side wall, rear mirror and small stock stand in the window suggest the trade. Their positions and the fascia colour are estimates."
+    },
+    {
+      "name": "Off-licence",
+      "address": "101 High Street, Chesterton, Cambridge CB4 1NJ",
+      "source": "https://onlicence.uk/premises/shan-s-store-cb4-d3140afd18",
+      "windows": "The 23 September 2026 licence summary lists a different trading name from n7313008157. The green fascia describes the trade. A rack of bottles sits below eye level with deeper grocery shelves, a drinks cabinet and counter behind."
+    }
+  ],
+  "issues": [
+    "The earlier single display image hid all three rooms. OSM records three shop points across a single low commercial footprint. Their widths are estimated from the spacing of the points. The service lane and the three closed entrances retain their existing access limits.",
+    "n1434338981 and the 30 September 2026 food hygiene record confirm Small Fry at No. 97. The photo shows the recess and part of the kitchen. The depth of the room, fascia and counter dimensions are estimates. Time-sensitive notices, brand marks and exact opening hours have been omitted. https://ratings.food.gov.uk/business/1473305/small-fry-takeaway-cambridge",
+    "No current full-front view was found for Nos. 99 and 101. Their names and operating hours are left off the fascias. The EA TL4555 profile places the roof surface close to 3.15 m. The parapet is estimated from the photograph and the common shopfront height."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

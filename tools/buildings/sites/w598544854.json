@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "20 Scotland Road",
+      "address": "20 Scotland Road, Chesterton, Cambridge CB4 1QG",
+      "source": "https://www.rightmove.co.uk/house-prices/details/6847cdeb-0e7e-4599-a4f6-2ba8c47b176c",
+      "windows": "Left end in the 25 May 2022 photograph of No. 18. Two floors of ribbon windows above a blue garage door. Broad pale panels wrap the stair light. The flat-roofed wing to the left has a second, light-coloured door."
+    }
+  ],
+  "issues": [
+    "The original roof and stack included the low wing. The main roof now follows the stepped plan and surveyed rise towards the rear. The side and rear roofs are estimates. The yard remains open to the drive and the garages stay shut."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

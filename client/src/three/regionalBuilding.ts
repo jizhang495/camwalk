@@ -16,6 +16,7 @@ import { joinery } from './regional/streetStudies'
 import { paintOtherHome } from './regional/otherHomes'
 import { paintCivic } from './regional/civic'
 import { paintWorkplace } from './regional/workplaces'
+import { chestertonHighShops } from './regional/chestertonHighShops'
 import { arcadeReturn, paintRow, type ShopRoom } from './regional/parade'
 import { millEven178Rooms } from './regional/millEven178'
 import { millTailor, oceanProduce, oceanTills } from './blocks/millTailorAndOcean'
@@ -37,6 +38,7 @@ import { millEvenRooms } from './regional/millEvenDisplays'
 
 // Keep drawing code out of the street surveys used by navigation.
 const paradeRooms: Record<string, ShopRoom[]> = {
+  w130141743: chestertonHighShops,
   ...millEven178Rooms,
   w133146410: [londis],
   w133641313: [lifeOnABike],

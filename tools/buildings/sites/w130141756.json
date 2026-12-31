@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Mordell Court, High Street end",
+      "address": "Mordell Court, High Street, Chesterton, Cambridge CB4 1NJ",
+      "source": "https://www.openstreetmap.org/way/130141756",
+      "windows": "Two short walls form the High Street elevation. The stair lighting and shared entrance are on the left. The wider casements turn slightly at the central kink. The side wall is kept clear of the narrow service lane."
+    }
+  ],
+  "issues": [
+    "The earlier two-storey block was lower than the EA TL4555 surface model. The hip now rises from about 7.9 m to 9.5 m over three floors. Its pale brick, entrance and canopy preserve the earlier design, with estimated casements and recesses. No dated view of these elevations was found.",
+    "The Isaac Newton Institute records the court as flats in 1993–94. The path serves a closed entrance. https://api.newton.ac.uk/website/v0/annual-reports/1993/1994#page=25"
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

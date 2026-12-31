@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "24 Scotland Road",
+      "address": "24 Scotland Road, Chesterton, Cambridge CB4 1QG",
+      "source": "https://www.rightmove.co.uk/house-prices/details/7f47219f-fc8f-4fa2-a949-e5ccebda5795",
+      "windows": "The undated listing image shows the blue front door in a deep recess, a small inset stair light to its right, a projecting sill and a wide three-light casement near the eaves. A dark downpipe stands at the joint with No. 26."
+    }
+  ],
+  "issues": [
+    "The original wall facing the court had neither entrance nor stair light. The fitted single slope follows the EA TL4555 profile of the whole group. Planting and the depth of the recess are approximate. No date inferred from the property sale."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

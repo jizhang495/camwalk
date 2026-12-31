@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "123 High Street",
+      "address": "123 High Street, Chesterton, Cambridge CB4 1NL",
+      "source": "https://www.openstreetmap.org/way/130141755",
+      "windows": "The end house is joined to No. 125 at the wall facing the Swallow Gardens side. The wider footprint and separate ridge distinguish it from Nos. 119 and 121."
+    }
+  ],
+  "issues": [
+    "The low roof of the earlier model has been aligned to w430102102 at 5.66 m and 8.03 m using the EA TL4555 surface return. A later unobstructed view of the door was not found. The entrance, brick and openings follow the neighbouring house as estimates. No public route is assumed through the garden."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

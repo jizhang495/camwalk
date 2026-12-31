@@ -106,7 +106,10 @@ function bracket(k: Kit, x: number, wash: string, goods: Display, ink: string) {
 
 // Finished floor at y=0, masonry at z=0. The existing cases stand proud
 // of the shop, with the door recessed between their jambs.
-export type ShopRoom = (k: Kit, w: number, h: number, door: number, opening: number) => void
+export type ShopRoom = ((k: Kit, w: number, h: number, door: number, opening: number) => void) & {
+  /** The room includes its own glazing and entrance below the common fascia. */
+  ownFront?: boolean
+}
 
 export function shopUnit(
   k: Kit,
@@ -142,6 +145,7 @@ export function shopUnit(
     const top = h - step
     if (room) {
       room(k, w, top, door, opening)
+      if (room.ownFront) return
       // Close the recess between a single leaf and the outer pier.
       if (!centre) k.box(Math.sign(door) * (w / 2 - 0.222), top / 2, 0.078, 0.056, top, 0.144, paint)
     }

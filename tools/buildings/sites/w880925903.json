@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "46 Scotland Road",
+      "address": "46 Scotland Road, Chesterton, Cambridge CB4 1QG",
+      "source": "https://www.openstreetmap.org/way/880925903",
+      "windows": "The end house has a continuous roof with No. 44, an outside entrance and a two-storey canted bay facing Scotland Road. These openings follow the local pattern at Nos. 36 and 38."
+    }
+  ],
+  "issues": [
+    "The previously separate roof is aligned to No. 44 at about 7.3 m using the EA TL4555 profile. The pale upper wall, brick porch and garden layout are estimates. No dated close view of this house was found."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

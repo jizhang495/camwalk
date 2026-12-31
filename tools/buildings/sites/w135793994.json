@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "18 Scotland Road",
+      "address": "18 Scotland Road, Chesterton, Cambridge CB4 1QG",
+      "source": "https://www.rightmove.co.uk/house-prices/details/6847cdeb-0e7e-4599-a4f6-2ba8c47b176c",
+      "windows": "The property photo dated 25 May 2022 shows the two continuous window bands above the ground-floor garage. The projecting stock pier separates the house from No. 20. The court has gravel under the cars."
+    }
+  ],
+  "issues": [
+    "The former model followed the height of a two-storey house and had no garage. The EA TL4555 middle returns rise from about 8.4 m to 10.6 m. The entrance and the door colour are inferred from the visible end house. Access stays private."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2026-12-31"
+}

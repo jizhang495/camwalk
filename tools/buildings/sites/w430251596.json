@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "38 Scotland Road",
+      "address": "38 Scotland Road, Chesterton, Cambridge CB4 1QG",
+      "source": "https://www.rightmove.co.uk/house-prices/details/e723293b-a028-4760-9fc8-9600703131ec",
+      "windows": "The left half of the photograph of No. 36 shows the adjoining white bay, its low red base, the hedge and a shared roof. The side elevation is a warmer brick than the front."
+    }
+  ],
+  "issues": [
+    "The two original detached-looking roofs now meet above the party wall. A hedge hides the lower front of No. 38. The left-hand door finish, entrance arch and approach are inferred from No. 36."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}
