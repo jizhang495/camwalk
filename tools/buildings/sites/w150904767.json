@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "The Old Vicarage, Trumpington",
+      "address": "1 Grantchester Road, Trumpington",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1331859",
+      "windows": "The listing describes a six-window front, parapet band, tiled roof, four dormers and an early nineteenth-century canted rear bay. The lower central sashes have narrower neighbours."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://trumpington.church/wp-content/uploads/2025/12/Trumpington-Parish-Profile-Dec-2025-for-screens.pdf#page=8",
+      "description": "The December 2025 parish profile shows the five-pot stack above the Bakehouse on page 14. The modern vicarage on the facing page stands elsewhere."
+    },
+    {
+      "url": "https://www.theedkins.co.uk/jo/walks/listed/trvic.jpg",
+      "photographer": "Jo Edkins",
+      "date": "2019-11-21",
+      "description": "The north return with two smaller lights, the five-pot and taller rear stacks, the long parapet and garden wall after the private conversion."
+    },
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/2008/P81527689e.html",
+      "date": "2008-08-15",
+      "description": "Cambridge 2000. Earlier entrance, upper sashes and red brick dressings before renovation. The later garden wall takes precedence."
+    }
+  ],
+  "issues": [
+    "The generic model already had six upper windows and divided glazing. The Environment Agency TL4050 survey puts the north-west corner approximately 2.3 m east and 5.1 m south of its mapped position. The model and closed ground outline both follow the survey.",
+    "The October 2025 draft appraisal describes only partial visibility from the road. The building is a private house and the gate and door stay closed. https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=22",
+    "The concealed pitches, dormer spacing, door finish, steps and exact line of the garden enclosure are estimates. No arrangement of the private rooms is inferred."
+  ]
+}
