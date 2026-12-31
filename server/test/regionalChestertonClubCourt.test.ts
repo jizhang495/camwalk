@@ -5,6 +5,7 @@ import {
   courtPoint as at,
   shopAt,
   terraceAt,
+  yardAt,
 } from '../../client/src/three/regional/places/plans/chestertonClubCourt'
 
 test('The public way continues past the houses and closed barber shop to Thrifts Walk', () => {
@@ -31,6 +32,19 @@ test('High Street service way w273502117 stays open under the flats between both
   }
   for (let d = 0.06; d < 9.75; d += 0.2) for (const x of [6.61, 9.67]) assert.ok(streetClear(...at(x, -d)))
 })
+test('Two-way service route across the rear court clears the parked bays', () => {
+  const dx = 6.4,
+    dz = 12.1,
+    length = Math.hypot(dx, dz)
+  for (let i = 0; i <= 50; i++) {
+    const t = i / 50
+    for (const s of [-1.94, 0, 1.94]) {
+      assert.ok(streetClear(1795.7 + t * dx - (s * dz) / length, -1554.6 + t * dz + (s * dx) / length))
+    }
+  }
+  for (const x of [3, 8, 12]) assert.equal(streetClear(...yardAt(x, -1.51)), false)
+})
+
 test('Both sides of the drive and the bins stay closed to walkers', () => {
   for (const [x, z] of [
     [2, -0.25],

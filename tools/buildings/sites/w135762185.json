@@ -1,0 +1,30 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/5aa2255a-9239-4e60-b37a-703cfc04c334",
+      "description": "Rightmove listing 59437122, added 10 January 2019. The undated courtyard photograph shows five roof lights in a steep tiled apron, a brick-sided stair below a purple gable, white doors and sashes, and aggregate beside the paved approach."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/8d4637da-6f5e-475c-8ec1-cd5373ae27c8",
+      "description": "Rightmove listing 94952760, added 30 October 2026. The view from High Street through the covered passage confirms the far sash, a parked red car and the paved route. The date of the photograph is unknown."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/properties/172028351",
+      "description": "Tucker Gardner, High Street, Chesterton. The May 2026 listing identifies the court and notes allocated parking. Its undated photograph from High Street shows the red brick flank of the rear range, a narrow white window and light paving through the arch. The listing is no longer active."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/223417014",
+      "description": "Mapped asphalt access behind the apartment block. It connects the portal to the centre of the court, with the housing separate from the street."
+    }
+  ],
+  "issues": [
+    "The earlier model repeated large gridded panes towards a narrow path across grass. A 1 m Environment Agency TL4555 survey puts the main ridge 5.1 m behind the mapped front, about 6.4 m above the paving. The upper roof drops roughly 0.4 m per metre before turning down over the windows. The lower pitch, stair dimensions and window positions are estimates from the courtyard photograph.",
+    "The flats, both landings and the entrance recesses remain private. The rear elevation is inferred. The centre of the drive stays clear between parked cars, whose positions follow low returns on both sides. Colours and models are illustrative."
+  ]
+}

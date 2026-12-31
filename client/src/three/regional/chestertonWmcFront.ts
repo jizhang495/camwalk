@@ -141,27 +141,49 @@ function chapelFittings(k: Kit) {
     }
   }
 }
-function lancet(k: Kit, x: number) {
+function infill(k: Kit, x: number, side: boolean) {
   const edge = '#3e4550'
-  panel(k, x, 4.23, -0.075, 0.598, 3.52, '#17171f', 0.56, 1)
+  const half = side ? 0.326 : 0.299,
+    spring = side ? 4.138 : 5.65,
+    top = side ? 4.481 : 5.99
+  if (side) {
+    panel(k, x, 2.896, -0.075, 2 * half, 3.17, '#d5d2cb', 0.86, 1)
+    for (const y of [2.13, 4.124]) panel(k, x, y, -0.063, 2 * half, 0.04, iron)
+    k.box(x, 1.285, 0.022, 0.77, 0.063, 0.201, sill)
+  } else panel(k, x, 4.23, -0.075, 2 * half, 3.52, '#17171f', 0.56, 1)
   // Infill over the black boards follows a pair of quarter arches.
   for (const s of [-1, 1]) {
-    let l = x + s * 0.299,
-      y = 5.65
+    let l = x + s * half,
+      y = spring
     for (let i = 1; i <= 6; i++) {
       const t = i / 6,
-        r = x + s * 0.299 * (1 - t * t),
-        v = 5.65 + 0.283 * t * (1.55 - 0.55 * t)
+        r = x + s * half * (1 - t * t),
+        v = spring + 0.283 * t * (1.55 - 0.55 * t)
       const a = Math.min(l, r),
         b = Math.max(l, r),
         p = s === 1 ? v : y,
         q = s === 1 ? y : v
-      sheet(k, [a, p, 0], [b, q, 0], [b, 5.99, 0], [a, 5.99, 0], render)
+      sheet(k, [a, p, 0], [b, q, 0], [b, top, 0], [a, top, 0], render)
       sheet(k, [a, p, 0], [a, p, -0.075], [b, q, -0.075], [b, q, 0], edge, 0.46, 0.74)
       l = r
       y = v
     }
   }
+}
+
+// The drive beside No. 176 affords a clear view of three pale boarded arches.
+// Keep the continuous inner wall behind them and the later grey exterior.
+// https://www.rightmove.co.uk/house-prices/details/6edd2b77-516d-4c76-a38f-f9487e4a291c
+export function chapelSide(k: Kit) {
+  k.box(0.135, 2.4, -7.38, 0.09, 5.49, 14.76, render)
+  k.at(0, 0, -7.38, -Math.PI / 2, () => {
+    const openings = [2.805, 5.076, 7.286].map((d) => opening(7.38 - d, 0.652, 1.311, 4.481, 0.075))
+    masonry(k, 14.76, -0.345, 5.145, render, openings, '#54515a')
+    for (const { x } of openings) infill(k, x, true)
+    for (const x of [2.863, 7.125]) k.cyl(x, 2.431, 0.046, 0.039, 0.039, 4.998, iron, 7)
+    k.rod(4.654, 2.826, 0.021, 4.437, 2.993, 0.359, 0.028, iron, 5)
+    k.box(4.46, 3.054, 0.344, 0.171, 0.129, 0.278, '#cecbc2', 0.473)
+  })
 }
 
 export function chapelFace(k: Kit) {
@@ -181,7 +203,7 @@ export function chapelFace(k: Kit) {
       '#48505f'
     )
   )
-  for (const x of lancets) lancet(k, x)
+  for (const x of lancets) infill(k, x, false)
   k.tri([0.9, 5.99, 0], [7.1, 5.99, 0], [4, 9.143, 0], render)
   for (const s of [-1, 1]) {
     const x = 4 + s * 3.45

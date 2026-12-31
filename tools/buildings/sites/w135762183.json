@@ -1,11 +1,16 @@
 {
   "assessment": {
-    "exterior": "detailed",
+    "exterior": "verified",
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
   },
+  "lastVerified": "2026-12-31",
   "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/8d4637da-6f5e-475c-8ec1-cd5373ae27c8",
+      "description": "Rightmove listing 94952760, added 30 October 2026. The photograph looking across the flats shows the deep reveal of the end recess and the pale door beside it. The gate within the recess is inferred to keep this private access closed."
+    },
     {
       "url": "https://www.rightmove.co.uk/house-prices/details/eac163a3-5c64-413d-8e8d-b827e1cc3871",
       "description": "Rightmove listing 90803085, updated 30 July 2026. The leading photograph looks along the frontage to the red flats. It shows the blue, green and cream brickwork, sash windows and close-set doors. Photograph date unknown."

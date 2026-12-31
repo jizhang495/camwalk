@@ -1,4 +1,5 @@
 import { rigid, type Kit } from '../../kit'
+import { courtRange } from '../clubCourtRear'
 import { brickHead, coat, on, roof, stack, wall, white, type Light, type Look } from '../defrevilleParts'
 import { door, opening, pipe, sash } from '../gwydirParts'
 import type { Place } from '../placePainters'
@@ -152,31 +153,86 @@ function flats(k: Kit) {
 // sales photograph shows no. 156 much darker than the newer view looking
 // towards the club. The frontage follows the 2026 listing.
 const paints = ['#e9e2ce', '#f2f0ea', '#e1d9bd', '#9acbd1', '#7c91b4', '#dfdcd0']
-const leaves = ['#c3cbc4', '#3a8180', '#245443', '#325951', '#2b3651', '#ebe6dc']
+const leaves = ['#c3cbc4', '#3a8180', '#245443', '#325951', '#36496a', '#ebe6dc']
 const high = 5.42
 const crown = 7.408
+
+// The panelled navy door at 156 appears in both oblique photographs.
+function navyDoor(k: Kit, x: number) {
+  for (const s of [-1, 1]) {
+    for (const y of [0.454, 0.833, 1.338, 1.715, 2.092]) {
+      k.box(x + s * 0.183, y, -0.094, 0.308, 0.289, 0.019, '#18253a')
+      k.box(x + s * 0.183, y, -0.079, 0.26, 0.243, 0.024, '#5f7589')
+    }
+  }
+  k.box(x, 1.087, -0.071, 0.284, 0.111, 0.044, 'metal:#c69c5d')
+  k.box(x, 1.098, -0.048, 0.233, 0.016, 0.006, '#6f5438')
+  k.cyl(x, 1.91, -0.057, 0.051, 0.051, 0.069, 'metal:#cea878', 9, Math.PI / 2)
+  k.sign(x - 0.184, 1.713, -0.064, 0.205, 0.096, '156', 'transparent', '#d1b288', 0, {
+    border: false,
+    height: 0.94,
+  })
+}
+
 function cottage(k: Kit, i: number, w: number, colour: Look) {
-  const entry = i === 1 ? w - 0.579 : i === 5 ? w / 2 : 0.674
-  const windowX = i === 1 ? 1.185 : i === 5 ? w / 2 : w - 1.275
+  const entry = [0.617, w - 0.579, 0.674, 0.674, 0.748, w / 2][i]
+  const windowX = [w - 1.275, 1.185, w - 1.275, w - 1.49, w - 1.381, w / 2][i]
   const doorways = i === 0 ? [0.617, 1.579] : [entry]
-  const ground = opening(windowX, i === 0 ? 0.869 : 1.058, 0.793, 2.257, 0.13)
-  const heads = doorways.map((x) => opening(x, 0.874, 0.119, i === 3 ? 2.452 : 2.167, 0.142))
+  const ground = opening(
+    windowX,
+    i === 0 ? 0.869 : i === 4 ? 1.194 : i === 3 ? 0.913 : 1.058,
+    0.793,
+    [2.31, 2.31, 2.31, 2.542, 2.911, 2.31][i],
+    0.13
+  )
+  const heads = doorways.map((x, j) =>
+    opening(
+      x,
+      i === 4 ? 0.954 : 0.874,
+      0.119,
+      [2.167, 2.167, 2.167, 2.601, 2.415, 2.167][i],
+      i === 0 && j === 0 ? 0.489 : 0.142
+    )
+  )
   const lower = i === 5 ? heads : [...heads, ground]
   wall(k, [0, 0], [w, 0], high, colour, {
     lights: [
       ...lower.map((o): Light => ({ ...o, panes: 'open', rise: i === 3 ? 0 : 0.044 })),
-      { x: windowX, w: i === 0 ? 0.85 : 0.921, low: 3.429, top: 5.012, head: 'none' },
+      { x: windowX, w: i === 0 ? 0.85 : 0.921, low: i === 4 ? 3.592 : 3.429, top: 5.082, head: 'none' },
     ],
     more: () => {
-      for (const [j, o] of heads.entries())
+      for (const [j, o] of heads.entries()) {
+        // The left recess beside the flats leads away from High Street
+        // into private ground. Keep the gate shut behind its pale reveals.
+        if (i === 0 && j === 0) {
+          door(k, o, { paint: '#514b43', frame: '#423e36', kind: 'boards', step: false })
+          continue
+        }
         door(k, o, {
           paint: leaves[i],
           frame: i === 4 ? leaves[4] : white,
-          kind: j ? 'boards' : 'panels',
-          over: i === 3 ? 0.283 : 0,
+          kind: i === 3 ? 'glazed' : i === 0 || i === 4 ? 'plain' : 'panels',
+          over: i === 3 ? 0.324 : 0,
         })
+      }
+      if (i === 4) navyDoor(k, entry)
       if (i !== 5) {
-        sash(k, ground, { lights: 1, blind: i === 3 ? 0.55 : i === 4 ? 0.414 : 0.196 })
+        sash(k, ground, { lights: 1, blind: i === 3 ? 0.55 : i === 4 ? 0 : 0.196 })
+        if (i === 4) {
+          k.box(windowX, 1.318, -0.119, ground.w - 0.11, 0.963, 0.013, '#81929d')
+          for (let y = 1.933; y < 2.284; y += 0.041)
+            k.box(windowX, y, -0.087, ground.w - 0.113, 0.035, 0.008, '#575f69')
+          // A meter cover and the cables beside the blue house.
+          k.box(w - 0.417, 0.208, 0.027, 0.193, 0.226, 0.078, '#9a918a')
+          k.box(w - 0.417, 0.208, 0.075, 0.151, 0.191, 0.02, '#766f6c')
+          k.rod(w - 0.417, 0.321, 0.034, w - 0.147, 0.321, 0.03, 0.011, '#49434a', 5)
+          pipe(k, w - 0.147, 0.32, high, 0.028, '#484349', 0.011)
+        }
+        if (i === 3) {
+          pipe(k, 0.17, 3.039, high, 0.026, '#555054', 0.012)
+          k.rod(0.17, 3.039, 0.026, 1.432, 3.039, 0.026, 0.011, '#555054', 5)
+          pipe(k, 1.432, 0.113, 3.039, 0.026, '#6a6661', 0.011)
+        }
         k.box(windowX, 0.753, 0.03, ground.w + 0.096, 0.082, 0.193, white)
       }
       if (i === 3 || i === 4) k.box(w / 2, 0.083, 0.009, w, 0.133, 0.018, '#44424a')
@@ -211,7 +267,7 @@ function terrace(k: Kit) {
       ]
       wall(k, [0, d], [0, 0], tops, finish[0])
       wall(k, [length, 0], [length, d], tops, finish[5])
-      for (const i of [2, 5, 6]) pipe(k, cuts[i] - 0.038, -0.06, 5.372, 0.087, '#292628')
+      for (const i of [2, 5]) pipe(k, cuts[i] - 0.038, -0.06, 5.372, 0.087, '#292628')
       roof(k, {
         u: [0, length],
         v: [0, d],
@@ -241,7 +297,7 @@ function terrace(k: Kit) {
 }
 
 export default {
-  homes: { w135762174: flats, w135762183: terrace },
+  homes: { w135762174: flats, w135762183: terrace, w135762185: (k) => courtRange(k, look) },
   *paint(k) {
     yield* paintYard(k, courtYard)
   },

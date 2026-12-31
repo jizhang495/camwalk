@@ -1,10 +1,11 @@
 {
   "assessment": {
-    "exterior": "detailed",
+    "exterior": "verified",
     "interior": "partial",
     "materials": "customised",
     "priority": "ordinary"
   },
+  "lastVerified": "2026-12-31",
   "frontages": [
     {
       "name": "Antalya Barbers Cambridge",

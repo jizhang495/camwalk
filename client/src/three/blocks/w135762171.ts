@@ -1,7 +1,7 @@
 import { terrainHeight } from '@camwalk/shared'
 import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
-import { chapelFace, forecourt, render } from '../regional/chestertonWmcFront'
+import { chapelFace, chapelSide, forecourt, render } from '../regional/chestertonWmcFront'
 import { clubPoint, origin, yaw } from '../regional/chestertonWmcPlan'
 import { clubRoom } from '../regional/chestertonWmcRoom'
 import type { BuildingDetail } from './types'
@@ -33,7 +33,8 @@ function chapel(k: Kit) {
       [d, slope],
       [0, slope],
     ])
-    k.box(4 + s * 3.91, 2.4, -7.38, 0.18, 5.49, 14.76, render)
+    if (s === -1) chapelSide(k)
+    else k.box(7.91, 2.4, -7.38, 0.18, 5.49, 14.76, render)
     k.box(x, eaves - 0.051, -7.45, 0.112, 0.148, 14.84, zinc)
     k.cyl(x, 2.32, -14.61, 0.049, 0.049, 5.25, zinc, 7)
   }
