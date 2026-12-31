@@ -1,0 +1,41 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "The White House, 72 Fen Road",
+      "source": "https://www.geograph.org.uk/photo/8210210",
+      "windows": "Dark joinery in white render. The west end has a pair of aligned windows. A broad open balcony stands between that gable and the narrower windows below the solar panels."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/8210210",
+      "date": "2025-12-10",
+      "photographer": "John Sutton",
+      "description": "Winter view of the White House from the opposite bank. The western cross gable, dark timber balcony, white stack, photovoltaic array and low wing are distinct. Open pales continue the short buff wall beside the hedge."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/8052233",
+      "date": "2025-05-20",
+      "photographer": "John Sutton",
+      "description": "Across the Cam from Ditton Meadows. Both brick apartment buildings, their balconies and the White House appear beyond the low hedge. The wooden footbridge in the foreground has five spans of square rails."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface survey for TL4560. Heights estimated above local terrain. Last returns locate the roofs and groups of trees. The photographs guide the full extent of the crowns."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/1235/landscape-character-and-visual-impact-appraisal-2020.pdf#page=42",
+      "description": "The landscape appraisal identifies Fen View Court and the White House as separate features on this bank of the Cam."
+    }
+  ],
+  "issues": [
+    "The old uniform brick frontage and hipped roof obscured the stepped outline and render visible from the meadows. The December photograph gives the clearest view of the garden edge and balcony.",
+    "The stack position, panel count, openings behind trees and landward elevations are estimates. This remains a private home. No public entrance or former premises signs are assumed."
+  ]
+}

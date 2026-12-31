@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Fen View Court, west block",
+      "source": "https://www.geograph.org.uk/photo/8052233",
+      "windows": "Broad white-framed glazed doors on the river gables. Two stacked pairs of balconies on the taller part and one balcony on the smaller west wing. Narrower windows along the flanks."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/8052233",
+      "date": "2025-05-20",
+      "photographer": "John Sutton",
+      "description": "Across the Cam from Ditton Meadows. Both brick apartment buildings, their balconies and the White House appear beyond the low hedge. The wooden footbridge in the foreground has five spans of square rails."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface survey for TL4560. Heights estimated above local terrain. Last returns locate the roofs and groups of trees. The photographs guide the full extent of the crowns."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/1235/landscape-character-and-visual-impact-appraisal-2020.pdf#page=42",
+      "description": "The landscape appraisal identifies Fen View Court and the White House as separate features on this bank of the Cam."
+    }
+  ],
+  "issues": [
+    "The previous single hip and gridded windows missed the two heights, gables and projecting balconies. The roof split follows the mapped join of w1312356644 and w1312356645.",
+    "The landward stair door and most side windows are estimates. The block stays closed and the private approach between the buildings retains its mapped status."
+  ]
+}
