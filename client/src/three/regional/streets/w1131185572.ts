@@ -12,8 +12,8 @@ export default {
   // Leave the junction and the club entrance clear.
   // https://www.rightmove.co.uk/properties/172028351
   parking: [
-    [2, 8.49, -1.956, 0],
-    [3, 6.87, -1.956, 4],
+    [2, 8.49, -1.89, 0],
+    [3, 6.87, -1.89, 4],
   ],
   homes: [
     {
