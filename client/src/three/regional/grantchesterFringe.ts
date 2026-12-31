@@ -75,15 +75,21 @@ export function* fringe(k: Kit, points: Vec2[], reeds: boolean) {
         }
         last = bank
         if (rand() > density) continue
-        const seed = rand(6.28)
-        clump(k, root(0.1 + rand(0.42), soil - 0.068), 0.14 + rand(0.36), 0.24, '#89a054', { seed, cards: 5 })
-        if (reeds) {
-          clump(k, root(-0.15 - rand(0.28), water - 0.08), 0.99 + rand(0.62), 0.52, '#789142', {
-            seed,
-            cards: 8,
+        // Stagger the stems along the tangent as well as across the bank.
+        for (let n = 0; n < (reeds ? 5 : 3); n++) {
+          const wet = reeds && n >= 2
+          const p = wet ? root(-0.13 - rand(0.37), water - 0.08) : root(0.03 + rand(0.51), soil - 0.068)
+          const shift = rand(0.6) - 0.3
+          p[0] += nz * shift
+          p[2] -= nx * shift
+          const spikes = !wet && rand() < 0.15
+          const height = wet ? 0.64 + rand(0.94) : 0.12 + rand(spikes ? 0.39 : 0.24)
+          clump(k, p, height, wet ? 0.23 : 0.098, wet ? '#789142' : spikes ? '#b6ad76' : '#89a054', {
+            seed: rand(6.28),
+            cards: wet ? 3 : 2,
+            spikes,
           })
-        } else if (rand() < 0.4)
-          clump(k, root(0.2, soil - 0.07), 0.33 + rand(0.29), 0.19, '#c8bb82', { seed, cards: 3, spikes: true })
+        }
       }
     })
     yield
