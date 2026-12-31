@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "25–27 High Street",
+      "address": "25–27 High Street, Chesterton",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1126192",
+      "windows": "Five two-over-two upper sashes under red brick heads. Two ground-floor doors, a central broken pediment and five shallow box dormers break up the tiled mansard."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.bidwells.co.uk/properties/25-27-chesterton-high-street/237522/",
+      "photographer": "David Valinsky",
+      "description": "The Bidwells office listing, posted 2 December 2025, shows the restored street front by day and white-painted return beside a lower buff wing in the evening. The photographs are undated."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/5zpfllyt/chesterton-ferry-lane-conservation-area-appraisal-final-may-2022.pdf#page=16",
+      "description": "The 2022 Chesterton and Ferry Lane appraisal records the doorcase, sash pattern and change of brick above the first-floor heads."
+    },
+    {
+      "url": "https://www.piparchitecture.co.uk/pip-portfolio/29-high-street-",
+      "description": "The completed neighbouring development exposes the east end of the mansard. The architect’s oblique view shows the gable stack, attic opening and pale plaster below."
+    }
+  ],
+  "issues": [
+    "The original game model gave all three floors large casements and continued the same height around the yard. The photographs show two storeys and an attic. The modern photographs take precedence over the earlier listing for the pediment and doors.",
+    "Heights and the junction between roofs follow the Environment Agency 1 m surface and the street and yard photographs. Concealed openings, the tree surround and roof lights are estimates. The existing tree and closed access remain."
+  ]
+}

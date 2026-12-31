@@ -1,0 +1,27 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "2 Green Court, Chesterton",
+      "source": "https://www.piparchitecture.co.uk/pip-portfolio/29-high-street-",
+      "windows": "Two projecting window boxes share the long roof with three roof lights. The door stands in a tiled recess."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.piparchitecture.co.uk/pip-portfolio/29-high-street-",
+      "description": "PiP Architecture, completed development. The courtyard photographs show the dark upright cladding, projecting zinc window boxes, green tiles, low garden lighting and young trees."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s57035/Committee%20Plans%2006.10.2021.pdf#page=46",
+      "description": "Cambridge City Council, 6 October 2021, drawing pack for 21/00537/FUL, pages 45–53. The original roof sections guide heights and hidden returns. Street and garden openings follow the finished photographs."
+    }
+  ],
+  "issues": [
+    "The Environment Agency surface predates these buildings. The concealed walls, planting and positions of the small lights are estimates. The concrete path remains clear and the houses remain closed."
+  ]
+}
