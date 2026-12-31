@@ -1,0 +1,45 @@
+{
+  "frontages": [
+    {
+      "name": "Derby Stores",
+      "address": "26 Derby Street, Cambridge CB3 9JE",
+      "source": "https://ratings.food.gov.uk/business/1473284",
+      "windows": "The food register identifies Derby Stores at 26 Derby Street at its February 2026 inspection. The black residential door carries 26A in the 2024 photograph. The shop entrance is on Newnham Croft Street."
+    },
+    {
+      "name": "Newnham Post Office",
+      "address": "26 Derby Street, Cambridge CB3 9JE",
+      "source": "https://stmarksnewnham.org/wp-content/uploads/2026/02/03-march-26-seek-for-website.pdf#page=7",
+      "windows": "The March 2026 parish magazine advertises the post office, off-licence, newsagent and delicatessen at the shop."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7937201",
+      "photographer": "Mr Ignavy",
+      "date": "2024-08-02",
+      "description": "The cream gable, projecting signs, tipped upper casements, tiled base, laundry advert and corner notices are seen across Derby Street."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7750946",
+      "photographer": "Mr Ignavy",
+      "date": "2024-02-11",
+      "description": "The reverse view shows the striped hoods, fruit screen, stepped steel racks on castors and green cloth tables."
+    },
+    {
+      "url": "https://capturingcambridge.org/wp-content/uploads/2023/09/The-Derby-Stores-final.pdf",
+      "description": "Local history of the former pub and shop. The diagonal entrance became a fixed notice case. The account describes a densely stocked interior including provisions, delicatessen and wine."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "issues": [
+    "The imported street alignment and neighbouring terrace place the corner well. The initial hipped brick range, repetitive windows, continuous burgundy shopfront and empty verge missed the former pub, low side shop and outdoor fruit display.",
+    "The dry-cleaning and produce advertisements still cover the corner lights in both 2024 views. The game retains a closed shop. Only the side entrance shows a furnished aisle, counter and chilled stock behind glass. The stock follows the 2026 advert and local history, with the layout inferred.",
+    "The rear extension, exact gable pitch, printed panels and stock arrangement are estimates. The prominent chimney in the August view aligns with the adjoining terrace and is omitted here. Temporary traffic cones, carrying baskets and vehicles are left out of the carriageway."
+  ]
+}
