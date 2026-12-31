@@ -1,0 +1,37 @@
+{
+  "frontages": [
+    {
+      "name": "The Cambridge Guest House by Tas",
+      "address": "201A Milton Road, Cambridge CB4 1XG",
+      "source": "https://www.tasaccommodations.co.uk/tas-accommodations/the-cambridge-guest-house",
+      "windows": "White casements, a recessed doorway under a tiled canopy and a projecting rendered wing."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.thecambridgeguesthouse.co.uk/",
+      "description": "The Cambridge Guesthouse entrance, image EXIF 15 May 2018. The white door surround, pier and tiled threshold survive in later views. The dark leaded door and older plaques do not."
+    },
+    {
+      "url": "https://www.booking.com/hotel/gb/the-cambridge-guest-house.en-gb.html",
+      "description": "The Cambridge Guest House by Tas, exterior 106646240. Undated photograph shows the junction of the two-storey hipped section and tall flat-roofed end, continuous paved forecourt and buff-brick porch pier."
+    },
+    {
+      "url": "https://www.tripadvisor.co.id/Hotel_Review-g186225-d2225636-Reviews-The_Cambridge_Guest_House_by_Tas-Cambridge_Cambridgeshire_England.html",
+      "description": "Tripadvisor guesthouse image 26/18/b1/95. Undated. The grey render, mint door, black wall box, mature planting and paved drive appear to be later than the older views."
+    },
+    {
+      "url": "https://www.tasaccommodations.co.uk/tas-accommodations/the-cambridge-guest-house",
+      "description": "Current operator address and guesthouse use."
+    },
+    {
+      "url": "https://ratings.food.gov.uk/business/1684086",
+      "description": "Food Standards Agency inspection of Tas Accommodations at 201A Milton Road on 31 March 2026."
+    }
+  ],
+  "issues": [
+    "The mapped hip and projection are useful. Earlier generic glazing and a broad double door on the projecting wing obscure the recessed entrance. The flat-roofed w176781671 and the main building share a frontage. Rear pitches and the stepped lower additions are estimated from EA TL4560.",
+    "Grey render and the later-looking mint door take precedence over the light blue-grey and exposed brick in the older photographs. The change is undated. The small wall box and threshold are estimates. Omit rating plaques and former branding.",
+    "Guest accommodation stays private. The visible sidelights are screened. The parked vehicles, pots and garden boundary are indicative."
+  ]
+}
