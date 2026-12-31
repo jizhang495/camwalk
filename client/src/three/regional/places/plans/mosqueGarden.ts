@@ -73,6 +73,11 @@ export const racks = [
   { at: garden(17.12, 5.15), angle: yaw + Math.PI / 2, count: 5 },
 ]
 
+// These two OSM footways carry area=yes, a tag omitted from region.roads.
+// The rings trace the paving right up to the beds, yews and gate piers.
+// The closed walk round the fountain (w905010858) is a centreline.
+export const pavedAreas = ['w905029973', 'w905029984']
+
 // The two crossing bars keep the low octagonal fountain w905010867 solid
 // without blocking the diagonal approaches to the surrounding seats.
 type Solid = [string, Quad, number]
@@ -91,13 +96,12 @@ export default {
     'w905010856',
     'w905010857',
     'w905010858',
-    'w905029973',
+    ...pavedAreas,
     'w905029974',
     'w905029980',
     'w905029981',
     'w905029982',
     'w905029983',
-    'w905029984',
   ],
   walls: [
     ...rails.map((line, i): Wall => ['rail-' + i, line, 0.09, 2.36]),
