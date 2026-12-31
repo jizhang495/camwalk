@@ -58,7 +58,9 @@ test('The brewery has one flat tower, three pitched ranges and a clear public ap
     k.cyl = (_x, _y, _z, r, _b, _h, finish) => {
       if (finish === '#ebdfbb' && r > 0.4) dials++
     }
-    k.rod = (_x, y, _z, _u, Y) => {
+    k.rod = (_x, y, _z, _u, Y, _v, _r, finish) => {
+      // Count only roof ridges, excluding the handles on the espresso machine.
+      if (!finish.startsWith('slate:')) return
       assert.equal(y, Y)
       ridges.push(y)
     }

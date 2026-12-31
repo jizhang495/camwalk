@@ -30,15 +30,22 @@ test('The White Swan has two sashes per floor on Mill Road and glazed doors acro
     frame = previous
   }
   k.tri = (a, b, c, finish) => {
-    if (!finish.startsWith('glass:')) return
+    const clear = finish.startsWith('plateGlass:')
+    if (!clear && !finish.startsWith('glass:')) return
     const panes = [a, b, c].map((p) => new Vector3(...p).applyMatrix4(frame))
     const inFront = panes.map((p) => p.clone().applyMatrix4(front))
     if (inFront.every((p) => Math.abs(p.z) < 0.2 && p.x > 0 && p.x < length(site.points[1], mill[0]))) {
+      const upper = inFront[0].y > 3.3
+      if (!upper) assert.ok(clear, 'The ground-floor sashes should look into the taproom')
       const xs = inFront.map((p) => p.x)
-      sashes[Number(inFront[0].y > 3.3)].push([Math.min(...xs), Math.max(...xs)])
+      sashes[Number(upper)].push([Math.min(...xs), Math.max(...xs)])
     }
     const atDoor = panes.map((p) => p.applyMatrix4(entrance))
-    if (atDoor.every((p) => Math.abs(p.z) < 0.2 && p.y < 3)) door.push(...atDoor.map((p) => p.x))
+    // Measure the glass across the leaves at eye level, excluding the fanlight.
+    if (clear && atDoor.every((p) => Math.abs(p.z) < 0.2 && p.y < 3)) {
+      const ys = atDoor.map((p) => p.y)
+      if (Math.min(...ys) < 1.6 && Math.max(...ys) > 1.6) door.push(...atDoor.map((p) => p.x))
+    }
   }
   assert.ok(pub.mass(k, site))
   // Join the triangles of each upper and lower pane before counting windows.

@@ -98,13 +98,14 @@ export const guildhallApproaches = [
     '5 Peas Hill',
     'BrewBoard Taproom'
   ),
+  // Centre on the door 0.79 m west of the bend, distinct from the hostel's block view.
   shop(
     'w134519982',
     'n2946610386',
     'Aromi · Bene’t Street',
     '1 Bene’t Street',
     [85.85, -14.25],
-    [86.53, -17.1],
+    [86.26, -16.97],
     '1–2 Bene’t Street'
   ),
   shop('w1095395396', 'n2517858366', 'Zizzi', '16 Bene’t Street', [91.3, -15.96], [94.26, -12.97]),
