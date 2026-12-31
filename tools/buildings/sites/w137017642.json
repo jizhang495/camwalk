@@ -1,0 +1,44 @@
+{
+  "frontages": [
+    {
+      "name": "75 and 75A Carlton Way",
+      "address": "Carlton Way, Cambridge CB4 2DF",
+      "source": "https://www.openstreetmap.org/way/137017642",
+      "windows": "The mapped street elevation is about 13.6 m wide. Two homes face the bend beyond Hall Farm Road. The southern end turns towards the corner path, with a wider rear return behind it. Allow an entrance for each home without restricting the footpath."
+    },
+    {
+      "name": "75 and 75A Carlton Way roof survey",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite of 2022. The 90th percentile of 89 last returns within the outline is 6.3 m above the terrain."
+    },
+    {
+      "name": "Separate path",
+      "source": "https://www.openstreetmap.org/way/928562991",
+      "windows": "Leave the asphalt path parallel to Carlton Way clear between driveways and the grass verge."
+    },
+    {
+      "name": "Front garden at 75",
+      "source": "https://alto-live.s3.amazonaws.com/f9K3ToAXQleAQ29SV9AeSrFLnMI/iCydPbaGOnsu7zFGBgDa8wN9F88/Brochure/%5B0%5D/C9XeB_QTB0aohpVa_f3xYw.pdf#page=1",
+      "windows": "Radcliffe and Rust, sales particulars for No. 75. White diamond-glazed door behind low pickets, cream ground floor under red brick. The smaller house contains the 75A entrance."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb4-2df.html",
+      "description": "Rightmove public archive, 85 Carlton Way. Street comparison. Photograph date unknown. The white pickets frame paving in front of an almost central door. Solar panels stop beneath the chimney. Two timber posts with red bands stand in the verge."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/9a0bd3d26/96192146/9a0bd3d26fc425a2750c7a26e439cdbf.jpg",
+      "description": "Rightmove public archive, 89 Carlton Way. Street comparison. Photograph date unknown. The gravel drive, clipped hedge and white side panel beside a green door stand below an exposed brick gable. The adjacent chimney and ridge continue south."
+    }
+  ],
+  "issues": [
+    "The estate particulars identify No. 75. A second address and the outline step support a smaller end house. The party line is estimated. Private interiors remain closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "frontages": [
+    {
+      "name": "50 Carlton Way",
+      "address": "50 Carlton Way, Cambridge CB4 2DE",
+      "source": "https://www.openstreetmap.org/way/1350943646",
+      "windows": "The mapped street elevation is about 5.5 m wide. The numbered house is set forward with a broad gable towards Carlton Way. Two horizontal windows face the street. The low side room and gate stand beside the gravel entrance."
+    },
+    {
+      "name": "50 Carlton Way roof survey",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite of 2022. The 90th percentile of 41 last returns within the outline is 6.5 m above the terrain."
+    },
+    {
+      "name": "Separate path",
+      "source": "https://www.openstreetmap.org/way/400576768",
+      "windows": "The two-way route passes between the driveways and road. Keep entrances clear across the verge."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb4-2de.html",
+      "description": "Rightmove public archive, 50 Carlton Way. Photograph date unknown. The marked gable stands ahead of the adjacent row. The light brick, long low casements and low side room are clear above a gravel entrance."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/e42e0b9bf/90233869/e42e0b9bfb77f16432e815e991426c4b.jpg",
+      "description": "Rightmove public archive, 42 Carlton Way. Street comparison. Photograph date unknown. The black door and white casements stand below a continuous shallow canopy. Red sills, the next doors, shared ridge and the two projecting gable ends are visible."
+    }
+  ],
+  "issues": [
+    "The entrance is tucked beside the gable. The side room depth and gate positions are estimated. Private interiors remain closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

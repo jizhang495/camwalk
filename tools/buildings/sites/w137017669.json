@@ -1,0 +1,34 @@
+{
+  "frontages": [
+    {
+      "name": "73 Carlton Way",
+      "address": "Carlton Way, Cambridge CB4 2DF",
+      "source": "https://www.openstreetmap.org/way/137017669",
+      "windows": "The mapped street elevation is about 8.7 m wide. Two wide windows just under the eaves flank the chimney line. The broad white bay and red timber porch face the paved front. The northern side structure is much lower."
+    },
+    {
+      "name": "73 Carlton Way roof survey",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite of 2022. The 90th percentile of 77 last returns within the outline is 6.6 m above the terrain."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb4-2df.html",
+      "description": "Rightmove public archive, 73 Carlton Way. Photograph date unknown. Detached brick house with a shallow projecting window, timber gable over the entrance and the lower return beside the drive."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/dbf5d3926/89781595/dbf5d3926367986c5485b06608c3ec65.jpg",
+      "description": "Rightmove public archive, 69 Carlton Way. Street comparison. Photograph date unknown. Number on the garage. Pale lower walls, small flat canopies, narrow double windows and weathered pickets. A dark garage fronts the right-hand drive."
+    }
+  ],
+  "issues": [
+    "The main front is visible. The extension towards the back and side fence are estimates. Private interiors remain closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}
