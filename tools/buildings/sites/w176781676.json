@@ -34,6 +34,12 @@
     "Grey render and the later-looking mint door take precedence over the light blue-grey and exposed brick in the older photographs. The change is undated. The small wall box and threshold are estimates. Omit rating plaques and former branding.",
     "Guest accommodation stays private. The visible sidelights are screened. The parked vehicles, pots and garden boundary are indicative."
   ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
   "photoViews": [
     "ref-74d31a3635970bfd#streets-aq/milton201-front",
     "ref-74d31a3635970bfd#streets-aq/milton201-front-4x",
