@@ -1,0 +1,56 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "24 Grantchester Street",
+      "address": "24 Grantchester Street, Newnham, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s33957/160025FUL%20-%20Report.pdf#page=3",
+      "windows": "The northern end house has a two-storey bay on the left and a round doorway on the right. The dormer rises behind the main ridge. A narrow planted gap separates the end gable from the modern houses."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/5054749",
+      "photographer": "John Sutton",
+      "date": "2016-07-30",
+      "description": "South along the western row in summer. The walls and stacks determine the fit. Cars obscure much of the ground floor. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6458193",
+      "photographer": "John Sutton",
+      "date": "2020-04-30",
+      "description": "Looking north across the corner of Chedworth Street toward No. 31, the butcher and the stone bays. The pandemic signs and older shop branding are historical. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.cambridge.gov.uk/media/e2zlk1ns/south-newnham-neighbourhood-plan-street-appraisal-area-a.pdf#page=9",
+      "description": "South Newnham street appraisal, Area A, 2025. Page 9 distinguishes the early two-storey cottages, the taller Grantchester Terrace and the neo-Gothic gable by Merton Street."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s33957/160025FUL%20-%20Report.pdf#page=3",
+      "description": "Cambridge City Council planning report for 16/0025/FUL, considered on 27 April 2016. Pages 2 and 3 describe the end house, dimensions of the side and rear extensions, pitched rear dormer and chimney."
+    },
+    {
+      "url": "https://capturingcambridge.org/newnham/grantchester-street/36-grantchester-street/",
+      "description": "The Museum of Cambridge records permission in July 1913 for six houses and a shop. This count agrees with the addresses visible at the south end of the terrace. The historical account predates Clark & Son."
+    },
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/jI3HHf8TW0qMRquoYCWeug.pdf#page=1",
+      "description": "Cheffins brochure for Inglewood at No. 34. The undated cover photograph shows the adjacent house numbers 32 and 34, individual leaded fanlights, stone arches, pale blue and black doors and the shop at the south end."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/ieDecisionDetails.aspx?Id=3862",
+      "description": "Decision approving the changes at No. 24 in April 2016. The report gives dimensions for the garden room and its zinc-clad upper extension."
+    }
+  ],
+  "issues": [
+    "The original frontage was flat and set forward of the attached row, with a separate roof. The photographs and planning report identify it as the sixth red brick house with a projecting bay and garden rail. The private house remains closed.",
+    "The street appraisal calls the row Nos. 24–32. The 1913 permission records six houses and a shop. No. 24 is the end house in the 2016 report, while the door numbers 32 and 34 are legible beside the shop in the photograph of Inglewood.",
+    "The roof shape follows the council report and the 2022 Environment Agency 1 m composite. The 2016 dimensions give an approximate raised rear dormer, garden room and short side addition. Window subdivisions, materials inside the light well and exact return pitches are inferred. No free-standing garden building could be separated with confidence.",
+    "The tree between the modern houses and Lammas Field follows the 2022 crown height and the large robinias recorded in the street appraisal. Its trunk is estimated within the garden. The roof and tree survey runs about 6 m south of the street map."
+  ]
+}

@@ -1,6 +1,7 @@
 import type { Feature, Vec2 } from '../../../geo'
 import { foundationLevel } from '../../foundations'
 import { rigid, terrain, type Kit } from '../../kit'
+import { endWing, fanlight, skylights, streetTrees } from '../grantchesterEnds'
 import {
   archRing,
   door,
@@ -24,7 +25,7 @@ import { cantedBay } from '../newnhamBays'
 import type { Place } from '../placePainters'
 import { along, gardenWall } from '../placeParts'
 import { thicket } from '../ruralParts'
-import { depth, houses, type House } from './plans/grantchesterBays'
+import { depth, gate as gardenGate, houses, type House } from './plans/grantchesterBays'
 
 // The gable behind Clark & Son and the Edwardian row above the garden walls.
 // 2018 for the arches, pots and the single narrow sashes above the doors.
@@ -34,9 +35,9 @@ import { depth, houses, type House } from './plans/grantchesterBays'
 const iron = '#2d2a29',
   gault = coat('gault:#d6bc86:#bdac8c:.72'),
   slate = coat('slate:#41454f')
-const masonry = ['#9a5544', '#a65c44', '#97513e', '#a45340', '#a35641']
-const sandstone = ['#ddc49d', '#dcc395', '#cdb18a', '#d9be96', '#d8be96']
-const joinery = ['#4f3934', '#744138', '#333632', '#2c3935', '#90ad9d']
+const masonry = ['#9b4f3d', '#9a5544', '#a65c44', '#97513e', '#ad6049', '#b76a4b']
+const sandstone = ['#dbbd8d', '#ddc49d', '#dcc395', '#cdb18a', '#e5cda6', '#e9d1aa']
+const joinery = ['#495345', '#4f3934', '#744138', '#333632', '#252d2e', '#afc7c2']
 
 // A carved flower on each keystone. Exact petal shapes are estimates
 // from the different reliefs visible either side of the party line.
@@ -60,7 +61,7 @@ function arch(k: Kit, o: Opening, stone: string, i: number) {
 }
 
 function street(k: Kit, s: Site, h: House, y: number, eaves: number, run: number) {
-  const { i, width: w, line, door: x } = h
+  const { i, number, width: w, line, door: x } = h
   const brick = coat('brick:' + masonry[i] + ':#bfa383:.54')
   const stone = sandstone[i]
   const gate = { ...opening(x, 1.043, y + 0.088, y + 2.833, 0.364, stone), round: true }
@@ -69,12 +70,13 @@ function street(k: Kit, s: Site, h: House, y: number, eaves: number, run: number
     arch(k, gate, stone, i)
     door(k, gate, {
       paint: joinery[i],
-      frame: i === 3 ? iron : '#f4ebdd',
+      frame: number === 32 ? iron : '#f4ebdd',
       over: 0.635,
-      kind: i === 0 || i === 4 ? 'panels' : 'glazed',
-      glass: room(i + 8),
+      kind: number === 24 || number === 34 ? 'panels' : 'glazed',
+      glass: number >= 32 ? 'glass:#788990' : room(i + 8),
     })
-    sash(k, upper, { lights: 1, glass: room(i + 4), blind: i === 2 ? 0.483 : undefined })
+    if (number >= 32) fanlight(k, gate, number)
+    sash(k, upper, { lights: 1, glass: room(i + 4), blind: number === 30 ? 0.483 : undefined })
     sill(k, upper, '#c2b6a7', 0.061, 0.081, 0.028)
     lintel(k, upper, stone, 0.218, 0.062, 0.01)
     // The darker header course and square corbels show through under the gutter.
@@ -84,14 +86,14 @@ function street(k: Kit, s: Site, h: House, y: number, eaves: number, run: number
       const u = ((j + 0.5) * w) / n
       if (u < line[0][0] || u > line[3][0]) k.box(u, eaves - 0.189, 0.027, 0.088, 0.115, 0.084, masonry[i])
     }
-    if (i === 0 || i === 2 || i === 4) pipe(k, w - 0.074, y, eaves - 0.134, 0.073, iron, 0.041)
+    if (i % 2 === 1) pipe(k, w - 0.074, y, eaves - 0.134, 0.073, iron, 0.041)
   })
   cantedBay(k, s, line, {
     head: eaves - 0.23,
     rise: 1.052,
     run,
     stone,
-    seed: 5 * i,
+    seed: 5 * (i + 1),
     brick: 'brick:' + masonry[i],
     crest: '#98624c',
     windows: [
@@ -102,9 +104,9 @@ function street(k: Kit, s: Site, h: House, y: number, eaves: number, run: number
 }
 
 function roofs(k: Kit, s: Site, h: House, y: number) {
-  const { width: w, i } = h
+  const { width: w, i, number } = h
   const eaves = y + 6.391,
-    peak = y + (i === 0 ? 8.821 : 8.427)
+    peak = y + 8.427
   const half = depth / 2
   street(k, s, h, y, eaves, (0.822 * half) / (peak - eaves))
   const cover = {
@@ -125,10 +127,10 @@ function roofs(k: Kit, s: Site, h: House, y: number) {
     [depth, eaves],
   ]
   const bands: Bands = [[12, gault]]
-  if (i === 0) wall(k, s, [0, -depth], [0, 0], { tops: gable, bands })
-  if (i === 0 || i === 4)
-    wall(k, s, [w, 0], [w, -depth], { tops: gable, bands, base: i === 0 ? eaves - 0.38 : undefined })
-  if (i === 4) {
+  if (number === 24) wall(k, s, [0, -depth], [0, 0], { tops: gable, bands })
+  if (number === 34) {
+    wall(k, s, [w, 0], [w, -depth], { tops: gable, bands })
+    skylights(k, eaves, cover.rise / half)
     // The lighter gable has a narrow red return and a projecting chimney
     // breast which continues in buff brick below the dark neck of the stack.
     k.at(w, 0, 0, Math.PI / 2, () => {
@@ -138,15 +140,15 @@ function roofs(k: Kit, s: Site, h: House, y: number) {
       k.box(half + 0.204, peak + 1.027, 0.133, 0.659, 0.115, 0.337, 'brick:#8c4635')
     })
   }
-  if (i === 0 || i === 2 || i === 4)
+  if (number === 24 || i % 2 === 1)
     stack(k, {
-      x: i === 0 ? 0.357 : i === 2 ? w : w - 0.302,
+      x: number === 24 ? 0.357 : number === 34 ? w - 0.302 : w,
       z: -half,
       wide: 0.623,
       long: 1.439,
       low: peak - 0.706,
-      top: peak + (i === 4 ? 1.419 : 1.266),
-      pots: i === 4 ? 4 : 5,
+      top: peak + (number === 34 ? 1.772 : 1.266),
+      pots: number === 34 ? 4 : 5,
       brick: coat('brick:' + masonry[i]),
       clay: '#914c37',
     })
@@ -156,11 +158,15 @@ function roofs(k: Kit, s: Site, h: House, y: number) {
 // survey resolves the lower pitches and the garden end of each wing.
 // https://democracy.cambridge.gov.uk/documents/s33957/160025FUL%20-%20Report.pdf
 function returns(k: Kit, s: Site, h: House, y: number) {
-  const { width: w, l, r, rear, i } = h
+  const { width: w, l, r, rear, number } = h
   const bands: Bands = [[10, gault]]
   wall(k, s, [w, -depth], [0, -depth], { tops: y + 6.391, bands })
+  if (number === 24) {
+    endWing(k, s, h, y)
+    return
+  }
   const eaves = y + 5.413,
-    high = y + (i === 0 ? 7.417 : 6.774)
+    high = y + 6.774
   const middle = (l + r) / 2
   const tops: Vec2[] = [
     [0, eaves],
@@ -201,13 +207,14 @@ const draw = (house: House) => (k: Kit, site: Feature) => {
       const base = s.grade(s.width / 2, 0.083)
       roofs(k, s, house, base)
       returns(k, s, house, base)
+      if (house.number === 34) streetTrees(k, base)
       const x = house.door
       terrain(k, () =>
         k.convexGround(
           [
             [x - 0.565, 0],
-            [x - 0.565, 1.312],
-            [x + 0.565, 1.312],
+            [x - 0.565, house.path],
+            [x + 0.565, house.path],
             [x + 0.565, 0],
           ],
           0.014,
@@ -221,7 +228,12 @@ const draw = (house: House) => (k: Kit, site: Feature) => {
 export default {
   homes: Object.fromEntries(houses.map((h) => [h.id, draw(h)])),
   *paint(k) {
-    for (const { rail, i } of houses) {
+    along(k, gardenGate, 0.124, (w, j) => {
+      k.box(0, 0.491, 0, 0.018, 0.84, 0.018, iron)
+      for (const y of [0.095, 0.312, 0.829]) k.box(0, y, 0, w, 0.029, 0.029, iron)
+      if (!(j % 2)) k.box(0, 0.859, 0, 0.066, 0.066, 0.021, iron, 0, 0, Math.PI / 4)
+    })
+    for (const { rail, number } of houses) {
       gardenWall(k, rail, 0.261, 'brick:#93523e', 'stone:#b6987d', 0.164)
       along(k, rail, 0.127, (w, j) => {
         k.box(0, 0.604, 0, 0.019, 0.572, 0.019, iron)
@@ -229,9 +241,9 @@ export default {
         k.box(0, 0.431, 0, w, 0.026, 0.026, iron)
         if (j % 3 === 0) k.box(0, 0.888, 0, 0.045, 0.065, 0.021, iron, 0, 0, Math.PI / 4)
       })
-      if (i === 2 || i === 4) {
+      if (number === 30 || number === 32 || number === 34) {
         const inner = rail.slice(0, 2).map(([x, z]): Vec2 => [x + 0.172, z])
-        thicket(k, inner, 0.312, i === 2 ? 1.624 : 1.172, {
+        thicket(k, inner, 0.312, number === 32 ? 2.256 : number === 30 ? 1.624 : 1.172, {
           core: ['#637f43', '#71864a'],
           tints: ['#a4b866', '#96b55a', '#738c4b'],
           sprays: 57,
