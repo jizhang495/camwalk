@@ -191,6 +191,61 @@ export function slope(
   if (straw) roll(eave, right)
 }
 
+export function ridge(
+  k: Kit,
+  left: number,
+  right: number,
+  low: Vec2,
+  high: Vec2,
+  stackX: number,
+  spars: boolean
+) {
+  const [y, z] = high
+  const angle = Math.atan2(y - low[0], low[1] - z)
+  const lip = (u: number, v: number, t = 0.112): P3 => [
+    u,
+    y - v * Math.sin(angle) + t * Math.cos(angle),
+    z + v * Math.cos(angle) + t * Math.sin(angle),
+  ]
+  const top = 'thatch:#665a4c'
+  const [x, h, d] = lip((left + right) / 2, 0.39, 0.037)
+  k.box(x, h, d, right - left, 0.14, 0.78, '#463c32', angle)
+  sheet(k, [lip(left, 0.78), lip(right, 0.78), lip(right, 0), lip(left, 0)], top)
+  const arr = [-1, -0.83, -0.52, 0, 0.52, 0.83, 1]
+  for (let i = 1; i < arr.length; i++) {
+    const a = arr[i - 1],
+      b = arr[i]
+    const v = (t: number) => 0.78 + 0.56 * Math.sqrt(1 - t * t)
+    const points: Vec2[] = [
+      [stackX + a, v(a)],
+      [stackX + b, v(b)],
+      [stackX, 0.78],
+    ]
+    k.tri(lip(...points[0]), lip(...points[1]), lip(...points[2]), top, points)
+    sheet(
+      k,
+      [lip(stackX + a, v(a), 0), lip(stackX + b, v(b), 0), lip(stackX + b, v(b)), lip(stackX + a, v(a))],
+      '#453c32'
+    )
+  }
+  if (spars) {
+    const n = Math.round((right - left) / 0.49)
+    for (let i = 0; i < n; i++) {
+      const mid = left + ((i + 0.5) * (right - left)) / n
+      for (const dir of [-1, 1]) {
+        const t = 0.13 + dir * 0.006
+        const a = mid - dir * 0.21,
+          b = mid + dir * 0.21
+        sheet(
+          k,
+          [lip(a, 0.62, t), lip(a + 0.028, 0.62, t), lip(b + 0.028, 0.105, t), lip(b, 0.105, t)],
+          '#ab997d'
+        )
+      }
+    }
+  }
+}
+
 export function run(k: Kit, a: Vec2, b: Vec2, paint: (w: number) => void) {
   const dx = b[0] - a[0],
     dz = b[1] - a[1]

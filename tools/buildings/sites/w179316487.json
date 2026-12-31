@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "The White Cottage",
+      "address": "67 High Street, Grantchester",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1127789",
+      "windows": "Four upper horizontal sliding sashes below the rolled straw edge. The three lower windows have cream shutters. An open timber porch surrounds the front door."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6472385",
+      "photographer": "John Sutton",
+      "date": "2020-05-13",
+      "description": "Looking north along High Street. The end stack has two pale pots, a white gable and a tall clipped corner. The low roadside planting turns at the white pickets. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6277567",
+      "photographer": "John Sutton",
+      "date": "2019-09-26",
+      "description": "South gable from beside Millers Cottages. The narrow end light falls below a pale board. The taller hedge frames the left corner and flowers show above the pickets. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5002410",
+      "photographer": "N Chadwick",
+      "date": "2016-03-12",
+      "description": "Closer view of the garden elevation. Shows the lean-to, thin black plinth, shutters, horizontal sashes and tile porch. Crossed spars and a rounded skirt sit beneath the central chimney. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1127789",
+      "description": "Historic England lists the early eighteenth-century cottage, two storeys, three bays, longstraw thatch and grey brick ridge and end stacks."
+    }
+  ],
+  "issues": [
+    "The previous single-storey brick model retained the line of the boundary and a dark base. Five heavy sashes and the shallow hipped roof hid the upper storey and porch. The photographs locate the upper lights, the shuttered lower windows and the two different stacks.",
+    "The camera facing the porch uses the 2016 view with less foliage. The return is matched to September 2019 and checked against May 2020. Hedge depths and garden flowers are estimates. Temporary sheeting in the background was excluded.",
+    "The 2022 Environment Agency composite supports a lower rear wing and a steep main roof. The roof profile, outbuildings beyond the visible gable, rear windows and planting are estimates. The porch has separate solid posts. The house and gate remain closed."
+  ]
+}
