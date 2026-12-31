@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "accessible",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "Chesterton Working Men's Club",
+      "address": "172 High Street, Chesterton, Cambridge, CB4 1NS",
+      "source": "https://www.greatercambridgeplanning.org/media/5zpfllyt/chesterton-ferry-lane-conservation-area-appraisal-final-may-2022.pdf#page=26",
+      "windows": "The 2022 conservation area appraisal, paragraph 4.4.52, identifies the former Wesleyan chapel and the loss of its original glazing. The rendered gable carries four blocked pointed openings and a surviving date tablet."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://camra.org.uk/pubs/chesterton-working-mens-club-cambridge-199050",
+      "description": "CAMRA, exterior and bar photographs published 9 June 2025. The first shows the grey render, white CWMC letters on black panels and stepped entrance. The third shows a short wood counter, one hand pull and four taps on a common rail. Capture dates are unreported."
+    },
+    {
+      "url": "https://pubs.cambridge-camra.org.uk/viewnode.php?id=260472",
+      "description": "Cambridge and District CAMRA confirms that non-members are welcome, describes the games in the front room and distinguishes the function room at the rear."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/135762171",
+      "description": "The mapped building carries the club name and address but has just four corners. The door is centred on the High Street gable from the exterior photograph."
+    }
+  ],
+  "issues": [
+    "The previous model had a gable close to the measured height, but showed bare brown brick, three wide glazed windows and a grass verge. The Environment Agency TL4555 surface and terrain models guide the roof height. The tablet, metal aircraft and entrance fittings follow the CAMRA exterior. The two shallow nosings are reduced to keep access level. The temporary reopening banner is omitted.",
+    "CAMRA lists CWMC Community. Its local and national listings welcome non-members. The national club notice allows for members-only bar service. Only the front games room is open in game. The function hall and staff side of the bar are closed. Service eligibility and opening hours are unconfirmed.",
+    "The bar photograph supports the shutter, pumps, mirrors and bottle shelves. Its position within the room, ceiling line and arrangement of games and furniture are inferred. Rear walls and side details are estimates."
+  ]
+}

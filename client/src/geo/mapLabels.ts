@@ -203,6 +203,7 @@ const overrides: Record<string, Category> = {
   'The Green Dragon': 'Food',
   'St Laurence’s Catholic Church': 'Sights',
   'The Golden Hind': 'Food',
+  "Chesterton Working Men's Club": 'Food',
   "Hickory's Smokehouse": 'Food',
   'Arbury Road Baptist Church': 'Sights',
   'Parish Church of the Good Shepherd': 'Sights',
