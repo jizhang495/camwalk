@@ -1,0 +1,38 @@
+{
+  "frontages": [
+    {
+      "name": "160 Gilbert Road",
+      "address": "160 Gilbert Road, Cambridge CB4 3PB",
+      "source": "https://www.openstreetmap.org/way/164013958",
+      "windows": "The 16 December 2026 mapped outline spans about 8.5 m along the frontage. East half of the pair with 162. The small step at the rear rises to a second roof, then a much lower wing runs along the east side. A tall bay overlooks the front wall."
+    },
+    {
+      "name": "160 Gilbert Road roof profile",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The 90th percentile of 105 last returns above terrain inside the footprint is 7.3 m in the Environment Agency 1 m composite of 2022. The model places the ridge at 7.96 m. The estimate allows for the slopes and adjoining roofline."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7000154",
+      "photographer": "David Howard",
+      "date": "2021-10-24",
+      "description": "Street comparison at 207–209 on the other side of Gilbert Road. A shared tiled hip covers a red brick pair with canted bays, pale aprons and high transoms."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/2855617",
+      "photographer": "David Purchase",
+      "date": "2012-03-14",
+      "description": "Earlier view of Gilbert Road for comparison. White casements, dark hipped roofs, front walls and drive openings either side of the iron ventilator."
+    }
+  ],
+  "issues": [
+    "The photographs show nearby houses. Door positions, bay shape, wall finishes and garden boundaries are estimates. Rear openings and later alterations remain uncertain. Private interior remains closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

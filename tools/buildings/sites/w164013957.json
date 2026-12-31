@@ -1,0 +1,38 @@
+{
+  "frontages": [
+    {
+      "name": "170 Gilbert Road",
+      "address": "170 Gilbert Road, Cambridge CB4 3PB",
+      "source": "https://www.openstreetmap.org/way/164013957",
+      "windows": "The 16 December 2026 mapped outline spans about 7.7 m along the frontage. The front of the detached house east of the gabled pair has a red brick upper wall and a tall bay. Low returns continue over the stepped rear footprint."
+    },
+    {
+      "name": "170 Gilbert Road roof profile",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The 90th percentile of 88 last returns above terrain inside the footprint is 7.3 m in the Environment Agency 1 m composite of 2022. The model places the ridge at 7.44 m. The estimate allows for the slopes and adjoining roofline."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6559209",
+      "photographer": "John Sutton",
+      "date": "2020-08-04",
+      "description": "Looking west at the houses around the yellow ventilator. Two shared stacks, dark-edged pale gables, tiled hips and a run of paved drives behind the grass."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/2855617",
+      "photographer": "David Purchase",
+      "date": "2012-03-14",
+      "description": "Earlier view of Gilbert Road for comparison. White casements, dark hipped roofs, front walls and drive openings either side of the iron ventilator."
+    }
+  ],
+  "issues": [
+    "The oblique photographs leave the house boundaries, exact opening sizes, planting and rear elevations uncertain. Private interiors remain closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

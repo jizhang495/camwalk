@@ -1,0 +1,38 @@
+{
+  "frontages": [
+    {
+      "name": "176 Gilbert Road",
+      "address": "176 Gilbert Road, Cambridge CB4 3PB",
+      "source": "https://www.openstreetmap.org/way/164013967",
+      "windows": "The 16 December 2026 mapped outline spans about 7.1 m along the frontage. East half of the pale pair. The banded stack rises above the join with 178. The broad main hip descends to lower garden rooms, with a pale front wall and gravel entrance."
+    },
+    {
+      "name": "176 Gilbert Road roof profile",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The 90th percentile of 97 last returns above terrain inside the footprint is 8.1 m in the Environment Agency 1 m composite of 2022. The model places the ridge at 8.41 m. The estimate allows for the slopes and adjoining roofline."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6506338",
+      "photographer": "Tiger",
+      "date": "2020-06-13",
+      "description": "Oblique detail behind the iron ventilator. The white gables sit beneath dark verges. A banded pale stack has four visible pots."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6559209",
+      "photographer": "John Sutton",
+      "date": "2020-08-04",
+      "description": "Looking west at the houses around the yellow ventilator. Two shared stacks, dark-edged pale gables, tiled hips and a run of paved drives behind the grass."
+    }
+  ],
+  "issues": [
+    "The oblique photographs leave the house boundaries, exact opening sizes, planting and rear elevations uncertain. Private interiors remain closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

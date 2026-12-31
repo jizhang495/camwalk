@@ -1,0 +1,35 @@
+{
+  "frontages": [
+    {
+      "name": "Colwyn Close bungalow terrace",
+      "address": "8–14 Colwyn Close, Cambridge",
+      "source": "https://www.openstreetmap.org/way/126246119",
+      "windows": "The mapped outline from 16 December 2026 spans about 41.7 m along the path. One low tiled roof covers four west-facing homes, each with pale brick, broad white casements and a glazed porch."
+    },
+    {
+      "name": "Colwyn Close bungalow terrace roof profile",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The 90th percentile of 312 last returns above terrain inside the footprint is 3.8 m in the Environment Agency 1 m composite of 2022. The model places the ridge at 3.95 m. The low crest runs along the long frontage beside the path."
+    },
+    {
+      "name": "Colwyn Close address plan",
+      "source": "https://democracy.cambridge.gov.uk/documents/s4052/Colwyn%20Close%20Tree%20Report%203.pdf#page=21",
+      "windows": "Cambridge City Council, 2003, page 21. The even-numbered homes 8–14 face the pedestrian court opposite 7–13."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/xfnrP-ePUKEGHkydjjNIuLF7Xu4/Brochure/%5B0%5D/P8XzTsY8I0mBjRIGkdt4pQ.pdf#page=1",
+      "description": "Redmayne Arnold & Harris particulars for 14 Colwyn Close, undated. Low tiled roof, pale stock wall, broad white casement and glazed porch."
+    }
+  ],
+  "issues": [
+    "The 2003 site plan supports four addresses but leaves the individual window and door positions uncertain. The bays and porch spacing extend the appearance at 14 across the rest of the terrace. Private interiors remain closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}
