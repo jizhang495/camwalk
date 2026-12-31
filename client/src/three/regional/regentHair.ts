@@ -1,6 +1,8 @@
-import { panel } from '../../blocks/botolphMasonry'
-import { counter, lining, shelves } from '../../blocks/displayJoinery'
-import type { Kit } from '../../kit'
+import { panel } from '../blocks/botolphMasonry'
+import { counter, lining } from '../blocks/displayJoinery'
+import type { Kit } from '../kit'
+import { bead, cup, shelves } from './shopProps'
+import { taper } from './millSpiceWindows'
 
 const brass = 'metal:#b99655'
 const steel = 'metal:#aaa7a2'
@@ -10,12 +12,12 @@ const walnut = '#61463a'
 const haircare = [cream, '#bd9246', '#357071', '#713554', '#dea2a0']
 
 // Retail bottles, with labels facing out from the shelf.
-function bottles(k: Kit, count: number) {
+export function bottles(k: Kit, count: number) {
   for (let i = 0; i < count; i++) {
     const x = (i - (count - 1) / 2) * 0.107
     const h = 0.151 + (Math.floor(i / 2) % 3) * 0.037
-    k.cyl(x, h / 2, 0, 0.041, 0.044, h, haircare[Math.floor(i / 2) % haircare.length], 7)
-    k.cyl(x, h + 0.02, 0, 0.022, 0.024, 0.04, dark, 6)
+    taper(k, x, h / 2, 0, 0.041, 0.044, h, haircare[Math.floor(i / 2) % haircare.length])
+    panel(k, x, h + 0.02, 0.022, 0.044, 0.04, dark)
     panel(k, x, h * 0.57, 0.045, 0.049, 0.058, '#ddd1b4')
   }
 }
@@ -33,8 +35,8 @@ function styling(k: Kit, barber: boolean) {
   k.at(-0.37, 0.886, 0.216, 0, () => bottles(k, 4))
   // Hydraulic chair, adjustable headrest and a projecting foot bar.
   k.at(0, 0, 1.066, barber ? 0.41 : -0.32, () => {
-    k.cyl(0, 0.037, 0, 0.233, 0.336, 0.074, metal, 10)
-    k.cyl(0, 0.269, 0, 0.063, 0.074, 0.394, metal, 8)
+    cup(k, 0, 0.037, 0, 0.233, 0.336, 0.074, metal, 8)
+    cup(k, 0, 0.269, 0, 0.063, 0.074, 0.394, metal)
     k.box(0, 0.528, 0, 0.621, 0.138, 0.546, fabric)
     k.box(0, 0.814, 0.232, 0.593, 0.508, 0.129, fabric, 0.13)
     for (const s of [-1, 1]) {
@@ -119,12 +121,12 @@ export function dukels(k: Kit, w: number) {
         const height = i === 0 ? 0.43 : 0.124
         k.box(i * 0.609, 0.912 + height / 2, 0, 0.433, height, 0.398, '#dbc6b4')
         k.at(i * 0.609, 0.912 + height, 0, -i * 0.32, () => {
-          k.cyl(0, 0.093, 0, 0.055, 0.157, 0.186, cream, 10)
+          cup(k, 0, 0.093, 0, 0.055, 0.157, 0.186, cream, 8)
           k.ball(0, 0.279, 0.015, 0.112, 0.153, 0.122, cream)
           k.ball(0, 0.378, -0.015, 0.137, 0.107, 0.142, hair)
-          k.ball(0, 0.244, -0.092, 0.153, 0.195, 0.089, hair)
+          bead(k, 0, 0.244, -0.092, 0.153, 0.195, 0.089, hair)
           for (const side of [-1, 1])
-            k.ball(0.109 * side, 0.244, 0.007, 0.057, i === 0 ? 0.128 : 0.187, 0.091, hair)
+            bead(k, 0.109 * side, 0.244, 0.007, 0.057, i === 0 ? 0.128 : 0.187, 0.091, hair)
         })
       }
     })

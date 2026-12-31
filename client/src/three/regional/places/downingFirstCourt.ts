@@ -23,8 +23,9 @@ import { along, cycleStand, hedge, pave, sheet, shrub } from '../placeParts'
 import { flags, floor, quilt, type Spot } from '../regentRoad'
 import { roadSection } from '../roadSection'
 import { strip } from '../ruralParts'
-import { harveyJones } from './harveyJones'
-import { cancerResearch } from './parkersCharity'
+import { harveyJones } from '../harveyJones'
+import { jamb } from '../millPanels'
+import { cancerResearch } from '../parkersCharity'
 import plan, { benches, boundary, court, gate, piers, seats, shelter } from './plans/downingFirstCourt'
 
 // First Court of Downing College, the gates on Regent Street, the East Lodge garden
@@ -500,7 +501,8 @@ function shops(k: Kit, w: number, lift: number, floors: Vec2[], eaves: number, p
     // Pale corbel below narrow ribs of brick
     k.box(x, up(3.74), 0.16, half * 2 + 0.06, 0.92, 0.36, sill)
     for (let j = 0; j < (i % n ? 4 : 2); j++)
-      k.box(
+      jamb(
+        k,
         x + (j - (i % n ? 1.5 : 0.5)) * 0.22,
         (up(4.2) + eaves) / 2,
         0.08,
@@ -558,7 +560,21 @@ function seamed(k: Kit, [l, r]: Vec2, [back, front]: Vec2, [eaves, ridge]: Vec2)
     const n = Math.round((r - l) / 1.2)
     for (let i = 0; i <= n; i++) {
       const x = l + ((r - l) * i) / n
-      k.rod(x, eaves + 0.02, z, x, ridge + 0.02, mid, 0.025, sheetMetal, 4)
+      // Fold the sheet up to the seam and close its end at the eaves.
+      for (const side of [-1, 1]) {
+        const u = x + side * 0.025
+        sheet(
+          k,
+          [
+            [u, eaves, z],
+            [x, eaves + 0.045, z],
+            [x, ridge + 0.045, mid],
+            [u, ridge, mid],
+          ],
+          sheetMetal
+        )
+      }
+      k.tri([x - 0.025, eaves, z], [x + 0.025, eaves, z], [x, eaves + 0.045, z], sheetMetal)
     }
   }
   k.rod(l, ridge + 0.03, mid, r, ridge + 0.03, mid, 0.07, lead, 6)

@@ -1,5 +1,7 @@
 import type { Kit } from '../kit'
 import { clothingRail } from '../trinityCases'
+import { bead, bistro as diningTable, cup, disc, shelves as stockShelves } from '../regional/shopProps'
+import { panel } from '../wallPanel'
 import { bistro, counter, lining, shelves } from './displayJoinery'
 import { mannequin } from './shopDisplays'
 import { spray } from './planting'
@@ -43,7 +45,7 @@ export function backBar(k: Kit, width: number, wood: string) {
       const tint = bottles[(j + r * 2) % bottles.length]
       k.box(x, y + h / 2, 0.034, 0.115, h, 0.114, tint)
       k.box(x, y + h + 0.05, 0.034, 0.044, 0.1, 0.044, tint)
-      k.box(x, y + 0.09, 0.094, 0.083, 0.076, 0.006, j % 3 ? cream : brass)
+      panel(k, x, y + 0.09, 0.094, 0.083, 0.076, j % 3 ? cream : brass)
     }
   }
 }
@@ -61,18 +63,18 @@ export function novi(k: Kit) {
   k.box(-0.4, 0.958, 0.116, 6.19, 0.092, 0.56, oak)
   for (let i = 0; i < 7; i++) {
     const x = -3.06 + i * 0.891
-    k.cyl(x, 0.35, -0.45, 0.043, 0.043, 0.7, ink, 6)
+    cup(k, x, 0.35, -0.45, 0.043, 0.043, 0.7, ink, 6)
     k.cyl(x, 0.702, -0.45, 0.176, 0.176, 0.052, '#50392c', 10)
-    k.cyl(x, 0.026, -0.45, 0.151, 0.176, 0.052, ink, 8)
+    cup(k, x, 0.026, -0.45, 0.151, 0.176, 0.052, ink, 8)
     if (i % 2) {
-      k.cyl(x, 1.075, 0.01, 0.043, 0.036, 0.142, i === 3 ? '#caaa56' : '#cb6f3b', 8)
+      cup(k, x, 1.075, 0.01, 0.043, 0.036, 0.142, i === 3 ? '#caaa56' : '#cb6f3b', 8)
       k.cyl(x + 0.031, 1.144, 0.01, 0.041, 0.041, 0.012, '#92a359', 8, Math.PI / 2)
     }
   }
   k.at(2.1, 0, -4.73, 0, () => backBar(k, 3.6, ink))
   k.at(2, 0, -3.27, 0, () => counter(k, 4.2, '#704630', 'honedStone:#f4ead8'))
   for (const x of [0.51, 1.1, 1.69]) {
-    k.cyl(x, 1.135, -3.2, 0.021, 0.021, 0.39, brass, 6)
+    cup(k, x, 1.135, -3.2, 0.021, 0.021, 0.39, brass, 6)
     k.box(x, 1.316, -3.14, 0.036, 0.048, 0.18, brass)
   }
   // Brass-edged mirror and planters on the communal side of the room.
@@ -80,7 +82,7 @@ export function novi(k: Kit) {
   k.cyl(-2.41, 1.91, -4.852, 0.742, 0.742, 0.028, 'metal:#7b9297', 20, Math.PI / 2)
   k.box(-2.41, 1.041, -4.768, 3.43, 0.069, 0.428, oak)
   for (const s of [-1, 1]) {
-    k.cyl(-2.41 + s * 1.158, 1.217, -4.718, 0.162, 0.11, 0.285, '#a46144', 8)
+    cup(k, -2.41 + s * 1.158, 1.217, -4.718, 0.162, 0.11, 0.285, '#a46144', 8)
     spray(k, -2.41 + s * 1.158, 1.337, -4.718, 0.313)
   }
   k.box(-2.41, 0.74, -2.67, 2.98, 0.08, 0.87, oak)
@@ -198,7 +200,7 @@ export function tiffinTruck(k: Kit) {
   k.box(-1.74, 1.54, -2.99, 1.86, 0.077, 0.07, brass)
   for (const x of [-2.31, -1.16]) {
     k.cyl(x, 1.471, -2.98, 0.148, 0.148, 0.062, ink, 10, Math.PI / 2)
-    k.cyl(x, 1.471, -2.943, 0.068, 0.068, 0.018, cream, 10, Math.PI / 2)
+    disc(k, x, 1.471, -2.945, 0.068, cream, 10)
   }
   for (let j = 0; j < 5; j++)
     k.box(-2.427 + j * 0.227, 1.81, -2.986, 0.132, 0.132, 0.018, j % 2 ? '#d96136' : cream, 0, 0, Math.PI / 4)
@@ -213,7 +215,7 @@ export function tiffinTruck(k: Kit) {
       const h = 0.198 + ((row + j) % 3) * 0.04
       k.box(x, y + 0.027 + h / 2, -2.957, 0.157, h, 0.147, spices[(row + j) % 4])
       k.box(x, y + 0.045 + h, -2.957, 0.163, 0.036, 0.153, steel)
-      k.box(x, y + 0.139, -2.88, 0.114, 0.057, 0.01, cream)
+      panel(k, x, y + 0.139, -2.88, 0.114, 0.057, cream)
     }
   }
   for (const s of [-1, 1])
@@ -230,19 +232,19 @@ export function tiffinTruck(k: Kit) {
     })
   const tiffin = (x: number, y: number, z: number) => {
     for (let j = 0; j < 3; j++) {
-      k.cyl(x, y + 0.038 + j * 0.076, z, 0.093, 0.087, 0.076, steel, 10)
-      k.cyl(x, y + 0.073 + j * 0.076, z, 0.096, 0.096, 0.006, ink, 10)
+      cup(k, x, y + 0.035 + j * 0.076, z, 0.093, 0.087, 0.07, steel, 8)
+      cup(k, x, y + 0.073 + j * 0.076, z, 0.096, 0.096, 0.006, ink, 8)
     }
     for (const s of [-1, 1]) k.box(x + s * 0.097, y + 0.142, z, 0.012, 0.284, 0.018, steel)
     k.box(x, y + 0.284, z, 0.206, 0.016, 0.023, ink)
   }
   for (const x of [-3.04, -2.72, -2.4, -1.33]) tiffin(x, 0.94, -2.11)
   for (const x of [-2.11, 2.61]) {
-    k.at(x, 0, -0.86, x * 0.059, () => bistro(k, oak, '#d59a3a'))
+    k.at(x, 0, -0.86, x * 0.059, () => diningTable(k, oak, '#d59a3a'))
     tiffin(x - 0.126, 0.75, -0.83)
     pendant(k, x, -0.86, 2.98, '#d45727')
   }
-  k.at(2.61, 0, -2.36, -0.16, () => bistro(k, oak, '#ca542c'))
+  k.at(2.61, 0, -2.36, -0.16, () => diningTable(k, oak, '#ca542c'))
 }
 
 // Low cakes and coffee equipment inside the café's single display window.
@@ -258,29 +260,31 @@ export function cafe24(k: Kit) {
   for (const [i, y] of [0.69, 0.96].entries()) {
     for (let j = 0; j < 4; j++) {
       const x = -1.268 + j * 0.417
-      k.cyl(x, y + 0.029, -0.619, 0.188, 0.16, 0.022, cream, 10)
+      cup(k, x, y + 0.029, -0.619, 0.188, 0.16, 0.022, cream, 8)
       const icing = [cherry, '#f5cf84', '#faf1d9', '#50291e'][(j + 2 * i) % 4]
-      k.cyl(x, y + 0.094, -0.619, 0.132, 0.132, 0.108, '#a35633', 10)
-      k.cyl(x, y + 0.151, -0.619, 0.134, 0.134, 0.024, icing, 10)
-      k.ball(x, y + 0.179, -0.619, 0.028, 0.022, 0.028, cherry)
+      cup(k, x, y + 0.0895, -0.619, 0.132, 0.132, 0.099, '#a35633', 8)
+      cup(k, x, y + 0.151, -0.619, 0.134, 0.134, 0.024, icing, 8)
+      bead(k, x, y + 0.179, -0.619, 0.028, 0.022, 0.028, cherry)
     }
   }
   k.box(-0.64, 1.353, -0.77, 0.31, 0.215, 0.022, '#47362a')
-  for (let i = 0; i < 3; i++) k.box(-0.64, 1.411 - i * 0.044, -0.754, 0.21 - i * 0.029, 0.018, 0.01, cream)
-  k.at(-1.789, 0, -2.41, Math.PI / 2, () => shelves(k, 2.36, '#604538', [cherry, cream, '#496563', '#b08143']))
+  for (let i = 0; i < 3; i++) panel(k, -0.64, 1.411 - i * 0.044, -0.754, 0.21 - i * 0.029, 0.018, cream)
+  k.at(-1.789, 0, -2.41, Math.PI / 2, () =>
+    stockShelves(k, 2.36, '#604538', [cherry, cream, '#496563', '#b08143'])
+  )
   k.box(-0.64, 1.187, -1.786, 0.56, 0.494, 0.721, steel)
-  for (const z of [-1.938, -1.644]) k.cyl(-0.62, 1.517, z, 0.116, 0.065, 0.166, '#573522', 8)
+  for (const z of [-1.938, -1.644]) cup(k, -0.62, 1.517, z, 0.116, 0.065, 0.166, '#573522', 8)
   // Narrow coffee bar along the opposite wall, with the passage between
   // it and the cake counter kept clear from the doorway.
   k.box(1.793, 0.975, -1.934, 0.435, 0.064, 1.943, oak)
   for (const z of [-1.452, -2.443]) {
     k.box(1.818, 0.472, z, 0.387, 0.944, 0.06, '#705145')
-    k.cyl(1.258, 0.334, z, 0.031, 0.033, 0.668, steel, 6)
+    cup(k, 1.258, 0.334, z, 0.031, 0.033, 0.668, steel, 6)
     k.cyl(1.258, 0.694, z, 0.157, 0.159, 0.069, cherry, 10)
-    k.cyl(1.258, 0.033, z, 0.131, 0.183, 0.066, steel, 8)
-    k.cyl(1.772, 1.021, z, 0.088, 0.071, 0.028, cream, 8)
-    k.cyl(1.772, 1.085, z, 0.061, 0.045, 0.101, cream, 8)
-    k.cyl(1.772, 1.137, z, 0.051, 0.051, 0.007, '#573522', 8)
+    cup(k, 1.258, 0.033, z, 0.131, 0.183, 0.066, steel, 8)
+    cup(k, 1.772, 1.021, z, 0.088, 0.071, 0.028, cream, 8)
+    cup(k, 1.772, 1.085, z, 0.061, 0.045, 0.101, cream, 8)
+    cup(k, 1.772, 1.137, z, 0.051, 0.051, 0.007, '#573522', 8)
   }
   k.at(1.998, 0, -1.913, -Math.PI / 2, () => {
     k.box(0, 1.876, 0, 1.853, 1.107, 0.066, oak)
@@ -299,7 +303,7 @@ export function cafe24(k: Kit) {
         { border: false, font: 'Georgia,serif', height: 0.88 }
       )
   })
-  k.at(0.76, 0, -3.81, 0.21, () => bistro(k, oak, cherry))
+  k.at(0.76, 0, -3.81, 0.21, () => diningTable(k, oak, cherry))
   pendant(k, -0.812, -0.78, 2.81, cherry)
 }
 
@@ -315,20 +319,21 @@ export function pizzaExpress(k: Kit) {
       for (let i = -12; i <= 12; i++) k.box(i * 0.193, 1.33, 0.06, 0.119, 2.66, 0.036, '#ce9b6a')
       for (const x of [-1.42, 0, 1.42]) {
         k.cyl(x, 1.648, 0.099, 0.477, 0.477, 0.041, amber, 16, Math.PI / 2)
-        k.cyl(x, 1.648, 0.126, 0.435, 0.435, 0.022, ink, 16, Math.PI / 2)
-        k.cyl(x, 1.648, 0.144, 0.414, 0.414, 0.015, 'metal:#85928f', 16, Math.PI / 2)
+        disc(k, x, 1.648, 0.123, 0.435, ink, 16)
+        disc(k, x, 1.648, 0.127, 0.414, 'metal:#85928f', 16)
       }
     })
   for (const x of [-1.762, 1.934]) {
     for (const z of [-0.757, -2.29]) {
       k.at(x, 0, z, x * 0.103, () => {
-        bistro(k, 'honedStone:#f3ebde', '#293e4f')
-        k.cyl(-0.074, 0.761, -0.048, 0.178, 0.162, 0.022, '#f5e8c9', 12)
-        k.cyl(-0.074, 0.782, -0.048, 0.155, 0.147, 0.024, '#d89042', 12)
+        diningTable(k, 'honedStone:#f3ebde', '#293e4f')
+        cup(k, -0.074, 0.761, -0.048, 0.178, 0.162, 0.022, '#f5e8c9', 12)
+        cup(k, -0.074, 0.784, -0.048, 0.155, 0.147, 0.024, '#d89042', 12)
         for (let i = 0; i < 5; i++)
-          k.cyl(
+          cup(
+            k,
             -0.074 + Math.sin(i * 1.26) * 0.091,
-            0.795,
+            0.799,
             -0.048 + Math.cos(i * 1.26) * 0.091,
             0.025,
             0.025,
@@ -336,7 +341,7 @@ export function pizzaExpress(k: Kit) {
             '#af3921',
             6
           )
-        k.cyl(0.199, 0.826, -0.119, 0.043, 0.036, 0.152, '#28698e', 8)
+        cup(k, 0.199, 0.826, -0.119, 0.043, 0.036, 0.152, '#28698e', 8)
       })
       pendant(k, x, z, 3, steel)
     }
@@ -362,7 +367,7 @@ export function arthurRank(k: Kit) {
   })
   k.box(-1.273, 0.226, -2.213, 1.76, 0.452, 0.54, oak)
   for (const x of [-1.688, -0.858]) clothingRail(k, x, -2.213, colours)
-  k.at(-0.643, 0, -4.12, 0, () => shelves(k, 3.37, '#efe1ca', colours))
+  k.at(-0.643, 0, -4.12, 0, () => stockShelves(k, 3.37, '#efe1ca', colours))
   k.at(1.87, 0, -2.72, -Math.PI / 2, () => counter(k, 1.97, '#428491', '#e5ddc9'))
   // The raised shelf carries smaller donations above the lamp and bowls.
   for (const x of [1.075, 2.205]) k.box(x, 1.268, -0.336, 0.036, 0.881, 0.042, brass)
@@ -371,18 +376,18 @@ export function arthurRank(k: Kit) {
     const h = 0.24 + ((j * 3) % 5) * 0.026,
       x = 1.159 + 0.066 * j
     k.box(x, 1.735 + h / 2, -0.112, 0.062, h, 0.192, colours[j])
-    k.box(x, 1.735 + h * 0.739, -0.012, 0.051, 0.02, 0.011, cream)
+    panel(k, x, 1.735 + h * 0.739, -0.012, 0.051, 0.02, cream)
   }
   k.box(1.889, 1.972, -0.264, 0.463, 0.478, 0.052, brass)
   k.box(1.889, 1.972, -0.233, 0.413, 0.429, 0.018, cream)
-  k.box(1.889, 1.972, -0.22, 0.343, 0.347, 0.011, '#87a5b3')
-  k.box(1.889, 1.867, -0.21, 0.343, 0.137, 0.016, '#487571')
-  k.cyl(1.857, 2.046, -0.205, 0.052, 0.052, 0.021, '#f5cf84', 10, Math.PI / 2)
-  k.cyl(1.676, 1.849, 0.015, 0.045, 0.092, 0.228, '#426a87', 10)
-  k.cyl(1.676, 1.993, 0.015, 0.057, 0.045, 0.067, cream, 10)
+  panel(k, 1.889, 1.972, -0.22, 0.343, 0.347, '#87a5b3')
+  panel(k, 1.889, 1.867, -0.21, 0.343, 0.137, '#487571')
+  disc(k, 1.857, 2.046, -0.215, 0.052, '#f5cf84', 10)
+  cup(k, 1.676, 1.849, 0.015, 0.045, 0.092, 0.228, '#426a87', 10)
+  cup(k, 1.676, 1.993, 0.015, 0.057, 0.045, 0.067, cream, 10)
   k.box(1.651, 0.414, -0.126, 1.23, 0.828, 0.74, '#8b6044')
-  k.cyl(1.905, 1.056, -0.182, 0.033, 0.132, 0.456, '#395d65', 8)
+  cup(k, 1.905, 1.056, -0.182, 0.033, 0.132, 0.456, '#395d65', 8)
   k.cyl(1.905, 1.366, -0.182, 0.167, 0.227, 0.245, amber, 10)
   for (let i = 0; i < 4; i++)
-    k.cyl(1.365, 0.867 + i * 0.063, -0.041, 0.164, 0.104, 0.079, i % 2 ? cream : '#426a87', 10)
+    cup(k, 1.365, 0.867 + i * 0.063, -0.041, 0.164, 0.104, 0.079, i % 2 ? cream : '#426a87', 8)
 }

@@ -1,9 +1,11 @@
 import type { Kit } from '../kit'
+import { oval, panel, strip } from './millPanels'
+import { bistro, cup } from './shopProps'
 import { bakes, espresso } from '../blocks/botolphCoffee'
-import { bistro, counter, lining } from '../blocks/displayJoinery'
-import { brassPendant, pubBar } from '../blocks/stAndrewBar'
+import { counter, lining } from '../blocks/displayJoinery'
+import { brassPendant } from '../blocks/stAndrewBar'
 import { framedPrint } from '../blocks/shopDisplays'
-import { manicure, menu, noodles, pedicure, polishRack } from './regentGableFittings'
+import { bar, manicure, menu, noodles, pedicure, polishRack } from './regentGableFittings'
 
 // Nos 72–92, even side. The existing fascias and their apertures set the
 // widths. Furniture spacing and lettering are estimated from the shop studies.
@@ -43,13 +45,13 @@ function hotpot(k: Kit, shared: boolean) {
       k.box(x, 0.458, z, 0.425, 0.06, 0.423, ink)
       k.box(x, 0.789, z + t * 0.188, 0.417, 0.233, 0.045, shared ? '#6f3e32' : ink, t * 0.109)
       if (shared) {
-        k.cyl(s * 0.453, 0.819, t * 0.238, 0.095, 0.05, 0.078, ivory, 8)
+        cup(k, s * 0.453, 0.819, t * 0.238, 0.095, 0.05, 0.078, ivory)
       } else {
         k.box(x, 0.787, t * 0.2, 0.246, 0.014, 0.246, ink)
-        k.cyl(x, 0.795, t * 0.2, 0.092, 0.092, 0.004, '#595050', 10)
+        cup(k, x, 0.795, t * 0.2, 0.092, 0.092, 0.004, '#595050', 7)
         if (s === t) {
-          k.cyl(x, 0.851, t * 0.2, 0.105, 0.086, 0.108, steel, 10)
-          k.cyl(x, 0.906, t * 0.2, 0.092, 0.092, 0.005, t > 0 ? '#bc5229' : '#dfbb69', 10)
+          cup(k, x, 0.851, t * 0.2, 0.105, 0.086, 0.108, steel, 7)
+          cup(k, x, 0.906, t * 0.2, 0.092, 0.092, 0.005, t > 0 ? '#bc5229' : '#dfbb69', 7)
         }
       }
     }
@@ -91,19 +93,18 @@ export function china72(k: Kit) {
     k.box(0.29, 1.767, -6.133, 4.73, 1.493, 0.085, claret)
     for (const s of sides) k.box(0.29, 1.77 + s * 0.678, -6.084, 4.633, 0.035, 0.023, brass)
     for (let i = -6; i < 6; i++)
-      k.rod(
+      strip(
+        k,
         0.29 + i * 0.29,
         1.767 + 0.298 * Math.sin(i),
-        -6.054,
         0.29 + (i + 1) * 0.29,
         1.767 + 0.298 * Math.sin(i + 1),
         -6.054,
-        0.058,
-        brass,
-        6
+        0.116,
+        brass
       )
     for (const x of [-1.98, -0.914, 0.732])
-      for (let j = 0; j < 4; j++) k.cyl(x, 0.974 + j * 0.032, -5.155, 0.11, 0.064, 0.068, ivory, 8)
+      for (let j = 0; j < 4; j++) cup(k, x, 0.974 + j * 0.032, -5.155, 0.11, 0.064, 0.068, ivory)
   })
 }
 
@@ -120,14 +121,14 @@ function jewellery(k: Kit, watches: boolean) {
       k.box(x, y + 0.041, 0, 0.239, 0.05, 0.227, tone)
       if (watches) {
         k.box(x, y + 0.164, 0, 0.057, 0.196, 0.058, (i + j) % 2 ? ink : steel)
-        k.cyl(x, y + 0.164, 0.046, 0.055, 0.055, 0.036, brass, 10, quarter)
-        k.cyl(x, y + 0.164, 0.067, 0.044, 0.044, 0.008, j ? ivory : navy, 10, quarter)
+        oval(k, x, y + 0.164, 0.064, 0.11, 0.11, brass, 10)
+        oval(k, x, y + 0.164, 0.067, 0.088, 0.088, j ? ivory : navy, 10)
         k.box(x + 0.008, y + 0.178, 0.074, 0.006, 0.037, 0.006, j ? ink : ivory, 0, 0, -0.53)
       } else {
-        k.cyl(x, y + 0.141, 0, 0.106, 0.063, 0.15, tone, 8)
-        k.cyl(x, y + 0.255, 0, 0.05, 0.106, 0.078, tone, 8)
-        for (const s of sides) k.rod(x + s * 0.069, y + 0.259, 0.068, x, y + 0.149, 0.11, 0.007, brass, 5)
-        k.cyl(x, y + 0.135, 0.11, 0.023, 0.023, 0.014, brass, 8, quarter)
+        cup(k, x, y + 0.141, 0, 0.106, 0.063, 0.15, tone)
+        cup(k, x, y + 0.255, 0, 0.05, 0.106, 0.078, tone)
+        for (const s of sides) strip(k, x + s * 0.069, y + 0.259, x, y + 0.149, 0.112, 0.014, brass)
+        oval(k, x, y + 0.135, 0.117, 0.046, 0.046, brass, 8)
       }
     }
   }
@@ -159,8 +160,8 @@ export function topNails(k: Kit, w: number) {
   k.at(-w / 2 + 0.04, 0, -1.966, quarter, () => polishRack(k, 2.033, '#aa7662'))
   k.at(1.244, 0, -5.9, 0, () => polishRack(k, 1.865, '#aa7662'))
   for (const x of [-1.608, -0.526]) {
-    k.ball(x, 1.711, -5.845, 0.397, 0.489, 0.051, brass)
-    k.ball(x, 1.711, -5.806, 0.353, 0.442, 0.046, 'metal:#b2c4c4')
+    oval(k, x, 1.711, -5.794, 0.794, 0.978, brass, 18)
+    oval(k, x, 1.711, -5.783, 0.706, 0.884, 'metal:#b2c4c4', 18)
   }
 }
 
@@ -174,17 +175,17 @@ export function rougamo(k: Kit, w: number) {
     k.at(-1.669, 0, z, 0, () => {
       bistro(k, '#804829', '#be352b')
       k.at(-0.07, 0.75, -0.121, 0, () => noodles(k))
-      k.cyl(-0.101, 0.763, 0.129, 0.113, 0.098, 0.026, ivory, 10)
-      for (const s of sides) k.cyl(-0.101, 0.822 + s * 0.028, 0.129, 0.089, 0.089, 0.036, '#e7b46e', 10)
-      k.cyl(-0.101, 0.822, 0.129, 0.093, 0.093, 0.024, '#863d2a', 10)
+      cup(k, -0.101, 0.763, 0.129, 0.113, 0.098, 0.026, ivory)
+      for (const s of sides) cup(k, -0.101, 0.822 + s * 0.028, 0.129, 0.089, 0.089, 0.036, '#e7b46e')
+      cup(k, -0.101, 0.822, 0.129, 0.093, 0.093, 0.024, '#863d2a')
       brassPendant(k, ceiling, claret)
     })
   }
   k.at(0.681, 0, -4.321, 0, () => counter(k, 3.81, claret, '#593d2d'))
   k.at(0.516, 0, -5.37, 0, () => menu(k, 3.928, claret, 4))
   for (const x of [-0.744, -0.135, 0.472]) {
-    k.cyl(x, 1.069, -4.219, 0.065, 0.059, 0.258, '#8d3324', 8)
-    k.cyl(x, 1.23, -4.219, 0.031, 0.048, 0.064, '#f0c379', 8)
+    cup(k, x, 1.069, -4.219, 0.065, 0.059, 0.258, '#8d3324')
+    cup(k, x, 1.23, -4.219, 0.031, 0.048, 0.064, '#f0c379')
   }
 }
 
@@ -211,29 +212,32 @@ function banquette(k: Kit, run: number, lab: boolean) {
   const fabric = lab ? '#c4823f' : '#895735'
   k.box(0, 0.196, 0.29, run, 0.392, 0.554, ink)
   k.box(0, 0.432, 0.29, run, 0.08, 0.569, fabric)
-  const count = lab ? Math.round(run / 0.235) : 3
-  for (let i = 0; i < count; i++) {
-    const pitch = run / count
-    k.box(pitch * (i + 0.5 - count / 2), 0.77, 0.077, pitch - 0.011, 0.7, 0.108, fabric, -0.068)
+  if (lab) {
+    // Narrow vertical seams in the leather upholstery.
+    k.box(0, 0.77, 0.077, run, 0.7, 0.108, fabric)
+    const count = Math.round(run / 0.235)
+    for (let i = 1; i < count; i++) panel(k, run * (i / count - 0.5), 0.77, 0.133, 0.011, 0.69, '#88572b')
+  } else {
+    for (const i of [-1, 0, 1]) k.box((i * run) / 3, 0.77, 0.077, run / 3 - 0.011, 0.7, 0.108, fabric, -0.068)
   }
   for (const x of [-run / 3, 0, run / 3]) {
-    k.cyl(x, 0.022, 0.843, 0.232, 0.239, 0.044, ink, 10)
-    k.cyl(x, 0.377, 0.843, 0.043, 0.043, 0.667, lab ? brass : ink, 8)
-    k.cyl(x, 0.737, 0.843, 0.34, 0.34, 0.053, ink)
-    k.cyl(x, 0.04, 1.515, 0.186, 0.186, 0.08, lab ? brass : ink, 10)
-    k.cyl(x, 0.27, 1.515, 0.207, 0.207, 0.39, lab ? (x ? '#2c4664' : claret) : '#cd6732', 10)
+    cup(k, x, 0.022, 0.843, 0.232, 0.239, 0.044, ink)
+    cup(k, x, 0.377, 0.843, 0.043, 0.043, 0.667, lab ? brass : ink)
+    cup(k, x, 0.737, 0.843, 0.34, 0.34, 0.053, ink, 10)
+    cup(k, x, 0.04, 1.515, 0.186, 0.186, 0.08, lab ? brass : ink)
+    cup(k, x, 0.27, 1.515, 0.207, 0.207, 0.39, lab ? (x ? '#2c4664' : claret) : '#cd6732', 8)
     for (const s of sides) {
       const u = x + 0.112 * s,
         v = 0.843 + 0.062 * s
       if (lab) {
-        k.cyl(u, 0.771, v, 0.044, 0.044, 0.014, brass, 8)
-        k.cyl(u, 0.829, v, 0.009, 0.009, 0.106, brass, 6)
-        k.cyl(u, 0.928, v, 0.077, 0.015, 0.092, s < 0 ? '#dd5771' : '#5cb6a1', 10)
-        k.cyl(u + 0.056, 0.976, v, 0.03, 0.03, 0.009, '#f8d868', 8, quarter)
+        cup(k, u, 0.771, v, 0.044, 0.044, 0.014, brass)
+        cup(k, u, 0.829, v, 0.009, 0.009, 0.106, brass)
+        cup(k, u, 0.928, v, 0.077, 0.015, 0.092, s < 0 ? '#dd5771' : '#5cb6a1')
+        oval(k, u + 0.056, 0.976, v, 0.06, 0.06, '#f8d868', 7)
       } else {
-        k.cyl(u, 0.772, v, 0.091, 0.075, 0.016, ivory, 8)
-        k.cyl(u, 0.821, v, 0.061, 0.042, 0.082, ivory, 8)
-        k.cyl(u, 0.865, v, 0.054, 0.054, 0.005, '#ad613a', 8)
+        cup(k, u, 0.772, v, 0.091, 0.075, 0.016, ivory)
+        cup(k, u, 0.821, v, 0.061, 0.042, 0.082, ivory)
+        cup(k, u, 0.865, v, 0.054, 0.054, 0.005, '#ad613a')
         k.box(u + 0.065, 0.833, v, 0.046, 0.028, 0.017, ivory)
       }
     }
@@ -294,14 +298,14 @@ export function lab(k: Kit, w: number) {
   fascia(k, 'THE LAB', 2.716, 0, main ? '#28242a' : '#fadfa3')
   lining(k, w, ceiling, 6.14, '#423636', '#53352b')
   k.at(0.566, 0, -4.688, 0, () => {
-    pubBar(k, 3.645, '#ae6736')
+    bar(k, 3.645, '#ae6736')
     k.box(0, 0.819, 0.317, 3.518, 0.058, 0.024, 'light:#ffa44b')
     for (let i = -3; i <= 3; i++) {
       const x = i * 0.487,
         y = 2.156 + (i % 2) * 0.097
       k.box(x, (ceiling + y) / 2, 0.087, 0.014, ceiling - y, 0.014, ink)
-      k.cyl(x, y - 0.067, 0.087, 0.035, 0.035, 0.168, brass, 8)
-      k.cyl(x, y - 0.22, 0.087, 0.035, 0.125, 0.149, 'light:#ffbc69', 10)
+      cup(k, x, y - 0.067, 0.087, 0.035, 0.035, 0.168, brass)
+      k.cyl(x, y - 0.22, 0.087, 0.035, 0.125, 0.149, 'light:#ffbc69', 8)
     }
   })
   k.at(0.059 - w / 2, 0, -2.213, quarter, () => {

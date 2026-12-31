@@ -1,9 +1,10 @@
-import type { Vec2 } from '../../../geo'
-import { panel } from '../../blocks/botolphMasonry'
-import { bistro, counter, lining } from '../../blocks/displayJoinery'
-import type { Kit } from '../../kit'
-import { yawOf } from '../../streetPlan'
-import { sheet } from '../placeParts'
+import type { Vec2 } from '../../geo'
+import { panel } from '../blocks/botolphMasonry'
+import { bead, bistro as cafeTable, cup, disc } from './shopProps'
+import { bistro, counter, lining } from '../blocks/displayJoinery'
+import type { Kit } from '../kit'
+import { yawOf } from '../streetPlan'
+import { sheet } from './placeParts'
 
 const oak = '#bc8452',
   walnut = '#644436',
@@ -69,7 +70,7 @@ function meal(k: Kit, x: number, z: number) {
   k.box(x, 0.775, z, 0.379, 0.03, 0.278, red)
   k.box(x, 0.807, z, 0.297, 0.039, 0.197, white)
   for (const i of [-1, 0, 1])
-    k.ball(x + 0.083 * i, 0.857, z, 0.053, 0.04, 0.079, i === 1 ? '#b96122' : '#de8d32')
+    bead(k, x + 0.083 * i, 0.857, z, 0.053, 0.04, 0.079, i === 1 ? '#b96122' : '#de8d32')
   k.cyl(x + 0.235, 0.847, z, 0.06, 0.047, 0.174, red, 8)
   k.cyl(x + 0.235, 0.94, z, 0.065, 0.065, 0.012, white, 8)
   k.rod(x + 0.235, 0.943, z, x + 0.244, 1.046, z, 0.008, white)
@@ -187,9 +188,9 @@ export function nakedKitchens(k: Kit) {
             k.box(0, 0.68, 0.409, 0.543, 0.029, 0.056, brass)
             k.box(0, 1.78, 0, 0.81, 0.147, 0.679, steel)
           } else {
-            k.box(u, 0.476, 0.338, 0.639, 0.735, 0.026, timber)
+            panel(k, u, 0.476, 0.351, 0.639, 0.735, timber)
             k.box(u, 0.748, 0.384, 0.159, 0.024, 0.06, brass)
-            k.box(u, 2.132, 0.037, 0.636, 0.659, 0.026, trim)
+            panel(k, u, 2.132, 0.05, 0.636, 0.659, trim)
             k.box(u, 1.879, 0.069, 0.042, 0.042, 0.041, brass)
           }
         }
@@ -209,8 +210,8 @@ export function nakedKitchens(k: Kit) {
         k.rod(-0.594, 0.95, -0.26, -0.594, 1.263, -0.26, 0.018, brass)
         k.rod(-0.594, 1.263, -0.26, -0.594, 1.263, -0.052, 0.018, brass)
         k.rod(-0.594, 1.263, -0.052, -0.594, 1.192, -0.052, 0.018, brass)
-        k.cyl(0.6, 1.029, 0, 0.185, 0.106, 0.158, '#68856f', 10)
-        for (const u of [-0.082, 0, 0.082]) k.ball(0.6 + u, 1.11, Math.abs(u), 0.056, 0.056, 0.056, '#e5ad47')
+        cup(k, 0.6, 1.029, 0, 0.185, 0.106, 0.158, '#68856f', 8)
+        for (const u of [-0.082, 0, 0.082]) bead(k, 0.6 + u, 1.11, Math.abs(u), 0.056, 0.056, 0.056, '#e5ad47')
       })
     }
     k.box(0, 1.24, -4.099, 2.266, 2.48, 0.221, '#536d59')
@@ -245,7 +246,7 @@ export function zizzi(k: Kit, split: number) {
       [9.002, -1.328],
       [14.8, -1.347],
     ]) {
-      k.at(x, 0, z, 0, () => bistro(k, walnut, '#bc943e'))
+      k.at(x, 0, z, 0, () => cafeTable(k, walnut, '#bc943e'))
       drop(k, x, z, 2.111, brass, 3.29)
     }
     for (const x of [1.764, 6.729, 15.696]) {
@@ -266,17 +267,7 @@ export function zizzi(k: Kit, split: number) {
       k.box(0, 1.256, 0.807, 0.437, 0.118, 0.028, 'light:#ff8038')
       k.box(0, 0.488, 0.717, 1.146, 0.746, 0.071, iron)
       for (let i = 0; i < 12; i++)
-        k.cyl(
-          ((i % 4) - 1.5) * 0.236,
-          0.257 + Math.floor(i / 4) * 0.23,
-          0.779,
-          0.111,
-          0.111,
-          0.129,
-          i % 2 ? oak : walnut,
-          8,
-          Math.PI / 2
-        )
+        disc(k, ((i % 4) - 1.5) * 0.236, 0.257 + Math.floor(i / 4) * 0.23, 0.758, 0.111, i % 2 ? oak : walnut)
     })
     k.at(10.849, 0, -3.013, 0, () => {
       counter(k, 4.42, teal, white)
@@ -284,7 +275,7 @@ export function zizzi(k: Kit, split: number) {
         k.cyl(x, 0.956, 0, 0.224, 0.224, 0.032, oak, 12)
         k.cyl(x, 0.985, 0, 0.184, 0.184, 0.027, '#edbe6e', 12)
         for (let i = 0; i < 5; i++)
-          k.cyl(x + Math.cos(i * 1.257) * 0.11, 1.004, Math.sin(i * 1.257) * 0.11, 0.035, 0.035, 0.013, red, 6)
+          cup(k, x + Math.cos(i * 1.257) * 0.11, 1.004, Math.sin(i * 1.257) * 0.11, 0.035, 0.035, 0.013, red, 6)
         drop(k, x, 0, 2.237, '#b85938', 3.29)
       }
     })
@@ -305,7 +296,7 @@ export function jwd(k: Kit, w: number) {
         k.cyl(u, 0.832, -1.219, 0.146, 0.079, 0.144, white, 10)
         k.cyl(u, 0.906, -1.219, 0.127, 0.127, 0.012, '#ae612b', 10)
         for (const n of [-1, 0, 1])
-          k.ball(u + n * 0.052, 0.926, -1.204, 0.027, 0.018, 0.052, n ? '#478050' : '#f4ca74')
+          bead(k, u + n * 0.052, 0.926, -1.204, 0.027, 0.018, 0.052, n ? '#478050' : '#f4ca74')
         for (const delta of [0, 0.028])
           k.rod(u + 0.009, 0.912, -1.212 + delta, u + 0.155, 1.09, -1.209 + delta, 0.006, iron)
         k.box(u, 2.737, -1.22, 0.016, 0.686, 0.016, iron)

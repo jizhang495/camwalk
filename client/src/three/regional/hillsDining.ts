@@ -1,7 +1,8 @@
-import { bistro, counter } from '../blocks/displayJoinery'
+import { counter } from '../blocks/displayJoinery'
 import { brassPendant } from '../blocks/stAndrewBar'
 import type { Kit } from '../kit'
-import { hillsRoom, pastryCase } from './hillsShopRooms'
+import { hillsRoom, pastryCase, pendant } from './hillsShopRooms'
+import { bead, bistro, cup } from './shopProps'
 
 const dark = '#2f2523'
 const oak = '#b8804b'
@@ -13,7 +14,7 @@ const green = '#38574a'
 const red = '#85253d'
 
 function fern(k: Kit, u: number, y: number, z: number) {
-  k.cyl(u, y + 0.119, z, 0.147, 0.102, 0.238, '#ab603e', 8)
+  cup(k, u, y + 0.119, z, 0.147, 0.102, 0.238, '#ab603e', 7)
   for (let i = 0; i < 7; i++) {
     k.at(u, y + 0.199, z, (2 * Math.PI * i) / 7, () => {
       const h = i % 2 ? 0.28 : 0.41
@@ -41,9 +42,9 @@ function golpo(k: Kit, w: number) {
     for (const z of [-1.286, -3.586]) {
       k.at(x, 0, z, 0, () => {
         bistro(k, oak, green)
-        brassPendant(k, 3.047, brass)
-        k.cyl(-0.125, 0.795, -0.036, 0.134, 0.081, 0.09, brass, 9)
-        k.cyl(-0.125, 0.842, -0.036, 0.128, 0.127, 0.009, '#b96525', 9)
+        pendant(k, 3.047, brass)
+        cup(k, -0.125, 0.795, -0.036, 0.134, 0.081, 0.09, brass, 8)
+        cup(k, -0.125, 0.85, -0.036, 0.099, 0.127, 0.024, '#b96525', 8)
       })
     }
   if (narrow) return
@@ -123,9 +124,9 @@ function africfood(k: Kit, w: number) {
   ])
     k.at(x, 0, z, 0, () => {
       bistro(k, walnut, '#ad4e2e')
-      k.cyl(-0.09, 0.773, -0.047, 0.153, 0.103, 0.046, linen, 10)
-      k.cyl(-0.09, 0.826, -0.047, 0.091, 0.132, 0.06, '#e58a38', 10)
-      for (const s of [-1, 1]) k.ball(-0.09 + s * 0.056, 0.862, -0.047, 0.04, 0.036, 0.04, '#8b3821')
+      cup(k, -0.09, 0.773, -0.047, 0.153, 0.103, 0.046, linen, 8)
+      cup(k, -0.09, 0.826, -0.047, 0.091, 0.132, 0.06, '#e58a38', 8)
+      for (const s of [-1, 1]) bead(k, -0.09 + s * 0.056, 0.862, -0.047, 0.04, 0.036, 0.04, '#8b3821')
       // Broad woven pendant shade and contrast bands.
       k.rod(0, 3.012, 0, 0, 2.326, 0, 0.013, dark)
       k.cyl(0, 2.192, 0, 0.103, 0.246, 0.286, '#c9904c', 10)

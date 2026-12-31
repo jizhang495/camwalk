@@ -5,7 +5,11 @@ import { framedPrint } from '../blocks/shopDisplays'
 import { panel } from '../wallPanel'
 import { hairCare, planter, stylingChair } from './millTenisonDisplays'
 import { millEvenDining } from './millEvenDining'
+import { quad } from './millPanels'
 import type { ShopRoom } from './parade'
+import type { P3 } from './placeParts'
+import { cup } from './shopProps'
+import { turned } from './turnedStone'
 
 // Mill Road, south side between Stockwell Street and Hope Street Yard.
 // Door axes and transoms belong to the existing parade. The first rooms
@@ -207,11 +211,39 @@ function clock(k: Kit) {
   k.rod(0, 0.255, 0.151, 0.087, 0.335, 0.151, 0.008, walnut, 5)
 }
 
+// The vase changes glaze at the shoulder and neck. Only the lid needs a cap.
+const vase = [
+  [0.068, 0],
+  [0.112, 0.194],
+  [0.041, 0.29],
+  [0.058, 0.346],
+  [0, 0.364],
+] as const
+
 function china(k: Kit, x: number, y: number, z: number, colour: string) {
-  k.cyl(x, y + 0.097, z, 0.112, 0.068, 0.194, ivory, 9)
-  k.cyl(x, y + 0.242, z, 0.041, 0.112, 0.096, colour, 9)
-  k.cyl(x, y + 0.321, z, 0.044, 0.039, 0.062, ivory, 9)
-  k.cyl(x, y + 0.355, z, 0.058, 0.057, 0.018, brass, 9)
+  for (const [i, glaze] of [ivory, colour, ivory, brass].entries())
+    turned(k, [vase[i], vase[i + 1]], x, y, z, 1, glaze, 8)
+}
+
+// Stand a plate on its edge, leaning back slightly. The ivory rim curves
+// forward from the painted centre, sharing its inside edge with the glaze.
+function plate(k: Kit, x: number, y: number, colour: string) {
+  const centre: P3 = [x, y + 0.183, 0]
+  const point = (i: number, r: number, lip: number): P3 => {
+    const a = (i * Math.PI) / 5
+    const dy = -r * Math.cos(a)
+    return [x + r * Math.sin(a), centre[1] + dy, lip - 0.115 * dy]
+  }
+  let inner = point(0, 0.127, 0)
+  let outer = point(0, 0.183, 0.025)
+  for (let i = 1; i <= 10; i++) {
+    const next = point(i, 0.127, 0)
+    const rim = point(i, 0.183, 0.025)
+    k.tri(centre, inner, next, colour)
+    quad(k, inner, outer, rim, next, ivory)
+    inner = next
+    outer = rim
+  }
 }
 
 export function antiquesRoom(k: Kit, w: number, h: number, d: number, wood: string) {
@@ -254,10 +286,7 @@ export function antiquesRoom(k: Kit, w: number, h: number, d: number, wood: stri
         for (let i = 0; i < 8; i++) {
           const u = (i - 3.5) * 0.423
           if ((i + row) % 3 === 0) china(k, u, y, 0, row % 2 ? '#405674' : '#427569')
-          else {
-            k.cyl(u, y + 0.184, 0, 0.183, 0.183, 0.031, ivory, 10, 1.456)
-            k.cyl(u, y + 0.184, 0.017, 0.127, 0.127, 0.018, row % 2 ? '#79908d' : '#34435e', 10, 1.456)
-          }
+          else plate(k, u, y, row % 2 ? '#79908d' : '#34435e')
         }
       }
     })
@@ -268,8 +297,8 @@ export function antiquesRoom(k: Kit, w: number, h: number, d: number, wood: stri
   k.box(0, 0.918, -3.015, 0.774, 0.368, 1.892, 'plateGlass:#bccdcb')
   for (let j = 0; j < 5; j++) {
     const z = -2.293 - j * 0.36
-    k.cyl(0.144, 0.79, z, 0.138, 0.092, 0.112, brass, 8)
-    k.cyl(-0.144, 0.836, z, 0.088, 0.058, 0.204, ivory, 9)
+    cup(k, 0.144, 0.79, z, 0.138, 0.092, 0.112, brass, 8)
+    cup(k, -0.144, 0.836, z, 0.088, 0.058, 0.204, ivory, 9)
   }
 }
 

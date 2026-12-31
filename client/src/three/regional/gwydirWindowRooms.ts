@@ -1,7 +1,10 @@
 import { counter, lining, shelves } from '../blocks/displayJoinery'
 import type { Kit } from '../kit'
-import { panel } from '../wallPanel'
-import { backBar, bench, millRoom, pendant } from './millRoadWindowRooms'
+import { tube } from './homeBlockProfiles'
+import { panel, strip } from './millPanels'
+import { bench, millRoom, pendant } from './millRoadWindowRooms'
+import { ribbon, taper } from './millSpiceWindows'
+import { bead, cup, disc } from './shopProps'
 
 // Mill Road, between Scholars House and the Gwydir Street lights.
 // Keep the entries, posts and fascia colours of the surveyed street. The
@@ -23,14 +26,13 @@ function menu(k: Kit, pizza: boolean) {
     panel(k, x, 2.086, 0.036, 0.656, 0.128, pizza ? lime : i ? blue : red)
     const u = x - 0.146
     if (pizza) {
-      k.cyl(u, 1.85, 0.041, 0.132, 0.132, 0.012, amber, 12, quarter)
+      disc(k, u, 1.85, 0.041, 0.132, amber, 12)
       for (const s of [-1, 1]) {
-        k.cyl(u + 0.048 * s, 1.9, 0.05, 0.028, 0.028, 0.009, red, 6, quarter)
-        k.cyl(u + 0.048 * s, 1.8, 0.05, 0.026, 0.026, 0.009, i ? red : lime, 6, quarter)
+        disc(k, u + 0.048 * s, 1.9, 0.045, 0.028, red, 6)
+        disc(k, u + 0.048 * s, 1.8, 0.045, 0.026, i ? red : lime, 6)
       }
     } else {
-      for (const s of [-1, 0, 1])
-        k.cyl(u + s * 0.072, s ? 1.91 : 1.955, 0.04, 0.056, 0.056, 0.01, amber, 7, quarter)
+      for (const s of [-1, 0, 1]) disc(k, u + s * 0.072, s ? 1.91 : 1.955, 0.04, 0.056, amber, 7)
       panel(k, u, 1.822, 0.047, 0.23, 0.147, blue)
       panel(k, u, 1.824, 0.049, 0.12, 0.038, cream)
     }
@@ -45,7 +47,7 @@ function takeawayMeal(k: Kit, pizza: boolean) {
     k.cyl(-0.073, 0.042, 0, 0.188, 0.172, 0.04, '#c38941', 12)
     k.cyl(-0.073, 0.064, 0, 0.163, 0.163, 0.01, '#ffce73', 12)
     for (let i = 0; i < 6; i++)
-      k.cyl(-0.073 + Math.cos(i) * 0.105, 0.074, Math.sin(i) * 0.105, 0.029, 0.029, 0.01, red, 6)
+      cup(k, -0.073 + Math.cos(i) * 0.105, 0.074, Math.sin(i) * 0.105, 0.029, 0.029, 0.01, red, 6)
   } else {
     k.cyl(-0.125, 0.094, 0, 0.128, 0.093, 0.144, blue, 8)
     for (let i = -1; i <= 1; i++)
@@ -183,12 +185,15 @@ export function seoul(k: Kit, h: number) {
         const u = x + (i - 3.5) * 0.186
         const tint = (cups ? noodle : sweet)[(Math.floor(i / 2) + row) % 4]
         if (cups) {
-          k.cyl(u, y + 0.087, -0.46, 0.086, 0.061, 0.174, tint, 8)
-          k.cyl(u, y + 0.183, -0.46, 0.09, 0.09, 0.018, cream, 8)
+          tube(k, u, -0.46, y, y + 0.174, 0.061, 0.086, 8, tint)
+          cup(k, u, y + 0.183, -0.46, 0.09, 0.086, 0.018, cream, 8)
         } else {
           k.box(u, y + 0.11, -0.46, 0.169, 0.22, 0.13, tint)
-          for (const s of [-1, 1])
-            k.box(u + s * 0.016, y + 0.074, -0.391, 0.014, 0.111, 0.01, s < 0 ? '#764427' : amber, 0, 0, -0.37)
+          for (const s of [-1, 1]) {
+            const c = u + s * 0.016
+            const stick = s < 0 ? '#764427' : amber
+            strip(k, c - 0.02, y + 0.022, c + 0.02, y + 0.126, -0.391, 0.014, stick)
+          }
         }
         panel(k, u, y + (cups ? 0.096 : 0.166), cups ? -0.381 : -0.386, 0.108, 0.042, cream)
       }
@@ -275,26 +280,40 @@ function pranaPanel(k: Kit, w: number, h: number, d: number) {
   for (let j = 0; j < n; j++) {
     const x = (j + 0.5) * pitch - w / 2
     k.box(x, y + 0.49, rear + 0.038, pitch - 0.052, 0.918, 0.032, '!#eab465')
-    for (let a = 0; a < 4; a++)
-      k.box(x, y + 0.49, rear + 0.064, r * 2, 0.025, 0.022, ink, 0, 0, (a * Math.PI) / 4)
-    // Interlock two squares at 45 degrees to pick out the eight-point motif.
+    // Inlay two squares at 45 degrees, with four spokes through the centre.
     for (let a = 0; a < 8; a++) {
       const t = (a * Math.PI) / 4
-      k.box(
-        x + (Math.cos(t) * r) / Math.SQRT2,
-        y + 0.49 + (Math.sin(t) * r) / Math.SQRT2,
-        rear + 0.066,
-        0.024,
-        Math.SQRT2 * r,
-        0.024,
-        ink,
-        0,
-        0,
-        t
-      )
+      const u = r * Math.cos(t),
+        v = r * Math.sin(t)
+      strip(k, x + u, y + 0.49 + v, x - v, y + 0.49 + u, rear + 0.059, 0.024, ink)
+      if (a < 4) strip(k, x + u, y + 0.49 + v, x - u, y + 0.49 - v, rear + 0.059, 0.025, ink)
     }
-    for (const s of sides)
-      k.cyl(x + pitch * s * 0.217, h + 0.323, 0.106 - d / 2, 0.024, 0.024, 0.015, '#753b24', 6, quarter)
+    for (const s of sides) disc(k, x + pitch * s * 0.217, h + 0.323, 0.114 - d / 2, 0.024, '#753b24', 6)
+  }
+}
+
+// The back of the dresser is never visible from either street. Set the
+// half-round bottles against its dark lining and keep the shelf lighting.
+function pranaBar(k: Kit) {
+  const wood = '#64412c'
+  const bottles = ['#5e3622', '#3d6350', '#b57736', '#88342a', '#758980']
+  panel(k, 0, 1.55, -0.1, 4.59, 1.3, '#322923')
+  k.box(0, 0.45, 0, 4.59, 0.9, 0.39, wood)
+  for (const x of [-2.263, 0, 2.263]) k.box(x, 1.56, 0, 0.064, 1.32, 0.37, wood)
+  k.box(0, 0.92, 0, 4.59, 0.04, 0.414, wood)
+  for (const [row, y] of [0.94, 1.52].entries()) {
+    const above = row ? 2.18 : 1.52
+    k.box(0, above - 0.02, 0, 4.59, 0.04, 0.414, wood)
+    k.box(0, above - 0.05, 0.14, 4.46, 0.02, 0.038, 'light:#ffd494')
+    for (let i = 0; i < 20; i++) {
+      const x = (i - 9.5) * 0.22
+      const tint = bottles[(row + i) % bottles.length]
+      const h = 0.198 + ((2 * i + row) % 3) * 0.033
+      taper(k, x, y + h / 2, -0.1, 0.048, 0.064, h, tint)
+      taper(k, x, y + h + 0.014, -0.1, 0.024, 0.048, 0.028, tint)
+      taper(k, x, y + h + 0.062, -0.1, 0.022, 0.024, 0.068, tint)
+      panel(k, x, y + h * 0.47, -0.046, 0.075, 0.093, '#f6e2b8')
+    }
   }
 }
 
@@ -309,7 +328,7 @@ function elephant(k: Kit) {
   for (const s of sides) {
     for (const x of [-0.219, 0.076]) k.cyl(x, 0.173, s * 0.068, 0.061, 0.046, 0.226, bronze, 7)
     k.ball(0.107, 0.364, s * 0.108, 0.083, 0.101, 0.029, gold)
-    k.ball(0.223, 0.39, s * 0.104, 0.01, 0.01, 0.01, ink)
+    bead(k, 0.223, 0.39, s * 0.104, 0.01, 0.01, 0.01, ink)
     k.rod(0.24, 0.326, s * 0.057, 0.35, 0.289, s * 0.068, 0.012, cream, 6)
   }
   k.rod(0.239, 0.383, 0, 0.312, 0.24, 0, 0.042, bronze)
@@ -348,13 +367,13 @@ export function prana(k: Kit, h: number, w: number) {
     [5.744, -3.805],
   ]) {
     k.at(x, 0, z, 0, () => {
-      k.cyl(0, 0.35, 0, 0.059, 0.072, 0.7, ink, 8)
+      tube(k, 0, 0, 0, 0.65, 0.072, 0.059, 8, ink)
       k.box(0, 0.673, 0, 0.793, 0.174, 0.853, cream)
       for (const s of sides) {
-        k.cyl(0, 0.78, s * 0.221, 0.115, 0.088, 0.04, steel, 10)
-        k.cyl(0, 0.8, s * 0.221, 0.097, 0.092, 0.009, s < 0 ? '#c67b2e' : '#a44b21', 10)
-        k.cyl(s * 0.24, 0.838, -0.155, 0.008, 0.008, 0.156, steel, 6)
-        k.cyl(s * 0.24, 0.931, -0.155, 0.047, 0.019, 0.071, '#923b42', 8)
+        cup(k, 0, 0.78, s * 0.221, 0.115, 0.088, 0.04, steel, 8)
+        cup(k, 0, 0.8, s * 0.221, 0.097, 0.092, 0.009, s < 0 ? '#c67b2e' : '#a44b21', 8)
+        tube(k, s * 0.24, -0.155, 0.76, 0.898, 0.008, 0.008, 4, steel)
+        cup(k, s * 0.24, 0.932, -0.155, 0.047, 0.008, 0.068, '#923b42', 6)
       }
       const side = x < 3 ? 1 : -1
       k.at(side * 0.712, 0, 0, -side * quarter, () => {
@@ -366,25 +385,21 @@ export function prana(k: Kit, h: number, w: number) {
     })
   }
   k.at(3.89, 0, -5.51, 0, () => counter(k, 4.11, '#75442d', '#c4996c'))
+  k.at(3.97, 0, -6.61, 0, () => pranaBar(k))
   for (const x of [2.79, 5.15]) {
-    k.at(x, 0, -6.61, 0, () => backBar(k, 2.23))
     for (const z of [-1.523, -3.852]) {
-      k.cyl(x, (h + 2.286) / 2, z, 0.009, 0.009, h - 2.286, ink, 5)
+      tube(k, x, z, 2.286, h, 0.009, 0.009, 5, ink)
       k.box(x, 2.286, z, 0.443, 0.018, 0.02, gold)
-      for (let j = 0; j < 10; j++) {
-        const a = (j * Math.PI) / 5
-        k.box(
-          x + 0.209 * Math.cos(a),
-          2.276,
-          z + 0.209 * Math.sin(a),
-          0.031,
-          0.03,
-          0.139,
-          'light:#ffdaa1',
-          0,
-          -a
-        )
-      }
+      // A continuous bevelled diffuser under the suspension bar.
+      for (const s of sides)
+        ribbon(k, 12, 'light:#ffdaa1', (j) => {
+          const a = (j * Math.PI) / 6
+          const r = 0.209 + s * 0.018
+          return [
+            [x + 0.209 * Math.cos(a), 2.261, z + 0.209 * Math.sin(a)],
+            [x + r * Math.cos(a), 2.291, z + r * Math.sin(a)],
+          ]
+        })
     }
   }
 }

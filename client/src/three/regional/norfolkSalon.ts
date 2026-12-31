@@ -1,7 +1,10 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { counter } from '../blocks/displayJoinery'
+import { tube } from './homeBlockProfiles'
 import { flat } from './homeFinish'
+import { panel } from './millPanels'
+import { cup } from './shopProps'
 import { lid, soffit } from './sturtonParts'
 
 // Novo lists the shared address. The west bay and layout are inferred
@@ -12,36 +15,32 @@ const chrome = 'metal:#b8c1c3'
 const timber = '#745342'
 const pale = '#e0dacd'
 
-function bottles(k: Kit, x: number, y: number, count: number) {
-  for (let i = 0; i < count; i++) {
-    const u = x + i * 0.128
-    const h = 0.16 + ((i >> 1) % 3) * 0.041
-    const tint = ['#b28a4f', '#96aaa0', '#483c37', '#dfd7bb'][(i >> 1) % 4]
-    k.cyl(u, y + h / 2, 0.183, 0.038, 0.043, h, tint, 6)
-    k.cyl(u, y + h + 0.019, 0.183, 0.017, 0.017, 0.038, black, 6)
-    k.box(u, y + h * 0.54, 0.225, 0.054, 0.07, 0.009, pale)
-    if (i % 3) k.box(u, y + h + 0.043, 0.207, 0.016, 0.014, 0.067, black)
-  }
-}
+const stock = ['#b28a4f', '#96aaa0', '#483c37', '#dfd7bb']
 
 function barber(k: Kit) {
   k.box(0, 1.559, 0.04, 1.288, 1.208, 0.08, black)
-  k.box(0, 1.559, 0.081, 1.173, 1.102, 0.018, 'glass:#b3bec1')
-  for (const s of [-1, 1]) k.box(s * 0.618, 1.559, 0.088, 0.025, 1.16, 0.02, 'light:#fff5db')
+  panel(k, 0, 1.559, 0.083, 1.173, 1.102, 'glass:#b3bec1')
+  for (const s of [-1, 1]) panel(k, s * 0.618, 1.559, 0.084, 0.025, 1.16, 'light:#fff5db')
   k.box(0, 0.443, 0.176, 1.425, 0.886, 0.352, timber)
   k.box(0, 0.917, 0.191, 1.484, 0.062, 0.382, black)
-  bottles(k, -0.52, 0.948, 3)
+  for (let i = 0; i < 3; i++) {
+    const u = -0.52 + i * 0.128
+    const h = 0.16 + i * 0.026
+    cup(k, u, 0.948 + h / 2, 0.183, 0.038, 0.043, h, stock[i])
+    cup(k, u, 0.967 + h, 0.183, 0.017, 0.017, 0.038, black, 4)
+    panel(k, u, 0.948 + h * 0.54, 0.224, 0.054, 0.07, pale)
+  }
   for (const s of [-1, 1]) k.box(s * 0.339, 0.77, 0.364, 0.191, 0.028, 0.024, chrome)
   // The footrest faces the mirror, with the headrest on the aisle side.
-  k.cyl(0, 0.041, 1.084, 0.248, 0.306, 0.082, chrome, 10)
-  k.cyl(0, 0.269, 1.084, 0.071, 0.071, 0.394, black, 8)
+  cup(k, 0, 0.041, 1.084, 0.248, 0.306, 0.082, chrome, 10)
+  tube(k, 0, 1.084, 0.082, 0.454, 0.071, 0.071, 6, black)
   k.box(0, 0.517, 1.084, 0.555, 0.126, 0.511, black)
   k.box(0, 0.79, 1.312, 0.544, 0.503, 0.117, black, 0.111)
   k.box(0, 1.083, 1.336, 0.263, 0.126, 0.123, black)
   for (const s of [-1, 1]) {
     k.box(s * 0.278, 0.627, 1.084, 0.046, 0.249, 0.326, chrome)
     k.box(s * 0.278, 0.76, 1.084, 0.081, 0.064, 0.4, black)
-    k.rod(s * 0.179, 0.507, 0.912, s * 0.179, 0.189, 0.599, 0.019, chrome, 6)
+    k.box(s * 0.179, 0.348, 0.756, 0.034, 0.446, 0.034, chrome, 0.778)
   }
   k.box(0, 0.195, 0.61, 0.438, 0.035, 0.17, black)
 }
@@ -88,9 +87,15 @@ export function novo(k: Kit, w: number, h: number) {
   k.at(w - 0.68, 0, -3.838, -Math.PI / 2 + angle, () => {
     k.box(0, 1.124, 0, 1.774, 2.248, 0.093, timber)
     k.box(0, 0.418, 0.184, 1.764, 0.836, 0.346, black)
-    for (const y of [0.848, 1.251, 1.655]) {
+    for (const [row, y] of [0.848, 1.251, 1.655].entries()) {
       k.box(0, y, 0.161, 1.762, 0.041, 0.324, timber)
-      bottles(k, -0.731, y + 0.02, 12)
+      // Boxed pairs of salon products share one carton, with separate labels.
+      for (let i = 0; i < 6; i++) {
+        const x = (i - 2.5) * 0.26
+        const h = 0.201 + ((row + i) % 3) * 0.041
+        k.box(x, y + 0.02 + h / 2, 0.183, 0.218, h, 0.143, stock[(i + row) % stock.length])
+        for (const s of [-1, 1]) panel(k, x + s * 0.055, y + h * 0.65, 0.258, 0.071, 0.074, pale)
+      }
     }
     k.box(0, 2.188, 0.172, 1.682, 0.051, 0.293, 'light:#fff1e0')
   })

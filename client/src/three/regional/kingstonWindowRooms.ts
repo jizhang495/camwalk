@@ -1,7 +1,8 @@
-import { bistro, counter } from '../blocks/displayJoinery'
+import { counter } from '../blocks/displayJoinery'
 import type { Kit } from '../kit'
 import { panel } from '../wallPanel'
 import { backBar, bench, millRoom, pendant } from './millRoadWindowRooms'
+import { bistro, cup } from './shopProps'
 
 const ink = '#242426',
   steel = 'metal:#b6bcbd',
@@ -19,17 +20,19 @@ function cafeTable(k: Kit) {
   k.cyl(0, 0.026, 0, 0.218, 0.247, 0.052, ink, 10)
   k.cyl(0, 0.38, 0, 0.042, 0.058, 0.66, ink, 8)
   k.cyl(0, 0.738, 0, 0.389, 0.389, 0.056, wood, 14)
-  k.cyl(0.193, 0.823, -0.133, 0.059, 0.046, 0.114, steel, 8)
+  cup(k, 0.193, 0.823, -0.133, 0.059, 0.046, 0.114, steel, 8)
   for (const s of sides) {
     k.box(0.193 + s * 0.018, 0.921, -0.133, 0.024, 0.147, 0.043, s < 0 ? ivory : steel, 0, 0, -s * 0.157)
     for (const t of sides) k.box(s * 0.178, 0.213, 0.74 + t * 0.175, 0.036, 0.426, 0.036, '#62452f')
   }
   k.box(0, 0.452, 0.74, 0.444, 0.054, 0.442, wood)
   k.box(0, 0.653, 0.94, 0.414, 0.434, 0.058, '#765232', -0.07)
-  k.cyl(-0.072, 0.778, 0, 0.153, 0.137, 0.024, ivory, 12)
-  k.cyl(-0.072, 0.802, 0, 0.132, 0.13, 0.024, '#c67d38', 12)
+  // The plate, pizza and toppings rest on solid surfaces, hiding each base.
+  cup(k, -0.072, 0.778, 0, 0.153, 0.137, 0.024, ivory, 12)
+  cup(k, -0.072, 0.802, 0, 0.132, 0.13, 0.024, '#c67d38', 12)
   for (let i = 0; i < 6; i++)
-    k.cyl(
+    cup(
+      k,
       -0.072 + 0.083 * Math.cos(i),
       0.818,
       0.083 * Math.sin(i),
@@ -37,7 +40,7 @@ function cafeTable(k: Kit) {
       0.025,
       0.01,
       i % 2 ? '#a63c27' : '#e7bb5c',
-      6
+      5
     )
 }
 

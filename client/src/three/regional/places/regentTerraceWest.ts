@@ -1,14 +1,15 @@
 import type { Feature, Vec2 } from '../../../geo'
 import * as west from '../regentWestDisplays'
-import { opening, panel } from '../../blocks/botolphMasonry'
+import { opening, panel, stroke } from '../../blocks/botolphMasonry'
 import { glazedEntrance } from '../../blocks/shopDisplays'
 import type { Kit } from '../../kit'
+import { length, yawOf } from '../../roadPlan'
 import type { Place } from '../placePainters'
 import { sheet } from '../placeParts'
-import { abbotts, audika, haart } from './regentOffices'
-import { dukels, salon52, thomasWilliam } from './regentHair'
-import { cornerOffice, oakBistro, toniRemi, yimWah } from './lensfieldCorner'
-import { boxRoom, lockhouse, sevenDays, warhammer } from './regentLeisure'
+import { abbotts, audika, haart } from '../regentOffices'
+import { dukels, salon52, thomasWilliam } from '../regentHair'
+import { cornerOffice, oakBistro, toniRemi, yimWah } from '../lensfieldCorner'
+import { boxRoom, lockhouse, sevenDays, warhammer } from '../regentLeisure'
 import {
   ash,
   band,
@@ -50,7 +51,7 @@ import {
   volume,
   wall,
 } from '../regentShopParts'
-import { antiques } from './regentShowrooms'
+import { antiques } from '../regentShowrooms'
 import * as gableRooms from '../regentGableDisplays'
 
 // West side of Regent Street from No. 38 to Lensfield Road, and a cottage in Lensfield Road.
@@ -545,7 +546,8 @@ const bows: Paint = (k, site) =>
           q = at(i + 1)
         wall(k, p, q, [0.02, 0.6], ink)
         wall(k, p, q, [0.6, 2.75], 'plateGlass:#94a6a9')
-        for (const y of [1.13, 1.67, 2.21]) k.rod(p[0], y, p[1], q[0], y, q[1], 0.016, ink, 4)
+        for (const y of [1.13, 1.67, 2.21])
+          k.box((p[0] + q[0]) / 2, y, (p[1] + q[1]) / 2, length(p, q), 0.032, 0.032, ink, 0, yawOf(p, q))
         wall(k, p, q, [2.75, 3.3], ink)
         k.box(p[0], 1.68, p[1], 0.05, 2.2, 0.06, ink)
       }
@@ -611,8 +613,8 @@ const nos82to84: Paint = (k, site) =>
         ]) {
           for (const y of [3.7, 4.15]) k.box((l + e) / 2, y, 0.28, e - l, 0.035, 0.035, ink)
           for (let x = l; x < e - 0.2; x += 0.42) {
-            k.rod(x, 3.7, 0.28, x + 0.42, 4.15, 0.28, 0.012, ink, 4)
-            k.rod(x + 0.42, 3.7, 0.28, x, 4.15, 0.28, 0.012, ink, 4)
+            stroke(k, x, 3.7, x + 0.42, 4.15, 0.28, 0.024, ink)
+            stroke(k, x + 0.42, 3.7, x, 4.15, 0.28, 0.024, ink)
           }
           for (const x of [l, e]) {
             k.box(x, 3.95, 0.2, 0.16, 0.7, 0.2, l < 1 ? red : '#e6dcbf')

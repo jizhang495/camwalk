@@ -42,7 +42,21 @@ export function romseyCoop(k: Kit, w: number, h: number) {
   // A bank of chillers at the rear, beyond the ends of the food aisles.
   for (let i = 0; i < 5; i++) {
     const x = 2.735 + i * 4.405
-    k.at(x, 0, -8.245, 0, () => shelves(k, 4.376, trim, i < 2 ? groceries : dairy, 4))
+    const stock = i < 2 ? groceries : dairy
+    k.at(x, 0, -8.245, 0, () => {
+      // The cabinets retain their deep sides and shelf lips. Only the
+      // pack fronts and labels show through the aisles from Mill Road.
+      shelves(k, 4.376, trim, [], 4)
+      for (let row = 0; row < 4; row++) {
+        const y = 0.144 + 0.489 * row
+        for (let j = 0; j < 8; j++) {
+          const u = (j - 3.5) * 0.539
+          const height = 0.264 + ((row + 3 * j) % 5) * 0.034
+          panel(k, u, y + height / 2, 0.104, 0.497, height, stock[(j + row) % stock.length])
+          panel(k, u, y + height * 0.64, 0.108, 0.312, height * 0.19, ivory)
+        }
+      }
+    })
     k.box(x, 2.19, -8.205, 4.397, 0.181, 0.245, teal)
     k.box(x, 2.094, -8.06, 4.265, 0.03, 0.033, 'light:#fff8d7')
   }
@@ -54,8 +68,9 @@ export function romseyCoop(k: Kit, w: number, h: number) {
         for (let j = 0; j < 4; j++) {
           const y = 0.279 + j * 0.484
           k.box(0, y, 0.025, 2.213, 0.082, 0.145, ivory)
+          const height = j === 3 ? 0.258 : 0.342
           for (let i = 0; i < 4; i++)
-            k.box((i - 1.5) * 0.55, y + 0.214, 0.018, 0.521, 0.342, 0.126, groceries[(i + 2 * j) % 7])
+            panel(k, (i - 1.5) * 0.55, y + 0.041 + height / 2, 0.003, 0.521, height, groceries[(i + 2 * j) % 7])
         }
       })
     }

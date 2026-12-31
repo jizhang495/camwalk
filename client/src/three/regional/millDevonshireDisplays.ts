@@ -1,9 +1,12 @@
 import { counter, lining, shelves } from '../blocks/displayJoinery'
 import type { Kit } from '../kit'
 import { panel } from '../wallPanel'
+import { tube } from './homeBlockProfiles'
 import { cornerRoom } from './millBarnabasFittings'
+import { quad } from './millPanels'
 import { menuPanel } from './millTenisonDisplays'
 import { pane, pendant } from './millTenisonShops'
+import { cup } from './shopProps'
 
 const steel = 'metal:#b2b9bd'
 const cream = '#ede8dd'
@@ -14,15 +17,27 @@ const joints = ['#a33d35', '#c37962', '#9a4a3e', '#d29c81']
 // the trays from close up and keep the sight line over them into the shop.
 function meatTrays(k: Kit, w: number, count: number) {
   const pitch = w / count
+  const r = Math.min(0.109, pitch * 0.197)
   for (let i = 0; i < count; i++) {
     const x = (i + 0.5 - count / 2) * pitch
     k.box(x, 0.025, 0, pitch - 0.029, 0.05, 0.264, '#845b3d')
     for (const s of [-1, 1]) {
       const u = x + s * pitch * 0.203
-      k.ball(u, 0.103, 0, pitch * 0.197, 0.063, 0.105, joints[i % 4])
-      k.box(u, 0.156, 0, pitch * 0.065, 0.016, 0.119, '#ecc8a6', 0, 0.208 * s)
+      // A bevel under a cut face. The tray closes the underside.
+      const tint = joints[i % 4]
+      tube(k, u, 0, 0.05, 0.103, 0.7 * r, r, 8, tint)
+      cup(k, u, 0.13, 0, 0.72 * r, r, 0.054, tint, 8)
+      const offset = s * r * 0.14
+      quad(
+        k,
+        [u - offset - 0.012, 0.159, r * 0.56],
+        [u - offset + 0.016, 0.159, r * 0.56],
+        [u + offset + 0.009, 0.159, -r * 0.55],
+        [u + offset - 0.008, 0.159, -r * 0.55],
+        '#ecc8a6'
+      )
     }
-    k.box(x, 0.067, 0.12, 0.124, 0.077, 0.017, charcoal, -0.12)
+    panel(k, x, 0.067, 0.131, 0.124, 0.077, charcoal)
     panel(k, x, 0.071, 0.136, 0.083, 0.013, cream)
   }
 }

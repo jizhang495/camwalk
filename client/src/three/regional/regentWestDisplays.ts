@@ -3,9 +3,12 @@ import { panel, sheet } from '../blocks/botolphMasonry'
 import { bistro, counter, lining } from '../blocks/displayJoinery'
 import { spray } from '../blocks/planting'
 import { bookcase } from '../blocks/pressDisplay'
-import { backBar } from '../blocks/regentShopRooms'
+import { wineRack } from './millBarnabasFittings'
 import { framedPrint } from '../blocks/shopDisplays'
-import { brassPendant, pubBar } from '../blocks/stAndrewBar'
+import { brassPendant } from '../blocks/stAndrewBar'
+import { bar } from './regentGableFittings'
+import { bead, bistro as cafeTable, cup } from './shopProps'
+import { oval } from './millPanels'
 import type { Kit } from '../kit'
 import { lightBicycle } from './stEdmundsCycles'
 
@@ -213,12 +216,12 @@ export function oldBicycleShop(k: Kit, w: number) {
   const green = '#274c43'
   room(k, w - 0.25, 3.24, 5.78, 'brick:#ad7256', '#724b39')
   fascia(k, 'THE OLD BICYCLE SHOP', 5.699, '#f6e3b9', 3.2, 0.476)
-  k.at(-2.704, 0, -3.199, Math.PI / 2, () => pubBar(k, 3.446, green))
+  k.at(-2.704, 0, -3.199, Math.PI / 2, () => bar(k, 3.446, green))
   for (let i = 0; i < 6; i++) {
     const z = -1.743 - 0.577 * i
-    k.cyl(-1.918, 0.029, z, 0.16, 0.192, 0.058, ink, 8)
-    k.cyl(-1.918, 0.373, z, 0.032, 0.038, 0.63, ink, 6)
-    k.cyl(-1.918, 0.713, z, 0.179, 0.182, 0.066, '#a05a32', 10)
+    cup(k, -1.918, 0.029, z, 0.16, 0.192, 0.058, ink, 8)
+    cup(k, -1.918, 0.373, z, 0.032, 0.038, 0.63, ink)
+    cup(k, -1.918, 0.713, z, 0.179, 0.182, 0.066, '#a05a32', 8)
     if (i % 2) k.at(-2.704, 0, z, 0, () => brassPendant(k, 3.24, brass))
   }
   // A bicycle hangs against a lit timber panel, clear of the bar.
@@ -232,9 +235,9 @@ export function oldBicycleShop(k: Kit, w: number) {
     k.at(x, 0, -1.563, 0, () => brassPendant(k, 3.24, green))
     for (const z of [-1.563, -3.842])
       k.at(x, 0, z, 0.11 * x, () => {
-        bistro(k, oak, green)
-        k.cyl(-0.096, 0.853, -0.043, 0.051, 0.038, 0.206, '#b16626', 8)
-        k.cyl(-0.096, 0.966, -0.043, 0.051, 0.051, 0.02, paper, 8)
+        cafeTable(k, oak, green)
+        cup(k, -0.096, 0.853, -0.043, 0.051, 0.038, 0.206, '#b16626')
+        cup(k, -0.096, 0.966, -0.043, 0.051, 0.051, 0.02, paper)
       })
   }
   k.at(4.185, 0, -2.508, -Math.PI / 2, () => {
@@ -243,8 +246,8 @@ export function oldBicycleShop(k: Kit, w: number) {
 }
 
 function riceBowl(k: Kit, x: number, y: number, z: number, colour: string) {
-  k.cyl(x, y + 0.051, z, 0.118, 0.062, 0.102, colour, 10)
-  k.ball(x, y + 0.103, z, 0.106, 0.04, 0.103, paper)
+  cup(k, x, y + 0.051, z, 0.118, 0.062, 0.102, colour)
+  bead(k, x, y + 0.103, z, 0.106, 0.04, 0.103, paper)
   for (const s of sides) k.box(x, y + 0.008, z + 0.156 + s * 0.011, 0.235, 0.016, 0.009, walnut)
 }
 
@@ -255,7 +258,7 @@ export function houseThai(k: Kit, w: number) {
   const lacquer = '#952d24'
   room(k, w, 3.08, 5.44, '#d5ab78', '#774638')
   fascia(k, 'THE HOUSE    ·    AUTHENTIC THAI', 4.901, '#f9dd99', 3.15, 0.366)
-  k.at(-1.173, 0, -5.218, 0, () => backBar(k, 2.709, walnut))
+  k.at(-1.173, 0, -5.296, 0, () => wineRack(k, 2.709, walnut))
   k.at(1.332, 0, -4.692, 0, () => counter(k, 2.18, lacquer, walnut))
   for (const s of sides) {
     k.at(s * 2.826, 0, -2.248, (-s * Math.PI) / 2, () => {
@@ -263,23 +266,25 @@ export function houseThai(k: Kit, w: number) {
       k.box(0, 0.997, 0, 4.46, 0.048, 0.071, brass)
       for (const x of [-1.055, 1.055]) {
         k.box(x, 1.874, 0, 1.359, 1.393, 0.058, walnut)
-        k.box(x, 1.874, 0.034, 1.214, 1.246, 0.041, lacquer)
+        panel(k, x, 1.874, 0.055, 1.214, 1.246, lacquer)
         for (const angle of [-0.65, 0, 0.65])
           k.box(x + 0.324 * angle, 1.849, 0.065, 0.183, 0.668, 0.018, brass, 0, 0, -angle)
-        k.box(x, 1.526, 0.073, 0.481, 0.049, 0.018, brass)
+        panel(k, x, 1.526, 0.082, 0.481, 0.049, brass)
       }
     })
     for (const z of s < 0 ? [-1.122, -3.081] : [-3.081])
       k.at(1.602 * s, 0, z, 0, () => {
-        bistro(k, walnut, lacquer)
+        cafeTable(k, walnut, lacquer)
         riceBowl(k, -0.116, 0.75, 0.038, '#4f7580')
-        k.cyl(0.071, 0.853, -0.212, 0.043, 0.052, 0.206, brass, 6)
-        spray(k, 0.071, 1.032, -0.211, 0.148, '#c05874')
+        cup(k, 0.071, 0.853, -0.212, 0.043, 0.052, 0.206, brass)
+        spray(k, 0.071, 1.032, -0.211, 0.148)
+        for (const dx of [-0.052, 0, 0.052])
+          bead(k, 0.071 + dx, 1.058 - Math.abs(dx), -0.116, 0.046, 0.038, 0.041, '#c05874')
         k.box(0, 2.767, 0, 0.012, 0.626, 0.012, ink)
-        k.cyl(0, 2.191, 0, 0.182, 0.182, 0.53, '#d26939', 10)
-        for (const y of [1.935, 2.449]) k.cyl(0, y, 0, 0.192, 0.192, 0.047, brass, 10)
-        for (const y of [2.08, 2.303]) k.cyl(0, y, 0, 0.183, 0.183, 0.026, glow, 10)
-        k.cyl(0, 1.833, 0, 0.026, 0.056, 0.159, lacquer, 6)
+        cup(k, 0, 2.191, 0, 0.182, 0.182, 0.53, '#d26939', 8)
+        for (const y of [1.935, 2.449]) cup(k, 0, y, 0, 0.192, 0.192, 0.047, brass, 8)
+        for (const y of [2.08, 2.303]) cup(k, 0, y, 0, 0.183, 0.183, 0.026, glow, 8)
+        cup(k, 0, 1.833, 0, 0.026, 0.056, 0.159, lacquer)
       })
   }
 }
@@ -312,12 +317,12 @@ export function littleSeoul(k: Kit, w: number) {
     k.box(0, 0.801, 0, 1.459, 0.054, 0.605, walnut)
     for (const x of [-0.471, 0, 0.471]) {
       riceBowl(k, x, 0.828, -0.03, ink)
-      k.ball(x, 0.967, -0.034, 0.056, 0.023, 0.056, x === 0 ? '#de9130' : '#a43c2a')
+      bead(k, x, 0.967, -0.034, 0.056, 0.023, 0.056, x === 0 ? '#de9130' : '#a43c2a')
       k.box(x, 0.874, 0.235, 0.16, 0.095, 0.017, paper, -0.172)
     }
     k.box(0, 2.672, 0, 0.027, 0.736, 0.027, ink)
-    k.cyl(0, 2.074, 0, 0.183, 0.183, 0.468, glow, 12)
-    for (const y of [1.852, 2.294]) k.cyl(0, y, 0, 0.187, 0.187, 0.044, red, 12)
+    cup(k, 0, 2.074, 0, 0.183, 0.183, 0.468, glow, 8)
+    for (const y of [1.852, 2.294]) cup(k, 0, y, 0, 0.187, 0.187, 0.044, red, 8)
   })
 }
 
@@ -340,18 +345,18 @@ export function jiChicken(k: Kit, w: number) {
           y = 0.024 + j * 0.279
         k.box(x, y + 0.049, 0, 0.195, 0.098, 0.281, j ? paper : yellow)
         for (const s of sides)
-          k.ball(x + s * 0.045, y + 0.121, -s * 0.032, 0.049, 0.068, 0.09, s > 0 ? '#cb6923' : '#d9973f')
+          bead(k, x + s * 0.045, y + 0.121, -s * 0.032, 0.049, 0.068, 0.09, s > 0 ? '#cb6923' : '#d9973f')
       }
   })
   for (const x of [-0.045, 0.125]) {
-    k.cyl(x, 1.071, -3.17, 0.08, 0.058, 0.262, '#dba676', 8)
-    k.cyl(x, 1.209, -3.17, 0.085, 0.085, 0.022, navy, 8)
-    k.cyl(x, 1.284, -3.17, 0.011, 0.011, 0.14, yellow, 6)
+    cup(k, x, 1.071, -3.17, 0.08, 0.058, 0.262, '#dba676')
+    cup(k, x, 1.209, -3.17, 0.085, 0.085, 0.022, navy)
+    cup(k, x, 1.284, -3.17, 0.011, 0.011, 0.14, yellow)
   }
   for (const x of [0.795, 1.074]) {
     k.box(x, 1.111, -3.251, 0.231, 0.342, 0.225, '#d3aa76')
     k.box(x, 1.283, -3.244, 0.246, 0.055, 0.229, '#bf925e')
-    k.cyl(x, 1.115, -3.13, 0.062, 0.062, 0.021, navy, 8, Math.PI / 2)
+    oval(k, x, 1.115, -3.12, 0.124, 0.124, navy, 8)
   }
   k.box(-0.218, 0.457, -4.582, 2.72, 0.914, 0.564, steel)
   k.box(-0.213, 1.955, -4.517, 2.802, 0.192, 0.694, steel)

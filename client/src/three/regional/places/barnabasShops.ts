@@ -25,6 +25,7 @@ import {
   wall,
   type Quad,
 } from '../gwydirShopParts'
+import { bar, lights, sash } from '../kingstonTerraces'
 import { choMeeMarket, culinaris } from '../millBarnabasMarkets'
 import { chaiiology, curryQueen, goldenStitches, seafoodKitchen } from '../millBarnabasRooms'
 import { bedouin, bedouinSign, bedouinWindow } from '../millBedouin'
@@ -358,8 +359,14 @@ function bank(k: Kit, site: Feature) {
   const eaves = 8,
     ground = 3.9,
     x = towards(p1, p0, 15.4)
-  const arched = (xs: number[]) =>
-    row(xs, { y: 4.75, w: 1.1, h: 2.2, arch: 0.55, sill: trim, head: trim, frame: '#e6e1d4' })
+  // Use exposed joinery faces inside the masonry reveals on both floors.
+  const arched = (w: number, xs: number[]) => {
+    const windows = row(xs, { y: 4.75, w: 1.1, h: 2.2, arch: 0.55, sill: trim, head: trim, kind: 'open' })
+    facade(k, [0, w], [ground, eaves], brick, windows)
+    for (const win of windows) {
+      k.at(win.x, win.y, -0.1, 0, () => sash(k, win.w, win.h, '#e6e1d4', 1, ['glass:#2e3643', 'glass:#354153']))
+    }
+  }
   /** Ground floor between pilasters, one wide mullioned window to each bay. */
   const base = (w: number, foot: number, stops: number[]) => {
     const windows = stops.slice(1).map((s, i) => ({
@@ -367,27 +374,26 @@ function bank(k: Kit, site: Feature) {
       y: 0.95,
       w: s - stops[i] - 0.95,
       h: 2.15,
-      kind: 'light' as const,
-      cols: 3,
-      rows: [0.7],
-      frame: '#4c4038',
-      glass: pane,
+      kind: 'open' as const,
       depth: 0.2,
       sill: trim,
     }))
     facade(k, [0, w], [foot, ground], ashlar, windows)
+    for (const win of windows) {
+      k.at(win.x, win.y, -win.depth, 0, () => lights(k, win.w, win.h, '#4c4038', 3, pane, win.h * 0.7))
+    }
     for (const s of stops) {
       const u = Math.min(w - 0.24, Math.max(0.24, s))
-      k.box(u, (foot + 3.35) / 2, 0.05, 0.46, 3.35 - foot, 0.12, trim)
-      k.box(u, 3.3, 0.07, 0.56, 0.14, 0.2, trim)
-      k.box(u, foot + (0.5 - foot) / 2, 0.07, 0.56, 0.5 - foot, 0.18, ashlar)
+      bar(k, [u - 0.23, u + 0.23], [0.5, 3.23], [0, 0.11], trim, 'lr')
+      bar(k, [u - 0.28, u + 0.28], [3.23, 3.37], [-0.03, 0.17], trim, 'lrtb')
+      bar(k, [u - 0.28, u + 0.28], [foot, 0.5], [-0.02, 0.16], ashlar, 'lrt')
     }
     k.box(w / 2, 3.55, 0.06, w, 0.34, 0.16, ashlar)
     k.box(w / 2, 3.82, 0.13, w + 0.1, 0.16, 0.34, trim)
   }
   wall(k, site, p1, p2, (w, foot) => {
     base(w, foot, [0.24, w / 2, w - 0.24])
-    facade(k, [0, w], [ground, eaves], brick, arched([2.05, 5.6]))
+    arched(w, [2.05, 5.6])
     k.box(w / 2, eaves - 0.17, 0.05, w, 0.26, 0.14, trim)
   })
   wall(k, site, p2, p4, (w, foot) => {
@@ -441,7 +447,7 @@ function bank(k: Kit, site: Feature) {
   })
   wall(k, site, p4, p5, (w, foot) => {
     base(w, foot, [0.24, 3.9, 7.8, 11.6, w - 0.24])
-    facade(k, [0, w], [ground, eaves], brick, arched([2.05, 5.85, 9.7, 13.5]))
+    arched(w, [2.05, 5.85, 9.7, 13.5])
     k.box(w / 2, eaves - 0.17, 0.05, w, 0.26, 0.14, trim)
   })
   wall(k, site, x, p1, (w) => facade(k, [0, w], [2.8, eaves], brick))

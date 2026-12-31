@@ -5,6 +5,7 @@ import { rng } from '../../art/pixel'
 import { spray } from '../XuGarden'
 import { strip } from './barnabasChurch'
 import { coat } from './homeFinish'
+import { ellipse } from './millPanels'
 import {
   block,
   chimney,
@@ -127,13 +128,13 @@ function shops(k: Kit) {
     for (let i = 0; i < 44; i++) {
       const x = a + 0.2 + ((i * 0.618) % 1) * (b - a - 0.4),
         y = 0.4 + ((i * 0.377) % 1) * 1.38
-      k.ball(
+      ellipse(
+        k,
         x,
         y,
-        -0.078,
+        -0.078 + 0.0004 * i,
         0.19 + 0.04 * (i % 3),
         0.09 + 0.03 * (i % 4),
-        0.006 + 0.0004 * i,
         ['#3c5f2a', '#527838', '#2c4a24', '#678a46'][i % 4]
       )
     }

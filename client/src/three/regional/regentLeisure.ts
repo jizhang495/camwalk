@@ -1,7 +1,9 @@
-import { panel } from '../../blocks/botolphMasonry'
-import { bistro, counter, lining, shelves } from '../../blocks/displayJoinery'
-import { espresso } from '../../blocks/paradeDisplays'
-import type { Kit } from '../../kit'
+import { panel } from '../blocks/botolphMasonry'
+import { counter, lining } from '../blocks/displayJoinery'
+import { bead, bistro, cup, shelves } from './shopProps'
+import { taper } from './millSpiceWindows'
+import { espresso } from '../blocks/paradeDisplays'
+import type { Kit } from '../kit'
 
 const iron = '#302d31'
 const ivory = '#f6ebd0'
@@ -23,9 +25,9 @@ function table(k: Kit, width: number, depth: number, height: number, top: string
 function terrainTable(k: Kit) {
   table(k, 1.89, 1.121, 0.959, '#574435')
   k.box(0, 0.972, 0, 1.798, 0.026, 1.035, '#797a52')
-  k.cyl(-0.41, 1.056, -0.14, 0.216, 0.324, 0.142, '#88775e', 8)
-  k.cyl(-0.41, 1.316, -0.14, 0.145, 0.18, 0.378, '#77675b', 8)
-  k.cyl(-0.41, 1.516, -0.14, 0.185, 0.159, 0.06, '#a29885', 8)
+  cup(k, -0.41, 1.056, -0.14, 0.216, 0.324, 0.142, '#88775e', 8)
+  cup(k, -0.41, 1.316, -0.14, 0.145, 0.18, 0.378, '#77675b', 8)
+  cup(k, -0.41, 1.516, -0.14, 0.185, 0.159, 0.06, '#a29885', 8)
   for (let i = 0; i < 8; i++) {
     const a = (i * Math.PI) / 4
     k.box(
@@ -49,9 +51,9 @@ function terrainTable(k: Kit) {
     for (let i = 0; i < 5; i++) {
       const x = s * (0.198 + i * 0.135),
         z = i % 2 ? 0.256 : 0.397
-      k.cyl(x, 0.994, z, 0.05, 0.053, 0.018, iron, 7)
-      k.cyl(x, 1.061, z, 0.025, 0.044, 0.116, paint, 6)
-      k.ball(x, 1.127, z, 0.025, 0.029, 0.026, brass)
+      cup(k, x, 0.994, z, 0.05, 0.053, 0.018, iron)
+      cup(k, x, 1.061, z, 0.025, 0.044, 0.116, paint)
+      bead(k, x, 1.127, z, 0.025, 0.029, 0.026, brass)
     }
     k.box(s * 0.605, 1.223, 0.293, 0.013, 0.476, 0.013, iron)
     k.box(s * 0.681, 1.376, 0.29, 0.145, 0.144, 0.009, paint)
@@ -82,8 +84,8 @@ export function warhammer(k: Kit, w: number) {
       k.box(0, y, 0.043, 1.65, 0.049, 0.22, '#755239')
       for (let i = 0; i < 12; i++) {
         const x = (i - 5.5) * 0.132
-        k.cyl(x, y + 0.071, 0.063, 0.044, 0.048, 0.093, pots[(row + Math.floor(i / 2)) % pots.length], 6)
-        k.cyl(x, y + 0.127, 0.063, 0.041, 0.048, 0.024, '#c2bbb0', 6)
+        taper(k, x, y + 0.071, 0.063, 0.044, 0.048, 0.093, pots[(row + Math.floor(i / 2)) % pots.length])
+        panel(k, x, y + 0.127, 0.105, 0.086, 0.024, '#c2bbb0')
       }
     }
   })
@@ -97,15 +99,15 @@ function gameTable(k: Kit) {
     k.box(x, 0.466, 0, 0.463, 0.088, 0.469, '#dd692e')
     k.box(x + s * 0.201, 0.737, 0, 0.078, 0.517, 0.476, '#dc702c', 0, 0, -s * 0.091)
     for (const t of [-1, 1]) k.box(x, 0.213, 0.172 * t, 0.342, 0.426, 0.03, iron)
-    k.cyl(s * 0.533, 0.826, 0.243, 0.058, 0.042, 0.12, ivory, 8)
-    k.cyl(s * 0.533, 0.891, 0.243, 0.049, 0.049, 0.009, '#593626', 8)
+    cup(k, s * 0.533, 0.826, 0.243, 0.058, 0.042, 0.12, ivory)
+    cup(k, s * 0.533, 0.891, 0.243, 0.049, 0.049, 0.009, '#593626')
   }
   k.box(-0.06, 0.778, 0.079, 0.623, 0.024, 0.561, '#346962')
   for (let i = 0; i < 6; i++) {
     const x = -0.29 + i * 0.093
     const z = 0.181 + ((i % 3) - 1) * 0.09
-    k.cyl(x, 0.826, z, 0.011, 0.029, 0.072, games[i], 6)
-    k.ball(x, 0.869, z, 0.018, 0.019, 0.018, games[i])
+    cup(k, x, 0.826, z, 0.011, 0.029, 0.072, games[i])
+    bead(k, x, 0.869, z, 0.018, 0.019, 0.018, games[i])
   }
   for (let i = 0; i < 3; i++) {
     k.box(0.368, 0.82 + i * 0.108, -0.247, 0.439, 0.108, 0.322, games[i])
@@ -132,20 +134,19 @@ export function boxRoom(k: Kit, w: number) {
 }
 
 function lantern(k: Kit, x: number, z: number) {
-  k.cyl(x, 2.681, z, 0.017, 0.017, 0.535, iron, 6)
-  k.ball(x, 2.183, z, 0.202, 0.274, 0.202, '#cf4330')
-  k.cyl(x, 2.182, z, 0.207, 0.207, 0.053, '#f2a441', 12)
-  for (const y of [1.912, 2.454]) k.cyl(x, y, z, 0.093, 0.093, 0.059, brass, 9)
-  k.cyl(x, 1.815, z, 0.015, 0.046, 0.151, red, 7)
+  panel(k, x, 2.681, z, 0.034, 0.535, iron)
+  cup(k, x, 2.048, z, 0.202, 0.079, 0.215, '#cf4330', 8)
+  cup(k, x, 2.182, z, 0.207, 0.207, 0.053, '#f2a441', 8)
+  cup(k, x, 2.317, z, 0.079, 0.202, 0.217, '#cf4330', 8)
+  for (const y of [1.912, 2.454]) panel(k, x, y, z, 0.186, 0.059, brass)
+  panel(k, x, 1.815, z, 0.051, 0.151, red)
 }
 
 function steamer(k: Kit) {
-  for (let i = 0; i < 2; i++) {
-    k.cyl(0, 0.061 + i * 0.121, 0, 0.176, 0.171, 0.121, '#d6a668', 12)
-    k.cyl(0, 0.111 + i * 0.121, 0, 0.181, 0.181, 0.019, '#a36734', 12)
-  }
-  k.cyl(0, 0.246, 0, 0.157, 0.157, 0.009, '#7c4e32', 12)
-  for (const s of [-1, 1]) for (const t of [-1, 1]) k.ball(s * 0.065, 0.26, t * 0.065, 0.05, 0.051, 0.05, ivory)
+  cup(k, 0, 0.121, 0, 0.176, 0.171, 0.242, '#d6a668', 8)
+  for (const y of [0.111, 0.232]) taper(k, 0, y, 0, 0.203, 0.203, 0.019, '#a36734')
+  for (const s of [-1, 1])
+    for (const t of [-1, 1]) bead(k, s * 0.065, 0.26, t * 0.065, 0.05, 0.051, 0.05, ivory)
 }
 
 // Grey shopfront next to haart. Estimated twin rows of dining tables.
@@ -169,7 +170,9 @@ export function sevenDays(k: Kit, w: number) {
     const x = s * (w / 2 - 0.086)
     k.box(x, 0.581, -4.4, 0.054, 1.162, 8.62, wood)
     for (const y of [1.21, 2.471]) k.box(x, y, -4.4, 0.072, 0.094, 8.62, wood)
-    for (let i = 0; i < 22; i++) k.box(x, 1.84, -0.238 - i * 0.398, 0.062, 1.18, 0.046, wood)
+    k.at(x, 1.84, -4.417, (-s * Math.PI) / 2, () => {
+      for (let i = 0; i < 22; i++) panel(k, (i - 10.5) * 0.398, 0, 0.031, 0.046, 1.18, wood)
+    })
   }
   k.at(1.38, 0, -7.566, 0, () => counter(k, 3.641, red, wood))
   k.at(-1.982, 0, -7.566, 0, () => {

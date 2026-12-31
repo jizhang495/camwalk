@@ -1,6 +1,7 @@
 import type { Kit } from '../kit'
 import { counter, lining, shelves } from '../blocks/displayJoinery'
 import { panel } from '../wallPanel'
+import { cup, disc, shelves as backShelves } from './shopProps'
 import { lightBicycle } from './stEdmundsCycles'
 import { letters } from './romseyShopParts'
 
@@ -75,7 +76,7 @@ export function cutPriceCarpets(k: Kit, w: number, h: number, door: number) {
       const span = (width - 0.26) / count
       for (let j = 0; j < 5; j++) {
         const tint = cloth[(i * 3 + j) % cloth.length]
-        k.box(u, top - 0.29 - j * 0.18, z + 0.07 - j * 0.021, span, 0.48, 0.02, tint)
+        panel(k, u, top - 0.29 - j * 0.18, z + 0.08 - j * 0.021, span, 0.48, tint)
         panel(k, u, top - 0.493 - j * 0.18, z + 0.081 - j * 0.021, 0.093, 0.03, ivory)
       }
       k.box(u, top - 0.072, z + 0.062, span, 0.096, 0.052, ivory)
@@ -96,9 +97,9 @@ export function cutPriceCarpets(k: Kit, w: number, h: number, door: number) {
     for (let i = 0; i < n; i++) {
       const u = x + (i - (n - 1) / 2) * 0.279
       const height = 0.69 + ((i * 3) % 5) * 0.093
-      k.cyl(u, 0.338 + height / 2, z, 0.133, 0.133, height, cloth[(i + n) % 8], 10)
-      k.cyl(u, 0.34 + height, z, 0.048, 0.048, 0.008, '#493e34', 8)
-      k.cyl(u, 0.2 + height, z, 0.135, 0.135, 0.08, ivory, 10)
+      cup(k, u, 0.338 + height / 2, z, 0.133, 0.133, height, cloth[(i + n) % 8], 8)
+      cup(k, u, 0.34 + height, z, 0.048, 0.048, 0.008, '#493e34', 5)
+      cup(k, u, 0.2 + height, z, 0.135, 0.135, 0.08, ivory, 8)
     }
   }
 }
@@ -116,16 +117,24 @@ export function produceStand(k: Kit, columns: number, rows: number, drape: strin
       const tint = fruit[(j * 2 + i) % fruit.length]
       const rim = (i + j) % 3 === 0 ? black : '#dcc39c'
       k.box(x, top + 0.067, z, 0.582, 0.134, 0.353, rim)
-      k.box(x, top + 0.139, z, 0.535, 0.017, 0.305, tint)
-      for (let n = 0; n < 7; n++) {
-        const u = (n < 4 ? n - 1.5 : n - 5) * 0.13
-        k.ball(x + u, top + (n < 4 ? 0.169 : 0.203), z + (n < 4 ? 0.069 : -0.064), 0.067, 0.065, 0.072, tint)
+      // The fruit is packed together. Fold the visible surface over
+      // four rounded heaps instead of filling each crate with spheres.
+      for (let n = 0; n < 4; n++) {
+        const u = x + (n - 1.5) * 0.134
+        const y = top + (n % 2 ? 0.25 : 0.23)
+        const left: [number, number, number] = [u - 0.067, top + 0.134, z + 0.151]
+        const right: [number, number, number] = [u + 0.067, top + 0.134, z + 0.151]
+        const a: [number, number, number] = [u - 0.042, y, z - 0.03]
+        const b: [number, number, number] = [u + 0.042, y, z - 0.03]
+        k.tri(left, right, b, tint, undefined, k.scope === 'building' ? undefined : [0.69, 0.69, 1.18])
+        k.tri(left, b, a, tint, undefined, k.scope === 'building' ? undefined : [0.69, 1.18, 1.18])
+        k.tri(a, b, [u + 0.067, top + 0.134, z - 0.151], tint)
+        k.tri(a, [u + 0.067, top + 0.134, z - 0.151], [u - 0.067, top + 0.134, z - 0.151], tint)
       }
       panel(k, x, top + 0.057, z + 0.178, 0.215, 0.066, i % 2 ? '#457296' : '#c04b28')
-      k.box(x + 0.139, top + 0.206, z + 0.144, 0.012, 0.169, 0.014, black)
-      k.box(x + 0.139, top + 0.281, z + 0.154, 0.153, 0.104, 0.013, ivory)
-      for (const v of [0.3, 0.269])
-        panel(k, x + 0.139, top + v, z + 0.162, v > 0.29 ? 0.1 : 0.057, 0.014, black)
+      panel(k, x + 0.139, top + 0.206, z + 0.157, 0.012, 0.169, black)
+      panel(k, x + 0.139, top + 0.281, z + 0.159, 0.153, 0.104, ivory)
+      panel(k, x + 0.139, top + 0.281, z + 0.162, 0.1, 0.024, black)
     }
   }
 }
@@ -144,17 +153,14 @@ function fruiterer(k: Kit) {
       [1.808 * Math.cos(b), 0.96 * Math.sin(b), 0],
       ivory
     )
-    k.rod(
-      1.808 * Math.cos(a),
-      0.96 * Math.sin(a),
-      0,
-      1.808 * Math.cos(b),
-      0.96 * Math.sin(b),
-      0,
-      0.017,
-      russet,
-      5
-    )
+    // The painted border follows the arch, on the same plane as the sign.
+    const edge = (t: number, r: number): [number, number, number] => [
+      (1.808 + r) * Math.cos(t),
+      (0.96 + r) * Math.sin(t),
+      0.002,
+    ]
+    k.tri(edge(a, -0.017), edge(a, 0.017), edge(b, 0.017), russet)
+    k.tri(edge(a, -0.017), edge(b, 0.017), edge(b, -0.017), russet)
   }
   k.box(0, -0.084, 0, 3.615, 0.168, 0.032, ivory)
   letters(k, "HILARY'S", [0, 0.438, 0.016], [2.375, 0.436], [ivory, russet], {
@@ -164,23 +170,13 @@ function fruiterer(k: Kit) {
   })
   for (const s of [-1, 1]) {
     for (let i = 0; i < 3; i++) {
-      k.cyl(
-        s * (1.156 + i * 0.148),
-        0.067,
-        0.031,
-        0.094,
-        0.094,
-        0.018,
-        i === 1 ? gold : '#b04126',
-        8,
-        Math.PI / 2
-      )
+      disc(k, s * (1.156 + i * 0.148), 0.067, 0.031, 0.094, i === 1 ? gold : '#b04126')
     }
     k.box(s * 1.308, 0.194, 0.051, 0.151, 0.062, 0.017, green, 0, 0, s * 0.31)
   }
   for (let j = 0; j < 3; j++)
     for (let i = 0; i < 4 - j; i++)
-      k.cyl((i - 1.5 + j / 2) * 0.128, 0.137 - j * 0.101, 0.028, 0.069, 0.069, 0.019, '#3a507d', 7, Math.PI / 2)
+      disc(k, (i - 1.5 + j / 2) * 0.128, 0.137 - j * 0.101, 0.028, 0.069, '#3a507d', 7)
 }
 
 export function hilarys(k: Kit, w: number, h: number) {
@@ -231,7 +227,7 @@ export function hilarys(k: Kit, w: number, h: number) {
   // Bring the grass-green trestles just inside the closed panes.
   k.at(1.438, 0, -0.43, 0, () => produceStand(k, 3, 3, '#486f2e'))
   k.at(w - 0.777, 0, -2.88, -Math.PI / 2, () => produceStand(k, 3, 2, green))
-  k.at(2.77, 0, -4.655, 0, () => shelves(k, 2.14, green, ['#843825', '#6f5936', '#a7843b', '#633638'], 5))
+  k.at(2.77, 0, -4.655, 0, () => backShelves(k, 2.14, green, ['#843825', '#6f5936', '#a7843b', '#633638'], 5))
   // Counter scale with steel pan, tare display and a hopper of paper bags.
   k.at(1.51, 0, -3.26, 0, () => counter(k, 2.14, green, '#b48353'))
   k.box(0.98, 1.035, -3.22, 0.37, 0.19, 0.33, ivory)

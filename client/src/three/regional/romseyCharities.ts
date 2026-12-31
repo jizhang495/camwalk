@@ -3,6 +3,7 @@ import { framedPrint, mannequin } from '../blocks/shopDisplays'
 import type { Kit } from '../kit'
 import { panel } from '../wallPanel'
 import { quad } from './millPanels'
+import { bead, cup } from './shopProps'
 
 const oak = '#aa784e',
   pewter = 'metal:#96969a',
@@ -37,19 +38,24 @@ function rail(k: Kit, w: number, shift: number) {
 }
 
 function gifts(k: Kit) {
-  k.box(0, 0.28, 0, 1.38, 0.56, 0.483, oak)
-  for (const y of [0.592, 0.958, 1.295]) k.box(0, y, 0, 1.43, 0.047, 0.497, oak)
-  for (const x of [-0.66, 0.66]) k.box(x, 0.929, 0, 0.052, 0.712, 0.467, oak)
-  panel(k, 0, 0.946, 0.236, 1.32, 0.687, 'plateGlass:#d9e5ea')
-  for (let j = 0; j < 6; j++) {
-    const x = (j - 2.5) * 0.207
-    const h = 0.15 + (j % 3) * 0.045
-    k.cyl(x, 0.616 + h / 2, 0, 0.048, 0.091, h, cloth[j], 8)
-    k.cyl(x, 0.633 + h, 0, 0.054, 0.042, 0.034, cloth[j], 8)
-    k.cyl(x, 0.991, 0.055, 0.094, 0.082, 0.018, linen, 8)
-    k.cyl(x, 1.045, 0.055, 0.064, 0.04, 0.09, j % 2 ? linen : '#91a9ab', 8)
+  k.box(0, 0.275, 0, 1.38, 0.55, 0.483, oak)
+  for (const y of [0.56, 0.95, 1.295]) {
+    quad(k, [-0.71, y, 0.25], [0.71, y, 0.25], [0.71, y, -0.25], [-0.71, y, -0.25], oak)
+    panel(k, 0, y - 0.018, 0.25, 1.42, 0.036, oak)
   }
-  framedPrint(k, -0.163, 1.543, -0.11, 0.607, 0.45, 2)
+  for (const x of [-0.66, 0.66]) panel(k, x, 0.929, 0.253, 0.052, 0.712, oak)
+  panel(k, 0, 0.946, 0.236, 1.32, 0.687, 'plateGlass:#d9e5ea')
+  for (let j = 0; j < 3; j++) {
+    const x = (j - 1) * 0.379
+    const h = 0.18 + j * 0.045
+    cup(k, x, 0.56 + h / 2, 0, 0.045, 0.106, h, cloth[j])
+    cup(k, x, 0.58 + h, 0, 0.06, 0.045, 0.04, cloth[j])
+    cup(k, x, 1.024, 0.055, 0.098, 0.052, 0.148, j % 2 ? linen : '#91a9ab')
+  }
+  panel(k, -0.163, 1.52, -0.11, 0.607, 0.45, oak)
+  panel(k, -0.163, 1.52, -0.1, 0.551, 0.399, linen)
+  panel(k, -0.163, 1.52, -0.09, 0.487, 0.321, '#a1b6ae')
+  k.tri([-0.406, 1.36, -0.08], [0.08, 1.36, -0.08], [-0.14, 1.593, -0.08], '#546d71')
 }
 
 // The charity's own photos show a cabinet of gifts and a wooden till.
@@ -58,24 +64,77 @@ function gifts(k: Kit) {
 export function arthurRank(k: Kit, w: number, h: number) {
   const d = 7.7,
     cream = '#e4d9c7'
-  k.box(w / 2, -0.025, -d / 2, w + 0.14, 0.05, d, '#a58361')
-  k.box(w / 2, h + 0.025, -d / 2, w + 0.14, 0.05, d, cream)
-  k.box(w / 2, h / 2, -d, w + 0.14, h, 0.08, '#b4ad92')
-  k.box(0, h / 2, -d / 2, 0.065, h, d, cream)
-  k.box(w, h / 2, -(d + 2.68) / 2, 0.065, h, d - 2.68, cream)
-  for (const x of [w / 4, (3 * w) / 4]) k.box(x, h - 0.024, -3.75, 0.12, 0.048, 5.57, 'light:#fff2de')
+  quad(k, [0, 0, 0], [w, 0, 0], [w, 0, -d], [0, 0, -d], '#a58361')
+  quad(k, [0, h, -d], [w, h, -d], [w, h, 0], [0, h, 0], cream)
+  panel(k, w / 2, h / 2, -d, w, h, '#b4ad92')
+  quad(k, [0, 0, 0], [0, 0, -d], [0, h, -d], [0, h, 0], cream)
+  quad(k, [w, 0, -d], [w, 0, -2.68], [w, h, -2.68], [w, h, -d], cream)
+  for (const x of [w / 4, (3 * w) / 4]) {
+    const y = h - 0.024
+    quad(
+      k,
+      [x - 0.06, y, -6.54],
+      [x + 0.06, y, -6.54],
+      [x + 0.06, y, -0.96],
+      [x - 0.06, y, -0.96],
+      'light:#fff2de'
+    )
+  }
   k.at(1.1, 0, -0.587, 0, () => gifts(k))
   k.box(2.9, 0.185, -0.648, 1.58, 0.37, 0.73, linen)
-  k.at(2.9, 0, -0.879, 0, () => {
-    mannequin(k, -0.403, '#813b56', true, 0.37)
-    mannequin(k, 0.352, '#324354', false, 0.37)
+  // A flared dress and a jacket on two turned dress forms.
+  for (const s of [-1, 1]) {
+    const tint = s < 0 ? '#813b56' : '#324354'
+    k.at(2.9 + s * 0.38, 0.37, -0.664, s * 0.19, () => {
+      cup(k, 0, 0.02, 0, 0.117, 0.157, 0.04, oak)
+      cup(k, 0, 0.48, 0, 0.019, 0.019, 0.88, pewter, 4)
+      const hem = s < 0 ? 0.519 : 0.84
+      cup(k, 0, (1.03 + hem) / 2, 0, 0.145, s < 0 ? 0.249 : 0.192, 1.03 - hem, tint, 6)
+      cup(k, 0, 1.207, 0, 0.207, 0.145, 0.354, tint, 6)
+      cup(k, 0, 1.426, 0, 0.064, 0.207, 0.084, tint, 6)
+      bead(k, 0, 1.48, 0, 0.063, 0.084, 0.063, oak)
+      if (s < 0) cup(k, 0, 1.031, 0, 0.154, 0.158, 0.029, oak, 6)
+      else k.tri([-0.098, 1.385, 0.181], [0, 1.115, 0.148], [0.098, 1.385, 0.181], linen)
+    })
+  }
+  // Side-on coats share their dark backing, with individual hems and sloped shoulders.
+  for (const [x, z, yaw, span] of [
+    [0.4, -3.6, Math.PI / 2, 3.55],
+    [w / 2, -3.44, -0.23, 2.05],
+    [w - 0.46, -3.861, -Math.PI / 2, 1.58],
+  ]) {
+    k.at(x, 0, z, yaw, () => {
+      k.box(0, 1.13, 0, span, 0.68, 0.37, '#433e46')
+      for (const u of [-span / 2, span / 2]) panel(k, u, 0.834, 0, 0.038, 1.668, pewter)
+      panel(k, 0, 1.655, 0, span, 0.029, pewter)
+      const n = Math.round(span / 0.22)
+      for (let j = 0; j < n; j++) {
+        const u = (j / n - 0.5) * span,
+          v = u + span / n - 0.013,
+          y = 0.56 + (j % 4) * 0.065
+        const tint = cloth[(j * 3) % cloth.length]
+        panel(k, (u + v) / 2, (y + 1.43) / 2, 0.21, v - u, 1.43 - y, tint)
+        quad(k, [u, 1.43, 0.21], [v, 1.43, 0.21], [v, 1.65, 0], [u, 1.65, 0], tint)
+      }
+    })
+  }
+  panel(k, 1.59, 1.05, -7.615, 2.86, 2.1, oak)
+  for (const y of [0.16, 0.64, 1.12, 1.6]) {
+    panel(k, 1.59, y, -7.35, 2.86, 0.045, oak)
+    quad(k, [0.16, y, -7.35], [3.02, y, -7.35], [3.02, y, -7.615], [0.16, y, -7.615], oak)
+    for (let i = 0; i < 5; i++) panel(k, 0.49 + i * 0.55, y + 0.184, -7.38, 0.51, 0.34, cloth[i])
+  }
+  panel(k, w - 1.91, 1.661, -7.65, 1.25, 0.87, oak)
+  panel(k, w - 1.91, 1.661, -7.64, 1.13, 0.76, linen)
+  panel(k, w - 1.91, 1.661, -7.63, 0.98, 0.62, '#acbec8')
+  panel(k, w - 1.91, 1.477, -7.62, 0.98, 0.25, '#546d71')
+  k.tri([w - 1.98, 1.602, -7.61], [w - 1.69, 1.602, -7.61], [w - 1.98, 1.887, -7.61], linen)
+  k.at(w - 1.89, 0, -6.28, 0, () => {
+    k.box(0, 0.45, 0, 2.48, 0.9, 0.59, oak)
+    k.box(0, 0.923, 0, 2.55, 0.046, 0.65, '#644431')
+    k.box(0.55, 1.059, 0, 0.31, 0.23, 0.18, '#302e2c')
+    panel(k, 0.55, 1.09, 0.094, 0.197, 0.067, '#607d82')
   })
-  k.at(0.4, 0, -3.6, Math.PI / 2, () => rail(k, 3.55, 3))
-  k.at(w / 2, 0, -3.44, -0.23, () => rail(k, 2.05, 1))
-  k.at(w - 0.46, 0, -3.861, -Math.PI / 2, () => rail(k, 1.58, 2))
-  k.at(1.59, 0, -7.415, 0, () => shelves(k, 2.86, oak, cloth))
-  k.at(w - 1.89, 0, -6.28, 0, () => counter(k, 2.55, oak, '#644431'))
-  framedPrint(k, w - 1.91, 1.661, -7.65, 1.25, 0.87, 0)
 }
 
 function teddy(k: Kit, x: number, y: number, z: number) {

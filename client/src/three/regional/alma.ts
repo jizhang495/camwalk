@@ -1,10 +1,13 @@
 import type { Kit } from '../kit'
-import { pumps } from '../blocks/millRoadTaprooms'
+import { counter } from '../blocks/displayJoinery'
 import { spray } from '../blocks/planting'
+import { tube } from './homeBlockProfiles'
 import { paintWall, type Hole } from './homeFronts'
 import { terraceOpening } from './homeTerrace'
-import { basket, hangingSign, lantern } from './mitreParts'
-import { pubTable } from './russellPub'
+import { panel, quad, strip } from './millPanels'
+import { bench } from './millRoadWindowRooms'
+import { hangingSign } from './mitreParts'
+import { cup, disc } from './shopProps'
 import type { HomeWallPainter } from './suburbanHome'
 
 // The Alma from Russell Court, 30 November 2024.
@@ -19,7 +22,7 @@ const sides = [-1, 1]
 
 function casements(k: Kit, { x, w, low, top, deep, lights }: Hole) {
   const h = top - low
-  k.box(x, (top + low) / 2, -deep, w, h, 0.014, glass)
+  panel(k, x, (top + low) / 2, -deep, w, h, glass)
   for (let i = 0; i <= lights; i++)
     k.box(x + (i / lights - 0.5) * (w - 0.066), (top + low) / 2, -deep + 0.043, 0.066, h, 0.088, ivory)
   for (const y of [low + 0.036, top - 0.414, top - 0.036]) k.box(x, y, -deep + 0.052, w, 0.074, 0.082, ivory)
@@ -35,11 +38,25 @@ function doubleDoors(k: Kit, { x, w, low, top, deep }: Hole) {
     const u = x + (s * w) / 4
     k.box(u, low + 0.53, -deep, w / 2, 1.06, 0.088, green)
     for (const y of [0.33, 0.779]) k.box(u, low + y, -deep + 0.052, w / 2 - 0.165, 0.367, 0.035, '#1f4238')
-    k.box(u, low + (1.05 + h) / 2, -deep, w / 2, h - 1.05, 0.014, glass)
+    panel(k, u, low + (1.05 + h) / 2, -deep, w / 2, h - 1.05, glass)
     for (const a of sides)
       k.box(u + a * (w / 4 - 0.042), low + (1.05 + h) / 2, -deep + 0.017, 0.084, h - 1.05, 0.074, green)
     k.box(u, low + 1.56, -deep + 0.02, 0.039, 0.94, 0.042, green)
     k.box(x + s * 0.108, low + 1.071, -deep + 0.096, 0.041, 0.331, 0.051, 'metal:#b69a60')
+  }
+}
+
+// Six glass lights to a lantern, with black uprights following the taper.
+function lantern(k: Kit, x: number) {
+  const z = 0.476
+  k.box(x, 3.455, z / 2, 0.031, 0.031, z, ink)
+  tube(k, x, z, 3.007, 3.335, 0.082, 0.139, 6, 'light:#e9dfc4')
+  cup(k, x, 3.396, z, 0.033, 0.173, 0.132, ink, 6)
+  cup(k, x, 2.982, z, 0.097, 0, 0.058, ink, 6)
+  for (let i = 0; i < 6; i++) {
+    k.at(x, 0, z, (i * Math.PI) / 3, () => {
+      quad(k, [-0.01, 3.007, 0.084], [0.01, 3.007, 0.084], [0.01, 3.335, 0.141], [-0.01, 3.335, 0.141], ink)
+    })
   }
 }
 
@@ -55,10 +72,16 @@ function fascia(k: Kit, w: number) {
     border: false,
     raised: true,
   })
-  for (let i = 0; i < 38; i++) spray(k, 0.46 + (i * (w - 0.92)) / 37, 3.32 + (i % 3) * 0.028, 0.163, 0.254)
+  k.box(centre, 3.285, 0.142, w - 0.95, 0.195, 0.254, green)
+  for (let i = 0; i < 18; i++) spray(k, 0.46 + (i * (w - 0.92)) / 17, 3.42 + (i % 3) * 0.028, 0.124, 0.38)
   for (const x of [0.82, 4.741, 9.286, w - 0.65]) {
-    lantern(k, x, 3.089, 0.476, 0.82)
-    if (x < w - 1) basket(k, x, 2.019, 0.316)
+    lantern(k, x)
+    if (x < w - 1) {
+      k.box(x, 2.439, 0.178, 0.024, 0.024, 0.356, ink)
+      k.box(x, 2.254, 0.316, 0.016, 0.37, 0.016, ink)
+      k.cyl(x, 1.959, 0.316, 0.2, 0.08, 0.2, '#5b4431', 8)
+      for (const s of sides) spray(k, x + s * 0.092, 2.069, 0.316, 0.268)
+    }
   }
   for (const [x, text] of [
     [0.839, 'Curry night'],
@@ -96,13 +119,13 @@ function team(k: Kit) {
     const x = j * 0.833,
       shirt = [red, ivory, '#355483'][j + 1]
     k.box(x, y, z - 0.026, 0.708, 0.935, 0.061, wood)
-    k.box(x, y, z + 0.01, 0.645, 0.866, 0.021, '#cfb48d')
-    k.box(x, y, z + 0.027, 0.341, 0.524, 0.026, shirt)
+    panel(k, x, y, z + 0.01, 0.645, 0.866, '#cfb48d')
+    panel(k, x, y, z + 0.027, 0.341, 0.524, shirt)
     for (const s of sides) {
-      k.box(x + s * 0.212, y + 0.119, z + 0.026, 0.151, 0.227, 0.023, shirt, 0, 0, s * 0.437)
-      k.box(x, y + s * 0.189, z + 0.042, 0.342, 0.041, 0.012, j ? ivory : '#355483')
+      strip(k, x + s * 0.26, y + 0.016, x + s * 0.164, y + 0.222, z + 0.023, 0.151, shirt)
+      panel(k, x, y + s * 0.189, z + 0.032, 0.342, 0.041, j ? ivory : '#355483')
     }
-    k.cyl(x, y + 0.242, z + 0.04, 0.055, 0.055, 0.022, ink, 8, Math.PI / 2)
+    disc(k, x, y + 0.242, z + 0.04, 0.055, ink)
     k.sign(x, y, z + 0.047, 0.176, 0.151, ['10', '7', '15'][j + 1], 'transparent', j ? ivory : '#355483', 0, {
       border: false,
     })
@@ -113,46 +136,100 @@ function darts(k: Kit) {
   const z = 0.163,
     y = 1.73
   k.box(0, y, z - 0.067, 1.13, 0.709, 0.132, wood)
-  for (const s of sides) k.box(s * 0.409, y, z + 0.003, 0.232, 0.57, 0.017, '#22332a')
-  k.cyl(0, y, z + 0.019, 0.261, 0.261, 0.041, ink, 20, Math.PI / 2)
+  for (const s of sides) panel(k, s * 0.409, y, z + 0.003, 0.232, 0.57, '#22332a')
+  disc(k, 0, y, z + 0.009, 0.261, ink, 20)
   function point(i: number, r: number, depth: number): [number, number, number] {
     const a = ((i - 0.5) * Math.PI) / 10
     return [r * Math.sin(a), y + r * Math.cos(a), z + depth]
   }
   for (let j = 0; j < 20; j++) {
-    k.tri([0, y, z + 0.041], point(j + 1, 0.206, 0.041), point(j, 0.206, 0.041), j % 2 ? ivory : ink)
+    if (j % 2) k.tri([0, y, z + 0.012], point(j + 1, 0.206, 0.012), point(j, 0.206, 0.012), ivory)
     for (const r of [0.116, 0.206]) {
-      const a = point(j, r, 0.044),
-        b = point(j + 1, r, 0.044),
-        c = point(j + 1, r - 0.016, 0.044),
-        d = point(j, r - 0.016, 0.044)
+      const a = point(j, r, 0.015),
+        b = point(j + 1, r, 0.015),
+        c = point(j + 1, r - 0.016, 0.015),
+        d = point(j, r - 0.016, 0.015)
       const tint = j % 2 ? green : red
       k.tri(a, c, b, tint)
       k.tri(a, d, c, tint)
     }
   }
-  k.cyl(0, y, z + 0.047, 0.022, 0.022, 0.004, green, 8, Math.PI / 2)
-  k.cyl(0, y, z + 0.05, 0.011, 0.011, 0.004, red, 8, Math.PI / 2)
+  disc(k, 0, y, z + 0.018, 0.022, green)
+  disc(k, 0, y, z + 0.021, 0.011, red)
 }
 
 function rugby(k: Kit) {
   k.box(0, 1.857, 0.03, 1.455, 0.837, 0.058, ink)
-  k.box(0, 1.857, 0.065, 1.39, 0.779, 0.012, 'light:#285337')
-  k.box(0, 1.857, 0.078, 0.012, 0.625, 0.014, ivory)
+  panel(k, 0, 1.857, 0.063, 1.39, 0.779, 'light:#285337')
+  panel(k, 0, 1.857, 0.068, 0.012, 0.625, ivory)
   for (const s of sides) {
-    k.box(s * 0.587, 1.857, 0.078, 0.012, 0.625, 0.014, ivory)
-    k.box(0, 1.857 + s * 0.31, 0.078, 1.176, 0.012, 0.014, ivory)
+    panel(k, s * 0.587, 1.857, 0.068, 0.012, 0.625, ivory)
+    panel(k, 0, 1.857 + s * 0.31, 0.069, 1.176, 0.012, ivory)
     for (let i = 0; i < 5; i++)
-      k.box(
-        s * (0.078 + 0.086 * (i % 3)),
-        1.857 + (i - 2) * 0.085,
-        0.081,
-        0.032,
-        0.052,
-        0.012,
-        s > 0 ? ivory : red
-      )
+      panel(k, s * (0.078 + 0.086 * (i % 3)), 1.857 + (i - 2) * 0.085, 0.068, 0.032, 0.052, s > 0 ? ivory : red)
   }
+}
+
+function pumps(k: Kit) {
+  const brass = 'metal:#c6a362'
+  const tints = ['#604030', '#405949', '#855433', '#425961', '#934a34']
+  k.at(0, 0.12, 0, 0, () => counter(k, 4.491, wood, '#936342'))
+  k.box(0, 0.08, 0, 4.35, 0.16, 0.48, wood)
+  k.box(0, 0.26, 0.43, 4.27, 0.043, 0.042, brass)
+  for (const s of sides) k.box(s * 2.055, 0.26, 0.36, 0.042, 0.042, 0.19, brass)
+  for (let i = 0; i < 6; i++) {
+    const x = -0.63 + (i - 2.5) * 0.235
+    cup(k, x, 1.21, 0.14, 0.026, 0.078, 0.3, brass)
+    cup(k, x, 1.455, 0.14, 0.037, 0.026, 0.19, i % 2 ? wood : ink)
+    disc(k, x, 1.319, 0.191, 0.087, tints[i % tints.length])
+    disc(k, x, 1.319, 0.195, 0.057, '#f4d797')
+  }
+
+  // Two rows of spirits sit against the back bar mirror.
+  k.box(0, 1.19, -1.39, 4.491, 2.38, 0.13, wood)
+  panel(k, 0, 1.64, -1.321, 4.28, 1.28, 'glass:#70655b')
+  k.box(0, 2.351, -1.27, 4.6, 0.11, 0.41, wood)
+  k.box(0, 2.28, -1.12, 4.39, 0.031, 0.056, 'light:#ffe1a5')
+  for (let i = -1; i <= 1; i++) k.box(i * 2.2, 1.14, -1.218, 0.092, 2.28, 0.21, wood)
+  for (const [row, y] of [1.15, 1.703].entries()) {
+    k.box(0, y, -1.195, 4.491, 0.045, 0.204, '#8c583c')
+    for (let i = 0; i < 10; i++) {
+      const x = (i - 4.5) * 0.42
+      const h = 0.21 + ((row + i) % 3) * 0.035
+      const tint = tints[(i + row * 3) % tints.length]
+      cup(k, x, y + 0.022 + h / 2, -1.177, 0.057, 0.062, h, tint)
+      cup(k, x, y + h + 0.072, -1.177, 0.021, 0.027, 0.1, tint, 4)
+      panel(k, x, y + 0.133, -1.115, 0.075, 0.083, (i + row) % 2 ? '#f0daac' : '#b98157')
+    }
+  }
+}
+
+function pubTable(k: Kit, booth = false) {
+  const seat = '#883437'
+  if (booth) bench(k, 1.94, seat)
+  const z = booth ? 0.67 : 0
+  k.box(0, 0.728, z, 1.19, 0.065, 0.67, '#926042')
+  for (const s of sides) {
+    k.box(s * 0.36, 0.36, z, 0.121, 0.7, 0.118, wood)
+    k.box(s * 0.36, 0.063, z, 0.21, 0.076, 0.556, wood)
+    const x = s * (booth ? 0.35 : 0.839)
+    const v = z + (booth ? 0.562 : 0)
+    for (const u of sides) k.box(x + 0.113 * u, 0.2, v, 0.04, 0.4, 0.201, wood)
+    cup(k, x, 0.444, v, 0.184, 0.19, 0.104, seat, 8)
+    const drink = s * 0.29
+    cup(k, drink, 0.84, z - s * 0.11, 0.044, 0.032, 0.159, s > 0 ? '#bb7126' : '#4b281a')
+    cup(k, drink, 0.929, z - s * 0.11, 0.046, 0.044, 0.019, '#f7ead1')
+  }
+  tube(k, 0, z, 2.147, 2.73, 0.013, 0.013, 4, wood)
+  tube(k, 0, z, 1.917, 2.147, 0.27, 0.086, 8, '#315649')
+  k.convexGround(
+    Array.from({ length: 8 }, (_, i) => {
+      const a = (i * Math.PI) / 4
+      return [0.27 * Math.sin(a), z + 0.27 * Math.cos(a)]
+    }),
+    1.917,
+    'light:#ffdb96'
+  )
 }
 
 // Display the main bar beneath the low roof. Six hand pulls, three screens,
@@ -170,7 +247,7 @@ function bar(k: Kit, w: number) {
     k.box(x - s * 0.052, 0.576, -d / 2, 0.04, 1.152, d, wood)
     k.at(x - s * 0.056, 0, -1.821, (-s * Math.PI) / 2, () => rugby(k))
   }
-  k.at(3.221, 0, -4.616, 0, () => pumps(k, 4.491, wood, 6))
+  k.at(3.221, 0, -4.616, 0, () => pumps(k))
   k.at(0.106, 0, -3.925, Math.PI / 2, () => darts(k))
   k.at(6.927, 0, -d + 0.044, 0, () => team(k))
   k.at(9.62, 0, -d + 0.044, 0, () => rugby(k))

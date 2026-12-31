@@ -1,8 +1,11 @@
 import type { Kit } from '../kit'
-import { bistro, counter, lining, shelves } from '../blocks/displayJoinery'
+import { bistro, counter, lining } from '../blocks/displayJoinery'
 import { spray } from '../blocks/planting'
 import { framedPrint } from '../blocks/shopDisplays'
-import { panel } from '../wallPanel'
+import { bar } from './kingstonTerraces'
+import { panel, quad } from './millPanels'
+import { cup, disc, shelves } from './shopProps'
+import { turned, type Profile } from './turnedStone'
 
 // Mill Road, south side. Dimensions and placement inside the surveyed
 // plots are estimates. The shop fronts share a few types of food equipment.
@@ -90,14 +93,16 @@ export function cooking(k: Kit, w: number, spit: boolean) {
 // https://cambridgefoodies.me.uk/2023/08/29/breakfast-bravo-patisserie/
 function cake(k: Kit, i: number) {
   const icing = [china, rose, '#925744', '#ead4ba'][i % 4]
-  k.cyl(0, 0.009, 0, 0.149, 0.149, 0.018, steel, 12)
-  k.cyl(0, 0.091, 0, 0.132, 0.132, 0.146, icing, 12)
-  k.cyl(0, 0.105, 0, 0.134, 0.134, 0.021, i % 2 ? china : cocoa, 12)
+  // The board rests directly on the tray. Keep its bevel and exposed
+  // rim, with a contrasting ribbon around the iced drum.
+  cup(k, 0, 0.009, 0, 0.149, 0.132, 0.018, steel, 10)
+  cup(k, 0, 0.091, 0, 0.132, 0.132, 0.146, icing, 10)
+  cup(k, 0, 0.105, 0, 0.134, 0.134, 0.021, i % 2 ? china : cocoa, 10)
   for (let j = 0; j < 5; j++) {
     const a = (j * 2 * Math.PI) / 5
-    k.cyl(0.095 * Math.cos(a), 0.183, 0.095 * Math.sin(a), 0.008, 0.027, 0.038, i % 2 ? china : berry, 6)
+    cup(k, 0.095 * Math.cos(a), 0.183, 0.095 * Math.sin(a), 0, 0.027, 0.038, i % 2 ? china : berry, 6)
   }
-  k.box(0, 0.193, 0, 0.063, 0.084, 0.013, cocoa, -0.357, 0.372)
+  quad(k, [-0.03, 0.155, 0.024], [0.03, 0.155, 0.002], [0.03, 0.231, -0.024], [-0.03, 0.231, -0.002], cocoa)
 }
 
 // Faint glass over stepped shelves, so that the lower trays are
@@ -120,7 +125,7 @@ function casework(k: Kit, w: number, shop: 'bravo' | 'botany' | 'cake') {
     k.box(0, y + (row === levels.length - 1 ? 0.306 : 0.265), 0.269, w - 0.08, 0.018, 0.057, 'light:#ffe3ad')
     for (let j = 0; j < count; j++) {
       const x = (w - 0.084) * ((j + 0.5) / count - 0.5)
-      k.box(x, y - 0.019, 0.32, 0.083, 0.035, 0.01, china)
+      panel(k, x, y - 0.019, 0.322, 0.083, 0.035, china)
       if (shop === 'cake') k.at(x, y, 0.067, 0, () => cake(k, j + row))
       else if (shop === 'bravo' && row) {
         for (const s of sides) {
@@ -130,17 +135,38 @@ function casework(k: Kit, w: number, shop: 'bravo' | 'botany' | 'cake') {
           k.box(u, y + 0.164, 0.057, 0.061, 0.077, 0.014, cocoa, -0.19, 0, 0.695)
         }
       } else if (shop === 'botany' && row === 1) {
-        k.cyl(x, y + 0.025, 0.075, 0.111, 0.119, 0.05, '#b86a31', 10)
-        k.cyl(x, y + 0.056, 0.075, 0.097, 0.107, 0.019, '#ebae57', 10)
-        for (const s of sides) k.box(x + s * 0.036, y + 0.065, 0.075, 0.016, 0.009, 0.106, pine, 0, -0.52)
+        cup(k, x, y + 0.025, 0.075, 0.109, 0.119, 0.05, '#b86a31', 8)
+        cup(k, x, y + 0.06, 0.075, 0.097, 0.109, 0.02, '#ebae57', 8)
+        for (const s of sides) k.box(x + s * 0.036, y + 0.074, 0.075, 0.016, 0.009, 0.106, pine, 0, -0.52)
       } else {
         const sweet = shop === 'bravo' || row === 2
-        k.box(x, y + 0.011, 0.035, 0.258, 0.022, 0.328, china)
+        bar(k, [x - 0.129, x + 0.129], [y, y + 0.022], [-0.129, 0.199], china, 'lrt')
         for (const s of sides) {
           const z = 0.035 + s * 0.078
-          k.box(x, y + 0.069, z, 0.19, 0.094, 0.12, sweet ? cocoa : '#bc7437')
-          k.box(x, y + 0.13, z, 0.19, 0.028, 0.12, sweet ? china : '#efa946')
-          k.box(x, y + 0.153, z, 0.091, 0.018, 0.058, sweet ? cocoa : leaf, 0, 0.282)
+          bar(
+            k,
+            [x - 0.095, x + 0.095],
+            [y + 0.022, y + 0.116],
+            [z - 0.06, z + 0.06],
+            sweet ? cocoa : '#bc7437',
+            'lr'
+          )
+          bar(
+            k,
+            [x - 0.095, x + 0.095],
+            [y + 0.116, y + 0.144],
+            [z - 0.06, z + 0.06],
+            sweet ? china : '#efa946',
+            'lrt'
+          )
+          quad(
+            k,
+            [x - 0.054, y + 0.148, z - 0.018],
+            [x - 0.036, y + 0.148, z + 0.04],
+            [x + 0.054, y + 0.154, z + 0.018],
+            [x + 0.036, y + 0.154, z - 0.04],
+            sweet ? cocoa : leaf
+          )
         }
       }
     }
@@ -186,22 +212,27 @@ export function grillhouse(k: Kit, w: number, h: number) {
 // https://desktop.sociability.app/venuedetails/botany-foodie-mill-road-cambridge
 // https://cambridgefoodies.me.uk/2025/08/06/botany-foodie-mill-road/
 function breakfast(k: Kit) {
-  k.cyl(-0.084, 0.015, 0, 0.201, 0.167, 0.03, china, 12)
+  cup(k, -0.084, 0.015, 0, 0.201, 0.167, 0.03, china, 10)
+  const bread: Profile = [
+    [0.041, 0.03],
+    [0.072, 0.091],
+    [0.107, 0.03],
+  ]
+  turned(k, bread, -0.108, 0, 0, 1, '#bc7131', 10)
   for (let j = 0; j < 10; j++) {
     const a = (j * Math.PI) / 5
     const x = -0.108 + 0.073 * Math.cos(a),
       z = 0.073 * Math.sin(a)
-    k.box(x, 0.061, z, 0.064, 0.062, 0.068, '#bc7131', 0, -a)
-    if (j % 2) k.box(x, 0.093, z, 0.007, 0.006, 0.019, pine, 0, a)
+    k.tri([x - 0.008, 0.091, z], [x, 0.093, z + 0.006], [x + 0.008, 0.091, z], pine)
   }
   for (const s of sides) {
     for (let j = 0; j < 3; j++)
-      k.cyl(0.025, 0.043 + 0.015 * j, s * (0.045 + j * 0.024), 0.034, 0.034, 0.018, s < 0 ? leaf : berry, 8)
-    k.cyl(0.212, 0.033, 0.087 * s, 0.061, 0.044, 0.066, china, 9)
-    k.cyl(0.212, 0.067, 0.087 * s, 0.054, 0.054, 0.005, s < 0 ? '#a56c34' : iron, 9)
+      cup(k, 0.025, 0.039 + 0.015 * j, s * (0.045 + j * 0.024), 0, 0.034, 0.018, s < 0 ? leaf : berry, 7)
+    cup(k, 0.212, 0.033, 0.087 * s, 0.061, 0.044, 0.066, china, 8)
+    cup(k, 0.212, 0.068, 0.087 * s, 0.055, 0.055, 0.004, s < 0 ? '#a56c34' : iron, 8)
   }
-  k.cyl(-0.129, 0.009, 0.259, 0.079, 0.068, 0.018, china, 10)
-  k.cyl(-0.129, 0.07, 0.259, 0.034, 0.048, 0.104, '#9b482a', 8)
+  cup(k, -0.129, 0.009, 0.259, 0.079, 0.068, 0.018, china, 8)
+  cup(k, -0.129, 0.07, 0.259, 0.034, 0.048, 0.104, '#9b482a', 8)
 }
 
 // Four framed food pictures and roses around the return light, after
@@ -217,20 +248,18 @@ export function botanyMenu(k: Kit) {
       const x = 5.9 + side * (side < 0 ? 0.135 : 0.207)
       const v = y + side * (i % 2 ? 0.055 : -0.049)
       const r = side < 0 ? 0.181 : 0.116
-      k.cyl(x, v, 0.074, r, r, 0.008, china, 12, Math.PI / 2)
-      k.cyl(x, v, 0.08, r * 0.83, r * 0.83, 0.006, i % 2 ? oak : leaf, 10, Math.PI / 2)
+      disc(k, x, v, 0.074, r, china, 12)
+      disc(k, x, v, 0.08, r * 0.83, i % 2 ? oak : leaf, 10)
       for (let j = 0; j < 3; j++) {
         const a = i + 2.17 * j
-        k.cyl(
+        disc(
+          k,
           x + r * 0.45 * Math.cos(a),
           v + r * 0.45 * Math.sin(a),
           0.086,
           r * 0.28,
-          r * 0.28,
-          0.006,
           [berry, pine, cocoa][j],
-          6,
-          Math.PI / 2
+          6
         )
       }
     }
@@ -239,23 +268,34 @@ export function botanyMenu(k: Kit) {
 
 export function botanyGarland(k: Kit) {
   const roses = (x: number, y: number, i: number) => {
-    spray(k, x, y, 0.012, 0.163)
-    for (const s of sides) {
-      k.cyl(
-        x + s * 0.055,
-        y + s * 0.045,
-        0.111,
-        0.052,
-        0.038,
-        0.065,
-        [rose, china, berry][(i + s + 1) % 3],
-        6,
-        Math.PI / 2
+    for (let j = 0; j < 8; j++) {
+      const a = i + (j * Math.PI) / 4,
+        dx = Math.cos(a) * 0.155,
+        dy = Math.sin(a) * 0.155
+      quad(
+        k,
+        [x, y, 0.03],
+        [x + dx / 2 + dy / 3, y + dy / 2 - dx / 3, 0.078],
+        [x + dx, y + dy, 0.042],
+        [x + dx / 2 - dy / 3, y + dy / 2 + dx / 3, 0.078],
+        j % 2 ? leaf : '#305334'
       )
+    }
+    for (const s of sides) {
+      rosette(k, x + s * 0.055, y + s * 0.045, 0.069, [rose, china, berry][(i + s + 1) % 3])
     }
   }
   for (let i = 0; i < 11; i++) roses(0.869 + i * 0.215, 2.421 + Math.sin(i) * 0.03, i)
   for (const x of [0.823, 3.077]) for (let j = 0; j < 6; j++) roses(x, 2.216 - j * 0.218, j)
+}
+
+function rosette(k: Kit, x: number, y: number, z: number, tint: string) {
+  const tip = (j: number): [number, number, number] => {
+    const a = (j * Math.PI) / 4
+    return [x + 0.052 * Math.cos(a), y + 0.052 * Math.sin(a), z + (j % 2 ? 0.052 : 0.072)]
+  }
+  for (let j = 0; j < 8; j++) k.tri([x, y, z], tip(j), tip(j + 1), tint)
+  disc(k, x, y, z + 0.055, 0.018, pine, 6)
 }
 
 // The side light looks into this same room from Campbell Street. Its sill
@@ -291,10 +331,10 @@ export function botanyFoodie(k: Kit, w: number, h: number) {
   k.box(0.12, 0.718, -3.55, 0.147, 0.68, 4.55, teal)
   for (let i = 0; i < 7; i++) k.box(0.398, 0.43, -1.6 - i * 0.65, 0.404, 0.104, 0.638, teal)
   for (const z of [-2.08, -3.83, -5.12]) {
-    k.cyl(1.06, 0.357, z, 0.066, 0.097, 0.714, iron, 8)
+    cup(k, 1.06, 0.357, z, 0.066, 0.097, 0.714, iron, 8)
     k.box(1.06, 0.739, z, 0.778, 0.05, 1.058, oak)
-    k.cyl(1.83, 0.2, z, 0.059, 0.161, 0.4, iron, 8)
-    k.cyl(1.83, 0.442, z, 0.218, 0.204, 0.084, teal, 10)
+    cup(k, 1.83, 0.2, z, 0.059, 0.161, 0.4, iron, 8)
+    cup(k, 1.83, 0.442, z, 0.218, 0.204, 0.084, teal, 10)
   }
   k.at(1.06, 0.764, -2.08, 0, () => breakfast(k))
   k.at(4.88, 0, -2.25, 0, () => bistro(k, oak, green))
@@ -324,7 +364,11 @@ export function cakeBox(k: Kit, w: number, h: number) {
     k.cyl(3.527, 1.315 + i * 0.17, -0.475, radius, radius, 0.17, china, 14)
     k.cyl(3.527, 1.264 + i * 0.17, -0.475, radius + 0.002, radius + 0.002, 0.041, rose, 14)
   }
-  k.at(3.527, 1.74, -0.475, 0, () => spray(k, 0, 0.058, -0.081, 0.113, rose))
+  k.at(3.527, 1.74, -0.475, 0, () => {
+    spray(k, 0, 0.058, -0.081, 0.113)
+    for (let i = 0; i < 5; i++)
+      rosette(k, 0.056 * Math.cos(i * 2.51), 0.058 + 0.052 * Math.sin(i * 2.51), -0.028, rose)
+  })
 
   k.at(3.78, 0, -2.13, -Math.PI / 2, () => casework(k, 2.46, 'cake'))
   k.at(2.36, 0, -3.91, 0, () => counter(k, 3.45, purple, china))

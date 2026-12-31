@@ -1,7 +1,8 @@
 import { counter } from '../blocks/displayJoinery'
 import type { Kit } from '../kit'
-import { panel } from '../wallPanel'
 import { cornerRoom } from './hillsDisplay'
+import { panel, quad } from './millPanels'
+import { disc } from './shopProps'
 
 // The glazing follows the rebuilt corner (Geograph 6911142). The blue
 // sill lights and hi-fi stacks borrow from the old branch (4147363).
@@ -14,9 +15,23 @@ function speaker(k: Kit, x: number, z: number, wood: string) {
   panel(k, x, 0.54, z + 0.183, 0.274, 1.035, '#1c1c1d')
   for (const y of [0.28, 0.6, 0.9]) {
     const r = y > 0.8 ? 0.052 : 0.112
-    k.cyl(x, y, z + 0.19, r, r, 0.018, chrome, 12, Math.PI / 2)
-    k.cyl(x, y, z + 0.203, r * 0.86, r * 0.86, 0.012, '#393a3e', 12, Math.PI / 2)
-    k.cyl(x, y, z + 0.213, r * 0.43, r * 0.43, 0.012, '#151719', 8, Math.PI / 2)
+    // The chrome surround rises from the baffle, then the cone
+    // slopes back towards the centre. Both share the same lip.
+    const point = (i: number, radius: number, depth: number): [number, number, number] => {
+      const a = (i * Math.PI) / 6
+      return [x + radius * Math.cos(a), y + radius * Math.sin(a), z + depth]
+    }
+    let edge = point(0, r, 0.184),
+      lip = point(0, r * 0.86, 0.205)
+    for (let i = 1; i <= 12; i++) {
+      const next = point(i, r, 0.184),
+        inner = point(i, r * 0.86, 0.205)
+      quad(k, edge, next, inner, lip, chrome)
+      k.tri([x, y, z + 0.186], lip, inner, '#393a3e')
+      edge = next
+      lip = inner
+    }
+    disc(k, x, y, z + 0.198, r * 0.43, '#151719', 8)
   }
 }
 
@@ -25,7 +40,7 @@ function television(k: Kit, width: number) {
   const h = (width * 9) / 16
   k.box(0, h / 2, 0, width + 0.04, h + 0.04, 0.066, '#16191e')
   panel(k, 0, h / 2, 0.036, width, h, 'light:#dc886b')
-  k.cyl(width * 0.21, h * 0.6, 0.043, h * 0.15, h * 0.15, 0.009, 'light:#ffda8c', 16, Math.PI / 2)
+  disc(k, width * 0.21, h * 0.6, 0.043, h * 0.15, 'light:#ffda8c', 16)
   for (const [i, tint] of ['#725070', '#374268', '#1a3347'].entries()) {
     const peak = width * (i % 2 ? 0.29 : -0.23),
       z = 0.052 + 0.006 * i

@@ -1,8 +1,9 @@
-import { bistro, counter, lining, shelves } from '../blocks/displayJoinery'
+import { counter, lining } from '../blocks/displayJoinery'
 import type { Kit } from '../kit'
 import { panel } from '../wallPanel'
 import { bottleRack, cornerRoom, pendant } from './hillsDisplay'
 import { onSite } from './hillsVillas'
+import { bistro, cup, shelves } from './shopProps'
 
 const black = '#282627',
   milk = '#f7f1e4',
@@ -33,7 +34,7 @@ function bould(k: Kit) {
       k.cyl(x, 0.279, 0.09, 0.068, 0.06, 0.062, chrome, 8)
       k.rod(x, 0.27, 0.13, x + s * 0.095, 0.27, 0.254, 0.017, black, 6)
       k.rod(s * 0.36, 0.315, 0.074, s * 0.388, 0.126, 0.173, 0.013, chrome, 6)
-      for (const t of sides) k.cyl(x + t * 0.063, 0.53, 0, 0.048, 0.056, 0.09, milk, 8)
+      for (const t of sides) cup(k, x + t * 0.063, 0.53, 0, 0.048, 0.056, 0.09, milk, 6)
     }
     k.box(1, 0.151, 0, 0.207, 0.302, 0.25, black)
     k.cyl(1, 0.411, 0, 0.109, 0.06, 0.218, walnut, 8)
@@ -48,8 +49,8 @@ function bould(k: Kit) {
     for (const y of [0.02, 0.257]) {
       k.box(0, y, 0, 1.12, 0.032, 0.491, walnut)
       for (let i = -2; i <= 2; i++) {
-        k.cyl(i * 0.21, y + 0.067, 0.04, 0.094, 0.076, 0.102, y < 0.1 ? '#bc7a39' : '#794730', 8)
-        k.cyl(i * 0.21, y + 0.12, 0.04, 0.088, 0.037, 0.018, y < 0.1 ? '#eac185' : '#e5c5a1', 8)
+        cup(k, i * 0.21, y + 0.067, 0.04, 0.094, 0.076, 0.102, y < 0.1 ? '#bc7a39' : '#794730', 7)
+        cup(k, i * 0.21, y + 0.12, 0.04, 0.088, 0.037, 0.018, y < 0.1 ? '#eac185' : '#e5c5a1', 7)
       }
     }
   })
@@ -124,8 +125,8 @@ function wineRooms(k: Kit) {
   ]) {
     k.at(x, 0, z, 0, () => {
       bistro(k, walnut, '#415448')
-      k.cyl(-0.092, 0.87, 0, 0.048, 0.05, 0.24, '#38432e', 8)
-      k.cyl(-0.092, 1.037, 0, 0.019, 0.022, 0.094, '#38432e', 8)
+      cup(k, -0.092, 0.87, 0, 0.048, 0.05, 0.24, '#38432e')
+      cup(k, -0.092, 1.037, 0, 0.019, 0.022, 0.094, '#38432e')
       panel(k, -0.092, 0.852, 0.052, 0.072, 0.102, '#f5deba')
     })
     pendant(k, x, z, 3.1, brass)

@@ -1,9 +1,10 @@
 import type { Feature, Vec2 } from '../../../geo'
 import { opening, panel } from '../../blocks/botolphMasonry'
 import { terrain, type Kit } from '../../kit'
-import { length } from '../../streetPlan'
+import { length, yawOf } from '../../streetPlan'
 import type { Place } from '../placePainters'
 import { alongParts, pave, sheet } from '../placeParts'
+import { cup } from '../shopProps'
 import { railings } from '../regentRoad'
 import {
   arch,
@@ -11,6 +12,7 @@ import {
   downpipe,
   ellipse,
   fronted,
+  flush,
   glass,
   lattice,
   ribbon,
@@ -44,7 +46,7 @@ import {
   type Plan,
 } from '../regentTerraceParts'
 import { hotelLamps, hotelRail, hotelWall } from './plans/regentTerrace'
-import { jwd, nakedKitchens, slimChickens, zizzi } from './regentHotelDisplays'
+import { jwd, nakedKitchens, slimChickens, zizzi } from '../regentHotelDisplays'
 import {
   chickeez,
   cityKebab,
@@ -54,8 +56,8 @@ import {
   jiamart,
   southTeaRoom,
   vrXtra,
-} from './regentHopDisplays'
-import { armstrongHouse, regentGables } from './regentPieceDisplays'
+} from '../regentHopDisplays'
+import { armstrongHouse, regentGables } from '../regentPieceDisplays'
 
 // East side of Regent Street from No. 37 to No. 93, with the backs and houses that face
 // Parker's Piece along Regent Terrace. Fronts to the street run from north on the left to
@@ -480,6 +482,7 @@ const nos47to53: Paint = (k, site) =>
             frame: ash,
             ledge: brick,
             deep: 0.1,
+            thin: true,
           })
         ),
         {
@@ -541,6 +544,7 @@ const nos47to53: Paint = (k, site) =>
                   look: [2, 1],
                   frame: ash,
                   ledge: false,
+                  thin: true,
                 },
               ],
             }
@@ -559,6 +563,7 @@ const nos47to53: Paint = (k, site) =>
             head: sill + 1.4,
             look: [2, 1],
             ledge: stone,
+            thin: true,
           })
         ),
       ],
@@ -840,7 +845,7 @@ const essexHouse: Paint = (k, site) =>
       return [x - rad + Math.cos(t) * rad, z - rad + Math.sin(t) * rad]
     })
     const wide = (at: number[], w: number, look: Vec2): Floor[] =>
-      [4.6, 7.6].map((sill) => ({ at, w, sill, head: sill + 1.4, look, ledge: false, deep: 0.08 }))
+      [4.6, 7.6].map((sill) => ({ at, w, sill, head: sill + 1.4, look, ledge: false, deep: 0.08, thin: true }))
     const bands = (l: number) => {
       for (const y of [4.45, 6.13, 7.45, 9.13]) k.box(l / 2, y, 0.03, l + 0.04, 0.22, 0.1, paint)
       k.box(l / 2, top, 0.02, l + 0.06, 0.14, 0.3, paint)
@@ -910,7 +915,7 @@ const essexHouse: Paint = (k, site) =>
       wall(k, p, q, [2.8, top], brown, {
         trim: () => {
           bands(l)
-          for (const y of [5.3, 8.3]) lattice(k, opening(l / 2, l, y - 0.7, y + 0.7, -0.012), 1, 2)
+          for (const y of [5.3, 8.3]) flush(k, l / 2, y - 0.7, l, 1.4, 1, 2)
           panel(k, l / 2, 1.7, 0.015, l, 2.2, 'plateGlass:#a1b7be')
           k.box(0, 1.7, 0.03, 0.07, 2.3, 0.08, ink)
           k.box(l / 2, 3.25, 0.06, l + 0.05, 0.8, 0.14, '#3a3a3a')
@@ -957,7 +962,19 @@ const essexHouse: Paint = (k, site) =>
         zinc,
         i
           ? {}
-          : { floors: [{ at: spread(6, 0, 15.8), w: 2.2, sill: 12.1, head: 13.7, look: [2, 1], ledge: false }] }
+          : {
+              floors: [
+                {
+                  at: spread(6, 0, 15.8),
+                  w: 2.2,
+                  sill: 12.1,
+                  head: 13.7,
+                  look: [2, 1],
+                  ledge: false,
+                  thin: true,
+                },
+              ],
+            }
       )
     })
     deck(k, attic, 14, felt)
@@ -965,8 +982,11 @@ const essexHouse: Paint = (k, site) =>
     const rail: Vec2[] = [[0.2, -0.2], [r[0][0], -0.2], ...bend.map(([u, v]): Vec2 => [u - 0.18, v - 0.18])]
     rail.slice(1).forEach((q, i) => {
       const p = rail[i]
-      for (const y of [12.1, 12.5]) k.rod(p[0], y, p[1], q[0], y, q[1], 0.025, paint, 5)
-      k.rod(q[0], top, q[1], q[0], 12.5, q[1], 0.025, paint, 5)
+      k.at(p[0], 0, p[1], yawOf(p, q), () => {
+        const span = length(p, q)
+        for (const y of [12.1, 12.5]) k.box(span / 2, y, 0, span, 0.05, 0.05, paint)
+        k.box(span, (top + 12.5) / 2, 0, 0.05, 12.5 - top, 0.05, paint)
+      })
     })
   })
 
@@ -1095,8 +1115,8 @@ const nos81to85: Paint = (k, site) =>
     front(k, r[12], a, [foot, 9.6], cream, {
       lift,
       floors: [
-        { at: [2.5, 6.2], w: 1.35, sill: 4.6, head: 6.5, look: 2, frame: blue, ledge: blue },
-        { at: [2.5, 6.2], w: 1.35, sill: 7.6, head: 8.9, look: 3, frame: blue, ledge: blue },
+        { at: [2.5, 6.2], w: 1.35, sill: 4.6, head: 6.5, look: 2, frame: blue, ledge: blue, thin: true },
+        { at: [2.5, 6.2], w: 1.35, sill: 7.6, head: 8.9, look: 3, frame: blue, ledge: blue, thin: true },
       ],
       shops: [
         {
@@ -1155,8 +1175,8 @@ const nos81to85: Paint = (k, site) =>
       {
         lift,
         floors: [
-          { at: pair, w: 0.95, sill: 4.6, head: 6.3, look: 1, ledge: false },
-          { at: pair, w: 0.95, sill: 7.7, head: 9.2, look: 1, ledge: false },
+          { at: pair, w: 0.95, sill: 4.6, head: 6.3, look: 1, ledge: false, thin: true },
+          { at: pair, w: 0.95, sill: 7.7, head: 9.2, look: 1, ledge: false, thin: true },
         ],
         shops: [
           {
@@ -1176,7 +1196,7 @@ const nos81to85: Paint = (k, site) =>
             // Balustrade in front of each pair of windows
             k.box(2.72, y + 0.05, 0.12, 3.1, 0.1, 0.24, paint)
             k.box(2.72, y + 0.62, 0.12, 3.1, 0.1, 0.24, paint)
-            for (let i = 0; i < 11; i++) k.cyl(1.27 + i * 0.29, y + 0.33, 0.12, 0.05, 0.075, 0.5, paint, 6)
+            for (let i = 0; i < 11; i++) cup(k, 1.27 + i * 0.29, y + 0.33, 0.12, 0.05, 0.075, 0.5, paint, 6)
           }
         },
       },
@@ -1190,8 +1210,26 @@ const nos81to85: Paint = (k, site) =>
       {
         lift,
         floors: [
-          { at: [1.75, 2.7, 3.65], w: 0.75, sill: 4.6, head: 6.3, look: 1, over: 'flat', stone: red },
-          { at: [1.75, 2.7, 3.65], w: 0.75, sill: 7.7, head: 9.2, look: 1, over: 'flat', stone: red },
+          {
+            at: [1.75, 2.7, 3.65],
+            w: 0.75,
+            sill: 4.6,
+            head: 6.3,
+            look: 1,
+            thin: true,
+            over: 'flat',
+            stone: red,
+          },
+          {
+            at: [1.75, 2.7, 3.65],
+            w: 0.75,
+            sill: 7.7,
+            head: 9.2,
+            look: 1,
+            thin: true,
+            over: 'flat',
+            stone: red,
+          },
         ],
         shops: [
           { span: [0.05, 5.35], paint: ink, board: paint, doors: [4.5], pane: 1.7, sill: 0.45, clear: true },
