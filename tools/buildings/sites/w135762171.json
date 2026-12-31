@@ -1,10 +1,11 @@
 {
   "assessment": {
-    "exterior": "detailed",
+    "exterior": "verified",
     "interior": "accessible",
     "materials": "customised",
     "priority": "destination"
   },
+  "lastVerified": "2026-12-31",
   "frontages": [
     {
       "name": "Chesterton Working Men's Club",
