@@ -35,7 +35,7 @@ export const yard: Yard = {
 }
 const boundaries = guards(yard)
 export default {
-  bounds: [3510, -2058, 3533, -2022],
+  bounds: [3520, -2053, 3532, -2022],
   trees: [
     [...at(16.883, -7.241), 9.73, 7.21],
     [...at(21.538, -4.18), 10.46, 8.86],

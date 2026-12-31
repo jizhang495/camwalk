@@ -12,7 +12,7 @@ const tree = (u: number, t: number, h: number, w: number): [number, number, numb
   w,
 ]
 export default {
-  bounds: [-24, 1468, 48, 1569],
+  bounds: [5, 1473, 47, 1546],
   walls: [
     ['west', [lane(-2.84, 6.3), lane(-2.84, 77.9)], 0.116, 1.713],
     ['east', [lane(2.84, 76.7), lane(2.84, 6.8)], 0.116, 1.706],

@@ -54,7 +54,7 @@ export const scrub = [
 ]
 type Guard = NonNullable<PlacePlan['solids']>[number]
 export default {
-  bounds: [-250, -3409, -205, -3361],
+  bounds: [-246, -3402, -208, -3363],
   walls: [
     ['scrub', scrub, 2.375, 2.756],
     ...boards.map((line, i): [string, Vec2[], number, number] => ['boards-' + i, line, 0.082, 1.207]),

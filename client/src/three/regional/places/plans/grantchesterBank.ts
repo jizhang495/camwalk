@@ -23,7 +23,7 @@ export const grove: Vec2[] = [
 ]
 
 export default {
-  bounds: [-1204, 2293, -1156, 2427],
+  bounds: [-1199, 2295, -1157, 2426],
   ways: ['w25159819', 'w103994047', 'w103994027', 'w103994031', 'w34617657'],
   // Environment Agency 1 m first and last returns, TL4055, 2022. Estimate
   // the stems of the small willows and the crowns that overhang the bend.

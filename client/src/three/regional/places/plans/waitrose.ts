@@ -221,7 +221,7 @@ export const chargers = [-6.46, -11.9, -17.34, -22.78]
 export const chargeBoard = at(85.16, -14.78)
 export const chargePosts = chargers.flatMap((v) => [at(84.51, v), at(85.78, v)])
 export default {
-  bounds: [-468, 3470, -340, 3652],
+  bounds: [-468, 3470, -359, 3652],
   trees: [
     [...at(51.61, -57.52), 6.2, 4.2],
     [...at(66.71, -15.22), 6.8, 4.2],

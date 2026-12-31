@@ -144,7 +144,7 @@ export const belt: Vec2[] = [
 ]
 
 export default {
-  bounds: [-1446, 2868, -1385, 2953],
+  bounds: [-1438, 2894, -1387, 2953],
   solids,
   walls: [['belt', belt, 1.4, 1.78]],
   trees: [

@@ -20,7 +20,7 @@ export const hedge: Vec2[] = [
 ]
 
 export default {
-  bounds: [-1405, 3107, -1311, 3163],
+  bounds: [-1368, 3123, -1325, 3161],
   homes: ['w108883409'],
   walls: [['garden', hedge, 0.64, 2.48]],
   solids: [['willow', plot(willow.at, 0, 0.7, 0.7), 3]],

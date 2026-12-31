@@ -44,7 +44,7 @@ export const plate = room(9.72, 7.06)
 export const tree = room(1.76, 3.17)
 
 export default {
-  bounds: [-1650, 2621, -1615, 2666],
+  bounds: [-1649, 2622, -1621, 2663],
   homes: ['w179316473'],
   trees: [
     [...tree, 6.95, 4.06],

@@ -10,7 +10,7 @@ export const vans = [yard(21.1, 3.71), yard(25.97, 3.93)]
 
 export default {
   homes: ['r2192009', 'w1187640412', 'w1187640413', 'w164348291', 'w164348234', 'w164348353'],
-  bounds: [-2604, -762, -2551, -703],
+  bounds: [-2603, -760, -2556, -706],
   // EA first returns above the southern side of w1215537439 range from
   // 4 to 9 m. Leave room under the canopy on the way to the concrete path.
   trees: [

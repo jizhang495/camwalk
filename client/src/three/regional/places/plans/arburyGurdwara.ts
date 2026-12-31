@@ -42,7 +42,7 @@ export const yard = {
 type Solid = NonNullable<PlacePlan['solids']>[number]
 const guardsOfYard = guards(yard)
 export default {
-  bounds: [736, -2368, 792, -2315],
+  bounds: [750, -2360, 785, -2314],
   // EA first returns in TL4560 and the public road photographs
   // indicate a low crown beside the car park and two behind the roof.
   trees: [

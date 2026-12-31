@@ -31,7 +31,7 @@ export const east = [
   row(20.72, 0.17),
 ]
 export default {
-  bounds: [-1615, 2612, -1531, 2659],
+  bounds: [-1613, 2613, -1533, 2660],
   // The first return is near the crown centre. The trunk grows by
   // the north-west gate pier on the 2014 view, 3 m nearer the street.
   trees: [

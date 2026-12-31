@@ -41,7 +41,7 @@ export const columns = [pavilion(8.17, -8.44), pavilion(26.42, 6.74), pavilion(-
 
 type Guard = NonNullable<PlacePlan['solids']>[number]
 export default {
-  bounds: [-187, -3421, -113, -3337],
+  bounds: [-187, -3420, -119, -3340],
   walls: [
     ['pitch-gate', gate, 0.078, 3.52],
     ...fences.map((line, i): [string, Vec2[], number, number] => ['court-' + i, line, 0.079, 3.52]),

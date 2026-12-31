@@ -78,7 +78,7 @@ export const north: Yard = {
 // so some have grown or gone since. A trunk can stand up to 4 m aside, clear of walls, paths
 // and kerbs. Kinds are unknown.
 export default {
-  bounds: [-636, 803, -488, 835],
+  bounds: [-633, 804, -487, 831],
   walls: guards(north).walls,
   solids: [
     ['board', plot(notices, boardAngle, 1.02, 0.13), 2.2],

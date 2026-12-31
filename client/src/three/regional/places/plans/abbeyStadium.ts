@@ -114,7 +114,7 @@ export const apron: Vec2[] = [
 
 type Wall = NonNullable<PlacePlan['walls']>[number]
 export default {
-  bounds: [2391, -1041, 2574, -812],
+  bounds: [2391, -1041, 2569, -815],
   trees,
   walls: [
     ...gates.map((line, i): Wall => ['perimeter-' + i, line, 0.19, 2.6]),

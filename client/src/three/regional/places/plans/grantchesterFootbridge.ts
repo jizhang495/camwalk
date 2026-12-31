@@ -7,7 +7,7 @@ import { plot } from '../../yardPlan'
 export const willow = { at: [-1013.2, 1755.8] as Vec2, h: 16, r: 8.35, girth: 0.5 }
 
 export default {
-  bounds: [-1025, 1705, -971, 1769],
+  bounds: [-1023, 1712, -974, 1767],
   solids: [['willow', plot(willow.at, 0, 0.88, 0.88), 3]],
   // EA 1 m returns, opposite bank. Keep the three mapped stem positions
   // and the intervening crown above the scrub at the bend.

@@ -13,7 +13,7 @@ export const leaf = [at(0.96, 0), at(4.52, 0)]
 export const wire = [leaf[1], at(8.37, 0.86)]
 
 export default {
-  bounds: [-1452, 2624, -1423, 2645],
+  bounds: [-1447, 2626, -1426, 2643],
   ways: ['w4159698'],
   walls: [
     ['boards', boards, 0.11, 1.85],

@@ -14,7 +14,7 @@ export const scrub = [at(-10.3, -1.7), at(-6, -1.4), at(-2.51, -1.18)]
 export const stem = at(1.95, -0.69)
 
 export default {
-  bounds: [-1205, 2057, -1172, 2095],
+  bounds: [-1198, 2060, -1175, 2087],
   walls: [
     ['west', west, 0.1, 1.09],
     ['east', east, 0.1, 1.09],

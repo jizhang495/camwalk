@@ -30,7 +30,7 @@ export const border: Vec2[] = [
 ]
 
 export default {
-  bounds: [-10, 1905, 95, 1973],
+  bounds: [-8, 1914, 66, 1964],
   // Approximate positions from local maxima of the EA TL4055 1 m
   // composite. Offset stems on the northern bank away from the water.
   // The lower crowns and hedge depths are estimated from both views.

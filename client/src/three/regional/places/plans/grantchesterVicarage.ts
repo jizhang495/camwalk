@@ -39,7 +39,7 @@ export const posts = [offset(path, 5.95, -0.64), offset(path, 5.95, 0.64)]
 export const finger = offset(path, 5.95, 2.055)
 export const pathYaw = Math.atan2(-2.5, 9.1)
 export default {
-  bounds: [-1413, 3036, -1355, 3087],
+  bounds: [-1411, 3040, -1359, 3081],
   homes: ['w163695943'],
   // EA 1 m crown heights. Stems estimated outside both walls so that
   // the path stays open beneath the canopy in the September photograph.

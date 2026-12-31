@@ -16,7 +16,7 @@ export const farm = frameAt([-420.9, 3425.1], Math.atan2(14, -24.7))
 const courtYaw = Math.atan2(24.2, 7)
 export const court = frameAt([-381.7, 3442.3], courtYaw)
 export default {
-  bounds: [-479, 3350, -355, 3499],
+  bounds: [-478, 3352, -355, 3491],
   homes: ['w150901465', 'w150901466', 'w150901468', 'w150901469', 'w150901471'],
   solids: [
     ['bidwell-extension', boxAt(office(28.6, 1.26), yaw, 25.2, 8.38), 10.42],

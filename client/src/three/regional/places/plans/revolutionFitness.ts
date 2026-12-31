@@ -21,7 +21,7 @@ function solid(name: string, x: number, z: number, w: number, d: number, h: numb
 }
 
 export default {
-  bounds: [1961, -3132, 2004, -3085],
+  bounds: [1968, -3130, 1999, -3104],
   solids: [
     solid('lamp', ...lamp, 0.13, 0.13, 4.1),
     ...plant.map(({ x, z, w, d, h }, i) => solid('plant-' + i, x, z, w, d, h)),

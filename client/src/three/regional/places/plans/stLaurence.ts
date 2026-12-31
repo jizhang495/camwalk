@@ -29,7 +29,7 @@ export const garden = {
 } satisfies Yard
 
 export default {
-  bounds: [772, -1610, 828, -1559],
+  bounds: [799, -1600, 828, -1564],
   // EA 1 m first returns peak at 4.9 m at the front and 20.85 m behind
   // the church. Centre the larger crown on the cells above 18 m. Both
   // can be seen in the Cambridge 2000 photograph of 11 June 2025.

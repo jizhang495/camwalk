@@ -61,7 +61,7 @@ export const cafe = [at(-1.47, 26.89), at(5.73, 26.2)]
 export const path: Vec2[] = [at(1.72, 13.36), at(2.973, 13.779), at(1.36, 34.91), at(0.34, 34.69)]
 
 export default {
-  bounds: [1881, -1559, 1972, -1454],
+  bounds: [1901, -1554, 1940, -1484],
   // EA 1 m first returns, checked against the view from the bridge.
   // Move stems in from the water and service road beneath each crown.
   trees: [

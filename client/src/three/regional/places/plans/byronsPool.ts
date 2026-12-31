@@ -5,7 +5,7 @@ import { plot } from '../../yardPlan'
 // The spillway itself is in the water mask. Canopy estimated from the
 // August 2026 view and the dry margins of the EA TL4050 winter survey.
 export default {
-  bounds: [-1348, 3608, -1300, 3654],
+  bounds: [-1349, 3615, -1301, 3654],
   solids: [['sluice', plot([-1319.25, 3633], 0, 12.5, 6.3), 2.5]],
   trees: [
     [-1339.5, 3610.4, 14.6, 9.3],

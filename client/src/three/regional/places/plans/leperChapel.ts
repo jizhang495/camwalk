@@ -13,7 +13,7 @@ export const shrubs = [
 // Leave w126619801 and the existing Newmarket Road steps w951297731
 // with their mapped surfaces and access. The new ramp goes indoors.
 export default {
-  bounds: [2388, -1122, 2417, -1085],
+  bounds: [2388, -1117, 2417, -1085],
   trees: [
     [2394.63, -1113.76, 12.64, 7.31, 'Taxus'],
     [2402.16, -1120.26, 11.65, 6.52],

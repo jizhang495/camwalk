@@ -55,7 +55,7 @@ for (const [i, h] of [
 }
 
 export default {
-  bounds: [785, 2334, 900, 2670],
+  bounds: [793, 2361, 875, 2658],
   solids: lamps.map(({ at }, i) => ['lamp-' + i, post(at, 0.17), 6]),
   walls: hedges.map(({ line, depth, height }, i) => ['hedge-' + i, line, depth, height]),
   trees,

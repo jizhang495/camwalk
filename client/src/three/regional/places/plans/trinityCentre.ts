@@ -33,7 +33,7 @@ function post(name: string, [x, z]: Vec2, r: number, height: number): Solid {
 }
 
 export default {
-  bounds: [1883, -3171, 1991, -3065],
+  bounds: [1896, -3164, 1985, -3075],
   walls: [
     ['terrace', rail.map(map), 0.07, 1.12],
     [

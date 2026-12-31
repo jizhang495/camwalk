@@ -51,7 +51,7 @@ export const garden = {
 } satisfies Yard
 
 export default {
-  bounds: [582, -2408, 645, -2355],
+  bounds: [590, -2406, 634, -2365],
   // EA TL4560 first returns over bare earth, checked against both
   // REACH Ely views. The heights locate crowns rather than exact trunks.
   trees: [

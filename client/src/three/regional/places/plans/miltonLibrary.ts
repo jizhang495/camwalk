@@ -46,7 +46,7 @@ export const garden = {
 } satisfies Yard
 
 export default {
-  bounds: [767, -1586, 807, -1547],
+  bounds: [767, -1582, 807, -1547],
   // The recently pollarded tree in 2019 has leafed out by 2021. EA
   // first returns near the Ascham Road gate reach 6.1 m above grade.
   // The small standard at the corner of the lawn is a planting estimate.

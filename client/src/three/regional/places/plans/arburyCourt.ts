@@ -65,7 +65,7 @@ const furniture: Solid[] = [
 ]
 
 export default {
-  bounds: [673, -2369, 757, -2270],
+  bounds: [675, -2367, 742, -2271],
   walls: [
     ['fence', fence, 0.087, 0.864],
     ...yellow.map((line, i): [string, Vec2[], number, number] => ['rail-' + i, line, 0.061, 0.974]),
