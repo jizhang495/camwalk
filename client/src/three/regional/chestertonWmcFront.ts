@@ -4,7 +4,7 @@ import { bikeAt, boardAt, door, lampAt, picnicAt, returns } from './chestertonWm
 import { basket, windowBox } from './mitreParts'
 import { lightBicycle } from './stEdmundsCycles'
 
-export const render = 'render:#788697'
+export const render = 'render:#a2abbd'
 const lancets = [1.82, 3.3, 4.82, 6.3]
 
 const black = '#1f2023'
@@ -111,7 +111,7 @@ function chapelFittings(k: Kit) {
     k.box(x - s * 0.047, 1.223, -0.576, 0.054, 0.264, 0.041, iron)
   }
   k.box(door, 2.363, -0.069, 1.347, 0.108, 0.238, joinery)
-  k.box(4.048, 5.286, 0.019, 0.552, 0.447, 0.052, 'stone:#9299a3')
+  k.box(4.048, 5.286, 0.019, 0.552, 0.447, 0.052, 'render:#aeb5c2')
   for (const [i, label] of ['WESLEYAN', 'CHAPEL', 'A.D. 1858'].entries())
     k.sign(4.048, 5.423 - i * 0.132, 0.049, 0.514, 0.106, label, 'transparent', black, 0, {
       border: false,
@@ -225,9 +225,9 @@ function notice(k: Kit) {
 function column(k: Kit) {
   const zinc = 'metal:#808890'
   k.cyl(0, 0.796, 0, 0.074, 0.095, 1.704, zinc, 8)
-  k.cyl(0, 4.962, 0, 0.043, 0.062, 6.696, zinc, 8)
-  k.ball(0, 8.364, 0.125, 0.184, 0.114, 0.288, zinc)
-  k.ball(0, 8.312, 0.128, 0.157, 0.104, 0.254, '#62666b')
+  k.cyl(0, 4.454, 0, 0.043, 0.062, 5.681, zinc, 8)
+  k.ball(0, 7.348, 0.125, 0.184, 0.114, 0.288, zinc)
+  k.ball(0, 7.296, 0.128, 0.157, 0.104, 0.254, '#62666b')
 }
 
 export function forecourt(k: Kit, grade: (x: number, z: number) => number) {
