@@ -9,9 +9,16 @@ import { arburyCourtWalls } from './arburyCourtPlan'
 import { blueBallWalls } from './blueBallPlan'
 import { greenDragonWalls } from './greenDragonPlan'
 import { hardwickWalls } from './hardwickPlan'
+import { chedworthWallRings } from './places/plans/chedworthWall'
+import { grantchesterBaysWalls } from './places/plans/grantchesterBays'
+import { gardenWalls } from './places/plans/grantchesterGardens'
 import { hardwickTerraceWalls } from './places/plans/hardwickTerrace'
+import { hardwickWestWalls } from './places/plans/hardwickWest'
+import { marmaladePassage } from './places/plans/marmaladeLane'
+import { mertonNorthWalls } from './places/plans/mertonNorth'
 import { orchardRoom } from './places/plans/orchardTeaGarden'
 import { waitroseWalls } from './places/plans/waitrose'
+import { bankCornerWalls, bankGableWalls } from './places/plans/waterStreetBank'
 import { redLionWalls } from './redLionPlan'
 import { rupertBrookeWalls } from './rupertBrookePlan'
 
@@ -35,12 +42,33 @@ type Walls = {
 }
 const walls: Record<string, Walls> = {
   ...hardwickWalls,
+  ...chedworthWallRings,
+  ...grantchesterBaysWalls,
+  ...gardenWalls,
+  ...hardwickWestWalls,
   w174759673: hardwickTerraceWalls,
+  w174759668: mertonNorthWalls,
+  w668066608: marmaladePassage,
+  w135978729: bankCornerWalls,
+  w135978718: bankGableWalls,
+  // The south porch of St Mary's in Fen Ditton ends at the inner oak door.
+  w67191891: {
+    corners: 12,
+    cuts: [
+      [
+        2, 3, 3527.936, -1948.831, 3527.813, -1949.392, 3526.858, -1949.187, 3525.986, -1953.152, 3529.923,
+        -1954.018, 3530.795, -1950.053, 3529.845, -1949.839, 3529.97, -1949.269,
+      ],
+    ],
+    above: [[2.63, 5.81, 0]],
+  },
   w160135092: arburyCourtWalls,
   // The Old Master's House porch projects into the private drive.
   w179316424: { corners: 6, cuts: [[0, 2, -1584, 2629.83, -1582.31, 2630.96, -1581.42, 2629.64]] },
   // The angled gable of Fen Ditton village hall spans the corner of the map outline.
   w211713419: { corners: 6, cuts: [[0, 2]] },
+  // Splayed end of the pantiled lean-to on Fen Ditton High Street.
+  w677150663: { corners: 9, cuts: [[7, 0, 3582.568, -1920.025, 3583.839, -1918.105]] },
   w135978066: greenDragonWalls,
   w184443408: waitroseWalls,
   // Grant Cottages. The mapped west wall cuts through Burnt Close.
@@ -618,7 +646,10 @@ const walls: Record<string, Walls> = {
   },
   w172026859: { corners: 29, cuts: [[12, 20, 551.2, 992.85, 564.28, 991.22, 564.11, 989.38, 572.95, 988.15]] },
   // Henry Giles House. The east brick return is clear of the service lane.
-  w96443894: { corners: 19, cuts: [[6, 10, 247.27, -1066.95, 231.51, -1083.57, 231.8, -1083.84, 201.9, -1116.3]] },
+  w96443894: {
+    corners: 19,
+    cuts: [[6, 10, 247.27, -1066.95, 231.51, -1083.57, 231.8, -1083.84, 201.9, -1116.3]],
+  },
   r2201037: {
     corners: 61,
     cuts: [[31, 32, 1270.61, 1737.4, 1271.48, 1736.81, 1270.32, 1733.8, 1269.25, 1733.8]],
