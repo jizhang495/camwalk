@@ -1,0 +1,21 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "Cambridge Manor Care Home",
+      "address": "33 Milton Road, Cambridge CB4 1UZ",
+      "source": "https://www.geograph.org.uk/photo/3104745",
+      "windows": "Hugh Venables, 13 March 2011. Keep the mapped three levels and deep plan with the cut-out. The corner windows wrap above a white-framed reception with a recessed entrance to its left. The old hipped gables, red bands and central entrance were estimates."
+    }
+  ],
+  "issues": [
+    "The Environment Agency surface shows a flat deck about 19.87 m AOD with a raised rectangle behind the entrance at about 21.2 m AOD. Set the roof against this level as ground returns fall by nearly 3 m under the building. The parapet, housings, rear openings and spacing of board joints are estimates.",
+    "The later TLC Care view shows dark weatherboards, a plaque beside the door, a separate sign, black fencing and a cream gate. Its filename suggests 13 September 2022, with no verified capture date. Temporary advertising is omitted. Older bollards and cycle stands may have moved. Keep the public cycle route w126946665 and service access w1184645135 clear. https://www.tlccare.co.uk/wp-content/uploads/2020/08/20220913_125626-2.jpg",
+    "The operator and CQC list the same address. Only a view of the closed reception from the pavement is modelled. Its partition, furnishings and depth are estimated. The residential wings and rear garden remain private. https://www.tlccare.co.uk/homes/cambridge-manor/ https://www.cqc.org.uk/location/1-120415751/contact"
+  ]
+}

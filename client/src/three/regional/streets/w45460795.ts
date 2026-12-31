@@ -11,7 +11,10 @@ import type { StreetStudy } from '../streetStudies'
 // fitted lobby, upper windows and folded roof in blocks/w694577791.ts.
 // https://www.cambridge2000.com/cambridge2000/html/2021/P53020219.html
 // https://studiomoren.co.uk/media/pages/about-us/334b373579-1692014183/dexter-moren-associates-annual-2020-2021.pdf#page=26
-// Cambridge Manor w96443924, three mapped levels. Roof breaks and finishes inferred.
+// Cambridge Manor w96443924, three levels and a flat roof. The darker boards
+// and projecting corner return follow the later operator photograph.
+// https://www.geograph.org.uk/photo/3104745
+// https://www.tlccare.co.uk/wp-content/uploads/2020/08/20220913_125626-2.jpg
 // https://www.tlccare.co.uk/homes/cambridge-manor/
 // https://www.carechoices.co.uk/wp-content/uploads/2014/11/Cambridgeshire-Care-Directory-2015.pdf#page=52
 // Footprints and mapped levels from the regional OSM extract (16 December 2026).
@@ -561,38 +564,63 @@ export default {
         door: '#2a4540',
       },
     ],
+    // The entrance is in the recess just left of the glazed corner.
+    // Vertical zinc over the southern wing, horizontal boards to the north.
+    // EA 1 m DSM gives a single level deck at about 19.87 m AOD, even
+    // where the DTM drops by nearly three metres under the building.
     [
       'w96443924',
       'gardenCourt',
       {
         front: 6,
-        eaves: 9,
-        ridge: 12,
-        wall: 'gault:#bdab89',
-        cover: 'plain:#715647',
-        sill: '#e5e2dc',
-        bands: [
-          [3.02, 0.15, 'brick:#925746'],
-          [6.03, 0.15, 'brick:#925746'],
+        levels: [14.49, 14.49],
+        floors: 3,
+        ground: 2.864,
+        roof: 'flat',
+        cover: 'felt:#85837a',
+        overhang: 0.059,
+        parapet: 0.31,
+        plant: [
+          [38.04, 13.17, 5.18, 9.08, 1.36],
+          [2.19, 10.34, 3.21, 4.94, 0.69],
+          [31.03, 45.93, 5.37, 1.87, 0.89],
         ],
+        wall: 'render:#e8dcbd',
+        base: 'gault:#be9a66',
+        frame: '#eae9e4',
+        sill: '#dfddd2',
+        trim: '#4b4b4c',
+        canopy: 'none',
+        paths: false,
+        head: 2.51,
         pitch: 3.15,
         usual: ['wsw'],
-        walls: {
-          '1': ['wwwnwww', 'wwwdwww'],
-          '5': ['nwWwwn'],
-          '6': ['wwWwwwnwwwwWww', 'wwWwwwDwwwwWww'],
-          '7': ['wWwwwwgwwwwgwwwwW', 'wWwwwwgwwwwgwwwwW'],
-          '8': ['wwWwwn'],
+        sizes: {
+          w: [1.436, 1.471, 2],
+          n: [1.436, 1.471, 2],
+          W: [8, 2.482, 2],
+          s: [1.039, 1.037, 1],
+          F: [2.325, 2.13, 0],
         },
-        gablets: [
-          [6, 0.178, 5.8],
-          [6, 0.82, 5.8],
-          [7, 0.09, 5.7],
-          [7, 0.91, 5.7],
-        ],
-        gablePosts: true,
-        canopy: 'gable',
-        door: '#39433b',
+        walls: {
+          1: ['wwwnwww', 'wwwdwww'],
+          5: ['nwwwwn'],
+          6: ['wwwwwwwwwwsF', 'nnnnnnnnnnWW'],
+          7: ['Fwwwwwwwwwwwwww', 'WWnnnnnnnnnnnnn'],
+          8: ['wwwwwn'],
+        },
+        widths: {
+          6: [...Array(6).fill(3.775), 3.59, 3.49, 3.35, 3.51, 2.67, 2.89],
+          7: [2.07, 5.58, ...Array(13).fill(3.157)],
+        },
+        recesses: { 6: { deep: 0.121, sill: 0.027 }, 7: { deep: 0.111, sill: 0.024 } },
+        displayWindows: { 6: [0.248, 2.782], 7: [0.248, 2.782] },
+        finishes: { b: 'gault:#be9a66', c: 'render:#e8dcbd', d: 'board:#5e575c', z: 'zinc:#525b61' },
+        clad: {
+          6: ['zzzzzzdddddd', 'bbbbccdddddd', '....cccccccc'],
+          7: ['dd.............', 'dd.............', 'cc.............'],
+        },
+        door: '#4c4542',
       },
     ],
     [
