@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Crofton Cottages, west house",
+      "address": "3 Merton Street, Newnham, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/6013654",
+      "windows": "The paired entrance has a blue commemorative plaque, small circular landing light and a narrow window next to the pipe. Pale heads pick out the outer sashes."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6013654",
+      "photographer": "John Sutton",
+      "date": "2019-01-01",
+      "description": "Looking west along the south side. Winter view of paired doorways, circular windows and a blue plaque, then the pale house with green dressings. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6017269",
+      "photographer": "N Chadwick",
+      "date": "2018-08-29",
+      "description": "From Grantchester Street looking over the raised table. The long return has red pipes, a high white door behind a metal guard, and a timber side gate. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The plaque and entrance survive in the newer view. Its lettering is too small to resolve. Rear kitchen depth follows the map. https://capturingcambridge.org/newnham/merton-street/3-merton-street/",
+    "Eaves and pitches use the 2022 Environment Agency 1 m composite with the street kept on its mapped alignment. Private entrances remain closed."
+  ]
+}
