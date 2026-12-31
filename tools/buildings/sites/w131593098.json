@@ -1,0 +1,22 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.openrent.co.uk/property-to-rent/cambridge/6-bed-semi-detached-house-laburnum-close-cb4/2905669",
+      "description": "OpenRent listing 2905669. Nearby corner pair in the same close. This address is outside the photograph."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/131593098",
+      "description": "Mapped address and footprint in the Laburnum Close study at w430319439."
+    }
+  ],
+  "issues": [
+    "D10 B309. 5 Laburnum Close. A second angled pair faces the mouth of the court. TL4555 shows a tall central stack and the hip rising to about 7.6 m on this side. Retain the 9 m plan and short path.",
+    "The framed entry, hedge and pale bay are estimates based on the original house type. Leave the pavement around the turning area clear."
+  ]
+}
