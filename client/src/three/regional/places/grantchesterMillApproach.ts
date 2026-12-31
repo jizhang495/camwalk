@@ -83,8 +83,8 @@ export default {
     })
     rigid(k, k.ground(...sign), () => k.at(sign[0], 0, sign[1], Math.PI / 2 + 0.1, () => fingerpost(k)))
     yield
-    for (const [side, line, depth, height] of plan.walls)
-      clippedHedge(k, line, height, depth, side === 'drive' ? '#526b33' : '#4c6b38')
+    const [, line, depth, height] = plan.walls[0]
+    clippedHedge(k, line, height, depth, '#516937')
     shrub(k, -1367.16, 3155.15, 0.71)
     shrub(k, -1372.49, 3155.27, 0.49)
     for (let i = 0; i < 31; i++) {
