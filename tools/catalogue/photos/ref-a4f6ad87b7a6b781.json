@@ -1,0 +1,44 @@
+{
+  "id": "ref-a4f6ad87b7a6b781",
+  "url": "https://www.greatercambridgeplanning.org/media/5lnhsbeg/laundress-lane.pdf#page=1",
+  "views": {
+    "shop-windows-07/15-laundress-lane-512": {
+      "name": "Laundress Lane cycle workshop, 15 Laundress Lane",
+      "targets": [
+        "w136330934"
+      ],
+      "cameraBlock": "B614-U3",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The 2016 appraisal records the lane frontage before the modelled changes. The camera is a separate inspection.",
+      "camera": {
+        "pos": [-110.19,231.62],
+        "view": [-106.37,233.95],
+        "heading": 121.38100473695397,
+        "pitch": 0.11,
+        "vfov": 71.0259439349822,
+        "zoom": 1.075237749566139,
+        "viewSize": [960,640],
+        "eyeY": 4.257375034093856
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e2a243b7afe9046aef427f670eb27989c2f2211369c034c92489ef2e65bf362c",
+          "absoluteEye": 4.257375034093856,
+          "at": "2026-12-31T00:34:48.962Z"
+        },
+        {
+          "version": "after",
+          "sha256": "1a1d0cd0265245d67c1d4efc26d81019c5f425ec8121615216eb7a011322fbb6",
+          "absoluteEye": 4.257375034093856,
+          "at": "2026-12-31T00:40:58.136Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2016 appraisal shows the loading hatch, bicycle bracket and blue sills. The trade sign stays unbranded. The window bicycles, repair stand, parts drawers and bench are inferred."
+      }
+    }
+  }
+}

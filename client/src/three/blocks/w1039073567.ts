@@ -1,5 +1,6 @@
 import type { Kit } from '../kit'
 import { panel } from '../wallPanel'
+import { bistro, counter, lining } from './displayJoinery'
 import { foldedPane } from './collegeGlazing'
 import { hsbcHall, postalHall, santanderHall, wendys } from './andrewHouseRooms'
 import type { BuildingDetail } from './types'
@@ -249,24 +250,78 @@ function projecting(k: Kit, x: number, colour: string, text: string) {
       height: 0.678,
     })
 }
+// N Chadwick's 2014 view shows the paired oval badges, tricolour
+// board, shallow awning and red seats between HSBC and the next bank.
+// Keep the historical tenant. The dining room and oven are estimates.
 function milano(k: Kit, w: number) {
-  bay(k, w, '#202326')
-  k.box(0, 1.559, 0.073, w - 0.388, 3.091, 0.086, 'glass:#5c5043')
+  const green = '#376451',
+    tomato = '#a53032',
+    seat = '#b73836'
+  stallRiser(k, w - 0.427)
+  bay(k, w, white)
+  k.box(0, 1.536, 0.139, w - 0.498, 2.893, 0.008, 'plateGlass:#acb7b1')
   doors(k, -1.244, 1.734, dark)
-  k.sign(0, 3.521, 0.254, 3.519, 0.814, 'milano', 'transparent', white, 0, { height: 0.967, weight: 600 })
-  k.box(0, 2.844, 0.734, w - 0.406, 0.07, 1.302, '#202326', 0.226)
-  k.box(0, 2.631, 1.359, w - 0.406, 0.179, 0.073, dark)
-  k.sign(0, 2.629, 1.401, 2.347, 0.137, 'ITALIAN CAFÉ & PIZZERIA', 'transparent', white, 0, sans)
-  // Chairs and the marble-topped table on the window side of the glass.
-  k.cyl(1.171, 0.854, 0.219, 0.372, 0.372, 0.063, cream, 16)
-  k.cyl(1.171, 0.471, 0.219, 0.047, 0.047, 0.766, rail)
-  for (const s of [-1, 1]) {
-    const x = 1.171 + s * 0.577
-    k.box(x, 0.576, 0.247, 0.349, 0.106, 0.374, '#975c35')
-    for (const side of [-1, 1]) k.box(x + side * 0.155, 0.322, 0.223, 0.035, 0.477, 0.051, rail)
-    k.box(x + s * 0.142, 0.785, 0.259, 0.056, 0.489, 0.327, '#754027')
+  const field = (w - 0.42) / 4
+  for (const [s, colour] of [
+    [-1, green],
+    [1, tomato],
+  ] as const) {
+    const x = s * field * 1.5
+    k.box(x, 3.551, 0.251, field, 0.957, 0.031, colour)
+    k.ball(x, 3.551, 0.268, 0.413, 0.224, 0.025, white)
+    k.cyl(x, 3.548, 0.302, 0.136, 0.136, 0.018, cream, 10, Math.PI / 2)
+    for (let j = -1; j <= 1; j++)
+      k.box(
+        x + j * 0.065,
+        3.548,
+        0.317,
+        0.036,
+        0.163,
+        0.014,
+        j === 0 ? white : j > 0 ? tomato : green,
+        0,
+        0,
+        -0.26
+      )
   }
-  projecting(k, -w / 2 + 0.065, dark, 'milano')
+  k.sign(0, 3.704, 0.254, 2.209, 0.572, 'Milano', 'transparent', dark, 0, {
+    font: 'Georgia,serif',
+    height: 1,
+    weight: 600,
+  })
+  k.sign(0, 3.257, 0.255, 2.172, 0.273, 'Café • Pizzeria', 'transparent', dark, 0, { height: 0.945 })
+  const span = (w - 0.406) / 3
+  for (const [i, colour] of [green, white, tomato].entries()) {
+    const x = (i - 1) * span
+    k.box(x, 2.844, 0.734, span, 0.07, 1.302, colour, 0.226)
+    k.box(x, 2.631, 1.359, span, 0.179, 0.073, white)
+  }
+  k.sign(0, 2.629, 1.401, 2.347, 0.137, 'ITALIAN CAFÉ & PIZZERIA', 'transparent', tomato, 0, sans)
+  projecting(k, -w / 2 + 0.065, green, 'Milano')
+
+  k.at(0, 0.144, 0.124, 0, () => {
+    lining(k, w - 0.45, 2.848, 7.818, 'plaster:#cda87e', 'honedStone:#79594b')
+    for (const z of [-0.85, -2.76, -4.424]) {
+      k.at(1.226, 0, z, 0, () => bistro(k, white, seat))
+      k.rod(1.226, 2.848, z, 1.226, 2.063, z, 0.013, rail)
+      k.cyl(1.226, 2.004, z, 0.089, 0.224, 0.168, tomato, 10)
+      k.cyl(1.226, 1.922, z, 0.184, 0.184, 0.032, light, 10)
+    }
+    k.at(-1.346, 0, -3.421, Math.PI / 2, () => bistro(k, white, seat))
+    for (const z of [-2.517, -4.139]) {
+      k.box(-2.418, 1.597, z, 0.089, 1.021, 0.786, dark)
+      k.box(-2.363, 1.597, z, 0.021, 0.885, 0.652, white)
+      k.cyl(-2.346, 1.688, z, 0.229, 0.229, 0.02, z < -3 ? green : tomato, 10, 0, 0, Math.PI / 2)
+    }
+    // A stone oven behind the service hatch. The arch returns into the hearth.
+    k.box(-0.934, 1.066, -7.214, 2.611, 2.132, 0.962, 'brick:#a66850')
+    k.box(-0.934, 1.232, -6.717, 1.247, 0.472, 0.104, dark)
+    k.cyl(-0.934, 1.382, -6.707, 0.636, 0.636, 0.087, dark, 16, Math.PI / 2)
+    k.box(-0.934, 1.053, -6.657, 1.821, 0.092, 0.478, cream)
+    for (const x of [-1.247, -0.981, -0.714]) k.box(x, 1.151, -6.675, 0.243, 0.083, 0.147, '!#e49741')
+    k.at(0.36, 0, -5.833, 0, () => counter(k, 3.746, '#764931', cream))
+    for (let i = 0; i < 3; i++) k.cyl(-0.536, 0.956 + i * 0.034, -5.813, 0.182, 0.16, 0.036, white, 10)
+  })
 }
 // The 2023 shop has two suspended portrait panels. Leave their changing
 // content dark and fit one in each side light of the existing entrance.
@@ -496,10 +551,11 @@ export default {
   eaves: 11.934,
   // The nine-bay elevation is straightened for the façade, but the
   // original wall follows five shorter edges. Keep every intermediate
-  // pier, the café and the office entrance backed by their own masonry.
+  // pier and the office entrance backed by their own masonry.
   shopOpenings: [
     { from: [352.23, -68.26], to: [361.4, -51.89], head: 3.005, span: [0.013, 0.2812] },
     { from: [352.23, -68.26], to: [361.4, -51.89], head: 3.005, span: [0.3072, 0.5754] },
+    { from: [352.23, -68.26], to: [361.4, -51.89], head: 3.005, span: [0.602, 0.868] },
     { from: [352.23, -68.26], to: [361.4, -51.89], head: 3.005, span: [0.8956, 1] },
     { from: [361.4, -51.89], to: [365.06, -45.35], head: 3.005, span: [0, 0.41] },
     { from: [361.4, -51.89], to: [365.06, -45.35], head: 3.005, span: [0.4753, 1] },

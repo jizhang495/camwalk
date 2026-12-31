@@ -1,0 +1,52 @@
+{
+  "id": "commons-71489285",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_-_Regent_Street_-_Gonville_Place_-_Hills_Road_-_View_WSW_into_Lensfield_Road.jpg",
+  "page": 71489285,
+  "photographer": "Txllxt TxllxT",
+  "date": "2010-09-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "450c4b964a825c366a2e44db8baba99bda0a464559c7cb9242ebaaf7a3baae87",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Cambridge_-_Regent_Street_-_Gonville_Place_-_Hills_Road_-_View_WSW_into_Lensfield_Road.jpg/960px-Cambridge_-_Regent_Street_-_Gonville_Place_-_Hills_Road_-_View_WSW_into_Lensfield_Road.jpg",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "shop-windows-07/the-oak-bistro-429": {
+      "name": "The Oak Bistro, 6 Lensfield Road",
+      "targets": [
+        "w191546276"
+      ],
+      "cameraBlock": "B609-06-U7",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The cream building on the right of Lensfield Road has two dormers over the dark shopfront. The street photograph does not show the arrangement inside.",
+      "camera": {
+        "pos": [687.298,518.623],
+        "view": [681.339,523.96],
+        "heading": 228.1517370701354,
+        "pitch": 0.127,
+        "vfov": 54.16536899830028,
+        "zoom": 1.5006065296142816,
+        "viewSize": [960,640],
+        "eyeY": 8.480000190734863
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d0d6feb85ee1f74276a158fea81f8dd1aeac4308d8d3e6c5bc41b455710b219b",
+          "absoluteEye": 8.480000190734863,
+          "at": "2026-12-31T00:34:05.123Z"
+        },
+        {
+          "version": "after",
+          "sha256": "6694716fbd5c91cc3ff5b913adc2034da34ebb7a467c43ab0c9a144c061d6410",
+          "absoluteEye": 8.480000190734863,
+          "at": "2026-12-31T00:39:52.103Z"
+        }
+      ],
+      "review": {
+        "observation": "The three arched lights and two doors appear on the 2010 corner frontage. White tablecloths, wine glasses, framed pictures and warm wall lights follow the restaurant photographs. The banquette and bar positions are inferred."
+      }
+    }
+  }
+}

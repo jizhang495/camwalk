@@ -1,3 +1,4 @@
+import { spaRoom } from './andrewClinicRooms'
 import { arcadeHouse, ivory, sash, shopDoor, shopGlass, sides } from './andrewArcadeRow'
 
 // 11 July 2022. The opening is narrow and off centre in the white joinery.
@@ -17,12 +18,12 @@ export default arcadeHouse({
   view: [385.985, 9.5, 372.212, 16.209, 6.523],
   shopTop: 3.773,
   threshold: -0.915,
-  inside: 'plaster:#bb9e8e',
   wall: brown,
   eaves: 10,
   roof: 'slate:#76645c',
   profile: [[0.528, 2.12]],
   street(k, w) {
+    spaRoom(k)
     for (const x of [-0.93, 0.93]) {
       sash(k, x, 3.946, 1.133, 2.176, 3, red)
       for (const s of sides)
@@ -58,14 +59,12 @@ export default arcadeHouse({
     k.box(-0.465, 3.368, 0.152, 3.472, 0.298, 0.036, '#982c36')
     k.box(0, 3.741, 0.103, w, 0.124, 0.24, 'metal:#acaaa1')
 
-    // Reflecting screens, a lit counter and small jars behind the display.
+    // A lit counter and small jars behind the display.
     k.box(0.966, 0.604, -0.68, 2.638, 0.947, 0.766, '#7a504b')
     k.box(0.966, 1.112, -0.674, 2.688, 0.083, 0.84, ivory)
     k.box(0.966, 0.955, -0.284, 2.638, 0.037, 0.034, '!#ffdabe')
-    k.box(-0.971, 1.221, -1.648, 1.153, 2.411, 0.165, '#6b554d')
     for (let i = 0; i < 4; i++) {
       const x = -0.006 + i * 0.64
-      k.box(x, 1.518, -1.671, 0.591, 2.23, 0.049, 'glass:#625a57')
       k.box(x, 1.351, -0.945, 0.412, 0.393, 0.08, i % 2 ? '#9a4544' : '#f1d7be')
       for (let j = 0; j < 3; j++) {
         const u = x + (j - 1) * 0.15,

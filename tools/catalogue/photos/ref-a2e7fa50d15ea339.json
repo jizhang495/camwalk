@@ -1,0 +1,44 @@
+{
+  "id": "ref-a2e7fa50d15ea339",
+  "url": "https://www.google.com/maps/@?api=1&map_action=pano&pano=wn-8kzUaTWNFklNt6yzxWQ&heading=220.76&pitch=8&fov=49",
+  "views": {
+    "shop-windows-07/34-mill-road-298": {
+      "name": "34 Mill Road",
+      "targets": [
+        "w135037198"
+      ],
+      "cameraBlock": "B587",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The street panorama is a reference for the paired windows and separate entrance to 34A. The current tenant is uncertain.",
+      "camera": {
+        "pos": [1158.315,314.06],
+        "view": [1150.95,322.6],
+        "heading": 220.7748842893664,
+        "pitch": 0.1396,
+        "vfov": 48.848560270295074,
+        "zoom": 1.6896593207467896,
+        "viewSize": [900,650],
+        "eyeY": 11.324312450885772
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0ca93f6c62d5c192a55813c4f882333c8b7de2c8dab2df11ea22a56a8b032274",
+          "absoluteEye": 11.324312450885772,
+          "at": "2026-12-31T00:34:02.989Z"
+        },
+        {
+          "version": "after",
+          "sha256": "b485f6c5a8f86f7894b250012a08952ab2b81b2df5614e3fe62e6d350a545762",
+          "absoluteEye": 11.324312450885772,
+          "at": "2026-12-31T00:40:18.849Z"
+        }
+      ],
+      "review": {
+        "observation": "The paired shop panes, café door, pavement table and separate 34A entrance follow the existing street study. The occupier is disputed. Estimated seating, pastry case and service counter sit behind the blue and white frontage."
+      }
+    }
+  }
+}

@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Red brick shop and stair door",
@@ -8,6 +9,10 @@
     }
   ],
   "issues": [
-    "John Lewis records the closure of the clinic in December 2025. The current occupant is unconfirmed. The shop is unlettered. Display furniture and the roof behind the parapet are estimates. High survey returns may include the arcade behind."
+    "John Lewis records the closure of the clinic in December 2025. The current occupant is unconfirmed. The shop is unlettered. Display furniture and the roof behind the parapet are estimates. High survey returns may include the arcade behind.",
+    "Former clinic — The black shopfront keeps its separate stair door. Empty timber shelves frame the former clinic reception, which has an estimated waiting bench and closed consultation room. The fascia remains blank following the reported closure in 2025."
+  ],
+  "photoViews": [
+    "commons-120430231#shop-windows-07/23-st-andrews-street-407"
   ]
 }

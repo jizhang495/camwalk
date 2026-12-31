@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "White shopfront with red panel",
@@ -8,6 +9,10 @@
     }
   ],
   "issues": [
-    "The 2022 photo shows a skin spa. Its continued occupation is unconfirmed, so the fascia has no name. Display stock and the roof concealed behind the parapet are estimates. High survey returns may include the adjoining store."
+    "The 2022 photo shows a skin spa. Its continued occupation is unconfirmed, so the fascia has no name. Display stock and the roof concealed behind the parapet are estimates. High survey returns may include the adjoining store.",
+    "Skin spa frontage — The off-centre door, red panel and frosted transom follow the July 2022 frontage. Bottles on the counter, wall cabinets, folded towels and the rear treatment booths are estimates. The present tenant is unconfirmed."
+  ],
+  "photoViews": [
+    "commons-120430208#shop-windows-07/24-st-andrews-street-532"
   ]
 }

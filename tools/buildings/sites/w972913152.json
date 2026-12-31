@@ -1,7 +1,5 @@
 {
-  "assessment": {
-    "interior": "partial"
-  },
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Gibson House",
@@ -23,17 +21,24 @@
       "name": "RSPCA",
       "address": "61 Burleigh Street",
       "source": "https://www.geograph.org.uk/photo/7036346"
+    },
+    {
+      "name": "57–58 Burleigh Street",
+      "address": "57–58 Burleigh Street",
+      "source": "https://www.loopnet.com/Listing/57-61-Burleigh-St-Cambridge/31734949/"
     }
   ],
   "issues": [
     "The main eaves and higher roof return follow the 2022 composite. The extent of the set-back plant enclosure, upper bay divisions and rear walls are estimates. The shop colours, divisions and goods are illustrative. Occupants have not been identified.",
     "Sharps — The neighbouring Sense photograph shows part of Sharps’ dark fascia. The brass mirror, dresser, lamp, fitted wardrobes and showroom layout are estimates.",
     "Sense — Sense’s white fascia and dark and red dresses follow the 2021 photo. The bag shelves, folded stock and shoes are estimates. The side door keeps the existing street clearance.",
-    "RSPCA — The RSPCA branch has a pair of blue signs on a pale fascia as in the 2021 view. Shoe stands, books, donated clothes and the toy dog are estimates. The side door keeps the existing street clearance."
+    "RSPCA — The RSPCA branch has a pair of blue signs on a pale fascia as in the 2021 view. Shoe stands, books, donated clothes and the toy dog are estimates. The side door keeps the existing street clearance.",
+    "57–58 Burleigh Street — The green frontage next to Sharps is retained. The phone cases, laptop benches, service counter and equipment are inferred from the mapped retail use. The trading name is uncertain."
   ],
   "photoViews": [
     "commons-156200572#shop-windows-05/sense-71",
     "commons-156200572#shop-windows-05/sharps-70",
-    "commons-156200597#shop-windows-05/rspca-72"
+    "commons-156200597#shop-windows-05/rspca-72",
+    "ref-df6c788f39da3089#shop-windows-07/57-58-burleigh-street-69"
   ]
 }

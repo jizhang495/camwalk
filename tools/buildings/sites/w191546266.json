@@ -1,0 +1,23 @@
+{
+  "assessment": { "interior": "partial" },
+  "photoViews": [
+    "commons-117215590#shop-windows-07/114-116-regent-street-427",
+    "commons-117215590#shop-windows-07/toni-remi-426"
+  ],
+  "frontages": [
+    {
+      "name": "Toni & Remi",
+      "address": "112 Regent Street",
+      "source": "https://toniebae.setmore.com/"
+    },
+    {
+      "name": "114–116 Regent Street",
+      "address": "114–116 Regent Street",
+      "source": "https://www.loopnet.com/Listing/112-Regent-St-Cambridge/28385621/"
+    }
+  ],
+  "issues": [
+    "Toni & Remi — The 2022 photograph shows a gold name on a dark red panel over a wide window, with a recessed door on the right. The shampoo display, two styling stations, reception desk and wash chair positions are estimated.",
+    "114–116 Regent Street — The arched timber lights, hanging property details and separate blue upstairs door follow the April 2022 estate agent frontage. The current tenant is uncertain. The consultation area is inferred."
+  ]
+}

@@ -1,5 +1,7 @@
 import type { Kit } from '../kit'
 import { bistro, counter, lining } from './displayJoinery'
+import { espresso } from './botolphCoffee'
+import { framedPrint } from './shopDisplays'
 import { brassPendant } from './stAndrewBar'
 import { splayedRoom } from './sussexRooms'
 
@@ -139,4 +141,67 @@ export function kimchili(k: Kit, w: number) {
         brassPendant(k, h, '#31363b')
       })
   }
+}
+
+// The two party walls at No. 2 run obliquely. Follow the survey all the way
+// back to the kitchen pass, clear of d’Arry’s next door. The travel prints
+// and food are inspired by the May 2026 review, furniture positions inferred.
+// https://cambridgefoodies.me.uk/2026/05/20/13-weeks-nigerian-food-on-king-street/
+export function thirteenWeeks(k: Kit, w: number) {
+  const green = '#395d4c'
+  const gold = '#dfa050'
+  const h = 2.575
+  const left = -w / 2 + 0.04
+  splayedRoom(
+    k,
+    [
+      [left, 0],
+      [-left, 0],
+      [3.985, -7.641],
+      [-1.025, -7.641],
+    ],
+    1,
+    h,
+    '#f0dec1',
+    'weatheredOak:#946545'
+  )
+
+  // Café tables and a little window bar to the right of the door.
+  for (const [i, z] of [-0.832, -2.682, -4.48].entries()) {
+    const x = left - 0.218 * z + 1.004
+    k.at(x, 0, z, -0.171, () => {
+      bistro(k, oak, green)
+      brassPendant(k, h, i === 1 ? green : gold)
+    })
+    k.at(left - 0.218 * z + 0.052, 0, z, 1.359, () => framedPrint(k, 0, 1.434, 0, 0.978, 0.784, i))
+  }
+  k.box(2.047, 0.946, -0.243, 1.312, 0.069, 0.46, oak)
+  for (const x of [1.719, 2.355]) {
+    k.box(x, 0.467, -0.149, 0.088, 0.928, 0.097, dark)
+    k.cyl(x, 0.327, -0.723, 0.044, 0.044, 0.654, steel, 8)
+    k.cyl(x, 0.683, -0.723, 0.197, 0.204, 0.068, green, 10)
+    k.cyl(x, 0.035, -0.723, 0.217, 0.229, 0.07, dark, 10)
+  }
+  k.cyl(1.72, 1.035, -0.241, 0.113, 0.069, 0.112, cream, 10)
+  k.cyl(1.72, 1.089, -0.241, 0.099, 0.099, 0.012, '#bf5229', 10)
+
+  // A coffee and banana bread counter, with a short queue under the menu.
+  k.at(2.554, 0, -3.994, 0, () => {
+    counter(k, 1.71, green, oak)
+    brassPendant(k, h, gold)
+    k.box(-0.309, 0.955, 0.042, 0.74, 0.03, 0.341, cream)
+    for (let i = 0; i < 7; i++) {
+      k.box(-0.589 + i * 0.091, 1.038, 0.043, 0.061, 0.131, 0.22, '#b96b31', 0, 0, -0.228)
+      k.box(-0.575 + i * 0.091, 1.104, 0.043, 0.065, 0.024, 0.22, '#754125', 0, 0, -0.228)
+    }
+  })
+  k.at(2.615, 0, -5.461, 0, () => {
+    k.box(0, 0.479, 0, 1.755, 0.958, 0.681, oak)
+    k.at(0, 0.958, 0, 0, () => espresso(k, green))
+  })
+  k.box(1.377, 1.468, -7.552, 3.065, 1.556, 0.079, green)
+  for (const [i, words] of ['13 WEEKS', 'JOLLOF   •   JERK CHICKEN', 'BANANA BREAD   •   COFFEE'].entries())
+    k.sign(1.377, 1.883 - 0.403 * i, -7.505, 2.546, i ? 0.214 : 0.321, words, green, i ? cream : gold, 0, {
+      border: false,
+    })
 }

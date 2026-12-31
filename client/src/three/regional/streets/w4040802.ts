@@ -18,8 +18,9 @@ import type { StreetStudy } from '../streetStudies'
 // June 2021. https://www.geograph.org.uk/photo/6430608 /photo/7061626
 //
 // Estimates: the four small blocks and the longer one behind the street, which
-// follow the houses in front of them, and every wall away from the street. The shop
-// carries no name, because no source of 2025 or later shows it.
+// follow the houses in front of them, and every wall away from the street. The teal
+// fascia is partly visible in photo 7061626. Lettering is estimated from the
+// trading name at https://www.wwr.co.uk/contact.
 const yellow = 'gault:#c4a867',
   buff = 'brick:#b39a72',
   red = 'brick:#94543f',
@@ -81,7 +82,14 @@ export default {
           'R',
           {
             edge: 2,
-            shop: { paint: '#24463a', door: 'middle', stall: 0.7 },
+            shop: {
+              paint: '#24463a',
+              fascia: '#276366',
+              ink: '#c6b077',
+              door: 'middle',
+              stall: 0.7,
+              text: 'WOODWIND & REED',
+            },
             rear: 5.8,
           },
         ],

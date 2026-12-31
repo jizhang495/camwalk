@@ -1,7 +1,5 @@
 {
-  "assessment": {
-    "interior": "partial"
-  },
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Christ’s Lane · St Andrew’s Street corner",
@@ -87,7 +85,8 @@
     "Heavenly Desserts — Blue seating, a floral wall, sundaes and a gold-edged case of cakes fill the three wider bays. The entrance bench, coffee counter and partition are estimates informed by the tenant references.",
     "Sushimania — A sushi case, timber screens, lanterns and tables set with soy bottles and chopsticks occupy the two bays towards Christ’s Pieces. The division of the five-bay elevation and the interior layout are estimates.",
     "H&M — H&M is the second stepped bay in the dusk view. Warm lighting, steel trestles, stacks of folded clothes and colourful jacket rails continue the existing mannequin group and first-floor display. The checkout position is estimated.",
-    "Zara — The May 2023 image shows the St Andrew’s Street bays during a period of covered glazing. The model keeps the dressed windows in trading condition. A tapered room follows the angled return, with dark rails, neutral long coats, folded stock and oak tables. Contents and camera position are estimates."
+    "Zara — The May 2023 image shows the St Andrew’s Street bays during a period of covered glazing. The model keeps the dressed windows in trading condition. A tapered room follows the angled return, with dark rails, neutral long coats, folded stock and oak tables. Contents and camera position are estimates.",
+    "Starbucks · historic frontage — Retains the July 2024 frontage beside Tesco and the round stone pier. This is the café position in the street model. The window seating, counter, cake case and partition behind the bank are estimated."
   ],
   "photoViews": [
     "commons-142999418#finishes/f02",
@@ -97,6 +96,7 @@
     "commons-142999418#shop-windows-05/metro-bank-0",
     "commons-154662822#streets-m/mu05",
     "commons-162665925#shop-windows-05/tesco-express-2",
+    "commons-162665925#shop-windows-07/christs-lane-1",
     "commons-162666082#shop-windows-05/zara-24",
     "ref-8314d0a596ccf85d#shop-windows-05/heavenly-desserts-3",
     "ref-fd1844a9e242f5b3#shop-windows-05/sushimania-4"

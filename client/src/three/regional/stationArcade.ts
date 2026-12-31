@@ -1,7 +1,8 @@
 import type { Kit } from '../kit'
 import { pale, recess, iron } from '../blocks/regionalDetails'
 import { northArms, roundel } from './stationArms'
-import { gault, hip, horizontal, panel, stone } from './stationJoinery'
+import { gault, hip, horizontal, panel, shopBay, stone } from './stationJoinery'
+import { pubRoom } from './stationRefreshments'
 
 type Point = [number, number, number]
 const white = '#f1eee1'
@@ -102,7 +103,7 @@ export function oldTicketOffice(k: Kit, w: number) {
   const sash = '#eee7d7'
   const front = 'stock:#fff0ca'
   k.box(0, 5.729, -4.327, w, 2.866, 8.566, front)
-  k.box(0, 3.489, 0.016, w, 7.188, 0.061, front)
+  k.box(0, 5.4965, 0.016, w, 3.173, 0.061, front)
   k.box(0, 0.166, 0.079, w + 0.044, 0.36, 0.146, recess)
   for (const [y, h, d] of [
     [5.624, 0.116, 0.203],
@@ -114,12 +115,14 @@ export function oldTicketOffice(k: Kit, w: number) {
   }
   k.box(0, 7.238, 0.119, w + 0.116, 0.083, 0.433, iron)
   const step = w / 7
+  pubRoom(k, step)
   for (let j = 0; j < 7; j++) {
     const x = (j - 3) * step
     const door = j === 0 || j === 3 || j === 4
     const sill = door ? 0 : 0.975
     roundel(k, x, 6.317, 0.046, northArms[j])
-    panel(k, x, (4.348 + sill) / 2, 0.076, 1.615, 4.348 - sill, '#312c26')
+    shopBay(k, x, step, 1.47, sill, 3.91, 3.91, 0.0465, front)
+    panel(k, x, 4.129, 0.076, 1.615, 0.438, '#312c26')
     k.box(x, 4.426, 0.101, 1.822, 0.154, 0.273, casework)
     k.box(x, 4.588, 0.154, 2.078, 0.156, 0.357, casework)
     for (const s of [-1, 1]) {
@@ -141,11 +144,11 @@ export function oldTicketOffice(k: Kit, w: number) {
       panel(k, x, 0.068, 0.196, 1.449, 0.132, recess)
     } else {
       k.box(x, sill, 0.159, 1.936, 0.135, 0.296, pale)
-      k.box(x, 1.84, 0.118, 1.468, 1.554, 0.042, 'cafeWindow:#596d54')
+      panel(k, x, 1.811, 0.139, 1.474, 1.61, 'plateGlass:#a3b7b0')
       panel(k, x, 1.793, 0.175, 1.464, 0.053, sash)
       for (const s of [-1, 1]) panel(k, x + s * 0.242, 1.848, 0.155, 0.044, 1.671, sash)
     }
-    panel(k, x, 3.262, 0.139, 1.468, 1.237, 'glass:#424849')
+    panel(k, x, 3.262, 0.139, 1.474, 1.237, 'plateGlass:#a3b7b0')
     if (!door) panel(k, x, 3.267, 0.171, 1.464, 0.04, sash)
     for (const s of [-1, 1]) panel(k, x + s * 0.242, 3.252, 0.156, 0.044, 1.263, sash)
     for (const y of [2.625, 3.909]) panel(k, x, y, 0.188, 1.482, 0.102, sash)

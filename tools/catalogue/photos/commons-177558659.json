@@ -1,0 +1,92 @@
+{
+  "id": "commons-177558659",
+  "url": "https://commons.wikimedia.org/wiki/File:Mill_Road_approaching_the_railway_bridge_-_geograph.org.uk_-_8157695.jpg",
+  "page": 177558659,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8157695"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2025-08-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "362751449dfe287848167014d6bc1c077dc4017c95a57dbcc4252f8dc75818a2",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Mill_Road_approaching_the_railway_bridge_-_geograph.org.uk_-_8157695.jpg/960px-Mill_Road_approaching_the_railway_bridge_-_geograph.org.uk_-_8157695.jpg",
+  "width": 960,
+  "height": 655,
+  "views": {
+    "shop-windows-07/mr-george-249": {
+      "name": "Mr George, 158 Mill Road",
+      "targets": [
+        "w133174070"
+      ],
+      "cameraBlock": "B570",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "Mr George at No. 158 has a green and orange fascia and a projecting OPEN sign. The shutter is down in this August 2025 view. The close-up shows the model with the shutter raised and doors closed.",
+      "camera": {
+        "pos": [1715.492,640.012],
+        "view": [1705.532,640.902],
+        "heading": 264.8937582794592,
+        "pitch": 0.0955,
+        "vfov": 47.519786228149535,
+        "zoom": 1.7430667342417232,
+        "viewSize": [960,655],
+        "eyeY": 12.558249742984767
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d4f848dfe79943b176c0522bf76713dce9acefd4e71bec507c6fc662eec6fb6e",
+          "absoluteEye": 12.558249742984767,
+          "at": "2026-12-31T00:33:58.194Z"
+        },
+        {
+          "version": "after",
+          "sha256": "48a5d8dd259a32d06bdab523b20f9dfa27ad0668770189071bcb196b0643c6bc",
+          "absoluteEye": 12.558249742984767,
+          "at": "2026-12-31T00:40:13.319Z"
+        }
+      ],
+      "review": {
+        "observation": "The green centre panel, orange off-licence signs and projecting OPEN box follow the August 2025 photo. The roller shutter is raised to show a closed shop. The door, drinks cabinets, grocery aisles and till positions are estimates."
+      }
+    },
+    "shop-windows-07/the-flower-project-250": {
+      "name": "The Flower Project, 160 Mill Road",
+      "targets": [
+        "w133174072"
+      ],
+      "cameraBlock": "B570",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The Flower Project at No. 160 is on the left. The same photograph covers both neighbours. This view shows the brick signboard, projecting white disc, muted green window and recessed right-hand door.",
+      "camera": {
+        "pos": [1715.492,640.012],
+        "view": [1705.532,640.902],
+        "heading": 264.8937582794592,
+        "pitch": 0.0955,
+        "vfov": 47.519786228149535,
+        "zoom": 1.7430667342417232,
+        "viewSize": [960,655],
+        "eyeY": 12.558249742984767
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d4f848dfe79943b176c0522bf76713dce9acefd4e71bec507c6fc662eec6fb6e",
+          "absoluteEye": 12.558249742984767,
+          "at": "2026-12-31T00:33:58.196Z"
+        },
+        {
+          "version": "after",
+          "sha256": "48a5d8dd259a32d06bdab523b20f9dfa27ad0668770189071bcb196b0643c6bc",
+          "absoluteEye": 12.558249742984767,
+          "at": "2026-12-31T00:40:13.320Z"
+        }
+      ],
+      "review": {
+        "observation": "The pale green frames, three windows, recessed door and round projecting sign follow the August 2025 photograph. The bucket displays, vases, wrapping counter and houseplants illustrate the florist’s listed stock. Their layout is inferred."
+      }
+    }
+  }
+}

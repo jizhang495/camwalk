@@ -1,0 +1,44 @@
+{
+  "id": "ref-efcebf351c4951dd",
+  "url": "https://www.useyourlocal.com/pubs/ta-bouche-cambridge-15666/",
+  "views": {
+    "shop-windows-07/ta-bouche-220": {
+      "name": "Ta Bouche, 10–15 Market Passage",
+      "targets": [
+        "w1288730359"
+      ],
+      "cameraBlock": "B495",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The interior photograph shows the bar and seating. The outside camera is a separate inspection.",
+      "camera": {
+        "pos": [160.42,-249.02],
+        "view": [162.54,-249.89],
+        "heading": 67.6878637049989,
+        "pitch": 0.084,
+        "vfov": 78.84279790917587,
+        "zoom": 0.933448156216758,
+        "viewSize": [960,660],
+        "eyeY": 5.1857499080896385
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "044c253f37b2366824745b74ef4b98134abca50b371cfb3cccc1c61d2eaf8774",
+          "absoluteEye": 5.1857499080896385,
+          "at": "2026-12-31T00:33:09.027Z"
+        },
+        {
+          "version": "after",
+          "sha256": "e83387cffe8f67079a0fdbe1eecf23f420dc9933de2d43ec51f82c95b131879d",
+          "absoluteEye": 5.1857499080896385,
+          "at": "2026-12-31T00:40:42.168Z"
+        }
+      ],
+      "review": {
+        "observation": "The long dark bar, teal ceiling and colourful stools follow the interior photograph. The high tables face the folding windows as described at https://www.pubsgalore.co.uk/pubs/78579/. The shelf positions, room depth and lighting are estimates."
+      }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "ref-4fc388e0d8bbb42a",
+  "url": "https://images.squarespace-cdn.com/content/v1/550c9433e4b06e8da2e97f15/1758041429651-L9O6RZKDHI3P13M0B6FM/Boom%3AEH%2BCambridge.jpg",
+  "views": {
+    "shop-windows-07/escape-hunt-412": {
+      "name": "Escape Hunt, 36 St Andrew’s Street",
+      "targets": [
+        "w1429763147"
+      ],
+      "cameraBlock": "B553",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The commercial photograph records the joint frontage at No. 36. The view into the entrance hall is estimated.",
+      "camera": {
+        "pos": [437.153,88.552],
+        "view": [426.72,92.57],
+        "heading": 248.9371008811043,
+        "pitch": 0.163,
+        "vfov": 62.98732679194983,
+        "zoom": 1.2524747412528652,
+        "viewSize": [960,640],
+        "eyeY": 7.985140734046696
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e465034c79ead49167fbeb70e617854ea91dbb7ca44fac2843df0fd79f4f2223",
+          "absoluteEye": 7.985140734046696,
+          "at": "2026-12-31T00:34:15.425Z"
+        },
+        {
+          "version": "after",
+          "sha256": "8ec2f890b40201817458323e33552efeeafebf939ba9498e772da54214da8dae",
+          "absoluteEye": 7.985140734046696,
+          "at": "2026-12-31T00:39:42.568Z"
+        }
+      ],
+      "review": {
+        "observation": "The left doors lead to the separate stair and lift vestibule on the 2025 licence plan. Metalwork and lighting are estimates. The game rooms are upstairs, beyond the street view."
+      }
+    }
+  }
+}

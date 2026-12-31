@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Ta Bouche",
@@ -21,7 +22,12 @@
   ],
   "issues": [
     "The glazed doors follow the existing camera target. Their exact location, the sash spacing, the fabric shades and the tile pattern are estimates.",
-    "No freestanding seating or planters are added. Their arrangement varies and the public lane is narrow."
+    "No freestanding seating or planters are added. Their arrangement varies and the public lane is narrow.",
+    "Ta Bouche — The long dark bar, teal ceiling and colourful stools follow the interior photograph. The high tables face the folding windows as described at https://www.pubsgalore.co.uk/pubs/78579/. The shelf positions, room depth and lighting are estimates.",
+    "MASH — The entrance faces Town and Gown. The black surround and white lettering follow the existing frontage. The ticket desk, cloakroom, lights and lobby layout are estimates. The performance area lies beyond the visible entrance."
   ],
-  "lastVerified": "2026-12-20"
+  "lastVerified": "2026-12-20",
+  "photoViews": [
+    "ref-efcebf351c4951dd#shop-windows-07/ta-bouche-220"
+  ]
 }

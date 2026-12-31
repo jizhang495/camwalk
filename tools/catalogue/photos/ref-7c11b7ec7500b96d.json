@@ -1,0 +1,44 @@
+{
+  "id": "ref-7c11b7ec7500b96d",
+  "url": "https://www.camcycle.org.uk/files/magazine/newsletter78/nl78.pdf#page=16",
+  "views": {
+    "shop-windows-07/primo-cycles-528": {
+      "name": "Primo Cycles, 10 Corn Exchange Street",
+      "targets": [
+        "w5236376"
+      ],
+      "cameraBlock": "B548",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The 2008 photographs show the cycle park entrance and stands. They do not establish the later shop layout.",
+      "camera": {
+        "pos": [191.34,-4.25],
+        "view": [197.85,-6.7],
+        "heading": 69.37646861667474,
+        "pitch": 0.043,
+        "vfov": 61.11270127045145,
+        "zoom": 1.2997379390359922,
+        "viewSize": [960,620],
+        "eyeY": 5.1234999591112125
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "57156fc02149231901be71f6b04d5593f00635b3e415baf38ccea3f18df83e86",
+          "absoluteEye": 5.1234999591112125,
+          "at": "2026-12-31T00:32:58.321Z"
+        },
+        {
+          "version": "after",
+          "sha256": "270492ce3f87037a63b5e8aab542a1072a7ad0d69d9563eae6fab56d923bc514",
+          "absoluteEye": 5.1234999591112125,
+          "at": "2026-12-31T00:40:53.205Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2008 cycle park photographs support the blue glazing and stands. The return entrance into the cycle park, Primo lettering, repair counter, helmets and mounted bikes are estimated for the later tenancy."
+      }
+    }
+  }
+}

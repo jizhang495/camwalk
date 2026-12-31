@@ -21,6 +21,7 @@ import {
 import { finisterreDoor, finisterreWindows } from './blocks/finisterre'
 import { rymanFront } from './rymanFront'
 import { lakelandStore, teaStore } from './sidneyKitchen'
+import { sidneyBank } from './blocks/sidneyBank'
 import { woollenMill } from './woollenMill'
 import { greenStreetReturn } from './greenStreetReturn'
 import { marketCafe, sidneyCafe, sidneyCafeBlade, sidneyCafeMenu } from './sidneyCafe'
@@ -99,6 +100,9 @@ export const northSidneyOpenings: Record<string, ShopOpening[]> = {
     { from: house[0], to: house[1], head: 3.48, districtOnly: true },
     { from: entrance[0], to: entrance[1], head: 2.46, span: [0.227, 0.773], districtOnly: true },
     { from: sussex[0], to: sussex[1], head: 3.48, districtOnly: true },
+    // The leather shop beside the stair occupies two almost collinear edges.
+    { from: [224.5, -290.41], to: [223.95, -289.73], head: 2.74, span: [0.19, 1], districtOnly: true },
+    { from: [223.95, -289.73], to: sussex[0], head: 2.74, span: [0, 0.98], districtOnly: true },
   ],
   w1288648590: [
     // Four windows on Market Passage, the diagonal door and the street window.
@@ -112,6 +116,7 @@ export const northSidneyOpenings: Record<string, ShopOpening[]> = {
   ],
   w1288648567: [{ from: lakeland[0], to: lakeland[1], span: [0.046, 0.669], head: 2.86, districtOnly: true }],
   w1288648584: [{ from: tea[0], to: tea[1], span: [0.525, 0.975], head: 3.03, districtOnly: true }],
+  w1288648566: [{ from: bank[0], to: bank[1], span: [0.262, 0.959], head: 2.95, districtOnly: true }],
   // The wool shop spans Nos. 47–48, including both skins of their party wall.
   w1288648579: [
     { from: mill[0], to: millDivision, span: [0.355, 1], head: 3.04, districtOnly: true },
@@ -362,8 +367,6 @@ export const northSidneyPlates: Plate[] = [
       p.patch(bank, 0, 1, 4, 10.83, [126, 161, 806, 183, 893, 760, 44, 759])
       p.patch(bank, 0, 1, 2.95, 4, [44, 759, 893, 760, 889, 880, 16, 883])
       p.patch(bank, 0, 0.262, 0, 2.95, [32, 884, 262, 884, 229, 1221, 0, 1229])
-      p.patch(bank, 0.262, 0.666, 0, 2.95, [262, 884, 614, 882, 626, 1206, 230, 1221], 0.24)
-      p.patch(bank, 0.666, 1, 0, 2.95, [614, 882, 897, 880, 933, 1193, 626, 1206])
     },
   },
   {
@@ -698,7 +701,7 @@ function details(k: Kit) {
     pipes(w, 10.83)
     for (const y of [2.96, 4.01]) cap(w, y, walnut, 0.454)
     posts(w, [0.035, 0.961], 3, walnut, 0.25)
-    for (const u of [0.262, 0.666]) k.box(w * u, 1.51, 0.147, 0.087, 2.96, 0.247, walnut)
+    sidneyBank(k, w)
     for (const u of [0.236, 0.5, 0.767]) for (const y of [4.07, 7.56]) sill(w * u, y, 1.31)
     sign(w - 0.24, 3.48, 'Santander', '#b81824', '#fffefa')
   })

@@ -6,6 +6,8 @@ import { gatePanels, gateRelief } from './ChristsGate'
 import { christsLane } from './ChristsLane'
 import { christsGable, christsRange } from './ChristsRange'
 import { passageReturn } from './marketPassageArches'
+import { townAndGown } from './blocks/townAndGown'
+import { mashLobby } from './blocks/marketPassageRooms'
 import { courtDisplay, leatherFront, leatherHeads } from './sussexWindows'
 import {
   arthan,
@@ -26,7 +28,7 @@ import {
 } from './blocks/sussexOutfitters'
 import { yusufHamied } from './YusufHamied'
 import { cheesemonger, darrys, reedsHair } from './blocks/kingStreetWestShops'
-import { leiYueMun } from './blocks/kingStreetMeals'
+import { leiYueMun, thirteenWeeks } from './blocks/kingStreetMeals'
 
 // Front walls in the eastern street survey (tools/streets/east.json).
 // Each rule applies to a specific mapped building and wall normal. Bay
@@ -73,7 +75,7 @@ function shop(
   x: number,
   w: number,
   paint: string,
-  room: string | ((k: Kit, w: number) => void),
+  room: string | ((k: Kit, w: number) => void) | null,
   label = '',
   ink = white,
   style = serif,
@@ -82,7 +84,7 @@ function shop(
   const bays = Math.max(3, Math.round(w / 1.52)),
     step = w / bays
   if (typeof room === 'string') k.box(x, 1.49, 0.075, w - 0.08, 2.78, 0.041, room)
-  else {
+  else if (room) {
     k.at(x, 0.176, 0.089, 0, () => room(k, w))
     k.box(x, 1.49, 0.174, w - 0.09, 2.47, 0.005, 'plateGlass:#cad5cf')
     k.box(x, 0.016, -0.037, w, 0.318, 0.205, 'stone:#97877a')
@@ -101,7 +103,7 @@ function shop(
     if (pier) k.box(u, 0.26, 0.143, 0.243, 0.49, 0.237, paint)
   }
   const door = x - w / 2 + step * ((leaf ?? Math.floor(bays / 2)) + 0.5)
-  if (typeof room !== 'string') {
+  if (typeof room === 'function') {
     for (const s of [-1, 1]) k.box(door + s * (step / 2 - 0.061), 1.181, 0.166, 0.057, 1.968, 0.072, paint)
     k.box(door, 0.304, 0.164, step - 0.068, 0.078, 0.085, paint)
     k.box(door, 0.973, 0.17, step - 0.086, 0.059, 0.072, paint)
@@ -269,9 +271,12 @@ function plainWall(k: Kit, w: number, h: number, library: boolean) {
 }
 function theatre(k: Kit, w: number, h: number) {
   const navy = '#293139'
-  cover(k, w, h, 'brick:#605c64')
-  k.box(0, 2.952, 0.038, w, 5.91, 0.054, navy)
-  shop(k, 0, w * 0.482, navy, 'restaurantWindow:#706051', 'TOWN AND GOWN', '#ebcf83')
+  cover(k, w, h, 'brick:#605c64', w)
+  // Glazed doors and sidelights between the two gilded columns. The
+  // arched recesses either side retain their navy back and flower boxes.
+  k.box(0, 4.32, 0.038, w, 3.18, 0.054, navy)
+  for (const s of [-1, 1]) k.box(s * w * 0.3705, 1.365, 0.038, w * 0.259, 2.73, 0.054, navy)
+  shop(k, 0, w * 0.482, navy, townAndGown, 'TOWN AND GOWN', '#ebcf83')
   for (const x of [-4.815, -2.426, 2.426, 4.815]) {
     for (const s of [-1, 1]) k.box(x + 0.429 * s, 1.522, 0.179, 0.061, 2.283, 0.047, brass)
     k.box(x, 0.732, 0.184, 0.945, 0.047, 0.062, brass)
@@ -464,17 +469,7 @@ function centralCinema(k: Kit, w: number, h: number) {
   k.box(0, 3.21, 0.967, w * 0.648, 0.166, 0.316, pale)
 }
 
-// The Lion Yard extension at Post Office Terrace. This one-storey shop
-// stands in front of a shorter two-storey range. Its roof and returns
-// follow the outline in blocks/w40937938.ts.
-// https://time2vape.co.uk/pages/vape-shop-cambridge
-export function terraceShop(k: Kit, w: number) {
-  const colour = '#293033'
-  shop(k, 0, w - 0.064, colour, 'retailWindow:#c8c3bb', 'TIME2VAPE', white, { ...sans, height: 0.816 })
-  k.box(0, 3.487, 0.214, w + 0.083, 0.089, 0.206, iron)
-  for (const s of [-1, 1]) k.box((w / 2 - 0.063) * s, 1.739, 0.221, 0.123, 3.415, 0.359, 'stock:#d1c4ac')
-}
-
+// The recessed upper storey behind the low Post Office Terrace shop.
 export function terraceUpper(k: Kit, w: number) {
   row(k, w - 0.58, 5.727, 3, 1.281, trim, 3)
   k.box(0, 6.534, 0.112, w, 0.127, 0.176, cut)
@@ -596,14 +591,14 @@ export function eastFacade(
   else if (id === 'w1476229095' && nz < -0.96 && z < -365 && w > 14) yusufHamied(k, w, x < 316)
   else if ((id === 'w1038002874' || id === 'w1037990957') && nz < -0.81 && w > 5) {
     const bar = id === 'w1037990957'
-    cover(k, w, h, buff, bar ? w : 0)
+    cover(k, w, h, buff, w)
     row(k, w, 4.654, 2, 1.415)
     if (bar) shop(k, 0, w - 0.08, '#495355', w < 6 ? darrys : cheesemonger)
-    else shop(k, 0, w - 0.08, '#282829', 'restaurantWindow:#ccbfad')
+    else shop(k, 0, w - 0.08, '#282829', thirteenWeeks, '13 WEEKS', trim, sans)
   } else if (id === 'w1099846444' && nz > 0.81 && w > 20) theatre(k, w, h)
   else if (id === 'w1288730359' && nz < -0.8 && w > 18) {
     passageReturn(k, w, h)
-    shop(k, 0, w - 0.11, '#222123', 'glass:#514845', 'MASH', white, sans)
+    shop(k, 0, w - 0.11, '#222123', mashLobby, 'MASH', white, sans)
   } else if (id === 'w1038002873' && nx < -0.91 && w > 18) {
     const plaster = 'plaster:#f4ede3'
     georgian(k, w, h, plaster, 7, w)
@@ -674,9 +669,10 @@ export function eastFacade(
     for (let i = 0; i < 21; i++)
       k.box(w / 2 - 0.212, 0.346 + i * 0.713, 0.067, 0.465, 0.291, 0.122, 'brick:#b89784')
   } else if (id === 'w135595261' && nx < -0.72 && nz < -0.59 && x > 219 && w > 7) {
-    georgian(k, w, h, brick, 3)
+    georgian(k, w, h, brick, 3, w)
     leatherHeads(k, w, 3.54 + ((h - 3.54) * 0.51) / (h > 11.5 ? 3 : 2) + 1.775 / 2)
-    shop(k, 0, w - 0.124, '#3e332e', '#936348')
+    // The porch and projecting luggage cases have their own glazing.
+    shop(k, 0, w - 0.124, '#3e332e', null)
     leatherFront(k, w - 0.124)
   } else if (id === 'w147456510' && nx < -0.92 && w > 4) {
     cover(k, w, h, brick)

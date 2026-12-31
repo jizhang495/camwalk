@@ -478,6 +478,15 @@ const model: BuildingDetail = {
   eaves: deck,
   roofRise: 0,
   wall: gault,
+  // Only the pub and the sandwich shop replace their own lower brickwork.
+  // The station arcade and platform elevations retain the full backing.
+  shopOpenings: [
+    { from: [1386.9, 1029.8], to: [1376, 1054.3], head: 3.91 },
+    { from: [1329, 1146.5], to: [1321.3, 1143.1], head: 3.457 },
+    { from: [1321.3, 1143.1], to: [1318.8, 1148.9], head: 3.187 },
+    { from: [1320.1, 1149.5], to: [1316.3, 1158.1], head: 3.271 },
+    { from: [1314.8, 1157.4], to: [1312.3, 1163.1], head: 3.187 },
+  ],
   // Set back only the render shell, leaving the surveyed outer wall and
   // the existing camera, collision ring and ticket-hall endpoints intact.
   shell(f) {

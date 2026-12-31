@@ -1,0 +1,44 @@
+{
+  "id": "ref-fb6ae2f79819285d",
+  "url": "https://cambridgefoodies.me.uk/2026/05/20/13-weeks-nigerian-food-on-king-street/",
+  "views": {
+    "shop-windows-07/13-weeks-cafe-529": {
+      "name": "13 Weeks Café, 2 King Street",
+      "targets": [
+        "w1038002874"
+      ],
+      "cameraBlock": "B492",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The May 2026 review illustrates the King Street café and its food. The seating and counter positions are estimated.",
+      "camera": {
+        "pos": [276.28,-362.71],
+        "view": [278.18,-358.87],
+        "heading": 153.67417824487507,
+        "pitch": 0.05,
+        "vfov": 60.2127346673136,
+        "zoom": 1.3233695379275556,
+        "viewSize": [900,620],
+        "eyeY": 4.8433750477433195
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "194acd44a17386e064f6c05819b09a4246f8cf45e963d9f2e2a4f10f3fbb62ab",
+          "absoluteEye": 4.8433750477433195,
+          "at": "2026-12-31T00:33:18.484Z"
+        },
+        {
+          "version": "after",
+          "sha256": "9a31b02b36efe3d07f0daef8d34956f5cdc48bbdb7fa19d6f27dda3cf45f2299",
+          "absoluteEye": 4.8433750477433195,
+          "at": "2026-12-31T00:40:26.105Z"
+        }
+      ],
+      "review": {
+        "observation": "The May 2026 review describes travel decor, West African dishes and banana bread. The window seating, prints, serving counter and wall finishes are estimated within the existing four bays."
+      }
+    }
+  }
+}

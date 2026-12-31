@@ -1,0 +1,91 @@
+{
+  "id": "commons-71489074",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_-_St_Andrews_Street_-_View_WSW_on_St_Andrews_the_Great_Church.jpg",
+  "page": 71489074,
+  "photographer": "Txllxt TxllxT",
+  "date": "2010-09-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "1cdd61eb01a4d15ac6a7843e20cb96d2c1bb9f4713a9bf09fd1e48629752263e",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Cambridge_-_St_Andrews_Street_-_View_WSW_on_St_Andrews_the_Great_Church.jpg/960px-Cambridge_-_St_Andrews_Street_-_View_WSW_on_St_Andrews_the_Great_Church.jpg",
+  "width": 960,
+  "height": 1440,
+  "views": {
+    "shop-windows-07/snappy-snaps-195": {
+      "name": "Snappy Snaps, 23 Lion Yard",
+      "targets": [
+        "w40937938"
+      ],
+      "cameraBlock": "B548-U3",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The projecting sign on the left of Church Walk is visible in this September 2010 view. It does not establish the present glazing or counters.",
+      "camera": {
+        "pos": [291.305,-100.664],
+        "view": [292.31,-97.795],
+        "heading": 160.6948326408733,
+        "pitch": 0.035,
+        "vfov": 66,
+        "zoom": 1.1815799445781747,
+        "viewSize": [900,620],
+        "eyeY": 6.093325142502783
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "670aacd293ed44fa7d8b062d90dffc04ff73630fa9ba1feaaae3290a53f72955",
+          "absoluteEye": 6.093325142502783,
+          "at": "2026-12-31T00:32:51.225Z"
+        },
+        {
+          "version": "after",
+          "sha256": "0e9e4969ac930c08229fa6ebbd85d2116fd8a55fb4ea2c75e4d0b6ff5bac2070",
+          "absoluteEye": 6.093325142502783,
+          "at": "2026-12-31T00:39:31.338Z"
+        }
+      ],
+      "review": {
+        "observation": "The yellow hanging sign is visible in a September 2010 view along Church Walk. The branch lists photo prints and personalised mugs. The entrance, print kiosks and display locations are estimates."
+      }
+    },
+    "shop-windows-07/timpson-196": {
+      "name": "Timpson, 53 Lion Yard",
+      "targets": [
+        "w40937938"
+      ],
+      "cameraBlock": "B548-U3",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The oblique 2010 view of Church Walk shows the projecting sign along the left-hand side. It does not verify the displays.",
+      "camera": {
+        "pos": [296.904,-102.526],
+        "view": [298.585,-98.33],
+        "heading": 158.16799134090763,
+        "pitch": 0.035,
+        "vfov": 66,
+        "zoom": 1.1815799445781747,
+        "viewSize": [900,620],
+        "eyeY": 5.938949955195188
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ab0bc97bd39d6735e4f621cf4a22b34f2d30595bb523fba665a694009e7f7abb",
+          "absoluteEye": 5.938949955195188,
+          "at": "2026-12-31T00:32:52.100Z"
+        },
+        {
+          "version": "after",
+          "sha256": "ba65e6453a718cb563e8242c8f40ee4a80831e91ebef20535770ae0f6f7c24a9",
+          "absoluteEye": 5.938949955195188,
+          "at": "2026-12-31T00:39:33.475Z"
+        }
+      ],
+      "review": {
+        "observation": "The projecting repair sign follows the 2010 photograph of Church Walk. The claret fascia and illuminated displays are estimated from the Petty Cury branch. This store shares the key bench and shoe racks with a wider work area."
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "assessment": { "interior": "partial" },
+  "photoViews": [
+    "commons-165785193#shop-windows-07/costa-coffee-571",
+    "commons-165785193#shop-windows-07/mina-steakhouse-572"
+  ],
+  "frontages": [
+    {
+      "name": "Costa Coffee",
+      "address": "1 Brookgate",
+      "source": "https://www.geograph.org.uk/photo/3896267"
+    },
+    {
+      "name": "Mina Steakhouse",
+      "address": "3 Brookgate",
+      "source": "https://www.opentable.co.uk/r/mina-steakhouse-cambridge"
+    }
+  ],
+  "issues": [
+    "Costa Coffee — The recessed entrance, burgundy signs, broad window and two folded parasols follow the 2013 and 2024 views. The café wraps round to Hills Road. The window stools, lounge seats, cake case and rear coffee counter are estimates.",
+    "Mina Steakhouse — The dark awning, pale patterned lower glazing and canopy over the doors follow the January 2024 view. The upholstered seats and floral wall take cues from the restaurant gallery. The bar position, table settings and room depth are estimates."
+  ]
+}

@@ -1,8 +1,10 @@
 import type { Vec2 } from '../../geo'
+import { region } from '../../geo/region'
 import type { Kit } from '../kit'
 import { arcade, recessed } from '../regional/stationCourts'
 import { courtDoors, face, jamb, ribs, soffit } from '../regional/stationSquareFacades'
 
+import { hotelRooms } from './stationHotelRooms'
 import { near } from './regionalDetails'
 import type { BuildingDetail } from './types'
 
@@ -127,8 +129,7 @@ function cycleEntrance(k: Kit, x: number, w: number, stair: boolean) {
 }
 
 // Use the mapped outer edge for the threshold and keep fittings inside it.
-// Two depths of glazing behind the stone piers, with shallow café tables,
-// stools and pendant shades at the west end of Station Square.
+// The glazed lobby wraps around the west corner to the cycle hub frontage.
 function ground(k: Kit, w: number, count: number, front: boolean, west: boolean) {
   const bay = w / count
   function edge(i: number) {
@@ -158,7 +159,8 @@ function ground(k: Kit, w: number, count: number, front: boolean, west: boolean)
       continue
     }
     const z = -0.82
-    face(k, x, 1.98, -1.08, shade, 3.96, 'glass:#384647')
+    const cafe = (front && i < 3) || (west && i >= count - 2)
+    if (!tavern && !cafe) face(k, x, 1.98, -1.08, shade, 3.96, 'glass:#384647')
     if (portal) {
       cycleEntrance(k, x, shade, front)
       continue
@@ -171,24 +173,15 @@ function ground(k: Kit, w: number, count: number, front: boolean, west: boolean)
         k.box(x + s * (shade / 2 - 0.2), 1.65, -0.97, 0.4, 3.3, 0.19, 'brick:#a75f46')
       }
     }
-    if ((front && i < 3) || (west && i >= count - 2)) {
-      for (const s of [-1, 1]) {
-        const cx = x + s * shade * 0.26
-        face(k, cx, 0.43, -1.02, 0.079, 0.86, frame)
-        k.box(cx, 0.87, -0.974, 1.24, 0.074, 0.176, 'matte:#af7744')
-        for (const t of [-1, 1]) {
-          face(k, cx + t * 0.44, 0.28, -0.925, 0.063, 0.56, flashing)
-          face(k, cx + t * 0.44, 0.57, -0.921, 0.38, 0.117, 'metal:#da6a39')
-        }
-        face(k, cx, 3, -0.964, 0.026, 1.12, frame)
-        face(k, cx, 2.42, -0.959, 0.35, 0.2, '!#ffda93')
-      }
-    }
     k.box(x, 1.69, z, shade, 3.38, 0.022, 'plateGlass:#94aaaf')
-    for (const q of [-1, 0, 1]) k.box(x + (q * shade) / 4, 1.69, z + 0.036, 0.072, 3.38, 0.075, frame)
+    const doors = lobby || (front && i === 3) || (west && i === 3)
+    for (const q of [-1, 0, 1]) {
+      if (doors && Math.abs((q * shade) / 4) < 1) continue
+      k.box(x + (q * shade) / 4, 1.69, z + 0.036, 0.072, 3.38, 0.075, frame)
+    }
     for (const y of [0.085, 2.73, 3.32]) k.box(x, y, z + 0.038, shade, 0.11, 0.081, frame)
     face(k, x, 3.755, z + 0.08, shade, 0.757, frame)
-    if (lobby || (front && i === 3) || (west && i === 3)) courtDoors(k, x, z + 0.103, frame)
+    if (doors) courtDoors(k, x, z + 0.103, frame)
     if (lobby) k.sign(x, 3.699, z + 0.1, 1.32, 0.594, 'ibis', 'transparent', '#fff8ee', 0, { height: 0.95 })
     if (tavern) {
       const name = i === 3 ? 'STATION TAVERN' : 'No. 2 THE SQUARE'
@@ -198,8 +191,14 @@ function ground(k: Kit, w: number, count: number, front: boolean, west: boolean)
   k.box(0, base - 0.05, -0.39, w, 0.19, 0.95, stone)
 }
 
+const id = 'w317744426'
+const [eastEnd, , westEnd, corner] = recessed(region.buildings.find((b) => b.id === id)!, arcadeDepth)
 const model: BuildingDetail = {
-  id: 'w317744426',
+  id,
+  shopOpenings: [
+    { from: westEnd, to: corner, span: [0.8, 1], head: 3.36 },
+    { from: corner, to: eastEnd, span: [0, 0.72], head: 3.36 },
+  ],
   name: 'ibis Cambridge Central Station',
   aliases: ['CyclePoint', '2 Station Square'],
   // Look across the paved square, clear of the two lines of plane trees.
@@ -248,6 +247,7 @@ const model: BuildingDetail = {
         k.sign(x, 16.26, 0.24, 1.64, 1.12, 'ibis', 'transparent', '#fff9f4', 0, { height: 0.9 })
       }
       if (front) {
+        k.at(0, 0.023, 0, 0, () => hotelRooms(k))
         // Local roof returns reach 20.7 and 20.2 m on the two small
         // housings. Keep the higher one within the 2013 plant envelope.
         for (const [x, z, wide, deep, top] of [

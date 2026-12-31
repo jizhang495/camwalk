@@ -57,6 +57,44 @@
       "review": {
         "observation": "Produce crates, window groceries, a drinks chiller and self checkouts flank a clear aisle to the grocery shelves. The display is illustrative and retains the surveyed Tesco frontage, whose position differs from the later units 5–6 plan."
       }
+    },
+    "shop-windows-07/christs-lane-1": {
+      "name": "Starbucks · historic frontage, Christ’s Lane",
+      "targets": [
+        "w4273290"
+      ],
+      "cameraBlock": "B492",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The café occupies the near bay on the right of the lane, next to the recessed Tesco frontage. The photograph is from May 2023.",
+      "camera": {
+        "pos": [338.16,-111.65],
+        "view": [343.32,-109.22],
+        "heading": 115.21716389687958,
+        "pitch": 0.059,
+        "vfov": 63.96381588969621,
+        "zoom": 1.2288431423613018,
+        "viewSize": [960,640],
+        "eyeY": 6.069375113695862
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2cdd7c22703a9c0f21f74fe341039b9d0a6522875243dd302fd79c0bb8651452",
+          "absoluteEye": 6.069375113695862,
+          "at": "2026-12-31T00:34:25.293Z"
+        },
+        {
+          "version": "after",
+          "sha256": "58b4e4d9c2a807d7da92e51a2b8e15b9aa00e2c15ffa69df2a74b26ad998f422",
+          "absoluteEye": 6.069375113695862,
+          "at": "2026-12-31T00:39:37.533Z"
+        }
+      ],
+      "review": {
+        "observation": "Retains the July 2024 frontage beside Tesco and the round stone pier. This is the café position in the street model. The window seating, counter, cake case and partition behind the bank are estimated."
+      }
     }
   }
 }

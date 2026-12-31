@@ -9,6 +9,9 @@ import type { StreetStudy } from '../streetStudies'
 // wide, the dark board and the bare brick gable with one large chimney, the low
 // white part beside it and the brown brick house next to that, in 2017.
 // https://pintsandpubs.wordpress.com/2017/02/20/cambridge-pubs-alma/
+// By 30 November 2024 the street front and the lower return are pale green.
+// Four casements, a pair, green double doors and a second pair are visible below.
+// https://www.geograph.org.uk/photo/7934203 and /photo/7939619
 // The local CAMRA branch lists it as open in a survey of 14 February 2025.
 // The flats with their brown brick, white windows on projecting sills and a
 // stair behind dark boards, on a sales page of 2026.
@@ -20,7 +23,7 @@ import type { StreetStudy } from '../streetStudies'
 // one view.
 const brown = 'brick:#a98a66',
   dark = 'slate:#55585d',
-  white = 'painted:#ebe8de',
+  mint = 'painted:#bcd7d1',
   tall = { floors: 3, eaves: 7.7, ridge: 9.2 } as const
 
 export default {
@@ -59,8 +62,8 @@ export default {
                 eaves: 5.6,
                 ridge: 6.8,
                 stack: 'none',
-                coat: white,
-                paint: '#26282a',
+                coat: mint,
+                paint: '#123329',
                 lower: [],
                 upperWindows: [[0.5, 0.9, 1]],
               },
@@ -68,23 +71,27 @@ export default {
                 floors: 3,
                 eaves: 8.8,
                 ridge: 10.4,
-                coat: white,
+                coat: mint,
                 plinth: 'render:#26282a',
-                paint: '#26282a',
-                heads: [2.45, 5.2],
+                door: 8.01,
+                sideLight: true,
+                paint: '#123329',
+                heads: [2.26, 5.2],
+                panes: [2, 1],
                 tall: [1.4, 1.4],
                 // The board and the sign over these belong to the place pantonSouth.
                 lower: [
-                  [0.24, 1.9, 4],
-                  [0.76, 1.2, 2],
+                  [0.207, 2.17, 4],
+                  [0.475, 1.2, 2],
+                  [0.793, 1.44, 2],
                 ],
                 upperWindows: [
-                  [0.12, 0.85, 1],
-                  [0.36, 0.85, 1],
-                  [0.64, 0.85, 1],
-                  [0.88, 0.85, 1],
+                  [0.16, 0.89, 1],
+                  [0.324, 0.89, 1],
+                  [0.59, 0.89, 1],
+                  [0.813, 0.89, 1],
                 ],
-                stack: 'far',
+                stack: 'left',
                 pots: 8,
               },
             },

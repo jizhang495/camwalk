@@ -1,0 +1,55 @@
+{
+  "id": "commons-162665898",
+  "url": "https://commons.wikimedia.org/wiki/File:New_Tesco_express,_Petty_Cury_-_geograph.org.uk_-_7481423.jpg",
+  "page": 162665898,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7481423"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2023-05-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "fd23c9d328eb4c1fb91b2fe61eb4f396a4271da90f93f150f27fc5689266001c",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/New_Tesco_express%2C_Petty_Cury_-_geograph.org.uk_-_7481423.jpg/960px-New_Tesco_express%2C_Petty_Cury_-_geograph.org.uk_-_7481423.jpg",
+  "width": 960,
+  "height": 733,
+  "views": {
+    "shop-windows-07/tesco-express-198": {
+      "name": "Tesco Express, 3–5 Petty Cury",
+      "targets": [
+        "w40937938"
+      ],
+      "cameraBlock": "B548",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The Tesco Express windows are on the left behind the white colonnade. Market stalls obscure part of the pavement beyond.",
+      "camera": {
+        "pos": [174.02,-124.25],
+        "view": [165.7,-120.35],
+        "heading": 244.88516511385544,
+        "pitch": 0.061,
+        "vfov": 57.65197229176575,
+        "zoom": 1.394264334602246,
+        "viewSize": [960,733],
+        "eyeY": 5.63924997985363
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fc0f865f7fd00ea5bc4dc09ba55f7e58235c407b03b56602da99dbcc096cb22b",
+          "absoluteEye": 5.63924997985363,
+          "at": "2026-12-31T00:36:48.306Z"
+        },
+        {
+          "version": "after",
+          "sha256": "be59e60c6a9fe66c5e843767864bc2dba3632658eccfd12b81c487fb50a7b929",
+          "absoluteEye": 5.63924997985363,
+          "at": "2026-12-31T00:42:01.736Z"
+        }
+      ],
+      "review": {
+        "observation": "Both projecting signs, the two-tone lettering, black surround and blue notice follow the May 2023 view. The three windows share a sales floor. The self-checkouts, produce crates and grocery displays are estimates."
+      }
+    }
+  }
+}

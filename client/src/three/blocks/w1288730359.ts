@@ -1,5 +1,6 @@
 import { streetThreshold } from '../coreFrontage'
 import type { Kit } from '../kit'
+import { taBouche } from './marketPassageRooms'
 import type { BuildingDetail, Elevation } from './types'
 
 // West elevation, looking south towards the tunnel under 9 Market Street.
@@ -63,6 +64,7 @@ function cafe(k: Kit, face: Elevation) {
   const { w, h } = face
   const door = 0.824 // Door axis at the existing Ta Bouche pin
   const floor = streetThreshold(k, id, face, door, 0.204)
+  k.at(0, floor + 0.04, 0.113, 0, () => taBouche(k, w - 0.38))
   const head = floor + 2.66
   const sill = h - 2.76
   k.box(0, (head + h) / 2, 0.012, w, h - head, 0.053, 'stock:#f0d9ad')
@@ -91,7 +93,6 @@ function cafe(k: Kit, face: Elevation) {
     const step = streetThreshold(k, id, face, u, 0.204)
     const rise = head - step
     upper(k, face, u, Math.min(width - 0.37, 2.392))
-    k.box(u, step + rise / 2, 0.041, width, rise, 0.055, 'cafeWindow:#dec2a0')
     k.box(u, step + rise / 2, 0.135, width, rise, 0.009, 'plateGlass:#adb2a9')
     k.box(u, head - 0.391, 0.155, width, 0.059, 0.072, frame)
     if (i === 3) {
@@ -112,6 +113,12 @@ export default {
   name: 'Ta Bouche',
   aliases: ['10–15 Market Passage'],
   view: [160.42, -249.02, 162.54, -249.89, 2.003],
+  // The north lobby is three of the seven arches opposite Town and Gown.
+  // The remaining dark panes still have solid masonry behind them.
+  shopOpenings: [
+    { from: [159.2, -258.32], to: [165.46, -243.07], head: 2.78 },
+    { from: [179.55, -266.92], to: [159.89, -259.52], head: 2.73, span: [2 / 7, 5 / 7] },
+  ],
   facade(k, face) {
     if (face.a[0] !== 159.2 || face.b[0] !== 165.46) return false
     cafe(k, face)

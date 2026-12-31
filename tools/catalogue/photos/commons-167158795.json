@@ -48,6 +48,43 @@
           "when": "2026-12-27T18:45:27.686Z"
         }
       ]
+    },
+    "shop-windows-07/betfred-30": {
+      "name": "BETFRED, Guildhall Chambers, Guildhall Place",
+      "targets": [
+        "w1206340007"
+      ],
+      "cameraBlock": "B548-U1",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The betting shop runs along the left of Guildhall Place. Blue fascia panels top the red door and two three-light windows. The upstairs club is separate.",
+      "camera": {
+        "pos": [186.91,-49.402],
+        "view": [179.97,-56.672],
+        "heading": 316.33034548264834,
+        "pitch": 0.08,
+        "vfov": 57.77527451485208,
+        "zoom": 1.3907195947685116,
+        "viewSize": [960,960],
+        "eyeY": 5.978712376117706
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9d888c5f36ea75efa01e51cfc03640bd4c141d6ca81ca4441034b8132d9c0fac",
+          "absoluteEye": 5.978712376117706,
+          "at": "2026-12-31T00:32:55.381Z"
+        },
+        {
+          "version": "after",
+          "sha256": "aa4eea4b1861dd34baece6e1d986269014457cc5208ff1fdc46c802e662318e8",
+          "absoluteEye": 5.978712376117706,
+          "at": "2026-12-31T00:40:49.610Z"
+        }
+      ],
+      "review": {
+        "observation": "The red doorway, blue signs, grey piers, white framed windows and hanging posters follow John Sutton’s June 2024 photograph. The monitor banks, writing ledges and counter positions are estimates."
+      }
     }
   }
 }

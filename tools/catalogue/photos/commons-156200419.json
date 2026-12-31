@@ -1,0 +1,55 @@
+{
+  "id": "commons-156200419",
+  "url": "https://commons.wikimedia.org/wiki/File:Barham_%5E_Sons_-_Burleigh_Street_-_geograph.org.uk_-_7036333.jpg",
+  "page": 156200419,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7036333"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2021-10-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "02738bb4479730c8c23d34165f1788eaae90a806bc41b8c86c876bcdc7c3ba9c",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Barham_%5E_Sons_-_Burleigh_Street_-_geograph.org.uk_-_7036333.jpg/960px-Barham_%5E_Sons_-_Burleigh_Street_-_geograph.org.uk_-_7036333.jpg",
+  "width": 960,
+  "height": 1145,
+  "views": {
+    "shop-windows-07/56-burleigh-street-87": {
+      "name": "Barham & Sons, 56 Burleigh Street",
+      "targets": [
+        "w1037950897"
+      ],
+      "cameraBlock": "B483",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The 2021 view shows the Barham & Sons board over a whitewashed window. The display fittings are inferred.",
+      "camera": {
+        "pos": [1050.065,-218.74],
+        "view": [1046.64,-214.64],
+        "heading": 219.8742298724779,
+        "pitch": 0.18,
+        "vfov": 78.98532426655478,
+        "zoom": 0.9310849963276017,
+        "viewSize": [960,1145],
+        "eyeY": 9.824359325766567
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a40680a5d445dfc71c874e76c3fa98f588bf9b2d11c44bc271b7f23c0b87a4d5",
+          "absoluteEye": 9.824359325766567,
+          "at": "2026-12-31T00:36:54.567Z"
+        },
+        {
+          "version": "after",
+          "sha256": "2d2cef04e60217be82a80f918e099f39534209731c762a88f81ec04f9efcce72",
+          "absoluteEye": 9.824359325766567,
+          "at": "2026-12-31T00:40:22.192Z"
+        }
+      ],
+      "review": {
+        "observation": "The dark brick, blocked window, board and offset door follow the October 2021 photograph. The glazing is shown clear of the temporary whitewash. The timber sample racks and consultation table are estimates for the flooring shop of that period."
+      }
+    }
+  }
+}

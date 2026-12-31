@@ -84,6 +84,21 @@ function tea(k: Kit, w: number, y: number, front: string) {
   }
 }
 
+// No. 61, Ravenscroft House. A café is recorded in 2020. The fitted
+// window counter, tea equipment and positions behind it are estimates.
+export function southTeaRoom(k: Kit, w: number) {
+  const sage = '#516a57'
+  k.at(0, 0.07, 0, 0, () => {
+    lining(k, w, 2.94, 7.14, '#e8ddc5', '#ae8762')
+    k.box(-0.59, 0.962, -0.28, 1.77, 0.076, 0.51, oak)
+    for (const x of [-1.35, 0.17]) k.box(x, 0.462, -0.28, 0.08, 0.924, 0.42, sage)
+    for (const x of [-1.04, -0.17]) stool(k, x, -0.89, sage)
+    k.at(-0.92, 0, -2.52, Math.PI / 2, () => bistro(k, oak, sage))
+    k.at(-0.39, 0, -4.55, 0, () => tea(k, 2.19, 2.94, sage))
+    k.at(0, 0, -6.88, 0, () => shelves(k, 2.58, oak, [sage, '#b07343', cream, '#856651']))
+  })
+}
+
 export function heartea(k: Kit) {
   k.sign(2.05, 3.57, 0.044, 3.52, 0.51, 'Heartea Cherry', '#ad4b52', cream)
   k.at(2.02, 0.08, -0.035, 0, () => {

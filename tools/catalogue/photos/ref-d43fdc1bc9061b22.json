@@ -1,0 +1,44 @@
+{
+  "id": "ref-d43fdc1bc9061b22",
+  "url": "https://www.nicolalovell.co.uk/the-gonville-hotel",
+  "views": {
+    "shop-windows-07/gonville-kitchen-the-long-bar-445": {
+      "name": "Gonville Kitchen & The Long Bar, Gonville Place",
+      "targets": [
+        "w137148787"
+      ],
+      "cameraBlock": "B609-06-U8",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The designer’s photographs show the bar and dining wing. The view through the front is an estimate.",
+      "camera": {
+        "pos": [758.168,439.286],
+        "view": [764.4,447.87],
+        "heading": 144.02028042662505,
+        "pitch": 0.115,
+        "vfov": 88.95164610029192,
+        "zoom": 0.7814969753440046,
+        "viewSize": [960,600],
+        "eyeY": 8.27094377183914
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "28345e7f821100fbf177c82c636c21e6fb70ae401b1eba3ec40bf407de175c93",
+          "absoluteEye": 8.27094377183914,
+          "at": "2026-12-31T00:33:22.775Z"
+        },
+        {
+          "version": "after",
+          "sha256": "cbfd08391e7415f9096f1ae6d228e3ca6466d2e18593f3f1f0faf69a25dce67c",
+          "absoluteEye": 8.27094377183914,
+          "at": "2026-12-31T00:39:53.457Z"
+        }
+      ],
+      "review": {
+        "observation": "The designer’s photographs show the glazed dining wing with antique mirrors, velvet seats and hanging lights, and a separate glass-fronted bar. The seating plan, bar position and finishes are estimates."
+      }
+    }
+  }
+}

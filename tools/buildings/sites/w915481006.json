@@ -1,4 +1,5 @@
 {
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "4 Station Square",
@@ -15,7 +16,11 @@
   ],
   "issues": [
     "The map gives six levels. The 2016 I1 design for 15/1759/FUL and the 2026 accommodation schedule support eight, including two set-back floors above the 20.6 m shoulder. The model estimates the main terrace at 20.24 m and the upper roof at 25.82 m. Balcony depths, window widths and roof screens are approximate.",
-    "The piers and two entrance thresholds retain their mapped arcade positions. The western address sign, lobby fittings and grocery displays are representative. The CB1 office page gives 2021 for the pair and Formation reports late 2022."
+    "The piers and two entrance thresholds retain their mapped arcade positions. The western address sign, lobby fittings and grocery displays are representative. The CB1 office page gives 2021 for the pair and Formation reports late 2022.",
+    "Tesco Express — The October 2026 Bidwells brochure shows the store wrapping around the corner, light strips over the grocery aisles and blue checkout panels beside the windows. The stock, shelf spacings and till locations are estimated."
   ],
-  "lastVerified": "2026-12-18"
+  "lastVerified": "2026-12-18",
+  "photoViews": [
+    "ref-874ae6cdbb4d9ee1#shop-windows-07/tesco-express-565"
+  ]
 }

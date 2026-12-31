@@ -116,7 +116,7 @@ test('Gibson House retains four shops beside the office lobby and the lower rear
   }
   assert.equal(gibson.mass!(k, site), true)
   assert.equal(shops, 4)
-  assert.equal(glazedDoors, 3, 'Three fitted shops have full-height glass entrance doors')
+  assert.equal(glazedDoors, 4, 'All four fitted shops have full-height glass entrance doors')
   assert.equal(doors, 5)
   assert.equal(terrace, site.points.length - 2)
   for (const label of ['GIBSON HOUSE', 'sharps', 'sense', 'RSPCA']) assert.ok(labels.includes(label), label)

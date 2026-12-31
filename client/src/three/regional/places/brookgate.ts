@@ -799,6 +799,11 @@ function* furniture(k: Kit) {
   })
   for (const [x, z] of at.tables)
     rigid(k, k.ground(x, z), () => {
+      // Folded café parasols on the same two table bases, January 2024.
+      k.cyl(x, 1.768, z, 0.019, 0.019, 2.13, black, 6)
+      k.cyl(x, 2.285, z, 0.031, 0.259, 1.062, '#981032', 8)
+      k.cyl(x, 1.59, z, 0.26, 0.104, 0.34, '#861633', 8)
+      k.cyl(x, 1.66, z, 0.228, 0.203, 0.064, '#6d1025', 8)
       k.cyl(x, 0.72, z, 0.36, 0.36, 0.03, 'matte:#6b4c37', 16)
       k.cyl(x, 0.36, z, 0.03, 0.03, 0.72, black, 8)
       k.cyl(x, 0.02, z, 0.22, 0.24, 0.03, black, 12)

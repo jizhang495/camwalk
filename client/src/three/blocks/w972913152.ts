@@ -5,7 +5,7 @@ import { length, yawOf } from '../streetPlan'
 import { foundationLevel, wallProfile } from '../foundations'
 import { walkHeight } from '../walkHeight'
 import { glazedEntrance } from './shopDisplays'
-import { gibsonFront } from './burleighGibsonDisplays'
+import { gibsonFront, mobileShop } from './burleighGibsonDisplays'
 import { casement } from './kingStreet'
 import { shopUnit } from '../regional/parade'
 
@@ -87,7 +87,7 @@ const model: BuildingDetail = {
       })
     })
     k.at(x, 0, z, yaw, () => {
-      // Leave the lobby and the first shop solid. The three lined shops
+      // Leave the office lobby solid. The four lined shops
       // sit wholly within the high block, ahead of the rear terrace wall.
       const lobby = 2.36,
         unit = (w - lobby) / 4,
@@ -95,7 +95,6 @@ const model: BuildingDetail = {
       k.box(0, (eaves + head) / 2, -depth / 2, w, eaves - head, depth, stock)
       k.box(0, (head - 0.126) / 2, -(depth + 6) / 2, w, head + 0.126, depth - 6, stock)
       k.box(0, (head - 0.126) / 2, -3, lobby, head + 0.126, 6, stock)
-      k.box((unit - w) / 2, (head - 0.126) / 2, -3, unit, head + 0.126, 6, stock)
       k.box(0, eaves, -depth / 2, w + 0.042, 0.128, depth + 0.12, trim)
       // The high return around 15.6 m is set back from the public wall.
       k.box(0, 13.63, -6.21, w - 0.78, 2.32, 6.31, 'metal:#706b62')
@@ -107,7 +106,7 @@ const model: BuildingDetail = {
         const u = (i - 1.5) * unit + (Math.sign(i - 1.5) * lobby) / 2
         const grade = (dx: number) => threshold(u + dx)
         k.at(u, 0, 0, 0, () => {
-          if (i === 0) shopUnit(k, unit, 'pine', i, grade)
+          if (i === 0) shopUnit(k, unit, 'pine', i, grade, 3.42, mobileShop)
           else gibsonFront(k, unit, i, grade)
         })
       }

@@ -1,7 +1,5 @@
 {
-  "assessment": {
-    "interior": "partial"
-  },
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Carluccio’s",
@@ -19,12 +17,21 @@
       "address": "Corn Exchange Street",
       "source": "https://www.camcycle.org.uk/files/magazine/newsletter78/nl78.pdf#page=16",
       "windows": "Cambridge Cycling Campaign Newsletter 78, June–July 2008, p16 shows the small entrance off the cycle track north of the vehicle lanes. Blue framing surrounds the shop glazing behind the cycle stands. The shop is left unlettered."
+    },
+    {
+      "name": "Primo Cycles",
+      "address": "10 Corn Exchange Street",
+      "source": "https://www.primocycles.co.uk/primo-cycles-grand-arcade-store/"
     }
   ],
   "issues": [
     "Window divisions, the position of the restaurant entrance and lettering, slit window heights, roof setbacks and cycle fittings are estimates. The shop displays interpret the interior photographs. The first row of cycle stands follows the solid pavement edge.",
     "The overlapping south section is drawn by w163574957. The north steps and walk are fitted inside the outline. They stand in for w375395069 and w375395070 without changing the collidable wall or opening a playable upper route.",
-    "Carluccio's — White frames, pendant shades and deli shelves follow the restaurant photograph. Oil bottles and packets fill the curved display. The blue banquette, landscape prints and depth of the dining room behind the 1.8 m door pair are estimates."
+    "Carluccio's — White frames, pendant shades and deli shelves follow the restaurant photograph. Oil bottles and packets fill the curved display. The blue banquette, landscape prints and depth of the dining room behind the 1.8 m door pair are estimates.",
+    "Primo Cycles — The 2008 cycle park photographs support the blue glazing and stands. The return entrance into the cycle park, Primo lettering, repair counter, helmets and mounted bikes are estimated for the later tenancy."
   ],
-  "photoViews": ["commons-13667214#shop-windows-05/carluccios-8"]
+  "photoViews": [
+    "commons-13667214#shop-windows-05/carluccios-8",
+    "ref-7c11b7ec7500b96d#shop-windows-07/primo-cycles-528"
+  ]
 }

@@ -1,0 +1,44 @@
+{
+  "id": "ref-1d8243ea475aaf55",
+  "url": "https://cambridgefoodies.me.uk/2023/11/23/b-tap-baron-waffles-milkshakes-%F0%9F%A7%87/",
+  "views": {
+    "shop-windows-07/b-tap-baron-194": {
+      "name": "B. Tap Baron, 22 Lion Yard",
+      "targets": [
+        "w40937938"
+      ],
+      "cameraBlock": "B548-U3",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The café review gives photographic context for the shop and its food. The arrangement behind the windows is estimated.",
+      "camera": {
+        "pos": [286.41,-98.931],
+        "view": [287.405,-96.08],
+        "heading": 160.76099478367746,
+        "pitch": 0.035,
+        "vfov": 74.11473982852043,
+        "zoom": 1.0161587523372302,
+        "viewSize": [900,620],
+        "eyeY": 6.248343883275986
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "81f423a5a806b51684eeead5e2e56940dd8de7cccf90a2b6bac5c5329d8d636e",
+          "absoluteEye": 6.248343883275986,
+          "at": "2026-12-31T00:32:50.310Z"
+        },
+        {
+          "version": "after",
+          "sha256": "422b8cea5f0e76dd81cff633582a1f971a49dad1d3f257a3487418a96d850d4f",
+          "absoluteEye": 6.248343883275986,
+          "at": "2026-12-31T00:39:32.536Z"
+        }
+      ],
+      "review": {
+        "observation": "Window seating is described in November 2023. The jars of toppings, menu lights and pendant shades follow the 2020 café review at https://thetab.com/2020/03/10/cambridge-bubble-waffles-review-b-tap-baron-cambridge-133674. The entrance and table spacing are estimated."
+      }
+    }
+  }
+}

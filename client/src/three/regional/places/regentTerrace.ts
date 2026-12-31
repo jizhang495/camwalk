@@ -45,7 +45,16 @@ import {
 } from '../regentTerraceParts'
 import { hotelLamps, hotelRail, hotelWall } from './plans/regentTerrace'
 import { jwd, nakedKitchens, slimChickens, zizzi } from './regentHotelDisplays'
-import { chickeez, cityKebab, heartea, hiSweety, inCha, jiamart, vrXtra } from './regentHopDisplays'
+import {
+  chickeez,
+  cityKebab,
+  heartea,
+  hiSweety,
+  inCha,
+  jiamart,
+  southTeaRoom,
+  vrXtra,
+} from './regentHopDisplays'
 import { armstrongHouse, regentGables } from './regentPieceDisplays'
 
 // East side of Regent Street from No. 37 to No. 93, with the backs and houses that face
@@ -672,7 +681,7 @@ const ravenscroft: Paint = (k, site) =>
             head: 2.7,
             top: 3.4,
             clear: p === r[11],
-            stock: 3,
+            room: p === r[3] ? southTeaRoom : undefined,
           },
         ],
         trim: p === r[11] ? () => chickeez(k, l) : undefined,

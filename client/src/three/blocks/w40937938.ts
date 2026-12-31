@@ -1,13 +1,17 @@
+import { cashMachineFace } from '../cashMachine'
 import { terrain, type Kit } from '../kit'
 import { buildingLevel, wallFooting } from '../foundations'
 import type { Vec2 } from '../../geo'
 import { length, yawOf } from '../streetPlan'
-import { terraceShop, terraceUpper } from '../EastFrontages'
+import { terraceUpper } from '../EastFrontages'
 import { streetThreshold } from '../coreFrontage'
 import { panel, windowGlass } from '../wallPanel'
 import { lionPortals } from '../grandArcade/lionEntrances'
 import { portalFace } from '../grandArcade/portals'
+import { pettyWestRooms } from './pettyWestRooms'
+import { pettyEastRooms } from './pettyEastRooms'
 import type { BuildingDetail, Elevation } from './types'
+import { churchWalkShop, terraceShop } from './churchWalkDisplays'
 
 // Petty Cury. The two runs meet at the open mall entrance, between 8 and 9.
 // https://www.love-cambridge.com/wp-content/uploads/2025/12/Petty-Cury-scaled.jpg
@@ -28,6 +32,10 @@ const sans = { font: 'Arial', height: 0.8, border: false }
 
 type Display = 'burger' | 'food' | 'jewels' | 'shoes' | 'suits' | 'beauty' | 'bank' | 'restaurant'
 type Tenancy = [name: string, bays: number, background: string, lettering: string, kind: Display]
+const rooms: Partial<Record<string, (k: Kit, w: number, h: number) => void>> = {
+  ...pettyWestRooms,
+  ...pettyEastRooms,
+}
 const west: Tenancy[] = [
   ['SHAKE SHACK', 2, '#35363a', '#94c75e', 'burger'],
   ['TESCO', 3, '#fafafa', '#d62134', 'food'],
@@ -38,7 +46,7 @@ const west: Tenancy[] = [
 const east: Tenancy[] = [
   ['MINISO', 2, '#da273a', milk, 'beauty'],
   ['MOSS BROS.', 1, '#1c2026', milk, 'suits'],
-  ['PURESEOUL', 1, '#77b7dc', milk, 'beauty'],
+  ['PURESEOUL', 1, '#8491b8', '#fff2c2', 'beauty'],
   ['Clarks', 2, '#182727', milk, 'shoes'],
   ['WINGSTOP', 1, '#164039', milk, 'restaurant'],
   ['OSEYO', 1, '#212326', milk, 'food'],
@@ -100,6 +108,14 @@ function lettering(k: Kit, unit: Tenancy, w: number, h: number, z: number) {
     k.sign(0, h * 0.21, z, w, h * 0.48, name, bg, ink, 0, { height: 0.87 })
     k.sign(0, -h * 0.235, z, w, h * 0.41, 'express', bg, '#225693', 0, { height: 0.9 })
     for (let i = -2; i <= 2; i++) k.box(i * w * 0.139, 0, z + 0.008, w * 0.105, h * 0.05, 0.01, '#225693')
+  } else if (name === 'PURESEOUL') {
+    // https://www.geograph.org.uk/photo/8212149
+    k.sign(0, 0, z, w * 0.86, h, 'pureseoul', bg, ink, 0, {
+      font: 'Georgia, serif',
+      height: 0.94,
+      weight: 400,
+      border: false,
+    })
   } else {
     const serif = ['F.HINDS', 'Clarks', 'Accessorize'].includes(name)
     k.sign(0, 0, z, w, h, name, bg, ink, 0, serif ? { height: 0.77 } : sans)
@@ -132,104 +148,93 @@ function blade(k: Kit, x: number, unit: Tenancy) {
   }
 }
 
-function display(k: Kit, x: number, span: number, [name, , bg, , kind]: Tenancy, step: number) {
+// Keep the cases in the short returns of the existing mall shops.
+// Their accessible entrances face into the shopping centre.
+function display(k: Kit, x: number, span: number, [, , bg, , kind]: Tenancy) {
   const skirt = footing(k)
-  if (name === 'TESCO') {
-    // The supermarket looks onto the arcade through full-height glazing.
-    k.box(x, 0.115 - skirt / 2, 0.146, span, 0.23 + skirt, 0.19, frame)
-    k.box(x, 1.516 - step / 2, 0.103, span, 2.51 - step, 0.022, 'glass:#65656a')
-    for (let i = 0; i < 3; i++)
-      k.box(x, 2.115 + i * 0.118 - step, 0.12, span * (0.37 + i * 0.12), 0.027, 0.012, '!#e7e5cf')
-    return
-  }
   k.box(x, 0.288 - skirt / 2, 0.145, span, 0.576 + skirt, 0.303, bg)
   k.box(x, 0.593, 0.167, span, 0.052, 0.332, steel)
-  if (kind === 'burger') {
-    k.box(x, 0.909, 0.163, span, 0.063, 0.321, '#b38c66')
-    for (const s of sides) {
-      k.rod(x + s * 0.149, 1.88, 0.233, x + s * 0.104, 1.54, 0.233, 0.016, lamp)
-      k.box(x, 1.704 + s * 0.175, 0.233, 0.255 + s * 0.042, 0.033, 0.033, lamp)
+  if (kind === 'bank') {
+    k.box(x, 1.382, 0.036, 1.105, 1.547, 0.094, frame)
+    // Keep the keypad outside the glass and within the existing sill.
+    k.at(0, 0, 0.025, 0, () => cashMachineFace(k, x, 'NatWest'))
+    return
+  }
+  const colors = ['#fbbabb', '#fff7df', '#addade']
+  for (let i = 0; i < 3; i++) {
+    const y = 0.66 + i * 0.423
+    k.box(x, y, 0.187, span, 0.041, 0.263, kind === 'jewels' ? lamp : milk)
+    const count = kind === 'jewels' ? 2 : 5
+    for (let j = 0; j < count; j++) {
+      const p = x + ((j + 0.5) / count - 0.5) * span
+      if (kind === 'jewels') {
+        k.box(p, y + 0.134, 0.181, 0.227, 0.217, 0.123, '#252334', -0.25)
+        for (const s of sides) k.rod(p, y + 0.086, 0.271, p + s * 0.083, y + 0.216, 0.239, 0.009, '!#ffe59a')
+      } else k.box(p, y + 0.139, 0.186, span / 6, 0.235, 0.155, colors[(i + j) % 3])
     }
-    k.rod(x, 1.817, 0.23, x + 0.072, 2.069, 0.23, 0.018, lamp)
-  } else if (kind === 'restaurant') {
-    k.box(x, 0.966, 0.159, span, 0.084, 0.303, '#b58351')
-    k.cyl(x, 2.373 - step / 2, 0.189, 0.013, 0.013, 0.533 - step, frame)
-    k.cyl(x, 2.053, 0.189, 0.071, 0.145, 0.164, bg)
-    k.ball(x, 1.973, 0.189, 0.079, 0.07, 0.079, lamp)
-    for (const s of sides) {
-      const u = x + (s * span) / 4
-      k.cyl(u, 1.072, 0.192, 0.139, 0.066, 0.128, milk)
-      k.cyl(u, 1.139, 0.192, 0.12, 0.125, 0.012, '#c37942')
-      for (const d of sides) k.rod(u, 1.121, 0.183, u + 0.091 + d * 0.021, 1.378, 0.19, 0.008, '#e0bc88')
+  }
+}
+
+// Vertical oak strips on either side of Kineya's restaurant name.
+// https://www.geograph.org.uk/photo/6882035
+function fascia(k: Kit, unit: Tenancy, w: number, door: boolean) {
+  const name = unit[0]
+  const timber = name === 'KINEYA'
+  const paint = timber ? '#613e29' : name === 'TESCO' ? frame : name === 'OSEYO' ? '#e6e1d8' : unit[2]
+  k.box(0, 3.002, 0.141, w, 0.675, 0.298, paint)
+  k.box(0, 2.632, 0.231, w, 0.048, 0.146, timber ? '#d3924a' : lamp)
+  if (timber) {
+    for (let i = 0; i < 64; i++) {
+      const x = w * ((i + 0.5) / 64 - 0.5)
+      if (!door || Math.abs(x) > 1.05) panel(k, x, 3.002, 0.296, 0.05, 0.656, '#b88455')
     }
-  } else if (kind === 'bank') {
-    k.box(x, 1.364, 0.166, 0.966, 1.5, 0.21, steel)
-    k.box(x, 1.53, 0.279, 0.637, 0.374, 0.043, '!#597bbb')
-    k.box(x, 1.103, 0.293, 0.494, 0.061, 0.051, frame)
-  } else if (kind === 'suits') {
-    k.cyl(x, 1.037, 0.167, 0.033, 0.033, 0.888, steel)
-    k.box(x, 1.685, 0.171, 0.524, 0.87, 0.16, '#454555')
-    for (const s of sides) {
-      k.box(x + s * 0.29, 1.737, 0.162, 0.139, 0.716, 0.161, '#454555', 0, 0, s * 0.155)
-      k.box(x + s * 0.084, 1.927, 0.266, 0.116, 0.442, 0.044, milk, 0, 0, -s * 0.377)
+    if (door) {
+      k.box(0, 3.005, 0.31, 1.97, 0.63, 0.049, '#15161e')
+      k.sign(0, 3.098, 0.339, 1.37, 0.346, '杵屋麦丸', 'transparent', milk, 0, sans)
+      k.sign(0, 2.834, 0.339, 1.5, 0.138, 'KINEYA MUGIMARU', 'transparent', milk, 0, sans)
     }
-  } else {
-    const colors = kind === 'beauty' ? ['#fbbabb', '#fff7df', '#addade'] : ['#ba5631', '#f3d77b', '#7d9a72']
-    for (let i = 0; i < 3; i++) {
-      const y = 0.66 + i * 0.423
-      k.box(x, y, 0.187, span, 0.041, 0.263, kind === 'jewels' ? lamp : milk)
-      const count = kind === 'shoes' || kind === 'jewels' ? 2 : 5
-      for (let j = 0; j < count; j++) {
-        const p = x + ((j + 0.5) / count - 0.5) * span
-        if (kind === 'shoes') {
-          k.ball(p, y + 0.103, 0.206, 0.173, 0.091, 0.072, i % 2 ? '#865533' : '#e5ded2')
-          k.box(p, y + 0.044, 0.205, 0.34, 0.044, 0.137, frame)
-        } else if (kind === 'jewels') {
-          k.box(p, y + 0.134, 0.181, 0.227, 0.217, 0.123, '#252334', -0.25)
-          for (const s of sides) k.rod(p, y + 0.086, 0.271, p + s * 0.083, y + 0.216, 0.239, 0.009, '!#ffe59a')
-        } else if (name === 'HEYTEA') {
-          k.cyl(p, y + 0.134, 0.199, 0.077, 0.056, 0.213, colors[(i + j) % 3])
-          k.cyl(p, y + 0.253, 0.199, 0.081, 0.081, 0.027, milk)
-        } else k.box(p, y + 0.139, 0.186, span / 6, 0.235, 0.155, colors[(i + j) % 3])
-      }
-    }
+  } else if (door) {
+    if (name === 'TESCO') {
+      k.box(0, 3.002, 0.31, 3.84, 0.614, 0.144, milk)
+      k.sign(-0.669, 3.026, 0.386, 2.09, 0.367, 'TESCO', 'transparent', unit[3], 0, sans)
+      for (let i = -2; i <= 2; i++) k.box(-0.669 + i * 0.381, 2.814, 0.386, 0.31, 0.046, 0.012, '#225693')
+      k.sign(1.087, 3.012, 0.386, 1.354, 0.331, 'express', 'transparent', '#225693', 0, sans)
+    } else if (name === 'OSEYO') {
+      k.sign(0, 3.015, 0.3, 1.52, 0.446, 'oseyo', 'transparent', '#282628', 0, sans)
+    } else k.at(0, 3.002, 0.3, 0, () => lettering(k, unit, Math.min(w - 0.724, 3.722), 0.566, 0))
   }
 }
 
 // The pavement drops by nearly a metre below the centre's datum.
 // Leave the upper glass and fascia aligned. Set the handles and transom
 // at a constant height above each pair of doors.
-function doors(k: Kit, w: number, step: number) {
+function doors(k: Kit, w: number, step: number, glazed: boolean, sliding: boolean) {
   const base = step - footing(k)
   for (const x of [-w / 2, 0, w / 2]) k.box(x, 1.33 + base / 2, 0.189, 0.068, 2.66 - base, 0.128, frame)
   for (const y of [0.109, 2.61]) k.box(0, y + step, 0.19, w, 0.106, 0.12, frame)
   for (const s of sides) {
-    k.box((s * w) / 4, 1.336 + step / 2, 0.164, w / 2 - 0.058, 2.393 - step, 0.056, 'glass:#425463')
+    if (!glazed)
+      k.box((s * w) / 4, 1.336 + step / 2, 0.164, w / 2 - 0.058, 2.393 - step, 0.056, 'glass:#425463')
+    if (sliding) continue
     k.box(s * 0.128, 1.233 + step, 0.255, 0.036, 0.646, 0.098, steel)
   }
 }
 
 function shop(k: Kit, unit: Tenancy, w: number, door: boolean, step: number) {
   const base = step - footing(k)
-  const food = ['restaurant', 'food', 'burger'].includes(unit[4])
-  k.box(
-    0,
-    1.591 + base / 2,
-    0.04,
-    w,
-    3.182 - base,
-    0.094,
-    food ? 'cafeWindow:#a69482' : unit[4] === 'bank' ? 'glass:#385062' : 'shopWindow:#766b63'
-  )
-  k.box(0, 3.002, 0.141, w, 0.675, 0.298, unit[2])
-  k.box(0, 2.632, 0.231, w, 0.048, 0.146, lamp)
-  if (door) {
-    k.at(0, 3.002, 0.3, 0, () => lettering(k, unit, Math.min(w - 0.724, 3.722), 0.566, 0))
-    doors(k, 1.98, step)
-  }
+  const glazed = !!rooms[unit[0]]
+  if (glazed) {
+    // One continuous pane behind the mullions, without a painted backing.
+    panel(k, 0, 1.33 + step / 2, 0.161, w - 0.085, 2.66 - step, 'plateGlass:#a9b6be')
+    k.box(0, step + 0.057 - footing(k) / 2, 0.042, w, 0.136 + footing(k), 0.29, frame)
+  } else k.box(0, 1.591 + base / 2, 0.04, w, 3.182 - base, 0.094, 'shopWindow:#766b63')
+  fascia(k, unit, w, door)
+  if (door) doors(k, 1.98, step, glazed, unit[0] === 'TESCO')
   for (const s of sides) {
-    const x = s * (door ? w / 4 + 0.46 : w / 4)
-    k.at(0, step, 0, 0, () => display(k, x, w / 2 - (door ? 1.151 : 0.172), unit, step))
+    if (!glazed || unit[4] === 'bank') {
+      const x = s * (door ? w / 4 + 0.46 : w / 4)
+      k.at(0, step, 0, 0, () => display(k, x, w / 2 - (door ? 1.151 : 0.172), unit))
+    }
     k.box(s * (w / 2 - 0.049), 1.335 + base / 2, 0.201, 0.092, 2.67 - base, 0.249, frame)
   }
   if (!door) k.box(0, 1.311 + base / 2, 0.176, 0.059, 2.622 - base, 0.114, frame)
@@ -246,19 +251,51 @@ function hotel(k: Kit, h: number) {
   k.sign(0, y - 0.953, 1.055, 3.201, 0.538, 'Premier Inn', '#b48c62', milk, 0, sans)
 }
 
+// The bank has a screened return along the lane to the church.
+// Its privacy film runs around the corner below the hotel direction sign.
+// https://www.geograph.org.uk/photo/7934205
+function bankReturn(k: Kit, face: Elevation) {
+  const { w, h } = face
+  const step = streetThreshold(k, id, face, 0)
+  for (const s of sides) k.at((s * w) / 4, 0, 0, 0, () => upper(k, w / 2, h, true))
+  k.box(0, 3.006, 0.129, w, 0.69, 0.273, white)
+  k.box(0, 2.562, 0.139, w - 0.05, 0.341, 0.175, '#4b245d')
+  k.box(0, step - 0.012, 0.133, w - 0.06, 0.373, 0.215, '#705947')
+  const bottom = step + 0.16
+  const windowHeight = 2.406 - bottom
+  for (let i = 0; i < 4; i++) {
+    const x = ((i - 1.5) * w) / 4
+    const a = bottom + windowHeight / 2
+    k.box(x, a, 0.071, w / 4, windowHeight, 0.078, i % 2 ? '#371d48' : '#502561')
+    panel(k, x, a, 0.169, w / 4, windowHeight, 'plateGlass:#ab96bc')
+    k.box(x - w / 8, a, 0.174, 0.044, windowHeight, 0.074, frame)
+  }
+  k.box(0, 1.28 + step / 2, 0.122, 0.738, 2.577 - step, 0.256, white)
+  k.sign(w * 0.312, 3.604, 1.021, 2.931, 0.266, 'Premier Inn entrance →', 'transparent', frame, 0, sans)
+}
+
 function run(k: Kit, face: Elevation, units: Tenancy[]) {
   const { w: width, h } = face
   const w = width / units.reduce((n, unit) => n + unit[1], 0)
   let edge = width / 2
   for (const unit of units) {
+    // Keep a single level sales floor across all the tenant’s bays,
+    // measured at the entrance. Piers still follow the paving individually.
+    const room = rooms[unit[0]]
+    const entrance = Math.floor(unit[1] / 2)
+    const step = streetThreshold(k, id, face, edge - w * (entrance + 0.5))
+    const span = w * unit[1]
+    if (room) {
+      k.at(edge - span / 2, step + 0.052, 0.086, 0, () => room(k, span, 2.67 - step))
+    }
     for (let j = 0; j < unit[1]; j++) {
       pier(k, face, edge)
-      if (!j) blade(k, edge, unit)
+      if (!j || (unit[0] === 'TESCO' && j === 2)) blade(k, edge, unit)
       const axis = edge - w / 2
       k.at(axis, 0, 0, 0, () => {
         upper(k, w, h, false)
         if (unit[4] === 'burger' && j === 0) hotel(k, h)
-        shop(k, unit, w, j === Math.floor(unit[1] / 2), streetThreshold(k, id, face, axis))
+        shop(k, unit, w, j === entrance, room ? step : streetThreshold(k, id, face, axis))
       })
       edge -= w
     }
@@ -434,7 +471,7 @@ function terraceWing(k: Kit, points: Vec2[]) {
   terrain(k, () => {
     for (let i = 47; i < 54; i++) channel(i)
   })
-  function face(i: number, j: number, h: number, top = h, detail?: (k: Kit, w: number) => void) {
+  function face(i: number, j: number, h: number, top = h) {
     const a = points[j],
       b = points[i],
       w = length(a, b),
@@ -446,18 +483,24 @@ function terraceWing(k: Kit, points: Vec2[]) {
     k.at(x, 0, z, yaw, () => {
       const low = Math.min(h, top)
       const finish = i >= 47 ? serviceBrick : stone
-      k.box(0, (low + base) / 2 - 0.033, -0.076, w + 0.02, low + 0.066 - base, 0.152, finish)
+      const churchShop = i === 41 || i === 42 || i === 44
+      // Retain the upper wall and the footing. The closed doors and
+      // windows replace only the strip between the floor and the fascia.
+      const drop = step < 0 ? 0.085 - step : 0
+      const floor = i === 46 ? 0.176 - drop : step + 0.087
+      const sill = churchShop || i === 46 ? floor + 2.6 : base
+      k.box(0, (low + sill) / 2 - 0.033, -0.076, w + 0.02, low + 0.066 - sill, 0.152, finish)
+      if (churchShop || i === 46)
+        k.box(0, (floor + base) / 2 - 0.033, -0.076, w, floor + 0.066 - base, 0.152, finish)
       if (h !== top) k.tri([-w / 2, top, 0], [w / 2, h, 0], [h < top ? -w / 2 : w / 2, low, 0], finish)
       if (i >= 47) return serviceSide(i, w, step, base)
-      if (detail === terraceShop && step < 0) {
-        // Keep a 9 cm sill at the middle of the doorway. Close the gap
-        // above the lowered shop with a course below the original eaves.
-        const drop = 0.085 - step
-        k.box(0, low - drop / 2, 0.088, w, drop + 0.012, 0.178, 'stock:#d1c4ac')
-        k.at(0, -drop, 0, 0, () => terraceShop(k, w))
-      } else if (detail) detail(k, w)
+      if (i === 46) {
+        if (drop) k.box(0, low - drop / 2, 0.088, w, drop + 0.012, 0.178, 'stock:#d1c4ac')
+        k.at(0, floor, 0, 0, () => terraceShop(k, w))
+      } else if (j === 49 && i === 45) terraceUpper(k, w)
       else if (w > 1.5) {
-        k.box(0, 0.221 + (step + base) / 2, 0.031, w, 0.478 + step - base, 0.086, 'stone:#ab9982')
+        if (churchShop) k.at(0, floor, 0, 0, () => churchWalkShop(k, w, i))
+        else k.box(0, 0.221 + (step + base) / 2, 0.031, w, 0.478 + step - base, 0.086, 'stone:#ab9982')
         k.rod(-w / 2, top - 0.046, 0.039, w / 2, h - 0.046, 0.039, 0.057, 'metal:#454641')
         if (low === eaves) {
           const n = Math.ceil(w / 3.1)
@@ -471,10 +514,10 @@ function terraceWing(k: Kit, points: Vec2[]) {
     })
   }
   for (let i = 39; i < 54; i++) {
-    if (i >= 45 && i < 49) face(i, i + 1, returns[i - 45], returns[i - 44], i === 46 ? terraceShop : undefined)
+    if (i >= 45 && i < 49) face(i, i + 1, returns[i - 45], returns[i - 44])
     else face(i, i + 1, eaves)
   }
-  face(45, 49, eaves, eaves, terraceUpper)
+  face(45, 49, eaves)
 
   // Fill the sloping shop roof against the actual skew wall line. The
   // deeper range has a separate hipped ridge behind its upper windows.
@@ -514,6 +557,14 @@ export default {
   // Carry the Petty Cury sightline through the open passage to its
   // eastern return, preserving the original entrance angle and pitch.
   view: [191, -130.33, 200.312, -126.138, 4.64],
+  // Preserve F.Hinds and MINISO beside the mall portal. The western
+  // eight-bay run spans two survey edges. Shake Shack wraps the corner.
+  shopOpenings: [
+    { from: [151.25, -114.72], to: [150.06, -107.22], head: 2.676 },
+    { from: [177.07, -121.93], to: [151.25, -114.72], head: 2.676 },
+    { from: [193.79, -126.6], to: [177.07, -121.93], head: 2.676, span: [0.318, 1] },
+    { from: [261.15, -149.29], to: [199.93, -128.53], head: 2.676, span: [0, 10 / 12] },
+  ],
   shell(b) {
     const p = b.points
     return { ...b, points: [...p.slice(0, 31), ...lionBack, ...p.slice(32, 40), ...p.slice(54)] }
@@ -534,6 +585,7 @@ export default {
     const { w, h, x, z } = face
     if (z < -132 && w > 60) run(k, face, east)
     else if (z < -119 && x < 180 && w > 40) run(k, face, west)
+    else if (face.a[0] === 273.37 && face.b[0] === 261.15) bankReturn(k, face)
     else if (portalFace(face.a, face.b)) return true
     else if (lionBack.includes(face.a) || lionBack.includes(face.b)) return true
     // Vertices 36–30 face w137152218. The mall portal stops at 36.
@@ -544,7 +596,7 @@ export default {
       pier(k, face, w / 2)
       for (const s of sides)
         k.sign(0, 9.535 - s * 0.576, 1.054, 3.25, 1.144, s < 0 ? 'Lion' : 'yard', '#cda775', frame, 0, sans)
-      k.sign(1.277, 3.672, 1.021, 3.218, 0.266, 'Premier Inn entrance →', '#f6f4ee', '#3c224f', 0, sans)
+      k.sign(1.277, 3.672, 1.021, 3.218, 0.266, 'Premier Inn entrance →', 'transparent', '#3c224f', 0, sans)
     } else return false
     return true
   },

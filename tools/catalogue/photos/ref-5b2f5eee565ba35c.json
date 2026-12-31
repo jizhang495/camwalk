@@ -1,0 +1,44 @@
+{
+  "id": "ref-5b2f5eee565ba35c",
+  "url": "https://www.mcmullens.co.uk/app/uploads/2024/11/TG-Function-Pack-1.pdf",
+  "views": {
+    "shop-windows-07/town-and-gown-219": {
+      "name": "Town and Gown, 6–8 Market Passage",
+      "targets": [
+        "w1099846444"
+      ],
+      "cameraBlock": "B498",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The function brochure shows the pub’s furnishings. The street camera looks through the closed windows.",
+      "camera": {
+        "pos": [167.74,-263.67],
+        "view": [165.94,-266.995],
+        "heading": 331.57095116691363,
+        "pitch": 0.026,
+        "vfov": 86.52822345584873,
+        "zoom": 0.8152901617589404,
+        "viewSize": [1100,620],
+        "eyeY": 5.16512504696846
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c994926ce94fdec36e659feaa787d9531e21aa2cda4960f2dbdb74fd470bd1d5",
+          "absoluteEye": 5.16512504696846,
+          "at": "2026-12-31T00:33:12.529Z"
+        },
+        {
+          "version": "after",
+          "sha256": "ffe23307f9b0f5b616a50b105947dccbcf75379e5797001f42214dae871c7cbd",
+          "absoluteEye": 5.16512504696846,
+          "at": "2026-12-31T00:40:38.300Z"
+        }
+      ],
+      "review": {
+        "observation": "The long rear bar, red stools and warm pendants follow McMullen’s function photographs. Reviews describe the raised seating on the left and barrel booths. Their spacing, dimensions and view through the closed front are estimates."
+      }
+    }
+  }
+}

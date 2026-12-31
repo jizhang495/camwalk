@@ -1,0 +1,56 @@
+{
+  "id": "commons-158480681",
+  "url": "https://commons.wikimedia.org/wiki/File:Station_Tavern_-_geograph.org.uk_-_7274891.jpg",
+  "page": 158480681,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7274891"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2022-04-18",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "e5ae3d58f83ba78d99cce1c2ba99ffdee88962b522e45f8eebc48cdc4f676c3b",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/Station_Tavern_-_geograph.org.uk_-_7274891.jpg/960px-Station_Tavern_-_geograph.org.uk_-_7274891.jpg",
+  "width": 960,
+  "height": 641,
+  "views": {
+    "shop-windows-07/station-tavern-568": {
+      "name": "Station Tavern, 2 Station Square",
+      "targets": [
+        "w317744426"
+      ],
+      "cameraBlock": "B690-U6",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The April 2022 view shows the pub signage, tall windows, pavement tables and the adjacent passage through the hotel.",
+      "camera": {
+        "pos": [1371.3,1019.04],
+        "view": [1373.42,1011.24],
+        "heading": 15.205382795834794,
+        "pitch": 0.055,
+        "vfov": 58.06486170345184,
+        "zoom": 1.3824485351564642,
+        "viewSize": [900,620],
+        "eyeY": 12.465312634706498
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bc167fd4a444fffb954ee163f3d03a2f6171f7f607666171a460e534d8ca7ea6",
+          "absoluteEye": 12.465312634706498,
+          "at": "2026-12-31T00:33:40.786Z"
+        },
+        {
+          "version": "after",
+          "sha256": "e2cf40ef3efcc14b204c6515b43d6f36bace5da45bb69e33595015a411c746a5",
+          "absoluteEye": 12.465312634706498,
+          "at": "2026-12-31T00:40:07.814Z"
+        }
+      ],
+      "review": {
+        "observation": "The fit-out record documents brick walls, padded stools, round tables and a raised seating area. The bar position, clock size, upholstery and book displays are inferred. CyclePoint remains separate."
+      }
+    }
+  }
+}

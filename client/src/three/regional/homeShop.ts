@@ -8,6 +8,7 @@ import { cambridgeOven, davies, maisonClement, pizzaCentral, studio30, tawaBites
 import { cutPriceCarpets, hilarys } from './millOddDisplays'
 import { novo } from './norfolkSalon'
 import { kimono } from './regentGableFittings'
+import { woodwindAndReed } from './russellMusic'
 import { arthurRank } from './romseyCharities'
 
 // Shopfronts, front steps and cellar windows of the terraces.
@@ -16,6 +17,7 @@ import { arthurRank } from './romseyCharities'
 // windows look into that same space. The glass sits 120 mm behind the brick.
 type ShopRoom = (k: Kit, w: number, h: number, door: number) => void
 const rooms: Record<string, ShopRoom> = {
+  w151069266: woodwindAndReed,
   w133144746: arthurRank,
   w133641317: cutPriceCarpets,
   w133641320: hilarys,

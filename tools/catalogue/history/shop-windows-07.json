@@ -1,0 +1,18 @@
+{
+  "batch": "shop-windows-07",
+  "note": "Closed street displays with estimated window interiors. The live daylight verifier captured the same camera before and after with the horizon enabled. The camera zoom is relative to the 75° vertical lens. Supporting views give context only.",
+  "versions": {
+    "before": {
+      "status": "local",
+      "comparisonRevision": "0aa94ff2df4cd0b21eead89380d71263067f6eb0",
+      "snapshotHead": "0aa94ff2df4cd0b21eead89380d71263067f6eb0",
+      "note": "Street views at the end of the sixth group of closed displays."
+    },
+    "after": {
+      "status": "local",
+      "comparisonRevision": "0aa94ff2df4cd0b21eead89380d71263067f6eb0",
+      "snapshotHead": "0aa94ff2df4cd0b21eead89380d71263067f6eb0",
+      "note": "Seventh group of closed shop displays in the working tree. The comparison revision identifies the baseline."
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "assessment": { "interior": "partial" },
+  "frontages": [
+    {
+      "name": "Sainsbury’s Petrol Station",
+      "address": "Brooks Road",
+      "source": "https://stores.sainsburys.co.uk/0126/coldhams-lane-petrol-station"
+    }
+  ],
+  "issues": [
+    "Sainsbury’s Petrol Station — The shop faces the fuel forecourt across the car park. The orange and white frontage, central sliding pair, pay counter, coffee machine and snack aisle are estimated from the shop use and supermarket colours."
+  ]
+}

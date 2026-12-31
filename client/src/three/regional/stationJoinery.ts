@@ -72,6 +72,31 @@ export function surround(k: Kit, x: number, low: number, high: number, w: number
   }
 }
 
+// A single brick bay with a full-depth reveal. The lower edge of the
+// doors stays above the foot of the wall even on the sloping forecourt.
+export function shopBay(
+  k: Kit,
+  x: number,
+  pitch: number,
+  width: number,
+  sill: number,
+  head: number,
+  top: number,
+  front: number,
+  brick: string,
+  opening = x
+) {
+  const thickness = front + 0.2
+  const z = front - thickness / 2
+  for (const s of [-1, 1]) {
+    const edge = x + (s * pitch) / 2
+    const jamb = opening + (s * width) / 2
+    k.box((edge + jamb) / 2, (head + sill) / 2, z, Math.abs(edge - jamb), head - sill, thickness, brick)
+  }
+  k.box(x, (sill - 0.36) / 2, z, pitch, sill + 0.36, thickness, brick)
+  if (top > head) k.box(x, (head + top) / 2, z, pitch, top - head, thickness, brick)
+}
+
 export function sash(
   k: Kit,
   x: number,
@@ -86,9 +111,13 @@ export function sash(
   const y = (low + high) / 2,
     h = high - low
   surround(k, x, low, high, w, tint)
-  panel(k, x, y, 0.037, w, h, paint)
-  if (glass.startsWith('cafeWindow:')) k.box(x, y, 0.033, w - 0.105, h - 0.132, 0.028, glass)
-  else panel(k, x, y, 0.047, w - 0.105, h - 0.132, glass)
+  if (glass.startsWith('plateGlass:')) {
+    for (const s of [-1, 1]) {
+      panel(k, x + s * (w / 2 - 0.026), y, 0.037, 0.054, h, paint)
+      panel(k, x, y + s * (h / 2 - 0.033), 0.037, w - 0.106, 0.066, paint)
+    }
+  } else panel(k, x, y, 0.037, w, h, paint)
+  panel(k, x, y, 0.047, w - 0.105, h - 0.132, glass)
   for (let i = 1; i < columns; i++)
     panel(k, x + (w - 0.105) * (i / columns - 0.5), y, 0.058, 0.028, h - 0.106, paint)
   for (let i = 1; i < rows; i++)

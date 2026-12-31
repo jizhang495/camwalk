@@ -41,6 +41,10 @@ import { trinity27 } from '../../client/src/three/trinity27'
 import { trinityOpenings } from '../../client/src/three/trinityOpenings'
 import { outfitters } from '../../client/src/three/trinityOutfitters'
 import { streetClear, yawOf } from '../../client/src/three/streetPlan'
+import lionYard from '../../client/src/three/blocks/w40937938'
+import { gates } from '../../client/src/three/grandArcade/portals'
+import { walkHeight } from '../../client/src/three/walkHeight'
+import { elevation } from './frontageSurvey'
 
 // Shoot from the pavement to a point well inside the room and back. A painted
 // window, a second lining or a gap in the façade all fail this check.
@@ -472,4 +476,38 @@ test('All six closed shop doors admit a pavement approach and stop both player a
     assert.ok(!streetClear(...at(-0.45), 0.33), shop + ' player')
     assert.ok(!streetClear(...at(-0.45), 0.12, true), shop + ' camera')
   }
+})
+
+test('The three Tesco bays share one room beside the open Lion Yard passage', (t) => {
+  const { id, shopOpenings } = lionYard
+  const site = city.buildings.find((b) => b.id === id)!
+  const h = surveyHeight(id)!.eaves
+  const { face, level, at } = elevation(id, 25, 23, h)
+  const through = sightlines(t, (k) => {
+    k.place(level, () => {
+      // The continuous west frontage spans two separate backing walls.
+      for (const i of [25, 24]) {
+        const { a, b, x, z, yaw } = elevation(id, i, i - 1).face
+        k.at(x, 0, z, yaw, () => {
+          assert.ok(shopBacking(k, shopOpenings, a, b, wallFooting(a, b, level, 0), h, '#ccc'))
+        })
+      }
+      k.at(face.x, 0, face.z, face.yaw, () => assert.ok(lionYard.facade(k, face)))
+      lionYard.extra(k, site, h)
+    })
+  })
+  // The entrance sits half a bay right of centre. Look above the tills.
+  const door = face.w / 16
+  const floor = walkHeight(...at(door, 0.45))
+  for (const u of [door - 5, door + 0.55, door + 5]) through(at(u, 1), at(u, -1.5), floor + 1.68)
+  through(at(door - 5, -1.2), at(door + 5, -1.2), floor + 2.1, 'clear')
+  through(at(door, -1.5), at(door, -18), floor + 1.68, 'solid')
+  assert.ok(streetClear(...at(door, 1)))
+  assert.ok(!streetClear(...at(door, -0.6)))
+  assert.ok(!streetClear(...at(door, -0.6), 0.12, true))
+
+  const { x, z, y, c, s } = gates.pettyCury
+  const passage = (d: number): Vec2 => [x + d * s, z + d * c]
+  through(passage(2), passage(-4), y + 1.68, 'clear')
+  for (const d of [-4, -2, 0, 2]) assert.ok(streetClear(...passage(d)))
 })

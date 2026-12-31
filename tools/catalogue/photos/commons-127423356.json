@@ -1,0 +1,55 @@
+{
+  "id": "commons-127423356",
+  "url": "https://commons.wikimedia.org/wiki/File:Church_of_St_Andrew_the_Great_-_geograph.org.uk_-_4243224.jpg",
+  "page": 127423356,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4243224"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2014-10-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "9b6dcf2c7cb6f0ed9b16211a9306038cc643f34a774fea8d93c7aedbe5f9ce8a",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Church_of_St_Andrew_the_Great_-_geograph.org.uk_-_4243224.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "shop-windows-07/time2vape-209": {
+      "name": "TIME2VAPE, Post Office Terrace",
+      "targets": [
+        "w40937938"
+      ],
+      "cameraBlock": "B548",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The shop on the left of Church Walk was Terminal D in October 2014. The projecting roof and angled window face the church entrance.",
+      "camera": {
+        "pos": [319.8,-103.039],
+        "view": [309.87,-104.221],
+        "heading": 276.7881618107036,
+        "pitch": 0.2337,
+        "vfov": 54.66332464668258,
+        "zoom": 1.4846552003624764,
+        "viewSize": [640,430],
+        "eyeY": 5.765512612998485
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8cca40d4e925f16e0a477b123af08e3525eaba199482873712af756a81e21a92",
+          "absoluteEye": 5.765512612998485,
+          "at": "2026-12-31T00:34:22.501Z"
+        },
+        {
+          "version": "after",
+          "sha256": "ba9e3ff1f666745fec3911998c1efbc18281336116aac89679ec6a7da2908be3",
+          "absoluteEye": 5.765512612998485,
+          "at": "2026-12-31T00:39:35.988Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2014 photograph shows the previous tenant, right-hand entrance and steep slate gable. The fascia is white in 2023 and 2024. The overhang, lettering, cases and arrangement of cartons are estimated. The angled side wall follows the mapped footprint."
+      }
+    }
+  }
+}

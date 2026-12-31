@@ -58,7 +58,7 @@ export function hanging(k: Kit, x: number, h: number, d: number, w: number, text
 }
 
 // A brushed metal bench, two laptops with open lids and ticket cards.
-function computers(k: Kit) {
+export function computers(k: Kit) {
   k.box(0, 0.43, 0, 1.32, 0.86, 0.51, '#404751')
   k.box(0, 0.88, 0, 1.39, 0.04, 0.56, chrome)
   for (const s of [-1, 1]) {

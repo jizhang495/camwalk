@@ -1,6 +1,7 @@
 import { curve, face, onSide } from '../regional/judgeParts'
 import { coat } from '../regional/homeFinish'
 import type { P3 } from '../regional/placeParts'
+import { gonvilleRooms } from './gonvilleRooms'
 import { near } from './regionalDetails'
 import type { BuildingDetail } from './types'
 
@@ -16,8 +17,7 @@ import type { BuildingDetail } from './types'
 //
 // Estimates: panes, posts, arches and all colours. The courtyard behind is filled in at full height.
 const steel = 'metal:#7f8588',
-  pale = 'enamel:#e6e2d8',
-  dark = 'glass:#41535b'
+  pale = 'enamel:#e6e2d8'
 
 export default {
   id: 'w137148787',
@@ -32,8 +32,7 @@ export default {
     onSide(k, p[4], p[5], (w) => {
       // Restaurant.
       const [x, X, out] = [0.3, 13, 1.4]
-      k.box((x + X) / 2, 1.5, out / 2, X - x, 3.4, out, dark)
-      k.box((x + X) / 2, 0.1, out / 2, X - x + 0.1, 0.8, out + 0.1, coat('gault:#a99b77').tint)
+      gonvilleRooms(k, w, x, X, out)
       k.box((x + X) / 2, 3.3, out / 2 + 0.05, X - x + 0.3, 0.42, out + 0.3, pale)
       for (let i = 0; i <= 10; i++) k.box(x + (i / 10) * (X - x), 1.8, out + 0.02, 0.09, 2.7, 0.08, pale)
       k.box((x + X) / 2, 2.45, out + 0.02, X - x, 0.07, 0.07, pale)

@@ -1,0 +1,55 @@
+{
+  "id": "commons-50915797",
+  "url": "https://commons.wikimedia.org/wiki/File:49,_Sidney_Street.jpg",
+  "page": 50915797,
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:49%2C_Sidney_Street.jpg"
+  ],
+  "photographer": "Magnus Manske",
+  "date": "2016-08-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/3.0",
+  "licenceName": "CC BY-SA 3.0",
+  "sha256": "c5770809ad65193ea859ea23297efbd276f6710da3b554ee5209f44a94c1ee81",
+  "repoPath": "client/public/sidney-north/bank.jpg",
+  "width": 960,
+  "height": 1280,
+  "views": {
+    "shop-windows-07/48-49-sidney-street-536": {
+      "name": "Former Santander, 48–49 Sidney Street",
+      "targets": [
+        "w1288648566"
+      ],
+      "cameraBlock": "B473",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The former bank had white letters on a red fascia above a timber display bay and a cash machine at the right. The photograph was taken in August 2016, before the branch closed in March 2018.",
+      "camera": {
+        "pos": [186.31,-321.29],
+        "view": [178.8,-317.095],
+        "heading": 240.81277450620175,
+        "pitch": 0.43,
+        "vfov": 74.11473982852043,
+        "zoom": 1.0161587523372302,
+        "viewSize": [960,1280],
+        "eyeY": 5.4371875628829
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4cb5155a19006579731d9d69bc7641e6974e462a912a64950295baba3d325289",
+          "absoluteEye": 5.4371875628829,
+          "at": "2026-12-31T00:34:42.814Z"
+        },
+        {
+          "version": "after",
+          "sha256": "749ea3f377a29b56d9d4991d9418aa561265c41d5016512d571d60dcc647cb7e",
+          "absoluteEye": 5.4371875628829,
+          "at": "2026-12-31T00:40:29.511Z"
+        }
+      ],
+      "review": {
+        "observation": "The former branch is shown before closure in March 2018. Its private steps, timber bay, poster, right-hand entrance and cash machine follow the photograph of No. 49. The teller positions, seats and room depth are estimates."
+      }
+    }
+  }
+}

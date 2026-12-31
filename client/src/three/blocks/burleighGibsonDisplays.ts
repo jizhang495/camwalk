@@ -1,6 +1,8 @@
 import type { Kit } from '../kit'
 import { bag, clothesRail, dummy, foldingTable } from './burleighClothes'
 import { counter, lining, shelves } from './displayJoinery'
+import { computers, phones } from './fitzSouthRooms'
+import { handsetBench } from './pettyCuryFittings'
 import { displayCase, glazedEntrance } from './shopDisplays'
 
 const brass = 'metal:#bc9966'
@@ -8,6 +10,22 @@ const walnut = '#694633'
 const ivory = '#f1e9d6'
 const oak = '#c29b6c'
 const sides = [-1, 1]
+
+// The green shop beside Sharps is mapped for mobiles and computers.
+// Retain the left door and keep the sign unbranded. The workbench and
+// two groups of window stock are inferred, as is the repair counter.
+export function mobileShop(k: Kit, w: number, h: number) {
+  const pine = '#305049'
+  lining(k, w - 0.26, h - 0.043, 5.87, '#dbd8cf', '#a29a8b')
+  k.at(-0.063, 0, -0.477, 0, () => handsetBench(k, pine))
+  k.at(1.583, 0, -0.487, -0.107, () => computers(k))
+  k.at(0.53, 0, -4.194, 0, () => counter(k, 3.13, pine, ivory))
+  k.at(0.621, 0, -5.708, 0, () => phones(k, 2.793))
+  k.at(-w / 2 + 0.253, 0, -2.683, Math.PI / 2, () => phones(k, 1.792))
+  k.at(w / 2 - 0.653, 0, -2.328, -Math.PI / 2, () => handsetBench(k, pine, true))
+  k.box(-1.735, 1.082, -5.719, 1.032, 2.164, 0.098, '#525959')
+  k.box(-1.355, 1.092, -5.623, 0.173, 0.035, 0.096, brass)
+}
 
 function drawers(k: Kit, w: number, finish: string) {
   k.box(0, 0.415, 0, w - 0.044, 0.83, 0.511, finish)

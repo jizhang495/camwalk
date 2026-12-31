@@ -1,0 +1,55 @@
+{
+  "id": "commons-12580722",
+  "url": "https://commons.wikimedia.org/wiki/File:Sainsbury%27s,_Coldhams_Lane,_Cambridge_-_geograph.org.uk_-_360161.jpg",
+  "page": 12580722,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/360161"
+  ],
+  "photographer": "Keith Edkins",
+  "date": "2007-03-10",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "0ea6642b68ede4ad8afe7e53c3d87a36f47da75ed35f9290ca54634ec7635b6a",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Sainsbury%27s%2C_Coldhams_Lane%2C_Cambridge_-_geograph.org.uk_-_360161.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "shop-windows-07/sainsburys-88": {
+      "name": "Sainsbury’s, Brooks Road",
+      "targets": [
+        "w132570256"
+      ],
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The 2007 view shows the low supermarket frontage and orange letters above the car park. It predates the later signage and does not establish the interior or the petrol kiosk.",
+      "camera": {
+        "pos": [2765.543,487.026],
+        "view": [2752.55,496.85],
+        "heading": 232.90709427023154,
+        "pitch": 0.045,
+        "vfov": 62.03726630278294,
+        "zoom": 1.2761063401444288,
+        "viewSize": [1024,620],
+        "eyeY": 5.351956324428319
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "65dbb7a768e3db7a1dab49d4e226b8aa4b0aa0254cb0c27ea72d7b5579bf20e9",
+          "absoluteEye": 5.351956324428319,
+          "at": "2026-12-31T00:33:45.509Z"
+        },
+        {
+          "version": "after",
+          "sha256": "b12f8922e4cabf1cf728ac049e400b234ba3a6e880951f75c745d0c744bd9cf1",
+          "absoluteEye": 5.351956324428319,
+          "at": "2026-12-31T00:41:00.365Z"
+        }
+      ],
+      "review": {
+        "observation": "The projecting entrance follows the surveyed car park frontage. Orange lettering and the red Argos panel sit above two sliding pairs. The café, trolleys, checkouts and parallel sales aisles are an estimate of the view from the forecourt."
+      }
+    }
+  }
+}

@@ -49,8 +49,14 @@ export function audika(k: Kit, w: number) {
 
 // Wire-hung particulars. Small relief prints of houses are deliberately
 // illustrative, with no invented offers, addresses or asking prices.
-function listings(k: Kit, x: number, ink: string, index: number, rows = 3) {
-  const ceiling = rows === 2 ? 3.06 : 2.91
+export function listings(
+  k: Kit,
+  x: number,
+  ink: string,
+  index: number,
+  rows = 3,
+  ceiling = rows === 2 ? 3.06 : 2.91
+) {
   for (const s of [-1, 1]) k.box(x + s * 0.226, ceiling / 2, -0.18, 0.01, ceiling, 0.01, steel)
   for (let i = 0; i < rows; i++) {
     const y = [0.851, 1.349, 1.975][i]

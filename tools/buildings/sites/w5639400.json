@@ -1,5 +1,5 @@
 {
-  "assessment": { "exterior": "detailed", "materials": "customised", "priority": "destination" },
+  "assessment": { "exterior": "detailed", "materials": "customised", "priority": "destination", "interior": "partial" },
   "frontages": [
     {
       "name": "Cambridge Railway Station",
@@ -54,8 +54,10 @@
   "issues": [
     "The 15-bay spacing uses the mapped wall length. Heights, recesses, chimneys, rooflights and pitches are estimates. The four portals share a shallow view of the booking hall. Travel still ends outside.",
     "The CB1 landscape plan and photographs guide the paving, drainage, lighting and bollards. The precise finishes, fixture positions and gaps between posts are approximate.",
-    "The 32 painted roundels simplify heraldic details. The pub uses the existing licensed room backdrop. The finish of its dark door panels, the service openings near the taxi rank, ticket machine covers, poster designs and window subdivisions are approximate.",
-    "The rear door sequence, kiosk sizes, screen layout and canopy bay lengths are estimated. The overhead structure stops at the mapped building ends. Freestanding platform posts, floor surfaces, the clock and sculpture remain outside this building model."
+    "The 32 painted roundels simplify heraldic details. The pub windows look into a reconstructed interior. The partition between the bar and the smaller room is estimated. The finish of its dark door panels, the service openings near the taxi rank, ticket machine covers, poster designs and window subdivisions are approximate.",
+    "The rear door sequence, kiosk sizes, screen layout and canopy bay lengths are estimated. The overhead structure stops at the mapped building ends. Freestanding platform posts, floor surfaces, the clock and sculpture remain outside this building model.",
+    "The Old Ticket Office — The April 2026 report shows four tall sash windows and three panelled doors with fanlights. The architect’s account and CAMRA describe the high cornice, long bar and railway green finish. The position of the hand pumps, booths and partition is estimated. See https://www.mackenziewheeler.co.uk/project/the-old-ticket-office/ and https://pubs.cambridge-camra.org.uk/viewnode.php?id=66678.",
+    "Subway — The front follows the existing station building in the 2021 architectural study, including both glazed door pairs, divided fanlights and the projecting wings. The sandwich counter, menu boards, refrigerated drinks and window seating are an inferred Subway layout."
   ],
   "lastVerified": "2026-12-18",
   "photoViews": [
@@ -70,8 +72,10 @@
     "commons-13067649#horizon/walk-east-1x",
     "commons-13067649#horizon/walk-west-1x",
     "commons-13067649#horizon/walk-west-4x",
+    "commons-141323340#shop-windows-07/the-old-ticket-office-569",
     "commons-163327321#horizon/photowest-support",
     "commons-164785255#horizon/photosquare",
-    "commons-170119122#horizon/photosquare-support"
+    "commons-170119122#horizon/photosquare-support",
+    "ref-f3c6075a71b7b718#shop-windows-07/subway-570"
   ]
 }

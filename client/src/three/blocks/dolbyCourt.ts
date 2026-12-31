@@ -1,4 +1,8 @@
+import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
+import { panel } from '../wallPanel'
+import { lining, shelves } from './displayJoinery'
+import type { ShopOpening } from './shopBacking'
 
 // Phase 2. Howarth's views 2, 11 and 64 and the architects' roof plan and sections AA / BB.
 // https://www.haworthtompkins.com/work/pembroke-college-cambridge
@@ -87,19 +91,78 @@ export function roomBay(k: Kit, x: number, vent: number, ground = false) {
   oriel(k, x)
 }
 
-// Two shop shells on Mill Lane. Each door is part of a wide oak screen.
-export function shopWindow(k: Kit, x: number, w: number, door: number) {
-  k.box(x, 1.59, 0.022, w, 3.5, 0.091, dark)
-  k.box(x, 1.575, 0.071, w - 0.145, 3.395, 0.072, oak)
-  k.box(x, 1.732, 0.118, w - 0.31, 2.438, 0.04, 'glass:#5f6b6d')
-  for (const s of sides) k.box(x + s * w * 0.157, 1.727, 0.145, 0.077, 2.518, 0.087, oak)
-  for (const y of [0.441, 3.026, 3.201]) k.box(x, y, 0.131, w - 0.07, 0.092, 0.097, oak)
+// Two shop shells on Mill Lane. Keep the brick piers between the oak
+// screens and cut only the masonry behind the glazing. The old plot
+// division coincides with the party wall between the retail units.
+export type ShopBay = [centre: number, width: number, door: -1 | 0 | 1]
+
+export function shopOpenings(from: Vec2, to: Vec2, level: number, bays: ShopBay[]): ShopOpening[] {
+  const w = Math.hypot(to[0] - from[0], to[1] - from[1])
+  return bays.map(([x, width]) => ({
+    from,
+    to,
+    head: level + 3.03,
+    span: [0.5 + (x - width / 2 + 0.05) / w, 0.5 + (x + width / 2 - 0.05) / w],
+  }))
+}
+
+function shopWindow(k: Kit, [x, w, door]: ShopBay) {
+  for (const s of sides) {
+    k.box(x + s * (w / 2 - 0.037), 1.49, -0.029, 0.074, 3.7, 0.204, dark)
+    k.box(x + s * (w / 2 - 0.109), 1.52, 0.041, 0.093, 3.505, 0.148, oak)
+    k.box(x + s * w * 0.157, 1.727, 0.115, 0.077, 2.518, 0.145, oak)
+  }
+  k.box(x, 3.146, 0.022, w - 0.13, 0.388, 0.091, dark)
+  k.box(x, 3.112, 0.071, w - 0.145, 0.321, 0.072, oak)
+  for (const y of [3.026, 3.201]) k.box(x, y, 0.131, w - 0.07, 0.092, 0.097, oak)
+  const leaf = door ? w * 0.305 : 0
+  const fixed = w - 0.277 - leaf
+  const mid = x - (door * leaf) / 2
+  k.box(mid, 0.044, -0.042, fixed + 0.08, 0.93, 0.195, dark)
+  k.box(mid, 0.128, 0.071, fixed + 0.08, 0.76, 0.072, oak)
+  k.box(mid, 0.441, 0.131, fixed + 0.08, 0.092, 0.097, oak)
+  panel(k, mid, 1.732, 0.093, fixed, 2.47, 'plateGlass:#9aa7aa')
   if (door) {
-    const u = x + door * w * 0.3
-    k.box(u, 1.397, 0.154, w * 0.335, 2.936, 0.071, dark)
-    k.box(u, 1.395, 0.188, w * 0.305, 2.895, 0.039, oak)
-    k.box(u, 1.505, 0.207, w * 0.24, 2.423, 0.014, 'glass:#505c62')
+    const u = x + door * (fixed / 2)
+    k.box(u, -0.036, 0.088, leaf + 0.052, 0.664, 0.235, oak)
+    k.box(u, 2.841, 0.178, leaf, 0.263, 0.066, oak)
+    for (const s of sides) k.box(u + s * (leaf / 2 - 0.044), 1.5, 0.147, 0.088, 2.426, 0.117, oak)
+    panel(k, u, 1.5, 0.145, leaf - 0.166, 2.426, 'plateGlass:#8da1a8')
     k.box(u - door * w * 0.129, 1.245, 0.22, 0.038, 0.585, 0.039, 'metal:#bda16e')
+  }
+}
+
+// The planning report identifies two units. The fit-out is an estimate.
+// Keep the displays bare until an occupant is confirmed. Stop short of
+// the wall to the covered walk along the court side of the building.
+export function retailShell(k: Kit, w: number, bays: ShopBay[]) {
+  const east = bays.length === 3
+  lining(k, w - 0.35, 3.12, 8.67, '#d8d1c0', east ? '#918378' : '#a6a39d')
+  for (const bay of bays) {
+    shopWindow(k, bay)
+    const [x, , door] = bay
+    k.box(x, 2.955, -4.28, 0.159, 0.33, 8.51, oak)
+    for (const z of [-1.4, -3.96, -6.52]) {
+      k.cyl(x, 2.702, z, 0.092, 0.106, 0.182, dark, 8)
+      k.cyl(x, 2.608, z, 0.086, 0.086, 0.01, '!#fff0d8', 8)
+    }
+    if (east) {
+      k.at(x, 0, -8.396, 0, () => shelves(k, 3.17, oak, [], 5))
+      // Leave the two end doorways clear.
+      const u = x - 0.516 * door
+      k.box(u, 0.862, -1.42, 1.725, 0.076, 0.842, oak)
+      for (const s of sides) k.box(u + s * 0.656, 0.414, -1.42, 0.06, 0.828, 0.729, oak)
+    } else {
+      for (const [i, h] of [0.68, 0.993].entries()) {
+        const u = x - 0.6 * door + 0.687 * (i - 0.5)
+        k.box(u, h / 2, -1.2 - i * 0.361, 0.672, h, 0.669, limestone)
+        k.box(u, h, -1.2 - i * 0.361, 0.691, 0.044, 0.69, oak)
+      }
+    }
+  }
+  if (!east) {
+    k.box(-1.48, 1.56, -6.78, 4.555, 3.12, 0.113, '#b9b4a8')
+    for (let i = 0; i < 9; i++) k.box(-3.41 + 0.457 * i, 1.56, -6.68, 0.069, 3.12, 0.14, oak)
   }
 }
 

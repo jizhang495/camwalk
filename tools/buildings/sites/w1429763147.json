@@ -1,16 +1,30 @@
 {
-  "assessment": {
-    "interior": "partial"
-  },
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "The Castle",
       "address": "37 St Andrew’s Street",
       "source": "https://www.thecastlebarcambridge.com/en-US/homepage"
+    },
+    {
+      "name": "BOOM Battle Bar",
+      "address": "36 St Andrew’s Street",
+      "source": "https://images.squarespace-cdn.com/content/v1/550c9433e4b06e8da2e97f15/1758041429651-L9O6RZKDHI3P13M0B6FM/Boom%3AEH%2BCambridge.jpg"
+    },
+    {
+      "name": "Escape Hunt",
+      "address": "36 St Andrew’s Street",
+      "source": "https://images.squarespace-cdn.com/content/v1/550c9433e4b06e8da2e97f15/1758041429651-L9O6RZKDHI3P13M0B6FM/Boom%3AEH%2BCambridge.jpg"
     }
   ],
   "issues": [
-    "The Castle — The single glazed entrance at No. 37 looks into a pub with a bar, brass taps, a framed ales board, wall lamps and low tables. Their placement and the flower boxes are estimates. No. 36 remains separate."
+    "The Castle — The single glazed entrance at No. 37 looks into a pub with a bar, brass taps, a framed ales board, wall lamps and low tables. Their placement and the flower boxes are estimates. No. 36 remains separate.",
+    "BOOM Battle Bar — The four segmental arches, two projecting signs and black shopfront follow the RSA photograph. The window tables, DJ station and bar adapt the May 2025 licensing plan. Lighting, finishes and the visible depth are estimated. See https://democracy.cambridge.gov.uk/documents/g4758/Public%20reports%20pack%2018th-Aug-2025%2013.00%20Licensing%20Hearing%20Panel%20Licensing%202003%20Act%20Sub%20Committee.pdf?T=10#page=49.",
+    "Escape Hunt — The left doors lead to the separate stair and lift vestibule on the 2025 licence plan. Metalwork and lighting are estimates. The game rooms are upstairs, beyond the street view."
   ],
-  "photoViews": ["ref-4df935a94e786442#shop-windows-05/the-castle-413"]
+  "photoViews": [
+    "commons-13466729#shop-windows-07/boom-battle-bar-411",
+    "ref-4df935a94e786442#shop-windows-05/the-castle-413",
+    "ref-4fc388e0d8bbb42a#shop-windows-07/escape-hunt-412"
+  ]
 }

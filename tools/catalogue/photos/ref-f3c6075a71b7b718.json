@@ -1,0 +1,44 @@
+{
+  "id": "ref-f3c6075a71b7b718",
+  "url": "https://www.29architecture.co.uk/projects/72-cambridge-station-cambridge",
+  "views": {
+    "shop-windows-07/subway-570": {
+      "name": "Subway, Unit 2, Cambridge Railway Station",
+      "targets": [
+        "w5639400"
+      ],
+      "cameraBlock": "B690-U6",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The 2021 drawings and photographs illustrate the original glazed doors, fanlights and projecting wings. They do not establish the sandwich counter or seating layout.",
+      "camera": {
+        "pos": [1306.237,1147.967],
+        "view": [1318.402,1153.343],
+        "heading": 113.84176424392638,
+        "pitch": 0.132,
+        "vfov": 59.164033255550706,
+        "zoom": 1.3517274565974315,
+        "viewSize": [1100,650],
+        "eyeY": 11.362650197565578
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0abd73a9087046017ab50fea412a778b27ccd0174182f3aa27a8564994e80f2f",
+          "absoluteEye": 11.362650197565578,
+          "at": "2026-12-31T00:33:36.265Z"
+        },
+        {
+          "version": "after",
+          "sha256": "ef35329c965ada5d23e2bec98df8ef37209c81afdc090c91e97298953ac1bac5",
+          "absoluteEye": 11.362650197565578,
+          "at": "2026-12-31T00:40:04.992Z"
+        }
+      ],
+      "review": {
+        "observation": "The front follows the existing station building in the 2021 architectural study, including both glazed door pairs, divided fanlights and the projecting wings. The sandwich counter, menu boards, refrigerated drinks and window seating are an inferred Subway layout."
+      }
+    }
+  }
+}

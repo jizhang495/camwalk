@@ -1,0 +1,82 @@
+{
+  "id": "ref-874ae6cdbb4d9ee1",
+  "url": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/08c4c61a4b0723fda58cf24de8120fb8-bidwells-3-4-station-square-investment-final-brochure.pdf#page=8",
+  "views": {
+    "shop-windows-07/tesco-express-565": {
+      "name": "Tesco Express, 4 Station Square",
+      "targets": [
+        "w915481006"
+      ],
+      "cameraBlock": "B690-U2",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The October 2026 brochure shows the grocery frontage. The inspection camera is in Station Square.",
+      "camera": {
+        "pos": [1294.3,1108.34],
+        "view": [1285.5,1106.1],
+        "heading": 284.28109573597095,
+        "pitch": 0.034,
+        "vfov": 51.0494717115967,
+        "zoom": 1.6069487246263177,
+        "viewSize": [900,620],
+        "eyeY": 9.88956234574318
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "03932d3930a1aa9a81cc1c228ce91f0252c04889e41ae19a811f3c425ce2cf4a",
+          "absoluteEye": 9.88956234574318,
+          "at": "2026-12-31T00:33:37.293Z"
+        },
+        {
+          "version": "after",
+          "sha256": "2f5004faa6e5e8c0f806eae149bb1f2c81034860ee51a1855c0ad2680d5a02a4",
+          "absoluteEye": 9.88956234574318,
+          "at": "2026-12-31T00:40:05.830Z"
+        }
+      ],
+      "review": {
+        "observation": "The October 2026 Bidwells brochure shows the store wrapping around the corner, light strips over the grocery aisles and blue checkout panels beside the windows. The stock, shelf spacings and till locations are estimated."
+      }
+    },
+    "shop-windows-07/gails-566": {
+      "name": "GAIL’S, 3 Station Square",
+      "targets": [
+        "w1113723206"
+      ],
+      "cameraBlock": "B690-U2",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The October 2026 brochure shows the bakery and separate entrance core. The camera is a separate street inspection.",
+      "camera": {
+        "pos": [1296.88,1144.17],
+        "view": [1290.45,1138.75],
+        "heading": 310.1283362288377,
+        "pitch": 0.019,
+        "vfov": 57.65197229176575,
+        "zoom": 1.394264334602246,
+        "viewSize": [900,620],
+        "eyeY": 10.8693751102686
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8e0d636c9ad6dc07ffaa754444419b56774f28dc0e54a54063bfe64a72174357",
+          "absoluteEye": 10.8693751102686,
+          "at": "2026-12-31T00:33:35.176Z"
+        },
+        {
+          "version": "after",
+          "sha256": "ca751c8ab9c54bc39ebf3ac58a11b7b64d8119264e3e3678c55e69c4b1f6b635",
+          "absoluteEye": 10.8693751102686,
+          "at": "2026-12-31T00:40:04.035Z"
+        }
+      ],
+      "review": {
+        "observation": "The faceted bakery wraps around the separate stair core. The low pastry island, white globe lamps, red window band and timber communal table follow the October 2026 photographs. The bread shelves, service counter and seating positions are inferred."
+      }
+    }
+  }
+}

@@ -3,7 +3,8 @@
   "frontages": [
     {
       "name": "TIME2VAPE",
-      "source": "https://time2vape.co.uk/pages/vape-shop-cambridge"
+      "source": "https://time2vape.co.uk/pages/vape-shop-cambridge",
+      "address": "Post Office Terrace"
     },
     {
       "name": "Lion Yard",
@@ -220,6 +221,81 @@
       "address": "First floor · unit 45 above the Grand Arcade link",
       "source": "https://www.ellis-brigham.com/stores/cambridge",
       "windows": "The refitted shop occupies unit 45. The neighbouring outdoor display stays unlettered. The North Face locator now lists only Grand Arcade SU28 in Cambridge. https://locations.thenorthface.co.uk/cambridge/cambridge/"
+    },
+    {
+      "name": "B. Tap Baron",
+      "address": "22 Lion Yard",
+      "source": "https://cambridgefoodies.me.uk/2023/11/23/b-tap-baron-waffles-milkshakes-%F0%9F%A7%87/"
+    },
+    {
+      "name": "Snappy Snaps",
+      "address": "23 Lion Yard",
+      "source": "https://www.snappysnaps.co.uk/cambridge/"
+    },
+    {
+      "name": "Timpson",
+      "address": "53 Lion Yard",
+      "source": "https://www.timpson.co.uk/stores/cambridge-lion-yard-1"
+    },
+    {
+      "name": "Shake Shack",
+      "address": "1–2 Petty Cury",
+      "source": "https://www.love-cambridge.com/wp-content/uploads/2025/12/Petty-Cury-scaled.jpg"
+    },
+    {
+      "name": "Tesco Express",
+      "address": "3–5 Petty Cury",
+      "source": "https://www.geograph.org.uk/photo/7481423"
+    },
+    {
+      "name": "HEYTEA",
+      "address": "6 Petty Cury",
+      "source": "https://www.thelionyard.co.uk/food-and-drink/hey-tea/"
+    },
+    {
+      "name": "Accessorize",
+      "address": "7 Petty Cury",
+      "source": "https://www.thelionyard.co.uk/stores/accessorize/"
+    },
+    {
+      "name": "Moss Bros.",
+      "address": "11 Petty Cury",
+      "source": "https://www.thelionyard.co.uk/stores/moss-bros/"
+    },
+    {
+      "name": "PURESEOUL",
+      "address": "12 Petty Cury",
+      "source": "https://pureseoul.co.uk/blogs/pureseoul-news-room/new-k-beauty-store-opening-cambridge-lion-yard-press"
+    },
+    {
+      "name": "Clarks",
+      "address": "13 Petty Cury",
+      "source": "https://www.thelionyard.co.uk/stores/clarks/"
+    },
+    {
+      "name": "Wingstop",
+      "address": "15 Petty Cury",
+      "source": "https://www.thelionyard.co.uk/food-and-drink/wingstop/"
+    },
+    {
+      "name": "Oseyo",
+      "address": "16 Petty Cury",
+      "source": "https://oseyo.co.uk/stores/cambridge-2/"
+    },
+    {
+      "name": "Kineya",
+      "address": "17–18 Petty Cury",
+      "source": "https://www.thelionyard.co.uk/food-and-drink/kineya-mugimaru/"
+    },
+    {
+      "name": "Sushinoya",
+      "address": "19 Petty Cury",
+      "source": "https://sushinoya.uk/locations/"
+    },
+    {
+      "name": "NatWest",
+      "address": "21 Petty Cury",
+      "source": "https://www.thelionyard.co.uk/stores/natwest/"
     }
   ],
   "issues": [
@@ -229,17 +305,63 @@
     "The ground floor rises about 0.53 m from Grand Arcade to the square and falls to meet the pavements. All four street openings allow 3.7 m of headroom for the camera. The Sports Direct recess is shallower in the model.",
     "CamWalk includes walkable shops on both shopping levels. The kiosks remain scenery. Room depths, aisles, stock, roof heights, corner chamfers and glazing are estimates. Units 47–48 stay unnamed pending confirmation of a tenant. https://completelyretail.co.uk/property/47-48-lion-yard-shopping-centre-cambridge-22096",
     "The 2024 leasing plan guides the shop entrances around the square. In CamWalk visitors enter Vision Express and Holland & Barrett from the square. Only their displays face the Fisher Square passage. https://torridon.london/wp-content/uploads/2025/08/1012777-Lion-Yard-Kiosk-Unit-Leasing-v6.pdf#page=2",
-    "In CamWalk the shop doors stay open by day. At night they close between visits and slide open automatically when approached from either side.",
-    "Check the roofline of the low shop beside the Post Office Terrace opening."
+    "In CamWalk the doors of the walkable shops inside Lion Yard stay open by day. At night they close between visits and slide open automatically when approached from either side.",
+    "The 2014 photograph shows the projecting gable of the low shop beside Post Office Terrace. The roof pitch, overhang and present sign dimensions are estimated.",
+    "The outer display windows on Petty Cury and Post Office Terrace are closed to pedestrians. The passages through Lion Yard and the shops entered from the square retain their existing access.",
+    "B. Tap Baron — Window seating is described in November 2023. The jars of toppings, menu lights and pendant shades follow the 2020 café review at https://thetab.com/2020/03/10/cambridge-bubble-waffles-review-b-tap-baron-cambridge-133674. The entrance and table spacing are estimated.",
+    "Snappy Snaps — The yellow hanging sign is visible in a September 2010 view along Church Walk. The branch lists photo prints and personalised mugs. The entrance, print kiosks and display locations are estimates.",
+    "Timpson — The projecting repair sign follows the 2010 photograph of Church Walk. The claret fascia and illuminated displays are estimated from the Petty Cury branch. This store shares the key bench and shoe racks with a wider work area.",
+    "TIME2VAPE — The 2014 photograph shows the previous tenant, right-hand entrance and steep slate gable. The fascia is white in 2023 and 2024. The overhang, lettering, cases and arrangement of cartons are estimated. The angled side wall follows the mapped footprint.",
+    "Shake Shack — The glass corner, raised sign and dark trim follow the January 2025 view. The green boarding was temporary. The projecting burger sign and lit cup follow a later view. The arrangement of tables, order screens and counter is inferred.",
+    "Tesco Express — Both projecting signs, the two-tone lettering, black surround and blue notice follow the May 2023 view. The three windows share a sales floor. The self-checkouts, produce crates and grocery displays are estimates.",
+    "HEYTEA — A 2018 brochure gives Unit 6 a clear internal width of 5.16 m. The L-shaped counter, tea dispensers, bench, tea landscape and three drinks in the window are estimates for the later tea shop.",
+    "Accessorize — The bay beside F.Hinds looks onto handbags and jewellery displays. The finish, layout of stands and counter, and depth visible from the entrance are estimates.",
+    "Moss Bros. — The two suit displays flank a clear central aisle. The window mannequins, side rails of jackets and folded shirts are inferred from the range.",
+    "PURESEOUL — The October 2025 photograph shows three tester drums and a white wave on the left, a low blue plinth to the right, a dark entrance mat and an island inside. The closed glass doors and rear layout are estimated.",
+    "Clarks — Both window bays share one shoe shop, with the existing doorway in the eastern bay. The red plinths and boots follow the edge of the October 2025 photograph at https://www.geograph.org.uk/photo/8212149. The rear wall shoes, boxes and fitting seats are estimates.",
+    "Wingstop — The October 2025 view shows a hoarding before opening at https://www.geograph.org.uk/photo/8212148. The green frontage now looks onto an inferred order counter and kitchen menu boards behind two rows of booths.",
+    "Oseyo — The amber pendants, lit timber counter on the left and blue basket stack to the right follow the December 2022 photograph. The clear central doorway stays in the original model position. The grocery shelves and chilled cases further inside are inferred.",
+    "Kineya — The June 2021 photograph was taken before opening. The tapers of the oak slats, dark sign and pale counter with a circular window motif follow this view. The second bay has been unmasked to show estimated tables and lamps. The rear kitchen and hanging curtains are inferred.",
+    "Sushinoya — The store lists takeaway sushi and bento boxes. The chiller, seating, illustrated menu and prep area are estimates within the narrow unit. See https://sushinoya.uk/locations/cambridge/.",
+    "NatWest — The street view shows the screened side windows and Premier Inn sign. The closer view faces the Petty Cury entrance. The two cash machines, advice desk, waiting seats and counter are estimates."
   ],
   "lastVerified": "2026-12-27",
   "photoViews": [
+    "commons-124156413#shop-windows-07/sushinoya-207",
+    "commons-127423356#shop-windows-07/time2vape-209",
+    "commons-152708763#shop-windows-07/accessorize-200",
+    "commons-154241521#shop-windows-07/kineya-206",
     "commons-155826859#architecture/a01",
     "commons-155826859#architecture/a01-b",
     "commons-155826859#architecture/a01-c",
     "commons-155826859#architecture/a01-d",
     "commons-155826859#architecture/a01-d-4x",
     "commons-155826859#finishes/a01",
-    "commons-155826859#finishes/a01-d"
+    "commons-155826859#finishes/a01-d",
+    "commons-159595170#shop-windows-07/heytea-199",
+    "commons-159595312#shop-windows-07/oseyo-205",
+    "commons-162665898#shop-windows-07/tesco-express-198",
+    "commons-170480482#shop-windows-07/natwest-208",
+    "commons-170901374#shop-windows-07/shake-shack-197",
+    "commons-181891415#shop-windows-07/wingstop-204",
+    "commons-181891419#shop-windows-07/clarks-203",
+    "commons-181891419#shop-windows-07/pureseoul-202",
+    "commons-71489074#shop-windows-07/snappy-snaps-195",
+    "commons-71489074#shop-windows-07/timpson-196",
+    "ref-1d8243ea475aaf55#shop-windows-07/b-tap-baron-194"
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Church_of_St_Andrew_The_Great_-_geograph.org.uk_-_7807516.jpg",
+      "photographer": "N Chadwick",
+      "date": "2023-07-16",
+      "description": "The white board and the gable of the low shop appear at the left edge of the church view."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Cambridge,_St_Andrew_the_Great_-_geograph.org.uk_-_7712261.jpg",
+      "photographer": "John Sutton",
+      "date": "2024-02-20",
+      "description": "A second oblique view of the shop fascia across from the church."
+    }
   ]
 }

@@ -1,0 +1,44 @@
+{
+  "id": "geograph-6493127",
+  "url": "https://www.geograph.org.uk/photo/6493127",
+  "views": {
+    "shop-windows-07/62-64-hills-road-462": {
+      "name": "Charter House former bank, 62–64 Hills Road",
+      "targets": [
+        "w45829746"
+      ],
+      "cameraBlock": "B669",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The May 2020 photograph shows white window frames, a red band and external steps. The room behind the glazing is inferred.",
+      "camera": {
+        "pos": [851.876,839.439],
+        "view": [841.996,843.655],
+        "heading": 246.89105663324472,
+        "pitch": 0.038,
+        "vfov": 62.03726630278294,
+        "zoom": 1.2761063401444288,
+        "viewSize": [900,620],
+        "eyeY": 9.029021891415118
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a6e856032fcd767ae5c67c69c8ec05ca21c1262e684eddc0669ff6cd4fd896ee",
+          "absoluteEye": 9.029021891415118,
+          "at": "2026-12-31T00:34:51.155Z"
+        },
+        {
+          "version": "after",
+          "sha256": "863025d3a2a298f537796cf634520899c17d95b335f229d7b43f5453813411da",
+          "absoluteEye": 9.029021891415118,
+          "at": "2026-12-31T00:39:55.734Z"
+        }
+      ],
+      "review": {
+        "observation": "The white window frames, red band and broad steps follow the 2020 photograph. Recessed cash machines and empty teller stations are estimates of the former banking layout. The fourth bay remains a separate office entrance."
+      }
+    }
+  }
+}

@@ -1,4 +1,5 @@
 import type { Kit } from './kit'
+import { counter, lining } from './blocks/displayJoinery'
 import { framedPrint } from './blocks/shopDisplays'
 
 // Sussex Street from Sidney Street, John Sutton, 2 April 2024.
@@ -486,8 +487,7 @@ function porch(k: Kit, x: number, step: number) {
   k.at(x, 0, 0, 0, () => {
     k.box(0, 0.595, 0.114, step - 0.087, 0.9, 0.035, oak)
     k.box(0, 0.589, 0.14, step - 0.273, 0.652, 0.029, '#694127')
-    k.box(0, 1.616, 0.122, step - 0.097, 1.162, 0.037, 'glass:#694639')
-    k.box(0, 1.661, 0.161, step * 0.604, 1.116, 0.004, 'plateGlass:#c3b59d')
+    k.box(0, 1.616, 0.122, step - 0.097, 1.162, 0.005, 'plateGlass:#c3b59d')
     k.box(0, 2.054, 0.146, step * 0.453, 0.024, 0.018, 'light:#d6a571')
     k.box(0, 0.593, 0.153, step * 0.601, 0.528, 0.032, oak)
     k.box(0, 1.042, 0.157, step - 0.117, 0.074, 0.058, oak)
@@ -571,7 +571,47 @@ export function leatherHeads(k: Kit, width: number, y: number) {
   }
 }
 
+// The shop shares the point at the right jamb with Finisterre. Its
+// party wall runs away from the cases, leaving the full width for bags.
+function leatherRoom(k: Kit, w: number) {
+  const cream = '#ead8b8',
+    colours = ['#ab592f', '#623f4b', '#2e4059', '#a33e36', '#626a38']
+  lining(k, w, 2.584, 5.72, cream, '#a37651')
+  for (const s of [-1, 1]) {
+    // Tiered shelves at the back and a worktop for strap and bag repairs.
+    const x = s * 2.297
+    k.box(x, 1.21, -5.568, 2.896, 2.42, 0.072, '#5b4032')
+    for (let i = 0; i < 3; i++) {
+      const y = 0.781 + 0.525 * i
+      k.box(x, y, -5.417, 2.88, 0.04, 0.345, oak)
+      k.box(x, y - 0.027, -5.27, 2.713, 0.014, 0.03, 'light:#efca8e')
+      for (let j = 0; j < 5; j++)
+        k.at(x + (j - 2) * 0.535, y + 0.02, -5.362, s * 0.17, () =>
+          handbag(k, 0.381, colours[(j + 2 * i + 2 + s) % 5], (i + j) % 2 === 0, 0)
+        )
+    }
+    k.box(x, 0.382, -5.384, 2.894, 0.762, 0.451, oak)
+  }
+  k.box(0, 1.077, -5.589, 1.384, 2.154, 0.078, '#684535')
+  k.box(0.531, 1.027, -5.514, 0.178, 0.032, 0.094, brass)
+  k.at(-1.944, 0, -4.026, 0, () => counter(k, 3.018, '#633e2b', '#b88b5e'))
+  k.box(-2.609, 0.973, -4.026, 0.789, 0.066, 0.469, '#39493c')
+  for (const s of [-1, 1])
+    for (let i = 0; i < 3; i++)
+      k.cyl(-2.824 + 0.153 * i, 1.053, -4.026 + s * 0.102, 0.048, 0.048, 0.095, colours[i + 1 + s], 7)
+  // Lower islands behind the windows leave the entrance clear.
+  for (const x of [-1.903, 2.891]) {
+    k.box(x, 0.364, -1.91, 1.603, 0.728, 0.607, '#603f32')
+    k.box(x, 0.752, -1.91, 1.702, 0.063, 0.72, '#c19c72')
+    for (const j of [-1, 0, 1])
+      k.at(x + j * 0.521, 0.784, -1.913, j * 0.278, () => handbag(k, 0.405, colours[j + 2], j === 0, 0))
+  }
+}
+
 export function leatherFront(k: Kit, w: number) {
+  k.at(0, 0.176, 0.083, 0, () => leatherRoom(k, w))
+  k.box(0, 0.017, -0.037, w, 0.318, 0.205, stone)
+  for (const s of [-1, 1]) k.box(s * (w / 2 + 0.03), 1.34, -0.018, 0.178, 2.82, 0.182, oak)
   const step = w / 6,
     gold = '#ffdb9b',
     lettering = { border: false, weight: 600, height: 0.745, pixelsPerMetre: 400, raised: true }

@@ -1,16 +1,23 @@
 {
-  "assessment": {
-    "interior": "partial"
-  },
+  "assessment": { "interior": "partial" },
   "frontages": [
     {
       "name": "Charlie Chan",
       "address": "14 Regent Street",
       "source": "https://www.charliechanuk.com/"
+    },
+    {
+      "name": "Former colour showroom",
+      "address": "14 Regent Street",
+      "source": "https://assets.ctfassets.net/2u48p9m6vmwh/2e5d74d2-9b0e-452e-9b29-c3ac5f37a7a6/619b2f10689e533b3c55fc4e59ab882b/BROCHURE_20018903.pdf#page=2"
     }
   ],
   "issues": [
-    "Charlie Chan — White cloths, bamboo steamers, red pendants and a bottle-lined pass occupy the dining bay beside the old showroom. The lattice panels and seating are estimated. The historical reference does not establish current fascia lettering."
+    "Charlie Chan — White cloths, bamboo steamers, red pendants and a bottle-lined pass occupy the dining bay beside the old showroom. The lattice panels and seating are estimated. The historical reference does not establish current fascia lettering.",
+    "Former colour showroom — The colour wall, teal table and right-hand shelving follow the 2026 letting particulars. The swatch colours, door width and partition position are estimates. The former showroom stays separate from Charlie Chan."
   ],
-  "photoViews": ["ref-216ddae083873a6c#shop-windows-05/charlie-chan-502"]
+  "photoViews": [
+    "ref-216ddae083873a6c#shop-windows-05/charlie-chan-502",
+    "ref-4ed23c951cbde44f#shop-windows-07/14-regent-street-501"
+  ]
 }

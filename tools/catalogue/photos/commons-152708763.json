@@ -1,0 +1,56 @@
+{
+  "id": "commons-152708763",
+  "url": "https://commons.wikimedia.org/wiki/File:Vacant_units_in_Petty_Cury_-_geograph.org.uk_-_6716301.jpg",
+  "page": 152708763,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6716301"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2020-02-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "1762f0a1c22f263ae6b82aefab585ecc19da95aa06e4b26122bfd006cac08871",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Vacant_units_in_Petty_Cury_-_geograph.org.uk_-_6716301.jpg",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "shop-windows-07/accessorize-200": {
+      "name": "Accessorize, 7 Petty Cury",
+      "targets": [
+        "w40937938"
+      ],
+      "cameraBlock": "B516",
+      "role": "support",
+      "status": "Supporting view",
+      "fit": "estimated",
+      "note": "The left edge of the 2020 view shows the neighbouring unit beside the vacant shop. The piers and recessed glazing are visible.",
+      "camera": {
+        "pos": [185.284,-129.727],
+        "view": [185.814,-124.373],
+        "heading": 174.34662844683646,
+        "pitch": 0.055,
+        "vfov": 60.2127346673136,
+        "zoom": 1.3233695379275556,
+        "viewSize": [900,620],
+        "eyeY": 5.529999904632568
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ac66480a4c10f0ecaf1b761d329d4c5df565eff92b391c30fa0b56b9c7249a0d",
+          "absoluteEye": 5.529999904632568,
+          "at": "2026-12-31T00:32:38.356Z"
+        },
+        {
+          "version": "after",
+          "sha256": "fd6f087c4894f7717db34b14138d44a1b217082ffefb8e8e5f4292e53730bf7c",
+          "absoluteEye": 5.529999904632568,
+          "at": "2026-12-31T00:42:05.615Z"
+        }
+      ],
+      "review": {
+        "observation": "The bay beside F.Hinds looks onto handbags and jewellery displays. The finish, layout of stands and counter, and depth visible from the entrance are estimates."
+      }
+    }
+  }
+}

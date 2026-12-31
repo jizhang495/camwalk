@@ -1,3 +1,4 @@
+import type { Kit } from '../kit'
 import {
   brick,
   first,
@@ -20,6 +21,48 @@ import type { BuildingDetail } from './types'
 const steel = 'metal:#e2e3df',
   dark = 'glass:#3c484d',
   tread = 'stone:#d6d1c4'
+
+// The old banking hall wraps around the stair tower. Keep the side
+// light towards Norwich Street open to the same space as the three bays.
+// Positions of the bare teller screens and inactive machines are inferred.
+function bankingHall(k: Kit, w: number) {
+  const white = '#e1ded5'
+  const oak = '#ba9165'
+  const grey = '#5a6066'
+  const h = first - 1.2
+  k.box(w / 2, -0.027, -5.1, w, 0.054, 10.2, '#887d73')
+  k.box(w / 2, h + 0.02, -5.1, w, 0.04, 10.2, white)
+  k.box(w / 2, h / 2, -10.16, w, h, 0.08, white)
+  k.box(w - 0.05, h / 2, -5.1, 0.1, h, 10.2, white)
+  k.box(0.62, h / 2, -6.135, 1.24, h, 8.13, white)
+  for (let x = 2; x < w; x += 3) {
+    for (const z of [-1.4, -4.08, -7.74]) k.box(x, h - 0.025, z, 1.37, 0.05, 0.343, 'light:#f4f0de')
+  }
+
+  // Blanked cash points facing the glazing.
+  k.box(3.24, h / 2, -3.86, 4.17, h, 0.641, '#a79885')
+  for (const x of [2.47, 4.11]) {
+    k.box(x, 0.924, -3.439, 1.042, 1.848, 0.25, grey)
+    k.box(x, 1.32, -3.302, 0.644, 0.471, 0.05, '#24272c')
+    k.box(x, 0.966, -3.227, 0.82, 0.084, 0.403, steel)
+    k.box(x, 0.715, -3.29, 0.434, 0.058, 0.054, '#292828')
+  }
+  k.box(11.83, 0.482, -5.265, 7.288, 0.964, 0.687, oak)
+  k.box(11.83, 0.981, -5.255, 7.406, 0.081, 0.811, white)
+  for (let i = 0; i <= 4; i++) {
+    const x = 8.19 + i * 1.82
+    k.box(x, 1.958, -5.191, 0.083, 1.884, 0.128, steel)
+    if (i === 4) break
+    k.box(x + 0.91, 2.063, -5.19, 1.78, 1.697, 0.017, 'plateGlass:#97b2bf')
+    k.box(x + 0.91, 1.035, -5.126, 0.474, 0.034, 0.336, grey)
+    k.box(x + 0.91, 1.729, -5.166, 0.253, 0.164, 0.034, steel)
+  }
+  k.box(11.82, 2.588, -5.136, 7.315, 0.613, 0.28, '#9a3933')
+  for (const x of [3.69, 6.82, 13.69]) {
+    k.box(x, 1.028, -10.083, 1.14, 2.056, 0.093, grey)
+    k.box(x + 0.413, 1.01, -10.003, 0.149, 0.049, 0.067, steel)
+  }
+}
 
 const model: BuildingDetail = {
   id: 'w45829746',
@@ -53,6 +96,7 @@ const model: BuildingDetail = {
           door = 3 * bay
         prows(k, w, { from: 0, to: w, bays: 4, ends: [false, true] })
         undercroft(k, w, { from: 0, to: door, bays: 3, depth: 1.4, floor: 0.6, trim: [1.4, 0], bank: true })
+        k.at(1.4 - w / 2, 0.6, -1.4, 0, () => bankingHall(k, door - 1.4))
         // Office entrance in the last bay, between brick returns
         const top = first - 0.6,
           l = door - w / 2,

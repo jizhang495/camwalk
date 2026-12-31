@@ -1,0 +1,55 @@
+{
+  "id": "commons-154241521",
+  "url": "https://commons.wikimedia.org/wiki/File:Kineya_Mugimaru_-_geograph.org.uk_-_6882035.jpg",
+  "page": 154241521,
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6882035"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2021-06-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "f70630250856be62eaac96b90e66808b7b88f243448afcc816dfb89c317b07e4",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Kineya_Mugimaru_-_geograph.org.uk_-_6882035.jpg/960px-Kineya_Mugimaru_-_geograph.org.uk_-_6882035.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-07/kineya-206": {
+      "name": "Kineya, 17–18 Petty Cury",
+      "targets": [
+        "w40937938"
+      ],
+      "cameraBlock": "B516",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The 2021 photograph shows the entrance under the slatted fascia. The adjoining hoarding hides most of the dining area before opening.",
+      "camera": {
+        "pos": [249.868,-149.715],
+        "view": [248.528,-145.01],
+        "heading": 195.89713328744944,
+        "pitch": 0.059,
+        "vfov": 64.06295540539521,
+        "zoom": 1.2264799824721453,
+        "viewSize": [960,720],
+        "eyeY": 5.121887491881847
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8cfc76e4c0ce87532905067a23529a7700bb3ac7416675862c200d7a25661aef",
+          "absoluteEye": 5.121887491881847,
+          "at": "2026-12-31T00:34:31.800Z"
+        },
+        {
+          "version": "after",
+          "sha256": "43a3bf0255be3d2e563934c2c25bb6487644a89e470902b7b467779a38e23f92",
+          "absoluteEye": 5.121887491881847,
+          "at": "2026-12-31T00:42:07.019Z"
+        }
+      ],
+      "review": {
+        "observation": "The June 2021 photograph was taken before opening. The tapers of the oak slats, dark sign and pale counter with a circular window motif follow this view. The second bay has been unmasked to show estimated tables and lamps. The rear kitchen and hanging curtains are inferred."
+      }
+    }
+  }
+}

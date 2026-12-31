@@ -1,0 +1,89 @@
+{
+  "id": "commons-117215590",
+  "url": "https://commons.wikimedia.org/wiki/File:112-116_Regent_Street,_Cambridge.jpg",
+  "page": 117215590,
+  "photographer": "Smb1001",
+  "date": "2022-04-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "47e3a3a22d08a04d21475e8dd40b144f703bee3d91caadc207e8060b435a46ef",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/112-116_Regent_Street%2C_Cambridge.jpg/960px-112-116_Regent_Street%2C_Cambridge.jpg",
+  "width": 960,
+  "height": 720,
+  "views": {
+    "shop-windows-07/toni-remi-426": {
+      "name": "Toni & Remi, 112 Regent Street",
+      "targets": [
+        "w191546266"
+      ],
+      "cameraBlock": "B604",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The dark hairdresser’s window and recessed doorway occupy the right bay of Nos. 112–116, next to the blue upper-floor entrance.",
+      "camera": {
+        "pos": [670.778,500.73],
+        "view": [664.42,505.586],
+        "heading": 232.62877707739443,
+        "pitch": 0.173,
+        "vfov": 42.36017806929534,
+        "zoom": 1.9803279871130206,
+        "viewSize": [960,720],
+        "eyeY": 8.47618142616749
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "db500a28f8151fd16dc78bd9208a60394daedccbd7dbb06114432d6ac229e941",
+          "absoluteEye": 8.47618142616749,
+          "at": "2026-12-31T00:34:06.705Z"
+        },
+        {
+          "version": "after",
+          "sha256": "cddcdf9b67e4b809a0463bf9df88a337121157d6df939d2c0e2ebe0adc26059e",
+          "absoluteEye": 8.47618142616749,
+          "at": "2026-12-31T00:39:50.508Z"
+        }
+      ],
+      "review": {
+        "observation": "The 2022 photograph shows a gold name on a dark red panel over a wide window, with a recessed door on the right. The shampoo display, two styling stations, reception desk and wash chair positions are estimated."
+      }
+    },
+    "shop-windows-07/114-116-regent-street-427": {
+      "name": "114–116 Regent Street",
+      "targets": [
+        "w191546266"
+      ],
+      "cameraBlock": "B604",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The estate agent’s paired window displays are to the left of the blue upper-floor door. The April 2022 view does not confirm the present occupier.",
+      "camera": {
+        "pos": [670.778,500.73],
+        "view": [664.42,505.586],
+        "heading": 232.62877707739443,
+        "pitch": 0.173,
+        "vfov": 42.36017806929534,
+        "zoom": 1.9803279871130206,
+        "viewSize": [960,720],
+        "eyeY": 8.47618142616749
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "db500a28f8151fd16dc78bd9208a60394daedccbd7dbb06114432d6ac229e941",
+          "absoluteEye": 8.47618142616749,
+          "at": "2026-12-31T00:34:06.710Z"
+        },
+        {
+          "version": "after",
+          "sha256": "cddcdf9b67e4b809a0463bf9df88a337121157d6df939d2c0e2ebe0adc26059e",
+          "absoluteEye": 8.47618142616749,
+          "at": "2026-12-31T00:39:50.514Z"
+        }
+      ],
+      "review": {
+        "observation": "The arched timber lights, hanging property details and separate blue upstairs door follow the April 2022 estate agent frontage. The current tenant is uncertain. The consultation area is inferred."
+      }
+    }
+  }
+}

@@ -289,6 +289,43 @@
       "review": {
         "observation": "The circular Bravissimo sign remains above lingerie forms, folded stock and brass stands. A rose fitting curtain sits behind the till. The fit-out and door position clear of the column are estimated."
       }
+    },
+    "shop-windows-07/1-sussex-street-165": {
+      "name": "Cambridge Leather Bags, 1 Sussex Street",
+      "targets": [
+        "w135595261"
+      ],
+      "cameraBlock": "B473",
+      "status": "Photo reference",
+      "fit": "estimated",
+      "note": "The bag shop is on the right along Sussex Street, beside an arch. Cases stand outside the window. The shop opposite is separate.",
+      "camera": {
+        "pos": [212.64,-283.43],
+        "view": [220.70580880844815,-290.90948716594664],
+        "heading": 47.15999999999991,
+        "pitch": 0.0754,
+        "vfov": 51.970000000000006,
+        "zoom": 1.5742993909531837,
+        "viewSize": [960,960],
+        "eyeY": 4.887206172347068
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "258455d7e8e0430fb5e775ada4e3b4d3e7ee9deb230b22c2cd85eaa833dd9fca",
+          "absoluteEye": 4.887206172347068,
+          "at": "2026-12-31T00:34:41.230Z"
+        },
+        {
+          "version": "after",
+          "sha256": "60db2536043a2400af71e29587eccd323efc808a3f03ca51e5f1989066dc68e5",
+          "absoluteEye": 4.887206172347068,
+          "at": "2026-12-31T00:40:32.096Z"
+        }
+      ],
+      "review": {
+        "observation": "The April 2024 view shows the dark and gold shopfront, projecting repairs sign, bags and wheeled cases. The shelves behind the showcases and repair bench are estimates."
+      }
     }
   }
 }
