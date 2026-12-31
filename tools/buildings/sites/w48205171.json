@@ -1,0 +1,44 @@
+{
+  "frontages": [
+    {
+      "name": "Revolution Fitness Co.",
+      "source": "https://www.revolutionhealthfitness.co.uk/",
+      "windows": "The operator's Strength Floor and Cardio Area photographs show inclined presses, benches, black treadmills, tall display panels and white rectangular light strips. The machines face a long window looking out onto trees. There is a mirror across the room."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://cambridgesciencepark.co.uk/revolution-fitness-co-unveils-revamped-gym-at-cambridge-science-park/",
+      "description": "Cambridge Science Park, 11 September 2026. The photograph of the 10 September reopening shows a timber surround, two dark-framed glazed door leaves, a narrow sidelight and a black downpipe."
+    },
+    {
+      "url": "https://www.revolutionhealthfitness.co.uk/images/main-gym-3.jpeg",
+      "description": "Current operator's undated gallery. Cardio equipment, window divisions, dark sill and ceiling."
+    },
+    {
+      "url": "https://www.revolutionhealthfitness.co.uk/images/main-gym-1.jpeg",
+      "description": "Strength floor. The line of treadmills continues beyond the leg presses, below a long strip light."
+    },
+    {
+      "url": "https://www.revolutionhealthfitness.co.uk/images/main-gym-2.jpeg",
+      "description": "Second view of the strength floor, with adjustable benches, mirror, racks and ceiling cassettes."
+    },
+    {
+      "url": "https://www.cambridgesciencecentre.org/app/uploads/2024/02/WhatsApp-Image-2023-08-25-at-08.25.10-6-e1710238658804.jpeg",
+      "description": "Cambridge Science Centre directions. The August 2023 filename predates the refit. Used for the height, pale panel joints and plant enclosure at the north end, visible at far left."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "issues": [
+    "The park and operator confirm the new name after the refit. The former map name remains a search alias. This is an adult gym with membership and class bookings. The doors stay closed and the footprint keeps its existing walking limit.",
+    "The former three-storey brick model had no visible gym. The 2022 Environment Agency TL4560 composite gives about 4 m to the parapet and a shallow step in the drive elevation. The doorway is placed near that change in depth. Its exact position and the lettering above the cropped photograph are estimates.",
+    "Room depths, reception, reader, other openings and equipment positions are estimated. The lawn view reverses the operator's interior photograph to check the view through the glass.",
+    "The gym shares 24 Cambridge Science Park, Milton Road, Cambridge CB4 0FN with the Trinity Centre w36539925. The June functional studio also uses this address but its position within the complex is uncertain. https://cambridgesciencepark.co.uk/amenities/hyrox-studio/",
+    "The approach on the verge of w4013827, paving at the end of w613126638, planting beside w373425468, lamp and screened plant dimensions are approximate."
+  ]
+}
