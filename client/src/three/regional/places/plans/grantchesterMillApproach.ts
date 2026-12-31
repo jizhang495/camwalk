@@ -17,9 +17,7 @@ const hedge: Vec2[] = [
 export default {
   bounds: [-1392, 3147, -1364, 3163],
   ways: ['w201277401'],
-  walls: [
-    ['footpath', hedge.slice(0, 3), 0.64, 2.48],
-    ['drive', hedge.slice(2), 0.64, 1.98],
-  ],
+  // A continuous cut below the garage window, turning towards the drive.
+  walls: [['corner', hedge, 0.64, 1.85]],
   solids: [['footpath-sign', post(sign, 0.092), 2.4]],
 } satisfies PlacePlan
