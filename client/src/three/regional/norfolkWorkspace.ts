@@ -19,7 +19,8 @@ import { coat } from './homeFinish'
 import { blockPlans } from './homeBlockPlan'
 import { paintBlockPlan } from './homeBlockPaint'
 import { toWorld } from './homePlan'
-import { cup } from './shopProps'
+import { panel } from '../wallPanel'
+import { bead, cup } from './shopProps'
 
 // Allia, 47–51 Norfolk Street. Keep the stepped roof and enclosing
 // returns of w3987041. The two photographed fronts face into the yard.
@@ -31,6 +32,8 @@ const frame = '#eeeae0',
 const bands: [number, typeof painted][] = [[10, painted]]
 
 // Light timber tables and low pendants in the two operator photographs.
+// Viewed through the windows, slim legs and cords need only their front
+// profiles. The seats, backs, tabletop and hanging shades have depth.
 // https://alliaworkspace.co.uk/cambridge-norfolk-street/
 export function studio(k: Kit, w: number, h: number, deep: number) {
   lining(k, w, h, deep, '#ebe6df', '#ad865e')
@@ -41,19 +44,19 @@ export function studio(k: Kit, w: number, h: number, deep: number) {
       k.box(0, 0.733, 0, 1.822, 0.064, 1.154, '#bc935e')
       for (const s of [-1, 1]) {
         for (const u of [-1, 1]) {
-          k.box(0.778 * s, 0.358, 0.463 * u, 0.051, 0.716, 0.049, '#343437')
+          panel(k, 0.778 * s, 0.358, 0.463 * u, 0.051, 0.716, '#343437')
           const colour = ['#315065', '#a17939', '#d4cabc', '#4e736f'][
             (i + (s > 0 ? 1 : 0) + (u > 0 ? 2 : 0)) % 4
           ]
           k.box(s * 0.467, 0.446, u * 0.741, 0.394, 0.072, 0.363, colour)
           k.box(s * 0.467, 0.644, u * 0.908, 0.394, 0.369, 0.068, colour)
           for (const t of [-1, 1])
-            k.box(s * 0.467 + t * 0.153, 0.202, u * 0.741, 0.027, 0.409, 0.306, '#584c43')
+            panel(k, s * 0.467 + t * 0.153, 0.202, u * 0.741 + 0.153, 0.027, 0.409, '#584c43')
         }
         const dx = 0.486 * s
-        k.cyl(dx, h - 0.281, 0, 0.007, 0.007, 0.562, '#4c4033', 5)
-        k.cyl(dx, h - 0.627, 0, 0.109, 0.163, 0.184, '#f2e7d3', 9)
-        k.cyl(dx, h - 0.717, 0, 0.142, 0.142, 0.008, 'light:#ffdf96', 9)
+        panel(k, dx, h - 0.281, 0, 0.014, 0.562, '#4c4033')
+        cup(k, dx, h - 0.627, 0, 0.109, 0.163, 0.184, '#f2e7d3', 7)
+        bead(k, dx, h - 0.717, 0, 0.142, 0.014, 0.142, 'light:#ffdf96')
       }
       k.box(0.206, 0.782, 0.238, 0.424, 0.027, 0.295, '#f3edde')
       cup(k, -0.556, 0.823, 0.313, 0.044, 0.04, 0.109, '#365269', 7)
