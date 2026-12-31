@@ -29,17 +29,31 @@ function cloister(k: Kit) {
   const [l, r, b, f] = stables.screen
   const w = r - l,
     x = (l + r) / 2
-  k.box(x, 1.254, (b + f) / 2, w, 3.067, f - b, glass)
+  // Pale blinds are visible between the slatted oak screens.
+  // Keep the reveals behind the oak rails and the windows private.
+  k.box(x, 1.254, (b + f) / 2, w, 3.067, f - b, 'glass:#b1bdb4')
+  for (const [u, width] of [
+    [1.142, 1.748],
+    [5.081, 1.811],
+    [7.036, 1.839],
+    [9.041, 1.792],
+  ]) {
+    panel(k, u, 1.327, 0.013, width, 2.052, 'glass:#b6b5a6')
+    for (let i = 0; i < 18; i++) {
+      panel(k, u, 1.289 + i * 0.056, 0.019, width - 0.028, 0.019, '#9f998b')
+    }
+    panel(k, u - width * 0.32, 1.347, 0.026, 0.029, 2.064, '#797970')
+  }
   k.box(x, 0.061, 0.051, w, 0.328, 0.143, 'brick:#988171')
   k.box(x, 2.58, 0.074, w, 0.379, 0.177, 'metal:#a29e92')
   for (const [i, u] of [0.189, 2.081, 3.996, 6.042, 8.046, 10.016, 11.992, 13.713].entries()) {
-    k.box(u, 1.321, 0.081, 0.091, 2.272, 0.129, rail)
+    k.box(u, 1.321, 0.081, 0.091, 2.272, 0.129, 'metal:#aaa395')
     if (i % 2) {
-      k.cyl(u, 1.493, 0.197, 0.064, 0.064, 2.672, 'metal:#8e8982', 8)
+      k.cyl(u, 1.493, 0.197, 0.064, 0.064, 2.672, 'metal:#c1bdb4', 8)
       if (i < 7) shutter(k, u + 1.943)
     }
   }
-  for (const y of [0.248, 2.416]) k.box(x, y, 0.089, w, 0.079, 0.103, rail)
+  for (const y of [0.248, 2.416]) k.box(x, y, 0.089, w, 0.079, 0.103, 'metal:#b7b1a6')
   k.box(x, 2.801, 0.042, w + 0.076, 0.132, 0.327, 'metal:#9f998d')
   k.rod(l - 0.083, 2.889, 0.208, r + 0.093, 2.889, 0.208, 0.059, rail, 8)
 
@@ -62,7 +76,7 @@ function cloister(k: Kit) {
   strip(l - 0.16, r + 0.221, 0, zinc)
   for (let i = 1; i <= 26; i++) strip((i * w) / 26 - 0.022, (i * w) / 26, 0.024, '#6e726f')
   for (const u of [4.264, 8.042, 12.36])
-    roofLight(k, u, y + (from + 0.614) * pitch, -0.614, 0.782, 1.037, pitch)
+    roofLight(k, u, y + (from + 0.406) * pitch, -0.406, 0.782, 1.037, pitch)
 }
 
 // This court runs north-south. Each of its side ranges has a different
@@ -74,7 +88,7 @@ export function stableCourt(k: Kit) {
   range(k, [change, r, b, f], 3.87, 5.637, red, tiles)
   const slope = (2 * (5.637 - 3.87)) / (f - b)
   k.at(0, 0, f, 0, () => {
-    for (const x of [14.248, 14.969]) roofLight(k, x, 3.87 + 1.053 * slope, -1.053, 0.704, 1.105, slope)
+    for (const x of [14.833, 15.554]) roofLight(k, x, 3.87 + 1.053 * slope, -1.053, 0.704, 1.105, slope)
   })
   k.at(0, 0, b, Math.PI, () => gardenWindows(k, [-18.72, -14.688, -9.981, -5.778, -1.341, 2.458], 1.337, 1.172))
   range(k, stables.north, 2.591, 4.293, gault, slate)

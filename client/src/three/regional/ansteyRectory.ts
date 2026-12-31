@@ -60,10 +60,69 @@ export function gardenWindows(k: Kit, centres: number[], w: number, low = 0.129)
     glazed(k, x, low, w, 2.321 - low, { frame: rail, glass, lights: w > 1.75 ? 3 : 2, sill: rail })
 }
 
+// A row of standing seams follows the folded roof down to the eaves.
+// Section coordinates are [distance from the exposed wall, height].
+export function foldedRoof(k: Kit, l: number, r: number, profile: number[][], gable: string) {
+  const panels = Math.round((r - l) / 0.528)
+  for (let i = 1; i < profile.length; i++) {
+    const [z, y] = profile[i - 1],
+      [f, t] = profile[i]
+    const strip = (a: number, b: number, lift: number, finish: string) =>
+      sheet(
+        k,
+        [
+          [a, y + lift, z],
+          [b, y + lift, z],
+          [b, t + lift, f],
+          [a, t + lift, f],
+        ],
+        finish
+      )
+    strip(l, r, 0, zinc)
+    for (let j = 1; j <= panels; j++) {
+      const x = l + (j * (r - l)) / panels
+      strip(x - 0.028, x, 0.021, '#636667')
+    }
+    for (const x of [l, r]) {
+      const end: P3[] = [
+        [x, 2.567, z],
+        [x, 2.567, f],
+        [x, t, f],
+        [x, y, z],
+      ]
+      sheet(k, x === r ? end : end.reverse(), gable)
+    }
+  }
+}
+
+function oakExtension(k: Kit) {
+  const [l, r, b, f] = rectory.oak
+  const w = f - b
+  k.at(l, 0, b, -Math.PI / 2, () => {
+    k.box(w / 2, 1.128, (l - r) / 2, w, 2.887, r - l, oak)
+    const profile = [
+      [0.093, 2.623],
+      [-0.877, 2.733],
+      [-1.718, 3.032],
+      [-3.059, 3.922],
+      [-3.32, 3.871],
+      [-6.201, 2.698],
+    ]
+    foldedRoof(k, -0.073, w + 0.075, profile, oak)
+    k.box(0.847, 3.924, -2.723, 1.778, 0.967, 0.523, zinc)
+    k.box(0.847, 4.419, -2.723, 1.822, 0.056, 0.552, rail)
+    for (let i = 1; i < profile.length; i++) {
+      const [z, y] = profile[i - 1],
+        [t, h] = profile[i]
+      k.rod(-0.081, y, z, -0.081, h, t, 0.105, rail, 4)
+    }
+  })
+}
+
 export function rectoryWing(k: Kit) {
   range(k, rectory.wing, 2.656, 4.29, red, slate)
   range(k, rectory.turn, 2.652, 4.217, gault, slate)
-  range(k, rectory.oak, 2.571, 3.93, oak, zinc)
+  oakExtension(k)
   for (const part of [rectory.link, rectory.second]) glazedLink(k, part)
   k.at(rectory.wing[1], 0, 0, Math.PI / 2, () => {
     gardenWindows(k, [-32.051, -28.217, -25.474, -20.43, -17.329, -13.659, -9.472, -6.862], 2.122)
@@ -89,22 +148,24 @@ export function highBarn(k: Kit) {
   range(k, tall, eaves, ridge, 'stock:#d3ae93:#88645b:0.7', tiles)
   const pitch = ((ridge - eaves) * 2) / (f - b)
   k.at(0, 0, b, Math.PI, () => {
-    for (const x of [-18.799, -15.433, -12.407, -8.747, -5.01]) {
-      roofLight(k, x, eaves + 0.868 * pitch, -0.868, 1.489, 1.044, pitch)
-      gardenWindows(k, [x], 1.213, 1.121)
+    // The drive photograph shows pairs of low rooflights with a
+    // narrow strip of tile between them. One higher row lights the attic.
+    for (const x of [-15.578, -10.023, -4.611]) {
+      for (const z of [0.657, 1.369]) roofLight(k, x, eaves + z * pitch, -z, 1.616, 0.586, pitch)
     }
-    for (const x of [-15.433, -8.747]) roofLight(k, x, eaves + 3.321 * pitch, -3.321, 1.469, 0.732, pitch)
+    for (const x of [-15.578, -4.611]) roofLight(k, x, eaves + 3.648 * pitch, -3.648, 1.534, 0.625, pitch)
   })
   k.at(0, 0, f, 0, () => {
     gardenWindows(k, [2.658, 7.236, 12.892], 3.187)
     for (const x of [3.119, 9.748, 15.924, 20.619])
       roofLight(k, x, eaves + 2.647 * pitch, -2.647, 0.979, 0.751, pitch)
   })
-  k.at(l, 0, (b + f) / 2, -Math.PI / 2, () => {
-    panel(k, 0, 3.864, 0.014, 1.072, 0.177, red)
-    for (const x of [-0.698, 0.698]) glazed(k, x, 2.785, 0.524, 1.071, { glass, frame: rail, sill: rail })
+  k.at(r, 0, (b + f) / 2, Math.PI / 2, () => {
+    panel(k, 0, 4.414, 0.014, 1.733, 0.134, red)
+    for (const x of [-0.488, 0.488])
+      glazed(k, x, 3.164, 0.683, 1.219, { glass, frame: rail, sill: rail, lights: 1, transom: 0.535 })
   })
-  k.at(r, 0, (b + f) / 2, Math.PI / 2, () => gardenWindows(k, [-1.605, 1.605], 2.989))
+  k.at(l, 0, (b + f) / 2, -Math.PI / 2, () => gardenWindows(k, [-1.605, 1.605], 2.989))
 }
 
 export function rearWing(k: Kit) {

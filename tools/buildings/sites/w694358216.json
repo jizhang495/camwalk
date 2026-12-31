@@ -1,0 +1,42 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Anstey Hall Barns, east timber houses",
+      "source": "https://www.cowpergriffith.co.uk/anstey",
+      "windows": "Natural oak boards between shallow-set windows, with two slender stair lights, a wide ground-floor opening behind the bench and a slim utility door."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/56673d86a976aff9578ae437/1541075816829-7Z2NFCR32NLUMGI4RL5E/CGA_Anstey+Hall+Barns_IMG_5372.jpg?format=1000w",
+      "photographer": "Matthew Smith",
+      "date": "2018-10-31",
+      "description": "XMP CreateDate and DateCreated agree on 31 October 2018. Two slender stair lights, a bench, planters and grey doors face the stone walk. The gable of Rectory Barn and the church tower rise behind the side screen."
+    },
+    {
+      "url": "https://i0.wp.com/david-miller.co.uk/wp-content/uploads/2024/07/Anstey-hall-barns-Barn-New-Builds_02.jpg?fit=768%2C512&ssl=1",
+      "photographer": "Agnese Sanvito",
+      "description": "This photograph across the finished court shows a full-height stair window in the southern pair and the far end of the eastern pair. Small trees in square pots stand at the edge of paving and beds."
+    },
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/56673d86a976aff9578ae437/1541075458063-A2OUSBVP7ECKN4LLV7PM/CGA_Anstey+Hall+Barns_IMG_5337.jpg?format=1000w",
+      "photographer": "Matthew Smith",
+      "date": "2018-10-31",
+      "description": "The 31 October 2018 view from the drive shows the stepped gable, a higher roof to the rear, three short raised sections, inset rooflights and a slatted fence. The tall orange roof on the left belongs to the older barn."
+    },
+    {
+      "url": "https://david-miller.co.uk/projects/anstey-hall-barns/",
+      "description": "David Miller Architects records completion in May 2017 and confirms four new homes alongside the eight conversions."
+    }
+  ],
+  "issues": [
+    "The earlier rectangular block missed the set-back ends, double roof profile and narrow stair glazing. The Environment Agency 1 m height grid distinguishes the gently rising court roof from a higher garden ridge. Use the photographed post spacing on the first half. Remaining openings and garden-side lights are estimates.",
+    "Pots and bench sit against the wall beside the photographed path. Keep the private doors closed and the mapped access on w833775638 clear."
+  ]
+}

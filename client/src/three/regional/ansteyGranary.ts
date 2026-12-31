@@ -1,8 +1,18 @@
 import type { Kit } from '../kit'
 import { panel } from '../wallPanel'
-import { sheet, type P3 } from './placeParts'
 import { granary } from './places/plans/ansteyEast'
-import { gardenWindows, glass, glazedLink, gault, oak, rail, range, red, tiles, zinc } from './ansteyRectory'
+import {
+  gardenWindows,
+  glass,
+  glazedLink,
+  gault,
+  oak,
+  rail,
+  range,
+  red,
+  tiles,
+  foldedRoof,
+} from './ansteyRectory'
 
 const windows = [
   [1.443, 0.983, 1.734],
@@ -58,36 +68,7 @@ function sweep(k: Kit, l: number, r: number, high: boolean) {
     [-4.584, top],
     [-6.55, 2.633],
   ]
-  const panels = Math.round((r - l) / 0.528)
-  for (let i = 1; i < profile.length; i++) {
-    const [z, y] = profile[i - 1],
-      [f, t] = profile[i]
-    const strip = (a: number, b: number, lift: number, finish: string) =>
-      sheet(
-        k,
-        [
-          [a, y + lift, z],
-          [b, y + lift, z],
-          [b, t + lift, f],
-          [a, t + lift, f],
-        ],
-        finish
-      )
-    strip(l, r, 0, zinc)
-    for (let j = 1; j <= panels; j++) {
-      const x = l + (j * (r - l)) / panels
-      strip(x - 0.028, x, 0.021, '#636667')
-    }
-    for (const x of [l, r]) {
-      const end: P3[] = [
-        [x, 2.567, z],
-        [x, 2.567, f],
-        [x, t, f],
-        [x, y, z],
-      ]
-      sheet(k, x === r ? end : end.reverse(), rail)
-    }
-  }
+  foldedRoof(k, l, r, profile, rail)
   k.box((l + r) / 2, top, -4.146, r - l + 0.039, 0.064, 0.481, rail)
 }
 

@@ -2,9 +2,11 @@ import { rigid, type Kit } from '../../kit'
 import { granaryHouse } from '../ansteyGranary'
 import { stableCourt } from '../ansteyStables'
 import { highBarn, rearWing, rectoryWing } from '../ansteyRectory'
+import { timberHouse } from '../ansteyTimber'
+import { timberYard } from '../ansteyYard'
 import type { Place } from '../placePainters'
 import { gravelUV, pave } from '../placeParts'
-import { east, yard, old, wing, stables } from './plans/ansteyEast'
+import { east, yard, old, wing, stables, timber } from './plans/ansteyEast'
 
 function inFrame(k: Kit, frame: typeof east, paint: (k: Kit) => void) {
   k.at(frame.origin[0], 0, frame.origin[1], frame.yaw, () => paint(k))
@@ -47,9 +49,13 @@ export default {
       inFrame(k, old, rectoryWing)
     },
     w179316459: (k) => inFrame(k, old, highBarn),
+    w694358216: (k) => inFrame(k, timber[0].frame, () => timberHouse(k, timber[0])),
+    w694358217: (k) => inFrame(k, timber[1].frame, () => timberHouse(k, timber[1])),
   },
   *paint(k) {
     garden(k)
+    yield
+    timberYard(k)
     yield
     const [x, z] = old.at((wing[0] + wing[1]) / 2, (wing[2] + wing[3]) / 2)
     rigid(k, k.ground(x, z), () => inFrame(k, old, rearWing))
