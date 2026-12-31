@@ -1,0 +1,21 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "The Fellows House Cambridge, Curio Collection by Hilton",
+      "address": "33A Milton Road, Cambridge",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2021/P53020219.html",
+      "windows": "The 30 May 2021 view from Milton Road shows the white end bay, grouped floor-height windows, zinc fins along Gilbert Road and a recessed glazed ground floor. The earlier survey had the courtyard and two heights but a uniform brick face and no visible café."
+    }
+  ],
+  "issues": [
+    "The May photo predates opening. Copper columns, planters, the hotel directory and the Sage entrance follow the August 2021 review. The patterned soffit and metal folds are simplified. A later crossing view shows the continuous road-facing hedge. https://www.headforpoints.com/2021/08/17/review-fellows-house-hotel-cambridge/ https://content.govdelivery.com/accounts/UKGCP/bulletins/38db6bb",
+    "The operator identifies The Sage of Cambridge and The Folio Bar & Kitchen. Green stools, shared table, display shelves and pendant shades follow the café gallery. Internal depths, reception layout and division between entrances are estimates. Only the rooms visible from the street are represented. Hotel access is unchanged. https://thefellowshouse.com/eat-drink/ https://www.hilton.com/en/hotels/stncaqq-the-fellows-house-cambridge/gallery/",
+    "Widths and recurrence of the fins are estimates from the street perspective and measured outline. The rear ranges retain their earlier survey."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "frontages": [
+    {
+      "name": "Harry’s Bed and Breakfast",
+      "address": "49 Milton Road, Cambridge CB4 1XA",
+      "source": "https://www.cambridgetouristinformation.co.uk/cambridge-b-and-b-guesthouse/",
+      "windows": "The guesthouse at 49 occupies the eastern half of the hipped pair. Dark window frames and small opening lights face the street. The entrance faces the paved approach and stays closed."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "EA TL4555 supports 5.9 m eaves, a shared 9.2 m ridge and a high rear return stepping down near the garden."
+    },
+    {
+      "url": "https://www.booking.com/hotel/gb/harry-49-s-bed-and-breakfast.html",
+      "description": "The listing confirms 49 Milton Road and parking. The tourism directory photograph gives limited evidence of dark divided glazing."
+    },
+    {
+      "url": "https://whatsincambridge.wordpress.com/hotels/",
+      "description": "The older directory associates this business with 39 Milton Road. That photograph cannot establish the later frontage at 49."
+    }
+  ],
+  "issues": [
+    "The earlier model broke the continuous ridge into separate hips. The guesthouse use is recorded without an assumed sign. No verified current exterior photograph of this door was located. Bay depth, frame colours, boundary and the location of parking are estimates. No private room layout has been inferred."
+  ]
+}

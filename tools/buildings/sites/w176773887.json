@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "Milton Road, neighbouring Harry’s Bed and Breakfast",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The west end of the pair has roof returns rising to a 9.2 m shared ridge. A lower pitched wing extends behind the end wall. The area immediately in front of the bay has returns absent further towards the road."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridgetouristinformation.co.uk/cambridge-b-and-b-guesthouse/",
+      "description": "Cambridge Tourist Information identifies the guest house at 49 on the adjoining half."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/7376842/1117196003/document-0.pdf#page=1",
+      "description": "The neighbouring pair towards George Street illustrates the buff brick and two-storey bays used as context."
+    }
+  ],
+  "issues": [
+    "The old pair had separate hips, patchy chimney positions and no approach paving. The two-storey bay, door, casements, trimmed hedge and roof finishes are approximate. No current photograph resolving this particular door has been identified."
+  ]
+}
