@@ -677,7 +677,11 @@ export function onWater(x: number, z: number, r: number) {
   return water(x, z)?.some((b) => covers(b, x, z, r)) ?? false
 }
 export function streetClear(x: number, z: number, r = 0.33, camera = false, feet?: number) {
-  if (!withinCity(x, z, r)) return false
+  return withinCity(x, z, r) && streetSurfaceClear(x, z, r, camera, feet)
+}
+
+/** Physical obstructions only. Traffic continues past the limit on player travel. */
+export function streetSurfaceClear(x: number, z: number, r: number, camera = false, feet?: number) {
   const room = arcadeLevelClear(x, z, r, feet)
   if (room !== undefined) return room
   if (!pembrokeClear(x, z, r)) return false

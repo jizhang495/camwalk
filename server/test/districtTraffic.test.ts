@@ -4,7 +4,9 @@ import { test } from 'node:test'
 import { insetCityPoint, withinCity } from '@camwalk/shared'
 import { Vector3 } from 'three'
 import { region } from '../../client/src/geo/region'
+import { pavementLift } from '../../client/src/three/pavementHeight'
 import { roadWidth } from '../../client/src/three/roadPlan'
+import { streetClear, streetSurfaceClear } from '../../client/src/three/streetPlan'
 import { districtTraffic, type Network, type Vehicle } from '../../client/src/three/life/trafficNetwork'
 
 const network: Network = JSON.parse(
@@ -30,14 +32,40 @@ function apart(a: Body, b: Body) {
   return false
 }
 
+test('the lanes of the main roads cross the player boundary on clear tarmac', () => {
+  // Newmarket Road at the north side of the Barnwell Road roundabout.
+  const road = region.roads.find((r) => r.id === 'w83632367')!
+  const [x, z] = road.points[3]
+  assert.ok(withinCity(x, z))
+  assert.ok(!streetClear(x, z, 0.12))
+  assert.ok(streetSurfaceClear(x, z, 0.12))
+  assert.ok(pavementLift(x, z) <= 0.02)
+})
+
 test('the lanes of the main roads follow the map and join without a gap', () => {
   const { links, moves } = network
   const roads = new Map(region.roads.map((f) => [f.id, f]))
-  for (const id of network.ways) assert.ok(roads.has(id), id)
+  for (const id of network.ways) {
+    const road = roads.get(id)
+    assert.ok(road, id)
+    assert.doesNotMatch(road.tags.access ?? '', /^(no|private)$/, id)
+  }
   const points = (line: number[]) =>
     Array.from({ length: line.length / 2 }, (_, i) => [line[2 * i] / 100, line[2 * i + 1] / 100])
   const gap = (a: number[], b: number[]) => Math.hypot(a[0] - b[0], a[1] - b[1])
   const main = network.ways.map((id) => roads.get(id)!)
+  // Discarding a whole approach must not conceal an endpoint inside the new perimeter.
+  const names = new Set(main.map((f) => f.tags.name))
+  for (const name of [
+    'Milton Road',
+    'Histon Road',
+    'Trumpington Road',
+    'Newmarket Road',
+    'Barnwell Road',
+    'Hills Road',
+    'Mowbray Road',
+  ])
+    assert.ok(names.has(name), name)
   const side = region.roads.filter((f) => /primary|secondary|tertiary|residential/.test(f.tags.highway))
   const covers = (p: number[]) => (road: (typeof region.roads)[number]) => {
     // Junctions are wider than the roads that meet there.
@@ -51,11 +79,24 @@ test('the lanes of the main roads follow the map and join without a gap', () => 
     })
   }
   const used = new Set<number>()
+  const entered = new Set(moves.map((m) => m.to))
+  // A returning bus starts with its centre 6.6 m along the road. Even
+  // there it should still be outside the 285 m traffic view.
+  const hidden = ([x, z]: number[]) => gap([x, z], insetCityPoint(x, z)) > 285 + 6.6
   links.forEach((link, i) => {
     const line = points(link.line)
     assert.equal(link.moves.length > 0, link.junction >= 0, `${link.name} ${i} ends`)
-    // A road stops only where the map does.
-    if (link.junction < 0) assert.ok(!withinCity(...(line.at(-1) as [number, number]), 20), `${link.name} ${i}`)
+    // The simulation reuses vehicles on links with no incoming move.
+    // Both their arrival and departure must be outside the playable area.
+    if (!entered.has(i)) assert.ok(hidden(line[0]), `${link.name} ${i} enters`)
+    if (link.junction < 0) {
+      assert.ok(hidden(line.at(-1)!), `${link.name} ${i} leaves`)
+      if (!entered.has(i))
+        assert.ok(
+          line.some(([x, z]) => withinCity(x, z)),
+          `${link.name} ${i} never enters`
+        )
+    }
     for (const m of link.moves) {
       used.add(m)
       const across = points(moves[m].line)
@@ -67,6 +108,86 @@ test('the lanes of the main roads follow the map and join without a gap', () => 
       assert.ok(main.some(covers(line[k])) || side.some(covers(line[k])), `${link.name} ${i} at ${line[k]}`)
   })
   assert.equal(used.size, moves.length)
+})
+
+test('the lanes of the main roads use the mapped one-way approaches', () => {
+  const { links, moves } = districtTraffic(network)
+  const lanes = [...links, ...moves]
+  // Milton Road southbound and Victoria Road eastbound meet on the A1134.
+  // Without these slips all the traffic has to turn at Gilbert Road.
+  for (const id of ['w3993011', 'w37632867', 'w386908773']) {
+    const [a, b] = region.roads.find((f) => f.id === id)!.points
+    const through = lanes.some((lane) => {
+      const { distance, at } = lane.nearest((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
+      if (distance > 2.5) return false
+      const p = lane.point(at - 1, 0, new Vector3())
+      const q = lane.point(at + 1, 0, new Vector3())
+      return (q.x - p.x) * (b[0] - a[0]) + (q.z - p.z) * (b[1] - a[1]) > 0
+    })
+    assert.ok(through, id)
+  }
+  // Two of the right turns end midway along a simplified road segment.
+  for (const [id, from, to] of [
+    ['w1459425485', 'Coldhams Lane', 'Newmarket Road'],
+    ['w136023185', 'Victoria Road', 'Huntingdon Road'],
+  ]) {
+    const [x, z] = region.roads.find((f) => f.id === id)!.points.at(-1)!
+    const turn = moves.find((m) => m.from.name === from && m.to.name === to && m.nearest(x, z).distance < 5)
+    assert.ok(turn, id)
+    if (id === 'w136023185')
+      assert.ok(
+        turn.from.moves.every((m) => m.to.name !== 'Histon Road'),
+        'does not double back'
+      )
+  }
+  // The two one-lane slips on Coldhams Lane were as narrow as footpaths.
+  // Check both wheel tracks round the bends beside the triangular islands.
+  for (const id of ['w895057910', 'w134577790']) {
+    const [x, z] = region.roads.find((f) => f.id === id)!.points[1]
+    const turn = moves.find((m) => m.nearest(x, z).distance < 2)
+    assert.ok(turn, id)
+    const { at } = turn.nearest(x, z)
+    for (let s = at - 2; s <= at + 2; s += 0.5)
+      for (const side of [-1, 1]) {
+        const p = turn.point(s, side, new Vector3())
+        assert.ok(pavementLift(p.x, p.z) <= 0.02 && streetSurfaceClear(p.x, p.z, 0.12), id)
+      }
+  }
+})
+
+test('the lanes of the main roads take turns past the Mill Road island and parked cars on Brookfields', () => {
+  const { moves } = districtTraffic(network)
+  const p = new Vector3(),
+    aFront = new Vector3(),
+    aRear = new Vector3()
+  for (const [id, segment] of [
+    ['w1337178173', 1],
+    ['w4241929', 0],
+  ] as const) {
+    const [a, b] = region.roads.find((f) => f.id === id)!.points.slice(segment, segment + 2)
+    const through = moves.filter((m) => m.nearest((a[0] + b[0]) / 2, (a[1] + b[1]) / 2).distance < 3)
+    assert.equal(through.length, 2, id)
+    for (const [i, m] of through.entries()) {
+      assert.ok(m.conflicts[through[1 - i].index] > 0, id + ' must wait for oncoming traffic')
+      for (const l of [m.from, m.to]) assert.match(l.name, /^(Mill Road|Brookfields)$/)
+      for (let s = 0; s < m.length; s += 0.5) {
+        m.point(s, m.from.side, p)
+        assert.ok(streetSurfaceClear(p.x, p.z, 0.3), id + ' cycle at ' + s)
+        // Use the same two axle stations as the hour of driving below.
+        // A 12 m bus cuts the corner even when its centre line is clear.
+        if (s < 3.6 || s > m.length - 3.6) continue
+        m.point(s + 3.6, 0, aFront)
+        m.point(s - 3.6, 0, aRear)
+        p.lerpVectors(aFront, aRear, 0.5)
+        aFront.sub(aRear).normalize()
+        for (let t = -6; t <= 6; t++) {
+          const x = p.x + t * aFront.x,
+            z = p.z + t * aFront.z
+          assert.ok(streetSurfaceClear(x, z, 1.27), id + ' bus at ' + s)
+        }
+      }
+    }
+  }
 })
 
 test('an hour of traffic keeps moving everywhere, without vehicles in one another', () => {

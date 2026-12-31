@@ -4,12 +4,13 @@
 // kerbs, islands or posts of these roads. --report lists every spot where a car would
 // touch a raised kerb or something solid.
 import { writeFileSync } from 'node:fs'
-import { withinCity } from '@camwalk/shared'
+import { terrainHeight, withinCity } from '@camwalk/shared'
 import type { Feature, Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
 import { pavementLift } from '../../client/src/three/pavementHeight'
 import { roadWidth } from '../../client/src/three/roadPlan'
-import { streetClear } from '../../client/src/three/streetPlan'
+import { streetSurfaceClear } from '../../client/src/three/streetPlan'
+import { roadDeckHeight } from '../../client/src/three/walkHeight'
 import type { Network } from '../../client/src/three/life/trafficNetwork'
 
 const target = 'client/src/three/life/trafficNetwork.json'
@@ -21,8 +22,10 @@ const names = new Set([
   'Gonville Place',
   'Lensfield Road',
   'Trumpington Road',
+  'Shelford Road',
   'Hills Road',
   'Milton Road',
+  'Bridge Road',
   'Elizabeth Way',
   'Huntingdon Road',
   'Victoria Road',
@@ -45,6 +48,45 @@ const names = new Set([
   'Brookfields',
   'Brooklands Avenue',
 ])
+
+// Through roads change name or divide around islands before leaving the
+// 13 districts. Follow just these arms, never all streets of the same name.
+// prettier-ignore
+const continuations = new Set([
+  // Histon Road becomes Cambridge Road at the A14 approach. B1049 in
+  // both directions, over the interchange bridges to Bridge Road.
+  'w1301832141', 'w101507741', 'w1301832145', 'w1301832151', 'w58928311',
+  'w865703849', 'w368378203', 'w865703848', 'w4276063', 'w53026882',
+  'w4276062', 'w53026881', 'w4276064', 'w53026884', 'w4072591',
+  'w232894841', 'w275305436', 'w207233060', 'w991567108', 'w368378204',
+  // Milton Road, clockwise round the Elizabeth Way island, then out
+  // and back on opposite sides of Milton Interchange. No A14 slips.
+  'w1327239737', 'w567520622', 'w1361726180', 'w53323739', 'w4276067',
+  'w1361726181', 'w1881408', 'w1101636237', 'w53323738', 'w53323742',
+  'w1361726182', 'w53323958', 'w4276066', 'w1361726179', 'w4276065',
+  // Continue away from the interchange on Cambridge Road in Milton.
+  'w49185532', 'w32205787', 'w410864825', 'w4013768', 'w4013767', 'w1130973071', 'w3728163',
+  // At Mitcham's Corner both the southbound Milton Road slip and the
+  // eastbound Victoria Road slip feed the unnamed A1134. Omitting this
+  // one-way link forces every inbound vehicle across Gilbert Road.
+  'w3993011', 'w1327071839', 'w37632867', 'w1587003810',
+  'w386908773', 'w291493302', 'w3994614', 'w53330465',
+  // Across the roundabout on Coldhams Lane, between Newmarket Road
+  // and the railway. Both sides have short unnamed intermediate arcs.
+  'w3987159', 'w521543341', 'w521543337', 'w521543333', 'w521543329',
+  // High Street in Trumpington and the two one-way arms at Shelford Road.
+  'w49207928', 'w898731281', 'w45132758', 'w49207925', 'w1531723364', 'w1531723365',
+  // Mowbray Road, clockwise around the Fendon Road roundabout to
+  // the eastern arm of Queen Edith's Way towards Cherry Hinton.
+  'w521543291', 'w4040906', 'w521543293', 'w521543292', 'w437192879',
+  'w833581036', 'w833581037', 'w723912711', 'w4604025',
+  // Hills Road past Addenbrooke's. The hospital entrance is still visible
+  // from the perimeter. Follow the A1307 to the far side of the island.
+  'w58559114', 'w58559115', 'w58559119', 'w720125050', 'w55440783', 'w1150302678', 'w729430793',
+])
+// On that last, wholly off-map ring keep the two through movements.
+// Joining them together again here would send traffic back into town.
+const returnArcs = new Set(['w3904052', 'w58559121'])
 const main = /^(primary|secondary|tertiary|trunk)(_link)?$/
 
 type Edge = { a: string; b: string; way: Feature; offset: number }
@@ -53,11 +95,37 @@ const at = new Map<string, Vec2>()
 const out = new Map<string, Edge[]>()
 const into = new Map<string, Edge[]>()
 
+// Both are original PBF junctions on an otherwise straight segment.
+// The regional line simplification removed the intermediate vertex.
+// Restore it from the joining lane, without changing the street geometry.
+const joinsAt = new Map([
+  ['w504632123', 'w1459425485'], // Coldhams Lane into Newmarket Road
+  ['w349325744', 'w136023185'], // Victoria Road into Huntingdon Road
+])
+function withJunction(road: Feature) {
+  const slip = joinsAt.get(road.id)
+  if (!slip) return road
+  const p = region.roads.find((f) => f.id === slip)!.points.at(-1)!
+  return { ...road, points: [road.points[0], p, ...road.points.slice(1)] }
+}
+
+// Exclude restricted parallel lanes such as w31159792 on Newmarket Road.
+// A named slip can be a turn for another destination, e.g. the Science
+// Park (w744211430). Following the main road name through it gives a U-turn.
+const publicRoads = region.roads
+  .filter((f) => main.test(f.tags.highway) && !/^(no|private)$/.test(f.tags.access))
+  .map(withJunction)
+const named = publicRoads.filter(
+  (f) => continuations.has(f.id) || (names.has(f.tags.name) && !f.tags.highway.endsWith('_link'))
+)
 // Unnamed arms and rings belong to the network if both ends touch it.
-const named = region.roads.filter((f) => main.test(f.tags.highway) && names.has(f.tags.name))
 const touched = new Set(named.flatMap((f) => f.points.map(key)))
-const joins = region.roads.filter(
-  (f) => main.test(f.tags.highway) && !f.tags.name && f.points.filter((p) => touched.has(key(p))).length > 1
+const joins = publicRoads.filter(
+  (f) =>
+    !f.tags.name &&
+    !continuations.has(f.id) &&
+    !returnArcs.has(f.id) &&
+    f.points.filter((p) => touched.has(key(p))).length > 1
 )
 const ways = [...named, ...joins]
 
@@ -143,9 +211,15 @@ for (let before = 0; before !== edges.length; ) {
     edges.filter((e) => outside(e.b) && !follows(e).length),
     leads
   )
-  edges = edges.filter((e) => entered.has(e) && left.has(e))
+  // Isolated pieces beyond the perimeter must not act as extra sources
+  // for the fleet.
+  const local = edges.filter((e) => !outside(e.a) || !outside(e.b))
+  const arriving = flood(local, leads)
+  const departing = flood(local, follows)
+  edges = edges.filter((e) => entered.has(e) && left.has(e) && (arriving.has(e) || departing.has(e)))
   index()
 }
+const routes = new Set(edges.map((e) => e.way.id))
 
 // Junctions: spots where there is a choice, joined where they lie close together or on one ring.
 const nodes = [...new Set(edges.flatMap((e) => [e.a, e.b]))]
@@ -193,6 +267,30 @@ for (const k of decisions)
     if (parent.has(e.b) && root(e.b) === root(k) && length < 70) for (const c of chain) cluster.set(c, root(k))
   }
 
+// Treat a single-file stretch as a junction with two conflicting through
+// moves. Buses and riders then wait for the approaching stream to clear.
+const shared = new Map<string, Vec2[]>()
+function singleFile(id: string, segment: number, start: number, end: number, left: number) {
+  const points = ways.find((f) => f.id === id)!.points
+  const [a, b] = points.slice(segment, segment + 2)
+  const d = far(key(a), key(b))
+  const dx = (b[0] - a[0]) / d,
+    dz = (b[1] - a[1]) / d
+  const point = (s: number): Vec2 => [a[0] + s * dx + left * dz, a[1] + s * dz - left * dx]
+  // A bend immediately before or after the island is part of the same
+  // movement. Keep the full length of a bus clear when it swings across.
+  const span = points.slice(start < 0 ? segment - 1 : segment, segment + (end > d ? 3 : 2))
+  const from = key(span[0])
+  for (const p of span) cluster.set(key(p), from)
+  shared.set(from, [point(start), point(end)])
+  shared.set(key(span.at(-1)!), [point(end), point(start)])
+}
+// South of the Mill Road cycle island (geldartTerrace), then north of
+// the three parked cars on Brookfields (streets/w4241929). Distances
+// along the mapped way, with lateral offset to the left of that axis.
+singleFile('w1337178173', 1, -2.5, 9, 1.21)
+singleFile('w4241929', 0, 15, 51, 0.98)
+
 // A lane is a row of edges. Links join two junctions, moves cross one.
 const inside = (e: Edge) => cluster.has(e.a) && cluster.get(e.a) === cluster.get(e.b)
 const entries = edges.filter((e) => cluster.has(e.b) && !inside(e))
@@ -214,6 +312,15 @@ const linkFrom = new Map(links.map((l, i) => [l.edges[0], i]))
 const linkTo = new Map(links.map((l, i) => [l.edges.at(-1)!, i]))
 // The opposite lane of the same road, met where its arms part around an island.
 function turnsBack(a: Lane, b: Lane) {
+  // Newmarket Road's two carriageways have separate nodes. The left
+  // and right turns at this splitter lead into Coldhams Lane.
+  const from = a.edges.at(-1)!.way.id,
+    to = b.edges[0].way.id
+  if ((from === 'w504632124' && to === 'w367718570') || (from === 'w1059910101' && to === 'w504632123'))
+    return true
+  // The Histon Road slip (w53238699) branches off before Victoria Road
+  // reaches Huntingdon Road. Don't loop back to it across the splitter.
+  if (from === 'w136023194' && to === 'w4679009') return true
   const reach = (l: Lane, end: boolean) => {
     const row = end ? l.edges.toReversed() : l.edges
     let d = 0
@@ -309,21 +416,37 @@ function cut(points: Vec2[], from: number, to: number) {
   return line
 }
 
+// A footway on Walnut Tree Avenue runs beneath Elizabeth Way, and the
+// Busway guards beneath Hills Road. Resolve apparent hits on the same
+// deck as the vehicle, keeping the 2 cm kerb and 12 cm obstacle margins.
+function blocked(x: number, z: number) {
+  const lift = pavementLift(x, z)
+  if (lift <= 0.02 && streetSurfaceClear(x, z, 0.12)) return false
+  const deck = roadDeckHeight(x, z, routes)
+  if (deck === undefined) return true
+  return terrainHeight(x, z) + lift > deck + 0.02 || !streetSurfaceClear(x, z, 0.12, false, deck)
+}
+
 // What touches a car of 1.84 m at this spot: which side, or both.
-function touches(x: number, z: number, dx: number, dz: number) {
+function touches(x: number, z: number, dx: number, dz: number, report?: { edgeOnly: number }) {
   let side = 0,
-    hit = false
+    hit = false,
+    edge = false
   for (const s of [-1, 1])
     for (const r of [0.7, 1]) {
       const u = x - dz * r * s,
         v = z + dx * r * s
       if (!withinCity(u, v, 0)) continue
-      if (pavementLift(u, v) > 0.02 || !streetClear(u, v, 0.12)) {
+      // Some roads run along the player boundary. A wheel can cross it
+      // without touching an obstacle. Retain the full 12 cm probe radius.
+      if (blocked(u, v)) {
         side += s
         hit = true
         break
       }
+      if (report && !withinCity(u, v, 0.12)) edge = true
     }
+  if (report && edge && !hit) report.edgeOnly++
   return hit ? side || 2 : 0
 }
 // Rounds the corners of a lane like a driver would and moves it off kerbs and posts.
@@ -401,6 +524,32 @@ const distance = (p: Vec2, line: Vec2[]) => {
 }
 // Keep buses in opposite lanes clear of each other round bends and beside narrow islands.
 const berth = 2.75
+// Smoothing can leave a wheel just over the inside of a tight apron.
+// Ease back into the carriageway over five metres either side. Leave
+// the bend alone if there is no room without crowding another lane.
+function clearBends(line: Vec2[], lanes: Vec2[][]) {
+  for (let i = 2; i < line.length - 2; i++) {
+    const [x, z] = line[i]
+    const dx = line[i + 1][0] - line[i - 1][0],
+      dz = line[i + 1][1] - line[i - 1][1],
+      d = Math.hypot(dx, dz)
+    const side = touches(x, z, dx / d, dz / d)
+    if (Math.abs(side) !== 1) continue
+    const move = ([u, v]: Vec2, r: number): Vec2 => [u + (dz / d) * r * side, v - (dx / d) * r * side]
+    let shift = 0.06
+    while (shift <= 0.48 && touches(...move(line[i], shift), dx / d, dz / d)) shift += 0.06
+    if (shift > 0.48) continue
+    const radius = Math.min(6, i - 1, line.length - 2 - i)
+    const first = i - radius + 1
+    const patch = line
+      .slice(first, i + radius)
+      .map((p, j) => move(p, (shift + 0.025) * (0.5 + 0.5 * Math.cos(((first + j - i) * Math.PI) / radius))))
+    const close = lanes.filter((l) => l !== line && distance(line[i], l) < radius + berth + 1)
+    if (patch.every((p) => close.every((l) => distance(p, l) >= berth)))
+      line.splice(first, patch.length, ...patch)
+  }
+}
+
 function part(linkLines: Vec2[][]) {
   const home = linkLines.map((line) => line.map((p) => [...p] as Vec2))
   for (let n = 0; n < 40; n++) {
@@ -454,6 +603,7 @@ for (let pass = 0; pass < 3; pass++) {
   linkLines = raw.map(({ line, d, a, b }) => ease(cut(line, a, d - b), 90))
   part(linkLines)
   linkLines = linkLines.map((line) => ease(line, 20))
+  for (const line of linkLines) clearBends(line, linkLines)
   moveLines = moves.map((m) => {
     const from = links[m.from],
       to = links[m.to]
@@ -465,8 +615,11 @@ for (let pass = 0; pass < 3; pass++) {
     const body = cut(line, before.d - before.b, d - (after.d - after.a))
     const a = linkLines[m.from].at(-1)!,
       b = linkLines[m.to][0]
-    const middle = body.slice(1, -1)
-    return ease([a, ...middle, b], 34)
+    const passage = m.edges.length ? shared.get(m.edges[0].a) : undefined
+    const middle = passage ?? body.slice(1, -1)
+    const turn = ease([a, ...middle, b], 34)
+    clearBends(turn, [])
+    return turn
   })
   let moved = false
   linkLines.forEach((line, i) => {
@@ -539,7 +692,7 @@ const network: Network = {
     line: pack(moveLines[i]),
   })),
   junctions: clusters.length,
-  ways: ways.filter((f) => edges.some((e) => e.way === f)).map((f) => f.id),
+  ways: [...routes],
 }
 const km = (lines: Vec2[][]) => (lines.reduce((s, l) => s + size(l), 0) / 1000).toFixed(1)
 console.log(
@@ -554,28 +707,33 @@ if (lost.length)
 
 if (process.argv.includes('--report')) {
   const spots: string[] = []
+  const report = { edgeOnly: 0 }
   const check = (line: Vec2[], label: string) => {
     let run = 0,
       first: Vec2 | undefined
+    const finish = () => {
+      if (!first) return
+      spots.push(`${String(run).padStart(3)} m  ${label}  (${first.map((v) => v.toFixed(1)).join(', ')})`)
+      run = 0
+      first = undefined
+    }
     for (let i = 1; i < line.length - 1; i++) {
       const dx = line[i + 1][0] - line[i - 1][0],
         dz = line[i + 1][1] - line[i - 1][1],
         d = Math.hypot(dx, dz)
-      if (touches(line[i][0], line[i][1], dx / d, dz / d)) {
+      if (touches(line[i][0], line[i][1], dx / d, dz / d, report)) {
         run++
         first ??= line[i]
-      } else if (first) {
-        spots.push(`${String(run).padStart(3)} m  ${label}  (${first.map((v) => v.toFixed(1)).join(', ')})`)
-        run = 0
-        first = undefined
-      }
+      } else finish()
     }
+    finish()
   }
   links.forEach((_, i) => check(linkLines[i], 'link ' + i + ' ' + network.links[i].name))
   moves.forEach((m, i) =>
     check(moveLines[i], `move ${i} ${network.links[m.from].name} to ${network.links[m.to].name}`)
   )
   console.log(spots.length + ' spots touch a kerb or something solid')
+  console.log(report.edgeOnly + ' samples overlap only the player boundary')
   for (const s of spots.sort().reverse()) console.log(s)
 }
 if (process.argv.includes('--write')) writeFileSync(target, JSON.stringify(network) + '\n')
