@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://rah.co.uk/property/pearl-close-cambridge/",
+      "description": "No. 30 on the right of the covered passage. The photograph shows the steel balcony, flat dormers and black door with cream surround."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/885704674",
+      "description": "Mapped house and party walls in the Pearl Close court beside w135700039."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D10 B309. 30 Pearl Close. The frontage turning away from w135700039 had only two storeys. Add the habitable roof level, three-light windows and the balcony above the sheltered entrance.",
+    "The exposed corner and start of the rail are photographed. The full balcony width and the garden side are estimates."
+  ]
+}

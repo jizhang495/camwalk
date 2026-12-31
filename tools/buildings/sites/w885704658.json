@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://rah.co.uk/property/pearl-close-cambridge/",
+      "description": "The left edge of the apartment photograph shows the rendered end of this row at no. 36."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/885704658",
+      "description": "Mapped house and party walls in the Pearl Close court beside w135700039."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D10 B309. 37 Pearl Close. Retain the shallow forward projection on the mapped outline beside no. 38. Continue the higher three-storey eaves, with the doorway in the set-back section.",
+    "The location of the front step follows the mapped recess. Wall colour, framing and small roof over the projection are estimates."
+  ]
+}

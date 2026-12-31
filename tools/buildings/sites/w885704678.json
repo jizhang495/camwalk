@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://rah.co.uk/property/pearl-close-cambridge/",
+      "description": "The visible end at no. 30 supplies the proportions and palette of the opposite end house."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/885704678",
+      "description": "Mapped house and party walls in the Pearl Close court beside w135700039."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D10 B309. 26 Pearl Close. Keep the ridge continuous to the free end of the row. Retain the flat dormer cheeks and larger upper door behind a guard.",
+    "The outer gable is beyond the photo. Its openings and the garden dormer are estimated from adjoining outlines and the TL4555 roof."
+  ]
+}

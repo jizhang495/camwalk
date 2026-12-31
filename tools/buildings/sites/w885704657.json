@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://rah.co.uk/property/pearl-close-cambridge/",
+      "description": "No. 36 is legible on the door at the left of the photograph. A dark balcony fronts the upper openings above the cream render and broad stone surrounds."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/885704657",
+      "description": "Mapped house and party walls in the Pearl Close court beside w135700039."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D10 B309. 36 Pearl Close. Distinguish the three-storey end house from the brick bridge next door. The narrow fence ends before the open drive and the balcony columns stay inside the approach.",
+    "The lower windows and balcony are directly visible. The upper roof and concealed return are estimated from the surface survey."
+  ]
+}
