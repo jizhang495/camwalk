@@ -1,0 +1,17 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/86f1eab6-70dd-4f77-884b-d947616fcc87",
+      "description": "Rightmove sale archive for 11 Leys Road, listed June 2011. Exposure date unstated. Local form along the row. A broad red pitched roof, pale gault, red string courses and square two-storey bays recur farther along Leys Road."
+    }
+  ],
+  "issues": [
+    "Address nodes put Nos. 5 and 7 under the same roof. The Environment Agency 2022 samples give 6.1 m eaves and 8.8 m ridge. The stepped back and long returns follow the mapped plan. The doors, bay widths, finishes and boundaries use the neighbouring pair as an estimate."
+  ]
+}

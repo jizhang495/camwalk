@@ -1,7 +1,7 @@
 import { rng } from '../../../art/pixel'
 import type { Vec2 } from '../../../geo'
 import { absolute, rigid, type Kit } from '../../kit'
-import { leafCard } from '../../plants'
+import { foliage, leafCard, leafyShrub } from '../../plants'
 import type { Point } from '../homeFinish'
 import { casement } from '../homeFronts'
 import { homePlans, toLocal, toWorld, type HomePlan } from '../homePlan'
@@ -89,6 +89,33 @@ function cottage(k: Kit, home: HomePlan) {
   })
 }
 
+// No. 45 has two low concrete aprons under the tall hedge. The growth
+// overhangs the gate posts and the long fence beside the green doors.
+function driveway(k: Kit, rear: HomePlan) {
+  const random = rng(rear.seed)
+  const tints = ['#758d3d', '#809a44', '#7b9346', '#68843b'].map(foliage)
+  facade(k, rear, () => {
+    for (const { kind, a, b, height } of rear.garden?.items ?? []) {
+      if (kind !== 'hedge') continue
+      const u = b[0] - a[0],
+        v = b[1] - a[1]
+      if (u > 1) k.box(a[0] + u / 2, 0.176, -a[1] - v / 2 + 0.176, u, 0.692, 0.174, '#bdb7a8', Math.atan2(v, u))
+      const n = Math.ceil(Math.hypot(u, v) / 0.735)
+      for (let i = 0; i < n; i++) {
+        const t = (i + 0.5) / n
+        leafyShrub(
+          k,
+          [a[0] + u * t, height - 0.664, -a[1] - v * t],
+          1.049 + random(0.345),
+          1.038 + random(0.548),
+          tints[i % tints.length],
+          { seed: rear.seed + i, sides: 5, cards: 15 }
+        )
+      }
+    }
+  })
+}
+
 export default {
   *paint(k) {
     // Twin folding garage doors and the low, gridded dormer on the
@@ -122,13 +149,81 @@ export default {
     })
     apron(k, gable, 1.663, 4.011, -1.457, -4.038, true)
     yield
-    // A tiled dormer and block-paved garage approach at No. 47.
-    // https://www.rightmove.co.uk/house-prices/details/88179114-341e-4e88-b863-09f50cb01f41
+    // Cheffins sale aerial of No. 45 places the gravel courtyard to the
+    // left of the dormer, behind the green doors. A separate paved path
+    // reaches the dark front door of No. 47.
+    // https://www.onthemarket.com/details/15853540/
     const west = homePlans.get('w166367513')![0]
-    facade(k, west, () =>
-      k.at(-2.982, 4.161, -2.169, 0, () => dormer(k, 2.039, 1.064, 2.095, false, west.seed))
-    )
-    apron(k, west, -7.272, -0.204, 0.05, -10.479, false)
+    facade(k, west, () => {
+      k.at(-1.804, 4.024, -1.873, 0, () => dormer(k, 1.812, 1.106, 1.566, false, west.seed))
+      for (const u of [-0.614, 0.503, 2.065, 3.754, 5.248]) {
+        k.box(u, 0.482, 7.06, 0.31, 1.244, 0.319, 'stock:#cfbc9a')
+        k.box(u, 1.144, 7.06, 0.344, 0.094, 0.344, '#e5ddce')
+      }
+    })
+    apron(k, west, -3.35, -0.263, 0.263, -7.206, false)
+    apron(k, west, -0.263, 5.303, -0.018, -2.839, false)
+    const rear = homePlans.get('w166367512')![0]
+    driveway(k, rear)
+    apron(k, rear, -0.471, 3.45, -0.351, -12.289, true)
+    apron(k, rear, -0.596, 9.155, -12.289, -19.932, true)
+    apron(k, rear, 3.45, 4.865, -0.621, -6.726, true)
+    const turn = homePlans.get('w166367535')![0]
+    apron(k, turn, -11.394, -0.097, 0.696, -6.472, false)
+    yield
+    // An orange tiled brow sits above the thin black slab at No. 46.
+    // https://www.rightmove.co.uk/house-prices/details/fdc541b3-4cf3-4441-a245-369acef2a5df
+    const cut = homePlans.get('w166367536')![0]
+    facade(k, cut, () => {
+      for (let i = 0; i < 6; i++) {
+        k.box(
+          5.32,
+          2.908 - 0.078 * i,
+          0.057 + 0.132 * i,
+          2.913,
+          0.054,
+          0.176,
+          i % 2 ? '#a15537' : '#ad6343',
+          0.492
+        )
+      }
+    })
+    absolute(k, () => {
+      const random = rng(cut.seed)
+      for (let i = 0; i < 64; i++) {
+        const left = i < 42
+        const u = left ? 0.724 + random(3.13) : 5.745 + random(0.881)
+        const v = left ? -0.892 - random(0.623) : -0.354 - random(2.73)
+        const [x, z] = toWorld(cut.frame, [u, v])
+        const y = k.ground(x, z) - 0.074,
+          high = 0.273 + random(left ? 0.416 : 0.939)
+        for (let n = 0; n < 4; n++) {
+          const angle = i * 0.329 + n * 2.18,
+            c = Math.cos(angle),
+            s = Math.sin(angle)
+          leafCard(
+            k,
+            (u, v) => [x + c * 0.273 * v - s * 0.222 * u, y + high * v, z + s * 0.273 * v + c * 0.222 * u],
+            left ? '#6e883f' : '#667749',
+            [0.65, 1.163]
+          )
+        }
+      }
+    })
+    yield
+    // Gravel wraps around the first gable and meets the door on the
+    // side of No. 55. Leave the angled exit short of the footway.
+    // https://www.rightmove.co.uk/house-prices/details/0b72a1b4-2567-4933-8e0d-f1904e881888
+    const twin = homePlans.get('w166367511')![0]
+    apron(k, twin, -0.643, 10.161, -0.018, -4.271, true)
+    apron(k, twin, 5.147, 10.168, 5.037, 0.018, true)
+    const road = [
+      [-0.643, -4.271],
+      [10.161, -4.271],
+      [5.299, -8.744],
+      [-0.643, -8.744],
+    ].map(([u, v]) => toWorld(twin.frame, [u, v]))
+    pave(k, road, -0.006, 'aggregate:#cfb68d', gravelUV)
     yield
   },
 } satisfies Place

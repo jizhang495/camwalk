@@ -1,0 +1,17 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/6ab99819-b00f-41c9-999b-1f0102ba8efc",
+      "description": "Rightmove sale archive for 14 Leys Road, listed April 2023. Exposure date unstated. Two-storey bay with white roughcast over red brick and a dark timbered gable. The low carport and the dormer set into the broad tiled return flank it."
+    }
+  ],
+  "issues": [
+    "The earlier uniform two-storey wall filled the carport. The Environment Agency 2022 samples give 5.8 m and 7.3 m. The roof pitches, rear wing, dormer cheeks and position of the garden fence are approximate. The carport stays open below its roof."
+  ]
+}

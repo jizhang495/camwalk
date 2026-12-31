@@ -1,0 +1,18 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/299d5f3f-0650-48de-9a0f-56a480bdcd5a",
+      "date": "2019-04-29",
+      "description": "Rightmove sale archive for 57 Highworth Avenue, listed March 2019. Capture date from EXIF. Nos. 57 and 59. A pale brick front with graphite windows, a cream gabled panel and a charcoal dormer meets a lower set-back wing on the left. No. 59 has a red hip, pale render and a timber door."
+    }
+  ],
+  "issues": [
+    "An old single outline had produced one three-storey block. Address nodes n1946186809 and n1946186723 separate Nos. 57 and 59. The frontage, roof levels, join between the two and rear wings are estimated from the photograph and footprint. There is no reliable height pair. The loft glazing and secondary entrance on the left are simplified."
+  ]
+}

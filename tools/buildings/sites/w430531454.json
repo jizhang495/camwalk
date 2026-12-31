@@ -1,0 +1,17 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/3fde16ef-6f31-4eac-88f2-27c23c6f5a91",
+      "description": "Rightmove sale archive for 23 Leys Road, listed January 2021. Exposure date unstated. The neighbouring pair on the left also shares a dark timbered front gable. The roof is redder than the nearer pair and a pale side wall has red corner bricks."
+    }
+  ],
+  "issues": [
+    "The 2022 Environment Agency samples on this half give 6.3 m and 8.3 m. The model uses one continuous hipped roof across both outlines. Doors, ground-level openings, rear walls and planting are partly obscured and estimated."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/0b72a1b4-2567-4933-8e0d-f1904e881888",
+      "date": "2014-07-02",
+      "description": "Rightmove sale archive for 55 Highworth Avenue, listed July 2014. Capture date from EXIF. Two unequal gables in pale roughcast. A square bay with a tiled hood, red plinth, dark edging, recessed side entrance, gravel and low brick wall."
+    }
+  ],
+  "issues": [
+    "The previous front paired identical windows under a shallow hip. The Environment Agency 2022 samples give 5.9 m and 7.6 m. The two peaks follow the overlapping gables in the oblique view. The second roof and side door are approximate. Changes to the rear after the photograph are unverified."
+  ]
+}

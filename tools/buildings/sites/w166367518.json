@@ -1,0 +1,17 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/86f1eab6-70dd-4f77-884b-d947616fcc87",
+      "description": "Rightmove sale archive for 11 Leys Road, listed June 2011. Exposure date unstated. Street context at the adjoining pair. Square bays, pale brick, red bands, tiled roof and individual approach paths."
+    }
+  ],
+  "issues": [
+    "Address nodes put Nos. 13 and 15 in one outline with separate rear returns. No survey pair is available. The eaves, bays, colours and gardens follow the neighbouring pair and remain estimates until a direct view is available."
+  ]
+}

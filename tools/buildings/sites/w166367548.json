@@ -1,0 +1,21 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/g2992/Public%20reports%20pack%2005th-Apr-2017%2011.30%20Planning.pdf#page=91",
+      "description": "Cambridge City Council, 5 April 2017, item 7. The Chantries site description and section 8 place a large detached house beside the end of Highworth Avenue. Section 8.19 identifies the windows of No. 63 across the boundary."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/81fdd9ac-07be-49f7-87a4-f42528ed5788",
+      "description": "Rightmove archive indexed as No. 63. The March to May 2026 material shows the number 65 on the neighbouring four-flat building. Do not apply its new brick gable to No. 63."
+    }
+  ],
+  "issues": [
+    "The council report records an added upper floor in place of a bungalow, front bedroom windows and a small utility window in the side wall. The Environment Agency 2022 samples are 4.3 m and 6.6 m. Keep the low upper eaves and long return. The precise finishes, roof slopes and window spacing are estimates."
+  ]
+}

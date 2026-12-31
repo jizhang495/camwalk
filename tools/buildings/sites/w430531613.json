@@ -1,0 +1,17 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/d2e13ac4-3999-49ce-9211-e883bc266416",
+      "description": "Rightmove sale archive for 10 Leys Road, listed July 2018. Exposure date unstated. The next clearly photographed pair has older stock brick, a slate roof, dark doors and clipped front boundaries. Street context only."
+    }
+  ],
+  "issues": [
+    "The Environment Agency 2022 samples on this half give 6.2 m and 7.6 m. The common ridge and party line follow the two footprints. The masonry tint, bay shape, door and boundary remain estimates pending a direct front view."
+  ]
+}
