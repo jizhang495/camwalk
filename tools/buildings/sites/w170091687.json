@@ -1,0 +1,11 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The centre pair shares a ridge near 5.3 m in the EA surface model. Short returns at the west end suggest low planting. The front window and side drive arrangement are estimates."
+  ]
+}

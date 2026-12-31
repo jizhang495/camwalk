@@ -1,0 +1,17 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The EA 1 m surface model shows a broad, nearly level area at about 5.3 m over the rear slope. The dormer follows these returns. Its cladding and windows and the precise finish of the front drive are estimates."
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m last-return surface, 2022 composite, TL4060. Compare with bare earth on the same grid."
+    }
+  ]
+}
