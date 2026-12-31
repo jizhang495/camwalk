@@ -92,7 +92,7 @@ function gallery(k: Kit, w: number, h: number) {
       for (const f of [0.04, 0.37, 0.7]) k.box((i + f) * pitch, y + 0.532, 0.127, 0.032, 1.064, 0.036, iron)
     }
     for (const z of [0.067, 0.943, 1.083]) k.box(w / 2, y + z, 0.128, w, 0.036, 0.043, iron)
-    k.at(0, 0, -1.356, 0, () => wall(k, [0, w, y, y + rise], 'paintedStock:#ede8de', units))
+    k.at(0, 0, -1.356, 0, () => wall(k, [0, w, y, y + rise], 'paintedStock:#bcb9b2', units))
   }
   k.box(w / 2, head - 0.092, -0.612, w, 0.184, 1.545, pale)
   for (let i = 0; i <= n; i++) k.box(i * pitch, 0.5 * (head + low), 0.009, 0.128, head - low, 0.121, pale)
@@ -103,7 +103,27 @@ function gallery(k: Kit, w: number, h: number) {
 // https://www.cambridge2000.com/gallery2/html/2019/P21615968m.html
 function mural(k: Kit, w: number, h: number) {
   flat(k, 0.256, w - 0.256, slab, h - 0.167, 0.021, '#aaa7ac')
-  const palette = ['#57b9c4', '#ca6689', '#77c5cc', '#d6c9c3', '#5a98b0']
+  const palette = ['#53becd', '#d4658e', '#84d6dc', '#a4c3cf', '#629fbc']
+  // A few broad strokes behind the smaller broken marks hold the
+  // colour together in the view from the opposite car park.
+  for (let band = 0; band < 5; band++) {
+    const radius = 0.971 + band * 0.541
+    const arc = (i: number, offset: number): [number, number, number] => {
+      const a = 1.73 * band + i * 0.278
+      const r = radius + 0.179 * Math.sin(a * 3 + band) + offset
+      return [w / 2 + 0.966 * r * Math.cos(a), 7.563 + 1.062 * r * Math.sin(a), 0.025 + 0.001 * band]
+    }
+    for (let i = 0; i < 19; i++) {
+      if ((i + band) % 7 === 0) continue
+      const a = arc(i, 0),
+        b = arc(i, 0.298),
+        c = arc(i + 1, 0.298),
+        d = arc(i + 1, 0)
+      const colour = palette[(band + Math.floor(i / 4)) % palette.length]
+      k.tri(a, b, c, colour)
+      k.tri(a, c, d, colour)
+    }
+  }
   for (let i = 0; i < 31; i++) {
     const u = ((i % 6) - 2.5) * 1.25 + Math.sin(i * 1.82) * 0.392
     const v = (Math.floor(i / 6) - 2) * 1.16 + Math.cos(i * 2.31) * 0.361
@@ -126,12 +146,39 @@ function mural(k: Kit, w: number, h: number) {
   }
 }
 
+// The 2025 view from the Gurdwara shows a projecting brick stair
+// with three glazed landings between the two gallery heights. It
+// starts above the through route. Its depth is an estimate.
+function stairs(k: Kit) {
+  const x = 35.109,
+    z = 5.694,
+    depth = 4.487,
+    width = 5.889,
+    top = 9.788
+  const deep = 'stock:#ccae79:#856e57:0.571'
+  k.box(x, (slab + top) / 2, z, depth, top - slab, width, deep)
+  k.box(x, top, z, depth + 0.316, 0.133, width + 0.353, '#65625d')
+  k.at(x + depth / 2, 0, z - 0.487, Math.PI / 2, () => {
+    k.box(0, 6.449, 0.046, 2.314, 6.618, 0.139, '#373e43')
+    for (let i = 0; i < 3; i++) {
+      const y = 4.286 + i * 2.137
+      for (const s of [-1, 1])
+        k.box(s * 0.536, y, 0.125, 0.998, 2.032, 0.051, i === 0 ? 'glass:#465255' : 'glass:#5e6971')
+      k.box(0, y - 0.946, 0.159, 2.222, 0.142, 0.068, grey)
+    }
+    for (const u of [-1.099, 0, 1.099]) k.box(u, 6.425, 0.169, 0.071, 6.531, 0.086, grey)
+  })
+}
+
 export function upperStoreys(k: Kit) {
+  stairs(k)
   for (const [i, [l, r, a, b, h]] of bars.entries()) {
     const x = (l + r) / 2,
       z = (a + b) / 2
     k.box(x, slab + 0.039, z, r - l, 0.078, b - a, '#c2bba9')
-    k.box(x, h - 0.041, z, r - l + 0.227, 0.132, b - a + 0.238, '#81796d')
+    // Light roof decks above the darker service roofs in the council aerial.
+    // https://www.cambridge.gov.uk/media/dwydhrag/arbury-court-proposed-redevelopment-area-720x480.jpg
+    k.box(x, h - 0.041, z, r - l + 0.227, 0.132, b - a + 0.238, '#c9c4bb')
     sides(k, [l, r], [a, b], (w, side) =>
       k.at(-w / 2, 0, 0, 0, () => {
         if (i === 1 && side === 'back') gallery(k, r - bars[0][1], h)

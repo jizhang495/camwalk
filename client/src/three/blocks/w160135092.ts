@@ -89,13 +89,20 @@ function ground(k: Kit, ring: Vec2[], base: number) {
       else if (ring === westShop && (i === 2 || i === 3)) windowReturn(k, w, false)
       else if (ring === westRow && (i === 10 || i === 11)) windowReturn(k, w, true)
       else {
-        flat(k, 0, w, -0.012, slab, 0, stock)
+        // The long dark service wall is blank beyond the passage.
+        // https://www.geograph.org.uk/photo/8179852
+        const yard = ring === eastRow && i === 3
+        flat(k, 0, w, -0.012, slab, 0, yard ? 'brick:#7d5444' : stock)
+        if (yard) {
+          k.box(w / 2, slab - 0.178, 0.066, w, 0.211, 0.207, dark)
+          k.cyl(w * 0.324, slab / 2, 0.114, 0.064, 0.063, slab, dark, 7)
+          service(k, 5.204)
+        }
         k.box(w / 2, slab - 0.064, 0.035, w, 0.13, 0.159, felt)
         if (ring === westShop && i === 0) posters(k, w)
         if (
           (ring === westRow && [1, 3, 5, 6].includes(i)) ||
           (ring === southRow && i === 1) ||
-          (ring === eastRow && i === 3) ||
           (ring === eastShop && [2, 3, 6].includes(i))
         )
           service(k, w)
