@@ -47,13 +47,57 @@
       "address": "309–313 Mill Road, Cambridge CB1 3DF",
       "source": "https://democracy.cambridge.gov.uk/documents/s13217/11-1348-FUL%20309-313%20Mill%20Road.pdf#page=2",
       "windows": "The 2012 city report describes the two duplexes, rear portico, roof sequence and massing in §§2.2–2.5. Section 8.22 places three openings in 700 mm recesses at the north-west corner. The Architects’ Journal, July 2019, pp. 57–58, confirms the duplexes and shows twelve square upstands and four circular openings around the dome."
+    },
+    {
+      "name": "Cambridge Central Mosque",
+      "address": "309–313 Mill Road, Cambridge CB1 3DF",
+      "source": "https://roofglaze.co.uk/wp-content/uploads/2026/09/Roofglaze-Brochure-2026-DIGITAL.pdf#page=44",
+      "windows": "Roofglaze’s 2026 case study, pp. 86–87, confirms flat glazing over the prayer hall, including circular rooflights. The colours and widths of the frames are estimates."
+    },
+    {
+      "name": "Cambridge Central Mosque",
+      "address": "309–313 Mill Road, Cambridge CB1 3DF",
+      "source": "https://commons.wikimedia.org/wiki/File:Cambridge_Central_Mosque_on_a_winter_morning_-_geograph.org.uk_-_6755407.jpg",
+      "windows": "John Sutton, 16 February 2021. The winter view through the forecourt trees confirms the stepped crest over the east atrium, its continuous stone coping, the gold entrance lettering and the plain side of the lower service wing."
+    },
+    {
+      "name": "Cambridge Central Mosque",
+      "address": "309–313 Mill Road, Cambridge CB1 3DF",
+      "source": "https://commons.wikimedia.org/wiki/File:Cambridge_Central_Mosque_front.jpg",
+      "windows": "Alarichall, 6 September 2020, looking across the Islamic Garden from the western path. Continuous pale flags meet the portico, with clipped hedges, ornamental grasses and slatted timber benches around the pool and in the side recesses. A dark glazed screen crosses the east bay in front of the two grilles."
+    },
+    {
+      "name": "Cambridge Central Mosque",
+      "address": "309–313 Mill Road, Cambridge CB1 3DF",
+      "source": "https://commons.wikimedia.org/wiki/File:Cambridge_Central_Mosque_fountain.jpg",
+      "windows": "Alarichall, 6 September 2020. The fountain has a fluted circular bowl, an octagonal plinth and a shallow margin of water. The view east through the seating shows the rail beside the drive."
+    },
+    {
+      "name": "Cambridge Central Mosque",
+      "address": "309–313 Mill Road, Cambridge CB1 3DF",
+      "source": "https://cambridgecentralmosque.org/visit/",
+      "windows": "The mosque’s visitor page confirms cycle stands beside the Islamic Garden and underground car parking. The FAQ describes the garden benches and staffed reception booth."
+    },
+    {
+      "name": "Cambridge Central Mosque",
+      "address": "309–313 Mill Road, Cambridge CB1 3DF",
+      "source": "https://cambridgecentralmosque.org/garden/",
+      "windows": "The mosque’s garden guide confirms an octagonal fountain with curved oak seating, yew hedges and crab apples among roses and mixed perennial planting. Upright birches line the outer community garden."
     }
   ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "landmark"
+  },
   "issues": [
-    "The mapped eaves refer to the lower wings. Secondary window positions, plant, the rooflight upstands and the height of the glazed drum are estimates.",
+    "The mapped eaves refer to the lower wings. The Environment Agency 1 m surface model places the main roof about 9.05 m above the model foundation, the sixteen rooflights at 10.3 m and the dome crown at 15.4 m. Their grid is displaced about 1.4 m along each hall axis relative to the mapped walls. Secondary windows, plant, upstand details and the glazed drum height are estimates.",
     "The 15 by 15 quarter pattern is laid out as continuous bands over scaled masonry courses. Individual stepped edges of the 50 mm brick slips, the pierced grille tracery, stone returns and letterforms are simplified. The entrance verse uses the available Arabic font.",
-    "The two arcades and shallow rooms sit inside the original mapped outline. Lobby fittings and blinds are illustrative. The prayer hall interior and the plant behind the roof screens are omitted.",
-    "The two gallery and residential roof levels and side openings are scaled from plans. The deep north-west reveals follow the planning proposal. The final positions and fittings are uncertain. The short rear and passage returns use plain buff courses where the lettering pattern could not be verified."
+    "The two arcades and shallow rooms sit inside the original mapped outline. Lobby fittings, blinds and the depth of the east glazed screen are estimates. The prayer hall interior and the plant behind the roof screens are omitted.",
+    "The two gallery and residential roof levels and side openings are scaled from plans. The deep north-west reveals follow the planning proposal. The final positions and fittings are uncertain. The short rear and passage returns use plain buff courses where the lettering pattern could not be verified.",
+    "John Sutton’s August 2019 view across the Cam Foundry shows a continuous pale coping above the east atrium and patterned brick on the short service frontage. The return appears plain above the fence. The 3.8 m service roof and 5.2 m parapet are estimates from the Environment Agency 1 m surface model. Planting and fencing hide most of the lower openings.",
+    "The six garden beds and eight 6 m apple trees follow the mapped layout. Fountain w905010867, bench widths, seasonal planting, tree spreads, gate piers and rail spacing are estimated from the photographs. The three garden approaches remain open. The sloping underground car park is outside the playable interior."
   ],
-  "lastVerified": "2026-12-18"
+  "lastVerified": "2026-12-31"
 }

@@ -147,6 +147,17 @@ export const tables: Vec2[] = [
 ]
 const guard = guards(yard)
 
+// Fit the stems to their grilles in John Sutton’s views from Mill Road.
+// https://www.geograph.org.uk/photo/6755407 (16 February 2021, western three)
+// https://www.geograph.org.uk/photo/6227977 (4 August 2019, eastern two)
+// Use the summer view to estimate the crowns. Replace the unsized map trees.
+export const forecourtTrees: NonNullable<PlacePlan['trees']> = [
+  [2393.06, 802.41, 4.55, 1.85], // n6316702203
+  [2395.88, 803.4, 4.4, 1.7], // n6316702204
+  [2398.68, 804.12, 4.4, 1.9], // n6316702205
+  [2401.83, 805, 4.65, 1.8], // n6316702206
+]
+
 export default {
   bounds: [2413, 735, 2469, 793],
   trees: [
@@ -174,6 +185,7 @@ export default {
     [2407.7, 810.1, 6.6, 3.4],
     [2419.1, 813.7, 7.8, 4],
     [2441.1, 820.6, 7.9, 4.2],
+    ...forecourtTrees,
   ],
   walls: guard.walls,
   solids: [

@@ -1,8 +1,9 @@
-import { later, type Kit } from '../kit'
+import { LatheGeometry, Matrix4, Vector2, type BufferGeometry } from 'three'
+import { later, stamp, type Kit } from '../kit'
 
 type Point = [number, number, number]
-export const gault = 'portland:#faeabe'
-export const cream = 'portland:#f4deae'
+export const gault = 'portland:#f1d89e'
+export const cream = 'portland:#f9e7ba'
 export const frame = 'metal:#53473b'
 const oak = '#e3b679'
 const edge = '#bf9059'
@@ -267,7 +268,8 @@ const repeat = pitch * 32
 const occupied = (x: number, y: number) =>
   headers.some(([u, v, n]) => (n > 0 ? y === v && x >= u && x < u + n : x === u && y >= v && y < v - n))
 const outlines = headers.map(([u, v, n]) => {
-  const r = 0.293,
+  // Project the 50 mm brick slips across a diagonal run.
+  const r = (1 - 0.05 / (pitch * Math.SQRT2)) / 2,
     endX = u + Math.max(1, n) - 1,
     endY = v + Math.max(1, -n) - 1,
     upright = n < -1
@@ -285,7 +287,7 @@ const patch = Array.from({ length: 4 }, (_, i) => {
     const corners = [point(a, b), point(c, b), point(c, d), point(a, d)]
     const r = (c - a + d - b) * pitch * 0.5
     const [x, y] = point((a + c) * 0.5, (b + d) * 0.5)
-    return { corners, x, y, r, tint: (shade + i) % 3 ? 'stock:#f8cdb4' : 'stock:#ffd2be' }
+    return { corners, x, y, r, tint: (shade + i) % 3 ? 'stock:#ffd2b2' : 'stock:#ffdcbd' }
   })
 }).flat()
 
@@ -447,6 +449,7 @@ export function crest(k: Kit, w: number, h: number) {
 // The dome construction section specifies 48 standing seams on the cap
 // and 16 panels around the glazed drum. A narrow facet beside each sheet
 // gives the raised fold without a separate round rod at every joint.
+let domeSheet: BufferGeometry | undefined
 export function dome(k: Kit) {
   const profile = [
     [3.967, 9.18],
@@ -466,24 +469,31 @@ export function dome(k: Kit) {
       k.box(0, 9.166, 3.859, 1.546, 0.091, 0.144, brass)
     })
   }
+  const step = Math.PI / 24
+  const foldWidth = 0.063
   function meridian(j: number, lift: number) {
-    const a = (j * Math.PI) / 24,
+    const a = j * step,
       s = Math.sin(a),
       c = Math.cos(a)
     return profile.map(
       ([r, y], n): Point => [(r + lift) * s, y + (lift * n) / (profile.length - 1), (r + lift) * c]
     )
   }
-  let rib = meridian(0, 0.021)
+  // A smooth gold sheet reflects the sky continuously from shoulder
+  // to crown. Leave the turned edge sharp and raise the far edge 21 mm.
+  if (!domeSheet) {
+    const section = profile.map(([r, y]) => new Vector2(r, y))
+    const sheet = new LatheGeometry(section, 1, foldWidth * step, (1 - foldWidth) * step)
+    meridian(1, 0.021).forEach((point, i) => sheet.attributes.position.setXYZ(profile.length + i, ...point))
+    sheet.normalizeNormals()
+    domeSheet = sheet.toNonIndexed()
+  }
   for (let j = 0; j < 48; j++) {
-    const fold = meridian(j + 0.063, 0),
-      next = meridian(j + 1, 0.021)
-    const sheet = ['metal:#f3c363', 'metal:#f7c968', 'metal:#eabd61'][j % 3]
-    for (let i = 1; i < profile.length; i++) {
-      quad(k, rib[i - 1], rib[i], fold[i], fold[i - 1], 'metal:#ae712d')
-      quad(k, fold[i - 1], fold[i], next[i], next[i - 1], sheet)
-    }
-    rib = next
+    const rib = meridian(j, 0.021),
+      fold = meridian(j + foldWidth, 0)
+    const tint = ['metal:#d4a341', 'metal:#d9a848', 'metal:#cea03c'][j % 3]
+    stamp(k, domeSheet, new Matrix4().makeRotationY(j * step), tint)
+    for (let i = 1; i < profile.length; i++) quad(k, rib[i - 1], fold[i - 1], fold[i], rib[i], 'metal:#ae712d')
   }
   k.cyl(0, 15.072, 0, 0.512, 0.692, 0.114, brass, 16)
   k.cyl(0, 15.704, 0, 0.038, 0.038, 1.237, brass, 8)

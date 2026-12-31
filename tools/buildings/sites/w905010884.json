@@ -4,18 +4,31 @@
       "name": "Cambridge Central Mosque gatehouse",
       "address": "309–313 Mill Road, Cambridge CB1 3DF",
       "source": "https://www.geograph.org.uk/photo/6923018",
-      "windows": "Beside the mosque drive. N Chadwick, 3 October 2020: patterned cream brick, a dark ribbon window which turns the corners, a pale coping and a rusty steel planter."
+      "windows": "N Chadwick, 3 October 2020, looking across the drive. The booth has shallow diamond relief in buff brick, a dark ribbon window with paper notices, a pale coping and a camera above the western corner. The long steel planter stands parallel to the drive."
     },
     {
       "name": "Cambridge Central Mosque gatehouse",
       "address": "309–313 Mill Road, Cambridge CB1 3DF",
       "source": "https://www.geograph.org.uk/photo/6128781",
-      "windows": "John Sutton, 22 April 2019, shows the window from Mill Road. The view of 16 February 2021 shows the west corner. https://www.geograph.org.uk/photo/6755407"
+      "windows": "John Sutton, 22 April 2019, shows the window from Mill Road. His winter view from 16 February 2021 confirms the light diamond pattern and the corner window. https://www.geograph.org.uk/photo/6755407"
+    },
+    {
+      "name": "Cambridge Central Mosque gatehouse",
+      "address": "309–313 Mill Road, Cambridge CB1 3DF",
+      "source": "https://cambridgecentralmosque.org/faq/",
+      "windows": "The mosque’s visitor information identifies the booth as a reception point for the garden, with a custodian on site."
     }
   ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
   "issues": [
     "The walls are 3 m high in the height survey of 11 December 2019 and 2.5 m on the map. The survey is used. The photographs suggest a room up to about 0.5 m wider than the mapped outline, which is kept.",
-    "The door on the garden side is an estimate. The planter is slimmer than the real one, because the mapped footpath runs beside the wall. The pattern uses the shared module of the mosque, so its courses do not start at the same place as the real ones."
+    "The closed booth has a shallow reception counter behind the glass. Its fittings, the papers, the garden-side door and the exact spacing of the raised brickwork are estimates. Temporary notices and driveway barriers are omitted.",
+    "The paired planters w905010844 and w905010843 are drawn with the Cam Foundry forecourt. The western one is offset to keep w905029984 clear. The drive stays at ground level in the game."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-31"
 }
