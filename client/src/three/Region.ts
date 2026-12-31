@@ -462,12 +462,16 @@ function chunks() {
         yield
       }
       for (const f of c.water) {
-        if (camWater(f)) absolute(k, () => plane(k, f, (z) => camLevel(z) - 0.025, 'water:#365854'))
-        else terrain(k, () => {
-          if (f.id !== 'w784275647') return plane(k, f, -0.025, 'water:#365854')
-          for (const part of hobsonWater(f))
-            plane(k, part, -0.025, part.id === f.id ? 'water:#365854' : 'water:#3f4b38')
-        })
+        if (camWater(f)) {
+          // Match the central water plane at the upstream survey joint.
+          const offset = f.points[0][1] > 1310 ? 0.015 : 0.025
+          absolute(k, () => plane(k, f, (x, z) => camLevel(z, x) - offset, 'water:#365854'))
+        } else
+          terrain(k, () => {
+            if (f.id !== 'w784275647') return plane(k, f, -0.025, 'water:#365854')
+            for (const part of hobsonWater(f))
+              plane(k, part, -0.025, part.id === f.id ? 'water:#365854' : 'water:#3f4b38')
+          })
         if (f.id === lammasSpan) terrain(k, () => lammasDeck(k, f))
         yield
       }

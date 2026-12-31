@@ -104,7 +104,7 @@ function bankWall(
 ) {
   const a = Math.max(terrainHeight(x, z) - 0.04, 0)
   const b = Math.max(terrainHeight(u, v) - 0.04, 0)
-  const stain = (x: number, z: number) => camLevel(z) + 0.076 + 0.027 * Math.sin(x * 3.2 - z * 1.43)
+  const stain = (x: number, z: number) => camLevel(z, x) + 0.076 + 0.027 * Math.sin(x * 3.2 - z * 1.43)
   const p = Math.min(a, stain(x, z)),
     q = Math.min(b, stain(u, v))
   function strip(y: number, h: number, top: number, far: number, tint: string) {

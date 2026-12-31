@@ -20,6 +20,8 @@ test('Grantchester channels join their pools without a bank across the mouth', (
     ['w1255256564', 'w1255256567'],
     ['w5235326', 'w236045185', 'w236045186'],
     ['w165198943', 'w236045185', 'w236045186'],
+    ['w27430552', 'w235466987', 'w100625217'],
+    ['w235592642', 'w235466987', 'w100625217'],
   ]) {
     const bank = water(pool)
     for (const id of channels) {
@@ -30,6 +32,20 @@ test('Grantchester channels join their pools without a bank across the mouth', (
       assert.equal(lines.length, bank.points.length + arm.points.length - 2 * (ends.length - 1), id)
       assert.equal(camWater(arm), camWater(bank), id)
     }
+  }
+})
+
+test("Byron's Pool drops at the spillway and leaves the south footpath open", () => {
+  assert.ok(inCam(-1321.3, 3645))
+  assert.ok(!streetClear(-1321.3, 3645))
+  assert.ok(!streetClear(-1320, 3635))
+  assert.ok(streetClear(-1322, 3654.4))
+  const up = camLevel(3645, -1328)
+  const down = camLevel(3645, -1316)
+  assert.ok(Math.abs(up - down - 1.03) < 0.05)
+  for (const [x, z] of water('w27430552').points) {
+    assert.equal(camLevel(z, x), up)
+    assert.ok(terrainHeight(x, z) > up + 0.07)
   }
 })
 

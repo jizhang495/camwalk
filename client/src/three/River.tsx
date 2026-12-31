@@ -86,6 +86,9 @@ export function makeRiverMirror(renderer: T.WebGLRenderer) {
           float crest=smoothstep(.075,.435,broad*.38+chop);
           float glint=crest*(1.-smoothstep(.018,.105,abs(ridge)));
           col+=vec3(.155,.15,.14)*glint*(.14+.86*sky)*(1.-night)*(1.-.72*rain);
+          // The mirror ends at the old survey edge. Feather the last
+          // reach into the same underlying rippled water as the meadows.
+          if(point.y < -1278. && hash(gl_FragCoord.xy) < smoothstep(1278.,1313.,-point.y)) discard;
           gl_FragColor=vec4(col,1.);
           #include <tonemapping_fragment>
           #include <colorspace_fragment>

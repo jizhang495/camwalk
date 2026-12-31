@@ -95,7 +95,7 @@ function subject(ray: Ray, interactions: readonly Place[], stop: number, player:
       const distanceSq = (f: Feature) => nearest(x, z, f.points[0], f.points.at(-1)!)
       return bridges.filter(raised).sort((a, b) => distanceSq(a) - distanceSq(b))[0]?.tags.name
     }
-    const floor = inCam(x, z) ? camLevel(z) : walkHeight(x, z, y)
+    const floor = inCam(x, z) ? camLevel(z, x) : walkHeight(x, z, y)
     if (y <= floor + 0.02) {
       const water = mappedWater(x, z)?.find((f) => occupies(x, z, f))
       if (water) return water.tags.name
