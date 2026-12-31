@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Cobblers",
+      "address": "8 Broadway, Grantchester, Cambridge CB3 9NQ",
+      "source": "https://www.geograph.org.uk/photo/6413541",
+      "windows": "White brickwork, a low porch and two segmental heads below the steep thatch. Three dormers interrupt the eaves, including the one on the north addition."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6413541",
+      "description": "John Sutton, 14 March 2020. West elevation and the relationship to the lower almshouses on the left."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/4264000",
+      "description": "5 October 2014. The front door has two recessed lights, a letter box and a small triangular hood. The two lower windows have narrow white glazing bars."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1127783",
+      "description": "The listing describes the earlier two dormers and the two small-paned horizontal sliding sashes. The third dormer visible in both photographs is beyond the former end stack."
+    },
+    {
+      "url": "https://planindex.co.uk/planning-applications/south-cambridgeshire/parish/grantchester",
+      "description": "Planning applications 23/04901/HFUL and 23/04902/LBC approved replacing the former garage and rear extension. Completion and the present appearance of the store are uncertain."
+    }
+  ],
+  "issues": [
+    "The earlier model had a shallow hipped roof over two full storeys of red brick. The Broadway photograph instead shows white walls, a steep thatched roof and a central entrance. The street view includes three dormers and two separate stacks.",
+    "The arrangement of the former garage and its replacement is uncertain. The small closed store is an estimate, as are the rear windows and the garden planting. The private cottage remains closed."
+  ]
+}

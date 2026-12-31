@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "The former Almshouses",
+      "address": "10 Broadway, Grantchester, Cambridge CB3 9NQ",
+      "source": "https://www.geograph.org.uk/photo/6413542",
+      "windows": "Low painted brick cottage with short white casements, a narrow dark door and dark gutters. A hipped end and three brick stacks are clear above the clipped boundary."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6413542",
+      "description": "John Sutton, 14 March 2020. Oblique view along the wall, over the near hip towards the end stack by Cobblers."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6413541",
+      "description": "John Sutton, 14 March 2020. The long front pitch is interrupted by a broad stack. The southern gable against Cobblers and the former garden wall are clear."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1309476",
+      "description": "Historic England records four historic almshouses, subsequently joined into a single private dwelling. The tiled roof, end and internal stacks and later casements survive."
+    }
+  ],
+  "issues": [
+    "The previous two-storey model covered the inner edge of the pavement. The matched view shows a single low row behind a planted wall, with a short hip only at the north end.",
+    "The EA surface indicates that the short hip stands farther east and south than the mapped corner. The model and walking boundary are inset together so the north pavement continues to the grass footpath beside it.",
+    "The positions of the casements beyond the front door and the rear openings are approximate. The dwelling stays closed."
+  ]
+}
