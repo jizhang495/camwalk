@@ -211,7 +211,9 @@ const model: BuildingDetail = {
   id: 'w13222312',
   name: "Porter's Lodge, Downing College",
   aliases: ['Downing College', 'Downing College gates', '36 Regent Street'],
-  view: [545.2, 278.4, 533.4, 284.8, 3.4],
+  // Keep the same view of the fanlight from the street side of the
+  // Regent Street works, clear of the hoarding opposite the lodge.
+  view: [543.6, 279.27, 533.4, 284.8, 3.4],
   wall: brick,
   roof: 'slate:#7f8692',
   eaves: top,
