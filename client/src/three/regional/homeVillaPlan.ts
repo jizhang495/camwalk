@@ -32,13 +32,13 @@ export type CrossRoof = {
   cut?: 0 | 1
 }
 /** Party wall under a gable which two homes share. */
-function sharedEnd(plan: HomePlan, { at = 1 }: FrontGable): 0 | 1 | undefined {
-  const end = along(plan, at) > plan.wide / 2 ? 1 : 0
+function sharedEnd(plan: HomePlan, gable: FrontGable): 0 | 1 | undefined {
+  const endOf = (p: HomePlan, g: FrontGable) => (along(p, g.at ?? 1) > p.wide / 2 ? 1 : 0)
+  const end = endOf(plan, gable)
   const next = plan.joined[end]
   if (typeof next !== 'object' || next.roof !== plan.roof) return
-  const theirs = next.options.gables?.find((g) => g.shared)
-  if (!theirs) return
-  return (along(next, theirs.at ?? 1) > next.wide / 2 ? 1 : 0) === 1 - end ? end : undefined
+  // A middle house can share a gable with each neighbour.
+  return next.options.gables?.some((g) => g.shared && endOf(next, g) !== end) ? end : undefined
 }
 /** A gable never crosses a party wall and stays under the ridge. */
 export function placeGable(plan: HomePlan, gable: FrontGable, other = false): CrossRoof | undefined {

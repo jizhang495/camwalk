@@ -228,6 +228,22 @@ test('A dormer stands on the front slope, between the eaves and the ridge', () =
   paint(low)
 })
 
+test('A middle house can have shared gables at both ends in either order', () => {
+  for (const order of [
+    [0, 1],
+    [1, 0],
+  ]) {
+    const plans = row('lowBungalow', {
+      gables: order.map((at) => ({ at, wide: 3, shared: true })),
+    })
+    // Both party walls have a left and a right half. The two free ends stay whole.
+    const halves = plans.flatMap((plan) =>
+      homeGables(plan).flatMap(({ about }) => (about.cut === undefined ? [] : [about.cut]))
+    )
+    assert.deepEqual(halves.sort(), [0, 0, 1, 1])
+  }
+})
+
 test('Two homes with their doors side by side share one dormer over the party wall', () => {
   const plans = row('gabledVilla', { dormers: [{ shared: true }] })
   const places = plans.map((p) => placeDormer(p, { shared: true }))
