@@ -2,7 +2,7 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { lights, opening, ridge, room, sash, slope, wall, type Bands, type Site } from './gwydirParts'
 import { coat, dim, flat, sheet, type Point } from './homeFinish'
-import { capOver } from './homeFronts'
+import { capOver, parapetOver } from './homeFronts'
 
 export type BayStyle = {
   head: number
@@ -10,6 +10,8 @@ export type BayStyle = {
   stone: string
   windows: [low: number, top: number][]
   casement?: boolean
+  /** Plain white parapet over two-over-two sashes on Grantchester Terrace. */
+  parapet?: boolean
   brick?: string
   seed?: number
   /** Distance up the main slate pitch to the end of the short ridge. */
@@ -37,7 +39,12 @@ export function cantedBay(k: Kit, s: Site, line: Vec2[], style: BayStyle) {
       for (const [j, o] of ops.entries()) {
         const glass = room(seed + j * 7 + i)
         if (casement) lights(k, o, { parts: 1, transom: o.top - 0.407, glass })
-        else sash(k, o, { lights: 1, glass, blind: (seed + j + i) % 7 === 0 ? 0.338 : undefined })
+        else
+          sash(k, o, {
+            lights: style.parapet ? 2 : 1,
+            glass,
+            blind: (seed + j + i) % 7 === 0 ? 0.338 : undefined,
+          })
         k.box(w / 2, o.low - 0.056, 0.019, w + 0.028, 0.107, 0.105, stone)
         if (j > 0) {
           const y = windows[j - 1][1] + 0.152
@@ -48,6 +55,29 @@ export function cantedBay(k: Kit, s: Site, line: Vec2[], style: BayStyle) {
         }
       }
     })
+  }
+  if (style.parapet) {
+    const z = line[0][1]
+    const wide = line[3][0] - line[0][0]
+    const plan = line.map(([x, t]): Vec2 => [x, t - z])
+    k.at(0, 0, z, 0, () =>
+      parapetOver(
+        k,
+        {
+          shape: 'canted',
+          storeys: 1,
+          top: 'parapet',
+          roundels: false,
+          centre: line[0][0] + wide / 2,
+          wide,
+          out: plan[1][1],
+        },
+        plan,
+        head,
+        stone
+      )
+    )
+    return
   }
   capOver(k, line, head - 0.084, 0.051, 0.085, stone)
   capOver(k, line, head, 0.091, 0.096, '#383539')
