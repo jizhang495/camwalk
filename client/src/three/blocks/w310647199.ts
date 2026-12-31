@@ -23,8 +23,9 @@ function returnBay(k: Kit, edge: number) {
     [0.297, 0.357, 'glass:#394246'],
   ] as const)
     k.cyl(edge + 1.451, 3.624, z, r, r, 0.079, colour, 18, Math.PI / 2)
-  for (const x of [3.029, 3.668, 4.33, 4.993, 5.654])
-    k.box(edge + x, 4.069, 0.153, 0.076, 2.375, 0.123, 'metal:#44352e')
+  // Stop at the office sill and head, leaving the central brick pier.
+  for (const x of [3.029, 3.668, 4.993, 5.654])
+    k.box(edge + x, 4.599, 0.123, 0.069, 1.667, 0.118, 'metal:#75675b')
 }
 
 export default {

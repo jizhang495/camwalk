@@ -24,6 +24,13 @@ export default {
       -0.017,
       tarmac
     )
+    // The first crown stands in the hardstanding next to the substation.
+    pave(
+      k,
+      [at(11.413, -7.477), at(12.799, -7.477), at(12.799, -6.089), at(11.413, -6.089)],
+      -0.009,
+      'aggregate:#877455'
+    )
     pave(k, [at(-2.998, 12.533), at(23.174, 12.533), at(23.047, 19.703), at(-2.998, 20.326)], -0.015, tarmac)
     pave(
       k,
