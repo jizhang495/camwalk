@@ -5,6 +5,7 @@ import { bushes, guards, parked, type Yard } from '../../yardPlan'
 // Positive Z is towards the viewer in each street study. Keep planted
 // strips inside the gardens, leaving the full width of both access lanes.
 const martins = frameAt([1662.2, -1617.7], -Math.atan2(5.1, 3.2))
+const porch = frameAt([1670.3, -1603.9], -Math.atan2(6.5, 3.7))
 const drive = frameAt([1538.9, -1590.9], Math.atan2(4.1, -2.6))
 const row = frameAt([1553.7, -1582.8], -Math.atan2(2.4, -4.1))
 const beds = frameAt([1485.4, -1608.8], Math.atan2(4.5, -2.5))
@@ -19,6 +20,13 @@ export const grounds: Yard = {
   // The service lane stops short of the doors of Nos. 24–28. Continue
   // the gravel over that gap and the narrow walk along the house fronts.
   paving: [
+    // The small square flags around the young tree in No. 123's lawn.
+    // https://www.rightmove.co.uk/properties/92202786
+    {
+      ring: [porch(-1.072, 4.478), porch(1.859, 4.478), porch(1.859, 6.995), porch(-1.072, 6.995)],
+      finish: 'flags:#c6bca8',
+      y: -0.018,
+    },
     {
       ring: [martins(0.61, 7.14), martins(1.824, 7.14), martins(1.824, 7.884), martins(0.61, 8.015)],
       finish: 'herringbone:#b1a18f',
@@ -46,6 +54,13 @@ export const grounds: Yard = {
   // fence ends before w437668381. Its upper boards show over the roses.
   // https://www.rightmove.co.uk/house-prices/details/347c72f6-5f14-4339-95b7-4a3c11748965
   edges: [
+    {
+      kind: 'leaves',
+      line: [porch(6.979, 0.716), porch(6.517, 5.824)],
+      height: 2.431,
+      depth: 0.796,
+      tint: '#5e7634',
+    },
     // Low staggered hedge between the bays of Nos. 36 and 38.
     // https://www.rightmove.co.uk/house-prices/details/e723293b-a028-4760-9fc8-9600703131ec
     {
@@ -72,6 +87,10 @@ export const grounds: Yard = {
     },
   ],
   shrubs: [
+    shrub(porch, 3.863, 0.813, 0.948, '#687d41'),
+    shrub(porch, 5.485, 1.011, 0.648, '#65803c'),
+    shrub(porch, 6.154, 0.865, 0.955, '#50643d'),
+    shrub(porch, -0.58, 0.727, 0.649, '#817a42'),
     shrub(bays, -0.069, 1.662, 0.772, '#718947'),
     shrub(bays, -0.121, 3.085, 0.913, '#668338'),
     shrub(bays, 0.102, 4.315, 0.674, '#789450'),
@@ -104,10 +123,11 @@ export const grounds: Yard = {
 
 const { walls, solids } = guards(grounds)
 export default {
-  bounds: [1478, -1624, 1666, -1576],
+  bounds: [1478, -1624, 1675, -1576],
   walls,
   solids: [...solids, ...bushes(grounds)],
   trees: [
+    [...porch(0.221, 5.572), 4.515, 1.982],
     [...martins(5.591, 3.733), 4.282, 1.251],
     [...martins(6.996, 2.588), 6.013, 4.74],
     [...row(13.867, 3.165), 5.432, 3.247],
