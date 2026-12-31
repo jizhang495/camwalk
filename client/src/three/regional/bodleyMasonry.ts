@@ -1,5 +1,6 @@
 import { ShapeUtils, Vector2 } from 'three'
 import type { Kit } from '../kit'
+import { face, type Coat } from './homeFinish'
 
 // Cut stone for All Saints’ Church, Jesus Lane. Every piece is drawn in
 // wall space with +Z outdoors. Windows are real openings through the wall,
@@ -150,8 +151,9 @@ export function foil(x: number, y: number, r: number, lobes = 4, turn = 0, steps
   return ring
 }
 
-/** A flat face with real holes, facing +Z. */
-export function plate(k: Kit, outline: Pt[], holes: Pt[][], z: number, tint: string) {
+/** A flat face with real holes, facing +Z. Supply a coat for a scan with
+ * its own gain or grain scale. Plain tints retain the ashlar coursing. */
+export function plate(k: Kit, outline: Pt[], holes: Pt[][], z: number, tint: string | Coat) {
   const rings = [upright(outline), ...holes.map((h) => upright(h).slice().reverse())]
   const points = rings.flat()
   const [contour, ...inner] = rings.map((ring) => ring.map(([x, y]) => new Vector2(x, y)))
@@ -162,7 +164,11 @@ export function plate(k: Kit, outline: Pt[], holes: Pt[][], z: number, tint: str
     const turn = (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
     if (Math.abs(turn) < 1e-9) continue
     const [s, t] = turn > 0 ? [q, r] : [r, q]
-    ashlarFace(k, [p[0], p[1], z], [s[0], s[1], z], [t[0], t[1], z], tint, [p, s, t])
+    const u: Point = [p[0], p[1], z],
+      v: Point = [s[0], s[1], z],
+      w: Point = [t[0], t[1], z]
+    if (typeof tint === 'string') ashlarFace(k, u, v, w, tint, [p, s, t])
+    else face(k, [u, v, w], tint, [p, s, t])
   }
 }
 
