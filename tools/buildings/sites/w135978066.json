@@ -1,10 +1,11 @@
 {
   "assessment": {
-    "exterior": "detailed",
+    "exterior": "verified",
     "interior": "accessible",
     "materials": "customised",
     "priority": "destination"
   },
+  "lastVerified": "2026-12-31",
   "frontages": [
     {
       "name": "The Green Dragon",
@@ -39,6 +40,7 @@
     "The mapped commercial outline includes the private houses at 7–11. The original closed display repeated across both parts. The model retains green joinery, pendant lighting, framed pictures and soft seating in the pub only.",
     "The kitchen banner appears in August 2024, after the September 2023 photograph. The operator still advertises the same food. The banner, flowering baskets and furniture may move, and their artwork is approximate.",
     "The Environment Agency roof survey sits a few metres east of the mapped row. The model follows the mapped frontage. The central stack, gables and rear returns use estimated heights. The dwelling openings and rear elevations are less certain.",
-    "The door between the bays is widened and the steps reduced to a low threshold for walking. The seating, hearth and counter positions are estimates. The second door, service areas, rear garden and houses stay closed. The river garden follows w223417015, with tree stems set back from the bank and paths."
+    "The bridge and street comparisons line up the bays, dormers and jettied upper floor. Tile colour and foliage vary. The parked car on w43666131 is illustrative. A second car would narrow the western approach.",
+    "The door between the bays is widened and the steps reduced to a low threshold for walking. The seating, hearth and counter positions are estimates. The second door, service areas and houses stay closed. The rear walled patio is omitted. The river garden follows w223417015, with tree stems set back from the bank and paths."
   ]
 }

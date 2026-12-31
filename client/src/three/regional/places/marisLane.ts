@@ -225,7 +225,7 @@ function portico(k: Kit) {
     k.box(0, 1.569, -1.325, 2.252, 2.679, 0.048, 'render:#a99f89')
     // The corner of the long range returns inside the diagonal entrance.
     // Keep its projecting stone band behind the plastered lobby reveal.
-    k.box(-0.473, 1.569, -0.907, 1.262, 2.679, 0.073, 'render:#d9d4c7', 0.747)
+    k.box(-0.473, 1.569, -0.907, 1.262, 2.679, 0.073, 'render:#d9d4c7', 0, 0.747)
     k.box(0.426, 1.557, -1.285, 0.81, 2.508, 0.059, '#575653')
     k.box(0, 0.151, 0.918, 3.82, 0.286, 2.128, 'flags:#c6bba9')
     for (const y of [0.329, 2.474, 2.884]) k.box(0, y, 0.043, 1.997, 0.087, 0.107, pale)
