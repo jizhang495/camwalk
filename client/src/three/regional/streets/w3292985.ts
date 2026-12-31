@@ -179,7 +179,7 @@ export default {
                 wing: {
                   eaves: 3.36,
                   ridge: 5.53,
-                  roof: 'gable',
+                  roof: 'cross',
                   garage: true,
                   wall: 'gault:#b59b73',
                   cover: 'slate:#635e5b',

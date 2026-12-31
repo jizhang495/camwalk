@@ -37,7 +37,7 @@ export default {
   // gardens. The lime is a stand-in for mixed broadleaf trees.
   limes: [
     [0, 38.1, 7.46, 7.31],
-    [0, 79.2, 11.4, 7.02],
+    [0, 79.76, 11.4, 7.02],
     [0, 98.2, 7.2, 14.5],
     [0, 104.18, 12.3, 8.93],
     [0, 114.5, 11.7, 8.47],
@@ -47,11 +47,11 @@ export default {
     [0, 187.889, 12.88, 6.74],
     [0, 197.41, 6.93, 6.4],
     [0, 200.423, 12.12, 11.47],
-    [0, 212.97, 9.87, 5.85],
-    [0, 223.3, 10.7, 5.38],
+    [0, 212.44, 8.74, 5.85],
+    [0, 222.99, 12.66, 5.38],
     [0, 234.2, 11.2, 6.66],
     [0, 244.2, 7.4, 10.12],
-    [0, 296.45, 11.65, 7.42],
+    [0, 296.82, 12.18, 7.42],
     [0, 305.3, 12.8, 7.25],
     [0, 309.45, 7.62, 11.23],
   ],
@@ -101,9 +101,9 @@ export default {
             door: 4.78,
             paint: '#a1bca2',
             drive: 'side',
-            // The timber screen closes the side drive at the building.
-            // The front half of the drive remains open to the avenue.
-            fences: [['fence', [-3.26, 0.64], [-0.04, 0.64], 1.96, '#674d39']],
+            // The timber screen closes the side drive at the back of the house.
+            // Keep the whole paved length open to the avenue.
+            fences: [['fence', [-3.26, 6.91], [-0.04, 6.91], 1.96, '#674d39']],
             walls: {
               left: { lower: [[0.61, 0.78, 1]], upper: [] },
               rear: {
@@ -145,7 +145,44 @@ export default {
         [0.796, 1.37, 2],
       ],
       homes: [
-        ['w177339383', 'R', { edge: 2, door: 3.34, paint: '#55362a', garden: 'picket' }],
+        // No. 40. Peach render to the right of the party wall and a wide side drive.
+        [
+          'w177339383',
+          'R',
+          {
+            edge: 2,
+            door: 3.06,
+            paint: '#b89579',
+            doorStyle: 'tall',
+            garden: 'wall',
+            gardenWall: 'brick:#975b43',
+            divider: 'hedge',
+            bins: false,
+            wall: 'render:#e7c3af',
+            cover: 'plain:#785444',
+            hood: '#e9e5d6',
+            porch: 'hood',
+            drive: 'side',
+            paving: 'concrete',
+            lower: [[0.751, 1.82, 3, 2.24, 1.22]],
+            upperWindows: [
+              [0.746, 1.17, 2],
+              [0.445, 1.03, 2],
+            ],
+            walls: {
+              right: {
+                lower: [
+                  [0.2, 0.84, 1],
+                  [0.753, 0.83, 1],
+                ],
+                upper: [
+                  [0.254, 1.02, 2],
+                  [0.766, 1.11, 2],
+                ],
+              },
+            },
+          },
+        ],
         [
           'w177339382',
           'L',
@@ -153,6 +190,7 @@ export default {
             edge: 4,
             door: 6.22,
             paint: '#375367',
+            wall: 'render:#e2e2d3',
             lower: [
               [0.336, 1.38, 2],
               [0.807, 1.86, 3],
@@ -200,8 +238,49 @@ export default {
         walls: { front: { lower: [[0.5, 2.06, 3]], upper: [[0.5, 1.78, 3]] } },
       },
       homes: [
-        ['w177339369', 'R', { paint: '#3d574f', rear: [2.67, 3.26, 'lean'], garden: 'fence', flank: 'hedge' }],
-        ['w177339371', 'L', { paint: '#67473b', rear: [2.62, 3.08, 'lean'], garden: 'beds', paving: 'block' }],
+        // No. 44. The projecting bay carries a room over the garage.
+        [
+          'w177339369',
+          'R',
+          {
+            paint: '#933d32',
+            rear: [2.67, 3.26, 'lean'],
+            door: 5.82,
+            drive: 'side',
+            stack: 'none',
+            wall: 'render:#ebe9e2',
+            cover: 'plain:#935b46',
+            garden: 'open',
+            divider: 'hedge',
+            fences: [['hedge', [0.31, -16.74], [0.31, -0.71], 1.19]],
+            bins: false,
+            glazing: 'bars',
+            lower: [[0.854, 1.35, 2, 2.26, 0.91]],
+            upperWindows: [
+              [0.87, 1.14, 2],
+              [0.607, 1.14, 2],
+            ],
+            front: {
+              eaves: 5.61,
+              ridge: 7.14,
+              roof: 'hip',
+              walls: { front: { lower: [[0.5, 2.54, 0]], upper: [[0.5, 1.26, 2]] } },
+            },
+          },
+        ],
+        [
+          'w177339371',
+          'L',
+          {
+            paint: '#67473b',
+            rear: [2.62, 3.08, 'lean'],
+            wall: 'render:#e6dfc6',
+            stack: 'none',
+            garden: 'privet',
+            paving: 'block',
+            bins: false,
+          },
+        ],
       ],
     },
     {
@@ -286,23 +365,45 @@ export default {
       heads: [2.26, 5.23],
       rear: [2.64, 3.54, 'lean'],
       homes: [
+        // No. 52. Both pale doors are visible from the gravel forecourt.
         [
           'w177339360',
           'R',
           {
             edge: 2,
+            stretch: [0, 1.15],
             main: [0, 5.58],
-            side: { eaves: 2.8, ridge: 3.65, roof: 'lean', walls: { front: { lower: [[0.5, 1.69, 3]] } } },
-            paint: green,
-            door: 4.18,
-            lower: [[0.778, 2.02, 3]],
-            upperWindows: [
-              [0.508, 0.97, 2],
-              [0.799, 1.64, 3],
+            side: {
+              eaves: 2.68,
+              ridge: 3.87,
+              roof: 'gable',
+              cover: 'plain:#73544a',
+              paint: '#87a8b3',
+              walls: { front: { door: 0.206, lower: [[0.681, 1.39, 2]] } },
+            },
+            paint: '#84a7b5',
+            doorStyle: 'tall',
+            fences: [
+              ['hedge', [0.31, -15.88], [0.31, -4.11], 1.12],
+              ['hedge', [9.95, -14.1], [9.95, -0.71], 1.89],
             ],
-            garden: 'wall',
-            gardenWall: 'gault:#b79470',
-            paving: 'concrete',
+            wall: 'render:#eeeee5',
+            cover: 'plain:#6c5146',
+            porchSize: [1.47, 0.69],
+            loft: ['light'],
+            roofLights: [0.206],
+            door: 6.46,
+            glazing: 'bars',
+            lower: [[0.872, 1.27, 2]],
+            upperWindows: [
+              [0.679, 1.12, 2],
+              [0.878, 1.15, 2],
+            ],
+            garden: 'open',
+            stack: 'none',
+            paving: 'gravel',
+            drive: 'front',
+            bins: false,
           },
         ],
         [
@@ -311,8 +412,11 @@ export default {
           {
             edge: 4,
             side: [2.63, 3.46, 'lean'],
-            paint: '#6a3731',
+            paint: '#67403c',
             door: 3.28,
+            stack: 'none',
+            wall: 'render:#e3e0cd',
+            glazing: 'bars',
             lower: [
               [0.193, 1.46, 2],
               [0.791, 1.61, 3],
@@ -350,11 +454,60 @@ export default {
       ],
       heads: [2.37, 5.42],
       homes: [
-        ['w172294568', 'R', { door: 3.34, paint: '#5b3a30', paving: 'block', garden: 'fence' }],
+        // No. 56. The paired rooflights and room above the old garage show
+        // how far the house continues beyond its mapped western end.
+        [
+          'w172294568',
+          'R',
+          {
+            stretch: [0, 3.02],
+            door: 6.39,
+            paint: '#6a9694',
+            doorStyle: 'tall',
+            wall: 'render:#edece9',
+            cover: 'plain:#7a584c',
+            porch: 'gable',
+            porchSize: [3.36, 1.54],
+            sideLight: true,
+            porchFace: 'render:#edece9',
+            hood: 'plain:#8e7159',
+            porchPaint: '#e6e0ce',
+            loft: ['lights'],
+            roofLights: [0.332, 0.555],
+            lower: [
+              [0.829, 1.14, 2],
+              [0.161, 2.61, 0],
+            ],
+            upperWindows: [
+              [0.829, 1.11, 2],
+              [0.596, 1.17, 2],
+              [0.387, 0.78, 1],
+              [0.166, 1.19, 2],
+            ],
+            paving: 'gravel',
+            garden: 'open',
+            drive: 'side',
+            bins: false,
+            fences: [
+              ['hedge', [0.27, -11.3], [0.27, -0.85], 1.34],
+              ['hedge', [0.45, -8.6], [2.35, -8.6], 1.05],
+              ['hedge', [2.35, -8.6], [2.35, -1.86], 0.74],
+            ],
+          },
+        ],
         [
           'w177339357',
           'L',
-          { door: 4.64, paint: '#3e5960', garden: 'privet', flank: 'hedge', pipes: 'corner' },
+          {
+            door: 4.64,
+            paint: '#3e5960',
+            garden: 'privet',
+            flank: 'hedge',
+            pipes: 'corner',
+            wall: 'render:#e5e3da',
+            porch: 'gable',
+            porchSize: [2.36, 1.38],
+          },
         ],
       ],
     },
@@ -449,7 +602,7 @@ export default {
       stackWall: 'gault:#b09e7b',
       stackHigh: 1.35,
       pots: 3,
-      band: 'gault:#a07b59',
+      band: 'gault:#bca074',
       bandAt: [2.67, 5.68],
       bandHigh: 0.145,
       sill: '#c9b890',
@@ -515,7 +668,7 @@ export default {
                 wing: {
                   eaves: 2.39,
                   ridge: 3.55,
-                  roof: 'gable',
+                  roof: 'cross',
                   wall: 'render:#e6ddca',
                   cover: 'plain:#775c4d',
                   timber: '#4f3730',
@@ -598,7 +751,7 @@ export default {
         hipRise: 0.68,
         moulded: false,
       },
-      gables: [{ wide: 4.52, at: 0.73, low: 6.28, top: 10.28, curve: 'dutch' }],
+      gables: [{ wide: 4.52, at: 0.73, low: 6.28, top: 10.73, curve: 'dutch' }],
       lower: [[0.318, 1.22, 1]],
       upperWindows: [[0.318, 1.16, 1]],
       door: 1.04,
@@ -623,17 +776,27 @@ export default {
           'R',
           {
             paint: '#2e4238',
+            loft: ['lights'],
             roofLights: [0.709, 0.882],
+            fences: [
+              ['hedge', [8.81, -10.1], [8.81, -2.35], 0.86],
+              ['hedge', [1.41, -1.58], [4.172, -1.58], 0.62],
+            ],
             add: [
               {
                 at: [-7.48, -4.76, -0.99, 6.32],
                 wing: {
                   eaves: 2.54,
                   ridge: 3.89,
-                  roof: 'gable',
+                  roof: 'cross',
                   cover: 'plain:#8e6c55',
                   wall: 'render:#e1dac8',
-                  walls: { front: { lower: [[0.5, 1.51, 3]] } },
+                  walls: {
+                    left: { lower: [] },
+                    right: { lower: [] },
+                    rear: { lower: [] },
+                    front: { lower: [[0.5, 1.51, 3]] },
+                  },
                 },
               },
               {
@@ -641,11 +804,12 @@ export default {
                 wing: {
                   eaves: 2.42,
                   ridge: 3.65,
-                  roof: 'gable',
+                  roof: 'cross',
                   cover: 'plain:#615951',
                   wall: 'render:#dfddd1',
                   garage: true,
                   paint: '#dbd9ce',
+                  walls: { left: { lower: [] }, right: { lower: [] }, rear: { lower: [] } },
                 },
               },
             ],
@@ -696,11 +860,13 @@ export default {
           'C',
           {
             door: 4.35,
-            wall: 'render:#f1eee5',
+            wall: 'render:#fffef7',
             plinth: 'brick:#645246',
-            paint: '#617a51',
-            trim: '#e9e5d9',
+            paint: '#80a476',
+            trim: '#5a4538',
+            loft: ['light'],
             roofLights: [0.586],
+            garden: 'open',
             stack: 'none',
             lower: [
               [0.268, 1.17, 2],
@@ -710,7 +876,7 @@ export default {
               [0.268, 1.14, 2, 5.232, 1.42],
               [0.84, 1.05, 2],
             ],
-            gables: [{ at: 0.269, wide: 4.82, low: 4.87, top: 7.91, wall: 'render:#f1eee5' }],
+            gables: [{ at: 0.269, wide: 4.82, low: 4.87, top: 7.91, wall: 'render:#fffef7' }],
           },
         ],
       ],
