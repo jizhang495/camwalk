@@ -1,0 +1,24 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "122 High Street, Chesterton",
+      "source": "https://alto-live.s3.amazonaws.com/f9K3ToAXQleAQ29SV9AeSrFLnMI/iCydPbaGOnsu7zFGBgDa8wN9F88/Brochure/%5B0%5D/qB9gv65KUEy3kfrJZyKLjA.pdf#page=1",
+      "windows": "Two upper lights over a short left and longer right opening. The entrance is set back on Grayling Close, below a flat hood."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://alto-live.s3.amazonaws.com/f9K3ToAXQleAQ29SV9AeSrFLnMI/iCydPbaGOnsu7zFGBgDa8wN9F88/Brochure/%5B0%5D/qB9gv65KUEy3kfrJZyKLjA.pdf#page=1",
+      "description": "Letting particulars for No. 122, page 1. The corner photograph shows the pale painted front, red gutter and sills, exposed gault flank, rendered entrance wing, timber gate and short boundary wall."
+    }
+  ],
+  "issues": [
+    "The original game model had a door in the main elevation and windows down the exposed gable. The corner wing and gate are estimated from the photograph and the Environment Agency surface. The wall stops short of the public pavement.",
+    "The street plate and shrubs are set back along Grayling Close to keep the mapped carriageway and footway clear. The photograph shows them nearer the gate."
+  ]
+}

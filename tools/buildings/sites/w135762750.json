@@ -1,0 +1,23 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "116 High Street, Chesterton",
+      "source": "https://mungo.good-stuff.co.uk/cb41nw",
+      "windows": "A tall buff-brick commercial front with a deep lower window, narrow upper lights and a high-level transom."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://alto-live.s3.amazonaws.com/f9K3ToAXQleAQ29SV9AeSrFLnMI/iCydPbaGOnsu7zFGBgDa8wN9F88/Brochure/%5B0%5D/qB9gv65KUEy3kfrJZyKLjA.pdf#page=1",
+      "description": "The right edge of the exterior view shows the first part of the commercial frontage. The rest of the elevation is estimated from the mapped width and Environment Agency roof profile."
+    }
+  ],
+  "issues": [
+    "The business rates entry records a launderette here. The washer and dryer layout and folding tables are illustrative. The current operator has not been verified. The door stays closed."
+  ]
+}

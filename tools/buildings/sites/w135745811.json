@@ -1,0 +1,28 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "High Street terrace by Swallow Gardens",
+      "source": "https://www.rightmove.co.uk/house-prices/details/be0c3802-0591-437b-9d8c-cce2d5c74178",
+      "windows": "Four fronts. The two middle houses have a single main window above and an entrance on the right. The pale end houses have pairs of upper lights."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/bacf8840-af7f-4f1f-b5e8-4e9f9193982f",
+      "date": "2018-03-24",
+      "description": "Sale photograph showing the leaf-green frontage and the brown entrance to the adjoining unit. A cream-painted neighbour begins behind the black downpipe."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/be0c3802-0591-437b-9d8c-cce2d5c74178",
+      "description": "The photograph listed with the January 2025 sale of No. 161 shows the cream house, exposed buff brick with a red band, then blue-grey and pink elevations. The capture is undated."
+    }
+  ],
+  "issues": [
+    "The earlier game treatment repeated eight sash windows across a common brick elevation. These four finishes and openings follow the two sale views. The end entrance, rear walls and divisions between plots are estimates. The doors remain closed."
+  ]
+}

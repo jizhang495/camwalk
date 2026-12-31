@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Antalya Barbers Cambridge",
+      "address": "152 High Street, Chesterton, Cambridge, CB4 1NS",
+      "source": "https://www.turklist.co.uk/listing/antalya-barbers-cambridge",
+      "windows": "Black fascia with large pale letters, a small central emblem and a cream subtitle. A part-glazed door divides the two display windows. The current photograph shows red, white and blue barber poles, gridded lighting and workstations on the right."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.turklist.co.uk/listing/antalya-barbers-cambridge",
+      "description": "Turk List, Antalya Barbers Cambridge, No. 152. The undated front photograph confirms the name over the door, white painted brickwork, twin windows and fittings inside."
+    },
+    {
+      "url": "https://sitelift.site/antalyabarberscambridge/",
+      "description": "The indexed Antalya Barbers website gives 152 High Street, Chesterton, CB4 1NS. Its original image links now redirect to the hosting provider. The matched photograph is from Turk List."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s5427/11-0367-CAC.pdf#page=1",
+      "description": "Cambridge City Council planning report, section 1.1. The shop occupies the ground floor at No. 152 with a flat above and the garden of the next house behind."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/139c7545-1c99-4164-ad16-1a37e8ce1059",
+      "description": "Rightmove listing 160022540, added 31 March 2025. The image identifies the junction, adjacent house doors and former shopfront. The archive address may refer to a different house in the row. The old retail sign is superseded."
+    }
+  ],
+  "issues": [
+    "An earlier oblique comparison treated the corner as part of the terrace. The pavement return, the separate w135762179 footprint, the council account of a shop beneath a flat and the operator address agree on the corner unit. The children’s clothes sign in the earlier listing is superseded.",
+    "The entrance stays shut. Both windows show the waiting bench, mirrors and chairs. The plan, furniture positions, rear wall and upper flat openings are inferred. No opening hours or faces from the photograph are reproduced."
+  ]
+}
