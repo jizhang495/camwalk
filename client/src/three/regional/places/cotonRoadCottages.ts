@@ -18,12 +18,12 @@ function wicket(k: Kit, w: number) {
 export default {
   *paint(k) {
     for (const [i, line] of hedge.entries()) {
-      clippedHedge(k, line, i === 3 ? 1.636 : 1.372, 0.541, '#71833c')
+      clippedHedge(k, line, i === 3 ? 1.636 : i === 1 ? 1.149 : 1.372, 0.541, '#71833c')
     }
     clippedHedge(k, cross, 1.566, 0.409, '#798346')
     clippedHedge(k, partition, 1.139, 0.423, '#647147')
     for (const gate of gates) yield* alongParts(k, gate, 1.51, (w) => wicket(k, w))
-    for (const x of [2.421, 5.91, 7.532]) {
+    for (const x of [2.421, 5.91]) {
       pave(
         k,
         [at(x - 0.385, 0.111), at(x + 0.385, 0.111), at(x + 0.373, 10.716), at(x - 0.377, 10.716)],
@@ -31,6 +31,13 @@ export default {
         'stone:#b8afa2'
       )
     }
+    // Stone slabs lead to the yellow door. The clipped growth ends
+    // before the timber log shelter.
+    for (let i = 0; i < 12; i++) {
+      const z = 0.157 + i * 0.876
+      pave(k, [at(7.039, z), at(8.022, z), at(8.022, z + 0.854), at(7.039, z + 0.854)], 0.021, 'stone:#b09d83')
+    }
+    clippedHedge(k, [at(9.719, 1.089), at(12.729, 1.066)], 1.043, 0.592, '#58682d')
     yield
     for (const [u, v, h] of [
       [0.889, 1.312, 1.292],
@@ -39,9 +46,6 @@ export default {
       [4.374, 4.641, 0.738],
       [6.562, 2.886, 1.302],
       [6.681, 9.037, 1.872],
-      [9.68, 1.024, 1.153],
-      [11.22, 1.148, 1.018],
-      [12.69, 0.936, 1.233],
       [14.261, 1.638, 1.711],
       [13.395, 5.258, 1.953],
     ])

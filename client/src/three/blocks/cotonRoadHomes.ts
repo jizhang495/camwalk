@@ -1,5 +1,6 @@
 import type { Kit } from '../kit'
 import { foundationLevel } from '../foundations'
+import { leafCard } from '../plants'
 import { sheet, stack, type P3 } from '../regional/placeParts'
 import { entrance, lights, run } from './grantchesterCottages'
 import { plainSash, sashWindow } from './sashWindow'
@@ -29,7 +30,46 @@ function pipe(k: Kit, x: number) {
   k.rod(x, 4.788, 0.085, x, 4.98, 0.245, 0.042, trim, 7)
 }
 
+// No. 7's timber log shelter and the vine trained across the brickwork.
+// The bottom shelf and the branches are visible past the spring foliage.
+function garden(k: Kit) {
+  const timber = '#79623f'
+  const x = 13.416
+  for (const s of [-1, 1]) k.box(x + s * 0.266, 0.826, 0.564, 0.074, 1.776, 0.694, timber, 0, 0, s * 0.319)
+  k.box(x, 1.662, 0.564, 0.171, 0.068, 0.711, timber)
+  for (const [y, n] of [
+    [0.264, 5],
+    [0.478, 4],
+    [0.804, 3],
+    [1.143, 2],
+  ]) {
+    k.box(x, y - 0.119, 0.542, n * 0.182 + 0.091, 0.057, 0.597, timber)
+    for (let i = 0; i < n; i++) {
+      const u = x + (i - (n - 1) / 2) * 0.176
+      k.cyl(u, y, 0.571, 0.079, 0.081, 0.418 + 0.085 * Math.sin(i * 2 + y), '#9b7b53', 7, Math.PI / 2)
+    }
+  }
+  k.rod(9.151, 0.062, 0.106, 9.337, 1.681, 0.118, 0.042, timber, 6)
+  k.rod(9.337, 1.681, 0.118, 9.917, 2.532, 0.136, 0.028, timber, 5)
+  for (let i = 0; i < 5; i++) {
+    const u = 9.866 + i * 0.728
+    const y = 2.573 + 0.12 * Math.sin(i)
+    k.rod(u, y, 0.129, u + 0.771, 2.584 + 0.12 * Math.sin(i + 1), 0.139, 0.017, timber, 5)
+    k.rod(u + 0.241, y, 0.123, u + 0.522, y - 0.429, 0.109, 0.011, timber, 5)
+    for (let j = 0; j < 8; j++) {
+      const a = u + 0.11 * j,
+        b = y + 0.123 * Math.sin(3 * j + i)
+      leafCard(
+        k,
+        (du, dv) => [a + du * 0.167, b + dv * 0.221, 0.173 + du * 0.056],
+        j % 2 ? '#6d7b32' : '#697239'
+      )
+    }
+  }
+}
+
 function seven(k: Kit) {
+  garden(k)
   for (const x of [9.38, 13.036]) {
     k.box(x, 4.028, 0.011, 1.221, 1.209, 0.046, trim)
     k.at(x, 0, 0.028, 0, () => lights(k, 0, 4.566, 1.089, 1.088, 4))

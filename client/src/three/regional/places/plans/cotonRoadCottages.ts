@@ -26,11 +26,11 @@ export default {
       'bed' + i,
       line,
       0.541,
-      i === 3 ? 1.636 : 1.372,
+      i === 3 ? 1.636 : i === 1 ? 1.149 : 1.372,
     ]),
     ['east', cross, 0.409, 1.566],
     ['west', partition, 0.423, 1.139],
     ...gates.map((line, i): [string, Vec2[], number, number] => ['gate' + i, line, 0.085, 0.876]),
   ],
-  trees: [[...tree, 4.801, 3.703]],
+  trees: [[...tree, 5.833, 5.196]],
 } satisfies PlacePlan

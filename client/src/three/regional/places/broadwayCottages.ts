@@ -34,6 +34,10 @@ function heather(k: Kit, [x, z]: Vec2, seed: number) {
 export default {
   *paint(k) {
     yield* wall(k, first, 0.599)
+    // A clipped screen occupies the narrow bed at the end of the hip.
+    clippedHedge(k, [alm(-0.388, -4.039), alm(-0.394, -0.199), alm(0.443, 0.452)], 1.823, 0.664, '#526634')
+    clippedHedge(k, [alm(6.241, 2.319), alm(8.173, 2.916)], 1.141, 0.717, '#738534')
+    clippedHedge(k, [alm(10.241, 3.499), alm(13.849, 4.649)], 1.164, 0.867, '#5b712e')
     yield* wall(k, rest, 0.644)
     yield* wall(k, drive, 0.646)
     yield* wall(k, garden, 0.336)
@@ -45,7 +49,7 @@ export default {
       [1.049, 0.566, 1.312],
       [5.468, 1.959, 0.964],
       [9.447, 3.306, 1.613],
-      [15.549, 4.676, 2.012],
+      [15.369, 4.112, 3.047],
       [17.337, 1.563, 2.271],
     ]) {
       shrub(k, ...alm(u, v), h, '#758543')
