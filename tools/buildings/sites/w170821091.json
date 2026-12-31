@@ -1,6 +1,9 @@
 {
   "assessment": {
-    "interior": "partial"
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
   },
   "frontages": [
     {
@@ -12,23 +15,25 @@
     {
       "name": "Adam Hair & Beauty",
       "address": "37 Clarendon Street",
-      "source": "https://www.geograph.org.uk/photo/5365240"
+      "source": "https://adam4hair.com/contact/",
+      "windows": "One broad window with cream trim. Only the trade lettering is clear in the April 2017 photograph. https://www.geograph.org.uk/photo/5365240"
     },
     {
       "name": "The Clarendon Arms",
       "address": "35–36 Clarendon Street",
-      "source": "https://www.geograph.org.uk/photo/5365240"
+      "source": "https://www.geograph.org.uk/photo/5365240",
+      "windows": "Three white tripartite windows with tall lower panes and short transoms on Clarendon Street. The Victoria Street gable has a single attic light, a second fascia and a dark doorway. Both hanging signs remain in the 19 October 2026 view. The large brewery name on the wall in the 6 December 2020 photograph has been painted out and the menu board is blank. https://www.geograph.org.uk/photo/6698941 https://www.geograph.org.uk/photo/8438690"
     }
   ],
   "issues": [
-    "The full name on the shop at 37 is not legible, so only its trade is lettered.",
-    "The coat of arms on the hanging sign is simplified.",
+    "The arms on both hanging signs are simplified. The boards follow the October 2026 photograph. Later changes are unconfirmed.",
+    "The return doorway and attic reveal depths are estimates. Both pub entrances and the yard remain closed in the game.",
     "Rear windows are estimates.",
     "Eaves and ridges follow the 2022 height survey.",
     "Adam Hair & Beauty — Three bronze pendant shades hang inside the wide window above the product stand, with brass-edged mirrors and a wash chair beyond. The existing trade lettering remains. Interior colours and lamp positions are estimates.",
-    "The Clarendon Arms — Pleated curtains hang behind the glass with dark notices above the left sill. A timber screen divides two bars with bottle shelves and hand pulls. Seating, mirror and dado positions are estimated."
+    "The Clarendon Arms — Pleated curtains gather at the jambs with dark notices above the left sill. A timber screen divides two bars with bottle shelves and hand pulls. CAMRA reports wooden slats in the 2026 refurbishment. Their placement on the screen and the seating, mirror and dado positions are estimates. https://camra.org.uk/pubs/clarendon-arms-cambridge-131455"
   ],
-  "lastVerified": "2026-12-26",
+  "lastVerified": "2026-12-31",
   "photoViews": [
     "commons-136737877#shop-windows-05/adam-hair-beauty-188",
     "commons-136737877#shop-windows-05/the-clarendon-arms-189"
