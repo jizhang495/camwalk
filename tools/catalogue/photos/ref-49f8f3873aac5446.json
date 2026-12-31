@@ -1,0 +1,89 @@
+{
+  "id": "ref-49f8f3873aac5446",
+  "url": "https://capturingcambridge.org/petersfield/norfolk-street/67-norfolk-street-the-tailors-arms/",
+  "date": "2020-09-11",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b7a3abae8ddf2f31902c7c7464030fe204f25a1a8fb52f9561e77a8b09ab0262",
+  "width": 2560,
+  "height": 1920,
+  "views": {
+    "streets-ae/ou04-tailors": {
+      "name": "Former Tailor’s Arms, 67 Norfolk Street",
+      "targets": [
+        "w134381424"
+      ],
+      "context": [
+        "w134381466"
+      ],
+      "cameraBlock": "B517",
+      "fit": "estimated",
+      "note": "Source EXIF confirms 11 September 2020 and a 38 mm equivalent lens. Fit to the worn lettering, fascia, party wall and angled entrance of the former Tailor’s Arms. The 2018 conversion and 2021 ghost-sign account support closed residential doors without active pub signs.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1309.379,-79.991],
+        "view": [1312.1058479723752,-69.33434479606511],
+        "heading": 165.647,
+        "pitch": 0.12212,
+        "rollDeg": -0.862,
+        "vfov": 37.917,
+        "zoom": 2.233733949419398,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.912724496632812,
+        "eyeY": 8.671
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "47dc23a8de9f4888351f4b0db46805ce61cc46005f39add931adb5c3d2e16c0c",
+          "elevation": 6.758275503367187,
+          "absoluteEye": 8.671
+        },
+        {
+          "version": "after",
+          "sha256": "9e4c7a805fa912a2945518aee2c7b8bdd57f7ee9f617c97033467963c532c769",
+          "elevation": 6.758275503367187,
+          "absoluteEye": 8.671
+        }
+      ]
+    },
+    "streets-ae/ou04-tailors-4x": {
+      "name": "Former Tailor’s Arms, 67 Norfolk Street · 4×",
+      "targets": [
+        "w134381424"
+      ],
+      "context": [
+        "w134381466"
+      ],
+      "cameraBlock": "B517",
+      "status": "Zoom control",
+      "note": "Source EXIF confirms 11 September 2020 and a 38 mm equivalent lens. Fit to the worn lettering, fascia, party wall and angled entrance of the former Tailor’s Arms. The 2018 conversion and 2021 ghost-sign account support closed residential doors without active pub signs.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1309.379,-79.991],
+        "view": [1309.957187904227,-69.00620602162219],
+        "heading": 176.987,
+        "pitch": 0.2069,
+        "rollDeg": -0.862,
+        "vfov": 9.817,
+        "zoom": 8.934906666156037,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.912724496632812,
+        "eyeY": 8.671
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "12af560e90749cf6289daf01457976081b0017c956745ef0c0b74854df7426e8",
+          "elevation": 6.758275503367187,
+          "absoluteEye": 8.671
+        },
+        {
+          "version": "after",
+          "sha256": "7d7e9c5f099be55d8106a27cf944d1f7d5803917d0eb05fc10b5905d15507cfd",
+          "elevation": 6.758275503367187,
+          "absoluteEye": 8.671
+        }
+      ]
+    }
+  }
+}

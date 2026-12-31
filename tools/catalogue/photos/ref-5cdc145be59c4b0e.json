@@ -1,0 +1,91 @@
+{
+  "id": "ref-5cdc145be59c4b0e",
+  "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/xfnrP-ePUKEGHkydjjNIuLF7Xu4/Brochure/%5B0%5D/pweNBWuwwkujitm2fGjfHw.pdf#page=1",
+  "aliases": [
+    "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/xfnrP-ePUKEGHkydjjNIuLF7Xu4/Brochure/%5B0%5D/pweNBWuwwkujitm2fGjfHw.pdf"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5aca3a690135d5c8f8f04a7cd4f941f8d74c4f3d9bb49077116b6012322b3394",
+  "width": 1150,
+  "height": 813,
+  "views": {
+    "streets-ac/ou04-blossom": {
+      "name": "Blossom Street corner, Nos 61–65 Norfolk Street",
+      "targets": [
+        "w134381467"
+      ],
+      "context": [
+        "w1188726879"
+      ],
+      "cameraBlock": "B517",
+      "fit": "estimated",
+      "note": "Page 1 of the Redmayne Arnold & Harris brochure for 63 Norfolk Street, 842 × 595 pt. Rendered as an intact 1150 × 813 PNG. The full-bleed photo is tiled in the PDF. The agency badge and caption over the foot of the photo are not street signs. Approximate height and pitch compensate for corrected verticals. No commercial use inferred.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1299.386,-83.469],
+        "view": [1297.0604889959397,-72.71762806103355],
+        "heading": 192.205,
+        "pitch": 0.15807,
+        "rollDeg": -0.738,
+        "vfov": 40.734,
+        "zoom": 2.0669230975762276,
+        "viewSize": [1150,813],
+        "eyeHeight": 2.0042629139423394,
+        "eyeY": 8.772
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1b3873727a10bc74662f7257284b382a0912c4bd5335bb255cc872fef6b924f1",
+          "elevation": 6.767737086057661,
+          "absoluteEye": 8.772
+        },
+        {
+          "version": "after",
+          "sha256": "04069a49c156d9497ec7d21518ab4f5b7c555512f105cc542ac809e9289ad424",
+          "elevation": 6.767737086057661,
+          "absoluteEye": 8.772
+        }
+      ]
+    },
+    "streets-ac/ou04-blossom-4x": {
+      "name": "Blossom Street corner, Nos 61–65 Norfolk Street · 4×",
+      "targets": [
+        "w134381467"
+      ],
+      "context": [
+        "w1188726879"
+      ],
+      "cameraBlock": "B517",
+      "status": "Zoom control",
+      "note": "Page 1 of the Redmayne Arnold & Harris brochure for 63 Norfolk Street, 842 × 595 pt. Rendered as an intact 1150 × 813 PNG. The full-bleed photo is tiled in the PDF. The agency badge and caption over the foot of the photo are not street signs. Approximate height and pitch compensate for corrected verticals. No commercial use inferred.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1299.386,-83.469],
+        "view": [1297.1282752157542,-72.70318935710816],
+        "heading": 191.844,
+        "pitch": 0.06428,
+        "rollDeg": -0.738,
+        "vfov": 10.605,
+        "zoom": 8.267611602821221,
+        "viewSize": [1150,813],
+        "eyeHeight": 2.0042629139423394,
+        "eyeY": 8.772
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2a380dc268b0de4cf8770f64f5a587e05fe4d231ece43aec2cfa17b0bddfe73f",
+          "elevation": 6.767737086057661,
+          "absoluteEye": 8.772
+        },
+        {
+          "version": "after",
+          "sha256": "7388e4465b09ba993d5bc1ee91dc495edbfeb10b63cdc4adcb0090f9d819777e",
+          "elevation": 6.767737086057661,
+          "absoluteEye": 8.772
+        }
+      ]
+    }
+  }
+}

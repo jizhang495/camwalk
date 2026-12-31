@@ -1,0 +1,83 @@
+{
+  "id": "ref-d92ae39da8b9f03f",
+  "url": "https://www.jbs.cam.ac.uk/wp-content/uploads/2020/08/2019-ccsi-reachely-casestudy-trumpington.pdf#page=5",
+  "photographer": "Dr Timur Alexandrov",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3b4924c89253c70ab409982668e51aabc7e4b54828a849648f51a7989974b22e",
+  "width": 1056,
+  "height": 457,
+  "views": {
+    "streets-z/trumpbake": {
+      "name": "The Bakehouse and east window of Trumpington Church",
+      "targets": [
+        "w150904765"
+      ],
+      "cameraBlock": "B808",
+      "fit": "estimated",
+      "note": "Published in 2019, PDF p. 5, centre photograph. Image 13 decoded to PNG at native resolution, for internal comparison only. Match the door, three divided lights, louvre, hip and chancel cross. The 14 March 2026 view along Grantchester Road confirms the projecting beam and patterned brick panels survive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-570.718,3326.78],
+        "view": [-576.127806826667,3336.3577862838],
+        "heading": 209.459,
+        "pitch": 0.11827,
+        "rollDeg": -0.56,
+        "vfov": 29.934,
+        "zoom": 2.870315016601848,
+        "viewSize": [1056,457],
+        "eyeHeight": 1.6912036924362202,
+        "eyeY": 12.662
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ffba08e8dd837ead4dad015e5573ad9f9760ee228cdd38539d13b29b5d6c0186",
+          "elevation": 10.97079630756378,
+          "absoluteEye": 12.662
+        },
+        {
+          "version": "after",
+          "sha256": "cf32a18a443b7f4bfd23fd2abd96db380083fc79ae2b0f1dfc40f0a5c14cbf10",
+          "elevation": 10.97079630756378,
+          "absoluteEye": 12.662
+        }
+      ]
+    },
+    "streets-z/trumpbake-4x": {
+      "name": "The Bakehouse and east window of Trumpington Church · 4×",
+      "targets": [
+        "w150904765"
+      ],
+      "cameraBlock": "B808",
+      "status": "Zoom control",
+      "note": "Published in 2019, PDF p. 5, centre photograph. Image 13 decoded to PNG at native resolution, for internal comparison only. Match the door, three divided lights, louvre, hip and chancel cross. The 14 March 2026 view along Grantchester Road confirms the projecting beam and patterned brick panels survive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-570.718,3326.78],
+        "view": [-573.2672269384357,3337.4805346603034],
+        "heading": 193.4,
+        "pitch": 0.032,
+        "rollDeg": -0.56,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1056,457],
+        "eyeHeight": 1.6912036924362202,
+        "eyeY": 12.662
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "254a9849c4be39aa5fbdeec081b38706e80203898e47d6b22057764c1a7b4158",
+          "elevation": 10.97079630756378,
+          "absoluteEye": 12.662
+        },
+        {
+          "version": "after",
+          "sha256": "ca798f3b32a742f75809b432c64e089b35d003158e15d8c4c0d527503c4381ab",
+          "elevation": 10.97079630756378,
+          "absoluteEye": 12.662
+        }
+      ]
+    }
+  }
+}

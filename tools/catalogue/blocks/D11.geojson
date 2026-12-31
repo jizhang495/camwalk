@@ -157,7 +157,7 @@
     "type": "Feature",
     "id": "B013",
     "properties": {
-      "photoViews": ["ref-1f61bcc9068ea644#streets-u/opastro","ref-c947c6f6724a5ea6#streets-u/opadel"],
+      "photoViews": ["geograph-5377176#streets-ad-details/orchardtravelodge-west","geograph-6659019#streets-ad-details/orchardtravelodge","geograph-6659019#streets-ad-details/orchardtravelodge-4x","ref-06fb2c26c8b6d36e#streets-y/opmuga","ref-1f61bcc9068ea644#streets-u/opastro","ref-44545e33ba26165a#streets-ab/opplay","ref-a5452aa323ac0391#streets-y/opskate","ref-bad21e8d2606693c#streets-ae/opschool","ref-c947c6f6724a5ea6#streets-u/opadel","ref-e008a6b647e69147#streets-ae/opbank"],
       "name": "Cranesbill Close · Ring Fort Road",
       "category": "residential",
       "description": "The homes around Cranesbill Close and Ring Fort Road are grouped separately from Orchard Park Community Primary School.",
@@ -352,6 +352,7 @@
     "type": "Feature",
     "id": "B013-S1",
     "properties": {
+      "photoViews": ["ref-bad21e8d2606693c#streets-ae/opschool","ref-e008a6b647e69147#streets-ae/opbank"],
       "name": "Orchard Park Community Primary School",
       "category": "school",
       "description": "The mapped school grounds on Ring Fort Road form a separate site.",
@@ -1842,6 +1843,7 @@
     "type": "Feature",
     "id": "B038",
     "properties": {
+      "photoViews": ["geograph-7578171#streets-y/orchardhall","geograph-7578171#streets-y/orchardhall-4x"],
       "name": "Sweetpea Way · Aster Way",
       "category": "residential",
       "buildings": {
@@ -4277,6 +4279,7 @@
     "type": "Feature",
     "id": "B102",
     "properties": {
+      "photoViews": ["ref-988fa492f19f76f5#streets-y/goldenhind","ref-988fa492f19f76f5#streets-y/goldenhind-4x","ref-dfbc2a54b3c9e5b4#streets-y/pianoforte","ref-dfbc2a54b3c9e5b4#streets-y/pianoforte-4x"],
       "name": "Kings Hedges Road · Milton Road",
       "category": "residential",
       "buildings": {
@@ -6287,6 +6290,7 @@
     "type": "Feature",
     "id": "B184",
     "properties": {
+      "photoViews": ["ref-37ef112dee232d66#streets-ae/arbury-baptist","ref-37ef112dee232d66#streets-ae/arbury-baptist-4x","ref-b8e834ae3f0884b2#streets-ad/hickorys-front","ref-c7bf63450a3abd8f#streets-ad/hickorys","ref-c7bf63450a3abd8f#streets-ad/hickorys-4x"],
       "name": "Woodhead Drive and Arbury Road",
       "category": "residential",
       "description": "Houses around Woodhead Drive, College Fields and Hawkins Road extend towards Arbury Road and its local services.",
@@ -7228,6 +7232,7 @@
     "type": "Feature",
     "id": "B184-S2",
     "properties": {
+      "photoViews": ["geograph-6544242#streets-aa/arburygurdwara","geograph-6544242#streets-aa/arburygurdwara-4x"],
       "name": "North Cambridge Academy",
       "category": "school",
       "description": "North Cambridge Academy and its grounds on Arbury Road form a separate school site.",

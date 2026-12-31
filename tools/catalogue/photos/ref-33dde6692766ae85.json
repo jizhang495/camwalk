@@ -1,0 +1,47 @@
+{
+  "id": "ref-33dde6692766ae85",
+  "url": "https://www.onthemarket.com/details/14257016/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/14257016/1537050581/image-0-1024x1024.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a0b6957298c5a68f39630e30cc1124b3906aa54ad24e2900c795297bedb851e3",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ad-details/ou04-norfolk-yard": {
+      "name": "No. 53, service lane and Norfolk House",
+      "targets": [
+        "w134381467"
+      ],
+      "role": "support",
+      "context": [
+        "w134383283"
+      ],
+      "cameraBlock": "B543",
+      "status": "Supplementary view",
+      "note": "Rental listing showing the darker door, gate, green sash frames and stepped gable behind. Keep the service lane open.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1264.898,-83.371],
+        "view": [1268.5024761394561,-72.97832220454752],
+        "heading": 160.872,
+        "pitch": 0.17128,
+        "rollDeg": 1.605,
+        "vfov": 67.148,
+        "zoom": 1.1560577537601884,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.7455917433798298,
+        "eyeY": 8.48
+      },
+      "captures": [
+        {
+          "version": "after",
+          "sha256": "5958a5973871122849419ff206e157d2bd84dd6e610c28f9ae32b91e674b26d8",
+          "elevation": 6.734408256620171,
+          "absoluteEye": 8.48
+        }
+      ]
+    }
+  }
+}

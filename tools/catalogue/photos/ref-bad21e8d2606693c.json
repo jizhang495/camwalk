@@ -1,0 +1,51 @@
+{
+  "id": "ref-bad21e8d2606693c",
+  "url": "https://camnews.co.uk/orchard-park-primary-special-measures/",
+  "aliases": [
+    "https://camnews.co.uk/img/orchard-park-primary-special-measures.webp",
+    "https://commons.wikimedia.org/wiki/File:Cambridge_Orchard_Park_primary_school.jpg"
+  ],
+  "photographer": "Cmglee",
+  "licence": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "licenceName": "CC BY-SA 3.0",
+  "sha256": "86d205088d25a24272943b9c3807e1abefd44a8f2f9b721abc8c892f5ee234e4",
+  "width": 1400,
+  "height": 933,
+  "views": {
+    "streets-ae/opschool": {
+      "name": "Ring Fort Road · Orchard Park Community Primary School",
+      "targets": [
+        "w8066472"
+      ],
+      "cameraBlock": "B013",
+      "fit": "historical",
+      "note": "Public view from footway w206293319 towards the eastern classroom bays. Resized and cropped image from https://camnews.co.uk/img/orchard-park-primary-special-measures.webp (original Cambridge Orchard Park primary school.jpg by Cmglee). Lens and camera estimated from the upper hall and green classroom bay. Undated, likely before the 2013 addition. The current outline, EA returns and 2013 extension supersede the former short end wall.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-66.895,-3307.356],
+        "view": [-77.21576903500653,-3303.5505136281877],
+        "heading": 249.76,
+        "pitch": -0.01587,
+        "vfov": 35.534,
+        "zoom": 2.394681506679472,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.7199713369607945,
+        "eyeY": 8.999
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cccfebdb5cd8f08c6fc1dee92cc0ee0c13ed45f891d049e9298b484b1a2544c1",
+          "elevation": 7.279028663039206,
+          "absoluteEye": 8.999
+        },
+        {
+          "version": "after",
+          "sha256": "bbc866622a6a1e6d90faecc5ad59d7ecfd01ad77264c388991e38eb147f74c68",
+          "elevation": 7.279028663039206,
+          "absoluteEye": 8.999
+        }
+      ]
+    }
+  }
+}

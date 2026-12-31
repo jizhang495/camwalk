@@ -1,0 +1,95 @@
+{
+  "id": "geograph-6590356",
+  "url": "https://www.geograph.org.uk/photo/6590356",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Fen_Ditton_Church_Hall_-_geograph.org.uk_-_6590356.jpg"
+  ],
+  "photographer": "John Sutton",
+  "date": "2020-09-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "6dc24fbfd760b4f3d8f4904894e344dc0fcfaf97283191d7d99a00706d6dcaec",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Fen_Ditton_Church_Hall_-_geograph.org.uk_-_6590356.jpg",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-z/ditton-village-hall": {
+      "name": "Fen Ditton Village Hall from Church Street",
+      "targets": [
+        "w211713419"
+      ],
+      "context": [
+        "w3702285",
+        "w211713404",
+        "w211724199"
+      ],
+      "cameraBlock": "B237",
+      "fit": "estimated",
+      "note": "Church Street looking towards the gabled entrance and the Old Rectory beyond. Match the four red arches, frosted lower lights, planted gravel forecourt and projecting porch. Position estimated from the roofline and two front corners. The published camera location is approximate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3539.014,-2053.143],
+        "view": [3530.3611512762086,-2046.351224903372],
+        "heading": 231.871,
+        "pitch": 0.084,
+        "vfov": 46.139,
+        "zoom": 1.8016298844839496,
+        "viewSize": [1280,852],
+        "eyeHeight": 1.62,
+        "eyeY": 8.748246988713742
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "751e3a09caf48362df6d37ebd9ce2665909d5d88abb8db6531e860d9e1f151d2",
+          "elevation": 7.128246988713742
+        },
+        {
+          "version": "after",
+          "sha256": "ffe286f692ce87b8533e58836332f182688e147ac2d8c8c9083a7232571b9159",
+          "elevation": 7.128246988713743,
+          "absoluteEye": 8.748246988713742
+        }
+      ]
+    },
+    "streets-z/ditton-village-hall-4x": {
+      "name": "Fen Ditton Village Hall, inscription and window arches · 4×",
+      "targets": [
+        "w211713419"
+      ],
+      "context": [
+        "w3702285",
+        "w211713404",
+        "w211724199"
+      ],
+      "cameraBlock": "B237",
+      "status": "Zoom control",
+      "note": "Same site, sightline centred on the foundation stone between the middle two windows. Compare the red segmental heads, brick finish and transoms.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3539.014,-2053.143],
+        "view": [3530.3622182324916,-2046.3498658008687],
+        "heading": 231.862,
+        "pitch": 0.026,
+        "vfov": 12.156,
+        "zoom": 7.206245457796889,
+        "viewSize": [1280,852],
+        "eyeHeight": 1.62,
+        "eyeY": 8.748246988713742
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "89f414ca214f1cdf2d2a246374a56528bf64f795487f2ec09e957b72b9d718be",
+          "elevation": 7.128246988713742
+        },
+        {
+          "version": "after",
+          "sha256": "8768c2934dcc2ced9847df7827cf428f5989a91bfbeefca873d99c111128d985",
+          "elevation": 7.128246988713743,
+          "absoluteEye": 8.748246988713742
+        }
+      ]
+    }
+  }
+}

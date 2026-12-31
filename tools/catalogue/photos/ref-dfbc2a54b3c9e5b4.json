@@ -1,0 +1,81 @@
+{
+  "id": "ref-dfbc2a54b3c9e5b4",
+  "url": "https://cambridgepianos.co.uk/wp-content/uploads/2025/10/Cambridge-Piano-Showroom-v2.jpg",
+  "aliases": [
+    "https://cambridgepianos.co.uk/contact-us/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "238067726195b9c30d0b08c5f96821901b6577c18510490432b304531a689c94",
+  "width": 692,
+  "height": 388,
+  "views": {
+    "streets-y/pianoforte": {
+      "name": "Cambridge Pianoforte Centre, 10–12 Kings Hedges Road",
+      "targets": [
+        "w127965053"
+      ],
+      "cameraBlock": "B102",
+      "fit": "estimated",
+      "note": "Operator contact page, October 2025 image path still displayed December 2026. No capture date. Looking northeast across the forecourt along the centre of the 13.86 m wall. Vertical lines appear corrected. Estimated lens and position in Kings Hedges Road, w4604189.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1853.58,-2672.95],
+        "view": [1861.5153749624512,-2680.5677309092207],
+        "heading": 46.17,
+        "pitch": 0.0986,
+        "vfov": 29.57,
+        "zoom": 2.907297726160519,
+        "viewSize": [1280,718],
+        "eyeHeight": 1.62,
+        "eyeY": 6.457842483520507
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a7f3b294ce59c39f27f4589415f37b9975617c1cc2d6be15eabc3655887b9384",
+          "elevation": 4.8378424835205065
+        },
+        {
+          "version": "after",
+          "sha256": "b1dbc82b5e98f722acb468e6d05b6530419eb5508cdb252162256bb5cccc3828",
+          "elevation": 4.8378424835205065,
+          "absoluteEye": 6.457842483520507
+        }
+      ]
+    },
+    "streets-y/pianoforte-4x": {
+      "name": "Cambridge Pianoforte Centre, 10–12 Kings Hedges Road · 4×",
+      "targets": [
+        "w127965053"
+      ],
+      "cameraBlock": "B102",
+      "status": "Zoom control",
+      "note": "Same estimated station. Check glazing, frontage lettering, piano forms and shop door in the current operator photograph. The 2025 file path provides context, actual exposure date unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1853.58,-2672.95],
+        "view": [1861.5153749624512,-2680.5677309092207],
+        "heading": 46.17,
+        "pitch": 0.0575,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,718],
+        "eyeHeight": 1.62,
+        "eyeY": 6.457842483520507
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f38465dab94c089215f08aa22afcb8a75625cad3e1c36bf978d6cba67f53aed6",
+          "elevation": 4.8378424835205065
+        },
+        {
+          "version": "after",
+          "sha256": "7f429fc9e88b9c757ae5bc0007974dd06640a3e346f561bd1c838aed2cac873b",
+          "elevation": 4.8378424835205065,
+          "absoluteEye": 6.457842483520507
+        }
+      ]
+    }
+  }
+}

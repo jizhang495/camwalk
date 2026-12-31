@@ -1,0 +1,49 @@
+{
+  "id": "ref-437738171bda29e6",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/0005/P5301024.html",
+  "date": "2000-05-30",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "91e149383c9954e23138d1f9d8c5773ab127e8d19300dfa0bdb2a49387e9b744",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-ab/goodshepherd-door": {
+      "name": "Good Shepherd, west window and oak doors",
+      "targets": [
+        "w136405618",
+        "w136405611"
+      ],
+      "role": "support",
+      "cameraBlock": "B245",
+      "status": "Supplementary view",
+      "note": "Use the May 2000 entrance detail only where the later study still shows the same fabric.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [584.7209078282813,-2390.432208434443],
+        "view": [595.3310863291019,-2387.5297763196945],
+        "heading": 105.29907423647506,
+        "pitch": 0.23778711636287433,
+        "rollDeg": -0.8074713964175153,
+        "vfov": 37.90772986130847,
+        "zoom": 2.2343221992429285,
+        "viewSize": [800,600],
+        "eyeHeight": 1.6199980974197388,
+        "eyeY": 8.880301801676989
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "69c876b06be30457cb60f672a0db4d6f5ce96b4932fb89d23690603026694415",
+          "elevation": 7.26030370425725,
+          "absoluteEye": 8.880301801676989
+        },
+        {
+          "version": "after",
+          "sha256": "4f19e25356a1fd28fc676d28a8b1584c8bda59c5e13356dc2dcb1d691ec754d7",
+          "elevation": 7.26030370425725,
+          "absoluteEye": 8.880301801676989
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "id": "ref-6c50544fe6f719a5",
+  "url": "https://www.theedkins.co.uk/jo/walks/listed/trgrant10.jpg",
+  "aliases": [
+    "https://www.theedkins.co.uk/jo/walks/listed/trump.htm"
+  ],
+  "photographer": "Jo Edkins",
+  "date": "2019-04-18",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2b8bb04a9d0bb32ce63d6b06c036eb88b90cae1fe10f9cd0032f305ac5f718ab",
+  "width": 2048,
+  "height": 1536,
+  "views": {
+    "streets-ae/grant10": {
+      "name": "Mansards and carriage arch at 10–14 Grantchester Road",
+      "targets": [
+        "w150902641"
+      ],
+      "cameraBlock": "B822",
+      "fit": "estimated",
+      "note": "EXIF 18 April 2019. Fit both eaves, east chimney and four dormers in the stepped slate roof. The 2026 John Sutton view confirms the western corner and dark green trim. Omit temporary signs. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-556.585,3335.984],
+        "view": [-561.2527583031834,3326.023476297751],
+        "heading": 334.891,
+        "pitch": 0.14846,
+        "rollDeg": -0.309,
+        "vfov": 48.586,
+        "zoom": 1.699994634769164,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.765819733977315,
+        "eyeY": 12.641
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "83f44e3abc6cd4ee441f6e92d1ddbaea184989a3918288e5e1c89a6cd1004d62",
+          "elevation": 10.875180266022685,
+          "absoluteEye": 12.641
+        },
+        {
+          "version": "after",
+          "sha256": "999d5961add0f61c35b57a351aee4ca6e71e612a8aebdd3b622d29ebd70471df",
+          "elevation": 10.875180266022685,
+          "absoluteEye": 12.641
+        }
+      ]
+    },
+    "streets-ae/grant10-4x": {
+      "name": "Mansards and carriage arch at 10–14 Grantchester Road · 4×",
+      "targets": [
+        "w150902641"
+      ],
+      "cameraBlock": "B822",
+      "status": "Zoom control",
+      "note": "EXIF 18 April 2019. Fit both eaves, east chimney and four dormers in the stepped slate roof. The 2026 John Sutton view confirms the western corner and dark green trim. Omit temporary signs. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-556.585,3335.984],
+        "view": [-562.2057586912415,3326.5284687227618],
+        "heading": 329.271,
+        "pitch": 0.09528,
+        "rollDeg": -0.309,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.765819733977315,
+        "eyeY": 12.641
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "50fd3215f97c884c1a3b1d56a16d04149cd09d804ba7b4348fdaf67b513a4a0e",
+          "elevation": 10.875180266022685,
+          "absoluteEye": 12.641
+        },
+        {
+          "version": "after",
+          "sha256": "4957eb9397fde3c1b1c75616220e660294a6a2b6c4459147f8c00d3c897ed5f3",
+          "elevation": 10.875180266022685,
+          "absoluteEye": 12.641
+        }
+      ]
+    }
+  }
+}

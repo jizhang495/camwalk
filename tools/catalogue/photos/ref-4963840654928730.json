@@ -1,0 +1,82 @@
+{
+  "id": "ref-4963840654928730",
+  "url": "https://trumpington.church/wp-content/uploads/2025/12/Trumpington-Parish-Profile-Dec-2025-for-screens.pdf#page=8",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "828dd4c918cb78082bd285adcc372234265dfaebc8edaa93f22c5eedc97d3022",
+  "width": 419,
+  "height": 332,
+  "views": {
+    "streets-z/trumpbake-parish": {
+      "name": "The Bakehouse from Grantchester Road, parish profile",
+      "targets": [
+        "w150904765"
+      ],
+      "cameraBlock": "B822",
+      "fit": "estimated",
+      "note": "Profile published 9 December 2025, PDF page 8, left-hand page 14, middle photograph. Original embedded JPEG 2375. Fit the door, paired left lights, three-panel oak and brick screen, projecting fascia, roof louvre and hip. March 2026 Geograph view confirms the churchyard end. Private visual comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-574.843,3331.763],
+        "view": [-571.1673243374813,3342.1307098929306],
+        "heading": 160.479,
+        "pitch": 0.04491,
+        "rollDeg": 0.133,
+        "vfov": 47.573,
+        "zoom": 1.740873983319726,
+        "viewSize": [419,332],
+        "eyeHeight": 1.5120083553791108,
+        "eyeY": 12.569
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2d0b83a67ef4d1d671b8df52952d29c1e35f873b8c55fc5653e1ac49135c4393",
+          "elevation": 11.05699164462089,
+          "absoluteEye": 12.569
+        },
+        {
+          "version": "after",
+          "sha256": "70356e8be1ecefa8eddbf1dd75e62d0650853f92d7f3c7de29b780f95158b363",
+          "elevation": 11.05699164462089,
+          "absoluteEye": 12.569
+        }
+      ]
+    },
+    "streets-z/trumpbake-parish-4x": {
+      "name": "The Bakehouse from Grantchester Road, parish profile · 4×",
+      "targets": [
+        "w150904765"
+      ],
+      "cameraBlock": "B822",
+      "status": "Zoom control",
+      "note": "Profile published 9 December 2025, PDF page 8, left-hand page 14, middle photograph. Original embedded JPEG 2375. Fit the door, paired left lights, three-panel oak and brick screen, projecting fascia, roof louvre and hip. March 2026 Geograph view confirms the churchyard end. Private visual comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-574.843,3331.763],
+        "view": [-571.6636502336107,3342.2935144728526],
+        "heading": 163.2,
+        "pitch": 0.0181,
+        "rollDeg": 0.133,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [419,332],
+        "eyeHeight": 1.5120083553791108,
+        "eyeY": 12.569
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3f6f4e56d7cca67fa57731b842310b2988c1c23cb2f9b41a1f6d3f6e3668c578",
+          "elevation": 11.05699164462089,
+          "absoluteEye": 12.569
+        },
+        {
+          "version": "after",
+          "sha256": "e2955c1a770f78f9a77beb2bc8493f01269e7200e087973b9e8c014138ee2263",
+          "elevation": 11.05699164462089,
+          "absoluteEye": 12.569
+        }
+      ]
+    }
+  }
+}

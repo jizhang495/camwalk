@@ -1,0 +1,51 @@
+{
+  "id": "geograph-6071595",
+  "url": "https://www.geograph.org.uk/photo/6071595",
+  "aliases": [
+    "https://s0.geograph.org.uk/geophotos/06/07/15/6071595_688bc0f0_original.jpg?sign=1564076ef7"
+  ],
+  "photographer": "John Sutton",
+  "date": "2019-02-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "0c0985defab5e8f40998fa91d993c2eddfcbd2a39e9759032f5b722a2ef0852e",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-aa/dragoncommon": {
+      "name": "Boathouse and Green Dragon Bridge from Stourbridge Common",
+      "targets": [
+        "w135979404",
+        "w4008103"
+      ],
+      "cameraBlock": "B321",
+      "fit": "estimated",
+      "note": "View north from the grass between path and bank, fitted to the gable, waterline, arch crown and northern abutment. Winter foliage, moored vessels and the opposite shoreline differ.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1930.55,-1435.26],
+        "view": [1929.8537477599607,-1446.2379430139822],
+        "heading": 356.371,
+        "pitch": 0.00068,
+        "vfov": 50.764,
+        "zoom": 1.6172979795779683,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.62,
+        "eyeY": 2.496341252960269
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "94874379959b0b570261cc74a8f1c40eb95c0ef364ab97b05edca67ffe7825c4",
+          "elevation": 0.8763412529602688
+        },
+        {
+          "version": "after",
+          "sha256": "5f4b2fe86baaaef759efe62371c9f6f2d7acc2c9175207f6964935f429564969",
+          "elevation": 0.8763412529602688,
+          "absoluteEye": 2.496341252960269
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "id": "geograph-5223120",
+  "url": "https://www.geograph.org.uk/photo/5223120",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Blackhall_Rd_-_geograph.org.uk_-_5223120.jpg"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2016-06-18",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "0f0e48a79aecf0e4da74f770256c6b6993f465e8f334477b3001a489dd194a0f",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/1/17/Blackhall_Rd_-_geograph.org.uk_-_5223120.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-x/blackhall-birches": {
+      "name": "Blackhall Road · turn from Histon Road",
+      "targets": [
+        "w4076128"
+      ],
+      "context": [
+        "w1551797608",
+        "w971155028",
+        "w176167312",
+        "w170091677"
+      ],
+      "cameraBlock": "B071",
+      "fit": "historical",
+      "note": "Elevated view from Histon Road. Use the enduring bend, footpath and tree line. Estimate eye height from the crossing. The open field at the far end predates Franklin Gardens. Keep the newer cycle link and current junction.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-398.98,-2825.95],
+        "view": [-409.97035113108745,-2826.410632191021],
+        "heading": 272.4,
+        "pitch": -0.06231,
+        "vfov": 46.17,
+        "zoom": 1.8002788083957377,
+        "viewSize": [1280,852],
+        "eyeHeight": 3.480660708248614,
+        "eyeY": 11.04
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "076d4887b36cb8918fde2ac585a2d72bfd551643332cb7ce44c66fbb7e311c49",
+          "elevation": 7.559339291751385,
+          "absoluteEye": 11.04
+        },
+        {
+          "version": "after",
+          "sha256": "33de74c7353153eb5632796d7b3b44d341de9413ddcb988464e0747a52bbe4a8",
+          "elevation": 7.559339291751385,
+          "absoluteEye": 11.04
+        }
+      ]
+    },
+    "streets-x/blackhall-birches-4x": {
+      "name": "Blackhall Road · grass verge and birches · 4×",
+      "targets": [
+        "w4076128"
+      ],
+      "context": [
+        "w1551797608",
+        "w971155028",
+        "w176167312",
+        "w170091677"
+      ],
+      "cameraBlock": "B071",
+      "status": "Zoom control",
+      "note": "Same elevated camera. Check the grass verge and birches along the left footpath.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-398.98,-2825.95],
+        "view": [-409.9639033735883,-2825.355133057167],
+        "heading": 266.9,
+        "pitch": -0.012,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,852],
+        "eyeHeight": 3.480660708248614,
+        "eyeY": 11.04
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5d6b96d79312fa4ebefde5ca1bb06096c49ea8fb16ae549ec50e06ca872e0d42",
+          "elevation": 7.559339291751385,
+          "absoluteEye": 11.04
+        },
+        {
+          "version": "after",
+          "sha256": "e1f2c032b9066623f649f24c897d8a6b640e3a344d8190fe7d8b563b87773805",
+          "elevation": 7.559339291751385,
+          "absoluteEye": 11.04
+        }
+      ]
+    }
+  }
+}

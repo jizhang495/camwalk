@@ -1,0 +1,87 @@
+{
+  "id": "ref-664ba80ffd7586d4",
+  "url": "https://www.theedkins.co.uk/jo/walks/listed/trgrant20.jpg",
+  "aliases": [
+    "https://www.theedkins.co.uk/jo/walks/listed/trump.htm"
+  ],
+  "photographer": "Jo Edkins",
+  "date": "2019-04-18",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b6f24d69d2f7cfa07ea23ae6c6b84805e32e42dd553e2edf9205a51f14b2c4c0",
+  "width": 2048,
+  "height": 1536,
+  "views": {
+    "streets-ae/grant20": {
+      "name": "West gable of 20–22 Grantchester Road",
+      "targets": [
+        "w150904756"
+      ],
+      "cameraBlock": "B822",
+      "fit": "estimated",
+      "note": "EXIF 18 April 2019. Fit the dark base, west ridge point, three tiled dormers and short east end. The eastern gable is also visible in John Sutton’s 14 March 2026 view towards the church. One private house. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-619.81,3311.706],
+        "view": [-609.1622049392977,3308.944757463517],
+        "heading": 75.462,
+        "pitch": 0.14299,
+        "rollDeg": 0.079,
+        "vfov": 47.271,
+        "zoom": 1.7533800259047474,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.2860711593627911,
+        "eyeY": 12.666
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7af062eeca8835ccad4a5c8c38a2c1040ee8c0dd6cd57b72a9bbdba19d0dd68f",
+          "elevation": 11.37992884063721,
+          "absoluteEye": 12.666
+        },
+        {
+          "version": "after",
+          "sha256": "0e31d522cf79058d04958ad6fafc3d3eeba61d9ca6986dda15c4911587b38c97",
+          "elevation": 11.37992884063721,
+          "absoluteEye": 12.666
+        }
+      ]
+    },
+    "streets-ae/grant20-4x": {
+      "name": "West gable of 20–22 Grantchester Road · 4×",
+      "targets": [
+        "w150904756"
+      ],
+      "cameraBlock": "B822",
+      "status": "Zoom control",
+      "note": "EXIF 18 April 2019. Fit the dark base, west ridge point, three tiled dormers and short east end. The eastern gable is also visible in John Sutton’s 14 March 2026 view towards the church. One private house. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-619.81,3311.706],
+        "view": [-608.9370032176176,3310.0392843762947],
+        "heading": 81.285,
+        "pitch": 0.09382,
+        "rollDeg": 0.079,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.2860711593627911,
+        "eyeY": 12.666
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "27435a4b5484f2e257d150e79bc8b01e8fe38a192f46188a27815e9752dc1b3b",
+          "elevation": 11.37992884063721,
+          "absoluteEye": 12.666
+        },
+        {
+          "version": "after",
+          "sha256": "491ae693fa72b748377006f1b61d5b015e6f45bc0284559f224ac748215ac9ea",
+          "elevation": 11.37992884063721,
+          "absoluteEye": 12.666
+        }
+      ]
+    }
+  }
+}

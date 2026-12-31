@@ -1,0 +1,83 @@
+{
+  "id": "ref-390a22d20cf9bcb3",
+  "url": "https://www.kings.cam.ac.uk/study/graduate-study/graduate-accommodation",
+  "aliases": [
+    "https://www.maxfordham.com/projects/stephen-taylor-court",
+    "https://cdn.maxfordham.com/uploads/images/_transforms/Projects/J6414-Croft-Gardens-Stephen-Taylor-Court/_gallery_xs/13610/J6414_N32_high-James-Newton-2018.webp?v=1760988122"
+  ],
+  "photographer": "James Newton",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6fda44b8511062f9da25ecfad295ffa76734f717c43908d21ec6ed82b404d0ae",
+  "width": 3240,
+  "height": 2160,
+  "views": {
+    "streets-aa/croft-adkins": {
+      "name": "Adkins Building from the west court path",
+      "targets": [
+        "w997797829"
+      ],
+      "cameraBlock": "B685",
+      "fit": "estimated",
+      "note": "Current King's College graduate accommodation gallery, STUDY 2025. The long southern crescent has seven stepped parapets and two entrances along the planted garden edge. Date of exposure unknown. Max Fordham gallery image N32 credits James Newton. The capture date remains unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-827.853,854.938],
+        "view": [-819.0860661991521,861.5818597013747],
+        "heading": 127.156,
+        "pitch": 0.04333,
+        "vfov": 33.485,
+        "zoom": 2.5507582971727265,
+        "viewSize": [900,600],
+        "eyeHeight": 1.62,
+        "eyeY": 6.754945371866225
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d6128cbe5ff414540a53bdde7cbb90f95e0bda05497f1d510c4022267cdbf44d",
+          "elevation": 5.134945371866225
+        },
+        {
+          "version": "after",
+          "sha256": "369dc5e01e9b535cfb92ff3bb423e72be719cac9007744dacf2a262e1982ce5f",
+          "elevation": 5.134945371866225,
+          "absoluteEye": 6.754945371866225
+        }
+      ]
+    },
+    "streets-aa/croft-adkins-4x": {
+      "name": "Adkins Building from the west court path · 4×",
+      "targets": [
+        "w997797829"
+      ],
+      "cameraBlock": "B685",
+      "status": "Zoom control",
+      "note": "Current King's College graduate accommodation gallery, STUDY 2025. The long southern crescent has seven stepped parapets and two entrances along the planted garden edge. Date of exposure unknown. Max Fordham gallery image N32 credits James Newton. The capture date remains unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-827.853,854.938],
+        "view": [-819.223435471602,861.7593353568209],
+        "heading": 128.325,
+        "pitch": 0.09993,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [900,600],
+        "eyeHeight": 1.62,
+        "eyeY": 6.754945371866225
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b4053ccab655a505eb9571322369e7d3b2533a3ee3db296b2dfea09bb2d2f8a8",
+          "elevation": 5.134945371866225
+        },
+        {
+          "version": "after",
+          "sha256": "a84f5b40991cb3b4df7437d1a9216de793030224111ef9a45d79374a1a4a4a3e",
+          "elevation": 5.134945371866225,
+          "absoluteEye": 6.754945371866225
+        }
+      ]
+    }
+  }
+}

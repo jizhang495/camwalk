@@ -1,0 +1,132 @@
+{
+  "id": "commons-140152756",
+  "url": "https://commons.wikimedia.org/wiki/File:Newnham,_Hardwick_Street_-_geograph.org.uk_-_5681769.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5681769"
+  ],
+  "page": 140152756,
+  "photographer": "John Sutton",
+  "date": "2018-02-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "40a942ef7c389d96a6d0e5189cde1a93620e5ed793ff877622244b96ed516ad9",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/4/4e/Newnham%2C_Hardwick_Street_-_geograph.org.uk_-_5681769.jpg",
+  "width": 1024,
+  "height": 819,
+  "views": {
+    "streets-ab/newnham-east-corner": {
+      "name": "Hardwick Street looking south from Newnham Croft Street",
+      "targets": [
+        "w174759673"
+      ],
+      "cameraBlock": "B688",
+      "fit": "estimated",
+      "note": "Fit the cream north end and stepped eaves on the left. The street surface and two cars halfway down the street are not controls.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-582.94,881.78],
+        "view": [-585.7042716017384,892.4270090876181],
+        "heading": 194.5543,
+        "pitch": 0.00312,
+        "vfov": 48.751,
+        "zoom": 1.6934874378852693,
+        "viewSize": [1024,819],
+        "eyeHeight": 1.62,
+        "eyeY": 6.301178495883944
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c07a521cd511e548fbabba98dc0c8b61e08b71ea714a76bc0e30413ae326c419",
+          "elevation": 4.681178495883944
+        },
+        {
+          "version": "after",
+          "sha256": "34b7e6c7888f864f1cb354005c71af6863cc46c99938dec4c981a6e3dc86b177",
+          "elevation": 4.681178495883944,
+          "absoluteEye": 6.301178495883944
+        }
+      ]
+    },
+    "streets-ab/newnham-east-corner-4x": {
+      "name": "Hardwick Street looking south from Newnham Croft Street · 4×",
+      "targets": [
+        "w174759673"
+      ],
+      "cameraBlock": "B688",
+      "status": "Zoom control",
+      "note": "Fit the cream north end and stepped eaves on the left. The street surface and two cars halfway down the street are not controls.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-582.94,881.78],
+        "view": [-582.4582687114053,892.7694465268087],
+        "heading": 177.49,
+        "pitch": 0.101,
+        "vfov": 21.7185,
+        "zoom": 3.9999915497230534,
+        "viewSize": [1024,819],
+        "eyeHeight": 1.62,
+        "eyeY": 6.301178495883944
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "dcace35a3a80639f19bfabd63d8bcd6bc150e3ab8836cd0c34ddcb256b0e13d3",
+          "elevation": 4.681178495883944
+        },
+        {
+          "version": "after",
+          "sha256": "86cd62f3e09f930c805ee33854ea121806a1048de5793b698c58f63b3dade8df",
+          "elevation": 4.681178495883944,
+          "absoluteEye": 6.301178495883944
+        }
+      ]
+    },
+    "streets-ad/newnham-west-gault-4x": {
+      "name": "Gault bays opposite the Newnham Croft Street junction · 4×",
+      "targets": [
+        "w174752188",
+        "w174752215",
+        "w174752189",
+        "w174752187"
+      ],
+      "cameraBlock": "B688",
+      "status": "Zoom control",
+      "note": "Same station as newnham-east-corner, checking the adjoining gault and white bays and southern detached homes. Confirm the apricot step and pale bays against Geograph 7937199.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          -582.94,
+          881.78
+        ],
+        "view": [
+          -587.7982869191379,
+          891.6489942857078
+        ],
+        "heading": 206.21,
+        "pitch": 0.081,
+        "vfov": 21.7185,
+        "zoom": 3.9999915497230534,
+        "viewSize": [
+          1024,
+          819
+        ],
+        "eyeHeight": 1.62,
+        "eyeY": 6.301178495883944
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2812d47444df5936fb09c0d4afcfe9903ee73b54b1d91f6cb19663a925d0998d",
+          "elevation": 4.681178495883944
+        },
+        {
+          "version": "after",
+          "sha256": "15243577d5246282f1d2fc991eb7ff16e2d3238a7be3323b66af3fcffcbb0311",
+          "elevation": 4.681178495883944,
+          "absoluteEye": 6.301178495883944
+        }
+      ]
+    }
+  }
+}

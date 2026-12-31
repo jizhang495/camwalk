@@ -4356,6 +4356,7 @@
     "type": "Feature",
     "id": "B271",
     "properties": {
+      "photoViews": ["geograph-4825742#streets-ae/milton-floral","geograph-4825742#streets-ae/milton-floral-4x","geograph-6835258#streets-ae/milton-viking","geograph-6835258#streets-ae/milton-viking-4x","geograph-6835259#streets-ae/milton-wilco","geograph-6835259#streets-ae/milton-wilco-4x"],
       "name": "Oak Tree Avenue & Maple Close",
       "category": "residential",
       "description": "Terraced rows are common around Oak Tree Avenue. Median house footprints range from 44 to 55 m² across the original blocks.",
@@ -4936,7 +4937,7 @@
     "type": "Feature",
     "id": "B296",
     "properties": {
-      "photoViews": ["geograph-7658883#streets-u/greendragon-water"],
+      "photoViews": ["geograph-7658882#streets-ae/waterstreet","geograph-7658882#streets-ae/waterstreet-4x","geograph-7658883#streets-u/greendragon-water","ref-fa61737994b7f00d#streets-ae/waterstreet-porch","ref-fa61737994b7f00d#streets-ae/waterstreet-porch-4x"],
       "name": "Water Street · Water Street (cycleway to towpath)",
       "category": "residential",
       "buildings": {
@@ -5007,7 +5008,7 @@
     "type": "Feature",
     "id": "B298",
     "properties": {
-      "photoViews": ["geograph-7658883#streets-u/greendragon-water","geograph-7853272#streets-u/greendragon","geograph-7853272#streets-u/greendragon-4x"],
+      "photoViews": ["geograph-7658882#streets-ae/waterstreet","geograph-7658882#streets-ae/waterstreet-4x","geograph-7658883#streets-u/greendragon-water","geograph-7853272#streets-u/greendragon","geograph-7853272#streets-u/greendragon-4x","ref-fa61737994b7f00d#streets-ae/waterstreet-porch","ref-fa61737994b7f00d#streets-ae/waterstreet-porch-4x"],
       "name": "Water Street · High Street",
       "category": "residential",
       "buildings": {
@@ -5581,7 +5582,7 @@
     "type": "Feature",
     "id": "B338",
     "properties": {
-      "photoViews": ["geograph-7853272#streets-u/greendragon","geograph-7853272#streets-u/greendragon-4x"],
+      "photoViews": ["geograph-2800056#streets-aa/dragonboathouse","geograph-2800056#streets-aa/dragonboathouse-4x","geograph-6071595#streets-aa/dragoncommon","geograph-6754243#streets-aa/dragonbridge","geograph-6754243#streets-aa/dragonbridge-4x","geograph-7853272#streets-u/greendragon","geograph-7853272#streets-u/greendragon-4x"],
       "name": "Lynfield Lane · Scholars Walk",
       "category": "residential",
       "buildings": {

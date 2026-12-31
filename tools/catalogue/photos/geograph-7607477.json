@@ -1,0 +1,95 @@
+{
+  "id": "geograph-7607477",
+  "url": "https://www.geograph.org.uk/photo/7607477",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Bungalows_on_Ditton_Fields_-_geograph.org.uk_-_7607477.jpg"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2023-09-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "640c77dda593eced7091043984d46c58026ba2586ee5641ad5a6eed46c3ee0d0",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/6/61/Bungalows_on_Ditton_Fields_-_geograph.org.uk_-_7607477.jpg",
+  "width": 5375,
+  "height": 3583,
+  "views": {
+    "streets-ad-details/ditton-bungalows": {
+      "name": "Ditton Fields · bungalow court",
+      "targets": [
+        "w170597111",
+        "w521102513",
+        "w521102510",
+        "w521102506"
+      ],
+      "role": "support",
+      "context": [
+        "w3875372",
+        "w3875375",
+        "w4678138",
+        "w170597151"
+      ],
+      "cameraBlock": "B397",
+      "fit": "estimated",
+      "note": "From Ditton Fields over the short drive, using the three small front gables and four connected mapped house outlines to estimate position and angle. The 13.394 mm lens, measured frame crop and height survey give an approximate field of view. Check the closed central arch, pickets, birch and address plate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2804.12,-1100.54],
+        "view": [2809.040199332606,-1110.378274164071],
+        "heading": 26.57,
+        "pitch": 0.0124,
+        "vfov": 36.315,
+        "zoom": 2.3396860142170697,
+        "viewSize": [1380,920],
+        "eyeHeight": 1.6188178467750536,
+        "eyeY": 6.96
+      },
+      "captures": [
+        {
+          "version": "after",
+          "sha256": "4d936d2eafbaaab680e2e6f2eb4b34cbbd1d170ba76a2fbecb5677f19d9a2616",
+          "elevation": 5.341182153224946,
+          "absoluteEye": 6.96
+        }
+      ]
+    },
+    "streets-ad-details/ditton-bungalows-4x": {
+      "name": "Ditton Fields · brick gables and private arch · 4×",
+      "targets": [
+        "w170597111",
+        "w521102513",
+        "w521102510",
+        "w521102506"
+      ],
+      "role": "support",
+      "context": [
+        "w3875372",
+        "w3875375",
+        "w4678138",
+        "w170597151"
+      ],
+      "cameraBlock": "B397",
+      "status": "Zoom control",
+      "note": "Same position. Check the low eaves, openings, shared chimney, three brick gables and gated arch.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2804.12,-1100.54],
+        "view": [2808.667645225385,-1110.5559334514578],
+        "heading": 24.42,
+        "pitch": 0.013,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1380,920],
+        "eyeHeight": 1.6188178467750536,
+        "eyeY": 6.96
+      },
+      "captures": [
+        {
+          "version": "after",
+          "sha256": "3ccc44f3e72b19757eec63add426297bd51f6b923c2ef1921087da3c1eb52d9e",
+          "elevation": 5.341182153224946,
+          "absoluteEye": 6.96
+        }
+      ]
+    }
+  }
+}

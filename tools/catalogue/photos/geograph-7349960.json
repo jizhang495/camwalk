@@ -1,0 +1,111 @@
+{
+  "id": "geograph-7349960",
+  "url": "https://www.geograph.org.uk/photo/7349960",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:High_Street,_Fen_Ditton_-_geograph.org.uk_-_7349960.jpg"
+  ],
+  "photographer": "Geographer",
+  "date": "2022-08-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "762d80ca594e9f47bbd0c49aeade9e0dce8b24ce6c7b16981644f97829e476c1",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/4/41/High_Street%2C_Fen_Ditton_-_geograph.org.uk_-_7349960.jpg",
+  "width": 4608,
+  "height": 3072,
+  "views": {
+    "streets-ae/ditton-high": {
+      "name": "38–48 High Street, Fen Ditton, from the memorial approach",
+      "targets": [
+        "w677150663",
+        "w677150664",
+        "w677150665",
+        "w677150666",
+        "w677150667",
+        "w677150668"
+      ],
+      "context": [
+        "n2217004266",
+        "w211724201",
+        "w3702267",
+        "w1210612453",
+        "w1210612454",
+        "w211713408"
+      ],
+      "cameraBlock": "B284",
+      "fit": "estimated",
+      "note": "Corner from the west. Fit the memorial, pub doors, red lean-to door, terrace eaves and chimney pots. The newer pub trim and closed doors follow the 2025 parish photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3550.213,-1919.788],
+        "view": [3561.1265502221445,-1918.411620129202],
+        "heading": 97.188,
+        "pitch": -0.007,
+        "vfov": 59.356,
+        "zoom": 1.3464684598959775,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.62,
+        "eyeY": 7.0562126837968755
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8448a55cc9f3ce3782cf71e53e07706ac53f9d889672a2de1036b8d71c735215",
+          "elevation": 5.436212683796875
+        },
+        {
+          "version": "after",
+          "sha256": "eba926b6366b35ef449ca304af7e9b5f3545254caa7f00a90c7a9c1a68412493",
+          "elevation": 5.436212683796875,
+          "absoluteEye": 7.0562126837968755
+        }
+      ]
+    },
+    "streets-ae/ditton-high-4x": {
+      "name": "38–48 High Street, side entrance and casements · 4×",
+      "targets": [
+        "w677150663",
+        "w677150664",
+        "w677150665",
+        "w677150666",
+        "w677150667",
+        "w677150668"
+      ],
+      "context": [
+        "n2217004266",
+        "w211724201",
+        "w3702267",
+        "w1210612453",
+        "w1210612454",
+        "w211713408"
+      ],
+      "cameraBlock": "B284",
+      "status": "Zoom control",
+      "note": "Same position. Check the lean-to, red door, white casements, brick arches and stepped chimney stacks behind the war memorial.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3550.213,-1919.788],
+        "view": [3561.1668366346034,-1918.7812910140342],
+        "heading": 95.251,
+        "pitch": 0.071,
+        "vfov": 16.217,
+        "zoom": 5.385792544242906,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.62,
+        "eyeY": 7.0562126837968755
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0ac6261acf4d4b243b562a65f81ffedd2883a63d76c12cebc24b583565038883",
+          "elevation": 5.436212683796875
+        },
+        {
+          "version": "after",
+          "sha256": "07ad895b6fb2a8c188f802e2c31f7b9d8e7cb4eb75d74b531aefe7dbc02a8e91",
+          "elevation": 5.436212683796875,
+          "absoluteEye": 7.0562126837968755
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "id": "commons-155819986",
+  "url": "https://commons.wikimedia.org/wiki/File:Newnham,_Hardwick_Street_-_geograph.org.uk_-_7023369.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7023369"
+  ],
+  "page": 155819986,
+  "photographer": "John Sutton",
+  "date": "2021-11-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "bae119133df647d4f8e33eb0b7c47c97b6036d82ad92bee06a2cd34aecc1ea40",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/a/a2/Newnham%2C_Hardwick_Street_-_geograph.org.uk_-_7023369.jpg",
+  "width": 1200,
+  "height": 900,
+  "views": {
+    "streets-aa/newnham-east": {
+      "name": "South along Hardwick Street towards Merton Street",
+      "targets": [
+        "w174759673"
+      ],
+      "cameraBlock": "B688",
+      "fit": "estimated",
+      "note": "Fit the club hall gable beyond the narrowing eastern pavement, the line of eaves and the cream-painted, shuttered and unpainted cottages on the left. Geotag falls behind houses on the opposite side.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-587.17,927],
+        "view": [-588.422865131475,937.9284184108376],
+        "heading": 186.54,
+        "pitch": 0.015,
+        "vfov": 44,
+        "zoom": 1.899200940218249,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.62,
+        "eyeY": 6.096052981317044
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6be8527773d07a5af41567e51d001af6968e65c074181122337cd8f75f440702",
+          "elevation": 4.476052981317044
+        },
+        {
+          "version": "after",
+          "sha256": "f98dcb9a8f64be83631a98c1fe37f1229c7b7396b26f4e736b665d8ebd8fd8db",
+          "elevation": 4.476052981317044,
+          "absoluteEye": 6.096052981317044
+        }
+      ]
+    },
+    "streets-aa/newnham-east-4x": {
+      "name": "South along Hardwick Street towards Merton Street · 4×",
+      "targets": [
+        "w174759673"
+      ],
+      "cameraBlock": "B688",
+      "status": "Zoom control",
+      "note": "Same station, closer framing of the east terrace. Check white joinery, lintels and painted brick.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-587.17,927],
+        "view": [-585.4681857507059,937.8675585234632],
+        "heading": 171.1,
+        "pitch": 0.144,
+        "vfov": 21.7185,
+        "zoom": 3.9999915497230534,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.62,
+        "eyeY": 6.096052981317044
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b83d1198a86636698c216e6bbbd8238a39a8474851e0e0d9e257ee43a87d0927",
+          "elevation": 4.476052981317044
+        },
+        {
+          "version": "after",
+          "sha256": "0ab36929015b802a5a9a4cca8c2163bb8954dc918b1655950ea09bf49021b004",
+          "elevation": 4.476052981317044,
+          "absoluteEye": 6.096052981317044
+        }
+      ]
+    },
+    "streets-ad/newnham-west-merton-4x": {
+      "name": "West side of Hardwick Street towards Merton Street · 4×",
+      "targets": [
+        "w174752216",
+        "w174752194",
+        "w174752217"
+      ],
+      "cameraBlock": "B688",
+      "status": "Zoom control",
+      "note": "Same station as newnham-east. Check the red arches, pale brick and projecting two-storey bay beside the old club.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          -587.17,
+          927
+        ],
+        "view": [
+          -592.279862524054,
+          936.7411141552324
+        ],
+        "heading": 207.68,
+        "pitch": 0.081,
+        "vfov": 21.7185,
+        "zoom": 3.9999915497230534,
+        "viewSize": [
+          1200,
+          900
+        ],
+        "eyeHeight": 1.62,
+        "eyeY": 6.096052981317044
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8034eb9b42805a980fa695a0a297cca3d24224d6d31c8e7defdd15a855bc7a70",
+          "elevation": 4.476052981317044
+        },
+        {
+          "version": "after",
+          "sha256": "a9dd95ffa68cc76640f8163319be247263b585ca8a26fbc3d0d677172ddf40f9",
+          "elevation": 4.476052981317044,
+          "absoluteEye": 6.096052981317044
+        }
+      ]
+    }
+  }
+}

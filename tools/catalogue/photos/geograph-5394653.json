@@ -1,0 +1,95 @@
+{
+  "id": "geograph-5394653",
+  "url": "https://www.geograph.org.uk/photo/5394653",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:The_Old_School_House_-_geograph.org.uk_-_5394653.jpg"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2017-02-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "391987d5f188f8cd7f504ca427427e3a5149a1dd6c833925691bc964efbda9d1",
+  "download": "https://s0.geograph.org.uk/geophotos/05/39/46/5394653_7cef5a9f.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-ab/grantoldschool": {
+      "name": "Grantchester, The Old School",
+      "targets": [
+        "w179316397"
+      ],
+      "context": [
+        "w48654407"
+      ],
+      "cameraBlock": "B797",
+      "fit": "estimated",
+      "note": "Looking across the front garden at the high threshold, glazed doors, white leaded windows and three roof lights. The school front is clearest in this 2017 close view. A 2019 oblique and a 2023 street view confirm the roof and brickwork. The nearby hedge and camera height are approximate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1611.586,2625.581],
+        "view": [-1603.6207980237227,2617.9944620888637],
+        "heading": 46.3948,
+        "pitch": 0.116,
+        "rollDeg": -0.797,
+        "vfov": 38.881,
+        "zoom": 2.1740368930214546,
+        "viewSize": [640,426],
+        "eyeHeight": 1.591012622204115,
+        "eyeY": 13.483
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fee3418e6bee1784e2b50a20795327b178589dec452ece5d32d3cbf2af333555",
+          "elevation": 11.891987377795886,
+          "absoluteEye": 13.483
+        },
+        {
+          "version": "after",
+          "sha256": "f6b2d99795949854049d81c188446dd514835ada648c9aa2bdf20df96fad5679",
+          "elevation": 11.891987377795886,
+          "absoluteEye": 13.483
+        }
+      ]
+    },
+    "streets-ab/grantoldschool-4x": {
+      "name": "Grantchester, The Old School · 4×",
+      "targets": [
+        "w179316397"
+      ],
+      "context": [
+        "w48654407"
+      ],
+      "cameraBlock": "B797",
+      "status": "Zoom control",
+      "note": "Detail control at the same position. No additional photographic match.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1611.586,2625.581],
+        "view": [-1603.3864038599515,2618.2484272495867],
+        "heading": 48.195,
+        "pitch": 0.086,
+        "rollDeg": -0.797,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [640,426],
+        "eyeHeight": 1.591012622204115,
+        "eyeY": 13.483
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a075baafc4e6e3906155177a33e953983c56ddbb6df8a4361c4ba3a757d127ef",
+          "elevation": 11.891987377795886,
+          "absoluteEye": 13.483
+        },
+        {
+          "version": "after",
+          "sha256": "04885dd000fe227c0ae6e51f3d388d2cb6dd6bd9ccaa3051ea006263f25f3a66",
+          "elevation": 11.891987377795886,
+          "absoluteEye": 13.483
+        }
+      ]
+    }
+  }
+}

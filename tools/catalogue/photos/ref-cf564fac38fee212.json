@@ -1,0 +1,79 @@
+{
+  "id": "ref-cf564fac38fee212",
+  "url": "https://architecturetoday.co.uk/feilden-clegg-bradley-studios-stephen-taylor-court-kings-college-cambridge/",
+  "photographer": "James Newton",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e2dd1f57ce27abbdae00d9f2de685152de80fe327407d5ad8152aea19399dd3d",
+  "width": 1621,
+  "height": 1080,
+  "views": {
+    "streets-ab/croft-west": {
+      "name": "Stephen Taylor Court west crescent from Barton Road",
+      "targets": [
+        "w997797828"
+      ],
+      "cameraBlock": "B630-05",
+      "fit": "estimated",
+      "note": "Barton Road facing the western apartment building of Stephen Taylor Court. The first two upper floors have a projecting bay above the ground-floor window.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-781.816,797.735],
+        "view": [-788.7677271977261,806.2598747186335],
+        "heading": 219.196,
+        "pitch": 0.12937,
+        "vfov": 32.526,
+        "zoom": 2.6303579721220527,
+        "viewSize": [900,600],
+        "eyeHeight": 1.62,
+        "eyeY": 6.775907494403257
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8a867259f194455cf89477187060d8bf38ede0e6850ac10f15f7f61a649105ba",
+          "elevation": 5.155907494403257
+        },
+        {
+          "version": "after",
+          "sha256": "92ff2246cdcb7497ecb831f2de38c3d3c97bf4e7bf6a3a654d9cf8fc2ff0d667",
+          "elevation": 5.155907494403257,
+          "absoluteEye": 6.775907494403257
+        }
+      ]
+    },
+    "streets-ab/croft-west-4x": {
+      "name": "Stephen Taylor Court west crescent from Barton Road · 4×",
+      "targets": [
+        "w997797828"
+      ],
+      "cameraBlock": "B630-05",
+      "status": "Zoom control",
+      "note": "Barton Road facing the western apartment building of Stephen Taylor Court. The first two upper floors have a projecting bay above the ground-floor window.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-781.816,797.735],
+        "view": [-790.7763962155652,804.1155407027999],
+        "heading": 234.546,
+        "pitch": 0.11389,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [900,600],
+        "eyeHeight": 1.62,
+        "eyeY": 6.775907494403257
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9c558cfa2ecafd1c208f79b45ec16eafe043a214958501add98477e97ae60eaa",
+          "elevation": 5.155907494403257
+        },
+        {
+          "version": "after",
+          "sha256": "12bd836051902733ec22a6ede1d1b543c85ec3cb4b7a673df32c22cd0029b2a1",
+          "elevation": 5.155907494403257,
+          "absoluteEye": 6.775907494403257
+        }
+      ]
+    }
+  }
+}

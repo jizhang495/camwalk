@@ -1,0 +1,119 @@
+{
+  "id": "geograph-7607471",
+  "url": "https://www.geograph.org.uk/photo/7607471",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Ditton_Fields_-_geograph.org.uk_-_7607471.jpg"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2023-09-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "bf536e118f853ddb3f1acf8fef8b1524543efc89c2d54d587b00617a13c96a4c",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/9/99/Ditton_Fields_-_geograph.org.uk_-_7607471.jpg",
+  "width": 5472,
+  "height": 3648,
+  "views": {
+    "streets-ab/ditton-fields": {
+      "name": "Ditton Fields · paired houses and low link",
+      "targets": [
+        "w170597126",
+        "w430080015",
+        "w170597145",
+        "w521102538",
+        "w521102537",
+        "w521102536"
+      ],
+      "context": [
+        "w3875369",
+        "w170597139",
+        "w521102535",
+        "w521102534",
+        "w521102533",
+        "w170597152",
+        "w521102532",
+        "w521102530",
+        "w521102527"
+      ],
+      "cameraBlock": "B397",
+      "fit": "estimated",
+      "note": "Across Ditton Fields from the opposite pavement. Position, bearing and eye height estimated from the first gable and two front corners using the 10.2 mm lens and survey. Inspect the side entrance, stair light, low wing, brick stacks, pickets, grass verges and birches.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2979.12,-1201.68],
+        "view": [2968.337017079161,-1199.5057692558296],
+        "heading": 258.6,
+        "pitch": 0.0611,
+        "vfov": 46.62,
+        "zoom": 1.7808576963624139,
+        "viewSize": [1380,920],
+        "eyeHeight": 1.7417600524425554,
+        "eyeY": 5.55
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "aa1e1fd6d0f46cec9b9d09ea17a2f3897e4ec276b2cfc1a44cbf3798be201cc8",
+          "elevation": 3.8082399475574444,
+          "absoluteEye": 5.55
+        },
+        {
+          "version": "after",
+          "sha256": "ab0155b02abf681f6f264da2186fdfb6633f62f67a43c9174b87a9b6ab6bd0a9",
+          "elevation": 3.8082399475574444,
+          "absoluteEye": 5.55
+        }
+      ]
+    },
+    "streets-ab/ditton-fields-4x": {
+      "name": "Ditton Fields · brick pair and end of terrace · 4×",
+      "targets": [
+        "w170597126",
+        "w430080015",
+        "w170597145",
+        "w521102538",
+        "w521102537",
+        "w521102536"
+      ],
+      "context": [
+        "w3875369",
+        "w170597139",
+        "w521102535",
+        "w521102534",
+        "w521102533",
+        "w170597152",
+        "w521102532",
+        "w521102530",
+        "w521102527"
+      ],
+      "cameraBlock": "B397",
+      "status": "Zoom control",
+      "note": "Same camera position. Inspect the gabled pair, the side doorway and the lower roof at the end of the adjoining terrace.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2979.12,-1201.68],
+        "view": [2968.1222156365734,-1201.9007693266196],
+        "heading": 271.15,
+        "pitch": 0.065,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1380,920],
+        "eyeHeight": 1.7417600524425554,
+        "eyeY": 5.55
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "15d23cef56c814d06994349794c872f75ff5ca7ef4d482312d4dd820130f9c42",
+          "elevation": 3.8082399475574444,
+          "absoluteEye": 5.55
+        },
+        {
+          "version": "after",
+          "sha256": "f31a4a4fe112a1d14cc559f212c7a5f51895a7bb1d461cc614392a8917216016",
+          "elevation": 3.8082399475574444,
+          "absoluteEye": 5.55
+        }
+      ]
+    }
+  }
+}

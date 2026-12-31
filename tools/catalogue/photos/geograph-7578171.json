@@ -1,0 +1,102 @@
+{
+  "id": "geograph-7578171",
+  "url": "https://www.geograph.org.uk/photo/7578171",
+  "aliases": [
+    "https://s3.geograph.org.uk/geophotos/07/57/81/7578171_1d4c80b8_1024x1024.jpg"
+  ],
+  "photographer": "Jeff Gogarty",
+  "date": "2023-08-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "0988f5c39b4cd14684134c56b43c8bf3ada8f9035e4a5ffc558227bafd742b85",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-y/orchardhall": {
+      "name": "Orchard Community Centre from the play area",
+      "targets": [
+        "w70091624",
+        "w206275204"
+      ],
+      "context": [
+        "w206275201",
+        "w206275202",
+        "w206275203",
+        "w205970401"
+      ],
+      "cameraBlock": "B038",
+      "fit": "estimated",
+      "note": "Looking north-west over the play area. Fit the asymmetric barrel roof, three glazed pairs, hedge line and yellow gate. The geotag is coarse and places the eye nearer the building. Actual position estimated against surveyed height and the park edge. The council hosts newer photos taken in October 2025.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [289.847,-3278.47],
+        "view": [284.89831745146444,-3288.293977862038],
+        "heading": 333.264,
+        "pitch": 0.06901,
+        "rollDeg": 0.507,
+        "vfov": 53.561,
+        "zoom": 1.5203347324230283,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.7085547674298276,
+        "eyeY": 8.998
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f71111895d59577b3ab2f71dd42bee1c480621faf734dfcf501e526c9c4ff59b",
+          "elevation": 7.289445232570172,
+          "absoluteEye": 8.998
+        },
+        {
+          "version": "after",
+          "sha256": "8a00bcdbe110e8fec392ff7ededb385340c7972967fa9c0c2d673eb58f37553d",
+          "elevation": 7.289445232570172,
+          "absoluteEye": 8.998
+        }
+      ]
+    },
+    "streets-y/orchardhall-4x": {
+      "name": "Orchard Community Centre from the play area · 4×",
+      "targets": [
+        "w70091624",
+        "w206275204"
+      ],
+      "context": [
+        "w206275201",
+        "w206275202",
+        "w206275203",
+        "w205970401"
+      ],
+      "cameraBlock": "B038",
+      "status": "Zoom control",
+      "note": "Check the shallow arc, pale metal trim, pergola, louvres and three pairs of full height leaves on the end facing the green. The council photographs confirm the current appearance.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [289.847,-3278.47],
+        "view": [287.499914308128,-3289.2166826860666],
+        "heading": 347.68,
+        "pitch": 0.0334,
+        "rollDeg": 0.507,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.7085547674298276,
+        "eyeY": 8.998
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c679858e6a8f3a763ff797665d52f00594eac2e53b145519e24a95be34870b14",
+          "elevation": 7.289445232570172,
+          "absoluteEye": 8.998
+        },
+        {
+          "version": "after",
+          "sha256": "1c933b56af99159e61980e27f2c84ce722646e418e92df0da1c64e486845a244",
+          "elevation": 7.289445232570172,
+          "absoluteEye": 8.998
+        }
+      ]
+    }
+  }
+}

@@ -1849,7 +1849,7 @@
     "type": "Feature",
     "id": "B630-05",
     "properties": {
-      "photoViews": ["commons-13457013#finishes/fcr-north","commons-13457014#finishes/f07","commons-13457014#finishes/f07-4x","commons-13457014#finishes/fc-barton-in","commons-13457014#finishes/fc-barton-out","commons-156688317#landmarks/stmarks","commons-156688317#landmarks/stmarks-1x","commons-156688317#landmarks/stmarks-4x","commons-168736439#grantchester/newnham","commons-168736439#grantchester/newnham-4x"],
+      "photoViews": ["commons-13457013#finishes/fcr-north","commons-13457014#finishes/f07","commons-13457014#finishes/f07-4x","commons-13457014#finishes/fc-barton-in","commons-13457014#finishes/fc-barton-out","commons-156688317#landmarks/stmarks","commons-156688317#landmarks/stmarks-1x","commons-156688317#landmarks/stmarks-4x","commons-168736439#grantchester/newnham","commons-168736439#grantchester/newnham-4x","ref-cf564fac38fee212#streets-ab/croft-west","ref-cf564fac38fee212#streets-ab/croft-west-4x"],
       "name": "Champneys Walk and Clare Road",
       "category": "residential",
       "description": "Terraces and detached houses extending to Grange Road and Barton Road. Darwin College’s 10 Barton Road stays with the adjoining houses.",

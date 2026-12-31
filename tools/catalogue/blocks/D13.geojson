@@ -514,7 +514,7 @@
     "type": "Feature",
     "id": "B080",
     "properties": {
-      "photoViews": ["ref-da20d5d5c3ecd67a#streets-v/blackhall","ref-da20d5d5c3ecd67a#streets-v/blackhall-4x"],
+      "photoViews": ["geograph-5223120#streets-x/blackhall-birches","geograph-5223120#streets-x/blackhall-birches-4x","ref-da20d5d5c3ecd67a#streets-v/blackhall","ref-da20d5d5c3ecd67a#streets-v/blackhall-4x"],
       "name": "Cambridge Road · Franklin Gardens",
       "category": "residential",
       "description": "Franklin Gardens and adjoining development land. The residential grouping is an estimate for contributor work.",

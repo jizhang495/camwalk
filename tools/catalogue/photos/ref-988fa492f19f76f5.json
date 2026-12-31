@@ -1,0 +1,81 @@
+{
+  "id": "ref-988fa492f19f76f5",
+  "url": "https://gkbr-p-001.sitecorecontenthub.cloud/api/public/content/0fce875323d04f5b9c35c4a757c7dd23?v=06d3b24d",
+  "aliases": [
+    "https://www.greeneking.co.uk/pubs/cambridgeshire/golden-hind"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f47912c9abcba3458b0af2e52d198d904244430bfc612fd789ac3025e6dbac52",
+  "width": 1920,
+  "height": 1280,
+  "views": {
+    "streets-y/goldenhind": {
+      "name": "The Golden Hind, 355 Milton Road, Cambridge",
+      "targets": [
+        "w127965084"
+      ],
+      "cameraBlock": "B102",
+      "fit": "estimated",
+      "note": "Operator exterior gallery, December 2026. No exposure date available. Estimated view north across Milton Road w1024609794. Vertical correction likely. Align the exposed forecourt corner, four short gables on the west return and paired tall gables facing the road.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1922,-2621.94],
+        "view": [1921.156090690605,-2632.907580274496],
+        "heading": 355.6,
+        "pitch": 0.114,
+        "vfov": 36.48,
+        "zoom": 2.3283586072402622,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.62,
+        "eyeY": 6.251440796256065
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "342c343a5999db85246b399eb058f5cafde8871d77bf6b95624ae0a7379b8601",
+          "elevation": 4.631440796256065
+        },
+        {
+          "version": "after",
+          "sha256": "f09967da4c1fd75ee793a772ed5ea193bbd7c97136f9ec86ba7784d890fe1c54",
+          "elevation": 4.631440796256065,
+          "absoluteEye": 6.251440796256065
+        }
+      ]
+    },
+    "streets-y/goldenhind-4x": {
+      "name": "The Golden Hind, 355 Milton Road, Cambridge · 4×",
+      "targets": [
+        "w127965084"
+      ],
+      "cameraBlock": "B102",
+      "status": "Zoom control",
+      "note": "Same estimated station. Compare tall gable masonry, chimney shafts, stone window surrounds, Golden Hind lettering, pub post and beer garden.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1922,-2621.94],
+        "view": [1922.3647069622739,-2632.9339523753592],
+        "heading": 1.9,
+        "pitch": 0.111,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.62,
+        "eyeY": 6.251440796256065
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a02c5a5f02c9e5507c44f157f2ed322b4192d02ff80775242fe131d9e042eab6",
+          "elevation": 4.631440796256065
+        },
+        {
+          "version": "after",
+          "sha256": "3b1ddd0779bcaaab8714a34e57a076ee3ab080b82beadafae691b3467214c921",
+          "elevation": 4.631440796256065,
+          "absoluteEye": 6.251440796256065
+        }
+      ]
+    }
+  }
+}

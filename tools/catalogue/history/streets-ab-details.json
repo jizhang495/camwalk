@@ -1,0 +1,12 @@
+{
+  "batch": "streets-ab-details",
+  "note": "Fitted views without a pre-edit capture. Scene dimensions and furnishings are estimates.",
+  "versions": {
+    "after": {
+      "status": "exact",
+      "revision": "aa2576bd85f3c7774ec752947b032ab93989d957",
+      "timestamp": "2026-12-31T18:03:44.603Z",
+      "round": "225b6bed11f102e978fbd1826475223e4e5bcd8ef9e473b6e22f8d5123ae72a2"
+    }
+  }
+}

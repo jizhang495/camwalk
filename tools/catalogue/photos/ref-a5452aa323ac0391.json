@@ -1,0 +1,45 @@
+{
+  "id": "ref-a5452aa323ac0391",
+  "url": "https://www.orchardpark.gov.uk/wp-content/uploads/sites/114/2026/09/WhatsApp-Image-2026-09-14-at-9.37.00-AM.jpeg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a1abf019c2c656d34b5f3cc4192326e89ab7d7cd6efca2975dc11093e3b1b89e",
+  "width": 2048,
+  "height": 1152,
+  "views": {
+    "streets-y/opskate": {
+      "name": "Orchard Park · Concrete skate bowl",
+      "targets": [
+        "w262265299"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Council page https://www.orchardpark.gov.uk/our-community/skate-park/ , September 2026 upload with a 14 September filename. Wide view towards the padel court corners fitted to bowl centre, rim and mast. Raised rim height estimated.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-173.904,-3405.663],
+        "view": [-184.1968672457864,-3401.7826799280706],
+        "heading": 249.344,
+        "pitch": -0.19691,
+        "vfov": 74.168,
+        "zoom": 1.0151772661037934,
+        "viewSize": [1200,675],
+        "eyeHeight": 2.916971532344819,
+        "eyeY": 10.537
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3b01252f471ca204603fa2f87af499df8281a97501ce14d3a76bbd217d864f87",
+          "elevation": 7.620028467655182,
+          "absoluteEye": 10.537
+        },
+        {
+          "version": "after",
+          "sha256": "0dc2df913e61b77c29f798d9f4faa8e0eadedb606fe34bbf13c84b57d937884c",
+          "elevation": 8.935000114440918,
+          "absoluteEye": 10.537
+        }
+      ]
+    }
+  }
+}

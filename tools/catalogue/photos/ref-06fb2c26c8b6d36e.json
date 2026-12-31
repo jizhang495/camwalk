@@ -1,0 +1,47 @@
+{
+  "id": "ref-06fb2c26c8b6d36e",
+  "url": "https://www.orchardpark.gov.uk/wp-content/uploads/sites/114/2026/09/MUGA.jpg",
+  "photographer": "Tom Huang",
+  "date": "2025-10-28",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0ec09cc6633a5acc110fbe1ed59973369d9a89ebdcd4bf60d56018c2324473ee",
+  "width": 2400,
+  "height": 1600,
+  "views": {
+    "streets-y/opmuga": {
+      "name": "Orchard Park · Basketball hoops",
+      "targets": [
+        "w191274822"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Council page https://www.orchardpark.gov.uk/our-community/muga/ , September 2026 upload. Fit to the clipped corner panel and both hoop supports. Height inferred from the rebound panels. The embedded credit is Tom Huang / Huangtography, 28 October 2025.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-206.828,-3394.489],
+        "view": [-216.71001675950853,-3389.657256550189],
+        "heading": 243.944,
+        "pitch": -0.07666,
+        "vfov": 54.44,
+        "zoom": 1.4917757657492663,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.8141379406452174,
+        "eyeY": 9.439
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "be7590fc9aab65648027d2c3d8b55fa20d26bf540ad6449637940412ad2f36ba",
+          "elevation": 7.624862059354783,
+          "absoluteEye": 9.439
+        },
+        {
+          "version": "after",
+          "sha256": "58b44deec49f0c16aa14dce9c7e66fb4117ab59d076e0c3a8547c7e70192d0ca",
+          "elevation": 7.624862059354783,
+          "absoluteEye": 9.439
+        }
+      ]
+    }
+  }
+}

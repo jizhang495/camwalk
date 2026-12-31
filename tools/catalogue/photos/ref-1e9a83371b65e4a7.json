@@ -1,0 +1,48 @@
+{
+  "id": "ref-1e9a83371b65e4a7",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2012/P41518608.html",
+  "date": "2012-04-15",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4b9c66e18430a8635164817e9a6d0545097b3a571f04640e62dd2f4925997663",
+  "width": 500,
+  "height": 375,
+  "views": {
+    "streets-z/trumpbake-road": {
+      "name": "The Bakehouse from across Grantchester Road",
+      "targets": [
+        "w150904765"
+      ],
+      "role": "support",
+      "cameraBlock": "B808",
+      "status": "Supplementary view",
+      "note": "Historical scale control only. Fit the two glazed bays, recessed door, roof vent and side wall to the post-renovation view. The 2019 REACH study and March 2026 Geograph photographs take precedence over old details. Private comparison only, no redistribution.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-576.268,3321.82],
+        "view": [-573.0960026937811,3332.35273151131],
+        "heading": 163.24,
+        "pitch": 0.02286,
+        "rollDeg": 0.128,
+        "vfov": 33.039,
+        "zoom": 2.5872187203835484,
+        "viewSize": [500,375],
+        "eyeHeight": 1.547850285530087,
+        "eyeY": 12.568
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ee45ddf266e76bca04926d4603ce78c08b430e4b519f0cb41b16362c4c306372",
+          "elevation": 11.020149714469913,
+          "absoluteEye": 12.568
+        },
+        {
+          "version": "after",
+          "sha256": "3b4d83a1fafd1db0a9dfeb06afbbdf8266a348c154ccca4dea020a897aa088a7",
+          "elevation": 11.020149714469913,
+          "absoluteEye": 12.568
+        }
+      ]
+    }
+  }
+}

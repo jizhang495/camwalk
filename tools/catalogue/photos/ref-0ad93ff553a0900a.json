@@ -1,0 +1,47 @@
+{
+  "id": "ref-0ad93ff553a0900a",
+  "url": "https://www.zoopla.co.uk/for-sale/details/67100617/",
+  "aliases": [
+    "https://lid.zoocdn.com/1024/768/617ae9c6e524a3c4a6b6a1c45f1d7f8d079a82be.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1b3314314f0c731ee4735cd15264495b9a5742702ab60af6a96440c27507f466",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-ad-details/ou04-blossom-west": {
+      "name": "Blossom Street corner and shuttered unit",
+      "targets": [
+        "w134381467"
+      ],
+      "role": "support",
+      "context": [
+        "w1188726879"
+      ],
+      "cameraBlock": "B517",
+      "status": "Supplementary view",
+      "note": "Agent still showing dormers, blue former shop frontage and No. 61's shutter. The archive listing now redirects to a nearby search. Fit to eaves, party lines and white door arch. Perspective correction means the verticals cannot be matched exactly from walking height.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1296.943,-86.202],
+        "view": [1297.20292514425,-75.20507138700144],
+        "heading": 178.646,
+        "pitch": 0.19387,
+        "rollDeg": 0.933,
+        "vfov": 47.652,
+        "zoom": 1.7376271809971848,
+        "viewSize": [1024,768],
+        "eyeHeight": 2.0767107786536236,
+        "eyeY": 8.835
+      },
+      "captures": [
+        {
+          "version": "after",
+          "sha256": "a97e2c30a48bab9a1b52f4c33bd64d114700d92f978c29c0524a06c345b6beca",
+          "elevation": 6.758289221346377,
+          "absoluteEye": 8.835
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "id": "geograph-8179852",
+  "url": "https://www.geograph.org.uk/photo/8179852",
+  "photographer": "Hugh Venables",
+  "date": "2025-10-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "dc4485c30a55144629fc2e9e0d5895a5e49dc82a338e637910afa92839a93200",
+  "download": "https://s0.geograph.org.uk/geophotos/08/17/98/8179852_9ae11b1a.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-aa/arburycourt-east": {
+      "name": "Cambridge Gurdwara car park and the Arbury Court east gallery",
+      "targets": [
+        "w185306650",
+        "w160135092"
+      ],
+      "cameraBlock": "B245",
+      "fit": "estimated",
+      "note": "The 2025 car park and 2020 road photographs show the shared boundary with the east gallery. Use the later photograph for changed details.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [786.3178036534937,-2332.3228965501294],
+        "view": [775.9989444372551,-2328.5122346029807],
+        "heading": 249.73126512033105,
+        "pitch": -0.03294515167969071,
+        "rollDeg": -0.6443992933220881,
+        "vfov": 57.648348962913246,
+        "zoom": 1.3943687090724453,
+        "viewSize": [640,427],
+        "eyeHeight": 1.6199971437454224,
+        "eyeY": 10.057256406082335
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cd9248624d9dbbcd0c7152c5641f5112c5a19fba92ef851024ae627c3fb73862",
+          "elevation": 8.437259262336912,
+          "absoluteEye": 10.057256406082335
+        },
+        {
+          "version": "after",
+          "sha256": "bf1d4ddc08193c7ca461754f45e57c9bbd3ec54d86306ebce0b29aa0337b24db",
+          "elevation": 8.437259262336912,
+          "absoluteEye": 10.057256406082335
+        }
+      ]
+    },
+    "streets-aa/arburycourt-east-4x": {
+      "name": "Cambridge Gurdwara, main gable · 4x",
+      "targets": [
+        "w185306650",
+        "w160135092"
+      ],
+      "cameraBlock": "B245",
+      "status": "Zoom control",
+      "note": "The 2025 car park and 2020 road photographs show the shared boundary with the east gallery. Use the later photograph for changed details.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [786.3178036534937,-2332.3228965501294],
+        "view": [775.3330462713427,-2332.9017793148414],
+        "heading": 273.01662434102207,
+        "pitch": 0.07727971704860803,
+        "rollDeg": -0.6443992933220881,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [640,427],
+        "eyeHeight": 1.6199971437454224,
+        "eyeY": 10.057256406082335
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a412731ecfca4679b01da6c3ccd06fe47eb062877fb14db6dec40afc836190a2",
+          "elevation": 8.437259262336912,
+          "absoluteEye": 10.057256406082335
+        },
+        {
+          "version": "after",
+          "sha256": "8c8e5fac1a0a8124a949d616fb85880b2e53e73b16737af79edd32891591e465",
+          "elevation": 8.437259262336912,
+          "absoluteEye": 10.057256406082335
+        }
+      ]
+    }
+  }
+}

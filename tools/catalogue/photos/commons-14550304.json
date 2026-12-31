@@ -1,0 +1,98 @@
+{
+  "id": "commons-14550304",
+  "url": "https://commons.wikimedia.org/wiki/File:Old_Masters_House_-_geograph.org.uk_-_649117.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/649117"
+  ],
+  "page": 14550304,
+  "photographer": "Sebastian Ballard",
+  "date": "2007-12-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "6edad140a4afcd12b6216800b162b571ad96f35b6cba9f8b3489692c106a08c2",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/1/12/Old_Masters_House_-_geograph.org.uk_-_649117.jpg",
+  "width": 640,
+  "height": 497,
+  "views": {
+    "streets-ab/grantmasterfront": {
+      "name": "Grantchester, Old Master’s House from the drive",
+      "targets": [
+        "w179316424"
+      ],
+      "role": "support",
+      "context": [
+        "w48654407"
+      ],
+      "cameraBlock": "B797",
+      "status": "Supplementary view",
+      "note": "Detail study of the surviving gable, brick arches, recessed porch and stacks using the frontal 2007 photograph. The 2019 and 2023 street views corroborate the main openings. This historic perspective looks in from the drive, with no visible modern public entrance.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1582.357,2642.255],
+        "view": [-1583.4812247520817,2631.312599956737],
+        "heading": 354.134,
+        "pitch": 0.123,
+        "rollDeg": 0.248,
+        "vfov": 43.967,
+        "zoom": 1.900776738515989,
+        "viewSize": [640,497],
+        "eyeHeight": 1.630410999059679,
+        "eyeY": 13.399
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b15a57f8b607fe158299e4781892026ec697672984f90042289274d182da4d7f",
+          "elevation": 11.76858900094032,
+          "absoluteEye": 13.399
+        },
+        {
+          "version": "after",
+          "sha256": "2bca0597798353a89f47732c944e694dc44353ced75596ab273d05c792bc596f",
+          "elevation": 11.76858900094032,
+          "absoluteEye": 13.399
+        }
+      ]
+    },
+    "streets-ab/grantmasterfront-4x": {
+      "name": "Grantchester, Old Master’s House from the drive · 4×",
+      "targets": [
+        "w179316424"
+      ],
+      "role": "support",
+      "context": [
+        "w48654407"
+      ],
+      "cameraBlock": "B797",
+      "status": "Zoom control",
+      "note": "Detail control at the same position. No additional photographic match.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1582.357,2642.255],
+        "view": [-1584.055969070838,2631.3869963150387],
+        "heading": 351.115,
+        "pitch": 0.117,
+        "rollDeg": 0.248,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [640,497],
+        "eyeHeight": 1.630410999059679,
+        "eyeY": 13.399
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "79612f926bd215165b78d42f8b6272ecfb7191036fa339795aa3da8cd62aec6e",
+          "elevation": 11.76858900094032,
+          "absoluteEye": 13.399
+        },
+        {
+          "version": "after",
+          "sha256": "059864fa1da0d492598c2cd2ba9288b6e6aac514f1eb484b8519f617157d441b",
+          "elevation": 11.76858900094032,
+          "absoluteEye": 13.399
+        }
+      ]
+    }
+  }
+}

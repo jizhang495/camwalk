@@ -1,0 +1,85 @@
+{
+  "id": "ref-984b1039a747ad68",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2008/P81527689e.html",
+  "date": "2008-08-15",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4b2f4883ae365485baf0fc4c3804144ca52dfdbef0a6ca59d81424a33ba8b73a",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-aa/trumpvicarage": {
+      "name": "The old Vicarage behind the Bakehouse, historical view",
+      "targets": [
+        "w150904767"
+      ],
+      "role": "support",
+      "cameraBlock": "B822",
+      "status": "Supplementary view",
+      "note": "Before the 2010–11 works. Historical architectural reference for the six sash windows, parapet and position of the entrance only. Environment Agency TL4050 and the December 2025 parish profile inform the roof and stacks. Private comparison only, no redistribution.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-589.122,3354.462],
+        "view": [-582.9398768075243,3363.560425843686],
+        "heading": 145.805,
+        "pitch": 0.16244,
+        "rollDeg": -0.559,
+        "vfov": 43.773,
+        "zoom": 1.9100861807693483,
+        "viewSize": [800,600],
+        "eyeHeight": 1.4811937935352404,
+        "eyeY": 13.299
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "390d5ba615d5fecf622b54e0837b6c4ac211497e0af0b82bbc87cc5d561fa91c",
+          "elevation": 11.817806206464759,
+          "absoluteEye": 13.299
+        },
+        {
+          "version": "after",
+          "sha256": "24c4a0f4d6c068577b9ef89731bed4809c866d7f2aeeed9c5e14ad0d17c44757",
+          "elevation": 11.817806206464759,
+          "absoluteEye": 13.299
+        }
+      ]
+    },
+    "streets-aa/trumpvicarage-4x": {
+      "name": "The old Vicarage behind the Bakehouse, historical view · 4×",
+      "targets": [
+        "w150904767"
+      ],
+      "role": "support",
+      "cameraBlock": "B822",
+      "status": "Zoom control",
+      "note": "Before the 2010–11 works. Historical architectural reference for the six sash windows, parapet and position of the entrance only. Environment Agency TL4050 and the December 2025 parish profile inform the roof and stacks. Private comparison only, no redistribution.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-589.122,3354.462],
+        "view": [-582.9232134616867,3363.5490812394532],
+        "heading": 145.7,
+        "pitch": 0.072,
+        "rollDeg": -0.559,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [800,600],
+        "eyeHeight": 1.4811937935352404,
+        "eyeY": 13.299
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4c0426d2672dd90878c75ce20f213251dcf48983de4e8ccc48cb20b10e7173b0",
+          "elevation": 11.817806206464759,
+          "absoluteEye": 13.299
+        },
+        {
+          "version": "after",
+          "sha256": "48abf8b6c01577afff1445754e5d3a795320beb36e9a8170fac299a4f457eaa7",
+          "elevation": 11.817806206464759,
+          "absoluteEye": 13.299
+        }
+      ]
+    }
+  }
+}

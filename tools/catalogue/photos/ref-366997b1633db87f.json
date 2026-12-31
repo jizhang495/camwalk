@@ -1,0 +1,85 @@
+{
+  "id": "ref-366997b1633db87f",
+  "url": "https://homes.bidwells.co.uk/globalassets/reapit/cb2/grantchester-road-trumpington_cam240284/picture-no.-03.jpg",
+  "aliases": [
+    "https://homes.bidwells.co.uk/properties/grantchester-road-trumpington/rps_bid-CAM240284/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2ed0a15ee6458fb73546fe6bbef4a77cd23884a384e9b04c68d4cac72f66e4b9",
+  "width": 1600,
+  "height": 1066,
+  "views": {
+    "streets-ae/grant18": {
+      "name": "Dated Cottage at 16–18 Grantchester Road, after renovation",
+      "targets": [
+        "w150904762"
+      ],
+      "cameraBlock": "B822",
+      "fit": "estimated",
+      "note": "Current Bidwells photograph. The listing also appears in the spring/summer 2026 magazine. Elevated viewpoint, calibrated to the render corners, tiled ridge and wisteria. The corrected perspective is approximate. The white frames supersede the dark fittings in April 2019. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-595.797,3319.54],
+        "view": [-587.0597220208408,3312.857188202942],
+        "heading": 52.589,
+        "pitch": -0.06764,
+        "rollDeg": 0.939,
+        "vfov": 55.252,
+        "zoom": 1.4661403249154834,
+        "viewSize": [1120,746],
+        "eyeHeight": 3.920340577065943,
+        "eyeY": 15.209
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b8232b2c4a3317b9b5da4dceac0907b8c8918f532c809ed4de990ee1c0231f67",
+          "elevation": 11.288659422934057,
+          "absoluteEye": 15.209
+        },
+        {
+          "version": "after",
+          "sha256": "512d39647d43c14bf93017b8b0ea9d38764e0f62e88529e81b67904db987f13c",
+          "elevation": 11.288659422934057,
+          "absoluteEye": 15.209
+        }
+      ]
+    },
+    "streets-ae/grant18-4x": {
+      "name": "Dated Cottage at 16–18 Grantchester Road, after renovation · 4×",
+      "targets": [
+        "w150904762"
+      ],
+      "cameraBlock": "B822",
+      "status": "Zoom control",
+      "note": "Current Bidwells photograph. The listing also appears in the spring/summer 2026 magazine. Elevated viewpoint, calibrated to the render corners, tiled ridge and wisteria. The corrected perspective is approximate. The white frames supersede the dark fittings in April 2019. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-595.797,3319.54],
+        "view": [-586.4834569959729,3313.6869737133566],
+        "heading": 57.853,
+        "pitch": -0.13176,
+        "rollDeg": 0.939,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1120,746],
+        "eyeHeight": 3.920340577065943,
+        "eyeY": 15.209
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2da5e5ca913b0e44158bdfe4249a2f69d838bce5fd29beca719b9837dc8c8225",
+          "elevation": 11.288659422934057,
+          "absoluteEye": 15.209
+        },
+        {
+          "version": "after",
+          "sha256": "9193df230bfb2160c88f1e54d77377d9f53f7d9e30481d2ada674e72eecc7697",
+          "elevation": 11.288659422934057,
+          "absoluteEye": 15.209
+        }
+      ]
+    }
+  }
+}

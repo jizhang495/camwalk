@@ -1,0 +1,86 @@
+{
+  "id": "commons-170503385",
+  "url": "https://commons.wikimedia.org/wiki/File:Hardwick_Street_-_geograph.org.uk_-_7937199.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7937199"
+  ],
+  "page": 170503385,
+  "photographer": "Mr Ignavy",
+  "date": "2024-08-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "bc9c45361b6e8707fd5b207e87c94e6c09d9335425336b1fcdf4a666035d98a0",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Hardwick_Street_-_geograph.org.uk_-_7937199.jpg",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "streets-ad/newnham-west": {
+      "name": "Red brick and crenellated bays on Hardwick Street",
+      "targets": [
+        "w174752188"
+      ],
+      "cameraBlock": "B674",
+      "fit": "estimated",
+      "note": "Match the change in eaves and wall from red brick to pale apricot, paired sashes under red and white heads and arched doors. The old club hall gable anchors the distant view.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-581.29,865.91],
+        "view": [-587.7432058676831,874.8182059938744],
+        "heading": 215.92,
+        "pitch": 0.1059,
+        "vfov": 50.34,
+        "zoom": 1.6328715280542816,
+        "viewSize": [1224,918],
+        "eyeHeight": 1.62,
+        "eyeY": 6.3301498174667366
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "dffa18d4139f6050d8dc07be73f2cf18eb50cdf7462663c056c19455bcd916a1",
+          "elevation": 4.710149817466736
+        },
+        {
+          "version": "after",
+          "sha256": "fab75f6d29433d51b432fd63419c9f3cf35d3239d6871a77afb9dce41016130a",
+          "elevation": 4.710149817466736,
+          "absoluteEye": 6.3301498174667366
+        }
+      ]
+    },
+    "streets-ad/newnham-west-4x": {
+      "name": "Red brick and crenellated bays on Hardwick Street · 4×",
+      "targets": [
+        "w174752188"
+      ],
+      "cameraBlock": "B674",
+      "status": "Zoom control",
+      "note": "Match the change in eaves and wall from red brick to pale apricot, paired sashes under red and white heads and arched doors. The old club hall gable anchors the distant view.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-581.29,865.91],
+        "view": [-588.2155079060184,874.4561886384326],
+        "heading": 219.02,
+        "pitch": 0.125,
+        "vfov": 21.7185,
+        "zoom": 3.9999915497230534,
+        "viewSize": [1224,918],
+        "eyeHeight": 1.62,
+        "eyeY": 6.3301498174667366
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e2787bbdd258c3d26379b8b5b7dde624405f054455892a798cd65a526e058494",
+          "elevation": 4.710149817466736
+        },
+        {
+          "version": "after",
+          "sha256": "c8b24de1b72bcd5e3449281085d6ceea7e17e84211740d65e7a6fe9808c03e1e",
+          "elevation": 4.710149817466736,
+          "absoluteEye": 6.3301498174667366
+        }
+      ]
+    }
+  }
+}

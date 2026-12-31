@@ -1,0 +1,84 @@
+{
+  "id": "geograph-6754243",
+  "url": "https://www.geograph.org.uk/photo/6754243",
+  "aliases": [
+    "https://s0.geograph.org.uk/geophotos/06/75/42/6754243_824f0ec0_original.jpg?sign=07ad95b671"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2019-12-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "8ae56605046b112727ff949bbcecce8049d406870b5e704e02fb7bfd63a47716",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-aa/dragonbridge": {
+      "name": "Green Dragon Bridge from the pub garden",
+      "targets": [
+        "w4008103"
+      ],
+      "cameraBlock": "B338",
+      "fit": "estimated",
+      "note": "From the north bank looking ESE. Match the near piers, deck, far abutment and willow. The operator gallery corroborates the green truss and white supports. Seasonal foliage and movable tables differ.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1915.41,-1513.31],
+        "view": [1925.1381513059957,-1508.1755017608673],
+        "heading": 117.825,
+        "pitch": 0.06297,
+        "vfov": 35.502,
+        "zoom": 2.3969847438142766,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.62,
+        "eyeY": 2.6888041572272794
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b5c48aac101ebed133b4464c85c967c3e9a6ce9c91bf8a611ba99574c9a86bee",
+          "elevation": 1.0688041572272793
+        },
+        {
+          "version": "after",
+          "sha256": "5bda11b6b5bddc4f36af84a54ffeb5965b6a2467f4b0fa57ea585b448f08bbae",
+          "elevation": 1.0688041572272793,
+          "absoluteEye": 2.6888041572272794
+        }
+      ]
+    },
+    "streets-aa/dragonbridge-4x": {
+      "name": "Green Dragon Bridge from the pub garden · 4×",
+      "targets": [
+        "w4008103"
+      ],
+      "cameraBlock": "B338",
+      "status": "Zoom control",
+      "note": "Same standing position. Check green steelwork, north abutment, railings and deck edge above the river garden.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1915.41,-1513.31],
+        "view": [1926.0559130759882,-1510.5415103795565],
+        "heading": 104.577,
+        "pitch": 0.07787,
+        "vfov": 21.7185,
+        "zoom": 3.9999915497230534,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.62,
+        "eyeY": 2.6888041572272794
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f55885c5fc0941fcbf6536fb511ff8bc02e1c1e82796943fddbe2850f90d6c75",
+          "elevation": 1.0688041572272793
+        },
+        {
+          "version": "after",
+          "sha256": "a6a213d8183d1ecdc9728305bce6f48229edda44a9ec26f43e4ade91f7cea689",
+          "elevation": 1.0688041572272793,
+          "absoluteEye": 2.6888041572272794
+        }
+      ]
+    }
+  }
+}

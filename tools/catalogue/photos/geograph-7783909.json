@@ -1,0 +1,92 @@
+{
+  "id": "geograph-7783909",
+  "url": "https://www.geograph.org.uk/photo/7783909",
+  "photographer": "John Sutton",
+  "date": "2024-05-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "5282f23e9d8338d6c29072dd0a91d16dea81c9b55dd9c59172d07f665d46beca",
+  "download": "https://s0.geograph.org.uk/geophotos/07/78/39/7783909_6e87bd10.jpg",
+  "width": 640,
+  "height": 457,
+  "views": {
+    "streets-z/ou04-royal-may": {
+      "name": "35–45 Norfolk Street, painted terrace and white end gable",
+      "targets": [
+        "w134383284"
+      ],
+      "context": [
+        "w134383283"
+      ],
+      "cameraBlock": "B517",
+      "fit": "estimated",
+      "note": "Primary evidence for the light blue end house, white gable with twin stacks, cream neighbour and white middle house beside darker brickwork. Fitted to the western gable, stacks and eaves rather than the rough camera geotag. Use September 2020 only for close elevation details.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1202.87,-102.577],
+        "view": [1211.1875298995835,-95.37847957080528],
+        "heading": 130.875,
+        "pitch": 0.0858,
+        "rollDeg": -0.376,
+        "vfov": 50.397,
+        "zoom": 1.630763670077776,
+        "viewSize": [640,457],
+        "eyeHeight": 1.597392526715998,
+        "eyeY": 8.024
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "86e3e02007c543a433ef902ed91d8a616bea21f9d668db809655ea1fb57b1f5e",
+          "elevation": 6.426607473284001,
+          "absoluteEye": 8.024
+        },
+        {
+          "version": "after",
+          "sha256": "f7b0549584eb878be425e835cea1d3a71137219da0ff52c1d34288bf6584dcef",
+          "elevation": 6.426607473284001,
+          "absoluteEye": 8.024
+        }
+      ]
+    },
+    "streets-z/ou04-royal-may-4x": {
+      "name": "35–45 Norfolk Street, painted terrace and white end gable · 4×",
+      "targets": [
+        "w134383284"
+      ],
+      "context": [
+        "w134383283"
+      ],
+      "cameraBlock": "B517",
+      "status": "Zoom control",
+      "note": "Primary evidence for the light blue end house, white gable with twin stacks, cream neighbour and white middle house beside darker brickwork. Fitted to the western gable, stacks and eaves rather than the rough camera geotag. Use September 2020 only for close elevation details.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1202.87,-102.577],
+        "view": [1211.7791069445539,-96.12503801541746],
+        "heading": 125.912,
+        "pitch": 0.0969,
+        "rollDeg": -0.376,
+        "vfov": 13.418,
+        "zoom": 6.523100401465899,
+        "viewSize": [1024,731],
+        "eyeHeight": 1.597392526715998,
+        "eyeY": 8.024
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6e400e7c20dafb68636318cc191cf89f8b229abeaf1a2f5d9e7ade8f514abb7d",
+          "elevation": 6.426607473284001,
+          "absoluteEye": 8.024
+        },
+        {
+          "version": "after",
+          "sha256": "da3ea03c78427db640e94f82587379c71cc9bb8f3a6917d74488e4e82def4f31",
+          "elevation": 6.426607473284001,
+          "absoluteEye": 8.024
+        }
+      ]
+    }
+  }
+}

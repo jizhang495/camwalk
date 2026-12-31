@@ -1,0 +1,87 @@
+{
+  "id": "ref-7f1f68987bc96719",
+  "url": "https://www.theedkins.co.uk/jo/walks/listed/trvic.jpg",
+  "aliases": [
+    "https://www.theedkins.co.uk/jo/walks/listed/trump.htm"
+  ],
+  "photographer": "Jo Edkins",
+  "date": "2019-11-21",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3c061c058a6bccbf685f0cad7beeb6abddf190dc3926749e410c37063080727a",
+  "width": 2048,
+  "height": 1536,
+  "views": {
+    "streets-aa/trumpvicarage-east": {
+      "name": "The former Vicarage, north corner from the churchyard side",
+      "targets": [
+        "w150904767"
+      ],
+      "cameraBlock": "B822",
+      "fit": "estimated",
+      "note": "After the 2010–11 works. EXIF dated 21 November 2019. Fit the two chimney stacks, parapet corners and six sash heads. The nearer five-pot stack also appears behind the Bakehouse in the December 2025 parish profile. Private reference only, no redistribution.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-584.562,3343.285],
+        "view": [-582.3576660036852,3354.061869287167],
+        "heading": 168.44,
+        "pitch": 0.18056,
+        "rollDeg": -2.359,
+        "vfov": 38.389,
+        "zoom": 2.204144203234737,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.6673738481402438,
+        "eyeY": 13.218
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0b69a8480c4539433aee2419d5b8be4b4f3caeb1c1ca9a7b25cbe3f59475f20e",
+          "elevation": 11.550626151859756,
+          "absoluteEye": 13.218
+        },
+        {
+          "version": "after",
+          "sha256": "93e024a46ab109d97d99bb02908a7c54e89e9ad6b666191963b154c430586203",
+          "elevation": 11.550626151859756,
+          "absoluteEye": 13.218
+        }
+      ]
+    },
+    "streets-aa/trumpvicarage-east-4x": {
+      "name": "The former Vicarage, north corner from the churchyard side · 4×",
+      "targets": [
+        "w150904767"
+      ],
+      "cameraBlock": "B822",
+      "status": "Zoom control",
+      "note": "After the 2010–11 works. EXIF dated 21 November 2019. Fit the two chimney stacks, parapet corners and six sash heads. The nearer five-pot stack also appears behind the Bakehouse in the December 2025 parish profile. Private reference only, no redistribution.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-584.562,3343.285],
+        "view": [-582.6140678564846,3354.1111516876617],
+        "heading": 169.8,
+        "pitch": 0.135,
+        "rollDeg": -2.359,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.6673738481402438,
+        "eyeY": 13.218
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "367c25066a92c6a7e4c24ef16a444bcd835a78a613d90d3419cc78fc0948c4d8",
+          "elevation": 11.550626151859756,
+          "absoluteEye": 13.218
+        },
+        {
+          "version": "after",
+          "sha256": "d0da54e9eb7bb7cbf796c83ac1204ba4acff8d712a817b1f6bff01e9d5608640",
+          "elevation": 11.550626151859756,
+          "absoluteEye": 13.218
+        }
+      ]
+    }
+  }
+}

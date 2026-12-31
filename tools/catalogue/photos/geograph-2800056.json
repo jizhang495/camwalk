@@ -1,0 +1,84 @@
+{
+  "id": "geograph-2800056",
+  "url": "https://www.geograph.org.uk/photo/2800056",
+  "aliases": [
+    "https://s0.geograph.org.uk/geophotos/02/80/00/2800056_fb1cc7f6_original.jpg?sign=1056771dc3"
+  ],
+  "photographer": "John Sutton",
+  "date": "2012-02-10",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "b42913597d23402d5bda19624e736e0b07fbb1da1ce0d28884133d775efcca72",
+  "width": 1024,
+  "height": 750,
+  "views": {
+    "streets-aa/dragonboathouse": {
+      "name": "Boathouse by Green Dragon Bridge",
+      "targets": [
+        "w135979404"
+      ],
+      "cameraBlock": "B321",
+      "fit": "estimated",
+      "note": "Winter view WNW from the south end of the bridge. Fit the gable, eaves and waterline within the 10 m camera grid. The operator gallery and river survey inform the surviving summer surroundings. Snow and bare branches are seasonal.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1955.94,-1478.86],
+        "view": [1945.621091908794,-1482.6705295964264],
+        "heading": 290.268,
+        "pitch": 0.03006,
+        "vfov": 32.073,
+        "zoom": 2.6695675786136785,
+        "viewSize": [1024,750],
+        "eyeHeight": 1.62,
+        "eyeY": 5.45129000043623
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a5a72cff891b5ec6358c3ce943c28dc24101f9859abe37e3bc7adeb4b910f1b1",
+          "elevation": 3.83129000043623
+        },
+        {
+          "version": "after",
+          "sha256": "64b21c205be992bb25b655b775c0e1fd2dc7b9b7a1a45da44e4d5487f09c6a89",
+          "elevation": 3.83129000043623,
+          "absoluteEye": 5.45129000043623
+        }
+      ]
+    },
+    "streets-aa/dragonboathouse-4x": {
+      "name": "Boathouse by Green Dragon Bridge · 4×",
+      "targets": [
+        "w135979404"
+      ],
+      "cameraBlock": "B321",
+      "status": "Zoom control",
+      "note": "Same standing position. Check bargeboards, balcony and waterside door against the older winter elevation.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1955.94,-1478.86],
+        "view": [1945.3798277437668,-1481.9394093457477],
+        "heading": 286.257,
+        "pitch": -0.02206,
+        "vfov": 21.7185,
+        "zoom": 3.9999915497230534,
+        "viewSize": [1024,750],
+        "eyeHeight": 1.62,
+        "eyeY": 5.45129000043623
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c50bcdc4900c77237599d99735a207ab483a267c685003fc57a73e406c521b2b",
+          "elevation": 3.83129000043623
+        },
+        {
+          "version": "after",
+          "sha256": "dab13b097ae7c327db2fa463ea37b0f54e56c7d6cfe95c14f3c9d179aea3b19f",
+          "elevation": 3.83129000043623,
+          "absoluteEye": 5.45129000043623
+        }
+      ]
+    }
+  }
+}

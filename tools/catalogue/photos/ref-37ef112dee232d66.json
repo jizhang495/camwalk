@@ -1,0 +1,81 @@
+{
+  "id": "ref-37ef112dee232d66",
+  "url": "https://camhct.uk/wp-content/uploads/Cambridge-Arbury-Rd-Baptist-Ext.jpg",
+  "aliases": [
+    "https://camhct.uk/churches/cambridge-arbury-road-baptist-church/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "20b46a9dd0a8ea1bd286e2d31981174c3c7d77e4e69724dff38e74336121e20b",
+  "width": 1200,
+  "height": 984,
+  "views": {
+    "streets-ae/arbury-baptist": {
+      "name": "Arbury Road Baptist Church, 20 Arbury Road, Cambridge",
+      "targets": [
+        "w129889892"
+      ],
+      "cameraBlock": "B256",
+      "fit": "estimated",
+      "note": "Trust page published May 2021, updated February 2022. Exposure date unknown. Church directions still describe the low arch on the left and courtyard in December 2026. Estimated from the opposite footway w764392138. Align the outer corner, slotted brick wall and high cross.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1073.55,-1963.54],
+        "view": [1084.218592168132,-1966.2197651296462],
+        "heading": 75.9,
+        "pitch": 0.1237,
+        "vfov": 52.98,
+        "zoom": 1.5396927496271078,
+        "viewSize": [1280,1050],
+        "eyeHeight": 1.62,
+        "eyeY": 8.246377907693386
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ecfc9d5c50a4bc78c4c223e9cdcda2661954453474560658786b1bc92ffe97b8",
+          "elevation": 6.626377907693386
+        },
+        {
+          "version": "after",
+          "sha256": "5c1813d75c964519e2847501cd415bc751f78e2bf3289349e924eca92407ae0e",
+          "elevation": 6.626377907693385,
+          "absoluteEye": 8.246377907693386
+        }
+      ]
+    },
+    "streets-ae/arbury-baptist-4x": {
+      "name": "Arbury Road Baptist Church, 20 Arbury Road, Cambridge · 4×",
+      "targets": [
+        "w129889892"
+      ],
+      "cameraBlock": "B256",
+      "status": "Zoom control",
+      "note": "Same estimated station. Low porch, notice and vertical glazing from the Trust photo. Welcome board wording and colours have not been independently dated.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1073.55,-1963.54],
+        "view": [1083.9637604083875,-1967.083105157443],
+        "heading": 71.21,
+        "pitch": 0.014,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,1050],
+        "eyeHeight": 1.62,
+        "eyeY": 8.246377907693386
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "289f7eb4633f941f996baf34bac3cf3254b886e85da6c3196b3b52a26be15652",
+          "elevation": 6.626377907693386
+        },
+        {
+          "version": "after",
+          "sha256": "a93cb4e921b92c14e2a90f202ec1bbda934a763e339aee57e3f1992660548b5b",
+          "elevation": 6.626377907693385,
+          "absoluteEye": 8.246377907693386
+        }
+      ]
+    }
+  }
+}

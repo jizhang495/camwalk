@@ -1,0 +1,85 @@
+{
+  "id": "ref-fa61737994b7f00d",
+  "url": "https://britishlistedbuildings.co.uk/101268351-17-water-street-cambridge-east-chesterton-ward/photos/260172",
+  "aliases": [
+    "https://s3.britishlistedbuildings.co.uk/lbimg/101/268/351/101268351-260172-800.jpg"
+  ],
+  "photographer": "Matthew",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "cde742b66249f4493d24b7b20cf3548fc204ded018df4c8ee8397ed79655629c",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-ae/waterstreet-porch": {
+      "name": "Water Street trellis porch",
+      "targets": [
+        "w135978064"
+      ],
+      "context": [
+        "w43666131"
+      ],
+      "cameraBlock": "B296",
+      "fit": "estimated",
+      "note": "View towards the listed house across Water Street. Uploaded 28 April 2021. Fit the eaves, end stack and porch. The September 2023 street photograph confirms the hipped end and dense planting.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1949.07,-1554.87],
+        "view": [1942.9191963931448,-1563.9896280072105],
+        "heading": 326.002,
+        "pitch": 0.14085,
+        "vfov": 44.643,
+        "zoom": 1.8689386095596303,
+        "viewSize": [800,600],
+        "eyeHeight": 1.62,
+        "eyeY": 3.2280393172800528
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3bf103d3a0d9820b83c7f1109fc89cbff2d1458c431b2d6b3dc531949d3058f1",
+          "elevation": 1.6080393172800527
+        },
+        {
+          "version": "after",
+          "sha256": "faf00a2f1a45312d8eb4a13cbf175406480316e757a7619856c2b4b916d5aeeb",
+          "elevation": 1.6080393172800527,
+          "absoluteEye": 3.2280393172800528
+        }
+      ]
+    },
+    "streets-ae/waterstreet-porch-4x": {
+      "name": "Water Street trellis porch · 4×",
+      "targets": [
+        "w135978064"
+      ],
+      "cameraBlock": "B296",
+      "status": "Zoom control",
+      "note": "Same position centred on the gabled porch. Check trellis, dark glazed door, painted trim, trained vine and adjacent sash.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1949.07,-1554.87],
+        "view": [1943.329883842246,-1564.2535529782429],
+        "heading": 328.545,
+        "pitch": 0.083,
+        "vfov": 21.7185,
+        "zoom": 3.9999915497230534,
+        "viewSize": [800,600],
+        "eyeHeight": 1.62,
+        "eyeY": 3.2280393172800528
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e53e7978a5632c7e26f00965ba1bbaf633b9e1dca1c33b25f37dcc0ac6e1e237",
+          "elevation": 1.6080393172800527
+        },
+        {
+          "version": "after",
+          "sha256": "b34183cc7da29ba0086efe47d0c0346599d51172a8210cc80d0a567bca762ce7",
+          "elevation": 1.6080393172800527,
+          "absoluteEye": 3.2280393172800528
+        }
+      ]
+    }
+  }
+}

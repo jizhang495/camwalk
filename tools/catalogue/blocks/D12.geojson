@@ -214,6 +214,7 @@
     "type": "Feature",
     "id": "B071",
     "properties": {
+      "photoViews": ["geograph-5223120#streets-x/blackhall-birches","geograph-5223120#streets-x/blackhall-birches-4x"],
       "name": "Histon Road Allotments",
       "category": "green",
       "buildings": {
@@ -3492,7 +3493,7 @@
     "type": "Feature",
     "id": "B245",
     "properties": {
-      "photoViews": ["commons-112212349#streets-q/miltonlibrary","commons-112212349#streets-q/miltonlibrary-4x","commons-144759588#streets-q/miltongables","commons-144759588#streets-q/miltongables-4x","commons-200837846#streets-q/miltondoor","commons-200837846#streets-q/miltondoor-4x","geograph-52415#streets-s/carltonterrace","geograph-52415#streets-s/carltonterrace-4x","ref-77e3f8e747d39cd9#streets-v/stlaurence-close","ref-77e3f8e747d39cd9#streets-v/stlaurence-close-4x","ref-ea31876cee92a3f8#streets-v/stlaurence","ref-ea31876cee92a3f8#streets-v/stlaurence-4x"],
+      "photoViews": ["commons-112212349#streets-q/miltonlibrary","commons-112212349#streets-q/miltonlibrary-4x","commons-144759588#streets-q/miltongables","commons-144759588#streets-q/miltongables-4x","commons-200837846#streets-q/miltondoor","commons-200837846#streets-q/miltondoor-4x","geograph-52415#streets-s/carltonterrace","geograph-52415#streets-s/carltonterrace-4x","geograph-6544242#streets-aa/arburygurdwara","geograph-6544242#streets-aa/arburygurdwara-4x","geograph-8179852#streets-aa/arburycourt-east","geograph-8179852#streets-aa/arburycourt-east-4x","ref-2aa553a6ab9404c8#streets-ab/goodshepherd","ref-2aa553a6ab9404c8#streets-ab/goodshepherd-4x","ref-437738171bda29e6#streets-ab/goodshepherd-door","ref-6959818aaa6cab58#streets-z/arburywest","ref-6959818aaa6cab58#streets-z/arburywest-4x","ref-77e3f8e747d39cd9#streets-v/stlaurence-close","ref-77e3f8e747d39cd9#streets-v/stlaurence-close-4x","ref-87571b7ded5b99e6#streets-ab/goodshepherd-hall","ref-87571b7ded5b99e6#streets-ab/goodshepherd-hall-4x","ref-b557cae9089696c3#streets-ab/goodshepherd-court","ref-ea31876cee92a3f8#streets-v/stlaurence","ref-ea31876cee92a3f8#streets-v/stlaurence-4x"],
       "name": "Redfern Close and Hurst Park Avenue",
       "category": "residential",
       "description": "Homes around Redfern Close, Alex Wood Road and Metcalfe Road surround four separately mapped schools and the Arbury Court shops.",
@@ -4101,6 +4102,7 @@
     "type": "Feature",
     "id": "B245-S5",
     "properties": {
+      "photoViews": ["geograph-5713024#streets-y/arburycourt","geograph-5713024#streets-y/arburycourt-4x","geograph-6544242#streets-aa/arburygurdwara","geograph-6544242#streets-aa/arburygurdwara-4x","geograph-8179852#streets-aa/arburycourt-east","geograph-8179852#streets-aa/arburycourt-east-4x","ref-6959818aaa6cab58#streets-z/arburywest","ref-6959818aaa6cab58#streets-z/arburywest-4x","ref-87cd0c10ae5d9ed5#streets-y/arburylibrary","ref-87cd0c10ae5d9ed5#streets-y/arburylibrary-4x"],
       "name": "Arbury Court shopping centre",
       "category": "retail",
       "description": "The shops, public library and apartments form one compact group inside the surrounding neighbourhood.",
@@ -4125,6 +4127,7 @@
     "type": "Feature",
     "id": "B256",
     "properties": {
+      "photoViews": ["geograph-4825742#streets-ae/milton-floral","geograph-4825742#streets-ae/milton-floral-4x","geograph-6835258#streets-ae/milton-viking","geograph-6835258#streets-ae/milton-viking-4x","geograph-6835259#streets-ae/milton-wilco","geograph-6835259#streets-ae/milton-wilco-4x","ref-37ef112dee232d66#streets-ae/arbury-baptist","ref-37ef112dee232d66#streets-ae/arbury-baptist-4x"],
       "name": "Mulberry Close · Milton Road",
       "category": "residential",
       "buildings": {

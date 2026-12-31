@@ -519,7 +519,7 @@
     "type": "Feature",
     "id": "B808",
     "properties": {
-      "photoViews": ["geograph-7679981#streets-s/trumpchurch","geograph-7679981#streets-s/trumpchurch-4x","geograph-8270657#streets-s/trumpchurch-east"],
+      "photoViews": ["geograph-6526407#streets-ae/grant2","geograph-6526407#streets-ae/grant2-4x","geograph-7679981#streets-s/trumpchurch","geograph-7679981#streets-s/trumpchurch-4x","geograph-8270657#streets-s/trumpchurch-east","ref-1e9a83371b65e4a7#streets-z/trumpbake-road","ref-366997b1633db87f#streets-ae/grant18","ref-366997b1633db87f#streets-ae/grant18-4x","ref-569cb97b3cb01f3c#streets-ae/grant6","ref-569cb97b3cb01f3c#streets-ae/grant6-4x","ref-664ba80ffd7586d4#streets-ae/grant20","ref-664ba80ffd7586d4#streets-ae/grant20-4x","ref-6c50544fe6f719a5#streets-ae/grant10","ref-6c50544fe6f719a5#streets-ae/grant10-4x","ref-d92ae39da8b9f03f#streets-z/trumpbake","ref-d92ae39da8b9f03f#streets-z/trumpbake-4x"],
       "name": "Campbell Lane and Grantchester Road · 1",
       "category": "residential",
       "group": "Campbell Lane and Grantchester Road",
@@ -995,7 +995,7 @@
     "type": "Feature",
     "id": "B822",
     "properties": {
-      "photoViews": ["geograph-4469066#streets-t/waitrose-east","geograph-4469066#streets-t/waitrose-east-4x","geograph-767547#streets-t/waitrose","geograph-767547#streets-t/waitrose-4x","geograph-7679981#streets-s/trumpchurch","geograph-7679981#streets-s/trumpchurch-4x","geograph-7736067#streets-u/waitrose-charge","geograph-7736067#streets-u/waitrose-charge-4x","geograph-8270657#streets-s/trumpchurch-east","geograph-8382853#streets-w/waitrose-drive","geograph-8382853#streets-w/waitrose-drive-4x","ref-0d9c06825437465b#streets-t/marishouse","ref-0d9c06825437465b#streets-t/marishouse-4x"],
+      "photoViews": ["geograph-4469066#streets-t/waitrose-east","geograph-4469066#streets-t/waitrose-east-4x","geograph-6526407#streets-ae/grant2","geograph-6526407#streets-ae/grant2-4x","geograph-767547#streets-t/waitrose","geograph-767547#streets-t/waitrose-4x","geograph-7679981#streets-s/trumpchurch","geograph-7679981#streets-s/trumpchurch-4x","geograph-7736067#streets-u/waitrose-charge","geograph-7736067#streets-u/waitrose-charge-4x","geograph-8270657#streets-s/trumpchurch-east","geograph-8382853#streets-w/waitrose-drive","geograph-8382853#streets-w/waitrose-drive-4x","ref-0d9c06825437465b#streets-t/marishouse","ref-0d9c06825437465b#streets-t/marishouse-4x","ref-1e9a83371b65e4a7#streets-z/trumpbake-road","ref-366997b1633db87f#streets-ae/grant18","ref-366997b1633db87f#streets-ae/grant18-4x","ref-4963840654928730#streets-z/trumpbake-parish","ref-4963840654928730#streets-z/trumpbake-parish-4x","ref-569cb97b3cb01f3c#streets-ae/grant6","ref-569cb97b3cb01f3c#streets-ae/grant6-4x","ref-664ba80ffd7586d4#streets-ae/grant20","ref-664ba80ffd7586d4#streets-ae/grant20-4x","ref-6c50544fe6f719a5#streets-ae/grant10","ref-6c50544fe6f719a5#streets-ae/grant10-4x","ref-7f1f68987bc96719#streets-aa/trumpvicarage-east","ref-7f1f68987bc96719#streets-aa/trumpvicarage-east-4x","ref-984b1039a747ad68#streets-aa/trumpvicarage","ref-984b1039a747ad68#streets-aa/trumpvicarage-4x","ref-d92ae39da8b9f03f#streets-z/trumpbake","ref-d92ae39da8b9f03f#streets-z/trumpbake-4x"],
       "name": "Old Mills Road · Consort Avenue",
       "category": "residential",
       "buildings": {

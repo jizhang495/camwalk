@@ -1,0 +1,81 @@
+{
+  "id": "ref-87cd0c10ae5d9ed5",
+  "url": "https://www.cambridge.gov.uk/polling-stations",
+  "aliases": [
+    "https://www.cambridge.gov.uk/media/e5rbxtz0/arbury-court-library-01-720.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "be83894a83c12b330e40c3a72edc2783028e5be73a2595478e00b2fe591b5cc8",
+  "width": 720,
+  "height": 480,
+  "views": {
+    "streets-y/arburylibrary": {
+      "name": "Arbury Court Library, looking up the entrance ramp",
+      "targets": [
+        "w160135081"
+      ],
+      "cameraBlock": "B245-S5",
+      "fit": "estimated",
+      "note": "EXIF last modified 24 March 2023. The time of the exposure is unknown. The faint setback in the brickwork and the two yellow rails locate the double doors. See the AccessAble survey for details of the approach and reception. Cambridge City Council, polling station photograph. No photographer listed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [732.812,-2357.223],
+        "view": [722.115258967795,-2359.7880986900977],
+        "heading": 283.485,
+        "pitch": 0.0168,
+        "vfov": 52.978,
+        "zoom": 1.5397600662467774,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 9.672756802022459
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "72230fef5807e24d3fc236de82a116e539d9cec5b7394e414f13be2857049309",
+          "elevation": 8.052756802022458
+        },
+        {
+          "version": "after",
+          "sha256": "4f2e13e89c977ee3f2035ab30d74ebbf271eff7589d8a3a0c126fdb9e003883e",
+          "elevation": 8.052756802022458,
+          "absoluteEye": 9.672756802022459
+        }
+      ]
+    },
+    "streets-y/arburylibrary-4x": {
+      "name": "Arbury Court Library, looking up the entrance ramp · 4×",
+      "targets": [
+        "w160135081"
+      ],
+      "cameraBlock": "B245-S5",
+      "status": "Zoom control",
+      "note": "Detail from the same viewpoint. Cambridge City Council, polling station photograph. No photographer listed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [732.812,-2357.223],
+        "view": [722.4365507625764,-2360.8767724507206],
+        "heading": 289.4,
+        "pitch": -0.011,
+        "vfov": 17,
+        "zoom": 5.134304762444728,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 9.672756802022459
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "90466e7b130c794d4d165669eacf854b2589104c6aed878cc365ca62509f9308",
+          "elevation": 8.052756802022458
+        },
+        {
+          "version": "after",
+          "sha256": "2f82237639a97f0adfd015dbfbe8919d961997485d976fd97c2c5e81fc876050",
+          "elevation": 8.052756802022458,
+          "absoluteEye": 9.672756802022459
+        }
+      ]
+    }
+  }
+}

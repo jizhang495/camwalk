@@ -1,0 +1,82 @@
+{
+  "id": "commons-166123079",
+  "url": "https://commons.wikimedia.org/wiki/File:Newnham,_neo-Victorian_houses_-_geograph.org.uk_-_7733679.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7733679"
+  ],
+  "page": 166123079,
+  "photographer": "John Sutton",
+  "date": "2024-03-24",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "b2189659e4f2143f77fb62ed642d2c08632f9d6f89aae5645b9b98f0e36ff81d",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/51/Newnham%2C_neo-Victorian_houses_-_geograph.org.uk_-_7733679.jpg",
+  "width": 1024,
+  "height": 1280,
+  "views": {
+    "streets-ab-details/newnham-hardwick-north": {
+      "name": "Hardwick Street looking north across Newnham Croft Street",
+      "targets": [
+        "w1020857675",
+        "w1020857674",
+        "w1020857676"
+      ],
+      "role": "support",
+      "cameraBlock": "B688",
+      "fit": "estimated",
+      "note": "Check the chamfer, sashes and blocked lights from the terrace opposite the new college housing. Use the 2024 canopy, brick and gate details. Baseline after the first model pass.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-585,888.83],
+        "view": [-580.6885303290592,878.7101566575092],
+        "heading": 23.076,
+        "pitch": 0.11775,
+        "vfov": 59.655,
+        "zoom": 1.338338541312173,
+        "viewSize": [1024,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 6.299176198244096
+      },
+      "captures": [
+        {
+          "version": "after",
+          "sha256": "8a04c9bee4dd6dd07eb26ac60cc65e1efc1c42778bccc6846fe388ce40ddd4f6",
+          "elevation": 4.679176198244096,
+          "absoluteEye": 6.299176198244096
+        }
+      ]
+    },
+    "streets-ab-details/newnham-hardwick-north-4x": {
+      "name": "Hardwick Street looking north across Newnham Croft Street · 4×",
+      "targets": [
+        "w1020857675",
+        "w1020857674",
+        "w1020857676"
+      ],
+      "role": "support",
+      "cameraBlock": "B688",
+      "status": "Zoom control",
+      "note": "Check the chamfer, sashes and blocked lights from the terrace opposite the new college housing. Use the 2024 canopy, brick and gate details. Baseline after the first model pass.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-585,888.83],
+        "view": [-579.0444375939135,879.5816879146945],
+        "heading": 32.78,
+        "pitch": 0.233,
+        "vfov": 21.7185,
+        "zoom": 3.9999915497230534,
+        "viewSize": [1024,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 6.299176198244096
+      },
+      "captures": [
+        {
+          "version": "after",
+          "sha256": "c5ce885c6a15463f4872b34f4908ac650ec45ebef95b4673d6564d88cd1c4bbd",
+          "elevation": 4.679176198244096,
+          "absoluteEye": 6.299176198244096
+        }
+      ]
+    }
+  }
+}

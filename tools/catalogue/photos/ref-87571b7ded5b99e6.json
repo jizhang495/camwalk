@@ -1,0 +1,87 @@
+{
+  "id": "ref-87571b7ded5b99e6",
+  "url": "https://www.cambridge.gov.uk/media/udedrovj/good-shepherd-church-hall-01-720.jpg",
+  "aliases": [
+    "https://www.cambridge.gov.uk/polling-stations"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "49c52db466eb1ed60f8127151304eeac9d84bf6c19383103653e74e7b5681497",
+  "width": 720,
+  "height": 480,
+  "views": {
+    "streets-ab/goodshepherd-hall": {
+      "name": "Good Shepherd Church Hall, Mansel Way",
+      "targets": [
+        "w136405618",
+        "w136405611"
+      ],
+      "cameraBlock": "B245",
+      "fit": "estimated",
+      "note": "The council polling station photograph carries a 21 March 2023 file date. The original exposure date is unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [596.9580955567166,-2396.5571993814633],
+        "view": [607.9459351936059,-2397.074287491946],
+        "heading": 87.30564648989218,
+        "pitch": -0.03159472826444176,
+        "rollDeg": -0.3658258875428024,
+        "vfov": 51.02587861389287,
+        "zoom": 1.6077999521739956,
+        "viewSize": [720,480],
+        "eyeHeight": 1.6199995279312134,
+        "eyeY": 8.89022937730607
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0657ada4398081b2db76849590a45420daa4336f65458548cd7a17a7acde81a0",
+          "elevation": 7.270229849374857,
+          "absoluteEye": 8.89022937730607
+        },
+        {
+          "version": "after",
+          "sha256": "57bc885e8596ab3cd2a14029c622f71afb76e216cdb94ab3a02889076441b813",
+          "elevation": 7.270229849374857,
+          "absoluteEye": 8.89022937730607
+        }
+      ]
+    },
+    "streets-ab/goodshepherd-hall-4x": {
+      "name": "Good Shepherd Hall, doors and clerestory · 4x",
+      "targets": [
+        "w136405618",
+        "w136405611"
+      ],
+      "cameraBlock": "B245",
+      "status": "Zoom control",
+      "note": "The council polling station photograph carries a 21 March 2023 file date. The original exposure date is unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [596.9580955567166,-2396.5571993814633],
+        "view": [607.8680722230672,-2397.9616242244806],
+        "heading": 82.6647407903962,
+        "pitch": 0.012602776171073918,
+        "rollDeg": -0.3658258875428024,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [720,480],
+        "eyeHeight": 1.6199995279312134,
+        "eyeY": 8.89022937730607
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "34a7446f9a8f248bbbfc27a10063c3c24a505f4d48047de1d01237ff9320e2b6",
+          "elevation": 7.270229849374857,
+          "absoluteEye": 8.89022937730607
+        },
+        {
+          "version": "after",
+          "sha256": "988ebad73e43082593730d3f6c127d3899adab2784227725974e97656056a1eb",
+          "elevation": 7.270229849374857,
+          "absoluteEye": 8.89022937730607
+        }
+      ]
+    }
+  }
+}

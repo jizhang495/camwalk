@@ -1,0 +1,86 @@
+{
+  "id": "geograph-2800130",
+  "url": "https://www.geograph.org.uk/photo/2800130",
+  "photographer": "John Sutton",
+  "date": "2012-02-10",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "ca65606b440971e083f4b967d4d5bc8595bb1a4232b0c385eec1aaa0cb95b016",
+  "download": "https://s0.geograph.org.uk/geophotos/02/80/01/2800130_be7ff85d.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-ad/leper": {
+      "name": "Leper Chapel from the south-west",
+      "targets": [
+        "w44020544"
+      ],
+      "cameraBlock": "B359",
+      "fit": "estimated",
+      "note": "John Sutton’s photograph best shows the closed doors. Match the three gables, eaves and west return. New CPPF photographs support the surviving masonry, quoins and tile courses. Omit the temporary snow.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2387.092,-1083.213],
+        "view": [2391.366172731741,-1093.3486522956957],
+        "heading": 22.865,
+        "pitch": 0.07013,
+        "rollDeg": 1.361,
+        "vfov": 36.296,
+        "zoom": 2.3409967708327897,
+        "viewSize": [640,480],
+        "eyeHeight": 1.6748011448085345,
+        "eyeY": 5.877
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "35f5afbc1eb571f221aca98bfc8ed21676fbea6f8fb45162c52bd9729dc2817f",
+          "elevation": 4.202198855191465,
+          "absoluteEye": 5.877
+        },
+        {
+          "version": "after",
+          "sha256": "4978c5ef3d5f7af77f8982690a4f5c61b3bf6e3a5f797ec53d23d5b5be2aba7f",
+          "elevation": 4.202198855191465,
+          "absoluteEye": 5.877
+        }
+      ]
+    },
+    "streets-ad/leper-4x": {
+      "name": "Leper Chapel from the south-west · 4×",
+      "targets": [
+        "w44020544"
+      ],
+      "cameraBlock": "B359",
+      "status": "Zoom control",
+      "note": "From the same standing position toward the roll mouldings of the south door.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2387.092,-1083.213],
+        "view": [2391.4921445531063,-1093.2946034395213],
+        "heading": 23.579,
+        "pitch": -0.047916,
+        "rollDeg": 1.361,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [640,480],
+        "eyeHeight": 1.6748011448085345,
+        "eyeY": 5.877
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "68380f506a08d5d39e0cb40dc1a64702f1186b3494368855bdcdaee51f2103c9",
+          "elevation": 4.202198855191465,
+          "absoluteEye": 5.877
+        },
+        {
+          "version": "after",
+          "sha256": "b9c74bb9cb72497efea896f62d84c20d827768a886c32daf06085e29cf9980d7",
+          "elevation": 4.202198855191465,
+          "absoluteEye": 5.877
+        }
+      ]
+    }
+  }
+}
