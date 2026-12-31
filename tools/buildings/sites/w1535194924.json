@@ -1,0 +1,16 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb4-3pd.html",
+      "description": "Street elevation from the listing for 72 Gilbert Road. The position is inferred from the sequence between mapped addresses."
+    }
+  ],
+  "issues": [
+    "The probable view of 72 shows pale render, brick corners and a dark-framed projecting gable. The back of the long plan drops to single-storey height.",
+    "Street study w3994632.ts records the height survey and the remaining estimates."
+  ]
+}

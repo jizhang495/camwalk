@@ -1,0 +1,22 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb4-3pd.html",
+      "description": "Street elevation from the listing for 92 Gilbert Road. The position is inferred from the sequence between mapped addresses."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Gilbert_Road_-_geograph.org.uk_-_3353959.jpg",
+      "photographer": "Hugh Venables",
+      "date": "2013-03-02",
+      "description": "North side of Gilbert Road, looking towards the brick gable and pale bays."
+    }
+  ],
+  "issues": [
+    "The probable view of 92 shows a pale-framed bay with a light gable and a short timber fence. The garage is obscured on the approach and its size is unconfirmed.",
+    "Street study w3994632.ts records the height survey and the remaining estimates."
+  ]
+}

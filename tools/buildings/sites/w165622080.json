@@ -1,0 +1,16 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb4-3pd.html",
+      "description": "Street elevation from the listing for 76 Gilbert Road. The position is inferred from the sequence between mapped addresses."
+    }
+  ],
+  "issues": [
+    "The probable view of 76 shows a blue-black gable frame, pale bay panels, gravel and a gate. The lower rear garage and garden planting are estimated.",
+    "Street study w3994632.ts records the height survey and the remaining estimates."
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb4-3pd.html",
+      "description": "Street elevation from the listing for 98 Gilbert Road. The position is inferred from the sequence between mapped addresses."
+    }
+  ],
+  "issues": [
+    "The probable view of 98 shows white casements, red brick, an arched porch and red tile hanging. The door is set close to the neighbouring entrance.",
+    "Street study w3994632.ts records the height survey and the remaining estimates."
+  ]
+}

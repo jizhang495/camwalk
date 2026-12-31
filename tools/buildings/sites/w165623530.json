@@ -1,0 +1,10 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised"
+  },
+  "issues": [
+    "OSM identifies 58 Gilbert Road. The ridge runs away from the street before meeting a wider rear volume. The render and garden gate use the neighbouring street pattern.",
+    "The height survey and street comparisons in w3994632.ts inform this model. The façade has no confirmed individual photograph."
+  ]
+}

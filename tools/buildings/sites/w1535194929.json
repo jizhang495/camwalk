@@ -1,0 +1,22 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb4-3pd.html",
+      "description": "Street elevation from the listing for 96 Gilbert Road. The position is inferred from the sequence between mapped addresses."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Gilbert_Road_-_geograph.org.uk_-_3353959.jpg",
+      "photographer": "Hugh Venables",
+      "date": "2013-03-02",
+      "description": "North side of Gilbert Road, looking towards the brick gable and pale bays."
+    }
+  ],
+  "issues": [
+    "The tile-hung gable, brown frames, arched door and low brick wall agree between the 2013 approach and the listing for 96. The attribution follows the run of even numbers. Garden planting may have changed.",
+    "Street study w3994632.ts records the height survey and the remaining estimates."
+  ]
+}
