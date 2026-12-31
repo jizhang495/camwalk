@@ -234,35 +234,41 @@ export function sapling(k: Kit, x: number, z: number, height: number, crown: num
   const rand = rng(Math.round(x * 83 + z * 47 + 900000)),
     ground = terrainHeight(x, z)
   absolute(k, () => {
-    k.rod(
-      x,
-      ground - 0.1,
-      z,
-      x + rand(0.2) - 0.1,
-      ground + height * 0.9,
-      z,
-      0.012 + height * 0.006,
-      '#75695a',
-      6
-    )
-    // Longer sprays would give a tree of this size leaves as big as a hand.
+    // Grow the sprays from visible boughs. Seen from the cycle path on
+    // Barton Road, detached cards left bands of sky across the trunk.
+    const lean = rand(0.36) - 0.18
+    const stem = (v: number): P3 => [x + lean * v, ground + height * v, z]
+    const radius = 0.012 + height * 0.007
+    k.rod(x, ground - 0.1, z, ...stem(0.48), radius, '#655949', 6)
+    k.rod(...stem(0.47), ...stem(0.93), radius * 0.54, '#716251', 5)
+    // Keep the same budget for leaves, shared among the branches.
     const count = Math.round(20 + height * crown * 7)
-    for (let i = 0; i < count; i++) {
-      const v = (i + rand()) / count,
-        a = i * 2.4 + rand(0.7)
-      // Widest a third of the way up the crown.
-      const r = (crown / 2) * Math.sin(Math.PI * Math.min(1, 0.2 + v * 0.75)) * (0.5 + rand(0.35)),
-        y = ground + height * (0.32 + 0.6 * v)
+    const boughs = Math.round(6 + height * 1.7)
+    for (let i = 0; i < boughs; i++) {
+      const v = (i + rand()) / boughs,
+        a = i * 2.4 + rand(0.5)
+      const start = 0.29 + 0.47 * v
+      const [sx, sy, sz] = stem(start)
+      const r = crown * (0.21 + rand(0.17)) * Math.sin(Math.PI * (0.22 + v * 0.72))
       const u = Math.sin(a),
         w = Math.cos(a),
-        reach = Math.min(0.48, crown * 0.24) * (0.75 + rand(0.5))
-      leaves(
-        k,
-        [x + u * r * 0.6, y - reach * 0.2, z + w * r * 0.6],
-        [u * reach * 0.6, reach * (0.4 + rand(0.6)), w * reach * 0.6],
-        [w * reach * 0.2, rand(0.16) * reach - 0.08 * reach, -u * reach * 0.2],
-        tints[i % tints.length]
-      )
+        rise = height * (0.11 + rand(0.08))
+      const along = (t: number): P3 => [sx + u * r * t, sy + rise * t, sz + w * r * t]
+      k.rod(sx, sy, sz, ...along(1), radius * 0.3, '#796953', 4)
+      for (let j = i; j < count; j += boughs) {
+        const t = 0.12 + (0.88 * (j + rand())) / count
+        const turn = a + rand(2.8) - 1.4
+        const c = Math.cos(turn),
+          s = Math.sin(turn)
+        const reach = Math.min(0.43, height * 0.1, crown * 0.24) * (0.72 + rand(0.48))
+        leaves(
+          k,
+          along(t),
+          [s * reach * 0.82, reach * (0.19 + rand(0.9)), c * reach * 0.82],
+          [c * reach * 0.26, (rand() - 0.5) * reach * 0.44, -s * reach * 0.26],
+          tints[j % tints.length]
+        )
+      }
     }
   })
 }
