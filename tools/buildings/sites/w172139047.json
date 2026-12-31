@@ -1,0 +1,28 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "25 Sedley Taylor Road",
+      "source": "https://media.onthemarket.com/properties/4010239/doc_1_1.pdf#page=1",
+      "windows": "The photographs and sales details show the deep brick gable, attached double garage, block paving and low wall with iron railings. There is a second, lower pitched range to the north of the main house."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/4010239/doc_1_1.pdf#page=1",
+      "description": "Bidwells, 25 Sedley Taylor Road. The photograph shows a large brick house with an attached garage, warm timber doors, a brick drive and a garden wall."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface survey. The local TL4555 heights above terrain give approximate eaves and ridge levels. Use the mapped walls where the returns and outline differ."
+    }
+  ],
+  "issues": [
+    "A regular two-storey frontage omitted the third-floor light, garage and northern addition. The extension measurements are approximate and the drive is narrower than in the photograph. The gate remains open and the dwelling closed."
+  ]
+}

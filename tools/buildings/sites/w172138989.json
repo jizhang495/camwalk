@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "12 Sedley Taylor Road",
+      "source": "https://www.onthemarket.com/details/16255345/",
+      "windows": "The roof has two clear breaks at the upper floor. The low side abuts a gravelled drive screened by hedges."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/16255345/",
+      "description": "Residential sale photograph of 12 Sedley Taylor Road and accompanying particulars. A tall hedge separates the gravel drive from the road, with a central approach to the door."
+    },
+    {
+      "url": "https://plota.co.uk/application/p7oudqzg",
+      "date": "2026-03-30",
+      "description": "Cambridge certificate 26/00503/CL2PD, recorded by Plota. The 2026 changes include replacement windows and a rear extension. Completion has not been confirmed."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface survey. The local TL4555 heights above terrain give approximate eaves and ridge levels. Use the mapped walls where the returns and outline differ."
+    }
+  ],
+  "issues": [
+    "The earlier roof omitted both front rises. The gravel entry now meets the hedge and central doorway. The current state of the proposed changes is uncertain. Roof intersections, side doors and glazing divisions are estimates."
+  ]
+}

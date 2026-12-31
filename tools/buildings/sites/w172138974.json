@@ -1,0 +1,29 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "10 Sedley Taylor Road",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0004/P4070587.html",
+      "windows": "The front breaks forward above a broad garage door. An offset dormer interrupts the long roof over the porch."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/0004/P4070587.html",
+      "date": "2000-04-07",
+      "description": "Cambridge 2000, No. 10. A small hipped dormer, two chimneys and a deep red brick gable bring a white garage door and the upper casements forward of the entrance."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface survey. The local TL4555 heights above terrain give approximate eaves and ridge levels. Use the mapped walls where the returns and outline differ."
+    }
+  ],
+  "issues": [
+    "The dark roof, garage gable and pale joinery were absent from the earlier repeated frontage. The dormer cap and garage setback are simplified. The survey suggests later low rear work. The precise porch and garden arrangement may have changed."
+  ]
+}
