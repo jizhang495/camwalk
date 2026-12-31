@@ -1,10 +1,11 @@
 {
   "assessment": {
-    "exterior": "detailed",
+    "exterior": "verified",
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
   },
+  "lastVerified": "2026-12-31",
   "references": [
     {
       "url": "https://cambridgeppf.org/wp-content/uploads/2025/04/chestertonferrylaneconservationareaphotosurvey.pdf#page=30",

@@ -1,10 +1,11 @@
 {
   "assessment": {
-    "exterior": "detailed",
+    "exterior": "verified",
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
   },
+  "lastVerified": "2026-12-31",
   "references": [
     {
       "url": "https://historicengland.org.uk/listing/the-list/list-entry/1268351",
