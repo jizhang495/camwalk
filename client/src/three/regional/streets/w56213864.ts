@@ -37,26 +37,28 @@ export default {
   // drawn 9.5 m high, and the first two on each side follow photographs:
   // https://www.geograph.org.uk/photo/7781379 (25 May 2024, east side)
   // https://www.geograph.org.uk/photo/7321153 (25 October 2022, west side)
+  // Keep four stems within a metre of the crown centres but off the
+  // paved paths of w177303049, w177306020, w177351274 and w172667573.
   // The survey also has a dense tree in a garden on each side, which are left out.
   limes: [
     [2, 56.8, 6.8, 11], // Keep the root flare off the bend in footway w1497625400.
     [2, 25.3, 6.4, 9.5],
-    [1, 182.1, 6.4, 9.5],
+    [1, 182.95, 6.4, 9.5],
     [1, 146.6, 6.4, 9.5],
     [1, 115.1, 6.4, 9.5],
     [1, 77.1, 6.4, 9.5],
     [1, 43.1, 6.4, 9.5],
     [1, 12.6, 6.4, 11.5],
     [0, 150.1, 6.4, 9.5],
-    [0, 122.1, 6.4, 9.5],
+    [0, 121.1, 6.4, 9.5],
     [0, 93.1, 6.4, 9.5],
     [0, 42.1, 6.4, 9.5],
     [0, 12.1, 6.4, 9.5],
     [2, 41.8, -6.4, 11],
     [2, 5.8, -6.4, 11],
     [1, 162.1, -6.4, 12.5],
-    [1, 129.1, -6.4, 10.5],
-    [1, 58.1, -6.4, 9.5],
+    [1, 130.1, -6.4, 10.5],
+    [1, 59.1, -6.4, 9.5],
     [1, 25.1, -6.4, 9.5],
     [0, 169.6, -6.4, 13],
     [0, 138.6, -6.4, 10.5],
