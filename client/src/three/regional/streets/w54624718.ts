@@ -1,47 +1,11 @@
 import type { StreetStudy } from '../streetStudies'
 
-// South side of Norfolk Street. The case officer's 2016/17 description
-// of the corner at Blossom gives a shop and dormer among houses.
-// https://democracy.cambridge.gov.uk/documents/s37614/161916FUL%20-%20Report.pdf
-// Widths and eaves follow the EA survey and the outline. Estimates for
-// the shop extent, attic lights, sash divisions and narrower end pair.
-// No assumption about the present occupiers of the commercial units.
+// The eight houses at the Blossom Street corner, including Norfolk House,
+// share the stepped roof and rear passage in the model for w134381467.
+// The adjacent four houses and the extent of the three shop fronts are
+// estimates from the survey and footprint. Occupiers may have changed.
 export default {
   homes: [
-    {
-      type: 'lintelRow',
-      edge: 2,
-      eaves: 6.2,
-      ridge: 8.5,
-      wall: 'gault:#b9a27b',
-      doorStyle: 'long',
-      heads: [2.62, 5.34],
-      tall: [1.66, 1.64],
-      panes: [2, 1],
-      outrigger: false,
-      homes: [
-        [
-          'w134381467',
-          'RLRLRLRL',
-          {
-            each: {
-              0: { paint: '#204246', scraper: true },
-              1: { paint: '#633633', panes: [1, 1] },
-              2: { paint: '#33475d' },
-              3: { paint: '#3a3831', wall: 'gault:#c6af83' },
-              4: { paint: '#585945' },
-              5: { paint: '#435253', loft: ['light'] },
-              6: { paint: '#25313a', loft: ['dormer'], coat: 'painted:#ece6db' },
-              7: {
-                paint: '#383634',
-                lower: [],
-                shop: { paint: '#415b58', door: 'left', stall: 0.47, high: 3.15 },
-              },
-            },
-          },
-        ],
-      ],
-    },
     {
       type: 'lintelRow',
       edge: 1,
