@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "Arbury Road Veterinary Centre",
+      "address": "32 Arbury Road, Cambridge CB4 2JE",
+      "source": "https://www.cvsvets.com/east/arbury-road-veterinary-centre",
+      "windows": "The surgery occupies the left wing with a red door, framed waiting-room window and sign. The domestic gable has an angled bay and narrow red door."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://cambridge.cylex-uk.co.uk/company/arbury-road-veterinary-surgery---cambridge-27342510.html",
+      "description": "Yext practice photograph on Cylex, listing updated 17 December 2025. Exposure date not supplied. Shows the stepped brick and render frontage, gate posts, cycle stands, paved forecourt and domestic gable."
+    },
+    {
+      "url": "https://www.rcvs.org.uk/animal-owners/find-a-vet/practices/arbury-road-veterinary-centre-cambridgecb4-2je",
+      "description": "Royal College of Veterinary Surgeons register, current name and address."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s49170/191290FUL%20-%20Report.pdf",
+      "description": "Cambridge City Council planning committee report 19/1290/FUL, March 2020. Existing detached two-storey mixed-use building with side access to rear garden. Sections 8.3 and 8.11 describe the exterior and cycle parking."
+    }
+  ],
+  "issues": [
+    "The mapped outline gave the correct facing, but the broad plain frontage lost the two recessed entrances, banked bay lights and paved court. The photographed west wing is tapered against the Marfield Court walk. Roof planes, side and rear openings and garden edges are estimated from the photograph and EA TL4560.",
+    "The clinical rooms and upper dwelling remain closed. The public-facing room behind the window is an interpretation. Practice signs use short generic wording without promotional artwork or personal information."
+  ]
+}
