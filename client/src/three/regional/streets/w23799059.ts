@@ -8,8 +8,8 @@ import type { StreetStudy } from '../streetStudies'
 // Road Conservation Area Appraisal, Cambridge City Council, draft of February 2012.
 // https://democracy.cambridge.gov.uk/documents/s9318
 //
-// Estimates: party lines, doors, windows and backs of every house, and the whole
-// look of the buildings in the garden.
+// Apart from the observed front of No. 60, the party lines, doors, windows,
+// backs and the look of the buildings in the garden are estimates.
 const gault = 'gault:#b7a37a',
   brown = 'gault:#a59374',
   slate = 'slate:#66686c',
@@ -83,7 +83,43 @@ export default {
               4: { paint: '#26282a' },
               5: { paint: '#24467a' },
               6: { paint: '#2c463c' },
-              7: { paint: '#6b2a2c' },
+              // No. 60 next to the church, at the right end of the row.
+              // Smb1001, 12 March 2022, https://commons.wikimedia.org/?curid=116063398
+              // Hassocks5489, 10 October 2025, https://commons.wikimedia.org/?curid=177141282
+              7: {
+                wall: 'gault:#c3b38e:#8a7d67:0.64',
+                sides: brown,
+                paint: '#1c2b50',
+                door: 0.93,
+                porchSize: [0.92, 0.13],
+                imposts: '#cabeaa',
+                doorStyle: 'long',
+                ring: 'gault:#c8b287:#746852:0.56',
+                lintel: 'gault:#af9c77:#706453:0.56',
+                arch: 'segment',
+                panes: [2, 1],
+                heads: [2.52, 5.1],
+                tall: [1.63, 1.51],
+                lower: [],
+                upperWindows: [
+                  [0.185, 0.94, 1],
+                  [0.62, 0.95, 1],
+                ],
+                bay: {
+                  shape: 'canted',
+                  storeys: 1,
+                  wide: 2.8,
+                  out: 0.84,
+                  at: 0.625,
+                  top: 'parapet',
+                  lights: 1,
+                  pier: 0.236,
+                  paint: '#ccb494',
+                  lowerGlass: '#545852',
+                },
+                loft: ['lights'],
+                roofLights: [0.41, 0.72],
+              },
             },
           },
         ],
