@@ -34,7 +34,7 @@ export const court: Yard = {
   ],
 }
 export default {
-  bounds: [559, -1376, 585, -1321],
+  bounds: [565, -1375, 585, -1322],
   walls: [
     ['rail', rail, 0.097, 1.261],
     ['gate', white, 0.069, 0.928],

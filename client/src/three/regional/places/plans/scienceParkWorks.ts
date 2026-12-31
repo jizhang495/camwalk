@@ -13,7 +13,7 @@ export const x011: Vec2[] = [
   [1751.622, -3137.266],
 ]
 export default {
-  bounds: [1740, -3151, 1796, -3115],
+  bounds: [1751, -3139, 1784, -3123],
   // Estimated from the canopy over X011. Service road and mapped walk
   // each pass more than a metre outside the trunk.
   trees: [[1753.826, -3141.614, 7.743, 7.62]],

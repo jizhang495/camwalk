@@ -63,7 +63,7 @@ const boundary = guards(yard)
 type Solid = NonNullable<PlacePlan['solids']>[number]
 
 export default {
-  bounds: [1039, -2040, 1063, -2009],
+  bounds: [1040, -2034, 1062, -2010],
   // Two distinct crowns on EA TL4560 over the entrance and east fence.
   trees: [
     [...at(-5.662, -6.002), 7.935, 7.982],

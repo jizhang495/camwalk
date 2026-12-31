@@ -10,7 +10,7 @@ export const front = frameAt([1595.1, -1569.5], yaw)
 export const screen = front(15.266, 3.699)
 export const crown = front(17.663, 3.192)
 export default {
-  bounds: [1599, -1567, 1611, -1561],
+  bounds: [1599, -1568, 1611, -1561],
   trees: [[...crown, 7.64, 4.485]],
   solids: [
     ['screen', plot(screen, yaw, 3.159, 0.136), 1.558],
