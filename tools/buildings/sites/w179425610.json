@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Orchard House",
+      "address": "45 Mill Way, Grantchester, Cambridge CB3 9ND",
+      "source": "https://lid.zoocdn.com/u/2400/1800/156b9a7aae3bd85ce13421ae9b96d8776270c5c8.jpg",
+      "windows": "The small gabled porch holds a painted door facing Mill Way. Exposed rafter ends and an oval plaque sit above the narrow entrance."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://lid.zoocdn.com/u/2400/1800/156b9a7aae3bd85ce13421ae9b96d8776270c5c8.jpg",
+      "description": "Bidwells, undated marketing photograph. The three houses on Mill Way appear together. Ivy Dene has a blue door and the garden gate is black. The original Zoopla listing now redirects."
+    },
+    {
+      "url": "https://www.cheffins.co.uk/property-auctions/lot-view%2Corchard-house-grantchester_4474.htm",
+      "description": "Cheffins, auction on 14 March 2018. Identifies the adjacent property as Orchard House, 45 Mill Way."
+    }
+  ],
+  "issues": [
+    "The earlier hipped brick frontage and blue door mark the edge of the pavement. Keep the blue entrance, now inside a narrow gabled porch. A white gable with exposed rafter ends rises above the side gate.",
+    "The marketing image has an elevated viewpoint and architectural perspective correction. Window heights and the return behind the gate are approximate.",
+    "The door and private yard remain closed. No internal circulation is inferred from the listing."
+  ]
+}

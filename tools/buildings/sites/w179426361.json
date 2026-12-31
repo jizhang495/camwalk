@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Manor Farmhouse, Grantchester",
+      "address": "4–6 Mill Way, Grantchester",
+      "source": "https://www.geograph.org.uk/photo/5234302",
+      "windows": "Multiple pitched ranges beneath brick stacks. The projecting pale gable at the south end and the small white dormer interrupt the roofline."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/5234302",
+      "description": "John Sutton, 25 December 2016. A long view west over the field from Mill Way. The gable, central stack, smaller roof window and two end stacks are visible between mature trees."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1309385",
+      "description": "Historic England lists the house at Grade II*. The earlier timber-framed range stands behind the painted and brick wings, with a triple stack at the entrance and later additions at the north end."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/nm3pc3wx/grantchester-conservation-area-appraisal-1999.pdf#page=6",
+      "description": "The 1999 South Cambridgeshire conservation appraisal identifies the manor as Nos. 4 and 6 Mill Way."
+    }
+  ],
+  "issues": [
+    "The initial view shows an evenly glazed pale house with five bays, shallow hips and no stack. Keep the surveyed trees framing the approach. The actual farmhouse has stepped gables, a taller hall roof and a prominent group of brick flues above the entrance.",
+    "The public view is across the field and through trees. The short wing and three diagonal chimney shafts follow the photograph and the listed description. The exact finishes, overhangs and later service extensions are estimates.",
+    "No access to private rooms. The entrance and rear French doors stay closed."
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Ivy Dene",
+      "address": "43 Mill Way, Grantchester, Cambridge CB3 9ND",
+      "source": "https://lid.zoocdn.com/u/2400/1800/156b9a7aae3bd85ce13421ae9b96d8776270c5c8.jpg",
+      "windows": "Two upper sashes, the lower sash and reeded doorcase sit over an exposed brick plinth. The central stack rises above a low slate pyramid."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://lid.zoocdn.com/u/2400/1800/156b9a7aae3bd85ce13421ae9b96d8776270c5c8.jpg",
+      "description": "Bidwells, undated marketing photograph. The three houses on Mill Way appear together. Ivy Dene has a blue door and the garden gate is black. The original Zoopla listing now redirects."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1162891",
+      "description": "Historic England records the roughcast walling on a brick base, three sashes and panelled entrance."
+    },
+    {
+      "url": "https://www.cheffins.co.uk/property-auctions/lot-view%2Civy-dene-grantchester_4475.htm",
+      "description": "Cheffins, auction on 14 March 2018. Earlier frontage of No. 43, showing a dark green door, panel details, pale brick plinth and side gate."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/nm3pc3wx/grantchester-conservation-area-appraisal-1999.pdf#page=6",
+      "description": "South Cambridgeshire District Council, 1999. The appraisal describes the phased construction of Yew Garth and square plan and slate roof of Ivy Dene."
+    }
+  ],
+  "issues": [
+    "The comparison shows a single-storey red brick frontage and a stack at the front right. The blue door sits in a tall pale surround, beneath an upper sash. Retain the door position and bring the short hip up to the central stack.",
+    "The marketing image has an elevated viewpoint and architectural perspective correction. Window heights and the return behind the gate are approximate.",
+    "The door and private yard remain closed. No internal circulation is inferred from the listing."
+  ]
+}
