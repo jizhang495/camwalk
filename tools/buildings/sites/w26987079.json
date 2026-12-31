@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "75 Union Lane",
+      "address": "75 Union Lane, Chesterton, Cambridge CB4 1PX",
+      "source": "https://www.rightmove.co.uk/properties/168733397",
+      "windows": "The cropped upper casements stand beneath the dark hipped end of the row. A downpipe marks the division from No. 77."
+    }
+  ],
+  "issues": [
+    "The Cheffins view from No. 77 and Environment Agency roof sections confirm the hipped end. Shrubs obscure the entrance and lower lights, so the door, drive and private rear are inferred. The June 2026 council survey records brick walls before proposed external insulation. A later finish remains unconfirmed. https://democracy.cambridge.gov.uk/documents/s72940/26-01401-FUL%20Union%20Lane%20Committee%20Report%20final.pdf"
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

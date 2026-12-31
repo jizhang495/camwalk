@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "64 Union Lane",
+      "address": "64 Union Lane, Chesterton, Cambridge CB4 1QB",
+      "source": "https://www.rightmove.co.uk/house-prices/details/c8562de2-de84-4ce1-bdb2-422ed4fa2dfd",
+      "windows": "The left entrance shares a small covered porch with No. 66. A low picket boundary follows the front path. A broad pair of lower lights sits under a red header."
+    }
+  ],
+  "issues": [
+    "The undated photograph, No. 66's view and a sales brochure agree on the pickets and planted court. The little glazed entrance is simplified to a shared roof on posts. The rear is private and approximate."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

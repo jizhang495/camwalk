@@ -16,17 +16,25 @@ function shrub(at: Frame, u: number, z: number, h: number, tint: string): [numbe
   return [...at(u, z), h, tint]
 }
 
+// Narrow gravel strip through the slabs at No. 123. The trunk stands
+// in the middle strip. Keep all three surfaces clear of the door path.
+function treePaving(left: number, right: number, finish = 'flags:#c6bca8') {
+  return {
+    ring: [porch(left, 4.478), porch(right, 4.478), porch(right, 6.995), porch(left, 6.995)],
+    finish,
+    y: -0.018,
+  }
+}
+
 export const grounds: Yard = {
   // The service lane stops short of the doors of Nos. 24–28. Continue
   // the gravel over that gap and the narrow walk along the house fronts.
   paving: [
     // The small square flags around the young tree in No. 123's lawn.
     // https://www.rightmove.co.uk/properties/92202786
-    {
-      ring: [porch(-1.072, 4.478), porch(1.859, 4.478), porch(1.859, 6.995), porch(-1.072, 6.995)],
-      finish: 'flags:#c6bca8',
-      y: -0.018,
-    },
+    treePaving(-1.072, -0.065),
+    treePaving(-0.065, 0.507, 'looseGravel:#c7b99f'),
+    treePaving(0.507, 1.859),
     {
       ring: [martins(0.61, 7.14), martins(1.824, 7.14), martins(1.824, 7.884), martins(0.61, 8.015)],
       finish: 'herringbone:#b1a18f',
@@ -88,6 +96,8 @@ export const grounds: Yard = {
   ],
   shrubs: [
     shrub(porch, 3.863, 0.813, 0.948, '#687d41'),
+    shrub(porch, 4.503, 0.984, 0.681, '#587037'),
+    shrub(porch, 4.984, 0.978, 0.61, '#708443'),
     shrub(porch, 5.485, 1.011, 0.648, '#65803c'),
     shrub(porch, 6.154, 0.865, 0.955, '#50643d'),
     shrub(porch, -0.58, 0.727, 0.649, '#817a42'),

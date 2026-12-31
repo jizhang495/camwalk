@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "54 Union Lane",
+      "address": "54 Union Lane, Chesterton, Cambridge CB4 1QB",
+      "source": "https://www.rightmove.co.uk/house-prices/details/020a9012-2bb2-415c-835f-0a63c98439a6",
+      "windows": "White lintels above the paired front lights and dark blue door replace the red headers at No. 56. The slate roof stops at the gap to No. 52."
+    }
+  ],
+  "issues": [
+    "The property photograph and the view along the row at No. 58 agree on the side gap and low front boundary. Exact paint colour and private rear windows are uncertain."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

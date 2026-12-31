@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "77 Union Lane",
+      "address": "77 Union Lane, Chesterton, Cambridge CB4 1PX",
+      "source": "https://www.rightmove.co.uk/properties/168733397",
+      "windows": "A blue glazed door stands under a dark slab on white posts. The small kitchen lights, including a particularly narrow light beside the door, sit above the block drive."
+    }
+  ],
+  "issues": [
+    "The Cheffins listing of 29 October 2025 matches its sales information for No. 77 by floor area and agent. The roof height comes from the local Environment Agency surface. Image date, rear windows and the extent of the hedge are uncertain. Access stays private."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

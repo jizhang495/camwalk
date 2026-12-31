@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "83 Union Lane",
+      "address": "83 Union Lane, Chesterton, Cambridge CB4 1PX",
+      "source": "https://www.rightmove.co.uk/house-prices/details/20503d98-512e-48be-9805-4527a6d07cfa",
+      "windows": "Two upright windows sit below a dark gutter. A white gabled porch stands over the door on the left and a much smaller window lights the right side. Clipped hedges flank the gravel approach."
+    }
+  ],
+  "issues": [
+    "Rightmove records a July 2025 sale. The photograph is undated. The measured roof lies roughly two metres nearer the roadway than the mapped outline, so the model keeps walls and approaches together on the map line. The porch depth and private rear are estimates."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

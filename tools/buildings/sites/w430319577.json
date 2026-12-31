@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "88 Union Lane",
+      "address": "88 Union Lane, Chesterton, Cambridge CB4 1QB",
+      "source": "https://www.rightmove.co.uk/house-prices/details/bc82ca19-50a0-41d3-ad2c-a3104d45da8a",
+      "windows": "A clipped hedge arches over the pale blue door on the left. A pair of short white casements, two taller upper lights and small rooflights distinguish the house."
+    }
+  ],
+  "issues": [
+    "The neighbouring photograph at No. 90 corroborates the topiary. Roof sections show a broad rear plateau consistent with a loft extension. The hedge depth and rear glazing remain estimates. Access stays private."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

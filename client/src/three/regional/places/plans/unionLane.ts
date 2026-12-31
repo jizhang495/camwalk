@@ -109,15 +109,21 @@ edges.push({
 export const grounds: Yard = {
   paving,
   edges,
-  shrubs: [-6.221, -0.013].flatMap((u) =>
-    [1.811, 2.588, 3.425, 4.233, 5.061].map((v, i): [number, number, number, string] => [
-      ...rear(u, v),
-      0.879 + i * 0.01,
-      '#6f903e',
-    ])
-  ),
+  shrubs: [
+    [...rear(3.351, 1.364), 1.475, '#71892e'],
+    [...rear(3.323, 2.181), 0.645, '#839635'],
+    ...[-6.221, -0.013].flatMap((u) =>
+      [1.811, 2.588, 3.425, 4.233, 5.061].map((v, i): [number, number, number, string] => [
+        ...rear(u, v),
+        0.879 + i * 0.01,
+        '#6f903e',
+      ])
+    ),
+  ],
   bins: [[...east(6.095, 7.934), Math.atan2(2.5, 4.4), '#28578b']],
-  cars: [parked(rear(-1.982, 3.755), rear(-1.982, 4.756), 1, 0.963)],
+  // A short car in the drive of No. 14. Keep clear of the adjacent
+  // arch and leave the front of the drive open to the shared lane.
+  cars: [parked(rear(-1.564, 2.995), rear(-1.564, 3.995), 0, 0.864)],
 }
 const guardsAtDoors = guards(grounds)
 export default {

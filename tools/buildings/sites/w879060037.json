@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "60 Union Lane",
+      "address": "60 Union Lane, Chesterton, Cambridge CB4 1QB",
+      "source": "https://www.rightmove.co.uk/house-prices/details/0d6beaf3-718f-4114-834c-58d79bf29993",
+      "windows": "A dark door and fanlight stand on the right of a broad two-light window. White sashes sit at the pale upper sill band. The front hedge stops at the gate."
+    }
+  ],
+  "issues": [
+    "The July 2023 photograph locates this house four doors from the gap beside No. 54. A car hides most of the court. The measured flat rear roof suggests a loft extension. The entrance finish and private rear are estimates."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

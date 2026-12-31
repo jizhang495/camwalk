@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "82 Union Lane",
+      "address": "82 Union Lane, Chesterton, Cambridge CB4 1QB",
+      "source": "https://www.rightmove.co.uk/house-prices/details/e88a6d66-55c3-4940-a8db-5ae466a4ad3b",
+      "windows": "Plain white render frames one upper sash, two thin lower lights and a door on the right. The side passage separates it from No. 84."
+    }
+  ],
+  "issues": [
+    "The sale photograph shows an older dark door. The later listing at No. 78 shows a salmon finish. A wide flat return in the Environment Agency data suggests a rear loft addition, whose form is approximate. The rear stays private."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

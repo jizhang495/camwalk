@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "87 Union Lane",
+      "address": "87 Union Lane, Chesterton, Cambridge CB4 1PX",
+      "source": "https://www.openstreetmap.org/way/430319575",
+      "windows": "The pale brickwork, two upright upper windows and shallow porch follow the rest of the row. The entrance is estimated."
+    }
+  ],
+  "issues": [
+    "The roof follows the measured ridge. A sale thumbnail also appears at a different address, so the door, grounds and private rear follow the neighbouring houses provisionally."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}
