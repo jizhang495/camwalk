@@ -8,6 +8,7 @@ import {
   type PipGaze,
   type Room,
 } from '@camwalk/shared'
+import { pipSpeechSeconds } from '@camwalk/shared/lobby'
 import type { Connection } from './App'
 import type { useVoice } from './voice'
 
@@ -207,6 +208,9 @@ export function usePip(
       notify('Pip couldn’t hear your mic. You can still type.')
     }
     const stop = listenToPip({
+      tooLong() {
+        notify(`Pip couldn’t send that. Try a shorter question, up to ${pipSpeechSeconds} seconds.`)
+      },
       speaking(active) {
         if (!stopped && socket.connected) socket.emit('pipSpeaking', id, active, revision)
       },

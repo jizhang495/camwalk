@@ -10,6 +10,8 @@ export const coats = {
 }
 export const teamSize = 6
 export const blinkRange = 10
+// A 20 s 16 kHz mono WAV fits in one Socket.IO attachment, even with polling's base64 overhead.
+export const pipSpeechSeconds = 20
 export const directMessageLimit = 500
 export const messageHistoryDays = 30
 

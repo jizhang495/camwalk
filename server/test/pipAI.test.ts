@@ -54,8 +54,8 @@ const context: PipContext = {
   ...new PipMemory().context(),
 }
 
-function clip() {
-  const wav = Buffer.alloc(44 + 8000)
+function clip(samples = 4000) {
+  const wav = Buffer.alloc(44 + samples * 2)
   wav.write('RIFF')
   wav.writeUInt32LE(wav.length - 8, 4)
   wav.write('WAVEfmt ', 8)
@@ -226,6 +226,14 @@ test('Only the utterance is uploaded to transcription, including when it shares 
   assert.equal((await requests[1].formData()).get('model'), 'custom-transcriber')
 })
 
+test('Pip accepts 20 seconds of mono PCM and rejects one extra sample before transcription', async (t) => {
+  const requests = provider(t, () => Response.json({}))
+  const samples = 20 * 16000
+  assert.equal(validPipAudio(clip(samples)), true)
+  await assert.rejects(transcribePip(clip(samples + 1), 'audio/wav'), /Invalid Pip audio/)
+  assert.equal(requests.length, 0)
+})
+
 test('Missing keys, cancelled requests, malformed WAV headers and silence never call OpenAI', async (t) => {
   const requests = provider(t, () => Response.json({}))
   assert.equal(pipAIReady(), true)
@@ -238,7 +246,6 @@ test('Missing keys, cancelled requests, malformed WAV headers and silence never 
   const silent = clip().fill(0, 44)
   silent.writeInt16LE(32767, 44)
   assert.equal(validPipAudio(null), false)
-  assert.equal(validPipAudio(Buffer.alloc(384_002)), false)
   assert.equal(validPipAudio(silent), false)
   for (const offset of [0, 4, 8, 12, 16, 20, 22, 24, 28, 32, 34, 36, 40]) {
     const wav = clip()
