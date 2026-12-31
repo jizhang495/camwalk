@@ -135,7 +135,7 @@ test('Raised roads, masonry and windows share one survey while draped streets sk
         const index = (top + j) * levels.image.width + left + i
         let decoded = (data[index] * range) / 255
         if (outer && hills(x, z)) {
-          const rise = data[index + hillRows * levels.image.width]
+          const rise: number = data[index + hillRows * levels.image.width]
           if (!hills(x - grid.step, z) || !hills(x, z - grid.step)) assert.equal(rise, 0)
           decoded += (rise * 40) / 255
         }
