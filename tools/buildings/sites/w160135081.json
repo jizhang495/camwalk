@@ -1,0 +1,36 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "lastVerified": "2026-12-31",
+  "frontages": [
+    {
+      "name": "Arbury Court Library",
+      "address": "Arbury Court, Cambridge CB4 2JQ",
+      "source": "https://www.cambridge.gov.uk/polling-stations",
+      "windows": "The low brick entrance with a blue-grey plaque faces the path leading from the shops. Dark double doors and two recessed windows alternate with shallow-framed lights. The bookcases, reading tables and lower desk can be seen through the glazing."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.accessable.co.uk/cambridgeshire/cambridgeshire-county-council/access-guides/arbury-court-library",
+      "description": "AccessAble guide records the double doors, handrails on both sides and the reception desk about three metres inside. The survey date is unclear."
+    },
+    {
+      "url": "https://www.kettlesyard.cam.ac.uk/sanctuary-at-arbury-court-library-by-issam-kourbaj/",
+      "description": "Kettle’s Yard documents a 2023 project and coloured acoustic boards in the refurbished library. The panels are represented without reproducing the artworks."
+    },
+    {
+      "url": "https://www.cambridge.gov.uk/arbury-court-redevelopment",
+      "description": "The Cambridge City Council consultation closed in November 2026. A new library remains a proposal. This model retains the present branch."
+    }
+  ],
+  "issues": [
+    "The earlier single-storey shell already matched the 3.4 m height survey. Its uniform sash windows replaced the entrance. The City Council image has a March 2023 modification timestamp and no confirmed capture date.",
+    "Opening depths, the bench position and the side and rear elevations are estimates. The step-free approach remains open. The four steps recorded on the right in the undated access guide are not visible in the council view and have been omitted.",
+    "Bookcases align to the windows. Table positions, desk shape and finishes are estimates. The branch is closed in the game and only the front of the reading room is modelled."
+  ]
+}

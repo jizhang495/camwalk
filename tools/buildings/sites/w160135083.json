@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2026-12-31",
+  "frontages": [
+    {
+      "name": "Budgens",
+      "address": "50 Arbury Court, Cambridge CB4 2JQ",
+      "source": "https://www.budgens.co.uk/our-stores/arbury-road",
+      "windows": "The main shop windows open onto the pedestrian square. A low green fascia follows the first three bays between buff brick piers. The entrance from the car park has a narrower strip above the door."
+    },
+    {
+      "name": "Arbury Court Post Office",
+      "address": "50 Arbury Court, Cambridge CB4 2JQ",
+      "source": "https://www.postoffice.co.uk/branch-finder/1561138/arbury-court",
+      "windows": "The red projecting disc on a white mounting is on the side facing the square. A low counter and parcel scale share the sales area."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://ratings.food.gov.uk/business/1473234",
+      "description": "Food Standards Agency listing corroborates the supermarket use."
+    },
+    {
+      "url": "https://www.cambridge.gov.uk/arbury-court-redevelopment",
+      "description": "The 2026 consultation describes proposed replacement buildings. It does not establish demolition of the existing supermarket."
+    }
+  ],
+  "issues": [
+    "The generic frontage was a pale panelled shed. The corner pier and main window follow the March 2018 view. The newer car park photograph shows the darker green board. News and seasonal offers are omitted.",
+    "The shop lists number 50. The December 2026 map calls it 50A. Locations of further bays, loading door, first return and parapet height are estimates informed by the 2019 survey.",
+    "Both doors remain closed. Displays, aisle depths and the position of the postal counter are representative. The two short interiors do not depict the full supermarket."
+  ]
+}

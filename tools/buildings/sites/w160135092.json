@@ -1,0 +1,136 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "lastVerified": "2026-12-31",
+  "frontages": [
+    {
+      "name": "Cambridge City Barbers",
+      "address": "1 Arbury Court, Cambridge CB4 2JQ",
+      "source": "https://www.yell.com/biz/cambridge-city-barbers-cambridge-6531196/",
+      "windows": "Dark joinery frames a pair of chairs, mirrors and workstations."
+    },
+    {
+      "name": "Golden Crown",
+      "address": "2 Arbury Court, Cambridge CB4 2JQ",
+      "source": "https://www.goldencrowncambridge.co.uk/",
+      "windows": "A menu and service counter are set behind two small tables."
+    },
+    {
+      "name": "John’s Bikes",
+      "address": "3 Arbury Court, Cambridge CB4 2JQ",
+      "source": "https://www.cambridge.co.uk/listings/61296/",
+      "windows": "Two bicycles face the glass on staggered plinths."
+    },
+    {
+      "name": "Cup Play Cafe",
+      "address": "4 Arbury Court, Cambridge CB4 2JQ",
+      "source": "https://thecoffeexchange.co/cambridge/cup-play-cafe",
+      "windows": "Small café table and espresso counter. The listing records a July 2026 inspection."
+    },
+    {
+      "name": "Les Ward Greengrocers",
+      "address": "5 Arbury Court, Cambridge CB4 2JQ",
+      "source": "https://ratings.food.gov.uk/business/1472814/les-ward-cambridge",
+      "windows": "Produce crates on a low display by the covered footway."
+    },
+    {
+      "name": "Castle School Shop",
+      "address": "16–18 Arbury Court, Cambridge CB4 2JQ",
+      "source": "https://www.redballoonlearner.org/news-events/community-shop/",
+      "windows": "The charity shop has a hanging rail and a shelf of donated goods."
+    },
+    {
+      "name": "Cambridge Ethnic Community Forum",
+      "address": "16–18 Arbury Court, Cambridge CB4 2JQ",
+      "source": "https://haycambridge.co.uk/support/cambridge-ethnic-community-forum/",
+      "windows": "The community office shares the address. Noticeboards and a front desk indicate its use."
+    },
+    {
+      "name": "Coral",
+      "address": "40 Arbury Court, Cambridge CB4 2JQ",
+      "source": "https://www.locaji.co.uk/cambridgeshire/cambridge/coral/343395/",
+      "windows": "Opaque lower windows with monitors and a counter behind them."
+    },
+    {
+      "name": "Fairbite Food Club",
+      "address": "41 Arbury Court, Cambridge CB4 2JQ",
+      "source": "https://ratings.food.gov.uk/business/1473924/fairbite-food-club-cambridge",
+      "windows": "Shelves and a low check-out in the window behind a green fascia."
+    },
+    {
+      "name": "Anchor Fish Bar",
+      "address": "42 Arbury Court, Cambridge CB4 2JQ",
+      "source": "https://anchorfishbar.co.uk/index.php/contact-us/",
+      "windows": "A takeaway display faces the square."
+    },
+    {
+      "name": "Dorringtons",
+      "address": "43 Arbury Court, Cambridge CB4 2JQ",
+      "source": "https://dorringtons.com/our-shops-branches/",
+      "windows": "Breads on wooden shelves and pastries on the counter."
+    },
+    {
+      "name": "Vacant unit",
+      "address": "44 Arbury Court, Cambridge CB4 2JQ",
+      "source": "https://www.openstreetmap.org/node/1958681591",
+      "windows": "A plain fascia and shutter represent the vacancy recorded on 14 September 2026."
+    },
+    {
+      "name": "The Art of Meat",
+      "address": "45 Arbury Court, Cambridge CB4 2JQ",
+      "source": "https://www.artofmeat.co.uk/contact",
+      "windows": "Low refrigerated display and preparation counter."
+    },
+    {
+      "name": "Allied Pharmacy",
+      "address": "46–47 Arbury Court, Cambridge CB4 2JQ",
+      "source": "https://www.nhs.uk/services/pharmacy/allied-pharmacy-arbury/FPE09",
+      "windows": "Glazed return and a pale blue lower screen on the car park side. The dispensary display is behind a pale counter."
+    },
+    {
+      "name": "Cambridge Canine Cuts",
+      "address": "48 Arbury Court, Cambridge CB4 2JQ",
+      "source": "https://nextdoor.co.uk/pages/cambridge-canine-cuts-cambridge-england/",
+      "windows": "Dark return window beside the car park. The shop facing the court contains two grooming tables. The November 2026 map also records this tenant."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridge.gov.uk/news/2025/10/13/80-million-investment-in-north-cambridge-could-see-400-new-homes-shops-community-facilities-and-public-spaces",
+      "description": "City Council publication dated 13 October 2025. The camera faces the west flats from the car park. The balconies, green Budgens fascia, painted railings, poster cases and cycle stands are visible. Capture date unknown."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5713024",
+      "description": "John Sutton, 21 March 2018, CC BY-SA 2.0. The square shows the brick storey above the white galleries, round pillars, planters and bins."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/1559818",
+      "description": "Keith Edkins, 29 October 2009, CC BY-SA 2.0. The western covered way shows the glass returns and curved iron cycle rail. The shop names have changed."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/8179852",
+      "description": "Hugh Venables, 25 October 2025, CC BY-SA 2.0. The tall north wall faces Arbury Road. The galleries on the east stand above the service rooms."
+    },
+    {
+      "url": "https://www.cambridge2000.com/gallery2/html/2019/P21615968m.html",
+      "description": "Photograph dated 16 February 2019 identifies the 2018 mural by eL Seed. Original coloured strokes in the game indicate the location and scale of the piece."
+    },
+    {
+      "url": "https://alliedpharmacies.com/pharmacy/allied-pharmacy-arbury-court",
+      "description": "The operator confirms the present pharmacy at 46–47."
+    },
+    {
+      "url": "https://www.cambridge.gov.uk/arbury-court-redevelopment",
+      "description": "In 2026 Cambridge City Council consulted on the redevelopment of this precinct. The proposals are for future construction."
+    }
+  ],
+  "issues": [
+    "The former two-storey shell blocked three mapped footways. The model now carries the flats above w1044450255, w1044450256 and w1044450259. The iron rail is split to keep the pedestrian route clear. The shops, service rooms and flats remain closed.",
+    "The December 2026 map and tenant listings inform use and address. Shop widths, finish colours, shelving and room depths are estimates. Most signs lack a recent close photograph. Unit 44 has no confirmed replacement tenant. The allocation of the two bays at 16–18 is approximate.",
+    "The street photograph supports four storeys on the west. Roof heights, window spacing, covers over the service passages and yard elevations are estimates. Benches, cycle stands and post box use mapped positions. The planting beds and information board are located by eye."
+  ]
+}
