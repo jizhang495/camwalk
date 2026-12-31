@@ -1,0 +1,41 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Hardwick Street west terrace",
+      "address": "West side of Hardwick Street, Newnham, Cambridge",
+      "source": "https://www.greatercambridgeplanning.org/media/0zhbwsaq/south-newnham-street-appraisal-area-a.pdf#page=3",
+      "windows": "Red brick houses with narrow arched doors and paired upper sashes. White triangular keystones and cream courses connect to the projecting bays. A taller apricot frontage separates these from the gault cottages with roundels above their windows."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7937199",
+      "photographer": "Mr Ignavy",
+      "date": "2024-08-02",
+      "description": "Looking south. The red fronts have pale crenellated bays, wedge-shaped red and white heads, cream courses, dentils and a mix of painted and weathered stone. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5681769",
+      "photographer": "John Sutton",
+      "date": "2018-02-16",
+      "description": "Looking south from the junction with Newnham Croft Street. The apricot house has a cream bay. The neighbouring painted and buff bays have small circular recesses beneath their copings. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/773662",
+      "photographer": "Sebastian Ballard",
+      "date": "2008-04-14",
+      "description": "Earlier view of the same red terrace. Used to check the rhythm of doors and changes in eaves along the street. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "Compared the 2024 view at street scale and 4× on 31 December 2026. The switch from white to cream bays and the chimney beside it line up closely. Raised the crenellated parapets, lightened the central mullions and moved two pipes off the paired entrances. The two parked bicycles sit behind the walls as in the photo.",
+    "The original long grid of identical windows had no doors, bays, stacks or changes of finish. The first roof begins about six metres further south than the map suggests. The 2022 Environment Agency 1 m composite shows the ridge rising from about 8 m to over 10 m at the taller house.",
+    "Estimated the number of homes, northern end, party lines and lower extensions. The gault section continues onto w174752215 without the gap shown on the map. The low walls sit behind the public footway with openings to the closed private doors."
+  ]
+}

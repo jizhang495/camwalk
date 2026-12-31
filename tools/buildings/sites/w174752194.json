@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Buff brick house towards Merton Street",
+      "address": "West side of Hardwick Street, Newnham, Cambridge",
+      "source": "https://www.greatercambridgeplanning.org/media/0zhbwsaq/south-newnham-street-appraisal-area-a.pdf#page=3",
+      "windows": "Two-storey pale brickwork with a red string course, painted window heads and a panelled door near the taller hipped bay."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7937199",
+      "photographer": "Mr Ignavy",
+      "date": "2024-08-02",
+      "description": "The pale run beyond the dark gable and before the hipped bay survives in this later view. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7023369",
+      "photographer": "John Sutton",
+      "date": "2021-11-20",
+      "description": "South towards the club. Red brick accents, sashes and painted timber doors are visible above and between the parked cars. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "Checked the 2021 view and 4× detail on 31 December 2026. The pale brick, dark door and step in the eaves now lead into the hipped bay. The measured roof extent leaves a narrow passage on each side.",
+    "The earlier front had a plausible door, sills and overall height. Kept the form and corrected the dark brick, window reveals and red detailing. Roof height follows the 2022 Environment Agency composite.",
+    "The precise party boundary and lower details are partly hidden. Door colour and the lower addition in the private garden are estimates."
+  ]
+}

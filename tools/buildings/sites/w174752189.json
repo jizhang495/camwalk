@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "White cottages beside the gault terrace",
+      "address": "West side of Hardwick Street, Newnham, Cambridge",
+      "source": "https://www.greatercambridgeplanning.org/media/0zhbwsaq/south-newnham-street-appraisal-area-a.pdf#page=3",
+      "windows": "A plain painted gable rises beyond the line of gault bays. Two-storey white fronts with sash windows face the pavement."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7937199",
+      "photographer": "Mr Ignavy",
+      "date": "2024-08-02",
+      "description": "The broad blank gable and painted fronts before the darker red cottage. The roof is visible above the parked cars. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5681769",
+      "photographer": "John Sutton",
+      "date": "2018-02-16",
+      "description": "A narrow break between the buff terrace and the lighter cottages beyond. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The 2018 street and 4× views checked on 31 December 2026 show the blank return, chimney and drop to the lower red gable. The break in the line of windows is slightly farther along the street in the photograph.",
+    "The original model had plausible dark painted doors and projecting sills but an unpainted return and an even cornice. Kept the door and sill details and stepped the roof over the two fronts using the 2022 Environment Agency elevation survey.",
+    "The side alley stays clear. The lower windows, door colours and rear accommodation are estimates. Both doors lead to private homes."
+  ]
+}
