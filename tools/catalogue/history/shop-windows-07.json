@@ -10,9 +10,9 @@
     },
     "after": {
       "status": "local",
-      "comparisonRevision": "0aa94ff2df4cd0b21eead89380d71263067f6eb0",
+      "comparisonRevision": "bb9109ea6de9cf772189c1d887de0f02d03a07c0",
       "snapshotHead": "0aa94ff2df4cd0b21eead89380d71263067f6eb0",
-      "note": "Seventh group of closed shop displays in the working tree. The comparison revision identifies the baseline."
+      "note": "The comparison revision includes the final 69 displays and their recorded camera positions."
     }
   }
 }

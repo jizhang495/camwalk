@@ -10,9 +10,9 @@
     },
     "after": {
       "status": "local",
-      "comparisonRevision": "5af31f317ff7f9511fef5768dd694f4abd1bd07e",
+      "comparisonRevision": "d9256d006e4fc283fd35249cac8bd4e855cc3d2e",
       "snapshotHead": "5af31f317ff7f9511fef5768dd694f4abd1bd07e",
-      "note": "Local working tree with the fourth group installed. The fallback revision is the baseline. Use the checkout containing these records to see the revised geometry."
+      "note": "The fourth group of displays was captured before commit. The comparison revision includes all 32 reviewed entries."
     }
   }
 }
