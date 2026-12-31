@@ -1,4 +1,5 @@
 import type { Kit } from '../../kit'
+import { panel } from '../../wallPanel'
 import { brickHead, rooflight, stack } from '../defrevilleParts'
 import { coat } from '../homeFinish'
 import { paintWall, type Hole } from '../homeFronts'
@@ -27,7 +28,8 @@ function sash(k: Kit, x: number, sill: number, w: number, h: number, frame = put
   const mid = sill + h / 2
   for (const side of [-1, 1]) {
     const z = side > 0 ? 0.041 : 0.014
-    k.box(x, mid + side * h * 0.25, z, w - 0.07, h * 0.5, 0.025, side > 0 ? 'glass:#706f69' : 'glass:#4f5253')
+    const glass = side > 0 ? 'glass:#706f69' : 'glass:#4f5253'
+    panel(k, x, mid + side * h * 0.25, z + 0.0125, w - 0.07, h * 0.5, glass)
     k.box(x, mid + side * h * 0.25, z + 0.024, 0.023, h * 0.5, 0.022, frame)
     k.box(x + side * (w / 2 - 0.042), mid, 0.056, 0.086, h, 0.117, frame)
     k.box(x, mid + side * (h / 2 - 0.042), 0.054, w, 0.087, 0.121, frame)
