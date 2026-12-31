@@ -1,6 +1,6 @@
 import type { PlacePlan } from '../../places'
 import { frameAt } from '../../solidSpans'
-import { bushes, guards, post, type Yard } from '../../yardPlan'
+import { bushes, guards, post, thicketEnds, type Yard } from '../../yardPlan'
 
 // Looking west towards the Green Dragon. Two hipped pairs, then the
 // listed house behind its railings. Measure from its west corner.
@@ -76,5 +76,5 @@ export default {
       i ? 0.98 : 1.1,
     ]),
   ],
-  solids: [...solids, ...bushes(gardens), ['lamp', post(lamp.at, 0.15), 6.05]],
+  solids: [...solids, ...bushes(gardens), ...thicketEnds(gardens), ['lamp', post(lamp.at, 0.15), 6.05]],
 } satisfies PlacePlan
