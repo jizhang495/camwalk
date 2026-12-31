@@ -1,5 +1,5 @@
 import { rigid, type Kit } from '../kit'
-import { foliage, leafyShrub } from '../plants'
+import { clump, foliage, leafyShrub } from '../plants'
 import { along, gravelUV, pave } from './placeParts'
 import { gate, pots, screen, seat, timber } from './places/plans/ansteyEast'
 
@@ -33,15 +33,22 @@ function walks(k: Kit) {
   pave(k, [gate[1], gate[2], e(1.331, 1.239), e(0.181, 1.239)], 0.026, 'looseGravel:#998268', gravelUV)
   pave(
     k,
-    [s(4.929, 0.127), s(7.062, 0.127), s(7.062, 1.652), s(4.929, 1.652)],
+    [s(3.438, 0.127), s(7.062, 0.127), s(7.062, 1.884), s(3.438, 1.884)],
     0.052,
     'looseGravel:#92724c',
     gravelUV
   )
   pave(
     k,
-    [s(10.843, 0.126), s(13.748, 0.126), s(13.748, 2.629), s(10.843, 2.629)],
+    [s(10.843, 0.126), s(14.624, 0.126), s(14.624, 2.629), s(10.843, 2.629)],
     0.053,
+    'looseGravel:#73563f',
+    gravelUV
+  )
+  pave(
+    k,
+    [e(22.589, 1.326), e(26.452, 1.326), e(26.452, 4.512), e(22.589, 4.512)],
+    0.047,
     'looseGravel:#73563f',
     gravelUV
   )
@@ -75,11 +82,16 @@ function plants(k: Kit) {
         k.box(0, h / 2, 0, w, h, w, 'metal:#454748')
         k.box(0, h, 0, w - 0.043, 0.021, w - 0.043, '#55453b')
         const stem = large || i === 0 || i === 3
-        if (stem) k.cyl(0, h + 0.293, 0, 0.023, 0.022, 0.667, '#624b39', 6)
+        if (stem) {
+          k.cyl(0, h + 0.283, 0, 0.029, 0.042, 0.635, '#806343', 6)
+          if (large)
+            for (const side of [-1, 1])
+              k.rod(0, h + 0.083, 0, side * 0.152, h + 0.414, 0.053, 0.021, '#806343', 4)
+        }
         const radius = large ? 0.468 : 0.239
-        leafyShrub(k, [0, h + (stem ? 0.516 : 0), 0], radius * 2.5, radius * 1.19, bay, {
+        leafyShrub(k, [0, h + (stem ? 0.311 : 0), 0], radius * 2.5, radius * 1.98, bay, {
           seed: 61 + i,
-          cards: 56,
+          cards: large ? 103 : 56,
           size: radius * 0.626,
         })
       })
@@ -102,6 +114,19 @@ function plants(k: Kit) {
     s(11.442, 0.592),
     s(12.051, 1.273),
     s(13.234, 0.814),
+    s(13.848, 1.551),
+    s(11.175, 1.956),
+    e(23.672, 2.861),
+    e(24.438, 2.534),
+    e(25.767, 2.897),
+    e(25.955, 3.602),
+    // A low bank wraps the end of the screen beside the entrance.
+    s(34.167, -6.003),
+    s(34.342, -5.161),
+    s(34.369, -4.194),
+    s(33.476, -4.329),
+    s(33.113, -3.497),
+    s(32.512, -2.731),
   ].entries()) {
     rigid(k, k.ground(x, z), () =>
       leafyShrub(k, [x, 0, z], 0.966 + (i % 3) * 0.148, 0.649, foliage(i % 2 ? '#799049' : '#706134'), {
@@ -110,6 +135,35 @@ function plants(k: Kit) {
         size: 0.29,
       })
     )
+  }
+  // Agnese Sanvito's courtyard view shows the three beds flowering
+  // around the flagstone walk. Keep the path and the doors clear.
+  for (const [i, [x, z]] of [
+    s(3.842, 1.212),
+    s(4.542, 1.585),
+    s(6.745, 1.454),
+    s(11.346, 1.369),
+    s(12.112, 2.193),
+    s(13.682, 2.252),
+    s(14.271, 1.387),
+    e(22.888, 1.877),
+    e(23.042, 3.353),
+    e(24.225, 3.714),
+    e(25.376, 4.169),
+  ].entries()) {
+    rigid(k, k.ground(x, z), () => {
+      clump(k, [x, 0.045, z], 0.613 + (i % 3) * 0.108, 0.761, '#6f8e48', { seed: 23 + i, spikes: true })
+      for (let j = 0; j < 3; j++) {
+        const a = i + j * 2.416,
+          h = 0.918 + 0.179 * Math.sin(a),
+          u = x + 0.211 * Math.cos(a),
+          v = z + 0.213 * Math.sin(a)
+        k.rod(x, 0.161, z, u, h, v, 0.011, '#718449', 3)
+        const petal = (i + j) % 2 ? '#a59adc' : '#eee7db'
+        k.cyl(u, h, v, 0.073, 0.017, 0.124, petal, 4)
+        k.cyl(u, h + 0.074, v, 0.031, 0.052, 0.073, petal, 4)
+      }
+    })
   }
 }
 
