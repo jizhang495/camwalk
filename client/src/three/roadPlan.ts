@@ -17,6 +17,9 @@ export function roadWidth({ id, tags }: Feature) {
   // Estimate from the five windows at the bend by Grantchester Village Hall.
   // https://www.geograph.org.uk/photo/6816807
   if (id === 'w4159700') return 3.6
+  // Leys playing fields. A single lane, parking and the margin at the boards.
+  // Estimate from https://www.geograph.org.uk/photo/7559920, August 2023.
+  if (id === 'w4040838') return 5.5
   if (hillsGuideway.has(id)) return 6
   // The tagged width includes footways through the Trumpington junction.
   if (id === 'w3993100') return 7.04

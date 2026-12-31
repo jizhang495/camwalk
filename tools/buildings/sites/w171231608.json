@@ -1,0 +1,27 @@
+{
+  "frontages": [
+    {
+      "name": "Latham Pavilion",
+      "address": "Latham Road, Cambridge",
+      "source": "https://www.theleys.net/wp-content/uploads/2022/10/Old-Leysian-44.pdf#page=19",
+      "windows": "The field view in Old Leysian 44, p.19 (2020 edition, photograph undated) shows a low dark gable, a shaded wall and a line of pale veranda posts beside the cricket nets. The Leys sports guide identifies the pavilion as number 4 on the playing fields plan. https://www.theleys.net/wp-content/uploads/2023/11/Sports-Visitors-Information.pdf#page=5"
+    },
+    {
+      "name": "Playing fields approach",
+      "address": "Latham Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7559920",
+      "windows": "Mr Addlepated, 1 August 2023. Looking north-northeast along w4040838 towards Latham Road. Close boarding with a narrow capping, a line of parking bays and a dashed margin under mature trees. The pavilion is behind the photographer."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The imported glazed shell was about twice the apparent height of the low pavilion. The EA TL4055 1 m composite shows a 3.4 m crest and shoulders around 2.8–3 m, slightly south of the mapped footprint. The model keeps the 9.58 by 7.72 m footprint and fits the pale veranda within it.",
+    "The magazine caption direction conflicts with the position of the playing fields and approach. The fitted view uses the field edge, nets and gable instead. The small photograph leaves the joinery, post spacing, wall material, bench and other elevations uncertain. No school interiors or entry are implied.",
+    "The unmarked approach originally lacked both fences and all planting. The photograph supports the two long timber runs. Fence ends, summer shrub growth, planting positions and individual markings are estimates based on the photo and TL4055. The lane remains open."
+  ]
+}
