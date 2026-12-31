@@ -5,7 +5,7 @@ import { absolute, type Kit } from './kit'
 import { surface } from './materials'
 import { StaticTiles } from './staticTiles'
 import { groundNormals } from './drapedSurface'
-import { infill, TerrainBuffer, terrainFaces } from './terrainMesh'
+import { infill, shorelinePointKey, TerrainBuffer, terrainFaces } from './terrainMesh'
 
 type Layer = 'grass' | 'pavement'
 const [[west, north], [east, south]] = city.bounds
@@ -133,7 +133,7 @@ export function bankWalls(k: Pick<Kit, 'tri'>) {
   function endpoint(x: number, z: number) {
     // Shore coordinates are integer millimetres. Only unmatched endpoints
     // stay in the map while the survey rows pass through.
-    const key = Math.round(x * 1000) * 8192000 + Math.round(z * 1000)
+    const key = shorelinePointKey(x, z)
     const other = ends.get(key)
     const i = points.length
     points.push({ x, z, next: other ?? -1, t: NaN })

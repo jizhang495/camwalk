@@ -34,7 +34,12 @@ export function dryGrass(f: Feature): Feature[] {
 // tools/terrain/shore.py clips only the affected terrain cells. A cell
 // contains a local mm point table followed by dry faces and bank edges.
 // Keep its byte offset so trees and shadows can reuse the same water mask.
-const key = (x: number, z: number) => x * 8192 + z
+// Shore cells use signed 16-bit metre coordinates. Keep the full north–south
+// range in the low part of each key, including when welding bank ends in mm.
+const span = 65536
+const key = (x: number, z: number) => x * span + z
+export const shorelinePointKey = (x: number, z: number) =>
+  Math.round(x * 1000) * (span * 1000) + Math.round(z * 1000)
 const cells = new Map<number, number>()
 function decodeCells() {
   // Avoid materialising a temporary array of individual characters.
@@ -249,7 +254,7 @@ export class TerrainBuffer {
     // integer keys and only allocate a mm table for tiles with cut faces.
     const regular = Number.isInteger(x) && Number.isInteger(z)
     const points = regular ? this.points : (this.cuts ??= new Map<number, number>())
-    const k = regular ? key(x, z) : Math.round(x * 1000) * 8192000 + Math.round(z * 1000)
+    const k = regular ? key(x, z) : shorelinePointKey(x, z)
     let i = points.get(k)
     if (i === undefined) {
       i = this.xyz.length / 3
