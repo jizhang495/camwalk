@@ -1,0 +1,40 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Mill House",
+      "address": "79 Mill Way, Grantchester",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1309403",
+      "windows": "A single casement below the attic light faces the pond. The principal south elevation has two hipped dormers and three upper casements above a gabled porch and a window on each side. Three more dormers light the lower cottage."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Grantchester,_across_the_millpond_-_geograph.org.uk_-_8270647.jpg",
+      "photographer": "John Sutton",
+      "date": "2026-03-14",
+      "description": "Across w5235326 from the Mill Way bridge. White rendered gable, short upper hip, two vertically aligned windows, band at gutter level, ridge stack and clipped garden hedge behind the willow. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Grantchester_millpond_in_November_-_geograph.org.uk_-_8188426.jpg",
+      "photographer": "John Sutton",
+      "date": "2025-11-07",
+      "description": "Willows at the pond margin and the relationship between the open bank, footway and private hedge. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Grantchester_millpond_in_early_spring_-_geograph.org.uk_-_7112849.jpg",
+      "photographer": "John Sutton",
+      "date": "2022-03-07",
+      "description": "Thinner foliage reveals both south dormers and the plain tile slopes. The gable, ridge stack and garden edge remain visible in the March 2026 photograph. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The original approach showed a single long red brick building with rows of sashes and an uninterrupted grey hip. The two joined ranges differ in height and the east gable is the most conspicuous feature above the hedge.",
+    "The June 2026 sale particulars identify the house and the separate annexe at w201277396. The dwelling remains private and closed. https://auctions.savills.co.uk/auctions/23-june-2026-225/the-mill-house-79-mill-way-grantchester-cambridge-cb3-9nd-23212",
+    "The Environment Agency 1 m roof returns differ from the mapped outline by about 2.5 m at the east end. Walls follow the game footprint. Rear roof lines, concealed openings, the cottage junction and the western willow stem are estimates. The matched views retain the bridge rail and show summer foliage."
+  ]
+}
