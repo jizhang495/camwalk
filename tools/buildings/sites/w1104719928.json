@@ -1,15 +1,27 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
   "frontages": [
     {
       "name": "William Gates Building cycle park",
       "address": "15 J J Thomson Avenue, Cambridge CB3 0FD",
       "source": "https://www.cl.cam.ac.uk/newlabphotos/April.2002/",
       "windows": "The April 2002 university photographs show the white tensile canopy, open collars, sloping masts and Sheffield stands. The April 2026 views along J J Thomson Avenue show a mesh enclosure at the north end and open bicycle ranks at the south, between the two Gates entrances."
+    },
+    {
+      "name": "Cycle shelter looking south from J J Thomson Avenue",
+      "source": "https://www.cl.cam.ac.uk/newlabphotos/2017_Stock/",
+      "windows": "Chris Hadley’s photographs of 13 March 2017 (IMG_1601 and IMG_1602) give the spacing and profile of the white fabric bays. The nearest open collar, scalloped eaves, cables and angled supports read well in the matched views. The department confirms night lighting under the canopy, with secure and open stands. https://www.cl.cam.ac.uk/facilities/cycling/"
     }
   ],
   "issues": [
     "Bay spacing, fabric curvature, rack density and the extent of the north fence are estimated. The university’s 2018 count predates later alterations. The parked bicycles are representative.",
-    "The shelter, racks and gate stay within the mapped compound. Its plinth is solid in the shared walk and stands 0.2 m higher than the mapped level, so that the ground does not cover the paving. This leaves a step along the lower east side."
+    "The shelter, racks and gate stay within the mapped compound. Its plinth is solid in the shared walk and stands 0.2 m higher than the mapped level, so that the ground does not cover the paving. This leaves a step along the lower east side.",
+    "The 2017 winter hedge predates the changes to the cycleway and footpath. Keep the later fence and path arrangement. The canopy lamps use luminous faces. Their colour and the shape of the free edge are estimates. https://www.em.admin.cam.ac.uk/news/revised-cycleway-and-footpath-layout-jj-thomson-avenue"
   ],
   "lastVerified": "2026-12-25"
 }
