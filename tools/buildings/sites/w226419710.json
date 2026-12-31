@@ -1,0 +1,33 @@
+{
+  "frontages": [
+    {
+      "name": "Cambridge United Club Shop and Ticket Office",
+      "address": "Newmarket Road, Cambridge CB5 8LN",
+      "source": "https://shop.cambridgeunited.com/page/storeopeninghours",
+      "windows": "Cambridge United lists the current shop and ticket office at the front of the ground on Newmarket Road. The operator describes a larger unit and improved ticket collection points."
+    },
+    {
+      "name": "Cambridge United Club Shop and Ticket Office",
+      "address": "Newmarket Road, Cambridge CB5 8LN",
+      "source": "https://cdn.cambridgeunited.com/sites/default/files/2025-09/CUFC%20Fans%20Guide%2025.pdf#page=5",
+      "windows": "The 2025–26 guide places the ticket office at the front of the ground. The 2022 view from Newmarket Road shows a low flat roof, freestanding booth, railings and cycle hoops along the entrance."
+    },
+    {
+      "name": "Cambridge United Club Shop and Ticket Office",
+      "address": "Newmarket Road, Cambridge CB5 8LN",
+      "source": "https://www.layrddesign.co.uk/projects/cambridge-united-fc-store",
+      "windows": "Layrd Design’s refurbishment retained a 100 m² rented unit. The interior photographs show metal clothing rails, amber and black finishes, changing displays and illuminated panels."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "issues": [
+    "The 33 m outline extends beyond the main roof in the Environment Agency 1 m height model. A 100 m² shop occupies the rear of the plot. The queue, ticket windows and booth are estimates. The mapped compound remains closed.",
+    "The view through the glass shows the counter, display rails and unbranded shirts. The arrangement, pairing of the entrance and exit doors and exterior wording are estimates. Temporary advertising in the 2022 photograph is omitted."
+  ],
+  "lastVerified": "2026-12-31"
+}

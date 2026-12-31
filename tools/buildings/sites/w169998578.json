@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "Cledara Abbey Stadium · Main Stand",
+      "address": "Newmarket Road, Cambridge CB5 8LN",
+      "source": "https://cdn.cambridgeunited.com/sites/default/files/2026-08/Search%20Policy.pdf#page=1",
+      "windows": "The covered east side provides seating and hospitality. The 2026 policy confirms that the turnstiles control admission here."
+    },
+    {
+      "name": "Cledara Abbey Stadium · Main Stand",
+      "address": "Newmarket Road, Cambridge CB5 8LN",
+      "source": "https://footballgroundguide.com/leagues/england/league-two/abbey-stadium-cambridge-united.html",
+      "windows": "The stand has two tiers, columns and dugouts flanking the central tunnel. The Newmarket Road photograph shows its broad north gable behind the shop. The opposite end appears between the Habbin and South Stand from Coldham’s Common."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "landmark"
+  },
+  "issues": [
+    "The Environment Agency 1 m surface model places the eaves near 8.4 m and the asymmetrical ridge near 11 m. The seat rows, aisle breaks, dugouts and rear doors are estimates. Hospitality rooms and changing facilities are outside the visible interior."
+  ],
+  "lastVerified": "2026-12-31"
+}

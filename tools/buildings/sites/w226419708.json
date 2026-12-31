@@ -1,0 +1,27 @@
+{
+  "frontages": [
+    {
+      "name": "Abbey Lounge",
+      "address": "530 Newmarket Road, Cambridge CB5 8LN",
+      "source": "https://abbeylounge.co.uk/",
+      "windows": "The supporters’ club lists its lounge and function room at 530 Newmarket Road and advertises 2026–27 membership. This is the separate building facing the car park."
+    },
+    {
+      "name": "Abbey Lounge",
+      "address": "530 Newmarket Road, Cambridge CB5 8LN",
+      "source": "https://www.geograph.org.uk/photo/7345160",
+      "windows": "Anthony Parkes, 7 October 2022. The high corner of the slatted screen and its steep curve survive in the view across the forecourt. N Chadwick’s 2018 view gives a clearer look at the entrance, three pairs of windows and amber panels."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "issues": [
+    "The Environment Agency 1 m height model shows a low front block, lower link and pitched rear hall. The slatted crest, about 8 m at its eastern end, is estimated from the two photographs. Rear openings and the current notice board layout are uncertain.",
+    "The closed vestibule and a small area of tables and hanging lights give depth through the front glazing. Their layout is illustrative. Parked vehicles represent one possible use of w204165100."
+  ],
+  "lastVerified": "2026-12-31"
+}
