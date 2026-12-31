@@ -1,0 +1,23 @@
+{
+  "references": [
+    {
+      "url": "https://www.marmaladelane.co.uk/uploads/development/images/community-the-lane-680.jpg",
+      "description": "The long pedestrian view shows the row of upper transoms and flat-topped dormers on the north side.",
+      "photographer": "David Butler"
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/668066652",
+      "description": "Mapped location of 76 Topper Street in the co-housing group recorded at w647065055."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B008. At 76 Topper Street keep the shared eaves and a buff brick finish. Timber rails separate the threshold from its neighbour while leaving the public paving open.",
+    "The photo constrains the Lane elevation. The front door, edge of the collector panels and exact brick tint are inferred from the group."
+  ]
+}

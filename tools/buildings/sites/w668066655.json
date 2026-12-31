@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.marmaladelane.co.uk/uploads/development/gallery/gallery-10.jpg",
+      "description": "Photograph 10 looks back along Topper Street from beyond the white gable and timber store."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/668066655",
+      "description": "Mapped location of 80 Topper Street in the co-housing group recorded at w647065055."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B008. At 80 Topper Street the front screen, tall windows and pale verge continue below the shared ridge. The rear faces the paved end of Marmalade Lane.",
+    "The doorway is seen at a grazing angle. The buff brick shade, heat-pump grille and dormer width are inferred from clearer views of the group."
+  ]
+}

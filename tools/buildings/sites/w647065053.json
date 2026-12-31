@@ -1,0 +1,18 @@
+{
+  "references": [
+    {
+      "url": "https://www.marmaladelane.co.uk/uploads/development/gallery/gallery-10.jpg",
+      "description": "The residents’ photograph 10 shows the white gable, high orange door and pale railing directly behind the timber store."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B008. This wider apartment footprint completes the Topper Street row beside w668066657. The default model had a brown end wall with a grid of square windows. Place the white gable, attic light and raised landing on this end alone.",
+    "The depth of the railings, door sill and partly screened wall beneath them are estimated. The store screens the private entrance. Group context is in w647065055."
+  ]
+}

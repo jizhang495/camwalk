@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.marmaladelane.co.uk/uploads/development/gallery/gallery-05.jpg",
+      "description": "Photograph 05 looks along Graham Road at the red gable opposite the dark end wall of Marmalade Lane."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/668066639",
+      "description": "Mapped location of 62 Topper Street in the co-housing group recorded at w647065055."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B008. Keep the red brick and asymmetric end windows of 62 Topper Street. The smaller dark-framed stair light and the taller window belong on the same return. The low wall and street plate face the junction.",
+    "The red gable is visible directly. The Topper Street entrance and panels on the garden roof are estimated from the row."
+  ]
+}
