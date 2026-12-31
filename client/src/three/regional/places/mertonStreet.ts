@@ -1,11 +1,13 @@
-import { rigid, type Kit } from '../../kit'
+import { absolute, rigid, type Kit } from '../../kit'
 import { pavementLift } from '../../pavementHeight'
 import { dashes, noWaiting, twenty } from '../laidPavement'
 import { edge } from '../laidStreet'
+import { serviceWire } from '../kerbPosts'
 import { parked, plate } from '../parkerFurniture'
 import { pave } from '../placeParts'
 import type { Place } from '../placePainters'
 import { lightBicycle } from '../stEdmundsCycles'
+import { kerbPosts } from '../vergePlan'
 import { cars, cycles, north, parkingSign, south, street } from './plans/mertonStreet'
 
 const { at } = street
@@ -21,6 +23,24 @@ function table(k: Kit) {
 export default {
   *paint(k) {
     table(k)
+    // The wires fan out from the Hardwick Street pole in both views.
+    // Follow each measured roof step, just below its rainwater gutter.
+    const pole = kerbPosts.find((p) => p.way === 'w3997874' && p.kind === 'pole')!
+    absolute(k, () => {
+      for (const [s, r, height] of [
+        [22.85, -5.68, 7.02],
+        [34.62, -5.69, 5.12],
+        [41.82, -5.75, 5.12],
+        [22.07, 2.08, 5.74],
+        [28.62, 1.88, 5.74],
+        [34.56, 2.16, 5.36],
+        [39.38, 2.31, 5.36],
+        [44.57, 2.48, 5.36],
+      ]) {
+        const p = at(s, r)
+        serviceWire(k, pole, p, k.ground(...p) + height)
+      }
+    })
     // Bends in the double yellows leave both side streets open.
     for (const [a, b] of [
       [2, 13.8],

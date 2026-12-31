@@ -26,15 +26,16 @@ export const south: Offsets = left.map(([s, k]): [number, number] => [street.lon
 export const north: Offsets = right.map(([s, k]): [number, number] => [street.long - s, -k]).reverse()
 
 export const cars = parkedRow(street, south, [
-  [35.5, 4, true],
-  [40.96, 0],
-  [46.24, 6, true],
-  [51.49, 1],
-  [56.64, 4],
-  [62.17, 2],
-  [67.73, 6],
-  [73.12, 0, true],
-  [89.51, 2],
+  [35.1, 4, true],
+  [40.16, 0],
+  [45.27, 6, true],
+  [50.27, 1],
+  [55.36, 4],
+  [60.38, 2],
+  [65.41, 6],
+  [70.42, 4],
+  [75.56, 0, true],
+  [90.26, 2],
 ])
 
 const { at } = street
@@ -51,6 +52,7 @@ export const cycles = [
   cycle(53.24, -5.34, 2, 3.09),
   cycle(56.23, -5.34, 0),
   cycle(70.23, 1.85, 4, 3.13),
+  cycle(77.44, 1.891, 3, 0.067),
   cycle(94.08, -6.2, 1),
 ]
 export const parkingSign = at(94.48, -4.44)

@@ -89,6 +89,10 @@ const head = ({ at: [x, z], height }: KerbPost, [u, v]: Vec2): V => {
   const d = Math.hypot(u - x, v - z)
   return [x + ((u - x) / d) * 0.24, terrainHeight(x, z) + ringHeight(height) + 0.05, z + ((v - z) / d) * 0.24]
 }
+/** A telephone drop from a pole to the nearest eaves. Both heights are absolute. */
+export function serviceWire(k: Kit, post: KerbPost, home: Vec2, height: number) {
+  hung(k, head(post, home), [home[0], height, home[1]], 0.006)
+}
 function* wires(k: Kit, post: KerbPost) {
   // One to the eaves of each home on the street within reach, at its open corner.
   const { way, at } = post
@@ -99,7 +103,7 @@ function* wires(k: Kit, post: KerbPost) {
     if (p.way.id !== way) continue
     const home = toWorld(p.frame, [p.side > 0 ? p.wide - 0.3 : 0.3, -0.04])
     if (Math.hypot(home[0] - x, home[1] - z) > reach) continue
-    hung(k, head(post, home), [home[0], p.datum + p.eaves - 0.16, home[1]], 0.006)
+    serviceWire(k, post, home, p.datum + p.eaves - 0.16)
   }
   // And one on to the next pole.
   const row = kerbPosts.filter((p) => p.way === way && p.kind === 'pole'),
