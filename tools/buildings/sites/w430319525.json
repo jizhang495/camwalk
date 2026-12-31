@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/property-brochure/83cca0b09/173941130/83cca0b0953d505a6a58c59fff36322f.pdf#page=1",
+      "description": "No. 68 appears at the edge of the sales photograph of no. 70, listed 31 March 2026. The photograph itself is undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/430319525",
+      "description": "Location and plan in the avenue study w430319535."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D10 B271. 68 Oak Tree Avenue. The dark blue door and its flat white hood appear to the right of the gateway of no. 70. Keep the pale brick front and the picket line beside the gated path.",
+    "The left doorway is directly visible. The remaining upper windows and far return are inferred from no. 70 and the shared roof surface."
+  ]
+}

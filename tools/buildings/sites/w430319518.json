@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/property-brochure/83cca0b09/173941130/83cca0b0953d505a6a58c59fff36322f.pdf#page=1",
+      "description": "Sales photograph at no. 70, listed 31 March 2026. Street reference for the finishes only. The front of no. 63 is outside the frame."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/430319518",
+      "description": "Location and plan in the avenue study w430319535."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D10 B309. 63 Oak Tree Avenue. End the broad four-house group at the change in plan depth. Give the free end a hip and keep the entrance behind the more generous front plot.",
+    "The outline and TL4555 surface support the shallower roof. The enclosed porch and low planting are inferred, particularly where the survey is obscured."
+  ]
+}
