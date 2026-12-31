@@ -219,10 +219,10 @@ export function bush(k: Kit, x: number, z: number, r: number, h: number, seed: n
 }
 
 /** A cast nameplate on two short posts. */
-export function nameplate(k: Kit, x: number, z: number, yaw: number, text: string, w: number) {
+export function nameplate(k: Kit, x: number, z: number, yaw: number, text: string, w: number, posts = iron) {
   terrain(k, () =>
     k.at(x, 0, z, yaw, () => {
-      for (const s of [-1, 1]) k.box(s * (w / 2 - 0.1), 0.33, -0.035, 0.06, 0.78, 0.05, iron)
+      for (const s of [-1, 1]) k.box(s * (w / 2 - 0.1), 0.33, -0.035, 0.06, 0.78, 0.05, posts)
       k.box(0, 0.62, -0.012, w + 0.04, 0.22, 0.02, '#202326')
       k.sign(0, 0.62, 0.001, w, 0.18, text, '#e9e7dc', '#23262a', 0, { height: 0.62, border: true })
     })
