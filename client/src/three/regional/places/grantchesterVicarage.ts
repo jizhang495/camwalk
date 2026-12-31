@@ -1,5 +1,6 @@
 import type { Vec2 } from '../../../geo'
 import { rigid, type Kit } from '../../kit'
+import { foliage, leafyShrub } from '../../plants'
 import { climber } from '../../blocks/queensWest'
 import { sashWindow } from '../../blocks/sashWindow'
 import { facing, masonry, pitched, plane, tower, type Hole } from '../carlyleParts'
@@ -227,10 +228,13 @@ function* footpath(k: Kit) {
     const [x, z] = offset(path, s, r)
     rigid(k, k.ground(x, z), () =>
       k.at(x, 0, z, turn, () => {
-        const bark = 'bark:#63584a'
-        k.rod(0, 1.84, 0, 0.2, 3.95, -r * 0.61, 0.191, bark, 9)
-        k.rod(0.2, 3.95, -r * 0.61, 0.6, 5.51, -r, 0.143, bark, 8)
-        k.rod(0.2, 3.95, -r * 0.61, -1.23, 4.92, -r * 1.31, 0.091, bark, 7)
+        const bark = 'bark:#63584a',
+          leaves = foliage(r > 0 ? '#546b40' : '#435d38')
+        k.rod(0, 1.84, 0, 0.2, 3.95, -r * 0.61, 0.089, bark, 8)
+        k.rod(0.2, 3.95, -r * 0.61, 0.6, 5.51, -r, 0.051, bark, 7)
+        k.rod(0.2, 3.95, -r * 0.61, -1.23, 4.92, -r * 1.31, 0.038, bark, 6)
+        leafyShrub(k, [0.6, 4.12, -r], 3.63, 2.83, leaves, { seed: r, cards: 88 })
+        leafyShrub(k, [-1.23, 3.88, -r * 1.31], 2.69, 2.16, leaves, { seed: s, cards: 64 })
       })
     )
   }
