@@ -1,0 +1,86 @@
+{
+  "id": "geograph-8390123",
+  "url": "https://www.geograph.org.uk/photo/8390123",
+  "photographer": "Mr Addlepated",
+  "date": "2026-08-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "8d17208be05d3f63ec6d1597657d69d4526614a6079be4155f76de97c97172a3",
+  "download": "https://s0.geograph.org.uk/geophotos/08/39/01/8390123_e92533a5.jpg",
+  "width": 640,
+  "height": 456,
+  "views": {
+    "streets-r/ou04-moon": {
+      "name": "The Blue Moon, 2 Norfolk Street",
+      "targets": [
+        "w134385094"
+      ],
+      "cameraBlock": "B517",
+      "fit": "estimated",
+      "note": "North from the far pavement, estimated within TL 4610 5841 from sill, chalkboard, doorway, ridge and kerb. The main vertical sign is absent, leaving two upper lights and two lower stays over exposed brick. The hanging sign remains on the left. Photo predates the September change of kitchen and the December redecoration.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1308.903,-71.425],
+        "view": [1306.6161591922112,-82.18466352261221],
+        "heading": 348.001,
+        "pitch": 0.05081,
+        "rollDeg": 0.168,
+        "vfov": 56.227,
+        "zoom": 1.4362611623631352,
+        "viewSize": [640,456],
+        "eyeHeight": 1.6199308091104072,
+        "eyeY": 8.46
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d80a067dbb9550f94d17b2cb9ece1ab2d20d306cbdf8b40f2466ac5b07981183",
+          "elevation": 6.840069190889594,
+          "absoluteEye": 8.46
+        },
+        {
+          "version": "after",
+          "sha256": "f2dd1d86a8aa84aeab35a5bac9413ff2d602b19c06fd1aeec52cd17f77d624b3",
+          "elevation": 6.8400676411688295,
+          "absoluteEye": 8.46
+        }
+      ]
+    },
+    "streets-r/ou04-moon-4x": {
+      "name": "The Blue Moon, Norfolk Street hanging sign and upper brickwork · 4×",
+      "targets": [
+        "w134385094"
+      ],
+      "cameraBlock": "B517",
+      "status": "Zoom control",
+      "note": "Inspect the surviving projecting sign, dish and exposed brick under the two high lamps.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1308.903,-71.425],
+        "view": [1305.756748455548,-81.9654507123288],
+        "heading": 343.38,
+        "pitch": 0.182,
+        "rollDeg": 0.168,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,912],
+        "eyeHeight": 1.6199308091104072,
+        "eyeY": 8.46
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d062dce7a4d613b32f2977bfb0091c98eb57b6156c6fe85b76fd7c4c4396f57e",
+          "elevation": 6.840069190889594,
+          "absoluteEye": 8.46
+        },
+        {
+          "version": "after",
+          "sha256": "9d451a07b65eb4c4f0cb371c9c826053de8e4613746180117771ed3ba8acb30c",
+          "elevation": 6.8400676411688295,
+          "absoluteEye": 8.46
+        }
+      ]
+    }
+  }
+}

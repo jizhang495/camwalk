@@ -1,0 +1,86 @@
+{
+  "id": "commons-195015106",
+  "url": "https://commons.wikimedia.org/wiki/File:Along_Station_Place_-_geograph.org.uk_-_8331486.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8331486"
+  ],
+  "page": 195015106,
+  "photographer": "John Sutton",
+  "date": "2026-06-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "6d1b954ee3b84826d3265825b1e23a0dd07f97b04e76d4b16c5dc398b9657502",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Along_Station_Place_-_geograph.org.uk_-_8331486.jpg",
+  "width": 1280,
+  "height": 1280,
+  "views": {
+    "streets-p/stationplace": {
+      "name": "The Railyard on Station Place, from the station square",
+      "targets": [
+        "w240625666"
+      ],
+      "cameraBlock": "B690-U2",
+      "fit": "estimated",
+      "note": "Look along Station Place towards the rounded end of The Railyard to the left of the bus stops. Fit the surveyed top and end arc, the Foster mill south of Station Square and the station wall. 28 mm phone lens, square crop, estimated position 4 m from the Geograph tag. The bus liveries and positions may vary.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1313.1,1120.31],
+        "view": [1308.0787542545308,1130.0970879818058],
+        "heading": 207.16,
+        "pitch": 0.0975,
+        "vfov": 50.01,
+        "zoom": 1.6451631924496326,
+        "viewSize": [1280,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 10.673397412300112
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "02afdfb55f1b1b1abd45d073bbfc2d19f522dc91e51e1d2a76e1b8926c60f784",
+          "elevation": 9.05339741230011
+        },
+        {
+          "version": "after",
+          "sha256": "ca7561e348fcc108d588eee92b9ba47bb851b5dd50bed5bac873228ced9d06b9",
+          "elevation": 9.053409690856935,
+          "absoluteEye": 10.673397412300112
+        }
+      ]
+    },
+    "streets-p/stationplace-4x": {
+      "name": "The Railyard on Station Place, from the station square · 4×",
+      "targets": [
+        "w240625666"
+      ],
+      "cameraBlock": "B690-U2",
+      "status": "Zoom control",
+      "note": "The north end of the railway-side block and its set-back metal panels, south-west along Station Place. The Mill Park block is hidden by the mill and trees in this view.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1313.1,1120.31],
+        "view": [1310.5731897836436,1131.0158502759248],
+        "heading": 193.28,
+        "pitch": 0.055,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 10.673397412300112
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "546ac1a357051592bc6268bdeaa7585f5cc8b7c4bc775d4a05ae717dc9b5afd8",
+          "elevation": 9.05339741230011
+        },
+        {
+          "version": "after",
+          "sha256": "e4c78a2ef97e0411fe7ddeaec8eeaf03c80eaad4f7ee2e0fbbce0e0c8c2b6815",
+          "elevation": 9.053409690856935,
+          "absoluteEye": 10.673397412300112
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "id": "geograph-7679981",
+  "url": "https://www.geograph.org.uk/photo/7679981",
+  "photographer": "Chris Morgan",
+  "date": "2023-12-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "86d115e83cd6367e5d2f28a9d4857723348eb02af5dbd569d331f30cbb92b2d3",
+  "download": "https://s0.geograph.org.uk/geophotos/07/67/99/7679981_ce2ba48f.jpg",
+  "width": 640,
+  "height": 360,
+  "views": {
+    "streets-s/trumpchurch": {
+      "name": "Trumpington Parish Church from the north-east",
+      "targets": [
+        "w150907265"
+      ],
+      "cameraBlock": "B808",
+      "fit": "estimated",
+      "note": "Across Grantchester Road. Fit the three tower corners, two gables, chapel buttress and eaves to the EA 1 m composite TL4050. The dated 2026 view confirms the chancel and the yews. Exclude the seasonal crib and temporary signs.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-591.6,3318.907],
+        "view": [-598.8817721961324,3327.1517433970766],
+        "heading": 221.451,
+        "pitch": 0.15815,
+        "rollDeg": 0.89,
+        "vfov": 44.138,
+        "zoom": 1.892635501762204,
+        "viewSize": [640,360],
+        "eyeHeight": 1.5961836784482006,
+        "eyeY": 12.836
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4ed8d96c48afe9165b8401cfaf4e77eda3c36fc4952b5537909e4d3652910512",
+          "elevation": 11.2398163215518,
+          "absoluteEye": 12.836
+        },
+        {
+          "version": "after",
+          "sha256": "4cb29d80f1f3e14d2927780cf6f8a1576261fabb46978b84d745524d0ff7384f",
+          "elevation": 11.2398163215518,
+          "absoluteEye": 12.836
+        }
+      ]
+    },
+    "streets-s/trumpchurch-4x": {
+      "name": "Trumpington Parish Church from the north-east · 4×",
+      "targets": [
+        "w150907265"
+      ],
+      "cameraBlock": "B808",
+      "status": "Zoom control",
+      "note": "Look up the north-east corner to check the tower buttress, trefoiled belfry, crenellations and steeply pitched lead nave.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-591.6,3318.907],
+        "view": [-600.5844973265281,3325.253558736009],
+        "heading": 234.763,
+        "pitch": 0.36301,
+        "rollDeg": 0.89,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [640,360],
+        "eyeHeight": 1.5961836784482006,
+        "eyeY": 12.836
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "52e5937ef280b8aabbbece519d3666016220a29f255b0b39b58d4b72b0e5c6dd",
+          "elevation": 11.2398163215518,
+          "absoluteEye": 12.836
+        },
+        {
+          "version": "after",
+          "sha256": "2e9dfe707fd4be927196057cafed3e929987064ecc0699067fda86c0d17d4349",
+          "elevation": 11.2398163215518,
+          "absoluteEye": 12.836
+        }
+      ]
+    }
+  }
+}

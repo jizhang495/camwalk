@@ -1,0 +1,94 @@
+{
+  "id": "geograph-7736067",
+  "url": "https://www.geograph.org.uk/photo/7736067",
+  "photographer": "Mr Ignavy",
+  "date": "2024-02-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "8768b9cfcf08696fcbeac7c1aafa0ef5e473c75cf5278a055f970ca664954f51",
+  "download": "https://s0.geograph.org.uk/geophotos/07/73/60/7736067_faa6206c.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-u/waitrose-charge": {
+      "name": "Waitrose Cambridge, Shell charging bays",
+      "targets": [
+        "w4079903"
+      ],
+      "context": [
+        "w184443408",
+        "w218902600",
+        "w218902599",
+        "w4079899"
+      ],
+      "cameraBlock": "B822",
+      "fit": "estimated",
+      "note": "Looking north in the eastern car park. Match the first two double-sided chargers, blue board and marked spaces. Placement fitted from the bay widths and the nearest kerb between the mapped parking aisles. The current operator confirms eight points.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-379.952,3583.919],
+        "view": [-379.4054483852884,3572.9325865118567],
+        "heading": 2.848,
+        "pitch": 0.019,
+        "vfov": 51.034,
+        "zoom": 1.6075068536144526,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 13.558208010494706
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "120011c105ba08df82ccb2c54b8f015b00e8c14acc52a51f8da7131025f73201",
+          "elevation": 11.938208010494705
+        },
+        {
+          "version": "after",
+          "sha256": "316ed99dbb9623cf1908b2e6e491795871346bf308762a0931a01a7b65d55c73",
+          "elevation": 11.938208010494705,
+          "absoluteEye": 13.558208010494706
+        }
+      ]
+    },
+    "streets-u/waitrose-charge-4x": {
+      "name": "Waitrose Cambridge, Shell charging bays · 4×",
+      "targets": [
+        "w4079903"
+      ],
+      "context": [
+        "w184443408",
+        "w218902600",
+        "w218902599",
+        "w4079899"
+      ],
+      "cameraBlock": "B822",
+      "status": "Zoom control",
+      "note": "Same position, looking at the near charger and board. Compare the charging points, bollards and planted island.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-379.952,3583.919],
+        "view": [-382.40775127612045,3573.1966268638967],
+        "heading": 347.1,
+        "pitch": -0.115,
+        "vfov": 13.61,
+        "zoom": 6.430224588216593,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 13.558208010494706
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3238453bb014b5b8542040a712b5d6dd44603a75b284c3bab7b1dd2c9490fb94",
+          "elevation": 11.938208010494705
+        },
+        {
+          "version": "after",
+          "sha256": "4b46d72bff2a0cf3309594cb24aa77b9bb6f42ea0ca60680930fdc8a3d1cd445",
+          "elevation": 11.938208010494705,
+          "absoluteEye": 13.558208010494706
+        }
+      ]
+    }
+  }
+}

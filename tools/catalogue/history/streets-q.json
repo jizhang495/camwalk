@@ -1,0 +1,20 @@
+{
+  "batch": "streets-q",
+  "note": "Fitted daylight views. Photo dates describe the reference scenes. See site records for later changes. Zoom and walking controls are not independent matches.",
+  "versions": {
+    "before": {
+      "status": "local",
+      "comparisonRevision": "0cce3756bcd547da98e1e6f4e9ce864d8fc5bca6",
+      "snapshotHead": "4ffa81c9710677c7f7e36d3b93c899b6752e29f3",
+      "note": "Local working copy. The linked comparison revision is a fallback and can produce different pixels. The intermediate D03–D06 map existed only in the working tree after the D04 pilot. There was no separate commit of this map. The comparison revision includes the later 13-district opening.",
+      "timestamp": "2026-12-31T15:00:17.484Z",
+      "round": "df432087d535494904ab4df8c17f0388ccb897c0babe53900deb17755ea7920a"
+    },
+    "after": {
+      "status": "exact",
+      "revision": "ae09354274d9cd4d63c8d599373a299ca30358fc",
+      "timestamp": "2026-12-31T16:43:52.186Z",
+      "round": "d5f47e6da44482d85a7e8081f1c669e5df5584768a9de9c00e24efc4c8bf5ee1"
+    }
+  }
+}

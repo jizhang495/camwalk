@@ -1,0 +1,90 @@
+{
+  "id": "ref-f0e48763db6b70e5",
+  "url": "https://primebarberscambridge.co.uk/gallery/",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "07b99818ca925afd956424511d32fe11c90d938a6479a3e6fa66275fe756207f",
+  "width": 2048,
+  "height": 1536,
+  "views": {
+    "grantchester-and-streets/ou04-prime": {
+      "name": "Prime Barbers, 16 Norfolk Street",
+      "targets": [
+        "w134385099"
+      ],
+      "context": [
+        "w54624704",
+        "w134385098"
+      ],
+      "cameraBlock": "B517",
+      "fit": "estimated",
+      "note": "Across the covered pavement at No. 16. Match the barber pole and left pier, the off-centre black door, the white window framing and black seats behind the glass. The gallery upload path places publication in 2026. The precise date of this photograph is unknown. The new fit-out supersedes Harmony Hair in the April street photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1353.47,-72.43],
+        "view": [1349.5745939720935,-82.71716733983409],
+        "heading": 339.26,
+        "pitch": -0.082,
+        "rollDeg": 0.106,
+        "vfov": 42.84,
+        "zoom": 1.9559776388115118,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.065120260119432,
+        "eyeY": 8.09
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "de6b08829807b0d524abfa51aa2a058699e08cb5ccf4052d4f56835d44ff4beb",
+          "elevation": 7.024879739880568,
+          "absoluteEye": 8.09
+        },
+        {
+          "version": "after",
+          "sha256": "c458cb016af8f4d81efdbc4e51e547eb92ebaa0148dbffdf218efc159afdb917",
+          "elevation": 7.024887250065806,
+          "absoluteEye": 8.09
+        }
+      ]
+    },
+    "grantchester-and-streets/ou04-prime-4x": {
+      "name": "Prime Barbers, 16 Norfolk Street · 4×",
+      "targets": [
+        "w134385099"
+      ],
+      "context": [
+        "w54624704",
+        "w134385098"
+      ],
+      "cameraBlock": "B517",
+      "status": "Zoom control",
+      "note": "Same pavement. Check chrome seat bases, mirror ledge and slatted back wall through the wide right bay. From the operator gallery published in 2026, exact capture date unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1353.47,-72.43],
+        "view": [1352.3030042249054,-83.36792123124461],
+        "heading": 353.91,
+        "pitch": -0.0042,
+        "rollDeg": 0.106,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.065120260119432,
+        "eyeY": 8.09
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1ba7afc28c178a92527e9be8bccb28c94d5386f74c0d62ca7072da298a446bdc",
+          "elevation": 7.024879739880568,
+          "absoluteEye": 8.09
+        },
+        {
+          "version": "after",
+          "sha256": "e7daa886fe62e1c02ae99c1ca9dd47dc49027a1a184a20ac9bc0c354af0938bb",
+          "elevation": 7.024887250065806,
+          "absoluteEye": 8.09
+        }
+      ]
+    }
+  }
+}

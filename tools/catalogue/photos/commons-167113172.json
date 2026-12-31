@@ -1,0 +1,91 @@
+{
+  "id": "commons-167113172",
+  "url": "https://commons.wikimedia.org/wiki/File:Henry_Giles_House,_Cambridge_-_geograph.org.uk_-_7785754.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7785754"
+  ],
+  "page": 167113172,
+  "photographer": "Stephen Craven",
+  "date": "2024-04-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "def881828a1d6b7f4b90f3feafd7343f46b58851a9600e13fd7f80be3a2afade",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Henry_Giles_House%2C_Cambridge_-_geograph.org.uk_-_7785754.jpg",
+  "width": 2000,
+  "height": 1500,
+  "views": {
+    "streets-o-later/ou01-carlyle": {
+      "name": "Henry Giles House · Carlyle Road stair and covered parking",
+      "targets": [
+        "w96443894"
+      ],
+      "context": [
+        "w3994566"
+      ],
+      "cameraBlock": "B370",
+      "fit": "estimated",
+      "note": "From the south-west side of Carlyle Road across to the brick stair and covered ground level. Fit both ends of the upper parapet, the near corner foot and the glazed link at right. EXIF 27 mm equivalent. Ground height, lens and roll approximate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [206.93,-1027.96],
+        "view": [207.26784260691778,-1038.9548107020062],
+        "heading": 1.76,
+        "pitch": 0.15591,
+        "rollDeg": -1.54,
+        "vfov": 51.35,
+        "zoom": 1.5961696619033594,
+        "viewSize": [2000,1500],
+        "eyeHeight": 1.62,
+        "eyeY": 4.663298368211528
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e4bb383b15e0d631112c462135ca2da87d8c9620522c7fe7558e3036e98a7dfa",
+          "elevation": 3.043298368211528
+        },
+        {
+          "version": "after",
+          "sha256": "441d7f0642e6f388ac0d51401e6aa9fc249b6b6f4e94d86f9bf205d6f6a85091",
+          "elevation": 3.043298368211528,
+          "absoluteEye": 4.663298368211528
+        }
+      ]
+    },
+    "streets-o-later/ou01-carlyle-4x": {
+      "name": "Henry Giles House · Carlyle Road stair and covered parking · 4×",
+      "targets": [
+        "w96443894"
+      ],
+      "cameraBlock": "B370",
+      "status": "Zoom control",
+      "note": "Same pavement, turn to the white pedestrian gate, stair windows, service door and spandrels.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [206.93,-1027.96],
+        "view": [208.63181424929417,-1038.8275585234633],
+        "heading": 8.9,
+        "pitch": 0.077,
+        "rollDeg": -1.54,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 4.663298368211528
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9c43ffebb131051e04cf9603b3b6f21a2b805f2b68082c7e15e4d7b870fd762a",
+          "elevation": 3.043298368211528
+        },
+        {
+          "version": "after",
+          "sha256": "56023b4b6e856d3a14e4342da33dc5e87a0fab21f103a5b981eb32753f67c08a",
+          "elevation": 3.043298368211528,
+          "absoluteEye": 4.663298368211528
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "id": "commons-7994340",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Orchard_Tea_Garden_in_Grantchester_May_2007.JPG",
+  "page": 7994340,
+  "photographer": "KF",
+  "date": "2007-05-16",
+  "licence": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "licenceName": "public domain",
+  "sha256": "4d89d232cea1ddeaf2d367fe9dd1d42a9d6b0c33c2921da46d945c97269ddf9d",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/0/0c/The_Orchard_Tea_Garden_in_Grantchester_May_2007.JPG",
+  "width": 2560,
+  "height": 1920,
+  "views": {
+    "grantchester/orchard": {
+      "name": "The Orchard Tea Garden, Grantchester · tea pavilion from the lawn",
+      "targets": [
+        "w82623473",
+        "w82623474",
+        "w27430424"
+      ],
+      "cameraBlock": "B804",
+      "fit": "historical",
+      "note": "South across the bend on w27430424. EXIF date (uploaded 19 May) and 37 mm equivalent lens. Fit the left corner of the servery, the recessed turn and the near glazed return, then check the gravel bend. The apple trees and deckchairs are seasonal estimates. The pavilion has been altered since 2007.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1426.95,2920.1],
+        "view": [-1428.7086930646103,2930.958498915803],
+        "heading": 189.2,
+        "pitch": -0.0035,
+        "vfov": 38.663,
+        "zoom": 2.1872861929842182,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 6.632449581623073
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "092d4c09f8b5c60a70759a2f20cdc04d81ab1549ff1b7612af32dd0ed1d7aba3",
+          "elevation": 5.0124495816230725
+        },
+        {
+          "version": "after",
+          "sha256": "c070ee42bf855d76fe6903e51abec85ec498e42d3bc727e42afffa12847b612f",
+          "elevation": 5.012426335811592,
+          "absoluteEye": 6.632449581623073
+        }
+      ]
+    },
+    "grantchester/orchard-4x": {
+      "name": "The Orchard Tea Garden, Grantchester · tea pavilion from the lawn · 4×",
+      "targets": [
+        "w82623473",
+        "w82623474",
+        "w27430424"
+      ],
+      "cameraBlock": "B804",
+      "status": "Zoom control",
+      "note": "Same point, 4× gameplay lens on the inner corner and long green-framed windows. Use the original framing for overall proportions.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1426.95,2920.1],
+        "view": [-1429.9450827174464,2930.684397928822],
+        "heading": 195.8,
+        "pitch": -0.015,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 6.632449581623073
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "39967d52a113dae5e61c196b77850f2ee9d6e978854675d8f5252d953c414ce3",
+          "elevation": 5.0124495816230725
+        },
+        {
+          "version": "after",
+          "sha256": "919e5ffa8496d7c7ec8d81bfac0b5721f3fcbfa2237cc4ba090cb19a733896ad",
+          "elevation": 5.012426335811592,
+          "absoluteEye": 6.632449581623073
+        }
+      ]
+    }
+  }
+}

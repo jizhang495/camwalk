@@ -1,0 +1,86 @@
+{
+  "id": "commons-168676072",
+  "url": "https://commons.wikimedia.org/wiki/File:Magenta_Building,_Fitzwilliam_Road_-_geograph.org.uk_-_7841783.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7841783"
+  ],
+  "page": 168676072,
+  "photographer": "Hugh Venables",
+  "date": "2024-08-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "1a3a9eb94c38affceca1e95be6d740ad52e79a654d7f674ad38e6016c7626d61",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/21/Magenta_Building%2C_Fitzwilliam_Road_-_geograph.org.uk_-_7841783.jpg",
+  "width": 5203,
+  "height": 3477,
+  "views": {
+    "streets-p/glenmagenta": {
+      "name": "Magenta Building across Fitzwilliam Road",
+      "targets": [
+        "r2274300"
+      ],
+      "cameraBlock": "B733",
+      "fit": "estimated",
+      "note": "From Clarendon Road looking south to Magenta. Fit the timber upper balcony surrounds and western white balcony stack to the TL4555 survey. Estimate camera about 10 m northeast of the Geograph tag, with the angle from the 10.2 mm lens on the 1-inch sensor and the cropped 5203 × 3477 frame. The November 2026 recladding application is pending.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1034.47,1514.67],
+        "view": [1034.1302384417638,1525.6647515698876],
+        "heading": 181.77,
+        "pitch": 0.1304,
+        "vfov": 44.85,
+        "zoom": 1.8593716365926982,
+        "viewSize": [1280,855],
+        "eyeHeight": 1.62,
+        "eyeY": 11.052126365303998
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "94c611a6c9814527379ccda60fa09a6af60218c204b83c2f333bdddaff53ecc2",
+          "elevation": 9.432126365303997
+        },
+        {
+          "version": "after",
+          "sha256": "cb6b61dd106367da7249c02615b974808d6211443de1090c70f4b1d92613cfe2",
+          "elevation": 9.432129107117657,
+          "absoluteEye": 11.052126365303998
+        }
+      ]
+    },
+    "streets-p/glenmagenta-4x": {
+      "name": "Magenta Building across Fitzwilliam Road · 4×",
+      "targets": [
+        "r2274300"
+      ],
+      "cameraBlock": "B733",
+      "status": "Zoom control",
+      "note": "Centre the deep entrance, glazed guard, timber bridge and staircase above the ramp. Check the sightline to the courtyard without assuming public access.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1034.47,1514.67],
+        "view": [1034.7349153652262,1525.6668095304624],
+        "heading": 178.62,
+        "pitch": 0.159,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,855],
+        "eyeHeight": 1.62,
+        "eyeY": 11.052126365303998
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5cf3866be11a9d2e0aaa66e737db4ca7b2374993b5bfaae728a695f833654ecf",
+          "elevation": 9.432126365303997
+        },
+        {
+          "version": "after",
+          "sha256": "201f36d08dfa415ed4ca7f052858ca0ffb61eaf6ed1a5b3af2c215e799181834",
+          "elevation": 9.432129107117657,
+          "absoluteEye": 11.052126365303998
+        }
+      ]
+    }
+  }
+}

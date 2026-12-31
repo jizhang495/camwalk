@@ -1,0 +1,75 @@
+{
+  "id": "commons-177141282",
+  "url": "https://commons.wikimedia.org/wiki/File:First_Church_of_Christ,_Scientist,_Cambridge,_Panton_Street,_Cambridge_(October_2025)_(2).jpg",
+  "page": 177141282,
+  "photographer": "Hassocks5489",
+  "date": "2025-10-10",
+  "licence": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "licenceName": "CC0 1.0",
+  "sha256": "b883d4a3bcb16d26864ac503b40a0d414dde17817c2ba82faa3bb497d19c20c1",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/8/80/First_Church_of_Christ%2C_Scientist%2C_Cambridge%2C_Panton_Street%2C_Cambridge_%28October_2025%29_%282%29.jpg",
+  "width": 2200,
+  "height": 2400,
+  "views": {
+    "panton-details/ou07-2025": {
+      "name": "58 Panton Street, east elevation and gate",
+      "targets": [
+        "w172026946"
+      ],
+      "role": "support",
+      "cameraBlock": "B682",
+      "fit": "estimated",
+      "note": "East pavement, slightly south of the March 2022 view. 18 mm lens on a Nikon D90. The fitted focal length is 3259 px in the 2200 × 2400 crop. The sills and shoulders fit more reliably than the nearer gate, which is visibly compressed in the cropped photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [519.31,917.18],
+        "view": [508.4445287449487,918.8950902033579],
+        "heading": 261.03,
+        "pitch": 0.2212,
+        "vfov": 40.42,
+        "zoom": 2.0844109833531976,
+        "viewSize": [880,960],
+        "eyeHeight": 1.62,
+        "eyeY": 7.808592374227003
+      },
+      "captures": [
+        {
+          "version": "after",
+          "sha256": "1137d4771554a7e3887fac2567e226564a72c8646742ed464d44ccaa8685893a",
+          "elevation": 6.188592374227003,
+          "absoluteEye": 7.808592374227003
+        }
+      ]
+    },
+    "panton-details/ou07-2025-4x": {
+      "name": "58 Panton Street, door and services board · 4×",
+      "targets": [
+        "w172026946"
+      ],
+      "role": "support",
+      "cameraBlock": "B682",
+      "status": "Zoom control",
+      "note": "Same east pavement position. Lower control aimed at the triply arched portal, lettering on glazed door and the changing services board.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [519.31,917.18],
+        "view": [508.5962643599304,919.6731643818053],
+        "heading": 256.9,
+        "pitch": 0.0689,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [880,960],
+        "eyeHeight": 1.62,
+        "eyeY": 7.808592374227003
+      },
+      "captures": [
+        {
+          "version": "after",
+          "sha256": "8acd38b58cc4954870284b8c92699cf56353d8b97bb0b9d17f2f410e5a393f8d",
+          "elevation": 6.188592374227003,
+          "absoluteEye": 7.808592374227003
+        }
+      ]
+    }
+  }
+}

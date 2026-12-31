@@ -1,0 +1,82 @@
+{
+  "id": "ref-0d9c06825437465b",
+  "url": "https://www.greatercambridgeplanning.org/media/zw0ljwfy/trumpington-conservation-area-appraisal.pdf#page=23",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "99117d852a2245013d98e8c9cdda778fa8f5c41bd919346c35ea55420445a0b1",
+  "width": 423,
+  "height": 317,
+  "views": {
+    "streets-t/marishouse": {
+      "name": "Maris House across Maris Lane",
+      "targets": [
+        "w150902636"
+      ],
+      "cameraBlock": "B822",
+      "fit": "estimated",
+      "note": "Archived by 2010. The October 2025 draft appraisal still identifies the house and courtyard. Historic evidence used for the listed fabric and street boundary. Roof peaks, front and side windows constrain the viewpoint beside Anstey Hall Lodge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-463.406,3418.991],
+        "view": [-463.7261877794182,3407.9956609972264],
+        "heading": 358.332,
+        "pitch": 0.14263,
+        "rollDeg": -2.743,
+        "vfov": 42.028,
+        "zoom": 1.997496159167654,
+        "viewSize": [1269,951],
+        "eyeHeight": 1.6890244671702384,
+        "eyeY": 12.854
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f3518f676f92a9dc7a639ffe5e3f2772bf7a401947a53108b9c8ae2b693c8019",
+          "elevation": 11.16497553282976,
+          "absoluteEye": 12.854
+        },
+        {
+          "version": "after",
+          "sha256": "836bc3e64e859af61da8b91a708ebf787a4426f784116e4af3021191f7d86054",
+          "elevation": 11.16497553282976,
+          "absoluteEye": 12.854
+        }
+      ]
+    },
+    "streets-t/marishouse-4x": {
+      "name": "Maris House across Maris Lane · 4×",
+      "targets": [
+        "w150902636"
+      ],
+      "cameraBlock": "B822",
+      "status": "Zoom control",
+      "note": "Archived by 2010. The October 2025 draft appraisal still identifies the house and courtyard. Historic evidence used for the listed fabric and street boundary. Roof peaks, front and side windows constrain the viewpoint beside Anstey Hall Lodge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-463.406,3418.991],
+        "view": [-464.75932905515066,3408.0745674110776],
+        "heading": 352.933,
+        "pitch": 0.19661,
+        "rollDeg": -2.743,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1269,951],
+        "eyeHeight": 1.6890244671702384,
+        "eyeY": 12.854
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "41142dc131ca428c58a12a997c197f42caa955b7cec68b68eac11f7c53f7e565",
+          "elevation": 11.16497553282976,
+          "absoluteEye": 12.854
+        },
+        {
+          "version": "after",
+          "sha256": "070b369538eb6a7dabe8b1d315eefb8b19a517bd02f617103dedf80ffaeda35c",
+          "elevation": 11.16497553282976,
+          "absoluteEye": 12.854
+        }
+      ]
+    }
+  }
+}

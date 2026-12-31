@@ -1,0 +1,94 @@
+{
+  "id": "commons-58107807",
+  "url": "https://commons.wikimedia.org/wiki/File:Old_Vicarage.jpg",
+  "page": 58107807,
+  "photographer": "Magnus Manske",
+  "date": "2017-04-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "licenceName": "CC BY-SA 3.0",
+  "originalSize": [4032,3024],
+  "sha256": "255616f4c93c91d42eefb5a3113defd1b8d9444df1f0aecbef5a3e39345951a6",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Old_Vicarage.jpg/1280px-Old_Vicarage.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "grantchester-3/vicarage": {
+      "name": "Mill Way, Grantchester · roof and brick frontage from the public road",
+      "targets": [
+        "w163695943"
+      ],
+      "context": [
+        "w4159692",
+        "w24992680"
+      ],
+      "cameraBlock": "B804",
+      "fit": "estimated",
+      "note": "From the public bend of Mill Way, looking across the closed gate to the crosswing, two roof dormers and chimneys. Fit the 1 m EA roof returns to the 4.67 mm Nexus 5X lens, then check the gate pillars against the road and foliage. The EXIF coordinates do not match the perspective. Photograph date from EXIF. Uses the Commons 1280-pixel thumbnail of a 4032 by 3024 original. Private property, no entry.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1409.62,3057.72],
+        "view": [-1398.8811596194753,3055.3372899291744],
+        "heading": 77.49,
+        "pitch": 0.12553,
+        "rollDeg": -0.1,
+        "vfov": 52.67,
+        "zoom": 1.5501834322701378,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 5.434870189130307
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ceaa85449a6f1a75a8d89fec950931ed856f834f3cc54080ec8e6bc7f44dff38",
+          "elevation": 3.814870189130307
+        },
+        {
+          "version": "after",
+          "sha256": "efd840c7d5af4c20ecef5d6c219c8562e4516c8973505997cfe9f0689f6a845b",
+          "elevation": 3.8148661360144622,
+          "absoluteEye": 5.434870189130307
+        }
+      ]
+    },
+    "grantchester-3/vicarage-4x": {
+      "name": "Mill Way, Grantchester · gable and dormers · 4×",
+      "targets": [
+        "w163695943"
+      ],
+      "context": [
+        "w4159692",
+        "w24992680"
+      ],
+      "cameraBlock": "B804",
+      "status": "Zoom control",
+      "note": "Same public road viewpoint at 4×. Check the gable casement, dormers, roof tiles and front gate crest. Private property, no entry.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1409.62,3057.72],
+        "view": [-1398.790465020281,3055.790966012988],
+        "heading": 79.9,
+        "pitch": 0.266,
+        "rollDeg": -0.1,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 5.434870189130307
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f37395b191b18c71ad4b2f9284522890d8bd5d3303594f32af23eae47f85f145",
+          "elevation": 3.814870189130307
+        },
+        {
+          "version": "after",
+          "sha256": "7911bc1a36a7856b7f100d695999f86546d9605a9b41814419f8837f68575efb",
+          "elevation": 3.8148661360144622,
+          "absoluteEye": 5.434870189130307
+        }
+      ]
+    }
+  }
+}

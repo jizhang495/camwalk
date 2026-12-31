@@ -1,0 +1,52 @@
+{
+  "id": "geograph-8438690",
+  "url": "https://www.geograph.org.uk/photo/8438690",
+  "photographer": "Stephen Craven",
+  "date": "2026-10-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "1f04de0cf8e1511479d0a0a836f92cfe1f4eb4e4388ba4e3ff20b3dda7019eb6",
+  "download": "https://s0.geograph.org.uk/geophotos/08/43/86/8438690_fe67fb3d.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-o-later/ou06-2026": {
+      "name": "The Clarendon Arms from Clarendon Street, October 2026",
+      "targets": [
+        "w170821091"
+      ],
+      "context": [
+        "w3986857",
+        "w147495433"
+      ],
+      "cameraBlock": "B546",
+      "fit": "estimated",
+      "note": "October 2026 supporting view. Fit using the pavement and eaves at the corner and party wall, doors, ridge, side yard and sash widths. New paint covers the previous wall lettering. Retained both hanging signs, fascias and side board. Menu board bare and original door notice gone. Vehicles, bins and weather vary.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [708.081,-79.29],
+        "view": [698.4766100965544,-73.92756635634603],
+        "heading": 240.824,
+        "pitch": 0.07547,
+        "vfov": 51.85,
+        "zoom": 1.5784943313919086,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.62,
+        "eyeY": 8.234974552631378
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "601d089e7155ea1fe5760ded62352648e56342011a46cf1976dc70e3a8d195db",
+          "elevation": 6.614974552631378
+        },
+        {
+          "version": "after",
+          "sha256": "e67d3000f4eb0b3808149012db58e4a45e2db4a76afe47ed3502184b08f7606d",
+          "elevation": 6.614974910259248,
+          "absoluteEye": 8.234974552631378
+        }
+      ]
+    }
+  }
+}

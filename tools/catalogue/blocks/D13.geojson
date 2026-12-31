@@ -514,6 +514,7 @@
     "type": "Feature",
     "id": "B080",
     "properties": {
+      "photoViews": ["ref-da20d5d5c3ecd67a#streets-v/blackhall","ref-da20d5d5c3ecd67a#streets-v/blackhall-4x"],
       "name": "Cambridge Road · Franklin Gardens",
       "category": "residential",
       "description": "Franklin Gardens and adjoining development land. The residential grouping is an estimate for contributor work.",
@@ -1620,6 +1621,7 @@
     "type": "Feature",
     "id": "B172",
     "properties": {
+      "photoViews": ["commons-165781164#streets-o/ou02","commons-165781164#streets-o/ou02-4x"],
       "name": "Howes Close Sports Ground",
       "category": "sportsground",
       "description": "The Anglia Ruskin University pavilion serves the playing fields on Whitehouse Lane.",
@@ -1907,6 +1909,7 @@
     "type": "Feature",
     "id": "B199",
     "properties": {
+      "photoViews": ["commons-165781164#streets-o/ou02","commons-165781164#streets-o/ou02-4x"],
       "name": "Crop Science Centre",
       "category": "residential",
       "buildings": {

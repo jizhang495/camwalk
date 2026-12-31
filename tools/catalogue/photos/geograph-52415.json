@@ -1,0 +1,86 @@
+{
+  "id": "geograph-52415",
+  "url": "https://www.geograph.org.uk/photo/52415",
+  "aliases": [
+    "https://s0.geograph.org.uk/photos/05/24/052415_46a6f863.jpg"
+  ],
+  "photographer": "Rodney Burton / Geograph",
+  "date": "2005-09-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "16e8e0adf0660f785c9d203278c9b2eef52b63064a8594dd46ebc0301cd26661",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-s/carltonterrace": {
+      "name": "Carlton Terrace and the Carlton Arms from Metcalfe Road",
+      "targets": [
+        "w126246147",
+        "w126246128"
+      ],
+      "cameraBlock": "B245",
+      "fit": "estimated",
+      "note": "Opposite corner of Metcalfe Road, estimated by fitting both shop gables, canopy and pub. Use for the scale of the standing buildings and site relationships only. The 2005 signs and vehicles are historical.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [145.66,-2039.894],
+        "view": [134.69168745194023,-2039.0596620300653],
+        "heading": 265.65,
+        "pitch": 0.0325,
+        "vfov": 64.51,
+        "zoom": 1.2159045390518974,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.62,
+        "eyeY": 11.658353987097748
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "68d554ccff23d85877ddd503aa8fe9a90e669e76c970e9b8710bc6222c607f80",
+          "elevation": 10.038353987097747
+        },
+        {
+          "version": "after",
+          "sha256": "deab06a3dab55e9522dc2f743eca7e0b7e6454147b4fd98f0233c29f9566dffc",
+          "elevation": 10.038353987097747,
+          "absoluteEye": 11.658353987097748
+        }
+      ]
+    },
+    "streets-s/carltonterrace-4x": {
+      "name": "Carlton Terrace, canopy and upper maisonette windows · 4×",
+      "targets": [
+        "w126246147",
+        "w126246128"
+      ],
+      "cameraBlock": "B245",
+      "status": "Zoom control",
+      "note": "Same corner, checking remaining structural divisions under the continuous pale fascia.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [145.66,-2039.894],
+        "view": [134.70527161522432,-2040.8909583821755],
+        "heading": 275.2,
+        "pitch": 0.059,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.62,
+        "eyeY": 11.658353987097748
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "354a96661bce9242392a16b917bdfe5da7db0e372c5f00fa8f0c48f81634c6af",
+          "elevation": 10.038353987097747
+        },
+        {
+          "version": "after",
+          "sha256": "aa97208e8b5cf6e36a724f5da93f380ad971949f3691fe8d10571616e277f6c9",
+          "elevation": 10.038353987097747,
+          "absoluteEye": 11.658353987097748
+        }
+      ]
+    }
+  }
+}

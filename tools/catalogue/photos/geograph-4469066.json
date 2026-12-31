@@ -1,0 +1,94 @@
+{
+  "id": "geograph-4469066",
+  "url": "https://www.geograph.org.uk/photo/4469066",
+  "photographer": "Hugh Venables",
+  "date": "2015-04-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "472d52424dbd621c4696698682558c671f66dde97f2c492a1fc281fbdd0d3e9a",
+  "download": "https://s0.geograph.org.uk/geophotos/04/46/90/4469066_0c4333aa.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-t/waitrose-east": {
+      "name": "Waitrose, Trumpington, east pickup canopy",
+      "targets": [
+        "w184443408",
+        "w4079903"
+      ],
+      "context": [
+        "w294323944",
+        "w1149911284",
+        "w507099221"
+      ],
+      "cameraBlock": "B822",
+      "fit": "estimated",
+      "note": "From the pickup approach looking north along the angled canopy. The three fascia corners constrain the camera more closely than the rounded camera tag. A 2017 photo of postbox CB2 193 confirms the pale cladding, white supports and cycle parking. Current parking terms may differ.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-410.55,3639.21],
+        "view": [-412.3333256690948,3628.3555193787106],
+        "heading": 350.67,
+        "pitch": -0.005,
+        "vfov": 47.82,
+        "zoom": 1.730756175598964,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 13.70956239283085
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ea86520b9769fdc10c8d7af090043f8dd6013f5b080071bdb81561d0e23d9054",
+          "elevation": 12.08956239283085
+        },
+        {
+          "version": "after",
+          "sha256": "52a64bb83ac6564a369acd8bc248f7510054e4a4d6edd6a2ea32cf96e8d22925",
+          "elevation": 12.08956239283085,
+          "absoluteEye": 13.70956239283085
+        }
+      ]
+    },
+    "streets-t/waitrose-east-4x": {
+      "name": "Waitrose, Trumpington, east pickup canopy · 4×",
+      "targets": [
+        "w184443408",
+        "w4079903"
+      ],
+      "context": [
+        "w294323944",
+        "w1149911284",
+        "w507099221"
+      ],
+      "cameraBlock": "B822",
+      "status": "Zoom control",
+      "note": "Same position, centred on the cladding joints and the turn of the east overhang.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-410.55,3639.21],
+        "view": [-414.3662921673058,3628.893221719269],
+        "heading": 339.7,
+        "pitch": 0.046,
+        "vfov": 12.649,
+        "zoom": 6.923217760904509,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 13.70956239283085
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "26888b971bbd4473156d2536345b3a0c55086714222f20649375bb6c3e0ea381",
+          "elevation": 12.08956239283085
+        },
+        {
+          "version": "after",
+          "sha256": "6a6d21290a53ab04f40309cc4665db7a21ef86eedb5d6bd1d4409783256a9e52",
+          "elevation": 12.08956239283085,
+          "absoluteEye": 13.70956239283085
+        }
+      ]
+    }
+  }
+}

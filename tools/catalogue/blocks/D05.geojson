@@ -107,6 +107,7 @@
     "type": "Feature",
     "id": "B750",
     "properties": {
+      "photoViews": ["geograph-7559920#streets-t/leyslane","geograph-7559920#streets-t/leyslane-4x"],
       "name": "Latham Road and Latham Close · 1",
       "category": "residential",
       "group": "Latham Road and Latham Close",
@@ -255,6 +256,7 @@
     "type": "Feature",
     "id": "B750-U15",
     "properties": {
+      "photoViews": ["geograph-1045583#streets-t/lakesgolf","geograph-1045583#streets-t/lakesgolf-4x"],
       "name": "Cambridge Lakes Golf Course · 2",
       "category": "sportsground",
       "group": "Cambridge Lakes Golf Course",
@@ -517,6 +519,7 @@
     "type": "Feature",
     "id": "B808",
     "properties": {
+      "photoViews": ["geograph-7679981#streets-s/trumpchurch","geograph-7679981#streets-s/trumpchurch-4x","geograph-8270657#streets-s/trumpchurch-east"],
       "name": "Campbell Lane and Grantchester Road · 1",
       "category": "residential",
       "group": "Campbell Lane and Grantchester Road",
@@ -614,6 +617,7 @@
     "type": "Feature",
     "id": "B808-U3",
     "properties": {
+      "photoViews": ["ref-e386abe90dbb0ea8#streets-s/meadowlark","ref-e386abe90dbb0ea8#streets-s/meadowlark-4x"],
       "name": "The Meadow Lark",
       "category": "retail",
       "description": "The Church Lane pub and two small neighbouring buildings whose use needs checking.",
@@ -671,6 +675,7 @@
     "type": "Feature",
     "id": "B812",
     "properties": {
+      "photoViews": ["ref-deb97e9c0828b16e#streets-t/kefford","ref-deb97e9c0828b16e#streets-t/kefford-4x"],
       "name": "Church Lane and Trumpington High Street · 1",
       "category": "residential",
       "group": "Church Lane and Trumpington High Street",
@@ -712,6 +717,7 @@
     "type": "Feature",
     "id": "B812-U1",
     "properties": {
+      "photoViews": ["ref-0d9c06825437465b#streets-t/marishouse","ref-0d9c06825437465b#streets-t/marishouse-4x","ref-a6b9233ea35c0f9b#streets-v/hudsonhouse","ref-a6b9233ea35c0f9b#streets-v/hudsonhouse-4x","ref-deb97e9c0828b16e#streets-t/kefford","ref-deb97e9c0828b16e#streets-t/kefford-4x","ref-f1a55f444d17c7fb#streets-t/bidwellhouse","ref-f1a55f444d17c7fb#streets-t/bidwellhouse-4x"],
       "name": "Maris Lane offices",
       "category": "office",
       "description": "Business premises around Maris Lane, including Bidwells, Maris House, Enterprise House and Campbell House.",
@@ -793,6 +799,7 @@
     "type": "Feature",
     "id": "B813",
     "properties": {
+      "photoViews": ["commons-154799887#grantchester/brasley","commons-154799887#grantchester/brasley-4x"],
       "name": "Byron's Pool Local Nature Reserve",
       "category": "green",
       "description": "Woodend is tagged as a terrace near Byron’s Pool Local Nature Reserve and its residential boundary needs checking.",
@@ -988,6 +995,7 @@
     "type": "Feature",
     "id": "B822",
     "properties": {
+      "photoViews": ["geograph-4469066#streets-t/waitrose-east","geograph-4469066#streets-t/waitrose-east-4x","geograph-767547#streets-t/waitrose","geograph-767547#streets-t/waitrose-4x","geograph-7679981#streets-s/trumpchurch","geograph-7679981#streets-s/trumpchurch-4x","geograph-7736067#streets-u/waitrose-charge","geograph-7736067#streets-u/waitrose-charge-4x","geograph-8270657#streets-s/trumpchurch-east","geograph-8382853#streets-w/waitrose-drive","geograph-8382853#streets-w/waitrose-drive-4x","ref-0d9c06825437465b#streets-t/marishouse","ref-0d9c06825437465b#streets-t/marishouse-4x"],
       "name": "Old Mills Road · Consort Avenue",
       "category": "residential",
       "buildings": {
@@ -1381,6 +1389,7 @@
     "type": "Feature",
     "id": "B830",
     "properties": {
+      "photoViews": ["commons-199629241#streets-r/byron-weir","commons-199629241#streets-r/byron-weir-4x"],
       "name": "Trumpington Meadows Country Park",
       "category": "green",
       "description": "The Wildlife Trust Office is the sole footprint on 22.23 ha dominated by country park and reserve land.",
@@ -2522,6 +2531,7 @@
     "type": "Feature",
     "id": "G004",
     "properties": {
+      "photoViews": ["commons-154799887#grantchester/brasley","commons-154799887#grantchester/brasley-4x"],
       "name": "Meadows on the Trumpington bank",
       "category": "green",
       "description": "Mapped here as meadow and woodland. Nearby reference point is River Cam.",
@@ -2665,6 +2675,7 @@
     "type": "Feature",
     "id": "S002",
     "properties": {
+      "photoViews": ["geograph-1045583#streets-t/lakesgolf","geograph-1045583#streets-t/lakesgolf-4x"],
       "name": "Cambridge Lakes golf course and pitch",
       "category": "sportsground",
       "description": "The mapped facilities include golf course and sports pitch. Activities marked here include football.",

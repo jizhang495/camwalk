@@ -1,0 +1,96 @@
+{
+  "id": "commons-137047606",
+  "url": "https://commons.wikimedia.org/wiki/File:Entry_to_Grantchester_Meadows_-_geograph.org.uk_-_5394733.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5394733"
+  ],
+  "page": 137047606,
+  "photographer": "N Chadwick",
+  "date": "2017-02-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "3f4413e29d19a8ddc55f302f353f79ece142c8912e87dd49d8865368ee132960",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/6/64/Entry_to_Grantchester_Meadows_-_geograph.org.uk_-_5394733.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "grantchester-3/meadowentry": {
+      "name": "Grantchester Meadows, entry from Grantchester Footpath 2",
+      "targets": [
+        "w4159698",
+        "n1248238558"
+      ],
+      "context": [
+        "w201115601",
+        "w4159699"
+      ],
+      "cameraBlock": "B797",
+      "fit": "estimated",
+      "note": "East from the compacted path at the north edge of the village. Match the timber gate, pedestrian grid and sign posts at n1248238558. Estimated 21 m east of the pin using the footpath centre, EA levels and post spacing. The 2026 map retains the grid and restrictions on the shared path. Timberwork and notices may have changed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1439.37,2636.18],
+        "view": [-1428.3773174849916,2635.778837783143],
+        "heading": 87.91,
+        "pitch": -0.1364,
+        "vfov": 31.43,
+        "zoom": 2.7271118343516147,
+        "viewSize": [640,426],
+        "eyeHeight": 1.62,
+        "eyeY": 11.914483550786972
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ceaff524844ac95564317234385eafd7458354a5dbe76b258325651037438a94",
+          "elevation": 10.294483550786971
+        },
+        {
+          "version": "after",
+          "sha256": "b58fd7e8e09e98318e46068b9250e9265c52fc3ebd8353427f3bdeeca90e6dc1",
+          "elevation": 10.29448378920555,
+          "absoluteEye": 11.914483550786972
+        }
+      ]
+    },
+    "grantchester-3/meadowentry-4x": {
+      "name": "Grantchester Meadows, entry from Grantchester Footpath 2 · 4×",
+      "targets": [
+        "w4159698",
+        "n1248238558"
+      ],
+      "context": [
+        "w201115601",
+        "w4159699"
+      ],
+      "cameraBlock": "B797",
+      "status": "Zoom control",
+      "note": "Same position. Inspect the five rails, paired braces and access beside the gate. The width, board spacing and hinge details are estimated.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1439.37,2636.18],
+        "view": [-1428.3773174849916,2635.778837783143],
+        "heading": 87.91,
+        "pitch": -0.15,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [640,426],
+        "eyeHeight": 1.62,
+        "eyeY": 11.914483550786972
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "aed3c8eb4215c08ef034a048f3b612ecbc3d89980e7f89565117ee02243f9ef4",
+          "elevation": 10.294483550786971
+        },
+        {
+          "version": "after",
+          "sha256": "a0d3b956b8f1f978fd8966c10fcc006d92ffd2d6e9872584dec92c99ab19a8f3",
+          "elevation": 10.29448378920555,
+          "absoluteEye": 11.914483550786972
+        }
+      ]
+    }
+  }
+}

@@ -139,6 +139,7 @@
     "type": "Feature",
     "id": "B427-U2",
     "properties": {
+      "photoViews": ["commons-154260375#streets-o/ou12","commons-154260375#streets-o/ou12-4x"],
       "name": "Atlas Building",
       "category": "university",
       "description": "University buildings and service structures around the Atlas Building.",
@@ -172,6 +173,7 @@
     "type": "Feature",
     "id": "B427-U4",
     "properties": {
+      "photoViews": ["commons-154260375#streets-o/ou12"],
       "name": "High Cross software offices",
       "category": "office",
       "description": "The AVEVA office on High Cross.",
@@ -317,7 +319,7 @@
     "type": "Feature",
     "id": "B440",
     "properties": {
-      "photoViews": ["commons-14230412#photo-first/p084","commons-156473057#streets-m/mu12","commons-156473057#streets-m/mu12-4x"],
+      "photoViews": ["commons-14230412#photo-first/p084","commons-156473057#streets-m/mu12","commons-156473057#streets-m/mu12-4x","commons-27639988#streets-s/cmsplaza","commons-27639988#streets-s/cmsplaza-4x","ref-edbecdce149c6a07#streets-s/cmsentry"],
       "name": "Centre for Mathematical Sciences (University of Cambridge)",
       "category": "university",
       "group": "Centre for Mathematical Sciences",
@@ -396,7 +398,7 @@
     "type": "Feature",
     "id": "B449",
     "properties": {
-      "photoViews": ["commons-116446479#architecture/u-ifm","commons-116446479#heldout-100/r-w07","commons-126545986#architecture/a04","commons-126545986#architecture/a04-b","commons-126545986#finishes/a04","commons-126545986#finishes/fs-end","commons-126545986#finishes/fs-sports","commons-126546129#finishes/f10","commons-126546129#finishes/fn-arm","commons-132201181#heldout-100/r-w14-support-1","commons-138892951#photo-first/p087","commons-148925625#heldout-100/r-w02","commons-149915799#architecture/u-msm","commons-149915799#architecture/u-msm-b","commons-149915799#heldout-100/r-w15","commons-149915819#heldout-100/r-w14","commons-154240610#heldout-100/r-w15-support-1","commons-156837622#heldout-100/r-w07-support-1","commons-158348736#finishes/fcb-reverse","commons-158348736#finishes/fcb-stop","commons-158348736#heldout-100/r-w15-support-2","commons-165642024#heldout-100/r-w02-support-1","commons-166007424#landmarks/p098","commons-166007424#landmarks/p098-1x","commons-166007424#landmarks/p098-4x","commons-166007424#photo-first/p098","commons-166008345#streets-l/lu05","commons-166008345#streets-l/lu05-4x","commons-166008345#streets-l/lu05-exit","commons-166012548#entrances/en-graph","commons-166012548#entrances/en-graph-cycle","commons-166012548#entrances/en-graph-door","commons-166012548#photo-first/p100","commons-166012548#regional-second/p100","commons-166012548#regional-second/p100-1x","commons-166012548#regional-second/p100-4x","commons-166012548#regional-second/p100-corner","commons-166012548#regional-second/p100-door","commons-166012548#regional-second/p100-fit","commons-166012548#regional-second/p100-pool","commons-166012548#streets-k/en-graph","commons-166012548#streets-k/en-graph-4x","commons-166012561#heldout-100/r-w14-support-2","commons-194811448#courts/ct09","commons-194811448#courts/ct09-4x","commons-58696451#architecture/u-ceb","commons-58696451#architecture/u-ceb-4x","commons-58696451#architecture/u-ceb-step-l","commons-58696451#architecture/u-ceb-step-r","commons-58696771#streets-n/nu10","commons-58696771#streets-n/nu10-4x","ref-a938457054a9fb73#heldout-100/r-w15-support-3"],
+      "photoViews": ["commons-116446479#architecture/u-ifm","commons-116446479#heldout-100/r-w07","commons-126545986#architecture/a04","commons-126545986#architecture/a04-b","commons-126545986#finishes/a04","commons-126545986#finishes/fs-end","commons-126545986#finishes/fs-sports","commons-126546129#finishes/f10","commons-126546129#finishes/fn-arm","commons-132201181#heldout-100/r-w14-support-1","commons-138892951#photo-first/p087","commons-143542297#streets-o/ou11","commons-143542297#streets-o/ou11-4x","commons-148925625#heldout-100/r-w02","commons-149915799#architecture/u-msm","commons-149915799#architecture/u-msm-b","commons-149915799#heldout-100/r-w15","commons-149915819#heldout-100/r-w14","commons-154240610#heldout-100/r-w15-support-1","commons-156837622#heldout-100/r-w07-support-1","commons-158348736#finishes/fcb-reverse","commons-158348736#finishes/fcb-stop","commons-158348736#heldout-100/r-w15-support-2","commons-165642024#heldout-100/r-w02-support-1","commons-166007424#landmarks/p098","commons-166007424#landmarks/p098-1x","commons-166007424#landmarks/p098-4x","commons-166007424#photo-first/p098","commons-166008345#streets-l/lu05","commons-166008345#streets-l/lu05-4x","commons-166008345#streets-l/lu05-exit","commons-166012548#entrances/en-graph","commons-166012548#entrances/en-graph-cycle","commons-166012548#entrances/en-graph-door","commons-166012548#photo-first/p100","commons-166012548#regional-second/p100","commons-166012548#regional-second/p100-1x","commons-166012548#regional-second/p100-4x","commons-166012548#regional-second/p100-corner","commons-166012548#regional-second/p100-door","commons-166012548#regional-second/p100-fit","commons-166012548#regional-second/p100-pool","commons-166012548#streets-k/en-graph","commons-166012548#streets-k/en-graph-4x","commons-166012561#heldout-100/r-w14-support-2","commons-194811448#courts/ct09","commons-194811448#courts/ct09-4x","commons-58696451#architecture/u-ceb","commons-58696451#architecture/u-ceb-4x","commons-58696451#architecture/u-ceb-step-l","commons-58696451#architecture/u-ceb-step-r","commons-58696771#streets-n/nu10","commons-58696771#streets-n/nu10-4x","ref-37e357dde771bf0a#grantchester-and-streets/gatescafe","ref-37e357dde771bf0a#grantchester-and-streets/gatescafe-4x","ref-60d7af67dab46431#streets-q/gatescycle","ref-60d7af67dab46431#streets-q/gatescycle-4x","ref-a938457054a9fb73#heldout-100/r-w15-support-3"],
       "name": "Cambridge West",
       "category": "university",
       "description": "The William Gates Building, Cavendish Laboratory buildings and engineering departments form the southern part of Cambridge West.",
@@ -652,6 +654,7 @@
     "type": "Feature",
     "id": "B520-01",
     "properties": {
+      "photoViews": ["commons-111151589#streets-o/ou09","commons-111151589#streets-o/ou09-4x","ref-092566c2341b5d19#streets-r/ou09-mellon","ref-092566c2341b5d19#streets-r/ou09-mellon-4x","ref-a4b32d6b8a91eb7c#clare-details/ou09-honey","ref-c1718fe4e41f9b99#streets-r/ou09-salje","ref-c1718fe4e41f9b99#streets-r/ou09-salje-4x","ref-f16c4b2801ace0a1#streets-r/ou09-brook","ref-f16c4b2801ace0a1#streets-r/ou09-brook-4x"],
       "name": "West Court (Clare Hall)",
       "category": "college",
       "group": "Clare Hall",
@@ -1846,7 +1849,7 @@
     "type": "Feature",
     "id": "B630-05",
     "properties": {
-      "photoViews": ["commons-13457013#finishes/fcr-north","commons-13457014#finishes/f07","commons-13457014#finishes/f07-4x","commons-13457014#finishes/fc-barton-in","commons-13457014#finishes/fc-barton-out","commons-156688317#landmarks/stmarks","commons-156688317#landmarks/stmarks-1x","commons-156688317#landmarks/stmarks-4x"],
+      "photoViews": ["commons-13457013#finishes/fcr-north","commons-13457014#finishes/f07","commons-13457014#finishes/f07-4x","commons-13457014#finishes/fc-barton-in","commons-13457014#finishes/fc-barton-out","commons-156688317#landmarks/stmarks","commons-156688317#landmarks/stmarks-1x","commons-156688317#landmarks/stmarks-4x","commons-168736439#grantchester/newnham","commons-168736439#grantchester/newnham-4x"],
       "name": "Champneys Walk and Clare Road",
       "category": "residential",
       "description": "Terraces and detached houses extending to Grange Road and Barton Road. Darwin College’s 10 Barton Road stays with the adjoining houses.",
@@ -2199,7 +2202,7 @@
     "type": "Feature",
     "id": "G016",
     "properties": {
-      "photoViews": ["commons-123610730#heldout-100/r-w05-support-1","commons-156559896#heldout-100/r-w05-support-2","ref-1af0ce1246fced3a#heldout-100/r-w05"],
+      "photoViews": ["commons-123610730#heldout-100/r-w05-support-1","commons-154260375#streets-o/ou12","commons-154260375#streets-o/ou12-4x","commons-156559896#heldout-100/r-w05-support-2","ref-1af0ce1246fced3a#heldout-100/r-w05"],
       "name": "Coton woodland strip",
       "category": "green",
       "description": "Mapped here as woodland, nature reserve and meadow. The area includes part of Coton Countryside Reserve. Nearby reference point is M11.",

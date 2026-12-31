@@ -1,0 +1,88 @@
+{
+  "id": "commons-112212349",
+  "url": "https://commons.wikimedia.org/wiki/File:Milton_Road_Library,_Cambridge.jpg",
+  "page": 112212349,
+  "photographer": "Smb1001",
+  "date": "2021-10-31",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "licenceName": "CC BY-SA 4.0",
+  "originalSize": [4032,3024],
+  "sha256": "93c386a1a1a74e3f7b61b4cb3a6e155ef5f3dcae5b79ff2f44a4fcf0dacaa511",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Milton_Road_Library%2C_Cambridge.jpg/1280px-Milton_Road_Library%2C_Cambridge.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-q/miltonlibrary": {
+      "name": "Milton Road Library from Ascham Road",
+      "targets": [
+        "w95211355"
+      ],
+      "cameraBlock": "B311",
+      "fit": "estimated",
+      "note": "Milton Road Library. Estimate the lens and eye from the elevation and corners. Use the 2026 photograph for the current entrance.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [769.2759601153325,-1564.2294062665326],
+        "view": [780.1092651452576,-1566.1371541871445],
+        "heading": 80.01259847500062,
+        "pitch": 0.19406736166344463,
+        "rollDeg": 0.23300341514113843,
+        "vfov": 47.64210840545869,
+        "zoom": 1.738033157930702,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.6199859380722046,
+        "eyeY": 7.073225589921607
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "39b70cc9cadcd57a86635250c1eb60c74c18543cc4dfc87de303a0674267384e",
+          "elevation": 5.453239651849403,
+          "absoluteEye": 7.073225589921607
+        },
+        {
+          "version": "after",
+          "sha256": "3482c911eef1c617f73d42d354c0342a22d71a313f827938ae350935831d44e5",
+          "elevation": 5.4532410823608775,
+          "absoluteEye": 7.073225589921607
+        }
+      ]
+    },
+    "streets-q/miltonlibrary-4x": {
+      "name": "Milton Road Library from Ascham Road · 4x",
+      "targets": [
+        "w95211355"
+      ],
+      "cameraBlock": "B311",
+      "status": "Zoom control",
+      "note": "Milton Road Library. Estimate the lens and eye from the elevation and corners. Use the 2026 photograph for the current entrance.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [769.2759601153325,-1564.2294062665326],
+        "view": [780.2652334111469,-1564.7150732613964],
+        "heading": 87.46948021012838,
+        "pitch": 0.17656213256756806,
+        "rollDeg": 0.23300341514113843,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.6199859380722046,
+        "eyeY": 7.073225589921607
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9a29d738fedf47d4307b5f43bdad4a35b1ef233fd95859757df338d10d47f645",
+          "elevation": 5.453239651849403,
+          "absoluteEye": 7.073225589921607
+        },
+        {
+          "version": "after",
+          "sha256": "4345d9df7ae5a8555bc47f5a23d56d3b11e6ff0f0dd7499896df4af5a4174c01",
+          "elevation": 5.4532410823608775,
+          "absoluteEye": 7.073225589921607
+        }
+      ]
+    }
+  }
+}

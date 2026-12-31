@@ -1,0 +1,99 @@
+{
+  "id": "geograph-6442061",
+  "url": "https://www.geograph.org.uk/photo/6442061",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Grantchester,_Coton_Road_-_geograph.org.uk_-_6442061.jpg"
+  ],
+  "photographer": "John Sutton",
+  "date": "2020-04-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "491c328dc6fcca0022a8a36e8552e3aba9d9418e75e3ecd814e6c78c6f88e642",
+  "download": "https://s0.geograph.org.uk/geophotos/06/44/20/6442061_de49993a.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-t/grantcottages": {
+      "name": "Grantchester, Grant Cottages from Coton Road",
+      "targets": [
+        "w179316483",
+        "w201402337",
+        "w201402341"
+      ],
+      "context": [
+        "w4159701",
+        "w4159719"
+      ],
+      "cameraBlock": "B786",
+      "fit": "estimated",
+      "note": "Looking ESE along Coton Road towards Burnt Close. Fit the single exposed stack on the west gable, two more along the ridge, hip of the tiled addition and corner hedge. Camera estimated 17 m east of the rounded tag, on the north pavement. The mapped west wall lies in the middle of Burnt Close. The surveyed wall is about four metres further east. A May 2021 photo from the same approach confirms the roofline, stack count, clipped hedge and pale tree in the front garden.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1726.4,2550.78],
+        "view": [-1716.190939353988,2554.8757393381475],
+        "heading": 111.86,
+        "pitch": 0.1555,
+        "rollDeg": 0.11,
+        "vfov": 51.01,
+        "zoom": 1.6083732584782053,
+        "viewSize": [640,427],
+        "eyeHeight": 1.62,
+        "eyeY": 13.604056520462027
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b1c7d54f1b3d162d787e6f48747e200a8e463c87b6f9906e9f2dae34a9d4f068",
+          "elevation": 11.984056520462026
+        },
+        {
+          "version": "after",
+          "sha256": "25d4c42ef4c8261503446750ec41c970c442e9f84c4360883d7f0d3e3a21f51f",
+          "elevation": 11.984056520462026,
+          "absoluteEye": 13.604056520462027
+        }
+      ]
+    },
+    "streets-t/grantcottages-4x": {
+      "name": "Grantchester, Grant Cottages from Coton Road · 4×",
+      "targets": [
+        "w179316483",
+        "w201402337",
+        "w201402341"
+      ],
+      "context": [
+        "w4159701",
+        "w4159719"
+      ],
+      "cameraBlock": "B786",
+      "status": "Zoom control",
+      "note": "Same position facing the low gable roof and three stacks. Detail control only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1726.4,2550.78],
+        "view": [-1718.008165390038,2557.8917587050632],
+        "heading": 130.28,
+        "pitch": 0.116,
+        "rollDeg": 0.11,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [640,427],
+        "eyeHeight": 1.62,
+        "eyeY": 13.604056520462027
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fc749439e3abf4f361142b6f567a6ad658d1bc0333fd3bc2c5bc4f1fcc4ef8e0",
+          "elevation": 11.984056520462026
+        },
+        {
+          "version": "after",
+          "sha256": "f2d5391fce549b4f094ed62da2831e30073ad3e0706e1e916f966364c51d8251",
+          "elevation": 11.984056520462026,
+          "absoluteEye": 13.604056520462027
+        }
+      ]
+    }
+  }
+}

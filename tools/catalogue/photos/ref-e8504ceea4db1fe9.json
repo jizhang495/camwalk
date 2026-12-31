@@ -1,0 +1,90 @@
+{
+  "id": "ref-e8504ceea4db1fe9",
+  "url": "https://cambridgefoodies.me.uk/2026/03/19/xiao-spots-zhong-hua-snacks-norfolk-street/",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2322fcfb812ad6df7c2e75177774e32f6d539aa285901e7a8d192a1605e3c935",
+  "width": 1152,
+  "height": 2048,
+  "views": {
+    "streets-u/ou04-zhong": {
+      "name": "Zhong Hua Snacks, 13 Norfolk Street",
+      "targets": [
+        "w134383287"
+      ],
+      "context": [
+        "w134383285",
+        "w134383288"
+      ],
+      "cameraBlock": "B517",
+      "fit": "estimated",
+      "note": "Published by Simon Tompkins on 19 March 2026. The view is from the opposite pavement looking south-west. Compare the lit projecting sign and three downlights, lettering and menu displays against the September 2020 archive. Camera fit uses the current model’s doorway, fanlights and upper sash.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1177.617,-114.294],
+        "view": [1168.787954099882,-107.73290645596255],
+        "heading": 233.383,
+        "pitch": 0.04635,
+        "rollDeg": -0.427,
+        "vfov": 56.183,
+        "zoom": 1.4375890027784564,
+        "viewSize": [720,1280],
+        "eyeHeight": 1.597876578401637,
+        "eyeY": 8.38
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fa3150bfc28c76de2af14a6f79bcb905005259379d4604e9beddecd2ffbc7d31",
+          "elevation": 6.782123421598364,
+          "absoluteEye": 8.38
+        },
+        {
+          "version": "after",
+          "sha256": "d6c27bf51992910c35817285aca1d70645dde2e77b806747a4f4dd83b0e26253",
+          "elevation": 6.782123421598364,
+          "absoluteEye": 8.38
+        }
+      ]
+    },
+    "streets-u/ou04-zhong-4x": {
+      "name": "Zhong Hua Snacks, 13 Norfolk Street · 4×",
+      "targets": [
+        "w134383287"
+      ],
+      "context": [
+        "w134383285",
+        "w134383288"
+      ],
+      "cameraBlock": "B517",
+      "status": "Zoom control",
+      "note": "Three lights and blue lettering above the transom. The service counter and menus are visible through closed glazing.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1177.617,-114.294],
+        "view": [1168.5841395667537,-108.01646605795756],
+        "heading": 235.202,
+        "pitch": 0.18553,
+        "rollDeg": -0.427,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [720,1280],
+        "eyeHeight": 1.597876578401637,
+        "eyeY": 8.38
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "94eca854f0e3323a21d64a561b7f75d8f2231ee4926bbc01175d8d7535922c8e",
+          "elevation": 6.782123421598364,
+          "absoluteEye": 8.38
+        },
+        {
+          "version": "after",
+          "sha256": "148e448b2d85e9b13287c2cc346134e71e50d951413ee471f36f2cfc8e30b373",
+          "elevation": 6.782123421598364,
+          "absoluteEye": 8.38
+        }
+      ]
+    }
+  }
+}

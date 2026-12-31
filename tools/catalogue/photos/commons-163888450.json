@@ -1,0 +1,48 @@
+{
+  "id": "commons-163888450",
+  "url": "https://commons.wikimedia.org/wiki/File:Inside_Grantchester_Church_(4)_-_geograph.org.uk_-_7565235.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7565235"
+  ],
+  "page": 163888450,
+  "photographer": "Chris",
+  "date": "2023-08-11",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "afd2789625bc14a5d830b72c717f78dddcf594a8630c2f70192a2abc701e27a7",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Inside_Grantchester_Church_%284%29_-_geograph.org.uk_-_7565235.jpg",
+  "width": 683,
+  "height": 1024,
+  "views": {
+    "grantchester-details/grantchurch-east-window-low": {
+      "name": "Grantchester east window from the nave aisle",
+      "targets": [
+        "w34617230"
+      ],
+      "cameraBlock": "B810",
+      "fit": "estimated",
+      "note": "Refit to walking height on the imported sloping floor, matching arch, window lights, pulpit desk and front pew ends in the August 2023 view. The height of the altar relative to the nave is approximate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1517.241,2803],
+        "view": [-1506.2412857693503,2803.0792896212884],
+        "heading": 90.413,
+        "pitch": 0.12781,
+        "rollDeg": 0.09,
+        "vfov": 49.156,
+        "zoom": 1.6776891590463296,
+        "viewSize": [683,1024],
+        "eyeHeight": 1.5743561460971822,
+        "eyeY": 12.838
+      },
+      "captures": [
+        {
+          "version": "after",
+          "sha256": "b48c6e39693199f0273d6d9d59581d5722631411bd33dc70abef321f21743de7",
+          "elevation": 11.263643853902817,
+          "absoluteEye": 12.838
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "id": "commons-126072524",
+  "url": "https://commons.wikimedia.org/wiki/File:Kissing_gate_and_cattle_grid_-_geograph.org.uk_-_4063225.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4063225"
+  ],
+  "page": 126072524,
+  "photographer": "N Chadwick",
+  "date": "2014-05-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "325ef80c144e90561ce59033474dac7d9c6ca5ce1fb5bc3a4b442f04d9ca0965",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Kissing_gate_and_cattle_grid_-_geograph.org.uk_-_4063225.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "grantchester/meadowgate": {
+      "name": "Grantchester Meadows, kissing gate beside the cattle grid",
+      "targets": [
+        "w4159699",
+        "n11669056175",
+        "n11669056172"
+      ],
+      "context": [
+        "n11669050362",
+        "w375866505",
+        "w171930868"
+      ],
+      "cameraBlock": "G006",
+      "fit": "estimated",
+      "note": "North from the southern field. Fit the straight grid handrail, kissing-gate hinge and rounded pen against the distant gap near w917394972. The Geograph pin lies about 22 m southwest. The viewing position and lens are estimated from the 2022 EA terrain and mapped 2026 barrier nodes. Fence layout may have changed since 2014.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1391.7,2501.3],
+        "view": [-1390.1101820600486,2490.415493630035],
+        "heading": 8.31,
+        "pitch": -0.1165,
+        "vfov": 29.04,
+        "zoom": 2.9627665076231233,
+        "viewSize": [640,430],
+        "eyeHeight": 1.62,
+        "eyeY": 10.54279781222344
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "12b9e86228406755ecb0cb5b4602665e7e49b08e4a431a6c7e2da34b678ba508",
+          "elevation": 8.92279781222344
+        },
+        {
+          "version": "after",
+          "sha256": "14718a333f2054ffe2c6d6535e8753b367a28a1edf48068ba702451f52b46ee9",
+          "elevation": 8.922790063619608,
+          "absoluteEye": 10.54279781222344
+        }
+      ]
+    },
+    "grantchester/meadowgate-4x": {
+      "name": "Grantchester Meadows, kissing gate beside the cattle grid · 4×",
+      "targets": [
+        "w4159699",
+        "n11669056175",
+        "n11669056172"
+      ],
+      "context": [
+        "n11669050362",
+        "w375866505",
+        "w171930868"
+      ],
+      "cameraBlock": "G006",
+      "status": "Zoom control",
+      "note": "Same position. Match grid and foot gate fittings, handrails and hinge heights. Widths estimated to preserve the shared route.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1391.7,2501.3],
+        "view": [-1390.2718259848143,2490.3931068134716],
+        "heading": 7.46,
+        "pitch": -0.131,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [640,430],
+        "eyeHeight": 1.62,
+        "eyeY": 10.54279781222344
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e967476261fd6f4f7f320522e4e286520009c1a2f4d701f76e8fa8e1caa47a34",
+          "elevation": 8.92279781222344
+        },
+        {
+          "version": "after",
+          "sha256": "982a2b0834314085d77f9ca7e6ec32c590135537a4a6c63c1f9c48640447ef78",
+          "elevation": 8.922790063619608,
+          "absoluteEye": 10.54279781222344
+        }
+      ]
+    }
+  }
+}

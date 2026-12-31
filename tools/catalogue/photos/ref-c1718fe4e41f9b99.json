@@ -1,0 +1,79 @@
+{
+  "id": "ref-c1718fe4e41f9b99",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2010/P91218309.html",
+  "date": "2010-09-12",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "eaa90eee83de66d726721ee84028f054043ccf1369dc765ed0ce323869a90b2f",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-r/ou09-salje": {
+      "name": "Salje Building from Front Court",
+      "targets": [
+        "w161481381"
+      ],
+      "cameraBlock": "B520-01",
+      "fit": "estimated",
+      "note": "Looking east through the birches. The court steps, four zinc window bays, upper lights and brise soleil locate the west front. The young trees in this opening-year view have since grown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1239.035,-79.897],
+        "view": [-1228.3535770698022,-82.5251560429786],
+        "heading": 76.177,
+        "pitch": 0.14195,
+        "vfov": 33.832,
+        "zoom": 2.523037229337763,
+        "viewSize": [800,600],
+        "eyeHeight": 1.62,
+        "eyeY": 5.390050357758997
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9073770bf085392e487a7c66cf79bbca62d4905b0e2d2b240cb78397ae6fba6b",
+          "elevation": 3.770050357758997
+        },
+        {
+          "version": "after",
+          "sha256": "4ecf54967f9fdf910722083061107c7755f51ea6df2513714c7aafb9d99b5144",
+          "elevation": 3.7700517882704716,
+          "absoluteEye": 5.390050357758997
+        }
+      ]
+    },
+    "streets-r/ou09-salje-4x": {
+      "name": "Salje Building from Front Court · 4×",
+      "targets": [
+        "w161481381"
+      ],
+      "cameraBlock": "B520-01",
+      "status": "Zoom control",
+      "note": "Looking east through the birches. The court steps, four zinc window bays, upper lights and brise soleil locate the west front. The young trees in this opening-year view have since grown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1239.035,-79.897],
+        "view": [-1228.314644935645,-82.36154606249478],
+        "heading": 77.053,
+        "pitch": 0.12523,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [800,600],
+        "eyeHeight": 1.62,
+        "eyeY": 5.390050357758997
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1daf0a57bfa202de57631f7d506f085dd3185a20c3004c3750c8a03d77b2f33c",
+          "elevation": 3.770050357758997
+        },
+        {
+          "version": "after",
+          "sha256": "0f1d767e1414ea0e19ce51878c5a7a595ebd9799cb83467bdd4dc6c16e2fbfea",
+          "elevation": 3.7700517882704716,
+          "absoluteEye": 5.390050357758997
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "id": "geograph-8382853",
+  "url": "https://www.geograph.org.uk/photo/8382853",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Entrance_for_Waitrose_-_Trumpington_-_geograph.org.uk_-_8382853.jpg"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2026-08-10",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "965a892fe1be3ed9e9c67cb1aa81b9aa7540366694695f1bb67df058e1e111ba",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Entrance_for_Waitrose_-_Trumpington_-_geograph.org.uk_-_8382853.jpg",
+  "width": 5634,
+  "height": 4117,
+  "views": {
+    "streets-w/waitrose-drive": {
+      "name": "Waitrose, approach from Hauxton Road",
+      "targets": [
+        "w4079903",
+        "w221621803"
+      ],
+      "context": [
+        "w184443408",
+        "w294323944",
+        "w218902600",
+        "w1149911284"
+      ],
+      "cameraBlock": "B822",
+      "fit": "estimated",
+      "note": "From the east canopy towards the car park entrance. Match the open arms, planted noses, crossing and Give Way sign. Fit from the EXIF focal length, service aisles and crossing, about 1.4 m from the EXIF camera position. The mapped heading differs. Mr Ignavy on Commons, now Mr Addlepated on Geograph. No attempt to reproduce individual vehicles.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-403.607,3600.945],
+        "view": [-395.7849654633079,3608.6790659233548],
+        "heading": 134.676,
+        "pitch": -0.035,
+        "vfov": 53.029,
+        "zoom": 1.5380449639357807,
+        "viewSize": [1280,936],
+        "eyeHeight": 1.62,
+        "eyeY": 13.714095892310144
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8c80e405a5890a3322e42b27afa4d07c7727cb79bd6a0e7fd3f017201097f9c9",
+          "elevation": 12.094095892310143
+        },
+        {
+          "version": "after",
+          "sha256": "3e4fa9495befadfc6ad4bac12dff547a308b8dfc046eda44a531113cdc156e87",
+          "elevation": 12.094095892310143,
+          "absoluteEye": 13.714095892310144
+        }
+      ]
+    },
+    "streets-w/waitrose-drive-4x": {
+      "name": "Waitrose, approach from Hauxton Road · 4×",
+      "targets": [
+        "w4079903",
+        "w221621803"
+      ],
+      "context": [
+        "w184443408",
+        "w294323944",
+        "w218902600",
+        "w1149911284"
+      ],
+      "cameraBlock": "B822",
+      "status": "Zoom control",
+      "note": "Same position, looking across the open gate towards the pedestrian crossing. Compare the striped arm, signs and hedge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-403.607,3600.945],
+        "view": [-395.73840359150824,3608.6316891806728],
+        "heading": 134.33,
+        "pitch": -0.077,
+        "vfov": 14.219,
+        "zoom": 6.1521522876623465,
+        "viewSize": [1280,936],
+        "eyeHeight": 1.62,
+        "eyeY": 13.714095892310144
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9b7a24cb0aa9242cfa773905aad2b8a7decc9122c9d42810d46ac8df1c118137",
+          "elevation": 12.094095892310143
+        },
+        {
+          "version": "after",
+          "sha256": "0925b4330a851d21787bd527e254c1be46b1f3ee2efff30c29338d791bacc620",
+          "elevation": 12.094095892310143,
+          "absoluteEye": 13.714095892310144
+        }
+      ]
+    }
+  }
+}

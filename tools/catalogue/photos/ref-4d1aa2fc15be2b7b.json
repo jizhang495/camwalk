@@ -1,0 +1,48 @@
+{
+  "id": "ref-4d1aa2fc15be2b7b",
+  "url": "https://cdn8.localdatacdn.com/cambridgeshire/cambridge/95688/original/RhlxHBv0GM.jpg",
+  "aliases": [
+    "https://www.locaji.co.uk/cambridgeshire/cambridge/londis/95688/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9d6580f491dedb5632fe9ee1deb1d0eb7c42291af097b0fd0a39dcbbba3edafb",
+  "width": 1500,
+  "height": 2000,
+  "views": {
+    "streets-u/hazelwood-wide": {
+      "name": "Hazelwood Stores, across Walnut Tree Way",
+      "targets": [
+        "w124104756"
+      ],
+      "role": "support",
+      "cameraBlock": "B134",
+      "fit": "estimated",
+      "note": "Older context for the full west elevation and gable shape only. The newer photograph controls the signage. Local comparison only. Locaji listing 95688, gallery photograph 2 credited to Google. Photographer unlisted. Local visual reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-287.342,-2708.6],
+        "view": [-282.55618646777066,-2718.5043419183066],
+        "heading": 25.79,
+        "pitch": -0.09114,
+        "vfov": 58.08,
+        "zoom": 1.3820182338267064,
+        "viewSize": [720,960],
+        "eyeHeight": 1.62,
+        "eyeY": 9.003568062663081
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1341e9d24326e331e6a850deb5f63898c9aea9c28352d251b53725030501b59c",
+          "elevation": 7.383568062663081
+        },
+        {
+          "version": "after",
+          "sha256": "6d2d81064313c31c7cfbf81ca2885ba7b5bd376fe0fc46901213fad53463c024",
+          "elevation": 7.38356806266308,
+          "absoluteEye": 9.003568062663081
+        }
+      ]
+    }
+  }
+}

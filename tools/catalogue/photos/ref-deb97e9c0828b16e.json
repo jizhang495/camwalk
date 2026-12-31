@@ -1,0 +1,85 @@
+{
+  "id": "ref-deb97e9c0828b16e",
+  "url": "https://media.cuh.nhs.uk/images/Website_pictures_11.width-840.png",
+  "aliases": [
+    "https://www.cambridge-ivf.nhs.uk/contact-us/how-to-find-us/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2ba00777be2522b78245d888745cc8c73560595ccc87603181dcc2f08783e2d9",
+  "width": 675,
+  "height": 375,
+  "views": {
+    "streets-t/kefford": {
+      "name": "Kefford House from the Cambridge IVF forecourt",
+      "targets": [
+        "w150901470"
+      ],
+      "cameraBlock": "B812",
+      "fit": "estimated",
+      "note": "Current directions photo on the clinic’s website in 2026. Both gables, the curtain-wall corner and entrance constrain a view towards the south-west. Distances and forecourt slope estimated.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-393.161,3350.393],
+        "view": [-401.64129411770534,3357.399041084465],
+        "heading": 230.438,
+        "pitch": 0.15679,
+        "rollDeg": 1.195,
+        "vfov": 34.657,
+        "zoom": 2.459294080102048,
+        "viewSize": [1350,750],
+        "eyeHeight": 1.156155824363232,
+        "eyeY": 12.983
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d21c613516560294e3d417fb3321586f6837e5657258c5fc536b110c769c4fda",
+          "elevation": 11.826844175636769,
+          "absoluteEye": 12.983
+        },
+        {
+          "version": "after",
+          "sha256": "6acc73671d2cfe1ba44a910a07a103432d2cf137b4117c2194098a3a90b5ce40",
+          "elevation": 11.826844175636769,
+          "absoluteEye": 12.983
+        }
+      ]
+    },
+    "streets-t/kefford-4x": {
+      "name": "Kefford House from the Cambridge IVF forecourt · 4×",
+      "targets": [
+        "w150901470"
+      ],
+      "cameraBlock": "B812",
+      "status": "Zoom control",
+      "note": "Current directions photo on the clinic’s website in 2026. Both gables, the curtain-wall corner and entrance constrain a view towards the south-west. Distances and forecourt slope estimated.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-393.161,3350.393],
+        "view": [-402.17893434623966,3356.691957066603],
+        "heading": 235.066,
+        "pitch": 0.05092,
+        "rollDeg": 1.195,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1350,750],
+        "eyeHeight": 1.156155824363232,
+        "eyeY": 12.983
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f6c17540103cc0291b7db9c2c41667471d8ed9f64fb5ff75bdd1f9af56f9ad14",
+          "elevation": 11.826844175636769,
+          "absoluteEye": 12.983
+        },
+        {
+          "version": "after",
+          "sha256": "d3358485a038b64d4abb36aaee6dadd5dfc15988af652e828cdad5a664c5e8fe",
+          "elevation": 11.826844175636769,
+          "absoluteEye": 12.983
+        }
+      ]
+    }
+  }
+}

@@ -6,6 +6,7 @@
     "type": "Feature",
     "id": "B005",
     "properties": {
+      "photoViews": ["ref-a88d84420780de04#streets-u/twotri","ref-a88d84420780de04#streets-u/twotri-4x","ref-daec038d50a7a14a#streets-u/trinitylake","ref-daec038d50a7a14a#streets-u/trinitylake-4x"],
       "name": "Cambridge Science Park",
       "category": "office",
       "description": "One campus for the offices, research buildings and laboratories around the internal loop road, including Napp. Cambridge Regional College and Brookmount Court are separate.",

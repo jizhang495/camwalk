@@ -1,0 +1,100 @@
+{
+  "id": "commons-153616677",
+  "url": "https://commons.wikimedia.org/wiki/File:Grantchester_Reading_Room_and_Vicarage_Drive_-_geograph.org.uk_-_6816798.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6816798"
+  ],
+  "page": 153616677,
+  "photographer": "John Sutton",
+  "date": "2021-04-24",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "181e01446f566a9a8fd369a5912207fce3a73edf8724fda82ce384d07d210b98",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Grantchester_Reading_Room_and_Vicarage_Drive_-_geograph.org.uk_-_6816798.jpg",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "grantchester-and-streets/readingroom": {
+      "name": "Grantchester Reading Room from High Street",
+      "targets": [
+        "w1234036918",
+        "w179316473"
+      ],
+      "context": [
+        "w4159700",
+        "w48654407"
+      ],
+      "cameraBlock": "B797",
+      "fit": "estimated",
+      "note": "Looking south-west across High Street to the Reading Room beside Vicarage Drive. Match the sill heights, corner posts, threshold, hipped thatch and drive mouth. Eye fitted to the 2021 photograph using the OSM front and EA TL4055 elevations. The tree is in spring leaf and the verge depth is approximate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1624.757,2616.559],
+        "view": [-1629.276307700674,2626.587751562714],
+        "heading": 204.258,
+        "pitch": 0.10405,
+        "rollDeg": 0.051,
+        "vfov": 45.129,
+        "zoom": 1.8466087513628324,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.7980438239574372,
+        "eyeY": 13.49
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0ef7f9b057d948610c3b63c52ab0ffad160d689961b4810b54a6b699b49c5031",
+          "elevation": 11.691956176042563,
+          "absoluteEye": 13.49
+        },
+        {
+          "version": "after",
+          "sha256": "3bb4c28ac9ada8059a0d5d8cbf6bbf9db796d758dc01928f2018a6bab83f8672",
+          "elevation": 11.691957368135458,
+          "absoluteEye": 13.49
+        }
+      ]
+    },
+    "grantchester-and-streets/readingroom-4x": {
+      "name": "Grantchester Reading Room from High Street · 4×",
+      "targets": [
+        "w1234036918"
+      ],
+      "context": [
+        "w4159700",
+        "w48654407",
+        "w179316473"
+      ],
+      "cameraBlock": "B797",
+      "status": "Zoom control",
+      "note": "Check the small porch, diamond lights, black sill courses and thatch at 4×. The parish still uses this as the Reading Room.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1624.757,2616.559],
+        "view": [-1626.5850197711695,2627.406043086308],
+        "heading": 189.566,
+        "pitch": 0.05253,
+        "rollDeg": 0.051,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.7980438239574372,
+        "eyeY": 13.49
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "61b589f4ddc12626429de96e3be02da4c81335f9d2cc2b6594c65548d6e7f177",
+          "elevation": 11.691956176042563,
+          "absoluteEye": 13.49
+        },
+        {
+          "version": "after",
+          "sha256": "fba0e132cc8e2b6061c074aab593a40a68e46bd2bbc6236f7ef7d2b42b3f4362",
+          "elevation": 11.691957368135458,
+          "absoluteEye": 13.49
+        }
+      ]
+    }
+  }
+}

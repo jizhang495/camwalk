@@ -1,0 +1,98 @@
+{
+  "id": "commons-156418340",
+  "url": "https://commons.wikimedia.org/wiki/File:Grantchester,_the_start_of_a_footpath_-_geograph.org.uk_-_7048576.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7048576"
+  ],
+  "page": 156418340,
+  "photographer": "John Sutton",
+  "date": "2021-12-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "11660de2c46cb889e7299d477eb9dfcced1470a080a78dd2dbdb91ccc47a600a",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/73/Grantchester%2C_the_start_of_a_footpath_-_geograph.org.uk_-_7048576.jpg",
+  "width": 1280,
+  "height": 1280,
+  "views": {
+    "grantchester-2/grantfootpath": {
+      "name": "Grantchester, The Footpath from High Street",
+      "targets": [
+        "w179316404",
+        "w1259660901",
+        "w48654407"
+      ],
+      "context": [
+        "w108883445",
+        "w1065955109"
+      ],
+      "cameraBlock": "B810",
+      "fit": "estimated",
+      "note": "North-northeast across High Street. Fit the path mouth, signpost, staggered timber rails and the white gable over the hedge. The 2022 surface model and December 2026 mapped ways corroborate the house, tree mass and paths. Gate hardware, hedge growth and fingerpost details may have changed. Passers-by are illustrative.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1479.08,2805.64],
+        "view": [-1474.2234356192907,2795.770157933582],
+        "heading": 26.2,
+        "pitch": 0.166,
+        "vfov": 59.71,
+        "zoom": 1.3368511256266866,
+        "viewSize": [1280,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 11.326866509914414
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "16d2d5be6dd3594299b1bc212b3d831b7394eababd428b484e045d7de27541d9",
+          "elevation": 9.706866509914413
+        },
+        {
+          "version": "after",
+          "sha256": "afdda3a6a8d7769d971659448e823ecf6172a9510b1e93db3d0e0aed36ddf164",
+          "elevation": 9.706863052845016,
+          "absoluteEye": 11.326866509914414
+        }
+      ]
+    },
+    "grantchester-2/grantfootpath-4x": {
+      "name": "Grantchester, The Footpath from High Street · 4×",
+      "targets": [
+        "w179316404",
+        "w1259660901",
+        "w48654407"
+      ],
+      "context": [
+        "w108883445",
+        "w1065955109"
+      ],
+      "cameraBlock": "B810",
+      "status": "Zoom control",
+      "note": "Same station. Check the waymarker, chicane clearance and fence against the hedge, with the footway visible between the rails.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1479.08,2805.64],
+        "view": [-1473.7470941772901,2796.0191832214664],
+        "heading": 29,
+        "pitch": -0.015,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 11.326866509914414
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b7d335c67039c6d2d6246b34af00ae36af3beee318fc4810c2f5c8e8b00a5e10",
+          "elevation": 9.706866509914413
+        },
+        {
+          "version": "after",
+          "sha256": "bbe56bdd7d843c7e4cd8a840d14bc9ba2b1875536f7078cd52285d2604a893ff",
+          "elevation": 9.706863052845016,
+          "absoluteEye": 11.326866509914414
+        }
+      ]
+    }
+  }
+}

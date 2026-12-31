@@ -1,0 +1,94 @@
+{
+  "id": "commons-154260375",
+  "url": "https://commons.wikimedia.org/wiki/File:Atlas_Building,_West_Cambridge_Site_-_geograph.org.uk_-_6886230.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6886230"
+  ],
+  "page": 154260375,
+  "photographer": "Hugh Venables",
+  "date": "2021-06-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "originalSize": [1600,1073],
+  "sha256": "b0e1ad541384a568bd04e03f17c455cf8bb739a75e01b8bdd364756b43bf1cf5",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Atlas_Building%2C_West_Cambridge_Site_-_geograph.org.uk_-_6886230.jpg/1280px-Atlas_Building%2C_West_Cambridge_Site_-_geograph.org.uk_-_6886230.jpg",
+  "width": 1280,
+  "height": 858,
+  "views": {
+    "streets-o/ou12": {
+      "name": "Atlas Building, West Cambridge Site",
+      "targets": [
+        "w164348268",
+        "w1215537439",
+        "w322475007",
+        "w164348404",
+        "w1187640412",
+        "r2192009"
+      ],
+      "cameraBlock": "G016",
+      "fit": "estimated",
+      "archivePos": [-2579.971,-705.29],
+      "note": "On the mapped public footpath south of the Atlas car park, looking WNW to the east wall of w164348268. The fitted camera is 0.14 m from the path centre and 16.64 m from the approximate pin. Compare the long corrugated pitch and near gable, white single-storey wall with seven groups of high lights, low annex at left, foreground vegetation, white parking bays and two vans. There is no evidence of current use.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2564.05,-710.14],
+        "view": [-2573.1543560630685,-716.3133864836791],
+        "heading": 304.14,
+        "pitch": 0.01285,
+        "vfov": 41.69,
+        "zoom": 2.0152332481333493,
+        "viewSize": [1280,858],
+        "eyeHeight": 1.62,
+        "eyeY": 17.031013010144232
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a799c3268b38dbb646ef952baceb23ad8bd2f56587ff63923dc3041f7ae774ac",
+          "elevation": 15.41101301014423
+        },
+        {
+          "version": "after",
+          "sha256": "a0aec99b938ce7be56b4f58126b2f19f79ddf82d4c594221850790b984b972ae",
+          "elevation": 15.411009195446965,
+          "absoluteEye": 17.031013010144232
+        }
+      ]
+    },
+    "streets-o/ou12-4x": {
+      "name": "Atlas Building, West Cambridge Site · 4×",
+      "targets": [
+        "w164348268"
+      ],
+      "cameraBlock": "G016",
+      "status": "Zoom control",
+      "archivePos": [-2579.971,-705.29],
+      "note": "Same stance. Crop around the south gable, corrugated roof, deep blue-grey fascia, high ventilators and tripartite lower industrial lights, rain pipe and plain door. The white wall and overhanging gable are the east range, not the taller hall behind.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2564.05,-710.14],
+        "view": [-2573.222744042739,-716.2113068384326],
+        "heading": 303.5,
+        "pitch": 0.026,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,858],
+        "eyeHeight": 1.62,
+        "eyeY": 17.031013010144232
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b00300c5e358bb3208d4937b1f0e75e4eddc77ddbd309353369b44614ee8078c",
+          "elevation": 15.41101301014423
+        },
+        {
+          "version": "after",
+          "sha256": "a27f6c9ad3cf1045494ba91e85c41b4e3be71e43726bda8ef45049a3167ac110",
+          "elevation": 15.411009195446965,
+          "absoluteEye": 17.031013010144232
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "id": "commons-27639988",
+  "url": "https://commons.wikimedia.org/wiki/File:CMS_Central_Core_01.jpg",
+  "page": 27639988,
+  "photographer": "Dmitry Tonkonog",
+  "date": "2013-08-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/3.0/",
+  "licenceName": "CC BY-SA 3.0",
+  "originalSize": [3600,2400],
+  "sha256": "b3a0fbe0fd321d4b8838e3b96ebb70f34fcccef9921a8dd8020c137d4373b514",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/CMS_Central_Core_01.jpg/1280px-CMS_Central_Core_01.jpg",
+  "width": 1280,
+  "height": 853,
+  "views": {
+    "streets-s/cmsplaza": {
+      "name": "Centre for Mathematical Sciences, Pavilion A from the east terrace",
+      "targets": [
+        "w12861748"
+      ],
+      "context": [
+        "w12861696",
+        "w12861681",
+        "w12861611"
+      ],
+      "cameraBlock": "B440",
+      "fit": "estimated",
+      "note": "Look back across the lawn from the raised Pavilion E terrace. Align the curved zinc lip and the two concrete drums. The recorded Commons geotag lies behind the façade. The fitted camera uses an estimated 1.43 m eye above the 9.35 m stair landing, looking over the front rail. Survey ground falls below the actual entrance level.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1028.832,-686.085],
+        "view": [-1039.3688911573047,-682.9268478917065],
+        "heading": 253.3153,
+        "pitch": -0.074,
+        "vfov": 43.9106,
+        "zoom": 1.9034751323255585,
+        "viewSize": [1280,853],
+        "eyeHeight": 6.0654543037414586,
+        "eyeY": 10.78
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7a2c7c57ae237116be5e04023039983d55a505ce7e28edee2d661905f8ee63a3",
+          "elevation": 4.714545696258541,
+          "absoluteEye": 10.78
+        },
+        {
+          "version": "after",
+          "sha256": "7b555a8b56a67cc2ffcd5c542ec6bdecefd83011902a5c4708b6a6b481913df5",
+          "elevation": 4.714545696258541,
+          "absoluteEye": 10.78
+        }
+      ]
+    },
+    "streets-s/cmsplaza-4x": {
+      "name": "Centre for Mathematical Sciences, Pavilion A from the east terrace · 4×",
+      "targets": [
+        "w12861748"
+      ],
+      "context": [
+        "w12861696",
+        "w12861681",
+        "w12861611"
+      ],
+      "cameraBlock": "B440",
+      "status": "Zoom control",
+      "note": "Same terrace stance. Centre on the glass lobby and screens at (543,507) in the stored image. The 2019 view from the cycle stands shows the screens retracted.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1028.832,-686.085],
+        "view": [-1039.0333940454502,-681.9702023707773],
+        "heading": 248.033,
+        "pitch": -0.149313,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,853],
+        "eyeHeight": 6.0654543037414586,
+        "eyeY": 10.78
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cab2c5d7c49c58cf0b31fb91cb4740fa191b524183c8a6b2f60d723ae06bce71",
+          "elevation": 4.714545696258541,
+          "absoluteEye": 10.78
+        },
+        {
+          "version": "after",
+          "sha256": "d7b0abc0d9ef99628a42a48cbb6448157439861e646d2b4c2fc9fe8a4373d0b7",
+          "elevation": 4.714545696258541,
+          "absoluteEye": 10.78
+        }
+      ]
+    }
+  }
+}

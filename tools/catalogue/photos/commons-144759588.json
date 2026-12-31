@@ -1,0 +1,91 @@
+{
+  "id": "commons-144759588",
+  "url": "https://commons.wikimedia.org/wiki/File:Replacing_Milton_Road_Library_-_geograph.org.uk_-_6222228.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6222228"
+  ],
+  "page": 144759588,
+  "photographer": "Hugh Venables",
+  "date": "2019-06-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "originalSize": [1600,1085],
+  "sha256": "81bee147caccefd46cdaa647d1a62343f6f8261b8d1568b1efe8e276becf2ac0",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Replacing_Milton_Road_Library_-_geograph.org.uk_-_6222228.jpg/1280px-Replacing_Milton_Road_Library_-_geograph.org.uk_-_6222228.jpg",
+  "width": 1280,
+  "height": 868,
+  "views": {
+    "streets-q/miltongables": {
+      "name": "Milton Road and Ascham Road corner, permanent elevations",
+      "targets": [
+        "w95211355"
+      ],
+      "cameraBlock": "B311",
+      "fit": "historical",
+      "note": "Milton Road Library. Estimate the lens and eye from the elevation and corners. Use the 2026 photograph for the current entrance.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [786.5443901388016,-1542.9418221276635],
+        "view": [787.6641361785726,-1553.88468138868],
+        "heading": 5.842549392820956,
+        "pitch": 0.10345877603810456,
+        "rollDeg": 0.08412130295018018,
+        "vfov": 46.50755366535652,
+        "zoom": 1.785677381429713,
+        "viewSize": [1280,868],
+        "eyeHeight": 1.6200029850006104,
+        "eyeY": 7.148306913832946
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "07defd2fda19e155d7c4f7b99b57b846e320c6adc1d4cc89cd89062193944af1",
+          "elevation": 5.528303928832336,
+          "absoluteEye": 7.148306913832946
+        },
+        {
+          "version": "after",
+          "sha256": "a4300232fa1bd12d7bdfba6f0d49f6307cfbe3df74581ed64c30029ef9a93984",
+          "elevation": 5.528303690413757,
+          "absoluteEye": 7.148306913832946
+        }
+      ]
+    },
+    "streets-q/miltongables-4x": {
+      "name": "Milton Road and Ascham Road corner, permanent elevations · 4x",
+      "targets": [
+        "w95211355"
+      ],
+      "cameraBlock": "B311",
+      "status": "Zoom control",
+      "note": "Milton Road Library. Estimate the lens and eye from the elevation and corners. Use the 2026 photograph for the current entrance.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [786.5443901388016,-1542.9418221276635],
+        "view": [790.4669083579562,-1553.2186820965646],
+        "heading": 20.891080642761494,
+        "pitch": 0.17579809910682762,
+        "rollDeg": 0.08412130295018018,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,868],
+        "eyeHeight": 1.6200029850006104,
+        "eyeY": 7.148306913832946
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f3a126d729ea01540462834f999affb56ead1c81c301378d18a1e909f1b7fe22",
+          "elevation": 5.528303928832336,
+          "absoluteEye": 7.148306913832946
+        },
+        {
+          "version": "after",
+          "sha256": "fb940afbb9cc4c83f4aa2cb198b230290a4f36335be47e8ec0b19b53b62d028e",
+          "elevation": 5.528303690413757,
+          "absoluteEye": 7.148306913832946
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "geograph-5716435",
+  "url": "https://www.geograph.org.uk/photo/5716435",
+  "photographer": "John Sutton",
+  "date": "2018-03-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "f606f75e72c835184573d555199a0b95d3423b27731a5fe6a5e774672a2bd9f0",
+  "download": "https://s0.geograph.org.uk/geophotos/05/71/64/5716435_464e98cf.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "grantchester-and-streets/rupert-west": {
+      "name": "The Rupert Brooke, west flank and balcony",
+      "targets": [
+        "w179316433"
+      ],
+      "cameraBlock": "B786",
+      "fit": "estimated",
+      "note": "Across Broadway looking east. Compare the three-part arched window, main hipped roof, rear wings, chimneys and clear terrace rail. Historical geometry reference only, before the newer courtyard walls.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1661.923,2555.386],
+        "view": [-1652.2627988065285,2550.124772681051],
+        "heading": 61.426,
+        "pitch": 0.02336,
+        "vfov": 38.3035,
+        "zoom": 2.2094521388834405,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.62,
+        "eyeY": 13.187033929824825
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2c9a55b433c54031acd7f0fc595bd8c4e32e5f14d147425d2722a0be2376856a",
+          "elevation": 11.567033929824824
+        },
+        {
+          "version": "after",
+          "sha256": "6a5d8498e3b766ddcc09137c7bf50152fb1ba1e0961d2bb31dfb9791be540509",
+          "elevation": 11.567033691406245,
+          "absoluteEye": 13.187033929824825
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "id": "commons-156138128",
+  "url": "https://commons.wikimedia.org/wiki/File:Grantchester,_November_sunlight_-_geograph.org.uk_-_7029488.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7029488"
+  ],
+  "page": 156138128,
+  "photographer": "John Sutton",
+  "date": "2021-11-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "561c6f5626b6b9c6f291e3748c1bd1c52e6de60c4fac55625828109b269ef4ee",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Grantchester%2C_November_sunlight_-_geograph.org.uk_-_7029488.jpg",
+  "width": 1200,
+  "height": 800,
+  "views": {
+    "grantchester-2/wrightsrow": {
+      "name": "Grantchester, High Street and Wrights Row",
+      "targets": [
+        "w179316471",
+        "w179316417"
+      ],
+      "context": [
+        "w48654407",
+        "w797920384",
+        "w4159701"
+      ],
+      "cameraBlock": "B797",
+      "fit": "estimated",
+      "note": "South-southwest on The Broadway. Fit the east kerb, north gable and the change from tiled roof to thatch. Camera estimated from the road bend, mapped corners and 2022 surface returns. The north end of the mapped footprint is displaced by several metres. The 2022 Coton Road view and October 2023 High Street view corroborate the main roof forms.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1647.1,2542.9],
+        "view": [-1651.229571283478,2553.0954225520413],
+        "heading": 202.05,
+        "pitch": 0.099,
+        "vfov": 44.61,
+        "zoom": 1.870471563216314,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 13.153675246603854
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "20f46fedb2fd0cee6b9a4a6ce64bd4ad3a226ba28807e8aab5885eb3173c3508",
+          "elevation": 11.533675246603853
+        },
+        {
+          "version": "after",
+          "sha256": "87e1f3463837b1e72baa3b7fef0c3ad81991bd71c3ba52d431e4441506cbe1bb",
+          "elevation": 11.533675246603853,
+          "absoluteEye": 13.153675246603854
+        }
+      ]
+    },
+    "grantchester-2/wrightsrow-4x": {
+      "name": "Grantchester, High Street and Wrights Row · 4×",
+      "targets": [
+        "w179316471"
+      ],
+      "context": [
+        "w48654407",
+        "w797920384",
+        "w179316417",
+        "w4159701"
+      ],
+      "cameraBlock": "B797",
+      "status": "Zoom control",
+      "note": "Same station. Check dormer cheeks, eaves, ridge and the roof junction between whitewashed houses.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1647.1,2542.9],
+        "view": [-1650.132010913987,2553.4738786553216],
+        "heading": 196,
+        "pitch": 0.055,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 13.153675246603854
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e4aa88627fc291418749fa257f3db24e9f8beecf5890faf6cbacfaef40b46eea",
+          "elevation": 11.533675246603853
+        },
+        {
+          "version": "after",
+          "sha256": "cca2686a75202f28da63374d09f3435fca470bce9edc4b8f64daaa104c1667e8",
+          "elevation": 11.533675246603853,
+          "absoluteEye": 13.153675246603854
+        }
+      ]
+    }
+  }
+}

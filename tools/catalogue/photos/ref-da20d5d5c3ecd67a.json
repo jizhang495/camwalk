@@ -1,0 +1,90 @@
+{
+  "id": "ref-da20d5d5c3ecd67a",
+  "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/xfnrP-ePUKEGHkydjjNIuLF7Xu4/Brochure/%5B0%5D/NQISgnKaYkOznnjDdj8dXg.pdf#page=4",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9bdcd38110dc11f44e3dd2a50a6fdd48ccfabf8ac2dd52b618e8f8f639a67f87",
+  "width": 945,
+  "height": 644,
+  "views": {
+    "streets-v/blackhall": {
+      "name": "Blackhall Road · west end bungalow from south-east",
+      "targets": [
+        "w170091629"
+      ],
+      "context": [
+        "w176167310",
+        "w4076128",
+        "w1301832094"
+      ],
+      "cameraBlock": "B080",
+      "fit": "estimated",
+      "note": "Lower right photograph on page 4. Match against the front eave and glazed entrance, window, hedge and garage. Pose and eye height estimated from the mapped building and EA returns. Franklin Gardens now extends across the former open field. Reference only, no redistribution.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-501.603,-2859.792],
+        "view": [-506.6489980914234,-2869.5663492500194],
+        "heading": 332.695,
+        "pitch": -0.03277,
+        "vfov": 81.192,
+        "zoom": 0.8953822588162615,
+        "viewSize": [945,644],
+        "eyeHeight": 1.9462227221727364,
+        "eyeY": 9.12
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "882ef3e56fd14debc39d857027487f33ae14dce4a48753123dfcf78378d155a5",
+          "elevation": 7.173777277827263,
+          "absoluteEye": 9.12
+        },
+        {
+          "version": "after",
+          "sha256": "d494dfb85dc1c39dfa187fb90c92d84c9575bb9653cee3d51c5c0986beb3dd68",
+          "elevation": 7.173777277827263,
+          "absoluteEye": 9.12
+        }
+      ]
+    },
+    "streets-v/blackhall-4x": {
+      "name": "Blackhall Road · western pair, entrance and window · 4×",
+      "targets": [
+        "w170091629"
+      ],
+      "context": [
+        "w176167310",
+        "w4076128",
+        "w1301832094"
+      ],
+      "cameraBlock": "B080",
+      "status": "Zoom control",
+      "note": "Same viewpoint, focused on the wide front entrance and its white frame below the eaves. Reference only, no redistribution.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-501.603,-2859.792],
+        "view": [-503.6264648567399,-2870.604288840645],
+        "heading": 349.4,
+        "pitch": -0.063,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [945,644],
+        "eyeHeight": 1.9462227221727364,
+        "eyeY": 9.12
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7cdb6a6408d6059d68fac76c3aee94a28b39e1f920d4a5255cc76a1042487a95",
+          "elevation": 7.173777277827263,
+          "absoluteEye": 9.12
+        },
+        {
+          "version": "after",
+          "sha256": "367a5290308c5ec515019ffe26925bd91cb4e77cb2c8175c4e8f77521f29b083",
+          "elevation": 7.173777277827263,
+          "absoluteEye": 9.12
+        }
+      ]
+    }
+  }
+}

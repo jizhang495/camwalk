@@ -1,0 +1,51 @@
+{
+  "id": "geograph-7658883",
+  "url": "https://www.geograph.org.uk/photo/7658883",
+  "aliases": [
+    "https://s3.geograph.org.uk/geophotos/07/65/88/7658883_8d113010_1024x1024.jpg"
+  ],
+  "photographer": "David Smith",
+  "date": "2023-09-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "143592dd2f61f3c51a8470b2e30b867b3178c0b865228e80044b45829caf100a",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-u/greendragon-water": {
+      "name": "The Green Dragon from Water Street",
+      "targets": [
+        "w135978066"
+      ],
+      "cameraBlock": "B296",
+      "fit": "estimated",
+      "note": "WNW from Water Street. Fit the projecting eaves, main entrance and party wall with no. 7. The fitted position is roughly 11 m from the recorded camera grid reference. Check the jetty, hanging sign and roof stacks against the 2024 bridge view.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1928.63,-1541.28],
+        "view": [1917.9420963441146,-1543.8816755067662],
+        "heading": 283.681,
+        "pitch": 0.08752,
+        "rollDeg": -0.826,
+        "vfov": 50.209,
+        "zoom": 1.6377328591328346,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.62,
+        "eyeY": 3.1988629455666135
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "21601a7a9d77443e673fd2a7b793f92aa006a960b35e8621846e59962c9197e9",
+          "elevation": 1.5788629455666134
+        },
+        {
+          "version": "after",
+          "sha256": "375fab4683c13e39d38f54199b50545ac99fad25681380287e0eb6ed4874c48f",
+          "elevation": 1.5788629455666134,
+          "absoluteEye": 3.1988629455666135
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "geograph-1045583",
+  "url": "https://www.geograph.org.uk/photo/1045583",
+  "photographer": "Mr Addlepated",
+  "date": "2008-10-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "2d6d559f4b1bc4cdbe1476e914b313ae0414e6c0f364392b825bb39e958f84d6",
+  "download": "https://s0.geograph.org.uk/geophotos/01/04/55/1045583_69b69da8.jpg",
+  "width": 640,
+  "height": 474,
+  "views": {
+    "streets-t/lakesgolf": {
+      "name": "Cambridge Lakes clubhouse across the western pond",
+      "targets": [
+        "w48910157"
+      ],
+      "context": [
+        "w174194834",
+        "w25571283"
+      ],
+      "cameraBlock": "S002",
+      "fit": "estimated",
+      "note": "Historical eastern view of the golf clubhouse across water. Position fitted from the western bank, paired hips and EA TL4055 ridge profile. Reuse surviving form only. The operator is now Kingsway. Foliage and shore details can have changed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-22.716,1930.119],
+        "view": [-11.807889411592686,1928.7001542046169],
+        "heading": 82.589,
+        "pitch": -0.03013,
+        "rollDeg": -0.173,
+        "vfov": 36.399,
+        "zoom": 2.333906935987936,
+        "viewSize": [640,474],
+        "eyeHeight": 1.9425998288691035,
+        "eyeY": 8.134
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6e89e4be988f98671be2621ecc13c64dc8d6bb60936e9b7eed09eaa9a061bc2e",
+          "elevation": 6.191400171130897,
+          "absoluteEye": 8.134
+        },
+        {
+          "version": "after",
+          "sha256": "237c25e1d99a4bc8de86e6fa1cad085e31eaa3d5dde02f04c4c21f79c963394e",
+          "elevation": 6.191400171130897,
+          "absoluteEye": 8.134
+        }
+      ]
+    },
+    "streets-t/lakesgolf-4x": {
+      "name": "Cambridge Lakes clubhouse across the western pond · 4×",
+      "targets": [
+        "w48910157"
+      ],
+      "context": [
+        "w174194834",
+        "w25571283"
+      ],
+      "cameraBlock": "S002",
+      "status": "Zoom control",
+      "note": "Check the low north hip, narrow connecting roof and tall square south hip. The 2008 image does not establish current notices or uses.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-22.716,1930.119],
+        "view": [-11.870363930425341,1931.9553491624256],
+        "heading": 99.61,
+        "pitch": 0.012,
+        "rollDeg": -0.173,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [640,474],
+        "eyeHeight": 1.9425998288691035,
+        "eyeY": 8.134
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d88c7bec812aa8837cc3cdf45516df9f90291bad6ede2b64100033c4c721850d",
+          "elevation": 6.191400171130897,
+          "absoluteEye": 8.134
+        },
+        {
+          "version": "after",
+          "sha256": "601054a23a0310a3b6daee0cfb62ca8fdaa2a1bd13530595d08c205bef14bd9d",
+          "elevation": 6.191400171130897,
+          "absoluteEye": 8.134
+        }
+      ]
+    }
+  }
+}

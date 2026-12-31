@@ -4936,6 +4936,7 @@
     "type": "Feature",
     "id": "B296",
     "properties": {
+      "photoViews": ["geograph-7658883#streets-u/greendragon-water"],
       "name": "Water Street · Water Street (cycleway to towpath)",
       "category": "residential",
       "buildings": {
@@ -5006,6 +5007,7 @@
     "type": "Feature",
     "id": "B298",
     "properties": {
+      "photoViews": ["geograph-7658883#streets-u/greendragon-water","geograph-7853272#streets-u/greendragon","geograph-7853272#streets-u/greendragon-4x"],
       "name": "Water Street · High Street",
       "category": "residential",
       "buildings": {
@@ -5579,6 +5581,7 @@
     "type": "Feature",
     "id": "B338",
     "properties": {
+      "photoViews": ["geograph-7853272#streets-u/greendragon","geograph-7853272#streets-u/greendragon-4x"],
       "name": "Lynfield Lane · Scholars Walk",
       "category": "residential",
       "buildings": {

@@ -1,0 +1,86 @@
+{
+  "id": "commons-189365578",
+  "url": "https://commons.wikimedia.org/wiki/File:View_along_Fitzwilliam_Road_-_geograph.org.uk_-_8271503.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8271503"
+  ],
+  "page": 189365578,
+  "photographer": "Mr Ignavy",
+  "date": "2026-03-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "7a73c7ebcd2f6541d5eb6f255c074bcfeb6a2f5f52d0d61dd6c2e73724874a6f",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/f/fb/View_along_Fitzwilliam_Road_-_geograph.org.uk_-_8271503.jpg",
+  "width": 5546,
+  "height": 4159,
+  "views": {
+    "streets-p/glenorchid": {
+      "name": "Orchid Building from Fitzwilliam Road",
+      "targets": [
+        "w326976678"
+      ],
+      "cameraBlock": "B745",
+      "fit": "estimated",
+      "note": "Looking east along Fitzwilliam Road across Clarendon Road. Fit the west corner, short return and balcony surrounds against the TL4555 roof. The cropped view is narrower than the 26 mm EXIF lens. The foreground cars and estate signage are transient.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1000.05,1546.33],
+        "view": [1008.9638340856515,1539.8845704647806],
+        "heading": 54.13,
+        "pitch": 0.0362,
+        "vfov": 43.16,
+        "zoom": 1.940024993946002,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 10.448617308139806
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "614304636007a8d257e2d1c7ab8760f381057e8a3539439335228ed999adcec6",
+          "elevation": 8.828617308139805
+        },
+        {
+          "version": "after",
+          "sha256": "488bd121f05b915089ac8b959769ff246bd029ea029c0d57e286c967105ebf43",
+          "elevation": 8.828620049953464,
+          "absoluteEye": 10.448617308139806
+        }
+      ]
+    },
+    "streets-p/glenorchid-4x": {
+      "name": "Orchid Building from Fitzwilliam Road · 4×",
+      "targets": [
+        "w326976678"
+      ],
+      "cameraBlock": "B745",
+      "status": "Zoom control",
+      "note": "Look up to the pale corner frames and long glazed balcony over the entrance apron. Keep the established separate low link and taller eastern arm.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1000.05,1546.33],
+        "view": [1009.5637758273875,1540.8083997332099],
+        "heading": 59.87,
+        "pitch": 0.084,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 10.448617308139806
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fc56e20833a8bad942f86105d2e029646b910052e110365961a8efcc923b906f",
+          "elevation": 8.828617308139805
+        },
+        {
+          "version": "after",
+          "sha256": "be124a87a1ad62fd4813a6b0023a6e31bef2776e7b60f6f57efb96e8332cca6c",
+          "elevation": 8.828620049953464,
+          "absoluteEye": 10.448617308139806
+        }
+      ]
+    }
+  }
+}

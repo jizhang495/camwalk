@@ -1,0 +1,105 @@
+{
+  "id": "commons-144805257",
+  "url": "https://commons.wikimedia.org/wiki/File:Cambridge_Mosque_-_geograph.org.uk_-_6227977.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6227977"
+  ],
+  "page": 144805257,
+  "photographer": "John Sutton",
+  "date": "2019-08-04",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "originalSize": [819,1024],
+  "sha256": "9251ded5b28b71f6247ed9dd516d19d0ea2a1fc82072808248c52b2e2af0935d",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/1/18/Cambridge_Mosque_-_geograph.org.uk_-_6227977.jpg",
+  "width": 819,
+  "height": 1024,
+  "views": {
+    "streets-o/ou05": {
+      "name": "Cambridge Mosque",
+      "targets": [
+        "w674380818",
+        "w905010882",
+        "n6316702205",
+        "n6316702206",
+        "w653141143",
+        "w653141147"
+      ],
+      "context": [
+        "w653141145",
+        "w653141149",
+        "n6316702203",
+        "n6316702204",
+        "w653141156",
+        "w143755556"
+      ],
+      "cameraBlock": "B652",
+      "fit": "estimated",
+      "archivePos": [2388.413,810.582],
+      "note": "From Mill Road beside the Cam Foundry drive, looking north across its paired planted beds at the east wall of the mosque. Fitted to the dome, portico corner, Block B parapet and path mouth. August 2019, diffuse daylight.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2400.89,810.23],
+        "view": [2399.9848496472123,799.2673040341872],
+        "heading": 355.28,
+        "pitch": 0.0767,
+        "vfov": 53.75,
+        "zoom": 1.5141211596670132,
+        "viewSize": [819,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 6.632476329505449
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b6cba69eb392e3ce98c25acd4fa16b9c6bf345cc2f5327ef1688ec554ca5965f",
+          "elevation": 5.012476329505449
+        },
+        {
+          "version": "after",
+          "sha256": "0b32d906b0e5ae1e49c866e8301c8f0df47464c63c52c934fc8143d87bda5b78",
+          "elevation": 5.0124703690409715,
+          "absoluteEye": 6.632476329505449
+        }
+      ]
+    },
+    "streets-o/ou05-4x": {
+      "name": "Cambridge Mosque · 4×",
+      "targets": [
+        "w674380818",
+        "w905010882",
+        "w653141143",
+        "w653141147"
+      ],
+      "cameraBlock": "B652",
+      "status": "Zoom control",
+      "archivePos": [2388.413,810.582],
+      "note": "Dome, east Kufic wall and capped lower service return above the fence. Cam Foundry Block B at right. Same Mill Road pavement position.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2400.89,810.23],
+        "view": [2400.0365199938183,799.263160351357],
+        "heading": 355.55,
+        "pitch": 0.111,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [819,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 6.632476329505449
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "88206189fc8031a57abd912c4409b0cf685cafdcf238f4a06186b9dea70c1642",
+          "elevation": 5.012476329505449
+        },
+        {
+          "version": "after",
+          "sha256": "3812860a2f16e53d7867780b4d6865092dedf635b5331eaf42192a266ccc9608",
+          "elevation": 5.0124703690409715,
+          "absoluteEye": 6.632476329505449
+        }
+      ]
+    }
+  }
+}

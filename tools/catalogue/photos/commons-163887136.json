@@ -1,0 +1,94 @@
+{
+  "id": "commons-163887136",
+  "url": "https://commons.wikimedia.org/wiki/File:Canoe_on_the_Cam,_Grantchester_Meadows_(2)_-_geograph.org.uk_-_7565117.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7565117"
+  ],
+  "page": 163887136,
+  "photographer": "Chris",
+  "date": "2023-08-11",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "511e59e7c58dad338d58424947af0561d8b925a61df66deb4fdacab0a3a2d16b",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/ed/Canoe_on_the_Cam%2C_Grantchester_Meadows_%282%29_-_geograph.org.uk_-_7565117.jpg",
+  "width": 1600,
+  "height": 1200,
+  "views": {
+    "grantchester-and-streets/meadowbank": {
+      "name": "Grantchester Meadows, the bend in the Cam beside Footpath 11",
+      "targets": [
+        "w25159819",
+        "w100538566"
+      ],
+      "context": [
+        "w375866505"
+      ],
+      "cameraBlock": "G006",
+      "fit": "estimated",
+      "note": "South-southeast just off Grantchester FP 11, near the low willow. Fit the near bank and distant curve 3 m from the Geograph pin. Heading from the channel and EA surveyed trees. Lens from 25 mm equivalent with 1.19× digital zoom. The grass and bank vary seasonally. Compare the reed beds and dark far bank, excluding the passing canoe.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1197.45,2303.55],
+        "view": [-1192.9934425454217,2313.606793507577],
+        "heading": 156.1,
+        "pitch": -0.1007,
+        "vfov": 47.14,
+        "zoom": 1.7588517847396181,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 3.8367115864157664
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f41795ecadf998f8f0c7ee799d2c95ec1846d44766c42b116e2413f85918d266",
+          "elevation": 2.2167115864157663
+        },
+        {
+          "version": "after",
+          "sha256": "7f65dbfb9f506f9c230572fe9d9e37fea8fc93dbf1417a5849cb936f81cb2f99",
+          "elevation": 2.2167112287878976,
+          "absoluteEye": 3.8367115864157664
+        }
+      ]
+    },
+    "grantchester-and-streets/meadowbank-4x": {
+      "name": "Grantchester Meadows, the bend in the Cam beside Footpath 11 · 4×",
+      "targets": [
+        "w25159819",
+        "w100538566"
+      ],
+      "context": [
+        "w375866505"
+      ],
+      "cameraBlock": "G006",
+      "status": "Zoom control",
+      "note": "Same position. Inspect the open sightline between the vegetated banks and the turn of the Cam, with surveyed willow crowns in the distance. Bank contours and summer water level are approximate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1197.45,2303.55],
+        "view": [-1192.9934425454217,2313.606793507577],
+        "heading": 156.1,
+        "pitch": -0.052,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 3.8367115864157664
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7a8719295b807e3ca7608d6752402b4899a09dafeef5f42d3b243eb4af0c0c4d",
+          "elevation": 2.2167115864157663
+        },
+        {
+          "version": "after",
+          "sha256": "18b352ee30e8b307c3ce3a636820e0cd606191756599b3b833890921f163acf1",
+          "elevation": 2.2167112287878976,
+          "absoluteEye": 3.8367115864157664
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "batch": "streets-o",
+  "note": "Twelve views selected on 29 December 2026, seed Cambridge-O-20261229. Daylight street cameras fitted to photographs. The 4× controls use the same eye and a narrower field of view. See site records for later changes. No independent grades.",
+  "versions": {
+    "before": {
+      "status": "exact",
+      "revision": "d2cc66bd16fa3acd2e52758c9d68510e46b93d32",
+      "timestamp": "2026-12-31T14:17:53.115Z",
+      "round": "3427bcdc938af85020d1e60756e0f526352d50371606c6e1a0e82544a0cad530"
+    },
+    "after": {
+      "status": "exact",
+      "revision": "ae09354274d9cd4d63c8d599373a299ca30358fc",
+      "timestamp": "2026-12-31T16:39:32.231Z",
+      "round": "6aeaa90e9f17b68008e54c4a1dd3610cc9804e5b09b55b4b72524c6f7c798086"
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "id": "ref-092566c2341b5d19",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/0009/P9212578.html",
+  "date": "2000-09-21",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6208ecbeadd1c734ecfa6f95497b44b68df607e7e7f49f46f533734fffd8e666",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-r/ou09-mellon": {
+      "name": "Paul Mellon Building from the courtyard",
+      "targets": [
+        "w161481379"
+      ],
+      "cameraBlock": "B520-01",
+      "fit": "estimated",
+      "note": "The courtyard corner, coloured doors, stepped planter and ramp on 21 September 2000. The camera is constrained to the open apron between Robert Honeycombe and Gillian Beer House. Use as an architectural reference. Planting and signage may have changed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1255.336,-73.529],
+        "view": [-1259.8887141621287,-83.54263039850946],
+        "heading": 335.551,
+        "pitch": 0.06074,
+        "vfov": 33.988,
+        "zoom": 2.510753832809188,
+        "viewSize": [800,600],
+        "eyeHeight": 1.62,
+        "eyeY": 5.362037048771978
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "81d2c0ddd76f2b8488fe85b6e06e9e98d8f4fbe613435070afa1cece370805a7",
+          "elevation": 3.7420370487719783
+        },
+        {
+          "version": "after",
+          "sha256": "4519e23c16f115508def0b4bd90e9d623523ec220d7cdf7669638f39797fcd6d",
+          "elevation": 3.742036691144115,
+          "absoluteEye": 5.362037048771978
+        }
+      ]
+    },
+    "streets-r/ou09-mellon-4x": {
+      "name": "Paul Mellon Building from the courtyard · 4×",
+      "targets": [
+        "w161481379"
+      ],
+      "cameraBlock": "B520-01",
+      "status": "Zoom control",
+      "note": "The courtyard corner, coloured doors, stepped planter and ramp on 21 September 2000. The camera is constrained to the open apron between Robert Honeycombe and Gillian Beer House. Use as an architectural reference. Planting and signage may have changed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1255.336,-73.529],
+        "view": [-1259.5627168125502,-83.68453371253845],
+        "heading": 337.403,
+        "pitch": 0.05466,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [800,600],
+        "eyeHeight": 1.62,
+        "eyeY": 5.362037048771978
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "542680600fb965f334029ace61d6a259c01743c751d2be303dae1888a179b787",
+          "elevation": 3.7420370487719783
+        },
+        {
+          "version": "after",
+          "sha256": "5b85bbae40a11e155b7daac99a29e4872ee82a91ccedd926e07eabc66d10570d",
+          "elevation": 3.742036691144115,
+          "absoluteEye": 5.362037048771978
+        }
+      ]
+    }
+  }
+}

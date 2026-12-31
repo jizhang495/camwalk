@@ -1,0 +1,81 @@
+{
+  "id": "ref-bf73c5d89c761a2a",
+  "url": "https://www.stonegatepubpartners.co.uk/find-a-pub/carlton-arms_022074",
+  "aliases": [
+    "https://24-social.com/cdn-cgi/image/width%3D1600%2Cquality%3D70%2Cformat%3Dauto/https%3A/stgpubpartners-hqeychhearfgb2h3.a03.azurefd.net/Prod/PBO/PBOPhoto/192/6041/Carlton%20Arms%20Cambridge-24.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f071f1a4869a30e967defe3842a534acbf0a8bb9c68c60c4235c11139c087637",
+  "width": 1600,
+  "height": 1066,
+  "views": {
+    "streets-s/carlton": {
+      "name": "The Carlton Arms, Carlton Way entrance",
+      "targets": [
+        "w126246128"
+      ],
+      "cameraBlock": "B233",
+      "fit": "estimated",
+      "note": "Looking west-southwest through the open forecourt. Focal length estimated by fitting the eaves and door to the visible bay returns. The marketed photograph appears perspective corrected. The original listing has since closed. The source file is dated 1 July 2024. Capture date unknown. Stonegate Pub Partners, photograph 24. Link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [123.122,-2018.033],
+        "view": [112.70576857555383,-2014.497165881665],
+        "heading": 251.25,
+        "pitch": -0.003,
+        "vfov": 53.65,
+        "zoom": 1.51740371500531,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 12.070346984922892
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e58a844794de981a06fb0128aa45443a1278be61e73a6f62169ae96b65c66a28",
+          "elevation": 10.450346984922891
+        },
+        {
+          "version": "after",
+          "sha256": "d468281de66f8b91cf33e1840082b4c5d82bfe9e03a9a7d45db18f1af4ca02aa",
+          "elevation": 10.450346984922891,
+          "absoluteEye": 12.070346984922892
+        }
+      ]
+    },
+    "streets-s/carlton-4x": {
+      "name": "The Carlton Arms, canted lounge window and name board · 4×",
+      "targets": [
+        "w126246128"
+      ],
+      "cameraBlock": "B233",
+      "status": "Zoom control",
+      "note": "Same entrance position, looking into the lounge. Compare white casement divisions, navy boards, sign and hanging lamps.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [123.122,-2018.033],
+        "view": [112.92297759976535,-2013.912327472425],
+        "heading": 248,
+        "pitch": 0.051,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 12.070346984922892
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "66257112bfdb812056e5403e2d105a74d8916a8150c9ccdf373f9d36d2a9c7f2",
+          "elevation": 10.450346984922891
+        },
+        {
+          "version": "after",
+          "sha256": "9f59fca3588d595132e6a1640085a17b86d4ad4a7a33a0d2c7896e972a9ef1db",
+          "elevation": 10.450346984922891,
+          "absoluteEye": 12.070346984922892
+        }
+      ]
+    }
+  }
+}

@@ -1562,7 +1562,7 @@
     "type": "Feature",
     "id": "B403",
     "properties": {
-      "photoViews": ["commons-136101548#architecture/p079-close","commons-136101548#architecture/p079-full","commons-136101548#architecture/p079-match","commons-136101548#photo-first/p079","commons-136101548#regional-second/p079","commons-136101548#regional-second/p079-1x","commons-136101548#regional-second/p079-4x","commons-136101548#regional-second/p079-close","commons-136101548#regional-second/p079-match","commons-152636712#cambridgewalks/jx05","commons-152636712#cambridgewalks/jx05-4x","commons-168365882#streets-l/lu15","commons-168365882#streets-l/lu15-4x","commons-168365882#streets-l/lu15-near"],
+      "photoViews": ["commons-136101548#architecture/p079-close","commons-136101548#architecture/p079-full","commons-136101548#architecture/p079-match","commons-136101548#photo-first/p079","commons-136101548#regional-second/p079","commons-136101548#regional-second/p079-1x","commons-136101548#regional-second/p079-4x","commons-136101548#regional-second/p079-close","commons-136101548#regional-second/p079-match","commons-143536305#streets-o/ou10","commons-143536305#streets-o/ou10-4x","commons-152636712#cambridgewalks/jx05","commons-152636712#cambridgewalks/jx05-4x","commons-168358405#grantchester-and-streets/cowan","commons-168358405#grantchester-and-streets/cowan-4x","commons-168365882#streets-l/lu15","commons-168365882#streets-l/lu15-4x","commons-168365882#streets-l/lu15-near"],
       "name": "Churchill College (University of Cambridge)",
       "category": "college",
       "group": "Churchill College",

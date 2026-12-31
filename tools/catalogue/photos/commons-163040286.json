@@ -1,0 +1,48 @@
+{
+  "id": "commons-163040286",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Orchard_Tea_Garden,_Grantchester_-_geograph.org.uk_-_7495218.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7495218"
+  ],
+  "page": 163040286,
+  "photographer": "Mark Percy",
+  "date": "2023-05-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "ee986595d9b39b3a4f7c6e75b632b6416bc3852eacd700d4e39adaebec1b477a",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/24/The_Orchard_Tea_Garden%2C_Grantchester_-_geograph.org.uk_-_7495218.jpg",
+  "width": 4624,
+  "height": 2604,
+  "views": {
+    "grantchester-details/orchardchairs": {
+      "name": "The Orchard Tea Garden, Grantchester · lawn seating",
+      "targets": [
+        "w82623474"
+      ],
+      "role": "support",
+      "cameraBlock": "B804",
+      "status": "Detail control",
+      "note": "Contemporary detail control. EXIF camera point 52.1777446, 0.0968127, 24 mm equivalent on the 16:9 crop. Geograph 7495218 reports east. Estimated seated eye height and pitch from the foreground chair. Movable furniture, trees and planting are indicative. No pre-edit capture exists at this angle.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1414.295,2921.471],
+        "view": [-1403.295,2921.471],
+        "heading": 90,
+        "pitch": -0.2225,
+        "vfov": 44.213,
+        "zoom": 1.8890836626370815,
+        "viewSize": [1280,721],
+        "eyeHeight": 1.1820074110865493,
+        "eyeY": 5.5594
+      },
+      "captures": [
+        {
+          "version": "after",
+          "sha256": "db85d53845ac356e5a40b7c60c12934a01776c71c63935a8d1dd14d08b1132db",
+          "elevation": 4.377392588913451,
+          "absoluteEye": 5.5594
+        }
+      ]
+    }
+  }
+}

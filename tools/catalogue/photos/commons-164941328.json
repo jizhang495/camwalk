@@ -1,0 +1,92 @@
+{
+  "id": "commons-164941328",
+  "url": "https://commons.wikimedia.org/wiki/File:Passing_The_Abbey_Stadium_-_geograph.org.uk_-_7658822.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7658822"
+  ],
+  "page": 164941328,
+  "photographer": "John Sutton",
+  "date": "2023-11-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "8e22990500c43e68213dbcaa6f5f48e08d7faded1f6904fcf06c8f9f28683a61",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Passing_The_Abbey_Stadium_-_geograph.org.uk_-_7658822.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-t/abbey-common": {
+      "name": "Cledara Abbey Stadium · Coldham’s Common approach",
+      "targets": [
+        "w169998575",
+        "w169998577",
+        "w169998578"
+      ],
+      "cameraBlock": "G028",
+      "fit": "estimated",
+      "note": "Looking across the public cycleway towards the Habbin and South stands, with the Main Stand between them. The fitted view uses roof corners, steps and three of the four towers. Trees partly obscure the north end.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2384.94,-836.82],
+        "view": [2395.17529672376,-840.8497271590752],
+        "heading": 68.51,
+        "pitch": 0.07063,
+        "rollDeg": -0.16,
+        "vfov": 51.51,
+        "zoom": 1.5904787799420734,
+        "viewSize": [640,427],
+        "eyeHeight": 1.62,
+        "eyeY": 4.060808021724227
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d067e8a4aed855686bb96dfd1985492cf3166f15689d4ae76489317b0675d422",
+          "elevation": 2.4408080217242265
+        },
+        {
+          "version": "after",
+          "sha256": "05f7b700f162b7afff0c35304485d679f58ced53ec1b3454de36944b16a918b2",
+          "elevation": 2.4408080217242265,
+          "absoluteEye": 4.060808021724227
+        }
+      ]
+    },
+    "streets-t/abbey-common-4x": {
+      "name": "Cledara Abbey Stadium · Coldham’s Common approach · 4×",
+      "targets": [
+        "w169998575",
+        "w169998577",
+        "w169998578"
+      ],
+      "cameraBlock": "G028",
+      "status": "Zoom control",
+      "note": "The exposed end of the South Stand and the nearest floodlight, seen over the railings.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2384.94,-836.82],
+        "view": [2395.891181610634,-837.8551914465037],
+        "heading": 84.6,
+        "pitch": 0.08824,
+        "rollDeg": -0.16,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [640,427],
+        "eyeHeight": 1.62,
+        "eyeY": 4.060808021724227
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3251f759fe68e4214dc4f95f3bec332c6fa74a24d32d7dbfa2f5e701fc052d79",
+          "elevation": 2.4408080217242265
+        },
+        {
+          "version": "after",
+          "sha256": "324e770ed74168a755c8f344be22114e47ff91940ad7540a71ebefc33938c4f5",
+          "elevation": 2.4408080217242265,
+          "absoluteEye": 4.060808021724227
+        }
+      ]
+    }
+  }
+}

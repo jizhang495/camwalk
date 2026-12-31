@@ -1,0 +1,90 @@
+{
+  "id": "commons-149951966",
+  "url": "https://commons.wikimedia.org/wiki/File:Abbey_Lounge,_Abbey_Stadium_-_geograph.org.uk_-_6442443.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6442443"
+  ],
+  "page": 149951966,
+  "photographer": "N Chadwick",
+  "date": "2018-10-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "69f25cb81cb7a89f972e9b863c2673681ccfd11ee4ac039a65af396311d5a71e",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Abbey_Lounge%2C_Abbey_Stadium_-_geograph.org.uk_-_6442443.jpg",
+  "width": 1024,
+  "height": 681,
+  "views": {
+    "streets-t/abbey-lounge": {
+      "name": "Cledara Abbey Stadium · Abbey Lounge",
+      "targets": [
+        "w226419708",
+        "w169996630"
+      ],
+      "cameraBlock": "B429",
+      "fit": "estimated",
+      "note": "The supporters’ club from the public end of the forecourt. The slatted crest and window line determine the crop. Parked cars, temporary buildings and distant masts make the distance uncertain. The fitted roll of −0.90° was retained across both captures. The roll sign may introduce about 12 pixels of error at the edges.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2501.18,-1030.02],
+        "view": [2499.6814226102047,-1019.1225569142667],
+        "heading": 187.83,
+        "pitch": 0.07603,
+        "rollDeg": -0.9,
+        "vfov": 48.35,
+        "zoom": 1.709374393188478,
+        "viewSize": [1024,681],
+        "eyeHeight": 1.62,
+        "eyeY": 4.871851019859318
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7fd48940ea9442eb856ef986cda8ce35d0f79d6cbea0d9ea5444a03a72f554fe",
+          "elevation": 3.251851019859318
+        },
+        {
+          "version": "after",
+          "sha256": "99eba57af12f10650aa61d8bae6b075c7acc867193fd55b9de935d12dd267d87",
+          "elevation": 3.251851019859318,
+          "absoluteEye": 4.871851019859318
+        }
+      ]
+    },
+    "streets-t/abbey-lounge-4x": {
+      "name": "Cledara Abbey Stadium · Abbey Lounge · 4×",
+      "targets": [
+        "w226419708",
+        "w169996630"
+      ],
+      "cameraBlock": "B429",
+      "status": "Zoom control",
+      "note": "The double entrance, timber screen and yellow infill facing the car park.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2501.18,-1030.02],
+        "view": [2498.9249058669197,-1019.2536380122648],
+        "heading": 191.83,
+        "pitch": 0.05804,
+        "rollDeg": -0.9,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,681],
+        "eyeHeight": 1.62,
+        "eyeY": 4.871851019859318
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "417d0a3c73e7d14a144105b85a5e77eb9b73022a6df7c4f73f0720b63adbfd3a",
+          "elevation": 3.251851019859318
+        },
+        {
+          "version": "after",
+          "sha256": "acaca2f46d239e0053625949be8a8c4517ff29558e40bc87cf3302e7a98a99d1",
+          "elevation": 3.251851019859318,
+          "absoluteEye": 4.871851019859318
+        }
+      ]
+    }
+  }
+}

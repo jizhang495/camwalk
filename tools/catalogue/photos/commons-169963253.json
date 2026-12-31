@@ -1,0 +1,86 @@
+{
+  "id": "commons-169963253",
+  "url": "https://commons.wikimedia.org/wiki/File:Mill_Park_on_a_wet_morning_-_geograph.org.uk_-_7903451.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7903451"
+  ],
+  "page": 169963253,
+  "photographer": "John Sutton",
+  "date": "2024-10-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "9c5854250f4a0779d0f71cd8c7f9614989e8e2d406dab29f79026544b875b37f",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Mill_Park_on_a_wet_morning_-_geograph.org.uk_-_7903451.jpg",
+  "width": 960,
+  "height": 1280,
+  "views": {
+    "streets-p/millparkstair": {
+      "name": "Crick House, Mill Park towards Station Square",
+      "targets": [
+        "w182539941"
+      ],
+      "cameraBlock": "B709",
+      "fit": "estimated",
+      "note": "Look north-east from the narrow west footway along Mill Park. Fit the height of the opposite pavilion and the distant station buildings using the 28 mm lens as a starting point. The Geograph location appears about 18 m south of the fit. The closely spaced bollards and simplified Crick House footprint affect parallax.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1210.05,1259.19],
+        "view": [1215.0849061991983,1249.4099325377954],
+        "heading": 27.24,
+        "pitch": -0.044,
+        "vfov": 65.13,
+        "zoom": 1.2014521118066355,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 12.147074809074407
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "84f5d82ba855d4e7d17a463baa1f10a52dcd1890519f7525045ac47bd9dda97e",
+          "elevation": 10.527074809074406
+        },
+        {
+          "version": "after",
+          "sha256": "18b7b6abef292a29dced75abf0386e83a9b03a1bf8b8fd080949653972c2f384",
+          "elevation": 10.527070517539983,
+          "absoluteEye": 12.147074809074407
+        }
+      ]
+    },
+    "streets-p/millparkstair-4x": {
+      "name": "Crick House, Mill Park towards Station Square · 4×",
+      "targets": [
+        "w182539941"
+      ],
+      "cameraBlock": "B709",
+      "status": "Zoom control",
+      "note": "Look up towards the glazed stair towers, pale brick and dark zinc upper floor on the east side of Mill Park. The weather and the temporary car positions vary.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1210.05,1259.19],
+        "view": [1216.9725243015482,1250.6413944239735],
+        "heading": 39,
+        "pitch": 0.225,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 12.147074809074407
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "edbd1c76fbabcd3be20d635d845ff445ebf5a1a8bddc0763dd124d18663ce8aa",
+          "elevation": 10.527074809074406
+        },
+        {
+          "version": "after",
+          "sha256": "3c29f39a691bfaf7b9fefc3538cc994410f7d6c15f190624ce304ea0ce977afe",
+          "elevation": 10.527070517539983,
+          "absoluteEye": 12.147074809074407
+        }
+      ]
+    }
+  }
+}

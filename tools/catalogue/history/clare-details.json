@@ -1,0 +1,12 @@
+{
+  "batch": "clare-details",
+  "note": "Fitted views without a pre-edit capture. Scene dimensions and furnishings are estimates.",
+  "versions": {
+    "after": {
+      "status": "exact",
+      "revision": "ae09354274d9cd4d63c8d599373a299ca30358fc",
+      "timestamp": "2026-12-31T16:39:32.231Z",
+      "round": "6aeaa90e9f17b68008e54c4a1dd3610cc9804e5b09b55b4b72524c6f7c798086"
+    }
+  }
+}

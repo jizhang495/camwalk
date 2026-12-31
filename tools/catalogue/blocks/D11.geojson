@@ -157,6 +157,7 @@
     "type": "Feature",
     "id": "B013",
     "properties": {
+      "photoViews": ["ref-1f61bcc9068ea644#streets-u/opastro","ref-c947c6f6724a5ea6#streets-u/opadel"],
       "name": "Cranesbill Close · Ring Fort Road",
       "category": "residential",
       "description": "The homes around Cranesbill Close and Ring Fort Road are grouped separately from Orchard Park Community Primary School.",

@@ -1,0 +1,90 @@
+{
+  "id": "ref-4a421fe9133ec8e1",
+  "url": "https://cambridgefoodies.me.uk/2026/08/16/solea-greek-spanish-on-norfolk-street/",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "db0e0afa5ec6ad3ac066c3155fef7d23acf67f25ca355a17836075801b642c3f",
+  "width": 1024,
+  "height": 769,
+  "views": {
+    "streets-u/ou04-solea": {
+      "name": "Soleá, 5–7 Norfolk Street",
+      "targets": [
+        "w134383282"
+      ],
+      "context": [
+        "w134383289",
+        "w806820926"
+      ],
+      "cameraBlock": "B517",
+      "fit": "estimated",
+      "note": "Published on 16 August 2026. File name suggests 15 August. Looking south-east from near East Road, comparing the coral gable, side hatch, interior and sheltered café terrace against the January 2026 record. Bearing and lens estimated from the street corner, pilasters, sash windows and canopy.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1133.671,-128.128],
+        "view": [1140.0451271446652,-119.16304025978687],
+        "heading": 144.587,
+        "pitch": 0.04119,
+        "rollDeg": -0.027,
+        "vfov": 37.973,
+        "zoom": 2.2301862733852214,
+        "viewSize": [1024,769],
+        "eyeHeight": 1.2665674778819191,
+        "eyeY": 9.397
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bbe531f8baeff9220350981a304700dcd24857f8138794d08a39e2ea428b1d88",
+          "elevation": 8.130432522118081,
+          "absoluteEye": 9.397
+        },
+        {
+          "version": "after",
+          "sha256": "35f4e1fdb7a1b9b9507a7e1fbc08b642d04951c2e3d6e7d2cc2f31db12525b51",
+          "elevation": 8.130432522118081,
+          "absoluteEye": 9.397
+        }
+      ]
+    },
+    "streets-u/ou04-solea-4x": {
+      "name": "Soleá, 5–7 Norfolk Street · 4×",
+      "targets": [
+        "w134383282"
+      ],
+      "context": [
+        "w134383289",
+        "w806820926"
+      ],
+      "cameraBlock": "B517",
+      "status": "Zoom control",
+      "note": "Street-facing corner, projecting sign and green door. Compare the folded side awning and the hatch.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1133.671,-128.128],
+        "view": [1141.7225651784736,-120.63318191169445],
+        "heading": 132.949,
+        "pitch": 0.048,
+        "rollDeg": -0.027,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,769],
+        "eyeHeight": 1.2665674778819191,
+        "eyeY": 9.397
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7c80721ea7cd5858b3f6accfee824e0860761d8272b44887472bc369c690e6bf",
+          "elevation": 8.130432522118081,
+          "absoluteEye": 9.397
+        },
+        {
+          "version": "after",
+          "sha256": "b99ec0556816f1d2b490e0068bc1b936a8b11bb9a67942282bad93773d19f9b9",
+          "elevation": 8.130432522118081,
+          "absoluteEye": 9.397
+        }
+      ]
+    }
+  }
+}

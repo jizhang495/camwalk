@@ -1,0 +1,130 @@
+{
+  "id": "geograph-7358819",
+  "url": "https://www.geograph.org.uk/photo/7358819",
+  "photographer": "Hugh Venables",
+  "date": "2022-09-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "b3301a3268bcd6fdc18c4a5f366091bbb03d63c61b4c52ff2ded6b3e787a531b",
+  "download": "https://s0.geograph.org.uk/geophotos/07/35/88/7358819_7b3d1a24.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "grantchester-and-streets/busway-hills": {
+      "name": "Southbound guideway from Hills Road",
+      "targets": [
+        "w89356187",
+        "w135754544",
+        "w457227627",
+        "r2998620"
+      ],
+      "cameraBlock": "B759",
+      "fit": "estimated",
+      "note": "Look south from the apron at the twin guide beams and west-side restriction sign. Use the surviving layout, kerbs and elevations. The temporary lane closure was removed in March 2024.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1148.23,1563.47],
+        "view": [1145.0782299199943,1574.0088018940855],
+        "heading": 196.65,
+        "pitch": -0.0912,
+        "vfov": 44.11,
+        "zoom": 1.8939644631349661,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.62,
+        "eyeY": 11.510094248056411
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5bb6a0cb48646525da220ef7044f5e728099076238e7bcd0032de992389533fd",
+          "elevation": 9.89009424805641
+        },
+        {
+          "version": "after",
+          "sha256": "8b779021215f0e41b5c57caa770e8d776eb418d4459c4d18da5ddf5433d158e1",
+          "elevation": 9.890091387033461,
+          "absoluteEye": 11.510094248056411
+        }
+      ]
+    },
+    "grantchester-and-streets/busway-hills-4x": {
+      "name": "Southbound guideway from Hills Road · 4×",
+      "targets": [
+        "w89356187",
+        "w135754544",
+        "w457227627"
+      ],
+      "cameraBlock": "B759",
+      "status": "Zoom control",
+      "note": "Look south from the apron at the twin guide beams and west-side restriction sign. Use the surviving layout, kerbs and elevations. The temporary lane closure was removed in March 2024.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1148.23,1563.47],
+        "view": [1143.7558969261663,1573.5190000340685],
+        "heading": 204,
+        "pitch": -0.073,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.62,
+        "eyeY": 11.510094248056411
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ef163aa3e9ce7dcc94a4d816dda25ae7c33ceecf846331e6d2d65cac78b4ed43",
+          "elevation": 9.89009424805641
+        },
+        {
+          "version": "after",
+          "sha256": "d1fa69c6ad7374a844a782b01f13828851a1aeaab3c974a485a1922edb0a3fce",
+          "elevation": 9.890091387033461,
+          "absoluteEye": 11.510094248056411
+        }
+      ]
+    },
+    "streets-q/belvedere-west-4x": {
+      "name": "The western face of The Belvedere · 4×",
+      "targets": [
+        "r2998620"
+      ],
+      "cameraBlock": "B759",
+      "status": "Zoom control",
+      "note": "Detail from busway-hills, looking at the western buff wing and its stepped upper profile. Keep the current courtyard and tower. The closure visible in the original is obsolete.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          1148.23,
+          1563.47
+        ],
+        "view": [
+          1148.6714497178582,
+          1574.4611383462588
+        ],
+        "heading": 177.7,
+        "pitch": 0.129,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [
+          1280,
+          854
+        ],
+        "eyeHeight": 1.62,
+        "eyeY": 11.5100921022892
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "744b7aec89b400dded76df1b81a0f70da7df0d81d2bc976f3a7982e931a73169",
+          "elevation": 9.890092102289199
+        },
+        {
+          "version": "after",
+          "sha256": "a0e3fbe4755621054c93d64782f9d58f484048ac53060aeeb5f0bf8fe5909105",
+          "elevation": 9.890091387033461,
+          "absoluteEye": 11.5100921022892
+        }
+      ]
+    }
+  }
+}

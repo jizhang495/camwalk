@@ -1,0 +1,98 @@
+{
+  "id": "commons-153616768",
+  "url": "https://commons.wikimedia.org/wiki/File:Grantchester,_Vicarage_Drive_and_the_Village_Hall_-_geograph.org.uk_-_6816807.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6816807"
+  ],
+  "page": 153616768,
+  "photographer": "John Sutton",
+  "date": "2021-04-24",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "7adcc1c942b1364e907ed7bbe413525349a033cb9592ba5bd86f3270b286bb85",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Grantchester%2C_Vicarage_Drive_and_the_Village_Hall_-_geograph.org.uk_-_6816807.jpg",
+  "width": 1024,
+  "height": 1024,
+  "views": {
+    "grantchester-and-streets/villagehall": {
+      "name": "Grantchester Village Hall from Vicarage Drive",
+      "targets": [
+        "w179316441"
+      ],
+      "context": [
+        "w4159700",
+        "w48654407"
+      ],
+      "cameraBlock": "B803",
+      "fit": "estimated",
+      "note": "Looking north-east back along Vicarage Drive. Match the five windows and white rear gable louvre. Eye and roll fitted from the photograph. The EA TL4055 ridge runs slightly east of the mapped hall towards the rear. Annex extent and hedge widths are estimates.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1650.436,2665.184],
+        "view": [-1643.042097046831,2657.0396645992987],
+        "heading": 42.235,
+        "pitch": 0.03587,
+        "rollDeg": -1.608,
+        "vfov": 56.451,
+        "zoom": 1.4295307235691326,
+        "viewSize": [1024,1024],
+        "eyeHeight": 1.6198568384647363,
+        "eyeY": 14.429
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ad878fd571ca8adce5685379fec3e79d73f55b584c8f1f3500349bb5b0eefeb9",
+          "elevation": 12.809143161535264,
+          "absoluteEye": 14.429
+        },
+        {
+          "version": "after",
+          "sha256": "356214b07876e64598e261dd17cc06d65cc785d666cfb3d845c7e644bb5ce1c6",
+          "elevation": 12.809142803907395,
+          "absoluteEye": 14.429
+        }
+      ]
+    },
+    "grantchester-and-streets/villagehall-4x": {
+      "name": "Grantchester Village Hall from Vicarage Drive · 4×",
+      "targets": [
+        "w179316441"
+      ],
+      "context": [
+        "w4159700",
+        "w48654407"
+      ],
+      "cameraBlock": "B803",
+      "status": "Zoom control",
+      "note": "Study the western windows, timber gable, air vent, eaves and rear service wing at 4×.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1650.436,2665.184],
+        "view": [-1641.6706898620264,2658.537998330941],
+        "heading": 52.83,
+        "pitch": 0.15227,
+        "rollDeg": -1.608,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,1024],
+        "eyeHeight": 1.6198568384647363,
+        "eyeY": 14.429
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4de00f09a9c8372f0f0159a8a947beec1b21fdb9882cb5feda3b733fd3ec8be2",
+          "elevation": 12.809143161535264,
+          "absoluteEye": 14.429
+        },
+        {
+          "version": "after",
+          "sha256": "98b288cde8bddb529677988fa532fc77bff0d712e87a82656c87a8770279be15",
+          "elevation": 12.809142803907395,
+          "absoluteEye": 14.429
+        }
+      ]
+    }
+  }
+}

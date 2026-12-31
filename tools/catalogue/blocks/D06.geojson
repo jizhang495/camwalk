@@ -2292,7 +2292,7 @@
     "type": "Feature",
     "id": "B682",
     "properties": {
-      "photoViews": ["commons-170480470#shop-windows-07/the-alma-148"],
+      "photoViews": ["commons-116063398#streets-o/ou07","commons-116063398#streets-o/ou07-4x","commons-170480470#shop-windows-07/the-alma-148","commons-177141282#panton-details/ou07-2025","commons-177141282#panton-details/ou07-2025-4x"],
       "name": "Norwich Street",
       "category": "residential",
       "description": "Terraced rows are common around Norwich Street. The mapped blocks contain 9 residential footprints between them.",
@@ -2482,7 +2482,7 @@
     "type": "Feature",
     "id": "B690-U2",
     "properties": {
-      "photoViews": ["commons-198940290#courts/ct06","commons-198940290#courts/ct06-4x","ref-874ae6cdbb4d9ee1#shop-windows-07/gails-566","ref-874ae6cdbb4d9ee1#shop-windows-07/tesco-express-565"],
+      "photoViews": ["commons-169963253#streets-p/millparkstair","commons-169963253#streets-p/millparkstair-4x","commons-195015106#streets-p/stationplace","commons-195015106#streets-p/stationplace-4x","commons-198940290#courts/ct06","commons-198940290#courts/ct06-4x","ref-874ae6cdbb4d9ee1#shop-windows-07/gails-566","ref-874ae6cdbb4d9ee1#shop-windows-07/tesco-express-565"],
       "name": "Station Square and Station Place · 1",
       "category": "residential",
       "group": "Station Square and Station Place",
@@ -2607,6 +2607,7 @@
     "type": "Feature",
     "id": "B690-U7",
     "properties": {
+      "photoViews": ["commons-195015106#streets-p/stationplace","commons-195015106#streets-p/stationplace-4x"],
       "name": "Station Square and Station Place · 2",
       "category": "residential",
       "group": "Station Square and Station Place",
@@ -2984,7 +2985,7 @@
     "type": "Feature",
     "id": "B702",
     "properties": {
-      "photoViews": ["commons-152380710#shop-windows-07/the-panton-arms-149","commons-152380710#streets-k/kx11","commons-152380710#streets-k/kx11-4x"],
+      "photoViews": ["commons-116063398#streets-o/ou07","commons-116063398#streets-o/ou07-4x","commons-152380710#shop-windows-07/the-panton-arms-149","commons-152380710#streets-k/kx11","commons-152380710#streets-k/kx11-4x","commons-177141282#panton-details/ou07-2025","commons-177141282#panton-details/ou07-2025-4x"],
       "name": "St Eligius Street",
       "category": "residential",
       "description": "Houses and terraces on St Eligius Street sit near a church and Sunday school.",
@@ -3143,7 +3144,7 @@
     "type": "Feature",
     "id": "B709",
     "properties": {
-      "photoViews": ["commons-13067649#horizon/player-station","commons-13067649#horizon/walk-east-1x","commons-13067649#horizon/walk-west-1x","commons-13067649#horizon/walk-west-4x","commons-133456186#heldout-100/r-s01","commons-135761197#heldout-100/r-e25-support-1","commons-141270286#heldout-100/r-e25","commons-14601235#architecture/a03","commons-14601235#finishes/a03","commons-14601235#finishes/a03-4x","commons-168714262#heldout-100/r-s01-support-2","commons-168714297#heldout-100/r-s01-support-1","commons-198940290#courts/ct06","commons-198940290#courts/ct06-4x"],
+      "photoViews": ["commons-13067649#horizon/player-station","commons-13067649#horizon/walk-east-1x","commons-13067649#horizon/walk-west-1x","commons-13067649#horizon/walk-west-4x","commons-133456186#heldout-100/r-s01","commons-135761197#heldout-100/r-e25-support-1","commons-141270286#heldout-100/r-e25","commons-14601235#architecture/a03","commons-14601235#finishes/a03","commons-14601235#finishes/a03-4x","commons-168714262#heldout-100/r-s01-support-2","commons-168714297#heldout-100/r-s01-support-1","commons-169963253#streets-p/millparkstair","commons-169963253#streets-p/millparkstair-4x","commons-198940290#courts/ct06","commons-198940290#courts/ct06-4x"],
       "name": "Warren Close and Mill Park",
       "category": "residential",
       "description": "Warren Close flats, Mill Park apartments and the homes on College Terrace and Eastbourne Terrace.",
@@ -4010,7 +4011,7 @@
     "type": "Feature",
     "id": "B733",
     "properties": {
-      "photoViews": ["commons-153907504#finishes/fv-shaftesbury","commons-153907504#finishes/fv-shaftesbury-b","commons-153907504#heldout-100/r-s16","commons-153907516#heldout-100/r-s16-support-1","commons-157380622#highstreets/hu11","commons-157380622#highstreets/hu11-4x"],
+      "photoViews": ["commons-153907504#finishes/fv-shaftesbury","commons-153907504#finishes/fv-shaftesbury-b","commons-153907504#heldout-100/r-s16","commons-153907516#heldout-100/r-s16-support-1","commons-157380622#highstreets/hu11","commons-157380622#highstreets/hu11-4x","commons-168676072#streets-p/glenmagenta","commons-168676072#streets-p/glenmagenta-4x"],
       "name": "Clarendon Road · Shaftesbury Road",
       "category": "residential",
       "buildings": {
@@ -4513,6 +4514,7 @@
     "type": "Feature",
     "id": "B745",
     "properties": {
+      "photoViews": ["commons-168676072#streets-p/glenmagenta","commons-168676072#streets-p/glenmagenta-4x","commons-189365578#streets-p/glenorchid","commons-189365578#streets-p/glenorchid-4x"],
       "name": "Glenalmond Avenue · Fitzwilliam Road",
       "category": "residential",
       "buildings": {
@@ -5051,7 +5053,7 @@
     "type": "Feature",
     "id": "B759",
     "properties": {
-      "photoViews": ["commons-151127925#streets-n/nu08","commons-151127925#streets-n/nu08-4x"],
+      "photoViews": ["commons-151127925#streets-n/nu08","commons-151127925#streets-n/nu08-4x","commons-157517862#streets-o/ou08","commons-157517862#streets-o/ou08-4x","commons-189365578#streets-p/glenorchid","commons-189365578#streets-p/glenorchid-4x","geograph-7358819#grantchester-and-streets/busway-hills","geograph-7358819#grantchester-and-streets/busway-hills-4x","geograph-7358819#streets-q/belvedere-west-4x"],
       "name": "Hills Road apartment blocks",
       "category": "residential",
       "description": "The Amber, Sienna, Aqua and other apartment buildings south of the Brooklands Avenue offices.",
@@ -5177,7 +5179,7 @@
     "type": "Feature",
     "id": "B759-U3",
     "properties": {
-      "photoViews": ["commons-134893681#entrances/en-abbey","commons-134893681#entrances/en-abbey-detail","commons-134893681#photo-first/p059","commons-157393594#streets-l/lu04","commons-157393594#streets-l/lu04-4x","commons-157393594#streets-l/lu04-drive"],
+      "photoViews": ["commons-134893681#entrances/en-abbey","commons-134893681#entrances/en-abbey-detail","commons-134893681#photo-first/p059","commons-157393594#streets-l/lu04","commons-157393594#streets-l/lu04-4x","commons-157393594#streets-l/lu04-drive","geograph-6283908#grantchester-and-streets/busway-bend","geograph-6283908#grantchester-and-streets/busway-bend-4x"],
       "name": "Cambridge University Press & Assessment",
       "category": "university",
       "description": "University Printing House and the Triangle Building share the campus with the sports field and pavilion.",
@@ -6565,7 +6567,7 @@
     "type": "Feature",
     "id": "B784-05",
     "properties": {
-      "photoViews": ["commons-134893681#entrances/en-abbey","commons-134893681#entrances/en-abbey-detail","commons-134893681#photo-first/p059","commons-157523536#frontages/fr-scholar-4x","commons-157523536#frontages/fr-scholar-fit","commons-157523536#frontages/fr09"],
+      "photoViews": ["commons-134893681#entrances/en-abbey","commons-134893681#entrances/en-abbey-detail","commons-134893681#photo-first/p059","commons-157523536#frontages/fr-scholar-4x","commons-157523536#frontages/fr-scholar-fit","commons-157523536#frontages/fr09","geograph-6283908#grantchester-and-streets/busway-bend","geograph-6283908#grantchester-and-streets/busway-bend-4x"],
       "name": "Abbey College Cambridge",
       "category": "school",
       "description": "The school’s principal building on its own mapped site.",
@@ -6787,7 +6789,7 @@
     "type": "Feature",
     "id": "B784-08",
     "properties": {
-      "photoViews": ["commons-157517939#streets-m/mu09","commons-157517939#streets-m/mu09-4x","commons-157521604#streets-k/kx03","commons-157521604#streets-k/kx03-4x","commons-157521604#streets-k/kx03-step"],
+      "photoViews": ["commons-157517862#streets-o/ou08","commons-157517862#streets-o/ou08-4x","commons-157517939#streets-m/mu09","commons-157517939#streets-m/mu09-4x","commons-157521604#streets-k/kx03","commons-157521604#streets-k/kx03-4x","commons-157521604#streets-k/kx03-step","geograph-6283908#grantchester-and-streets/busway-bend","geograph-6283908#grantchester-and-streets/busway-bend-4x","geograph-7358819#grantchester-and-streets/busway-hills","geograph-7358819#grantchester-and-streets/busway-hills-4x","geograph-7358819#streets-q/belvedere-west-4x"],
       "name": "Homerton Street and The Belvedere",
       "category": "residential",
       "description": "Flats and student accommodation around The Belvedere, Homerton Street and the northern part of Purbeck Road.",
@@ -7588,6 +7590,7 @@
     "type": "Feature",
     "id": "G012",
     "properties": {
+      "photoViews": ["geograph-7741151#streets-q/busway-field","geograph-7741151#streets-q/busway-field-4x","geograph-7782422#streets-q/busway-long-road","geograph-7782422#streets-q/busway-long-road-4x"],
       "name": "Darien Meadow",
       "category": "green",
       "description": "Mapped here as meadow and woodland. Nearby reference point is Cambridgeshire Guided Busway.",

@@ -1,0 +1,101 @@
+{
+  "id": "commons-192427260",
+  "url": "https://commons.wikimedia.org/wiki/File:Local_shops_-_Norfolk_Street_-_geograph.org.uk_-_8298170.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8298170"
+  ],
+  "page": 192427260,
+  "photographer": "Mr Ignavy",
+  "date": "2026-04-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "7a171e61e8fa92726a9e2c9bf472488ba1770e6cd38681395e8682b4dbf98b6b",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Local_shops_-_Norfolk_Street_-_geograph.org.uk_-_8298170.jpg",
+  "width": 5686,
+  "height": 4264,
+  "views": {
+    "grantchester-and-streets/ou04-parade": {
+      "name": "Norfolk Street shops and flats, Nos 4–16",
+      "targets": [
+        "w134385096",
+        "w134385097",
+        "w134385098",
+        "w134385099"
+      ],
+      "context": [
+        "w54624704"
+      ],
+      "cameraBlock": "B586",
+      "fit": "estimated",
+      "note": "North-west from the opposite pavement. Compare the stepping of the flats, wide western brick piers, recessed white-framed balconies and the shopfronts of Nos 4, 8 and 12. No. 16 at right has since been refurbished as Prime Barbers. Camera, slight roll and lens estimated from pier feet, eaves and the white soffits.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1354.124,-62.411],
+        "view": [1346.5437481077392,-70.38218443205751],
+        "heading": 316.44,
+        "pitch": 0.07665,
+        "rollDeg": -0.922,
+        "vfov": 47.695,
+        "zoom": 1.7358641914389477,
+        "viewSize": [1600,1200],
+        "eyeHeight": 1.3855211638567262,
+        "eyeY": 8.5
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9386433c2ec73a5f21adadf8dba0cb95d3a731e05e3522e9e1aa71c9d7ea645b",
+          "elevation": 7.114478836143274,
+          "absoluteEye": 8.5
+        },
+        {
+          "version": "after",
+          "sha256": "a7f090208d421ac93a5181ee2a765b0ba8d97b1cf2b3a77cbe2e925e9df7f88b",
+          "elevation": 7.114478836143274,
+          "absoluteEye": 8.5
+        }
+      ]
+    },
+    "grantchester-and-streets/ou04-parade-4x": {
+      "name": "Fu, 12 Norfolk Street · 4×",
+      "targets": [
+        "w134385098"
+      ],
+      "context": [
+        "w54624704",
+        "w134385097",
+        "w134385099"
+      ],
+      "cameraBlock": "B586",
+      "status": "Zoom control",
+      "note": "Same south pavement. Inspect the cream fascia, orange joinery, planting and wooden dining furniture of Fu, with the blue residential doorway on the right.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1354.124,-62.411],
+        "view": [1348.3087336543356,-71.74816645074841],
+        "heading": 328.085,
+        "pitch": 0.00027,
+        "rollDeg": -0.922,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1600,1200],
+        "eyeHeight": 1.3855211638567262,
+        "eyeY": 8.5
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "448c2229de41bbc7a3aa1ee6024e2079bbe426725fe46a77b8014226e9317471",
+          "elevation": 7.114478836143274,
+          "absoluteEye": 8.5
+        },
+        {
+          "version": "after",
+          "sha256": "0e15f247f1b90f2e3b516e0fe5dbe98356300c768e3396f25ca4db3ba82976c4",
+          "elevation": 7.114478836143274,
+          "absoluteEye": 8.5
+        }
+      ]
+    }
+  }
+}

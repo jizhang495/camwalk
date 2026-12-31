@@ -1,0 +1,82 @@
+{
+  "id": "geograph-6975700",
+  "url": "https://www.geograph.org.uk/photo/6975700",
+  "photographer": "John Sutton",
+  "date": "2021-09-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "758efa8bf813bb1e0dbe3f2a54c5e56de509f0e08f95e06afe8e855da5a99ae5",
+  "download": "https://s0.geograph.org.uk/geophotos/06/97/57/6975700_afc3a0f4.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "grantchester-and-streets/rupert": {
+      "name": "The Rupert Brooke from Broadway, Grantchester",
+      "targets": [
+        "w179316433"
+      ],
+      "cameraBlock": "B786",
+      "fit": "estimated",
+      "note": "Across the Broadway junction. Fit the left corner, ridge ends and chimney pots, projecting entrance and step at the east bay. The walls in front postdate the 2018–19 views. Check the current operator before inferring any signage or finishes.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1654.415,2562.131],
+        "view": [-1647.2038582337213,2553.8244101806677],
+        "heading": 40.962,
+        "pitch": 0.10707,
+        "vfov": 60.0146,
+        "zoom": 1.328658357909874,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.62,
+        "eyeY": 13.030135484337809
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8d5066a4df4a6a90bff9d80d0ce2971ce87c9ae62ac66891a8727d80c0bb030c",
+          "elevation": 11.410135484337808
+        },
+        {
+          "version": "after",
+          "sha256": "c7cd392eaa6906e89326052db4fdf39672f7cf4d21975db681a9d2c11315d735",
+          "elevation": 11.410135245919228,
+          "absoluteEye": 13.030135484337809
+        }
+      ]
+    },
+    "grantchester-and-streets/rupert-4x": {
+      "name": "The Rupert Brooke from Broadway, Grantchester · 4×",
+      "targets": [
+        "w179316433"
+      ],
+      "cameraBlock": "B786",
+      "status": "Zoom control",
+      "note": "Same footing and axis. Compare the corner brickwork, chimneys and balcony over the main entrance at walking zoom.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1654.415,2562.131],
+        "view": [-1647.2038582337213,2553.8244101806677],
+        "heading": 40.962,
+        "pitch": 0.10707,
+        "vfov": 21.7185,
+        "zoom": 3.9999915497230534,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.62,
+        "eyeY": 13.030135484337809
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0a613a13311ccaccfb06f8e5f4cfcbea67ceb91a186019bc0a37398016febecf",
+          "elevation": 11.410135484337808
+        },
+        {
+          "version": "after",
+          "sha256": "c698b1d774cd32ff448595f8228f3359e77b648bc898681aba1f629c350a7817",
+          "elevation": 11.410135245919228,
+          "absoluteEye": 13.030135484337809
+        }
+      ]
+    }
+  }
+}
