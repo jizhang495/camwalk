@@ -5,6 +5,7 @@ import * as T from 'three'
 import { cityBounds, terrainHeight, withinCity } from '@camwalk/shared'
 import { city, type Vec2 } from '../../client/src/geo'
 import { region } from '../../client/src/geo/region'
+import shore from '../../client/src/geo/terrainShore.json'
 import { hallLocal, hallPoint } from '../../client/src/three/arcadePlan'
 import { jlBounds, jlLift } from '../../client/src/three/grandArcade/jlPlan'
 import {
@@ -150,7 +151,7 @@ test('Indexed grass and stone follow the survey around the Cam and John Lewis ba
   // at x=376.01, less the overlap at the two sales floor joins.
   const removed = 48.1 * 42.1 + 56.806 + 74.591 - 0.05 * (6 + 5.25)
   assert.ok(Math.abs(pavement.area - (621526.79 - removed)) < 0.5)
-  assert.ok(Math.abs(banks - 15401.6) < 1)
+  assert.ok(Math.abs(banks - shore.bankLength) < 1)
   // Each bank and island must form a closed loop at millimetre precision.
   for (const [point, degree] of joints) assert.equal(degree, 2, point)
 })

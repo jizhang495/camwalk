@@ -45,6 +45,10 @@ export const addressLabels: Record<string, string> = {
   'Corpus Christi College': 'Main Gate · Trumpington Street',
   'St Catharine’s College': 'Porters’ Lodge · Trumpington Street',
   'Homerton College': 'Hills Road · Porters’ Lodge · Exterior only',
+  'The Green Man': '59 High Street, Grantchester',
+  'The Red Lion, Grantchester': '33 High Street, Grantchester',
+  'The Blue Ball Inn, Grantchester': '57 Broadway, Grantchester',
+  'The Orchard Tea Garden': '47 Mill Way, Grantchester',
   'Downing Site': 'University of Cambridge · Downing Street entrance',
   'Social Anthropology': 'Main entrance · Free School Lane',
   'The Anchor': 'Silver Street · Riverside entrance',
@@ -156,6 +160,15 @@ const overrides: Record<string, Category> = {
   'Restaurant 22': 'Food',
   'The Boathouse': 'Food',
   'The Tivoli': 'Food',
+  'The Green Man': 'Food',
+  'The Red Lion, Grantchester': 'Food',
+  'The Blue Ball Inn, Grantchester': 'Food',
+  'The Orchard Tea Garden': 'Food',
+  'St Andrew and St Mary (Grantchester Parish Church)': 'Sights',
+  'Grantchester Meadows walk': 'Sights',
+  'Chesterton Tower': 'Sights',
+  'Girton College': 'Colleges',
+  'Fitzwilliam College': 'Colleges',
   "Fancett's": 'Food',
   'The Grafton': 'Shops',
   'Cambridge University Botanic Garden': 'Sights',
@@ -296,13 +309,21 @@ export const regionalSites = sites.filter((s) => regionalNames.has(s.name))
 const floorSites = [...sites].sort(
   (a, b) => Number(arcadeDirectory.has(b.name)) - Number(arcadeDirectory.has(a.name))
 )
-// Reserve room for the rail station and entrances near the edges
-// before fitting the broader district labels around them.
+// Widely spaced landmarks remain visible when fitting the whole region
+// brings the map below the threshold for individual buildings.
 const overviewPins: Record<string, string> = {
   'Cambridge Central Mosque': 'Mosque',
   'Cambridge Railway Station': 'Station',
+  'Cambridge North': 'North station',
   'Cambridge Junction': 'Junction',
   'Homerton College': 'Homerton',
+  Grantchester: 'Grantchester',
+  Trumpington: 'Trumpington',
+  'Fen Ditton': 'Fen Ditton',
+  'Grantchester Meadows walk': 'Meadows walk',
+  'Girton College': 'Girton College',
+  'Fitzwilliam College': 'Fitzwilliam College',
+  'Chesterton Tower': 'Chesterton Tower',
 }
 const byPriority = [...regionalSites].sort(
   (a, b) => Number(!!overviewPins[b.name]) - Number(!!overviewPins[a.name])
@@ -380,6 +401,7 @@ const shortNames: Record<string, string> = {
   'Cambridge University Botanic Garden': 'Botanic Garden',
   'Cambridge Railway Station': 'Cambridge station',
   'Cambridge Central Mosque': 'Central Mosque',
+  'St Andrew and St Mary (Grantchester Parish Church)': 'Grantchester Church',
   'The Centre for Computing History': 'Computing History',
   'Cambridge Museum of Technology': 'Museum of Technology',
   'Cambridge University Library': 'University Library',
@@ -545,11 +567,15 @@ export function annotations(
       const { name } = place
       // Authored buildings and shop entrances can have no named OSM point.
       const t = tags.get(name) ?? {}
-      const area = t.place === 'suburb' || name === 'Darwin Green'
-      const green = t.leisure === 'park' || t.leisure === 'garden' || name === 'Coe Fen'
+      const area = t.place === 'suburb' || t.place === 'village' || name === 'Darwin Green'
+      const green =
+        t.leisure === 'park' ||
+        t.leisure === 'garden' ||
+        name === 'Coe Fen' ||
+        name === 'Grantchester Meadows walk'
       const transit = t.railway === 'station'
       const marked = !!overviewPins[name]
-      // The full north-to-south span fits at about 0.172 px/m on a 1080p map.
+      // Keep room for settlements, parks and key pins at overview scale.
       if (!green && !area && !marked && v.scale < 0.17) continue
       const title = compact && marked ? overviewPins[name] : (shortNames[name] ?? name)
       const color = green
@@ -559,7 +585,7 @@ export function annotations(
           : area
             ? '#526379'
             : categories[place.category].color
-      const font = area && !compact ? '600 14px Arial,sans-serif' : '600 12px Arial,sans-serif'
+      const font = area && !compact && !marked ? '600 14px Arial,sans-serif' : '600 12px Arial,sans-serif'
       const [x, y] = mapPoint(v, physicalPosition(place))
       // Keep the visible dot (4 px radius plus outline) inside the boundary.
       // Its larger click target still reserves 14 px between markers.
@@ -577,6 +603,7 @@ export function annotations(
           text(title, x - d + 10, y - 18, font, color) ||
           text(title, x + d - 10, y - 18, font, color) ||
           text(overviewPins[name], x, y - 18, font, color) ||
+          (area && text(title, x - d / 2, y - 18, font, color)) ||
           text(title, x - d + 10, y + 18, font, color)
         : text(title, x, y, font, color, 0, 8) ||
           (area

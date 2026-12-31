@@ -1269,6 +1269,21 @@ test('The street search targets the playable side of the roads along the boundar
   }
   assert.equal(resolveWaypoint('Chesterton High Street')?.name, 'High Street')
 })
+test('Grantchester searches distinguish the village, meadow walk and Newnham street', () => {
+  const village = resolveWaypoint('Grantchester')!
+  const walk = resolveWaypoint('Grantchester Meadows walk')!
+  assert.deepEqual(resolveWaypoint('High Street, Chesterton'), resolveWaypoint('High Street'))
+  assert.notDeepEqual(village.pos, resolveWaypoint('High Street')?.pos)
+  for (const name of ['Grantchester village', 'High Street, Grantchester', 'Grantchester High St'])
+    assert.deepEqual(resolveWaypoint(name), village)
+  assert.equal(nearbyStreet({ x: village.pos[0], z: village.pos[1] }), 'High Street')
+  assert.equal(resolveWaypoint('Grantchester Meadows')?.name, 'Grantchester Meadows')
+  assert.equal(resolveWaypoint('The Footpath')?.name, 'The Footpath')
+  assert.deepEqual(resolveWaypoint('Grantchester FP 1'), walk)
+  assert.equal(nearbyStreet({ x: walk.pos[0], z: walk.pos[1] }), 'Grantchester Meadows cycleway')
+  const end = walkingRoute(village.pos, walk.pos).at(-1)
+  assert.ok(end && distance(end, walk.pos) < 1.5)
+})
 test('Homerton College faces Mary Allan from Hills Road and keeps its street namesake distinct', () => {
   const stop = resolveWaypoint('Homerton')!
   assert.equal(stop.name, 'Homerton College')

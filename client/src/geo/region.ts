@@ -61,6 +61,18 @@ export const region = {
   pois: data.pois as unknown as (Marker & { view: Vec2; pitch?: number })[],
 }
 
+// At Grantchester Meadows the decimetre outline skips the middle of
+// a three-point bend in the centimetre survey. Carry the exact edge
+// into the upper reach, as in tools/terrain/hydro.py. Even a sliver of
+// dry ground here generates a full-height wall across the river.
+const upperCam = region.water.find((f) => f.id === 'w100538566')
+if (upperCam) {
+  const lower = city.water.find((f) => f.id === 'w169783540')!
+  const seam = lower.points.filter(([x, z]) => x < -590 && z > 1310)
+  const start = upperCam.points.findIndex(([x, z]) => x === -593.8 && z === 1324.7)
+  if (start >= 0) upperCam.points.splice(start, 2, ...seam)
+}
+
 export function isCentre(x: number, z: number) {
   const [a, b] = city.bounds
   return x >= a[0] && x <= b[0] && z >= a[1] && z <= b[1]

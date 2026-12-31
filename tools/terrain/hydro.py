@@ -39,8 +39,14 @@ def channel():
     region = json.loads((GEO / 'region.json').read_text(encoding='utf-8'))
     water = {f['id']: shapely.Polygon(f['points'], f.get('holes')) for f in city['water']
              if f['tags'].get('water') == 'river' or f['id'] == 'r1943297'}
+    # Open side channels share a continuous level and cut with the upper Cam.
+    branches = {'w875453633', 'w519411703', 'w384209892'}
     water.update({r.split(' ')[0]: regional(r) for r in region['water']
-                  if region['properties'][int(r.split(' ')[1])].get('water') == 'river'})
+                  if r.split(' ')[0] in branches or region['properties'][int(r.split(' ')[1])].get('water') == 'river'})
+    # As in client/src/geo/region.ts, match both end points and the
+    # intervening bend on the existing centimetre edge of the Cam.
+    if 'w100538566' in water:
+        water['w100538566'] = shapely.snap(water['w100538566'], water['w169783540'], .26)
     islands = {r.split(' ')[0]: regional(r) for r in region['grass']
                if r.split(' ')[0] in ('w143469304', 'w195587325')}
     # r1943297 has no inner rings in the centre extract, but contains the

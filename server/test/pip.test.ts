@@ -28,6 +28,7 @@ test('Pip distinguishes Grantchester village and the river walk within the same 
     [-1368, 3178, 'Grantchester', /Orchard Tea Garden/],
     [-975, 1540, 'Grantchester Meadows', /Grantchester Meadows/],
     [-1194, 2396, 'Grantchester Meadows', /Grantchester Meadows/],
+    [-1550, 2500, 'Grantchester Meadows', /Grantchester Meadows/],
   ] as const) {
     const zone = area(x, z)
     assert.equal(zone, 'west')

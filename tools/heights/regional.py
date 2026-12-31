@@ -5,15 +5,11 @@ survey.py for metre profiles. The region stores a few numbers per footprint.
 """
 import argparse
 from collections import Counter
-import hashlib
 import json
 from pathlib import Path
 import sys
-from urllib.request import urlopen
-from zipfile import ZipFile
 
 import numpy as np
-import rasterio
 import shapely
 
 import survey
@@ -22,75 +18,14 @@ sys.path.insert(0, str(survey.ROOT / 'tools/terrain'))
 import generate as terrain
 from hydro import regional
 
-# North of 260000 m the playable city occupies only part of TL4060 and
-# TL4560. Request integer metre edges to keep exact cell centres. Check
-# canonical elevation values, since TIFF padding and headers can vary.
-COVERAGE = (
-    'https://environment.data.gov.uk/spatialdata/'
-    'lidar-composite-digital-surface-model-last-return-dsm-1m/wcs'
-    '?service=WCS&version=2.0.1&coverageId='
-    '9ba4d5ac-d596-445a-9056-dae3ddec0178__Lidar_Composite_Elevation_LZ_DSM_1m'
-    '&request=GetCoverage&format=image%2Ftiff'
-)
-NORTH = {
-    (541800, 260200, 542500, 261000): 'f589e3c3688015813ef20ab5528f6b9ff929b657f4195bfc4ba2cc1f6399b588',
-    (542500, 260000, 543500, 261000): '5144836bf9e70561a4b4f3de51f614bc6c27d0e237582722138be9caeafde02a',
-    (543500, 260000, 544500, 260900): '2dcf3e848582384a07ddefaaba82f472af75979af6f94a08a3fe92ca34f85224',
-    (544500, 260000, 545500, 260600): '39a47362340dcb63fd639da3c5e3c20d6d5337ec411242b470443bc78d85afa6',
-    (545500, 260000, 546500, 260400): '016f2728b8b9aabd80e89b19b90ce23384e9e966d53516b4d5eea2054f8748a0',
-    (546500, 260000, 547300, 260200): '0d9591464a1e1a3c2a800b4f4348fc1e5857793f0d2e7f05a934caed336194c8',
-    (541800, 261000, 542500, 261800): 'f9d5edf543cd35f37e6c321bb9a68024dd14703d8a6ca01469f1a51db26e8310',
-    (542500, 261000, 543400, 261800): 'b37a427e9dcd955392071fd2a43ead7917b6335db23e400af507f901a750b819',
-}
-
-
-def northern(bounds, digest):
-    x, y, u, v = bounds
-    path = survey.CACHE / f'dsm-{x}-{y}-{u}-{v}.tif'
-    if path.exists():
-        data = path.read_bytes()
-    else:
-        print('Downloading surface', bounds, flush=True)
-        with urlopen(f'{COVERAGE}&subset=E({x},{u})&subset=N({y},{v})', timeout=120) as response:
-            data = response.read(8_000_000)
-    with rasterio.MemoryFile(data) as mem, mem.open() as tile:
-        if (tile.crs.to_epsg() != 27700 or tile.res != (1, 1) or tuple(tile.bounds) != bounds
-                or tile.count != 1 or tile.dtypes != ('float32',)):
-            raise ValueError(f'Unexpected 1 m survey grid for {bounds}')
-        pixels = tile.read(1)
-    if hashlib.sha256(pixels.astype('<f4', copy=False).tobytes()).hexdigest() != digest:
-        raise ValueError(f'Changed surface for {bounds}. Check the edition and attribution.')
-    if not path.exists():
-        path.write_bytes(data)
-    return pixels
-
 
 def relief():
-    # Use the original terrain before any smoothing or bank filling. A
-    # missing crop is unknown, never zero metres above sea level.
-    ground = terrain.mosaic()
-    layer = np.full_like(ground, np.nan)
-
-    def add(x, y, pixels):
-        i, j = terrain.NORTH - y, x - terrain.WEST
-        h, w = pixels.shape
-        section = np.s_[i:i+h, j:j+w]
-        layer[section] = pixels - ground[section]
-
-    for key in ('TL4055', 'TL4555'):
-        path = survey.fetch(f'last_return_dsm-{key}.zip',
-                            f'{survey.SURVEY}/lidar_composite_last_return_dsm/2022/1/{key}')
-        with ZipFile(path) as archive:
-            name, = [n for n in archive.namelist() if n.endswith('.tif')]
-        with rasterio.open(f'zip://{path.as_posix()}!{name}') as ds:
-            if ds.crs.to_epsg() != 27700 or ds.res != (1, 1):
-                raise ValueError(f'Unexpected surface grid for {key}')
-            l, b, r, t = map(int, ds.bounds)
-            l, b, r = max(terrain.WEST, l), max(terrain.SOUTH, b), min(terrain.EAST, r)
-            add(l, t, ds.read(1, window=ds.window(l, b, r, t), masked=True).filled(np.nan))
-    for bounds, digest in NORTH.items():
-        add(bounds[0], bounds[3], northern(bounds, digest))
-    return layer
+    # Compare first-hand elevations on the same metre grid before smoothing.
+    # Reuse each slice of the ground mosaic as we read its matching surface.
+    heights = terrain.mosaic()
+    for section, surface in terrain.tiles('last_return_dsm'):
+        heights[section] = surface - heights[section]
+    return heights
 
 
 def pitch(outline, x, y, heights):

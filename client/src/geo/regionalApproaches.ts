@@ -4,6 +4,11 @@ import { region } from './region'
 import { siteViews } from './glasshouseAndCintra'
 import regionalBlockViews from './regionalBlockViews.json'
 
+// The unqualified High Street retains its established Chesterton approach.
+function highStreetAliases(place: string) {
+  return [place + ' High Street', 'High Street, ' + place, 'High St, ' + place]
+}
+
 // Address the public approach rather than e.g. a similarly named car park.
 // Preview cameras are selected in previews.ts.
 const regionAliases: Record<string, string[]> = {
@@ -13,6 +18,11 @@ const regionAliases: Record<string, string[]> = {
     'railway station',
     'train station',
     'station',
+  ],
+  'Cambridge North': [
+    'Cambridge North station',
+    'Cambridge North railway station',
+    'Cambridge North train station',
   ],
   'Cambridge University Library': ['University Library', 'Cambridge UL', 'UL'],
   'Homerton College': [
@@ -35,6 +45,13 @@ const regionAliases: Record<string, string[]> = {
   'The Centre for Computing History': ['Computer museum', 'Computing museum', 'Center for Computing History'],
   'The Grafton': ['Grafton Centre', 'Grafton shopping centre'],
   'West Hub': ['West Cambridge', 'West Cambridge Hub'],
+  Grantchester: ['Grantchester village', ...highStreetAliases('Grantchester')],
+  Trumpington: ['Trumpington village', ...highStreetAliases('Trumpington')],
+  // Fen Ditton High Street is already the full road name on w3702267.
+  'Fen Ditton': ['Fen Ditton village', 'High Street, Fen Ditton', 'High St, Fen Ditton'],
+  Barnwell: ['Barnwell, Cambridge'],
+  Chesterton: ['Chesterton, Cambridge'],
+  'Orchard Park': ['Orchard Park, Cambridge'],
   // The laboratory moved here from the buildings south of it in 2025.
   'Ray Dolby Centre': ['Cavendish Laboratory', 'Cavendish Lab'],
   'University of Cambridge Sports Centre': ['University Sports Centre', 'Cambridge University Sports Centre'],
@@ -163,6 +180,17 @@ export const regionalCourtViews: WayView[] = [
 export const regionalCourtNames = new Set(regionalCourtViews.map(({ name }) => name))
 
 export const regionalStreetViews: WayView[] = [
+  // Face the field gates from the shared path w4159699. FP 1 continues
+  // south as The Footpath w1259660901. The bare name Grantchester Meadows
+  // still finds the residential street in Newnham.
+  {
+    name: 'Grantchester Meadows walk',
+    address: 'Grantchester Meadows cycleway · Public footpath 1',
+    pos: [-1217.75, 2054.95],
+    view: [-1210.12, 2047.02],
+    pitch: -0.0321,
+    aliases: ['Grantchester Meadows footpath', 'Grantchester Meadows path', 'Grantchester FP 1'],
+  },
   // The midpoint overlaps water w431162577 west of the tagged bridge.
   // Stand on the level Lammas Land footway w87285855, clear of the kerb.
   {
@@ -196,7 +224,8 @@ export const edgeApproaches = [
   roadside('Tavistock Road', [-620.23, -2170.51], [-606.6, -2166.2]), // w4076114
   roadside('Carisbrooke Road', [-525.34, -2090.04], [-519.3, -2082.5]), // w4076110
   roadside('Gilbert Road', [235.39, -1760.9], [304.8, -1702.1]), // w3994632
-  roadside('High Street', [1473.84, -1489.18], [1448.3, -1477.1], 'Chesterton High Street'), // w58535225
+  // Stay inside the near kerb of w58535225.
+  roadside('High Street', [1473.84, -1489.18], [1448.3, -1477.1], ...highStreetAliases('Chesterton')),
   roadside('Camside', [1695.79, -1425.27], [1683.4, -1446.2]), // w4008131
   roadside('Brooks Road', [2692.45, 495.04], [2691.4, 509.9]), // w3752135
   roadside('Perne Road', [2486.47, 1494.34], [2518.9, 1374.5]), // w4040907

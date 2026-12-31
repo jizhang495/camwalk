@@ -1,20 +1,18 @@
-// Approximate west and east edges of the meadow walk at successive southings.
-// Follow w4159699 and the riverside paths w103994031, w103994027 and w25159819
-// in D04/G006. The bend opposite Trumpington rules out a single bounding box.
+// Approximate west and east edges of D04/G006 at successive southings.
+// Include the public path along the boundary (w4159699 and w497478664),
+// the riverside paths w103994031, w103994027 and w25159819, and the field
+// towards Broadway. Keep the opposite bank of the Cam in D05.
 const meadows = [
   [1300, -850, -812],
-  [1430, -1030, -900],
-  [1550, -1010, -855],
-  [1650, -1045, -875],
-  [1725, -1080, -970],
+  [1430, -1060, -903],
+  [1575, -990, -850],
+  [1650, -1030, -875],
   [1820, -1140, -1040],
-  [1920, -1175, -1060],
-  [2030, -1225, -1140],
-  [2140, -1290, -1200],
-  [2240, -1340, -1180],
-  [2385, -1380, -1165],
-  [2415, -1460, -1225],
-  [2500, -1500, -1300],
+  [1930, -1175, -1060],
+  [2140, -1285, -1195],
+  [2370, -1370, -1165],
+  [2500, -1600, -1300],
+  [2575, -1430, -1315],
   [2670, -1450, -1315],
 ]
 

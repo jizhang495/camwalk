@@ -42,6 +42,7 @@ import { collegeGrounds, collegeSpan, collegeTile, collegeWays } from './regiona
 import { collegeTrees } from './regional/stEdmundsPlan'
 import { absolute, inSections, rigid, terrain, type Kit } from './kit'
 import { foundationLevel } from './foundations'
+import { camLevel } from './regional/upperCam'
 import { camWater, dryGrass } from './terrainMesh'
 import { lammasSpan, length, nearest, occupies, roadWidth } from './streetPlan'
 
@@ -170,7 +171,7 @@ function ribbon(k: Kit, { f, index, rail, start }: Span) {
         const limit = side === 1 && index === points.length - 2 ? 1 - 2.45 / d : 1
         band(r - 0.025, r + 0.025, 0.001, 'marking:#d7b653', 0, limit)
       }
-  } else if (dashed) {
+  } else if (dashed && f.tags.lane_markings !== 'no') {
     repeat(6, 1.985, 1.86, (s, t) => {
       // The kerb island at Old Field has tapered lines instead of centre dashes.
       const at = start + s * d
@@ -461,13 +462,12 @@ function chunks() {
         yield
       }
       for (const f of c.water) {
-        const paint = () => {
+        if (camWater(f)) absolute(k, () => plane(k, f, (z) => camLevel(z) - 0.025, 'water:#365854'))
+        else terrain(k, () => {
           if (f.id !== 'w784275647') return plane(k, f, -0.025, 'water:#365854')
           for (const part of hobsonWater(f))
             plane(k, part, -0.025, part.id === f.id ? 'water:#365854' : 'water:#3f4b38')
-        }
-        if (camWater(f)) absolute(k, paint)
-        else terrain(k, paint)
+        })
         if (f.id === lammasSpan) terrain(k, () => lammasDeck(k, f))
         yield
       }

@@ -10,14 +10,15 @@ For street work, see [Working across Cambridge](CONTRIBUTING.md). Use `npm run d
 
 ## Extent
 
-[boundary.json](../../shared/boundary.json) contains the 341 vertices of the
-playable area in clockwise map order. Coordinates are metres east and south
-of 52.204° N, 0.1175° E. The ring covers about 16.4 km².
+[boundary.json](../../shared/boundary.json) gives the playable area in
+clockwise map order. Coordinates are metres east and south of 52.204° N,
+0.1175° E. The [district polygons](../catalogue/districts.geojson) define
+the approved expansion. Start with Grantchester and Newnham Croft (D04).
 
 The perimeter follows local features in the OSM extract. Road edges are
 estimated from mapped centrelines, using the local pavement side where
 possible. Intersections, short links and field margins are approximate.
-The main stretches, starting in the northwest and going clockwise, are
+The original 16.4 km² walk followed these stretches, clockwise from the northwest.
 
 - The northern edge of Girton and Darwin Green, then Tavistock, Carisbrooke,
   Warwick and Gilbert roads.
@@ -71,11 +72,37 @@ npm test
 npm run verify:destinations
 ```
 
-The extraction window reaches 52.160° N to cover the southern map context.
+The extraction window reaches 52.132° N to cover the southern map context.
 Rebuild the intermediate file if it uses a different window or PBF. Otherwise
 the second step can reuse it when editing the perimeter or choosing a new
 arrival point. Both scripts run offline once dependencies and the PBF are
 present. Keep the PBF and raw extracts out of version control.
+
+## Opening districts
+
+Prepare the raw extract above and the [roof survey environment](../heights/README.md#rebuild).
+Run the first two commands to preview the change without writing files. The third
+opens the selected districts and regenerates their common map and terrain.
+
+```powershell
+tools/heights/.venv/Scripts/python.exe -B tools/region/expand.py D04
+tools/heights/.venv/Scripts/python.exe -B tools/region/expand.py --all
+tools/heights/.venv/Scripts/python.exe -B tools/region/expand.py D04 --rebuild test-results/cambridge-raw.ndjson
+tools/heights/.venv/Scripts/python.exe -B tools/region/test_expand.py
+npm run districts
+```
+
+Pass several IDs together to open adjacent districts. A partial opening
+retains the current walk. Use `--all` in place of the IDs to replace the
+old edges with the complete approved ring. A disconnected area or an
+enclosed gap is rejected. The builder checks full block IDs against staged
+map layers before installing them. It then rebuilds terrain, shore cuts,
+roof estimates and dropped kerbs serially. Keep the generated files together.
+
+Inspect the district counts separately from the 320 m fringe. Walk each
+new approach and both ends of streets cut by the old edge. Check the
+continuity of water, bridge clearance, private entrances and route signs.
+Use the [photograph workflow](../catalogue/PHOTOS.md) for local surveys.
 
 ## Editing this layer
 
@@ -101,7 +128,7 @@ present. Keep the PBF and raw extracts out of version control.
   camera takes precedence over the generated approach. Keep non-building
   features such as the Bridge of Sighs in [regionalSites.ts](../../client/src/three/regionalSites.ts).
 - Road and building layouts are approximate. The [regional roof survey](../heights/README.md#regional-buildings)
-  gives local height estimates for 14,859 footprints. Rebuild it whenever
+  gives local height estimates for suitable footprints. Rebuild it whenever
   the map or ring ordering changes. Check distinctive roofs and façades
   against dated evidence. Bridge decks are level, and
   buffered track boundaries leave openings for mapped crossings. Navigation
