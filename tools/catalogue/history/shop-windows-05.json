@@ -28,15 +28,15 @@
     },
     "after": {
       "status": "local",
-      "comparisonRevision": "d9256d006e4fc283fd35249cac8bd4e855cc3d2e",
+      "comparisonRevision": "ec15be1ab30948ce207681b0ce58bc9a49afa181",
       "snapshotHead": "d9256d006e4fc283fd35249cac8bd4e855cc3d2e",
-      "note": "Working tree with the fifth group of closed displays. The comparison revision identifies the baseline."
+      "note": "The comparison revision includes all 256 displays from this group. For displays that were later refined, it shows the reviewed version of the model."
     },
     "refined": {
       "status": "local",
-      "comparisonRevision": "251873e7261d7b70e7c471f136f9bb2941397635",
+      "comparisonRevision": "ec15be1ab30948ce207681b0ce58bc9a49afa181",
       "snapshotHead": "251873e7261d7b70e7c471f136f9bb2941397635",
-      "note": "Second review of the remaining 236 displays on top of the first 20 approved shops. Earlier frames retain the original camera and image hashes."
+      "note": "The comparison revision includes the 236 refined displays and the 20 approved in the first review. Earlier frames retain their original cameras and hashes."
     }
   }
 }

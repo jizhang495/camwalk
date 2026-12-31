@@ -10,9 +10,9 @@
     },
     "after": {
       "status": "local",
-      "comparisonRevision": "ec15be1ab30948ce207681b0ce58bc9a49afa181",
+      "comparisonRevision": "0aa94ff2df4cd0b21eead89380d71263067f6eb0",
       "snapshotHead": "ec15be1ab30948ce207681b0ce58bc9a49afa181",
-      "note": "Sixth group of closed shop displays in the working tree. The comparison revision identifies the baseline."
+      "note": "The comparison revision includes the sixth group of 256 closed displays."
     }
   }
 }
