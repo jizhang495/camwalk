@@ -41,7 +41,10 @@ export default {
           'LR',
           {
             footway: 6.98,
-            each: { 0: { garden: 'privet', paint: '#686f68' }, 1: { garden: 'open', paint: '#e9e7df' } },
+            each: {
+              0: { garden: 'privet', paint: '#686f68', bins: false },
+              1: { garden: 'open', paint: '#e9e7df' },
+            },
           },
         ],
         [
