@@ -1,13 +1,15 @@
 {
+  "assessment": { "exterior": "detailed", "interior": "partial", "materials": "customised" },
   "frontages": [
     {
-      "name": "Stepped homes north of Norfolk Street, 4",
-      "address": "Norfolk Street, Cambridge",
-      "source": "https://www.openstreetmap.org/way/134385099",
-      "windows": "No photograph was found. The steps of the plan are mapped. The high front part and the long low roof follow the 2019 height survey."
+      "name": "Prime Barbers",
+      "address": "16 Norfolk Street, Cambridge CB1 2LF",
+      "source": "https://primebarberscambridge.co.uk/",
+      "windows": "The operator lists No. 16 and shows the shop after refurbishment at https://primebarberscambridge.co.uk/gallery/. The white sign, black door, two waiting chairs, three chrome barber chairs, wall mirrors and slatted rear wall follow that gallery. An April 2026 street photograph and https://www.openstreetmap.org/node/821010930 still show the earlier Harmony Hair name."
     }
   ],
   "issues": [
-    "Materials, colours, doors and all windows are estimates by the type of about 1980. The name describes the building and is not an address."
+    "The change to Prime Barbers & Salon was announced on 21 July 2026 (https://www.businesses10.com/GB/Cambridge/830687766963560/Harmony-hair-salon). The gallery photograph is undated. The shop depth, upper balcony and finishes are estimates. Prices, hours and temporary pavement signs are omitted.",
+    "The shop and adjoining flats remain closed in play. The covered walk passes between the doorway and the outer pier."
   ]
 }

@@ -1,13 +1,15 @@
 {
+  "assessment": { "exterior": "detailed", "interior": "partial", "materials": "customised" },
   "frontages": [
     {
-      "name": "Stepped homes north of Norfolk Street, 6",
-      "address": "Norfolk Street, Cambridge",
-      "source": "https://www.openstreetmap.org/way/134385101",
-      "windows": "No photograph was found. The steps of the plan are mapped. The high front part and the long low roof follow the 2019 height survey."
+      "name": "Norfolk Street Dental Surgery",
+      "address": "24 Norfolk Street, Cambridge CB1 2LF",
+      "source": "https://www.cqc.org.uk/location/1-27775916623",
+      "windows": "The Care Quality Commission recorded the current surgery at No. 24 on 20 October 2026. The NHS directory calls it Norfolk Street Dental Practice (https://www.nhs.uk/services/dentist/norfolk-street-dental-practice/X25981). The previous service’s December 2016 inspection describes a waiting and reception area (https://www.cqc.org.uk/location/1-229146414/inspection-summary)."
     }
   ],
   "issues": [
-    "Materials, colours, doors and all windows are estimates by the type of about 1980. The name describes the building and is not an address."
+    "The end pier, white-framed upper bays and pale lower window band are visible in an undated, partly obscured view at https://mynextdentist.co.uk/practice/norfolk-street-dental-practice. The sign, glazing divisions and reception layout are estimates. The 2016 report predates the current operator.",
+    "The open pavement ends at the east return. Clinical rooms are screened from the street. The surgery and flats remain closed in play."
   ]
 }

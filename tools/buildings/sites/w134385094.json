@@ -1,18 +1,17 @@
 {
-  "assessment": { "interior": "partial" },
+  "assessment": { "exterior": "detailed", "interior": "partial", "materials": "customised" },
   "frontages": [
     {
       "name": "The Blue Moon",
       "address": "2 Norfolk Street, Cambridge CB1 2LF",
-      "source": "https://www.varsity.co.uk/interviews/29758",
-      "windows": "The Norfolk Street and Staffordshire Street corner. The June 2025 Varsity interview and Amika Piplapure photograph document the venue. See also the March 2023 street view at https://www.geograph.org.uk/photo/7651141 and the flagged frontage at https://www.takedoggo.com/places/the-blue-moon/. Buff brick upper storey, dark blue pub front with broad lights, a long name board and a second name on the return."
+      "source": "https://www.geograph.org.uk/photo/8390123",
+      "windows": "The 21 August 2026 photograph shows bare brick on the projecting Norfolk Street gable, two high lamps, a dish and a separate hanging sign. The tall panel visible in March 2023 (https://www.geograph.org.uk/photo/7651141) was already gone by 9 April 2026 (https://www.geograph.org.uk/photo/8298170). The two gridded lights, lower white bay, three blue name boards on Staffordshire Street (https://www.geograph.org.uk/photo/7445862) and flags (https://www.takedoggo.com/places/the-blue-moon/) survive in the model."
     }
   ],
   "issues": [
-    "EA heights of 4.6 m and 7.5 m cover a long outline. The taller street range, lower rear pitch, storey split, door and opening positions, lamps and colours are estimated. The banners represent the photographed period. CAMRA confirms the address and records a temporary closure for redecoration as of 25 December 2026. The facade reflects the earlier photographs. https://camra.org.uk/pubs/blue-moon-cambridge-131216",
-    "The Blue Moon — The 2023 views place the two gridded windows beneath the asymmetric Norfolk Street gable and split the name across three Staffordshire Street bays. The banners reflect a separate view. The arrangement of the bars, clock, stage, instruments and lamps is estimated."
+    "The pub confirms Carmen’s Pizzas at https://cambridge.pub/blue-moon/. The change from Oscar’s was reported on 16 September 2026 (https://cambridgefoodies.me.uk/2026/09/16/farewell-oscars-hello-carmans-cambridges-newest-pizza-joint-the-blue-moon/). The side board is an unbranded estimate pending a clear photograph of that elevation.",
+    "The 2025 Varsity interview (https://www.varsity.co.uk/interviews/29758) and CAMRA (https://camra.org.uk/pubs/blue-moon-cambridge-131216) document the venue. CAMRA records a temporary closure for redecoration from 25 December 2026. The two bars, clock and stage remain visible through closed glazing. Their positions, equipment and lighting predate the refurbishment and are estimates.",
+    "EA heights of 4.6 m and 7.5 m cover a long outline. The taller street range, lower rear pitch, depth of the projecting bay, hanging sign angle, flag dates, paving limits, colours and chalk lettering are estimates."
   ],
-  "photoViews": [
-    "commons-168713007#shop-windows-06/the-blue-moon-370"
-  ]
+  "photoViews": ["commons-168713007#shop-windows-06/the-blue-moon-370"]
 }
