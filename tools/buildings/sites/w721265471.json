@@ -1,0 +1,24 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "16 Unwin Square",
+      "source": "https://www.rightmove.co.uk/house-prices/details/365c5a16-290a-4e52-95dd-a7cb4aa4e3e4",
+      "windows": "The southern white entrance and narrow light sit behind the edge of the cream projection. A row of upper windows continues over the change in wall finish."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency TL4060, 2022 composite, 1 m last returns. The section contains a high return above 10 m. Match the hip to the paired projection at No. 18."
+    }
+  ],
+  "issues": [
+    "The flush two-storey brick row missed the raised hip shared by the middle pair. Numbering follows the neighbouring photographs and mapped party walls. The low return and the join with the rear roof are approximate. Private access remains unchanged."
+  ]
+}

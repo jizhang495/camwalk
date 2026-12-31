@@ -1,0 +1,25 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "12 Unwin Square",
+      "address": "12 Unwin Square, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/93d17ac5-23f8-45fc-b48d-7fdb1b1cc926",
+      "windows": "The blue door, short square pier and horizontal timber apron are set against light stock brick. Above are two dark windows, a dormer with projecting white trim and solar panels."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency TL4060, 2022 composite, 1 m last returns. The ridge crosses the 1 m cells at approximately 9.3 m. Use the neighbouring sections for the eaves."
+    }
+  ],
+  "issues": [
+    "The old two-storey row lacked the attic windows, solar panels, dark frames and low garden walls. The rear and the returns of the dormer are approximate. Opening leaves and bins can move. Private access remains unchanged."
+  ]
+}

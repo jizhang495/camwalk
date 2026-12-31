@@ -1,0 +1,25 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "9 Unwin Square",
+      "address": "9 Unwin Square, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/a4f0313f-46a9-487c-ae30-5ad1a3b4e871",
+      "windows": "The first house beside the brick stair has its red door on the right, three vertically aligned lights, a moulded hood, a cedar panel between two windows, a flat-topped dormer and a short brick boundary."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency TL4060, 2022 composite, 1 m last returns. The sample nearest the stair includes the higher apartment roof. Follow the 9.2 m ridge away from the junction."
+    }
+  ],
+  "issues": [
+    "The old two-storey row lacked the attic windows, solar panels, dark frames and low garden walls. The position of the party line against the recessed white door and the rear window pattern are approximate. Private access remains unchanged."
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "13 Unwin Square",
+      "source": "https://www.rightmove.co.uk/house-prices/details/e009a099-f3cf-4f90-be5f-b3c128b26abd",
+      "windows": "The green door is to the left of the window. The first-floor apron and box dormer close the run between the red and blue doors and the central projection. The street lamp is visible on either side of the projection in the views at Nos. 7 and 15."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency TL4060, 2022 composite, 1 m last returns. The sampled ridge reaches 9.2 m, stepping up at No. 15."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/ef8c744d-1047-46fd-a7b2-cd5ea5f2d478",
+      "description": "Rightmove archive, No. 7. Second view of the adjacent bays and roof profile."
+    }
+  ],
+  "issues": [
+    "The old two-storey row lacked the attic windows, solar panels, dark frames and low garden walls. Numbering follows the neighbouring photographs and mapped party walls. The rear, exact lamp station and plant sizes are estimates. Private access remains unchanged."
+  ]
+}

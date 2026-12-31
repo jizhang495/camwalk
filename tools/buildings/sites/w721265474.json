@@ -1,0 +1,28 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "22 Unwin Square",
+      "source": "https://www.rightmove.co.uk/house-prices/details/365c5a16-290a-4e52-95dd-a7cb4aa4e3e4",
+      "windows": "No. 18 shows the change back to low eaves and full-height timber aprons at the north end of the green. The wider angle at No. 23 provides the facing row’s last dormer and hood arrangement."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency TL4060, 2022 composite, 1 m last returns. The section reaches 9.3 m, consistent with the lower pitch opposite."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/5cb0bbc9-cbef-4bca-9bf9-7ba1bd275456",
+      "description": "Rightmove archive, No. 23. Second view of the adjacent bays and roof profile."
+    }
+  ],
+  "issues": [
+    "The old two-storey row lacked the attic windows, solar panels, dark frames and low garden walls. Numbering follows the neighbouring photographs and mapped party walls. The entrance hand, blue door, upper openings and boundary lengths follow the analogous facing row. No direct close view of this doorway. Private access remains unchanged."
+  ]
+}

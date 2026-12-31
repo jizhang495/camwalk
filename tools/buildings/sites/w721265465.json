@@ -1,0 +1,24 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "21 Unwin Square",
+      "source": "https://www.rightmove.co.uk/house-prices/details/5cb0bbc9-cbef-4bca-9bf9-7ba1bd275456",
+      "windows": "The navy door and hood are on the left. The dark sash above the timber panel, a centred dormer and the wall in front of the planting bed occupy the final brick house before the timber end."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency TL4060, 2022 composite, 1 m last returns. Sections at the pitch change approach 9.3 m before rising at No. 23."
+    }
+  ],
+  "issues": [
+    "The old two-storey row lacked the attic windows, solar panels, dark frames and low garden walls. Numbering follows the neighbouring photographs and mapped party walls. The spacing of the remaining plants, pier lengths and rear openings are estimates. Private access remains unchanged."
+  ]
+}

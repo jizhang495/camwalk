@@ -1,0 +1,28 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "24 Unwin Square",
+      "source": "https://www.rightmove.co.uk/house-prices/details/5cb0bbc9-cbef-4bca-9bf9-7ba1bd275456",
+      "windows": "The facing terrace ends in a taller timber return beyond the two northern dormers. The first visible change in roof height in the east sections supports a comparable end form here."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency TL4060, 2022 composite, 1 m last returns. The last roof section rises to approximately 9.9 m at the turn."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/365c5a16-290a-4e52-95dd-a7cb4aa4e3e4",
+      "description": "Rightmove archive, No. 18. Second view of the adjacent bays and roof profile."
+    }
+  ],
+  "issues": [
+    "The two-storey brick model missed the higher eaves and the boarded corner. Numbering follows the neighbouring photographs and mapped party walls. The roof scale is better supported than the wall finish. Timber, window positions and red door here are inferred from the end opposite. Keep clear of w490876680. Private access remains unchanged."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Unwin Square, west store",
+      "source": "https://www.rightmove.co.uk/house-prices/details/b801fc89-c572-47c8-a2b0-08bf60eda242",
+      "windows": "The opposite apartment court has a low brick return with service doors and a dark hip. This outline is the corresponding structure against the west flats."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency TL4060, 2022 composite, 1 m last returns. The narrow profile reaches about 3.3 m above the ground and then drops at the footpath."
+    }
+  ],
+  "issues": [
+    "Keep the low hipped roof and its separation from the apartments. Replace the solid green doors with the paired pale service doors. The roof shape and doors follow the corresponding visible store across the green. There is no close photograph of this return. Private access remains unchanged."
+  ]
+}
