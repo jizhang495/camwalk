@@ -7,6 +7,59 @@ import type { StreetStudy } from '../streetStudies'
 // and EA composite heights. The pub has a lower return behind the bar.
 export default {
   blocks: [
+    // Alder Court. The long inner elevation and the short return are in
+    // Tylers' sale particulars. Two parallel ridges with a shallow valley
+    // show in the EA 1 m composite. High Street openings are estimated.
+    // https://media.onthemarket.com/properties/8088028/1300835543/document-0.pdf
+    [
+      'w62283318',
+      'courtFlats',
+      {
+        front: 4,
+        eaves: 7.96,
+        ridge: 10.57,
+        roof: 'gable',
+        ridges: 'along',
+        cover: 'slate:#686c72',
+        overhang: 0.21,
+        wall: 'gault:#cab489',
+        lintel: 'brick:#806457',
+        bands: [[2.59, 0.1, 'brick:#9c7359']],
+        sill: '#9b9390',
+        trim: '#e8e4de',
+        gutter: '#464442',
+        frame: '#efede7',
+        glazing: 'plain',
+        canopy: 'slab',
+        arch: false,
+        gablePosts: false,
+        door: '#e7e5de',
+        walls: {
+          0: ['WnWn'],
+          1: ['wWWw'],
+          2: ['w..w'],
+          3: ['ww'],
+          4: ['nwWwnnWwnW', 'nwWwnnWwnW', 'nwDwnnWwnW'],
+          5: ['.wnw.'],
+          6: ['wWwWnnWWnwWnw', 'wWwWnnWWnwWnw', 'wWwWnnWDnwWnw'],
+        },
+        gablets: [
+          [4, 0.25, 2.47, 0.84],
+          [4, 0.65, 2.51, 0.86],
+          [1, 0.38, 2.38, 0.78],
+        ],
+        sizes: { n: [0.73, 1.39, 1], w: [1.37, 1.42, 2], W: [1.93, 1.43, 3] },
+        finishes: { p: 'render:#e4dfd0' },
+        clad: { 4: ['......pp..', '......pp..', '..........'] },
+        bars: [
+          { at: [-9.12, 28.24, -0.08, 8.43] },
+          { at: [-9.14, 28.24, 8.29, 17.33], ridge: 10.96 },
+          { at: [-14.51, -0.52, -6.73, 4.96], roof: 'hip', ridge: 9.82 },
+          { at: [-14.54, -7.63, 3.84, 15.32], ridges: 'across', roof: 'hip', ridge: 9.79 },
+        ],
+        paths: false,
+      },
+    ],
     [
       'w131306510',
       'councilFlats',

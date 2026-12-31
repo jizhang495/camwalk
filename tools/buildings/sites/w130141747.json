@@ -1,0 +1,19 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "109 High Street",
+      "address": "109 High Street, Chesterton, Cambridge CB4 1NJ",
+      "source": "https://www.openstreetmap.org/way/130141747",
+      "windows": "The detached house stands well behind the main line of frontages. The address and orientation follow the survey. No direct entrance photograph was located."
+    }
+  ],
+  "issues": [
+    "The Environment Agency 1 m surface suggests a narrow ridge on the east side. Scattered higher returns on the west may include tree canopy. Roof junction, private entrance, windows and colours are estimates. The drive remains clear."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Alder Court",
+      "address": "Alder Court, Union Lane, Chesterton, Cambridge CB4 1GX",
+      "source": "https://media.onthemarket.com/properties/8088028/1300835543/document-0.pdf",
+      "windows": "The garden photograph in Tylers’ particulars shows three floors with white paired casements and narrower single lights. Small gables, pale brick, contrasting sills and a rendered bay face the court."
+    }
+  ],
+  "issues": [
+    "The gallery looks out from the private garden. The building has a return at High Street. The Environment Agency 1 m surface shows two long ridges with a valley at roughly 8 m and high points between 10 and 11 m.",
+    "Street-facing elevations, the oblique roof junctions and entrance locations are inferred. The garden and interior of the retirement flats remain private. The eastern wing is not part of Hill House."
+  ]
+}

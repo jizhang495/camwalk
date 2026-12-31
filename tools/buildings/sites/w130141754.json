@@ -1,0 +1,12 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The mapped apartments have two offset wings on the north side of High Street. No direct photograph has been confirmed for these flats. https://www.openstreetmap.org/way/130141754",
+    "The Environment Agency 1 m returns suggest eaves around 8 m and separate ridge heights of about 10 and 11 m. The roof ends, brick and tile colours, entrance position and window pattern are estimates. No tenant signage or public entrance is assumed."
+  ]
+}

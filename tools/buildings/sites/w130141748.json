@@ -1,0 +1,20 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "87–95 High Street",
+      "address": "87–95 High Street, Chesterton, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/1f431e14-378a-490f-87de-3f373365d8ca",
+      "windows": "Five canted bays under a common slate roof. Narrow red courses, pale lintels and paired doors break the gault frontage. The left pair has wider upper windows, including the painted house. The rightmost door is green in the sale photograph."
+    }
+  ],
+  "issues": [
+    "The other end of the row is visible in the undated photographs for Nos. 87 and 91. https://www.rightmove.co.uk/house-prices/details/3c178581-73f5-426f-b17f-4f83ce04a0ce https://www.rightmove.co.uk/house-prices/details/d48d204c-5185-4702-b1da-69c04709e2c0",
+    "The Environment Agency 1 m composite gives a continuous ridge near 7.1 m with lower returns. The rear elevations, individual boundaries, front planting and stack positions are approximate. All five houses remain closed."
+  ]
+}
