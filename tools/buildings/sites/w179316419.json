@@ -1,0 +1,23 @@
+{
+  "assessment": { "exterior": "detailed", "interior": "none", "materials": "customised" },
+  "frontages": [
+    {
+      "name": "Lacies Farm, roadside shed",
+      "address": "Coton Road, Grantchester",
+      "source": "https://www.geograph.org.uk/photo/8306521",
+      "windows": "No windows on the road side or east gable. Low, black overlapping timber boards, a red tiled roof and exposed gable verge immediately behind the bend."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Grantchester,_Coton_Road_and_Lacies_Farm_-_geograph.org.uk_-_8306521.jpg",
+      "photographer": "John Sutton",
+      "date": "2026-04-28",
+      "description": "The long side faces Coton Road and the timber rail meets the near gable. A mature crown is visible beyond the far end. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The approach originally showed a two-storey brick house with sashes on all sides. The 1 m Environment Agency roof returns and April 2026 photograph support a ridge just under 4 m high.",
+    "The mapped east end is skewed relative to the roof survey. The walls retain the mapped collision line. The unseen elevations and exact tile finish are estimates. No public access is shown."
+  ]
+}

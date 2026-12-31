@@ -1,0 +1,23 @@
+{
+  "assessment": { "exterior": "detailed", "interior": "none", "materials": "customised" },
+  "frontages": [
+    {
+      "name": "Lacies Farm, yard sheds",
+      "address": "Coton Road, Grantchester",
+      "source": "https://www.geograph.org.uk/photo/8306521",
+      "windows": "Weathered vertical boarding and a compact lamp above wide shaded bays. Pale concrete divides the lower openings. Two pitched roofs run away from the road, with a lower return behind the small roadside shed."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Grantchester,_Coton_Road_and_Lacies_Farm_-_geograph.org.uk_-_8306521.jpg",
+      "photographer": "John Sutton",
+      "date": "2026-04-28",
+      "description": "Looking northwest from Bridle Way towards the near gable, weathered roof, rail, gravel yard and line of young shrubs. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The original three-storey office frontage obscured the low roof line of the farm group. The two ridge positions and heights follow the 1 m Environment Agency roof survey.",
+    "The visible bays are modelled as shallow recesses with dark backing. This is a private working yard with no playable interior. The second gable, reverse faces, planting and rail length are estimates."
+  ]
+}
