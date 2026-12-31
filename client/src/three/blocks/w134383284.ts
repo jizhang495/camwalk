@@ -1,6 +1,6 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { coat, dim, flat, panel, shaded, type Point } from '../regional/homeFinish'
+import { coat, flat, panel, shaded, type Point } from '../regional/homeFinish'
 import {
   along,
   door,
@@ -8,7 +8,6 @@ import {
   lintel,
   onFront,
   opening,
-  pipe,
   ridge,
   sash,
   sill,
@@ -21,7 +20,7 @@ import {
 } from '../regional/gwydirParts'
 import { black, grimy, lead, slates, sooty, strip } from '../regional/norfolkWestParts'
 import { windowBox } from '../regional/mitreParts'
-import { clearPane } from './norfolkJoinery'
+import { domestic, downpipe } from './norfolkDomestic'
 import type { BuildingDetail } from './types'
 
 // 35–45 Norfolk Street. The 2024 view supersedes the matching buff
@@ -41,46 +40,9 @@ const shortEnd = 9.176,
   drain = 11.932,
   blueStart = 16.088
 
-// Private front windows have real reveals, a short lining, drawn fabric
-// at the sides and a closed backing. Nothing opens into a private house.
-function domestic(k: Kit, o: Opening, frame: string, blind = 0, lights = 1) {
-  const { x, w, low, top, deep } = o
-  const height = top - low,
-    y = (low + top) / 2,
-    z = -deep - 0.188
-  k.box(x, y, z, w, height, 0.021, '#39434b')
-  for (const side of [-1, 1]) {
-    k.box(x + (side * (w - 0.019)) / 2, y, z + 0.096, 0.019, height, 0.196, stone)
-    k.box(x, y + (side * (height - 0.021)) / 2, z + 0.096, w - 0.038, 0.021, 0.196, stone)
-    for (let i = 0; i < 3; i++) {
-      k.box(
-        x + side * (w / 2 - 0.035 - i * 0.047),
-        y,
-        z + 0.052 + (i % 2) * 0.032,
-        0.052,
-        height - 0.043,
-        0.033,
-        i % 2 ? '#a99c89' : '#d5c8b0'
-      )
-    }
-  }
-  if (blind) {
-    const h = height * blind
-    k.box(x, top - h / 2, z + 0.136, w - 0.046, h, 0.016, '#bdb6a9')
-    for (let i = 0; i < h / 0.1; i++)
-      k.box(x, top - 0.049 - 0.1 * i, z + 0.151, w - 0.044, 0.017, 0.014, '#e6e0d4')
-  }
-  sash(k, o, { frame, lights, glass: clearPane })
-  sill(k, o, dim(frame, 0.91), 0.074, 0.086, 0.119)
-}
 function leaf(k: Kit, o: Opening, paint: string, frame: string = white, glazed = false) {
   door(k, o, { frame, paint, kind: glazed ? 'glazed' : 'panels', step: stone })
   if (glazed) k.box(o.x, o.low + 0.824, 0.054 - o.deep, 0.243, 0.056, 0.019, 'metal:#ae9061')
-}
-function downpipe(k: Kit, x: number, eaves: number) {
-  pipe(k, x, 0.006, eaves - 0.114, 0.059, black, 0.039)
-  k.rod(x, eaves - 0.165, 0.054, x, eaves - 0.112, 0.202, 0.04, black, 7)
-  for (const y of [0.223, 2.467, 4.657]) k.box(x, y, 0.054, 0.136, 0.047, 0.096, '#323537')
 }
 function alarm(k: Kit, x: number, y: number, frame: string) {
   k.box(x, y, 0.064, 0.19, 0.306, 0.128, frame)
