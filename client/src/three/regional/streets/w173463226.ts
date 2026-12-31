@@ -1,3 +1,4 @@
+import type { HomeRow } from '../homeTypes'
 import type { StreetStudy } from '../streetStudies'
 
 // West side of Hinton Avenue, Cherry Hinton Road to Cavendish Avenue.
@@ -44,8 +45,277 @@ const pair = {
   flatBacks: true,
 } as const
 
+type HomeRowStyle = Omit<HomeRow, 'homes'>
+// East side. The 11 December 2019 EA survey resolves the short roofs, deeper
+// rear wings and the taller shared ridges towards the south. The marketing
+// photographs of 11, 17, 21 and 29 show four different treatments of the bays.
+// See the individual site records for dates, sources and estimated neighbours.
+// The 2025 infill between 5 and 11 is outside these mapped outlines.
+const east = {
+  ...verge,
+  type: 'stoneBayRow',
+  edge: 4,
+  outrigger: false,
+  wall: 'gault:#c7b28c',
+  cover: 'slate:#575961',
+  gutter: '#343335',
+  trim: '#e4dbca',
+  frame: '#efece4',
+  panes: [1, 1],
+  porch: 'round',
+  ring: 'render:#eee1cb',
+  imposts: '#e8ddca',
+  lintel: 'render:#e5d9c7',
+  door: 0.91,
+  doorStyle: 'panel',
+  stackWall: 'gault:#b69e79',
+  stackBand: 'brick:#a3573d',
+  stackRows: 1,
+  stackHigh: 1.03,
+  pots: 4,
+  potColour: '#a45e42',
+  garden: 'wall',
+  gardenWall: 'gault:#bea781',
+  drive: 'none',
+  paving: 'tiles',
+  screen: false,
+  flatBacks: true,
+} satisfies HomeRowStyle
+
+const red = {
+  ...east,
+  wall: 'brick:#a0533b',
+  stackWall: 'brick:#8e4e39',
+  stackBand: 'brick:#a65d40',
+  heads: [2.58, 5.46],
+  tall: [1.77, 1.54],
+  bay: { wide: 2.52, out: 0.69, base: 'brick:#99583e', paint: '#e9ddc5' },
+  band: 'render:#e5d7ba',
+  bandOn: 'front',
+  bandAt: [5.6],
+  bandHigh: 0.23,
+  dentil: 'brick:#93482e',
+  gables: [{ at: 0, shared: true, wide: 3.6, top: 8.21 }],
+  upperWindows: [
+    [0.18, 1.01, 1],
+    [0.66, 1.03, 1],
+  ],
+  rear: [5.12, 6.38, 'shed'],
+} satisfies HomeRowStyle
+
+const eastSide: HomeRow[] = [
+  // Detached hipped roofs nearest Cherry Hinton Road.
+  {
+    ...verge,
+    type: 'paleSemi',
+    edge: 6,
+    roof: 'hip',
+    eaves: 5.3,
+    ridge: 7.68,
+    depth: 7.61,
+    side: [2.64, 3.39, 'lean'],
+    rear: [2.69, 3.31, 'lean'],
+    wall: 'brick:#9d654a',
+    upper: 'render:#dfd6c6',
+    cover: 'plain:#775643',
+    porch: 'hood',
+    bay: false,
+    lower: [[0.69, 2.38, 3]],
+    upperWindows: [
+      [0.2, 1.43, 2],
+      [0.68, 2.25, 3],
+    ],
+    garden: 'privet',
+    drive: 'front',
+    homes: [
+      [
+        'w172667556',
+        'C',
+        {
+          lower: [
+            [0.21, 2.18, 3],
+            [0.78, 2.16, 3],
+          ],
+          paint: '#485542',
+        },
+      ],
+      [
+        'w172667468',
+        'L',
+        {
+          edge: 2,
+          depth: 6.45,
+          ridge: 7.38,
+          door: 1.9,
+          paint: '#5b5045',
+          wall: 'render:#e9e4d7',
+          stack: 'right',
+          drive: 'full',
+          paving: 'gravel',
+          garden: 'open',
+        },
+      ],
+    ],
+  },
+  // 11 and 13. Red courses return as a stepped diamond at the party wall.
+  {
+    ...east,
+    type: 'tallBayRow',
+    depth: 8.44,
+    eaves: 6.42,
+    ridge: 8.58,
+    rear: [5.22, 6.52, 'shed'],
+    heads: [2.76, 5.88],
+    tall: [1.98, 2.02],
+    bay: {
+      shape: 'canted',
+      storeys: 2,
+      top: 'hip',
+      wide: 3.19,
+      out: 0.76,
+      at: 0.61,
+      lights: 1,
+      base: 'gault:#cbbb9d',
+      apron: 'render:#ecdfce',
+      paint: '#efe3d3',
+      pier: 0.29,
+      moulded: true,
+    },
+    upperWindows: [],
+    keystone: true,
+    band: 'brick:#b15437',
+    bandHigh: 0.084,
+    bandOn: 'front',
+    bandAt: [0.76, 2.35, 3.56, 4.58, 5.87],
+    dentil: 'brick:#ab5436',
+    cogged: 'eaves',
+    paving: 'gravel',
+    divider: 'fence',
+    dividerHigh: 1.1,
+    homes: [
+      ['w172667579', 'R', { paint: '#81969d', garden: 'open', drive: 'full', loft: ['box'] }],
+      [
+        'w173450849',
+        'L',
+        { edge: 2, paint: '#423431', garden: 'hedge', doorStyle: 'stained', loft: ['lights'] },
+      ],
+    ],
+  },
+  // 15 and 17. Pale painted fronts, low pierced parapets and paired narrow sashes.
+  {
+    ...east,
+    depth: 6.94,
+    eaves: 5.82,
+    ridge: 7.96,
+    ridgeAt: 3.05,
+    rear: [5.17, 6.4, 'shed'],
+    coat: 'painted:#edeae2',
+    cover: 'pantile:#895641',
+    crest: '#985c3c',
+    dentil: 'painted:#eee9db',
+    cogged: 'eaves',
+    heads: [2.51, 5.33],
+    tall: [1.76, 1.53],
+    bay: { wide: 2.77, out: 0.77, at: 0.63, top: 'battlement', paint: '#f0ede4' },
+    upperWindows: [
+      [0.19, 0.93, 1],
+      [0.54, 0.56, 1],
+      [0.72, 0.56, 1],
+    ],
+    divider: 'rail',
+    railFoot: 0.06,
+    homes: [
+      ['w172667536', 'R', { paint: '#486274' }],
+      ['w173450850', 'L', { paint: '#546f7e', screen: true }],
+    ],
+  },
+  // 19 and 21. Full brick square bays under separate pointed gables.
+  {
+    ...east,
+    type: 'tallBayRow',
+    depth: 7.56,
+    eaves: 6.15,
+    ridge: 8.23,
+    rear: [5.32, 6.46, 'shed'],
+    crest: '#9b5942',
+    crested: true,
+    finial: '#985338',
+    trim: '#49474a',
+    dentil: 'gault:#b7a17d',
+    heads: [2.64, 5.57],
+    tall: [1.81, 1.69],
+    bay: {
+      shape: 'square',
+      storeys: 2,
+      top: 'flat',
+      wide: 2.99,
+      out: 1.24,
+      at: 0.639,
+      lights: 2,
+      pier: 0.32,
+      base: 'gault:#c0ad84',
+      brick: 'gault:#c6b58f',
+      apron: 'gault:#c6b58f',
+      paint: '#e9decb',
+    },
+    gables: [{ wide: 3.04, out: 1.24, top: 8.16, low: 5.87 }],
+    upperWindows: [[0.165, 0.72, 1]],
+    porch: 'none',
+    door: 0.83,
+    doorStyle: 'tall',
+    garden: 'rail',
+    railFoot: 0.07,
+    divider: 'rail',
+    paving: 'gravel',
+    homes: [
+      ['w172667467', 'R', { paint: '#21332c', lintel: 'render:#d5bd93' }],
+      ['w173450846', 'L', { paint: '#eae7de', screen: true }],
+    ],
+  },
+  // The three red pairs. The outer part of No 23 and the near flank
+  // of No 31 are visible beyond the photographed pairs. Backs estimated.
+  {
+    ...red,
+    depth: 7.4,
+    eaves: 6.08,
+    ridge: 8.34,
+    rear: [
+      [5.12, [5.16, 6.34, 'shed']],
+      [5, [2.5, 3.05, 'lean']],
+    ],
+    homes: [
+      ['w172667482', 'R', { paint: '#294867', loft: ['lights'], garden: 'hedge' }],
+      ['w173450851', 'L', { paint: '#3b4c53', garden: 'wall', drive: 'front', paving: 'gravel' }],
+    ],
+  },
+  {
+    ...red,
+    edge: 2,
+    depth: 7.53,
+    eaves: 6.14,
+    ridge: 8.33,
+    divider: 'hedge',
+    garden: 'hedge',
+    homes: [
+      ['w172667543', 'R', { paint: '#743e29' }],
+      ['w173450845', 'L', { paint: '#a75229' }],
+    ],
+  },
+  {
+    ...red,
+    depth: 7.59,
+    eaves: 6.05,
+    ridge: 8.25,
+    homes: [
+      ['w172667521', 'R', { paint: '#344c44', garden: 'privet', drive: 'front' }],
+      ['w173450844', 'L', { paint: '#64332e', wall: 'brick:#8e503d', garden: 'open' }],
+    ],
+  },
+]
+
 export default {
   homes: [
+    ...eastSide,
     // A taller roof just behind the corner, with a broad front and short
     // return to Cherry Hinton Road. Keep the north end clear of the junction.
     {

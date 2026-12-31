@@ -1,0 +1,25 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "29 Hinton Avenue",
+      "source": "https://www.rightmove.co.uk/house-prices/details/fbcfbfc7-a905-4ea8-a854-3608693d5c0a",
+      "windows": "Varnished door with a fanlight, pale bay mouldings and a red gable over the party wall."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/6a0ce0848/123533423/6a0ce084838eadc75cc1086da9dc5ae8.jpg",
+      "description": "Rightmove archive at No 29. Red brick, a gable spanning two entrances, cream arches and two shallow canted bays."
+    }
+  ],
+  "issues": [
+    "The new shared slate roof follows the 2019 ridge above the previous generic shell. The shallow bay stands under the sash of the first floor.",
+    "The garden birch follows a 7 m return on the 2019 surface. Species, lower planting and section of the rear wing are estimated. The private entrance remains closed."
+  ]
+}

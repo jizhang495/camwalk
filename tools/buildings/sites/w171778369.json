@@ -1,0 +1,25 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "284 Cherry Hinton Road",
+      "source": "https://democracy.cambridge.gov.uk/documents/s63412/22-05304-FUL%20286%20Cherry%20Hinton%20Road.pdf",
+      "windows": "Pale gable, tiled roof and brick chimney to the west of the photographed house."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/9892326/1357210555/image-0-1024x1024.jpg",
+      "description": "Sales view from the garden of No 286, with the garage and the west return of Falconhurst on the left, and part of No 284 on the right."
+    }
+  ],
+  "issues": [
+    "The estimated front follows the two-step footprint and the neighbouring sales view. The survey supports a roof around 7.6 m, below the ridge of No 286.",
+    "Only the eastern side is directly visible. Window pattern, bay, entrance and fence are inferred. The private entrance remains closed."
+  ]
+}

@@ -312,6 +312,13 @@ test('The three western plots and their gardens are inside the walk and The Gabl
   }
 })
 
+test('The Lichfield Road view has a canted east bay and a flush western gable', () => {
+  const { front } = raised(lichfieldEnd, 3, 4)
+  assert.ok(front(2.66, 3.8) > 0.7)
+  assert.ok(Math.abs(front(10.07, 3.8)) < 0.1)
+  assert.ok(Math.abs(front(10.07, 7.14)) < 0.15)
+})
+
 test('Garden gaps and the veranda stay open around solid walls, posts, bays and trees', () => {
   const cases: [Scenery, number, number, Vec2[], Vec2[]][] = [
     [
@@ -364,6 +371,7 @@ test('Garden gaps and the veranda stay open around solid walls, posts, bays and 
       ],
       [
         [12.44, 4.42],
+        [10.07, 0.69],
         [6.4, 1.49],
       ],
     ],

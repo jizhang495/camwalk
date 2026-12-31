@@ -9,13 +9,15 @@ import type { Plane } from './homePlan'
 import { alongEdge } from './homeRoof'
 import { barge, crest, door, eaves, house, roof, stack, wall, type House } from './perneHouses'
 import type { Scenery } from './scenery'
-import { endBays, endHedge, endShrubs, endPosts } from './places/plans/perneRoundabout'
+import { endBay, endHedge, endShrubs, endPosts } from './places/plans/perneRoundabout'
 
 // Looking south down Lichfield Road across Cherry Hinton Road.
 // John Sutton, 28 August 2025, https://www.geograph.org.uk/photo/8136031
-// The hedge hides most of the ground floor. The western bay is partly
-// hidden by a birch. Its divisions follow the eastern one. No address or
-// occupier is assumed.
+// The west end is hidden by a birch in 2025. Two clearer angles show a flush
+// pair of lights below a short cross gable, a stone tablet, and red brick
+// courses continuing round the corner. See the evidence for w171778347.
+// https://cms.capturingcambridge.org/wp-content/uploads/2016/08/QE607.jpg
+// https://www.onthemarket.com/details/9892326/
 // The gault and pointing read as one muted field around the red bands.
 const stock = coat('gault:#ada594:#9a9284:0.54')
 const red = coat('brick:#87594b:#77574c:0.61')
@@ -42,7 +44,25 @@ function shell(h: House) {
   const entry: Hole = { kind: 'door', x: centre, w: 1.13, low: 0.09, top: 2.52, deep: 0.16, lights: 0 }
   const band = (y: number) =>
     y < 0.45 || (y > 3.33 && y < 3.48) || (y > 4.14 && y < 4.31) || (y > 6.34 && y < 6.48) ? red : stock
-  wall(h, a, b, slopes, band, [entry, landing])
+  const west = b[0] - 2.74
+  const pair: Hole[] = [
+    { kind: 'window', x: west, w: 2.12, low: 1.24, top: 3.13, deep: 0.13, lights: 2 },
+    { kind: 'window', x: west, w: 2.12, low: 4.32, top: 6.14, deep: 0.13, lights: 2 },
+  ]
+  wall(h, a, b, slopes, band, [entry, landing, ...pair])
+  for (const { x, w, low, top, deep } of pair) {
+    const y = (top + low) / 2
+    for (const sign of [-1, 1]) {
+      sashWindow(k, x + sign * 0.57, y, -deep, 0.98, top - low, 1, frame)
+      const jamb = x + sign * (w / 2 + 0.107)
+      panel(k, jamb - 0.107, jamb + 0.107, low, top, 0.018, red)
+    }
+    k.box(x, y, -0.046, 0.16, top - low, 0.261, sill)
+    k.box(x, low - 0.04, 0, w + 0.2, 0.093, 0.32, sill)
+    k.box(x, top + 0.124, 0, w + 0.4, 0.25, 0.3, sill)
+  }
+  lozenge(k, west)
+  westGable(k, west)
   sashWindow(
     k,
     centre,
@@ -65,12 +85,35 @@ function shell(h: House) {
     panel(k, x - 0.095, x + 0.095, 4.3, 6.1, 0.017, red)
     k.cyl(centre + sign * (centre - 0.15), 3.29, 0.089, 0.05, 0.05, 6.85, iron, 7)
   }
-  panel(k, centre - 0.71, centre + 0.71, 6.07, 6.29, 0.018, red)
+  k.box(centre, 6.18, 0, 1.34, 0.22, 0.27, sill)
 
   // Follow the surveyed return rather than extending the long back wall
   // over the recess. The rear openings and roof of the short wing are estimates.
+  const side: Hole[] = [
+    { kind: 'window', x: 1.86, w: 1, low: 4.32, top: 6.13, deep: 0.14, lights: 1 },
+    { kind: 'window', x: 6, w: 0.8, low: 4.62, top: 5.97, deep: 0.14, lights: 1 },
+  ]
+  wall(h, b, c, slopes, band, side)
+  alongEdge(k, b, c, () => {
+    for (const { x, w, low, top, deep } of side) {
+      sashWindow(k, x, (top + low) / 2, -deep, w, top - low, 1, frame)
+      k.box(x, low - 0.04, 0, w + 0.17, 0.095, 0.33, sill)
+      k.box(x, top + 0.1, 0, w + 0.29, 0.2, 0.29, sill)
+    }
+    // The brickwork steps out into the buff wall at each string course.
+    for (const [low, high] of [
+      [0.45, 3.33],
+      [3.48, 4.14],
+      [4.31, 6.34],
+    ]) {
+      const rows = Math.round((high - low) / 0.17)
+      for (let i = 0; i < rows; i++) {
+        const d = (high - low) / rows
+        panel(k, 0, 0.21 + Math.abs((i % 8) - 4) * 0.075, low + i * d, low + (i + 1) * d, 0.013, red)
+      }
+    }
+  })
   for (const [p, q] of [
-    [b, c],
     [c, d],
     [d, e],
     [e, f],
@@ -111,13 +154,60 @@ function shell(h: House) {
     6.68
   )
   crest(k, [l, 8.7, ridge], [r, 8.7, ridge], iron, 0.085)
-  eaves(k, [l, -0.25], [r, -0.25], 6.9 - pitch * 0.25, 0.25, '#5a473b', iron)
+  for (const [x0, x1] of [
+    [l, west - 1.43],
+    [west + 1.43, r],
+  ])
+    eaves(k, [x0, -0.25], [x1, -0.25], 6.9 - pitch * 0.25, 0.25, '#5a473b', iron)
   eaves(k, [5, back], [l, back], 8.7 - pitch * (back - ridge), 0.22, '#5a473b', iron)
   eaves(k, [r, end], [5, end], 8.7 - pitch * (end - ridge), 0.22, '#5a473b', iron)
   barge(k, [r, -0.25], [r, end], slopes, 0.14, iron)
   barge(k, [l, back], [l, -0.25], slopes, 0.14, iron)
   for (const x of [0.5, b[0] - 0.55])
     stack(k, [x, ridge], [0.62, 1.09], [8.16, 10.02], 'gault:#ad9981', { rows: 1, each: 3 })
+}
+
+// A little slate cross roof rising out of the main slope. Its face is
+// flush with the wall below, clear of the ground beside the porch.
+function westGable(k: Kit, x: number) {
+  const half = 1.46,
+    top = 8.27,
+    lip = 6.76
+  const slope = (top - lip) / half
+  const planes: Plane[] = [
+    [slope, 0, top],
+    [-slope, 0, top],
+  ]
+  k.at(x, 0, 0, 0, () => {
+    const front: Vec2[] = [
+      [-half, lip],
+      [half, lip],
+      [0, top],
+    ]
+    face(
+      k,
+      front.map(([u, y]) => [u, y, 0.036]),
+      stock,
+      front
+    )
+    const extent = (top - 6.9) / pitch
+    roof(
+      k,
+      planes,
+      [
+        [-half, -0.32],
+        [half, -0.32],
+        [half, extent],
+        [-half, extent],
+      ],
+      slate,
+      lip
+    )
+    crest(k, [0, top, -0.32], [0, top, extent], '#904f36', 0.071)
+    barge(k, [-half, -0.32], [half, -0.32], planes, 0.125, '#693728')
+    k.box(0, 7.265, 0.061, 0.49, 0.57, 0.08, sill)
+    k.cyl(0, top + 0.09, 0.28, 0.024, 0.06, 0.32, '#884331', 7)
+  })
 }
 
 // A red brick lozenge with a small buff centre below each upper sash.
@@ -251,7 +341,7 @@ export const lichfieldEnd: Scenery = {
   paint(k, b) {
     house(k, b, 3, 4, (h) => {
       shell(h)
-      for (const x of endBays) bay(h, x)
+      bay(h, endBay)
       porch(h)
       if (k.scope !== 'district') return
       // The 2.1 m clipped hedge stands back from the south pavement.

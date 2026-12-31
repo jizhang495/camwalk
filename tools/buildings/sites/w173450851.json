@@ -1,0 +1,22 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/3c853a293/100448168/3c853a29347c31160ea2d56567bc27ef.jpg",
+      "description": "Rightmove archive at No 21. Projecting gables, square bays, dark and pale doors and the red pair to the south."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/6a0ce0848/123533423/6a0ce084838eadc75cc1086da9dc5ae8.jpg",
+      "description": "Rightmove archive at No 29. Red brick, a gable spanning two entrances, cream arches and two shallow canted bays."
+    }
+  ],
+  "issues": [
+    "The EA surface rises to roughly 8.3 m and the rear outline continues 10 m behind the short main roof. A shared ridge replaces the separate generic roofs.",
+    "No direct view of the southern half was found. The colour follows its attached neighbour and the entrance, gable and bay are inferred from the next pair. The private entrance remains closed."
+  ]
+}

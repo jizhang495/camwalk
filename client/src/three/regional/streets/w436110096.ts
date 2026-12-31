@@ -206,6 +206,172 @@ export default {
     [3, -1, 41, 'lamp'],
   ],
   homes: [
+    // Hinton Avenue return through 286. Measured from the 11 December
+    // 2019 EA surface. The two corner plots share one roof and the short
+    // room behind them steps down. Their openings are estimates.
+    {
+      ...south,
+      type: 'gaultBay',
+      depth: 9.1,
+      roof: 'gable',
+      eaves: 6,
+      ridge: 8.95,
+      ridgeAt: 5.52,
+      wall: 'gault:#bca683',
+      cover: 'slate:#56585a',
+      trim: '#dcd4c8',
+      gutter: '#383636',
+      frame: '#eee9e1',
+      stackWall: 'gault:#af9974',
+      doorStyle: 'half',
+      garden: 'privet',
+      drive: 'none',
+      homes: [
+        [
+          'w171778366',
+          'R',
+          {
+            edge: 3,
+            side: [5.6, 7.57, 'gable'],
+            rear: [5.4, 6.96, 'lean'],
+            paint: '#4a4c3b',
+            bay: false,
+            lower: [[0.69, 1.66, 2]],
+            upperWindows: [
+              [0.19, 0.85, 1],
+              [0.69, 1.56, 2],
+            ],
+          },
+        ],
+        [
+          'w176980021',
+          'L',
+          {
+            edge: 1,
+            bay: { wide: 2.73, out: 0.7, top: 'hip' },
+            upperWindows: [
+              [0.18, 0.81, 1],
+              [0.67, 1.55, 2],
+            ],
+            paint: '#29474b',
+            walls: {
+              right: {
+                upper: [
+                  [0.33, 0.86, 1],
+                  [0.7, 0.86, 1],
+                ],
+              },
+            },
+          },
+        ],
+      ],
+    },
+    {
+      type: 'infill',
+      edge: 2,
+      eaves: 5.37,
+      ridge: 6.9,
+      roof: 'gable',
+      wall: 'gault:#baa582',
+      cover: 'slate:#5c5d60',
+      lower: [[0.56, 1.32, 2]],
+      upperWindows: [[0.56, 1.19, 2]],
+      doorStyle: 'none',
+      stack: 'none',
+      garden: 'none',
+      drive: 'none',
+      homes: [['w176980023']],
+    },
+    // The last photographed house at 286. See the site record for the
+    // replacement proposal. The same view shows the pale side of 284.
+    // https://www.onthemarket.com/details/9892326/
+    {
+      ...south,
+      type: 'tallBaySemi',
+      edge: [1, 3],
+      roof: 'hip',
+      depth: 8.34,
+      eaves: 5.64,
+      ridge: 8.47,
+      ridgeAt: 5.28,
+      wall: 'dash:#e7e5db',
+      plinth: 'brick:#bd7d44',
+      quoins: false,
+      cover: 'plain:#675147',
+      crest: '#69534b',
+      gutter: '#413c36',
+      trim: '#39312c',
+      stackWall: 'brick:#94573f',
+      stack: 'right',
+      pots: 2,
+      glazing: 'top',
+      heads: [2.43, 5.36],
+      tall: [1.52, 1.29],
+      front: {
+        eaves: 5.59,
+        ridge: 7.41,
+        roof: 'gable',
+        timber: '#3a2b27',
+        walls: blank,
+      },
+      // The bay passes through the gabled part which stands 1.47 m forward.
+      bay: { at: 0.698, wide: 2.98, out: 2.04, lights: 2, base: roughcast, apron: roughcast },
+      lower: [],
+      upperWindows: [[0.195, 1.41, 2]],
+      door: 1.72,
+      doorStyle: 'half',
+      porch: 'arch',
+      porchSize: [1.97, 0.42],
+      ring: 'brick:#bc7d44',
+      keystone: true,
+      paint: '#668d79',
+      garden: 'hedge',
+      drive: 'side',
+      paving: 'concrete',
+      leaves: '#63653a',
+      homes: [
+        [
+          'w171778352',
+          'R',
+          {
+            // The white garage at the east boundary is visible behind the hedge.
+            add: [
+              {
+                at: [-5.46, -2.69, 0.48, 8.1],
+                wing: { eaves: 2.56, garage: true, paint: '#e6e6df', wall: 'brick:#855346', trim: '#52443d' },
+              },
+            ],
+            // A narrow path leads straight to the green door. The garage
+            // drive is on the other side of the hedge.
+            garden: 'open',
+            drive: 'none',
+            fences: [
+              ['hedge', [-2.21, -5.971], [5.398, -5.971], 0.83],
+              ['hedge', [4.312, -2.141], [4.312, -5.355], 1.74],
+            ],
+          },
+        ],
+        [
+          'w171778369',
+          'R',
+          {
+            depth: 7.98,
+            eaves: 5.36,
+            ridge: 7.58,
+            ridgeAt: 4.86,
+            stack: 'left',
+            front: { eaves: 5.28, ridge: 7.19, roof: 'gable', walls: blank },
+            bay: { at: 0.655, out: 2.31 },
+            upperWindows: [[0.16, 1.03, 2]],
+            door: 1.16,
+            porch: 'hood',
+            paint: '#5d5a4c',
+            garden: 'fence',
+            drive: 'front',
+          },
+        ],
+      ],
+    },
     {
       type: 'rowOfFour',
       road: 'w436110096',

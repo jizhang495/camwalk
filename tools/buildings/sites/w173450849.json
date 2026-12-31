@@ -1,0 +1,29 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "13 Hinton Avenue",
+      "source": "https://democracy.cambridge.gov.uk/documents/s59083/2200197FUL%20-%20report.pdf",
+      "windows": "Dark entrance and pale two-storey canted bay to the right of the red diamond."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.bluesproperty.com/assets/files/downloads/project/Hinton-Avenue_1342023.pdf#page=1",
+      "description": "Hinton Avenue sales brochure prepared in March 2023. The cover shows Nos 11 and 13 with the white pair beyond."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/0f35e7766/86085690/0f35e77668783e46cedbca840f714431.jpg",
+      "description": "Rightmove archive at No 17. White painted brick, parapet bays, paired blue entrances and a warm pantiled roof."
+    }
+  ],
+  "issues": [
+    "The separate hipped roof and flat wall have been replaced with the common ridge, sash bay and brick detailing visible from both ends of the pair.",
+    "The hedge height, roof lights and rear rooms are estimated. The private entrance remains closed."
+  ]
+}

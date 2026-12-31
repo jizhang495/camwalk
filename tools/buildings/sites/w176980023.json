@@ -1,0 +1,18 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/9892326/1357210555/image-0-1024x1024.jpg",
+      "description": "Sales view from the garden of No 286, with the garage and the west return of Falconhurst on the left, and part of No 284 on the right."
+    }
+  ],
+  "issues": [
+    "A short, lower wing faces Hinton Avenue behind the corner house. The 2019 roof sample reaches about 6.9 m here. A frontage of its own on Cherry Hinton Road is unlikely.",
+    "The reference supplies street context only. The few lights on this return are estimates. No extra entrance or accessible room is inferred."
+  ]
+}

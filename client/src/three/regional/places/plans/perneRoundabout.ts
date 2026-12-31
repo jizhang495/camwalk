@@ -223,17 +223,20 @@ export const endShrubs = [
   [-1.41, 1.65, 3.21, '#698c49'],
   [-3.54, 3.22, 3.8, '#566f3d'],
 ] as const
-export const endBays = [2.66, end.width - 2.66]
+export const endBay = 2.66
 export const endPosts = [-1.289, 1.289]
 wall('end-hedge', end.at, endHedge, 1.21, 2.16)
 endShrubs.forEach(([x, z, h], i) => box('end-bush-' + i, end.at, x, z, 2.33, 2.33, h))
-endBays.forEach((x, i) =>
-  solids.push([
-    'end-bay-' + i,
-    [end.at(x - 1.43, 0), end.at(x + 1.43, 0), end.at(x + 0.68, 0.78), end.at(x - 0.68, 0.78)],
-    6.66,
-  ])
-)
+solids.push([
+  'end-bay-0',
+  [
+    end.at(endBay - 1.43, 0),
+    end.at(endBay + 1.43, 0),
+    end.at(endBay + 0.68, 0.78),
+    end.at(endBay - 0.68, 0.78),
+  ],
+  6.66,
+])
 endPosts.forEach((x, i) => box('porch-' + i, end.at, end.width / 2 + x, 1.49, 0.108, 0.137, 2.92))
 
 export default { bounds: [2378, 1889, 2427, 1934], walls, solids } satisfies PlacePlan

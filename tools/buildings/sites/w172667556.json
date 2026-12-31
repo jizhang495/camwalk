@@ -1,0 +1,20 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/8190926",
+      "photographer": "John Sutton",
+      "date": "2025-11-10",
+      "description": "Hinton Avenue changing. The 2025 construction is later than the mapped garden gap and the height survey."
+    }
+  ],
+  "issues": [
+    "The 2019 Environment Agency surface supports a detached roof just below 7.7 m with a stepped extension to the south. The old generic mass omitted this change of level.",
+    "No direct elevation was identified. The openings and finish are estimates from the mixed street described in https://democracy.cambridge.gov.uk/documents/s63911/23-02094-FUL%20-%205%20Hinton%20Avenue.pdf. The dated view is context only. The private entrance remains closed."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/6a0ce0848/123533423/6a0ce084838eadc75cc1086da9dc5ae8.jpg",
+      "description": "Rightmove archive at No 29. Red brick, a gable spanning two entrances, cream arches and two shallow canted bays."
+    }
+  ],
+  "issues": [
+    "The north flank appears beside No 29. The survey resolves an 8.2 m ridge, about 7.7 m of main roof and a deeper rear wing.",
+    "The red face, shared entrance gable and canted low bay follow the adjacent pair. No direct frontal view was available. The private entrance remains closed."
+  ]
+}

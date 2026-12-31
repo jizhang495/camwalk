@@ -1,0 +1,25 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "21 Hinton Avenue",
+      "source": "https://www.rightmove.co.uk/house-prices/details/f4c9f000-79c8-4579-b599-29ca10da9aa1",
+      "windows": "Cream door and stone heads across a tall square bay beneath a crested gable."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/3c853a293/100448168/3c853a29347c31160ea2d56567bc27ef.jpg",
+      "description": "Rightmove archive at No 21. Projecting gables, square bays, dark and pale doors and the red pair to the south."
+    }
+  ],
+  "issues": [
+    "The matched view showed an uninterrupted flat wall and a shallow hip before the change. The model uses the 2019 ridge height and the projecting bay seen from the west.",
+    "The iron gate, shrubs, side passage and rear extension are approximations. No name board is assumed current. The private entrance remains closed."
+  ]
+}
