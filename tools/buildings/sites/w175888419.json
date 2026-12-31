@@ -1,0 +1,16 @@
+{
+  "assessment": { "exterior": "detailed", "interior": "none", "materials": "customised" },
+  "frontages": [
+    {
+      "name": "111 Barton Road",
+      "address": "111 Barton Road, Cambridge",
+      "source": "https://www.greatercambridgeplanning.org/media/sglbrhgx/suburbs-and-approaches-barton-road.pdf#page=20",
+      "windows": "The council describes this house as a more neo-Georgian counterpart of the hipped no. 112. The central hood and five bays of painted sashes interpret that description."
+    }
+  ],
+  "issues": [
+    "The earlier red brick and main hip were useful. The extra storey on the eastern wing obscured the lower garage. EA profiles place the main ridge around 8.3 m and the flat roof beside it below 3 m.",
+    "No clear current photograph of this house was found. The window rhythm, garage door, chimney positions, finish and two separate paths remain estimates. The rear projection follows the mapped footprint. Access remains private."
+  ],
+  "lastVerified": "2026-12-31"
+}

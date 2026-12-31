@@ -1,0 +1,16 @@
+{
+  "assessment": { "exterior": "detailed", "interior": "none", "materials": "customised" },
+  "frontages": [
+    {
+      "name": "97 Barton Road",
+      "address": "97 Barton Road, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s37355/160837FUL%20-%2095%20Barton%20Road.pdf",
+      "windows": "Sections 8.21–27 of the report on the adjoining plot describe the two kitchen windows, glazed door and two upper windows on the east side of this two-storey house."
+    }
+  ],
+  "issues": [
+    "The earlier two-storey model carried both floors over the entire east projection. The EA 1 m returns fall towards the road from a main ridge near 8 m to a low front edge. The 2026 Bidwells site plan for no. 107 also shows a finger towards the street.",
+    "The garage use, precise slope and window positions, brick and roughcast finish, and path alignment are estimates. No unobstructed current photograph of this frontage was found. Bedrooms remain private."
+  ],
+  "lastVerified": "2026-12-31"
+}

@@ -1,0 +1,22 @@
+{
+  "assessment": { "exterior": "detailed", "interior": "none", "materials": "customised" },
+  "frontages": [
+    {
+      "name": "109 Barton Road",
+      "address": "109 Barton Road, Cambridge",
+      "source": "https://www.greatercambridgeplanning.org/media/gzmdolnk/south-newnham-street-appraisal-area-b.pdf#page=9",
+      "windows": "The appraisal describes the extension on the left and the new gravel drive. Pale walls, white joinery, a low hip over the eastern addition and brown tiles appear in the neighbouring property's aerial photograph."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/19589601/",
+      "description": "No. 109 appears at the right edge of Picture 02 in the 2026 Bidwells listing of no. 107. A tree hides the middle of the front. The plan shows the altered outline."
+    }
+  ],
+  "issues": [
+    "The earlier model had the general scale and hip but a flush red facade and an open lawn. Use the EA range of 5.7 to 8.2 m for the older volume. The extension and rear projection follow the newer references.",
+    "The entrance treatment, exact extent of the additions, number of casements and planting behind the car spaces are estimates. Access remains private."
+  ],
+  "lastVerified": "2026-12-31"
+}

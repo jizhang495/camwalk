@@ -1,0 +1,22 @@
+{
+  "assessment": { "exterior": "detailed", "interior": "none", "materials": "customised" },
+  "frontages": [
+    {
+      "name": "107 Barton Road",
+      "address": "107 Barton Road, Cambridge",
+      "source": "https://www.onthemarket.com/details/19589601/",
+      "windows": "Red brick and a hipped tiled roof between two broad stacks. The east garage door, flat hood, pairs of narrow openings and lower pair of landing lights break the rhythm of the pale metal casements."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/19589601/",
+      "description": "Bidwells, Cambridge, 2026 sale listing. Picture 05 faces the main elevation from the western arm of the drive. Picture 02 shows the hip, hedges, mature tree and adjoining white house. Exposure dates unknown."
+    }
+  ],
+  "issues": [
+    "The former model had a useful two-storey silhouette but repeated sashes, dark stock brick and no garage or approach. The 1 m EA survey gives a ridge around 8.6 m. The photograph places the gutter a little below the fitted 6.4 m lower limit.",
+    "The exact metal glazing pattern, canopy supports, rear projection and position of the tree stem are estimates. Both arms of the gravel drive stay open to the private threshold. No access to the house or flat."
+  ],
+  "lastVerified": "2026-12-31"
+}

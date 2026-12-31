@@ -1,0 +1,20 @@
+{
+  "assessment": { "exterior": "detailed", "interior": "none", "materials": "customised" },
+  "frontages": [
+    {
+      "name": "99 Barton Road",
+      "address": "99 Barton Road, Cambridge",
+      "source": "https://www.onthemarket.com/details/19589601/",
+      "windows": "The site plan in Bidwells' 2026 listing of no. 107 shows both short wings of no. 99 projecting towards the lake. Brick and a pitched roof are consistent with the energy survey."
+    },
+    {
+      "name": "99 Barton Road, energy survey",
+      "source": "https://www.homegrade.co.uk/grade/cb3-9ll/99-barton-road"
+    }
+  ],
+  "issues": [
+    "The original single-storey red frontage was plausible. Its hipped roof was too low and only the eastern return was mapped. The EA 1 m profile shows an almost full-width ridge around 7.5 m and two lower roofs around 3.9 m. The generated regional height table has no fit here.",
+    "No clear current street photograph was found. Gable lights, joinery, the path, hedge and the colours of the brick and tiles are estimates. No public entrance."
+  ],
+  "lastVerified": "2026-12-31"
+}
