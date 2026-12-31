@@ -1,0 +1,17 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/survey",
+      "description": "Environment Agency National LIDAR Programme. TL4555, 2022 last-return and terrain composites at 1 m resolution. No visual detail from this source."
+    }
+  ],
+  "issues": [
+    "The Maple Close garage has a stepped return and a lower front roof. Keep the red door closed. Roof heights use the 2022 Environment Agency TL4555 surface. No direct photograph was found."
+  ]
+}

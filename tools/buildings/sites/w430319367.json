@@ -1,0 +1,22 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.greatercambridge.org.uk/news/milton-road-update-june-2024",
+      "description": "Greater Cambridge Partnership, published 9 July 2024. The aerial view shows the whole terrace facing the new island with two projecting hips, stacks and short front gardens."
+    },
+    {
+      "url": "https://www.greatercambridge.org.uk/image-library/Sustainable-Transport/Other-transport-schemes/Milton-Road/Milton-Rd-Oct-23-roundabout.xfcbd800a.png",
+      "description": "Greater Cambridge Partnership, published 1 November 2023. View from Highworth Avenue showing cream and white walls, pale casements above wider projecting windows, low hoods, hedges and pickets."
+    }
+  ],
+  "issues": [
+    "At the Highworth Avenue end, carry the paired front hip over to w430319366. Retain the side path, pale render and short hedge.",
+    "The aerial and roadworks views show the group. Door colours and details concealed behind planting are estimates. Keep the homes private."
+  ]
+}

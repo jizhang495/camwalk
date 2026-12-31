@@ -1,0 +1,26 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.greatercambridge.org.uk/news/milton-road-update-june-2024",
+      "description": "Greater Cambridge Partnership, published 9 July 2024. The aerial view shows the whole terrace facing the new island with two projecting hips, stacks and short front gardens."
+    },
+    {
+      "url": "https://www.greatercambridge.org.uk/image-library/Sustainable-Transport/Other-transport-schemes/Milton-Road/Milton-Rd-Oct-23-roundabout.xfcbd800a.png",
+      "description": "Greater Cambridge Partnership, published 1 November 2023. View from Highworth Avenue showing cream and white walls, pale casements above wider projecting windows, low hoods, hedges and pickets."
+    },
+    {
+      "url": "https://www.greatercambridge.org.uk/image-library/News/MiltonRoadRoundabout.x5626e181.png",
+      "description": "Greater Cambridge Partnership, 19 June 2024 project update. The north end is at the right edge, behind the new crossing."
+    }
+  ],
+  "issues": [
+    "Read w430319367, w430319366, w430319363 and w26986894 as one row. The original footprint and two storeys fitted, but the brickwork, separate roof heights and repeated sashes did not match. Projecting bays and height changes follow the 2022 Environment Agency TL4560 surface at 1 m resolution.",
+    "Door colours, concealed windows and garden depths are estimates. Keep the cycle crossings clear and the homes private. Temporary roadworks signs are omitted."
+  ]
+}

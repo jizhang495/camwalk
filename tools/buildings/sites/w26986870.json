@@ -1,0 +1,22 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/dir/property-photo/331796f04/123735992/331796f044abdf5cbd3b64981f95468b_max_296x197.jpg",
+      "description": "Rightmove public street gallery for Elizabeth Way CB4, undated exterior. The hipped end has a red door under a shallow canopy, pale roughcast, three-light casements, a narrow upper light, timber boards and a pole beside the path."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/CeConvert2PDF.aspx?A=1&F=Item+10.2+-+74+Elizabeth+Way%2C+East+Chesterton.pdf&MID=1992&R=0#page=1",
+      "description": "Cambridge City Council, 07/0422/FUL. The far end of this row had two storeys, a tiled roof and white pebbledash."
+    }
+  ],
+  "issues": [
+    "End of the five-house run described by the city planning record. Keep the light pebbledash and tiled hip. Boundary and door details are estimates.",
+    "The linked evidence describes the estate or a neighbouring frontage. Roof levels follow the 2022 Environment Agency surface. Individual openings and garden finishes are estimates. Keep the house private."
+  ]
+}
