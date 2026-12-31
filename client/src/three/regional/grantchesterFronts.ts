@@ -27,6 +27,7 @@ import { bays, gable, runs } from './places/plans/grantchesterWest'
 const white = '#f6f4eb',
   iron = '#2a2829'
 const stock = coat('gault:#bda681:#aa9678:.74')
+export const northPaint = '#82a5c7'
 type Front = [end: number, gate: number, pane: number, second: number, finish: string, paint: string]
 const cottages: Front[] = [
   [3.746, 2.732, 1.148, 2.647, '', '#564438'],
@@ -37,7 +38,7 @@ const cottages: Front[] = [
   [28.41, 24.63, 27.052, 24.831, '#f4f1e9', '#e5ebeb'],
   [32.872, 29.378, 31.451, 29.526, '#ede7d5', '#eee6cc'],
   [37.28, 33.842, 35.942, 0, '#f8f7eb', '#304555'],
-  [41.246, 38.093, 39.713, 0, '#9bb8cc', '#eceee3'],
+  [41.246, 38.093, 39.713, 0, northPaint, '#eceee3'],
 ]
 export const cottageRoofs = [
   [0, 14.304, 5.86, 8.16],

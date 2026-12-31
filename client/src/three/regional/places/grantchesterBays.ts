@@ -135,7 +135,7 @@ function roofs(k: Kit, s: Site, h: House, y: number) {
     // breast which continues in buff brick below the dark neck of the stack.
     k.at(w, 0, 0, Math.PI / 2, () => {
       k.box(0.097, eaves / 2, 0.012, 0.194, eaves + 0.087, 0.032, 'brick:' + masonry[i])
-      k.box(half + 0.204, (peak + 0.23) / 2, 0.128, 0.594, peak + 0.23, 0.281, 'gault:#c2ab7f')
+      k.box(half + 0.204, (peak + 0.23) / 2, 0.128, 0.594, peak + 0.23, 0.281, gault.tint)
       k.box(half + 0.204, peak + 0.615, 0.124, 0.594, 0.803, 0.292, 'brick:' + masonry[i])
       k.box(half + 0.204, peak + 1.027, 0.133, 0.659, 0.115, 0.337, 'brick:#8c4635')
     })
@@ -191,12 +191,7 @@ function returns(k: Kit, s: Site, h: House, y: number) {
   // main eaves. The underside behind the valley cannot be seen.
   const base = y + 6.29
   const spread = (cover.run * (high - base)) / cover.rise
-  k.tri(
-    [middle - spread, base, -depth],
-    [middle + spread, base, -depth],
-    [middle, high, -depth],
-    'gault:#c0ab83'
-  )
+  k.tri([middle - spread, base, -depth], [middle + spread, base, -depth], [middle, high, -depth], gault.tint)
   ridge(k, [middle, high, -depth], [middle, high, -rear])
 }
 

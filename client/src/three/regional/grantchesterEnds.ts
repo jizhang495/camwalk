@@ -1,6 +1,7 @@
+import { rng } from '../../art/pixel'
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import { foliage, leafyShrub } from '../plants'
+import { foliage, leafSprays } from '../plants'
 import {
   lights,
   opening,
@@ -230,26 +231,32 @@ export function skylights(k: Kit, y: number, fall: number) {
   k.at(1.711, 0, -depth, Math.PI, () => rooflight(k, 0, y + fall * offset, -offset, 0.936, 1.08, fall))
 }
 
+// Fine, spreading branch ends let light through to the two upper
+// sashes. The published winter view shows most of the main branches.
 export function streetTrees(k: Kit, y: number) {
+  const rand = rng(1734)
   for (const olive of [true, false]) {
     const x = olive ? 2.69 : 4.437,
       z = olive ? 1.086 : 0.745
+    const leaf = foliage(olive ? '#9ca780' : '#84a056')
     const trunk: Point = [x, y + 1.604, z + 0.048]
     k.rod(x, y, z, ...trunk, 0.053, '#685a47', 7)
     for (const side of [-1, 0, 1]) {
-      const u = x + side * (olive ? 0.49 : 0.634) + (olive ? -0.068 : 0.628)
-      const v = z + (side === 0 ? 0.382 : 0.188)
-      const h = y + (olive ? 3.084 : 2.993)
-      k.rod(...trunk, u, h, v, 0.029, '#756347', 6)
-      k.rod(u, h, v, u + side * 0.186, h + 0.666, v + 0.076, 0.014, '#726351', 5)
-      leafyShrub(
-        k,
-        [u, h - 0.442, v + 0.112],
-        olive ? 0.845 : 1.053,
-        olive ? 2.641 - 0.424 * Math.abs(side) : 1.608,
-        foliage(olive ? '#8a986e' : '#728640'),
-        { seed: side + (olive ? 4 : 12), size: olive ? 0.139 : 0.178, cards: 83 }
-      )
+      const u = x + side * (olive ? 0.452 : 0.603) + (olive ? -0.108 : 0.583)
+      // The branches lean out over the rail, clear of the projecting bay.
+      const v = z + (side === 0 ? 0.382 : 0.188) + (olive ? 0.254 : 0.118)
+      const h = y + (olive ? 3.382 : 2.922) - 0.171 * Math.abs(side)
+      k.rod(...trunk, u, h, v, 0.024, '#756347', 6)
+      leafSprays(k, [u, h, v], olive ? 0.483 : 0.571, leaf, rand, 45)
+      for (const fork of [-1, 1]) {
+        const tip: Point = [
+          u + fork * (olive ? 0.224 : 0.353),
+          h + (olive ? 0.986 : 0.468) + rand(0.498),
+          v + 0.077 + rand(0.217),
+        ]
+        k.rod(u, h, v, ...tip, 0.012, '#725e48', 5)
+        leafSprays(k, tip, olive ? 0.471 : 0.543, leaf, rand, 43)
+      }
     }
   }
 }

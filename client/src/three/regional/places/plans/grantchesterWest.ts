@@ -78,12 +78,24 @@ const kerb = (x: number) => at(x, 0.44 + x * 0.0193)
 export const corner = [at(-2.96, -5.47), kerb(-1.87), kerb(5.859)]
 export const wallEnd = [kerb(7.248), kerb(10.54)]
 export const border = [at(-2.38, -4.659), at(-1.58, -0.121), at(5.594, 0.062)]
+// The appraisal records low brick walls in front of Grantchester
+// Terrace. Keep the three entrances clear, including the paired paths.
+// https://www.cambridge.gov.uk/media/e2zlk1ns/south-newnham-neighbourhood-plan-street-appraisal-area-a.pdf#page=9
+export const terraceWalls = [
+  [kerb(10.54), kerb(14.191)],
+  [kerb(15.647), kerb(16.184)],
+  [kerb(17.641), kerb(24.788)],
+]
+export const planting = [at(11.08, 0.281), at(13.672, 0.314)]
 export default {
   homes: ['w193317206', 'w174752197'],
-  bounds: [-511, 957, -502, 973],
+  bounds: [-511, 943, -502, 973],
   walls: [
     ['corner', corner, 0.231, 1.022],
     ['return', wallEnd, 0.231, 1.022],
     ['border', border, 0.59, 1.679],
+    ['south', terraceWalls[0], 0.221, 0.493],
+    ['pier', terraceWalls[1], 0.221, 0.493],
+    ['north', terraceWalls[2], 0.221, 0.493],
   ],
 } satisfies PlacePlan

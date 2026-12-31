@@ -11,17 +11,29 @@ import {
   sash,
   slope,
   stack,
+  verge,
   wall,
   type Site,
   type Bands,
 } from '../gwydirParts'
 import { coat, type Point } from '../homeFinish'
-import { cottageRoofs, gothic, paintedRow, terrace } from '../grantchesterFronts'
+import { cottageRoofs, gothic, northPaint, paintedRow, terrace } from '../grantchesterFronts'
 import { rooflight } from '../norfolkCorners'
 import type { Place } from '../placePainters'
 import { gardenWall } from '../placeParts'
 import { thicket } from '../ruralParts'
-import { back, border, corner, gable, main, runs, wallEnd, wings } from './plans/grantchesterWest'
+import {
+  back,
+  border,
+  corner,
+  gable,
+  main,
+  planting,
+  runs,
+  terraceWalls,
+  wallEnd,
+  wings,
+} from './plans/grantchesterWest'
 
 // Roof steps and stacks from the EA composite (2022), registered on
 // the change of direction in the long west row. The lower cottage roof
@@ -29,8 +41,26 @@ import { back, border, corner, gable, main, runs, wallEnd, wings } from './plans
 // https://www.geograph.org.uk/photo/5054749
 const stock = coat('gault:#b5a181:#988469:.69')
 const bands: Bands = [[13, stock]]
+const blue: Bands = [[9, coat('painted:' + northPaint)]]
 const slate = coat('slate:#505255'),
   trim = '#393432'
+
+// The north gable and nameplate are visible beyond the Co-op.
+// https://www.geograph.org.uk/photo/7191671
+// The light on the rear pitch is just beyond the corner stack.
+// https://www.geograph.org.uk/photo/7937201
+function blueReturn(k: Kit, s: Site, y: number, tops: Vec2[], depth: number) {
+  const end = s.width
+  wall(k, s, [end, 0], [end, -depth], { tops, bands: blue }, () => {
+    verge(k, tops, 0.013, trim, 0.073, 0.051)
+    k.box(depth / 2, y + 0.025, 0.006, depth, 0.287, 0.019, '#343534')
+    k.box(0.953, y + 3.312, 0.026, 1.641, 0.184, 0.042, '#60636a')
+    k.sign(0.953, y + 3.312, 0.052, 1.607, 0.159, 'NEWNHAM CROFT STREET', '#efede6', '#232429', 0, {
+      height: 0.792,
+      pixelsPerMetre: 428,
+    })
+  })
+}
 
 function cottages(k: Kit, s: Site, y: number) {
   const rear = -6.906,
@@ -42,14 +72,23 @@ function cottages(k: Kit, s: Site, y: number) {
     const cover = { eaves, run, rise: crest - eaves, paint: slate }
     pitch(k, s, [l, 0], [r, 0], { ...cover, out: 0.096, trim })
     pitch(k, s, [r, rear], [l, rear], { ...cover, out: 0.033 })
-    wall(k, s, [r, rear], [l, rear], { tops: eaves, bands })
     ridge(k, [l, crest, -run], [r, crest, -run])
     const tops: Vec2[] = [
       [0, eaves],
       [run, crest],
       [-rear, eaves],
     ]
-    wall(k, s, [r, 0], [r, rear], { tops, bands })
+    const end = r >= s.width - 0.005
+    if (end) {
+      blueReturn(k, s, y, tops, -rear)
+      // A small light sits over the next house, facing the yards.
+      k.at(35.75, eaves + cover.rise * 0.654, rear + run * 0.654, Math.PI, () =>
+        rooflight(k, 0, 0, 0, 0.722, 0.868, cover.rise / run)
+      )
+    } else wall(k, s, [r, 0], [r, rear], { tops, bands })
+    const stop = end ? s.ring[5][0] : r
+    if (end) wall(k, s, [r, rear], [stop, rear], { tops: eaves, bands: blue })
+    wall(k, s, [stop, rear], [l, rear], { tops: eaves, bands })
     if (!l) wall(k, s, [0, rear], [0, 0], { tops, bands })
     if (l === 14.304)
       rooflight(k, 16.708, eaves + cover.rise * 0.52, -run * 0.52, 1.053, 1.273, cover.rise / run)
@@ -72,13 +111,15 @@ function cottages(k: Kit, s: Site, y: number) {
       b = ring[i],
       w = Math.hypot(b[0] - a[0], b[1] - a[1])
     const ops = a[0] - b[0] > 2.43 ? [opening(w / 2, 1.08, y + 0.854, y + 2.341)] : []
+    const upper = i === 2 ? opening(1.361, 1.129, y + 3.588, y + 5.179, 0.061) : undefined
+    if (upper) ops.push(upper)
     wall(
       k,
       s,
       a,
       b,
       {
-        bands,
+        bands: i <= 2 ? blue : bands,
         tops: [
           [0, height(a)],
           [w, height(b)],
@@ -86,7 +127,7 @@ function cottages(k: Kit, s: Site, y: number) {
         ops,
       },
       () => {
-        for (const o of ops) sash(k, o, { lights: 1 })
+        for (const o of ops) sash(k, o, o === upper ? { lights: 3, rows: 2 } : { lights: 1 })
       }
     )
   }
@@ -218,7 +259,10 @@ export default {
     },
   },
   *paint(k) {
-    for (const line of [corner, wallEnd]) gardenWall(k, line, 0.961, 'gault:#c0a77e', 'stone:#b5a78c', 0.231)
+    const buff = coat('gault:#c0a77e:#c6b49e:.77').tint
+    for (const line of [corner, wallEnd]) gardenWall(k, line, 0.961, buff, 'stone:#b5a78c', 0.231)
+    for (const line of terraceWalls) gardenWall(k, line, 0.433, buff, 'stone:#ad9a7f', 0.221)
+    thicket(k, planting, 0.334, 0.63, { sprays: 29, size: 0.167 })
     yield
     thicket(k, border, 0.756, 1.831, {
       core: ['#475b31', '#596934'],

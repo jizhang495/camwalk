@@ -137,12 +137,14 @@ const draw = (house: House) => (k: Kit, site: Feature) => {
   })
 }
 
-// Grey gault with a single red starter course. The taller return bears
+// Grey gault over a low red brick foot. The taller return bears
 // the enamel plate and its blue no-through-road panel.
 function boundary(k: Kit) {
+  const buff = coat('gault:#cab698:#c6b5a6:.84').tint
+  const foot = coat('brick:#a7654d:#b6967d:.78').tint
   for (const run of [left, right, pier]) {
     const end = run === pier
-    gardenWall(k, run, end ? 1.409 : 0.897, 'gault:#cdb48e', 'stone:#ae6748', 0.231)
+    gardenWall(k, run, end ? 1.409 : 0.897, buff, 'stone:#ae6748', 0.231)
   }
   const [x, z] = at(0, out)
   terrain(k, () =>
@@ -151,11 +153,14 @@ function boundary(k: Kit) {
       for (const u of [2.489, 7.945, 8.926]) k.box(u, 0.554, 0, 0.067, 1.175, 0.078, '#674330')
       for (let j = 0; j < 7; j++) k.box(8.039 + j * 0.132, 0.536, 0, 0.103, 1.068, 0.043, tint[j % 5])
       for (const y of [0.31, 0.878]) k.box(8.435, y, -0.043, 0.984, 0.084, 0.045, '#694332')
-      for (const [l, r] of [
-        [2.489, 7.945],
-        [8.926, 13.295],
+      // The exposed red course steps up partway to the gate. Bury
+      // the lower edge to meet the shallow fall across the pavement.
+      for (const [l, r, top] of [
+        [2.489, 4.868, 0.091],
+        [4.868, 7.945, 0.166],
+        [8.926, 13.411, 0.166],
       ])
-        k.box((l + r) / 2, 0.084, 0.112, r - l, 0.168, 0.021, 'brick:#95513e')
+        k.box((l + r) / 2, top / 2 - 0.113, 0.112, r - l, top + 0.226, 0.021, foot)
       k.box(12.574, 0.965, 0.132, 1.276, 0.313, 0.026, '#6f6658')
       k.box(12.574, 0.965, 0.148, 1.236, 0.285, 0.014, '#edede8')
       for (const [i, word] of ['CHEDWORTH', 'STREET'].entries())
