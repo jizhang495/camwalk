@@ -1,0 +1,78 @@
+{
+  "id": "ref-52980e79ce32abf2",
+  "url": "https://www.onthemarket.com/details/19589601/",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b56e40d62065ea95728511e9e1cc1661c182083a0ad48e8e2fb2e0aa0d042f49",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-aj/barton-107": {
+      "name": "107 Barton Road, in the gravel drive",
+      "targets": [
+        "w175888429"
+      ],
+      "cameraBlock": "B692",
+      "fit": "estimated",
+      "note": "Front of no. 107 in the 2026 sale listing. Exposure date unknown. The garage, metal casements, landing light and door canopy fix the view from the western arm of the drive. The wider-angle photograph has some perspective correction.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1421.31,639.25],
+        "view": [-1416.1080504486815,648.9422505573028],
+        "heading": 151.777,
+        "pitch": 0.01905,
+        "vfov": 73.755,
+        "zoom": 1.0228198850128207,
+        "viewSize": [900,599],
+        "eyeHeight": 1.62,
+        "eyeY": 6.5952247694134725
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7ad83b4d0989c1bab55ba6ead5fbd700454d97a6890b05f7f14253ac767448cf",
+          "elevation": 4.975224769413472
+        },
+        {
+          "version": "after",
+          "sha256": "28d11dd48a858c403920fa929e8774b12b8292e4ff53225425df6bfaed58eeb8",
+          "elevation": 4.975224769413472,
+          "absoluteEye": 6.5952247694134725
+        }
+      ]
+    },
+    "streets-aj/barton-107-4x": {
+      "name": "107 Barton Road, in the gravel drive · 4×",
+      "targets": [
+        "w175888429"
+      ],
+      "cameraBlock": "B692",
+      "status": "Zoom control",
+      "note": "Front of no. 107 in the 2026 sale listing. Exposure date unknown. The garage, metal casements, landing light and door canopy fix the view from the western arm of the drive. The wider-angle photograph has some perspective correction.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1421.31,639.25],
+        "view": [-1415.7004673151114,648.7121954670766],
+        "heading": 149.339,
+        "pitch": 0.1085,
+        "vfov": 21.245,
+        "zoom": 4.091289135981542,
+        "viewSize": [900,599],
+        "eyeHeight": 1.62,
+        "eyeY": 6.5952247694134725
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4ea61de3b20fa57264752eef329dc0a218a9d2d207b015deadab71f5eb91089c",
+          "elevation": 4.975224769413472
+        },
+        {
+          "version": "after",
+          "sha256": "5bedc053020f1d908b7c1bd4c722c6b12804ff8bce4f11600cc300dabf531689",
+          "elevation": 4.975224769413472,
+          "absoluteEye": 6.5952247694134725
+        }
+      ]
+    }
+  }
+}

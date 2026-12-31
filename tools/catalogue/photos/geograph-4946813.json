@@ -1,0 +1,87 @@
+{
+  "id": "geograph-4946813",
+  "url": "https://www.geograph.org.uk/photo/4946813",
+  "photographer": "John Sutton",
+  "date": "2016-05-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "3ed7081e9cec3fb2576abb77b06fcf176e184e93accc1fee2660bccd7693d2ae",
+  "download": "https://s0.geograph.org.uk/geophotos/04/94/68/4946813_58529472.jpg",
+  "width": 640,
+  "height": 640,
+  "views": {
+    "streets-ao/chesterton-george": {
+      "name": "St George’s tower from Chesterfield Road",
+      "targets": [
+        "w131066108",
+        "w131066096"
+      ],
+      "cameraBlock": "B239",
+      "fit": "historical",
+      "note": "Older view of the tower, long nave light and flanking aisles. The camera follows the original Geograph grid and the angle to the opposite junction.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1646.9967,-2178.8522],
+        "view": [1653.7409073416854,-2187.542175105393],
+        "heading": 37.8147,
+        "pitch": 0.102086,
+        "rollDeg": 0.4031,
+        "vfov": 33.956,
+        "zoom": 2.5132645727668854,
+        "viewSize": [640,640],
+        "eyeHeight": 1.7891534529861275,
+        "eyeY": 6.3946
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ca9d4160351badf208945dd4e3ef0ae93686c86df58185c4859ca4115c310f19",
+          "elevation": 4.605446547013872,
+          "absoluteEye": 6.3946
+        },
+        {
+          "version": "after",
+          "sha256": "6091d8090aa766e767b9522c21619f65e6cbb44f5fcd3a2ad235f284bf7897ac",
+          "elevation": 4.605446547013872,
+          "absoluteEye": 6.3946
+        }
+      ]
+    },
+    "streets-ao/chesterton-george-4x": {
+      "name": "St George’s tower from Chesterfield Road · belfry",
+      "targets": [
+        "w131066108"
+      ],
+      "cameraBlock": "B239",
+      "status": "Zoom control",
+      "note": "Older view of the tower, long nave light and flanking aisles. The camera follows the original Geograph grid and the angle to the opposite junction.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1646.9967,-2178.8522],
+        "view": [1654.2389610518806,-2187.1316718947774],
+        "heading": 41.177,
+        "pitch": 0.26404,
+        "rollDeg": 0.4031,
+        "vfov": 8.7296,
+        "zoom": 10.053041780628067,
+        "viewSize": [640,640],
+        "eyeHeight": 1.7891534529861275,
+        "eyeY": 6.3946
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d28cade2622ab240c114028407afc4fe3323c7f19c2054c91b14e1e3a1561ade",
+          "elevation": 4.605446547013872,
+          "absoluteEye": 6.3946
+        },
+        {
+          "version": "after",
+          "sha256": "357f254c29145f3e4ebaf2e11409f9dc5f0c00b39277f3bb33834499251c419a",
+          "elevation": 4.605446547013872,
+          "absoluteEye": 6.3946
+        }
+      ]
+    }
+  }
+}

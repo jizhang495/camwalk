@@ -2100,6 +2100,7 @@
     "type": "Feature",
     "id": "B225",
     "properties": {
+      "photoViews": ["geograph-4946813#streets-ao/chesterton-george","geograph-4946813#streets-ao/chesterton-george-4x","geograph-4958059#streets-ap/chesterton-methodist-east","geograph-4958059#streets-ap/chesterton-methodist-east-4x","ref-200f789bb4c1a3a3#streets-ao/chesterton-hall","ref-904ea168d38d65a8#streets-ao/chesterton-drive","ref-92500ccabccdffb7#streets-ao/chesterton-methodist-west"],
       "name": "Kendal Way · Green End Road",
       "category": "residential",
       "description": "The homes around Kendal Way and Green End Road are grouped separately from Chesterton Primary School.",
@@ -2887,6 +2888,7 @@
     "type": "Feature",
     "id": "B239",
     "properties": {
+      "photoViews": ["geograph-4946813#streets-ao/chesterton-george","geograph-4946813#streets-ao/chesterton-george-4x"],
       "name": "Pakenham Close Site",
       "category": "residential",
       "buildings": {
@@ -3274,6 +3276,7 @@
     "type": "Feature",
     "id": "B242",
     "properties": {
+      "photoViews": ["ref-92500ccabccdffb7#streets-ao/chesterton-methodist-west"],
       "name": "Eastfield",
       "category": "residential",
       "description": "Pairs of houses and terraced rows are common around Eastfield. Median house footprints range from 46 to 49 m² across the original blocks.",
@@ -3704,6 +3707,7 @@
     "type": "Feature",
     "id": "B257",
     "properties": {
+      "photoViews": ["geograph-7682091#streets-af/five-trees","geograph-7682091#streets-af/five-trees-4x"],
       "name": "Lents Way & Mays Way",
       "category": "residential",
       "description": "Pairs of houses are common around Lents Way. Each original block has a median house footprint of 49 m².",
@@ -3906,6 +3910,7 @@
     "type": "Feature",
     "id": "B262",
     "properties": {
+      "photoViews": ["geograph-4958059#streets-ap/chesterton-methodist-east","geograph-4958059#streets-ap/chesterton-methodist-east-4x"],
       "name": "Fallowfield",
       "category": "residential",
       "description": "Pairs of houses and terraced rows are common around Fallowfield. Median house footprints range from 46 to 51 m² across the original blocks.",
@@ -4356,7 +4361,7 @@
     "type": "Feature",
     "id": "B271",
     "properties": {
-      "photoViews": ["geograph-4825742#streets-ae/milton-floral","geograph-4825742#streets-ae/milton-floral-4x","geograph-6835258#streets-ae/milton-viking","geograph-6835258#streets-ae/milton-viking-4x","geograph-6835259#streets-ae/milton-wilco","geograph-6835259#streets-ae/milton-wilco-4x"],
+      "photoViews": ["geograph-4825742#streets-ae/milton-floral","geograph-4825742#streets-ae/milton-floral-4x","geograph-6835258#streets-ae/milton-viking","geograph-6835258#streets-ae/milton-viking-4x","geograph-6835259#streets-ae/milton-wilco","geograph-6835259#streets-ae/milton-wilco-4x","geograph-6835259#streets-ag/milton-coop-end","ref-1315dbfa78c779d6#streets-ak/oak70","ref-6011536843e34182#streets-ak/elizabeth-82","ref-6011536843e34182#streets-ak/elizabeth-82-4x"],
       "name": "Oak Tree Avenue & Maple Close",
       "category": "residential",
       "description": "Terraced rows are common around Oak Tree Avenue. Median house footprints range from 44 to 55 m² across the original blocks.",
@@ -4540,6 +4545,7 @@
     "type": "Feature",
     "id": "B278",
     "properties": {
+      "photoViews": ["geograph-7682091#streets-af/five-trees","geograph-7682091#streets-af/five-trees-4x"],
       "name": "Fen Road",
       "category": "residential",
       "buildings": {
@@ -4618,6 +4624,7 @@
     "type": "Feature",
     "id": "B288",
     "properties": {
+      "photoViews": ["ref-061aed866f17c3a9#streets-ao/scotland-19","ref-0a12cff17c026bf4#streets-aq/scotland-9","ref-42d22c4bd65618e5#streets-am/scotland-51","ref-42d22c4bd65618e5#streets-am/scotland-51-4x","ref-5a5bb43b67605e9d#streets-an/wesley-court","ref-5a5bb43b67605e9d#streets-an/wesley-court-4x","ref-c68c4b3cd85f0c40#streets-an/scotland-11","ref-d2d842d90deed344#streets-aq/scotland-3","ref-d5b8d893d88102bf#streets-aq/scotland-5","ref-e97fb44160555b02#streets-aq/scotland-7","ref-eae0ebde96e07d3f#streets-ao/scotland-23"],
       "name": "Union Lane · Scotland Road",
       "category": "residential",
       "buildings": {
@@ -4737,6 +4744,7 @@
     "type": "Feature",
     "id": "B290",
     "properties": {
+      "photoViews": ["ref-1a3f820ca9329a31#streets-aj/elizabeth-milton","ref-1a3f820ca9329a31#streets-aj/elizabeth-milton-4x","ref-2c230d30ddf2f26e#streets-aj/elizabeth-island","ref-2c230d30ddf2f26e#streets-aj/elizabeth-island-4x"],
       "name": "Elizabeth Way · Maple Close",
       "category": "residential",
       "buildings": {
@@ -4759,6 +4767,7 @@
     "type": "Feature",
     "id": "B291",
     "properties": {
+      "photoViews": ["geograph-5257393#streets-ak/swallow-high-street","geograph-5257393#streets-ak/swallow-high-street-4x","geograph-7201330#streets-aj/swallow-gardens","geograph-7201330#streets-aj/swallow-gardens-4x","ref-0a12cff17c026bf4#streets-aq/scotland-9","ref-173846a138a134e6#streets-al/scotland-36","ref-35887f72efdf4563#streets-am/chesterton-fry","ref-3b54ef33605bf63b#streets-al/scotland-24","ref-42d22c4bd65618e5#streets-am/scotland-51","ref-42d22c4bd65618e5#streets-am/scotland-51-4x","ref-522d042f730c793b#streets-ap/chestertonwmc","ref-522d042f730c793b#streets-ap/chestertonwmc-4x","ref-5a5bb43b67605e9d#streets-an/wesley-court","ref-5a5bb43b67605e9d#streets-an/wesley-court-4x","ref-5e7c222dc6b0fc61#streets-an/chesterton161","ref-736bfa107253e7fd#streets-ak/chesterton-bays","ref-736bfa107253e7fd#streets-ak/chesterton-bays-4x","ref-7b55bfd1fd80748d#streets-al/chesterton177","ref-a120b0e9bc69a588#streets-an/chesterton155","ref-ba922f13cac51612#streets-al/scotland-18","ref-bd134e525011bd8c#streets-al/chesterton-119","ref-d32b4a155c54634c#streets-ak/hill-house","ref-d32b4a155c54634c#streets-ak/hill-house-4x","ref-e97fb44160555b02#streets-aq/scotland-7","ref-f8db16397e83f52b#streets-al/scotland-28"],
       "name": "High Street · Scotland Road",
       "category": "residential",
       "buildings": {
@@ -4937,7 +4946,7 @@
     "type": "Feature",
     "id": "B296",
     "properties": {
-      "photoViews": ["geograph-7658882#streets-ae/waterstreet","geograph-7658882#streets-ae/waterstreet-4x","geograph-7658883#streets-u/greendragon-water","ref-fa61737994b7f00d#streets-ae/waterstreet-porch","ref-fa61737994b7f00d#streets-ae/waterstreet-porch-4x"],
+      "photoViews": ["geograph-6237082#streets-ah/waterstreet-bank","geograph-7658882#streets-ae/waterstreet","geograph-7658882#streets-ae/waterstreet-4x","geograph-7658883#streets-u/greendragon-water","ref-fa61737994b7f00d#streets-ae/waterstreet-porch","ref-fa61737994b7f00d#streets-ae/waterstreet-porch-4x"],
       "name": "Water Street · Water Street (cycleway to towpath)",
       "category": "residential",
       "buildings": {
@@ -4982,6 +4991,7 @@
     "type": "Feature",
     "id": "B297",
     "properties": {
+      "photoViews": ["ref-2c230d30ddf2f26e#streets-aj/elizabeth-island","ref-2c230d30ddf2f26e#streets-aj/elizabeth-island-4x","ref-6011536843e34182#streets-ak/elizabeth-82","ref-6011536843e34182#streets-ak/elizabeth-82-4x"],
       "name": "Elizabeth Way · Milton Road",
       "category": "residential",
       "buildings": {
@@ -5069,7 +5079,7 @@
     "type": "Feature",
     "id": "B309",
     "properties": {
-      "photoViews": ["commons-14200520#photo-first/p028"],
+      "photoViews": ["commons-14200520#photo-first/p028","ref-096ae92fdb6bdcaa#streets-ao/greenstreet","ref-36e5900fb9d1dba1#streets-ak/chesterton5","ref-3fd46a03723e9e1f#streets-ao/greenthree","ref-6d550e7b2f5fa107#streets-ak/palamas","ref-6d550e7b2f5fa107#streets-ak/palamas-4x","ref-70a1e2cfb3ac9b16#streets-aq/barbarella39","ref-c0620f41d1589e87#streets-ak/elizabeth-68","ref-c0620f41d1589e87#streets-ak/elizabeth-68-4x","ref-c08db1840e3f91ec#streets-ao/greengarden","ref-cd42d0b6e76e9f87#streets-aq/maltingsone","ref-d6c159538b575ca6#streets-aq/maltingscourt","ref-e4e76e8a4accb5d3#streets-ao/lab4","ref-ea120b31aa212109#streets-an/pearlpassage","ref-f52cea33782f9473#streets-aq/maltingssix"],
       "name": "High Street · Pearl Close",
       "category": "residential",
       "buildings": {
@@ -5201,6 +5211,7 @@
     "type": "Feature",
     "id": "B314",
     "properties": {
+      "photoViews": ["geograph-7391804#streets-aj/graylingclose","geograph-7391804#streets-aj/graylingclose-4x","ref-564936a759163c5c#streets-al/churchcottages","ref-564936a759163c5c#streets-al/churchcottages-4x","ref-5e7c222dc6b0fc61#streets-an/chesterton161","ref-736bfa107253e7fd#streets-ak/chesterton-bays","ref-736bfa107253e7fd#streets-ak/chesterton-bays-4x","ref-adf8e2a98b7bcffa#streets-al/grayling-corner","ref-bfb0edddffad6cd9#streets-ao/chesterton110","ref-d32b4a155c54634c#streets-ak/hill-house","ref-d32b4a155c54634c#streets-ak/hill-house-4x","ref-f895ac6ad8bde050#streets-ak/camside"],
       "name": "Church Street",
       "category": "residential",
       "description": "Terraced rows are common around Church Street. Median house footprints range from 42 to 55 m² across the original blocks.",
@@ -5411,7 +5422,7 @@
     "type": "Feature",
     "id": "B329",
     "properties": {
-      "photoViews": ["commons-14200520#photo-first/p028","commons-169913364#cambridgewalks/jx01","commons-169913364#cambridgewalks/jx01-4x"],
+      "photoViews": ["commons-14200520#photo-first/p028","commons-169913364#cambridgewalks/jx01","commons-169913364#cambridgewalks/jx01-4x","ref-096ae92fdb6bdcaa#streets-ao/greenstreet","ref-6d550e7b2f5fa107#streets-ak/palamas","ref-6d550e7b2f5fa107#streets-ak/palamas-4x","ref-70a1e2cfb3ac9b16#streets-aq/barbarella39","ref-d6c159538b575ca6#streets-aq/maltingscourt"],
       "name": "Chesterton Towers",
       "category": "residential",
       "buildings": {
@@ -5582,7 +5593,7 @@
     "type": "Feature",
     "id": "B338",
     "properties": {
-      "photoViews": ["geograph-2800056#streets-aa/dragonboathouse","geograph-2800056#streets-aa/dragonboathouse-4x","geograph-6071595#streets-aa/dragoncommon","geograph-6754243#streets-aa/dragonbridge","geograph-6754243#streets-aa/dragonbridge-4x","geograph-7853272#streets-u/greendragon","geograph-7853272#streets-u/greendragon-4x"],
+      "photoViews": ["geograph-2800056#streets-aa/dragonboathouse","geograph-2800056#streets-aa/dragonboathouse-4x","geograph-5257393#streets-ak/swallow-high-street","geograph-5257393#streets-ak/swallow-high-street-4x","geograph-6071595#streets-aa/dragoncommon","geograph-6754243#streets-aa/dragonbridge","geograph-6754243#streets-aa/dragonbridge-4x","geograph-7391804#streets-aj/graylingclose","geograph-7391804#streets-aj/graylingclose-4x","geograph-7391804#streets-aj/graylingclosegarages-4x","geograph-7853272#streets-u/greendragon","geograph-7853272#streets-u/greendragon-4x","ref-522d042f730c793b#streets-ap/chestertonwmc","ref-522d042f730c793b#streets-ap/chestertonwmc-4x","ref-7b55bfd1fd80748d#streets-al/chesterton177","ref-e5d9774a21545561#streets-ao/camside-east","ref-f895ac6ad8bde050#streets-ak/camside"],
       "name": "Lynfield Lane · Scholars Walk",
       "category": "residential",
       "buildings": {
@@ -5721,6 +5732,7 @@
     "type": "Feature",
     "id": "B345",
     "properties": {
+      "photoViews": ["ref-664ee34c0a02873b#streets-aj/milton53","ref-664ee34c0a02873b#streets-aj/milton53-4x"],
       "name": "Herbert Street · George Street",
       "category": "residential",
       "buildings": {
@@ -5782,6 +5794,7 @@
     "type": "Feature",
     "id": "B349",
     "properties": {
+      "photoViews": ["ref-c9ad948288e7e5b1#streets-ap/fellows-house","ref-c9ad948288e7e5b1#streets-ap/fellows-house-4x"],
       "name": "Milton Road · Springfield Road",
       "category": "residential",
       "buildings": {

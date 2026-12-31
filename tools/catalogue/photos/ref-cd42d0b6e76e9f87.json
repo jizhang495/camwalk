@@ -1,0 +1,52 @@
+{
+  "id": "ref-cd42d0b6e76e9f87",
+  "url": "https://media.rightmove.co.uk/dir/property-photo/620e9e1cf/35644804/620e9e1cfcf01e1cbfde243fa537da7c_max_296x197.jpg",
+  "aliases": [
+    "https://www.rightmove.co.uk/house-prices/cb4-1nq.html"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9367e1408d61dcadb17a6df1fdde54245c4ba72a4bec166a56cf0a61e5d8f28a",
+  "width": 296,
+  "height": 197,
+  "views": {
+    "streets-aq/maltingsone": {
+      "name": "No. 1 The Maltings, Chesterton High Street",
+      "targets": [
+        "w131306531"
+      ],
+      "context": [
+        "w131306512",
+        "w131306522",
+        "w58535225"
+      ],
+      "cameraBlock": "B309",
+      "fit": "estimated",
+      "note": "Two-storey bay and oculus from beside the High Street. Published with a 2012 transaction. The Environment Agency surface and later courtyard photographs support the building scale. Camera near the south side of High Street. Private comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1439.27235,-1472.85619],
+        "view": [1429.2570190652148,-1477.4051620010937],
+        "heading": 294.42759,
+        "pitch": 0.17246,
+        "vfov": 50.29431,
+        "zoom": 1.6345643673868906,
+        "viewSize": [888,591],
+        "eyeHeight": 1.62,
+        "eyeY": 4.52000020980835
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a8effc26f51fbd391196ad0c24e8ad135a10e112e314cdc9c06451761e65e6a6",
+          "elevation": 2.9000002098083497
+        },
+        {
+          "version": "after",
+          "sha256": "5ffd2394f67c3c62e3f87d605d76ef38b5ed548c0e979a51a04d8b8dc202970f",
+          "elevation": 2.9000002098083497,
+          "absoluteEye": 4.52000020980835
+        }
+      ]
+    }
+  }
+}

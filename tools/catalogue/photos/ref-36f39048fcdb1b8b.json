@@ -1,0 +1,47 @@
+{
+  "id": "ref-36f39048fcdb1b8b",
+  "url": "https://www.greatercambridgeplanning.org/media/gzmdolnk/south-newnham-street-appraisal-area-b.pdf#page=8",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "bfa28605009de900e93876c6f4578f22408592e000d80ca29890803d85954eb6",
+  "width": 270,
+  "height": 208,
+  "views": {
+    "streets-ao/darwin-10-approach": {
+      "name": "10 Barton Road from the shared path",
+      "targets": [
+        "w175103909"
+      ],
+      "context": [
+        "w175103912"
+      ],
+      "cameraBlock": "B630-05",
+      "fit": "estimated",
+      "note": "The council-hosted street appraisal shows the two front gables, adjoining wing and boarded garage from beside the footway. Date of exposure unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-684.711,804.646],
+        "view": [-693.9168789175507,798.6250537823863],
+        "heading": 303.186,
+        "pitch": 0.14937,
+        "vfov": 48.711,
+        "zoom": 1.695061138433081,
+        "viewSize": [900,693],
+        "eyeHeight": 1.62,
+        "eyeY": 6.534521618545055
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b6633e6609cb8a0908167fa8eeb103a598fd3bc4543f8c03718e12dc3c712a12",
+          "elevation": 4.914521618545055
+        },
+        {
+          "version": "after",
+          "sha256": "3c899a7681b3aa26f220d4dc592ad11df6d02c42ff6fd1818a58d9b2bb0ece4b",
+          "elevation": 4.914521618545055,
+          "absoluteEye": 6.534521618545055
+        }
+      ]
+    }
+  }
+}

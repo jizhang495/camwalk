@@ -1,0 +1,47 @@
+{
+  "id": "ref-9a5ea9a26728ea43",
+  "url": "https://www.rightmove.co.uk/house-prices/details/0eecb67e-69b3-4444-a7b0-6df00e345c2a",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/c492374f2/171747788/c492374f2dcf80352b702a208b94c695.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9663c4ed9732a282426028b16dfa99d9be5bec69034565165ab878128bcd6063",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-al/highworth-2": {
+      "name": "The double projecting bays and glazed lobby of No. 2 Highworth Avenue",
+      "targets": [
+        "w28410563"
+      ],
+      "cameraBlock": "B256",
+      "fit": "estimated",
+      "note": "Front edge and two eaves of the east return from the gravel side. The door is set under a glazed lean-to and the original survey simplifies the porch and side bay. Lens fit estimated.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1014.721,-1722.911],
+        "view": [1005.0072248303618,-1728.072644307168],
+        "heading": 297.985,
+        "pitch": 0.035,
+        "vfov": 62.159,
+        "zoom": 1.2730420942549745,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 6.185395651817324
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cde10ea737462c9a423bb01dc3a0cd7ef36a00d6c3c70ddace1acc2cbbd72cbf",
+          "elevation": 4.565395651817324
+        },
+        {
+          "version": "after",
+          "sha256": "bdc931337d000735912e4e1233480e1133e3b079a872071c6ab8385bcb5484a3",
+          "elevation": 4.565395651817324,
+          "absoluteEye": 6.185395651817324
+        }
+      ]
+    }
+  }
+}

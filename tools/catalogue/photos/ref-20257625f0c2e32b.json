@@ -1,0 +1,53 @@
+{
+  "id": "ref-20257625f0c2e32b",
+  "url": "https://www.rightmove.co.uk/house-prices/details/63994740-c60b-478a-b99b-76d9b393dcbd",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/1d8f01b2e/170841860/1d8f01b2e4b178492d8096e5267c67b4.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0316c336fa44b35f68d449f1961d58b88b6d0bf65727fed5e7cfcb93506aa6a8",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-ap/chat14": {
+      "name": "Chatsworth Avenue, white panels at No. 14",
+      "targets": [
+        "w1005437502",
+        "w1005437503"
+      ],
+      "context": [
+        "w4076113"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "January 2026 archive, axial check of Cheffins pattern and shared stack from the open lawn. Pair identified by archive pin and numbering. Omit sale board. Exposure date unknown. Camera and lens estimated from corners, eaves and ridge. Local comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-500.534,-2174.137],
+        "view": [-508.9784788261305,-2181.186168557712],
+        "heading": 309.854,
+        "pitch": 0.07166,
+        "rollDeg": 0,
+        "vfov": 35.709,
+        "zoom": 2.3821563411394155,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.5577163892902295,
+        "eyeY": 10.127
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "392d8b560bce36f35480fbef376b3c24053eeb53794c5864d715290d608e1acd",
+          "elevation": 8.569283610709771,
+          "absoluteEye": 10.127
+        },
+        {
+          "version": "after",
+          "sha256": "35542edc50bbe3e056fc25818a04144ec52588afc94fbf97bfc5840ce90ffcfc",
+          "elevation": 8.569283610709771,
+          "absoluteEye": 10.127
+        }
+      ]
+    }
+  }
+}

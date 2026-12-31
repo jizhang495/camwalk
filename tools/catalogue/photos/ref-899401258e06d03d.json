@@ -1,0 +1,89 @@
+{
+  "id": "ref-899401258e06d03d",
+  "url": "https://www.maxfordham.com/projects/stephen-taylor-court",
+  "photographer": "James Newton",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "cc0fb8e106e257a4633919b2d85181e20d293eaecca52a0eed6a03fc44f76090",
+  "width": 1068,
+  "height": 800,
+  "views": {
+    "streets-af/croft-terrace": {
+      "name": "Holmcroft garden room from the south terrace",
+      "targets": [
+        "w175227173"
+      ],
+      "context": [
+        "w997797829",
+        "w997797828",
+        "w997797827"
+      ],
+      "cameraBlock": "B685",
+      "fit": "estimated",
+      "note": "Post-completion view across the shared terrace. The timber-clad room projects south of the older house. Adkins stands on the right and the two apartment crescents beyond.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-839.58,873.735],
+        "view": [-830.3211002697244,867.7959111991231],
+        "heading": 57.322,
+        "pitch": 0.09573,
+        "vfov": 38.845,
+        "zoom": 2.176214993827777,
+        "viewSize": [900,674],
+        "eyeHeight": 1.62,
+        "eyeY": 6.562622886896138
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "215c49200578375fce7248b3e014c0b1806c70fcfa92231713c293eed61aa427",
+          "elevation": 4.942622886896138
+        },
+        {
+          "version": "after",
+          "sha256": "601bf4d84bfd79f531b24bba89970c97c398040c17825750662960908b5ff6c2",
+          "elevation": 4.942622886896138,
+          "absoluteEye": 6.562622886896138
+        }
+      ]
+    },
+    "streets-af/croft-terrace-4x": {
+      "name": "Holmcroft garden room from the south terrace · 4×",
+      "targets": [
+        "w175227173"
+      ],
+      "context": [
+        "w997797829",
+        "w997797828",
+        "w997797827"
+      ],
+      "cameraBlock": "B685",
+      "status": "Zoom control",
+      "note": "Post-completion view across the shared terrace. The timber-clad room projects south of the older house. Adkins stands on the right and the two apartment crescents beyond.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-839.58,873.735],
+        "view": [-832.345111522493,865.4490849196944],
+        "heading": 41.126,
+        "pitch": 0.0625,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [900,674],
+        "eyeHeight": 1.62,
+        "eyeY": 6.562622886896138
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "504becdb82e7fb29c86e4584eb2e0e7e0dffc6c05864e5c1ae0025d8483146f4",
+          "elevation": 4.942622886896138
+        },
+        {
+          "version": "after",
+          "sha256": "9c4f88a48dcc284454bafaccb0a8d1a106f52c23fe7eed5ec642ab9810a06688",
+          "elevation": 4.942622886896138,
+          "absoluteEye": 6.562622886896138
+        }
+      ]
+    }
+  }
+}

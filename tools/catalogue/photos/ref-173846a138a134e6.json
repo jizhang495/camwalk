@@ -1,0 +1,53 @@
+{
+  "id": "ref-173846a138a134e6",
+  "url": "https://www.rightmove.co.uk/house-prices/details/e723293b-a028-4760-9fc8-9600703131ec",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/a06b0bb0a/161272679/a06b0bb0a98959c36cef024e27ae76b8_max_296x197.jpeg"
+  ],
+  "date": "2016-07-27",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "eed17efcfdcfca0728c129b6d12730169c51b63e1aeb3aee4c52f30b20090b75",
+  "width": 296,
+  "height": 197,
+  "views": {
+    "streets-al/scotland-36": {
+      "name": "36 Scotland Road, Chesterton",
+      "targets": [
+        "w108259557",
+        "w430251596"
+      ],
+      "context": [
+        "w43666130",
+        "w108259567"
+      ],
+      "cameraBlock": "B291",
+      "fit": "estimated",
+      "note": "EXIF DateTimeOriginal 2016-07-27. Match the right arched porch, quoin, bays and stack. No later dated façade found for the pair. Link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1551.8475,-1612.3198],
+        "view": [1560.8763924269986,-1606.0365602670524],
+        "heading": 124.8342,
+        "pitch": 0.0751,
+        "vfov": 73.4779,
+        "zoom": 1.0279889406027158,
+        "viewSize": [1184,788],
+        "eyeHeight": 1.62,
+        "eyeY": 4.52000020980835
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a0ceb5ef0b7e4a888b4613d3bb04d3c0416d787b6b564e16997dc3d4723f2805",
+          "elevation": 2.9000002098083497
+        },
+        {
+          "version": "after",
+          "sha256": "17d636f58e82d606d82f35a00f53211c32a14d597349943721ba42a1b184fcc7",
+          "elevation": 2.9000002098083497,
+          "absoluteEye": 4.52000020980835
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "ref-1315dbfa78c779d6",
+  "url": "https://www.rightmove.co.uk/properties/173941130",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-brochure/83cca0b09/173941130/83cca0b0953d505a6a58c59fff36322f.pdf#page=1"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6dd2b60be70a766c5819f1d716c89539529855328889c6b61c58b4c1fe25fc2d",
+  "width": 2205,
+  "height": 1346,
+  "views": {
+    "streets-ak/oak70": {
+      "name": "Oak Tree Avenue · No. 70 and the gated passage",
+      "targets": [
+        "w430319535",
+        "w430319525",
+        "w430319540"
+      ],
+      "cameraBlock": "B271",
+      "fit": "estimated",
+      "note": "Original photograph on page 1 of the brochure, extracted unchanged. Listing dated 31 March 2026. Camera estimated against the tile canopy, paired upper windows, downpipe and side gate. Vertical correction and the party boundary are uncertain. Reference only, no redistribution.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1116.6909,-1612.33181],
+        "view": [1108.2105178424556,-1619.337744517393],
+        "heading": 309.56128,
+        "pitch": 0.09351,
+        "vfov": 54.0091,
+        "zoom": 1.5056684053168943,
+        "viewSize": [1200,732],
+        "eyeHeight": 1.5647699809265134,
+        "eyeY": 4.91477
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ea870f263446a005cf2d2b8c3b9e4ff611549bd259554c39c8e77d1b7725d12f",
+          "elevation": 3.3500000190734864,
+          "absoluteEye": 4.91477
+        },
+        {
+          "version": "after",
+          "sha256": "a7185fc50460889a9a422dc9bf614d4c5fa32b4b178ef7f306d68e4a2004da2e",
+          "elevation": 3.3500000190734864,
+          "absoluteEye": 4.91477
+        }
+      ]
+    }
+  }
+}

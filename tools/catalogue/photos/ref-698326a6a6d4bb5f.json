@@ -1,0 +1,48 @@
+{
+  "id": "ref-698326a6a6d4bb5f",
+  "url": "https://www.camnexus.io/uploads/2/4/9/3/24938764/20210515-122924_orig.jpg",
+  "aliases": [
+    "https://www.camnexus.io/5g-accelerator.html"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "aea36d88bdea3469c915a786fc1f6ad45ed8fcf73d95ccd724dc906942800320",
+  "width": 1067,
+  "height": 800,
+  "views": {
+    "streets-aq/bio-court": {
+      "name": "Bio-Innovation Centre · forecourt",
+      "targets": [
+        "w688989551"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Camnexus 5G Accelerator page. Filename suggests May 2021. Compare entrance recess, fins and paving. Tenant board is historical evidence. Estimated eye height compensates for the slope.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1929.61,-3025.63],
+        "view": [1919.3220849854865,-3021.73656903822],
+        "heading": 249.271,
+        "pitch": 0.1331,
+        "vfov": 47.908,
+        "zoom": 1.7271751838332188,
+        "viewSize": [1280,960],
+        "eyeHeight": 2.18544233345985,
+        "eyeY": 7.729
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b9ea5253de077bd04f169b972295009bf3a409e80f091e51ffb4ee54f7cfcfb1",
+          "elevation": 5.54355766654015,
+          "absoluteEye": 7.729
+        },
+        {
+          "version": "after",
+          "sha256": "dca026f7b059eb52a573114fac083d9515bcd7debb7548fdedae2273189ee6a6",
+          "elevation": 5.54355766654015,
+          "absoluteEye": 7.729
+        }
+      ]
+    }
+  }
+}

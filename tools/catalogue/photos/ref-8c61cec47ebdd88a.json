@@ -1,0 +1,83 @@
+{
+  "id": "ref-8c61cec47ebdd88a",
+  "url": "https://cambridgesciencepark.co.uk/wp-content/uploads/2025/11/Bio-Innovation-Centre-Unit-25.webp",
+  "aliases": [
+    "https://cambridgesciencepark.co.uk/property/bio-innovation-centre-unit-25/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "757e8a5b0cd14c521fda38ac3fc6a02e91eac4c618c0598fad2609c9f2e0d683",
+  "width": 2016,
+  "height": 1512,
+  "views": {
+    "streets-aq/bio-25": {
+      "name": "Bio-Innovation Centre · entrance road",
+      "targets": [
+        "w688989551"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Park operator media folder, November 2025. Compare the concrete sign, side ramps and metal screens. Estimated camera height allows for the gentler in-game slope.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1930.95,-3053.95],
+        "view": [1925.9535387594442,-3044.150235968574],
+        "heading": 207.015,
+        "pitch": 0.142,
+        "vfov": 78.519,
+        "zoom": 0.9388435721170074,
+        "viewSize": [1280,960],
+        "eyeHeight": 2.491037499427783,
+        "eyeY": 6.807
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a62e807c6d30a91d1da8a8cb436fa7507210d65710ec2833ccabbcf0356455c5",
+          "elevation": 4.315962500572217,
+          "absoluteEye": 6.807
+        },
+        {
+          "version": "after",
+          "sha256": "97e55a1a4462f592c9d94f72bb2213cdbd8449e26cb51945c1e3a075df8e6cba",
+          "elevation": 4.315962500572217,
+          "absoluteEye": 6.807
+        }
+      ]
+    },
+    "streets-aq/bio-25-4x": {
+      "name": "Bio-Innovation Centre · entrance road at 4×",
+      "targets": [
+        "w688989551"
+      ],
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "Same camera position. Inspect the building sign and ramp rails.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1930.95,-3053.95],
+        "view": [1925.9812668743357,-3044.136147997553],
+        "heading": 206.853,
+        "pitch": -0.02887,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 2.491037499427783,
+        "eyeY": 6.807
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b8ee570d542e8254af2d7df2547adc4b5719a231c1f7922dd734110741b7f264",
+          "elevation": 4.315962500572217,
+          "absoluteEye": 6.807
+        },
+        {
+          "version": "after",
+          "sha256": "5a63bf1f3526890d8c49bff01b77b533fdc8a6658b731255181734df7a7f3e4a",
+          "elevation": 4.315962500572217,
+          "absoluteEye": 6.807
+        }
+      ]
+    }
+  }
+}

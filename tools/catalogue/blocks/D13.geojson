@@ -651,7 +651,7 @@
     "type": "Feature",
     "id": "B084",
     "properties": {
-      "photoViews": ["commons-155223083#collegelanes/ix07","commons-155223083#collegelanes/ix07-4x"],
+      "photoViews": ["commons-155223083#collegelanes/ix07","commons-155223083#collegelanes/ix07-4x","ref-479ddb2fc0ac4d59#streets-ag/girton-mcmorran","ref-bb9378655f4916d9#streets-ag/girton-duke","ref-bb9378655f4916d9#streets-ag/girton-duke-4x","ref-f4606f5f731b3405#streets-ag/girton-campbell","ref-f4606f5f731b3405#streets-ag/girton-campbell-4x"],
       "name": "Girton College",
       "category": "college",
       "description": "The main college buildings, library, chapel, Ash Court and the adjoining sports ground now form one development block. It also includes a few homes facing Girton Road.",
@@ -1785,6 +1785,7 @@
     "type": "Feature",
     "id": "B196",
     "properties": {
+      "photoViews": ["ref-24394f2d86e002bf#streets-ao/caris38","ref-40856c270fc2311b#streets-ak/tavpair","ref-40856c270fc2311b#streets-ak/tavpair-4x","ref-68da10862d48e9da#streets-ao/caris40","ref-90976919b1739d75#streets-ao/tav56","ref-92b0a3a7410aa24c#streets-ao/tav54","ref-e9d09fdc37ab4f38#streets-al/tav44"],
       "name": "Tavistock Road · Fontwell Avenue",
       "category": "residential",
       "buildings": {
@@ -1940,6 +1941,7 @@
     "type": "Feature",
     "id": "B209",
     "properties": {
+      "photoViews": ["ref-40856c270fc2311b#streets-ak/tavpair","ref-40856c270fc2311b#streets-ak/tavpair-4x","ref-92b0a3a7410aa24c#streets-ao/tav54"],
       "name": "Arundel Close",
       "category": "residential",
       "description": "Terraced rows are common around Arundel Close. Median house footprints range from 50 to 53 m² across the original blocks.",
@@ -1987,6 +1989,7 @@
     "type": "Feature",
     "id": "B214",
     "properties": {
+      "photoViews": ["ref-20257625f0c2e32b#streets-ap/chat14","ref-29416b50265e231e#streets-al/belmore22","ref-609b858648b7d64c#streets-ap/chat28","ref-6a0001c6b166958c#streets-ao/chatbay","ref-8872a8e76a6a351f#streets-al/caris65","ref-9a8d9531cd3ba683#streets-ak/carisside","ref-e0336dc431723c86#streets-al/caris63","ref-e09468ff2ecdad8e#streets-ak/chatside","ref-e2035eac6065a9c4#streets-ap/chat10","ref-ffb05b4f7efece94#streets-ap/chat22"],
       "name": "Histon Road · Carisbrooke Road",
       "category": "residential",
       "buildings": {

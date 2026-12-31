@@ -1,0 +1,48 @@
+{
+  "id": "ref-f117e145e7243d29",
+  "url": "https://www.rightmove.co.uk/house-prices/details/24fd05c4-98f7-4b9b-8d59-f66acd13e248",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/dc853294f/138371471/dc853294f2d6023237f98c71237d64aa.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "87d1a0aabdcf38374e074ca5b0d1f3a85775664e972911234e8ec2773bbe4f8e",
+  "width": 1024,
+  "height": 689,
+  "views": {
+    "streets-an/highworth-7": {
+      "name": "The hipped bays of 7 and 9 Highworth Avenue",
+      "targets": [
+        "w170756171",
+        "w170756182"
+      ],
+      "cameraBlock": "B256",
+      "fit": "estimated",
+      "note": "Fit to front corners, eaves and bays. The estate listing date does not establish exposure. Lens and field of view estimated from the receding roof line.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [962.687,-1731.409],
+        "view": [951.8443912570004,-1729.554859863379],
+        "heading": 260.296,
+        "pitch": 0.0821,
+        "vfov": 42.944,
+        "zoom": 1.9507681872070952,
+        "viewSize": [960,646],
+        "eyeHeight": 1.62,
+        "eyeY": 6.900348841667179
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9bc447baddf9ec936654e6624d4f13e6301e0da97f17c62dfadaee59a651bca6",
+          "elevation": 5.280348841667179
+        },
+        {
+          "version": "after",
+          "sha256": "e84ee0881e1daa41ad3b232b1f5a5e6ddfd93c98db6e486557f025f5080f9546",
+          "elevation": 5.280348841667179,
+          "absoluteEye": 6.900348841667179
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "id": "ref-3e998ce3b8ab0b33",
+  "url": "https://www.cambridge2000.com/gallery2/html/2020/P42218729m.html",
+  "aliases": [
+    "https://www.cambridge2000.com/gallery2/images/2020/P42218729m.jpg"
+  ],
+  "date": "2020-04-22",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6e8ddbbb0151109d860bcb1df950b895521e04d372ded216cce1a66ff7bc2a69",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-ai/meadow113": {
+      "name": "Wisteria over the two bays of No. 113 Grantchester Meadows",
+      "targets": [
+        "w175266549"
+      ],
+      "cameraBlock": "B700",
+      "fit": "estimated",
+      "note": "22 April 2020, Cambridge 2000 Gallery. The neighbourhood street appraisal confirms the wisteria survived renovation. Fit the outer brick corners, entrance and two chimneys across the front garden. Vertical lens correction and the extent of the seasonal blooms are approximate. Private comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-738.8505,1242.4823],
+        "view": [-743.5773520521972,1232.549683543263],
+        "heading": 334.5506,
+        "pitch": 0.05388,
+        "vfov": 51.39707,
+        "zoom": 1.5944920473960205,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.5536034755572805
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f83b7bb345681fd8a211ca72d91ba77c71874e4efb0d73c63bca48fd70cfc4ed",
+          "elevation": 3.9336034755572804
+        },
+        {
+          "version": "after",
+          "sha256": "10a6f9cece810122199804e4442759de0c20fcc81cadb02d332c0dacb694005a",
+          "elevation": 3.9336034755572804,
+          "absoluteEye": 5.5536034755572805
+        }
+      ]
+    },
+    "streets-ai/meadow113-4x": {
+      "name": "Wisteria over the two bays of No. 113 Grantchester Meadows · 4×",
+      "targets": [
+        "w175266549"
+      ],
+      "cameraBlock": "B700",
+      "status": "Zoom control",
+      "note": "22 April 2020, Cambridge 2000 Gallery. The neighbourhood street appraisal confirms the wisteria survived renovation. Fit the outer brick corners, entrance and two chimneys across the front garden. Vertical lens correction and the extent of the seasonal blooms are approximate. Private comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-738.8505,1242.4823],
+        "view": [-743.5773520521972,1232.549683543263],
+        "heading": 334.5506,
+        "pitch": 0.047,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.5536034755572805
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "07f81edb2cc1fba70b8604edd8432f172d4920e84aa2f2dc03661927e0a9d778",
+          "elevation": 3.9336034755572804
+        },
+        {
+          "version": "after",
+          "sha256": "be60658a6a1046603610cc65325ff742e24fe7b0036d9dddb29c3b65457e184f",
+          "elevation": 3.9336034755572804,
+          "absoluteEye": 5.5536034755572805
+        }
+      ]
+    }
+  }
+}

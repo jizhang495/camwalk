@@ -1,0 +1,98 @@
+{
+  "id": "commons-140142972",
+  "url": "https://commons.wikimedia.org/wiki/File:Grantchester,_The_Cambridge_Distillery_Showroom_-_geograph.org.uk_-_5681260.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5681260"
+  ],
+  "page": 140142972,
+  "photographer": "John Sutton",
+  "date": "2018-02-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "e095db7e9b6ee6ad5f2a9791080f44496bb2e87d96e7678ef1de47977578a776",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Grantchester%2C_The_Cambridge_Distillery_Showroom_-_geograph.org.uk_-_5681260.jpg",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-af/grantshowroom": {
+      "name": "Grantchester, distillery shop and workshop",
+      "targets": [
+        "w179316467",
+        "w200837867"
+      ],
+      "context": [
+        "w48654407"
+      ],
+      "cameraBlock": "B797",
+      "fit": "estimated",
+      "note": "From the edge of the drive opposite, looking south-west towards the two gables. The 2018 study captures the full windows, shelf displays, upper casements and panel doors. Later window decoration and current use follow the 2022 and operator views.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1585.58,2643.047],
+        "view": [-1591.5176343430437,2652.306832525932],
+        "heading": 212.669,
+        "pitch": 0.09261,
+        "rollDeg": -0.255,
+        "vfov": 60.048,
+        "zoom": 1.3277645925165975,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.653566501677041,
+        "eyeY": 13.425
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f1581c94113f6f00dc46417a83ce18aef2e893d1bf9ee500c8b4114620a9d75f",
+          "elevation": 11.77143349832296,
+          "absoluteEye": 13.425
+        },
+        {
+          "version": "after",
+          "sha256": "1623cc9f63761e63dbc43a2f39939e15959ecc66da9b56de9280d5ea01f8d952",
+          "elevation": 11.77143349832296,
+          "absoluteEye": 13.425
+        }
+      ]
+    },
+    "streets-af/grantshowroom-4x": {
+      "name": "Grantchester, distillery shop and workshop · 4×",
+      "targets": [
+        "w179316467",
+        "w200837867"
+      ],
+      "context": [
+        "w48654407"
+      ],
+      "cameraBlock": "B797",
+      "status": "Zoom control",
+      "note": "Detail control at the same position. No additional photographic match.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1585.58,2643.047],
+        "view": [-1587.0831419684773,2653.943814407092],
+        "heading": 187.854,
+        "pitch": 0.063,
+        "rollDeg": -0.255,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.653566501677041,
+        "eyeY": 13.425
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0e84a1bd14c10aab4341a03da5ed8a6bfa25964effdfef5f730b5f53e1129f26",
+          "elevation": 11.77143349832296,
+          "absoluteEye": 13.425
+        },
+        {
+          "version": "after",
+          "sha256": "927d0c685a916ff7b1d2359b60e4823f6fe9141ee7b5f60b24be0960a8398615",
+          "elevation": 11.77143349832296,
+          "absoluteEye": 13.425
+        }
+      ]
+    }
+  }
+}

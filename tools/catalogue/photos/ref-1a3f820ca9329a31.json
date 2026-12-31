@@ -1,0 +1,87 @@
+{
+  "id": "ref-1a3f820ca9329a31",
+  "url": "https://www.greatercambridge.org.uk/image-library/Sustainable-Transport/Other-transport-schemes/Milton-Road/Milton-Rd-Oct-23-roundabout.xfcbd800a.png",
+  "aliases": [
+    "https://www.greatercambridge.org.uk/news/milton-road-october-monthly-update"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "dd0854447c8cb49d1212b317c04980288c1229ab7d97ba070c672cdb2ac179d3",
+  "width": 1386,
+  "height": 843,
+  "views": {
+    "streets-aj/elizabeth-milton": {
+      "name": "Elizabeth Way · terrace viewed from Highworth Avenue",
+      "targets": [
+        "w430319367",
+        "w430319366",
+        "w430319363",
+        "w26986894"
+      ],
+      "cameraBlock": "B264",
+      "fit": "estimated",
+      "note": "Published 1 November 2023. Row on the far side of the island, left. Compare the hipped roof, chimney stacks, doors, windows and wall colours. Ignore temporary construction signage. Camera estimated using both frontages and the central island.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [965.18,-1709.67],
+        "view": [973.5612748727777,-1702.5457995882387],
+        "heading": 130.365,
+        "pitch": 0.0543,
+        "vfov": 34.318,
+        "zoom": 2.4851268955821197,
+        "viewSize": [1280,779],
+        "eyeHeight": 1.62,
+        "eyeY": 6.597971626818177
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "56fb113938a50748514c28fc5b778a36e62e168401f6166ad7f538416842ed8f",
+          "elevation": 4.977971626818177
+        },
+        {
+          "version": "after",
+          "sha256": "9f6010569beca2396802466c11b828ab582c817b643444d39e5ec9c29c19542c",
+          "elevation": 4.977971626818177,
+          "absoluteEye": 6.597971626818177
+        }
+      ]
+    },
+    "streets-aj/elizabeth-milton-4x": {
+      "name": "Elizabeth Way · terrace facing the island at 4×",
+      "targets": [
+        "w430319367",
+        "w430319366",
+        "w430319363",
+        "w26986894"
+      ],
+      "cameraBlock": "B264",
+      "status": "Zoom control",
+      "note": "Same position, turn left to centre the four houses behind the crossing.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [965.18,-1709.67],
+        "view": [975.1927561555977,-1705.115363442761],
+        "heading": 114.46,
+        "pitch": 0.029,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,779],
+        "eyeHeight": 1.62,
+        "eyeY": 6.597971626818177
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3786399fabbfcf86e57b6e39a5852123ad0f551df630d3beec2a6c2b589d8d9f",
+          "elevation": 4.977971626818177
+        },
+        {
+          "version": "after",
+          "sha256": "db0f052dcf365aaae73938344be8855817d94b8490a7fdcee75d83ffab4e6cc5",
+          "elevation": 4.977971626818177,
+          "absoluteEye": 6.597971626818177
+        }
+      ]
+    }
+  }
+}

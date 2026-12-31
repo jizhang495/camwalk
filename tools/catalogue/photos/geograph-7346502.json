@@ -1,0 +1,94 @@
+{
+  "id": "geograph-7346502",
+  "url": "https://www.geograph.org.uk/photo/7346502",
+  "aliases": [
+    "https://s2.geograph.org.uk/geophotos/07/34/65/7346502_24589b13_1024x1024.jpg"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2022-01-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "201c8a964474c2559bee86ed775aca2587a4b9f6f6bf2ac81cad38ce482a4d3f",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-aq/ou04-nandos": {
+      "name": "Nando’s and neighbouring restaurant",
+      "targets": [
+        "w449838883"
+      ],
+      "context": [
+        "w323466328"
+      ],
+      "cameraBlock": "B444",
+      "fit": "estimated",
+      "note": "Hugh Venables, Geograph 7346502. The low north-west pavilion faces into the car park. The sign, timber slats, pergola and green wall align to the right. Use for placement. The adjacent tenant is unverified.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1890.476,-470.783],
+        "view": [1881.9602323719607,-477.7458802736539],
+        "heading": 309.271,
+        "pitch": 0.00323,
+        "rollDeg": 0.319,
+        "vfov": 44.177,
+        "zoom": 1.890787115633848,
+        "viewSize": [1200,800],
+        "eyeHeight": 2.093831745535155,
+        "eyeY": 6.886
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c2fd240a4ae832eb4fecf32196e8e82949acc2f2f12fe99436790f713e4f1c30",
+          "elevation": 4.792168254464845,
+          "absoluteEye": 6.886
+        },
+        {
+          "version": "after",
+          "sha256": "6e6c1c9cdf1b58de773ba9db5c316738df1c4c15b444a66e586e394e6e13b813",
+          "elevation": 4.792168254464845,
+          "absoluteEye": 6.886
+        }
+      ]
+    },
+    "streets-aq/ou04-nandos-4x": {
+      "name": "Nando’s and neighbouring restaurant (4×)",
+      "targets": [
+        "w449838883"
+      ],
+      "context": [
+        "w323466328"
+      ],
+      "cameraBlock": "B444",
+      "status": "Zoom control",
+      "note": "Hugh Venables, Geograph 7346502. The low north-west pavilion faces into the car park. The sign, timber slats, pergola and green wall align to the right. Use for placement. The adjacent tenant is unverified. Same eye, fourfold detail crop.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1890.476,-470.783],
+        "view": [1884.6696993686044,-480.1257444028965],
+        "heading": 328.14,
+        "pitch": 0.03592,
+        "rollDeg": 0.319,
+        "vfov": 11.586,
+        "zoom": 7.5633842122483035,
+        "viewSize": [1200,800],
+        "eyeHeight": 2.093831745535155,
+        "eyeY": 6.886
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "07ff7482cf1b96960c396bcd9878f74ebcdd4deea1fcfa9e4b6869864f602d01",
+          "elevation": 4.792168254464845,
+          "absoluteEye": 6.886
+        },
+        {
+          "version": "after",
+          "sha256": "826fa858913eae21d8a5cb8f1660f8369a678a2dc4218dc21565976f457ea728",
+          "elevation": 4.792168254464845,
+          "absoluteEye": 6.886
+        }
+      ]
+    }
+  }
+}

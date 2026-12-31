@@ -1,0 +1,47 @@
+{
+  "id": "ref-d693a35368728b6e",
+  "url": "https://www.cambridgecyrenians.org.uk/articles/free-compost",
+  "aliases": [
+    "https://cdn.prod.website-files.com/6942c0e4340ac7d5adf2ec8e/694902f925f107360bba0ea7_whatsapp-image-2023-05-02-at-17.36.30.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3fad543a8bb7761787713110f017f09114a5185ba4f3543adb5722b1d5c51fb4",
+  "width": 768,
+  "height": 1024,
+  "views": {
+    "streets-af/milton-camhome": {
+      "name": "Cam Home and Garden frontage",
+      "targets": [
+        "w629906247"
+      ],
+      "cameraBlock": "B256",
+      "fit": "estimated",
+      "note": "The file name indicates 2 May 2023. The photographer and exposure date are unknown. The transom pattern and central doorway agree with the March 2021 photographs on the shop website. Cambridge Cyrenians, Compost Donations. No photographer listed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1095.022,-1810.968],
+        "view": [1085.4584093637122,-1816.4028628447745],
+        "heading": 299.609,
+        "pitch": -0.0187,
+        "vfov": 79.146,
+        "zoom": 0.9284294489659335,
+        "viewSize": [720,960],
+        "eyeHeight": 1.62,
+        "eyeY": 6.660498698830604
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e5f902c2b8b968db85699e205816e2350b6b1da53254480b0abbad5d57a849cc",
+          "elevation": 5.0404986988306035
+        },
+        {
+          "version": "after",
+          "sha256": "c6b5f22f7b041f9c0285828354162be1bf6cb4dcab6d1a6ffcbd3c517310dfcf",
+          "elevation": 5.0404986988306035,
+          "absoluteEye": 6.660498698830604
+        }
+      ]
+    }
+  }
+}

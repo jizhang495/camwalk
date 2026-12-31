@@ -1,0 +1,81 @@
+{
+  "id": "ref-fa132fa41f34195b",
+  "url": "https://public.sturents.com/photos/9446241.jpg",
+  "aliases": [
+    "https://sturents.com/student-accommodation/cambridge/house/darwin-studio-1-milton-rd/141629"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3b3a2323342401b13ffafee169b97ec9b104d64f4a0c0cdeb3a8bfe74f488cba",
+  "width": 1360,
+  "height": 765,
+  "views": {
+    "streets-aq/student-castle": {
+      "name": "Student Castle, 1 Milton Road",
+      "targets": [
+        "w367298800"
+      ],
+      "cameraBlock": "B376",
+      "fit": "estimated",
+      "note": "Looking north-west from Mitcham’s Corner. Fit to the two parapet returns, eaves line, doorway and long line of roof lights. The listing is from 2025–26 and the original image is undated. Road treatments and planting may have changed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [480.16,-1140.31],
+        "view": [472.2686313944051,-1147.9733087847633],
+        "heading": 314.16,
+        "pitch": 0.141,
+        "vfov": 27.31,
+        "zoom": 3.1584805607657183,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.583970090895891
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b6baf58e9077023256dff61adce14bfdb0eaabaf4c2ec7c2c79cfe8797e12839",
+          "elevation": 2.9639700908958906
+        },
+        {
+          "version": "after",
+          "sha256": "747d63d2899050b3b5b29fcc8097deae32e75b173adf93c9a19aa5e80b959ff4",
+          "elevation": 2.9639700908958906,
+          "absoluteEye": 4.583970090895891
+        }
+      ]
+    },
+    "streets-aq/student-castle-4x": {
+      "name": "Student Castle · 4×",
+      "targets": [
+        "w367298800"
+      ],
+      "cameraBlock": "B376",
+      "status": "Zoom control",
+      "note": "Same station re-aimed at the glazed entrance, projecting sign and upper windows.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [480.16,-1140.31],
+        "view": [472.851070763954,-1148.530678404029],
+        "heading": 318.36,
+        "pitch": 0.062,
+        "vfov": 6.95,
+        "zoom": 12.636166205542304,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 4.583970090895891
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e01e0d424e179ee3da7a68d6d42b50e498a218f36c1db76630860a0f23f116a8",
+          "elevation": 2.9639700908958906
+        },
+        {
+          "version": "after",
+          "sha256": "49104e386a10f9eb4c44f72a7be6aa6080c3ac6035849e60967bef268f0d5674",
+          "elevation": 2.9639700908958906,
+          "absoluteEye": 4.583970090895891
+        }
+      ]
+    }
+  }
+}

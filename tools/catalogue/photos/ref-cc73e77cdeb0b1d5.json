@@ -1,0 +1,81 @@
+{
+  "id": "ref-cc73e77cdeb0b1d5",
+  "url": "https://winegod.co.uk/cdn/shop/files/Shop_2025.jpg?v=1764696989",
+  "aliases": [
+    "https://winegod.co.uk/pages/our-shops"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "69f6d488cc2e6847d9f9aa0a19a00a76214596b99cfd73ef482a96f0b8ae34d9",
+  "width": 2048,
+  "height": 2048,
+  "views": {
+    "streets-ag/holland-merchant": {
+      "name": "Bacchanalia, 79 Victoria Road from Holland Street",
+      "targets": [
+        "w136615543"
+      ],
+      "cameraBlock": "B370",
+      "fit": "estimated",
+      "note": "The operator's Victoria Road section shows Shop_2025.jpg, hosted since 2 December 2025. No exposure date. Looking west from Holland Street. The cut doorway, shop cornice and end of the Victoria Road return constrain the lens and position. Slight roll and depth to the forecourt board uncertain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [97.71,-1237.18],
+        "view": [86.71167535327969,-1236.9880235291898],
+        "heading": 269,
+        "pitch": 0.0103,
+        "vfov": 39.39,
+        "zoom": 2.14365059038291,
+        "viewSize": [1280,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 9.40787265211344
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2552700ba213ec4fdf209f1f0d47f53b044368f9a66e4dfb1f2175904c5d7fd2",
+          "elevation": 7.78787265211344
+        },
+        {
+          "version": "after",
+          "sha256": "d0c026a5ca2c42a676c7fbc9613ca058e44f747792bb7524c5daf279daa015a2",
+          "elevation": 7.787872652113441,
+          "absoluteEye": 9.40787265211344
+        }
+      ]
+    },
+    "streets-ag/holland-merchant-4x": {
+      "name": "Bacchanalia, 79 Victoria Road from Holland Street · 4×",
+      "targets": [
+        "w136615543"
+      ],
+      "cameraBlock": "B370",
+      "status": "Zoom control",
+      "note": "Fixed Holland Street station, now aimed through the display beside the glazed entrance to compare the sash lights and stocked room.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [97.71,-1237.18],
+        "view": [86.801617213786,-1235.7632484376468],
+        "heading": 262.6,
+        "pitch": 0.021,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 9.40787265211344
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5c9d0b8a49e0a327b65bc2a11a6df0b68610e958df93db2df58b161ec78e8747",
+          "elevation": 7.78787265211344
+        },
+        {
+          "version": "after",
+          "sha256": "38ce11d4544d76eacd50f76f9f5b5a974b0f8f3b9b3ce21ef26990eab9011bca",
+          "elevation": 7.787872652113441,
+          "absoluteEye": 9.40787265211344
+        }
+      ]
+    }
+  }
+}

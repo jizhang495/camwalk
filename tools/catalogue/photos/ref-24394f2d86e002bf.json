@@ -1,0 +1,53 @@
+{
+  "id": "ref-24394f2d86e002bf",
+  "url": "https://www.rightmove.co.uk/house-prices/details/5b614009-0f48-42f6-a0df-6e7d47d22642",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/1af8c86d9/87075595/1af8c86d90ec9c72510c25ecde739a26.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5c2e3895eae20b1af0c217223bf2b2c82631712dfdae500e49d4420f2b20d3f0",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ao/caris38": {
+      "name": "Carisbrooke Road, dormer over the white wall",
+      "targets": [
+        "w163036860",
+        "w189224329"
+      ],
+      "context": [
+        "w4076110"
+      ],
+      "cameraBlock": "B196",
+      "fit": "estimated",
+      "note": "Street elevation photograph of 38 Carisbrooke Road in the November 2020 listing. The picket boundary and attached door surround are stable cues. Exposure date unknown. Camera and lens estimated from corners, eaves and ridge. Local comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-583.834,-2186.043],
+        "view": [-594.650118730151,-2188.045891813173],
+        "heading": 280.491,
+        "pitch": -0.01006,
+        "rollDeg": 0,
+        "vfov": 60.435,
+        "zoom": 1.3174740089202341,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.5004699865420612,
+        "eyeY": 10.553
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "edd1817aecad480a998fe565f022cc18f4d409fb43d7cbe14ca056cfb79f0938",
+          "elevation": 9.05253001345794,
+          "absoluteEye": 10.553
+        },
+        {
+          "version": "after",
+          "sha256": "e23badee33ac0199d128953ef595e05b3df151d1d72e922015b739d68726cb48",
+          "elevation": 9.05253001345794,
+          "absoluteEye": 10.553
+        }
+      ]
+    }
+  }
+}

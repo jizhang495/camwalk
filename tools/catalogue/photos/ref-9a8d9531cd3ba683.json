@@ -1,0 +1,49 @@
+{
+  "id": "ref-9a8d9531cd3ba683",
+  "url": "https://www.onthemarket.com/details/15723103/",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "855db8155728901dd31145b15ef913e1d73b212b829ed851380b8bf96a268cc3",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-ak/carisside": {
+      "name": "Carisbrooke Road, projecting entrance wing",
+      "targets": [
+        "w1005437563"
+      ],
+      "context": [
+        "w4076110"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "OnTheMarket listing pin on the eastern outline. The projected entrance and first-floor panel align with w1005437548/9. Camera estimated from rooflight, canopy and bay. Local comparison only. Hockeys via OnTheMarket.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-566.014,-2145.997],
+        "view": [-563.7095098716009,-2156.752897231199],
+        "heading": 12.093,
+        "pitch": 0.11127,
+        "rollDeg": 0,
+        "vfov": 54.911,
+        "zoom": 1.4768207664135107,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.6697581161856636,
+        "eyeY": 10.626
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "302348c7db0dbcbd61308f8b470fb80af1ea44e3d460842e9f509e82476156c9",
+          "elevation": 8.956241883814336,
+          "absoluteEye": 10.626
+        },
+        {
+          "version": "after",
+          "sha256": "f541d07577a15c30caec638fc636e8e724d5169ca50e7c32f933bc46ccac1ab3",
+          "elevation": 8.956241883814336,
+          "absoluteEye": 10.626
+        }
+      ]
+    }
+  }
+}

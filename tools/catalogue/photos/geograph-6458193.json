@@ -1,0 +1,95 @@
+{
+  "id": "geograph-6458193",
+  "url": "https://www.geograph.org.uk/photo/6458193",
+  "photographer": "John Sutton",
+  "date": "2020-04-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "b8e83cf9f57181a61087779807012afe9998c4507c49c86772487413b877332b",
+  "download": "https://s0.geograph.org.uk/geophotos/06/45/81/6458193_4f0edba6.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-ao/newnham-grantchester-east": {
+      "name": "Grantchester Street from Merton Street",
+      "targets": [
+        "w193317206",
+        "w174752221",
+        "w504712011",
+        "w504712012",
+        "w504712013",
+        "w504712014",
+        "w174752209"
+      ],
+      "context": [
+        "w3997797",
+        "w504712010"
+      ],
+      "cameraBlock": "B700",
+      "fit": "estimated",
+      "note": "Looking north across the corner of Chedworth Street toward No. 31, the butcher and the stone bays. The pandemic signs and older shop branding are historical.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-502.13,986.88],
+        "view": [-497.85140516266074,976.7462136287618],
+        "heading": 22.89,
+        "pitch": 0.13671,
+        "vfov": 52.9784,
+        "zoom": 1.5397466025456297,
+        "viewSize": [640,427],
+        "eyeHeight": 1.62,
+        "eyeY": 5.828010574244433
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d3fc79a6e94ee7ebc7501ced7b2b978c02d1fafae5c47827d22177c8c506dad5",
+          "elevation": 4.208010574244433
+        },
+        {
+          "version": "after",
+          "sha256": "2946a6909bb8377133fb877a0f14471783bd2eb53ac6c243cadf907a9e173905",
+          "elevation": 4.208010574244433,
+          "absoluteEye": 5.828010574244433
+        }
+      ]
+    },
+    "streets-ao/newnham-grantchester-east-4x": {
+      "name": "Grantchester Street from Merton Street · 4×",
+      "targets": [
+        "w193317206"
+      ],
+      "context": [
+        "w3997797"
+      ],
+      "cameraBlock": "B700",
+      "status": "Zoom control",
+      "note": "Looking north across the corner of Chedworth Street toward No. 31, the butcher and the stone bays. The pandemic signs and older shop branding are historical.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-502.13,986.88],
+        "view": [-503.60251624279067,975.9790048199847],
+        "heading": 352.307,
+        "pitch": 0.1388,
+        "vfov": 14.2034,
+        "zoom": 6.158979194116693,
+        "viewSize": [640,427],
+        "eyeHeight": 1.62,
+        "eyeY": 5.828010574244433
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2bdfcfa359e0c6ce507e89c5b2a6d4d909b6be71aae9eb59afe518a04fc524ad",
+          "elevation": 4.208010574244433
+        },
+        {
+          "version": "after",
+          "sha256": "5849b87f13d433f65b8304774872d753a1af3e974b870dd42e0921c7f6af93c2",
+          "elevation": 4.208010574244433,
+          "absoluteEye": 5.828010574244433
+        }
+      ]
+    }
+  }
+}

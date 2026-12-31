@@ -1,0 +1,86 @@
+{
+  "id": "geograph-4958059",
+  "url": "https://www.geograph.org.uk/photo/4958059",
+  "photographer": "N Chadwick",
+  "date": "2016-02-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "19920b097f5c2635f71e58b59cf96f305e6639d8627fe6a22f2f4201577ce22b",
+  "download": "https://s0.geograph.org.uk/geophotos/04/95/80/4958059_1d5d9943.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-ap/chesterton-methodist-east": {
+      "name": "Chesterton Methodist Church from Green End Road",
+      "targets": [
+        "w135919631"
+      ],
+      "cameraBlock": "B262",
+      "fit": "historical",
+      "note": "Revised view from Green End Road towards the Ashfield Road junction. The adjacent wing is just visible on the right. The earlier photograph predates the 2017 alterations to the far side.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1958.82322,-1831.55922],
+        "view": [1949.1050089026203,-1836.7125075979095],
+        "heading": 297.93572,
+        "pitch": 0.04474,
+        "rollDeg": 0.08069,
+        "vfov": 21.47415,
+        "zoom": 4.046608880256865,
+        "viewSize": [640,426],
+        "eyeHeight": 0.8650740162152064,
+        "eyeY": 3.32243
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "92d21d4e90869287e1c7732f6ca8a7eb03291804bc0a96cc84ba68f87cd57f4c",
+          "elevation": 2.457355983784794,
+          "absoluteEye": 3.32243
+        },
+        {
+          "version": "after",
+          "sha256": "adc41e3c0ada216b5e2bf79475f0f740e72dc33702654282631b6371d57100c6",
+          "elevation": 2.457355983784794,
+          "absoluteEye": 3.32243
+        }
+      ]
+    },
+    "streets-ap/chesterton-methodist-east-4x": {
+      "name": "Chesterton Methodist Church from Green End Road · windows and lettering",
+      "targets": [
+        "w135919631"
+      ],
+      "cameraBlock": "B262",
+      "status": "Zoom control",
+      "note": "Revised view from Green End Road towards the Ashfield Road junction. The adjacent wing is just visible on the right. The earlier photograph predates the 2017 alterations to the far side.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1958.82322,-1831.55922],
+        "view": [1949.2599054077375,-1836.9945685637465],
+        "heading": 299.61191,
+        "pitch": 0.031335,
+        "rollDeg": 0.08069,
+        "vfov": 5.42821,
+        "zoom": 16.186444003002567,
+        "viewSize": [640,426],
+        "eyeHeight": 0.8650740162152064,
+        "eyeY": 3.32243
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "77f32b57178d49032b2692ab330afa4c2196f56fc0853ad4ed69d268b451cadd",
+          "elevation": 2.457355983784794,
+          "absoluteEye": 3.32243
+        },
+        {
+          "version": "after",
+          "sha256": "a82b98da1073494eda1fd17c74461d93e7207b11a5dc55bb6e31b01728eec7f7",
+          "elevation": 2.457355983784794,
+          "absoluteEye": 3.32243
+        }
+      ]
+    }
+  }
+}

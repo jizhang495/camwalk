@@ -1,0 +1,82 @@
+{
+  "id": "ref-364c3bef247761eb",
+  "url": "https://www.sdc.co.uk/wp-content/uploads/2024/11/richardson-external.jpg",
+  "aliases": [
+    "https://www.sdc.co.uk/projects/richardson-building/"
+  ],
+  "date": "2019-05-13",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0263243acf508d8dd26ea2f74870f71cdea53d73dd4e9d2e1bfb7d62594e3b83",
+  "width": 1500,
+  "height": 1005,
+  "views": {
+    "streets-af/richardson-east": {
+      "name": "Richardson Building towards the stair tower",
+      "targets": [
+        "r19624845"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Exact date from EXIF. The linked low block and the higher stair core frame the end of this four-storey wing. The game camera does not reproduce the vertical correction.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1906.64,-3169.77],
+        "view": [1895.9479777160311,-3167.1853028264204],
+        "heading": 256.41,
+        "pitch": 0.30661,
+        "vfov": 52.93,
+        "zoom": 1.5413770809702574,
+        "viewSize": [1280,858],
+        "eyeHeight": 1.62,
+        "eyeY": 5.903593369722362
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "caad97bfc9191e6ed267606fcf92c574b5d1dea17614baa9f6abeb2fdc4f2708",
+          "elevation": 4.283593369722362
+        },
+        {
+          "version": "after",
+          "sha256": "11347f0f9e85ebc25e615c5c511826b88467794c9e188a29e766d0370e68ccfe",
+          "elevation": 4.283593369722362,
+          "absoluteEye": 5.903593369722362
+        }
+      ]
+    },
+    "streets-af/richardson-east-4x": {
+      "name": "Richardson Building · upper stair screens at 4×",
+      "targets": [
+        "r19624845"
+      ],
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "Inspect the landings and horizontal screens across the tower windows, looking back from the lawn.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1906.64,-3169.77],
+        "view": [1895.881975661019,-3167.47546032462],
+        "heading": 257.96,
+        "pitch": 0.26887,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,858],
+        "eyeHeight": 1.62,
+        "eyeY": 5.903593369722362
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bdd38e9ce3fe6f74f1ed34b1368a114d051ea158ad625c63f68d57f1bd054912",
+          "elevation": 4.283593369722362
+        },
+        {
+          "version": "after",
+          "sha256": "e21d09f9e3ceb8d94738d4be83c7edb38e764e6d5b0a6a99b3978b054482d587",
+          "elevation": 4.283593369722362,
+          "absoluteEye": 5.903593369722362
+        }
+      ]
+    }
+  }
+}

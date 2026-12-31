@@ -1,0 +1,91 @@
+{
+  "id": "ref-703e8c45cb7a2c35",
+  "url": "https://www.theedkins.co.uk/jo/walks/listed/tradove.jpg",
+  "aliases": [
+    "https://www.theedkins.co.uk/jo/walks/listed/trump.htm"
+  ],
+  "photographer": "Jo Edkins",
+  "date": "2019-04-18",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "dafe743b03eba4cf83833ae6c0d38d983461aadad7c3d6aa78466f227cdf7fec",
+  "width": 2048,
+  "height": 1536,
+  "views": {
+    "streets-ah/ansteydove": {
+      "name": "Dovecote between the boarded barns",
+      "targets": [
+        "w179316454",
+        "w179316448",
+        "w179316413"
+      ],
+      "cameraBlock": "B822",
+      "fit": "estimated",
+      "note": "EXIF 18 April 2019, long lens from the pasture. Match the half-hipped roof, plaster, pantiled slopes and dark weatherboarding, checked against the Environment Agency survey and Cowper Griffith gallery. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-743.53,3349.823],
+        "view": [-740.7706158963822,3360.4712768262616],
+        "heading": 165.472,
+        "pitch": 0.04349,
+        "rollDeg": 0.093,
+        "vfov": 22.032,
+        "zoom": 3.9416781242920393,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.7874512756466796,
+        "eyeY": 13.388
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "90a180e15af908384877c98ab2bba65ba6f63391c715a0763912f14e0c2ec007",
+          "elevation": 11.60054872435332,
+          "absoluteEye": 13.388
+        },
+        {
+          "version": "after",
+          "sha256": "9e03e222867f427d23cc9e0d42b0a9ed19b9a1b6979e8345b7ef103729f27c26",
+          "elevation": 11.60054872435332,
+          "absoluteEye": 13.388
+        }
+      ]
+    },
+    "streets-ah/ansteydove-4x": {
+      "name": "Dovecote between the boarded barns · 4×",
+      "targets": [
+        "w179316454",
+        "w179316448",
+        "w179316413"
+      ],
+      "cameraBlock": "B822",
+      "status": "Zoom control",
+      "note": "EXIF 18 April 2019, long lens from the pasture. Match the half-hipped roof, plaster, pantiled slopes and dark weatherboarding, checked against the Environment Agency survey and Cowper Griffith gallery. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-743.53,3349.823],
+        "view": [-740.5661020040783,3360.4161727385977],
+        "heading": 164.36874,
+        "pitch": 0.10828,
+        "rollDeg": 0.093,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.7874512756466796,
+        "eyeY": 13.388
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b6cee9d05978ad750e219f1b512955b7455afc073463d75b5082a5744b3fdb33",
+          "elevation": 11.60054872435332,
+          "absoluteEye": 13.388
+        },
+        {
+          "version": "after",
+          "sha256": "b4d3704ce5e68deb61ce5960bd5c13a82d253f12083b0cc96f2d63ffd1fd43a3",
+          "elevation": 11.60054872435332,
+          "absoluteEye": 13.388
+        }
+      ]
+    }
+  }
+}

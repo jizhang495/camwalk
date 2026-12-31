@@ -1,0 +1,144 @@
+{
+  "id": "geograph-7391804",
+  "url": "https://www.geograph.org.uk/photo/7391804",
+  "aliases": [],
+  "photographer": "John Sutton",
+  "date": "2023-01-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "193a4980c710037fca4c6bc3c40dade617351ebf4912c712a5d73c3793f0083c",
+  "download": "https://s0.geograph.org.uk/geophotos/07/39/18/7391804_983ebe0b.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-aj/graylingclose": {
+      "name": "Chesterton, the terrace and garage court on Grayling Close",
+      "targets": [
+        "w1038236622",
+        "w1038236623",
+        "w135763036",
+        "w1038236618",
+        "w1038236619",
+        "w1038236620",
+        "w1038236621",
+        "w135762746",
+        "w135763035"
+      ],
+      "context": [
+        "w4008121"
+      ],
+      "cameraBlock": "B338",
+      "fit": "estimated",
+      "note": "From the turning head looking north-west to High Street. Matched to the seven stepped bays on the left, the end of the garage bank and the detached gable beyond it. The fitted position is about 10 m along the close from the rounded camera tag. The pair behind the camera is outside this photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1755.312,-1465.283],
+        "view": [1748.849872962224,-1474.1847365804456],
+        "heading": 324.0226,
+        "pitch": 0.05359,
+        "rollDeg": -0.439,
+        "vfov": 34.9897,
+        "zoom": 2.4344132529678433,
+        "viewSize": [640,427],
+        "eyeHeight": 1.6856934050172558,
+        "eyeY": 4.044
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7cffcfa14f9beb780d612c359cbb47d0432dbd84000b594cf5c93571e3d631d1",
+          "elevation": 2.3583065949827438,
+          "absoluteEye": 4.044
+        },
+        {
+          "version": "after",
+          "sha256": "e6413375ca7c45cf58703a9c11a1a03fa42977469a8e42e17ef571b47acf4954",
+          "absoluteEye": 4.044
+        }
+      ]
+    },
+    "streets-aj/graylingclose-4x": {
+      "name": "Chesterton, Grayling Close terrace · 4×",
+      "targets": [
+        "w1038236622",
+        "w1038236623",
+        "w135763036",
+        "w1038236618",
+        "w1038236619",
+        "w1038236620",
+        "w1038236621"
+      ],
+      "context": [
+        "w4008121"
+      ],
+      "cameraBlock": "B338",
+      "status": "Zoom control",
+      "note": "Detail control at the same position. No additional photographic match.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1755.312,-1465.283],
+        "view": [1747.0253273293786,-1472.5170207388408],
+        "heading": 311.12,
+        "pitch": 0.05436,
+        "rollDeg": -0.439,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [640,427],
+        "eyeHeight": 1.6856934050172558,
+        "eyeY": 4.044
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e26b272f590fb67933a288cc5fffbc4d6b43f9d45722e64e0e94240dd2338ad0",
+          "elevation": 2.3583065949827438,
+          "absoluteEye": 4.044
+        },
+        {
+          "version": "after",
+          "sha256": "2e544e123d42fb619df66ed7afb71666452e597d5bb894c5ce380692122c9960",
+          "absoluteEye": 4.044
+        }
+      ]
+    },
+    "streets-aj/graylingclosegarages-4x": {
+      "name": "Chesterton, Grayling Close garages · 4×",
+      "targets": [
+        "w135762746",
+        "w135763035"
+      ],
+      "context": [
+        "w4008121"
+      ],
+      "cameraBlock": "B338",
+      "status": "Zoom control",
+      "note": "Detail control at the same position. No additional photographic match.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1755.312,-1465.283],
+        "view": [1750.8696644509823,-1475.3460837654236],
+        "heading": 336.181,
+        "pitch": 0.02272,
+        "rollDeg": -0.439,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [640,427],
+        "eyeHeight": 1.6856934050172558,
+        "eyeY": 4.044
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "66e9e58436698171c281b87c2b1bc2dcb2a68d4bd9d1ab88e81afc2018b392fe",
+          "elevation": 2.3583065949827438,
+          "absoluteEye": 4.044
+        },
+        {
+          "version": "after",
+          "sha256": "5bee2a256498c09b1308fac67d8981fe62f8678f7ec2937fd369dfb73496c0f8",
+          "absoluteEye": 4.044
+        }
+      ]
+    }
+  }
+}

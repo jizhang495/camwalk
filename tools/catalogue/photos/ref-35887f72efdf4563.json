@@ -1,0 +1,53 @@
+{
+  "id": "ref-35887f72efdf4563",
+  "url": "https://wanderlog.com/place/details/1478696/small-fry",
+  "aliases": [
+    "https://itin-dev.wanderlogstatic.com/freeImage/xkqrYugegJjxK50MXUflG6J5dJNyWsv2"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d823ff39fb9f285f2a53ea0dd80fca418530db5050a267ea3bc292cc90ed5d68",
+  "width": 1440,
+  "height": 1080,
+  "views": {
+    "streets-am/chesterton-fry": {
+      "name": "Small Fry, 97 High Street, Chesterton",
+      "targets": [
+        "w130141743",
+        "n1434338981"
+      ],
+      "context": [
+        "w1379374868",
+        "n9175592037",
+        "n7313008157"
+      ],
+      "cameraBlock": "B291",
+      "fit": "estimated",
+      "note": "Link only. Window corner, black jamb, red tiled sill and recessed door. Date inferred around August 2025 from the window sticker and holiday dates. Position and return depth approximate. No temporary notices or operating hours recreated.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1562.034,-1541.8526],
+        "view": [1551.4904901721716,-1544.9885847752316],
+        "heading": 286.5642,
+        "pitch": -0.074,
+        "vfov": 45.58,
+        "zoom": 1.8262909666093083,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.62,
+        "eyeY": 4.425227774986627
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "eb0c67d9e42f32811636df553f639ce3fe01efe8941c0dddaed31c71b09d0107",
+          "elevation": 2.8052277749866272
+        },
+        {
+          "version": "after",
+          "sha256": "89ec2a61a2f754ff14fbe566376494961ffb56834fedd8a488a1a584f900bd7d",
+          "elevation": 2.8052277749866272,
+          "absoluteEye": 4.425227774986627
+        }
+      ]
+    }
+  }
+}

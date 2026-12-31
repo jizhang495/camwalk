@@ -1,0 +1,47 @@
+{
+  "id": "ref-5a446a779ad22bba",
+  "url": "https://www.greatercambridge.org.uk/news/milton-road-update-march-2024",
+  "aliases": [
+    "https://www.greatercambridge.org.uk/image-library/Sustainable-Transport/Transport-Connectivity-Schemes/Milton-Road/Arbury-Rd-Union-Lane-March-24.xa14e98e5.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5a446a779ad22bbae5565b2a72506c746734975817cb04f8f42e3da079b1ab04",
+  "width": 788,
+  "height": 789,
+  "views": {
+    "streets-af/milton-admiral": {
+      "name": "Looking along the corner of Arbury Road past the red-banded brick offices",
+      "targets": [
+        "w176646707"
+      ],
+      "cameraBlock": "B256",
+      "fit": "estimated",
+      "note": "The cream stock office corner and its narrow stepped neighbour are the primary references. Straight verticals in the tilted phone frame are approximate. The roadworks and temporary fencing have since gone. Greater Cambridge Partnership, Milton Road project update, 25 March 2024. Photographer not stated.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1139.58,-1871.897],
+        "view": [1129.681010064494,-1867.1001261996219],
+        "heading": 244.146,
+        "pitch": -0.3309,
+        "vfov": 81.384,
+        "zoom": 0.8923519193563978,
+        "viewSize": [790,790],
+        "eyeHeight": 1.62,
+        "eyeY": 7.1292685652375205
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d38cfc7e7da7f441633b79b7fecfedd06b1f57df31e59de43aa3c4ac9571c8d5",
+          "elevation": 5.50926856523752
+        },
+        {
+          "version": "after",
+          "sha256": "df1925b5593460714fe3fe8fdd92131f62c4414ab0967e393ad64128ee634b14",
+          "elevation": 5.50926856523752,
+          "absoluteEye": 7.1292685652375205
+        }
+      ]
+    }
+  }
+}

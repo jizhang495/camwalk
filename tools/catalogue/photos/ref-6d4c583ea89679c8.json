@@ -1,0 +1,52 @@
+{
+  "id": "ref-6d4c583ea89679c8",
+  "url": "https://media.onthemarket.com/properties/2630718/doc_0_0.pdf#page=1",
+  "aliases": [],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "91ebf7a581b2247afa110ef90b5a723c164cf029b7de2111bf8982f9ab84e98d",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-aq/grantcoton": {
+      "name": "Grantchester, the cottages between Crossways and Grant Cottages",
+      "targets": [
+        "w201402344",
+        "w201402349",
+        "w179316429"
+      ],
+      "context": [
+        "w4159701"
+      ],
+      "cameraBlock": "B803",
+      "fit": "estimated",
+      "note": "Undated exterior photograph on a letting brochure for 5 Coton Road created on 7 December 2016. Match the sash windows, three stacks, low slate pitch and pale door. Restricted comparison from near the front boundary. The hedge screens the entrance at No. 3.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1680.886,2565.906],
+        "view": [-1682.9828258626815,2576.704301778594],
+        "heading": 190.989,
+        "pitch": 0.0654,
+        "rollDeg": 0.144,
+        "vfov": 54.618,
+        "zoom": 1.4860959996793954,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.9968133333921312,
+        "eyeY": 13.824
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "63b187c051acf3a7223bcdab9390062c6cb238ec06ec9e02004c6158429f3b1e",
+          "elevation": 11.827186666607869,
+          "absoluteEye": 13.824
+        },
+        {
+          "version": "after",
+          "sha256": "d1729ddd6712e978ecc2bcd88c0e4f1cb312a6d761e5d5b3d7c74396df7fd5fd",
+          "elevation": 11.827186666607869,
+          "absoluteEye": 13.824
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "id": "ref-564936a759163c5c",
+  "url": "https://democracy.cambridge.gov.uk/Data/Environment%20Scrutiny%20Committee/20090623/Agenda/Item%2017%20-%20CHESTERTON%20CONSERVATION%20AREA%20APPRAISAL_2.pdf#page=31",
+  "aliases": [],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f1a88d0cecef66876ed6c06f7af09e7eb526a6d0c6f8aec5a5c767825a3417c0",
+  "width": 487,
+  "height": 363,
+  "views": {
+    "streets-al/churchcottages": {
+      "name": "Chesterton, 26–29 Church Street",
+      "targets": [
+        "w135699013",
+        "w878027590",
+        "w878027589",
+        "w878027588"
+      ],
+      "context": [
+        "w513369695"
+      ],
+      "cameraBlock": "B314",
+      "fit": "estimated",
+      "note": "The Cambridge City Council appraisal was published in June 2009. Exposure undated. Figure 37 is matched to the four upper sashes, the nearer pair of doors, the eaves and two chimneys. The May 2022 appraisal §4.4.30 confirms the terrace survives. Door finishes may have changed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1663.717,-1514.981],
+        "view": [1663.3176028865396,-1503.9882532119693],
+        "heading": 182.0808,
+        "pitch": 0.0772,
+        "rollDeg": 0.453,
+        "vfov": 34.5623,
+        "zoom": 2.4664610447358997,
+        "viewSize": [487,363],
+        "eyeHeight": 1.6769244290413896,
+        "eyeY": 4.255
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "48e2499eda487ed6c557910e5dcfce961aa07b16a6adec35187f8858839c7977",
+          "elevation": 2.5780755709586103,
+          "absoluteEye": 4.255
+        },
+        {
+          "version": "after",
+          "sha256": "c731e08005755c20abd817a3be7923c053233a3036b1de59915ed52a937686c6",
+          "elevation": 2.5780755709586103,
+          "absoluteEye": 4.255
+        }
+      ]
+    },
+    "streets-al/churchcottages-4x": {
+      "name": "Chesterton, 26–29 Church Street · 4×",
+      "targets": [
+        "w135699013",
+        "w878027590",
+        "w878027589",
+        "w878027588"
+      ],
+      "context": [
+        "w513369695"
+      ],
+      "cameraBlock": "B314",
+      "status": "Zoom control",
+      "note": "Detail control at the same position. No additional photographic match.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1663.717,-1514.981],
+        "view": [1663.5643758543715,-1503.9820588750474],
+        "heading": 180.795,
+        "pitch": 0.05051,
+        "rollDeg": 0.453,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [487,363],
+        "eyeHeight": 1.6769244290413896,
+        "eyeY": 4.255
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f8b515854fd515fb6c08615afdc3d053d4fdfebea808d0509e4b494945b88483",
+          "elevation": 2.5780755709586103,
+          "absoluteEye": 4.255
+        },
+        {
+          "version": "after",
+          "sha256": "daf67d72b3d7b36048d9dae44dab66e280e8d1eaaf1baec3572da63e639b28f5",
+          "elevation": 2.5780755709586103,
+          "absoluteEye": 4.255
+        }
+      ]
+    }
+  }
+}

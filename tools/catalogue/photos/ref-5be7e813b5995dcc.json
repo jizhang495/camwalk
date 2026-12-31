@@ -1,0 +1,89 @@
+{
+  "id": "ref-5be7e813b5995dcc",
+  "url": "https://capturingcambridge.org/petersfield/norfolk-street/75-norfolk-street/",
+  "date": "2020-09-11",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "41699c06e6810c9691a6336fe5a150151577a710aed85a45a74cf8ad1d1fe1ae",
+  "width": 2560,
+  "height": 1920,
+  "views": {
+    "streets-af/ou04-alex": {
+      "name": "Alex Wood Hall, corner of Norfolk Terrace",
+      "targets": [
+        "w134381454"
+      ],
+      "context": [
+        "w134381432"
+      ],
+      "cameraBlock": "B517",
+      "fit": "estimated",
+      "note": "38 mm equivalent and 11 September 2020 by EXIF. Fit to the corner office with its soldier courses, no-entry sign, street plate and the junction with the low rear hall on Norfolk Terrace. The local party contact page and April 2026 city register confirm continued use. The hall entrance has a supplementary view.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1350.332,-68.299],
+        "view": [1342.5092905685183,-60.56561670737798],
+        "heading": 225.329,
+        "pitch": 0.10628,
+        "rollDeg": -1.249,
+        "vfov": 36.959,
+        "zoom": 2.2960283842961733,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.7579078693091805,
+        "eyeY": 8.733
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8ddd0a6eb6fdd3732b0ea1e0ac4db0be5b2e6d74257023d47fee3f1f5f837e77",
+          "elevation": 6.97509213069082,
+          "absoluteEye": 8.733
+        },
+        {
+          "version": "after",
+          "sha256": "4233ba4a7410fddbc4399fb3ccbd6b6b0dfe144c74f2a99bfbc1f4399ae2d9cd",
+          "elevation": 6.97509213069082,
+          "absoluteEye": 8.733
+        }
+      ]
+    },
+    "streets-af/ou04-alex-4x": {
+      "name": "Alex Wood Hall, Norfolk Terrace · 4×",
+      "targets": [
+        "w134381454"
+      ],
+      "context": [
+        "w134381432"
+      ],
+      "cameraBlock": "B517",
+      "status": "Zoom control",
+      "note": "38 mm equivalent and 11 September 2020 by EXIF. Fit to the corner office with its soldier courses, no-entry sign, street plate and the junction with the low rear hall on Norfolk Terrace. The local party contact page and April 2026 city register confirm continued use. The hall entrance has a supplementary view.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1350.332,-68.299],
+        "view": [1343.8508400691132,-59.41111127712167],
+        "heading": 216.1,
+        "pitch": 0.1373,
+        "rollDeg": -1.249,
+        "vfov": 9.552,
+        "zoom": 9.183987266399837,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.7579078693091805,
+        "eyeY": 8.733
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d33009fe61d70852fa5758c620d1192cfb27e4fd6d4bddacb4320084ea05ef2d",
+          "elevation": 6.97509213069082,
+          "absoluteEye": 8.733
+        },
+        {
+          "version": "after",
+          "sha256": "ec548e9843d391c7204507fd579cd427b143fd98899d8f0b6434defc8554ed95",
+          "elevation": 6.97509213069082,
+          "absoluteEye": 8.733
+        }
+      ]
+    }
+  }
+}

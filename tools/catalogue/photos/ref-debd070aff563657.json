@@ -1,0 +1,80 @@
+{
+  "id": "ref-debd070aff563657",
+  "url": "https://media.onthemarket.com/properties/1789620/doc_1_3.pdf#page=1",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "37a81ff7436ce824cd5fba66c24fbf975989c2b465e83ce7f484d2604b91d0ce",
+  "width": 807,
+  "height": 453,
+  "views": {
+    "streets-aj/cavendish-38": {
+      "name": "Cavendish Avenue · interwar pair east of Baldock Way",
+      "targets": [
+        "w177339354",
+        "w172294712"
+      ],
+      "cameraBlock": "B774",
+      "fit": "historical",
+      "note": "Restricted link-only. Match the cover photograph, omitting the border. South side of the avenue, camera facing west of south. Address based on the first pair east of the corner at No. 34. Use the roof and fixed bays, not historic paint or plant size. Savills · No. 38 Cavendish Avenue, Cambridge CB1 7UT, cover photograph (photographer uncredited). 15 July 2013 particulars, PDF dated 14 July 2015. Capture date unreported.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1920.77,2091.765],
+        "view": [1915.0418439923294,2101.1558587867025],
+        "heading": 211.382,
+        "pitch": 0.083,
+        "vfov": 50.623,
+        "zoom": 1.6224498700778602,
+        "viewSize": [807,453],
+        "eyeHeight": 1.62,
+        "eyeY": 5.620000114440918
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4ab9f8c75a7a943cb20d33c6d737fe23cfc41629e8ec558ff46d19d9ed950232",
+          "elevation": 4.000000114440918
+        },
+        {
+          "version": "after",
+          "sha256": "a0c911f496c01dccff0b8c4951a0200a825ca107846cf30586cfe214b15ae340",
+          "elevation": 4.000000114440918,
+          "absoluteEye": 5.620000114440918
+        }
+      ]
+    },
+    "streets-aj/cavendish-38-4x": {
+      "name": "Cavendish Avenue · interwar pair east of Baldock Way · 4×",
+      "targets": [
+        "w177339354",
+        "w172294712"
+      ],
+      "cameraBlock": "B774",
+      "status": "Zoom control",
+      "note": "Restricted link-only, same stance, framed on the porch, roughcast and windows. Savills · No. 38 Cavendish Avenue, Cambridge CB1 7UT, cover photograph (photographer uncredited). 15 July 2013 particulars, PDF dated 14 July 2015. Capture date unreported.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1920.77,2091.765],
+        "view": [1915.0418439923294,2101.1558587867025],
+        "heading": 211.382,
+        "pitch": 0.113,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [807,453],
+        "eyeHeight": 1.62,
+        "eyeY": 5.620000114440918
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a1bc4dc9752dd5477684aaa2a8e018c09f86f8a67ec86b9af72282756f40e1fb",
+          "elevation": 4.000000114440918
+        },
+        {
+          "version": "after",
+          "sha256": "3660ef7347ad9c8a0a9973de8d83637bfb9d1196c6768d2242daf2080ee5a0dd",
+          "elevation": 4.000000114440918,
+          "absoluteEye": 5.620000114440918
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "ref-8576985e85ec98fa",
+  "url": "https://www.rightmove.co.uk/house-prices/details/d3fc4d3f-2c82-4f4c-8d06-bb3cc6a3aabb",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/e148530a9/124135340/e148530a9656038bc140a63a404fcf8e.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "313ea99a758ebc6b40f7b9766295176f4b16f108f4c126ffc5a100818c854240",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ao/highworth-35": {
+      "name": "The cottage veranda beside the taller houses",
+      "targets": [
+        "w28410577",
+        "w170756179",
+        "w430531557"
+      ],
+      "cameraBlock": "B264",
+      "fit": "estimated",
+      "note": "Fit to front corners, eaves and bays. The listing date does not establish exposure. Lens and field estimated.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [883.283,-1820.022],
+        "view": [874.6470103481075,-1813.2088008445073],
+        "heading": 231.729,
+        "pitch": -0.0835,
+        "vfov": 48.742,
+        "zoom": 1.6938413090532538,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 8.920780201815784
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3456e83a159259658a4b20fdd9602a668c8d884663aacf0bc49c835c15106f5f",
+          "elevation": 7.300780201815784
+        },
+        {
+          "version": "after",
+          "sha256": "a1f0cbe763b508d1ffdf69bad95b1b1ebec5deb89c77600767fc9290a575833c",
+          "elevation": 7.300780201815785,
+          "absoluteEye": 8.920780201815784
+        }
+      ]
+    }
+  }
+}

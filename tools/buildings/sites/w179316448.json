@@ -31,10 +31,27 @@
     {
       "url": "https://assets.savills.com/properties/GBCARDCAD160302/CAD160302_CAD17000306.PDF#page=12",
       "description": "The sale brochure describes the glazed link between the converted dovecote and the rooms in the adjoining range."
+    },
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/56673d86a976aff9578ae437/1541075669310-SW832XTFAP0HDWHOR79X/CGA_Anstey+Hall+Barns_IMG_5369-Pano.jpg?format=1000w",
+      "photographer": "Matthew Smith",
+      "date": "2018-10-31",
+      "description": "The dated courtyard photograph shows the black lean-to with its own door, the brick base of the higher louvred gable, the slatted screen and the timber posts opposite."
+    },
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/56673d86a976aff9578ae437/1541075379144-TARZM5QX7B6LRH1AXBT7/CGA_Anstey+Hall+Barns_IMG_5343-Pano.jpg?format=1000w",
+      "photographer": "Matthew Smith",
+      "date": "2018-10-31",
+      "description": "The architect’s stitched photograph looks north past the oak cladding, stone post bases, vertical stair lights and low planting tubs, across the white dovecote towards the darker range."
     }
   ],
   "issues": [
     "The earlier two-storey frontage missed the low western eaves and long slope. Align both to the Environment Agency 1 m roof profile and the field photograph. The east bays and width of the glazed link to w179316454 are estimates from the completed development and sale plan.",
-    "The link joins two private rooms. Neither the link nor the former barn provides a public route."
+    "The link joins two private rooms. Neither the link nor the former barn provides a public route.",
+    "The private court photographs establish the eastern post bases, long windows and screens. The spacing between the few exposed bays remains an estimate."
+  ],
+  "photoViews": [
+    "ref-703e8c45cb7a2c35#streets-ah/ansteydove",
+    "ref-703e8c45cb7a2c35#streets-ah/ansteydove-4x"
   ]
 }

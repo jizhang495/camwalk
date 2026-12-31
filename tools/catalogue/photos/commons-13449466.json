@@ -1,0 +1,94 @@
+{
+  "id": "commons-13449466",
+  "url": "https://commons.wikimedia.org/wiki/File:Merton_Street_-_geograph.org.uk_-_773671.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/773671"
+  ],
+  "page": 13449466,
+  "photographer": "Sebastian Ballard",
+  "date": "2008-04-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "4621dce940ecb20140d0f915ab8bcd283d65729bd644b00674a0866dcede37fe",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/51/Merton_Street_-_geograph.org.uk_-_773671.jpg",
+  "width": 640,
+  "height": 471,
+  "views": {
+    "streets-ai/newnham-merton-cottages": {
+      "name": "Merton Street, north row towards Derby Street",
+      "targets": [
+        "w174759668"
+      ],
+      "context": [
+        "w3997874"
+      ],
+      "cameraBlock": "B688",
+      "fit": "estimated",
+      "note": "Looking east towards Derby Street, fitted to doorways, eaves and the division between pale and brown walls. Architectural reference only. The 2025 street appraisal, 2022 heights and later photos govern the paint and planting. The sale board was temporary.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-577.268,989.584],
+        "view": [-568.6751089850651,982.7165241896712],
+        "heading": 51.368,
+        "pitch": 0.098143,
+        "rollDeg": -0.073,
+        "vfov": 41.9017,
+        "zoom": 2.0040919702977584,
+        "viewSize": [640,471],
+        "eyeHeight": 1.62,
+        "eyeY": 5.693018130660058
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f5ee79fd396ca9cd48258ce6ca462de78a2a4316ad109e116a87a8741048ffb0",
+          "elevation": 4.073018130660058
+        },
+        {
+          "version": "after",
+          "sha256": "92a658b333943fd5dc64b78d97d276557a78927c77f07ffe7621bec6d0828a85",
+          "elevation": 4.073018130660058,
+          "absoluteEye": 5.693018130660058
+        }
+      ]
+    },
+    "streets-ai/newnham-merton-cottages-4x": {
+      "name": "Merton Street, north row towards Derby Street · 4×",
+      "targets": [
+        "w174759668"
+      ],
+      "context": [
+        "w3997874"
+      ],
+      "cameraBlock": "B688",
+      "status": "Zoom control",
+      "note": "Same station, towards the adjoining entrance lintels. Shares the full street photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-577.268,989.584],
+        "view": [-568.9609067682443,982.3734381606619],
+        "heading": 49.042,
+        "pitch": 0.054989,
+        "rollDeg": -0.073,
+        "vfov": 10.9354,
+        "zoom": 8.016361251319097,
+        "viewSize": [640,471],
+        "eyeHeight": 1.62,
+        "eyeY": 5.693018130660058
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "07bafdcece521bad6afc06f39b9cc96230705e2da77dfe00a79d4cd22d473028",
+          "elevation": 4.073018130660058
+        },
+        {
+          "version": "after",
+          "sha256": "684215db9c7f23fc951db40389c3077addc8d306a1a9dab821bf811a945c5cc1",
+          "elevation": 4.073018130660058,
+          "absoluteEye": 5.693018130660058
+        }
+      ]
+    }
+  }
+}

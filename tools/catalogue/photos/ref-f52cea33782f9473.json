@@ -1,0 +1,51 @@
+{
+  "id": "ref-f52cea33782f9473",
+  "url": "https://media.rightmove.co.uk/dir/property-photo/6c28d8620/143366129/6c28d86202a8e7af9b378a24880b2ee9_max_296x197.jpg",
+  "aliases": [
+    "https://www.rightmove.co.uk/house-prices/cb4-1nq.html"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4cf34df919077cd3f7e333ce23b5c9156692708e0dbb231c54699de7359e76a9",
+  "width": 295,
+  "height": 197,
+  "views": {
+    "streets-aq/maltingssix": {
+      "name": "The Maltings, Chesterton, courtyard entrance",
+      "targets": [
+        "w131306512"
+      ],
+      "context": [
+        "w131306531",
+        "w58535225"
+      ],
+      "cameraBlock": "B309",
+      "fit": "estimated",
+      "note": "Published with an August 2024 transaction. Historic courtyard fenestration, patched brick and modern cottage entrances. Private comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1414.43922,-1494.37185],
+        "view": [1423.1151253775204,-1501.1341473818306],
+        "heading": 52.06593,
+        "pitch": 0.0832,
+        "vfov": 33.59354,
+        "zoom": 2.542027504910458,
+        "viewSize": [885,591],
+        "eyeHeight": 1.62,
+        "eyeY": 4.529946420175881
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "de60e8c025b9531bebef7e0b59634064d89f624bf549b8d33c07f67206f40c42",
+          "elevation": 2.9099464201758805
+        },
+        {
+          "version": "after",
+          "sha256": "00379f1da548c5b91f3501c256603df255f8b7fea5db56857d7ac588b92d86c2",
+          "elevation": 2.9099464201758805,
+          "absoluteEye": 4.529946420175881
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "ref-d32b4a155c54634c",
+  "url": "https://media.rightmove.co.uk/dir/property-photo/8f6662e84/155826701/8f6662e84a6226d036221530f586944b_max_656x437.jpeg",
+  "aliases": [
+    "https://www.rightmove.co.uk/house-prices/details/2c8986eb-d523-4ff1-8e7c-82d35ab6e9fa"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "235225b60c9dea4ff6b720d280216805bdf9dfae5d050827b5238f975a4844dd",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-ak/hill-house": {
+      "name": "81 High Street, Chesterton",
+      "targets": [
+        "w108259577"
+      ],
+      "cameraBlock": "B314",
+      "fit": "estimated",
+      "note": "The agent’s frontal view from the opposite footway. Size and shape fit the right end, pediment and wall. Camera depth is estimated. The roadward edge, tree and hedges vary by date.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1531.24,-1518.76],
+        "view": [1525.6719727720854,-1528.2466787016954],
+        "heading": 329.59,
+        "pitch": 0.1153,
+        "vfov": 54.3,
+        "zoom": 1.4962671545636845,
+        "viewSize": [1280,852],
+        "eyeHeight": 1.62,
+        "eyeY": 4.4424246015258335
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "89609760d5f8a99b628fa37f1a02e02115b38e24281e192ec3abffc3bb5c4200",
+          "elevation": 2.8224246015258334
+        },
+        {
+          "version": "after",
+          "sha256": "c00e3663f4bca62004a6301a3b5e08b8e07a447ade0da1895bccddd7df0f52e1",
+          "elevation": 2.8224246015258334,
+          "absoluteEye": 4.4424246015258335
+        }
+      ]
+    },
+    "streets-ak/hill-house-4x": {
+      "name": "81 High Street, Chesterton · 4×",
+      "targets": [
+        "w108259577"
+      ],
+      "cameraBlock": "B314",
+      "status": "Zoom control",
+      "note": "Same station. Inspect Ionic columns, pediment, railings and barred sashes.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1531.24,-1518.76],
+        "view": [1525.2650810505427,-1527.9958185098785],
+        "heading": 327.1,
+        "pitch": 0.077,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,852],
+        "eyeHeight": 1.62,
+        "eyeY": 4.4424246015258335
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "96577c4a5a527b3c9e3ad1bbb3702152ce60ae243fade66ce8d729be5f8356b4",
+          "elevation": 2.8224246015258334
+        },
+        {
+          "version": "after",
+          "sha256": "3bdb1bf281a34aadfa6be112b20c00ece0fff0c8c5ba1ac066749ded5240cc67",
+          "elevation": 2.8224246015258334,
+          "absoluteEye": 4.4424246015258335
+        }
+      ]
+    }
+  }
+}

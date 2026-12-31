@@ -1,0 +1,82 @@
+{
+  "id": "ref-a92dbf52731c752e",
+  "url": "https://cambridge.cylex-uk.co.uk/company/arbury-road-veterinary-surgery---cambridge-27342510.html",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ab8772c26f2ea33f0c5bd2cb60b5cd6846dafa6d9804553f0dd4af70a3e8c5df",
+  "width": 1920,
+  "height": 1080,
+  "views": {
+    "streets-aq/arbury32": {
+      "name": "Arbury Road Veterinary Centre, forecourt at No. 32",
+      "targets": [
+        "w162140403"
+      ],
+      "cameraBlock": "B256",
+      "fit": "estimated",
+      "note": "The practice exterior on Cylex fixes the forecourt. Its listing was updated on 17 December 2025. The photograph is undated.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1034.4610416368723,-2017.6938654108747],
+        "view": [1044.044453320307,-2023.0937006403801],
+        "heading": 60.60063409821845,
+        "pitch": 0.06214454186688717,
+        "rollDeg": 0.1893189660412962,
+        "vfov": 38.231992623077154,
+        "zoom": 2.21390894198053,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.7466193656113251,
+        "eyeY": 8.781237340760578
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "21b5d3f4fab527e9681920e550b5e78c13e832b7ae6670091e46a136f325b6b2",
+          "elevation": 7.034617975149253,
+          "absoluteEye": 8.781237340760578
+        },
+        {
+          "version": "after",
+          "sha256": "95c2129710a21939342e822ede5d103a0bd2a9c1fdfc5fc79f54822cf4520908",
+          "elevation": 7.034617975149253,
+          "absoluteEye": 8.781237340760578
+        }
+      ]
+    },
+    "streets-aq/arbury32-4x": {
+      "name": "Arbury Road Veterinary Centre, forecourt at No. 32 · 4x",
+      "targets": [
+        "w162140403"
+      ],
+      "cameraBlock": "B256",
+      "status": "Zoom control",
+      "note": "The practice exterior on Cylex fixes the forecourt. Its listing was updated on 17 December 2025. The photograph is undated.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1034.4610416368723,-2017.6938654108747],
+        "view": [1043.5051252169915,-2023.955219273724],
+        "heading": 55.3045671155146,
+        "pitch": 0.01642268282023811,
+        "rollDeg": 0.1893189660412962,
+        "vfov": 18.570015969492072,
+        "zoom": 4.693486956998724,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.7466193656113251,
+        "eyeY": 8.781237340760578
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "731f172c4d6601c82d7c24bb654858554b78de3ad728e9bf32fbb538d71aaf35",
+          "elevation": 7.034617975149253,
+          "absoluteEye": 8.781237340760578
+        },
+        {
+          "version": "after",
+          "sha256": "a13f1f9d6f32acc3d472dbbcb860ecb60e2c30b02d51cb280a66afdc422cca9f",
+          "elevation": 7.034617975149253,
+          "absoluteEye": 8.781237340760578
+        }
+      ]
+    }
+  }
+}

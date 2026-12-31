@@ -1,0 +1,53 @@
+{
+  "id": "ref-609b858648b7d64c",
+  "url": "https://www.rightmove.co.uk/house-prices/details/42ca0829-d1a2-4544-8918-556ffaa74e35",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/0d5559c99/170827487/0d5559c996fbdd57a03ed9de742bbdc3.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "16247b2fbb2b7e6ce8c1535969e6cd914c9196af2e61769de7d9a62a43c08616",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-ap/chat28": {
+      "name": "Chatsworth Avenue, garden elevation and tiled bay",
+      "targets": [
+        "w1005437528",
+        "w1005437529"
+      ],
+      "context": [
+        "w4076113"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "January 2026 archive. Close garden elevation inferred from the small setback of the entrance wing and timber divider. Privately enclosed garden, no public route added. Exposure date unknown. Camera and lens estimated from corners, eaves and ridge. Local comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-450.48,-2174.614],
+        "view": [-455.00648296709886,-2184.6395150465482],
+        "heading": 335.701,
+        "pitch": 0.03538,
+        "rollDeg": 0,
+        "vfov": 48.672,
+        "zoom": 1.696597834939068,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.4433402850627903,
+        "eyeY": 9.902
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "90a08d24df0f8d4826d2b235c6faae4fc71580c8c1ee18eea98d172ba12ff6fd",
+          "elevation": 8.458659714937209,
+          "absoluteEye": 9.902
+        },
+        {
+          "version": "after",
+          "sha256": "98b31af91b293386f65ca5b67661c45fdcc675f05b38534fe489cdf9e114a58f",
+          "elevation": 8.458659714937209,
+          "absoluteEye": 9.902
+        }
+      ]
+    }
+  }
+}

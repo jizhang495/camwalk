@@ -1,0 +1,78 @@
+{
+  "id": "ref-163c454fa5eace5b",
+  "url": "https://democracy.cambridge.gov.uk/documents/s26475/Local%20Centres%20Appendix%20B...pdf#page=29",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c74765912f539b75f919ae991598d9dcdc38fbb7dbba5c998d024e32b1e59f01",
+  "width": 710,
+  "height": 527,
+  "views": {
+    "streets-ah/victoria-stores": {
+      "name": "Nos. 141 and 143 Victoria Road at St Luke’s Street",
+      "targets": [
+        "w136626214"
+      ],
+      "cameraBlock": "B318",
+      "fit": "estimated",
+      "note": "Photo extracted from p. 29 of the council’s 2014 survey, lower left. Use for building form, chimney and retail split only. The tattoo shop took over the right-hand unit in 2015. The older right-hand sign and brand are superseded. Station estimated on the approach to the junction, looking southwest from outside St Luke’s Church.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-108.23,-1302.05],
+        "view": [-117.75051463278321,-1296.5400271210322],
+        "heading": 239.94,
+        "pitch": 0.1154,
+        "vfov": 33.19,
+        "zoom": 2.5747678767779654,
+        "viewSize": [1280,950],
+        "eyeHeight": 1.62,
+        "eyeY": 11.360272369980816
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6017fba067b7f2f29718e5e2d3324d96bf9beb71c91f95fda03038be25559cc3",
+          "elevation": 9.740272369980815
+        },
+        {
+          "version": "after",
+          "sha256": "e18e6fb1bb4d1a183b68466f2d272960768dc19702386ad50d6fce15d4e69e26",
+          "elevation": 9.740272369980815,
+          "absoluteEye": 11.360272369980816
+        }
+      ]
+    },
+    "streets-ah/victoria-stores-4x": {
+      "name": "Nos. 141 and 143 Victoria Road at St Luke’s Street · 4×",
+      "targets": [
+        "w136626214"
+      ],
+      "cameraBlock": "B318",
+      "status": "Zoom control",
+      "note": "Same station aimed across the corner shops. The council view predates the 2015 takeover at No. 143. Use surviving structural details and the active addresses. Current lettering, stock and use of the frontage remain uncertain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-108.23,-1302.05],
+        "view": [-117.5929552552166,-1296.2763470065468],
+        "heading": 238.34,
+        "pitch": 0.036,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,950],
+        "eyeHeight": 1.62,
+        "eyeY": 11.360272369980816
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f5f0373338e6246da362c9dce25debd87f8e5a25aa1f3b5b351420bcd405f21d",
+          "elevation": 9.740272369980815
+        },
+        {
+          "version": "after",
+          "sha256": "e9b173518a7ace755f5a8cb46281a36f384362e435d09aa0f1de4a0da7eb333a",
+          "elevation": 9.740272369980815,
+          "absoluteEye": 11.360272369980816
+        }
+      ]
+    }
+  }
+}

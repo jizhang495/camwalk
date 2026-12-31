@@ -1,0 +1,88 @@
+{
+  "id": "ref-42d22c4bd65618e5",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2008/P40225102e.html",
+  "aliases": [
+    "https://www.cambridge2000.com/cambridge2000/images/2008/P40225102e.jpg"
+  ],
+  "date": "2008-04-02",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "68cee79a6994b891b4cdf9dbc6fc51a3112c7287b116a0ef99b8d53775dcc49b",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-am/scotland-51": {
+      "name": "Hundred Houses Society, 51 Scotland Road",
+      "targets": [
+        "w108259562"
+      ],
+      "context": [
+        "w43666130"
+      ],
+      "cameraBlock": "B291",
+      "fit": "estimated",
+      "note": "Link only, private comparison. Original R H Partnership office, dated 2 April 2008. Gable ridge, roof pitch, dormer and porch aligned against the current survey. HHS still uses 51 Scotland Road, no walk-in access. Later finish and lettering uncertain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1502.2554,-1589.6717],
+        "view": [1505.2930576806216,-1600.2439578390504],
+        "heading": 16.0306,
+        "pitch": 0.1388,
+        "vfov": 46.6605,
+        "zoom": 1.7791271550317458,
+        "viewSize": [1040,780],
+        "eyeHeight": 1.62,
+        "eyeY": 4.575452985599637
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9bc473aa9830e6b9de36e42e925d1b238393deb91e35d848d9f632c8e983ec22",
+          "elevation": 2.9554529855996368
+        },
+        {
+          "version": "after",
+          "sha256": "1a31522a06480ab0f16a6235168465335ec87ab1b9c4657f37f88488c9871123",
+          "elevation": 2.9554529855996368,
+          "absoluteEye": 4.575452985599637
+        }
+      ]
+    },
+    "streets-am/scotland-51-4x": {
+      "name": "Hundred Houses Society, 51 Scotland Road",
+      "targets": [
+        "w108259562"
+      ],
+      "context": [
+        "w43666130"
+      ],
+      "cameraBlock": "B291",
+      "status": "Zoom control",
+      "note": "Link only, private comparison. Original R H Partnership office, dated 2 April 2008. Gable ridge, roof pitch, dormer and porch aligned against the current survey. HHS still uses 51 Scotland Road, no walk-in access. Later finish and lettering uncertain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1502.2554,-1589.6717],
+        "view": [1505.2930576806216,-1600.2439578390504],
+        "heading": 16.0306,
+        "pitch": 0.1388,
+        "vfov": 12.3081,
+        "zoom": 7.1165169002348785,
+        "viewSize": [1040,780],
+        "eyeHeight": 1.62,
+        "eyeY": 4.575452985599637
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "46b698b185e5c67b4f4d5068c3700c88bcc3a9ed3493b0355d1b795d79b0a8af",
+          "elevation": 2.9554529855996368
+        },
+        {
+          "version": "after",
+          "sha256": "92d98d773e177de4999c04e00e4800d9d4ef519cc244efd7f770ab60f4a22a26",
+          "elevation": 2.9554529855996368,
+          "absoluteEye": 4.575452985599637
+        }
+      ]
+    }
+  }
+}

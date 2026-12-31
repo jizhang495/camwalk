@@ -1,0 +1,53 @@
+{
+  "id": "ref-e97fb44160555b02",
+  "url": "https://www.rightmove.co.uk/house-prices/details/0c64c818-ea82-4a70-a164-508ef0f9514d",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/17f5718b2/163233989/17f5718b29c4e0599bf7db0966e039c3_max_296x197.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a59b71790a0898c513bfc1e58f4cdf741ac8e00e6a78748dd9a88c99e5f7a722",
+  "width": 295,
+  "height": 197,
+  "views": {
+    "streets-aq/scotland-7": {
+      "name": "7 Scotland Road, Chesterton",
+      "targets": [
+        "w879060151",
+        "w879060152",
+        "w879060150",
+        "w131664709"
+      ],
+      "context": [
+        "w43666130"
+      ],
+      "cameraBlock": "B291",
+      "fit": "estimated",
+      "note": "Link only. Summer view of the end, hedge and arched entry. Capture date unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1482.8617,-1578.5266],
+        "view": [1473.3300686614334,-1584.017319809429],
+        "heading": 299.9442,
+        "pitch": 0.1456,
+        "vfov": 50.305,
+        "zoom": 1.6341680394509508,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.62,
+        "eyeY": 4.625274270790888
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "47ce04394ff755d53d2c2f9a6c3e261269dee201debb21c56cdd6dc1489d48ad",
+          "elevation": 3.0052742707908875
+        },
+        {
+          "version": "after",
+          "sha256": "ce7e648f50e050050c599c898415067288cf5181e7874140930c2a5f8fa5e9bf",
+          "elevation": 3.0052742707908875,
+          "absoluteEye": 4.625274270790888
+        }
+      ]
+    }
+  }
+}

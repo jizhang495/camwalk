@@ -1,0 +1,82 @@
+{
+  "id": "ref-2afb1cfbea4837d4",
+  "url": "https://www.bidwells.co.uk/globalassets/kato/cb4/152-153-cambridge-science-park_332257/philmynott110825216.jpg",
+  "aliases": [
+    "https://www.bidwells.co.uk/properties/152-153-cambridge-science-park/332257/"
+  ],
+  "photographer": "Phil Mynott",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "44efec69e4c05aefb310aea940c4e56066b44906e3b223846cd8831f48441ac0",
+  "width": 8192,
+  "height": 5461,
+  "views": {
+    "streets-ah/csp150-east": {
+      "name": "152-153 Cambridge Science Park · east court",
+      "targets": [
+        "w36539923"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Bidwells letting particulars, filename suggests 11 August 2025. Compare the gable, eaves and wraparound windows. Camera fitted to mapped corners, eaves and ridge. Date and camera estimated.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2021.53,-3244.08],
+        "view": [2010.5514655578427,-3243.3931364747145],
+        "heading": 266.42,
+        "pitch": 0.0043,
+        "vfov": 34.59,
+        "zoom": 2.4643607522931767,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 5.951724068522455
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3027b5e2cb3bdfab7e994355609154e8c215969c15812796c00cf92e8168af2d",
+          "elevation": 4.331724068522455
+        },
+        {
+          "version": "after",
+          "sha256": "cb577306adbdbba9acc766e422bbe44e64751833d783e6fbec6237277e7a2d1c",
+          "elevation": 4.331724068522455,
+          "absoluteEye": 5.951724068522455
+        }
+      ]
+    },
+    "streets-ah/csp150-east-4x": {
+      "name": "152-153 Cambridge Science Park · east court at 4×",
+      "targets": [
+        "w36539923"
+      ],
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "Matched camera position. Check twin doors and gable vent.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2021.53,-3244.08],
+        "view": [2010.9018403559012,-3246.9158812703545],
+        "heading": 284.94,
+        "pitch": 0.03943,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 5.951724068522455
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b8c0e02482a950c8f95bf3608331641fe552da9a6e9c30fc0b5f484ec206fbfe",
+          "elevation": 4.331724068522455
+        },
+        {
+          "version": "after",
+          "sha256": "8295af6f4ce4c881b8485c28d570e21af5846b0c7471eb4340add5c42ff4db73",
+          "elevation": 4.331724068522455,
+          "absoluteEye": 5.951724068522455
+        }
+      ]
+    }
+  }
+}

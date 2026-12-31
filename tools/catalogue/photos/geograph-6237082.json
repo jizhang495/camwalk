@@ -1,0 +1,51 @@
+{
+  "id": "geograph-6237082",
+  "url": "https://www.geograph.org.uk/photo/6237082",
+  "aliases": [
+    "https://s0.geograph.org.uk/geophotos/06/23/70/6237082_5abbe725_original.jpg?sign=a26fff3c17"
+  ],
+  "photographer": "John Sutton",
+  "date": "2019-08-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "16ddc70a6271a505d4367c27dcde53922bab9f11b09d190ad9da5ddef1bf6a49",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-ah/waterstreet-bank": {
+      "name": "Water Street gardens below Green Dragon Bridge",
+      "targets": [
+        "w135978729",
+        "w135978718"
+      ],
+      "cameraBlock": "B321",
+      "fit": "estimated",
+      "note": "Looking west from Stourbridge Common with a telephoto lens. Match the stepped roof, chimney, bridge hedge and pale house beyond the large tree. The far bank and seasonal canopy differ. The December 2020 view corroborates the rooflines.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2045.1,-1524.1],
+        "view": [2034.1171730346084,-1524.7144199282825],
+        "heading": 273.202,
+        "pitch": 0.018,
+        "vfov": 19.3912,
+        "zoom": 4.491124409328719,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.62,
+        "eyeY": 2.4418453001976044
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1d06f6fece10abba1ea2dfccfbf72e5c334566f3a37f20e97055d43fc21898de",
+          "elevation": 0.8218453001976043
+        },
+        {
+          "version": "after",
+          "sha256": "00683fe8e19c53b451bb1ad306545a6613ffd235781e8f9e4be22878f521907d",
+          "elevation": 0.8218453001976043,
+          "absoluteEye": 2.4418453001976044
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "id": "ref-1570107e774f3b42",
+  "url": "https://www.theedkins.co.uk/jo/walks/listed/trafarm.jpg",
+  "aliases": [
+    "https://www.theedkins.co.uk/jo/walks/listed/trump.htm"
+  ],
+  "photographer": "Jo Edkins",
+  "date": "2019-04-18",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "23e3422460f68fde89c7674a450d182cb591c1f82bad22eb0dc0810d8398861b",
+  "width": 2048,
+  "height": 1536,
+  "views": {
+    "streets-ah/ansteyfarm": {
+      "name": "Anstey Hall Farmhouse and the church tower",
+      "targets": [
+        "w150904761"
+      ],
+      "cameraBlock": "G004",
+      "fit": "estimated",
+      "note": "EXIF 18 April 2019. Low west wing with two small sliding sashes at the road edge, long slate valley, pale gable and chimneys. See 2025 council appraisal §4.7.3 on its direct contact with the lane. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-713.33,3317.128],
+        "view": [-705.1441117467732,3324.4758727197527],
+        "heading": 131.912,
+        "pitch": 0.08374,
+        "rollDeg": 0.287,
+        "vfov": 49.275,
+        "zoom": 1.6730935181158673,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.9532994955484337,
+        "eyeY": 13.306
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "50b04b66534df3ade8391f2f7908faa7d3be37381885dabb139577e678792bf0",
+          "elevation": 11.352700504451565,
+          "absoluteEye": 13.306
+        },
+        {
+          "version": "after",
+          "sha256": "531d14cf148bc4d92e89be1533b20e548fbd80ab9bd930c2410bd4bc0a8d56c4",
+          "elevation": 11.352700504451565,
+          "absoluteEye": 13.306
+        }
+      ]
+    },
+    "streets-ah/ansteyfarm-4x": {
+      "name": "Anstey Hall Farmhouse and the church tower · 4×",
+      "targets": [
+        "w150904761"
+      ],
+      "cameraBlock": "G004",
+      "status": "Zoom control",
+      "note": "EXIF 18 April 2019. Low west wing with two small sliding sashes at the road edge, long slate valley, pale gable and chimneys. See 2025 council appraisal §4.7.3 on its direct contact with the lane. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-713.33,3317.128],
+        "view": [-704.8712730076169,3324.1600649647407],
+        "heading": 129.73805,
+        "pitch": 0.08977,
+        "rollDeg": 0.287,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.9532994955484337,
+        "eyeY": 13.306
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c6013edefa41e02d5594a77d8cd7c8995ce945aead15e0fc80cab560f1558c6e",
+          "elevation": 11.352700504451565,
+          "absoluteEye": 13.306
+        },
+        {
+          "version": "after",
+          "sha256": "cf251fe05a815af3f92363fb94f32d656696bab01bb84ec8ae1f1177cf451d07",
+          "elevation": 11.352700504451565,
+          "absoluteEye": 13.306
+        }
+      ]
+    }
+  }
+}

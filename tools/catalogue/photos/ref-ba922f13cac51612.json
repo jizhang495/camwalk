@@ -1,0 +1,54 @@
+{
+  "id": "ref-ba922f13cac51612",
+  "url": "https://www.rightmove.co.uk/house-prices/details/6847cdeb-0e7e-4599-a4f6-2ba8c47b176c",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/1b6c7403d/149088182/1b6c7403d3c69d05ced60de2e5573f44_max_296x197.jpg"
+  ],
+  "date": "2022-05-25",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "04f87dae4ac798166c23ada798968e1e07a985cd46fe208a9f4675c4c0d88f2a",
+  "width": 295,
+  "height": 197,
+  "views": {
+    "streets-al/scotland-18": {
+      "name": "18 Scotland Road, Chesterton",
+      "targets": [
+        "w135793994",
+        "w598544854",
+        "w108259554"
+      ],
+      "context": [
+        "w43666130",
+        "w108259567"
+      ],
+      "cameraBlock": "B291",
+      "fit": "estimated",
+      "note": "EXIF DateTimeOriginal 2022-05-25. Fit the strip windows, external stair pier and blue garage. Eye moved back from the corner of Mordell Court on the driveway to keep the door approach clear. Link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1547.2981,-1592.7088],
+        "view": [1536.3015787441905,-1592.432177024579],
+        "heading": 268.559,
+        "pitch": 0.287,
+        "vfov": 77.8332,
+        "zoom": 0.9503951985297167,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.62,
+        "eyeY": 4.542781731009483
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e3eadd0f11002d64144bb9306588a2c553d4818f7af012e626cc4d84e8a91eef",
+          "elevation": 2.922781731009483
+        },
+        {
+          "version": "after",
+          "sha256": "90a224480e34e9e4c036e4d4cbfb0dfc59d1cfe57bc8ec848b466ea1864d70f1",
+          "elevation": 2.922781731009483,
+          "absoluteEye": 4.542781731009483
+        }
+      ]
+    }
+  }
+}

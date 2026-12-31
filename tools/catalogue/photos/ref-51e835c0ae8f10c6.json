@@ -1,0 +1,48 @@
+{
+  "id": "ref-51e835c0ae8f10c6",
+  "url": "https://www.rightmove.co.uk/house-prices/details/be39ec0a-45f9-4da6-b6ce-5555eec64ccb",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/5a250a78f/34356069/5a250a78ff2509ada0bf803225ad01f6.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2960ae7c0dd3d6d07f8d320d98ac1928886583c40c38f0fdd7a02b9ba9c00fca",
+  "width": 1024,
+  "height": 681,
+  "views": {
+    "streets-ao/highworth-36": {
+      "name": "White chalet gable and inset upper casements",
+      "targets": [
+        "w166367538",
+        "w166367516"
+      ],
+      "cameraBlock": "B264",
+      "fit": "estimated",
+      "note": "Fit to front corners, eaves and bays. The listing date does not establish exposure. Lens and field estimated.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [865.571,-1840.402],
+        "view": [873.7799318425049,-1847.7241197753867],
+        "heading": 48.268,
+        "pitch": 0.0912,
+        "vfov": 35.427,
+        "zoom": 2.402398734583665,
+        "viewSize": [960,638],
+        "eyeHeight": 1.62,
+        "eyeY": 9.061439464420083
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ee6541a3ff9840a935db038ca010b6efcc64525df75d7ebf1c2b38825001ec36",
+          "elevation": 7.441439464420083
+        },
+        {
+          "version": "after",
+          "sha256": "49ca4da6c5574dc7f4723f0dd059301d49ec5a2c204b51e6e8cb1bbf4a43a7b7",
+          "elevation": 7.441439464420082,
+          "absoluteEye": 9.061439464420083
+        }
+      ]
+    }
+  }
+}

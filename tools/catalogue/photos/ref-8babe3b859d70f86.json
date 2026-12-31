@@ -1,0 +1,80 @@
+{
+  "id": "ref-8babe3b859d70f86",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2009/P50434069e.html",
+  "photographer": "© cambridge2000.com, Cambridge 2000 project, P50434069e",
+  "date": "2009-05-04",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5403257eaded553719bcc7ea7cb03794f71692b5ed9f047ad5790740757f5bd5",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-an/cavendish-mole": {
+      "name": "Cavendish Avenue · No. 18, Mole Architects",
+      "targets": [
+        "w172294727"
+      ],
+      "cameraBlock": "B780",
+      "fit": "historical",
+      "note": "Restricted link-only. Date and number from Cambridge 2000. The 2006 committee report identifies No. 18 between detached No. 16 with detached double garage and a semi-detached No. 20. The 1 m survey here shows the broad 8.6 m roof behind a separate 6 m projection. Fit on the entrance, glass rails and shingle corners.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1702.766,2134.065],
+        "view": [1708.4846467928649,2143.4616525347305],
+        "heading": 148.676,
+        "pitch": 0.15743,
+        "vfov": 45.708,
+        "zoom": 1.8205936900483142,
+        "viewSize": [800,600],
+        "eyeHeight": 1.62,
+        "eyeY": 8.41428598976136
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "33da3274bcce8c535052953d52c5921d92e35634d94eff80046b7c1be4968f9e",
+          "elevation": 6.79428598976136
+        },
+        {
+          "version": "after",
+          "sha256": "c7555164771c816eaf91fc8e372feee68b7a209d71327d78b8bd46a3fc680ecd",
+          "elevation": 6.7942859897613594,
+          "absoluteEye": 8.41428598976136
+        }
+      ]
+    },
+    "streets-an/cavendish-mole-4x": {
+      "name": "Cavendish Avenue · No. 18, Mole Architects · 4×",
+      "targets": [
+        "w172294727"
+      ],
+      "cameraBlock": "B780",
+      "status": "Zoom control",
+      "note": "Restricted link-only. From the same position focus on the shingled corner, clear centre opening and staircase.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1702.766,2134.065],
+        "view": [1708.5174123913805,2143.441633484587],
+        "heading": 148.476,
+        "pitch": 0.148,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [800,600],
+        "eyeHeight": 1.62,
+        "eyeY": 8.41428598976136
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fc3d0e2b08bca69c3f04636d72feb6c58c49b38275079c0a7c0d538dbd981926",
+          "elevation": 6.79428598976136
+        },
+        {
+          "version": "after",
+          "sha256": "7372dbb389b1dcf2de62e1c472407e4af3b34284c6ecb541ce2d49702051fbb6",
+          "elevation": 6.7942859897613594,
+          "absoluteEye": 8.41428598976136
+        }
+      ]
+    }
+  }
+}

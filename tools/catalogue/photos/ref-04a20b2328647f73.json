@@ -1,0 +1,51 @@
+{
+  "id": "ref-04a20b2328647f73",
+  "url": "https://www.marmaladelane.co.uk/uploads/development/gallery/gallery-07a.jpg",
+  "aliases": [
+    "https://www.marmaladelane.co.uk/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5935dca13ef13da0f119909104b29319c60db1ea8aee78d9d92cef9036681238",
+  "width": 1410,
+  "height": 940,
+  "views": {
+    "streets-ag/mlfront": {
+      "name": "Graham Road · Recessed entrances of nos. 16 and 18",
+      "targets": [
+        "w668066610",
+        "w668066612",
+        "w668066614",
+        "w668066616"
+      ],
+      "cameraBlock": "B017",
+      "fit": "estimated",
+      "note": "View from the service drive across Graham Road. Fitted to the width, gables and threshold of the two townhouses. A sale sign and movable street objects are not assumed to remain. The residents’ gallery credits David Butler and Jonny Anstead, TOWN, collectively. Reference only, no redistribution.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [604.932,-3441.74],
+        "view": [615.9145145727252,-3442.3599787576027],
+        "heading": 86.769,
+        "pitch": 0.10072,
+        "vfov": 24.905,
+        "zoom": 3.474818661324854,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.6810259052038177,
+        "eyeY": 8.5002
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e4690ffd07a36afa42fc1d07026b6347f47ba18e54ef73df91b1fb2bb04fcce5",
+          "elevation": 6.819174094796182,
+          "absoluteEye": 8.5002
+        },
+        {
+          "version": "after",
+          "sha256": "9f3f5955fcfd4d00fabd5172cb424aa3258b9ba209f55aacab3662aea22866e4",
+          "elevation": 6.819174094796182,
+          "absoluteEye": 8.5002
+        }
+      ]
+    }
+  }
+}

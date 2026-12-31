@@ -1,0 +1,48 @@
+{
+  "id": "ref-36e5900fb9d1dba1",
+  "url": "https://www.liveincaredirect.org/providers/27111-the-cambridge-care-home.php",
+  "aliases": [
+    "https://www.liveincaredirect.org/images/site_images/1756_the_cambridge.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2529371f38022cd9ddb2ced5859fdc88c6b47f67c25eb5278755415d53d53d93",
+  "width": 512,
+  "height": 512,
+  "views": {
+    "streets-ak/chesterton5": {
+      "name": "High Street, Chesterton · covered entrance to 5 High Street",
+      "targets": [
+        "w27925538"
+      ],
+      "cameraBlock": "B309",
+      "fit": "estimated",
+      "note": "Former care home, now student accommodation per Greater Cambridge planning records published in August 2026. Fit uses the entrance return, courtyard, taller roof and banded brick walls. Carry over the surviving fabric only. Old signage and movable furniture not assumed current. Reference only, no redistribution.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1300.9139,-1456.81139],
+        "view": [1311.9030030947554,-1456.3218870144726],
+        "heading": 92.55052,
+        "pitch": 0.12928,
+        "vfov": 58.23114,
+        "zoom": 1.3777333253981554,
+        "viewSize": [900,900],
+        "eyeHeight": 1.4601771075664463,
+        "eyeY": 4.41271
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5de4440471089e10271060aa2a40d22eb11f5a69b4f74dc54dedabce6db64345",
+          "elevation": 2.9525328924335534,
+          "absoluteEye": 4.41271
+        },
+        {
+          "version": "after",
+          "sha256": "7b1348928a0835f66a0b5e0657318221788b5848683fc512053ce739ba43e683",
+          "elevation": 2.9525328924335534,
+          "absoluteEye": 4.41271
+        }
+      ]
+    }
+  }
+}

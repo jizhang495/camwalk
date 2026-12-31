@@ -1,0 +1,50 @@
+{
+  "id": "ref-b455d6d91ee002e2",
+  "url": "https://www.onthemarket.com/details/10354048/",
+  "aliases": [],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "624c5c890e5c4e4ec3c2f1f8796b9f30215cb98984cf142b521883063b076d6f",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-aq/grantcotonend": {
+      "name": "Grantchester, end house at 7 Coton Road",
+      "targets": [
+        "w179316429"
+      ],
+      "context": [
+        "w4159701"
+      ],
+      "cameraBlock": "B803",
+      "fit": "estimated",
+      "note": "Undated photograph from the public particulars for No. 7. The painted brick, yellow door and triple light are the main controls. Restricted comparison inside the front boundary. The tree is in blossom and may have grown since the photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1684.197,2568.567],
+        "view": [-1687.9404529537753,2578.9104307646385],
+        "heading": 199.896,
+        "pitch": 0.0339,
+        "rollDeg": -1.6372,
+        "vfov": 50.195,
+        "zoom": 1.6382537939447896,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.921363836586476,
+        "eyeY": 13.782
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1dfe7fd5c93facf1e5ba60d2fc28309f5a971d8f597112d763ddbf5ec339df41",
+          "elevation": 11.860636163413524,
+          "absoluteEye": 13.782
+        },
+        {
+          "version": "after",
+          "sha256": "807519950775e1a97b0dac0df7ba76113b499f68a9c5c2896c7d8243c86fadf8",
+          "elevation": 11.860636163413524,
+          "absoluteEye": 13.782
+        }
+      ]
+    }
+  }
+}

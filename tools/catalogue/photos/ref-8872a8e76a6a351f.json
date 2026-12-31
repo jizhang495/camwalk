@@ -1,0 +1,50 @@
+{
+  "id": "ref-8872a8e76a6a351f",
+  "url": "https://www.rightmove.co.uk/house-prices/details/bb2bfc26-f38a-4955-bbe6-3659431ee509",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7f3233e1b8c8f38b1085e3d11386777b19a285f3b146e63cb1cb7918438ed4fd",
+  "width": 1024,
+  "height": 668,
+  "views": {
+    "streets-al/caris65": {
+      "name": "Carisbrooke Road, end house from the path",
+      "targets": [
+        "w906588816",
+        "w906588817"
+      ],
+      "context": [
+        "w4076106"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "2025 marketing series. View between the school junction and estate footpath. Historical geometry and finishes only. Camera and lens estimated from corners, eaves and ridge. Local comparison only. Rightmove public listing archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-479.136,-2005.341],
+        "view": [-472.87755607417853,-2014.3870974805352],
+        "heading": 34.677,
+        "pitch": 0.04323,
+        "rollDeg": 0,
+        "vfov": 43.428,
+        "zoom": 1.9268369737594568,
+        "viewSize": [1024,668],
+        "eyeHeight": 1.579282404065129,
+        "eyeY": 11.354
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "167305432d1a78e56672b327a591d5c52a8cb02d08da61880ddf071be0c0a9b6",
+          "elevation": 9.77471759593487,
+          "absoluteEye": 11.354
+        },
+        {
+          "version": "after",
+          "sha256": "5235bb0dd8ee67df30543ed3657767642be4db6f5298a4fbc9aaa46fedc92537",
+          "elevation": 9.77471759593487,
+          "absoluteEye": 11.354
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "id": "ref-3726c0369f24621a",
+  "url": "https://media.onthemarket.com/properties/17632243/1596358369/image-0-1024x1024.jpg",
+  "aliases": [
+    "https://www.onthemarket.com/details/17632243/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5e14a86f434ca380276c17f7b96afedacf7edade54d74ee4195304b010e0457f",
+  "width": 1024,
+  "height": 551,
+  "views": {
+    "streets-ak/lilaclock": {
+      "name": "Lilac Court lock-ups and corrugated eaves",
+      "targets": [
+        "w172667484"
+      ],
+      "cameraBlock": "B776",
+      "fit": "estimated",
+      "note": "The listing includes a site plan. The timber boundary and four shutter bays fit the south end of the long western row. The precise unit and door numbering are uncertain. Retain private access and omit temporary notices. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2265.075,2016.697],
+        "view": [2255.670571056252,2022.4028493006736],
+        "heading": 238.754,
+        "pitch": 0.03345,
+        "rollDeg": -0.314,
+        "vfov": 24.822,
+        "zoom": 3.4868112749798796,
+        "viewSize": [1024,551],
+        "eyeHeight": 1.593358232155441,
+        "eyeY": 5.265
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6fb06320e42f7decb13dd807c3f4cd76fbf966ce154fdc86e2aad022c43e504a",
+          "elevation": 3.6716417678445588,
+          "absoluteEye": 5.265
+        },
+        {
+          "version": "after",
+          "sha256": "398615986069b4186ee3a2476ff6b24571be3ff88034bbfd2af1ccfe8907f086",
+          "elevation": 3.6716417678445588,
+          "absoluteEye": 5.265
+        }
+      ]
+    },
+    "streets-ak/lilaclock-4x": {
+      "name": "Lilac Court lock-ups and corrugated eaves · 4×",
+      "targets": [
+        "w172667484"
+      ],
+      "cameraBlock": "B776",
+      "status": "Zoom control",
+      "note": "The listing includes a site plan. The timber boundary and four shutter bays fit the south end of the long western row. The precise unit and door numbering are uncertain. Retain private access and omit temporary notices. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2265.075,2016.697],
+        "view": [2256.0879512972588,2023.0399453422333],
+        "heading": 234.78604,
+        "pitch": -0.00107,
+        "rollDeg": -0.314,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,551],
+        "eyeHeight": 1.593358232155441,
+        "eyeY": 5.265
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "570cec17396bcaf943c198f43960960c07e978dd96aad292df07c0ed9450dc8e",
+          "elevation": 3.6716417678445588,
+          "absoluteEye": 5.265
+        },
+        {
+          "version": "after",
+          "sha256": "53fb076d7e82ca2a9ec4bd68442a45902211d874d21d6f72f3bb81c819ca5da1",
+          "elevation": 3.6716417678445588,
+          "absoluteEye": 5.265
+        }
+      ]
+    }
+  }
+}

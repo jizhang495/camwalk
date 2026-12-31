@@ -1,0 +1,46 @@
+{
+  "id": "ref-200f789bb4c1a3a3",
+  "url": "https://www.jbs.cam.ac.uk/wp-content/uploads/2020/08/2020-ccsi-reachely-casestudy-st-george-chesterton.pdf#page=5",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "200f789bb4c1a3a3a030a5dfa14c87f11bd006e65132300dfe60d0ef8672dedb",
+  "width": 866,
+  "height": 729,
+  "views": {
+    "streets-ao/chesterton-hall": {
+      "name": "St George’s church hall",
+      "targets": [
+        "w223420886"
+      ],
+      "cameraBlock": "B225",
+      "fit": "estimated",
+      "note": "The entrance and post viewed from the corner of the parking area. Camera relative to the estimated setback. Local comparison only. Do not redistribute.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1684.5974,-2244.915],
+        "view": [1681.7667871749766,-2255.5445640096295],
+        "heading": 345.0884,
+        "pitch": -0.00883,
+        "rollDeg": 0.3813,
+        "vfov": 51.6716,
+        "zoom": 1.5847643274625969,
+        "viewSize": [866,729],
+        "eyeHeight": 1.9536605554997921,
+        "eyeY": 6.6383
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1bc3cc68811f6fc38236d44257d12efcfb025aa4fd77b20553f8f8fec9f1359f",
+          "elevation": 4.684639444500208,
+          "absoluteEye": 6.6383
+        },
+        {
+          "version": "after",
+          "sha256": "e8d062a0e398f38ff4052ade9a60a5b4792c890270df3e43b109e605c6079978",
+          "elevation": 4.684639444500208,
+          "absoluteEye": 6.6383
+        }
+      ]
+    }
+  }
+}

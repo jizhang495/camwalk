@@ -1,0 +1,86 @@
+{
+  "id": "ref-a7bd749428a7a9c4",
+  "url": "https://cambridgeretailpark-future.com/wp-content/uploads/2024/06/230-NMR-Banners-June-2024.pdf#page=3",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a7bd749428a7a9c45b1ef14fda7c100021f41c38f0d4c7de085188aea08b17da",
+  "width": 4032,
+  "height": 2335,
+  "views": {
+    "streets-ap/ou04-railpen": {
+      "name": "230 and 228 Newmarket Road with Cambridge East hotel",
+      "targets": [
+        "w171931858",
+        "w171931899",
+        "w194616028"
+      ],
+      "cameraBlock": "B414",
+      "fit": "estimated",
+      "note": "Railpen consultation display, June 2024 p. 3 lower right, original embedded JPEG. Match the dark shop, white Majestic sign wall and stepped brick hotel. The former Floor Giants letting is unconfirmed. Camera and lens estimated. Local review only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1843.117,-663.064],
+        "view": [1840.6229006778785,-652.3504819703613],
+        "heading": 193.105,
+        "pitch": 0.02086,
+        "rollDeg": -0.636,
+        "vfov": 42.782,
+        "zoom": 1.9588933925318188,
+        "viewSize": [1200,695],
+        "eyeHeight": 1.0309249205589301,
+        "eyeY": 7.803
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "771c8ee514ea6ed8471639d5eb3a536f3d2d481857a2ac75a243852f8299107c",
+          "elevation": 6.77207507944107,
+          "absoluteEye": 7.803
+        },
+        {
+          "version": "after",
+          "sha256": "299bfa83653a241c1d5d4e8b837a6b9d2e0105f5326cda0fc58597766cc93b4b",
+          "elevation": 6.77207507944107,
+          "absoluteEye": 7.803
+        }
+      ]
+    },
+    "streets-ap/ou04-railpen-4x": {
+      "name": "230 and 228 Newmarket Road with Cambridge East hotel · 4×",
+      "targets": [
+        "w171931858",
+        "w171931899",
+        "w194616028"
+      ],
+      "cameraBlock": "B414",
+      "status": "Zoom control",
+      "note": "Railpen consultation display, June 2024 p. 3 lower right, original embedded JPEG. Match the dark shop, white Majestic sign wall and stepped brick hotel. The former Floor Giants letting is unconfirmed. Camera and lens estimated. Local review only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1843.117,-663.064],
+        "view": [1837.3552809404973,-653.6936961906583],
+        "heading": 211.587,
+        "pitch": 0.06441,
+        "rollDeg": -0.636,
+        "vfov": 11.186,
+        "zoom": 7.835663124874665,
+        "viewSize": [1200,695],
+        "eyeHeight": 1.0309249205589301,
+        "eyeY": 7.803
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "813241c8e3be28485cdc59a2f9744fb003f4f5eaf850a5f17534ff652bbb68d6",
+          "elevation": 6.77207507944107,
+          "absoluteEye": 7.803
+        },
+        {
+          "version": "after",
+          "sha256": "16224f1e7ca1ce9fb1d0f9b32aded23123f880bbe654c8d4a60ebae7a183d2c9",
+          "elevation": 6.77207507944107,
+          "absoluteEye": 7.803
+        }
+      ]
+    }
+  }
+}

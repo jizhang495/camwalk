@@ -1,0 +1,84 @@
+{
+  "id": "ref-39cab1994ab9b7b0",
+  "url": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=13",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7706265ea4e1fac30f4f90763dd0f5baeda3459c1155c4c14994f9e82349bb4a",
+  "width": 1088,
+  "height": 812,
+  "views": {
+    "streets-ah/ansteycourt": {
+      "name": "The closed gates at 3 Grantchester Road",
+      "targets": [
+        "w179316432",
+        "w179316401"
+      ],
+      "cameraBlock": "G004",
+      "fit": "estimated",
+      "note": "Original embedded image on page 13 of the October 2025 appraisal. The paired slate roofs, black-boarded conversions and central loading shutter survive. Include the newer pale gates, No. 3 plaque and planting seen here. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-696.005,3318.679],
+        "view": [-702.771979913209,3327.3512536202666],
+        "heading": 217.965,
+        "pitch": -0.00712,
+        "rollDeg": 0.177,
+        "vfov": 25.978,
+        "zoom": 3.3265719752925222,
+        "viewSize": [1088,812],
+        "eyeHeight": 1.9315089349288108,
+        "eyeY": 13.165
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2c916e6e9888422dff7938d3f917dfab2608d65ce6fff1432601709cb011f4ba",
+          "elevation": 11.233491065071188,
+          "absoluteEye": 13.165
+        },
+        {
+          "version": "after",
+          "sha256": "c4c64978442f31725f8723e9f34f49db6797d92083fd18579e1f62213bcdc374",
+          "elevation": 11.233491065071188,
+          "absoluteEye": 13.165
+        }
+      ]
+    },
+    "streets-ah/ansteycourt-4x": {
+      "name": "The closed gates at 3 Grantchester Road · 4×",
+      "targets": [
+        "w179316432",
+        "w179316401"
+      ],
+      "cameraBlock": "G004",
+      "status": "Zoom control",
+      "note": "Original embedded image on page 13 of the October 2025 appraisal. The paired slate roofs, black-boarded conversions and central loading shutter survive. Include the newer pale gates, No. 3 plaque and planting seen here. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-696.005,3318.679],
+        "view": [-702.8458841116683,3327.2930759557094],
+        "heading": 218.45491,
+        "pitch": 0.07076,
+        "rollDeg": 0.177,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1088,812],
+        "eyeHeight": 1.9315089349288108,
+        "eyeY": 13.165
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0759107b9841edcf82a5d2be596b296e2f0d73847dbf59a5300cdd74b8089aea",
+          "elevation": 11.233491065071188,
+          "absoluteEye": 13.165
+        },
+        {
+          "version": "after",
+          "sha256": "48b54b57b88bd5a4abfd7e9fbb8f638d766aab2e56925c4e12bdbeec56326eb7",
+          "elevation": 11.233491065071188,
+          "absoluteEye": 13.165
+        }
+      ]
+    }
+  }
+}

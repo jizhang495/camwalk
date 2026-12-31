@@ -1,0 +1,49 @@
+{
+  "id": "ref-e4e76e8a4accb5d3",
+  "url": "https://www.openrent.co.uk/property-to-rent/cambridge/6-bed-semi-detached-house-laburnum-close-cb4/2905669",
+  "aliases": [
+    "https://imagescdn.openrent.co.uk/listings/2905669/o_1jvofaoauvpr15acpu3c4rqgf5.JPG"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1ba95ac13f096ad6aea875c17baae985120ea56c4a4acf9ba37ff2b3737631ee",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-ao/lab4": {
+      "name": "Laburnum Close · canted bay and two-storey side wing",
+      "targets": [
+        "w430319439",
+        "w131593093"
+      ],
+      "cameraBlock": "B309",
+      "fit": "estimated",
+      "note": "Photograph 14 from the listing withdrawn 14 October 2026. The house number is inferred from TL4555, the pitch, offset wing, conifers and gated return described in council papers. Camera estimated from eave corners, front door, bay and wing. Perspective correction is approximate. Reference only, no redistribution.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1170.509952,-1535.126435],
+        "view": [1179.2722524556034,-1541.7764042274275],
+        "heading": 52.804061,
+        "pitch": 0.137261,
+        "vfov": 39.394924,
+        "zoom": 2.143360321689789,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.7799785472618783,
+        "eyeY": 4.974525
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3909bc091f88c714b55de688d89824d0e47167f5fd421796368aac8712035421",
+          "elevation": 3.1945464527381215,
+          "absoluteEye": 4.974525
+        },
+        {
+          "version": "after",
+          "sha256": "52cc89e085d0ab97db8790966f742f2cbe3d0d25454209d22d887688a9cf754d",
+          "elevation": 3.1945464527381215,
+          "absoluteEye": 4.974525
+        }
+      ]
+    }
+  }
+}

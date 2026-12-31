@@ -1,0 +1,48 @@
+{
+  "id": "ref-b9084bd97067d506",
+  "url": "https://www.rightmove.co.uk/house-prices/details/55b79b1c-6f24-412d-9fd6-10ce5068c24a",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/6213ba025/39099086/6213ba025e2145fcab5efe56571c6a59.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7b6d092d21190b56d0b4243e810d1800acb26f9ddc07e57ac5907bc69cf80029",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-an/highworth-25": {
+      "name": "Brick pair behind the garden hedge around Nos. 23–25",
+      "targets": [
+        "w28410548",
+        "w28410545"
+      ],
+      "cameraBlock": "B264",
+      "fit": "estimated",
+      "note": "Fit to front corners, eaves and bays. The estate listing date does not establish exposure. Lens and field of view estimated from the receding roof line.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [908.898,-1790.394],
+        "view": [902.4486816846193,-1781.4829791119707],
+        "heading": 215.895,
+        "pitch": 0.1139,
+        "vfov": 41.823,
+        "zoom": 2.008221186089921,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 8.417703600865238
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ff814b2e6cefa7efecdd43911b91d8f763bc4fc5d87b9ca3e211174c484612cc",
+          "elevation": 6.797703600865238
+        },
+        {
+          "version": "after",
+          "sha256": "7cd316f611a499879479b2da8637ecf53fc9029b8f44bb0c0a96647e1aba2b59",
+          "elevation": 6.797703600865237,
+          "absoluteEye": 8.417703600865238
+        }
+      ]
+    }
+  }
+}

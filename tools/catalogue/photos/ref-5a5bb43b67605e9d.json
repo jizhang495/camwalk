@@ -1,0 +1,81 @@
+{
+  "id": "ref-5a5bb43b67605e9d",
+  "url": "https://media.rightmove.co.uk/property-photo/18f28c058/61452029/18f28c058b04b195fb5f71bf30f1c229.jpg",
+  "aliases": [
+    "https://www.rightmove.co.uk/house-prices/details/f5751de3-9c21-4ca4-8e29-694cb4108aad"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "90f12f6368aff5cd5549efa55692e693887853d4df79f3cfeeac5a08949a3f46",
+  "width": 1024,
+  "height": 677,
+  "views": {
+    "streets-an/wesley-court": {
+      "name": "Wesley Court, Scotland Road",
+      "targets": [
+        "w108259578"
+      ],
+      "cameraBlock": "B288",
+      "fit": "estimated",
+      "note": "South-east across Scotland Road. Fit to the roof, balcony rails and hedge line. The curved north-west end is generalised by the mapped footprint, and the exact lens and vertical correction are unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1486.54,-1590.66],
+        "view": [1494.3154590241047,-1582.8791107857478],
+        "heading": 135.02,
+        "pitch": 0.2114,
+        "vfov": 70.33,
+        "zoom": 1.0891672513182855,
+        "viewSize": [1280,846],
+        "eyeHeight": 1.62,
+        "eyeY": 4.5908151456713675
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "aea5d90971b8f667fc30636948502fe230a7592bf04203533d5b2b133d0dd3cd",
+          "elevation": 2.9708151456713674
+        },
+        {
+          "version": "after",
+          "sha256": "5ede4eb67583aeccaa7fc24b083dabba3436e127bb07b3141c284f2715d8691f",
+          "elevation": 2.9708151456713674,
+          "absoluteEye": 4.5908151456713675
+        }
+      ]
+    },
+    "streets-an/wesley-court-4x": {
+      "name": "Wesley Court, Scotland Road · 4×",
+      "targets": [
+        "w108259578"
+      ],
+      "cameraBlock": "B288",
+      "status": "Zoom control",
+      "note": "Same station. Inspect cladding, the return of the bay and balcony rails.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1486.54,-1590.66],
+        "view": [1494.4780335686646,-1583.045039523231],
+        "heading": 133.81,
+        "pitch": 0.2123,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,846],
+        "eyeHeight": 1.62,
+        "eyeY": 4.5908151456713675
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8d0204a18eec3871d382d64d89fc93943a49fd5bba78e51c81b3af1e8bd32cea",
+          "elevation": 2.9708151456713674
+        },
+        {
+          "version": "after",
+          "sha256": "ab52d1b1d6cf3151859b5cdb5ae4f4f15895bf923c1c506c5201632a19e9cf87",
+          "elevation": 2.9708151456713674,
+          "absoluteEye": 4.5908151456713675
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "id": "ref-bb9378655f4916d9",
+  "url": "https://www.alliesandmorrison.com/projects/girton-library-and-archive",
+  "photographer": "Dennis Gilbert/VIEW",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "bb9378655f4916d9b564deefee7590a2c628898352b6fa3c8de2d8de25750140",
+  "width": 1000,
+  "height": 782,
+  "views": {
+    "streets-ag/girton-duke": {
+      "name": "Girton College · Duke Building from the lawn",
+      "targets": [
+        "w155223738",
+        "w155223753"
+      ],
+      "cameraBlock": "B084",
+      "fit": "estimated",
+      "note": "Link-only. Main Elevation on the architect’s project page, nearly frontal from the lawn. The roof line, foreground wall and flanking gables constrain this estimate. Ignore historic bare trellises and old lawn layout. Project completed 2004–05, capture date unreported. The shifted architectural lens leaves the position of the outer edges uncertain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2278.493,-2618.17],
+        "view": [-2272.02798352099,-2627.0696383031072],
+        "heading": 35.996,
+        "pitch": 0.22923,
+        "vfov": 58.559,
+        "zoom": 1.3685076860525622,
+        "viewSize": [1000,782],
+        "eyeHeight": 1.62,
+        "eyeY": 20.58614863932133
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "76e54c52a19190bdd55fef1c3b53b93722cb326932d98b5f3d7d4f644a7b98ac",
+          "elevation": 18.96614863932133
+        },
+        {
+          "version": "after",
+          "sha256": "aa3ad1782653c023be1edae3ee10c05681a16935ca53af3cf6db353335695f4f",
+          "elevation": 18.96614863932133,
+          "absoluteEye": 20.58614863932133
+        }
+      ]
+    },
+    "streets-ag/girton-duke-4x": {
+      "name": "Girton College · McMorran Library gable at 4×",
+      "targets": [
+        "w155223738",
+        "w155223753"
+      ],
+      "cameraBlock": "B084",
+      "status": "Zoom control",
+      "note": "The main reading room gable fills the right side of the detail. The archive fins fall outside the crop. The shifted lens leaves the frame margins uncertain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2278.493,-2618.17],
+        "view": [-2268.7896044738054,-2623.351130693414],
+        "heading": 61.9,
+        "pitch": 0.097,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1000,782],
+        "eyeHeight": 1.62,
+        "eyeY": 20.58614863932133
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1db58c370a2a85e52d33e5b5ef5698c3ae137335917f08d60c715eed37748244",
+          "elevation": 18.96614863932133
+        },
+        {
+          "version": "after",
+          "sha256": "7af562c187795b5b12b6bb89487a81738e1052bce8b390280efc5ffa8d228261",
+          "elevation": 18.96614863932133,
+          "absoluteEye": 20.58614863932133
+        }
+      ]
+    }
+  }
+}

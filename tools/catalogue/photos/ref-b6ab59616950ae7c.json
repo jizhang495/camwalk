@@ -1,0 +1,86 @@
+{
+  "id": "ref-b6ab59616950ae7c",
+  "url": "https://i0.wp.com/david-miller.co.uk/wp-content/uploads/2024/07/Anstey-hall-barns-Barn-5_01.jpg?fit=768%2C512&ssl=1",
+  "aliases": [
+    "https://david-miller.co.uk/projects/anstey-hall-barns/"
+  ],
+  "photographer": "Agnese Sanvito",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4ad4aa5aeffe665e474ccd5e81b8ce4a6b6f4352a46b8f105f555bbc52ff1cd7",
+  "width": 768,
+  "height": 512,
+  "views": {
+    "streets-aq/granaryeast": {
+      "name": "The Granary from the paved drive",
+      "targets": [
+        "w179316477"
+      ],
+      "cameraBlock": "B822",
+      "fit": "estimated",
+      "note": "David Miller Architects gallery for Anstey Hall Barns, completed May 2017. The low scalloped zinc roof, oak boards and three windows face the paved road from the east extension. Camera and roof curve estimated from straightened architecture photograph. Exact capture date unavailable. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-679.332,3419.122],
+        "view": [-690.1896997282345,3417.3583796861294],
+        "heading": 279.226,
+        "pitch": 0.15081,
+        "rollDeg": 0.003,
+        "vfov": 51.522,
+        "zoom": 1.5900532916785701,
+        "viewSize": [768,512],
+        "eyeHeight": 1.4925551179647503,
+        "eyeY": 13.301
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3c7045c25a242f9ccd0b7600621d2cc2ef9819c5065e1defd055d0a7ba0f2678",
+          "elevation": 11.80844488203525,
+          "absoluteEye": 13.301
+        },
+        {
+          "version": "after",
+          "sha256": "61962961dd00e397022e59bcb46111c4162518d9313c5f2df06dfe26c798a764",
+          "elevation": 11.80844488203525,
+          "absoluteEye": 13.301
+        }
+      ]
+    },
+    "streets-aq/granaryeast-4x": {
+      "name": "The Granary from the paved drive · 4×",
+      "targets": [
+        "w179316477"
+      ],
+      "cameraBlock": "B822",
+      "status": "Zoom control",
+      "note": "David Miller Architects gallery for Anstey Hall Barns, completed May 2017. The low scalloped zinc roof, oak boards and three windows face the paved road from the east extension. Camera and roof curve estimated from straightened architecture photograph. Exact capture date unavailable. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-679.332,3419.122],
+        "view": [-690.2933169587553,3418.2003001954527],
+        "heading": 274.8065,
+        "pitch": 0.13573,
+        "rollDeg": 0.003,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [768,512],
+        "eyeHeight": 1.4925551179647503,
+        "eyeY": 13.301
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "19106fa03f4b2175abe1138455c61e4e5597b9628055da2024e4620c855fa89b",
+          "elevation": 11.80844488203525,
+          "absoluteEye": 13.301
+        },
+        {
+          "version": "after",
+          "sha256": "8b45373374585f1280956b1d904c56c0fbe909882934be1f12e0c015a0cd8f58",
+          "elevation": 11.80844488203525,
+          "absoluteEye": 13.301
+        }
+      ]
+    }
+  }
+}

@@ -35,10 +35,23 @@
     {
       "url": "https://assets.savills.com/properties/GBCARDCAD160302/CAD160302_CAD17000306.PDF#page=10",
       "description": "The sale brochure describes the large glazed screen replacing the wagon entrance. The photographs and measured roof surfaces take precedence over marketing illustrations."
+    },
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/56673d86a976aff9578ae437/1541075669310-SW832XTFAP0HDWHOR79X/CGA_Anstey+Hall+Barns_IMG_5369-Pano.jpg?format=1000w",
+      "photographer": "Matthew Smith",
+      "date": "2018-10-31",
+      "description": "The dated courtyard photograph shows the black lean-to with its own door, the brick base of the higher louvred gable, the slatted screen and the timber posts opposite."
     }
   ],
   "issues": [
     "The previous model had a single shallow roof. The Environment Agency 1 m surface model resolves the offset ridge over the aisled barn, its rear projection and the lower range to the north. Two courtyard photographs guide the rooflights, flue and screen. Obscured openings and post spacing are estimates.",
-    "The conversion is residential. The former cart opening remains closed behind the glazing."
+    "The conversion is residential. The former cart opening remains closed behind the glazing.",
+    "Matthew Smith’s 2018 courtyard photograph also shows a small return under the south gable. The lower pent roof and new solid follow the additional Environment Agency points. The house number and service door appear on its east return."
+  ],
+  "photoViews": [
+    "ref-337ce5d5bf971f43#streets-ah/ansteybarn",
+    "ref-337ce5d5bf971f43#streets-ah/ansteybarn-4x",
+    "ref-39cab1994ab9b7b0#streets-ah/ansteycourt",
+    "ref-39cab1994ab9b7b0#streets-ah/ansteycourt-4x"
   ]
 }

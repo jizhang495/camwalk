@@ -1,0 +1,82 @@
+{
+  "id": "ref-6d550e7b2f5fa107",
+  "url": "https://www.bidwells.co.uk/properties/25-27-chesterton-high-street/237522/",
+  "aliases": [
+    "https://www.bidwells.co.uk/globalassets/kato/cb4/25-27-chesterton-high-street_237522/david-valinsky-photography-2527-high-street-chesterton11.jpg"
+  ],
+  "photographer": "David Valinsky",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9863153726326376b1760e764ddd274e3fbccd4c118774c3da237b00c466fdd8",
+  "width": 5800,
+  "height": 3867,
+  "views": {
+    "streets-ak/palamas": {
+      "name": "Chesterton High Street, 25–27",
+      "targets": [
+        "w221605124"
+      ],
+      "cameraBlock": "B329",
+      "fit": "estimated",
+      "note": "Bidwells published this listing on 2 December 2025. Photograph undated. Match the five upper sashes, two entrance jambs and eave from the opposite pavement. The architectural photo has corrected verticals. Private comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1397.0693,-1437.929],
+        "view": [1390.2133784043049,-1446.5311124773907],
+        "heading": 321.445,
+        "pitch": 0.40115,
+        "vfov": 74.45035,
+        "zoom": 1.0099941644574342,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 4.617350152552048
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ebbcf705651b6c9d7896c95f60788d496dc5bffc2db06b1f7ccff6d59af2328b",
+          "elevation": 2.9973501525520483
+        },
+        {
+          "version": "after",
+          "sha256": "b921b26870fc3e63575766dfcaded00b884bc7971c7ae933ba37c5eee28e0608",
+          "elevation": 2.9973501525520483,
+          "absoluteEye": 4.617350152552048
+        }
+      ]
+    },
+    "streets-ak/palamas-4x": {
+      "name": "No. 25 entrance pediment and transom · 4×",
+      "targets": [
+        "w221605124"
+      ],
+      "cameraBlock": "B329",
+      "status": "Zoom control",
+      "note": "Same eye and bearing. The central broken pediment and fanlight in the Bidwells photograph differ from the older listing. Published 2 December 2025, capture undated. Private comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1397.0693,-1437.929],
+        "view": [1390.2133784043049,-1446.5311124773907],
+        "heading": 321.445,
+        "pitch": 0.086,
+        "vfov": 21.509,
+        "zoom": 4.039896172637802,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 4.617350152552048
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "943c2f26c1e288d30a680afa0035ce17c3da016f69bedd38ab3554a5cb9e5a7e",
+          "elevation": 2.9973501525520483
+        },
+        {
+          "version": "after",
+          "sha256": "b77f77f1dc8b69ec4133816ea81b7a40ed0e132d224a8f0e2a65ad7b10e7fd55",
+          "elevation": 2.9973501525520483,
+          "absoluteEye": 4.617350152552048
+        }
+      ]
+    }
+  }
+}

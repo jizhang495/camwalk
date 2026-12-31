@@ -1,0 +1,52 @@
+{
+  "id": "ref-5e7c222dc6b0fc61",
+  "url": "https://www.rightmove.co.uk/house-prices/details/be0c3802-0591-437b-9d8c-cce2d5c74178",
+  "aliases": [
+    "https://www.rightmove.co.uk/house-prices/cb4-1nl.html",
+    "https://media.rightmove.co.uk/dir/property-photo/d46eaa828/148824740/d46eaa8282e94189f19f1a92439b727b_max_296x197.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1ab9b94f837627105e051e8a9ceb0bf1b6bce44f942df335138da268aa06148f",
+  "width": 295,
+  "height": 197,
+  "views": {
+    "streets-an/chesterton161": {
+      "name": "High Street painted terrace at No. 161, Chesterton",
+      "targets": [
+        "w135745811"
+      ],
+      "context": [
+        "w944833469",
+        "w1131185572"
+      ],
+      "cameraBlock": "B314",
+      "fit": "estimated",
+      "note": "Available plate in CB4 1NL sale history. Use cream and red banding, blue and pink elevations and two stacks. Undated photo published with January 2025 transaction. Private comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1700.11439,-1528.95848],
+        "view": [1693.716164839751,-1537.9062570870065],
+        "heading": 324.43284,
+        "pitch": 0.07297,
+        "vfov": 42.70229,
+        "zoom": 1.9629128588019087,
+        "viewSize": [885,591],
+        "eyeHeight": 1.62,
+        "eyeY": 4.2240173428446814
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "81b93f4c6f3955a8bf8342bc2026bf4ba52b0af845566a9f41b214d70cb36c46",
+          "elevation": 2.6040173428446813
+        },
+        {
+          "version": "after",
+          "sha256": "9685eba4b7bae52603d1d55bc96efb2406d49a9de33d0a68bd91c44376411195",
+          "elevation": 2.6040173428446813,
+          "absoluteEye": 4.2240173428446814
+        }
+      ]
+    }
+  }
+}

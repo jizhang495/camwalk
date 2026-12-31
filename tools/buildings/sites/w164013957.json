@@ -34,5 +34,9 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "commons-151249256#streets-aj/gilbertwest",
+    "commons-151249256#streets-aj/gilbertwest-4x"
+  ]
 }

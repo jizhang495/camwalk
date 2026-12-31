@@ -1,0 +1,82 @@
+{
+  "id": "ref-7141d7b1df610c64",
+  "url": "https://www.bidwells.co.uk/globalassets/kato/cb4/152-153-cambridge-science-park_332257/philmynott110825222.jpg",
+  "aliases": [
+    "https://www.bidwells.co.uk/properties/152-153-cambridge-science-park/332257/"
+  ],
+  "photographer": "Phil Mynott",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "26cd5ccfee4cb35ed299865b0de80cca005ba03834804a07362b1eef28101c30",
+  "width": 8192,
+  "height": 5461,
+  "views": {
+    "streets-ah/csp150-west": {
+      "name": "152-153 Cambridge Science Park · west court",
+      "targets": [
+        "w36539923"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Bidwells letting particulars, filename suggests 11 August 2025. Compare the gable, eaves and wraparound windows. Camera fitted to mapped corners, eaves and ridge. Date and camera estimated.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1992.24,-3276.01],
+        "view": [1993.2694572795813,-3265.0582778655817],
+        "heading": 174.63,
+        "pitch": 0.01125,
+        "vfov": 38.28,
+        "zoom": 2.2109150430985736,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 5.9200003051757815
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "951ea8a54ed3f780fb9a449c2fc440615969d3ba140c9cec879a20d8bdf7ab6c",
+          "elevation": 4.300000305175781
+        },
+        {
+          "version": "after",
+          "sha256": "f27b8b5ec4af30427c33f87da04d24b692cac6e8701199f8094c35c9813145ba",
+          "elevation": 4.300000305175781,
+          "absoluteEye": 5.9200003051757815
+        }
+      ]
+    },
+    "streets-ah/csp150-west-4x": {
+      "name": "152-153 Cambridge Science Park · west court at 4×",
+      "targets": [
+        "w36539923"
+      ],
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "Matched camera position. Check the corner glazing, eaves and shrub bed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1992.24,-3276.01],
+        "view": [1992.9153664563878,-3265.0307522958274],
+        "heading": 176.48,
+        "pitch": 0.01294,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 5.9200003051757815
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5dd5a6162c25a38e123c894a47809776ca84619f76516a9ee3e59efa394d88a9",
+          "elevation": 4.300000305175781
+        },
+        {
+          "version": "after",
+          "sha256": "99a83f7392ed188296ceaccb740e649a2a35691aaf9b51f4bc8e0e949043b064",
+          "elevation": 4.300000305175781,
+          "absoluteEye": 5.9200003051757815
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "id": "ref-bed291a6380255ad",
+  "url": "https://www.cambridge.gov.uk/mansel-court-sheltered-housing-scheme",
+  "aliases": [
+    "https://www.cambridge.gov.uk/media/brnfnukr/mansel-court-01-720x480.jpg"
+  ],
+  "date": "2008-05-15",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a1b221e2f6dcc5d38ed75630ae6717500971a0d63bd569dba2008f6d0dd5c35d",
+  "width": 720,
+  "height": 480,
+  "views": {
+    "streets-af/mansel-court": {
+      "name": "Mansel Court, sheltered flats and entrance from Mansel Way",
+      "targets": [
+        "w160135094"
+      ],
+      "cameraBlock": "B153",
+      "fit": "historical",
+      "note": "The council image is dated 15 May 2008 in its EXIF. Its page was reviewed in November 2025. Use the photograph for the entrance and main mass, with later fittings uncertain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [624.5511048515148,-2435.418541388126],
+        "view": [635.5447735342763,-2435.045380707361],
+        "heading": 91.94405773281159,
+        "pitch": 0.0741666769340271,
+        "rollDeg": -0.2997697917998888,
+        "vfov": 34.62758626724927,
+        "zoom": 2.461516064151807,
+        "viewSize": [720,480],
+        "eyeHeight": 1.5560100050614292,
+        "eyeY": 9.287571780151293
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0df7e0934f64660e10984b97483fa1ee017e634b55c12ff04e1ded9eaa9102e9",
+          "elevation": 7.7315617750898635,
+          "absoluteEye": 9.287571780151293
+        },
+        {
+          "version": "after",
+          "sha256": "119d423830f4a622d2db8cd92aef58f57af50628d68c62151f7ac17c19c49155",
+          "elevation": 7.7315617750898635,
+          "absoluteEye": 9.287571780151293
+        }
+      ]
+    },
+    "streets-af/mansel-court-4x": {
+      "name": "Mansel Court, shared doorway and gallery · 4x",
+      "targets": [
+        "w160135094"
+      ],
+      "cameraBlock": "B153",
+      "status": "Zoom control",
+      "note": "The council image is dated 15 May 2008 in its EXIF. Its page was reviewed in November 2025. Use the photograph for the entrance and main mass, with later fittings uncertain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [624.5511048515148,-2435.418541388126],
+        "view": [635.4727581872531,-2434.1080115662776],
+        "heading": 96.84241875204282,
+        "pitch": 0.051453168922756705,
+        "rollDeg": -0.2997697917998888,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [720,480],
+        "eyeHeight": 1.5560100050614292,
+        "eyeY": 9.287571780151293
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "aee3e54b9cedf12b803f1f5ecfb4fdcbda4aed74b8f460bffaa00c35da114199",
+          "elevation": 7.7315617750898635,
+          "absoluteEye": 9.287571780151293
+        },
+        {
+          "version": "after",
+          "sha256": "048f952b7dfb507c7e8ab7a52b224a1e4c27f617db00241a7d68cab7840d15f2",
+          "elevation": 7.7315617750898635,
+          "absoluteEye": 9.287571780151293
+        }
+      ]
+    }
+  }
+}

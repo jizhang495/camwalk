@@ -1,0 +1,97 @@
+{
+  "id": "geograph-5257393",
+  "url": "https://www.geograph.org.uk/photo/5257393",
+  "photographer": "Keith Edkins",
+  "date": "2017-01-18",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "9d1d9f114d99d78c9bbbfd54f0bf84ab189fcc519e74c3e844bc24279ead37d0",
+  "download": "https://s0.geograph.org.uk/geophotos/05/25/73/5257393_4b4f0c99.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-ak/swallow-high-street": {
+      "name": "Swallow Gardens from Chesterton High Street",
+      "targets": [
+        "w323062195",
+        "w323062197",
+        "w323062196"
+      ],
+      "context": [
+        "w323063715",
+        "w323063716",
+        "w135746508",
+        "w306837101"
+      ],
+      "cameraBlock": "B338",
+      "fit": "estimated",
+      "note": "From the opposite footway, west-northwest along High Street. Fitted to gable ends and paired frontages. Adjusted several metres northwest of the coarse 10 m geotag as its midpoint lands inside the opposite building. Wing to No. 167 missing from mapped outline. No shop identity inferred.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1728.21,-1540.28],
+        "view": [1718.7272108261534,-1545.854648821619],
+        "heading": 300.45,
+        "pitch": 0.1093,
+        "vfov": 55.08,
+        "zoom": 1.47151229079276,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 4.269310640986027
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3933d97ca064f945c4f78e9f4c1bc4086e791b2b8daab0c1951b9ef16b869cfc",
+          "elevation": 2.6493106409860268
+        },
+        {
+          "version": "after",
+          "sha256": "87e9812a5d88fa3a9bab4d9b9474d79f8e56d26e5a101aed513860835e239de3",
+          "elevation": 2.6493106409860268,
+          "absoluteEye": 4.269310640986027
+        }
+      ]
+    },
+    "streets-ak/swallow-high-street-4x": {
+      "name": "Swallow Gardens from Chesterton High Street · 4×",
+      "targets": [
+        "w323062195",
+        "w323062197"
+      ],
+      "context": [
+        "w323063715",
+        "w323063716",
+        "w135746508",
+        "w306837101"
+      ],
+      "cameraBlock": "B338",
+      "status": "Zoom control",
+      "note": "Same station. Check paired bays, heads, upper slates, loft lights and warm brick on the left.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1728.21,-1540.28],
+        "view": [1717.8905599590803,-1544.0890887679157],
+        "heading": 290.26,
+        "pitch": 0.124,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 4.269310640986027
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a6401f300e5f1ccad5c25ef3d108db18c4ee5defd2e1550c982b80924f70e09f",
+          "elevation": 2.6493106409860268
+        },
+        {
+          "version": "after",
+          "sha256": "96811ff3306b3bb6929f498059edaf6a01dd72342d7bc253c176aa38b6de7033",
+          "elevation": 2.6493106409860268,
+          "absoluteEye": 4.269310640986027
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "id": "ref-f3bda9df835d50a9",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2020/P52720045.html",
+  "date": "2020-05-27",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "809cab434cc44870b24ea9af61efdff7fa9c6dcaf560a0013b920db20c17d4db",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-ap/barton-95": {
+      "name": "95 Barton Road, view from the north",
+      "targets": [
+        "w694784476"
+      ],
+      "cameraBlock": "B628-R1",
+      "fit": "estimated",
+      "note": "Once Architecture replacement seen in May 2020. The later South Newnham appraisal confirms redevelopment. The camera fit uses the five upper sashes, hipped ridge and three flat dormers.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1347.094,648.742],
+        "view": [-1346.667705389626,659.7337365736796],
+        "heading": 177.779,
+        "pitch": 0.0859,
+        "vfov": 31.717,
+        "zoom": 2.701146352987302,
+        "viewSize": [900,675],
+        "eyeHeight": 1.62,
+        "eyeY": 6.814976261794568
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b36da2cc10916c50c24e3bd530f5b741fb4edc40fe8c529cbb8c327d3e830c80",
+          "elevation": 5.194976261794568
+        },
+        {
+          "version": "after",
+          "sha256": "3058c3981830f68d720dd330d5320e315d2ef25cca6064344374fa7ccfed5a2c",
+          "elevation": 5.194976261794568,
+          "absoluteEye": 6.814976261794568
+        }
+      ]
+    },
+    "streets-ap/barton-95-4x": {
+      "name": "95 Barton Road, view from the north · 4×",
+      "targets": [
+        "w694784476"
+      ],
+      "cameraBlock": "B628-R1",
+      "status": "Zoom control",
+      "note": "Once Architecture replacement seen in May 2020. The later South Newnham appraisal confirms redevelopment. The camera fit uses the five upper sashes, hipped ridge and three flat dormers.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1347.094,648.742],
+        "view": [-1346.3933409874112,659.7196626359201],
+        "heading": 176.348,
+        "pitch": 0.06587,
+        "vfov": 8.1245,
+        "zoom": 10.80458040380188,
+        "viewSize": [900,675],
+        "eyeHeight": 1.62,
+        "eyeY": 6.814976261794568
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8f6fd47b7bab5ae0575d2710acef30f9e106168ac9e12b7b337f40a8e3c68ee4",
+          "elevation": 5.194976261794568
+        },
+        {
+          "version": "after",
+          "sha256": "5f2e4c4a71064a48a262bd309c372a3d237d082ecf794753801328190791cf84",
+          "elevation": 5.194976261794568,
+          "absoluteEye": 6.814976261794568
+        }
+      ]
+    }
+  }
+}

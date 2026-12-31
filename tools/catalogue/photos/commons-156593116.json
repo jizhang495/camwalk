@@ -1,0 +1,100 @@
+{
+  "id": "commons-156593116",
+  "url": "https://commons.wikimedia.org/wiki/File:Grantchester,_once_a_garage,_now_a_distillery_-_geograph.org.uk_-_7077248.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7077248"
+  ],
+  "page": 156593116,
+  "photographer": "John Sutton",
+  "date": "2022-01-22",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "ad53211f3066b3c4c1c8330758d9c74b0552dc93c89098ebe3f93e9e9ba79c49",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Grantchester%2C_once_a_garage%2C_now_a_distillery_-_geograph.org.uk_-_7077248.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-af/grantdistillery": {
+      "name": "Grantchester, Cambridge Distillery from the green",
+      "targets": [
+        "w179316467",
+        "w200837867",
+        "w179316445"
+      ],
+      "context": [
+        "w48654407"
+      ],
+      "cameraBlock": "B797",
+      "fit": "estimated",
+      "note": "Looking from beside the terrace hedge across the green, along the front windows, two differently pitched gables and side glazing. The fitted position is 10 m east and 5 m north of the coarse geotag. The end of No. 24 appears on the far left. No stalls, temporary signs or parked cars inferred from the January photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1556.596,2651.191],
+        "view": [-1567.4099450604956,2653.2055948050624],
+        "heading": 259.447,
+        "pitch": 0.00586,
+        "rollDeg": -1.552,
+        "vfov": 60.378,
+        "zoom": 1.3189821699968496,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.6320571079254105,
+        "eyeY": 13.379
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4ce3b8a03d862ecb30d31d19481cc896160f26a8359fbaa72fcba93e6e2b1d78",
+          "elevation": 11.746942892074589,
+          "absoluteEye": 13.379
+        },
+        {
+          "version": "after",
+          "sha256": "0be6ac2779f750336f9e409aa3041681e5df5e2f475d075839e5be327005b13f",
+          "elevation": 11.746942892074589,
+          "absoluteEye": 13.379
+        }
+      ]
+    },
+    "streets-af/grantdistillery-4x": {
+      "name": "Grantchester, Cambridge Distillery from the green · 4×",
+      "targets": [
+        "w179316467",
+        "w200837867",
+        "w179316445"
+      ],
+      "context": [
+        "w48654407"
+      ],
+      "cameraBlock": "B797",
+      "status": "Zoom control",
+      "note": "Detail control at the same position. No additional photographic match.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1556.596,2651.191],
+        "view": [-1567.4175663747167,2653.164246360088],
+        "heading": 259.666,
+        "pitch": 0.031,
+        "rollDeg": -1.552,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.6320571079254105,
+        "eyeY": 13.379
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f9b6f9202cd9dff0f307834c55e14293c0987c2464325fdab1b970b3743734b8",
+          "elevation": 11.746942892074589,
+          "absoluteEye": 13.379
+        },
+        {
+          "version": "after",
+          "sha256": "59b0e9dedcea2dafc8ac85b1c8db8b1e69112100683bab05d540a47e5c12b539",
+          "elevation": 11.746942892074589,
+          "absoluteEye": 13.379
+        }
+      ]
+    }
+  }
+}

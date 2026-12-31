@@ -1,0 +1,81 @@
+{
+  "id": "ref-2c230d30ddf2f26e",
+  "url": "https://www.greatercambridge.org.uk/image-library/News/MiltonRoadRoundabout.x5626e181.png",
+  "aliases": [
+    "https://www.greatercambridge.org.uk/news/milton-road-elizabeth-way-roundabout"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7f2793220747f5eeb821dec2955e45e446b8a559ee3b8d5ba4f67d0869f4239f",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-aj/elizabeth-island": {
+      "name": "Elizabeth Way · replacement roundabout from Milton Road",
+      "targets": [
+        "w430319366"
+      ],
+      "cameraBlock": "B297",
+      "fit": "estimated",
+      "note": "Published by Greater Cambridge Partnership on 19 June 2024. Fit the central island and houses either side of Milton Road. The end of the row is at the right edge of the photograph. Signs and covers during the works are temporary, orientation estimated.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [983,-1667],
+        "view": [988.7556667803684,-1676.3740226110972],
+        "heading": 31.55,
+        "pitch": 0.15694,
+        "vfov": 54.83,
+        "zoom": 1.4793757617487466,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.62,
+        "eyeY": 5.970010539293289
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9331327f246b04ad12db2e1b3116bbad5a61734cf86a1dd685f777be1146b7c5",
+          "elevation": 4.350010539293289
+        },
+        {
+          "version": "after",
+          "sha256": "af472bd5ad46d5a8bafd3f545222b82cc218f759edce6e6ea541f9e58ae0cde5",
+          "elevation": 4.350010539293289,
+          "absoluteEye": 5.970010539293289
+        }
+      ]
+    },
+    "streets-aj/elizabeth-island-4x": {
+      "name": "Elizabeth Way · terrace facing the island at 4×",
+      "targets": [
+        "w430319366"
+      ],
+      "cameraBlock": "B297",
+      "status": "Zoom control",
+      "note": "Same camera position, turn right to check the cream walls, hipped roof and frontage by the island. The visible roof at the right on the 2024 photograph is the northern end of the terrace.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [983,-1667],
+        "view": [993.1135115243861,-1671.3263014973659],
+        "heading": 66.84,
+        "pitch": 0.063,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.62,
+        "eyeY": 5.970010539293289
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ab469c7d913ff145b70477ffc26fb337bc24d12fbe57f7e9b011509d9339150b",
+          "elevation": 4.350010539293289
+        },
+        {
+          "version": "after",
+          "sha256": "90c3b564c492b1503e950c1f59c172575bf568edee697e5ace0a6ca5d82d7605",
+          "elevation": 4.350010539293289,
+          "absoluteEye": 5.970010539293289
+        }
+      ]
+    }
+  }
+}

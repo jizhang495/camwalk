@@ -194,7 +194,7 @@
     "type": "Feature",
     "id": "B175",
     "properties": {
-      "photoViews": ["geograph-6590356#streets-z/ditton-village-hall","geograph-6590356#streets-z/ditton-village-hall-4x"],
+      "photoViews": ["geograph-2533157#streets-ah/ditton-mary-north","geograph-2533157#streets-ah/ditton-mary-north-4x","geograph-6590356#streets-z/ditton-village-hall","geograph-6590356#streets-z/ditton-village-hall-4x","geograph-7106564#streets-ag/ditton-mary-south","geograph-7106564#streets-ag/ditton-mary-south-4x","geograph-7350777#streets-af/ditton-corner","geograph-7350777#streets-af/ditton-corner-4x","geograph-7692046#streets-ag/ditton-mary","geograph-7692046#streets-ag/ditton-mary-4x"],
       "name": "River Cam · Green End",
       "category": "residential",
       "buildings": {
@@ -875,6 +875,7 @@
     "type": "Feature",
     "id": "B216",
     "properties": {
+      "photoViews": ["geograph-8052233#streets-ai/fen-view-court","geograph-8052233#streets-ai/fen-view-court-4x","geograph-8052233#streets-ai/fen-view-house","geograph-8210210#streets-ai/fen-view-white"],
       "name": "River Cam · Fen Line",
       "category": "residential",
       "buildings": {
@@ -1026,7 +1027,7 @@
     "type": "Feature",
     "id": "B237",
     "properties": {
-      "photoViews": ["geograph-5033439#streets-y/ditton-kings-head","geograph-5033439#streets-y/ditton-kings-head-4x","geograph-6590356#streets-z/ditton-village-hall","geograph-6590356#streets-z/ditton-village-hall-4x","geograph-7122663#streets-ac/ditton-memorial","geograph-7122663#streets-ac/ditton-memorial-4x","geograph-7349960#streets-ae/ditton-high","geograph-7349960#streets-ae/ditton-high-4x"],
+      "photoViews": ["geograph-2533157#streets-ah/ditton-mary-north","geograph-2533157#streets-ah/ditton-mary-north-4x","geograph-5033439#streets-y/ditton-kings-head","geograph-5033439#streets-y/ditton-kings-head-4x","geograph-6590356#streets-z/ditton-village-hall","geograph-6590356#streets-z/ditton-village-hall-4x","geograph-7122663#streets-ac/ditton-memorial","geograph-7122663#streets-ac/ditton-memorial-4x","geograph-7349960#streets-ae/ditton-high","geograph-7349960#streets-ae/ditton-high-4x","geograph-7350777#streets-af/ditton-corner","geograph-7350777#streets-af/ditton-corner-4x","geograph-7692046#streets-ag/ditton-mary","geograph-7692046#streets-ag/ditton-mary-4x"],
       "name": "Church Street & Stanbury Close",
       "category": "residential",
       "description": "This group retains the houses around Church Street and Stanbury Close. The narrow piece beside open land to the north has been removed.",
@@ -1258,7 +1259,7 @@
     "type": "Feature",
     "id": "B284",
     "properties": {
-      "photoViews": ["geograph-5033439#streets-y/ditton-kings-head","geograph-5033439#streets-y/ditton-kings-head-4x","geograph-7122663#streets-ac/ditton-memorial","geograph-7122663#streets-ac/ditton-memorial-4x","geograph-7349960#streets-ae/ditton-high","geograph-7349960#streets-ae/ditton-high-4x"],
+      "photoViews": ["geograph-5033439#streets-y/ditton-kings-head","geograph-5033439#streets-y/ditton-kings-head-4x","geograph-7106564#streets-ag/ditton-mary-south","geograph-7106564#streets-ag/ditton-mary-south-4x","geograph-7122663#streets-ac/ditton-memorial","geograph-7122663#streets-ac/ditton-memorial-4x","geograph-7349960#streets-ae/ditton-high","geograph-7349960#streets-ae/ditton-high-4x"],
       "name": "Fen Ditton High Street · Ditton Lane",
       "category": "residential",
       "buildings": {
@@ -1569,7 +1570,7 @@
     "type": "Feature",
     "id": "B321",
     "properties": {
-      "photoViews": ["geograph-2800056#streets-aa/dragonboathouse","geograph-2800056#streets-aa/dragonboathouse-4x","geograph-6071595#streets-aa/dragoncommon"],
+      "photoViews": ["geograph-2800056#streets-aa/dragonboathouse","geograph-2800056#streets-aa/dragonboathouse-4x","geograph-6071595#streets-aa/dragoncommon","geograph-6237082#streets-ah/waterstreet-bank"],
       "name": "Stourbridge Common",
       "category": "green",
       "buildings": {
@@ -3828,7 +3829,7 @@
     "type": "Feature",
     "id": "B414",
     "properties": {
-      "photoViews": ["commons-123346643#heldout-100/r-e10-support-1","commons-130272395#heldout-100/r-e10","commons-138285380#landmarks/p037","commons-138285380#landmarks/p037-1x","commons-138285380#landmarks/p037-4x","commons-138285380#landmarks/p037-end","commons-140402731#heldout-100/r-e21-support-1","commons-149951466#heldout-100/r-e21","commons-159001468#highstreets/hu06","commons-159001468#highstreets/hu06-4x","commons-164365350#architecture/a05","commons-164365350#architecture/a05-b","commons-168813480#frontages/fr-tech-4x","commons-168813480#frontages/fr11","commons-199381738#courts/ct12","commons-199381738#courts/ct12-4x"],
+      "photoViews": ["commons-123346643#heldout-100/r-e10-support-1","commons-130272395#heldout-100/r-e10","commons-138285380#landmarks/p037","commons-138285380#landmarks/p037-1x","commons-138285380#landmarks/p037-4x","commons-138285380#landmarks/p037-end","commons-140402731#heldout-100/r-e21-support-1","commons-149951466#heldout-100/r-e21","commons-159001468#highstreets/hu06","commons-159001468#highstreets/hu06-4x","commons-164365350#architecture/a05","commons-164365350#architecture/a05-b","commons-168813480#frontages/fr-tech-4x","commons-168813480#frontages/fr11","commons-199381738#courts/ct12","commons-199381738#courts/ct12-4x","ref-4ccfe3cd8107fce5#streets-ap/ou04-giants","ref-a7bd749428a7a9c4#streets-ap/ou04-railpen","ref-a7bd749428a7a9c4#streets-ap/ou04-railpen-4x"],
       "name": "Cheddars Lane · Newmarket Road",
       "category": "residential",
       "buildings": {
@@ -4233,6 +4234,7 @@
     "type": "Feature",
     "id": "B446",
     "properties": {
+      "photoViews": ["geograph-6891185#streets-aq/ou04-premier-east","geograph-6891185#streets-aq/ou04-premier-east-4x"],
       "name": "Newmarket Road · River Lane",
       "category": "residential",
       "buildings": {
@@ -4416,6 +4418,7 @@
     "type": "Feature",
     "id": "G003",
     "properties": {
+      "photoViews": ["geograph-8052233#streets-ai/fen-view-court","geograph-8052233#streets-ai/fen-view-court-4x","geograph-8052233#streets-ai/fen-view-house","geograph-8210210#streets-ai/fen-view-white"],
       "name": "Ditton Meadows",
       "category": "green",
       "description": "The common is mostly meadow grassland. The block includes adjoining woodland and gardens. Two infiltration basins by the railway are mapped separately.",

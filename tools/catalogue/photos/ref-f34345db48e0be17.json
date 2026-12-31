@@ -1,0 +1,51 @@
+{
+  "id": "ref-f34345db48e0be17",
+  "url": "https://www.marmaladelane.co.uk/uploads/development/gallery/gallery-05.jpg",
+  "aliases": [
+    "https://www.marmaladelane.co.uk/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "35616deef92d5af94a6c603c1cd6a512e4c05f1b4dfd0f654a8f0c56e16d9529",
+  "width": 1410,
+  "height": 940,
+  "views": {
+    "streets-ag/mlcorner": {
+      "name": "Graham Road · Topper Street and Marmalade Lane gables",
+      "targets": [
+        "w668066639",
+        "w668066623",
+        "w668066626",
+        "w668066610"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Fitted to the red gable of no. 62 and the facing grey gable of no. 1. Corrected perspective in the source makes the exact viewing distance uncertain. The residents’ gallery credits David Butler and Jonny Anstead, TOWN, collectively. Reference only, no redistribution.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [608.243,-3510.909],
+        "view": [613.6024160710019,-3501.302925912326],
+        "heading": 150.842,
+        "pitch": 0.0862,
+        "vfov": 23.992,
+        "zoom": 3.6112293117168264,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.7005352173030364,
+        "eyeY": 8.8653
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3cece3f0bdae9ddcf72fcf4db462d7f1c87256a64f8e729db80f61fc1543f112",
+          "elevation": 7.164764782696963,
+          "absoluteEye": 8.8653
+        },
+        {
+          "version": "after",
+          "sha256": "226aa0907f1286fb3912f2ad94bce117de173dadbeb994b72d179913b4c30cbc",
+          "elevation": 7.164764782696963,
+          "absoluteEye": 8.8653
+        }
+      ]
+    }
+  }
+}

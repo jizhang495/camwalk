@@ -1,0 +1,83 @@
+{
+  "id": "ref-b4f5591ea92d9831",
+  "url": "https://www.thecambridgeguesthouse.co.uk/",
+  "date": "2018-05-15",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "40ab40544000572b68995dd8a50dd3ae802b3ff120c7782822e7812807ea8026",
+  "width": 800,
+  "height": 534,
+  "views": {
+    "streets-aq/milton201": {
+      "name": "Cambridge Guest House, 201A Milton Road",
+      "targets": [
+        "w176781676"
+      ],
+      "cameraBlock": "B184",
+      "fit": "estimated",
+      "note": "The 2018 operator photograph fixes the entrance. A later view shows changed render and signage.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1265.2235511358404,-2044.6297963344618],
+        "view": [1255.5766170204122,-2049.9153107060806],
+        "heading": 298.7181482497067,
+        "pitch": -0.07544488414516254,
+        "rollDeg": -0.63595147148315,
+        "vfov": 49.16844143643992,
+        "zoom": 1.6772077088441688,
+        "viewSize": [800,534],
+        "eyeHeight": 1.3121489776434352,
+        "eyeY": 7.075563154204838
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "34728e675b530d7cc02014adfaefde3c6f5e4c29d9de9ebbf8cc7a11cb4159c9",
+          "elevation": 5.763414176561403,
+          "absoluteEye": 7.075563154204838
+        },
+        {
+          "version": "after",
+          "sha256": "094751fb75b97a681c0c8413a0c07c61068a2d2c6c2aaea833cf3ac9f1fac8d5",
+          "elevation": 5.763414176561403,
+          "absoluteEye": 7.075563154204838
+        }
+      ]
+    },
+    "streets-aq/milton201-4x": {
+      "name": "Cambridge Guest House, 201A Milton Road · 4x",
+      "targets": [
+        "w176781676"
+      ],
+      "cameraBlock": "B184",
+      "status": "Zoom control",
+      "note": "The 2018 operator photograph fixes the entrance. A later view shows changed render and signage.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1265.2235511358404,-2044.6297963344618],
+        "view": [1256.0553676299712,-2050.7079877762235],
+        "heading": 303.54301404002763,
+        "pitch": 0.05696302112137521,
+        "rollDeg": -0.63595147148315,
+        "vfov": 24.378024200552492,
+        "zoom": 3.5523259273319496,
+        "viewSize": [800,534],
+        "eyeHeight": 1.3121489776434352,
+        "eyeY": 7.075563154204838
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fba6b2e295edd92cb18ef1efbf1f401669c078a5d5aa38fcd78c155426c62d79",
+          "elevation": 5.763414176561403,
+          "absoluteEye": 7.075563154204838
+        },
+        {
+          "version": "after",
+          "sha256": "44f8ca65675782de794337cf479aeecdb2afb36b45356d97a7870749b36798e1",
+          "elevation": 5.763414176561403,
+          "absoluteEye": 7.075563154204838
+        }
+      ]
+    }
+  }
+}

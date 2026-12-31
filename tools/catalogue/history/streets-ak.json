@@ -1,0 +1,20 @@
+{
+  "batch": "streets-ak",
+  "note": "Fitted daylight views. Photo dates describe the reference scenes. See site records for later changes. Zoom and walking controls are not independent matches.",
+  "versions": {
+    "before": {
+      "status": "local",
+      "comparisonRevision": "ddf7210eb480d27a5583ec84363373b77e61fa5c",
+      "snapshotHead": "ddf7210eb480d27a5583ec84363373b77e61fa5c",
+      "note": "Local working copy. The linked comparison revision is a fallback and can produce different pixels. The scene includes the 13-district opening.",
+      "timestamp": "2026-12-31T17:23:25.054Z",
+      "round": "2ce23e9476734a72ed417141e5bbfe46594433b290da4406cbfc9c235300db24"
+    },
+    "after": {
+      "status": "exact",
+      "revision": "f5b790c092fc6116b49be1c884610b154a66d648",
+      "timestamp": "2026-12-31T19:35:23.648Z",
+      "round": "b820ea78cd753f56942f1b19402cec2c0f22b4c29d273917c55010892def8c1f"
+    }
+  }
+}

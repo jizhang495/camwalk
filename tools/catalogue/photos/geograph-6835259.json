@@ -85,6 +85,50 @@
           "absoluteEye": 6.121164245188238
         }
       ]
+    },
+    "streets-ag/milton-coop-end": {
+      "name": "Distant Co-op at the end of the row",
+      "targets": [
+        "w28410568"
+      ],
+      "role": "support",
+      "cameraBlock": "B271",
+      "status": "Detail control",
+      "note": "Detail control at the right edge of the higher-resolution photo, refitted to all shop junctions and rotated to centre 129. The front is only 69 pixels wide in the picture. Use this for shape, not fine lettering. The 2026 map locates the entrance and ATM. A 1024-pixel copy of the same exposure helped locate the far shopfront.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          1078.132,
+          -1756.856
+        ],
+        "view": [
+          1081.1885477397711,
+          -1767.422812003367
+        ],
+        "heading": 16.133,
+        "pitch": 0.0038,
+        "vfov": 12.5,
+        "zoom": 7.006412712101128,
+        "viewSize": [
+          960,
+          631
+        ],
+        "eyeHeight": 1.62,
+        "eyeY": 6.224594066858292
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ca1735cdf6b93edd39ea3faa36ee59569ccac4304e591bb889254579a2396a89",
+          "elevation": 4.604594066858292
+        },
+        {
+          "version": "after",
+          "sha256": "993e98efb3f50c81abfb4ac29e66453c04fc8e26a601f41168a6f7d17cd35ad1",
+          "elevation": 4.604594066858292,
+          "absoluteEye": 6.224594066858292
+        }
+      ]
     }
   }
 }

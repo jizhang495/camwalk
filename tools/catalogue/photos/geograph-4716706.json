@@ -1,0 +1,97 @@
+{
+  "id": "geograph-4716706",
+  "url": "https://www.geograph.org.uk/photo/4716706",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:In_Grantchester_High_Street_-_geograph.org.uk_-_4716706.jpg"
+  ],
+  "photographer": "John Sutton",
+  "date": "2015-10-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "7c1403672c828a654756c9c6e1825a07db9cee40969acd511540ac6822ac1c8e",
+  "download": "https://s0.geograph.org.uk/geophotos/04/71/67/4716706_ef6f3b2d.jpg",
+  "width": 512,
+  "height": 640,
+  "views": {
+    "streets-aj/grantmillers": {
+      "name": "Grantchester, Millers Cottages from High Street",
+      "targets": [
+        "w200837811",
+        "w200837896"
+      ],
+      "context": [
+        "w48654407"
+      ],
+      "cameraBlock": "B797",
+      "fit": "estimated",
+      "note": "Looking south along High Street towards the church. The two projecting gables, narrow brick arches, verges and ridge pots agree with the listed building record. The hedge partly screens the recessed centre. The mapped church tower projects left of the photograph at the best fit to the two gables.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1536.582,2717.132],
+        "view": [-1533.7094074530073,2727.7502960996085],
+        "heading": 164.862,
+        "pitch": -0.04561,
+        "rollDeg": 0.752,
+        "vfov": 54.545,
+        "zoom": 1.4884212016014249,
+        "viewSize": [512,640],
+        "eyeHeight": 1.67809609174728,
+        "eyeY": 13.039
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ee626175bfe7e426ad3e407f445f04a4d7a75ef218a4d540e4c12105d68f30ac",
+          "elevation": 11.36090390825272,
+          "absoluteEye": 13.039
+        },
+        {
+          "version": "after",
+          "sha256": "624db6f27b7f4018360f1196c3b484f65ff29ebbf23b04ad8c9682fc9da0d5cf",
+          "elevation": 11.36090390825272,
+          "absoluteEye": 13.039
+        }
+      ]
+    },
+    "streets-aj/grantmillers-4x": {
+      "name": "Grantchester, Millers Cottages from High Street · 4×",
+      "targets": [
+        "w200837811",
+        "w200837896"
+      ],
+      "context": [
+        "w48654407"
+      ],
+      "cameraBlock": "B797",
+      "status": "Zoom control",
+      "note": "Detail control at the same position. No additional photographic match.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1536.582,2717.132],
+        "view": [-1531.0451305603453,2726.636897516976],
+        "heading": 149.778,
+        "pitch": 0.09706,
+        "rollDeg": 0.752,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [512,640],
+        "eyeHeight": 1.67809609174728,
+        "eyeY": 13.039
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b2dcd2070e235d25e239ea9efb62a7a69a0e1c6d6334e40cfc95b5d235a04741",
+          "elevation": 11.36090390825272,
+          "absoluteEye": 13.039
+        },
+        {
+          "version": "after",
+          "sha256": "dccca6f849a03c0c0b7607f3c3edd2da16558d7a6494bd1e402921269a563b80",
+          "elevation": 11.36090390825272,
+          "absoluteEye": 13.039
+        }
+      ]
+    }
+  }
+}

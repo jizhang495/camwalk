@@ -1,0 +1,87 @@
+{
+  "id": "ref-0e3459fcea01418a",
+  "url": "https://www.onthemarket.com/details/20742895/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/20742895/1658138041/image-0-1024x1024.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "058055dd1a383e421d9177cff6713e6baa7820ebac31a23c7face6d48ca07a41",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-aj/colwynclose": {
+      "name": "Nos 32 and 34 Colwyn Close",
+      "targets": [
+        "w176322155",
+        "w176322156"
+      ],
+      "cameraBlock": "B233",
+      "fit": "estimated",
+      "note": "The shared porches of 32 and 34 Colwyn Close. The council report at page 21 identifies Nos 26–36 on the north side of the bend. Local assessment only, original photo date unconfirmed. Do not redistribute.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-24.9247,-2005.202],
+        "view": [-15.039396666588008,-2000.376984144437],
+        "heading": 116.017,
+        "pitch": -0.009453,
+        "rollDeg": 1.2255,
+        "vfov": 78.4225,
+        "zoom": 0.9404587626005007,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.7278276746809489,
+        "eyeY": 13.8732
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "644c81f8a0bf5a47087cdb961158fbc2e32e9300538c65b5d99b1a4eebdb3b25",
+          "elevation": 12.145372325319052,
+          "absoluteEye": 13.8732
+        },
+        {
+          "version": "after",
+          "sha256": "960addfb454f2bc2c4d0aa8e9b3112164369c3dca59a8b73560d21091587a9ad",
+          "elevation": 12.145372325319052,
+          "absoluteEye": 13.8732
+        }
+      ]
+    },
+    "streets-aj/colwynclose-4x": {
+      "name": "Colwyn Close paired entries · 4×",
+      "targets": [
+        "w176322155",
+        "w176322156"
+      ],
+      "cameraBlock": "B233",
+      "status": "Zoom control",
+      "note": "The shared porches of 32 and 34 Colwyn Close. The council report at page 21 identifies Nos 26–36 on the north side of the bend. Local assessment only, original photo date unconfirmed. Do not redistribute.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-24.9247,-2005.202],
+        "view": [-16.64094455057537,-1997.9646389026022],
+        "heading": 131.1431,
+        "pitch": 0.035928,
+        "rollDeg": 1.2255,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.7278276746809489,
+        "eyeY": 13.8732
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f631428a0214a970da393f42f12f840816fde191ee032956a322380501a7bf1c",
+          "elevation": 12.145372325319052,
+          "absoluteEye": 13.8732
+        },
+        {
+          "version": "after",
+          "sha256": "a1906d72708c5a1d91915c091a11628f073709e02b80544b2f78e0786d8c33a3",
+          "elevation": 12.145372325319052,
+          "absoluteEye": 13.8732
+        }
+      ]
+    }
+  }
+}

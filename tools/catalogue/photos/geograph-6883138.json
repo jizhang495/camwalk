@@ -1,0 +1,92 @@
+{
+  "id": "geograph-6883138",
+  "url": "https://www.geograph.org.uk/photo/6883138",
+  "photographer": "Hugh Venables",
+  "date": "2021-06-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "05c11ddc12143d5d3e643e83fec8f564ee10e621f3cfb4ef7d7b00232d46e0c8",
+  "download": "https://s0.geograph.org.uk/geophotos/06/88/31/6883138_9ca9fae2.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-aq/ou04-sofology": {
+      "name": "Unit 5b, Cambridge Retail Park",
+      "targets": [
+        "w42232573"
+      ],
+      "context": [
+        "w42232575"
+      ],
+      "cameraBlock": "B444",
+      "fit": "estimated",
+      "note": "Hugh Venables, Geograph 6883138. The tall glazed showroom abuts the former sports unit. Match the tiled piers and the long canted roof edge, with camera and lens estimated. Tenant signage in neighbouring units may have changed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1994.959,-674.186],
+        "view": [2005.6255780226832,-671.4982289372025],
+        "heading": 104.143,
+        "pitch": 0.01709,
+        "rollDeg": 0.803,
+        "vfov": 59.24,
+        "zoom": 1.3496426155954864,
+        "viewSize": [1200,801],
+        "eyeHeight": 0.917635191172347,
+        "eyeY": 5.927
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "56e00d26513937442443aa5d2c6ed1310c1655ccbcf7f84ec0358e889fa6e8be",
+          "elevation": 5.009364808827653,
+          "absoluteEye": 5.927
+        },
+        {
+          "version": "after",
+          "sha256": "4c0a52a6969ee62ba007efd6f590399ffc0d65865739c45acc5912628abf8fd8",
+          "elevation": 5.009364808827653,
+          "absoluteEye": 5.927
+        }
+      ]
+    },
+    "streets-aq/ou04-sofology-4x": {
+      "name": "Unit 5b, Cambridge Retail Park (4×)",
+      "targets": [
+        "w42232573"
+      ],
+      "context": [
+        "w42232575"
+      ],
+      "cameraBlock": "B444",
+      "status": "Zoom control",
+      "note": "Hugh Venables, Geograph 6883138. The tall glazed showroom abuts the former sports unit. Match the tiled piers and the long canted roof edge, with camera and lens estimated. Tenant signage in neighbouring units may have changed. Same eye, fourfold detail crop.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1994.959,-674.186],
+        "view": [2004.1776784494266,-668.1846695103436],
+        "heading": 123.064,
+        "pitch": 0.10338,
+        "rollDeg": 0.803,
+        "vfov": 16.179,
+        "zoom": 5.398612572408102,
+        "viewSize": [1200,801],
+        "eyeHeight": 0.917635191172347,
+        "eyeY": 5.927
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f328e65a6d37a2a63e3358f7bd21911d02d1de4d77630fdb4a6fd63b62c1c70e",
+          "elevation": 5.009364808827653,
+          "absoluteEye": 5.927
+        },
+        {
+          "version": "after",
+          "sha256": "f75f6f27e5f21b34b212cb234410c26b840c23cfd064d4add9511f00cff22804",
+          "elevation": 5.009364808827653,
+          "absoluteEye": 5.927
+        }
+      ]
+    }
+  }
+}

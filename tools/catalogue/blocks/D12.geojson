@@ -1691,6 +1691,7 @@
     "type": "Feature",
     "id": "B153",
     "properties": {
+      "photoViews": ["ref-bed291a6380255ad#streets-af/mansel-court","ref-bed291a6380255ad#streets-af/mansel-court-4x"],
       "name": "Arbury Road · Nicholson Way",
       "category": "residential",
       "buildings": {
@@ -3355,7 +3356,7 @@
     "type": "Feature",
     "id": "B233",
     "properties": {
-      "photoViews": ["geograph-52415#streets-s/carltonterrace","geograph-52415#streets-s/carltonterrace-4x","ref-bf73c5d89c761a2a#streets-s/carlton","ref-bf73c5d89c761a2a#streets-s/carlton-4x"],
+      "photoViews": ["commons-151249256#streets-aj/gilbertwest","commons-151249256#streets-aj/gilbertwest-4x","geograph-52415#streets-s/carltonterrace","geograph-52415#streets-s/carltonterrace-4x","ref-0e3459fcea01418a#streets-aj/colwynclose","ref-0e3459fcea01418a#streets-aj/colwynclose-4x","ref-bf73c5d89c761a2a#streets-s/carlton","ref-bf73c5d89c761a2a#streets-s/carlton-4x"],
       "name": "Gilbert Road · Thirleby Close",
       "category": "residential",
       "buildings": {
@@ -3493,7 +3494,7 @@
     "type": "Feature",
     "id": "B245",
     "properties": {
-      "photoViews": ["commons-112212349#streets-q/miltonlibrary","commons-112212349#streets-q/miltonlibrary-4x","commons-144759588#streets-q/miltongables","commons-144759588#streets-q/miltongables-4x","commons-200837846#streets-q/miltondoor","commons-200837846#streets-q/miltondoor-4x","geograph-52415#streets-s/carltonterrace","geograph-52415#streets-s/carltonterrace-4x","geograph-6544242#streets-aa/arburygurdwara","geograph-6544242#streets-aa/arburygurdwara-4x","geograph-8179852#streets-aa/arburycourt-east","geograph-8179852#streets-aa/arburycourt-east-4x","ref-2aa553a6ab9404c8#streets-ab/goodshepherd","ref-2aa553a6ab9404c8#streets-ab/goodshepherd-4x","ref-437738171bda29e6#streets-ab/goodshepherd-door","ref-6959818aaa6cab58#streets-z/arburywest","ref-6959818aaa6cab58#streets-z/arburywest-4x","ref-77e3f8e747d39cd9#streets-v/stlaurence-close","ref-77e3f8e747d39cd9#streets-v/stlaurence-close-4x","ref-87571b7ded5b99e6#streets-ab/goodshepherd-hall","ref-87571b7ded5b99e6#streets-ab/goodshepherd-hall-4x","ref-b557cae9089696c3#streets-ab/goodshepherd-court","ref-ea31876cee92a3f8#streets-v/stlaurence","ref-ea31876cee92a3f8#streets-v/stlaurence-4x"],
+      "photoViews": ["commons-112212349#streets-q/miltonlibrary","commons-112212349#streets-q/miltonlibrary-4x","commons-144759588#streets-q/miltongables","commons-144759588#streets-q/miltongables-4x","commons-200837846#streets-q/miltondoor","commons-200837846#streets-q/miltondoor-4x","geograph-52415#streets-s/carltonterrace","geograph-52415#streets-s/carltonterrace-4x","geograph-6544242#streets-aa/arburygurdwara","geograph-6544242#streets-aa/arburygurdwara-4x","geograph-8179852#streets-aa/arburycourt-east","geograph-8179852#streets-aa/arburycourt-east-4x","ref-2aa553a6ab9404c8#streets-ab/goodshepherd","ref-2aa553a6ab9404c8#streets-ab/goodshepherd-4x","ref-2cdddb777aaca289#streets-ag/arbury-surgery","ref-2cdddb777aaca289#streets-ag/arbury-surgery-4x","ref-437738171bda29e6#streets-ab/goodshepherd-door","ref-6959818aaa6cab58#streets-z/arburywest","ref-6959818aaa6cab58#streets-z/arburywest-4x","ref-77e3f8e747d39cd9#streets-v/stlaurence-close","ref-77e3f8e747d39cd9#streets-v/stlaurence-close-4x","ref-87571b7ded5b99e6#streets-ab/goodshepherd-hall","ref-87571b7ded5b99e6#streets-ab/goodshepherd-hall-4x","ref-b557cae9089696c3#streets-ab/goodshepherd-court","ref-bed291a6380255ad#streets-af/mansel-court","ref-bed291a6380255ad#streets-af/mansel-court-4x","ref-ea31876cee92a3f8#streets-v/stlaurence","ref-ea31876cee92a3f8#streets-v/stlaurence-4x"],
       "name": "Redfern Close and Hurst Park Avenue",
       "category": "residential",
       "description": "Homes around Redfern Close, Alex Wood Road and Metcalfe Road surround four separately mapped schools and the Arbury Court shops.",
@@ -4127,7 +4128,7 @@
     "type": "Feature",
     "id": "B256",
     "properties": {
-      "photoViews": ["geograph-4825742#streets-ae/milton-floral","geograph-4825742#streets-ae/milton-floral-4x","geograph-6835258#streets-ae/milton-viking","geograph-6835258#streets-ae/milton-viking-4x","geograph-6835259#streets-ae/milton-wilco","geograph-6835259#streets-ae/milton-wilco-4x","ref-37ef112dee232d66#streets-ae/arbury-baptist","ref-37ef112dee232d66#streets-ae/arbury-baptist-4x"],
+      "photoViews": ["geograph-4825742#streets-ae/milton-floral","geograph-4825742#streets-ae/milton-floral-4x","geograph-4834532#streets-ai/arb-alnoor","geograph-4834532#streets-ai/arb-alnoor-4x","geograph-5415668#streets-ai/arb-barnowl","geograph-6835258#streets-ae/milton-viking","geograph-6835258#streets-ae/milton-viking-4x","geograph-6835259#streets-ae/milton-wilco","geograph-6835259#streets-ae/milton-wilco-4x","geograph-6835259#streets-ag/milton-coop-end","ref-18112819655f1115#streets-an/highworth-18","ref-37ef112dee232d66#streets-ae/arbury-baptist","ref-37ef112dee232d66#streets-ae/arbury-baptist-4x","ref-4f3533de880e84d0#streets-af/milton-each","ref-51e835c0ae8f10c6#streets-ao/highworth-36","ref-5a446a779ad22bba#streets-af/milton-admiral","ref-5e1cf9cd5cf09303#streets-al/milton-105","ref-6aea2f4035286268#streets-ap/highworth-40","ref-9a5ea9a26728ea43#streets-al/highworth-2","ref-a11ebe166137fbeb#streets-an/highworth-10","ref-a92dbf52731c752e#streets-aq/arbury32","ref-a92dbf52731c752e#streets-aq/arbury32-4x","ref-d5121a7ea4eae67a#streets-af/milton-viking-return","ref-d693a35368728b6e#streets-af/milton-camhome","ref-f117e145e7243d29#streets-an/highworth-7"],
       "name": "Mulberry Close · Milton Road",
       "category": "residential",
       "buildings": {
@@ -4249,7 +4250,7 @@
     "type": "Feature",
     "id": "B260",
     "properties": {
-      "photoViews": ["commons-110903396#heldout-100/r-n25-support-2","commons-133248517#architecture/a09","commons-133248623#heldout-100/r-n25","commons-166066807#landmarks/avenuecycles","commons-166066807#landmarks/avenuecycles-1x","commons-166066807#landmarks/avenuecycles-4x","commons-166068715#heldout-100/r-n25-support-1","ref-1fe9b74bba77b9d1#heldout-100/r-n22","ref-eb237a673dd33ca1#heldout-100/r-n11"],
+      "photoViews": ["commons-110903396#heldout-100/r-n25-support-2","commons-133248517#architecture/a09","commons-133248623#heldout-100/r-n25","commons-151249256#streets-aj/gilbertwest","commons-151249256#streets-aj/gilbertwest-4x","commons-166066807#landmarks/avenuecycles","commons-166066807#landmarks/avenuecycles-1x","commons-166066807#landmarks/avenuecycles-4x","commons-166068715#heldout-100/r-n25-support-1","ref-1fe9b74bba77b9d1#heldout-100/r-n22","ref-eb237a673dd33ca1#heldout-100/r-n11"],
       "name": "Darwin Drive · Stretten Avenue",
       "category": "residential",
       "buildings": {
@@ -4389,6 +4390,7 @@
     "type": "Feature",
     "id": "B261",
     "properties": {
+      "photoViews": ["geograph-2855610#streets-aj/courtneyway","geograph-2855610#streets-aj/courtneyway-4x","geograph-3353959#streets-ak/ou04-gilbert-road","geograph-3353959#streets-ak/ou04-gilbert-road-4x","ref-a3d620436ffcde34#streets-aj/ou04-gilbert","ref-a3d620436ffcde34#streets-aj/ou04-gilbert-4x"],
       "name": "Metcalfe Road · Courtney Way",
       "category": "residential",
       "buildings": {
@@ -4484,6 +4486,7 @@
     "type": "Feature",
     "id": "B264",
     "properties": {
+      "photoViews": ["ref-18112819655f1115#streets-an/highworth-18","ref-1a3f820ca9329a31#streets-aj/elizabeth-milton","ref-1a3f820ca9329a31#streets-aj/elizabeth-milton-4x","ref-51e835c0ae8f10c6#streets-ao/highworth-36","ref-7743d480c6662dc3#streets-ao/highworth-41","ref-7fbced8cb26a7e07#streets-an/highworth-17","ref-8576985e85ec98fa#streets-ao/highworth-35","ref-94490dc04c8de9b6#streets-ao/highworth-33","ref-b9084bd97067d506#streets-an/highworth-25","ref-f117e145e7243d29#streets-an/highworth-7"],
       "name": "Highworth Avenue · Leys Road",
       "category": "residential",
       "buildings": {
@@ -4914,7 +4917,7 @@
     "type": "Feature",
     "id": "B311",
     "properties": {
-      "photoViews": ["commons-112212349#streets-q/miltonlibrary","commons-112212349#streets-q/miltonlibrary-4x","commons-144759588#streets-q/miltongables","commons-144759588#streets-q/miltongables-4x"],
+      "photoViews": ["commons-112212349#streets-q/miltonlibrary","commons-112212349#streets-q/miltonlibrary-4x","commons-144759588#streets-q/miltongables","commons-144759588#streets-q/miltongables-4x","ref-664ee34c0a02873b#streets-aj/milton53","ref-664ee34c0a02873b#streets-aj/milton53-4x"],
       "name": "Gurney Way · Milton Road",
       "category": "residential",
       "buildings": {
@@ -4979,7 +4982,7 @@
     "type": "Feature",
     "id": "B318",
     "properties": {
-      "photoViews": ["commons-104043764#streets-n/nu02","commons-151249306#streets-k/kx05","commons-151249306#streets-k/kx05-4x","commons-153582917#streets-l/lu12","commons-153582917#streets-l/lu12-4x"],
+      "photoViews": ["commons-104043764#streets-n/nu02","commons-151249306#streets-k/kx05","commons-151249306#streets-k/kx05-4x","commons-153582917#streets-l/lu12","commons-153582917#streets-l/lu12-4x","ref-163c454fa5eace5b#streets-ah/victoria-stores","ref-163c454fa5eace5b#streets-ah/victoria-stores-4x"],
       "name": "Stretten Avenue",
       "category": "residential",
       "description": "Pairs of houses are common around Stretten Avenue. Median house footprints range from 66 to 68 m² across the original blocks.",
@@ -5139,7 +5142,7 @@
     "type": "Feature",
     "id": "B322",
     "properties": {
-      "photoViews": ["commons-151249306#streets-k/kx05","commons-151249306#streets-k/kx05-4x","commons-151249306#streets-k/kx05-drive","commons-166066807#landmarks/avenuecycles","commons-166066807#landmarks/avenuecycles-1x","commons-166066807#landmarks/avenuecycles-4x"],
+      "photoViews": ["commons-151249306#streets-k/kx05","commons-151249306#streets-k/kx05-4x","commons-151249306#streets-k/kx05-drive","commons-166066807#landmarks/avenuecycles","commons-166066807#landmarks/avenuecycles-1x","commons-166066807#landmarks/avenuecycles-4x","ref-50367e1a513abf26#streets-ap/fellows-sage","ref-c9ad948288e7e5b1#streets-ap/fellows-house","ref-c9ad948288e7e5b1#streets-ap/fellows-house-4x","ref-fa132fa41f34195b#streets-aq/student-castle","ref-fa132fa41f34195b#streets-aq/student-castle-4x"],
       "name": "Gilbert Road and Victoria Park",
       "category": "residential",
       "description": "Housing on Victoria Park, Lilywhite Drive and Garden Walk surrounds two distinct sites, Chesterton Community College and the Westbrook Centre offices.",
@@ -5653,7 +5656,7 @@
     "type": "Feature",
     "id": "B354",
     "properties": {
-      "photoViews": ["commons-167113071#finishes/fv-carpenters","commons-167113071#finishes/fv-french-west","commons-167113098#entrances/en-dragon","commons-167113098#entrances/en-dragon-entry","commons-167113098#entrances/en-nutters-4x"],
+      "photoViews": ["commons-167113071#finishes/fv-carpenters","commons-167113071#finishes/fv-french-west","commons-167113098#entrances/en-dragon","commons-167113098#entrances/en-dragon-entry","commons-167113098#entrances/en-nutters-4x","ref-163c454fa5eace5b#streets-ah/victoria-stores","ref-163c454fa5eace5b#streets-ah/victoria-stores-4x","ref-a40c8c72828ff157#streets-ah/victoria-145"],
       "name": "Victoria Road · St. Luke's Street",
       "category": "residential",
       "buildings": {
@@ -5842,7 +5845,7 @@
     "type": "Feature",
     "id": "B370",
     "properties": {
-      "photoViews": ["commons-128361007#landmarks/p004","commons-128361007#landmarks/p004-1x","commons-128361007#landmarks/p004-4x","commons-128361007#photo-first/p004","commons-139117420#streets-o/ou01","commons-139117420#streets-o/ou01-4x","commons-167113172#streets-o-later/ou01-carlyle","commons-167113172#streets-o-later/ou01-carlyle-4x"],
+      "photoViews": ["commons-128361007#landmarks/p004","commons-128361007#landmarks/p004-1x","commons-128361007#landmarks/p004-4x","commons-128361007#photo-first/p004","commons-139117420#streets-o/ou01","commons-139117420#streets-o/ou01-4x","commons-167113172#streets-o-later/ou01-carlyle","commons-167113172#streets-o-later/ou01-carlyle-4x","ref-cc73e77cdeb0b1d5#streets-ag/holland-merchant","ref-cc73e77cdeb0b1d5#streets-ag/holland-merchant-4x"],
       "name": "Holland Street & Carlyle Road",
       "category": "residential",
       "description": "Small terraced and paired houses line the streets on either side of Holland Street. Alexandra Gardens remains a separate green space.",
@@ -6001,6 +6004,7 @@
     "type": "Feature",
     "id": "B376",
     "properties": {
+      "photoViews": ["ref-fa132fa41f34195b#streets-aq/student-castle","ref-fa132fa41f34195b#streets-aq/student-castle-4x"],
       "name": "Chesterton Road · Victoria Road",
       "category": "retail",
       "buildings": {

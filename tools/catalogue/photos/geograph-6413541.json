@@ -1,0 +1,97 @@
+{
+  "id": "geograph-6413541",
+  "url": "https://www.geograph.org.uk/photo/6413541",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Grantchester,_listed_buildings_on_Broadway_-_geograph.org.uk_-_6413541.jpg"
+  ],
+  "photographer": "John Sutton",
+  "date": "2020-03-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "36c1ee075b7f919b2ddf2bcf2ba9b81bdafa61a8add15d4fd8819b47a09e03bc",
+  "download": "https://s0.geograph.org.uk/geophotos/06/41/35/6413541_19c07896.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-ap/grantcobblers": {
+      "name": "Grantchester, Cobblers and the former Almshouses",
+      "targets": [
+        "w179316415",
+        "w179316430"
+      ],
+      "context": [
+        "w797920384"
+      ],
+      "cameraBlock": "B786",
+      "fit": "estimated",
+      "note": "John Sutton, March 2020, from the west pavement of Broadway. Fit the dormers, two end stacks, door and the three stacks on the lower tiled range. The third dormer is on an addition beside the earlier cottage. The garage was approved for replacement by a store in 2024. The photograph predates those plans.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1649.64,2517.247],
+        "view": [-1639.020201270053,2514.3799675733585],
+        "heading": 74.892,
+        "pitch": 0.07997,
+        "rollDeg": -0.081,
+        "vfov": 54.122,
+        "zoom": 1.5020086315242784,
+        "viewSize": [640,426],
+        "eyeHeight": 1.6238522042318433,
+        "eyeY": 13.216
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6f242af078584c41ce8ea1c7a55db28f88a7bdd74159dad413cd69d430f3e25e",
+          "elevation": 11.592147795768156,
+          "absoluteEye": 13.216
+        },
+        {
+          "version": "after",
+          "sha256": "5b5b2bf4afb90e919e641a74336e3ea0b3ee0e07ff7cc839bd8ae90e88e0efae",
+          "elevation": 11.592147795768156,
+          "absoluteEye": 13.216
+        }
+      ]
+    },
+    "streets-ap/grantcobblers-4x": {
+      "name": "Grantchester, Cobblers and the former Almshouses · 4×",
+      "targets": [
+        "w179316415",
+        "w179316430"
+      ],
+      "context": [
+        "w797920384"
+      ],
+      "cameraBlock": "B786",
+      "status": "Zoom control",
+      "note": "Detail control at the same position. No additional photographic match.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1649.64,2517.247],
+        "view": [-1638.7748582188715,2518.9641761924668],
+        "heading": 98.981,
+        "pitch": 0.09471,
+        "rollDeg": -0.081,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [640,426],
+        "eyeHeight": 1.6238522042318433,
+        "eyeY": 13.216
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cf74762948e173261c8e406349abba704f8b8aa2cf198ad50f997b9eb08b74c2",
+          "elevation": 11.592147795768156,
+          "absoluteEye": 13.216
+        },
+        {
+          "version": "after",
+          "sha256": "7132cb754a65c084df210fd764b43e48b91c371127cdf229f2f6ccf48ec1e8d9",
+          "elevation": 11.592147795768156,
+          "absoluteEye": 13.216
+        }
+      ]
+    }
+  }
+}

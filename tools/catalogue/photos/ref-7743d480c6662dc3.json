@@ -1,0 +1,48 @@
+{
+  "id": "ref-7743d480c6662dc3",
+  "url": "https://www.rightmove.co.uk/house-prices/details/f3091c10-0126-41d9-b0cf-7fbc239170cd",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/10c3bed25/100448639/10c3bed256f20c5f94c7b6d8f01df7ab.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "740922af00194a2cb6032bf52e96a82ed106c678e0d4ff34b57404a82b4b0e99",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ao/highworth-41": {
+      "name": "The white double bay and green garage",
+      "targets": [
+        "w166367532",
+        "w430531566"
+      ],
+      "cameraBlock": "B264",
+      "fit": "estimated",
+      "note": "Fit to front corners, eaves and bays. Higher viewpoint and wall lean in the listing. Fit is approximate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [862.719,-1850.877],
+        "view": [858.578754361234,-1840.6859075143693],
+        "heading": 202.11,
+        "pitch": 0.1397,
+        "vfov": 39.722,
+        "zoom": 2.1242340175001897,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 9.116001133888961
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "afa78ef59bf4a431dee2bb499aebca4d4511f18e46009d859947c4ae0ab7e56d",
+          "elevation": 7.496001133888961
+        },
+        {
+          "version": "after",
+          "sha256": "f65f0280fbb303d9dedf611f8200a84d0c51295f1b3dc0f04e62c7cf10424461",
+          "elevation": 7.49600113388896,
+          "absoluteEye": 9.116001133888961
+        }
+      ]
+    }
+  }
+}

@@ -1289,7 +1289,7 @@
     "type": "Feature",
     "id": "B617-01",
     "properties": {
-      "photoViews": ["commons-176437345#streets-l/lu10","commons-176437345#streets-l/lu10-4x"],
+      "photoViews": ["commons-176437345#streets-l/lu10","commons-176437345#streets-l/lu10-4x","ref-0f65aef736c6c8a1#streets-ap/barton-89","ref-a23f62a8dff1ff17#streets-ap/barton-89-front","ref-a23f62a8dff1ff17#streets-ap/barton-89-front-4x"],
       "name": "Wolfson College",
       "category": "college",
       "description": "Wolfson’s courts, family flats, Lee Seng Tee Library and hall.",
@@ -1420,6 +1420,7 @@
     "type": "Feature",
     "id": "B617-06",
     "properties": {
+      "photoViews": ["ref-37c31554acf5ac43#streets-ag/croft-ashworth-4x","ref-37c31554acf5ac43#streets-ag/croft-kings","ref-37c31554acf5ac43#streets-ag/croft-kings-4x"],
       "name": "Selwyn Gardens and Barton Close",
       "category": "residential",
       "description": "Detached and paired houses around Selwyn Gardens and Barton Close, Tyndale Court flats and the southern Grange Road frontage.",
@@ -1694,7 +1695,7 @@
     "type": "Feature",
     "id": "B628-R1",
     "properties": {
-      "photoViews": ["commons-156832189#heldout-100/r-w01-support-2","commons-156832219#heldout-100/r-w01-support-1","ref-f72ba956ee1ef445#heldout-100/r-w01"],
+      "photoViews": ["commons-156832189#heldout-100/r-w01-support-2","commons-156832219#heldout-100/r-w01-support-1","ref-f3bda9df835d50a9#streets-ap/barton-95","ref-f3bda9df835d50a9#streets-ap/barton-95-4x","ref-f72ba956ee1ef445#heldout-100/r-w01"],
       "name": "Barton Road, Gough Way and Stukeley Close",
       "category": "residential",
       "description": "The houses on Barton Road, Gough Way and Stukeley Close sit east of the farmyard. Their block includes two garages and a service building.",
@@ -1849,7 +1850,7 @@
     "type": "Feature",
     "id": "B630-05",
     "properties": {
-      "photoViews": ["commons-13457013#finishes/fcr-north","commons-13457014#finishes/f07","commons-13457014#finishes/f07-4x","commons-13457014#finishes/fc-barton-in","commons-13457014#finishes/fc-barton-out","commons-156688317#landmarks/stmarks","commons-156688317#landmarks/stmarks-1x","commons-156688317#landmarks/stmarks-4x","commons-168736439#grantchester/newnham","commons-168736439#grantchester/newnham-4x","ref-cf564fac38fee212#streets-ab/croft-west","ref-cf564fac38fee212#streets-ab/croft-west-4x"],
+      "photoViews": ["commons-13457013#finishes/fcr-north","commons-13457014#finishes/f07","commons-13457014#finishes/f07-4x","commons-13457014#finishes/fc-barton-in","commons-13457014#finishes/fc-barton-out","commons-156688317#landmarks/stmarks","commons-156688317#landmarks/stmarks-1x","commons-156688317#landmarks/stmarks-4x","commons-168736439#grantchester/newnham","commons-168736439#grantchester/newnham-4x","ref-3445d3e6d1350dde#streets-ao/darwin-10","ref-3445d3e6d1350dde#streets-ao/darwin-10-4x","ref-36f39048fcdb1b8b#streets-ao/darwin-10-approach","ref-cf564fac38fee212#streets-ab/croft-west","ref-cf564fac38fee212#streets-ab/croft-west-4x"],
       "name": "Champneys Walk and Clare Road",
       "category": "residential",
       "description": "Terraces and detached houses extending to Grange Road and Barton Road. Darwin College’s 10 Barton Road stays with the adjoining houses.",

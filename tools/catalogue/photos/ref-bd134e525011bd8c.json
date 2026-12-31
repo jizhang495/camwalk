@@ -1,0 +1,52 @@
+{
+  "id": "ref-bd134e525011bd8c",
+  "url": "https://www.rightmove.co.uk/house-prices/details/347c72f6-5f14-4339-95b7-4a3c11748965",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/a61128c45/141930830/a61128c452c604ac01da1ed2eb077535_max_296x197.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "8eecab6143d4dcc06b01670bdaef889acb8181edc38d129e2fce171faf7be8e0",
+  "width": 295,
+  "height": 197,
+  "views": {
+    "streets-al/chesterton-119": {
+      "name": "119 and 121 High Street, Chesterton",
+      "targets": [
+        "w108259579",
+        "w430102095"
+      ],
+      "context": [
+        "w4008079",
+        "w860134938"
+      ],
+      "cameraBlock": "B291",
+      "fit": "estimated",
+      "note": "Match the left carport, eaves, two casements and hipped profile. The sale in 2024 does not establish when this view was taken. Link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1655.4196,-1608.6998],
+        "view": [1664.0596430472096,-1615.5078581770697],
+        "heading": 51.7631,
+        "pitch": 0.052,
+        "vfov": 60.4707,
+        "zoom": 1.3165307351585709,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.62,
+        "eyeY": 4.52000020980835
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c9cee0984fe9fa0d2b1003d2a0d8b68fea16a181f5883b7c76fe2d30450a084f",
+          "elevation": 2.9000002098083497
+        },
+        {
+          "version": "after",
+          "sha256": "2d4228005b1e58482affbd979584769a4a65cc880e2dfdcc3a46e6dd74886ebf",
+          "elevation": 2.9000002098083497,
+          "absoluteEye": 4.52000020980835
+        }
+      ]
+    }
+  }
+}

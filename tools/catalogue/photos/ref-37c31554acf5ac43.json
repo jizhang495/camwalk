@@ -1,0 +1,117 @@
+{
+  "id": "ref-37c31554acf5ac43",
+  "url": "https://www.darwin.cam.ac.uk/study/accommodation/flats/",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "164e8d9050d4feb8edd62357e757936793b9945315e4fa494a64ea67e68a65ab",
+  "width": 690,
+  "height": 425,
+  "views": {
+    "streets-ag/croft-kings": {
+      "name": "1 King's Road and Ashworth Park from Barton Road",
+      "targets": [
+        "w161903770",
+        "w175227161"
+      ],
+      "cameraBlock": "B617-06",
+      "fit": "estimated",
+      "note": "Current Darwin off-site flats guide, updated August 2026. The former Hat and Feathers now provides accommodation. The gabled Ashworth Park block stands on the left. Exposure date unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-894.173,786.422],
+        "view": [-888.8915519569335,796.0711609256136],
+        "heading": 151.306,
+        "pitch": 0.09248,
+        "vfov": 39.55,
+        "zoom": 2.1342541405931668,
+        "viewSize": [900,554],
+        "eyeHeight": 1.62,
+        "eyeY": 7.238867832124238
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "94837a38e5a1f5da40fe140a62dac43d89d7da5e228a6455123df84ced07c776",
+          "elevation": 5.618867832124238
+        },
+        {
+          "version": "after",
+          "sha256": "7b1044cfb0a9292144bad17e766cf859749307c89c41d951cb789da679beeaf9",
+          "elevation": 5.618867832124238,
+          "absoluteEye": 7.238867832124238
+        }
+      ]
+    },
+    "streets-ag/croft-kings-4x": {
+      "name": "1 King's Road and Ashworth Park from Barton Road · 4×",
+      "targets": [
+        "w161903770",
+        "w175227161"
+      ],
+      "cameraBlock": "B617-06",
+      "status": "Zoom control",
+      "note": "Current Darwin off-site flats guide, updated August 2026. The former Hat and Feathers now provides accommodation. The gabled Ashworth Park block stands on the left. Exposure date unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-894.173,786.422],
+        "view": [-888.4322287606549,795.8051522196706],
+        "heading": 148.541,
+        "pitch": 0.09497,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [900,554],
+        "eyeHeight": 1.62,
+        "eyeY": 7.238867832124238
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "12aa2702d2d27fe47672c532d1a8bc66e2be2f27fb39788222e9638cb32dbcf4",
+          "elevation": 5.618867832124238
+        },
+        {
+          "version": "after",
+          "sha256": "90f28e5e4a15c08747df487ef0678fbb272c78bb3b81b44c3e86084daa3b9626",
+          "elevation": 5.618867832124238,
+          "absoluteEye": 7.238867832124238
+        }
+      ]
+    },
+    "streets-ag/croft-ashworth-4x": {
+      "name": "Ashworth Park, paired gables above Barton Road · 4×",
+      "targets": [
+        "w175227161"
+      ],
+      "context": [
+        "w161903770"
+      ],
+      "cameraBlock": "B617-06",
+      "status": "Zoom control",
+      "note": "Current Darwin off-site flats guide, updated August 2026. The former Hat and Feathers now provides accommodation. The gabled Ashworth Park block stands on the left. Exposure date unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-894.173,786.422],
+        "view": [-886.0774916295475,793.8693313491434],
+        "heading": 132.612,
+        "pitch": 0.17216,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [900,554],
+        "eyeHeight": 1.62,
+        "eyeY": 7.238867832124238
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b4f4cae1f4a8733ae4a5d60339a177cfb32b0a59931e15aff688887bb2a69688",
+          "elevation": 5.618867832124238
+        },
+        {
+          "version": "after",
+          "sha256": "54389f5f48082fbdf58b0db3439eb60b19d93e284d25666cd56d72e7c75e1258",
+          "elevation": 5.618867832124238,
+          "absoluteEye": 7.238867832124238
+        }
+      ]
+    }
+  }
+}

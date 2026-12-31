@@ -1,0 +1,55 @@
+{
+  "id": "ref-d5b8d893d88102bf",
+  "url": "https://www.rightmove.co.uk/house-prices/details/a06714bf-fb1b-45a3-b968-a17082f358b9",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/22a672fbf/15552020/22a672fbf72ac8834d26c2930c57b24a_max_296x197.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7e2194255d92a42591ff9b1290c268789518124a37144d853f89c1a5e146ed42",
+  "width": 296,
+  "height": 197,
+  "views": {
+    "streets-aq/scotland-5": {
+      "name": "5 Scotland Road, Chesterton",
+      "targets": [
+        "w131664709",
+        "w131664708",
+        "w879060152",
+        "w879060151",
+        "w879060150"
+      ],
+      "context": [
+        "w43666130",
+        "w3708566"
+      ],
+      "cameraBlock": "B288",
+      "fit": "estimated",
+      "note": "Link only. Earlier appearance inferred from the young trees. The current hedge may obscure the lower storey. Check the angled entrance and row of gables.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1443.9078,-1566.5896],
+        "view": [1450.1894322776038,-1575.6196108487734],
+        "heading": 34.824,
+        "pitch": 0.1156,
+        "vfov": 39.2363,
+        "zoom": 2.152746346613217,
+        "viewSize": [1184,788],
+        "eyeHeight": 1.62,
+        "eyeY": 4.6031938131569285
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "750d732165c8ad18b11e96bc3fd8e925e33a20637fa6f8824bfa2ad59689aa39",
+          "elevation": 2.9831938131569284
+        },
+        {
+          "version": "after",
+          "sha256": "28efda6b49ae55b8ddef77cedf9b62f22a248f07ef70a911609d9fd8c49a3e9d",
+          "elevation": 2.9831938131569284,
+          "absoluteEye": 4.6031938131569285
+        }
+      ]
+    }
+  }
+}

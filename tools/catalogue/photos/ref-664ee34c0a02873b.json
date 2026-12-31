@@ -1,0 +1,84 @@
+{
+  "id": "ref-664ee34c0a02873b",
+  "url": "https://media.onthemarket.com/properties/7376842/1117196003/document-0.pdf#page=1",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6db1b582e7ce5192a6b231afb0fa41e425b888448cb0969ba51fc008b894bedc",
+  "width": 3517,
+  "height": 2489,
+  "views": {
+    "streets-aj/milton53": {
+      "name": "51–53 Milton Road, joined hips and gravel drive",
+      "targets": [
+        "w166075653",
+        "w176773883"
+      ],
+      "cameraBlock": "B345",
+      "fit": "estimated",
+      "note": "The 2 August 2019 brochure by Redmayne Arnold & Harris shows the joined hips and gravel drive. Lens, camera height and exposure date are estimates.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [685.5820453931522,-1456.5890159845337],
+        "view": [678.0253893023827,-1464.5825726851417],
+        "heading": 316.60936558432445,
+        "pitch": 0.04102446459927752,
+        "rollDeg": 1.068546560976837,
+        "vfov": 33.96140338334824,
+        "zoom": 2.5128402977082454,
+        "viewSize": [960,679],
+        "eyeHeight": 1.6199767589569092,
+        "eyeY": 7.4646713204523625
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1e53a1e900dbdf0ba16cc7f9c7e2ff1d50d9df288684b3f1c24dbed7e3dac74c",
+          "elevation": 5.844694561495453,
+          "absoluteEye": 7.4646713204523625
+        },
+        {
+          "version": "after",
+          "sha256": "4d73c4a84e45122450765a2cbdaa1e8571690d262b066603de1d72848811172c",
+          "elevation": 5.844694561495453,
+          "absoluteEye": 7.4646713204523625
+        }
+      ]
+    },
+    "streets-aj/milton53-4x": {
+      "name": "53 Milton Road, porthole and front bay · 4x",
+      "targets": [
+        "w166075653",
+        "w176773883"
+      ],
+      "cameraBlock": "B345",
+      "status": "Zoom control",
+      "note": "The 2 August 2019 brochure by Redmayne Arnold & Harris shows the joined hips and gravel drive. Lens, camera height and exposure date are estimates.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [685.5820453931522,-1456.5890159845337],
+        "view": [677.5703116530675,-1464.1263976571033],
+        "heading": 313.25263725958985,
+        "pitch": 0.07732730977259981,
+        "rollDeg": 1.068546560976837,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [960,679],
+        "eyeHeight": 1.6199767589569092,
+        "eyeY": 7.4646713204523625
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e904744d350893f196ccff53f3ff149f919f01637531386a2b6d56d774c5328b",
+          "elevation": 5.844694561495453,
+          "absoluteEye": 7.4646713204523625
+        },
+        {
+          "version": "after",
+          "sha256": "ab53f1a2a6003c36ba8d9423d53dfae90326c50ddbb846a189feccc45fd24cff",
+          "elevation": 5.844694561495453,
+          "absoluteEye": 7.4646713204523625
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "ref-e09468ff2ecdad8e",
+  "url": "https://www.onthemarket.com/details/16757992/",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "aaca28f54d5a188a856c7cd32b8c784c38190df5bad5e3f48ea1ccb89d85cefa",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ak/chatside": {
+      "name": "Chatsworth Avenue, paired side approaches",
+      "targets": [
+        "w1005437508"
+      ],
+      "context": [
+        "w4076113"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "OnTheMarket listing pin on the pair. Survey and footpath positions w1005437493/4/5 fit the roofline and return. Camera, floor levels and view of the neighbouring approach estimated. Agent image for local comparison only. Cheffins via OnTheMarket.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-529.324,-2148.99],
+        "view": [-539.914958860791,-2151.961799187198],
+        "heading": 285.674,
+        "pitch": 0.16921,
+        "rollDeg": 0,
+        "vfov": 53.768,
+        "zoom": 1.5135315000674698,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6093127385688035,
+        "eyeY": 10.273
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9a5c0daadbf9b7f7e892cc1b15ade077b1e3289aaeb7dc5e2271a25cea3cedc8",
+          "elevation": 8.663687261431196,
+          "absoluteEye": 10.273
+        },
+        {
+          "version": "after",
+          "sha256": "96086857b3bd6ffcfb3de2a79c40124d5cccb34ba1a761c9ccf39a9c255d656a",
+          "elevation": 8.663687261431196,
+          "absoluteEye": 10.273
+        }
+      ]
+    }
+  }
+}

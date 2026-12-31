@@ -42,6 +42,55 @@
           "absoluteEye": 8.48
         }
       ]
+    },
+    "streets-an/ou04-norfolk-yard-4x": {
+      "name": "Box café in the back court of No. 47 · 4×",
+      "targets": [
+        "w225126949"
+      ],
+      "context": [
+        "w134381467",
+        "w134383283"
+      ],
+      "cameraBlock": "B543",
+      "status": "Zoom control",
+      "note": "Right of the wide view. An outdoor canopy, three orange blinds and the loading door identify the café within the service lane. The listing image was modified on 17 March 2025. Capture date unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          1264.898,
+          -83.371
+        ],
+        "view": [
+          1262.0775178992967,
+          -72.73874338535734
+        ],
+        "heading": 194.857,
+        "pitch": 0.04107,
+        "rollDeg": 1.605,
+        "vfov": 18.843,
+        "zoom": 4.624276920623729,
+        "viewSize": [
+          1024,
+          683
+        ],
+        "eyeHeight": 1.7455917433798298,
+        "eyeY": 8.48
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "87c0c8e40d987d2c0646b99d140aee2ff36691779ea0825ed1206277f8dcfc6c",
+          "elevation": 6.734408256620171,
+          "absoluteEye": 8.48
+        },
+        {
+          "version": "after",
+          "sha256": "008d2d8e0a217e03cccd7d3c2a04f709f11bdcfaa9919d6f45c6866c1b06a295",
+          "elevation": 6.734408256620171,
+          "absoluteEye": 8.48
+        }
+      ]
     }
   }
 }

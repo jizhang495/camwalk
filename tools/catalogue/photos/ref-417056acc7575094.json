@@ -1,0 +1,81 @@
+{
+  "id": "ref-417056acc7575094",
+  "url": "https://www.bradfieldcentre.com/assets/images/uploads/14.-The-Bradfield-Centre-2.jpg",
+  "aliases": [
+    "https://www.bradfieldcentre.com/memberships/facilities/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "dbf8504e057b36f75e0d4e5a5f10fc6355943154c1b7054b17aee471ebf3ce81",
+  "width": 3150,
+  "height": 2100,
+  "views": {
+    "streets-aq/brad-lake": {
+      "name": "The Bradfield Centre · Lakeside Pavilion",
+      "targets": [
+        "w36539929"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Operator gallery. Compare the freestanding shelter, steps, glazed atrium and change from yellow blades to dark fins. Fit to the surveyed roof and outer curve. Camera and capture date uncertain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1906.75,-3299.92],
+        "view": [1916.7776469881512,-3304.4417580520217],
+        "heading": 65.728,
+        "pitch": 0.017,
+        "vfov": 37.803,
+        "zoom": 2.2409872860880107,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 6.660127091705792
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "eb2c252f6e441539888c5f92c635fbad083a611a3d02d4939c4aac5f43f32e4d",
+          "elevation": 5.040127091705792
+        },
+        {
+          "version": "after",
+          "sha256": "f987a49498a9794f4c71e3a028c3b1fc5bc3c8112d6a0413af201957910ad84e",
+          "elevation": 5.040127091705792,
+          "absoluteEye": 6.660127091705792
+        }
+      ]
+    },
+    "streets-aq/brad-lake-4x": {
+      "name": "The Bradfield Centre · Lakeside Pavilion at 4×",
+      "targets": [
+        "w36539929"
+      ],
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "Same camera position. Check pavilion shelter and lakeside stairs.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1906.75,-3299.92],
+        "view": [1916.8256809674572,-3304.33368927792],
+        "heading": 66.344,
+        "pitch": -0.0508,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 6.660127091705792
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9a1758716443ec061daa82a459d1a92e0074f4fb58a4c916b34158faefe0fb61",
+          "elevation": 5.040127091705792
+        },
+        {
+          "version": "after",
+          "sha256": "62302bebc80ae393f12664701b836af5faaf8c1785eddb3795a1aaf5af720084",
+          "elevation": 5.040127091705792,
+          "absoluteEye": 6.660127091705792
+        }
+      ]
+    }
+  }
+}

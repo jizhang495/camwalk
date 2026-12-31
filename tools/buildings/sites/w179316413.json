@@ -31,10 +31,21 @@
     {
       "url": "https://assets.savills.com/properties/GBCARDCAD160302/CAD160302_CAD17000306.PDF#page=14",
       "description": "The Cart Lodge description records a two-storey conversion with substantial ground-floor glazing towards the court."
+    },
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/56673d86a976aff9578ae437/1541075379144-TARZM5QX7B6LRH1AXBT7/CGA_Anstey+Hall+Barns_IMG_5343-Pano.jpg?format=1000w",
+      "photographer": "Matthew Smith",
+      "date": "2018-10-31",
+      "description": "The architect’s stitched photograph looks north past the oak cladding, stone post bases, vertical stair lights and low planting tubs, across the white dovecote towards the darker range."
     }
   ],
   "issues": [
     "The previous ordinary two-storey frontage obscured the contrast between the low boarded west wall and the taller timber courtyard side. Use the Environment Agency 1 m profile for the ridge and the field photograph for rooflight spacing. The far end and east bay widths are estimates.",
-    "The glazing facing the courtyard belongs to a private home. Doors and windows remain closed."
+    "The glazing facing the courtyard belongs to a private home. Doors and windows remain closed.",
+    "The private side has upright oak strips and full-height panes under a row of timber posts on pale stone bases. The two square tubs, pale gravel and post-and-rail fence use the courtyard photograph. Positions of the unphotographed southern bays remain estimates."
+  ],
+  "photoViews": [
+    "ref-703e8c45cb7a2c35#streets-ah/ansteydove",
+    "ref-703e8c45cb7a2c35#streets-ah/ansteydove-4x"
   ]
 }

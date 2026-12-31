@@ -1,0 +1,20 @@
+{
+  "batch": "streets-al",
+  "note": "Fitted daylight views. Photo dates describe the reference scenes. See site records for later changes. Zoom and walking controls are not independent matches.",
+  "versions": {
+    "before": {
+      "status": "local",
+      "comparisonRevision": "bdf983750268a5bd531597e1ef8966abc282d9d4",
+      "snapshotHead": "bdf983750268a5bd531597e1ef8966abc282d9d4",
+      "note": "Local working copy. The linked comparison revision is a fallback and can produce different pixels. The scene includes the 13-district opening.",
+      "timestamp": "2026-12-31T17:30:45.556Z",
+      "round": "8db068b99c31ff9925a9b8d8ea6f7d7d3843f40107a9808872c7ead74d885c53"
+    },
+    "after": {
+      "status": "exact",
+      "revision": "f5b790c092fc6116b49be1c884610b154a66d648",
+      "timestamp": "2026-12-31T19:39:57.293Z",
+      "round": "3ba75e22629f67dd428b0222bcce92b917ef1d32966df16504a3aa92a0e413de"
+    }
+  }
+}

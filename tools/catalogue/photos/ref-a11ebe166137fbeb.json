@@ -1,0 +1,48 @@
+{
+  "id": "ref-a11ebe166137fbeb",
+  "url": "https://www.rightmove.co.uk/house-prices/details/2510e939-16bb-4995-af94-835cca552165",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/96535b2e2/62597998/96535b2e2211839b8bc9cec814da2011.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "83f96e5d34c9db30b4b190ddf999df926d97f974255963baa95acbf7e1cbc7ed",
+  "width": 1024,
+  "height": 678,
+  "views": {
+    "streets-an/highworth-10": {
+      "name": "Red-brick bay fronts viewed back towards Milton Road",
+      "targets": [
+        "w28410556",
+        "w28410557"
+      ],
+      "cameraBlock": "B256",
+      "fit": "estimated",
+      "note": "Fit to front corners, eaves and bays. The estate listing date does not establish exposure. Lens and field of view estimated from the receding roof line.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [947.571,-1752.966],
+        "view": [958.4493501597614,-1754.5974097589572],
+        "heading": 81.471,
+        "pitch": 0.0413,
+        "vfov": 66.727,
+        "zoom": 1.1653271395643765,
+        "viewSize": [960,636],
+        "eyeHeight": 1.62,
+        "eyeY": 7.503069629841262
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bcec147d51c3050594b17cc40871148129591a0e8edd7a2dd46137e121d3305b",
+          "elevation": 5.883069629841262
+        },
+        {
+          "version": "after",
+          "sha256": "290279b11a566fc99624705df57be34ecc36095e9849934d3c0fa9d24fdd741e",
+          "elevation": 5.883069629841262,
+          "absoluteEye": 7.503069629841262
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "ref-68da10862d48e9da",
+  "url": "https://www.rightmove.co.uk/house-prices/details/1af5de76-0eba-4bfb-a81d-0f88d5db27a7",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/92dfed35d/130977836/92dfed35d510b93be37f673e45960410.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b927565b9287cb4ceeac1856d4b63ace3465fc5d08745a099b781632b2d65c20",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-ao/caris40": {
+      "name": "Carisbrooke Road, garage beside a hedge",
+      "targets": [
+        "w189224329",
+        "w163036860"
+      ],
+      "context": [
+        "w4076110"
+      ],
+      "cameraBlock": "B196",
+      "fit": "estimated",
+      "note": "January 2023 listing of 40 Carisbrooke Road. Check shared roof and garage. Omit temporary vehicles and promotional overlay. Exposure date unknown. Camera and lens estimated from corners, eaves and ridge. Local comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-588.197,-2171.197],
+        "view": [-596.9166354593835,-2177.9028151969364],
+        "heading": 307.562,
+        "pitch": 0.05653,
+        "rollDeg": 0,
+        "vfov": 56.578,
+        "zoom": 1.4257365390005448,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.5847715634107562,
+        "eyeY": 10.661
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b42bb7074e1a0b51a466271210e5f42573379364e0a529f5156ca0e26f7dabf4",
+          "elevation": 9.076228436589243,
+          "absoluteEye": 10.661
+        },
+        {
+          "version": "after",
+          "sha256": "2d6118b8c2221db1394d209c1a84c11a0ff95da97802a6385c1a3cb5fcc5a4de",
+          "elevation": 9.076228436589243,
+          "absoluteEye": 10.661
+        }
+      ]
+    }
+  }
+}

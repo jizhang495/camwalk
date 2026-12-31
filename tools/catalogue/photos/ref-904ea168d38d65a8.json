@@ -1,0 +1,46 @@
+{
+  "id": "ref-904ea168d38d65a8",
+  "url": "https://www.jbs.cam.ac.uk/wp-content/uploads/2020/08/2020-ccsi-reachely-casestudy-st-george-chesterton.pdf#page=5",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "904ea168d38d65a84d85181c860f9866ed54b42b3027cca52d6b464adb888558",
+  "width": 1740,
+  "height": 1232,
+  "views": {
+    "streets-ao/chesterton-drive": {
+      "name": "St George’s entrance",
+      "targets": [
+        "w131066108"
+      ],
+      "cameraBlock": "B225",
+      "fit": "estimated",
+      "note": "Page 5 of the 2020 case study. Close view along Chesterfield Road. Local comparison only. Do not redistribute.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1672.2554,-2200.5722],
+        "view": [1680.4812172347758,-2207.8753452689966],
+        "heading": 48.4003,
+        "pitch": 0.275073,
+        "rollDeg": 0.3134,
+        "vfov": 44.5416,
+        "zoom": 1.8736558220786022,
+        "viewSize": [870,616],
+        "eyeHeight": 1.7646080868542189,
+        "eyeY": 6.3656
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "acd4b4ac4ad0b335fc748ad4368a2e16d3e2f91ddc4c7855cd3846607fc4a79f",
+          "elevation": 4.600991913145781,
+          "absoluteEye": 6.3656
+        },
+        {
+          "version": "after",
+          "sha256": "f34266fbb4ba81511500f18336b6651ec20df056cb0d6085a98db6357fcdaf6e",
+          "elevation": 4.600991913145781,
+          "absoluteEye": 6.3656
+        }
+      ]
+    }
+  }
+}

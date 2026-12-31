@@ -1,0 +1,46 @@
+{
+  "id": "ref-e7ae04c9d33493b4",
+  "url": "https://www.majestic.co.uk/stores/cambridge",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a0973096060bb2c2615e90462b3b959ec7c074b38567488968688721f2f8b990",
+  "width": 400,
+  "height": 219,
+  "views": {
+    "streets-ap/ou04-majestic": {
+      "name": "228 Newmarket Road from the car park",
+      "targets": [
+        "w171931899"
+      ],
+      "cameraBlock": "B444",
+      "fit": "estimated",
+      "note": "The operator's current Cambridge store page, cropped photograph with both ends of the frontage off frame. Surveyed building depth and personnel door height constrain an approximate pose. For local comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1808.368,-584.908],
+        "view": [1798.6828401312764,-579.6928606617591],
+        "heading": 241.699,
+        "pitch": 0.06371,
+        "rollDeg": 0.121,
+        "vfov": 40.77,
+        "zoom": 2.064934603691924,
+        "viewSize": [800,438],
+        "eyeHeight": 1.3646965003013696,
+        "eyeY": 7.597
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "00c81074bb7b2cfa9a27cbde237c077a6eb72cb70c49c8208eac8bf22683cd79",
+          "elevation": 6.232303499698631,
+          "absoluteEye": 7.597
+        },
+        {
+          "version": "after",
+          "sha256": "bc8068da14d6293dce6ab50de4e8941ba80eab3c88384f49c55ebb384646e3b9",
+          "elevation": 6.232303499698631,
+          "absoluteEye": 7.597
+        }
+      ]
+    }
+  }
+}

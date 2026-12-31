@@ -1,0 +1,88 @@
+{
+  "id": "geograph-6891185",
+  "url": "https://www.geograph.org.uk/photo/6891185",
+  "aliases": [
+    "https://s1.geograph.org.uk/geophotos/06/89/11/6891185_4294136a_800x800.jpg"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2020-10-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "4fbea69c445914b2482924d1cd69d0a0a6e90c1293c9ab004e5024630dbf8adf",
+  "width": 800,
+  "height": 555,
+  "views": {
+    "streets-aq/ou04-premier-east": {
+      "name": "Premier Inn at Coldhams Lane",
+      "targets": [
+        "w194616028"
+      ],
+      "cameraBlock": "B446",
+      "fit": "estimated",
+      "note": "N Chadwick, Geograph 6891185. Look east across the junction. Distance and bearing estimated from the curved brick corner and the stepped upper floor. The approximate geotag points too far along the road.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1709.717,-584.149],
+        "view": [1719.4593624393785,-579.041517831672],
+        "heading": 117.666,
+        "pitch": 0.14832,
+        "rollDeg": 0.419,
+        "vfov": 26.339,
+        "zoom": 3.279366564243143,
+        "viewSize": [1200,833],
+        "eyeHeight": 1.0048107190430224,
+        "eyeY": 7.842
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fd596e9f67128e4a2f21180f2ca34c9da809f8f1894f4a97c303f821eef304d4",
+          "elevation": 6.837189280956977,
+          "absoluteEye": 7.842
+        },
+        {
+          "version": "after",
+          "sha256": "c25db049dda7934d327b8f7fa3abba4038b020befb332765aa27152a7ff8ea13",
+          "elevation": 6.837189280956977,
+          "absoluteEye": 7.842
+        }
+      ]
+    },
+    "streets-aq/ou04-premier-east-4x": {
+      "name": "Premier Inn at Coldhams Lane (4×)",
+      "targets": [
+        "w194616028"
+      ],
+      "cameraBlock": "B446",
+      "status": "Zoom control",
+      "note": "N Chadwick, Geograph 6891185. Look east across the junction. Distance and bearing estimated from the curved brick corner and the stepped upper floor. The approximate geotag points too far along the road. Same eye, fourfold detail crop.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1709.717,-584.149],
+        "view": [1718.5056865262668,-577.5339422418986],
+        "heading": 126.968,
+        "pitch": 0.09656,
+        "rollDeg": 0.419,
+        "vfov": 6.695,
+        "zoom": 13.118614669490933,
+        "viewSize": [1200,833],
+        "eyeHeight": 1.0048107190430224,
+        "eyeY": 7.842
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "52dcf20ed44cc0b216c70e9458bbabbe487746e360e9d50a50c9aec0f9a50a2d",
+          "elevation": 6.837189280956977,
+          "absoluteEye": 7.842
+        },
+        {
+          "version": "after",
+          "sha256": "7dd268b48029638e7585874de1a04de83d3e153606d8e4fb6a0606b6a8fc56ea",
+          "elevation": 6.837189280956977,
+          "absoluteEye": 7.842
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "ref-ffb05b4f7efece94",
+  "url": "https://www.rightmove.co.uk/house-prices/details/cf2e26dd-6006-4e11-8bd8-b0af88facf33",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/6aa08b823/128810867/6aa08b8235f3b4cbd6d1720b92c5c69c.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f89f696728c2f7553c85f587e8df1e9cf1a67375ac376db13bf6126e3e2a8e2b",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-ap/chat22": {
+      "name": "Chatsworth Avenue, the green at No. 22",
+      "targets": [
+        "w1005437498",
+        "w1005437499",
+        "w1005437529",
+        "w1005437528"
+      ],
+      "context": [
+        "w4076113"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "November 2022 archive. Shared lawn by the end pair, footpaths, clipped hedge, brick gable and adjoining brown boarding establish camera location. Exposure date unknown. Camera and lens estimated from corners, eaves and ridge. Local comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-479.413,-2198.384],
+        "view": [-469.23933949016794,-2202.5668975400654],
+        "heading": 67.65,
+        "pitch": 0.02589,
+        "rollDeg": 0,
+        "vfov": 83.975,
+        "zoom": 0.8525769383426351,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.5851647994518263,
+        "eyeY": 9.937
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4ffc5d28bfc2795489177ec0e334734f1254f4ca0769e62682380c3a847243b6",
+          "elevation": 8.351835200548173,
+          "absoluteEye": 9.937
+        },
+        {
+          "version": "after",
+          "sha256": "566583edc142b58afa350931df95bc1b14331b5e129c6e2e95fac5f756710eeb",
+          "elevation": 8.351835200548173,
+          "absoluteEye": 9.937
+        }
+      ]
+    }
+  }
+}

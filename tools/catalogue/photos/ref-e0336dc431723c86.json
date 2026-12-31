@@ -1,0 +1,50 @@
+{
+  "id": "ref-e0336dc431723c86",
+  "url": "https://www.rightmove.co.uk/house-prices/details/a6c9a3cd-846e-4876-b788-ec21ac258702",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2da7690c3586b2e03199ac7d277b6684e2b5b615cc1d812ed1bf2fc172cfdaf6",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-al/caris63": {
+      "name": "Carisbrooke Road, timber-gated terrace",
+      "targets": [
+        "w906588817",
+        "w906588816"
+      ],
+      "context": [
+        "w4076106"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "2023 marketing series. House 61 visible left. Omit temporary board. Historical geometry and finishes only. Camera and lens estimated from corners, eaves and ridge. Local comparison only. Rightmove public listing archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-487.475,-2005.715],
+        "view": [-480.466295098343,-2014.1930926865355],
+        "heading": 39.58,
+        "pitch": 0.04065,
+        "rollDeg": 0,
+        "vfov": 33.329,
+        "zoom": 2.5634034391050307,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.5734382415413855,
+        "eyeY": 11.291
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2e8d9bc809b8b21493c58c9e3ef39cb94a64d9fdab3c6d8ac6576b5ad173dfbe",
+          "elevation": 9.717561758458615,
+          "absoluteEye": 11.291
+        },
+        {
+          "version": "after",
+          "sha256": "20308386f7ed14fa4b7fce0597234054e62d8efbbecbc733410c2719b37c0301",
+          "elevation": 9.717561758458615,
+          "absoluteEye": 11.291
+        }
+      ]
+    }
+  }
+}

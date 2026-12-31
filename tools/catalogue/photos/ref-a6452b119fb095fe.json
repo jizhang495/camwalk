@@ -1,0 +1,52 @@
+{
+  "id": "ref-a6452b119fb095fe",
+  "url": "https://www.marmaladelane.co.uk/uploads/development/gallery/gallery-10.jpg",
+  "aliases": [
+    "https://www.marmaladelane.co.uk/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b8d490a6b2a870be44f5f1e0936822b1619fb8511096e484d7bc53a373b210e1",
+  "width": 1410,
+  "height": 940,
+  "views": {
+    "streets-ag/mlstore": {
+      "name": "Starr End · Topper Street corner and recessed apartment passage",
+      "targets": [
+        "w668066608",
+        "w668066657",
+        "w668066655",
+        "w647065055",
+        "w647065053"
+      ],
+      "cameraBlock": "B007",
+      "fit": "estimated",
+      "note": "View past the communal store from the north east. Bearing and lens fitted to both brick corners. The store and external stairs are absent from the building outlines. The residents’ gallery credits David Butler and Jonny Anstead, TOWN, collectively. Reference only, no redistribution. The gable at the end of the row belongs to the adjoining outline w647065053.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [717.222,-3512.932],
+        "view": [707.9457257785504,-3507.0200852028747],
+        "heading": 237.49,
+        "pitch": 0.08659,
+        "vfov": 33.247,
+        "zoom": 2.5700964703733473,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.7043695564424723,
+        "eyeY": 8.9252
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "20b6933fd6446300c433e12867f5be4d9672cb2b0bf04f98884e289e1256e506",
+          "elevation": 7.220830443557528,
+          "absoluteEye": 8.9252
+        },
+        {
+          "version": "after",
+          "sha256": "635582a731a75558fd7930dbc2c2eb72635fc6ff665ca84c5184d19aefbe2b75",
+          "elevation": 7.220830443557528,
+          "absoluteEye": 8.9252
+        }
+      ]
+    }
+  }
+}

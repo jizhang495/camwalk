@@ -1,0 +1,83 @@
+{
+  "id": "ref-0c5754b3641e0d5c",
+  "url": "https://assets.scottbrownrigg.com/media/2899/159630000_n12.jpg",
+  "aliases": [
+    "https://assets.scottbrownrigg.com/work/projects/26-cambridge-science-park/"
+  ],
+  "photographer": "Hundven-Clements Photography",
+  "date": "2018-02-22",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "872f49ef154d86f6f9c3b912f48d569d0f742b2a248c7a4f9d81b0b41adcacbe",
+  "width": 5906,
+  "height": 3937,
+  "views": {
+    "streets-af/csp26-lake": {
+      "name": "26 Cambridge Science Park across the lake",
+      "targets": [
+        "w33831194"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Date from original EXIF. Keep the camera on the far bank of r1810252. Fit the two unequal faces either side of the projecting corner. The newer owner photograph is the guide for the planting and entrance. Omit builders’ tape.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1912.96,-3104.33],
+        "view": [1902.765298349396,-3100.198649342506],
+        "heading": 247.94,
+        "pitch": 0.08828,
+        "vfov": 43.05,
+        "zoom": 1.9454832332865986,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 4.672242445051668
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "310c1afa703be4d560da8d03690d612dc52e8ce4e32d80deffa51b3565eabe02",
+          "elevation": 3.052242445051668
+        },
+        {
+          "version": "after",
+          "sha256": "fa96896e7409c6fced6f465d7c8219c167fbdb5cde81ed17aaae570552f23777",
+          "elevation": 3.052242445051668,
+          "absoluteEye": 4.672242445051668
+        }
+      ]
+    },
+    "streets-af/csp26-lake-4x": {
+      "name": "26 Cambridge Science Park · return at 4×",
+      "targets": [
+        "w33831194"
+      ],
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "Check the overlap of vertical fins and the recessed wall below. Trees partially cover the corner.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1912.96,-3104.33],
+        "view": [1902.8985451114766,-3099.8839764366116],
+        "heading": 246.16,
+        "pitch": 0.11645,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,853],
+        "eyeHeight": 1.62,
+        "eyeY": 4.672242445051668
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bd93002a56aab720532dc63e7bbdf4eb964e682cd1f7b25f6a96ae39ecac9aec",
+          "elevation": 3.052242445051668
+        },
+        {
+          "version": "after",
+          "sha256": "2bb8d2b9608a51bbd4fc0fbb759e93af04b1dffc3f7b4d99bf197779e7b27c50",
+          "elevation": 3.052242445051668,
+          "absoluteEye": 4.672242445051668
+        }
+      ]
+    }
+  }
+}

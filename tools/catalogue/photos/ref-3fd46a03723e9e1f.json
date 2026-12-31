@@ -1,0 +1,51 @@
+{
+  "id": "ref-3fd46a03723e9e1f",
+  "url": "https://static.wixstatic.com/media/e85023_0e12e1ffdad94818ba659132df81ca2e~mv2.jpg/v1/fit/w_960,h_641,q_90,enc_avif,quality_auto/e85023_0e12e1ffdad94818ba659132df81ca2e~mv2.jpg",
+  "aliases": [
+    "https://www.piparchitecture.co.uk/pip-portfolio/29-high-street-"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3fd46a03723e9e1f1ee01ee39d65e152c80e5ea0d7ba739f49aac23e93f2e190",
+  "width": 960,
+  "height": 640,
+  "views": {
+    "streets-ao/greenthree": {
+      "name": "No. 3 Green Court from the path, Chesterton",
+      "targets": [
+        "w1379373248"
+      ],
+      "context": [
+        "w1379373249",
+        "w1379373250"
+      ],
+      "cameraBlock": "B309",
+      "fit": "estimated",
+      "note": "Long lens from beside the mapped service road. Match the far gable, two box windows and garden path. Built site photos in the architect’s project gallery. The council elevation set precedes material changes. Private comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1395.99491,-1483.43732],
+        "view": [1389.4127302438746,-1492.2506570330456],
+        "heading": 323.24604,
+        "pitch": 0.01518,
+        "vfov": 23.36734,
+        "zoom": 3.71060737781115,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 4.4700000190734865
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d2c4c02eb36f2980435e7114a4cbcbf847ba274dd28ba5bcedc2bbe2fac2674e",
+          "elevation": 2.8500000190734864
+        },
+        {
+          "version": "after",
+          "sha256": "1ad138a4dc74c5e97e16b23c88308c627978b6b36c28152c603e20e9323ce6bb",
+          "elevation": 2.8500000190734864,
+          "absoluteEye": 4.4700000190734865
+        }
+      ]
+    }
+  }
+}

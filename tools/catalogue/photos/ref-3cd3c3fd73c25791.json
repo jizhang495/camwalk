@@ -1,0 +1,87 @@
+{
+  "id": "ref-3cd3c3fd73c25791",
+  "url": "https://architecturetoday.co.uk/feilden-clegg-bradley-studios-stephen-taylor-court-kings-college-cambridge/",
+  "photographer": "James Newton",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3cd3c3fd73c257913d35c7e190c2600729bd7f9a0998a570a76783bf2ec9609f",
+  "width": 1621,
+  "height": 1080,
+  "views": {
+    "streets-af/croft-holm": {
+      "name": "Holmcroft and Adkins, west end of Stephen Taylor Court",
+      "targets": [
+        "w175227173"
+      ],
+      "context": [
+        "w997797829",
+        "w997797828"
+      ],
+      "cameraBlock": "B685",
+      "fit": "estimated",
+      "note": "Published 8 June 2023. Looking past the western end of Adkins towards the east wall of the retained Holmcroft villa, with the low timber extension on the left.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-790.491,861.394],
+        "view": [-801.3333497505079,863.2496540323191],
+        "heading": 260.288,
+        "pitch": 0.11005,
+        "vfov": 28.383,
+        "zoom": 3.034339554705358,
+        "viewSize": [900,600],
+        "eyeHeight": 1.62,
+        "eyeY": 6.678141028344631
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8c45321e2fdb6d16a6a44c56dbfeccd5acf52259e8591334e083e4eb238e0f45",
+          "elevation": 5.058141028344631
+        },
+        {
+          "version": "after",
+          "sha256": "80edfa4b130f4f456c7a74c8a76ccc4b558f1cae254d01ab19d07ed477d44224",
+          "elevation": 5.058141028344631,
+          "absoluteEye": 6.678141028344631
+        }
+      ]
+    },
+    "streets-af/croft-holm-4x": {
+      "name": "Holmcroft and Adkins, west end of Stephen Taylor Court · 4×",
+      "targets": [
+        "w175227173"
+      ],
+      "context": [
+        "w997797829",
+        "w997797828"
+      ],
+      "cameraBlock": "B685",
+      "status": "Zoom control",
+      "note": "Published 8 June 2023. Looking past the western end of Adkins towards the east wall of the retained Holmcroft villa, with the low timber extension on the left.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-790.491,861.394],
+        "view": [-801.4831841990465,860.9794079906308],
+        "heading": 272.16,
+        "pitch": 0.06867,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [900,600],
+        "eyeHeight": 1.62,
+        "eyeY": 6.678141028344631
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "af27d1bd0de693a9a51bded5869423a201b6051467c9ae57b65257ee0e8bcabf",
+          "elevation": 5.058141028344631
+        },
+        {
+          "version": "after",
+          "sha256": "d73ac5be9ed2738d0f266b5dfdeff9f6327075710debdc9912ecfa69e70be696",
+          "elevation": 5.058141028344631,
+          "absoluteEye": 6.678141028344631
+        }
+      ]
+    }
+  }
+}

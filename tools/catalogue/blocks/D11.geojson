@@ -6,6 +6,7 @@
     "type": "Feature",
     "id": "B007",
     "properties": {
+      "photoViews": ["ref-a6452b119fb095fe#streets-ag/mlstore"],
       "name": "Pagram Way · Starr End",
       "category": "residential",
       "buildings": {
@@ -43,6 +44,7 @@
     "type": "Feature",
     "id": "B008",
     "properties": {
+      "photoViews": ["ref-30920d5ae4e839a1#streets-ag/mlrow","ref-8ef92f5644d540a4#streets-ag/mlhall","ref-a6452b119fb095fe#streets-ag/mlstore","ref-b3e2cacabc313aa4#streets-ag/mlplaza","ref-f34345db48e0be17#streets-ag/mlcorner"],
       "name": "Marmalade Lane · Topper Street",
       "category": "residential",
       "buildings": {
@@ -100,6 +102,7 @@
     "type": "Feature",
     "id": "B012",
     "properties": {
+      "photoViews": ["ref-04a20b2328647f73#streets-ag/mlfront","ref-0a41d39f4c438d26#streets-ag/mlgraham","ref-30920d5ae4e839a1#streets-ag/mlrow","ref-8ef92f5644d540a4#streets-ag/mlhall","ref-a6452b119fb095fe#streets-ag/mlstore","ref-b3e2cacabc313aa4#streets-ag/mlplaza","ref-f34345db48e0be17#streets-ag/mlcorner"],
       "name": "Marmalade Lane · Graham Road",
       "category": "residential",
       "buildings": {
@@ -157,7 +160,7 @@
     "type": "Feature",
     "id": "B013",
     "properties": {
-      "photoViews": ["geograph-5377176#streets-ad-details/orchardtravelodge-west","geograph-6659019#streets-ad-details/orchardtravelodge","geograph-6659019#streets-ad-details/orchardtravelodge-4x","ref-06fb2c26c8b6d36e#streets-y/opmuga","ref-1f61bcc9068ea644#streets-u/opastro","ref-44545e33ba26165a#streets-ab/opplay","ref-a5452aa323ac0391#streets-y/opskate","ref-bad21e8d2606693c#streets-ae/opschool","ref-c947c6f6724a5ea6#streets-u/opadel","ref-e008a6b647e69147#streets-ae/opbank"],
+      "photoViews": ["geograph-5377176#streets-ad-details/orchardtravelodge-west","geograph-6659019#streets-ad-details/orchardtravelodge","geograph-6659019#streets-ad-details/orchardtravelodge-4x","ref-06fb2c26c8b6d36e#streets-y/opmuga","ref-1f61bcc9068ea644#streets-u/opastro","ref-44545e33ba26165a#streets-ab/opplay","ref-a5452aa323ac0391#streets-y/opskate","ref-bad21e8d2606693c#streets-ae/opschool","ref-c947c6f6724a5ea6#streets-u/opadel","ref-e008a6b647e69147#streets-ae/opbank","ref-f34345db48e0be17#streets-ag/mlcorner"],
       "name": "Cranesbill Close · Ring Fort Road",
       "category": "residential",
       "description": "The homes around Cranesbill Close and Ring Fort Road are grouped separately from Orchard Park Community Primary School.",
@@ -602,6 +605,7 @@
     "type": "Feature",
     "id": "B017",
     "properties": {
+      "photoViews": ["ref-04a20b2328647f73#streets-ag/mlfront","ref-0a41d39f4c438d26#streets-ag/mlgraham"],
       "name": "Topper Street · Graham Road",
       "category": "residential",
       "buildings": {
@@ -6290,7 +6294,7 @@
     "type": "Feature",
     "id": "B184",
     "properties": {
-      "photoViews": ["ref-37ef112dee232d66#streets-ae/arbury-baptist","ref-37ef112dee232d66#streets-ae/arbury-baptist-4x","ref-b8e834ae3f0884b2#streets-ad/hickorys-front","ref-c7bf63450a3abd8f#streets-ad/hickorys","ref-c7bf63450a3abd8f#streets-ad/hickorys-4x"],
+      "photoViews": ["ref-37ef112dee232d66#streets-ae/arbury-baptist","ref-37ef112dee232d66#streets-ae/arbury-baptist-4x","ref-74d31a3635970bfd#streets-aq/milton201-front","ref-74d31a3635970bfd#streets-aq/milton201-front-4x","ref-a92dbf52731c752e#streets-aq/arbury32","ref-a92dbf52731c752e#streets-aq/arbury32-4x","ref-b4f5591ea92d9831#streets-aq/milton201","ref-b4f5591ea92d9831#streets-aq/milton201-4x","ref-b8e834ae3f0884b2#streets-ad/hickorys-front","ref-c7bf63450a3abd8f#streets-ad/hickorys","ref-c7bf63450a3abd8f#streets-ad/hickorys-4x"],
       "name": "Woodhead Drive and Arbury Road",
       "category": "residential",
       "description": "Houses around Woodhead Drive, College Fields and Hawkins Road extend towards Arbury Road and its local services.",
@@ -7073,6 +7077,7 @@
     "type": "Feature",
     "id": "B184-R2",
     "properties": {
+      "photoViews": ["ref-2cdddb777aaca289#streets-ag/arbury-surgery","ref-2cdddb777aaca289#streets-ag/arbury-surgery-4x"],
       "name": "Campkin Road",
       "category": "residential",
       "description": "The homes on Campkin Road form a separate frontage beyond the school grounds.",
@@ -7427,6 +7432,7 @@
     "type": "Feature",
     "id": "B246",
     "properties": {
+      "photoViews": ["geograph-4834532#streets-ai/arb-alnoor","geograph-4834532#streets-ai/arb-alnoor-4x"],
       "name": "Berrylands · Birch Close",
       "category": "residential",
       "buildings": {

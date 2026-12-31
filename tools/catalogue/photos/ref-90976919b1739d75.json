@@ -1,0 +1,53 @@
+{
+  "id": "ref-90976919b1739d75",
+  "url": "https://www.rightmove.co.uk/house-prices/details/9eaec2e4-d996-4c4b-9621-bf3b44fed121",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/02ccf0ef4/34737585/02ccf0ef4783cb2eda503f5b01644f36.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "bf8c0bec212573c787768ac71dd459859e6184325905e8644542a9b4c868e61d",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-ao/tav56": {
+      "name": "Tavistock Road, red boarded bungalow",
+      "targets": [
+        "w163036853",
+        "w163036894"
+      ],
+      "context": [
+        "w4076114"
+      ],
+      "cameraBlock": "B196",
+      "fit": "estimated",
+      "note": "May 2015 archive of 56 Tavistock Road. Historical gable and sheltered side entrance. TL4060 last returns support the low roof. Exposure date unknown. Camera and lens estimated from corners, eaves and ridge. Local comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-626.645,-2182.61],
+        "view": [-625.1365330231222,-2193.5060785321907],
+        "heading": 7.882,
+        "pitch": 0.03008,
+        "rollDeg": 0,
+        "vfov": 34.593,
+        "zoom": 2.4641334795035186,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.5696263330578795,
+        "eyeY": 10.794
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4837201cc31244311c7ed764fbf9bbeae732c7c7abe9439b0e4a72ce6aef61a1",
+          "elevation": 9.224373666942121,
+          "absoluteEye": 10.794
+        },
+        {
+          "version": "after",
+          "sha256": "8d3fef354e8cf3750dd982c743ef7c48da0caeaadc245a3b6c48ac12dab6608a",
+          "elevation": 9.224373666942121,
+          "absoluteEye": 10.794
+        }
+      ]
+    }
+  }
+}

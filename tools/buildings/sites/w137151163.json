@@ -5,7 +5,11 @@
     "materials": "customised",
     "priority": "ordinary"
   },
-  "photoViews": ["ref-baa0cda12cb404b0#shop-windows-06/naked-kitchens-475"],
+  "photoViews": [
+    "ref-9bc1288b1445a0b1#streets-ai/regentworks-4x",
+    "ref-9bc1288b1445a0b1#streets-al/regentworks-drive",
+    "ref-baa0cda12cb404b0#shop-windows-06/naked-kitchens-475"
+  ],
   "frontages": [
     {
       "name": "Naked Kitchens",

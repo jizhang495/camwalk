@@ -1,0 +1,50 @@
+{
+  "id": "ref-30920d5ae4e839a1",
+  "url": "https://www.marmaladelane.co.uk/uploads/development/gallery/gallery-02.jpg",
+  "aliases": [
+    "https://www.marmaladelane.co.uk/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "93e16128542a32bad8b6cf0aef2d0b1e30bee887bfc526aa9695af71e37812ad",
+  "width": 1410,
+  "height": 940,
+  "views": {
+    "streets-ag/mlrow": {
+      "name": "Marmalade Lane · Nos. 7 and 8 beside the Common House",
+      "targets": [
+        "w647065055",
+        "w668066635",
+        "w668066634"
+      ],
+      "cameraBlock": "B008",
+      "fit": "estimated",
+      "note": "Fitted to the pavement, eaves, drainpipe and the passage beside no. 8. The corrected verticals of the architectural photograph are approximate in a walking camera. The residents’ gallery credits David Butler and Jonny Anstead, TOWN, collectively. Reference only, no redistribution.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [665.067,-3489.732],
+        "view": [665.9602870465113,-3478.768330985818],
+        "heading": 175.342,
+        "pitch": 0.10996,
+        "vfov": 62.158,
+        "zoom": 1.273067221959691,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.7111457374870778,
+        "eyeY": 8.8003
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e22050e7174dbb72106e26ce0f9309e7212044cc3f6857e699b725e15f0f105e",
+          "elevation": 7.089154262512922,
+          "absoluteEye": 8.8003
+        },
+        {
+          "version": "after",
+          "sha256": "1a9e6298e8dcce1e8d46e1b327b070c3b45264796a69251f08c8f50496a787b9",
+          "elevation": 7.089154262512922,
+          "absoluteEye": 8.8003
+        }
+      ]
+    }
+  }
+}

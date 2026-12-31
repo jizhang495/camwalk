@@ -1,0 +1,143 @@
+{
+  "id": "geograph-5002410",
+  "url": "https://www.geograph.org.uk/photo/5002410",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:The_White_Cottage_-_geograph.org.uk_-_5002410.jpg"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2016-03-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "45e87f11e8b3c4edba47d448af563fa3c0d2ece897d24d6f3d76d220d81e175e",
+  "download": "https://s0.geograph.org.uk/geophotos/05/00/24/5002410_dd67b1bd.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-ai/grantwhite": {
+      "name": "Grantchester, White Cottage porch",
+      "targets": [
+        "w179316487"
+      ],
+      "context": [
+        "w48654407"
+      ],
+      "cameraBlock": "B797",
+      "fit": "estimated",
+      "note": "High Street looking north-east. Matched to the four upper lights, porch, lower windows and ridge stack. The road is higher than the garden in the model. The September 2019 and May 2020 views confirm the thatch and stacks. The 2016 photograph shows more of the front garden through the hedge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1536.289,2722.419],
+        "view": [-1527.1201785484895,2716.341770928266],
+        "heading": 56.463,
+        "pitch": 0.17062,
+        "rollDeg": 0.005,
+        "vfov": 48.363,
+        "zoom": 1.7088554729574985,
+        "viewSize": [640,426],
+        "eyeHeight": 1.9335214996337893,
+        "eyeY": 13.301
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f7f5a8e1c74f22b8964b5660fc2a2dcfd83ae4bc74a8d77a461b342a2a3f14f5",
+          "elevation": 11.36747850036621,
+          "absoluteEye": 13.301
+        },
+        {
+          "version": "after",
+          "sha256": "d629fc27eb3929451ebd2a36277f798bf9f2740ed9b3e4530d99a7c0fa9c2a57",
+          "elevation": 11.36747850036621,
+          "absoluteEye": 13.301
+        }
+      ]
+    },
+    "streets-ai/grantwhite-4x": {
+      "name": "Grantchester, White Cottage porch · 4×",
+      "targets": [
+        "w179316487"
+      ],
+      "context": [
+        "w48654407"
+      ],
+      "cameraBlock": "B797",
+      "status": "Zoom control",
+      "note": "Detail control at the same position. No additional photographic match.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1536.289,2722.419],
+        "view": [-1526.5603110639477,2717.285520518641],
+        "heading": 62.181,
+        "pitch": 0.0586,
+        "rollDeg": 0.005,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [640,426],
+        "eyeHeight": 1.9335214996337893,
+        "eyeY": 13.301
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "56ef01bf36cb23192417d5aa336ca56eefb73caa37aecf7f743baf8c363c845d",
+          "elevation": 11.36747850036621,
+          "absoluteEye": 13.301
+        },
+        {
+          "version": "after",
+          "sha256": "75937651abdf34b37e82a8b21fdf3cadb83e8de586891e5a1f09af0b2b815b60",
+          "elevation": 11.36747850036621,
+          "absoluteEye": 13.301
+        }
+      ]
+    },
+    "streets-ap/grantlodge-4x": {
+      "name": "Grantchester, Byron’s Lodge from the White Cottage approach · 4×",
+      "targets": [
+        "w200837887"
+      ],
+      "context": [
+        "w48654407"
+      ],
+      "cameraBlock": "B797",
+      "status": "Zoom control",
+      "note": "Pan left from the matched White Cottage camera. The extreme left of the photograph shows the timber framing and upper casement. Use as a control for the southern roof. The later temporary sheeting is visible in the September 2019 and May 2020 views.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          -1536.289,
+          2722.419
+        ],
+        "view": [
+          -1531.7567435018584,
+          2712.3960936832145
+        ],
+        "heading": 24.332,
+        "pitch": 0.158,
+        "rollDeg": 0.005,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [
+          640,
+          426
+        ],
+        "eyeHeight": 1.9335214996337893,
+        "eyeY": 13.301
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "81b3ab14cfb0c62861f8c7385c8b3695a5361a61cae5448ade35f90253b0ddc3",
+          "elevation": 11.36747850036621,
+          "absoluteEye": 13.301
+        },
+        {
+          "version": "after",
+          "sha256": "44c4180e71924271bdb6c93c135db08af02884ae8249a06772d6437d062628ec",
+          "elevation": 11.36747850036621,
+          "absoluteEye": 13.301
+        }
+      ]
+    }
+  }
+}

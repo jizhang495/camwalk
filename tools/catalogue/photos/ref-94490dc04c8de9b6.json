@@ -1,0 +1,49 @@
+{
+  "id": "ref-94490dc04c8de9b6",
+  "url": "https://www.rightmove.co.uk/house-prices/details/65529a11-1ba2-4243-aca7-45dfed6d214e",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/43522364b/47436483/43522364b5895fce6983c8e1cbd4c176.jpg"
+  ],
+  "date": "2017-03-15",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "08d9f970df2c233e72bd6671c217e111bce2cf4a4b6ab4d468c2a38579c04565",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ao/highworth-33": {
+      "name": "Blue trim, broad gable and pitched side garage",
+      "targets": [
+        "w170756179",
+        "w28410564"
+      ],
+      "cameraBlock": "B264",
+      "fit": "estimated",
+      "note": "Fit to front corners, eaves and bays. EXIF places this view on 15 March 2017.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [888.246,-1819.996],
+        "view": [884.4061297390053,-1809.687974176462],
+        "heading": 200.431,
+        "pitch": 0.0917,
+        "vfov": 35.197,
+        "zoom": 2.419140890114474,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 8.830931879758836
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c4c269218ce080a87822de6699c51c07ce6c4f0b3e8e5075a125ab0eac8b2f37",
+          "elevation": 7.210931879758836
+        },
+        {
+          "version": "after",
+          "sha256": "0f9f663edc4d3889636733f9fab1e1b616b2bd52bb50ad67034887d221f9775b",
+          "elevation": 7.210931879758835,
+          "absoluteEye": 8.830931879758836
+        }
+      ]
+    }
+  }
+}

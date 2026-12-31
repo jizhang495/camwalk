@@ -1,0 +1,54 @@
+{
+  "id": "ref-70a1e2cfb3ac9b16",
+  "url": "https://capturingcambridge.org/chesterton-2/high-street-chesterton-2/37-39-high-street-chesterton/",
+  "aliases": [
+    "https://cms.capturingcambridge.org/wp-content/uploads/2023/03/Screenshot-2023-03-20-at-22.31.30-768x621.jpg"
+  ],
+  "photographer": "RGL",
+  "date": "2023",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "cd9c3bbfa7425528e95a421f1b825ad6dd3cf6d12bee16701be807b1181c829d",
+  "width": 768,
+  "height": 621,
+  "views": {
+    "streets-aq/barbarella39": {
+      "name": "37 and 39 High Street, Chesterton",
+      "targets": [
+        "w131306522"
+      ],
+      "context": [
+        "w131306531",
+        "w1379373249",
+        "w58535225"
+      ],
+      "cameraBlock": "B329",
+      "fit": "estimated",
+      "note": "The historical café is recorded as closed in 2026. Use the 2023 street photograph for the domestic bays, sash windows, lean-to and brickwork, omitting then-active café furniture and visitors. Private comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1410.43425,-1448.53874],
+        "view": [1413.7898325354404,-1459.0144292779353],
+        "heading": 17.76135,
+        "pitch": 0.13703,
+        "vfov": 31.40337,
+        "zoom": 2.7295445551357793,
+        "viewSize": [768,621],
+        "eyeHeight": 1.62,
+        "eyeY": 4.579083437006495
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c7b09ef761a4444eaff2111c2da31fa264b08fc3a8cf202d7525c1d890b85fb7",
+          "elevation": 2.9590834370064947
+        },
+        {
+          "version": "after",
+          "sha256": "acb218764d039ad47e9b67b3467b4a823d94d18deb143de7cb308afbb3f7f6ea",
+          "elevation": 2.9590834370064947,
+          "absoluteEye": 4.579083437006495
+        }
+      ]
+    }
+  }
+}

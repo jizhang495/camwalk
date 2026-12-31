@@ -1,0 +1,49 @@
+{
+  "id": "ref-41a19137464616f3",
+  "url": "https://www.rightmove.co.uk/house-prices/cb1-7ut.html",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/aa9b129da/132457337/aa9b129da7ad02293f8c0c30e8d36186_max_296x197.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "41a19137464616f3b45f3b4ebc2d11ab9b89d02c7574b6afb6558fec4cfbee37",
+  "width": 263,
+  "height": 197,
+  "views": {
+    "streets-aq/cavendish-74": {
+      "name": "Cavendish Avenue · The stepped gables at Nos. 74 and 72",
+      "targets": [
+        "w177339381",
+        "w172294674"
+      ],
+      "cameraBlock": "B774",
+      "fit": "estimated",
+      "note": "Restricted link-only. Elevated view of the paired stone-edged gables, two-storey bays, side drive, shared porch and slate ridge. Camera roughly 9.25 m above grade. Perspective shift uncertain. Exposure date unreported. Listed against the 31 March 2023 sale.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2131.001,2050.775],
+        "view": [2129.9209008552903,2061.7218436472617],
+        "heading": 185.635,
+        "pitch": -0.25101,
+        "vfov": 51.456,
+        "zoom": 1.5923957653008112,
+        "viewSize": [1052,788],
+        "eyeHeight": 9.249673135116696,
+        "eyeY": 12.941
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e286520dade2375caa2c3522d31e5bfbd7cb7a6be9ab239343167e5970049a5c",
+          "elevation": 3.6913268648833046,
+          "absoluteEye": 12.941
+        },
+        {
+          "version": "after",
+          "sha256": "ecd05b30576b6d3d707a64b470b9211566f43f56337fd8520d3cbfcc3bc18535",
+          "elevation": 3.6913268648833046,
+          "absoluteEye": 12.941
+        }
+      ]
+    }
+  }
+}
