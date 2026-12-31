@@ -1,0 +1,15 @@
+{
+  "frontages": [
+    {
+      "name": "Indigo Building 103–117, railway elevation",
+      "source": "https://www.geograph.org.uk/photo/7171006",
+      "windows": "Mr Ignavy, 17 April 2022. The building in the centre of the view has an amber and green glazed stair with a pink panel at the top. Four rows of windows flank it in pairs linked by pale bands above the parking deck."
+    }
+  ],
+  "assessment": { "exterior": "detailed", "interior": "none", "materials": "customised", "priority": "ordinary" },
+  "issues": [
+    "The stair projection and south overhang are estimated from the photograph and Environment Agency TL4555 1 m returns beyond the mapped rectangle. The approximate levels are 18.4 m ODN on the deck and 30.7 and 33.6 m at the roofs.",
+    "The parking openings, guards and paving limits are estimates. The deck stops short of the garden path and stairs. The photo only partly shows the return and does not establish the garden elevation or entry arrangements.",
+    "Cambridge application 26/04438/FUL, received 27 November 2026, lists Indigo among the elevation drawings for proposed cladding, decking and guard replacements. The register shows a decision pending. https://applications.greatercambridgeplanning.org/online-applications/applicationDetails.do?activeTab=documents&keyVal=TPB93IDXKJP00"
+  ]
+}

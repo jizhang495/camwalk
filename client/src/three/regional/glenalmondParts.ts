@@ -1,5 +1,6 @@
 import { ShapeUtils, Vector2 } from 'three'
 import type { Feature, Vec2 } from '../../geo'
+import type { Elevation } from '../blocks/types'
 import type { Kit } from '../kit'
 import { panel } from '../wallPanel'
 import { wall } from './eddingtonElevations'
@@ -47,6 +48,8 @@ function balcony(k: Kit, x: number, y: number, w: number) {
   for (const u of [l, r]) panel(k, u, y + 0.5, 1.17, 0.055, 1.06, frame)
 }
 
+export type ApartmentFace = (k: Kit, face: Elevation, base: number) => void
+
 type Range = {
   floors: number
   height: number
@@ -57,7 +60,8 @@ type Range = {
   doorHead?: number
   // Edges in map order. D marks a shared entrance with a stair above it,
   // B an open balcony, p a panel next to the window, f a taller opening.
-  faces: Record<number, string>
+  // Keep a lobby and its threshold when only the upper floors differ.
+  faces: Record<number, string | ApartmentFace | { ground: string; above: ApartmentFace }>
   accents?: string[]
   plaster?: string
   crown?: string
@@ -93,13 +97,18 @@ export function apartments({
           const { w } = face
           const repeat = inside ? court : 'wf'
           const n = w < 2.6 ? 0 : Math.max(1, Math.round(w / 3.6))
-          const bays =
-            !inside && faces[edge] !== undefined
-              ? faces[edge]
-              : repeat.repeat(Math.ceil(n / repeat.length)).slice(0, n)
+          const elevation = inside ? undefined : faces[edge]
+          if (typeof elevation === 'function') return elevation(k, face, base)
+          const divided = typeof elevation === 'object'
+          if (divided) elevation.above(k, face, step)
+          const bays = divided
+            ? elevation.ground
+            : (elevation ?? repeat.repeat(Math.ceil(n / repeat.length)).slice(0, n))
+          const top = divided ? step : height
+          const levels = divided ? 1 : floors
           const pitch = w / (bays.length || 1)
           const holes: Opening[] = []
-          for (let f = 0; f < floors; f++) {
+          for (let f = 0; f < levels; f++) {
             const foot = f * step
             for (let j = 0; j < bays.length; j++) {
               const mark = bays[j]
@@ -137,7 +146,7 @@ export function apartments({
               if (deck) balcony(k, x, foot + 0.11, Math.min(3.25, pitch - 0.14))
             }
           }
-          if (crown && base < height - step) {
+          if (crown && !divided && base < height - step) {
             const split = height - step
             pierced(
               k,
@@ -153,8 +162,8 @@ export function apartments({
               crown,
               holes.filter((o) => o.y >= split)
             )
-          } else pierced(k, [-w / 2, w / 2], [base, height], crown ?? plaster, holes)
-          panel(k, 0, height - 0.075, 0.022, w, 0.15, silver)
+          } else pierced(k, [-w / 2, w / 2], [base, top], divided ? plaster : (crown ?? plaster), holes)
+          panel(k, 0, top - 0.075, 0.022, w, 0.15, silver)
         },
         ring
       )

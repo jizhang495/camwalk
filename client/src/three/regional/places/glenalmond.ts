@@ -2,6 +2,17 @@ import type { Vec2 } from '../../../geo'
 import type { Place } from '../placePainters'
 import { pave } from '../placeParts'
 import { apartments } from '../glenalmondParts'
+import {
+  cyanEnd,
+  cyanFront,
+  cyanRoofs,
+  cyanSide,
+  cyanStair,
+  firebrickFront,
+  indigoEnd,
+  indigoFront,
+  indigoParking,
+} from '../glenalmondRail'
 
 // Kaleidoscope. OSM outlines at b4224293, Environment Agency 11 Dec 2019
 // roof fits. The high ends on Aqua, Cyan and Indigo include a lighter
@@ -16,6 +27,40 @@ import { apartments } from '../glenalmondParts'
 const warm = ['plaster:#a9b048', 'plaster:#dc843c', 'plaster:#b78964']
 const cool = ['plaster:#6c9aa8', 'plaster:#b8ba53', 'plaster:#b48057', 'plaster:#cb674b']
 const silver = 'metal:#92999c'
+
+// Low wings and a separate upper storey towards the tracks. Retain the
+// garden-side lobby positions at the ends of the paths below.
+const cyanEaves = 18.55
+const cyan = apartments({
+  floors: 6,
+  height: cyanEaves,
+  accents: cool,
+  faces: {
+    0: cyanFront,
+    1: cyanSide,
+    2: cyanStair,
+    3: cyanSide,
+    4: cyanFront,
+    5: cyanSide,
+    6: cyanStair,
+    7: cyanSide,
+    8: cyanFront,
+    9: cyanSide,
+    10: cyanStair,
+    11: cyanSide,
+    12: cyanFront,
+    13: cyanEnd,
+    14: 'BfpwDfwBpfwwDwfBpfwwDfwB',
+    15: 'ffpw',
+  },
+})
+const indigo = apartments({
+  floors: 5,
+  height: 16.3,
+  doorHead: 2.7,
+  accents: cool,
+  faces: { 0: indigoFront, 1: { ground: 'pDw', above: indigoEnd }, 2: 'BfpfwpB', 3: 'wfw' },
+})
 
 // Orchid, EA TL4555 1 m last-return DSM less DTM, P_10771, 11 December
 // 2019. Along edge 0 from the west the roof drops at about 31 m, then
@@ -284,23 +329,15 @@ export default {
       accents: ['plaster:#bb5547', ...warm],
       faces: {
         0: 'Bfw',
-        1: 'fpwDwpwf',
+        1: { ground: 'fpwDwpwf', above: firebrickFront },
         2: 'pfw',
         3: 'BfpwBwfB',
       },
     }),
-    w326978970: apartments({
-      floors: 6,
-      height: 18.7,
-      accents: cool,
-      crown: silver,
-      faces: {
-        0: 'fwBwpBwf',
-        1: 'pDw',
-        2: 'BfpfwpB',
-        3: 'wfw',
-      },
-    }),
+    w326978970(k, site) {
+      indigo(k, site)
+      indigoParking(k, site)
+    },
     // Malachite's surveyed folds describe the round tower, including two
     // particularly short facets. The balconies look away from the bend.
     w331111613: apartments({
@@ -328,24 +365,10 @@ export default {
       },
     }),
     // The projections of the long Cyan range point towards the busway.
-    w266126415: apartments({
-      floors: 7,
-      height: 21.6,
-      crown: silver,
-      accents: cool,
-      faces: {
-        0: 'fw',
-        2: 'Bfw',
-        4: 'wpffw',
-        6: 'wfB',
-        8: 'wfpfw',
-        10: 'Bfw',
-        12: 'wf',
-        13: 'pwwB',
-        14: 'BfpwDfwBpfwwDwfBpfwwDfwB',
-        15: 'ffpw',
-      },
-    }),
+    w266126415(k, site) {
+      cyan(k, site)
+      cyanRoofs(k, site, cyanEaves)
+    },
     w266128151: apartments({
       floors: 7,
       height: 21.5,
