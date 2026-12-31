@@ -53,6 +53,22 @@ Show the earlier view, the current view and a dated, credited photograph of the 
 * Cross-check exposure and white balance against the same neutral, unclipped trim under the same light. As a sensitivity check, convert to linear RGB and multiply each rendered channel by the photograph-to-render trim ratio before comparing again. Keep the raw result. Skip this adjustment when paint, light, reflections or clipping make the reference unreliable.
 * Check the roof, joinery and ground together. A change across the whole scene can come from the light. Record uncertainty and leave unverified surfaces unscored. Repeat at walking distance and zoom before changing a shared finish.
 
+### Match a lens to measured corners
+
+For a photograph with several identifiable corners, make a copy of its photo entry with an initial `eyeY` in world metres. Add two fields to the entry in the JSON array.
+
+- Each row of `landmarks` contains `[[x, z, elevation], column, row, pixelUncertainty]`. Use local map metres and the same vertical datum as `eyeY`. Measure pixels from the top left of the final crop. Give partly obscured points a larger uncertainty. The default is one pixel.
+- `uncertainty` gives the expected errors of the initial camera in order of `x`, `z`, `heading`, `pitch`, `vfov`, `rollDeg` and `eyeY`. For example, `[3, 3, 12, 0.12, 9, 2, 0]` holds the eye elevation fixed. Use the units of each camera field, including radians for pitch.
+
+Supply at least four points to fit all seven parameters. Spread them across the image at different depths, such as the edge of a doorway, a roof corner and the kerb opposite. Keep a few other landmarks aside to check the result.
+
+```sh
+node --import tsx tools/verification/fit.mts test-results/controls.json test-results/cameras.json
+npm run verify:streets -- --photos test-results/cameras.json
+```
+
+The fit reports the root mean square error in pixels and the largest individual miss. It writes a new camera file and leaves the controls intact. A single wall can look right from several distances. Check the reserved landmarks and ground height before freezing the camera. Record any estimated positions alongside the photo evidence.
+
 ## What the sample covers
 
 The default centre sampler uses clear points along named ways, stratified across five districts with 20 positions each. It favours different street names before sampling additional metres of eligible road. Each camera is at least 14 m from the other cameras and the frozen survey, and at least 8 m from hand-picked map previews. Like the fixed survey, it looks along the way and 10.9° down to include the paving. The map link uses the camera heading, pitch and horizontal field of view.
