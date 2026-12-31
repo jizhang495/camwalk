@@ -170,9 +170,10 @@ test -s "$file" && echo "Credential saved."
 [Service]
 LoadCredential=openai_api_key:/etc/camwalk/openai_api_key
 Environment=CAMWALK_PIP_DAILY_LIMIT=50
+Environment=CAMWALK_PIP_DAILY_SEARCH_LIMIT=0
 ```
 
-4. Check the file permissions and reload systemd. Expect `root:root 600`. The example allows 50 AI turns across all walks per UTC day. This counts turns, so check [API usage](https://platform.openai.com/usage) for actual spending.
+4. Check the file permissions and reload systemd. Expect `root:root 600`. The example allows 50 AI turns across all walks per UTC day and leaves paid web search off. To enable public lookups, set `CAMWALK_PIP_DAILY_SEARCH_LIMIT` to a positive daily request count. Both counts reset at midnight UTC or on restart. Check [API usage](https://platform.openai.com/usage) for tool and token charges.
 
 ```bash
 sudo stat -c '%U:%G %a' /etc/camwalk/openai_api_key

@@ -32,6 +32,7 @@ type Turn = {
   story: string
   turn: PipTurn
   revision: number
+  allowLookup: () => boolean
 }
 type Session = {
   memory: PipMemory
@@ -93,6 +94,7 @@ export function pipVisits<G extends Walker>(
   show: (guest: G, active: boolean, ai?: boolean) => void
 ) {
   const budget = pipBudget()
+  const lookups = pipBudget(Date.now, process.env.CAMWALK_PIP_DAILY_SEARCH_LIMIT ?? '0')
   // Room is broadcast to clients. Keep the conversation strictly server-side.
   const sessions = new WeakMap<Room, Session>()
   const visits = new Map<string, Visit>()
@@ -100,15 +102,16 @@ export function pipVisits<G extends Walker>(
   function send(v: Visit, update: PipUpdate) {
     io.to([...v.members.keys()]).emit('pipUpdate', v.invite.id, update)
   }
-  function answer(v: Visit, text: string, player = v.host.player) {
+  function answer(v: Visit, text: string, player = v.host.player, sources?: string[]) {
     v.idle = Date.now() + pipIdleMs
-    send(v, player === v.host.player ? { kind: 'answer', text } : { kind: 'answer', text, name: player.name })
+    send(v, { kind: 'answer', text, name: player === v.host.player ? undefined : player.name, sources })
     // A guest has a room of one. Pip replies always stay within the current walk.
     io.to(v.host.room.code).emit('chat', {
       id: randomUUID(),
       by: 'pip',
       scope: 'team',
       pipOwner: player.id,
+      sources,
       name: player.name,
       text,
     })
@@ -256,20 +259,23 @@ export function pipVisits<G extends Walker>(
           story,
           exclusive: v.host.room.exclusive,
           ...s.memory.context(),
+          // Only used locally to veto disclosure. Never serialise the player list.
+          walkerNames: v.host.room.members.map(({ name }) => name),
         },
         question,
-        signal
+        signal,
+        lookups.available() ? item.allowLookup : undefined
       )
       if (!check(v) || signal.aborted) return
       s.memory.remember(scene, question, reply)
       if (turn.kind === 'speech') s.spoken.add(v)
       // Resolve the optional display token here. Exact game coordinates stay
-      // out of the AI request, its follow-ups and history.
+      // out of the AI request, its follow-ups and any public lookup.
       const text = reply.answer.replace('[position]', () => {
         const { x, y, z } = scene.view
         return `(x ${x.toFixed(1)}, y ${y.toFixed(1)}, z ${z.toFixed(1)})`
       })
-      answer(v, text, player)
+      answer(v, text, player, reply.sources)
     } catch (error) {
       if (!check(v) || signal.aborted) return
       if (error instanceof PipNoSpeech) {
@@ -414,7 +420,7 @@ export function pipVisits<G extends Walker>(
           ? onset
           : snapshot(player, turn.kind === 'story' ? undefined : turn.view)
       if (s.active) send(v, { kind: 'thinking' })
-      s.pending.push({ visit: v, player, scene, story, turn, revision })
+      s.pending.push({ visit: v, player, scene, story, turn, revision, allowLookup: () => lookups.allow(ip) })
       void next(s)
     })
   }

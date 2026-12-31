@@ -9,7 +9,7 @@ export type PipScene = {
   heading: number
 }
 type Exchange = PipScene & { question: string; answer: string }
-export type PipReply = { answer: string; summary?: string }
+export type PipReply = { answer: string; summary?: string; sources?: string[] }
 
 // A walk with many short follow-ups shouldn't discard context as often as
 // one with long explanations. Cap both dialogue size and per-turn metadata.

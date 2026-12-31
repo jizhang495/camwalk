@@ -36,9 +36,9 @@ async function visit(
   group: 'solo' | 'team' | 'trio' | 'exclusive',
   provider: 'offline' | 'limited' | number = 200,
   beforeReply?: (signal: AbortSignal) => Promise<void>,
-  options: { transcript?: string; response?: string } = {}
+  options: { transcript?: string; response?: string; lookup?: (signal: AbortSignal) => Promise<void> } = {}
 ) {
-  for (const env of ['OPENAI_API_KEY', 'CAMWALK_PIP_DAILY_LIMIT']) {
+  for (const env of ['OPENAI_API_KEY', 'CAMWALK_PIP_DAILY_LIMIT', 'CAMWALK_PIP_DAILY_SEARCH_LIMIT']) {
     const original = process.env[env]
     t.after(() => {
       if (original === undefined) delete process.env[env]
@@ -47,6 +47,7 @@ async function visit(
   }
   process.env.OPENAI_API_KEY = provider === 'offline' ? '' : 'test-key'
   process.env.CAMWALK_PIP_DAILY_LIMIT = provider === 'limited' ? '0' : '10'
+  process.env.CAMWALK_PIP_DAILY_SEARCH_LIMIT = options.lookup ? '1' : '0'
   const world = createWorld(':memory:', undefined, {
     google: {
       clientId: 'pip-test',
@@ -79,11 +80,25 @@ async function visit(
     assert.equal(endpoint, 'https://api.openai.com/v1/responses')
     assert(typeof init.body === 'string')
     const body = JSON.parse(init.body)
+    if (body.tools) {
+      assert.ok(options.lookup)
+      assert.equal(body.input, 'Which museum has a new exhibition?')
+      await options.lookup(init.signal!)
+      const annotations = [{ type: 'url_citation', url: 'https://museum.example/events' }]
+      return Response.json({
+        status: 'completed',
+        output: [
+          { type: 'web_search_call', status: 'completed' },
+          { type: 'message', content: [{ type: 'output_text', text: 'The museum has one.', annotations }] },
+        ],
+      })
+    }
     prompts.push(JSON.parse(body.input))
     if (beforeReply) await beforeReply(init.signal!)
     if (typeof provider === 'number' && provider !== 200) return new Response('private', { status: provider })
     const answer = options.response ?? 'Answer ' + prompts.length
-    const text = body.text ? JSON.stringify({ answer, summary: 'Private walk summary' }) : answer
+    const lookup = options.lookup ? { question: 'Which museum has a new exhibition?', language: 'en' } : null
+    const text = body.text ? JSON.stringify({ answer, lookup, summary: 'Private walk summary' }) : answer
     return Response.json({ output: [{ type: 'message', content: [{ type: 'output_text', text }] }] })
   })
   const seen: boolean[] = []
@@ -130,6 +145,59 @@ test('An empty speech turn releases the panel and leaves the walk conversation a
   assert.deepEqual(
     prompts[1].conversation.map((c) => c.answer),
     ['Answer 1']
+  )
+})
+
+test('The walk sees the same sources in the panel and chat and shares one lookup allowance', async (t) => {
+  let lookups = 0
+  const { owner, peer, id, prompts, chat, overheard } = await visit(t, 'team', 200, undefined, {
+    lookup: async () => {
+      lookups++
+    },
+  })
+  const first = update(owner, id, 'answer')
+  owner.emit('pipTurn', id, { kind: 'question', text: 'Any news?', view })
+  const sources = ['https://museum.example/events']
+  assert.deepEqual(await first, { kind: 'answer', text: 'The museum has one.', sources })
+  await flush(peer)
+  assert.deepEqual(chat[0].sources, sources)
+  const second = await peer.emitWithAck('pipOpen')
+  assert.ok(second)
+  const next = update(peer, second.id, 'answer')
+  peer.emit('pipTurn', second.id, { kind: 'question', text: 'Anything else?', view })
+  assert.deepEqual(await next, { kind: 'answer', text: 'Answer 2' })
+  assert.equal(lookups, 1)
+  assert.equal(prompts[1].conversation[0].answer, 'The museum has one.')
+  assert.deepEqual(overheard, [])
+})
+
+test('Closing the visit aborts the optional search and drops the fallback too', async (t) => {
+  let started!: (s: AbortSignal) => void
+  const search = new Promise<AbortSignal>((resolve) => {
+    started = resolve
+  })
+  const { owner, peer, id, chat, prompts } = await visit(t, 'team', 200, undefined, {
+    lookup: async (signal) => {
+      started(signal)
+      await once(signal, 'abort')
+      throw new Error('Lookup cancelled')
+    },
+  })
+  owner.emit('pipTurn', id, { kind: 'question', text: 'Any news?', view })
+  const signal = await search
+  owner.emit('pipClose', id)
+  await flush(owner)
+  assert.equal(signal.aborted, true)
+  const second = await peer.emitWithAck('pipOpen')
+  assert.ok(second)
+  const next = update(peer, second.id, 'answer')
+  peer.emit('pipTurn', second.id, { kind: 'view', view })
+  await next
+  await flush(peer)
+  assert.deepEqual(prompts[1].conversation, [])
+  assert.deepEqual(
+    chat.map((m) => m.text),
+    ['Answer 2']
   )
 })
 

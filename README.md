@@ -74,6 +74,8 @@ To speak, turn on your mic and choose **Let Pip listen**. **Pip listening** appe
 
 For [AI replies](#enable-pip-ai), the server sends OpenAI the question, the asker's display name and team slot, their in-game area, heading, activity, held item, estimated camera view, nearby landmarks, a local story and the conversation context. For speech the server saves the view when it detects the start of a question and sends the clip for transcription. Screenshots, raw position coordinates, account identifiers and ordinary chat stay out of the request. CamWalk sets `store: false` for Responses. [OpenAI’s data retention rules](https://developers.openai.com/api/docs/guides/your-data) still apply to requests already sent.
 
+When web search is enabled, Pip can write a separate public query and send it for verification through OpenAI web search. The search request uses the query, language and local time. The server filters likely player names, contact details and coordinates, but these checks can miss personal information. Keep private details out of questions. Follow the source links to check dates and details yourself.
+
 ## Cambridge map
 
 Press **M** to open the street map at walking scale. Choose **Full map** to see the whole area, then **City centre** to return to the detailed core. Select a place or drop a pin anywhere inside the dashed line. Lighter streets and parks beyond it are visible scenery. Search for **Eddington**, **Cambridge station**, **Cambridge Junction** or **Cambridge Central Mosque**. From King’s Parade, the walking route to the mosque crosses the railway on Mill Road Bridge. **Aerial** shows the central 3D model with an outer street map. Click a street preview to enlarge it. Google Maps links open in a separate tab.
@@ -188,7 +190,9 @@ Create an [OpenAI project API key](https://platform.openai.com/api-keys) in the 
 
 The server defaults to `OPENAI_MODEL=gpt-6-luna` for text replies and `OPENAI_TRANSCRIBE_MODEL=gpt-transcribe` for speech. To check the setup, call Pip with **P**, aim at a landmark, choose **2** and type a follow-up. Speech is optional.
 
-`CAMWALK_PIP_DAILY_LIMIT` caps AI turns across all walks on one server. It defaults to 0, which blocks all AI turns. Set it to a positive number such as 250 to enable them. The in-memory count resets at midnight UTC or when the server restarts. A separate limit allows 10 turns per IP address per minute. One spoken turn can make two API requests, one for transcription and one for the answer. Monitor [API usage](https://platform.openai.com/usage) separately.
+`CAMWALK_PIP_DAILY_LIMIT` caps AI turns across all walks on one server. It defaults to 0, which blocks all AI turns. Set it to a positive number such as 250 to enable them. A separate limit allows 10 turns per IP address per minute.
+
+`CAMWALK_PIP_DAILY_SEARCH_LIMIT` caps optional web requests across those turns. It defaults to 0. Each turn can make one answer request, one transcription for speech and at most one extra request for public information. Lookups can incur tool and token charges. If the allowance runs out or verification fails, Pip uses the direct answer. Both daily counts reset at midnight UTC or when the server restarts. Monitor [API usage](https://platform.openai.com/usage) separately.
 
 ### Team accounts
 
