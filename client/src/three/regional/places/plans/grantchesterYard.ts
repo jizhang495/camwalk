@@ -102,9 +102,10 @@ const yard = {
     [-1541.1, 2816.9, 8.13, 5.16, 'Taxus'],
     [-1537.61, 2818.79, 8.26, 5.48, 'Taxus'],
     [-1545.63, 2818.75, 14.2, 11.3],
-    // Beyond the tower, a low yew just inside the south wall and
-    // a taller crown in the field beyond it (Geograph 8188434).
+    // Beyond the tower, dense low crowns straddle the south wall.
+    // The taller one stands in the field beyond it (Geograph 8188434).
     [-1533.8, 2823.8, 6.3, 4.7, 'Taxus'],
+    [-1530.92, 2826.89, 7.16, 4.58, 'Taxus'],
     [-1534.1, 2833.8, 16.6, 10.2],
     [-1513.46, 2785.95, 9.48, 7.47],
     [-1494.8, 2797.25, 8.79, 6.72, 'Taxus'],
