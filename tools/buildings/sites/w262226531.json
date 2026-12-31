@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "99 Chieftain Way",
+      "address": "99 Chieftain Way, Cambridge",
+      "source": "https://alto-live.s3.amazonaws.com/f9K3ToAXQleAQ29SV9AeSrFLnMI/iCydPbaGOnsu7zFGBgDa8wN9F88/Brochure/%5B0%5D/UaO8EtzloEGeDDIs8yWc5A.pdf#page=1",
+      "windows": "Radcliffe & Rust, cover photograph. Immediately beside the recessed timber stair at No. 103 the broad buff front carries two guarded French windows, plain dark casements and a pale door hood."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m first returns",
+      "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_first_return_dsm/2022/1/TL4060",
+      "windows": "First and last returns place the crest close to 11 m, below the flat roof of the adjacent stair tower."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The generic two-storey row omitted the upper windows and used alternating wall colours. The image is undated. Party stack locations, hedge lengths and rear openings are estimates. Private access remains unchanged."
+  ]
+}

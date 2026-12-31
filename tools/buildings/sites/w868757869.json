@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "5 Circus Drive",
+      "address": "5 Circus Drive, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/541239f9-eb6b-473c-97d6-9e8a47e5a2df",
+      "windows": "Rightmove, No. 1 archive. The second full brick bay in the photograph has smaller lights either side of the central Juliet rail, vertical boarding below and a light dividing pier."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m first returns",
+      "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_first_return_dsm/2022/1/TL4060",
+      "windows": "The first returns reach about 11.4 m. Adopt the adjoining roofline across a gap in the return grid."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The earlier model had three storeys but individual hipped roofs and repetitive sash windows. The archive view is undated. Door hand, hedge line and rear openings are estimates. Private doors remain closed."
+  ]
+}

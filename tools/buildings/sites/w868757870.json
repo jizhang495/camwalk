@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "7 Circus Drive",
+      "address": "7 Circus Drive, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/541239f9-eb6b-473c-97d6-9e8a47e5a2df",
+      "windows": "Rightmove, No. 1 archive. The next repeated brick bay has a broad pair of upper lights above a Juliet rail. The smaller dark square windows recur on the middle floor."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m first returns",
+      "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_first_return_dsm/2022/1/TL4060",
+      "windows": "Few samples remain reliable on the front slope. The ridge reaches about 11.1 m and follows Nos. 5 and 9."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The earlier model had three storeys but individual hipped roofs and repetitive sash windows. The archive view is undated. Door hand, bay assignment, hedge line and rear openings are estimates. Private doors remain closed."
+  ]
+}

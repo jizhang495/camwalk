@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "13 Circus Drive",
+      "address": "13 Circus Drive, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/223933a0-ebde-46a9-a274-4e7ae8dedf1c",
+      "windows": "Rightmove, No. 15 archive. The left edge of the view at 15 shows a wider guarded upper light and the pair of small square openings. The division line has a pale vertical strip."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m first returns",
+      "source": "https://environment.data.gov.uk/tiles/collections/survey/lidar_composite_first_return_dsm/2022/1/TL4060",
+      "windows": "The upper returns around 12 m are narrow. Continue the lower main ridge and repeat the adjacent party treatment."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The earlier model had three storeys but individual hipped roofs and repetitive sash windows. The archive view is undated. Door hand, bay assignment, hedge line and rear openings are estimates. Private doors remain closed."
+  ]
+}
