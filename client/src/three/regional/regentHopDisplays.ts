@@ -1,9 +1,10 @@
-import type { Vec2 } from '../../../geo'
-import { panel, stroke } from '../../blocks/botolphMasonry'
-import { bistro, counter, lining, shelves } from '../../blocks/displayJoinery'
-import type { Kit } from '../../kit'
-import { yawOf } from '../../streetPlan'
-import { sheet } from '../placeParts'
+import type { Vec2 } from '../../geo'
+import { panel, sheet as quad, stroke, type Point } from '../blocks/botolphMasonry'
+import { bistro, counter, lining, shelves } from '../blocks/displayJoinery'
+import type { Kit } from '../kit'
+import { yawOf } from '../streetPlan'
+import { sheet } from './placeParts'
+import { bead, bistro as cafeTable, cup, disc, shelves as groceryShelves } from './shopProps'
 
 const cream = '#fff5dc',
   oak = '#b98858',
@@ -201,16 +202,17 @@ export function jiamart(k: Kit) {
   k.sign(3.649, 3.25, 0.164, 4.197, 0.519, 'Jiamart   我家超市', 'transparent', '#467153')
   k.at(3.95, 0.09, -0.04, 0, () => {
     lining(k, 7.41, 3.02, 6.1, '#e0d8c4', '#c3b7a0')
-    for (const x of [-2.24, 0.1, 2.44]) k.at(x, 0, -5.84, 0, () => shelves(k, 2.33, oak, stock, 5))
+    k.at(0.1, 0, -5.84, 0, () => groceryShelves(k, 7.01, oak, stock, 5))
     for (const x of [-1.45, 1.38]) {
       k.box(x, 0.664, -3.09, 0.67, 1.328, 2.58, oak)
       for (const s of sides) k.box(x + s * 0.325, 1.332, -3.09, 0.055, 0.054, 2.57, '#6a3e27')
       for (let i = 0; i < 4; i++) {
         const y = 0.235 + i * 0.336
         k.box(x, y, -1.641, 0.77, 0.041, 0.318, oak)
+        k.box(x, y + 0.151, -1.642, 0.686, 0.26, 0.211, '#674930')
         for (let j = -1; j <= 1; j++) {
-          k.box(x + j * 0.238, y + 0.151, -1.642, 0.208, 0.26, 0.211, stock[(i * 2 + j + 1) % 6], -0.08)
-          panel(k, x + j * 0.238, y + 0.14, -1.52, 0.136, 0.064, cream)
+          panel(k, x + j * 0.238, y + 0.151, -1.532, 0.208, 0.26, stock[(i * 2 + j + 1) % 6])
+          panel(k, x + j * 0.238, y + 0.14, -1.526, 0.136, 0.064, cream)
         }
       }
     }
@@ -223,8 +225,8 @@ export function jiamart(k: Kit) {
         for (let j = 0; j < 8; j++) {
           const x = (j - 3.5) * 0.186,
             tint = stock[(i + Math.floor(j / 3)) % stock.length]
-          k.cyl(x, y + 0.139, 0.086, 0.064, 0.064, 0.242, tint, 8)
-          k.cyl(x, y + 0.296, 0.086, 0.028, 0.028, 0.072, tint, 8)
+          cup(k, x, y + 0.139, 0.086, 0.064, 0.064, 0.242, tint)
+          panel(k, x, y + 0.296, 0.086, 0.054, 0.072, tint)
         }
       }
       for (const x of [-0.83, 0, 0.83]) k.box(x, 0.935, 0.219, 0.041, 1.87, 0.048, steel)
@@ -242,13 +244,21 @@ export function hiSweety(k: Kit) {
   // Shallow striped hood above the name. Keep the sight line to the cakes.
   for (let i = 0; i < 22; i++) {
     const x = 2.061 + i * 0.136
-    k.box(x + 0.068, 3.727, 0.345, 0.136, 0.042, 0.551, i % 2 ? '#d48b71' : '#f1ceaa', 0.23)
+    const tint = i % 2 ? '#d48b71' : '#f1ceaa'
+    const cloth: Point[] = [
+      [x, 3.664, 0.613],
+      [x + 0.136, 3.664, 0.613],
+      [x + 0.136, 3.79, 0.077],
+      [x, 3.79, 0.077],
+    ]
+    sheet(k, cloth, tint)
+    sheet(k, cloth.reverse(), tint)
   }
   k.box(3.56, 3.617, 0.607, 3.003, 0.098, 0.051, red)
   panel(k, 2.96, 0.756, -0.084, 1.413, 0.385, '#842b21')
   for (let i = 0; i < 5; i++) {
     const x = 2.45 + 0.256 * i
-    k.cyl(x, 0.755, -0.075, 0.086, 0.086, 0.01, i % 2 ? 'light:#ffdb83' : 'light:#ffd2c8', 6, Math.PI / 2)
+    disc(k, x, 0.755, -0.075, 0.086, i % 2 ? 'light:#ffdb83' : 'light:#ffd2c8', 6)
   }
   // Fine white round cake outline on the window, with a bow above it.
   for (let i = 0; i < 16; i++) {
@@ -272,7 +282,7 @@ export function hiSweety(k: Kit) {
   }
   stroke(k, 2.634, 2.015, 3.266, 2.015, -0.08, 0.017, cream)
   for (const s of sides) {
-    k.cyl(2.95 + s * 0.106, 1.931, -0.08, 0.019, 0.019, 0.01, cream, 8, Math.PI / 2)
+    disc(k, 2.95 + s * 0.106, 1.931, -0.08, 0.019, cream)
     stroke(k, 2.95, 1.845, 2.95 + s * 0.047, 1.875, -0.08, 0.016, cream)
   }
   k.at(3.56, 0.074, -0.035, 0, () => {
@@ -285,12 +295,21 @@ export function hiSweety(k: Kit) {
           const x = (i - 1.5) * 0.363,
             y = 0.8 + level * 0.36
           const tint = ['#cb8380', '#9ba962', '#d99452', '#91604d'][(i + level) % 4]
-          k.cyl(x, y + 0.015, 0, 0.162, 0.162, 0.03, cream, 10)
-          k.cyl(x, y + 0.113, 0, 0.135, 0.135, 0.166, tint, 12)
-          for (let j = 0; j < 4; j++) k.cyl(x, y + 0.068 + j * 0.042, 0, 0.137, 0.137, 0.012, cream, 12)
+          cup(k, x, y + 0.015, 0, 0.162, 0.162, 0.03, cream, 6)
+          cup(k, x, y + 0.113, 0, 0.135, 0.135, 0.166, tint, 8)
+          // Thin crêpe layers follow the two leading facets of the cake.
+          for (let j = 0; j < 4; j++) {
+            const h = y + 0.068 + j * 0.042
+            for (const s of sides) {
+              const a = x + s * 0.096
+              const y0 = h - s * 0.006,
+                y1 = h + s * 0.006
+              quad(k, [x, y0, 0.137], [a, y0, 0.097], [a, y1, 0.097], [x, y1, 0.137], cream)
+            }
+          }
           for (const s of sides)
-            k.ball(x + s * 0.045, y + 0.216, 0.022, 0.025, 0.025, 0.024, level ? '#793446' : '#c63427')
-          k.box(x, y + 0.038, 0.214, 0.122, 0.073, 0.009, cream, -0.19)
+            bead(k, x + s * 0.045, y + 0.216, 0.022, 0.025, 0.025, 0.024, level ? '#793446' : '#c63427')
+          panel(k, x, y + 0.038, 0.214, 0.122, 0.073, cream)
         }
     })
     k.at(0.14, 0, -3.46, 0, () => counter(k, 2.12, '#c88c74', cream))
@@ -298,17 +317,17 @@ export function hiSweety(k: Kit) {
     for (let row = 0; row < 3; row++) {
       const y = 0.81 + row * 0.45
       k.box(0, y, -5.307, 2.32, 0.041, 0.432, oak)
+      k.box(0, y + 0.168, -5.313, 2.14, 0.295, 0.347, '#c06652')
       for (let i = 0; i < 5; i++) {
         const x = 0.438 * (i - 2)
-        k.box(x, y + 0.156, -5.313, 0.38, 0.271, 0.347, (row + i) % 2 ? '#e49688' : cream)
-        k.box(x, y + 0.284, -5.313, 0.39, 0.063, 0.357, '#c06652')
-        k.box(x, y + 0.154, -5.132, 0.12, 0.075, 0.01, '#a95d4b')
+        panel(k, x, y + 0.136, -5.135, 0.38, 0.231, (row + i) % 2 ? '#e49688' : cream)
+        panel(k, x, y + 0.154, -5.129, 0.12, 0.075, '#a95d4b')
       }
     }
     for (const x of [-0.92, -0.104, 0.697]) {
       k.box(x, 2.62, -1.44, 0.016, 0.76, 0.016, brass)
       k.cyl(x, 2.266, -1.44, 0.071, 0.14, 0.129, brass, 10)
-      k.ball(x, 2.17, -1.44, 0.094, 0.094, 0.094, 'light:#ffe1b2')
+      bead(k, x, 2.17, -1.44, 0.094, 0.094, 0.094, 'light:#ffe1b2')
     }
   })
 }
@@ -343,8 +362,8 @@ export function cityKebab(k: Kit, start: Vec2, bend: Vec2[]) {
     })
     k.sign(6.667, 3.17, 0.153, 2.54, 0.442, 'CITY KEBAB', 'transparent', '#fc684e')
     for (const x of [6.32, 7.96]) k.box(x, 3.06, -3.28, 0.156, 0.048, 5.1, 'light:#fff1cf')
-    k.at(9.21, 0, -3.05, Math.PI / 2, () => bistro(k, oak, '#8d2424'))
-    k.at(9.21, 0, -5.23, Math.PI / 2, () => bistro(k, oak, '#8d2424'))
+    k.at(9.21, 0, -3.05, Math.PI / 2, () => cafeTable(k, oak, '#8d2424'))
+    k.at(9.21, 0, -5.23, Math.PI / 2, () => cafeTable(k, oak, '#8d2424'))
     k.at(6.91, 0, -3.53, 0, () => {
       casework(k, 2.66, 0.504, steel)
       const salads = ['#a68ab5', '#66844b', '#e7c882', '#bf4632', '#9bad5a', '#e2c79e']
@@ -352,8 +371,7 @@ export function cityKebab(k: Kit, start: Vec2, bend: Vec2[]) {
         const x = 0.42 * (i - 2.5)
         k.box(x, 0.85, 0, 0.395, 0.1, 0.501, steel)
         k.box(x, 0.91, 0, 0.347, 0.043, 0.429, tint)
-        for (const j of [-1, 0, 1])
-          k.box(x + 0.088 * j, 0.946, -0.09 * j, 0.062, 0.06, 0.158, tint, 0.32, j * 0.36)
+        bead(k, x, 0.934, 0, 0.105, 0.052, 0.161, tint)
       })
     })
     k.at(6.77, 0, -6.03, 0, () => {
@@ -363,12 +381,20 @@ export function cityKebab(k: Kit, start: Vec2, bend: Vec2[]) {
       for (const side of sides) {
         const x = side * 0.58
         k.box(x, 1.4, -0.369, 0.804, 0.992, 0.076, iron)
-        for (let j = 0; j < 5; j++) k.box(x, 1.04 + 0.177 * j, -0.322, 0.725, 0.116, 0.016, 'light:#f56335')
-        k.cyl(x, 1.398, 0, 0.019, 0.019, 1, steel, 8)
+        for (let j = 0; j < 5; j++) panel(k, x, 1.04 + 0.177 * j, -0.322, 0.725, 0.116, 'light:#f56335')
+        k.box(x, 1.398, 0, 0.038, 1, 0.038, steel)
         k.cyl(x, 1.39, 0, 0.217, 0.122, 0.721, side < 0 ? '#95572e' : '#c08445', 12)
         for (let j = 0; j < 5; j++) {
-          const r = 0.137 + 0.02 * j
-          k.cyl(x, 1.106 + 0.145 * j, 0, r, r, 0.021, '#7c3e26', 12)
+          const r = 0.136 + 0.019 * j
+          const y = 1.106 + 0.145 * j
+          for (let i = -2; i < 2; i++) {
+            const point = (step: number, h: number): Point => [
+              x + r * Math.sin((step * Math.PI) / 6),
+              h,
+              r * Math.cos((step * Math.PI) / 6),
+            ]
+            quad(k, point(i, y), point(i + 1, y), point(i + 1, y + 0.021), point(i, y + 0.021), '#7c3e26')
+          }
         }
       }
     })

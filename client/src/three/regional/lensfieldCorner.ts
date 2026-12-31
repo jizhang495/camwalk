@@ -1,17 +1,17 @@
-import type { Vec2 } from '../../../geo'
-import { adviceDesk } from '../../blocks/andrewDisplays'
-import { panel, sheet } from '../../blocks/botolphMasonry'
-import { counter } from '../../blocks/displayJoinery'
-import { framedPrint } from '../../blocks/shopDisplays'
-import type { Kit } from '../../kit'
-import { basin, styling } from '../kiteSalons'
-import { tableForTwo, wineRack } from '../millBarnabasFittings'
-import { banquette, diningTable } from '../millRoadTables'
-import { hairCare, menuPanel, planter } from '../millTenisonDisplays'
-import { pendant } from '../millTenisonShops'
-import { arch, ellipse, spandrel } from '../regentShopParts'
-import { ink } from '../regentTerraceParts'
-import { listings } from './regentOffices'
+import type { Vec2 } from '../../geo'
+import { panel, sheet } from '../blocks/botolphMasonry'
+import { counter } from '../blocks/displayJoinery'
+import { framedPrint } from '../blocks/shopDisplays'
+import type { Kit } from '../kit'
+import { basin, styling } from './kiteSalons'
+import { tableForTwo, wineRack } from './millBarnabasFittings'
+import { banquette, diningTable } from './millRoadTables'
+import { bottles } from './regentHair'
+import { hairCare, menuPanel, planter } from './millTenisonDisplays'
+import { pendant } from './millTenisonShops'
+import { arch, ellipse, spandrel } from './regentShopParts'
+import { ink } from './regentTerraceParts'
+import { desk, listings } from './regentOffices'
 
 const white = '#f6efdf'
 const walnut = '#55372a'
@@ -48,7 +48,13 @@ export function toniRemi(k: Kit) {
     k.at(0.136 - z * 0.027, 0, z, Math.PI / 2 - 0.027, () => styling(k, walnut, ink))
   k.at(4.21, 0, -3.91, -Math.PI / 2, () => banquette(k, 1.82, '#765047'))
   k.at(1.45, 0, -7.28, 0, () => basin(k))
-  k.at(3.14, 0, -7.14, 0, () => hairCare(k, true))
+  k.at(3.14, 0, -7.14, 0, () => {
+    k.box(0, 0.57, 0, 0.82, 1.09, 0.24, '#463931')
+    for (const y of [1.15, 1.51]) {
+      k.box(0, y - 0.018, 0, 0.88, 0.036, 0.28, ink)
+      k.at(0, y, 0, 0, () => bottles(k, 7))
+    }
+  })
   for (const x of [1.38, 3.08]) k.box(x, 3.013, -3.84, 0.113, 0.054, 5.14, warm)
 }
 
@@ -61,7 +67,7 @@ export function cornerOffice(k: Kit) {
     k.at(0, 0.356, -0.163, 0, () => listings(k, x, '#c36b2e', i, 2, 2.7))
   }
   for (const x of [1.405, 4.65]) k.box(x, 0.922, -0.113, 1.918, 0.045, 0.014, '#c4743f')
-  k.at(4.76, 0, -2.82, 0, () => adviceDesk(k, '#c29872', '#49545f'))
+  k.at(4.76, 0, -2.82, 0, () => desk(k, '#c29872', '#49545f'))
   k.at(1.26, 0, -2.18, Math.PI / 2 - 0.257, () => banquette(k, 1.59, '#475965'))
   k.at(4.64, 0, -4.91, 0, () => counter(k, 2.42, ink, '#ae8568'))
   framedPrint(k, 3.7, 1.73, -6.133, 1.28, 0.88, 1)

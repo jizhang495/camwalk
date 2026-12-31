@@ -39,7 +39,7 @@ import {
   wall,
 } from '../regentShopParts'
 import { railings } from './plans/regentShops'
-import { colourShowroom } from './regentShowrooms'
+import { colourShowroom } from '../regentShowrooms'
 
 // Nos 12 to 30 Regent Street, the back of Mandela House and four plain
 // buildings on private land behind them.
@@ -695,21 +695,21 @@ function lowShops(k: Kit, site: Feature) {
     const five = upper([1.7, 4.6, 7.4, 10.1, 12.4], 1.05, 3.95, 5.7)
     front(0, a, 3.4, 6.4, dark, five, '#4b535b')
     for (const o of five) {
-      sashWindow(k, o.x, (o.sill + o.head) / 2, -0.11, o.w, o.head - o.sill, 3, soot)
+      k.at(o.x, o.sill, -o.depth, 0, () => flush(k, 0, 0, o.w, o.head - o.sill, 3, 4, soot))
       ledge(k, o.x, o.sill, o.w, soot)
     }
     // No. 24
     const pair = upper([14.75, 16.7], 0.95, 3.95, 5.65)
     front(a, b, 3.4, 6.4, snow, pair, '#dcdad2')
     for (const o of pair) {
-      sashWindow(k, o.x, (o.sill + o.head) / 2, -0.11, o.w, o.head - o.sill, 3, soot)
+      k.at(o.x, o.sill, -o.depth, 0, () => flush(k, 0, 0, o.w, o.head - o.sill, 3, 4, soot))
       ledge(k, o.x, o.sill, o.w, '#e4e2da')
     }
     // No. 22
     const three = upper([19.7, 22.3, 24.9], 1, 4.35, 6.05)
     front(b, end, 3.4, 7.5, grey, three, '#8d9498')
     for (const o of three) {
-      sashWindow(k, o.x, (o.sill + o.head) / 2, -0.11, o.w, o.head - o.sill, 1, white)
+      k.at(o.x, o.sill, -o.depth, 0, () => flush(k, 0, 0, o.w, o.head - o.sill, 1, 2, white))
       ledge(k, o.x, o.sill, o.w, '#b7bcbf')
     }
     coping(k, [b, 0], [end, 0], 7.5, lead)
@@ -734,7 +734,7 @@ function lowShops(k: Kit, site: Feature) {
     }
     for (const u of [0.22, 5.2]) k.box(u, 1.55, 0.06, 0.26, 3.3, 0.14, '#eceae2')
     k.box(2.7, 3.12, 0.1, 5.3, 0.46, 0.2, '#eceae2')
-    for (const y of [2.94, 3.3]) k.box(2.7, y, 0.207, 5.1, 0.025, 0.012, '#3d6fae')
+    for (const y of [2.94, 3.3]) panel(k, 2.7, y, 0.213, 5.1, 0.025, '#3d6fae')
     k.sign(1.57, 3.12, 0.216, 2.33, 0.26, 'The Hospice Shop', 'transparent', '#29415a', 0, lettering)
     k.sign(
       3.977,
@@ -758,7 +758,7 @@ function lowShops(k: Kit, site: Feature) {
     shopDoor(k, mid, soot)
     for (const u of [5.44, 6.85, 9.72, 10.92, 13.3]) {
       k.box(u, 1.6, 0.07, 0.24, 3.4, 0.16, '#434b52')
-      for (const s of [-0.06, 0, 0.06]) k.box(u + s, 1.75, 0.155, 0.022, 2.1, 0.02, soot)
+      for (const s of [-0.06, 0, 0.06]) panel(k, u + s, 1.75, 0.165, 0.022, 2.1, soot)
       k.box(u, 3.12, 0.13, 0.28, 0.5, 0.28, '#434b52')
     }
     k.box((5.35 + a) / 2, 3.14, 0.09, a - 5.4, 0.42, 0.18, soot)
@@ -799,7 +799,7 @@ function lowShops(k: Kit, site: Feature) {
     k.at(15.7, 0.1, -side.depth, 0, () => cafe24(k))
     shopDoor(k, side, crimson)
     k.box((a + b) / 2, 3.1, 0.1, b - a - 0.42, 0.56, 0.2, '#8d5a39')
-    for (const y of [3.012, 3.197]) k.box((a + b) / 2, y, 0.203, b - a - 0.42, 0.014, 0.012, '#714328')
+    for (const y of [3.012, 3.197]) panel(k, (a + b) / 2, y, 0.209, b - a - 0.42, 0.014, '#714328')
     k.sign(a + 0.843, 3.114, 0.218, 0.67, 0.445, '24', 'transparent', '#f5bc4c', 0, {
       ...lettering,
       font: 'Georgia,serif',
@@ -807,7 +807,7 @@ function lowShops(k: Kit, site: Feature) {
     k.box((a + b) / 2, 2.806, 0.176, b - a - 0.16, 0.099, 0.371, white)
     for (const s of [-1, 1])
       for (let j = 0; j < 5; j++)
-        k.box(small.x + s * 0.481, 0.209 + j * 0.057, 0.009, 0.411, 0.025, 0.028, '#6c252a')
+        panel(k, small.x + s * 0.481, 0.209 + j * 0.057, 0.023, 0.411, 0.025, '#6c252a')
     k.box((a + b) / 2, 3.41, 0.13, b - a, 0.06, 0.3, lead)
     // The dark canvas slopes down from the fascia to a pale leading rail.
     const wide = [opening(20.05, 3.3, 0.45, 2.9, 0.2), opening(24.85, 2.6, 0.45, 2.9, 0.36)],

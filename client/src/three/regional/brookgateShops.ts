@@ -6,9 +6,11 @@ import { spray } from '../blocks/planting'
 import { backBar } from '../blocks/regentShopRooms'
 import type { Kit } from '../kit'
 import { panel } from '../wallPanel'
-import { tableForTwo } from './millBarnabasFittings'
 import { produceStand } from './millOddDisplays'
+import { table } from './millTenisonShops'
 import { stool } from './millTownRooms'
+import type { P3 } from './placeParts'
+import { cup } from './shopProps'
 
 const burgundy = '#83132e',
   oak = '#ab7952',
@@ -106,6 +108,27 @@ export function costa(k: Kit) {
   }
 }
 
+// Shallow folded rims catch light above the cloth. The underside is hidden.
+function plate(k: Kit, x: number, y: number, z: number) {
+  const rim = (i: number): P3 => [
+    x + 0.12 * Math.cos((i * Math.PI) / 4),
+    y + 0.02,
+    z - 0.12 * Math.sin((i * Math.PI) / 4),
+  ]
+  for (let i = 0; i < 8; i++) k.tri([x, y, z], rim(i), rim(i + 1), milk)
+}
+
+function dinnerTable(k: Kit) {
+  table(k, 0, 0, '#d7ae82', '#763742')
+  k.box(0, 0.632, 0.298, 0.68, 0.276, 0.018, '#d7ae82')
+  for (const x of [-0.183, 0.183]) {
+    plate(k, x, 0.771, 0.02)
+    k.tri([x - 0.067, 0.794, 0.04], [x + 0.064, 0.794, 0.04], [x, 0.938, -0.003], burgundy)
+    panel(k, x, 0.825, -0.18, 0.016, 0.11, '#b0a697')
+    cup(k, x, 0.924, -0.18, 0.045, 0.03, 0.088, 'plateGlass:#e5d9b8')
+  }
+}
+
 // The booking gallery shows flowers and upholstered furniture. The reception,
 // bar, settings and back wall are inferred from the available floor area.
 // https://www.opentable.co.uk/r/mina-steakhouse-cambridge
@@ -129,10 +152,10 @@ export function mina(k: Kit) {
     k.box(x, 0.706, -0.77, 2.12, 0.069, 0.671, '#ecd7bb')
     for (const s of [-1, 1]) {
       k.box(x + s * 0.746, 0.343, -0.77, 0.079, 0.686, 0.44, gold)
-      k.cyl(x + s * 0.542, 0.75, -0.772, 0.122, 0.092, 0.019, milk, 9)
+      plate(k, x + s * 0.542, 0.742, -0.772)
     }
     pendant(k, x, -0.821, ceiling, gold)
-    for (const z of [-3.41, -6.1]) k.at(x, 0, z, 0.04, () => tableForTwo(k, '#763742', '#d7ae82', burgundy))
+    for (const z of [-3.41, -6.1]) k.at(x, 0, z, 0.04, () => dinnerTable(k))
   }
   k.at(19.27, 0, -2.13, 0, () => counter(k, 1.87, ink, gold))
   k.at(23.41, 0, -8.76, 0, () => counter(k, 6.9, walnut, gold))
@@ -141,18 +164,16 @@ export function mina(k: Kit) {
   for (let i = 0; i < 13; i++) {
     const x = 13.85 + i * 0.49
     for (const y of [1.11, 2.37]) spray(k, x, y + 0.15 * Math.sin(i * 4), -8.2, 0.49)
-    for (let j = 0; j < 3; j++)
-      k.cyl(
-        x + 0.13 * (j - 1),
-        2.35 + 0.16 * Math.cos(i + j * 7),
-        -7.87,
-        0.12,
-        0.082,
-        0.137,
-        j ? '#cc7882' : '#fbceb6',
-        6,
-        quarter
-      )
+    for (let j = 0; j < 3; j++) {
+      const u = x + 0.13 * (j - 1),
+        y = 2.35 + 0.16 * Math.cos(i + j * 7)
+      const petal = (n: number): P3 => {
+        const a = (n * Math.PI) / 5 + j,
+          r = n % 2 ? 0.12 : 0.075
+        return [u + r * Math.cos(a), y + r * Math.sin(a), -7.89 + (n % 2) * 0.05]
+      }
+      for (let n = 0; n < 10; n++) k.tri([u, y, -7.8], petal(n), petal(n + 1), j ? '#cc7882' : '#fbceb6')
+    }
   }
   k.sign(16.78, 1.784, -7.86, 3.61, 0.505, 'Mina SteakHouse', 'transparent', milk, 0, {
     font: 'Georgia,serif',

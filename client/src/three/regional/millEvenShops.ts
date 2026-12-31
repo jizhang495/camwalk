@@ -2,7 +2,9 @@ import type { Kit } from '../kit'
 import { counter, lining, shelves } from '../blocks/displayJoinery'
 import { mannequin } from '../blocks/shopDisplays'
 import { spray } from '../blocks/planting'
-import { panel } from '../wallPanel'
+import { ellipse, panel } from './millPanels'
+import { turned, type Profile } from './turnedStone'
+import { cup, shelves as backShelves } from './shopProps'
 
 const navy = '#1d2747'
 const iron = 'metal:#39363a'
@@ -82,7 +84,7 @@ function rail(k: Kit, w: number) {
     const x = w * ((i + 0.5) / n - 0.5)
     const colour = clothes[i % clothes.length]
     const h = 0.696 + (i % 4) * 0.101
-    k.box(x, 1.593, 0, 0.015, 0.118, 0.015, gold)
+    panel(k, x, 1.593, 0, 0.015, 0.118, gold)
     k.box(x, 1.492 - h / 2, 0, 0.103, h, 0.382, colour, 0, 0.063)
     k.box(x, 1.492, 0, 0.105, 0.099, 0.496, colour, 0.114, 0.063)
     k.box(x + 0.008, 1.359, 0.186, 0.093, 0.304, 0.11, colour, 0.204, 0.063)
@@ -92,17 +94,44 @@ function rail(k: Kit, w: number) {
 function donations(k: Kit) {
   k.box(0, 0.413, 0, 1.423, 0.826, 0.584, oak)
   k.box(0, 0.85, 0, 1.48, 0.048, 0.635, '#6f4833')
-  k.cyl(-0.461, 0.898, 0, 0.106, 0.137, 0.048, gold, 10)
-  k.cyl(-0.461, 1.145, 0, 0.031, 0.044, 0.446, gold, 7)
+  cup(k, -0.461, 0.898, 0, 0.106, 0.137, 0.048, gold, 10)
+  cup(k, -0.461, 1.145, 0, 0.031, 0.044, 0.446, gold, 7)
   k.cyl(-0.461, 1.445, 0, 0.128, 0.217, 0.279, '#b55240', 12)
   k.cyl(-0.461, 1.307, 0, 0.217, 0.218, 0.018, 'light:#ffe1b7', 12)
-  k.cyl(0.016, 0.967, 0, 0.119, 0.071, 0.186, '#739b8b', 9)
-  k.cyl(0.016, 1.111, 0, 0.047, 0.119, 0.102, '#739b8b', 9)
-  k.cyl(0.016, 1.207, 0, 0.059, 0.047, 0.09, '#739b8b', 9)
+  const vase: Profile = [
+    [0.071, 0],
+    [0.119, 0.186],
+    [0.047, 0.288],
+    [0.059, 0.378],
+  ]
+  turned(k, vase, 0.016, 0.874, 0, 1, '#739b8b', 9)
+  // The bowls nest, so only the foot of the first, the rims and
+  // the inside of the top bowl are exposed.
   for (let i = 0; i < 4; i++) {
-    k.cyl(0.458, 0.94 + i * 0.054, 0, 0.153, 0.081, 0.132, milk, 10)
-    k.cyl(0.458, 0.99 + i * 0.054, 0, 0.153, 0.143, 0.018, '#566d8a', 10)
+    const y = 0.99 + i * 0.054
+    const h = i ? 0.036 : 0.107
+    cup(k, 0.458, y - 0.009 - h / 2, 0, 0.143, i ? 0.126 : 0.081, h, milk, 10)
+    cup(k, 0.458, y, 0, 0.153, 0.143, 0.018, '#566d8a', 10)
   }
+  cup(k, 0.458, 1.163, 0, 0.142, 0.142, 0.004, milk, 10)
+}
+
+function teddy(k: Kit, x: number, colour: string) {
+  // Overlapping plush heads and bodies share a rounded silhouette.
+  const shape = [
+    [0, -1],
+    [0.84, -0.58],
+    [1, 0],
+    [0.84, 0.58],
+    [0, 1],
+  ] as const
+  for (const y of [0.681, 0.803]) turned(k, shape, x, y, -0.19, 0.089, colour, 8)
+  for (const s of sides) {
+    turned(k, shape, x + s * 0.066, 0.865, -0.191, 0.046, colour, 6)
+    ellipse(k, x + s * 0.032, 0.814, -0.107, 0.009, 0.011, iron, 6)
+  }
+  ellipse(k, x, 0.783, -0.096, 0.045, 0.033, milk)
+  ellipse(k, x, 0.79, -0.093, 0.016, 0.012, iron, 6)
 }
 
 // Volunteer photographs show rails of clothes and donated household goods.
@@ -115,16 +144,8 @@ export function romseyMill(k: Kit, w: number, h: number) {
   for (let j = 0; j < 4; j++) panel(k, 0.653, 0.969 - j * 0.065, -0.161, 0.232, j ? 0.015 : 0.045, navy)
   k.at(2.134, 0, -0.641, 0, () => donations(k))
   k.box(2.876, 0.575, -0.184, 2.785, 0.042, 0.215, oak)
-  for (const [j, colour] of ['#c98e52', '#db819b', '#689596', '#cba75d', '#936283'].entries()) {
-    const x = 2.227 + j * 0.341
-    k.ball(x, 0.681, -0.184, 0.086, 0.095, 0.081, colour)
-    k.ball(x, 0.803, -0.184, 0.095, 0.085, 0.079, colour)
-    for (const s of sides) {
-      k.ball(x + s * 0.066, 0.865, -0.191, 0.046, 0.045, 0.044, colour)
-      k.box(x + s * 0.032, 0.814, -0.11, 0.016, 0.019, 0.012, iron)
-    }
-    k.ball(x, 0.783, -0.112, 0.045, 0.033, 0.025, milk)
-  }
+  for (const [j, colour] of ['#c98e52', '#db819b', '#689596', '#cba75d', '#936283'].entries())
+    teddy(k, 2.227 + j * 0.341, colour)
   k.at(3.94, 0, -0.796, 0, () => {
     k.box(0, 0.189, 0.207, 1.371, 0.378, 0.557, '#855b3b')
     mannequin(k, -0.329, '#34726a', true, 0.378)
@@ -134,5 +155,5 @@ export function romseyMill(k: Kit, w: number, h: number) {
   k.at(2.547, 0, -2.174, 0.236, () => rail(k, 2.845))
   k.at(3.57, 0, -5.196, 0, () => rail(k, 2.434))
   k.at(1.37, 0, -4.327, 0, () => counter(k, 1.741, '#417664', oak))
-  k.at(1.15, 0, -5.582, 0, () => shelves(k, 1.922, oak, clothes))
+  k.at(1.15, 0, -5.582, 0, () => backShelves(k, 1.922, oak, clothes))
 }

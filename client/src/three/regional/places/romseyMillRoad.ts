@@ -3,6 +3,7 @@ import type { Feature } from '../../../geo'
 import type { Kit } from '../../kit'
 import { glazedEntrance, displayCase } from '../../blocks/shopDisplays'
 import { sashWindow } from '../../blocks/sashWindow'
+import { panel } from '../../wallPanel'
 import { broadwayRooms } from '../millBroadwayRooms'
 import { shopUnit, type ShopStyle } from '../parade'
 import { antiquesRoom } from '../millEvenDisplays'
@@ -121,9 +122,7 @@ function broadway(
       styles.forEach((style, n) => {
         const x = (n + 0.5) * width - w / 2
         const room = broadwayRooms[unit + n]
-        k.at(x, 0, 0, 0, () =>
-          shopUnit(k, width, style, unit + n, (u) => level(u + x), 3.26, room, !!room)
-        )
+        k.at(x, 0, 0, 0, () => shopUnit(k, width, style, unit + n, (u) => level(u + x), 3.26, room, !!room))
       })
       if (unit === 3) {
         const span = w - 0.37
@@ -262,13 +261,13 @@ function oldChemist(k: Kit, site: Feature) {
           k.box(0, 0.137, 0.292, width, 0.459, 0.044, '#83958b')
           for (let r = 0; r < 3; r++)
             for (let n = 0; n < 9; n++)
-              k.box(
+              panel(
+                k,
                 ((n - 4) * width) / 9,
                 0.06 + r * 0.12,
                 0.317,
                 width / 9 - 0.006,
                 0.115,
-                0.018,
                 (r + n) % 3 ? '#275249' : '#25493d'
               )
           k.box(0, height - 0.446, 0.306, width, 0.041, 0.058, mahogany)

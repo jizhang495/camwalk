@@ -6,8 +6,11 @@ import { marketRoom, pendant } from '../blocks/marketHillRooms'
 import { spray } from '../blocks/planting'
 import { backBar } from '../blocks/regentShopRooms'
 import { framedPrint } from '../blocks/shopDisplays'
+import { jamb, panel } from './millPanels'
 import { hairCare, menuPanel, planter, stylingChair } from './millTenisonDisplays'
 import type { ShopRoom } from './parade'
+import { bead, cup } from './shopProps'
+import { turned } from './turnedStone'
 
 const chalk = '#f6eddc'
 const oak = '#ac7348'
@@ -89,6 +92,21 @@ const blackCat: ShopRoom = (k, w, h) => {
   k.sign(0, 2.261, -8.057, 2.47, 0.319, 'BRUNCH   •   COFFEE', 'transparent', dark, 0, { border: false })
 }
 
+// Five flower heads among the folded leaves, with four petals around each centre.
+function bouquet(k: Kit, x: number, y: number, z: number, tint: string) {
+  spray(k, x, y, z, 0.246)
+  for (let j = 0; j < 5; j++) {
+    const angle = x * 3 + j * 2.51
+    const u = x + 0.068 * Math.cos(angle)
+    const v = y + 0.064 * Math.sin(angle)
+    for (let p = 0; p < 4; p++) {
+      const a = angle + p * quarter
+      bead(k, u + 0.021 * Math.cos(a), v + 0.018 * Math.sin(a), z + 0.164, 0.025, 0.022, 0.024, tint)
+    }
+    bead(k, u, v, z + 0.18, 0.018, 0.015, 0.018, '#f6c688')
+  }
+}
+
 // No. 3. Keep the striped awning unsigned. The 365 sq ft retail space
 // ends before the rear store. The florist fittings are inferred.
 // https://www.cheffins.co.uk/commercial-property/property/3-the-broadway-cambridge-cb1-3ah-385349
@@ -106,7 +124,7 @@ const florist: ShopRoom = (k, w, h) => {
       const x = -1.729 + i * 0.503
       if (row) {
         k.cyl(x, level + 0.156, z, 0.143, 0.109, 0.312, steel, 8)
-        spray(k, x, level + 0.406, z, 0.246, ['#f1ac4b', '#ce644f', chalk, '#c592c2', '#e29196'][i])
+        bouquet(k, x, level + 0.406, z, ['#f1ac4b', '#ce644f', chalk, '#c592c2', '#e29196'][i])
       } else planter(k, x, level, z, 0.128 + (i % 2) * 0.022, i)
     }
   }
@@ -152,20 +170,32 @@ const urbanLarder: ShopRoom = (k, w, h) => {
 }
 
 // Timber tops, paired chairs, folded napkins and a stemmed glass.
+const glass = [
+  [0.012, 0.769],
+  [0.009, 0.873],
+  [0.044, 0.953],
+] as const
+
 function diningTable(k: Kit, wood: string, seat: string, pizza = false) {
+  // Floor and joinery close both ends of the square legs.
+  const leg = (x: number, z: number, w: number, h: number) => {
+    jamb(k, x, h / 2, z, w, h, w, wood)
+    panel(k, x, h / 2, z - w / 2, w, h, wood)
+  }
   k.box(0, 0.742, 0, 0.96, 0.054, 0.807, wood)
   for (const s of [-1, 1]) {
     for (const t of [-1, 1]) {
-      k.box(s * 0.401, 0.358, t * 0.32, 0.055, 0.716, 0.055, wood)
-      k.box(s * 0.843, 0.419, t * 0.181, 0.04, 0.838, 0.04, wood)
-      k.box(s * 0.519, 0.213, t * 0.181, 0.04, 0.426, 0.04, wood)
+      leg(s * 0.401, t * 0.32, 0.055, 0.716)
+      leg(s * 0.864, t * 0.181, 0.04, 0.838)
+      leg(s * 0.519, t * 0.181, 0.04, 0.426)
     }
     k.box(s * 0.686, 0.453, 0, 0.412, 0.066, 0.437, seat)
     k.box(s * 0.867, 0.785, 0, 0.053, 0.245, 0.435, seat)
-    if (!pizza) k.cyl(s * 0.286, 0.782, -0.034, 0.154, 0.125, 0.026, chalk, 10)
+    if (!pizza) cup(k, s * 0.286, 0.782, -0.034, 0.154, 0.125, 0.026, chalk, 10)
     k.box(s * 0.289, pizza ? 0.779 : 0.804, -0.03, 0.096, 0.019, 0.182, '#c6b287', 0, 0.16 * s)
-    k.cyl(s * 0.186, 0.821, 0.226, 0.009, 0.012, 0.104, steel, 6)
-    k.cyl(s * 0.186, 0.913, 0.226, 0.044, 0.032, 0.08, 'glass:#a4b4b3', 8)
+    const x = s * 0.186
+    turned(k, [glass[0], glass[1]], x, 0, 0.226, 1, steel, 6)
+    turned(k, [glass[1], glass[2]], x, 0, 0.226, 1, 'glass:#a4b4b3', 6)
   }
   if (pizza) {
     k.cyl(0, 0.782, 0, 0.182, 0.175, 0.026, oak, 12)
@@ -185,7 +215,7 @@ function grill(k: Kit, width: number) {
     k.box((s * width) / 4, 0.436, 0.354, width * 0.44, 0.537, 0.039, dark)
     k.box((s * width) / 4, 0.621, 0.385, width * 0.31, 0.046, 0.047, steel)
     k.box((s * width) / 4, 1.294, 0.267, width * 0.47, 0.044, 0.233, steel)
-    for (const dx of [-0.1, 0.1]) k.cyl((s * width) / 4 + dx, 1.362, 0.255, 0.078, 0.074, 0.091, chalk, 8)
+    for (const dx of [-0.1, 0.1]) cup(k, (s * width) / 4 + dx, 1.362, 0.255, 0.078, 0.074, 0.091, chalk, 6)
     k.box(s * (width / 2 - 0.067), 1.464, 0.241, 0.045, 1.019, 0.047, steel)
   }
 }
@@ -203,8 +233,8 @@ const buren: ShopRoom = (k, w, h, door) => {
       k.at(0.783, 0, -5.82, 0, () => {
         counter(k, 4.354, '#6b4230', '#dbbd8a')
         for (const x of [-1.78, -1.43, 1.821]) {
-          k.cyl(x, 1.057, 0, 0.057, 0.064, 0.234, '#53603f', 8)
-          k.cyl(x, 1.221, 0, 0.022, 0.028, 0.097, '#53603f', 8)
+          cup(k, x, 1.057, 0, 0.057, 0.064, 0.234, '#53603f', 6)
+          cup(k, x, 1.221, 0, 0.022, 0.028, 0.097, '#53603f', 6)
         }
       })
       k.at(-0.898, 0, -7.83, 0, () => backBar(k, 3.871, '#573827'))

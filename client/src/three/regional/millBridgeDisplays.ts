@@ -1,8 +1,9 @@
 import type { Kit } from '../kit'
 import { counter, lining } from '../blocks/displayJoinery'
 import { panel } from '../wallPanel'
-import { hairCare, menuPanel, planter, stylingChair } from './millTenisonDisplays'
+import { menuPanel, planter, stylingChair } from './millTenisonDisplays'
 import { letters } from './romseyShopParts'
+import { cup } from './shopProps'
 
 const steel = 'metal:#b5b8b5',
   ink = '#25262a',
@@ -89,6 +90,24 @@ export function ohayo(k: Kit, w: number, h: number) {
   }
 }
 
+// Seen from both the chairs and the windows, the brass-capped shampoos
+// need a full profile but sit flat on their shelves.
+function shampooStand(k: Kit) {
+  const bottles = ['#708a88', '#b4763c', cream, '#93484a']
+  k.box(0, 0.57, 0, 0.82, 1.09, 0.24, '#bfaf9a')
+  for (const [row, y] of [1.15, 1.51].entries()) {
+    k.box(0, y - 0.018, 0, 0.88, 0.036, 0.28, cream)
+    for (let i = 0; i < 5; i++) {
+      const x = (i - 2) * 0.155
+      const h = 0.187 + (i % 2) * 0.04
+      const tint = bottles[row + Math.floor(i / 2)]
+      cup(k, x, y + h / 2, 0, 0.053, 0.06, h, tint, 7)
+      cup(k, x, y + h + 0.017, 0, 0.031, 0.04, 0.034, 'metal:#bc924f', 6)
+      panel(k, x, y + h * 0.53, 0.059, 0.061, 0.046, tint === cream ? '#bfaf9a' : cream)
+    }
+  }
+}
+
 // 157. The three narrow Mill Road lights and the four Cavendish Road
 // casements all look into one room. Keep the recessed porch outside it.
 export function mbHair(k: Kit, w: number, h: number, cut: number) {
@@ -111,10 +130,10 @@ export function mbHair(k: Kit, w: number, h: number, cut: number) {
     k.at(l + 0.037, 0, z, Math.PI / 2, () => stylingChair(k, false, 0.15 - (i % 3) * 0.2))
     k.box(-0.089, h - 0.034, z, 2.65, 0.068, 0.126, '#afaa9e')
     k.box(-0.089, h - 0.074, z, 2.56, 0.012, 0.091, 'light:#fff0db')
-    if (i < 3) k.at(r - 0.202, 0, z - 1.084, -Math.PI / 2, () => hairCare(k, false))
+    if (i < 3) k.at(r - 0.202, 0, z - 1.084, -Math.PI / 2, () => shampooStand(k))
   }
   letters(k, 'MB HAIR STUDIO', [0.59, 1.668, -rear + 0.036], [2.61, 0.394], ['#665349', cream])
-  k.at(1.36, 0, -9.33, 0, () => hairCare(k, false))
+  k.at(1.36, 0, -9.33, 0, () => shampooStand(k))
   k.box(1.6, 0.246, -2.574, 0.514, 0.492, 1.42, '#584439')
   k.box(1.864, 0.692, -2.574, 0.128, 0.463, 1.42, '#72533f')
   planter(k, 1.589, 0, -3.966, 0.174, 3, 0.654)

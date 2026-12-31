@@ -1,6 +1,9 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { panel } from '../wallPanel'
+import { bar } from './kingstonTerraces'
+import { quad } from './millPanels'
+import { taper } from './millSpiceWindows'
 import { table } from './millTenisonShops'
 import { sheet, type P3 } from './placeParts'
 
@@ -22,20 +25,32 @@ export function cornerRoom(k: Kit, ring: Vec2[], h: number, paint: string, floor
 }
 
 export function wineRack(k: Kit, w: number, wood: string) {
-  k.box(0, 1.55, -0.12, w, 0.9, 0.04, wood)
-  for (const s of [-1, 1]) k.box(s * (w / 2 - 0.02), 1.55, 0, 0.04, 0.9, 0.22, wood)
-  const count = Math.floor(w / 0.16)
+  const end = w / 2 - 0.04
+  panel(k, 0, 1.55, -0.1, w, 0.9, wood)
+  for (const s of [-1, 1]) {
+    const x = s * (end + 0.02)
+    bar(k, [x - 0.02, x + 0.02], [1.1, 2], [-0.1, 0.11], wood, 'lrtb')
+  }
+  // On the rear wall only the shoulders, labels and front facets face the window.
+  const count = Math.floor(w / 0.2)
   for (const [row, y] of [1.12, 1.54, 1.98].entries()) {
-    k.box(0, y, 0, w - 0.08, 0.04, 0.22, wood)
+    bar(k, [-end, end], [y - 0.02, y + 0.02], [-0.1, 0.11], wood, 'tb')
     if (row === 2) break
     for (let i = 0; i < count; i++) {
       const x = ((i + 0.5) / count - 0.5) * (w - 0.09)
       const n = (i + 2 * row) % 5
       if (n === 4) continue
       const tint = ['#49302a', '#233022', '#374c28', '#623a35'][n]
-      k.cyl(x, y + 0.133, 0.015, 0.05, 0.05, 0.226, tint, 6)
-      k.cyl(x, y + 0.295, 0.015, 0.022, 0.022, 0.098, tint, 6)
-      panel(k, x, y + 0.12, 0.066, 0.067, 0.084, n % 2 ? '#f0dfc6' : '#d8af76')
+      taper(k, x, y + 0.133, 0.015, 0.055, 0.06, 0.226, tint)
+      quad(
+        k,
+        [x - 0.027, y + 0.246, 0.063],
+        [x + 0.027, y + 0.246, 0.063],
+        [x + 0.019, y + 0.344, 0.032],
+        [x - 0.019, y + 0.344, 0.032],
+        tint
+      )
+      panel(k, x, y + 0.12, 0.068, 0.055, 0.084, n % 2 ? '#f0dfc6' : '#d8af76')
     }
   }
 }

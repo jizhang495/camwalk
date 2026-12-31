@@ -5,6 +5,7 @@ import { expressCorner, expressNorth } from './hillsExpress'
 import { smashburger } from './hillsTakeaways'
 import { plate } from './hillsVillas'
 import { sheet, type P3 } from './placeParts'
+import { cup } from './shopProps'
 import {
   bay,
   chimney,
@@ -125,10 +126,10 @@ function shopfront(
       tile(k, x, 1.36, 0.12, w - 0.38, 1.5, pane)
       k.box(x + w / 2 - 0.2, 1.1, 0.14, 0.03, 0.4, 0.04, 'metal:#b9b4a6')
     } else if (blank) tile(k, x, (low + top - 0.62) / 2, 0.035, w - 0.16, top - low - 0.72, blank)
-    else {
-      k.box(x, low / 2, 0.11, w - 0.3, low * 0.55, 0.03, riser)
-      if (film) tile(k, x, low + 0.203, 0.035, w - 0.11, 0.28, '#dad8c9')
-    }
+    else if (film) {
+      tile(k, x, low / 2, 0.105, w - 0.3, low * 0.55, riser)
+      tile(k, x, low + 0.203, 0.035, w - 0.11, 0.28, '#dad8c9')
+    } else k.box(x, low / 2, 0.11, w - 0.3, low * 0.55, 0.03, riser)
   }
 }
 
@@ -464,11 +465,29 @@ const corner: Vec2[] = [
   [9.4, -14.74],
 ]
 const hub: Vec2 = [3.69, -3.8]
+// The pots sit on the stack cap, so only their sides and tops show.
+function cornerStack(k: Kit, x: number, z: number, [w, d]: Vec2, base: number, top: number, pots: number) {
+  chimney(k, x, z, [w, d], base, top, { brick: 'stock:#d8cba4', pots: 0 })
+  for (let i = 0; i < pots; i++) {
+    const t = ((i + 0.5) / pots - 0.5) * Math.max(w, d)
+    cup(
+      k,
+      x + (w > d ? t : 0),
+      top + 0.2,
+      z + (w > d ? 0 : t),
+      0.1,
+      0.13,
+      0.42,
+      i % 3 === 1 ? '#c4a578' : '#a5503c',
+      6
+    )
+  }
+}
 const thirtyThreeSide = from(1, yellow, (k) => {
   const [north, west, east, end, back, inner, rear] = corner
   // A shop window at the corner, a panelled door, then plain rooms under orange arches
-  const windows = [2.1, 6.1].flatMap((x) => floors.map((y) => lights(x, y, 3))),
-    wingWindows = [9.7, 12.4, 15.1].flatMap((x) => floors.map((y) => single(x, y + 0.1)))
+  const windows = [2.1, 6.1].flatMap((x) => floors.map((y) => ({ ...lights(x, y, 3), plain: true }))),
+    wingWindows = [9.7, 12.4, 15.1].flatMap((x) => floors.map((y) => ({ ...single(x, y + 0.1), plain: true })))
   // Masonry resumes beyond the glazed return onto Glisson Road.
   face(k, [4.5, 0], end, {
     top: 3.1,
@@ -516,9 +535,8 @@ const thirtyThreeSide = from(1, yellow, (k) => {
   const ridges: Vec2[] = [[(north[0] + rear[0]) / 2, (north[1] + rear[1]) / 2], hub, [16.72, -3.82]]
   slopes(k, [north, west, east, end], [ridges[0], hub, hub, ridges[2]], tall, peak)
   slopes(k, [back, inner, rear], [ridges[2], hub, ridges[0]], tall, peak, false)
-  const brick = 'stock:#d8cba4'
-  chimney(k, 16.1, -4.3, [0.85, 2.2], 10.6, 14.3, { brick, pots: 6, clay: '#a5503c' })
-  chimney(k, 5.6, -7.2, [2, 0.8], 10.6, 13.9, { brick, pots: 5, clay: '#a5503c' })
+  cornerStack(k, 16.1, -4.3, [0.85, 2.2], 10.6, 14.3, 6)
+  cornerStack(k, 5.6, -7.2, [2, 0.8], 10.6, 13.9, 5)
   // The cut corner holds the shop door.
   face(
     k,
@@ -528,7 +546,7 @@ const thirtyThreeSide = from(1, yellow, (k) => {
       top: tall,
       holes: [
         { x: 0.86, y: 0.1, w: 1.05, h: 2.9, door: '#3f464b', sill: false },
-        ...floors.map((y) => single(0.86, y, 0.95, 1.85)),
+        ...floors.map((y) => ({ ...single(0.86, y, 0.95, 1.85), plain: true })),
       ],
     },
     () => k.box(0.86, 3.5, 0.08, 1.8, 0.7, 0.22, '#6d7379')
@@ -536,7 +554,9 @@ const thirtyThreeSide = from(1, yellow, (k) => {
 })
 const thirtyThreeFront = from(6, yellow, (k) => {
   const w = 14.36,
-    windows = floors.flatMap((y) => [lights(2, y, 3), lights(5.2, y, 2), lights(9, y, 3), lights(12.2, y, 2)])
+    windows = floors
+      .flatMap((y) => [lights(2, y, 3), lights(5.2, y, 2), lights(9, y, 3), lights(12.2, y, 2)])
+      .map((o) => ({ ...o, plain: true }))
   k.at(0, 0.08, 0, 0, () => expressCorner(k))
   face(k, [0, 0], [w, 0], { base: 3.1, top: tall, holes: windows, bands: [[4.3, 0.16, '#c9bd9f']] }, () => {
     mullions(k, windows)
@@ -560,7 +580,7 @@ const thirtyThreeFront = from(6, yellow, (k) => {
     k.box(w / 2, 3.93, 0.14, w + 0.1, 0.1, 0.34, '#5f656a')
     pipe(k, 7.12, tall - 0.3, 4)
   })
-  chimney(k, 7.1, -4.1, [0.85, 2.1], 11.4, 14, { brick: 'stock:#d8cba4', pots: 6, clay: '#a5503c' })
+  cornerStack(k, 7.1, -4.1, [0.85, 2.1], 11.4, 14, 6)
 })
 export const thirtyThree: Home = (k, site) => {
   thirtyThreeSide(k, site)

@@ -1,7 +1,7 @@
-import { panel } from '../../blocks/botolphMasonry'
-import { dresser, lampChest } from '../../blocks/dalesAntiques'
-import { lining, shelves } from '../../blocks/displayJoinery'
-import type { Kit } from '../../kit'
+import { panel } from '../blocks/botolphMasonry'
+import { dresser, lampChest } from '../blocks/dalesAntiques'
+import { lining, shelves } from '../blocks/displayJoinery'
+import type { Kit } from '../kit'
 
 const walnut = '#5b3725'
 const brass = 'metal:#bf995c'

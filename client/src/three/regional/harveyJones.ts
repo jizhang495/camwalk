@@ -1,5 +1,10 @@
-import type { Kit } from '../../kit'
-import { panel, sheet, type Point } from '../../blocks/botolphMasonry'
+import type { Kit } from '../kit'
+import { panel, sheet, stroke, type Point } from '../blocks/botolphMasonry'
+import { disc } from './downingWest'
+import { ellipse } from './millPanels'
+import { sheet as face } from './placeParts'
+import { cup } from './shopProps'
+import { horizontal } from './stationJoinery'
 
 // Harvey Jones, 44 Regent Street. Reopening photographs and estimates in
 // tools/buildings/sites/w191546277.json. X runs towards the adjacent shop.
@@ -46,9 +51,13 @@ function frontage(k: Kit, w: number) {
   k.sign(x, 2.632, -0.126, 0.206, 0.202, 'HJ', 'transparent', '#ead9b7', 0, { weight: 400, height: 0.91 })
   // The large stone vase stands inside the right-hand window.
   k.box(w - 0.798, 0.262, -0.426, 1.28, 0.362, 0.313, chalk)
-  k.cyl(w - 0.355, 0.698, -0.448, 0.129, 0.081, 0.51, 'honedStone:#d2c5ad', 10)
-  k.cyl(w - 0.355, 0.998, -0.448, 0.087, 0.129, 0.09, 'honedStone:#d2c5ad', 10)
-  k.cyl(w - 0.355, 1.045, -0.448, 0.068, 0.068, 0.008, '#605747', 10)
+  cup(k, w - 0.355, 0.698, -0.448, 0.129, 0.081, 0.51, 'honedStone:#d2c5ad', 10)
+  cup(k, w - 0.355, 0.998, -0.448, 0.087, 0.129, 0.09, 'honedStone:#d2c5ad', 10)
+  face(
+    k,
+    disc(w - 0.355, -0.448, 0.068, 10).map(([x, z]): Point => [x, 1.046, z]),
+    '#605747'
+  )
 }
 
 function cabinets(k: Kit, w: number, n: number, paint: string) {
@@ -58,9 +67,9 @@ function cabinets(k: Kit, w: number, n: number, paint: string) {
   const width = w / n
   for (let i = 0; i < n; i++) {
     const x = (i - (n - 1) / 2) * width
-    k.box(x, 0.484, 0.59, width - 0.016, 0.719, 0.044, paint)
-    panel(k, x, 0.484, 0.614, width - 0.121, 0.602, paint, 0.93, 0.68)
-    k.box(x, 0.755, 0.639, 0.089, 0.024, 0.054, brass)
+    panel(k, x, 0.484, 0.581, width - 0.016, 0.719, paint, 1.12)
+    panel(k, x, 0.484, 0.585, width - 0.121, 0.602, paint, 0.93, 0.68)
+    k.box(x, 0.755, 0.611, 0.089, 0.024, 0.054, brass)
   }
 }
 
@@ -88,13 +97,15 @@ function coffee(k: Kit) {
     k.box(0, y, 0.178, span, 0.024, 0.325, walnut)
   for (let i = 0; i < 4; i++) {
     const x = 0.43 + i * 0.129
-    k.cyl(x, 1.999, 0.214, 0.007, 0.012, 0.107, brass, 5)
-    k.cyl(x, 2.089, 0.214, 0.051, 0.023, 0.086, '#ba8862', 7)
+    panel(k, x, 1.999, 0.214, 0.018, 0.107, brass)
+    cup(k, x, 2.089, 0.214, 0.051, 0.023, 0.086, '#ba8862')
   }
-  k.cyl(-0.524, 2.008, 0.169, 0.036, 0.096, 0.129, brass, 10)
-  k.cyl(-0.524, 2.114, 0.169, 0.039, 0.027, 0.09, brass, 10)
-  k.cyl(-0.206, 1.557, 0.194, 0.102, 0.063, 0.121, '#996f50', 9)
-  k.ball(-0.206, 1.667, 0.194, 0.126, 0.101, 0.092, '#657240')
+  cup(k, -0.524, 2.008, 0.169, 0.036, 0.096, 0.129, brass)
+  cup(k, -0.524, 2.114, 0.169, 0.039, 0.027, 0.09, brass)
+  cup(k, -0.206, 1.557, 0.194, 0.102, 0.063, 0.121, '#996f50')
+  for (const [x, z] of disc(-0.206, 0.194, 0.126, 8, 0.092)) {
+    k.tri([-0.206, 1.56, 0.194], [x, 1.731, z], [x - 0.078, 1.68, z + 0.033], '#657240')
+  }
   // Espresso machine and its drip tray.
   k.box(1.033, 1.098, 0.441, 0.307, 0.36, 0.242, chalk)
   k.box(1.033, 1.081, 0.568, 0.233, 0.234, 0.027, slate)
@@ -109,7 +120,7 @@ function coffee(k: Kit) {
     k.box(0, 1.5, 0.397, 0.687, 0.501, 0.401, '#211d20')
     k.box(0, 1.653, 0.611, 0.629, 0.023, 0.051, 'metal:#aca49a')
     for (let i = 0; i < 5; i++)
-      k.cyl(-0.324 + i * 0.163, 1.903, 0.415, 0.057, 0.057, 0.189, i % 2 ? brass : '#8d6844', 8)
+      cup(k, -0.324 + i * 0.163, 1.903, 0.415, 0.057, 0.057, 0.189, i % 2 ? brass : '#8d6844')
   })
 }
 
@@ -132,21 +143,22 @@ function island(k: Kit) {
     k.tri(p, q, [x - 2 * dx, 0.973, 0.592], '#a9a2a1')
     k.tri(p, q, [x + dx, 0.842, 1.178], '#807c7c')
   }
-  k.box(0, 0.975, -0.249, 0.637, 0.011, 0.756, 'glass:#323238')
-  k.box(0, 0.978, 0.442, 0.42, 0.018, 0.426, 'metal:#a29482')
-  k.cyl(-0.177, 1.083, 0.881, 0.093, 0.071, 0.22, slate, 9)
+  horizontal(k, 0, 0.981, -0.249, 0.637, 0.756, 'glass:#323238')
+  horizontal(k, 0, 0.987, 0.442, 0.42, 0.426, 'metal:#a29482')
+  cup(k, -0.177, 1.083, 0.881, 0.093, 0.071, 0.22, slate)
   for (let i = -2; i <= 2; i++) {
-    const x = i * 0.088,
+    const x = i * 0.088 - 0.177,
       y = 1.55 - 0.062 * Math.abs(i)
-    k.rod(-0.177, 1.161, 0.881, x - 0.177, y, 0.868, 0.009, '#655c36', 4)
-    k.ball(x - 0.177, y, 0.868, 0.072, 0.116, 0.05, '#6c784c')
+    stroke(k, -0.177, 1.161, x, y, 0.868, 0.018, '#655c36')
+    for (const s of [-1, 1])
+      k.tri([x, y - 0.116, 0.868], [x + s * 0.072, y, 0.918], [x, y + 0.116, 0.864], '#6c784c')
   }
   k.cyl(0.11, 1.01, -1.261, 0.525, 0.525, 0.052, '#51392e', 18)
-  k.cyl(0.11, 0.493, -1.374, 0.066, 0.084, 0.984, '#342722', 8)
+  cup(k, 0.11, 0.493, -1.374, 0.066, 0.084, 0.984, '#342722', 8)
   for (const x of [-0.282, 0.492]) {
     for (const s of [-1, 1])
       for (const t of [-1, 1])
-        k.rod(x + s * 0.192, 0, -1.941 + t * 0.19, x + s * 0.141, 0.68, -1.941 + t * 0.141, 0.02, slate, 4)
+        k.box(x + s * 0.166, 0.34, -1.941 + t * 0.166, 0.04, 0.682, 0.04, slate, -t * 0.073, 0, s * 0.073)
     k.cyl(x, 0.702, -1.941, 0.249, 0.224, 0.079, '#d7bf9e', 12)
     k.box(x, 0.895, -2.138, 0.439, 0.321, 0.104, '#e2d2b8')
   }
@@ -157,10 +169,10 @@ function range(k: Kit) {
   for (const s of [-1, 1]) k.at(s * 1.04, 0, 0, 0, () => cabinets(k, 1.111, 2, chalk))
   k.box(0, 0.475, 0.324, 0.956, 0.863, 0.645, '#242025')
   for (const s of [-1, 1]) {
-    k.box(s * 0.229, 0.411, 0.651, 0.369, 0.295, 0.016, 'glass:#474348')
+    panel(k, s * 0.229, 0.411, 0.659, 0.369, 0.295, 'glass:#474348')
     k.box(s * 0.229, 0.624, 0.672, 0.389, 0.023, 0.047, 'metal:#bdb8ae')
   }
-  for (let i = -4; i <= 4; i++) k.rod(i * 0.096, 0.773, 0.648, i * 0.096, 0.773, 0.704, 0.033, '#bab1a3', 7)
+  for (let i = -4; i <= 4; i++) ellipse(k, i * 0.096, 0.773, 0.654, 0.033, 0.033, '#bab1a3', 8)
   k.box(0, 1.512, 0.124, 3.192, 0.026, 0.24, marble)
   k.box(0, 2.239, 0.209, 1.168, 1.447, 0.423, marble)
   k.box(1.231, 1.717, 0.078, 0.351, 0.39, 0.038, walnut)
@@ -168,18 +180,18 @@ function range(k: Kit) {
   k.box(0, 0.454, 1.867, 3.114, 0.908, 0.844, '#d8d3cc')
   k.box(0, 0.928, 1.875, 3.264, 0.048, 0.929, marble)
   for (const x of [-0.601, 0.601]) {
-    k.rod(x, 2.145, 1.867, x, 2.97, 1.867, 0.012, brass, 5)
-    k.ball(x, 2.072, 1.867, 0.131, 0.131, 0.131, '#f8d699')
+    panel(k, x, 2.555, 1.867, 0.024, 0.83, brass)
+    cup(k, x, 2.072, 1.867, 0.05, 0.148, 0.225, '#f8d699')
   }
   k.rod(0.513, 0.946, 2.138, 0.513, 1.308, 2.138, 0.019, brass)
   k.rod(0.513, 1.302, 2.138, 0.513, 1.302, 1.946, 0.019, brass)
   k.rod(0.513, 1.302, 1.946, 0.513, 1.212, 1.946, 0.019, brass)
   k.box(-2.477, 1.306, 0.288, 1.604, 2.612, 0.573, '#b99491')
   for (const x of [-2.805, -2.145]) {
-    k.box(x, 1.081, 0.583, 0.633, 0.821, 0.052, '#ede8df')
-    k.rod(x, 1.021, 0.609, x, 1.021, 0.665, 0.255, slate, 12)
-    k.rod(x, 1.021, 0.665, x, 1.021, 0.679, 0.203, 'glass:#262833', 12)
-    k.box(x, 2.034, 0.589, 0.636, 0.947, 0.051, '#bc9a98')
+    panel(k, x, 1.081, 0.603, 0.633, 0.821, '#ede8df')
+    ellipse(k, x, 1.021, 0.617, 0.255, 0.255, slate, 12)
+    ellipse(k, x, 1.021, 0.623, 0.203, 0.203, 'glass:#262833', 12)
+    panel(k, x, 2.034, 0.603, 0.636, 0.947, '#bc9a98', 1, 0.88)
   }
 }
 
@@ -195,10 +207,16 @@ export function harveyJones(k: Kit, bay: number) {
   k.box(bay - 0.059, 1.521, -0.339, 0.112, 2.913, 0.179, chalk)
   k.box(2.602, 1.527, -13.887, 4.928, 2.953, 0.107, '#65434b')
   k.at(0, 0.083, 0, 0, () => {
-    for (let i = 1; i < 8; i++) k.box(0.196 + i * 0.6, 2.882, -7.125, 0.012, 0.009, 13.508, '#bcafa1')
-    for (let i = 1; i <= 22; i++) k.box(2.588, 2.882, -0.218 - i * 0.6, 4.791, 0.009, 0.012, '#bcafa1')
+    // Recessed lights and joints are flush with the suspended ceiling.
+    for (let i = 1; i < 8; i++) horizontal(k, 0.196 + i * 0.6, 2.88, -7.125, 0.012, 13.508, '#bcafa1')
+    for (let i = 1; i <= 22; i++) horizontal(k, 2.588, 2.879, -0.218 - i * 0.6, 4.791, 0.012, '#bcafa1')
     for (const x of [1.097, 3.496])
-      for (let i = 0; i < 7; i++) k.cyl(x, 2.878, -1.118 - 1.8 * i, 0.073, 0.073, 0.021, '!#fff3d6', 8)
+      for (let i = 0; i < 7; i++)
+        face(
+          k,
+          disc(x, -1.118 - 1.8 * i, 0.073, 8).map(([u, z]): Point => [u, 2.868, z]),
+          '!#fff3d6'
+        )
     k.at(4.978, 0, -2.131, -Math.PI / 2, () => coffee(k))
     k.at(1.41, 0, -2.041, 0, () => island(k))
     k.at(4.978, 0, -7.295, -Math.PI / 2, () => range(k))
@@ -214,8 +232,8 @@ export function harveyJones(k: Kit, bay: number) {
     for (const x of [1.49, 3.57]) k.box(x, 0.354, -12.362, 0.086, 0.708, 0.883, slate)
     for (const [i, c] of [chalk, '#ccd0be', '#9b8a69', '#754555', '#434f4a', slate].entries()) {
       const x = 1.232 + i * 0.521
-      k.box(x, 1.789, -13.789, 0.482, 0.74, 0.066, c)
-      k.box(x, 1.53, -13.724, 0.152, 0.024, 0.069, brass)
+      panel(k, x, 1.789, -13.819, 0.482, 0.74, c, 1, 0.75)
+      panel(k, x, 1.53, -13.812, 0.152, 0.024, brass)
     }
   })
 }

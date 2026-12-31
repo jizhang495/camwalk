@@ -2,7 +2,9 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { length } from '../streetPlan'
 import { panel } from '../wallPanel'
-import { deck, flat, onSite } from './hillsVillas'
+import { pendant as shadeLamp } from './hillsShopRooms'
+import { deck, flat, onSite, soffit } from './hillsVillas'
+import { cup } from './shopProps'
 
 // The first edges run along the windows and their returns, with the floor
 // to the right. Line the remaining edges inwards, including the party wall.
@@ -28,34 +30,38 @@ export function cornerRoom(
 }
 
 export function pendant(k: Kit, x: number, z: number, ceiling: number, shade: string) {
-  const drop = ceiling - 2.25
-  k.box(x, ceiling - drop / 2, z, 0.016, drop, 0.016, '#322b26')
-  k.cyl(x, 2.16, z, 0.059, 0.188, 0.18, shade, 10)
-  k.cyl(x, 2.063, z, 0.17, 0.165, 0.018, 'light:#ffdda1', 10)
+  k.at(x, 0, z, 0, () => shadeLamp(k, ceiling, shade))
 }
 
 export function bottleRack(k: Kit, w: number, rows: number, timber: string) {
   const glass = ['#343b25', '#50312c', '#58462c', '#26352b']
-  const n = Math.floor(w / 0.21)
+  const n = Math.round(w / 0.39)
   const pitch = (w - 0.08) / n
   k.box(0, 0.36, 0, w, 0.72, 0.31, timber)
   const h = rows * 0.39
-  k.box(0, 0.72 + h / 2, -0.13, w, h, 0.05, '#382622')
+  panel(k, 0, 0.72 + h / 2, -0.105, w, h, '#382622')
   for (const side of [-1, 1]) k.box((side * (w - 0.036)) / 2, 0.72 + h / 2, 0, 0.036, h, 0.31, timber)
   for (let j = 0; j < rows; j++) {
     const y = 0.76 + j * 0.39
-    k.box(0, y - 0.02, 0, w - 0.072, 0.04, 0.31, timber)
+    // The case hides the ends of each shelf against its uprights.
+    const end = w / 2 - 0.036
+    flat(k, -end, end, y - 0.04, y, 0.155, timber)
+    soffit(k, -end, end, 0.155, -0.105, y, timber)
+    if (j) soffit(k, -end, end, -0.105, 0.155, y - 0.04, timber)
     for (let i = 0; i < n; i++) {
       const x = (i + 0.5 - n / 2) * pitch
       const colour = glass[(i + 2 * j) % 4]
       const size = 0.19 + ((2 * i + j) % 3) * 0.021
-      k.cyl(x, y + size / 2, 0.04, 0.05, 0.055, size, colour, 6)
-      k.cyl(x, y + size + 0.046, 0.04, 0.022, 0.026, 0.092, colour, 6)
-      panel(k, x, y + 0.097, 0.096, 0.077, 0.089, (i + j) % 3 ? '#f1e2bd' : '#c28961')
+      // Rotate the broad face of each prism towards its paper label.
+      k.at(x, y, 0.04, -Math.PI / 6, () => {
+        cup(k, 0, size / 2, 0, 0.058, 0.062, size, colour, 3)
+        cup(k, 0, size + 0.046, 0, 0.022, 0.026, 0.092, colour, 3)
+      })
+      panel(k, x, y + 0.097, 0.073, 0.077, 0.089, (i + j) % 3 ? '#f1e2bd' : '#c28961')
     }
   }
   k.box(0, h + 0.74, 0, w, 0.04, 0.32, timber)
-  k.box(0, h + 0.71, 0.14, w - 0.08, 0.018, 0.023, 'light:#ffe1a8')
+  soffit(k, 0.04 - w / 2, w / 2 - 0.04, 0.128, 0.152, h + 0.715, 'light:#ffe1a8')
 }
 
 export function booth(k: Kit, width: number, fabric: string) {

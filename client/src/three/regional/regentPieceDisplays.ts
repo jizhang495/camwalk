@@ -1,9 +1,10 @@
-import type { Vec2 } from '../../../geo'
-import { panel } from '../../blocks/botolphMasonry'
-import { bistro, counter, lining, shelves } from '../../blocks/displayJoinery'
-import { cornerRoom, pendant } from '../../blocks/petersfieldBars'
-import { booth, bottles, cocktail, roundedCounter, stool } from '../../blocks/regentBars'
-import type { Kit } from '../../kit'
+import type { Vec2 } from '../../geo'
+import { panel, stroke, type Point } from '../blocks/botolphMasonry'
+import { counter, lining } from '../blocks/displayJoinery'
+import { cornerRoom } from '../blocks/petersfieldBars'
+import { roundedCounter } from '../blocks/regentBars'
+import type { Kit } from '../kit'
+import { bead, bistro, cup, disc, shelves } from './shopProps'
 
 // East side of Regent Street. The display arrangements are estimates.
 const black = '#232427'
@@ -14,6 +15,30 @@ const oak = '#9d6941'
 const walnut = '#513022'
 const wine = '#883d36'
 const sides = [-1, 1]
+
+// Compact fittings shared by the kitchen islands and the dining rooms.
+function stool(k: Kit, x: number, z: number, h: number, seat: string) {
+  cup(k, x, 0.021, z, 0.134, 0.169, 0.042, black)
+  k.box(x, h / 2, z, 0.056, h - 0.036, 0.056, black)
+  cup(k, x, h - 0.033, z, 0.173, 0.155, 0.066, seat, 6)
+}
+
+function pendant(k: Kit, x: number, z: number, ceiling: number, shade: string) {
+  k.box(x, (ceiling + 2.02) / 2, z, 0.024, ceiling - 2.02, 0.024, black)
+  cup(k, x, 1.99, z, 0.06, 0.232, 0.16, shade, 8)
+  roundFace(k, x, 1.91, z, 0.232, 'light:#ffe7a7', true)
+}
+
+// Circular graphics on counters and the luminous undersides of shades.
+function roundFace(k: Kit, x: number, y: number, z: number, r: number, tint: string, down = false) {
+  const a: Point = [x + r, y, z]
+  const rim = (i: number): Point => [
+    x + r * Math.cos((i * Math.PI) / 4),
+    y,
+    z + (down ? r : -r) * Math.sin((i * Math.PI) / 4),
+  ]
+  for (let i = 1; i < 7; i++) k.tri(a, rim(i), rim(i + 1), tint)
+}
 
 // Tom Howley describes a grey Hartford with a curved quartz breakfast bar
 // in front, a darker Kavanagh, panelled doors and a Wolf range.
@@ -28,21 +53,21 @@ function cupboards(k: Kit, w: number, d: number, h: number, framed: boolean, col
   const units = Math.max(1, Math.round(w / 0.59))
   const pitch = (w - 0.06) / units
   k.box(0, 0.06, 0, w - 0.105, 0.12, d - 0.16, charcoal)
-  k.box(0, (h + 0.12) / 2, -0.03, w - 0.055, h - 0.12, d - 0.11, black)
+  k.box(0, (h + 0.12) / 2, -0.015, w - 0.055, h - 0.12, d - 0.08, black)
   for (let i = 0; i < units; i++) {
     const x = (i + 0.5 - units / 2) * pitch
-    k.box(x, (h + 0.12) / 2, d / 2 - 0.07, pitch - 0.011, h - 0.134, 0.036, colour)
+    panel(k, x, (h + 0.12) / 2, d / 2 - 0.051, pitch - 0.011, h - 0.134, colour)
     if (framed) {
-      k.box(
+      panel(
+        k,
         x,
         (h + 0.12) / 2,
-        d / 2 - 0.05,
+        d / 2 - 0.046,
         pitch - 0.123,
         h - 0.25,
-        0.009,
         colour === shaker ? '#848176' : '#363c42'
       )
-      k.box(x, h - 0.049, d / 2 - 0.031, 0.126, 0.017, 0.042, brass)
+      panel(k, x, h - 0.049, d / 2 - 0.04, 0.126, 0.017, brass)
     }
   }
 }
@@ -62,18 +87,10 @@ function kitchen(k: Kit, w: number, classic: boolean) {
   for (const s of sides)
     for (let j = 0; j < bays; j++) {
       const x = s * (w / 2 - (j + 0.5) * span)
-      k.box(
-        x,
-        h - upper / 2,
-        0.384 - d / 2,
-        span - 0.021,
-        upper - 0.023,
-        0.012,
-        classic ? '#515763' : '#4f4d4a'
-      )
+      panel(k, x, h - upper / 2, 0.383 - d / 2, span - 0.021, upper - 0.023, classic ? '#515763' : '#4f4d4a')
       if (classic) {
-        k.box(x, h - upper / 2, 0.394 - d / 2, span - 0.117, upper - 0.124, 0.009, tint)
-        k.box(x, 1.578, 0.398 - d / 2, 0.114, 0.013, 0.026, brass)
+        panel(k, x, h - upper / 2, 0.388 - d / 2, span - 0.117, upper - 0.124, tint)
+        panel(k, x, 1.578, 0.393 - d / 2, 0.114, 0.013, brass)
       }
     }
   if (classic) {
@@ -89,17 +106,17 @@ function cooktop(k: Kit, x: number, h: number, gas: boolean) {
   for (const s of sides)
     for (const t of sides) {
       const u = x + s * (gas ? 0.231 : 0.15)
-      k.cyl(u, h + 0.014, t * 0.116, 0.091, 0.091, 0.005, steel, 10)
-      k.cyl(u, h + 0.019, t * 0.116, gas ? 0.06 : 0.083, gas ? 0.06 : 0.083, gas ? 0.018 : 0.006, black, 10)
+      roundFace(k, u, h + 0.016, t * 0.116, 0.091, steel)
+      roundFace(k, u, h + (gas ? 0.024 : 0.02), t * 0.116, gas ? 0.06 : 0.083, black)
     }
 }
 
 function sink(k: Kit, x: number, h: number, tint: string) {
   k.box(x, h + 0.004, 0, 0.486, 0.008, 0.339, tint)
   k.box(x, h + 0.009, 0, 0.432, 0.004, 0.291, '#53595a')
-  k.cyl(x, h + 0.165, -0.2, 0.016, 0.016, 0.33, tint, 8)
+  k.box(x, h + 0.165, -0.2, 0.032, 0.33, 0.032, tint)
   k.box(x, h + 0.316, -0.117, 0.03, 0.03, 0.184, tint)
-  k.cyl(x, h + 0.286, -0.041, 0.016, 0.016, 0.064, tint, 8)
+  k.box(x, h + 0.286, -0.041, 0.032, 0.064, 0.032, tint)
 }
 
 function ovenTower(k: Kit, framed: boolean) {
@@ -113,8 +130,8 @@ function ovenTower(k: Kit, framed: boolean) {
 }
 
 function fruitBowl(k: Kit) {
-  k.cyl(0, 0.053, 0, 0.173, 0.079, 0.106, porcelain, 10)
-  for (const s of sides) k.ball(s * 0.062, 0.115, 0, 0.055, 0.053, 0.055, s < 0 ? '#d68830' : '#b6bf4a')
+  cup(k, 0, 0.053, 0, 0.173, 0.079, 0.106, porcelain, 8)
+  for (const s of sides) bead(k, s * 0.062, 0.115, 0, 0.055, 0.053, 0.055, s < 0 ? '#d68830' : '#b6bf4a')
 }
 
 function howley(k: Kit, turn: Vec2[]) {
@@ -123,7 +140,7 @@ function howley(k: Kit, turn: Vec2[]) {
   k.at(1.75, 0, -5.71, 0, () => {
     kitchen(k, 4.48, true)
     cooktop(k, 0, 0.914, true)
-    for (let i = -2; i <= 2; i++) k.cyl(i * 0.143, 0.78, 0.34, 0.029, 0.029, 0.018, wine, 8, Math.PI / 2)
+    for (let i = -2; i <= 2; i++) disc(k, i * 0.143, 0.78, 0.34, 0.029, wine)
   })
   k.at(7.99, 0, -2.31, -Math.PI / 2, () => ovenTower(k, true))
   k.at(6.52, 0, -5.65, 0, () => kitchen(k, 3.25, true))
@@ -167,22 +184,19 @@ function kutchenhaus(k: Kit) {
 // https://www.yell.com/biz/smart-service-ltd-cambridge-10761913/
 function phones(k: Kit) {
   const w = 1.74,
-    d = 0.26,
     h = 2.13
-  k.box(0, h / 2, -0.11, w, h, 0.04, porcelain)
-  const z = 0.063 - d / 2
-  const n = Math.min(8, Math.floor(w / 0.165))
+  k.box(0, h / 2, -0.066, w, h, 0.128, porcelain)
+  const n = 8
   const cases = ['#36343f', '#53838d', '#d9b89b', '#af4448', '#a3a2b9']
-  k.box(0, h - 0.154, z, w - 0.03, 0.161, 0.036, '#bc3535')
-  for (let i = -2; i <= 2; i++) k.box(i * 0.06, h - 0.154, z + 0.021, 0.048, 0.096, 0.008, porcelain)
+  panel(k, 0, h - 0.154, 0.002, w - 0.03, 0.161, '#bc3535')
+  for (let i = -2; i <= 2; i++) panel(k, i * 0.06, h - 0.154, 0.006, 0.048, 0.096, porcelain)
   for (let j = 0; j < 4; j++) {
     const y = 0.42 + ((h - 0.935) * j) / 3
-    k.box(0, y + 0.142, z, w - 0.066, 0.021, 0.048, steel)
+    k.box(0, y + 0.142, 0.019, w - 0.066, 0.021, 0.048, steel)
     for (let i = 0; i < n; i++) {
       const x = w * ((i + 0.5) / n - 0.5)
-      k.box(x, y, z + 0.034, 0.128, 0.261, 0.066, porcelain)
-      k.box(x, y - 0.019, z + 0.069, 0.089, 0.173, 0.012, cases[(j + 2 * i) % cases.length])
-      k.box(x - 0.022, y + 0.035, z + 0.077, 0.028, 0.046, 0.006, black)
+      panel(k, x, y - 0.019, 0.004, 0.089, 0.173, cases[(j + 2 * i) % cases.length])
+      panel(k, x - 0.022, y + 0.035, 0.009, 0.028, 0.046, black)
     }
   }
 }
@@ -239,23 +253,11 @@ function smartServices(k: Kit) {
 // passes and frame them with the strip of menu cards over the warming lights.
 function bowl(k: Kit, noodles: boolean) {
   const soup = noodles ? '#bc5d2f' : '#eee2bf'
-  k.cyl(0, 0.062, 0, 0.132, 0.066, 0.124, noodles ? black : porcelain, 10)
-  k.cyl(0, 0.125, 0, 0.116, 0.115, 0.008, soup, 10)
-  for (let i = 0; i < 5; i++) {
-    const angle = i * 1.257
-    k.box(
-      Math.sin(angle) * 0.054,
-      0.144,
-      Math.cos(angle) * 0.054,
-      0.051,
-      0.029,
-      0.071,
-      ['#995432', '#588748', '#ce632b', '#826437', '#f5db85'][i],
-      0,
-      angle
-    )
-  }
-  for (const s of sides) k.rod(0.05, 0.128, s * 0.01, 0.193, 0.259, s * 0.026, 0.006, oak, 4)
+  cup(k, 0, 0.062, 0, 0.132, 0.066, 0.124, noodles ? black : porcelain, 8)
+  roundFace(k, 0, 0.129, 0, 0.116, soup)
+  bead(k, -0.041, 0.132, 0, 0.048, 0.031, 0.063, '#588748')
+  bead(k, 0.021, 0.132, 0.037, 0.043, 0.026, 0.045, '#ce632b')
+  for (const s of sides) stroke(k, 0.05, 0.128, 0.193, 0.259, s * 0.018, 0.012, oak)
 }
 
 function kitchenPass(k: Kit, w: number, korean: boolean) {
@@ -271,16 +273,20 @@ function kitchenPass(k: Kit, w: number, korean: boolean) {
   for (let i = 0; i < n; i++) {
     const x = span * (i + 0.5 - n / 2)
     panel(k, x, 2.1, 0.28, span - 0.04, 0.4, korean ? '#384051' : '#672c22')
-    k.cyl(x - span * 0.236, 2.1, 0.29, 0.103, 0.103, 0.01, porcelain, 10, Math.PI / 2)
-    k.cyl(x - span * 0.236, 2.1, 0.301, 0.082, 0.082, 0.01, i % 2 ? '#c98946' : '#9b4d32', 10, Math.PI / 2)
+    disc(k, x - span * 0.236, 2.1, 0.29, 0.103, porcelain, 10)
+    disc(k, x - span * 0.236, 2.1, 0.301, 0.082, i % 2 ? '#c98946' : '#9b4d32', 10)
     for (const s of sides)
       panel(k, x + span * 0.18, 2.1 + s * 0.04, 0.29, span * (s > 0 ? 0.32 : 0.25), 0.023, porcelain)
   }
-  for (let i = 0; i < 4; i++) k.cyl(-w * 0.33, 1.034 + i * 0.052, 0, 0.141, 0.072, 0.128, black, 10)
+  for (let i = 0; i < 4; i++) cup(k, -w * 0.33, 1.034 + i * 0.052, 0, 0.141, 0.072, 0.128, black, 6)
   k.at(0.54, 0.97, 0, 0, () => bowl(k, !korean))
   if (!korean) {
     k.box(0, 0.986, 0, 0.51, 0.032, 0.36, oak)
-    for (let i = -3; i <= 3; i++) k.box(0, 1.011, i * 0.019, 0.413, 0.015, 0.018, '#f2d99a', 0, i * 0.062)
+    for (let i = -3; i <= 3; i++) {
+      const z = i * 0.019
+      k.tri([-0.206, 1.01, z], [0.206, 1.01, z + 0.016], [0.206, 1.01, z], '#f2d99a')
+      k.tri([-0.206, 1.01, z], [-0.206, 1.01, z + 0.016], [0.206, 1.01, z + 0.016], '#f2d99a')
+    }
   }
 }
 
@@ -293,7 +299,7 @@ function kims(k: Kit) {
   k.at(-1.55, 0, -3.7, 0, () => counter(k, 1.46, oak, porcelain))
   k.at(-3.5, 0, -3.7, 0, () => {
     k.box(0, 0.426, 0, 2.36, 0.852, 0.74, oak)
-    for (let i = -7; i <= 7; i++) k.box(i * 0.156, 0.43, 0.38, 0.104, 0.84, 0.034, '#cc9a64')
+    for (let i = -7; i <= 7; i++) panel(k, i * 0.156, 0.43, 0.38, 0.104, 0.84, '#cc9a64')
     k.box(0, 0.87, 0, 2.36, 0.036, 0.78, steel)
     for (const s of sides) k.box(s * 1.16, 1.11, 0.354, 0.031, 0.46, 0.04, black)
     panel(k, 0, 1.114, 0.354, 2.29, 0.456, 'plateGlass:#cee1d9')
@@ -317,6 +323,34 @@ function kims(k: Kit) {
   k.sign(2.51, 1.83, -6.176, 2.52, 0.61, 'KIM’S CAFÉ', '#384051', porcelain)
 }
 
+// One run of banquette upholstery per table, with a pair of stools opposite.
+function booth(k: Kit, w: number, d: number) {
+  k.box(0, 0.22, 0.235 - d / 2, w, 0.44, 0.47, walnut)
+  k.box(0, 0.457, 0.303 - d / 2, w, 0.09, 0.453, '#d4c6b1')
+  k.box(0, 0.74, 0.078 - d / 2, w, 0.565, 0.15, '#d4c6b1', -0.076)
+  k.box(0, 0.35, 0.1, 0.136, 0.7, 0.136, black)
+  k.box(0, 0.73, 0.1, w * 0.77, 0.06, 0.68, walnut)
+  for (const s of sides) stool(k, s * w * 0.239, d / 2 - 0.195, 0.459, wine)
+}
+
+function bottles(k: Kit, w: number) {
+  k.box(0, 1.16, -0.14, w, 2.32, 0.03, '#463e35')
+  k.box(0, 2.28, 0, w, 0.08, 0.29, walnut)
+  k.box(0, 2.229, 0.06, w, 0.022, 0.04, 'light:#ffdd99')
+  const shades = ['#5e3726', '#4c5c41', '#84432e', '#302f29']
+  for (let row = 0; row < 3; row++) {
+    const y = 1.868 - row * 0.422
+    k.box(0, y, 0, w, 0.032, 0.252, steel)
+    for (let j = 0; j < 6; j++) {
+      const x = w * ((j + 0.5) / 6 - 0.5)
+      const tint = shades[(row + j) % shades.length]
+      cup(k, x, y + 0.112, 0, 0.064, 0.064, 0.193, tint, 4)
+      panel(k, x, y + 0.25, 0, 0.037, 0.088, tint)
+      panel(k, x, y + 0.11, 0.065, 0.066, 0.082, (row + j) % 2 ? porcelain : '#c7a66c')
+    }
+  }
+}
+
 // Open bar below the wine blind. Keep a sightline from the entrance down
 // the side of the curved end to the pale seats at the back of the room.
 function deLuca(k: Kit) {
@@ -325,13 +359,19 @@ function deLuca(k: Kit) {
   k.at(-1.1, 0, -2.33, -Math.PI / 2, () => {
     roundedCounter(k, 3.49, 0.79, 1.071, walnut, wine)
     for (const x of [-1.1, -0.38, 0.34, 1.06]) stool(k, x, -0.727, 0.745, walnut)
-    k.at(1.024, 1.071, 0, 0, () => cocktail(k))
+    k.at(1.024, 1.071, 0, 0, () => {
+      cup(k, -0.204, 0.043, 0, 0.139, 0.068, 0.086, walnut, 6)
+      for (const s of sides) bead(k, -0.202 + s * 0.044, 0.104, 0, 0.046, 0.04, 0.039, '#e8c745')
+      cup(k, 0.104, 0.088, 0, 0.048, 0.037, 0.176, steel)
+      cup(k, 0.104, 0.199, 0, 0.026, 0.048, 0.046, steel)
+      cup(k, 0.236, 0.064, 0, 0.022, 0.033, 0.128, brass)
+    })
   })
   for (const z of [-0.97, -2.22, -3.47]) pendant(k, -1.1, z, 3.04, brass)
   for (const x of [-1.34, 1.07])
     k.at(x, 0, -5.45, 0, () => {
-      booth(k, 1.94, 1.7, 1.04, false)
-      for (const dx of [-0.28, 0.28]) k.cyl(dx, 0.776, 0.13, 0.125, 0.093, 0.032, porcelain, 12)
+      booth(k, 1.94, 1.7)
+      for (const dx of [-0.28, 0.28]) cup(k, dx, 0.776, 0.13, 0.125, 0.093, 0.032, porcelain, 6)
     })
   k.sign(0, 1.81, -6.46, 2.1, 0.48, 'DE LUCA', wine, porcelain, 0, { font: 'Georgia,serif' })
 }
@@ -344,12 +384,13 @@ function twoTreasure(k: Kit) {
   k.at(0.92, 0, -4.28, 0, () => counter(k, 1.36, charcoal, oak))
   for (const z of [-1.21, -3.31]) {
     k.at(-1.47, 0, z, Math.PI / 2, () => {
-      booth(k, 1.68, 1.78, 1.08, false)
+      booth(k, 1.68, 1.78)
       for (const dx of [-0.287, 0.287]) k.at(dx, 0.76, 0.1, 0, () => bowl(k, true))
     })
-    k.cyl(-1.39, 2.64, z, 0.012, 0.012, 0.56, black, 6)
-    k.cyl(-1.39, 2.14, z, 0.187, 0.187, 0.44, 'light:#ff9e61', 12)
-    for (const y of [1.93, 2.35]) k.cyl(-1.39, y, z, 0.191, 0.191, 0.033, black, 12)
+    k.box(-1.39, 2.64, z, 0.024, 0.56, 0.024, black)
+    cup(k, -1.39, 2.14, z, 0.187, 0.187, 0.44, 'light:#ff9e61', 8)
+    roundFace(k, -1.39, 1.92, z, 0.187, black, true)
+    cup(k, -1.39, 2.35, z, 0.191, 0.191, 0.033, black, 8)
   }
 }
 
