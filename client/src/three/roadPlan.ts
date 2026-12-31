@@ -73,6 +73,10 @@ export function roadWidth({ id, tags }: Feature) {
     case 'primary_link':
     case 'secondary_link':
       return 5
+    case 'tertiary_link':
+      // The one-lane slips from Coldhams Lane are vehicle roads. Allow
+      // a second lane on the two-way connection w673498519.
+      return tags.oneway === 'yes' ? 3.6 : 5.9
     case 'secondary':
       return 7
     case 'primary':
