@@ -75,6 +75,8 @@ function snug(k: Kit, seat: string) {
   pint(k, -0.197, 0.488)
 }
 
+export { bar as pubBar, snug as pubSnug }
+
 // CAMRA describes two bar rooms. Leave an opening in the screen opposite
 // the lantern. https://camra.org.uk/pubs/clarendon-arms-cambridge-131455
 export function clarendonBar(k: Kit, w: number) {
@@ -96,8 +98,15 @@ export function clarendonBar(k: Kit, w: number) {
   for (const [d, depth] of [
     [0.763, 1.48],
     [4.64, 2.35],
-  ])
+  ]) {
     k.box(5.7, 1.425, -d, 0.15, 2.85, depth, walnut)
+    // CAMRA records wooden slats in the 2026 refit. Their run along the screen is estimated.
+    const count = Math.round(depth / 0.105)
+    for (let i = 0; i < count; i++) {
+      const z = (depth * (i + 0.5)) / count - depth / 2 - d
+      k.box(5.7, 1.7, z, 0.184, 2.06, 0.073, i % 3 ? '#896044' : '#75513c')
+    }
+  }
   k.box(5.7, 2.57, -2.49, 0.15, 0.56, 2, walnut)
   for (const x of [1.86, 4.22, 7.42, 10.85]) pendant(k, x, -1.695, 2.85, green)
 }

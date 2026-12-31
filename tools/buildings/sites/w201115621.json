@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "verified",
+    "interior": "accessible",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "lastVerified": "2026-12-31",
+  "frontages": [
+    {
+      "name": "The Blue Ball Inn",
+      "address": "57 Broadway, Grantchester, Cambridgeshire CB3 9NQ",
+      "source": "https://camra.org.uk/pubs/blue-ball-inn-grantchester-131357",
+      "windows": "A canted bay to the left of the door and three lights to the right, with two tall sashes and the name on three lines above. The north gable faces the passage."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://camra.org.uk/pubs/blue-ball-inn-grantchester-131357",
+      "description": "The gallery includes the frontage and projecting sign from December 2023, the fireplace in January 2023 and views of both bars. CAMRA updated the entry on 27 December 2026 and reports that the sale in May brought few changes."
+    },
+    {
+      "url": "https://camra-phg.s3.eu-west-1.amazonaws.com/pub_guides/East%20Anglia.pdf#page=10",
+      "photographer": "Toby Joseph",
+      "description": "CAMRA’s East Anglia guide, page 10, shows the left bar with a fire, wooden floor and seating. The inventory records a quarter-circle counter, the left-hand ring game, a panelled bench in the smaller right room and the opening between them."
+    }
+  ],
+  "issues": [
+    "The map puts pub node n23719482 inside w201115621 and gives only a building outline for the latter. The address agrees with https://ratings.food.gov.uk/business/1948099. The mapped opening hours omit Tuesdays. CAMRA reports Tuesday opening under the new owners.",
+    "The imported hipped brick house had three upper windows and no interior. The slate gable, bay, paired upper sashes and stacked lettering now align closely with the January 2021 view and its 4× crop. The roof is less weathered and the fence appears higher. Exact sign painting, hanging plants and outdoor furniture may have changed.",
+    "The Environment Agency survey and mapped footprint differ in position. The pub follows the mapped party wall with number 55. The roof heights, service wing and rear openings are estimates. The foreground tree across Broadway is absent. Its measured crown centre falls over the edge of footway w154729482.",
+    "Both bars are modelled. Counter, game, hearth and seating positions are approximate. The front opening is widened slightly and the steps reduced to a low threshold for walking. The rear range and upstairs stay closed."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "assessment": {
+    "exterior": "verified",
+    "interior": "accessible",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "lastVerified": "2026-12-31",
+  "frontages": [
+    {
+      "name": "The Red Lion",
+      "address": "33 High Street, Grantchester, Cambridgeshire CB3 9NF",
+      "source": "https://www.redliongrantchester.co.uk/",
+      "windows": "The pub faces the lane off High Street. Three lower sashes lead from the timber porch towards the bar entrance and canted bay. A circular light and two sashes sit above the script lettering, flanked by dormers with iron balconies."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:The_Red_Lion_-_Grantchester_-_geograph.org.uk_-_7549766.jpg",
+      "photographer": "Anthony Parkes",
+      "date": "2023-07-19",
+      "description": "The projecting thatch, cut ridge, glazed porch doors, lettering, flower baskets and timber surround to the main entrance. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:The_Red_Lion_-_Grantchester_-_geograph.org.uk_-_7651644.jpg",
+      "photographer": "Anthony Parkes",
+      "date": "2023-11-14",
+      "description": "Reverse view of the bay, east wing, two chimney stacks and dark plinth. The baskets remain, with much sparser flowers than in July. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.redliongrantchester.co.uk/gallery",
+      "description": "The operator identifies the dining and seating areas, exterior and beer garden. Its current booking page confirms the pub name, address and fires."
+    }
+  ],
+  "issues": [
+    "The operator and the 1 October 2026 public register entry at https://ratings.food.gov.uk/business/1433511/red-lion-public-house-grantchester/online-ratings agree on 33 High Street. The village guide at https://grantchester.org.uk/activities/eating-drinking/ describes the thatched pub here and places the Green Man at number 59.",
+    "The imported building had a shallow hipped roof and continuous green shop windows with a furnished display. The 2023 views confirm the stepped thatched ranges and white front in the October 2022 photograph. The model uses the summer planting. The loose boards and baskets move seasonally.",
+    "The roof heights are estimated from the 2022 Environment Agency surface and terrain surveys. The ridge lines are offset by a few metres from the mapped outline. The walls follow the mapped lane. Rear openings and the service wing are approximate. The yard beside w951685517 uses estimated tree positions, low planters and illustrative parked cars.",
+    "The porch, dormers, balconies and lettering align closely in the matched lane view and its 4× crop. The ridge is more regular than in the photograph and the hedge and canopy are thinner. The reverse view confirms the bay and east wing, with different seasonal foliage.",
+    "CAMRA describes a timber counter, painted panelling and mixed flooring at https://pubs.cambridge-camra.org.uk/viewnode.php?id=1654. The public bar layout, furniture and colours are estimates. The room behind the glazed porch doors is visible but closed. The rear and upstairs remain private."
+  ]
+}
