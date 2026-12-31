@@ -28,6 +28,7 @@ export const barn: Range[] = [
   [-22.24, -9.538, -6.549, 0.126],
   [-41.595, -22.24, -8.701, 0.234],
   [-29.854, -23.408, -10.018, -8.701],
+  [-44.049, -41.595, -8.487, -0.472],
 ]
 export const north: Range = [26.761, 34.185, -75.041, -57.221]
 export const dove: Range = [28.642, 33.698, -81.528, -76.244]
@@ -82,14 +83,23 @@ export const laneWall = line(
 export const ivy = line([28.077, -5.25], [32.002, -5.902], [34.44, -7.506])
 export const meadow = line([38.4, -56.1], [38.64, -68.86], [38.877, -79.95], [38.34, -98.1])
 
+// Small private gardens along the returning east side. The service
+// roads stop short of both strips of pale gravel.
+export const barnScreen = [court.at(-40.191, 0.234), court.at(-40.191, 4.163)]
+export const lowRail = line([27.976, -82.983], [23.994, -82.983])
+export const tubs = line([27.571, -87.57], [27.58, -86.657], [25.965, -61.514], [25.945, -60.114])
+
 type Solid = NonNullable<PlacePlan['solids']>[number]
 
 export default {
-  bounds: [-742, 3323, -659, 3414],
+  bounds: [-742, 3323, -659, 3416],
   homes: [...ansteyGround.keys()],
   // Small tree against the timber gables in the 2025 court view.
   trees: [[...court.at(-22.872, 0.993), 8.76, 3.96, 'Betula']],
-  solids: pots.map((p, i): Solid => ['pot-' + i, boxAt(p, farm.yaw, 0.489, 0.489), 0.427]),
+  solids: [
+    ...pots.map((p, i): Solid => ['pot-' + i, boxAt(p, farm.yaw, 0.489, 0.489), 0.427]),
+    ...tubs.map((p, i): Solid => ['box-' + i, boxAt(p, farm.yaw, 0.441, 0.441), 0.389]),
+  ],
   walls: [
     ['garden', houseWall, 0.31, 1.59],
     ['wicket', wicket, 0.12, 1.45],
@@ -98,6 +108,8 @@ export default {
     ['right', gateRight, 0.127, 1.52],
     ['lane', laneWall, 0.31, 1.44],
     ['ivy', ivy, 0.81, 2.56],
+    ['boarded-screen', barnScreen, 0.132, 1.786],
+    ['post-rail', lowRail, 0.094, 0.834],
     ['meadow', meadow, 0.73, 1.28],
   ],
 } satisfies PlacePlan

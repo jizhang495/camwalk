@@ -19,6 +19,9 @@ import {
   laneWall,
   ivy,
   meadow,
+  tubs,
+  lowRail,
+  barnScreen,
 } from './plans/ansteyFarm'
 
 const stock = 'stock:#d5d5ca:#8f826e:0.549'
@@ -133,6 +136,101 @@ function drive(k: Kit) {
   thicket(k, ivy, 0.81, 2.56, { size: 0.487, sprays: 7 })
 }
 
+function returns(k: Kit) {
+  const p = farm.at
+  const gravel = 'looseGravel:#ceba9f'
+  const blocks = 'herringbone:#b1a18d'
+  pave(
+    k,
+    [
+      p(23.677, -96.838),
+      p(28.36, -96.838),
+      p(28.36, -83.117),
+      p(28.642, -81.528),
+      p(28.642, -76.244),
+      p(26.761, -75.041),
+      p(26.761, -57.221),
+      p(23.351, -57.221),
+    ],
+    0.026,
+    gravel,
+    gravelUV
+  )
+  pave(
+    k,
+    [p(23.516, -88.874), p(28.36, -88.874), p(28.36, -88.061), p(23.516, -88.061)],
+    0.041,
+    'flags:#ded9c8'
+  )
+  pave(
+    k,
+    [p(23.351, -62.657), p(26.761, -62.657), p(26.761, -61.981), p(23.351, -61.981)],
+    0.041,
+    'flags:#ded9c8'
+  )
+  // The paved throat stops either side of the mapped service drive.
+  pave(k, [p(21.096, -74.71), p(23.351, -74.71), p(23.351, -65.112), p(21.096, -65.112)], 0.019, blocks)
+  pave(
+    k,
+    [
+      p(18.467, -60.112),
+      p(23.351, -60.112),
+      p(23.351, -57.221),
+      court.at(-44.049, 1.493),
+      court.at(-40.191, 1.493),
+      barnScreen[1],
+      p(18.467, -51.784),
+    ],
+    0.019,
+    blocks
+  )
+  pave(
+    k,
+    [
+      p(23.351, -57.221),
+      p(26.761, -57.221),
+      p(26.761, -56.019),
+      court.at(-44.049, -0.472),
+      court.at(-44.049, 1.493),
+    ],
+    0.041,
+    'flags:#d9d3be'
+  )
+  pave(
+    k,
+    [
+      court.at(-44.049, 1.493),
+      court.at(-44.049, -0.472),
+      court.at(-41.595, -0.472),
+      court.at(-41.595, 0.234),
+      barnScreen[0],
+      court.at(-40.191, 1.493),
+    ],
+    0.041,
+    'flags:#d9d3be'
+  )
+  along(k, barnScreen, 1.5, (w) => {
+    for (const s of [-1, 1]) k.box((s * w) / 2, 0.859, 0, 0.076, 1.873, 0.132, 'weatheredOak:#958675')
+    for (let i = 0; i < 15; i++) k.box(0, 0.122 + i * 0.11, 0, w - 0.068, 0.071, 0.037, 'weatheredOak:#8d7d64')
+  })
+  along(k, lowRail, 1.412, (w) => {
+    for (const s of [-1, 1]) k.box((s * w) / 2, 0.354, 0, 0.061, 0.976, 0.094, 'weatheredOak:#c59462')
+    for (const y of [0.317, 0.701]) k.box(0, y, 0.031, w - 0.059, 0.069, 0.036, 'weatheredOak:#be955a')
+  })
+  for (const [i, [x, z]] of tubs.entries()) {
+    rigid(k, k.ground(x, z), () =>
+      k.at(x, 0, z, farm.yaw, () => {
+        k.box(0, 0.183, 0, 0.441, 0.412, 0.441, 'metal:#636462')
+        leafyShrub(k, [0, 0.351, 0], 0.429, 0.241, foliage(i < 2 ? '#577133' : '#737941'), {
+          seed: 117 + i,
+          cards: 42,
+          size: 0.125,
+        })
+      })
+    )
+  }
+}
+
 const inFrame = (frame: typeof farm, paint: (k: Kit) => void) => (k: Kit) =>
   k.at(frame.origin[0], 0, frame.origin[1], frame.yaw, () => paint(k))
 
@@ -149,6 +247,8 @@ export default {
     farmEdge(k)
     yield
     drive(k)
+    yield
+    returns(k)
     yield
     thicket(k, meadow, 0.73, 1.28, { rough: 0.071, size: 0.408, sprays: 6 })
   },

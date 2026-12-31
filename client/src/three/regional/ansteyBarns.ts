@@ -190,7 +190,65 @@ function rooflight(k: Kit, x: number, y: number, z: number, pitch: number, count
   }
 }
 
+// The small lean-to lies below the slatted gable, almost invisible
+// from the public drive. Its one door opens into a private residence.
+function leanTo(k: Kit) {
+  const [l, r, b, f] = barn[3]
+  const width = r - l,
+    d = f - b,
+    low = 2.879,
+    high = 6.071
+  k.box((l + r) / 2, 0.076, (b + f) / 2, width, 0.809, d, 'brick:#e4af8a')
+  k.box((l + r) / 2, (low + 0.478) / 2, (b + f) / 2, width, low - 0.478, d, boards)
+  for (const z of [b, f]) {
+    const gable: P3[] = [
+      [l, low, z],
+      [r, low, z],
+      [r, high, z],
+    ]
+    sheet(k, z === f ? gable : gable.reverse(), boards)
+  }
+  k.at(0, 0, f, 0, () => {
+    for (let y = 0.662; y < high - 0.115; y += 0.182) {
+      const a = l + width * Math.max(0, (y - low) / (high - low))
+      panel(k, (a + r) / 2, y, 0.009, r - a, 0.018, tar)
+    }
+    const x = r - 0.689
+    k.box(x, 1.193, 0.069, 1.021, 2.423, 0.087, tar)
+    k.box(x, 1.029, 0.129, 0.915, 2.038, 0.052, 'weatheredOak:#43392e')
+    panel(k, x, 2.214, 0.141, 0.88, 0.314, 'glass:#655e54')
+    k.box(x - 0.329, 1.048, 0.178, 0.131, 0.026, 0.051, '#948673')
+    k.box(x - 0.931, 0.974, 0.163, 0.544, 0.395, 0.295, 'metal:#818366')
+    k.sign(x - 0.912, 1.666, 0.031, 0.186, 0.202, '8', 'transparent', '#eae7dc', 0, { border: false })
+  })
+  k.at(l, 0, (b + f) / 2, -Math.PI / 2, () => {
+    for (let y = 0.662; y < low; y += 0.182) panel(k, 0, y, 0.009, d, 0.018, tar)
+    panel(k, d / 2 - 1.074, 1.416, 0.019, 0.874, 1.699, tar)
+    k.box(d / 2 - 1.074, 2.282, 0.042, 0.959, 0.063, 0.084, black)
+  })
+  const slope = (high - low) / width
+  k.at(l, 0, (b + f) / 2, -Math.PI / 2, () => {
+    const over = 0.124,
+      w = d / 2 + 0.092,
+      y = low - slope * over
+    sheet(
+      k,
+      [
+        [-w, y, over],
+        [w, y, over],
+        [w, high, -width],
+        [-w, high, -width],
+      ],
+      'pantile:#ffb079'
+    )
+    k.rod(-w, y, over, w, y, over, 0.068, black, 6)
+    for (const x of [-2.083, -0.968]) rooflight(k, x, low + 0.678 * slope, -0.678, Math.atan(slope))
+    k.cyl(2.435, low + slope * 1.235 + 0.341, -1.235, 0.069, 0.069, 0.983, black, 7)
+  })
+}
+
 export function longBarn(k: Kit) {
+  leanTo(k)
   const [a, b, c, d] = barn[0]
   k.at((a + b) / 2, 0, (c + d) / 2, 0, () => {
     const w = (b - a) / 2,
@@ -221,8 +279,8 @@ export function longBarn(k: Kit) {
     k.cyl(4.811, 11.207, 1.496, 0.179, 0.179, 0.065, black, 7)
     k.at(0, 0, h, 0, () => {
       glazed(k, 2.476, 0.069, 4.29, 4.547, { ...joinery, lights: 4, transom: 0.536 })
-      for (const x of [-7.261, -2.42, 7.261]) {
-        glazed(k, x, 3.329, 1.058, 1.215, joinery)
+      for (const x of [-7.261, -3.782, -0.843, 7.261]) {
+        glazed(k, x, 3.231, 1.196, 1.323, { ...joinery, glass: 'glass:#607581' })
         glazed(k, x, 0.927, 1.134, 1.381, joinery)
       }
       for (const x of [-8.843, 5.902]) k.cyl(x, 2.905, 0.129, 0.052, 0.052, 5.926, black, 6)
@@ -292,20 +350,50 @@ function fieldBarn(k: Kit, [a, b, c, d]: Range, pale: boolean) {
     k.at(0, 0, -depth, Math.PI, () => {
       const bays = pale ? 5 : 6,
         gap = (2 * width) / bays
-      if (pale) {
-        panel(k, 0, rear / 2 + 0.094, 0.009, 2 * width, rear - 0.188, 'weatheredOak:#aa805c')
-        for (let x = 0.123 - width; x < width; x += 0.123)
-          panel(k, x, rear / 2 + 0.094, 0.015, 0.014, rear - 0.188, '#73563e')
-      }
+      // The final two bays of the north range have the same pale
+      // vertical lining as the range south of the dovecote.
+      const start = pale ? -width : width - 2 * gap
+      panel(
+        k,
+        (start + width) / 2,
+        rear / 2 + 0.094,
+        0.009,
+        width - start,
+        rear - 0.188,
+        'weatheredOak:#b48b66'
+      )
+      for (let x = start + 0.123; x < width; x += 0.123)
+        panel(k, x, rear / 2 + 0.094, 0.015, 0.014, rear - 0.188, '#73563e')
       for (let i = 0; i < bays; i++) {
         const x = gap * (i - (bays - 1) / 2)
-        k.at(x, 0, 0.026, 0, () =>
-          glazed(k, 0, 0.083, pale && i ? 0.893 : 1.742, rear - 0.447, { ...joinery, transom: 0.564 })
-        )
-        if (!i) continue
-        k.box(x - gap / 2, rear / 2, 0.077, 0.132, rear, 0.153, boards)
-        for (const s of [-1, 1])
-          k.rod(x - gap / 2, rear - 0.91, 0.082, x - gap / 2 + s * 0.628, rear - 0.173, 0.081, 0.069, boards, 4)
+        const bottom = pale && i === 4 ? 2.419 : 0.083
+        const end = !pale && i === bays - 1
+        const fanlight = !pale && i === bays - 2
+        const paneWidth = end ? 0.642 : pale && i ? 0.893 : 1.742
+        k.at(x, 0, 0.026, 0, () => {
+          glazed(k, end ? -0.901 : fanlight ? -0.532 : 0, bottom, paneWidth, rear - bottom - 0.328, {
+            frame: '#838886',
+            sill: tar,
+            glass: 'glass:#576674',
+            lights: paneWidth < 1 ? 1 : 2,
+            transom: bottom > 1 ? 0 : 0.564,
+          })
+          if (fanlight) glazed(k, 0.804, 2.749, 1.096, 0.994, { ...joinery, lights: 2 })
+          if (pale && i === 2) panel(k, 0, 1.128, 0.045, 0.873, 0.063, '#838886')
+        })
+      }
+      for (let i = 1; i <= bays; i++) {
+        const x = -width + i * gap - (i === bays ? 0.118 : 0)
+        k.box(x, rear / 2, 0.119, 0.132, rear, 0.181, boards)
+        k.box(x, 0.214, 0.131, 0.288, 0.539, 0.329, 'honedStone:#d6ba83')
+        for (const s of i === bays ? [-1] : [-1, 1])
+          k.rod(x, rear - 0.91, 0.082, x + s * 0.628, rear - 0.173, 0.081, 0.069, boards, 4)
+      }
+      if (pale) {
+        const pipe = gap * 1.392
+        k.box(gap * 1.234, 1.117, 0.158, 0.253, 0.431, 0.266, 'metal:#7d835d')
+        k.box(gap * 1.234, 1.224, 0.298, 0.244, 0.038, 0.035, tar)
+        k.cyl(pipe, rear / 2, 0.128, 0.046, 0.046, rear, 'metal:#aaaead', 7)
       }
     })
   })
