@@ -47,6 +47,22 @@ test('both lanes ease over the low Grange Road bridge lips', () => {
   }
 })
 
+test('Barton Road traffic passes the parked row outside the Red Bull in both directions', () => {
+  const { north, south } = trafficRoutes()
+  const p = new Vector3()
+  const q = new Vector3()
+  for (const path of [north, south]) {
+    const other = path === north ? south : north
+    const byPub = path.nearest(-606, 821)
+    for (let i = -60; i <= 60; i++) {
+      path.sample(byPub + i / 2, p)
+      assert.ok(streetClear(p.x, p.z, 1.05), 'Body crosses parked car at ' + [p.x, p.z])
+      other.sample(other.nearest(p.x, p.z), q)
+      assert.ok(p.distanceTo(q) > 2.25)
+    }
+  }
+})
+
 test('cars yield on both sides of an occupied crossing and move off again', () => {
   const { vehicles, advance } = trafficMotion()
   const crossing = { x: -379.82, z: 83.85 }

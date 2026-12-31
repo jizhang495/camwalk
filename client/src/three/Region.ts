@@ -176,6 +176,8 @@ function ribbon(k: Kit, { f, index, rail, start }: Span) {
       // The kerb island at Old Field has tapered lines instead of centre dashes.
       const at = start + s * d
       if (f.id === oldFieldPaint.road && at >= oldFieldPaint.from && at < oldFieldPaint.to) return
+      // The parked row opposite Clare Road and the approach to its crossing.
+      if (f.id === 'w44960951' && ((index === 3 && s * d > d - 18) || (index === 4 && s * d < 87))) return
       band(-0.055, 0.055, y + 0.006, 'marking:#d9d7c7', s, t)
     })
   }

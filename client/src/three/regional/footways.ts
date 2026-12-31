@@ -30,6 +30,12 @@ const extra: Record<string, number[][]> = gaps
 // Both footways stay low up to the end of each curve, or the square corner would stand above the road.
 // In decimetres too, on the left and right of the way.
 const rounded: Record<string, [number[], number[]] | undefined> = {
+  // Barton Road. Level entrance to Newnham College sports ground
+  // w3997853, then the signal crossing n11420016212 on both sides.
+  w44960951: [
+    [2380, 2420, 3070, 3103],
+    [3070, 3103],
+  ],
   // Walton Way crosses the first span of Milne between mapped vertices.
   // Lower both walks across its asphalt mouth up to the rounded return.
   w777140734: [
@@ -149,6 +155,10 @@ export function raisedFootway(
   emit?: Top
 ) {
   if (f.id === 'w947874751') return true
+  // Both inner edges at Fen Ditton wrap the memorial island. Its
+  // continuous apron replaces the overlapping strips over the grass.
+  if (side === 1 && ((f.id === 'w3702267' && index === 3) || (f.id === 'w1210612453' && index === 0)))
+    return true
   const profile = profiles.get(f)
   if (!profile || f.tags.sidewalk === (side < 0 ? 'right' : 'left') || onHillsApproach(f, index)) return false
   const { stations } = profile

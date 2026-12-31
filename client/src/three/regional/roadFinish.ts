@@ -21,6 +21,8 @@ export function walkFinish(id: string, segment: number, side: number, corner = f
 export function roadFinish({ id, tags }: Pick<Feature, 'id' | 'tags'>, rail = false, index = 0): string {
   if (rail) return stationTracks.has(id) ? 'aggregate:#816854' : 'asphalt:#a79584'
   if (hillsGuideway.has(id)) return 'aggregate:#abaaa0'
+  // Cool grey tarmac in front of the Red Bull, Geograph 7846398.
+  if (id === 'w44960951' && (index === 3 || index === 4)) return 'asphalt:#a6acb1'
   if (id === 'w1416242908' && (index === 3 || index === 4)) return walkFinish('w49062879', 1, -1)
   // Brooklands Avenue. One asphalt path along the meadow past the fork.
   if (id === 'w87281292' && index <= 3) return walkFinish('w3997799', 2, -1)
