@@ -1,0 +1,30 @@
+{
+  "frontages": [
+    {
+      "name": "Former Rupert Brooke Museum",
+      "address": "The Orchard, Mill Way, Grantchester",
+      "source": "https://www.beautifulenglandphotos.uk/grantchester-cambridgeshire/",
+      "windows": "Alison Avery’s earlier photographs show a low timber hut with dark horizontal boarding, paired green casements and projecting lanterns. The present state of the joinery is unconfirmed."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://mapping-museums.bbk.ac.uk/wp-content/uploads/2025/11/Closed-museums-and-their-collections-2000-25_a-summary-of-the-data-FINAL-1.pdf#page=49",
+      "description": "The 2025 Mapping Museums report records the Rupert Brooke Museum closure in 2013. The map source also marks the museum use as disused."
+    },
+    {
+      "url": "https://www.theorchardteagarden.co.uk/",
+      "description": "The venue describes a Rupert Brooke Room for tea in the main complex. This is separate from the former museum."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The hut follows the mapped footprint. The Environment Agency TL4055 surface returns here do not align closely enough to recover the roof profile. Eaves, pitch, window positions and secondary elevations are estimates.",
+    "The older museum sign and displays are omitted. No current public access or replacement use was established, so the door stays closed and arrival remains at the tea garden."
+  ]
+}

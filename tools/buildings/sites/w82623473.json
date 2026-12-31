@@ -1,0 +1,51 @@
+{
+  "frontages": [
+    {
+      "name": "The Orchard Tea Garden",
+      "address": "47 Mill Way, Grantchester CB3 9ND",
+      "source": "https://www.theorchardteagarden.co.uk/",
+      "windows": "The operator identifies the heated Rupert Brooke Room and Pavilion, outdoor tables and deckchairs among the fruit trees."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.inclume.co.uk/creations/orchard-tea-garden-grantchester",
+      "description": "Inclume’s refurbishment photographs show dark horizontal boards, green glazed doors and a dining room with dark studs, white panels, roof lights, hanging lamps, pale linen, cushions and timber furniture. The photographs are undated."
+    },
+    {
+      "url": "https://www.theorchardteagarden.co.uk/wp-content/uploads/2022/11/OTG-Rupert-Brooke.jpg",
+      "description": "Operator image in the November 2022 gallery directory. Dark boards, red sheet roofing and the sheltered return. The upload path does not establish the capture date."
+    },
+    {
+      "url": "https://www.theorchardteagarden.co.uk/wp-content/uploads/2022/12/OTG-Gallery-19.jpg",
+      "description": "The venue gallery shows garden-side trellis and planting beside the timber buildings."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7495218",
+      "photographer": "Mark Percy",
+      "date": "2023-05-23",
+      "description": "Green canvas deckchairs on pale wooden trestles, upright folding chairs, dark square tables and trays on the lawn."
+    },
+    {
+      "url": "https://grantchester.org.uk/activities/eating-drinking/",
+      "description": "Grantchester’s village guide also describes the heated pavilion and outdoor seating."
+    },
+    {
+      "url": "https://www.accessable.co.uk/cambridgeshire/cambridgeshire-county-council/access-guides/the-orchard-tea-garden",
+      "description": "The August 2022 survey photographs show loose chippings, opposing parked rows, an entrance board, two signed Blue Badge spaces without road markings and an open pedestrian gap between bollards. The servery exit is distinct from the garden entrance."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "issues": [
+    "The imported gravel walk and building corners matched the lawn views well. The initial tall brick elevations, sash windows and bare lawn missed the low timber tea rooms, red roofs and orchard seating.",
+    "The May 2007 and October 2011 views establish the building and path alignments. The newer venue, architect and 2023 seating photographs guide the finishes and furnishings. Tables, individual trees, signs and seasonal planting are estimates.",
+    "The 1 m Environment Agency TL4055 last returns help distinguish the higher northern wing. Roof junctions, rear elevations and openings away from the lawn are approximate.",
+    "The game opens the central leaves into one furnished seating room. Dimensions, partition, framed portraits and furniture layout are inferred. The hatch, service areas and exit-only door remain closed.",
+    "The original drive crossed bare grass between the two buildings. The gravel apron follows w179425602. The machine position, signs, cycle stands and sample vehicles are estimates. The model leaves the drive, footway and approach to the former museum clear."
+  ]
+}
