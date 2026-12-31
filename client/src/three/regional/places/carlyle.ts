@@ -27,8 +27,8 @@ import {
 import { panel, sheet, type Point } from '../homeFinish'
 import { parkedCar } from '../parking'
 import type { Place } from '../placePainters'
-import { gardenWall, pave, shrub } from '../placeParts'
-import { cars, forecourt, office, spurs, yaw } from './plans/carlyle'
+import { along, gardenWall, hedge, lampColumn, pave, shrub } from '../placeParts'
+import { cars, forecourt, gate, lowWall, office, spurs, works, yaw } from './plans/carlyle'
 
 // Grasmere Gardens, Holland Cottages and the ground round the offices.
 //
@@ -407,13 +407,69 @@ function cottages(k: Kit, site: Feature) {
   pitched(k, [a, b, r, s], [high, crest], slate, { wall: pale })
 }
 
+// The Carlyle Road office wing and its two pairs of cross-braced gates.
+// Stephen Craven, 27 April 2024, https://www.geograph.org.uk/photo/7785754.
+function* parkingGates(k: Kit) {
+  const brick = 'brick:#a8816b:#725e4b:0.86',
+    coping = 'brick:#c5a57f',
+    bars = 'enamel:#deddd3'
+  gardenWall(k, lowWall, 0.44, brick, coping)
+  for (let i = 1; i < works.length; i++) {
+    const line = [works[i - 1], works[i]],
+      pair = i === 3 || i === 6
+    if (!pair) gardenWall(k, line, 0.4, brick, coping)
+    along(k, line, pair ? Infinity : 3, (w) => {
+      const n = Math.round(w / 0.165),
+        base = pair ? 0.08 : 0.43
+      for (let j = 0; j < n; j++)
+        k.box(((j + 0.5) / n - 0.5) * w, (2.34 + base) / 2, 0, 0.021, 2.34 - base, 0.025, bars)
+      k.box(0, 2, 0, w, 0.19, 0.088, bars)
+      k.box(0, base + 0.17, 0, w, pair ? 0.19 : 0.065, 0.088, bars)
+      if (pair)
+        for (const sign of [-1, 1]) {
+          k.box((w / 2) * sign, 1.2, 0, 0.105, 2.5, 0.113, '#312f2c')
+          for (const slope of [-1, 1])
+            k.box(
+              (w / 4) * sign,
+              1.12,
+              0.045,
+              Math.hypot(w / 2, 1.6),
+              0.068,
+              0.04,
+              bars,
+              0,
+              0,
+              slope * Math.atan2(1.6, w / 2)
+            )
+        }
+    })
+    yield
+  }
+  terrain(k, () => {
+    for (const [x, z] of works.slice(2, 5)) k.box(x, 1.26, z, 0.4, 2.66, 0.4, brick, 0, yaw)
+  })
+  lampColumn(k, ...office(-9.88, 12.85), yaw - Math.PI / 2, 5.86)
+  // The far end is overgrown up to the gate pier, below the birch.
+  hedge(k, [office(-9.1, 22.25), office(-9.1, 40)], 2.32, 0.8, '#416036')
+  for (const [v, size] of [
+    [24.5, 2.18],
+    [27.6, 2.68],
+    [30.8, 2.36],
+  ]) {
+    shrub(k, ...office(-8.48, v), size, '#547333')
+    yield
+  }
+}
+
 function* grounds(k: Kit) {
   // Tarmac round both offices and in the car park behind them. It runs on under the walls.
   pave(
     k,
     [
       [212.4, -1034.4],
-      [253.4, -1052.3],
+      [230.5, -1039.7],
+      [257.8, -1050.75],
+      [255.15, -1057.5],
       [252.4, -1066],
       [238.6, -1084.6],
       [262.6, -1105.7],
@@ -426,7 +482,8 @@ function* grounds(k: Kit) {
       [160.2, -1122],
       [138.4, -1101.9],
       [141.6, -1103],
-      [180, -1069.6],
+      office(-9.9, 48),
+      office(-10.27, 1),
     ],
     -0.028,
     'asphalt:#a3a19c'
@@ -479,8 +536,20 @@ function* grounds(k: Kit) {
     parkedCar(k, { centre: office(u, v), yaw, paint, scale: 1, height: 1 })
     yield
   }
-  gardenWall(k, forecourt, 0.6, 'stock:#c9b48f', 'stone:#c9c0b0', 0.22)
+  // Chesterton Road, 5 October 2017, https://www.geograph.org.uk/photo/5562446.
+  // A brick wall with an open rectangular steel gate at the service lane.
+  gardenWall(k, forecourt, 0.59, 'brick:#bf9180:#806c5e:0.75', 'brick:#ba9c88', 0.22)
+  along(k, gate, Infinity, (size) => {
+    const iron = 'enamel:#282a2b'
+    for (let i = 0; i <= 6; i++) {
+      const outer = i === 0 || i === 6,
+        side = outer ? 0.086 : 0.03
+      k.box((i / 6 - 0.5) * size, 0.47, 0, side, outer ? 1.07 : 0.85, side, iron)
+    }
+    for (const y of [0.07, 0.46, 0.9]) k.box(0, y, 0, size, 0.041, 0.045, iron)
+  })
   yield
+  yield* parkingGates(k)
   // Shrubs in the gardens below the balcony.
   for (const [x, z, size] of [
     [163.5, -1141.5, 1.1],
