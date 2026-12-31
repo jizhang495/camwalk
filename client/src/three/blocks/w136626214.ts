@@ -1,7 +1,9 @@
 import type { Kit } from '../kit'
 import { cornerRoom } from '../regional/hillsDisplay'
 import { onSite } from '../regional/hillsVillas'
+import { pave } from '../regional/placeParts'
 import { lattice, downpipe } from '../regional/regentShopParts'
+import { offset } from '../regional/yardPlan'
 import { opening, panel } from './botolphMasonry'
 import { counter, lining, shelves } from './displayJoinery'
 import type { BuildingDetail } from './types'
@@ -21,7 +23,10 @@ function door(k: Kit, x: number, tint: string) {
   lattice(k, opening(x, 1.13, 0.08, 2.27, 0.12), 1, 1, tint, pane)
   k.box(x, 0.167, -0.093, 1.07, 0.181, 0.054, tint)
   k.box(x + 0.48, 1.046, -0.013, 0.031, 0.387, 0.049, metal)
-  k.box(x, 0.028, -0.016, 1.171, 0.097, 0.318, 'stone:#aba598')
+  k.box(x, -0.067, 0.066, 1.171, 0.287, 0.482, 'stone:#aba598')
+  k.box(x, 1.034, 0.012, 1.045, 0.055, 0.047, tint)
+  panel(k, x, 1.536, -0.114, 0.219, 0.284, '#eadfc3')
+  for (const y of [1.488, 1.562, 1.609]) panel(k, x, y, -0.112, 0.177, 0.016, ink)
 }
 
 // Newspaper and offer cards fill the lower half of the corner window.
@@ -84,7 +89,7 @@ function grocery(k: Kit) {
   k.box(4.207, 2.796, 0.019, 8.365, 0.69, 0.262, green)
   k.box(4.207, 2.482, 0.156, 8.372, 0.088, 0.039, yellow)
   k.box(4.207, 3.153, 0.059, 8.375, 0.062, 0.377, '#535454')
-  k.sign(4.31, 2.817, 0.153, 4.13, 0.46, 'VICTORIA STORES', green, pale, 0, {
+  k.sign(4.31, 2.817, 0.153, 4.13, 0.46, 'VICTORIA STORES', 'transparent', pale, 0, {
     height: 0.692,
     weight: 650,
     border: false,
@@ -110,7 +115,7 @@ function studio(k: Kit) {
   for (const x of [8.463, 9.749, 12.584]) k.box(x, 1.222, 0.012, 0.195, 2.634, 0.2, pale)
   k.box(10.548, 2.792, 0.047, 4.337, 0.722, 0.217, pale)
   k.box(10.548, 3.158, 0.069, 4.346, 0.071, 0.304, '#a79f98')
-  k.sign(10.548, 2.831, 0.161, 3.858, 0.385, 'Victoria Road Tattoo', pale, ink, 0, {
+  k.sign(10.548, 2.831, 0.161, 3.858, 0.385, 'Victoria Road Tattoo', 'transparent', ink, 0, {
     height: 0.727,
     font: 'Georgia, serif',
     border: false,
@@ -135,6 +140,11 @@ const stores: BuildingDetail = {
   view: [-128.737, -1301.49, -130.76, -1288.85, 3.87],
   extra(k, b) {
     const [a, corner, c] = b.points
+    if (k.scope === 'district') {
+      // The 2014 view shows an uninterrupted hard apron to both doors.
+      const front = [corner, c]
+      pave(k, [corner, c, offset(front, 12.84, 4.2), offset(front, -0.24, 4.2)], -0.032, 'flags:#aaa396')
+    }
     onSite(k, corner, c, () => {
       grocery(k)
       studio(k)
