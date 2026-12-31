@@ -1,0 +1,27 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Grayling Close garages, Chesterton",
+      "source": "https://www.geograph.org.uk/photo/7391804",
+      "windows": "Narrow brick piers separate horizontal metal leaves. Short glazing panels alternate with solid infill above the doors."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7391804",
+      "photographer": "John Sutton",
+      "date": "2023-01-28",
+      "description": "From the turning end of Grayling Close. The seven homes on the left have shallow roofs, broad white casements and short front gardens behind an asphalt footway. The garage bank has a broad apron. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "Keep the low roof and varied garage doors. The baseline had a raised flag pavement and grass across the approaches. The photograph shows a continuous hardstanding out to the lane with a high boarded fence at its far end.",
+    "The garage count and approximate widths follow the visible divisions and 35 metre mapped frontage. Door colours and the exact pattern of glazed heads are less certain at the far end. No garage interiors are modelled."
+  ]
+}

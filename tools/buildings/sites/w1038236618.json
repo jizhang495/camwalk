@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Grayling Close terrace, Chesterton",
+      "source": "https://www.geograph.org.uk/photo/7391804",
+      "windows": "Short grouped casements over the entrance and a deeper two-light window over the garden. A flat hood extends across a narrow store and front door."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7391804",
+      "photographer": "John Sutton",
+      "date": "2023-01-28",
+      "description": "From the turning end of Grayling Close. The seven homes on the left have shallow roofs, broad white casements and short front gardens behind an asphalt footway. The garage bank has a broad apron. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/17744355/",
+      "description": "Bush & Co, undated exterior on Grayling Close. Buff brickwork, short and tall upper windows, flat canopy over a narrow store and recessed entrance. This establishes the house type. The exact property in the photograph is unconfirmed."
+    }
+  ],
+  "issues": [
+    "The one-storey brick model followed the levels tag. The photograph and the Environment Agency composite both show two storeys and a shared shallow roof. Keep the brick frontage, separate closed door and position of the party walls.",
+    "At the High Street end, the gable and short garden are partly screened. The exact order of the store doors, planting, bins and window replacements is estimated. No private interiors."
+  ]
+}

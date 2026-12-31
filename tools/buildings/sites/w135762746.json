@@ -1,0 +1,27 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Detached house, Grayling Close, Chesterton",
+      "source": "https://www.geograph.org.uk/photo/7391804",
+      "windows": "Two short upper casements, one wider, below a pale verge and a plain gable facing the garage apron."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7391804",
+      "photographer": "John Sutton",
+      "date": "2023-01-28",
+      "description": "From the turning end of Grayling Close. The seven homes on the left have shallow roofs, broad white casements and short front gardens behind an asphalt footway. The garage bank has a broad apron. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The generic red brick hipped house had two storeys and a similar width. The 2023 photograph shows a buff brick gable and white casements above a close-boarded screen. The Environment Agency surface confirms a ridge just below seven metres.",
+    "The photograph does not show the entrance wall or the lower part of the gable clearly. Ground-floor openings, door position and materials are estimates. The door and screen stay closed."
+  ]
+}
