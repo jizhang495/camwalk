@@ -66,6 +66,8 @@ type Range = {
   plaster?: string
   crown?: string
   court?: string
+  // A raised opening in the outer wall can continue through to the garden.
+  courtFaces?: Record<number, ApartmentFace>
 }
 
 export function apartments({
@@ -79,6 +81,7 @@ export function apartments({
   plaster = 'plaster:#ecebe4',
   crown,
   court = 'fwfw',
+  courtFaces,
 }: Range) {
   return (k: Kit, site: Feature) => {
     const step = height / floors
@@ -97,7 +100,7 @@ export function apartments({
           const { w } = face
           const repeat = inside ? court : 'wf'
           const n = w < 2.6 ? 0 : Math.max(1, Math.round(w / 3.6))
-          const elevation = inside ? undefined : faces[edge]
+          const elevation = inside ? courtFaces?.[edge] : faces[edge]
           if (typeof elevation === 'function') return elevation(k, face, base)
           const divided = typeof elevation === 'object'
           if (divided) elevation.above(k, face, step)

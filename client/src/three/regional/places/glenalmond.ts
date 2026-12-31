@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../../geo'
 import type { Place } from '../placePainters'
-import { pave } from '../placeParts'
+import { hedge, pave } from '../placeParts'
+import { magentaCourt, magentaFront, orchidTower, orchidWest } from '../glenalmondAvenue'
 import { apartments } from '../glenalmondParts'
 import {
   cyanEnd,
@@ -69,7 +70,7 @@ const indigo = apartments({
 // https://homes.bidwells.co.uk/properties/glenalmond-avenue-cambridge-cb2-8db5/rps_bid-CAL140036/
 // Keep the two entrance bays, heads and shared foundation. Put the cuts
 // between existing windows. Their continuation to the rear is estimated.
-const orchid = { accents: warm, crown: 'plaster:#dedad0', doorHead: 2.64 }
+const orchid = { accents: warm, plaster: 'render:#f5f1e6', crown: 'render:#e9e7dd', doorHead: 2.64 }
 const west = 12.1,
   link = 9.16,
   tower = 24.06
@@ -88,11 +89,11 @@ const paths: [Vec2, Vec2][] = [
     [1027.3, 1573.28],
   ],
   [
-    [1036.67, 1539.01],
-    [1035.6, 1533.95],
+    [1047.54, 1534.72],
+    [1045.87, 1530.67],
   ],
   [
-    [1066.72, 1559.51],
+    [1066.85, 1559.82],
     [1081.62, 1558.5],
   ],
   [
@@ -179,6 +180,18 @@ const paths: [Vec2, Vec2][] = [
 
 export default {
   *paint(k) {
+    // The clipped hedge screens the ramp to Magenta. Keep its foot clear.
+    hedge(
+      k,
+      [
+        [1046.67, 1535.08],
+        [1023.28, 1544.73],
+      ],
+      1.16,
+      0.68,
+      '#48613b'
+    )
+    yield
     for (const [[x, z], [u, v]] of paths) {
       const d = Math.hypot(u - x, v - z)
       const a = (u - x) / d
@@ -227,23 +240,30 @@ export default {
         10: 'BfpwDwwfpwDwB',
       },
     }),
-    // Magenta wraps a rectangular court. The other long block on the north
-    // side of this group has its own outline and faces Fitzwilliam Road.
-    r2274300: apartments({
-      floors: 5,
-      height: 14.9,
-      accents: cool,
-      crown: silver,
-      court: 'wffB',
-      faces: {
-        0: 'pfw',
-        3: 'fwDfwpf',
-        5: 'ww',
-        6: 'pfBwwBffBwwBp',
-        7: 'fwBpwwDpfwwBpff',
-        8: 'BfwpfDfwpfwB',
-      },
-    }),
+    // The mapped north edge includes the ramp. The 2022 TL4555 surface
+    // model puts the wall about 4.8 m behind it on both sides of the court.
+    r2274300(k, site) {
+      const outline = site.points.slice()
+      outline[8] = divide(outline[8], outline[7], 4.8 / 53.67)
+      outline[9] = divide(outline[9], outline[0], 4.8 / 9.55)
+      apartments({
+        outline,
+        floors: 5,
+        height: 14.9,
+        plaster: 'render:#f4f1e7',
+        accents: cool,
+        court: 'wpfB',
+        courtFaces: { 3: magentaCourt },
+        faces: {
+          0: 'pfw',
+          3: 'fwDfwpf',
+          5: 'ww',
+          6: 'pfBwwBffBwwBp',
+          7: 'fwBpwfwDpfwwBpff',
+          8: magentaFront,
+        },
+      })(k, site)
+    },
     w171045218: apartments({
       floors: 4,
       height: 13.1,
@@ -303,7 +323,7 @@ export default {
         height: west,
         outline: [a, front, back, f, g, h],
         adjoining: { 1: link },
-        faces: { 0: 'BfwpfDwfp', 1: '.', 2: 'wfBwwp', 5: 'pfBwf' },
+        faces: { 0: 'BfwpfDwfp', 1: '.', 2: 'wfBwwp', 5: orchidWest },
       })(k, site)
       apartments({
         ...orchid,
@@ -319,7 +339,7 @@ export default {
         height: tower,
         outline: [b, c, d, e, turn],
         adjoining: { 4: link },
-        faces: { 0: 'fpw', 1: 'Bfpf', 2: 'wwDwpB', 3: 'fpww', 4: '.' },
+        faces: { 0: orchidTower, 1: 'Bfpf', 2: 'wwDwpB', 3: 'fpww', 4: '.' },
       })(k, site)
     },
     // Three free-standing blocks between the loop and the busway.
