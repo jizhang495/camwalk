@@ -16,7 +16,7 @@ export default {
   bounds: [1751, -3139, 1784, -3123],
   // Estimated from the canopy over X011. Service road and mapped walk
   // each pass more than a metre outside the trunk.
-  trees: [[1753.826, -3141.614, 7.743, 7.62]],
+  trees: [[1753.826, -3141.614, 6.392, 9.19]],
   walls: [
     ['unit-28', x010, 0.124, 1.727],
     ['unit-34', x011, 0.124, 1.727],

@@ -79,6 +79,16 @@ function lower(k: Kit, w: number, i: number, unit: 28 | 31, wall: string, high: 
     k.box(mid, (base - 0.99) / 2, -0.086, span, base + 0.99, 0.205, wall)
     ribbon(k, l * step, r * step, base, high, r - l, trim)
     k.box(mid, base, 0.069, span, 0.073, 0.151, trim)
+    // The service elevation of 31–35 has several blinds lowered behind
+    // the glass. Keep the dark reflections between the narrow slats.
+    if (unit === 31 && i === 2) {
+      for (let j = l; j < r; j++) {
+        if (j % 5 === 1) continue
+        const drop = [14, 11, 8, 17][j % 4]
+        for (let t = 0; t < drop; t++)
+          panel(k, (j + 0.5) * step, high - 0.081 - t * 0.081, 0.014, step - 0.057, 0.028, 'glass:#79817c')
+      }
+    }
     if (unit === 28 && i === 1) {
       for (let j = l; j < r; j++) {
         k.box((j + 0.5) * step, high - 0.439, 0.029, step, 0.072, 0.057, blue)

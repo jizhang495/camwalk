@@ -3,6 +3,7 @@ import { clump, foliage, leafyShrub } from '../../plants'
 import { bollard } from '../libraryParts'
 import type { Place } from '../placePainters'
 import { along, gravelUV, pave } from '../placeParts'
+import { picnic } from '../scienceParkParts'
 import {
   arc,
   bin,
@@ -22,22 +23,6 @@ const steel = 'metal:#43474b',
   wood = 'wood:#9b7150',
   yellow = 'metal:#ebb830'
 const flags = 'flags:#c6c4bb'
-
-function picnic(k: Kit, x: number, z: number, angle = 0) {
-  rigid(k, k.ground(x, z), () =>
-    k.at(x, 0, z, angle, () => {
-      for (let j = -2; j <= 2; j++) k.box(0.145 * j, 0.736, 0, 0.139, 0.052, 2.44, wood)
-      for (const s of [-1, 1]) {
-        for (const a of [0.593, 0.764]) k.box(s * a, 0.434, 0, 0.162, 0.061, 2.44, wood)
-        k.box(0, 0.367, s * 0.864, 1.562, 0.081, 0.078, steel)
-        for (const d of [-1, 1]) {
-          k.box(0.281 * d, 0.339, 0.864 * s, 0.083, 0.751, 0.082, steel)
-          k.box(0.737 * d, 0.151, 0.864 * s, 0.071, 0.543, 0.074, steel)
-        }
-      }
-    })
-  )
-}
 
 // The shallow roof falls towards the rounded end of the lake terrace.
 // Keep the apron's edge on dry land. The seating follows the bank.

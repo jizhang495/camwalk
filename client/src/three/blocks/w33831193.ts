@@ -1,7 +1,7 @@
 import { parapet, workshop, workshopRoof } from './scienceParkWorks'
 import type { BuildingDetail } from './types'
 
-const wall = 'brick:#775e4f'
+const wall = 'stock:#947c66'
 const model: BuildingDetail = {
   id: 'w33831193',
   name: '31–35 Cambridge Science Park',
