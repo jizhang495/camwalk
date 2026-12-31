@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "Grantham",
+      "address": "6 Cavendish Avenue, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/cb1-7us.html",
+      "windows": "Rightmove public lead thumbnail for the 5 February 2007 transaction. The upper bay has a round parapet and three groups of casements with an arched central light. The entrance under the shallow columned roof sits well back. A much larger half-round window lies to its right."
+    },
+    {
+      "name": "Historic name",
+      "address": "6 Cavendish Avenue, Cambridge",
+      "source": "https://capturingcambridge.org/queen-ediths/cavendish-avenue/6-cavendish-avenue-grantham/",
+      "windows": "Capturing Cambridge identifies Grantham at this address. The mapped projection and December 2019 surface locate the front room and the lower wing behind it."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The sale date does not date the photograph. Recesses, the arch section and materials are estimated from a small image. Rear windows and unseen roof junctions are inferred. The interior remains private."
+  ],
+  "lastVerified": "2026-12-31"
+}

@@ -1,0 +1,32 @@
+{
+  "frontages": [
+    {
+      "name": "Fernleigh",
+      "address": "4 Cavendish Avenue, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/cb1-7us.html",
+      "windows": "Rightmove public lead thumbnail for the 31 October 2025 transaction. A broad canted bay and deep cornice mark the taller half of the stepped front. The low return at the eastern end has a flat parapet. Climbing plants cover the lower wall. The chimneys stand above narrow upper sashes."
+    },
+    {
+      "name": "Existing drive",
+      "address": "4 Cavendish Avenue, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s67204/24-02574-FUL%204%20Cavendish%20Avenue.pdf#page=3",
+      "windows": "Cambridge City Council 24/02574/FUL sections 2.1 to 2.2 and 8.68 locate the drive on the east side between Nos. 4 and 6. The garage replacement proposal has no bearing on the existing entrance."
+    },
+    {
+      "name": "Historic name",
+      "address": "4 Cavendish Avenue, Cambridge",
+      "source": "https://capturingcambridge.org/queen-ediths/cavendish-avenue/4-cavendish-avenue-fernleigh/",
+      "windows": "Capturing Cambridge records the historic name Fernleigh and the detached coach house east of Hills Road. Treat the two-storey villa independently of any later garage proposal."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The sale date does not date the photograph. Use the December 2019 surface for the height of the two ranges. Rear windows, planting and the extent of the wall finishes are estimates. The interior remains private."
+  ],
+  "lastVerified": "2026-12-31"
+}

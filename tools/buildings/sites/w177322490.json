@@ -4,7 +4,13 @@
       "name": "Eastern half beside the single-storey house",
       "address": "South side of Cavendish Avenue, Cambridge",
       "source": "https://capturingcambridge.org/queen-ediths/cavendish-avenue/cavendish-avenue-history/",
-      "windows": "Returns above a 6.2 m frontage form a single ridge with the western house. Levels fall toward the south-east corner. The shallow hip, three-light bay and low picket boundary are inferred."
+      "windows": "The 1 m returns above the 6.2 m frontage form one high ridge with the western house. Levels fall towards the south-east corner."
+    },
+    {
+      "name": "Eastern half above the gravel drive",
+      "address": "26a Cavendish Avenue, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/cb1-7us.html",
+      "windows": "Rightmove public lead image associated with the 9 July 2013 transaction. A single triangular timbered gable spans both houses. Dark glazing bars and panel divisions mark this side. A narrow dark door with orange brickwork stands just inside the end wall. Exclude the temporary sale board."
     }
   ],
   "assessment": {
@@ -14,7 +20,7 @@
     "priority": "ordinary"
   },
   "issues": [
-    "The December 2019 Environment Agency 1 m surface and mapped outline guide the massing. Window positions, finishes and garden boundaries use neighbourhood evidence. No direct current frontage match. Private interior."
+    "Archive transaction dates do not establish when the photographs were taken. The December 2019 survey informs heights. Rear openings, garden boundaries and exact colours are estimates. The interior remains private."
   ],
   "lastVerified": "2026-12-31"
 }
