@@ -1,0 +1,37 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Premier Inn Cambridge East (Newmarket Road)",
+      "address": "Newmarket Road, Cambridge CB1 3EP",
+      "source": "https://www.premierinn.com/gb/en/hotels/england/cambridgeshire/cambridge/cambridge-east-newmarket-road.html",
+      "windows": "The entrance turns the corner onto Coldhams Lane. The operator confirms a ground-level bar and restaurant."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.stockwool.co.uk/our-projects/hotels-student-living/premier-inn-cambridge/",
+      "description": "Stockwool’s completed project. The hotel steps from four to six floors and has 121 bedrooms. The close view shows buff brick, dark frames, recessed windows and paired sills."
+    },
+    {
+      "url": "https://cambridgeretailpark-future.com/wp-content/uploads/2024/06/230-NMR-Banners-June-2024.pdf#page=3",
+      "description": "Eastern elevation and corner sign seen from Newmarket Road in the June 2024 consultation display."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6891185",
+      "description": "N Chadwick, 5 October 2020, Geograph 6891185, CC BY-SA 2.0. Western approach from Newmarket Road."
+    },
+    {
+      "url": "https://www.192.com/atoz/business/cambridge-cb1/hotels/premier-inn-cambridge-east-newmarket-road-hotel/ef07fd7f57d97f6988597d4575376e83d76cc875/ugc/",
+      "description": "Undated photograph in the hotel listing. The earlier view shows the glazing and corner without the traffic lights blocking the entrance."
+    }
+  ],
+  "issues": [
+    "The previous red block had a single roof datum and uniformly narrow windows. The stepped rear wing, buff brick corner, recessed panels and paired signs follow the completed building. The bent footprint approximates the curved corner with short straight runs.",
+    "The existing return doors, service wing and closed access are retained. The operator confirms restaurant use. The lounge, reception and dining furniture are estimated behind the glass. The precise room widths, zinc seams, roof plant, stair height and rear service windows are estimates."
+  ]
+}
