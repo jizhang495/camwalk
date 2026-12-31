@@ -4,9 +4,21 @@
       "name": "Victoria Homes Pavilion",
       "address": "Victoria Homes, Victoria Road, Cambridge",
       "source": "https://cambridgevictoriahomes.chessck.co.uk/Pavilion",
-      "windows": "Undated view of the front: white glazed doors and windows with small panes between piers of red brick, a recessed entrance and a glazed lantern on the hall."
+      "windows": "The undated operator photograph shows red brick, white-framed full-height doors, a shallow canopy over a recessed entrance and the roof lantern. Stacked red chairs are visible through the glazing behind the benches. The second, wider screen to the right looks into a small lobby."
     }
   ],
-  "issues": ["The rear and the side walls were not seen.", "The size of the lantern is an estimate."],
-  "lastVerified": "2026-12-25"
+  "issues": [
+    "The rear and the side walls were not seen.",
+    "The size of the lantern is an estimate.",
+    "The event photograph shows the front waiting area, an inner glazed partition, dark curtains and a light hall with a timber floor. The operator lists a 9 by 6 m hall. The partition depth, room divisions and stored chair arrangement are estimates. The premises remain closed to walk-in access. https://cambridgevictoriahomes.chessck.co.uk/api/blobs/site17087?path=Pavilion+use+2.jpg",
+    "A second operator photograph confirms the low platform, screen and red chairs. The tables and temporary event equipment are omitted. https://cambridgevictoriahomes.chessck.co.uk/api/blobs/site17087?path=Audience+event.jpg",
+    "The entrance rails, benches, flower bed, blue bin and apron follow the exterior photograph. Private parking, path widths and planting positions are approximate. https://cambridgevictoriahomes.chessck.co.uk/api/blobs/site17087?path=Pavilion+view.jpg"
+  ],
+  "lastVerified": "2026-12-31",
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
 }

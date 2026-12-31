@@ -22,41 +22,51 @@ import type { StreetStudy } from '../streetStudies'
 // Measured: eaves, ridges, the taller middle of the south side, its set-back
 // and the valley behind the front of No. 52, from the Environment Agency 1 m
 // height survey flown on 11 December 2019.
-// Estimates: party lines and doors on the south side west of No. 13, Nos. 28 to
-// 32, coat colours, every rear wall and the yard buildings.
+// Two undated estate views of Nos. 7 and 15 identify the changes in
+// level, bays, doorways and glazing across Nos. 3 to 19.
+// https://www.rightmove.co.uk/house-prices/cb4-3bw.html
+// Estimates: party lines, doors west of No. 19, Nos. 28 to 32, colour,
+// every rear wall and the yard buildings.
 const gault = 'gault:#a08e6b',
   yellow = 'gault:#c3b183',
   red = 'brick:#85564a',
   tile = 'plain:#7a4f42',
   stone = 'render:#e6e0d0'
 const low: HomeChange = { eaves: 5.9, ridge: 8, depth: 7.6 }
-/** Three storeys behind a railed area. */
-const tall = (change: HomeChange): HomeChange => ({
-  floors: 3,
+// The south side has raised entrances above narrow basement areas. The
+// taller middle and change of building line follow the measured row.
+// On the street the tall front at No. 7 has three full floors. Its
+// neighbours at Nos. 5 and 9 have attic windows instead.
+const raised: HomeChange = {
   setBack: 1.3,
   depth: 8.6,
-  eaves: 8.3,
-  ridge: 11.7,
-  heads: [2.8, 5.5],
-  raise: 0.33,
-  garden: 'rail',
-  ...change,
-})
-const middle: HomeChange = {
-  setBack: 1.5,
-  depth: 8.4,
   eaves: 7.2,
   ridge: 9.5,
-  heads: [2.8, 5.9],
-  tall: [1.75, 1.75],
-  raise: 0.33,
+  heads: [3.81, 6.658],
+  tall: [1.825, 1.653],
+  raise: 0.793,
   garden: 'rail',
+  railFoot: 0.122,
+  divider: 'rail',
+  dividerHigh: 0.968,
+  porch: 'round',
+  ring: stone,
+  arch: 'flared',
+}
+const middle: HomeChange = {
+  ...raised,
+  setBack: 1.5,
+  depth: 8.4,
+  raise: 0.918,
+  cellar: [[0.68, 1.02]],
+  dormerWall: 'zinc:#655f56',
 }
 /** Rooms across the back, as deep as the map has them. */
 const rooms = (two: number): HomeChange => ({
   outrigger: { side: 'both', two, eaves: 4.7, ridge: 5.4, roof: 'gable' },
 })
-/** Hairdressers in 2016 and on the map since. Left unnamed. */
+// Keep the signboards unlettered. The mapped salons n1870104038 and
+// n1870104032 lie inside the frontages at Nos. 21 and 29.
 const shop: HomeChange = { lower: [], shop: { paint: '#33383b', door: 'left' } }
 /** Wing towards the road with a wide white window, under a half-timbered gable. */
 const timbered = (at: number, wide: number, out: number): HomeChange => ({
@@ -83,9 +93,9 @@ export default {
       homes: [
         [
           'w176494086',
-          'RRLRLRLRLRLRLRL',
+          'RRLLRLRLLLRRLRL',
           {
-            at: [6.2, 10.4, 15.2, 20, 24.8, 29.8, 34.8, 41.4, 46.2, 51, 55.8, 60.6, 65.4, 70.2],
+            at: [6.2, 10.4, 15.2, 20, 24.8, 29.8, 34.8, 40.62, 46.2, 51, 55.8, 60.6, 65.4, 70.2],
             each: {
               0: {
                 outrigger: { two: 1.3, wide: 3.8, eaves: 4.7, ridge: 5.4, roof: 'gable' },
@@ -121,50 +131,156 @@ export default {
                   [0.22, 0.75, 1],
                   [0.7, 0.95, 1],
                 ],
+                dormers: [
+                  {
+                    at: 0.229,
+                    wide: 1.13,
+                    lights: 1,
+                    high: 0.854,
+                    up: 0.143,
+                    roof: 'gable',
+                    wall: 'board:#535052',
+                  },
+                  {
+                    at: 0.713,
+                    wide: 1.13,
+                    lights: 1,
+                    high: 0.854,
+                    up: 0.143,
+                    roof: 'gable',
+                    wall: 'board:#535052',
+                  },
+                ],
               },
-              2: tall({
-                wall: yellow,
+              // No. 5 has a narrow blue door and a tall pale bay under
+              // a short mansard. No. 7 keeps the tall brick front.
+              2: {
+                ...raised,
+                wall: 'gault:#cfbf9f',
+                eaves: 7.433,
+                knee: [1.158, 0.475],
+                dentil: 'gault:#8a785a',
                 bay: {
-                  shape: 'square',
+                  shape: 'canted',
                   storeys: 2,
-                  wide: 2.3,
-                  out: 0.7,
-                  top: 'flat',
-                  lights: 2,
+                  wide: 2.38,
+                  out: 0.823,
+                  at: 0.65,
+                  top: 'parapet',
+                  lights: 1,
+                  pier: 0.215,
                   paint: '#e6e2d6',
                 },
                 lower: [],
-                paint: '#33453a',
-              }),
-              3: tall({
+                upperWindows: [],
+                porch: 'hood',
+                porchSize: [1.318, 0.347],
+                paint: '#20385a',
+                dormers: [[0.559, 1.157, 1]],
+                dormerWall: 'zinc:#5b5652',
+              },
+              3: {
+                ...raised,
+                eaves: 8.3,
+                ridge: 11.7,
+                floors: 3,
+                wall: yellow,
+                heads: [3.464, 5.765],
+                tall: [1.503, 1.511],
+                dentil: 'brick:#985539',
+                cogged: 'eaves',
+                arch: 'segment',
+                lintel: 'gault:#d5bb89',
+                keystone: true,
+                doorStyle: 'long',
                 bay: {
                   shape: 'canted',
                   storeys: 1,
-                  wide: 2.2,
-                  out: 0.7,
+                  wide: 2.46,
+                  out: 0.814,
+                  at: 0.671,
                   top: 'hip',
+                  hipRise: 0.438,
                   lights: 1,
-                  paint: '#e6e2d6',
+                  walls: yellow,
                 },
                 lower: [],
-                paint: '#26313d',
-              }),
-              4: tall({ coat: 'render:#ece8dc', dormers: [[0.5, 1.4, 2]], porch: 'round', paint: '#7d2c2b' }),
-              5: { ...middle, porch: 'round', paint: '#26313d' },
-              6: { ...middle, porch: 'round', paint: '#2b3f63' },
-              // Stands forward with a bare gable towards the railings.
+                upperWindows: [
+                  [0.237, 0.849, 1],
+                  [0.67, 0.995, 1],
+                ],
+                paint: '#175135',
+                stack: 'both',
+                stackRows: 1,
+                pots: 3,
+              },
+              4: {
+                ...raised,
+                wall: 'painted:#e4d8b8',
+                quoins: stone,
+                quoinsAt: 'left',
+                cellar: [[0.68, 1.104]],
+                dormers: [[0.508, 1.343, 1]],
+                dormerWall: 'zinc:#5a5654',
+                paint: '#e8e5dc',
+              },
+              5: { ...middle, dormers: [[0.316, 1.245, 2]], paint: '#242436' },
+              6: { ...middle, dormers: [[0.331, 1.847, 2]], paint: '#597894' },
+              // The blind return at No. 15 stands forward of the railings.
+              // Its cellar light sits under the blue shutters. There is
+              // no flight of steps on this narrow stretch of pavement.
               7: {
                 ...rooms(4.2),
                 eaves: 7.2,
                 ridge: 9.3,
                 depth: 7.8,
-                heads: [2.6, 5.7],
-                paint: '#2f6aa0',
-                panes: [2, 2],
+                ridgeAt: 2.624,
+                heads: [3.392, 6.436],
+                tall: [2.016, 1.958],
+                arch: 'gauged',
+                lintel: 'gault:#c4a777',
+                porch: 'round',
+                ring: stone,
+                paint: '#84a0b5',
+                wall: 'gault:#968259',
+                panes: [2, 1],
+                lower: [
+                  [0.651, 1.207, 1],
+                  [0.651, 1.514, 3, 0.584, 0.478],
+                ],
+                upperWindows: [
+                  [0.216, 1.079, 1],
+                  [0.651, 1.083, 1],
+                ],
+                patches: [
+                  [0.498, 0.501, 1.359, 3.378, 'board:#718397'],
+                  [0.804, 0.501, 1.359, 3.378, 'board:#718397'],
+                ],
+                loft: ['lights'],
+                roofLights: [0.248, 0.674],
+                cover: 'slate:#595756',
+                stack: 'right',
               },
-              8: { ...low, ...rooms(4.3), coat: 'painted:#ece8dc', paint: '#33453a' },
-              9: { ...low, ...rooms(4.2), ...shop, wall: 'gault:#8f8069' },
-              10: { ...low, ...rooms(6.7), coat: 'painted:#ece8dc', paint: '#26313d' },
+              8: {
+                ...low,
+                ...rooms(4.3),
+                coat: 'painted:#ece8dc',
+                paint: '#59613c',
+                porch: 'round',
+                ring: 'painted:#ece8dc',
+                lintel: 'render:#655f57',
+                upperLintel: stone,
+                door: 0.728,
+                lower: [[0.544, 1.141, 1]],
+                upperWindows: [
+                  [0.159, 0.978, 1],
+                  [0.583, 0.976, 1],
+                ],
+                dormers: [[0.373, 1.328, 2]],
+                dormerWall: 'board:#e7e4dc',
+              },
+              9: { ...low, ...rooms(4.2), wall: 'gault:#8f8069', porch: 'round', paint: '#375b48' },
+              10: { ...low, ...rooms(6.7), ...shop, coat: 'painted:#ece8dc', paint: '#26313d' },
               11: { ...low, ...rooms(6.8), paint: '#7d2c2b' },
               12: {
                 ...low,
@@ -296,8 +412,10 @@ export default {
       ridge: 5.7,
       roof: 'gable',
       wall: red,
-      cover: tile,
-      crest: '#7a4f42',
+      cover: 'plain:#65463b',
+      crest: '#604238',
+      trim: '#4f4136',
+      gutter: '#393639',
       frame: '#f0efe8',
       glazing: 'bars',
       porch: 'arch',

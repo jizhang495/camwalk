@@ -1,5 +1,6 @@
 import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
+import { bushes, guards, plot, type Yard } from '../../yardPlan'
 
 type Four = [Vec2, Vec2, Vec2, Vec2]
 /** Metres along a line from its first point, then to its right. */
@@ -18,9 +19,10 @@ const box = (at: ReturnType<typeof frame>, [l, r]: Vec2, [n, f]: Vec2): Four => 
 export const lot = frame([348.8, -1245.3], [358.5, -1242.87])
 export const lotYaw = -0.246
 export const cars: [e: number, s: number, paint: number][] = [
-  [-4.6, -3.2, 1],
-  [1.2, -3.2, 4],
-  [7.2, -3.2, 2],
+  // Centre the cars in marked bays and keep the drive end clear.
+  [-3.65, -3.2, 1],
+  [3.85, -3.2, 4],
+  [8.85, -3.2, 2],
 ]
 /** Along the west edge of the allotments from the south, then east. */
 export const plots = frame([303.8, -1267.9], [320.4, -1345])
@@ -56,28 +58,66 @@ export const beds = Array.from({ length: 6 }, (_, row) =>
 /** A shed stands at the end of these beds, in place of the last rows. */
 export const sheds = [3, 9, 16, 20].filter((i) => i < beds.length)
 export const shed = (i: number): Vec2 => [beds[i][0] + 6.5, beds[i][1] + 1.6]
-/** Benches on the lawn before the pavilion, facing it. */
-export const benches: Vec2[] = [
-  [353.1, -1284.9],
-  [349.6, -1288.6],
-]
-export const benchYaw = 2.37
-const seat = ([x, z]: Vec2): Four =>
-  box(frame([x, z], [x + Math.cos(benchYaw), z - Math.sin(benchYaw)]), [-0.8, 0.8], [-0.3, 0.3])
 
+const paving = 'flags:#b6af9e'
+const east = frame([366.9, -1246.9], [361.8, -1225.6])
+// Two benches on the apron, one facing the lawn by the flower bed.
+const at = frame([353.4, -1292.9], [360.8, -1285.8])
+export const benchYaw = Math.atan2(-7.1, 7.4)
+export const benches: [Vec2, number][] = [
+  [at(1.628, 0.563), benchYaw],
+  [at(7.341, 0.562), benchYaw],
+  [[349.21, -1283.35], 0.791],
+]
+export const ramp = [10.764, 12.21].map((u) => [at(u, -0.131), at(u, -2.172)])
+export const jardinieres = [at(10.11, 0.332), at(12.468, -0.372)]
+
+export const garden: Yard = {
+  paving: [
+    {
+      ring: [at(-0.219, -0.133), at(17.78, -0.133), at(17.78, 1.108), at(10.319, 2.075), at(-0.219, 2.387)],
+      finish: paving,
+    },
+    { ring: [at(10.205, 0), at(10.205, -2.819), at(12.873, -2.819), at(12.873, 0)], finish: paving },
+    ...[5.477, 16.431].map((u) => ({
+      ring: [east(u - 1.629, -0.121), east(u + 1.629, -0.121), east(u + 0.943, 1.824), east(u - 0.943, 1.824)],
+      finish: paving,
+    })),
+  ],
+  bins: [[...at(18.056, -0.887), benchYaw, '#284668']],
+  shrubs: [
+    [348.265, -1284.271, 1.031, '#586d34'],
+    [348.729, -1284.853, 0.655, '#788745'],
+    [349.617, -1284.782, 1.116, '#505c30'],
+    [350.688, -1284.548, 0.821, '#677b33'],
+    [351.281, -1284.394, 0.549, '#946a52'],
+    [341.661, -1271.597, 1.141, '#54644b'],
+    [341.209, -1270.844, 1.624, '#475b43'],
+    [340.489, -1271.206, 0.926, '#61804a'],
+    [341.666, -1270.081, 0.562, '#c9ac43'],
+    [342.313, -1270.538, 0.578, '#788445'],
+    [342.645, -1270.932, 0.391, '#d8c05a'],
+  ],
+}
+
+const limits = guards(garden)
 export default {
-  bounds: [303, -1326, 363, -1232],
+  bounds: [305, -1325, 368, -1229],
   trees: [
-    // Pink cherries round the car park
-    [349.8, -1225.2, 4.6, 4, 'Prunus'],
-    [337.6, -1226.4, 4.4, 3.8, 'Prunus'],
-    [356.9, -1229.6, 4.6, 4, 'Prunus'],
+    // The three flowering trees stand on the lawn side of the car park.
+    // Projected from the charity's panorama. Crown sizes are approximate.
+    [361.16, -1252.74, 4.704, 4.076, 'Prunus'],
+    [352.04, -1254.44, 5.247, 4.191, 'Prunus'],
+    [343.66, -1256.61, 4.472, 3.744, 'Prunus'],
     // Fruit trees and a purple plum among the plots
     [326.6, -1296, 3.8, 3.4, 'Malus'],
     [337.2, -1309.4, 5.4, 4.6, 'Prunus'],
     [321.8, -1322.6, 4, 3.6, 'Malus'],
   ],
+  walls: ramp.map((line, i): [string, Vec2[], number, number] => ['rail-' + i, line, 0.047, 0.88]),
   solids: [
+    ...limits.solids,
+    ...bushes(garden),
     ...cars.map(([e, s], i): [string, Four, number] => [
       'car-' + i,
       box(lot, [e - 0.95, e + 0.95], [s - 2.2, s + 2.2]),
@@ -87,6 +127,11 @@ export default {
       const [s, r] = shed(i)
       return ['shed-' + i, box(plots, [s - 1.15, s + 1.15], [r - 0.85, r + 0.85]), 2.1]
     }),
-    ...benches.map((p, i): [string, Four, number] => ['bench-' + i, seat(p), 0.85]),
+    ...benches.map(([p, turn], i): [string, Four, number] => [
+      'bench-' + i,
+      plot(p, turn, 1.558, 0.543),
+      0.899,
+    ]),
+    ...jardinieres.map((p, i): [string, Four, number] => ['pot-' + i, plot(p, benchYaw, 0.465, 0.463), 0.678]),
   ],
 } satisfies PlacePlan

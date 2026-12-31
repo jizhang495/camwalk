@@ -16,10 +16,12 @@ import { gault, pale } from '../victoriaParkParts'
 // Measured: ridges and the roofs behind Gilbert Road, from the Environment
 // Agency 1 m height survey flown on 11 December 2019.
 //
-// Estimates: how the sixteen homes divide between the rows, the low parts at
-// the back, and all openings and finishes of the houses behind Gilbert Road and
-// of the long flat building beside the hotel drive. No picture of those was
-// found.
+// The modern row has three visible gables about 8.5 m apart in the
+// photograph. The end beside the pavilion falls outside it. Four bays
+// fit the frontage, including provision for an office and guest room.
+// https://cambridgevictoriahomes.chessck.co.uk/History
+// Estimates: the internal divisions, the low parts at the back, and
+// the openings and finishes behind Gilbert Road and beside the hotel.
 const redBrick = 'brick:#965f4c'
 export default {
   homes: [
@@ -30,12 +32,17 @@ export default {
       depth: 8,
       roof: 'gable',
       wall: pale,
-      cover: 'slate:#66686c',
+      cover: 'slate:#5b5a5f',
+      trim: '#595045',
+      gutter: '#3b3c39',
       crest: '#55585c',
       stack: 'far',
       stackWall: gault,
       pots: 2,
       porch: 'arch',
+      door: 0.798,
+      glazing: 'top',
+      porchSize: [1.245, 0.651],
       lintel: pale,
       bay: { shape: 'canted', storeys: 1, wide: 2, out: 0.45, top: 'flat', lights: 2, at: 0.66 },
       lower: [],
@@ -50,21 +57,36 @@ export default {
         ['w162273304', 'RLRL', { edge: 2 }],
       ],
     },
+    // Bring the porch posts to the mapped front and stand the wall
+    // behind them. The path w126946645 runs against the porch steps.
     {
       type: 'lowBungalow',
+      setBack: 0.821,
+      depth: 7.309,
       eaves: 2.6,
       ridge: 4.5,
       wall: redBrick,
       cover: 'plain:#5f4a40',
       crest: '#574840',
+      gutter: '#383739',
+      glazing: 'top',
+      door: 3.969,
       porch: 'gable',
-      hood: '#ecebe4',
+      porchFoot: 'posts',
+      porchSize: [1.853, 0.694],
+      porchAt: 0.5,
+      porchFace: 'board:#dddcd5',
+      hood: 'slate:#555355',
       paint: '#eceae2',
-      lower: [[0.68, 1.9, 3]],
+      lower: [
+        [0.299, 1.236, 2, 2.297, 1.271],
+        [0.573, 0.377, 1, 2.281, 1.683],
+        [0.702, 1.234, 2, 2.297, 1.271],
+      ],
       garden: 'none',
       road: 'w3994588',
       flatBacks: true,
-      homes: [['w162273305', 'RLRLRL', { edge: 2 }]],
+      homes: [['w162273305', 'CCCC', { edge: 2 }]],
     },
     {
       type: 'detached',
@@ -97,8 +119,13 @@ export default {
         wall: redBrick,
         lintel: 'render:#e9e7de',
         bands: [],
+        // A glazed strip stands between the apron and the event hall.
+        // The entrance is still in the recessed centre.
+        displayWindows: { 9: 'clear', 1: 'clear', 3: 'clear' },
         glazing: 'bars',
-        gutter: '#e9e7de',
+        frame: '#e9e7de',
+        gutter: '#423e36',
+        head: 2.368,
         canopy: 'none',
         bars: [
           { at: [0, 10.2, 0, 12.5], cover: 'pantile:#7c5344' },
@@ -106,16 +133,17 @@ export default {
           { at: [12.8, 17.7, 0, 8], cover: 'pantile:#a2674e' },
         ],
         walls: {
-          9: ['FFFFF'],
+          9: ['FWF'],
           1: ['D'],
-          3: ['FF'],
+          3: ['W'],
           4: ['.w.w.'],
           5: ['w.w'],
           7: ['.w.'],
           8: ['w.w.w'],
         },
         usual: ['.'],
-        sizes: { F: [1.7, 2.2, 3] },
+        widths: { 9: [2.831, 4.531, 2.831] },
+        sizes: { F: [2.083, 2.317, 1], W: [4.117, 2.314, 2], D: [1.644, 2.294, 2] },
       },
     ],
     [

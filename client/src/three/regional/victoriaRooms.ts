@@ -3,9 +3,10 @@ import { counter, shelves } from '../blocks/displayJoinery'
 import { panel } from '../wallPanel'
 import { cornerRoom, pendant } from './hillsDisplay'
 import { coat, panel as brickFace } from './homeFinish'
+import { basin, styling } from './kiteSalons'
 import { disc } from './shopProps'
 
-// Closed displays on Victoria Road. Both plots narrow behind the front.
+// The two northern displays narrow behind the shopfront.
 // Return each lining to a back wall clear of neighbouring premises.
 const white = '#efede5'
 const dark = '#27262a'
@@ -159,4 +160,37 @@ export function stampRoom(k: Kit, w: number, h: number, door: number) {
           border: false,
         })
     })
+}
+
+// Narrow shop windows alongside separate house doors, n1870104038 and
+// n1870104032. The mapped use is known. The two layouts are estimates.
+function hairdresser(k: Kit, w: number, h: number, timber: string, chair: string, wall: string) {
+  const ceiling = h + 0.104
+  cornerRoom(
+    k,
+    [
+      [0.027, -0.124],
+      [w - 0.027, -0.124],
+      [w - 0.027, -5.545],
+      [0.027, -5.545],
+    ],
+    1,
+    ceiling,
+    wall,
+    '#957a62'
+  )
+  for (const z of [-1.224, -3.067]) {
+    k.at(w - 0.116, 0, z, -Math.PI / 2, () => styling(k, timber, chair))
+    pendant(k, w - 1.063, z, ceiling, '#b38758')
+  }
+  k.at(0.734, 0, -5.318, 0, () => shelves(k, 1.208, timber, ['#e6cbb1', '#767c72', '#dfdbd4', chair], 3))
+  k.at(w - 0.845, 0, -5.415, 0, () => basin(k))
+}
+
+export function salon21(k: Kit, w: number, h: number) {
+  hairdresser(k, w, h, '#866345', dark, '#ded7cc')
+}
+
+export function salon29(k: Kit, w: number, h: number) {
+  hairdresser(k, w, h, '#533d35', '#663c36', '#d5c7b4')
 }

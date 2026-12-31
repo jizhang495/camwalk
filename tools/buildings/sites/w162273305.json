@@ -1,0 +1,21 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Victoria Homes, red row",
+      "address": "Victoria Homes, Victoria Road, Cambridge CB4 3DX",
+      "source": "https://cambridgevictoriahomes.chessck.co.uk/api/blobs/site17087?path=Backgrounds%2FPicture1.jpg",
+      "windows": "Three white porch gables with posts line the wide front behind the lawn. Each stands between two casements, with a narrower pane by the white door. Keep the plain tiled roof over low red brick."
+    }
+  ],
+  "issues": [
+    "Three visible porches about 8.5 m apart fit four similar bays on the 34 m frontage. The end by the pavilion is outside the photograph. Counted as frontages only, since the 1970s work included an office and guest room. The walls stand about 0.8 m back from the porch posts to keep w126946645 clear. https://cambridgevictoriahomes.chessck.co.uk/History",
+    "The charity’s undated panorama looks across the lawn from the pavilion. It shows the red row to the east, the pale row facing it and one pale end gable. The 2012 council appraisal on page 20 looks back towards the pavilion. https://cambridgevictoriahomes.chessck.co.uk/ https://www.greatercambridgeplanning.org/media/4eqbltno/castle-and-victoria-road-conservation-area-appraisal-2012_with-addendum-2013.pdf#page=21",
+    "Retain the 11 December 2019 Environment Agency ridge survey. Rear walls, exact divisions and the depth of the porches are estimates. These homes remain private. The operator describes sixteen bungalows, a pavilion and allotments with separate activities. https://cambridgevictoriahomes.chessck.co.uk/Accommodation"
+  ]
+}

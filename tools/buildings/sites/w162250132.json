@@ -1,0 +1,22 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Victoria Homes, west row",
+      "address": "Victoria Homes, Victoria Road, Cambridge CB4 3DX",
+      "source": "https://cambridgevictoriahomes.chessck.co.uk/api/blobs/site17087?path=Backgrounds%2FPicture1.jpg",
+      "windows": "Four low frontages in pale brick under slate, with two pairs of recessed doors, canted white bays and chimney stacks against the roof. Retain the low additions to the rear."
+    }
+  ],
+  "issues": [
+    "The view from the lawn shows four bays and small approach paths. The paths join w126946602 at estimated positions. Retain the open lawn between the two rows.",
+    "The charity’s undated panorama looks across the lawn from the pavilion. It shows the red row to the east, the pale row facing it and one pale end gable. The 2012 council appraisal on page 20 looks back towards the pavilion. https://cambridgevictoriahomes.chessck.co.uk/ https://www.greatercambridgeplanning.org/media/4eqbltno/castle-and-victoria-road-conservation-area-appraisal-2012_with-addendum-2013.pdf#page=21",
+    "Retain the 11 December 2019 Environment Agency ridge survey. Rear walls, exact divisions and the depth of the porches are estimates. These homes remain private. The operator describes sixteen bungalows, a pavilion and allotments with separate activities. https://cambridgevictoriahomes.chessck.co.uk/Accommodation",
+    "Three small trees between the parking area and lawn are in blossom in the photograph. The crowns, species and precise bed positions near the allotments are estimates."
+  ]
+}

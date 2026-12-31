@@ -12,7 +12,7 @@ import { novo } from './norfolkSalon'
 import { kimono } from './regentGableFittings'
 import { woodwindAndReed } from './russellMusic'
 import { arthurRank } from './romseyCharities'
-import { beautyRoom, stampRoom } from './victoriaRooms'
+import { beautyRoom, salon21, salon29, stampRoom } from './victoriaRooms'
 
 // Shopfronts, front steps and cellar windows of the terraces.
 
@@ -32,6 +32,8 @@ const rooms: Record<string, ShopRoom> = {
   'w135745815-0': supplyShop,
   w162211000: stampRoom,
   w166456165: beautyRoom,
+  'w176494086-10': salon21,
+  'w176494086-14': salon29,
   'w225443049-0': davies,
   'w225443049-1': tawaBites,
   'w225443050-0': studio30,
