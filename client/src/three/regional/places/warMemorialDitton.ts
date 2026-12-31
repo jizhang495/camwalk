@@ -101,59 +101,52 @@ function inscriptions(k: Kit) {
       ctx.textAlign = 'center'
       faces.forEach((lines, i) => {
         const step = (high - 34) / lines.length
-        ctx.font = 'small-caps 700 ' + [17, 18, 17, 26, 30][i] + 'px Arial,sans-serif'
+        ctx.font = 'small-caps 700 ' + [17, 18, 17, 26, 37][i] + 'px Arial,sans-serif'
         ctx.letterSpacing = '1.85px'
-        lines.forEach((line, j) => ctx.fillText(line, (i + 0.5) * cell, 17 + step * (j + 0.5), cell - 19))
+        lines.forEach((line, j) => {
+          // Compensate for the wider, shallower stone carrying the second war's names.
+          const run = i === 4 ? line.length * 10.4 : cell - 19
+          ctx.fillText(line, (i + 0.5) * cell, 17 + step * (j + 0.5), run)
+        })
       })
       lichen(ctx, width - cell, cell, high)
     },
     { metresPerTexel: 0.002 }
   )
-  const pos: number[] = [],
-    uv: number[] = [],
-    indices: number[] = []
-  for (let i = 0; i < faces.length; i++) {
-    const lower = i === 4,
-      a = lower ? Math.PI : (i * Math.PI) / 2
-    const at = frameAt([0, 0], a)
-    const r = lower ? 0.408 : 0.321
-    for (const [u, v] of [
-      [0, 0],
-      [1, 0],
-      [1, 1],
-      [0, 1],
-    ]) {
-      const [x, z] = at((u * 2 - 1) * (r - 0.009), r + 0.003)
-      pos.push(x, lower ? 0.748 + v * 0.32 : 1.098 + v * 0.779, z)
-      uv.push(((i + u) * cell) / width, v)
-    }
-    const b = i * 4
-    indices.push(b, b + 1, b + 2, b, b + 2, b + 3)
-  }
-  for (let i = 0; i < 4; i++) {
-    const at = frameAt([0, 0], (i * Math.PI) / 2)
-    const b = pos.length / 3
-    for (const [u, v] of [
-      [0, 0],
-      [1, 0],
-      [1, 1],
-      [0, 1],
-    ]) {
-      const r = v ? 0.106 : 0.209
-      const [x, z] = at(r * (2 * u - 1), r + 0.002)
-      pos.push(x, v ? 4.49 : 2.235, z)
-      uv.push(1 - (cell / width) * (1 - (i + u) / 4), v)
-    }
-    indices.push(b, b + 1, b + 2, b, b + 2, b + 3)
-  }
-  const geometry = new BufferGeometry()
-  geometry.setAttribute('position', new Float32BufferAttribute(pos, 3))
-  geometry.setAttribute('uv', new Float32BufferAttribute(uv, 2))
-  geometry.setIndex(indices)
-  geometry.computeVertexNormals()
   const material = new MeshStandardMaterial({ map, alphaTest: 0.39, roughness: 0.88 })
   material.onBeforeRender = onBeforeRender
-  k.mountSign(new Mesh(geometry, material))
+  // The street renderer culls a sign by its local +Z direction. Keep one
+  // mesh per compass point, all reading the same sheet and material.
+  for (let i = 0; i < 4; i++) {
+    const pos: number[] = [],
+      uv: number[] = [],
+      indices: number[] = []
+    function face(column: number, bottom: number, top: number, radius: number, end = radius, span = 1) {
+      const b = pos.length / 3
+      for (const [u, v] of [
+        [0, 0],
+        [1, 0],
+        [1, 1],
+        [0, 1],
+      ]) {
+        const r = v ? end : radius
+        pos.push((2 * u - 1) * (r - 0.003), v ? top : bottom, r + 0.003)
+        uv.push(((column + span * u) * cell) / width, v)
+      }
+      indices.push(b, b + 1, b + 2, b, b + 2, b + 3)
+    }
+    face(i, 1.098, 1.877, 0.321)
+    if (i === 2) face(4, 0.748, 1.068, 0.408)
+    face(5 + i / 4, 2.235, 4.49, 0.209, 0.106, 0.25)
+    const geometry = new BufferGeometry()
+    geometry.setAttribute('position', new Float32BufferAttribute(pos, 3))
+    geometry.setAttribute('uv', new Float32BufferAttribute(uv, 2))
+    geometry.setIndex(indices)
+    geometry.computeVertexNormals()
+    const mesh = new Mesh(geometry, material)
+    mesh.rotation.y = (i * Math.PI) / 2
+    k.mountSign(mesh)
+  }
 }
 
 function enclosure(k: Kit) {

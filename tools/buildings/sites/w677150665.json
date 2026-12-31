@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "44 High Street",
+      "address": "44 High Street, Fen Ditton",
+      "source": "https://www.geograph.org.uk/photo/7349960",
+      "windows": "Geographer, 25 August 2022. A projecting white casement leaf is visible upstairs. The closed door sits to the right of the lower two-light window. Both openings have shallow segmental heads."
+    }
+  ],
+  "issues": [
+    "The previous mass stepped away from its neighbours. The shared ridge now follows the survey. The casement angle and door colour are estimates. The home remains closed. See w677150663 for the survey and conservation appraisal of the row."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2026-12-31"
+}

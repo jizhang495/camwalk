@@ -1,0 +1,27 @@
+{
+  "frontages": [
+    {
+      "name": "48 High Street",
+      "address": "48 High Street, Fen Ditton",
+      "source": "https://www.geograph.org.uk/photo/7349960",
+      "windows": "Geographer, 25 August 2022. The splayed red doorway, small casement and capped white return face the drive beside the King’s Head. The black gutter passes below red pantiles and lead flashing. Above the gable are two dissimilar pots and a slender aerial."
+    },
+    {
+      "name": "48 High Street",
+      "address": "Church Street return, Fen Ditton",
+      "source": "https://www.geograph.org.uk/photo/7350777",
+      "windows": "Geographer, 25 August 2022. The whitewashed wall, two pots, lower roof and small casement show clearly across the drive."
+    }
+  ],
+  "issues": [
+    "The earlier frontage had recessed doors and small panes, but separate roofs and low walls broke the line of the terrace. The shared ridge, stack spacing and low rear wings use the Environment Agency TL4560 1 m survey. Rear openings and pot heights are estimates. The homes remain closed.",
+    "The parish appraisal confirms gault brickwork, plain tiles and a pantiled lean-to at the west end. The August 2022 view shows a red door in place of the earlier pale finish. The exact angle of this doorway is estimated. https://fenditton-pc.gov.uk/wp-content/uploads/simple-file-list/Other-Documents/Reports/Fen_Ditton_Conservation_Area.pdf#page=12"
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2026-12-31"
+}

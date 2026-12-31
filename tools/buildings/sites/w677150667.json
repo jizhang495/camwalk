@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "40 High Street",
+      "address": "40 High Street, Fen Ditton",
+      "source": "https://www.geograph.org.uk/photo/7349960",
+      "windows": "Geographer, 25 August 2022. Both white frames have small panes and fine glazing bars. The recessed dark doorway is to the right on the approach from the memorial. A shared chimney rises above the west party wall."
+    }
+  ],
+  "issues": [
+    "The original separate roof interrupted the terrace. The dark finish of the door and the direction of the horizontal bars are estimates at this angle. The home remains closed. See w677150663 for the survey and conservation appraisal of the row."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2026-12-31"
+}

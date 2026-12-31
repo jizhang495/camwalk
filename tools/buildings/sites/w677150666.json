@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "42 High Street",
+      "address": "42 High Street, Fen Ditton",
+      "source": "https://www.geograph.org.uk/photo/7349960",
+      "windows": "Geographer, 25 August 2022. A pale doorway at the west end sits next to the green door of No. 44. The lower and upper windows here have larger top lights than the adjoining casements."
+    }
+  ],
+  "issues": [
+    "The older frontage had a single-storey entrance. The two-storey wall and doors beside No. 44 follow the photograph. The divisions in the upper light are approximate. The home remains closed. See w677150663 for the survey and conservation appraisal of the row."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2026-12-31"
+}
