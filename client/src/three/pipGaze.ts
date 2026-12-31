@@ -1,5 +1,5 @@
 import { type Ray, Vector3 } from 'three'
-import { terrainHeight, type PipGaze, type Pose } from '@camwalk/shared'
+import { grantchesterPlace, terrainHeight, type PipGaze, type Pose } from '@camwalk/shared'
 import type { Feature } from '../geo'
 import blockViews from '../geo/blockViews.json'
 import regionalViews from '../geo/regionalBlockViews.json'
@@ -20,8 +20,11 @@ import { walkHeight } from './walkHeight'
 export const pipGazeRange = 120
 
 // The HUD and Pip use the same street, even inside broad voice zones.
-export const streetName = (p: Pose) =>
-  p.punt ? 'River Cam' : onSidneyStreet(p) ? 'Sidney Street' : nearbyStreet(p)
+export function streetName(p: Pose) {
+  if (p.punt) return 'River Cam'
+  if (onSidneyStreet(p)) return 'Sidney Street'
+  return nearbyStreet(p) || grantchesterPlace(p.x, p.z) || ''
+}
 
 // Plaques and a few distinct structures that have no solid footprint.
 // The passage beneath the gate remains open.

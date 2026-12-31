@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto'
 import type { Server, Socket } from 'socket.io'
 import {
+  grantchesterPlace,
   pipIdleMs,
   pipUnavailable,
   teamSize,
@@ -80,7 +81,7 @@ function snapshot(player: Player, view?: PipGaze) {
   const item = player.item
   const scene: PipScene = {
     asker: { name: player.name, slot: player.slot },
-    location: zones[player.zone],
+    location: grantchesterPlace(player.x, player.z) ?? zones[player.zone],
     state: item ? `${activity}, holding ${item.itemName} (${item.servings ?? 1} left)` : activity,
     view: gaze(player, view),
     heading: Math.round(360 - (player.yaw * 180) / Math.PI) % 360,
