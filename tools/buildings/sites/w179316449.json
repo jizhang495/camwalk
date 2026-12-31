@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Merton House Cottage",
+      "address": "19 Broadway, Grantchester, Cambridge CB3 9NQ",
+      "source": "https://www.geograph.org.uk/photo/6413637",
+      "windows": "A projecting gable, small white casements with brick arches and two unequal chimneys above a long pitched roof. The shallow porch is behind a timber fence."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6413637",
+      "description": "John Sutton, 14 March 2020. Oblique view from Broadway along the gravel drive, past an open pair of iron gates and a short row of white garage doors. The two gables and the porch of No. 19 are visible."
+    },
+    {
+      "url": "https://scambs.moderngov.co.uk/documents/s63183/2269%20-%20Grantchester.pdf#page=1",
+      "description": "The council report identifies Merton House Cottage as a purpose-built lodge within the grounds. Its proposed alterations concerned the western side."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/nm3pc3wx/grantchester-conservation-area-appraisal-1999.pdf#page=10",
+      "description": "South Cambridgeshire District Council, 1999. The street plan and sketch show three sets of garage doors beside the drive to the lodge."
+    }
+  ],
+  "issues": [
+    "The matched view and zoom show a boxy brick house with two even rows of windows and a low hip. The lodge has a steep cross gable, two unequal stacks and a deep side roof above narrow arched casements.",
+    "The service track on the map runs farther south than the entrance in the photograph. Both gate leaves stand open against the sides, leaving the mapped track clear.",
+    "The reverse elevations and the wall beyond the gate are estimates. All private doors stay closed."
+  ]
+}
