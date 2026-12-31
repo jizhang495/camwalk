@@ -240,6 +240,9 @@ export default {
         ],
       ],
     },
+    // The shared garden paths and continuous red wall are in places/victoriaHomes.
+    // Keep the survey of the gate cottages and their different projecting wings.
+    // https://www.geograph.org.uk/photo/4475240
     // Red bungalows at the gate, each with a timbered wing and a slim veranda.
     {
       type: 'bungalow',
@@ -257,8 +260,7 @@ export default {
       stack: 'both',
       stackWall: red,
       pots: 1,
-      garden: 'wall',
-      gardenWall: red,
+      garden: 'none',
       paint: '#eceae3',
       drive: 'none',
       homes: [
@@ -284,7 +286,8 @@ export default {
         ],
       ],
     },
-    // One pair with a wide brick arch over both doors.
+    // The two doors read as one recessed porch. Bring the reveals together
+    // at the party wall, keeping a separate closed door on each side.
     {
       type: 'bungalow',
       edge: 5,
@@ -298,14 +301,16 @@ export default {
       frame: '#f0efe8',
       glazing: 'bars',
       porch: 'arch',
+      door: 0.856,
+      porchSize: [1.318, 0.782],
+      ring: 'brick:#954f41',
       lower: [],
       bay: { shape: 'canted', storeys: 1, wide: 2.3, out: 0.35, top: 'flat', lights: 3 },
       stack: 'far',
       stackWall: red,
       pots: 1,
       paint: '#d9d8d0',
-      garden: 'wall',
-      gardenWall: red,
+      garden: 'none',
       drive: 'none',
       rear: 2.7,
       homes: [
@@ -332,8 +337,7 @@ export default {
       stackWall: red,
       pots: 1,
       paint: '#7d2c2b',
-      garden: 'wall',
-      gardenWall: red,
+      garden: 'none',
       drive: 'none',
       homes: [
         ['w176495678', 'L'],

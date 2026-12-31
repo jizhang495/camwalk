@@ -2,6 +2,7 @@ import type { Kit } from '../kit'
 import { counter, shelves } from '../blocks/displayJoinery'
 import { panel } from '../wallPanel'
 import { cornerRoom, pendant } from './hillsDisplay'
+import { coat, panel as brickFace } from './homeFinish'
 import { disc } from './shopProps'
 
 // Closed displays on Victoria Road. Both plots narrow behind the front.
@@ -41,7 +42,8 @@ export function beautyRoom(k: Kit, w: number, h: number, door: number) {
       const x = blind + (j - 5) * span * 0.045
       panel(k, x, h / 2 + 0.216, -0.226, 0.012, h - 0.459, '#ccccc2')
     }
-    k.box(centre, 0.164, -0.026, span, 0.508, 0.072, 'gault:#857052')
+    k.box(centre, 0.164, -0.026, span, 0.508, 0.072, '#857052')
+    brickFace(k, centre - span / 2, centre + span / 2, -0.09, 0.418, 0.016, coat('gault:#857052'))
     k.box(end + s * 0.079, 0.116, 0.031, 0.218, 0.369, 0.119, dark)
     k.box(end + s * 0.079, 1.493, 0.068, 0.182, 2.411, 0.098, white)
     k.box(end + s * 0.079, h + 0.228, 0.168, 0.226, 0.398, 0.043, white)
@@ -73,6 +75,22 @@ export function beautyRoom(k: Kit, w: number, h: number, door: number) {
 // https://www.stampsdirect.co.uk/pages/contact
 const stock = ['#315877', '#8f2e2b', '#414548', '#2a363e', '#bc925d']
 
+// The blinds hide the top of the room. Through the lower glass, the
+// faces of boxed stock and their labels show between the shelf edges.
+function stampCabinet(k: Kit) {
+  panel(k, 0, 1.068, -0.126, 1.716, 2.085, '#725136')
+  for (let row = 0; row < 4; row++) {
+    const y = 0.161 + row * 0.482
+    k.box(0, y, 0, 1.716, 0.042, 0.294, '#987451')
+    for (let i = 0; i < 5; i++) {
+      const x = (i - 2) * 0.328
+      const h = 0.252 + ((i + row) % 3) * 0.068
+      panel(k, x, y + 0.021 + h / 2, 0.106, 0.294, h, stock[(i + row) % stock.length])
+      panel(k, x, y + 0.184, 0.111, 0.182, 0.071, white)
+    }
+  }
+}
+
 function sample(k: Kit, i: number) {
   if (i % 3 === 2) {
     k.box(0, 0.021, 0, 0.133, 0.042, 0.076, '#a0764b')
@@ -85,16 +103,18 @@ function sample(k: Kit, i: number) {
   }
 }
 
-function blind(k: Kit, centre: number, w: number, h: number, text: string[]) {
+function blind(k: Kit, centre: number, w: number, h: number, side: number, text: string[]) {
   const pitch = w / 3
   k.box(centre, h - 0.406, -0.211, w, 0.954, 0.038, '#e2e3d4')
   k.box(centre, h - 0.873, -0.208, w, 0.031, 0.054, '#b9bba8')
   for (const [i, words] of text.entries()) {
-    const x = centre + (i - 1) * pitch
+    // The inner light is narrower behind the shop's deep central piers.
+    const inner = i === 1 - side
+    const x = centre + (i - 1) * pitch + (inner ? side * 0.178 : 0)
     const [top, bottom] = words.split('/')
     const style = { font: 'Arial, sans-serif', border: false }
-    k.sign(x, h - 0.591, -0.181, 0.741, 0.094, top, 'transparent', navy, 0, style)
-    k.sign(x, h - 0.705, -0.181, 0.705, 0.094, bottom, 'transparent', navy, 0, style)
+    k.sign(x, h - 0.591, -0.181, inner ? 0.462 : 0.662, 0.094, top, 'transparent', navy, 0, style)
+    k.sign(x, h - 0.705, -0.181, inner ? 0.463 : 0.634, 0.094, bottom, 'transparent', navy, 0, style)
   }
   k.box(centre, 0.533, -0.684, w - 0.285, 1.046, 0.041, '#555044')
   k.box(centre, 0.626, -0.493, w - 0.286, 0.041, 0.344, '#bf9564')
@@ -105,13 +125,13 @@ export function stampRoom(k: Kit, w: number, h: number, door: number) {
   room(k, w, h, '#d2c7b2', '#927e6d')
   k.at(w / 2 + 0.671, 0, -2.699, 0, () => counter(k, 3.451, '#665947', '#d5b889'))
   for (const x of [1.637, 5.853]) {
-    k.at(x, 0, -3.687, 0, () => shelves(k, 1.716, '#987451', stock, 4))
+    k.at(x, 0, -3.687, 0, () => stampCabinet(k))
     pendant(k, x, -2.372, h + 0.12, white)
   }
   const width = door - 0.657
   const l = 0.156 + width / 2
-  blind(k, l, width, h, ['RUBBER/STAMPS', 'SAME DAY/SERVICE', 'SELF-INKING/STAMPS'])
-  blind(k, w - l, width, h, ['PRE-INKED/STAMPS', 'SAME DAY/SERVICE', 'DATE/STAMPS'])
+  blind(k, l, width, h, -1, ['RUBBER/STAMPS', 'SAME DAY/SERVICE', 'SELF-INKING/STAMPS'])
+  blind(k, w - l, width, h, 1, ['PRE-INKED/STAMPS', 'SAME DAY/SERVICE', 'DATE/STAMPS'])
   for (const x of [0.135, door - 0.665, door + 0.665, w - 0.135]) {
     k.box(x, h / 2, 0.05, 0.241, h, 0.072, navy)
     k.box(x, 0.171, 0.073, 0.26, 0.394, 0.104, navy)
