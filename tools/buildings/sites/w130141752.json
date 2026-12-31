@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "High Street flats, middle block by Martin’s Stile Lane",
+      "source": "https://www.openstreetmap.org/way/130141752",
+      "windows": "A shared entrance between two groups of casements on the long elevation. The doorway and window counts are estimates."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.openstreetmap.org/way/130141752",
+      "description": "OpenStreetMap records the apartment building and the bounds of the entrance lane."
+    },
+    {
+      "url": "https://capturingcambridge.org/chesterton-2/high-street-chesterton-2/109-75-77-high-street-chesterton/",
+      "description": "Museum of Cambridge, RGL, 2023. Adjacent High Street terrace used for local palette and street context only."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/properties/92202786",
+      "description": "Redmayne Arnold and Harris, 123 High Street, listed in August 2026. An adjacent pair facing the footpath used for context only."
+    }
+  ],
+  "issues": [
+    "No matched photograph of this building. The Environment Agency 1 m composite constrains the eaves, ridge and relationship to neighbours. The finishes, openings and entrance positions are estimates. The footpath remains clear and the building remains closed. The initial game view used large gridded industrial windows or a third floor. The surface and mapped uses support three residential blocks with shallow roofs."
+  ]
+}

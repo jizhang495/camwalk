@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "117A High Street, Chesterton",
+      "source": "https://www.openstreetmap.org/way/130141742",
+      "windows": "Plain upper casements and two wider lower windows flank a central entrance. Positions are estimates."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.openstreetmap.org/way/130141742",
+      "description": "OpenStreetMap records the detached house and the bounds of the entrance lane."
+    },
+    {
+      "url": "https://capturingcambridge.org/chesterton-2/high-street-chesterton-2/109-75-77-high-street-chesterton/",
+      "description": "Museum of Cambridge, RGL, 2023. Adjacent High Street terrace used for local palette and street context only."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/properties/92202786",
+      "description": "Redmayne Arnold and Harris, 123 High Street, listed in August 2026. An adjacent pair facing the footpath used for context only."
+    },
+    {
+      "url": "https://www.rightroof.co.uk/sold-prices/cb41nl",
+      "description": "Public sale records confirm detached residential use for 117A and 119A. The two addresses are assigned in order along the street."
+    }
+  ],
+  "issues": [
+    "No matched photograph of this building. The Environment Agency 1 m composite constrains the eaves, ridge and relationship to neighbours. The finishes, openings and entrance positions are estimates. The footpath remains clear and the building remains closed. The initial game view correctly showed two detached houses and a gap between them. The 1 m surface supports separate axial ridges in place of the high hipped roofs and end stacks."
+  ]
+}

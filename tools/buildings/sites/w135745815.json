@@ -1,0 +1,25 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "153 and 155 High Street, Chesterton",
+      "source": "https://mungo.good-stuff.co.uk/cb41nl",
+      "windows": "A narrow brown entrance beside the green-painted house with four white lintels, a pale door and black downpipes."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/bacf8840-af7f-4f1f-b5e8-4e9f9193982f",
+      "date": "2018-03-24",
+      "description": "Sale photograph showing the leaf-green frontage and the brown entrance to the adjoining unit. A cream-painted neighbour begins behind the black downpipe."
+    }
+  ],
+  "issues": [
+    "The original game display extended across the neighbouring home. Business rates and address records distinguish No. 153 from No. 155. The continuation of the shop, counter and stock are estimates. Neither unit is open.",
+    "The lower west side follows the Environment Agency surface. Planning application 26/01953/FUL in 2026 proposed alterations to the side and rear. The proposal is excluded because completion is unconfirmed."
+  ]
+}

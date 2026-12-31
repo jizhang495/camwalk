@@ -1,0 +1,23 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Old Chesterton Substation",
+      "source": "https://www.openstreetmap.org/way/860134938",
+      "windows": "Closed louvred service doors on the long west wall with small dark vents in the returns."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.openstreetmap.org/way/860134938",
+      "description": "OpenStreetMap records the building as the Old Chesterton Substation."
+    }
+  ],
+  "issues": [
+    "No matched street photograph. The existing low red service building, dark louvred doors, flank grille and closed access fit the mapped substation. The 1 m surface is nearly flat at about 3.8 m. The finish and exact door positions are estimates."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "112 High Street, Chesterton",
+      "source": "https://www.rightmove.co.uk/house-prices/cb4-1nw.html",
+      "windows": "A pair of white upper casements and a broader lower light beside the projecting entrance."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb4-1nw.html",
+      "description": "Rightmove, CB4 1NW, listing photograph for 110 High Street, Chesterton, associated with the 2012 sale. The adjacent stepped rooflines, white frames and clipped front boundaries are visible. The photograph is undated."
+    }
+  ],
+  "issues": [
+    "Only part of this house is in the photograph. The adjoining house supplies the obscured detail. The roof steps and the projection follow the mapped outline and the Environment Agency 1 m surface. Door recess, hidden rear glazing and clipped hedge depths are estimates. The house remains closed."
+  ]
+}
