@@ -2,6 +2,7 @@ import type { Kit } from '../kit'
 import { foundationLevel } from '../foundations'
 import { leafCard } from '../plants'
 import { sheet, stack, type P3 } from '../regional/placeParts'
+import { at } from '../regional/places/plans/cotonRoadCottages'
 import { entrance, lights, run } from './grantchesterCottages'
 import { plainSash, sashWindow } from './sashWindow'
 import type { BuildingDetail } from './types'
@@ -149,7 +150,7 @@ export function cottage(i: 0 | 1 | 2): BuildingDetail {
     id: ['w201402344', 'w201402349', 'w179316429'][i],
     name: n + ' Coton Road, Grantchester',
     partOf: i === 2 ? undefined : 'w179316429',
-    view: [-1683.854, 2566.952, -1684.82, 2578.396, 2.795],
+    view: [-1683.854, 2566.952, ...at(x, 0), 2.795],
     wall,
     roof: slate,
     eaves,
