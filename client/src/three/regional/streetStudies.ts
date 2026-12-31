@@ -59,8 +59,8 @@ export type StreetStudy = {
   // Cars normally face along the traffic flow on their side. Reverse
   // the facing when parked against it without moving the bay.
   parking?: [segment: number, along: number, offset: number, paint: number, reverse?: boolean][]
-  // Limes on the verges of this way beyond the edge of the walk, placed like the
-  // parked cars. Offsets are to the right of its direction. See limes.ts.
+  // Limes on the verges of this way. Offsets are to the right of its
+  // direction. See vergePlan.ts for trunk guards and limes.ts for crowns.
   limes?: [segment: number, along: number, offset: number, height: number][]
 }
 

@@ -6,7 +6,7 @@ import { places } from './places'
 import { studies } from './streetStudies'
 import { kerbAt } from './sturtonEdges'
 
-// Grass verges with their birches, telegraph poles and lamps from the street
+// Grass verges with their birches, limes, telegraph poles and lamps from the street
 // files. Trunks and posts are solid for walkers, who need them before any
 // street is drawn. So keep drawing code
 // and streetPlan.ts out of here.
@@ -30,12 +30,13 @@ function kerbLine(id: string, segment: number, side: -1 | 1) {
   const start = points
     .slice(1, segment + 1)
     .reduce((sum, [px, pz], i) => sum + Math.hypot(px - points[i][0], pz - points[i][1]), 0)
+  const offset = (along: number, out: number): Vec2 => [x + dx * along - dz * out, z + dz * along + dx * out]
   /** Point over the footway, by metres along the segment and metres behind the kerb. */
   const at = (along: number, behind: number): Vec2 => {
     const out = side * (kerbBeside(road, side, start + along) + behind)
-    return [x + dx * along - dz * out, z + dz * along + dx * out]
+    return offset(along, out)
   }
-  return { at, d, yaw: Math.atan2(-dz, dx) }
+  return { at, offset, d, yaw: Math.atan2(-dz, dx) }
 }
 export const verges = [...studies].flatMap(([id, { verges: rows = [], footway = 1.48 }]) =>
   rows.map(([segment, side, from, to, height, stem = (from + to) / 2], i) => {
@@ -60,12 +61,21 @@ export const kerbPosts = [...studies].flatMap(([id, { posts = [] }]) =>
 )
 export type KerbPost = (typeof kerbPosts)[number]
 
+// Lime surveys give the offset from the road axis, independent of kerb width.
+// Share both position and trunk radius with the tree painter.
+export const limes = [...studies].flatMap(([way, { limes: rows = [] }]) =>
+  rows.map(([segment, along, out, height]) => {
+    const { offset, yaw } = kerbLine(way, segment, out < 0 ? -1 : 1)
+    return { way, segment, at: offset(along, out), height, girth: 0.09 + height * 0.013, yaw }
+  })
+)
+
 type Trunk = Feature & { height: number }
 // Align the square guard with the kerb. On a diagonal street an
 // axis-aligned corner can project 6 cm farther into the footway.
-function trunk(id: string, [x, z]: Vec2, yaw = 0): Trunk {
-  const dx = 0.15 * Math.cos(yaw)
-  const dz = -0.15 * Math.sin(yaw)
+function trunk(id: string, [x, z]: Vec2, yaw = 0, radius = 0.15): Trunk {
+  const dx = radius * Math.cos(yaw)
+  const dz = -radius * Math.sin(yaw)
   return {
     ...boundarySpan([x - dx, z - dz], [x + dx, z + dz], 'square'),
     id,
@@ -75,4 +85,5 @@ function trunk(id: string, [x, z]: Vec2, yaw = 0): Trunk {
 export const vergeTrunks: Trunk[] = [
   ...verges.flatMap(({ way, birch }, i) => (birch ? [trunk(way + '-birch-' + i, birch.at)] : [])),
   ...kerbPosts.map(({ way, kind, at, yaw }, i) => trunk(way + '-' + kind + '-' + i, at, yaw)),
+  ...limes.map(({ way, at, yaw, girth }, i) => trunk(way + '-lime-' + i, at, yaw, girth)),
 ]

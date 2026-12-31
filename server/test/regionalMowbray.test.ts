@@ -17,6 +17,7 @@ function record(paint: (k: Kit) => void) {
     boxes: [] as { x: number; roll: number }[],
     signs: [] as string[],
     faces: [] as { yaw: number; tint: string }[],
+    uprights: [] as { yaw: number; x: number }[],
   }
   let depth = 0,
     yaw = 0
@@ -31,6 +32,10 @@ function record(paint: (k: Kit) => void) {
   }
   k.box = (x, _y, _z, _w, _h, _d, _tint, _a, _b, roll = 0) => void seen.boxes.push({ x, roll })
   k.tri = (_a, _b, _c, tint) => void seen.faces.push({ yaw, tint })
+  k.stamp = (_shape, place) => {
+    // A full-height jamb or mullion, excluding transoms and small panes.
+    if (Math.abs(place.elements[5]) > 0.75) seen.uprights.push({ yaw, x: place.elements[12] })
+  }
   k.sign = (_x, _y, _z, _w, _h, text) => void seen.signs.push(text)
   paint(k)
   return seen
@@ -80,19 +85,21 @@ test('A square bay through a part in front of the wall keeps its lights on the f
     for (const p of plans(id))
       for (const bay of frontBays(p)) {
         assert.ok(bay.out > bay.wide)
-        const { faces } = record((k) => k.at(0, 0, 0, 0, () => paintBay(k, p, bay, 0, bayHeads(p, bay))))
-        const panes = (side: (yaw: number) => boolean) =>
-          faces.filter((f) => f.tint.startsWith('glass') && side(Math.abs(f.yaw))).length / 2
-        assert.equal(
-          panes((yaw) => yaw < 0.1),
-          3,
-          p.id
-        )
-        assert.equal(
-          panes((yaw) => yaw > 1.4),
-          2,
-          p.id
-        )
+        const view = (far: boolean) =>
+          record((k) => k.at(0, 0, 0, 0, () => paintBay(k, { ...p, far }, bay, 0, bayHeads(p, bay))))
+        const close = view(false)
+        const distant = view(true)
+        for (const turn of [-Math.PI / 2, 0, Math.PI / 2]) {
+          const here = ({ yaw }: { yaw: number }) => Math.abs(yaw - turn) < 0.1
+          const panes = ({ faces }: typeof close) =>
+            faces.filter((f) => here(f) && f.tint.startsWith('glass')).length / 2
+          const lights = turn === 0 ? 3 : 1
+          // From a distance each light is separate. At the window the
+          // joinery divides one sheet of glass between the two jambs.
+          assert.equal(panes(distant), lights, p.id)
+          assert.equal(panes(close), 1, p.id)
+          assert.equal(new Set(close.uprights.filter(here).map((bar) => bar.x)).size, lights + 1, p.id)
+        }
       }
 })
 

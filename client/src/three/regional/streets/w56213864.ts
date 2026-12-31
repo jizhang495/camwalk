@@ -2,8 +2,8 @@ import type { StreetStudy } from '../streetStudies'
 
 // Mowbray Road, Queen Edith's, from the Perne Road roundabout to the footpath to
 // Hulatt Road, with the three homes behind it at the head of Courtland Avenue.
-// The nearest home stands 57 m beyond the walk and the last one 330 m, so they
-// drop their gardens and small parts.
+// The south-east extension of the walk now includes their front paths, gardens
+// and the mature limes between the drives.
 //
 // Measured: roof forms, heights, stacks, dormers and extensions, from the
 // Environment Agency 1 m height survey flown on 11 December 2019. Its roofs stand
@@ -39,7 +39,7 @@ export default {
   // https://www.geograph.org.uk/photo/7321153 (25 October 2022, west side)
   // The survey also has a dense tree in a garden on each side, which are left out.
   limes: [
-    [2, 56.8, 6.4, 11],
+    [2, 56.8, 6.8, 11], // Keep the root flare off the bend in footway w1497625400.
     [2, 25.3, 6.4, 9.5],
     [1, 182.1, 6.4, 9.5],
     [1, 146.6, 6.4, 9.5],
@@ -77,6 +77,9 @@ export default {
       eaves: 5.1,
       ridge: 9.5,
       depth: 9,
+      // Narrow lip to the low terrace. Estimate the shared front projection
+      // at 18 cm so the two approaches remain clear right up to the door.
+      overhang: 0.04,
       rear: { eaves: 0.55, roof: 'flat', cover: 'felt:#8f8b83', walls: { rear: {} } },
       cover: 'slate:#50545c',
       crest: '#4b5058',
@@ -96,7 +99,7 @@ export default {
             roofLights: [0.29, 0.52, 0.75],
             add: [
               {
-                at: [5.07, 6.67, -0.25, 0],
+                at: [5.07, 6.67, -0.18, 0],
                 wing: {
                   eaves: 5.1,
                   ridge: 6.35,
@@ -114,7 +117,7 @@ export default {
             roofLights: [0.45],
             add: [
               {
-                at: [0, 1.6, -0.25, 0],
+                at: [0, 1.6, -0.18, 0],
                 wing: {
                   eaves: 5.1,
                   ridge: 6.35,
@@ -684,8 +687,10 @@ export default {
           'L',
           {
             add: [
-              { at: [-2.6, 0, 0, 8.4], wing: 3 },
-              { at: [-2.6, 4.4, 8.4, 11.4], wing: [2.6, 3.5] },
+              // The skew outline reaches 8.51 m on the garage side. The
+              // rear extension abuts the garage across the entire return.
+              { at: [-2.6, 0, 0, 8.51], wing: 3 },
+              { at: [-2.6, 4.4, 8.51, 11.4], wing: [2.6, 3.5] },
             ],
           },
         ],
