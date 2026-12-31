@@ -276,9 +276,16 @@ export function collisionTrimesh(fields?: TerrainField[]) {
   function loop(points: Vec2[], height: number, guard = false) {
     for (const [i, a] of points.entries()) wall(a, points[(i + 1) % points.length], height, -0.25, 8, guard)
   }
-  // Slender triangles can lose a capsule contact immediately above
-  // their internal diagonal. Keep the aspect ratio close to one.
-  for (const [a, b] of perimeter) wall(a, b, 1.25, -1.25, 3, true)
+  // Keep each panel short for capsule sweeps. Several kilometres from
+  // the origin the two triangle tests can both round a ray off a shared
+  // upright. Lap each end by a millimetre to close those seams.
+  for (const [a, b] of perimeter) {
+    const d = length(a, b)
+    const panels = Math.ceil(d / 3)
+    const at = (t: number): Vec2 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]
+    for (let i = 0; i < panels; i++)
+      wall(at(i / panels - 0.001 / d), at((i + 1) / panels + 0.001 / d), 1.25, -1.25, 8, true)
+  }
   // Reuse each vertex for adjacent faces, including detached arcade piers.
   // Sweeps can miss a thin triangle across a long facade. Split only long
   // walls, interpolating their original top and bottom without changing grade.
