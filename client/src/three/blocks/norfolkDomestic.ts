@@ -39,6 +39,36 @@ export function domestic(k: Kit, o: Opening, frame: string, blind = 0, lights = 
   sill(k, o, dim(frame, 0.91), 0.074, 0.086, 0.119)
 }
 
+// A drawn sheer in a domestic sash. In a former display window a deeper
+// timber lining carries the curtain behind the whole plate.
+export function sheers(k: Kit, o: Opening, lining?: string) {
+  const { x, w, low, top, deep } = o
+  const h = top - low,
+    y = low + h / 2,
+    depth = lining ? 0.368 : 0.159
+  const z = -deep - depth
+  k.box(x, y, z, w - 0.032, h - 0.021, 0.026, lining ? '#948a82' : '#c3c0b7')
+  const n = Math.round(w / 0.089)
+  for (let i = 0; i < n; i++) {
+    k.box(
+      x + ((i - (n - 1) / 2) * (w - 0.053)) / n,
+      y,
+      z + 0.016 + (i % 3) * 0.009,
+      0.041,
+      h - 0.052,
+      0.028,
+      !lining ? '#d3ccc2' : i % 3 ? '#b3a499' : '#a2958b',
+      0,
+      0.13
+    )
+  }
+  if (lining)
+    for (const side of [-1, 1]) {
+      k.box(x + (side * (w - 0.025)) / 2, y, z + depth / 2, 0.026, h, depth, lining)
+      k.box(x, side > 0 ? top - 0.015 : low + 0.015, z + depth / 2, w - 0.046, 0.03, depth, lining)
+    }
+}
+
 export function downpipe(k: Kit, x: number, eaves: number) {
   pipe(k, x, 0.006, eaves - 0.114, 0.059, black, 0.039)
   k.rod(x, eaves - 0.165, 0.054, x, eaves - 0.112, 0.202, 0.04, black, 7)
