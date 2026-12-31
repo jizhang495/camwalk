@@ -22,7 +22,7 @@ import { foundationLevel } from '../../client/src/three/foundations'
 import { Kit } from '../../client/src/three/kit'
 import { terraceDormer } from '../../client/src/three/regional/millTenisonTerrace'
 import { workplacePlan } from '../../client/src/three/regional/workplaces'
-import { occupies, streetClear } from '../../client/src/three/streetPlan'
+import { nearest, occupies, streetClear } from '../../client/src/three/streetPlan'
 
 type Point = [number, number, number]
 type Face = { a: Point; b: Point; c: Point; finish: string }
@@ -35,12 +35,15 @@ const site = (m: BuildingDetail): Feature => region.buildings.find((f) => f.id =
 function build(m: BuildingDetail, scope: 'building' | 'district' = 'building') {
   const k = new Kit(scope),
     faces: Face[] = [],
-    signs: string[] = []
+    signs: string[] = [],
+    signCentres: Point[] = []
   let triangles = 0
   const { tri, box, cyl, ball } = k
-  k.tri = function (a, b, c, finish, ...rest) {
+  const at = (p: Point) => {
     const { base } = k as unknown as { base: Matrix4 }
-    const at = (p: Point) => new Vector3(...p).applyMatrix4(base).toArray() as Point
+    return new Vector3(...p).applyMatrix4(base).toArray() as Point
+  }
+  k.tri = function (a, b, c, finish, ...rest) {
     faces.push({ a: at(a), b: at(b), c: at(c), finish })
     tri.call(k, a, b, c, finish, ...rest)
   }
@@ -57,12 +60,13 @@ function build(m: BuildingDetail, scope: 'building' | 'district' = 'building') {
     triangles += 60
     ball.apply(k, args)
   }
-  k.sign = (_x, _y, _z, _w, _h, text) => {
+  k.sign = (x, y, z, _w, _h, text) => {
     signs.push(text)
+    signCentres.push(at([x, y, z]))
     triangles += 2
   }
   assert.equal(m.mass!(k, site(m)), true)
-  return { faces, signs, triangles: triangles + faces.length }
+  return { faces, signs, signCentres, triangles: triangles + faces.length }
 }
 const lift = ({ a, b, c }: Face) => (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2])
 
@@ -169,7 +173,14 @@ test('No. 80 stands a storey above No. 78, and both share one shop below', () =>
 test('Shops without a confirmed tenant carry no trading name', () => {
   assert.deepEqual(build(no82).signs, ['82'])
   assert.deepEqual(build(no84).signs, [])
-  assert.deepEqual(build(no88).signs, [])
+  // No. 88 has menu boards inside the kitchen. Both street fascias stay blank.
+  const { signs, signCentres } = build(no88)
+  assert.deepEqual(signs.sort(), ['PORTIONS', 'SKEWERS', 'WRAPS'])
+  const shop = site(no88)
+  for (const [x, , z] of signCentres) {
+    assert.ok(occupies(x, z, shop))
+    assert.ok(shop.points.every((p, i) => nearest(x, z, p, shop.points.at(i - 1)!) > 1))
+  }
   for (const m of [no82, no84, no86, no88]) assert.match(m.name, /^8[2468] Mill Road$/)
 })
 

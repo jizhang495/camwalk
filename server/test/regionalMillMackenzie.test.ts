@@ -22,8 +22,9 @@ function inspect(model: BuildingDetail, side = -1) {
   const k = new Kit()
   const signs: { text: string; x: number }[] = []
   const solids: Box3[] = []
-  const panes: number[] = []
+  const panes: { x: number; w: number; h: number }[] = []
   const doors: number[] = []
+  const pulls: number[] = []
   let frame = new Matrix4()
   k.at = (x, y, z, yaw, paint) => {
     const parent = frame
@@ -42,8 +43,12 @@ function inspect(model: BuildingDetail, side = -1) {
   }
   k.box = (x, y, z, w, h, d, finish) => {
     solid(x, y, z, w, h, d)
-    if (finish.startsWith('plateGlass:')) panes.push(new Vector3(x, y, z).applyMatrix4(frame).x)
+    if (finish.startsWith('plateGlass:')) panes.push({ x: new Vector3(x, y, z).applyMatrix4(frame).x, w, h })
     if (finish.startsWith('glass:') && y < 1.4 && w > 1) doors.push(x)
+    if (finish.startsWith('metal:') && w < 0.08 && d < 0.08 && h > 0.4) {
+      const handle = new Vector3(x, y, z).applyMatrix4(frame)
+      if (handle.z > 0.25 && handle.y > 0.8 && handle.y < 1.6) pulls.push(handle.x)
+    }
   }
   k.rod = (x, y, z, u, v, t, r) =>
     solid(
@@ -74,8 +79,9 @@ function inspect(model: BuildingDetail, side = -1) {
   }
   return {
     signs,
-    panes,
+    panes: panes.sort((a, b) => a.x - b.x),
     doors,
+    pulls,
     approach,
     depth: Math.max(...solids.map((p) => p.max.z)),
     setback: length(a, f.points.at(side)!),
@@ -100,11 +106,16 @@ test('The seven north-side bay houses have open approaches and retain the narrow
 })
 
 test('The Maples keeps the fourth of six glazed openings clear and the cemetery gables free of shop displays', () => {
-  const { panes, doors, approach, signs } = inspect(maples)
+  const { panes, doors, pulls, approach, signs } = inspect(maples)
   assert.equal(panes.length, 6)
-  assert.ok(panes[2] < 0 && panes[3] > 0)
-  assert.deepEqual(doors, [panes[3]])
-  approach(panes[3])
+  assert.ok(panes.every(({ w, h }) => w > 1 && h > 2))
+  assert.deepEqual(doors, [], 'No dark door panel behind the clear glass')
+  const entrance = panes[3]
+  assert.ok(panes[2].x < 0 && entrance.x > 0)
+  // All six panes are clear. Only the fourth carries a pull on its east side.
+  assert.equal(pulls.length, 1)
+  assert.ok(pulls[0] > entrance.x && pulls[0] < entrance.x + entrance.w / 2)
+  approach(entrance.x)
   assert.equal(signs.filter((s) => s.text === 'woodgreen' && Math.abs(s.x) > 1).length, 2)
   for (const side of [inspect(maples, 0), inspect(offices, 2)]) {
     assert.deepEqual(side.panes, [])
@@ -116,7 +127,7 @@ test('No. 45 has two display panes east of its door and the office fence leaves 
   const { doors, panes, signs, approach, depth } = inspect(offices)
   assert.equal(panes.length, 2)
   assert.equal(doors.length, 3)
-  assert.ok(doors[0] < panes[0] && panes[1] < doors[1])
+  assert.ok(doors[0] < panes[0].x && panes[1].x < doors[1])
   assert.ok(signs.find((s) => s.text === 'Pocock + Shaw')!.x < signs.find((s) => s.text === 'Home Instead')!.x)
   assert.ok(depth < 1.6)
   for (const x of doors) approach(x)

@@ -127,7 +127,7 @@ export class Faces {
     this.solid(new T.SphereGeometry(1, 8, 6), new T.Matrix4().makeScale(a, b, c).setPosition(x, y, z))
   }
   sign(_x: number, _y: number, _z: number, w: number, h: number, text: string, back: string, ink: string) {
-    this.tint(back)
+    if (back !== 'transparent') this.tint(back)
     this.tint(ink)
     assert.ok(w > 0 && h > 0 && text, 'a name board is empty')
     this.count += 2

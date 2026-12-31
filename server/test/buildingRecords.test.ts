@@ -136,17 +136,24 @@ test('search resolves units and source IDs without merging adjacent sites or inf
   assert.equal(nero.id, 'w1222243455')
   assert(nero.references.some((url) => url.includes('historicengland.org.uk')))
   assert(ids('Fitzbillies').length >= 2)
-  for (const name of ['iMobile', 'Bens Cookies', 'Pret A Manger']) {
+  for (const name of ['iMobile', 'Bens Cookies', 'Pret A Manger 22 Market Street']) {
     assert.deepEqual(ids(name), ['w1211951046'])
   }
-  assert.deepEqual(ids('KFC'), ['w274090660'])
+  assert.deepEqual(ids('Pret A Manger'), ['w1211951046', 'w455715705'])
+  assert.deepEqual(ids('Pret A Manger Unit 4 1 Station Square'), ['w455715705'])
+  assert.deepEqual(ids('KFC'), ['w274090660', 'w171285879'])
+  assert.deepEqual(ids('KFC 5 St Andrew’s Street'), ['w274090660'])
+  assert.deepEqual(ids('KFC 174 East Road'), ['w171285879'])
   const postOffice = ids('Cambridge Central Post Office')
   assert.equal(ids('Grand Arcade')[0], 'w273015950')
   assert.equal(postOffice[0], 'w1039073567')
   assert.ok(postOffice.includes('w273016497')) // partial match across the exchange name and address
   assert.deepEqual(ids('TIME2VAPE'), ['w40937938'])
   assert.deepEqual(ids('King’s Dough'), ['w1037990951'])
-  assert.deepEqual(ids('1 King Street'), ['w93900090'])
+  // Spalding Hostel partially matches via its King's College alias and Aromi at 1–2 Bene’t Street.
+  assert.deepEqual(ids('1 King Street'), ['w93900090', 'w134519982'])
+  assert.deepEqual(ids('King Street Brew House 1 King Street'), ['w93900090'])
+  assert.deepEqual(ids('Aromi 1 Bene’t Street'), ['w134519982'])
   assert.deepEqual(ids('20 King Street'), ['w13219655'])
   const units = searchBuildings(buildings, 'w1037990951')[0].approaches
   assert.deepEqual(
