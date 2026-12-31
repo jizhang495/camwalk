@@ -1,0 +1,30 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "4b Baldock Way",
+      "source": "https://democracy.cambridge.gov.uk/Data/South%20Area%20Committee/20060713/Agenda/Item%208.4%20-%2032%20Cavendish%20Avenue%20CB1%207US%20Queen%20Edith%E2%80%99s.pdf",
+      "windows": "The outer entrance and broad inner casements mirror the arrangement estimated at No. 4a."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/Data/South%20Area%20Committee/20060713/Agenda/Item%208.4%20-%2032%20Cavendish%20Avenue%20CB1%207US%20Queen%20Edith%E2%80%99s.pdf",
+      "date": "2006-07-13",
+      "description": "Cambridge City Council, South Area Committee item 8.4. Sections 1 and 8 identify the corner plot at 32a and the pair of houses behind No. 32. Eaves of about 5.4 m and a ridge near 8.9 m contrast with the low roof at 4 Baldock Way."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface survey. The local TL4555 heights above terrain give approximate eaves and ridge levels. Use the mapped walls where the returns and outline differ."
+    }
+  ],
+  "issues": [
+    "The earlier generic block did not distinguish this roof from the shallow one immediately south at No. 4. The two newer houses now share a tall ridge.",
+    "The door position, front canopy, finishes and individual garden edges are estimates."
+  ]
+}

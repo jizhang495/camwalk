@@ -39,6 +39,9 @@ const luard: HomeChange = {
 // Take the flags across it to the back of the footway.
 const railed = { ...luard, footway: 5.68, crossing: 4.68 }
 export default {
+  // Estimate the trunk under the eastern crown at No. 22. The brochure
+  // and the EA height returns both show trees beside the drive.
+  limes: [[1, 76.35, 10.5, 8.51]],
   homes: [
     // The two end houses face the continuation of Luard Road, now a
     // track. Stop their paving on the near side of the grassy verge.
@@ -279,6 +282,49 @@ export default {
       wall: 'brick:#985038',
       garden: 'privet',
       homes: [['w172138999', 'L']],
+    },
+    // South side, No. 22. White walls and dark tile around a projecting
+    // centre bay above the gravel drive. Preserve the two set-back ends.
+    // Estimate the side windows and roof heights from the EA 1 m survey.
+    // https://media.onthemarket.com/properties/3990659/doc_1_1.pdf
+    // https://democracy.cambridge.gov.uk/Data/Planning/20030122/Agenda/C021050FP%2022%20Luard%20Road.pdf
+    {
+      type: 'detached',
+      ...luard,
+      edge: 6,
+      depth: 8.84,
+      eaves: 5.28,
+      ridge: 7.65,
+      ridgeAt: 5.53,
+      wall: 'render:#eeece4',
+      cover: 'plain:#504840',
+      crest: '#5f483d',
+      stack: 'left',
+      stackIn: 1.16,
+      stackLong: 1.17,
+      side: {
+        eaves: 4.94,
+        ridge: 6.71,
+        roof: 'hip',
+        walls: { front: { lower: [[0.5, 1.58, 3]], upper: [[0.5, 1.47, 3]] } },
+      },
+      rear: [4.81, 6.24, 'cross'],
+      bay: false,
+      lower: [[0.693, 1.83, 3]],
+      upperWindows: [
+        [0.226, 1.08, 2],
+        [0.703, 1.58, 3],
+      ],
+      door: 1.12,
+      porch: 'recess',
+      doorStyle: 'panel',
+      reveals: '#4d514d',
+      frame: '#edece5',
+      paint: '#314440',
+      garden: 'beds',
+      drive: 'full',
+      paving: 'gravel',
+      homes: [['w172139062', 'L']],
     },
   ],
 } satisfies StreetStudy

@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "3 Baldock Way",
+      "source": "https://capturingcambridge.org/queen-ediths/baldock-way/baldock-way/",
+      "windows": "The hooded entrance lies between narrow casements under the long ridge shared with No. 1. A low outer wing completes the pair."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://capturingcambridge.org/queen-ediths/baldock-way/baldock-way/",
+      "description": "Cambridgeshire Collection via Capturing Cambridge, 1–11 Baldock Way in 1922. The photograph shows pale walls, low hipped wings, dark brick chimney stacks, paired windows and flat door hoods. Used to interpret the surviving roof forms."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface survey. The local TL4555 heights above terrain give approximate eaves and ridge levels. Use the mapped walls where the returns and outline differ."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/Data/South%20Area%20Committee/20060713/Agenda/Item%208.4%20-%2032%20Cavendish%20Avenue%20CB1%207US%20Queen%20Edith%E2%80%99s.pdf",
+      "date": "2006-07-13",
+      "description": "Cambridge City Council, South Area Committee item 8.4. Sections 1 and 8 identify the corner plot at 32a and the pair of houses behind No. 32. Eaves of about 5.4 m and a ridge near 8.9 m contrast with the low roof at 4 Baldock Way."
+    }
+  ],
+  "issues": [
+    "The previous generic row repeated a full-height end wall and omitted the front garden. The lower return and gabled main range are legible in the older photograph and the later survey.",
+    "No close modern front view was available. The replacement joinery, paint and parking surface are estimates."
+  ]
+}
