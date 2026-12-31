@@ -54,4 +54,9 @@ export const cycleWays: CycleWay[] = [
   { name: 'Eddington park', ways: ['w448971157', 'w1002088707', 'w521659052', 'w501347186', 'w520495644'], offset: 0.75, pace: 4.6, count: 11, ends: [8, 16] },
   // Beside Darwin Green, from Whitehouse Lane.
   { name: 'Darwin Green', ways: ['w777140726', 'w1545656967'], offset: 0.72, pace: 4.6, count: 9, ends: [12, 10] },
+  // Cycling is permissive on surfaced Grantchester FP 1. Keep both turns
+  // in open fields, clear of the gates and walkers. FP 11 is for feet only.
+  // https://cambridgeppf.org/grantchester-meadows/
+  // https://www.geograph.org.uk/photo/7565107
+  { name: 'Grantchester Meadows', ways: ['w4159699'], offset: 0.55, pace: 3.6, count: 9, ends: [226, 730] },
 ]
