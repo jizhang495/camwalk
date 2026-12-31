@@ -517,7 +517,7 @@ function nearestPart(b: Feature, street: Feature, { byName }: Roads) {
 
 const finish =
     /^(?:(?:brick|gault)(?::#[0-9a-f]{6}(?::#[0-9a-f]{6}(?::(?:0(?:\.\d+)?|1(?:\.0+)?))?)?)?|(?:portland|flint|render|dash|tile|board|plank|painted|zinc)(?::#[0-9a-f]{6})?)$/i,
-  covering = /^(plain|concrete|pantile|slate|felt|zinc)(:#[0-9a-f]{6})?$/i,
+  covering = /^(plain|agedClay|concrete|pantile|slate|felt|zinc)(:#[0-9a-f]{6})?$/i,
   hex = /^#[0-9a-f]{6}$/i
 // Street files are written by hand. Name the building in every complaint.
 function check(b: Feature, doors: string, { type, homes: _homes, ...row }: HomeRow, change: HomeChange = {}) {
