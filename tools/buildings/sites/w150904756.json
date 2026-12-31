@@ -1,0 +1,39 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "20 and 22 Grantchester Road",
+      "address": "20–22 Grantchester Road, Trumpington",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1331861",
+      "windows": "Three white ground-floor doors and three sets of divided casements. The projecting dormers have tiled aprons interrupting the thatch. Two smaller lights sit across the black weatherboarding on the west end."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/8270657",
+      "date": "2026-03-14",
+      "photographer": "John Sutton",
+      "description": "The cream eastern gable and pointed ridge end rise above the hedge at No. 18."
+    },
+    {
+      "url": "https://homes.bidwells.co.uk/globalassets/reapit/cb2/grantchester-road-trumpington_cam240284/picture-no.-26.jpg",
+      "description": "Recent aerial view of the thatched ridge and the tiled aprons. The black base, white doors and dormers survive."
+    },
+    {
+      "url": "https://www.theedkins.co.uk/jo/walks/listed/trgrant20.jpg",
+      "photographer": "Jo Edkins",
+      "date": "2019-04-18",
+      "description": "West end, farm gate, upper casement, three dormers, chimney and dark projecting verge."
+    }
+  ],
+  "issues": [
+    "The October 2025 appraisal §4.7.8 confirms the former pair forms one residence. The doors and garden gate stay closed. https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=22",
+    "The previous model had the west gable in the right place. Its steep thatch, raised verge, tiled dormers and dark boarding were missing. Three doors remain visible from the road.",
+    "The roof height follows the Environment Agency survey. The verge detail, depth of thatch, rear lean-to and concealed windows are estimates."
+  ]
+}

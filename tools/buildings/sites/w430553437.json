@@ -1,0 +1,39 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "8 Grantchester Road",
+      "address": "8 Grantchester Road, Trumpington",
+      "source": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=22",
+      "windows": "The upper casement rises into the slate pitch at the western end. The side entrance stands behind a timber screen and a dark rainwater pipe."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/zw0ljwfy/trumpington-conservation-area-appraisal.pdf#page=22",
+      "description": "Council appraisal, 2010, p.18. The projecting eastern gable and taller western window sit in front of the two roof pitches at No. 10."
+    },
+    {
+      "url": "https://www.theedkins.co.uk/jo/walks/listed/trgrant10.jpg",
+      "photographer": "Jo Edkins",
+      "date": "2019-04-18",
+      "description": "Western end of No. 8 showing natural timber fencing, brick detailing and dark rainwater pipe beside the side gate."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6526407",
+      "photographer": "N Chadwick",
+      "date": "2019-02-16",
+      "description": "The side of No. 6 at left behind a lighter picket fence."
+    }
+  ],
+  "issues": [
+    "The council’s October 2025 appraisal §4.7.5 confirms two semi-detached pairs in gault with slate roofs set back behind short gardens.",
+    "The earlier red brick and extra storey conflicted with the continuous pale pair. Keep the small setback. The upper window meets a short cap below the main ridge.",
+    "The western entrance and rear openings are estimates based on the opposite half. Private access stays closed."
+  ]
+}
