@@ -1,0 +1,30 @@
+{
+  "frontages": [
+    {
+      "name": "Mansel Court",
+      "address": "Mansel Way, Cambridge CB4 2EU",
+      "source": "https://www.cambridge.gov.uk/mansel-court-sheltered-housing-scheme",
+      "windows": "Pale buff brick with white casements. Two storeys on Mansel Way, with taller windows on the projecting bays and paired lights behind a low gallery rail. The shared entrance sits beside the long tiled canopy at a break in the garden wall."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridge.gov.uk/media/brnfnukr/mansel-court-01-720x480.jpg",
+      "date": "2008-05-15",
+      "description": "Cambridge City Council, date from the original exposure metadata. The scheme page reviewed in November 2025 retains this photograph of the entrance, tile pitches and canopies, brick boundary and gallery, rainwater pipes and door lighting."
+    },
+    {
+      "url": "https://www.cambridge.gov.uk/mansel-court-sheltered-housing-scheme",
+      "description": "Current council account of the 25 flats over three floors, communal lounge and kitchen, garden, resident and visitor parking and accessible spaces."
+    },
+    {
+      "url": "https://housingcare.org/housing-care/facility-info-11501-mansel-court-cambridge-england",
+      "description": "HousingCare confirms the address and lists a communal foyer, garden, lounge, laundry and limited parking."
+    }
+  ],
+  "issues": [
+    "The original model carried three storeys of office glazing and a level roof across the whole frontage. EA TL4560 heights support the photographed lower ranges, with ridges around 7 to 8 m along Mansel Way and nearly 10 m at the rear. The exact returns and positions of windows around the court remain approximate.",
+    "The council photograph predates recent street works. No newer detailed view was located. The scheme remains listed at this address. The shared foyer is a partial interpretation. Blinds, domestic glass and the existing closed boundary protect the private flats.",
+    "The photographed boundary wall and entrance apron fit between the mapped shell and w723918744. Garden planting, the number and markings of the bays and the parked car are estimates. The drives w121179190 and w121179117 remain clear."
+  ]
+}
