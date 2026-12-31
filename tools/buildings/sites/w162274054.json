@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Guesthouse at 82 Arbury Road",
+      "address": "82 Arbury Road, Cambridge CB4 2JE",
+      "source": "https://www.booking.com/hotel/gb/guest-house-cambridge-edition-by-luxiety-stays-cambridgeshire.html",
+      "windows": "Flat-roofed glazed entrance, square upper windows and a first-floor bridge over the driveway."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.expedia.co.uk/Cambridge-Hotels-Arbury-Manor.h48518327.Hotel-Information",
+      "description": "Arbury Manor on Expedia, undated full exterior from the opposite footway. Yellow render, enclosed entrance, gate piers, lower east wing and pale roof."
+    },
+    {
+      "url": "https://www.klook.com/en-US/hotels/detail/323556-north-cambridge-guesthouse/",
+      "description": "North Cambridge Guesthouse on Klook, undated oblique drive view confirming 82, porch lanterns, timber gates and black pipes."
+    },
+    {
+      "url": "https://acp.planninginspectorate.gov.uk/ViewDocument.aspx?fileid=60239225",
+      "description": "Planning Inspectorate appeal APP/Q0505/W/24/3349975, site visit 5 December 2024. Existing guesthouse and rear garden. The proposed bungalow was dismissed."
+    }
+  ],
+  "issues": [
+    "Keep the five upstairs window bays and front setback. The previous dark shopfront hid the enclosed porch, drive and lower wing. Current and previous listing names differ, so signs are omitted. EA TL4560 supports a long front ridge and lower rear wings. Their openings and exact setbacks remain estimates.",
+    "The photographs show the timber drive gates folded open. Closing the pair marks the existing private boundary to the service yard. The separate pedestrian gate stands against its pier, preserving a clear walk to the porch. The inner lobby is estimated and the guest rooms remain private."
+  ]
+}
