@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { AudioLines, Mic, MicOff, Send, X } from 'lucide-react'
+import { PipText } from './PipText'
 import './pip.css'
 
 type Props = {
@@ -62,7 +63,7 @@ export function PipPanel({
             )}
             <p role="status" className="pip-message">
               {replyTo && <strong>({replyTo}) </strong>}
-              {message}
+              <PipText text={message} />
             </p>
           </div>
           <button className="close" aria-label="Close Pip" onClick={close}>
@@ -108,7 +109,7 @@ export function PipPanel({
         {ai && (
           <footer>
             <span id={detail}>
-              OpenAI receives your question and game view.{' '}
+              OpenAI receives questions and game context.{' '}
               {team && 'Your team sees replies. Pip forgets when the team changes. '}
               {mic && hint[mic]}
             </span>

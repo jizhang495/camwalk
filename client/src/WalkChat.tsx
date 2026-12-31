@@ -1,6 +1,7 @@
 import { memo, useLayoutEffect, useRef, useState } from 'react'
 import { Globe2, Send, Users, Volume2, VolumeX, X } from 'lucide-react'
 import type { Chat, ChatScope } from '@camwalk/shared'
+import { PipText } from './PipText'
 import { captionFadeMs, captionHoldMs, recentCaptions, type ChatEntry, type ChatHistory } from './chatHistory'
 import './chat.css'
 
@@ -26,7 +27,13 @@ function Message({ line, team }: { line: Chat; team: boolean }) {
     <>
       {line.scope === 'team' && <strong className="chat-tag">{team ? '[Team] ' : '[Private] '}</strong>}
       <strong>{line.pipOwner ? 'Pip (' + line.name + ')' : line.name}</strong>{' '}
-      {line.kind === 'rizz' ? <em>{line.text}</em> : <span>{line.text}</span>}
+      {line.pipOwner ? (
+        <PipText text={line.text} />
+      ) : line.kind === 'rizz' ? (
+        <em>{line.text}</em>
+      ) : (
+        <span>{line.text}</span>
+      )}
     </>
   )
 }

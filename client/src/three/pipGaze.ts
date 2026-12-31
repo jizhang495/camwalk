@@ -12,11 +12,16 @@ import { foundationLevel, roofProfiles } from './foundations'
 import { lodgePlan } from './Kings'
 import { target, type Place } from './layout'
 import { collegeBase } from './pembrokeGround'
+import { onSidneyStreet } from './SidneyPaving'
 import { bridges, mappedSolids, mappedWater, marketRoofs, nearbyStreet, nearest, occupies } from './streetPlan'
 import { inCam } from './terrainMesh'
 import { walkHeight } from './walkHeight'
 
 export const pipGazeRange = 120
+
+// The HUD and Pip use the same street, even inside broad voice zones.
+export const streetName = (p: Pose) =>
+  p.punt ? 'River Cam' : onSidneyStreet(p) ? 'Sidney Street' : nearbyStreet(p)
 
 // Plaques and a few distinct structures that have no solid footprint.
 // The passage beneath the gate remains open.
@@ -132,5 +137,15 @@ export function readPipGaze(
     .sort((a, b) => a.metres - b.metres)
     .slice(0, 5)
     .map(({ name }) => name)
-  return { x, y, z, yaw, pitch, zoom, target: subject(ray, interactions, stop, player), nearby }
+  return {
+    x,
+    y,
+    z,
+    yaw,
+    pitch,
+    zoom,
+    street: streetName(player) || undefined,
+    target: subject(ray, interactions, stop, player),
+    nearby,
+  }
 }

@@ -10,6 +10,7 @@
 }
 .pip-body {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -27,6 +28,7 @@
   align-items: center;
 }
 .pip-line {
+  align-items: flex-start;
   padding: 3px 4px;
 }
 .pip-message strong,
@@ -35,6 +37,7 @@
   font-weight: 900;
 }
 .pip-line > div {
+  flex: 1 1 0%;
   min-width: 0;
 }
 .pip-panel .close {
@@ -50,7 +53,7 @@
 }
 .pip-choices {
   display: grid;
-  grid-template-columns: auto 1fr;
+  grid-template-columns: auto minmax(0, 1fr);
   gap: 4px;
 }
 .pip-choices button {

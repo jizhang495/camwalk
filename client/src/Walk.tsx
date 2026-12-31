@@ -31,8 +31,7 @@ import { World } from './World'
 import type { Pad } from './three/Pilot'
 import type { GamepadLayout } from './three/gamepad'
 import { CameraSettings, loadCameraPreferences } from './CameraSettings'
-import { onSidneyStreet } from './three/SidneyPaving'
-import { nearbyStreet } from './three/streetPlan'
+import { streetName } from './three/pipGaze'
 import { onPinLevel, pinGap } from './geo/arrival'
 import { exteriorEntrances, walkingRoute, type Waypoint } from './geo/walkingRoute'
 import type { Leader, Travel } from './three/navigation'
@@ -61,7 +60,6 @@ import { useVoice, VoiceControls, VoiceSettings } from './voice'
 import './walk.css'
 import './survey.css'
 
-const streetName = (p: Pose) => (p.punt ? 'River Cam' : onSidneyStreet(p) ? 'Sidney Street' : nearbyStreet(p))
 const groundHint = 'Choose open ground to walk there.'
 
 type Props = {

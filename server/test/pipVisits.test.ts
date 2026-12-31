@@ -174,7 +174,8 @@ test('A team shares one ordered conversation across panels, recording the askerâ
   await Promise.all([a, b])
   assert.equal(prompts[1].asker.name, 'Jo')
   assert.equal(prompts[1].heading, 270)
-  assert.equal(prompts[1].view.x, market.x)
+  assert.equal(prompts[1].view.x, undefined)
+  assert.match(prompts[1].location, /Market/)
   assert.equal(prompts[1].conversation[0].asker.name, 'Ada')
   assert.equal(prompts[1].conversation[0].question, 'Which chapel?')
   assert.equal(prompts[1].conversation[0].answer, 'Answer 1')
@@ -187,7 +188,8 @@ test('A team shares one ordered conversation across panels, recording the askerâ
   const followup = update(owner, again.id, 'answer')
   owner.emit('pipTurn', again.id, { kind: 'question', text: 'What was Jo looking at?' })
   await followup
-  assert.equal(prompts[2].conversation[1].view.x, market.x)
+  assert.match(prompts[2].conversation[1].location, /Market/)
+  assert.equal(prompts[2].conversation[1].view, undefined)
   assert.equal(prompts[2].conversation[1].asker.name, 'Jo')
   await Promise.all([flush(peer), flush(other)])
   assert.deepEqual(
@@ -365,6 +367,37 @@ test('Pip stays through a pending reply and starts the idle countdown on deliver
   t.mock.timers.reset()
 })
 
+test('Pip holds a street and server pose at voice onset for exactly one question', async (t) => {
+  const { owner, id, share, prompts } = await visit(t, 'solo', 200, undefined, {
+    response: 'You are at [position].',
+  })
+  owner.emit('voice', true, 'nearby', true)
+  assert.ok(await share(owner))
+  const audio = await speech()
+  const start = { ...spawn('market', 0), yaw: -Math.PI / 2 }
+  owner.emit('move', start, true)
+  owner.emit('pipSpeaking', id, true, 0, { ...view, x: -9999, street: '  Market Hill  ', target: 'Stalls' })
+  owner.emit('move', spawn('parade', 0), true)
+  owner.emit('pipSpeaking', id, false)
+  const first = update(owner, id, 'answer')
+  owner.emit('pipTurn', id, { kind: 'speech', audio })
+  const resolved = await first
+  assert.ok(resolved.kind === 'answer' && resolved.text.includes('x ' + start.x.toFixed(1)))
+  assert.doesNotMatch(resolved.text, /9999|\[position\]/)
+  assert.equal(prompts[0].view.street, 'Market Hill')
+  assert.equal(prompts[0].view.target, 'Stalls')
+  assert.equal(prompts[0].view.x, undefined)
+  assert.equal(prompts[0].heading, 90)
+  assert.match(prompts[0].story, /Market/)
+  const second = update(owner, id, 'answer')
+  owner.emit('pipTurn', id, { kind: 'speech', audio })
+  await second
+  assert.equal(prompts[1].view.target, undefined)
+  assert.equal(prompts[1].view.x, undefined)
+  assert.equal(prompts[1].conversation[0].answer, 'You are at [position].')
+  assert.notEqual(prompts[1].location, prompts[0].location)
+})
+
 test('Queue pressure gives the speaker a private notice without disrupting the accepted turn', async (t) => {
   let finish!: () => void
   const wait = new Promise<void>((resolve) => (finish = resolve))
@@ -414,7 +447,7 @@ test('Private follow-ups retain this visitâ€™s answers and use the walkerâ€™s cu
   assert.deepEqual(await second, { kind: 'answer', text: 'Answer 2' })
   assert.match(prompts[1].location, /Market/)
   assert.equal(prompts[1].state, 'on foot')
-  assert.equal(prompts[1].view?.x, market.x)
+  assert.equal(prompts[1].view?.x, undefined)
   assert.equal(prompts[1].conversation.at(-1)?.answer, 'Answer 1')
   await flush(other)
   assert.deepEqual(overheard, [])
@@ -579,7 +612,7 @@ test('Team Pip ignores speech captured before consent or for an earlier audience
   assert.deepEqual(a, { kind: 'answer', name: 'Jo', text: 'Answer 1' })
   assert.deepEqual(prompts[0].asker, { name: 'Jo', slot: 1 })
   assert.equal(prompts[0].view.target, 'Market fountain')
-  assert.equal(prompts[0].view.x, market.x)
+  assert.equal(prompts[0].view.x, undefined)
   assert.equal(prompts[0].view.pitch, market.pitch)
   assert.equal(prompts[0].heading, 90)
   assert.match(prompts[0].story, /Market/)
