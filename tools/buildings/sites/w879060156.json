@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "14 Union Lane",
+      "address": "14 Union Lane, Chesterton, Cambridge CB4 1QB",
+      "source": "https://www.rightmove.co.uk/house-prices/details/c1f1de59-9078-46de-b5f3-ea759f20c3a6",
+      "windows": "The projecting window bay has three white lights per floor, below a lead-clad dormer. The entrance on the left shares the lower roof with No. 16."
+    }
+  ],
+  "issues": [
+    "The shared boundary and small tree are estimated from this view and No. 12 in June 2020. Parking varies. The house and rear garden stay private. Heights use the 1 m EA TL4555 surface, with private rear openings estimated."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

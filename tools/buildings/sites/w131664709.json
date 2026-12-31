@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "3 Scotland Road",
+      "address": "3 Scotland Road, Chesterton, Cambridge CB4 1QE",
+      "source": "https://www.rightmove.co.uk/house-prices/details/d85d01e3-77df-4ff3-91f3-4f5a6f1c25c8",
+      "windows": "The entrance faces the corner under two narrow windows. The upper floors step back to a pair of lights on Scotland Road and one centred opening on the return."
+    }
+  ],
+  "issues": [
+    "The angle and width of the entrance splay are estimates. The thin railings predate the tall hedge at No. 9. Their extent today is uncertain. Heights use the 1 m EA TL4555 surface, with private rear openings estimated."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

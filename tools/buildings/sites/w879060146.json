@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "10 Union Lane",
+      "address": "10 Union Lane, Chesterton, Cambridge CB4 1QB",
+      "source": "https://www.rightmove.co.uk/house-prices/details/a4099cd7-f545-447a-a9fa-264cea13aa3c",
+      "windows": "The left gable is the end of the long row. The broad window over the round entrance lines up with the central gable and a plain upper side return."
+    }
+  ],
+  "issues": [
+    "The end wall is foreshortened. The gable depth and private rear windows are estimates. Heights use the 1 m EA TL4555 surface, with private rear openings estimated."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

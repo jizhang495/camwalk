@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "2 Union Lane",
+      "address": "2 Union Lane, Chesterton, Cambridge CB4 1QB",
+      "source": "https://www.rightmove.co.uk/house-prices/details/d85d01e3-77df-4ff3-91f3-4f5a6f1c25c8",
+      "windows": "The south return has two close gables and three-light casements on each floor. The high roof changes direction again at the left corner."
+    }
+  ],
+  "issues": [
+    "The rear and west entrance are out of view. The Union Lane arch and railing ends are inferred from the adjacent houses and the 2005 plan. Heights use the 1 m EA TL4555 surface, with private rear openings estimated."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

@@ -44,13 +44,14 @@ export default {
       heads: [2.124, 4.852],
       tall: [1.223, 1.176],
       glazing: 'plain',
-      drive: 'front',
+      // The broad aprons reach the integral garage as well as the arch.
+      drive: 'full',
       paving: 'block',
       garden: 'open',
       bins: false,
       homes: [
-        ['w108259571', 'L', { lower: [[0.744, 1.482, 2, 2.216, 0.931]], garden: 'beds' }],
-        ['w879060109', 'R', { lower: [[0.744, 1.446, 2, 2.216, 0.931]] }],
+        ['w108259571', 'L', { lower: [[0.744, 1.482, 2, 2.216, 0.931]], garden: 'beds', drive: 'front' }],
+        ['w879060109', 'R', { lower: [[0.744, 1.446, 2, 2.216, 0.931]], drive: 'front' }],
         ['w879060108', 'L'],
         ['w879060107', 'R', { garden: 'beds' }],
         ['w879060106', 'L', { garden: 'beds' }],

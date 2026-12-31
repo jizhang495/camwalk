@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "12 Union Lane",
+      "address": "12 Union Lane, Chesterton, Cambridge CB4 1QB",
+      "source": "https://www.rightmove.co.uk/house-prices/details/d0f88501-da2a-4f91-9e5d-9084f865db4b",
+      "windows": "A pair of three-light casements sits beneath a small dormer. Beside them the slate slope descends over a rooflight and stone-edged arch. A short return wall marks the edge of the drive."
+    }
+  ],
+  "issues": [
+    "The 12 June 2020 view supports the brick drive, white casements and bushes. Gate operation and any current notices are unknown. The mapped access lane stays clear. Heights use the 1 m EA TL4555 surface, with private rear openings estimated."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

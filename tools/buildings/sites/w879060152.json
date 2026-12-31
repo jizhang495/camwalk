@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "5 Scotland Road",
+      "address": "5 Scotland Road, Chesterton, Cambridge CB4 1QE",
+      "source": "https://www.rightmove.co.uk/house-prices/details/a06714bf-fb1b-45a3-b968-a17082f358b9",
+      "windows": "The first projecting gable east of the bend has two broad paired casements above the arch. Smaller paired lights fill the adjacent recessed strip."
+    }
+  ],
+  "issues": [
+    "The oblique view shows mainly the brick cheeks. The depth of the arched entrance is estimated from No. 7 and No. 8 Union Lane. Heights use the 1 m EA TL4555 surface, with private rear openings estimated."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}
