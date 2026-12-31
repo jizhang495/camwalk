@@ -1,0 +1,21 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "Student Castle Cambridge",
+      "address": "1 Milton Road, Cambridge",
+      "source": "https://sturents.com/student-accommodation/cambridge/house/darwin-studio-1-milton-rd/141629",
+      "windows": "The seven vertical windows, upper cladding and line of roof lights belong to the taller building. The controlled entrance is on its right, with the timber-lined reception behind glass in a separate lower range. The earlier survey had the footprint and roof height, but the entrance was central and its pale brick third floor ran across the lower wing."
+    }
+  ],
+  "issues": [
+    "The image in the 2025–26 listing is undated. The other five blocks retain their existing studies. https://public.sturents.com/photos/9446241.jpg https://www.cambridge2000.com/cambridge2000/html/2017/P31319381.html",
+    "The operator confirms electronic key access. Keep the entrance and private rooms secured. The desk, screen, ceiling lights and reception depth are estimates from the public pavement. https://www.studentcastle.co.uk/locations/cambridge/student-castle-cambridge/",
+    "The signs, planters, racks and bicycles follow the listing photograph with the service turn w1032622143 and public footway w128363768 left clear. Their precise positions, the depth of the slate roof and rooftop plant are estimates."
+  ]
+}

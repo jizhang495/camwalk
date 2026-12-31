@@ -1,6 +1,7 @@
 import type { Kit } from '../kit'
 import { cornerRoom, pendant } from '../regional/hillsDisplay'
 import { onSite } from '../regional/hillsVillas'
+import { coat, panel as brickFace } from '../regional/homeFinish'
 import { sheet } from '../regional/placeParts'
 import { lattice } from '../regional/regentShopParts'
 import { opening, panel } from './botolphMasonry'
@@ -130,18 +131,33 @@ function gilbert(k: Kit) {
   k.box(7.709, 10.825, 0.031, 15.42, 0.091, 0.121, pale)
   k.box(9.152, 6.746, 0.071, 5.827, 0.932, 0.186, zinc)
   for (const y of [6.49, 6.783, 7.076]) panel(k, 9.152, y, 0.166, 5.824, 0.017, '#313942')
-  k.box(50.94, 7.271, 0.061, 71.007, 1.302, 0.165, 'brick:#ac684b')
+  brickFace(k, 15.442, 86.434, 6.62, 7.922, 0.143, coat('brick:#ac684b'))
   for (let i = 0; i < 5; i++) {
     const r = 23.48 + i * 14.39,
       l = r - 5.291
     const low = 7.898
+    // The near end drops below the set-back roof. A shallow slope looks
+    // horizontal from the crossing because the back tip recedes so far.
+    const sill = 11.651
+    const peak = 14.86
+    const slope = (peak - sill) / (r - l)
+    sheet(
+      k,
+      [
+        [l, low, -1.728],
+        [l, low, 0.179],
+        [l, sill, 0.179],
+        [l, 13.301, -1.728],
+      ],
+      zinc
+    )
     sheet(
       k,
       [
         [l, low, 0.179],
         [r, low, 0.179],
-        [r, 14.86, 0.179],
-        [l, 13.309, 0.179],
+        [r, peak, 0.179],
+        [l, sill, 0.179],
       ],
       zinc
     )
@@ -151,15 +167,15 @@ function gilbert(k: Kit) {
         [r, low, 0.179],
         [r, low, -1.728],
         [r, 13.301, -1.728],
-        [r, 14.86, 0.179],
+        [r, peak, 0.179],
       ],
       zinc
     )
     sheet(
       k,
       [
-        [l, 13.309, 0.179],
-        [r, 14.86, 0.179],
+        [l, sill, 0.179],
+        [r, peak, 0.179],
         [r, 13.301, -1.728],
         [l, 13.301, -1.728],
       ],
@@ -167,10 +183,21 @@ function gilbert(k: Kit) {
     )
     for (let j = 1; j < 17; j++) {
       const y = low + j * 0.399,
-        left = y <= 13.309 ? l : l + (y - 13.309) * 3.412
+        left = y <= sill ? l : l + (y - sill) / slope
       panel(k, (r + left) / 2, y, 0.181, r - left, 0.018, '#383f47')
     }
-    k.box((l + r) / 2, 14.094, 0.179, 5.518, 0.087, 0.131, '#38404a', 0, 0, 0.285)
+    k.box(
+      (l + r) / 2,
+      (sill + peak) / 2,
+      0.179,
+      Math.hypot(r - l, peak - sill),
+      0.087,
+      0.131,
+      '#38404a',
+      0,
+      0,
+      Math.atan(slope)
+    )
     const w = i < 4 ? 9.102 : 5.344
     lattice(k, opening(r + w / 2, w, 7.907, 10.161, -0.063), Math.round(w / 1.46), 1, black, 'glass:#344751')
     k.box(r + w / 2, 10.502, 0.087, w, 0.716, 0.238, pale)
