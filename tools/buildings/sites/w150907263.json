@@ -1,0 +1,23 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "The Meadow Lark",
+      "address": "22 Church Lane, Trumpington, Cambridge CB2 9LA",
+      "source": "https://meadowlarktrumpington.com/find-us/",
+      "windows": "Heartwood Inns published the new frontage in December 2026. A pale green door stands between two canted bays with short curtains. Three small gabled dormers break the slate slope. A higher white stack meets the scalloped verge above the corner windows and cycle stand. https://cms.heartwoodcollection.com/meadowlarktrumpington/wp-content/uploads/sites/42/2026/12/the-meadow-lark-trumpington-exteriors-001-1920x1281.jpg"
+    }
+  ],
+  "issues": [
+    "The Unicorn became the Lord Byron Inn in May 2012. The refitted pub reopened as The Meadow Lark on 1 December 2026. The current name, opening and operator are corroborated by local history records, CAMRA and Heartwood Inns. The opening photograph has no capture date. https://trumpingtonlocalhistorygroup.org/subjects/subjects_pubs/ https://www.eastanglia.camra.org.uk/viewnode.php?id=86449 https://meadowlarktrumpington.com/about/",
+    "Heartwood Inns shows the dark bar with hanging glasses, brass lights and a panelled snug. Their positions behind the glazing are estimates. The doors stay closed in play. The 19 bedrooms and private areas are outside the modelled public rooms. https://cms.heartwoodcollection.com/meadowlarktrumpington/wp-content/uploads/sites/42/2026/12/the-meadow-lark-trumpington-key-008-1920x1281.jpg https://cms.heartwoodcollection.com/meadowlarktrumpington/wp-content/uploads/sites/42/2026/12/the-meadow-lark-trumpington-key-010-1920x1281.jpg",
+    "The opening views show olive seating with a scalloped back and lamps against dark panelling. The dining room behind the side porch interprets this detail. https://cms.heartwoodcollection.com/meadowlarktrumpington/wp-content/uploads/sites/42/2026/12/the-meadow-lark-trumpington-key-004-1920x1280.jpg",
+    "The Environment Agency surface returns predate the refit. They support two parallel ridges at roughly 6.5 and 5 m with lower roofs to the west. The outline follows the mapped footprint. Rear windows, side porch, terrace depth and the exact positions of furniture and planters are estimates.",
+    "Three groups of first returns south-west of the pub reach 14–16 m, with last returns close to ground level. These match the trees beyond the roof. The model estimates trunk positions and spread from the 2022 1 m survey, with leaves in place of the winter branches in the photograph."
+  ]
+}
