@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Hall entrance",
+      "source": "https://www.jbs.cam.ac.uk/wp-content/uploads/2020/08/2020-ccsi-reachely-casestudy-st-george-chesterton.pdf#page=5",
+      "windows": "A round red post and a hipped canopy frame the cream glazed screen. The return holds a pale service door, wall lamps, lettering and a shallow utility cabinet. Yellow hatching marks the transfer area."
+    },
+    {
+      "name": "Car park and foyer",
+      "source": "https://www.jbs.cam.ac.uk/wp-content/uploads/2020/08/2020-ccsi-reachely-casestudy-st-george-chesterton.pdf#page=8",
+      "windows": "The hall has buff brick, a higher parapet behind the roof, pale paving around the threshold and dark parking surfaces. The short furnished view through the glazed panel draws on the meeting-room finishes."
+    }
+  ],
+  "issues": [
+    "The footprint follows the canopy line. To avoid an invisible obstruction in the recess, the glass sits on the mapped boundary and the canopy projects over the apron. The depth and upper roof slope are estimated.",
+    "The room shown through the glazing is an approximation. The hall is used by booked groups and the private doors remain closed. The rear has less photographic coverage."
+  ],
+  "references": [
+    {
+      "url": "https://www.achurchnearyou.com/church/13785/get-in-touch/",
+      "description": "The parish offers the separate church hall for bookings by community groups."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "EA 1 m composite, TL4560. The principal roof is close to 5.1 m above terrain, with the low returns about 3 m."
+    }
+  ]
+}
