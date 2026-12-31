@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "24 High Street",
+      "address": "24 High Street, Grantchester",
+      "source": "https://commons.wikimedia.org/wiki/File:Grantchester,_once_a_garage,_now_a_distillery_-_geograph.org.uk_-_7077248.jpg",
+      "windows": "Only the upper end is clear to the left of the distillery, with a white rendered wall below a dark interlocking roof. A tall hedge screens the ground floor."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7565274",
+      "date": "2023-08-11",
+      "photographer": "Chris",
+      "description": "A glimpse of the white end gable and grey roof past the clipped hedge on the High Street bend. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Grantchester,_once_a_garage,_now_a_distillery_-_geograph.org.uk_-_7077248.jpg",
+      "photographer": "John Sutton",
+      "date": "2022-01-22",
+      "description": "Far left edge. The upper wall, white eaves and right end of the roof appear beyond the hedge. The trunk masks the gap towards the distillery. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The previous house had red brick walls, a shallow hip and a chimney at the visible end. Retain the mapped wall and survey heights of 5.6 m at the eaves and 7.5 m at the ridge. The 2022 surface returns support a ridge parallel to the long frontage.",
+    "Only the end of this house is visible in the matched view. The private door, remaining sash windows, return walls and rear are illustrative. The right-hand green door retains its previous position and stays closed. There is a gap in the hedge beside the drive."
+  ]
+}

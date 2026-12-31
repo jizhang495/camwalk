@@ -1,0 +1,60 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "Cambridge Distillery",
+      "address": "20–22 High Street, Grantchester",
+      "source": "https://cambridgedistillery.co.uk/pages/distillery",
+      "windows": "Three large panes below a pale blue fascia face the green. A dark boarded gable caps three upper casements. White rendered walls and a black plinth continue along the drive beside the workshop."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://cambridgedistillery.co.uk/pages/distillery",
+      "description": "The operator confirms a shop at 20 High Street and tasting tours at the Grantchester distillery from June 2026. The separate Cambridge Gin Laboratory occupies Green Street in the city centre."
+    },
+    {
+      "url": "https://visitsouthcambs.co.uk/activities/cambridge-distillery/",
+      "description": "Visit South Cambs lists the shop and distillery at 20–22 High Street, Grantchester."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Grantchester,_once_a_garage,_now_a_distillery_-_geograph.org.uk_-_7077248.jpg",
+      "photographer": "John Sutton",
+      "date": "2022-01-22",
+      "description": "View across the green. A tall boarded gable with three upper lights and a pale fascia stands beside a lower white workshop with glazed sectional doors. The east hedge ends short of the forecourt. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Grantchester,_The_Cambridge_Distillery_Showroom_-_geograph.org.uk_-_5681260.jpg",
+      "photographer": "John Sutton",
+      "date": "2018-02-16",
+      "description": "Straight view of the three full-height panes with stock on low cases, lights, upper casements and workshop. Used for proportions and visible fittings. The long showroom inscription predates the later wordmark. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5681489",
+      "photographer": "John Sutton",
+      "date": "2018-02-16",
+      "description": "Along the east wall. A boarded bay projects under a small roof. Dark casements and the long corrugated roof rise above a tall clipped hedge. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/4263985",
+      "photographer": "N Chadwick",
+      "date": "2014-10-05",
+      "description": "Along High Street towards the green. The boarded gable, separate workshop and break in the hedge predate the conversion. Only these surviving details inform the model. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://rah.co.uk/property/high-street-grantchester/",
+      "description": "The letting agent identifies a separate dwelling above Cambridge Distillery. The upper windows stay private."
+    }
+  ],
+  "issues": [
+    "The original two-storey buff brick shop had a hipped roof, broad dark fascia and a warmly lit photographic interior. Keep the three upper windows, closed display and depth behind the glass. The view along the green shows a two-stage corrugated roof, white render, low black plinth, a boarded bay and a paved forecourt.",
+    "The imported retail name belongs to the former garage. The 2022 view and current operator confirm the distillery. The shorter fascia and circular window decoration follow the later view. The precise lettering, colours and window graphic are estimates.",
+    "The 2018 photograph shows display cases and lights through the glass. The counter, bottle shelves, stock and room depth are illustrative. The window is closed to players. The upper residence, workshops and production spaces have no interior access.",
+    "The 2022 Environment Agency surface profile falls about 0.4 m over the rear wing. The 2018 side view shows a corresponding break in the roof. The location of that step, service entrance and far-side openings are approximate. The mapped footprints and drive between them remain intact. No parked cars, temporary boards or stalls."
+  ]
+}
