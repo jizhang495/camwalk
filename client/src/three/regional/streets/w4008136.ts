@@ -58,7 +58,8 @@ export default {
                 },
               },
             ],
-            fences: [['hedge', [0.062, -0.317], [0.35, -2.945], 1.157, '#56743a']],
+            // The concrete apron ends at the inside face of the hedge.
+            fences: [['hedge', [-0.045, -0.317], [-0.045, -2.945], 1.157, '#56743a']],
           },
         ],
         [
