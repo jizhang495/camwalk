@@ -1,0 +1,32 @@
+{
+  "frontages": [
+    {
+      "name": "No. 74, eastern villa",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s4585/11-0262%20report.pdf#page=8",
+      "windows": "The higher roof continues from No. 72 at approximately 10 m above ground. The 2011 council plan labels No. 74 at the eastern end and shows a rear projection beyond the main roof. The profile gives a drop of several metres at the back."
+    },
+    {
+      "name": "Stepped gables and shared porch",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/cb1-7ut.html",
+      "windows": "The lead photographs for the 20 December 2022 transaction at No. 72 and the 31 March 2023 transaction at No. 74 show paired curved gables over tall canted bays. The entrance to No. 72 is red. A single narrow canopy runs between the bays."
+    },
+    {
+      "name": "Side garages and rear works",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://planindex.co.uk/planning-applications/cambridge/26-03178-hful",
+      "windows": "The two small buildings by the drive are visible in the older photograph. The 2026 application describes a new garden office and garage and roof changes. Completion unverified, so keep the photographed forms."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The photography dates are unreported. The No. 74 view is elevated and the camera fit is approximate. Rear heights are guided by the December 2019 Environment Agency profile. Garden boundaries and outbuilding dimensions are estimates. Private interior."
+  ],
+  "lastVerified": "2026-12-31"
+}

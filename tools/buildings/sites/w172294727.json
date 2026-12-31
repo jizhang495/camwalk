@@ -1,0 +1,30 @@
+{
+  "frontages": [
+    {
+      "name": "18 Cavendish Avenue, Mole Architects",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2009/P50434069e.html",
+      "windows": "Cambridge 2000, P50434069e dated 4 May 2009. The timber music room has a recessed dark base, a glazed corner and a narrow rooflight. At the back of this projection, slender opaque glass panels alternate with large clear stair and landing windows. The number is printed beside the timber entrance."
+    },
+    {
+      "name": "Music room, glass screen and recessed upper floor",
+      "source": "https://democracy.cambridge.gov.uk/Data/South%20Area%20Committee/20060713/Agenda/Item%208.2%20-%2018%20Cavendish%20Avenue%20CB1%207US%20Queen%20Edith%E2%80%99s.pdf",
+      "windows": "The 2006 committee report §§8.6 and 8.14–8.16 puts the house between detached No. 16 with a separate garage and semi-detached No. 20. The 1 m returns show the 8.5 m flat roof behind a 6.3 m projection on this footprint. The adjacent pitched house west of it cannot be the photographed No. 18 despite the approximate map pin."
+    },
+    {
+      "name": "Cedar shingle and timber construction",
+      "source": "https://timberdevelopment.uk/case-studies/cavendish-avenue-cambridge/",
+      "windows": "The timber case study identifies the contrasting glazed and shingled volumes."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Photo fit at walking distance and zoom. The visible stair, landing and room recess are shallow studies. The garden elevation, ramp and current finishes are estimates. The private house remains closed."
+  ],
+  "lastVerified": "2026-12-31"
+}

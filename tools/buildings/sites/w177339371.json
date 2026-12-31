@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Stepped eastern end behind the hedges",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s68267/2404439S73%2048%20Cavendish%20Avenue.pdf#page=2",
+      "windows": "This return projects about 1.7 m beside a recessed entrance. The regional 6.2–8.1 m estimate and 1 m samples support an extended high ridge with a much lower rear wing."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The December 2019 Environment Agency 1 m surface and mapped outline guide the massing. Window positions, finishes and garden boundaries use neighbourhood evidence. No direct current frontage match. Private interior."
+  ],
+  "lastVerified": "2026-12-31"
+}

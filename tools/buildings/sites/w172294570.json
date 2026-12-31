@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Western half of the narrower bayed pair",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://capturingcambridge.org/queen-ediths/cavendish-avenue/cavendish-avenue-history/",
+      "windows": "A 6.2 m front with more than 10 m of roof behind. Samples rise toward 8.4 m at the ridge. A shallow square bay and a recessed doorway fit the width between the side passage and party wall."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The December 2019 Environment Agency 1 m surface and mapped outline guide the massing. Window positions, finishes and garden boundaries use neighbourhood evidence. No direct current frontage match. Private interior."
+  ],
+  "lastVerified": "2026-12-31"
+}

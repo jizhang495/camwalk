@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Cavendish Avenue, likely No. 60",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s4585/11-0262%20report.pdf#page=8",
+      "windows": "The 2011 plan locates this compact pair immediately east of No. 58. The mapped distance across this front is 6.9 m. Some of the 1 m samples miss the western wall. Use the adjoining half to complete the common roof."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Mapped frontage and Environment Agency 1 m profiles, December 2019. The nearest photos establish local roof, wall and window treatments. Exact openings, planting and garden finishes are estimates. Private interior."
+  ],
+  "lastVerified": "2026-12-31"
+}

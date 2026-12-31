@@ -1,0 +1,27 @@
+{
+  "frontages": [
+    {
+      "name": "No. 68, east half of the tall pair",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://assets.savills.com/properties/GBCARSCAS190144/CAS190144_CAS19003920.PDF#page=2",
+      "windows": "Savills CAS190144 records Cambridge brick, a slate roof, sash windows, a wide front bay and a small separate garage with timber doors. The older sale particulars also describe a glazed garden room and roof-mounted photovoltaic panels."
+    },
+    {
+      "name": "Upper gables and sashes at Nos. 66 and 68",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/cb1-7ut.html",
+      "windows": "The No. 68 lead photograph accompanies the 2 July 2020 transaction. Each house has a pale gable with dark uprights above a canted brick bay. Two glazed porches meet at the centre. No. 68 has a smaller gabled garage with blue-green doors."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The date of the No. 68 photograph is unreported. The elevated viewpoint is approximate. The December 2019 Environment Agency survey gives heights and roof directions. Rear details and hedge positions are estimates. Private interior.",
+    "The Savills brochure is indexed as CAS190144. The original archived file may no longer be available."
+  ],
+  "lastVerified": "2026-12-31"
+}

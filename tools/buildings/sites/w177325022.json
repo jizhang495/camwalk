@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "Eastern end facing the long avenue gardens",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2009/P50434069e.html",
+      "windows": "The 1 m returns show a low eastern wing and another sharp fall behind the main block about 10 m from the street elevation. Use the gable, low hipped wing and contrasting dressings visible across the pair at No. 20 as a guide."
+    },
+    {
+      "name": "No. 22 garage and drive",
+      "address": "22 Cavendish Avenue, Cambridge",
+      "source": "https://www.primelocation.com/for-sale/details/74003384/",
+      "windows": "August 2026 sale particulars describe the block paved approach and garage. Place the garage door in the low wing. Door colour and exact design remain estimates."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The 2009 view from No. 18 gives only partial evidence of the pair. Other faces and gardens are inferred. The homes remain private."
+  ],
+  "lastVerified": "2026-12-31"
+}

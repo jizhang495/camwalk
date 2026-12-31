@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Narrow gabled house on the rising roofline",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://capturingcambridge.org/queen-ediths/cavendish-avenue/cavendish-avenue-history/",
+      "windows": "The section across this 7.8 m frontage rises to a narrow peak near 9.6 m. The slope along its length is far shallower. The projecting bay, gable window and lower rear roof follow this profile. The finish is based on neighbouring pale brick houses."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The December 2019 Environment Agency 1 m surface and mapped outline guide the massing. Window positions, finishes and garden boundaries use neighbourhood evidence. No direct current frontage match. Private interior."
+  ],
+  "lastVerified": "2026-12-31"
+}

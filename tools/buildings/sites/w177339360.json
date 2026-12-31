@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Low western wing of the deep pair",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s68267/2404439S73%2048%20Cavendish%20Avenue.pdf#page=2",
+      "windows": "The 3.5 m bulk eaves estimate is influenced by the low roof on the west side. Returns on the rest of the house are nearer 6–7.6 m. The change of roof level and the broad, shallow rear slope are visible in the survey."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The December 2019 Environment Agency 1 m surface and mapped outline guide the massing. Window positions, finishes and garden boundaries use neighbourhood evidence. No direct current frontage match. Private interior."
+  ],
+  "lastVerified": "2026-12-31"
+}

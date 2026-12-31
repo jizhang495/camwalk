@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Broad hipped house just west of the corner plot",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/Data/South%20Area%20Committee/20060713/Agenda/Item%208.4%20-%2032%20Cavendish%20Avenue%20CB1%207US%20Queen%20Edith%E2%80%99s.pdf",
+      "windows": "The report on No. 32 documents its former side garden. The measured roof reaches 9 m above a main front about 13 m wide. A low side wing sits at the east end and the rear drops toward 3.5 m. The two bays flank a central door."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The December 2019 Environment Agency 1 m surface and mapped outline guide the massing. Window positions, finishes and garden boundaries use neighbourhood evidence. No direct current frontage match. Private interior."
+  ],
+  "lastVerified": "2026-12-31"
+}

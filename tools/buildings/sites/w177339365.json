@@ -1,0 +1,35 @@
+{
+  "frontages": [
+    {
+      "name": "Cavendish Avenue, probable No. 48",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/s66548/24-01907-S73%2048%20Cavendish%20Avenue.pdf",
+      "windows": "The 2024 committee report describes a full-height north-west gable projecting 2.1 m and running 3.7 m across the front, an 8.5 m ridge, white render and a zinc canopy. These take precedence over the low hip in the older survey."
+    },
+    {
+      "name": "Dormers and rear extension",
+      "source": "https://democracy.cambridge.gov.uk/documents/s68267/2404439S73%2048%20Cavendish%20Avenue.pdf#page=2",
+      "windows": "The 2025 report describes the later proposal, including the dormers and rear roof."
+    },
+    {
+      "name": "Planning decision, 5 March 2025",
+      "source": "https://democracy.cambridge.gov.uk/documents/s68488/Planning%20Cmte%20Decisions%205%20Mar.pdf",
+      "windows": "Item 8 records approval."
+    },
+    {
+      "name": "Replacement dwelling",
+      "source": "https://www.getthedata.com/house-prices/property/48-cavendish-avenue-cambridge-cb1-7ut",
+      "windows": "The May 2026 EPC entry gives 2026 as the construction year."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The identification as No. 48 follows the address sequence and street plans. A replacement was built after the survey. Exact as-built roof extensions, side dormer and windows need a recent exterior view. Private interior."
+  ],
+  "lastVerified": "2026-12-31"
+}

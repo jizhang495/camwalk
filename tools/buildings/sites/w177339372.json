@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "Hinton Avenue, south-east end of the diagonal row",
+      "address": "32 Hinton Avenue, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/CeConvert2PDF.aspx?A=1&F=C020182FP++34+Hinton+Avenue.pdf&MID=2019&R=0#page=6",
+      "windows": "The same diagonal roof ends across from Courtland Avenue. The 2002 report at No. 34 places No. 32 Hinton beside No. 78 Cavendish. It records a shared private path at the rear."
+    },
+    {
+      "name": "Open approach",
+      "address": "32 Hinton Avenue, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/documents/b16213/Second%20Circulation%20Agenda%2007th-Oct-2021%2017.30%20Environment%20and%20Community%20Scrutiny%20Committee.pdf?T=9#page=68",
+      "windows": "The 2021 council report on the triangle at the Hinton junction describes this green as highway land. Front garden depths are estimates. Keep the approach clear across the triangle."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Mapped frontage and Environment Agency 1 m profiles, December 2019. The nearest photos establish local roof, wall and window treatments. Exact openings, planting and garden finishes are estimates. Private interior."
+  ],
+  "lastVerified": "2026-12-31"
+}

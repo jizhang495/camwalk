@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Eastern half beside the single-storey house",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://capturingcambridge.org/queen-ediths/cavendish-avenue/cavendish-avenue-history/",
+      "windows": "Returns above a 6.2 m frontage form a single ridge with the western house. Levels fall toward the south-east corner. The shallow hip, three-light bay and low picket boundary are inferred."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The December 2019 Environment Agency 1 m surface and mapped outline guide the massing. Window positions, finishes and garden boundaries use neighbourhood evidence. No direct current frontage match. Private interior."
+  ],
+  "lastVerified": "2026-12-31"
+}

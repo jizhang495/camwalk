@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "38 Cavendish Avenue",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://media.onthemarket.com/properties/1789620/doc_1_3.pdf#page=1",
+      "windows": "Savills, particulars of 15 July 2013, cover and pp. 2–3. The eastern home has two pairs of casements above two more, a small tiled porch, roughcast walls and a fenced side passage. The rear view shows a wider central window. The photograph informs the roof and joinery rather than the age of the paint."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Photo fit at walking distance and zoom. The dated cover does not establish current colours or planting. The private interior remains closed."
+  ],
+  "lastVerified": "2026-12-31"
+}

@@ -1,0 +1,20 @@
+{
+  "frontages": [
+    {
+      "name": "Short western half beyond the gravel drive",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://media.onthemarket.com/properties/1789620/doc_1_3.pdf#page=2",
+      "windows": "The 7.1 m front and shallow 7.7 m plan stand under one ridge with the adjoining wider house. The Environment Agency composite gives 5.6–7.5 m for this half. The first shoulder of the roof is visible beyond the lawn in the rear garden view at No. 38."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The December 2019 Environment Agency 1 m surface and mapped outline guide the massing. Window positions, finishes and garden boundaries use neighbourhood evidence. No direct current frontage match. Private interior."
+  ],
+  "lastVerified": "2026-12-31"
+}

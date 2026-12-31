@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Western end of the high pair east of No. 18",
+      "address": "South side of Cavendish Avenue, Cambridge",
+      "source": "https://democracy.cambridge.gov.uk/Data/South%20Area%20Committee/20060713/Agenda/Item%208.2%20-%2018%20Cavendish%20Avenue%20CB1%207US%20Queen%20Edith%E2%80%99s.pdf",
+      "windows": "The committee report places the semi-detached No. 20 against the hedge. The 2009 Cambridge 2000 photograph of No. 18 also shows the lower hipped west wing, chimneys, pale brick, red trim and a small window in the gable here. The survey confirms a narrow main house with a lower return at the rear."
+    },
+    {
+      "name": "Western return seen beside No. 18",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2009/P50434069e.html"
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The 2009 view from No. 18 gives only partial evidence of the pair. Other faces and gardens are inferred. The homes remain private."
+  ],
+  "lastVerified": "2026-12-31"
+}
