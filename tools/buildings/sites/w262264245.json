@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.orchardpark.gov.uk/wp-content/uploads/sites/114/2025/09/astro2.jpg",
+      "description": "Orchard Park Community Council view across the artificial pitch. The pavilion has a single shallow roof with standing seams, white walls and a projecting west wing. The image metadata was last edited in August 2018. The capture date is unknown."
+    },
+    {
+      "url": "https://www.orchardpark.gov.uk/wp-content/uploads/sites/114/2025/09/all.jpg",
+      "description": "Wider view of the grounds before the tennis courts were converted to padel. The shorter range projects towards the artificial pitch."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The original separate hipped roof interrupted the long slope from the car park to the pitch. The west wing w262264245 shares the eaves and roof datum of w262226522 and steps out towards w191274827.",
+    "The council view shows three round lights in the west end and dark rainwater pipes. The north windows and exit towards the pitch are inferred. No public access to the wing is assumed."
+  ]
+}

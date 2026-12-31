@@ -1,0 +1,58 @@
+{
+  "frontages": [
+    {
+      "name": "Orchard Park Sports Centre",
+      "address": "Ring Fort Road, Orchard Park, Cambridge",
+      "source": "https://www.orchardpark.gov.uk/sports-facilities/",
+      "windows": "The council shows the facilities from above and the multipurpose room from inside. The room has glazed doors to the car park with blue and clear glass blocks above. The field side has a small divided window and a service cabinet."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.orchardpark.gov.uk/wp-content/uploads/sites/114/2025/09/astro2.jpg",
+      "description": "Orchard Park Community Council view across the artificial pitch. The pavilion has a single shallow roof with standing seams, white walls and a projecting west wing. The image metadata was last edited in August 2018. The capture date is unknown."
+    },
+    {
+      "url": "https://www.orchardpark.gov.uk/wp-content/uploads/sites/114/2026/06/Multi-purpose-hall.jpg",
+      "date": "2025-10-23",
+      "description": "The council photograph shows the mint green hire room with a double exit towards the parking bays, coloured glass blocks, whiteboard, monitor and heaters. The date comes from EXIF."
+    },
+    {
+      "url": "https://www.orchardpark.gov.uk/wp-content/uploads/sites/114/2025/09/P1010552edit.jpg",
+      "photographer": "Andrew Chan",
+      "description": "The council hire room has paired doors, a vent, a narrow window, wall heaters, a wood floor and light panels in a suspended ceiling."
+    },
+    {
+      "url": "https://venuehire.scribeaccounts.com/Orchard-Park-Community-Council/Sports-Centre",
+      "description": "The council offers the room for booked events."
+    },
+    {
+      "url": "https://docs.planning.org.uk/20250725/179/SZHDL2DXHB200/7u3tmtefl9m16wbr.pdf#page=43",
+      "description": "The 2025 planning report includes Ridgeway drawing 2734-BP02 showing three doubles courts and a narrower singles court beside the football pitch."
+    },
+    {
+      "url": "https://padeluniteduk.com/wp-content/uploads/cambridge-padel-courts.jpeg",
+      "description": "The Cambridge club photograph shows worn green turf, black steel frames, glazed rebound walls and mesh above the glass."
+    },
+    {
+      "url": "https://padeluniteduk.com/attention-cambridge-and-bushey-padel-players-important-booking-changes-are-coming/",
+      "description": "The operator confirms four floodlit outdoor courts with gate entry in its 5 November 2026 notice about December bookings."
+    },
+    {
+      "url": "https://mail.cambslta.org.uk/news/first-inclusive-padel-session-in-cambridgeshire/",
+      "description": "The local tennis association reports an inclusive padel session in Cambridge on 21 November 2026."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "issues": [
+    "The imported outlines and connecting roads fit the aerial view well. The initial pair of hipped brick ranges missed the linked roof of w262226522 and w262264245. Repeated sash windows and plain grass omitted the pavilion fittings, hire room, car park and fenced playing surfaces.",
+    "The fall towards the pitch follows Environment Agency surface and terrain samples from tile TL4060. The 2025 view towards the parking spaces supersedes the older cream wall finish. The opposite service doors follow the older photograph. The north doorway positions, sign and exact location of the hire room remain estimates. The room is visible through glass and the building stays closed.",
+    "The artificial pitch w191274827 follows the council photograph, with two recessed goals, yellow arcs and a separate gate. The December 2026 evidence for padel courts on w191274821 supersedes the old tennis surface. Both enclosures are bookable and have closed gates. Lighting positions, fencing heights and gate details are approximate.",
+    "The apron follows the approaches from w191274820 and w191274824. The paths w1355392697, w1355392698 and w1454287197 remain in use between the buildings and courts. The adjacent school, playground and skate park are outside this assessment."
+  ]
+}
