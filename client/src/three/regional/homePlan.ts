@@ -1306,8 +1306,19 @@ function roofs(plans: Draft[]) {
         planes.push(hip(i, slope, start))
       })
     } else {
-      const slope = rise / ((east - west) / 2)
-      planes.push([slope, 0, eaves - slope * west], [-slope, 0, eaves + slope * east])
+      // A flat entrance wing can share the front wall. The single
+      // transverse gable spans only the part under the pitched roof.
+      const { side } = options
+      const separate =
+        first === last &&
+        options.ridges === 'across' &&
+        options.main &&
+        typeof side === 'object' &&
+        'roof' in side &&
+        side.roof === 'flat'
+      const { u0, u1 } = separate ? bounds(first.main.ring) : { u0: west, u1: east }
+      const slope = rise / ((u1 - u0) / 2)
+      planes.push([slope, 0, eaves - slope * u0], [-slope, 0, eaves + slope * u1])
       const ends = [roof(first, 0), roof(first, 1)]
       const steep = Math.max(slope, rise / (depth * 0.48))
       ends.forEach((e, i) => {
