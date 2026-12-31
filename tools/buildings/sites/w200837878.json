@@ -1,0 +1,46 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "School House utility building",
+      "address": "High Street, Grantchester",
+      "source": "https://commons.wikimedia.org/wiki/File:Grantchester,_bare_branches_and_yellow_brick_-_geograph.org.uk_-_6013606.jpg",
+      "windows": "Closed timber service gate and dark paired doors with yellow electricity warnings under a low tiled hip. The postal box stands on its own post by the drive."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7639892",
+      "photographer": "John Sutton",
+      "date": "2023-10-30",
+      "description": "Gable profiles, high window, weathered roof, gate, red postbox and railings. Temporary works partially obscure the house. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Grantchester,_bare_branches_and_yellow_brick_-_geograph.org.uk_-_6013606.jpg",
+      "photographer": "John Sutton",
+      "date": "2019-01-01",
+      "description": "From the far pavement. The school’s tiled gable and tall opening stand behind the brick wall. The two gables of No. 17 stand above the low hip and paired doors of the utility building. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5716423",
+      "photographer": "John Sutton",
+      "date": "2018-03-25",
+      "description": "The box stands on the verge at the end of the path, facing away from the main road. A low green slatted seat faces it. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5216349",
+      "photographer": "JThomas",
+      "date": "2016-05-21",
+      "description": "Slim post with a curved red box. Front slot and inset collection plate facing the path. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The initial model was a two-storey house with domestic sashes and a green front door. The current outline is tagged for utilities. Keep it locked without room glazing, public entrance or occupied interior.",
+    "The service road grazes the mapped corner. The timber gate shares the frontage with the paired doors so that neither projects into the track. The mapped plot is longer than the visible section of roof. Its rear finish, exact height and gate widths are approximate.",
+    "The postbox and slatted seat follow the photographed verge. Their distances from the kerb are estimated to maintain pavement clearance."
+  ]
+}

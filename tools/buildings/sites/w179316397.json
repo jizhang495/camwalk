@@ -1,0 +1,50 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "The Old School",
+      "address": "High Street, Grantchester",
+      "source": "https://grantchester.org.uk/history/",
+      "windows": "Two groups of gridded lights under flat brick heads flank high red glazed doors. A tall opening with a central rail reaches into the gable below white patterned bargeboards."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7639892",
+      "photographer": "John Sutton",
+      "date": "2023-10-30",
+      "description": "Gable profiles, high window, weathered roof, gate, red postbox and railings. Temporary works partially obscure the house. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Grantchester,_bare_branches_and_yellow_brick_-_geograph.org.uk_-_6013606.jpg",
+      "photographer": "John Sutton",
+      "date": "2019-01-01",
+      "description": "From the far pavement. The school’s tiled gable and tall opening stand behind the brick wall. The two gables of No. 17 stand above the low hip and paired doors of the utility building. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5394653",
+      "photographer": "N Chadwick",
+      "date": "2017-02-17",
+      "description": "The slope carries three adjacent roof lights. White gridded windows beside a high glazed opening, two low lights at gravel level, projecting buttresses and patterned stone panels. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/4063209",
+      "photographer": "N Chadwick",
+      "date": "2014-05-28",
+      "description": "Gravel approach, dark plaque on the pier, the tree beside the entrance, iron rails and yellow stock walls with contrasting red brick dressings. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://grantchester.org.uk/history/",
+      "description": "The parish describes the larger school opened in 1867 across the road from the earlier National School. Teaching ended in 1982."
+    }
+  ],
+  "issues": [
+    "The initial view showed a shallow slate hip, two regular floors and a chimney. The steep plain-tile roof, high windows, raised thresholds, small buttresses and white verge are visible from the High Street. Keep the deep garden and the two tall trees along it.",
+    "The mapped wall lies several metres from the 2022 roof samples. Keep the street and wall on the map, with approximate 8.5 m ridge height. The trunk nearest the drive stands by the pier in the entrance photograph. It is about 3 m south of the sampled crown centre.",
+    "The rear return, west gable, low lights and gravel boundaries are approximate. This is a closed private building. The historic name does not indicate an active public school."
+  ]
+}

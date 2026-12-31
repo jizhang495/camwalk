@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Old Master’s House",
+      "address": "17 High Street, Grantchester",
+      "source": "https://commons.wikimedia.org/wiki/File:Old_Masters_House_-_geograph.org.uk_-_649117.jpg",
+      "windows": "Buff stock brick under intersecting red clay gables. The red arched heads frame paired upper lights and a wider ground-floor window. A black panelled door and a small side window sit in a tiled porch."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7639892",
+      "photographer": "John Sutton",
+      "date": "2023-10-30",
+      "description": "Gable profiles, high window, weathered roof, gate, red postbox and railings. Temporary works partially obscure the house. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Grantchester,_bare_branches_and_yellow_brick_-_geograph.org.uk_-_6013606.jpg",
+      "photographer": "John Sutton",
+      "date": "2019-01-01",
+      "description": "From the far pavement. The school’s tiled gable and tall opening stand behind the brick wall. The two gables of No. 17 stand above the low hip and paired doors of the utility building. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Old_Masters_House_-_geograph.org.uk_-_649117.jpg",
+      "photographer": "Sebastian Ballard",
+      "date": "2007-12-29",
+      "description": "Front from the drive. Gauged brick arches, tall two- and three-light casements, black door in the projecting porch and stacks with red clay pots. Used for surviving architectural details. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://planindex.co.uk/planning-applications/south-cambridgeshire/21-01268-conda",
+      "description": "Material details under permission 21/01268/HFUL were approved on 14 December 2022. The archive does not establish the finished appearance."
+    }
+  ],
+  "issues": [
+    "The original house had an orange-brick hip and a street door in the projecting gable. Retain the mapped recess and dark glazing. The porch now stands inside the corner and the gravel drive remains open.",
+    "The 2023 scaffold obscures the porch. Positions of the door, upper lights, tile joints and secondary elevations use the earlier views and estimates. The visible brick gable, arch and wall remain consistent. No temporary barriers or notices.",
+    "The survey peaks and mapped walls are offset. Preserve the mapped street alignment and add the projecting porch to the collision outline. The house remains private with closed doors and illustrative curtains."
+  ]
+}

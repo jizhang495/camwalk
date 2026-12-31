@@ -1,0 +1,46 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "25 High Street",
+      "address": "25 High Street, Grantchester",
+      "source": "https://www.geograph.org.uk/photo/4063217",
+      "windows": "A left-hand door faces the gate. The upper light is narrower than the adjacent casement, above the broad window facing the garden. The eastern stack is on the joint with No. 27."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/8376621",
+      "photographer": "John Sutton",
+      "date": "2026-08-03",
+      "description": "Reverse view from the lane. The island tree now has a ring seat. The older view of the terrace remains the reference for its roof and openings. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6638783",
+      "photographer": "Peter S",
+      "date": "2020-09-15",
+      "description": "The end of the same terrace beyond the island tree retains the roof, buff masonry and pale windows above a high hedge. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/4063217",
+      "photographer": "N Chadwick",
+      "date": "2014-05-28",
+      "description": "Face-on view across the green. One slate roof, paired stacks, alternating broad and narrow white windows, green doors, hedge and small garden gates. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/3882168",
+      "photographer": "N Chadwick",
+      "date": "2013-10-27",
+      "description": "View towards the east end. Hipped roof, grouped pots, green gutter, white framing and a climber wrapping the end of the row. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The first view showed uniform two-pane windows and a separate roof. Keep the left-hand green door and change the windows and roof to match the adjacent homes.",
+    "The camera on the grass has moved slightly to clear the present ring seat. The 2020 view confirms part of the row behind a tree. Recent foliage hides much of the garden, so the hedge, gates and individual door finishes are estimates.",
+    "The plots share one roughly 6.9 m high roof, based on the 2022 surface profile. The roof samples are offset from the mapped front. The rear additions follow the footprints. Their windows and curtain positions are illustrative. All four homes remain private and closed."
+  ]
+}
