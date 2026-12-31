@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7607471",
+      "photographer": "Hugh Venables",
+      "date": "2023-09-25",
+      "description": "View of the gabled brick pair, white casements, dark roof tiles, low picket frontage and single chimney."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m last-return and terrain composites, TL4555. Shared ridge around 8 m above local ground at Nos. 102–104."
+    }
+  ],
+  "issues": [
+    "The pair shares a single roof and chimney. Front window positions and red sills are visible. The side doorway mirrors the adjoining house and is hidden in the reference. The pickets follow the footpath."
+  ],
+  "frontages": [
+    {
+      "name": "Gabled pair on Ditton Fields",
+      "address": "104 Ditton Fields, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/7607471",
+      "windows": "Shallow projecting box with a grey hood and red sill below a white three-light upper casement. The central stack is shared with No. 102."
+    }
+  ]
+}

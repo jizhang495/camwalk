@@ -1,0 +1,23 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7607471",
+      "photographer": "Hugh Venables",
+      "date": "2023-09-25",
+      "description": "Street context. The pair and first terrace are clear. The more distant houses are partly hidden by trees and parked vehicles."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m last-return and terrain composites, TL4555. Four full-height houses at Nos. 114–120 with a shared ridge near 7.9 m."
+    }
+  ],
+  "issues": [
+    "The survey ties this roof to both neighbours, with no step between them. The front door position, opening sizes and front parking are inferred from this part of the estate."
+  ]
+}
