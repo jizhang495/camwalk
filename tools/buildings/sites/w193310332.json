@@ -1,0 +1,27 @@
+{
+  "assessment": { "exterior": "detailed", "interior": "none", "materials": "customised" },
+  "frontages": [
+    {
+      "name": "117 Grantchester Meadows",
+      "address": "117 Grantchester Meadows, Newnham",
+      "source": "https://www.greatercambridgeplanning.org/media/0zhbwsaq/south-newnham-street-appraisal-area-a.pdf#page=17",
+      "windows": "Two canted bays frame a central entrance. Slim front dormers light the roof space above. A short wing steps back at the meadow end."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/7077336",
+      "photographer": "John Sutton",
+      "date": "2022-01-22",
+      "description": "The distant right-hand edge of the track shows the western house behind No. 115 through winter branches. The closer building hides most of the frontage. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/b10985/Drawing%20Pack%2005th-Jul-2017%2010.00%20Planning.pdf?T=9#page=32",
+      "description": "The 2017 planning drawings show the paired bays, central sash, flat dormer heads and west gable."
+    }
+  ],
+  "issues": [
+    "The early game view showed a single-storey red brick range. The roof survey records a second floor and steep pitch alongside No. 115.",
+    "The 1 m Environment Agency surface and mapped outline retain a short western return. The larger proposed rear range has been left out. Sashes, dormer depth, hedge and rear elevations are estimates. The college accommodation stays closed."
+  ]
+}
