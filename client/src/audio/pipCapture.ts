@@ -1,8 +1,9 @@
-import { pipWav } from './pipSpeech'
+import { pipWav, type PipSpeechEvent } from './pipSpeech'
 
 export type PipListener = {
   speaking: (active: boolean) => void
   audio: (blob: Blob) => void
+  tooLong?: () => void
   error: () => void
 }
 
@@ -63,13 +64,14 @@ export function listenToPip(
       source.connect(processor)
       node = processor
       node.onprocessorerror = fail
-      node.port.onmessage = ({ data }: MessageEvent<boolean | Int16Array>) => {
+      node.port.onmessage = ({ data }: MessageEvent<PipSpeechEvent>) => {
         if (stopped) return
         if (!live()) return fail()
         if (typeof data === 'boolean') {
           speaking = data
           listener.speaking(data)
-        } else listener.audio(pipWav(data))
+        } else if (data === 'too-long') listener.tooLong?.()
+        else listener.audio(pipWav(data))
       }
     })
     .catch(fail)

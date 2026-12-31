@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { shortcuts } from '@camwalk/shared/controls'
+import { pipSpeechSeconds } from '@camwalk/shared/lobby'
 import type { PipMemory, PipReply, PipScene } from './pipMemory'
 
 export type PipContext = PipScene & { story: string } & ReturnType<PipMemory['context']>
@@ -165,7 +166,7 @@ export function validPipAudio(audio: unknown): audio is Uint8Array {
   if (
     !(audio instanceof Uint8Array) ||
     audio.byteLength <= 44 ||
-    audio.byteLength > 384_000 ||
+    audio.byteLength > 44 + pipSpeechSeconds * 32_000 ||
     audio.byteLength % 2
   )
     return false

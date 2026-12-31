@@ -15,7 +15,8 @@ const view: PipGaze = {
   nearby: ['Senate House'],
 }
 const flush = (socket: Walker) => socket.emitWithAck('follow', 'not-a-member')
-const speech = async () => new Uint8Array(await pipWav(new Int16Array(4000).fill(500)).arrayBuffer())
+const speech = async (samples = 4000) =>
+  new Uint8Array(await pipWav(new Int16Array(samples).fill(500)).arrayBuffer())
 
 function update(socket: Walker, id: string, kind: PipUpdate['kind']) {
   return new Promise<PipUpdate>((resolve, reject) => {
@@ -354,7 +355,7 @@ test('A teammate with voice off gets the Pip visit and named replies without sha
 
 test('A guest can speak to Pip without inviting or accepting other Nearby walkers', async (t) => {
   const { owner, other, id, share, uploads, overheard } = await visit(t, 'solo')
-  const audio = await speech()
+  const audio = await speech(20 * 16000)
   other.emit('voice', true, 'nearby', true)
   await flush(other)
   owner.emit('voice', true, 'nearby', true)
@@ -368,6 +369,9 @@ test('A guest can speak to Pip without inviting or accepting other Nearby walker
   assert.deepEqual(await reply, { kind: 'answer', text: 'Answer 1' })
   await flush(other)
   assert.equal(uploads.length, 1)
+  const file = uploads[0].get('file')
+  assert.ok(file instanceof File)
+  assert.equal(file.size, audio.byteLength)
   assert.deepEqual(overheard, [])
 })
 

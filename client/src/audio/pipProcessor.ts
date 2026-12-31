@@ -10,8 +10,8 @@ declare function registerProcessor(name: string, processor: typeof PipProcessor)
 class PipProcessor extends AudioWorkletProcessor {
   private active = true
   private speech = new PipSpeech(sampleRate, (event) => {
-    if (typeof event === 'boolean') this.port.postMessage(event)
-    else this.port.postMessage(event, [event.buffer])
+    if (event instanceof Int16Array) this.port.postMessage(event, [event.buffer])
+    else this.port.postMessage(event)
   })
 
   constructor() {
