@@ -1,0 +1,53 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "landmark"
+  },
+  "frontages": [
+    {
+      "name": "The School House",
+      "address": "21 Church Lane, Trumpington",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1126241",
+      "windows": "Four cusped upper lights sit over a white timber truss and plainer casements. The eastern door is deeply set behind a tiled porch with crossed braces and a pierced bargeboard."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=25",
+      "description": "Greater Cambridge Shared Planning, 2025 draft Trumpington Conservation Area Appraisal, p. 25. The photo shows the four cusped lights and the timber braces on the south bay at No. 21. The text describes a flint wall and a hedge. The date of photography is unspecified."
+    },
+    {
+      "url": "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/SchoolHouse_0239_0111-391x260-1.jpg",
+      "date": "2011-01-28",
+      "photographer": "Andrew Roberts",
+      "description": "A view past the eastern school gable to the tall traceried bay. Dated in the local history group's caption. The 2025 appraisal still shows the bay and patterned timberwork."
+    },
+    {
+      "url": "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/SchoolHouse_0219_0111.jpg",
+      "date": "2011-01-28",
+      "photographer": "Andrew Roberts",
+      "description": "The gate, flint boundary, hedge and three stacks seen from Church Lane. The gallery caption gives 29 January 2011. The original EXIF records 28 January."
+    },
+    {
+      "url": "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/SchoolHouse_0211_0111.jpg",
+      "date": "2011-01-27",
+      "photographer": "Andrew Roberts",
+      "description": "The east garden elevation shows the pointed timber porch and taller transverse wing. The individual EXIF date precedes the gallery's 28 January 2011 visit by one day. The lawn and home remain private."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1126241",
+      "description": "Historic England 1126241 assigns the L-shaped school house to William Butterfield around 1857. It identifies grey brick, yellow tiles, a clipped gable, two-storey timber bay and the gabled porch."
+    },
+    {
+      "url": "https://trumpingtonlocalhistorygroup.org/subjects/subjects_schoolhouse_taylor/",
+      "description": "The Cambridgeshire Archives elevations reproduced by Trumpington Local History Group show the central porch, tall side flue and timber bay. The account dates the garden wing to before 1901. The enlarged photographs show the pierced bargeboards and upper casement."
+    }
+  ],
+  "issues": [
+    "The former buff brick suited the house. Its hipped roof was too shallow and its red south door occupied the site of the timber bay. The private entrance faces east under the pointed garden porch.",
+    "The house stands separately from the old school. The Environment Agency surface supports the transverse wing, pitched roofs and mature canopy. The tops of the narrow shafts follow the photographs because the height grid misses much of each stack.",
+    "The west casements, garden planting and line of the wicket are estimates. The estimated camera facing west across Church Lane falls inside w150907272. The south and garden views give clear comparisons. The wicket and front door remain closed."
+  ]
+}

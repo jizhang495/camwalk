@@ -13,6 +13,7 @@ import { fisherGround, fisherId } from './fisherPlan'
 import { forecourtOpen } from './forecourtPlan'
 import { grantchesterChurchGround } from './grantchesterChurchPlan'
 import { ansteyHallGround } from './places/plans/ansteyHall'
+import { churchLaneGround } from './places/plans/churchLane'
 import { olemGround } from './olemPlan'
 import { stMarksGround } from './stMarksPlan'
 import { trumpingtonChurchGround } from './trumpingtonChurchPlan'
@@ -322,6 +323,7 @@ for (const site of region.buildings)
   else if (site.id === courtId) flats.set(site, courtFloor)
   else if (gwydirOpen.has(site.id)) flats.set(site, gwydirOpen.get(site.id)!)
   else if (ansteyHallGround.has(site.id)) flats.set(site, ansteyHallGround.get(site.id)!)
+  else if (churchLaneGround.has(site.id)) flats.set(site, churchLaneGround.get(site.id)!)
   else if (site.id === schoolCourt.id && schoolCourtGround) flats.set(site, schoolCourtGround)
   else if (site.id === cromarty.id && cromartyGround) flats.set(site, cromartyGround)
   else if (site.id === briggsWest.id && briggsWestGround) flats.set(site, briggsWestGround)
