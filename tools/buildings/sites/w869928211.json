@@ -1,0 +1,31 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/42eaa07f-fcee-4492-a2dc-47bbded31821",
+      "description": "Rob Holding via Rightmove. Photograph undated.",
+      "photographer": "Rob Holding"
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/ba66d2f4-e933-4506-a758-cc712e8c27ff",
+      "description": "57 Graham Road via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/02e56fc9-9cbd-4498-8111-84c43300efce",
+      "description": "60 Topper Street via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928211",
+      "description": "Mapped footprint of w869928211. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 55–65 Graham Road. The two views show a projecting blue staircase, short return to the coach house and guards with a central cross. Retain the small square lights between the glass guards and the stair. The low hedge turns with the pavement, leaving a gap at the entrance.",
+    "The stepped staircase outline follows the mapped turn. Weathering and growth differ between the undated photos. Courtyard openings, canopy depth and roof junctions are estimated. Access ends at the entrance."
+  ]
+}

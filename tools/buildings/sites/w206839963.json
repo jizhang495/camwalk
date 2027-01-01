@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/27fe3234-4aac-4f7f-abf3-8fb345ac3a6b",
+      "description": "41 Graham Road via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/206839963",
+      "description": "Mapped footprint of w206839963. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. West garage at the upper service court. The short square building north of the service lane sits across from the blue garage fronts. Its measured roof is around 4.3 m, substantially lower than the coach houses.",
+    "The adjacent court photograph supplies material context only. The two doors and hipped ends are inferred from the footprint and width of w207099947."
+  ]
+}

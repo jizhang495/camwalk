@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/27fe3234-4aac-4f7f-abf3-8fb345ac3a6b",
+      "description": "41 Graham Road via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/f891472e-9d2b-465b-a1b2-91cf80e0bff3",
+      "description": "Tucker Gardner via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/430553387",
+      "description": "Mapped footprint of w430553387. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 45 Graham Road. The short gable ends at the service junction beside the small garage. The roof samples support a continuous two-storey range with no. 43, below the taller houses on the other side of the courtyard.",
+    "The photographed service front of no. 41 and the Chambers Drive coach house are comparative references. Door count, glazing and the end hip are estimates. Keep both service ways clear."
+  ]
+}

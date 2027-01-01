@@ -1,0 +1,27 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/42eaa07f-fcee-4492-a2dc-47bbded31821",
+      "description": "Rob Holding via Rightmove. Photograph undated.",
+      "photographer": "Rob Holding"
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/34da56f1-351c-46af-abc4-b08ddf46318d",
+      "description": "13 Graham Road, Cambridge via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928210",
+      "description": "Mapped footprint of w869928210. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 53 Graham Road. The eight-metre plot before the corner flats is wider and shallower than nos. 49 and 51. The roof returns reach about ten metres near the middle.",
+    "Use the three-window brick frontage of the busway row as a comparison for this width. The main street photograph establishes the corner beyond. Central door and colour remain inferred."
+  ]
+}

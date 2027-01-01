@@ -1,0 +1,27 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/725a708a-7d15-4428-85c4-e5f52167b180",
+      "description": "47 Graham Road via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/f9f6e606-ac42-4ff1-a0de-90b7e3691a93",
+      "description": "18 Topper Street via Rightmove. Original EXIF date.",
+      "date": "2017-05-18"
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928209",
+      "description": "Mapped footprint of w869928209. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 51 Graham Road. The near-equal frontage and continuous ten-metre crest identify a second narrow house repeating no. 49. Preserve the step in the plan where no. 53 sets back.",
+    "No. 49 is the near edge of the blue pair in the photograph. Transfer its render and the casement arrangement from Topper Street conservatively. This house has no direct frontal view."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/34da56f1-351c-46af-abc4-b08ddf46318d",
+      "description": "13 Graham Road, Cambridge via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/f9f6e606-ac42-4ff1-a0de-90b7e3691a93",
+      "description": "18 Topper Street via Rightmove. Original EXIF date.",
+      "date": "2017-05-18"
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928198",
+      "description": "Mapped footprint of w869928198. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 7 Graham Road. The narrow plot at the change in width on the busway has a different roof section from no. 9. The map includes an intermediate joint along its eastern party wall and records three levels.",
+    "The photograph of the nearby terrace and the two narrow houses on Topper Street inform the paired lights and blue finish. No direct frontage photograph was identified. Avoid planting on the close footway."
+  ]
+}

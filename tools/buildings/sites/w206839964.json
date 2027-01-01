@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/27fe3234-4aac-4f7f-abf3-8fb345ac3a6b",
+      "description": "41 Graham Road via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/206839964",
+      "description": "Mapped footprint of w206839964. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. East garage at the upper service court. The garage on the other side of the junction has a crest running along the service court and a width close to its western counterpart.",
+    "The photograph looks away from this garage. Follow the light brick context and estimate the roof ends and paired closed doors. Keep access around the side."
+  ]
+}

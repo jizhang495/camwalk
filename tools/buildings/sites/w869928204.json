@@ -1,0 +1,27 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/34da56f1-351c-46af-abc4-b08ddf46318d",
+      "description": "13 Graham Road, Cambridge via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c5ea1fad-a3dd-4f8c-80f3-102e54562dcf",
+      "description": "33 Graham Road, Cambridge via Rightmove. Original EXIF date.",
+      "date": "2021-04-16"
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928204",
+      "description": "Mapped footprint of w869928204. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 1 Graham Road. The end adjoining Chadwick Court shares the depth and roof section of the paired three-storey houses. The LiDAR ridge is about 9.5 m. Separate the busway front from the shorter two-storey buildings within the court.",
+    "The photograph of no. 13 shows the construction of a related pair further east. The outer hip, brick lower wall, window spacing and planting are inferred. Keep the narrow footway open."
+  ]
+}
