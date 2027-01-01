@@ -1,18 +1,38 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "frontages": [
     {
       "name": "Both sides of the passage",
-      "source": "https://www.cms.cam.ac.uk/faulkes-gatehouse"
+      "source": "https://www.cms.cam.ac.uk/faulkes-gatehouse",
+      "windows": "The published ground plan places the gate near the east end of a straight passage. The ground floor offices are on the south side and the stair and lift on the north. The eastern elevation shows the concrete column and a pair of dark panels below a wide lintel."
     },
     {
       "name": "History, opened June 2001",
-      "source": "https://www.cms.cam.ac.uk/history-construction-cms-buildings"
+      "source": "https://www.cms.cam.ac.uk/history-construction-cms-buildings",
+      "windows": "The university dates this view to June 2001. The camera recorded 21 May 2001 at 11:50:55. Both precede opening. Two levels of glazing stand above the entrance and four stone bands frame the office windows. The sloping tower rises behind the shallow barrel roof."
+    },
+    {
+      "name": "Closed gates from the east",
+      "source": "https://www.geograph.org.uk/photo/751106",
+      "windows": "Ben Harris, 5 April 2008, Geograph 751106. Two steel leaves have thin dark uprights and inset knots in circular frames. Light boards line the soffit. A plaque, low lights and a narrow border of exposed stone follow the south wall. The CMS entrance is visible beyond the railings."
+    },
+    {
+      "name": "Open gates and ironwork",
+      "source": "https://www.theedkins.co.uk/jo/walks/sculpture.htm",
+      "windows": "The Isaac Newton Institute photographs show the open leaves against the brickwork and a close view of each knot. The southern leaf depicts the Conway knot and the northern one the Kinoshita–Terasaka knot. The eastern entrance has a round post and two dark panels."
     }
   ],
   "issues": [
     "Heights, roof slopes and the raised storeys are measured from the Environment Agency 1 m lidar flown on 11 December 2019.",
     "The gates in the passage are drawn shut, because no walking route is mapped through it.",
-    "Window sizes on the ends are estimated."
+    "The office ends, passage levels, gates and mounting positions are estimated from the plan and photographs. The woven motifs approximate the two designs. The curves and individual crossings are unverified. The lecture room, offices and lift behind closed doors are unmodelled.",
+    "The Faculty of Mathematics gives the passage as the main pedestrian approach in its visitor directions. The private paths w31775522 and w135774065 stop either side of the gatehouse in the game data. The building outline stays solid up to the mouths of the passage. https://www.maths.cam.ac.uk/undergrad/admissions/node/10",
+    "The open gate and metalwork photographs on Walks round Cambridge are undated. The temporary barrier in the open passage and the construction fences from June 2001 are omitted."
   ],
   "lastVerified": "2026-12-25"
 }
