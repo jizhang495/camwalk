@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "9 Horningsea Road",
+      "address": "9 Horningsea Road, Fen Ditton, Cambridge CB5 8SZ",
+      "source": "https://media.onthemarket.com/properties/4360650/510125251/document-0.pdf#page=1",
+      "windows": "Ivy surrounds the three-light windows. A quarry-tiled recess opens beside a narrow trellis and five raised bricks mark the little gable."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/4360650/510125251/document-0.pdf#page=1",
+      "description": "The cover of Pocock & Shaw’s particulars for No. 9, reference KBG/17005, shows the low clay eaves cut by two matching gables, the pale arched porch at each outer end, dark rainwater pipes and ivy. The agent describes a quarry-tiled threshold and rear access for parking."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=23&zoom=215,70,625",
+      "description": "The view captioned Nos. 9–11 Horningsea Road shows the older pair with a tiled roof and large central stack, the buff brick houses alongside and the hedge by the road. Paragraph 7.77 confirms the lack of a chimney on No. 7A."
+    },
+    {
+      "url": "https://environment.data.gov.uk/survey",
+      "description": "The Environment Agency 1 m terrain model and two surface returns distinguish the roof heights and the larger tree crowns. Rounded survey cells do not resolve the joinery."
+    }
+  ],
+  "issues": [
+    "The green door sat in the centre of an unbroken wall. The entrance now sits inside a round arch near the end of the pair.",
+    "The arch depth, inner door, extent of the ivy today and small openings towards the rear are estimates. The porch is visual only and the original collision outline remains.",
+    "The house remains private."
+  ]
+}

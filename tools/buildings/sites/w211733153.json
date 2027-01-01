@@ -1,0 +1,46 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "7A Horningsea Road",
+      "address": "7A Horningsea Road, Fen Ditton, Cambridge CB5 8SZ",
+      "source": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=23&zoom=215,70,625",
+      "windows": "Pale buff walls, two short gabled heads, a dark slate roof without a stack and a lower wing facing the turn."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=23&zoom=215,70,625",
+      "description": "The view captioned Nos. 9–11 Horningsea Road shows the older pair with a tiled roof and large central stack, the buff brick houses alongside and the hedge by the road. Paragraph 7.77 confirms the lack of a chimney on No. 7A."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/15520241/",
+      "description": "The Redmayne Arnold & Harris listing shows the pale pair, old and new wall openings, the diamond tablet, contrasting doors and the low side kitchen. The rear garden is private. The details quote planning application 22/00461/HFUL."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/4360650/510125251/document-0.pdf#page=1",
+      "description": "The cover of Pocock & Shaw’s particulars for No. 9, reference KBG/17005, shows the low clay eaves cut by two matching gables, the pale arched porch at each outer end, dark rainwater pipes and ivy. The agent describes a quarry-tiled threshold and rear access for parking."
+    },
+    {
+      "url": "https://fenditton-pc.gov.uk/agenda-february-2025-meeting/",
+      "description": "The parish agenda records a first floor front and side extension proposed at No. 7A under reference 25/00342/HFUL."
+    },
+    {
+      "url": "https://planningscanner.co.uk/planning-applications/cambridgeshire/fen-ditton",
+      "description": "The register lists the 2025 extension as approved. Completion and any further changes to the elevation are unknown."
+    },
+    {
+      "url": "https://environment.data.gov.uk/survey",
+      "description": "The Environment Agency 1 m terrain model and two surface returns distinguish the roof heights and the larger tree crowns. Rounded survey cells do not resolve the joinery."
+    }
+  ],
+  "issues": [
+    "The tall plain box left an open lawn where the garage wing turns towards the lane.",
+    "The low roof projects about 2.4 m beyond the outline over a length of 4.3 m. Its wall stands about 0.76 m clear of the unaltered 3.6 m service lane w1238553435. The garage door is estimated and completion of the approved upper floor is unconfirmed.",
+    "The house remains private."
+  ]
+}
