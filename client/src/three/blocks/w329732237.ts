@@ -11,6 +11,7 @@ import {
   wesleyStone,
 } from '../regional/wesleyCourt'
 import { elevation, opening, panel, sheet, type Point } from './botolphMasonry'
+import { courtFoyer, frankopan } from './jesusFrankopan'
 import type { BuildingDetail } from './types'
 
 // The Rank Building of 1973, refaced and raised by two floors for West Court
@@ -150,6 +151,9 @@ function plinth(k: Kit, bay: number, f: number, foot: number) {
     const w = 2 * pitch - 0.112
     panel(k, x(3), (foot + 3.13) / 2, -0.29, w, 3.13 - foot, 'metal:#5b5a55')
     k.box(x(3), 2.62, -0.27, w, 0.05, 0.06, dark)
+    for (let i = 0; i < 14; i++)
+      panel(k, x(3) + ((i + 0.5) / 14 - 0.5) * w, 2.87, -0.28, 0.028, 0.45, '#292726')
+    for (let i = 1; i < 8; i++) panel(k, x(3) + (i / 8 - 0.5) * w, 1.32, -0.28, 0.011, 2.55, '#393733')
     for (const s of both) k.box(x(3) + s * (w / 2 - 0.03), 1.6, -0.26, 0.05, 3.1, 0.08, dark)
     k.box(x(3) - w * 0.32, 1.14, -0.25, 0.035, 0.3, 0.05, 'metal:#b7b6b0')
   }
@@ -166,7 +170,13 @@ function firstFloor(k: Kit, bay: number, f: number) {
       w = pitch - 0.112
     if (bay > 6) {
       panel(k, x, 4.81, -0.34, w, 3.08, oakWarm, 0.94, 0.72)
-      panel(k, x, 4.81, -0.335, 0.012, 3.08, '#6b4a30')
+      for (let j = 1; j < 6; j++) panel(k, x + (j / 6 - 0.5) * w, 4.81, -0.335, 0.009, 3.08, '#876340')
+    } else if (bay >= 3) {
+      for (const s of both) {
+        panel(k, x + s * (w / 2 - 0.018), 4.81, -0.34, 0.036, 3.08, dark)
+        panel(k, x, 4.81 + s * 1.51, -0.34, w, 0.06, dark)
+      }
+      panel(k, x, 4.81, -0.33, w - 0.07, 2.97, 'plateGlass:#6f8692')
     } else {
       panel(k, x, 4.81, -0.34, w, 3.08, dark)
       panel(k, x, 4.8, -0.33, w - 0.07, 2.98, glass, 1, 0.8)
@@ -233,6 +243,7 @@ function street(k: Kit, w: number, base: number) {
       firstFloor(k, i, f)
       balconies(k, f)
     })
+  k.at(-w / 2 + 5 * (p + f) + p / 2, 0, 0, 0, () => frankopan(k, f + p))
 }
 
 // Court bays. A tall frame lights the lecture theatre foyer, a smaller one
@@ -270,7 +281,12 @@ function courtBay(k: Kit, f: number, base: number) {
       const h = high - low,
         y = (high + low) / 2
       const d = low < 1 ? 0.55 : 0.5
-      panel(k, 0, y, -d + 0.01, wide, h, oakWarm, 0.86, 0.7)
+      if (low > 1) panel(k, 0, y, -d + 0.01, wide, h, oakWarm, 0.86, 0.7)
+      else {
+        const strip = wide / 2 - glazed
+        for (const s of both) panel(k, s * (glazed + strip / 2), y, -d + 0.01, strip, h, oakWarm, 0.86, 0.7)
+        panel(k, 0, 3.275, -d, 2 * glazed, 0.65, '#986944')
+      }
       for (const s of both) {
         k.box(s * (wide / 2 - 0.06), y, -d / 2, 0.12, h, d, '#ad8c62')
         k.box(s * (glazed + 0.055), y, -d / 2 + 0.02, 0.11, h - 0.1, d - 0.04, '#ad8c62')
@@ -303,7 +319,12 @@ function courtBay(k: Kit, f: number, base: number) {
         }
       }
       for (const [a, b] of lights) {
-        k.box(0, (a + b) / 2, -0.3, 2 * glazed, b - a, 0.04, dark)
+        if (low > 1) k.box(0, (a + b) / 2, -0.3, 2 * glazed, b - a, 0.04, dark)
+        else
+          for (const s of both) {
+            panel(k, s * (glazed - 0.023), (a + b) / 2, -0.3, 0.046, b - a, dark)
+            panel(k, 0, s < 0 ? a + 0.019 : b - 0.019, -0.3, 2 * glazed, 0.062, dark)
+          }
         panel(
           k,
           0,
@@ -311,7 +332,7 @@ function courtBay(k: Kit, f: number, base: number) {
           -0.27,
           2 * glazed - 0.09,
           b - a - 0.09,
-          low < 1 ? glass : 'glass:#5e7482',
+          low < 1 ? 'plateGlass:#65818a' : 'glass:#73909e',
           1,
           0.8
         )
@@ -357,7 +378,7 @@ function tower(k: Kit, w: number, base: number, floor: number) {
   const lantern = (width: number, lights: number) => {
     const h = 3.52,
       y = top + 0.1 + h / 2
-    panel(k, 0, y, -0.2, width, h, 'glass:#46606c', 1, 0.7)
+    panel(k, 0, y, -0.2, width, h, 'glass:#84a5a9', 1, 0.84)
     for (let i = 0; i <= lights; i++) {
       const end = !i || i === lights
       const x = (i / lights - 0.5) * (width - 0.3)
@@ -381,11 +402,13 @@ function court(k: Kit, w: number, base: number, grade: (x: number) => number) {
   for (let i = 0; i <= 6; i++) courtPier(k, left + 4.6 + p / 2 + i * (f + p), p, base)
   for (let i = 0; i < 6; i++)
     k.at(left + 4.6 + p + f / 2 + i * (f + p), 0, -0.02, 0, () => courtBay(k, f, base))
+  k.at(2.3, 0, -0.02, 0, () => courtFoyer(k, p + f))
 }
 
 const model: BuildingDetail = {
   id: 'w329732237',
   name: 'Rank Building, West Court',
+  aliases: ['Frankopan Hall'],
   view: [281, -509, 280, -521.3, 5.2],
   mass(k, site) {
     const p = site.points

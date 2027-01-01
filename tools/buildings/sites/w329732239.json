@@ -1,4 +1,10 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "frontages": [
     {
       "name": "West Court, terrace wing",
@@ -9,7 +15,25 @@
   ],
   "issues": [
     "The mapped front has a step of 1.1 m beside the door, which that photograph hides. Heights follow the photograph and the public laser survey of 2022.",
-    "The return beside the oak passage, the upper floor behind the parapet and the wall over the roof of the Forum are only partly visible and partly estimates. The door is about 0.2 m narrower than on the photograph, so that it fits the mapped wall."
+    "The return beside the oak passage, the upper floor behind the parapet and the wall over the roof of the Forum are only partly visible and partly estimates. The door is about 0.2 m narrower than on the photograph, so that it fits the mapped wall.",
+    "The two views from the terrace confirm the arch rings, stonework, upper casements and roofline. Opaque glazing hid an empty ground floor. The two door leaves and lower casements now reveal a partial gallery, with representative frames and display tables, through the existing openings.",
+    "The mapped return is oblique. The depth of the visible room and the positions of beams, lamps, cases and frames are estimates. The game still keeps the double doors shut and omits the stair and upper interiors."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-26",
+  "references": [
+    {
+      "url": "https://www.jesus.cam.ac.uk/sites/default/files/4x3a1619.jpg",
+      "photographer": "Chris Loades",
+      "date": "2020-09-16",
+      "description": "Gable and north wall from the orchard, showing tall windows and the raised terrace. The original photograph carries the date."
+    },
+    {
+      "url": "https://www.jesus.cam.ac.uk/college/events-and-exhibitions/west-court-gallery-exhibitions",
+      "description": "Two exhibition photographs show the inside face of the arched double doors, pale boards, white beams, track spots, a line of frames and glazed display cases."
+    },
+    {
+      "url": "https://www.jesus.cam.ac.uk/events/revival-victorian-art-and-design-collection-jesus-college",
+      "description": "The college’s 2026–27 Revival listing confirms that the space continues as West Court Gallery. The actual hanging changes."
+    }
+  ]
 }
