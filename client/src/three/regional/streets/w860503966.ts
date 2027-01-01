@@ -1,35 +1,60 @@
 import type { StreetStudy } from '../streetStudies'
 import type { BlockOptions } from '../homeBlocks'
 
-// Mount Pleasant Halls, opened 2019. The developer records brick-faced
-// flat roofs around two courts. The 2020 photograph shows a patterned
-// street elevation and different brickwork towards the back.
-// https://www.howard-ventures.com/projects/our-projects/mount-pleasant-halls/
-// https://www.cambridge2000.com/cambridge2000/html/2020/P32119997.html
+// Mount Pleasant Halls, 2019. Names here follow the finished buildings.
+// In application 16/1389/FUL the three smaller blocks A, B and G were
+// B1, B2 and B3. The long main range was A. Its two street fronts rise
+// from higher ground, hiding most of the courtyard's lowest storey.
+// https://democracy.cambridge.gov.uk/documents/s37606/161389FUL%20-%20Report.pdf
+// https://commons.wikimedia.org/wiki/File:Mount_Pleasant_Halls.jpg
 // https://www.st-edmunds.cam.ac.uk/college-life/accommodation/
-// OSM footprints and EA 1 m heights, 774e0cc2a. On the highest range
-// follow the college's four floors with a recessed fifth. Window
-// pitches, entrance positions, colours and setback depth estimated.
-// Preserve both open courtyards, service drive and mapped footpaths.
-const dark = '#393938'
-const copper = 'brick:#a4745b'
+// https://www.howard-ventures.com/projects/our-projects/mount-pleasant-halls/
+// See the corresponding site records for dated views and estimates.
+
+const iron = '#222c34'
+const red = 'brick:#9e533d:#d6b599:0.95'
+const court = 'gault:#b4a48f:#eedfca:1'
+const street = 'gault:#766657:#d1bfa7:1'
+const cream = 'painted:#e6d7bc'
+const reveal = { deep: 0.204, sill: 0.02 }
+const sizes = {
+  w: [1.873, 1.925, 1],
+  F: [1.873, 2.253, 1],
+  n: [0.761, 2.066, 1],
+  D: [1.897, 2.42, 2],
+} satisfies BlockOptions['sizes']
 const rooms = {
   roof: 'flat',
   cover: 'felt:#545657',
-  parapet: 0.28,
-  overhang: 0.074,
-  sill: '#626467',
-  frame: dark,
-  gutter: dark,
-  panel: 'zinc:#646360',
-  head: 2.38,
-  pitch: 3.07,
-  door: dark,
-  canopy: 'slab',
-  slab: '#4d4d4d',
-  sizes: { P: [1.17, 1.88, 1], F: [1.39, 1.97, 2] },
+  parapet: 0.089,
+  overhang: 0.052,
+  sill: iron,
+  frame: iron,
+  trim: '#3c454b',
+  gutter: iron,
+  sheetFrames: true,
+  openProfiles: true,
+  head: 2.39,
+  pitch: 2.93,
+  door: iron,
+  canopy: 'none',
+  sizes,
+  recesses: { 0: reveal, 1: reveal, 2: reveal, 3: reveal },
   paths: false,
 } satisfies BlockOptions
+
+// The December 2019 EA survey steps up from 14.3 m to 17.3 m only
+// about 19 m along the arms. The lower ends have unobstructed parapets.
+const timber = {
+  ...rooms,
+  floors: 1,
+  wall: 'board:#916b52',
+  above: 14.172,
+  eaves: 17.171,
+  ridge: 17.171,
+  head: 2.328,
+  sizes: { w: [1.764, 1.933, 2] },
+} satisfies BlockOptions & { above: number }
 
 export default {
   blocks: [
@@ -39,12 +64,23 @@ export default {
       {
         ...rooms,
         front: 3,
-        eaves: 8.6,
-        ridge: 8.6,
+        eaves: 8.576,
+        ridge: 8.576,
         floors: 3,
-        wall: 'gault:#b2987b',
-        ground: 2.93,
-        walls: { 3: ['PPgPP', 'PPDPP'], 0: ['wF'], 1: ['PPPPP'], 2: ['Fn'] },
+        ground: 2.991,
+        head: 2.426,
+        wall: red,
+        // Six bays on both long sides. The west ground floor, including
+        // its narrow lights, turns into the blank end under the brick.
+        walls: {
+          0: ['..'],
+          1: ['wwwwww', 'DFDFDF'],
+          2: ['.'],
+          3: ['wwwwww', 'D.....'],
+        },
+        widths: { 0: [1.34, 6.76] },
+        finishes: { a: 'zinc:#343335' },
+        clad: { 0: ['..', 'a.'], 3: ['.', 'a'] },
       },
     ],
     [
@@ -56,15 +92,13 @@ export default {
         eaves: 11.5,
         ridge: 11.5,
         floors: 4,
-        head: 2.49,
-        wall: 'brick:#926857',
-        base: 'brick:#806150',
-        panel: 'zinc:#735e57',
+        head: 2.451,
+        wall: red,
         walls: {
-          0: ['PPPFggFPPP', 'PPPFgDFPPP'],
-          1: ['PPwP'],
-          2: ['PFPPPPPPFP'],
-          3: ['PggP', 'FgDF'],
+          0: ['wwwwgwwwww', 'wwwFgDwwww'],
+          1: ['wwww'],
+          2: ['wwwwwwwwww'],
+          3: ['wggw', 'FgDF'],
         },
         plant: [[10.2, 8.31, 4.36, 2.73, 0.74]],
       },
@@ -79,7 +113,9 @@ export default {
         ridge: 5.9,
         floors: 2,
         wall: 'gault:#c1a887',
-        walls: { 3: ['FggF', 'FgDF'], 0: ['PPF'], 1: ['PPFP'], 2: ['wwg'] },
+        // No close view of A. Retain the estimated entrance and stair
+        // positions and use the framing and reveals of the other two.
+        walls: { 3: ['FggF', 'FgDF'], 0: ['wwF'], 1: ['wwFw'], 2: ['wwg'] },
       },
     ],
     [
@@ -88,33 +124,48 @@ export default {
       {
         ...rooms,
         front: 4,
-        eaves: 14.3,
-        ridge: 14.3,
-        floors: 4,
-        ground: 3.84,
-        // The upper end of the frontage stands 89 cm above the median.
-        // Keep a brick sill under the ground-floor panels on this side.
-        head: 3.05,
-        wall: copper,
-        base: 'brick:#946652',
-        bands: [
-          [3.84, 0.154, 'brick:#c18e6c'],
-          [13.86, 0.29, 'brick:#835847'],
-        ],
-        top: { back: 1.54, high: 2.96, wall: 'zinc:#625e59', usual: ['Fw'], overhang: 0.18 },
-        // Set the repeated bays between the stair lights on both arms.
+        eaves: 14.191,
+        ridge: 14.191,
+        floors: 5,
+        ground: 2.834,
+        head: 2.438,
+        wall: street,
+        sizes: { ...sizes, g: [0.465, 2.17, 1], W: [4.097, 2.283, 4] },
+        recesses: { ...rooms.recesses, 4: reveal, 5: reveal, 6: reveal, 7: reveal },
+        // The pale framed lights and the slot overlook the arrival
+        // court. No entrance here. Estimate doors along the other arms.
         walls: {
-          4: ['PPFPgPPPPgPFPP', 'PFPPgPPPPgPPFP', 'PPFPDPPPPDPFPP'],
-          5: ['PPPPgPFPPFPgPPPP', 'PPPPwPFPPFPwPPPP'],
-          6: ['PPPPPPggPPPPPP'],
-          7: ['FPPgF', 'FPPDF'],
-          0: ['PPFFgPPPP', 'PPFXDPPPP'],
-          1: ['PPPggPPP', 'PPPDgPPP'],
-          2: ['PPPPgFFPP', 'PPPPDXFPP'],
-          3: ['FgPF', 'FDPF'],
+          0: ['wwwwwwwww', 'wDwXwwwww'],
+          1: ['wwwwwwww', 'wwXDDXww'],
+          2: ['.wwwwww..', '.wDwDwD..'],
+          3: ['.W.....', '.W...g.', '.W...g.', '.....g.', '.W.....'],
+          4: ['.nwwwwwwwwwwww.', '...............'],
+          5: ['.wwwwwwwwwwwwn.', '...............'],
+          6: ['wwwwwwwwwwwww', 'wwwwwwwDwwwww'],
+          7: ['.nn..', '.Dn..'],
         },
-        finishes: { a: 'brick:#925f48', b: 'brick:#b58163' },
-        clad: { 4: ['.ab..abba..ba.', '.ba..baab..ab.', '..............'] },
+        widths: {
+          2: [1.45, 3.05, 3.05, 3.05, 3.05, 3.05, 3.05, 1.22, 6.96],
+          3: [0.82, 4.48, 0.85, 1.27, 3.16, 0.86, 0.57],
+          4: [3.75, 1.92, 2.83, 3.1, 3.1, 3.1, 3.1, 3.1, 3.1, 3.1, 3.1, 3.1, 3.1, 3.1, 0.95],
+        },
+        finishes: { a: court, b: cream, c: 'gault:#65584d:#a89781:0.9' },
+        clad: {
+          0: ['a'],
+          1: ['a'],
+          2: ['aaaaaaaab', 'aaaaaaaab', 'aaaaaaaab', 'abbabbabb', 'abbabbabb'],
+          3: ['bbbc...'],
+          7: ['bbbaa'],
+        },
+        add: [
+          { ...timber, at: [18.54, 29.37, 1.61, 10.54], walls: { 0: ['wwww'], 2: ['wwww'], 3: ['www'] } },
+          { ...timber, at: [18.54, 29.37, 36.96, 48.43], walls: { 0: ['wwww'], 2: ['wwww'], 3: ['www'] } },
+          {
+            ...timber,
+            at: [29.37, 40.43, 1.61, 48.43],
+            walls: { 0: ['wwww'], 1: ['wwwwwwwwwwwwwww'], 2: ['wwww'], 3: ['....wwwwwwww...'] },
+          },
+        ],
       },
     ],
   ],

@@ -1,0 +1,22 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.st-edmunds.cam.ac.uk/wp-content/uploads/2025/11/St-Edmunds-Accommodation-Handbook-2026-27-7.pdf#page=14",
+      "description": "The college distinguishes Blocks A and B from C, D, E, F and G in its fire assembly arrangements. Names in the planning application differ from the current letters."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s37606/161389FUL%20-%20Report.pdf",
+      "description": "Cambridge City Council application 16/1389/FUL, sections 2.7–2.9 and 8.17–8.22. These are proposals. The photographs and December 2019 Environment Agency surface take precedence for the built scheme."
+    }
+  ],
+  "issues": [
+    "This two-storey building beside White Cottage corresponds to B1 in the planning report. The footprint and 5.9 m roof height in the earlier study agree with the map and the December 2019 Environment Agency survey.",
+    "No clear close photograph of this block was found. The existing buff walls, entrance and stair positions are retained. Window reveals and dark joinery follow the better documented blocks. All openings remain estimates and the private rooms stay closed."
+  ]
+}

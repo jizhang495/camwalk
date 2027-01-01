@@ -19,9 +19,34 @@ export const boundary: Vec2[] = [[-580.1, -896.2], screen[1], court(16.08, 18.42
 export const edging = [court(1.45, 0.03), court(1.45, 5.68), court(0.33, 7.45)]
 export const shrubs = [court(6.31, 13.68), court(6.47, 15.12), court(6.21, 16.78)]
 
+// Bene’t House, looking along edge 10 and then out into the court.
+// w147319023 gives the lawn edge. The sweep of the coping, open iron
+// gate and undergrowth are estimated from DroitetLiberté’s 2019 view.
+// Clear of the service drive w147318967, including the inside of its bend.
+export const benetYaw = Math.atan2(13.3, 2.5)
+export const forecourt = frameAt([-561.8, -922.3], benetYaw)
+export const gardenEnd = forecourt(8.22, 7.43)
+export const ironGate = [forecourt(18.72, 11.56), forecourt(20.69, 12.19), forecourt(20.82, 13.95)]
+export const holly = [forecourt(10.51, 16.14), forecourt(15.72, 17.791), forecourt(18.103, 19.549)]
+export const hoops = [forecourt(17.17, -0.295), forecourt(17.55, 0.844)]
+export const backing = [forecourt(2.26, 1.39), forecourt(5.45, 1.34), forecourt(6.83, 2.01)]
+const sweep = [gardenEnd, forecourt(8.22, 4.27), forecourt(8.22, 1.22), forecourt(8.22, 0)]
+
 export default {
-  bounds: [-596, -898, -565, -871],
+  bounds: [-596, -952, -528, -871],
+  trees: [
+    [...forecourt(10.11, 16.27), 11.44, 8.7],
+    [...forecourt(15.26, 18.41), 7.941, 8.79],
+    [...forecourt(26.58, 16.28), 13.7, 11.4],
+    [...forecourt(25.449, 5.69), 12.4, 15.16],
+  ],
   walls: [
+    ['benet-screen-end', sweep.slice(0, 2), 0.33, 1.27],
+    ['benet-screen', sweep.slice(1, 3), 0.33, 2.27],
+    ['benet-terminal', sweep.slice(2), 0.33, 3.18],
+    ['benet-shelter-gate', ironGate, 0.081, 1.96],
+    ['benet-holly', holly, 1.61, 2.83],
+    ['benet-lawn', backing, 1.3, 2],
     ['private-gate', screen, 0.13, 1.92],
     ['gate-leaf', leaf, 0.1, 1.1],
     ['garden-wall', boundary, 0.24, 1.94],
@@ -29,6 +54,8 @@ export default {
     ['shrubbery', shrubs, 2.19, 2.4],
   ],
   solids: [
+    ['benet-hoop-a', plot(hoops[0], benetYaw, 1.755, 0.49), 1.062],
+    ['benet-hoop-b', plot(hoops[1], benetYaw, 1.755, 0.49), 1.062],
     [
       'stair',
       plot(

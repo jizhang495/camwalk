@@ -600,15 +600,94 @@ export const marshall: House = {
   ],
 }
 
+// Bene’t House. The eastern court photograph (DroitetLiberté, September
+// 2019) is almost square to this range. Narrow leaded casements upstairs,
+// broader painted bars below. The upper one next to the stack opens out.
+const benetBrick = 'brick:#924e39:#b29275:0.76'
+const benetIron = 'enamel:#282b30'
+const benetPaint = '#e9e6dc'
+
+function benetLights(k: Kit, x: number, n: number, ajar = false) {
+  const step = 0.59
+  k.box(x, 4.39, 0.058, step * n + 0.16, 1.37, 0.106, benetPaint)
+  k.box(x, 3.7, 0.088, step * n + 0.29, 0.062, 0.216, '#cbc4b5')
+  for (let i = 0; i < n; i++) {
+    const u = x + (i - (n - 1) / 2) * step
+    k.box(u, 4.39, 0.116, 0.505, 1.16, 0.023, '#343532')
+    k.at(u + 0.26, 4.39, 0.122, ajar ? 0.66 : 0, () => {
+      k.box(-0.26, 0, 0.016, 0.546, 1.22, 0.06, benetPaint)
+      collegeGlazing(k, -0.26, 0, 0.05, 0.444, 1.066, {
+        style: 'leaded',
+        seed: u * 31,
+        cols: 3,
+        rows: 6,
+        skyRows: 0,
+      })
+    })
+  }
+}
+
+function benetPorch(k: Kit, w: number) {
+  const x = 0.21 * w
+  k.at(x, 0, 0, 0, () => {
+    // A dark glazed leaf behind the broad white reveal and stepped consoles.
+    const leaf = '#20292b'
+    k.box(0, 1.34, 0.024, 2.16, 2.86, 0.076, benetPaint)
+    k.box(0, 1.116, 0.075, 0.975, 2.16, 0.071, leaf)
+    for (let i = -1; i <= 1; i++)
+      for (let j = 0; j < 4; j++)
+        k.box(i * 0.28, 1.022 + j * 0.307, 0.113, 0.244, 0.278, 0.015, 'glass:#424e50')
+    k.box(0, 0.535, 0.12, 0.77, 0.465, 0.04, '#293433')
+    k.box(-0.37, 0.93, 0.144, 0.074, 0.145, 0.05, 'metal:#ab8b5c')
+    k.box(0, 0.003, 0.242, 1.19, 0.226, 0.53, 'stone:#a39480')
+    for (const s of [-1, 1]) {
+      k.box(s * 0.917, 1.688, 0.24, 0.235, 2.184, 0.44, benetPaint)
+      k.box(s * 0.917, 0.285, 0.24, 0.245, 0.65, 0.455, coat(benetBrick).tint)
+      k.box(s * 0.84, 1.69, 0.46, 0.114, 2.12, 0.079, '#f4f1e5')
+      for (let j = 0; j < 3; j++)
+        k.box(s * 0.862, 2.638 + 0.093 * j, 0.44, 0.157 + j * 0.072, 0.094, 0.22 + j * 0.12, benetIron)
+    }
+    k.box(0, 2.532, 0.215, 1.89, 0.456, 0.35, benetPaint)
+    k.box(0, 2.399, 0.41, 1.78, 0.101, 0.085, '#dad6ca')
+    k.box(0, 2.93, 0.556, 2.708, 0.101, 1.185, benetIron)
+    k.box(0, 2.995, 0.552, 2.779, 0.037, 1.22, 'metal:#6c7374')
+    k.cyl(0, 2.597, 0.646, 0.014, 0.019, 0.578, benetIron, 6)
+    k.ball(0, 2.277, 0.646, 0.078, 0.08, 0.078, 'light:#fff0ce')
+  })
+  for (const u of [x - 1.27, x + 1.208, w / 2 - 0.137]) {
+    k.cyl(u, 1.405, 0.092, 0.042, 0.042, 3.23, benetIron, 7)
+    for (const y of [0.8, 2.53]) k.cyl(u, y, 0.092, 0.056, 0.056, 0.071, benetIron, 7)
+  }
+  for (const u of [x + 0.953, w / 2 - 0.137]) {
+    k.cyl(u, 4.094, 0.097, 0.047, 0.047, 2.295, benetIron, 7)
+    k.rod(u, 5.203, 0.097, u, 5.312, 0.459, 0.048, benetIron, 7)
+  }
+  benetLights(k, 0.145 * w, 1, true)
+  benetLights(k, 0.353 * w, 2)
+}
+
+export function benetFinial(k: Kit, x: number, y: number, z: number) {
+  const clay = '#a4593d'
+  k.box(x, y + 0.051, z, 0.426, 0.102, 0.426, clay)
+  k.cyl(x, y + 0.158, z, 0.09, 0.17, 0.112, clay, 10)
+  k.ball(x, y + 0.356, z, 0.172, 0.188, 0.172, clay)
+}
+
+function benetParapet(k: Kit, w: number) {
+  const coping = coat('brick:#704d3e').tint
+  for (const y of [2.519, 3.385]) k.box(0, y, 0.01, w + 0.19, y > 3 ? 0.117 : 0.192, 0.317, coping)
+}
+
 export const benet: House = {
   eaves: 5.7,
-  wall: red,
+  wall: benetBrick,
   upper: roughcast,
   split: 3.1,
   cover: 'plain:#9a5a3c',
   trim: '#dcd8cd',
-  door: '#46505a',
-  panes: [1, 2],
+  band: 'brick:#774637',
+  sill: 'stone:#c5b9a3',
+  panes: [2, 3],
   usual: {
     step: 3.3,
     w: 1.6,
@@ -626,28 +705,25 @@ export const benet: House = {
       open: [
         ['w', 0.2, 0.95, 1.7, 1.5, 3],
         ['w', 0.42, 0.95, 1.7, 1.5, 3],
-        ['p', 0.71, 0, 1.15, 2.2, 2],
-        ['w', 0.86, 1.4, 0.55, 0.95, 1],
+        ['w', 0.843, 1.426, 0.366, 0.793, 1],
         ['w', 0.2, 3.75, 1.5, 1.35, 2],
         ['w', 0.42, 3.75, 1.5, 1.35, 2],
-        ['w', 0.64, 3.75, 0.6, 1.3, 1],
-        ['w', 0.86, 3.75, 1.4, 1.35, 2],
       ],
-      draw: (k, w) => {
-        // White surround of the entrance with its flat hood
-        const x = 0.21 * w
-        for (const s of [-1, 1]) k.box(x + s * 0.95, 1.4, 0.1, 0.5, 2.9, 0.2, '#e4e0d6')
-        k.box(x, 2.62, 0.08, 1.5, 0.5, 0.16, '#e4e0d6')
-        k.box(x, 2.94, 0.5, 2.7, 0.14, 1, '#5a5d5f')
-      },
+      draw: benetPorch,
     },
-    11: { open: [] },
+    11: {
+      open: [['w', 0.63, 3.508, 0.995, 1.303, 2]],
+    },
     12: {
       high: 3.4,
-      open: [['w', 0.47, 1.1, 1.5, 0.9, 3]],
-      draw: (k, w) => k.box(0, 3.42, 0, w + 0.2, 0.12, 0.36, coat(red).tint),
+      wall: benetBrick,
+      open: [['w', 0.465, 1.308, 1.496, 0.982, 3]],
+      draw: (k, w) => {
+        benetParapet(k, w)
+        benetFinial(k, w / 2 - 0.15, 3.445, -0.049)
+      },
     },
-    13: { high: 3.4, open: [], draw: (k, w) => k.box(0, 3.42, 0, w + 0.2, 0.12, 0.36, coat(red).tint) },
+    13: { high: 3.4, wall: benetBrick, open: [], draw: benetParapet },
     14: { open: [['w', 0.5, 3.75, 0.8, 1.35, 1]] },
     16: {
       open: [
@@ -657,14 +733,13 @@ export const benet: House = {
     },
   },
   roofs: [
-    { at: [-12.35, 1.1, 0.4, 12.4], eaves: 5.7, ridge: 11.1, hips: [5.7, 5.9], over: 0.5 },
+    { at: [-12.35, 1.19, 0.19, 12.53], eaves: 5.7, ridge: 11.1, hips: [5.7, 5.9], over: 0.39 },
     { at: [0, 10.7, -6.1, 4.9], eaves: 5.7, ridge: 9.2, hips: [3.6, 4.6], over: 0.5 },
-    { at: [1, 6.45, 0, 7.3], eaves: 5.7, ridge: 8.4, turn: true, hips: [-1, 3], over: 0.5 },
+    { at: [0.962, 6.543, 0, 7.452], eaves: 5.7, ridge: 8.4, turn: true, hips: [-1, 3], over: 0.5 },
   ],
   dormers: [
     { roof: 0, side: 1, at: 4.4, w: 2.1, h: 1.2, wall: 'zinc:#5c6166' },
-    { roof: 0, side: 1, at: 8.8, w: 2.1, h: 1.2, wall: 'zinc:#5c6166' },
-    { roof: 1, side: 1, at: 7.2, w: 1.5, h: 1, wall: 'zinc:#5c6166' },
+    { roof: 0, side: 1, at: 8.62, w: 1.748, h: 1.12, up: 0.814, wall: 'zinc:#5c6166' },
   ],
   lids: [
     [3.3, 'felt:#5c5e60', [1.1, 3.3, 7.3], [5, 3.3, 7.3], [5, 3.3, 10.5], [1.1, 3.3, 10.5]],
@@ -676,10 +751,25 @@ export const benet: House = {
     [[1.1, 7.32], [5, 7.32], 3.3, 5.7, [['w', 0.55, 3.9, 1.6, 1.25, 2]]],
   ],
   stacks: [
-    [1.6, 4.8, 13.2, 4],
     [-9.6, 3.6, 12.4, 3, true],
     [8.4, -1, 11, 2],
   ],
+  extra(k) {
+    // Casements on the return hip, in front of the stepped brick stack.
+    k.at(0.597, 0, 8.902, Math.PI / 2, () => {
+      k.box(0, 6.848, -1.195, 2.624, 1.564, 2.39, 'zinc:#545961')
+      k.box(0, 7.675, -1.089, 2.719, 0.134, 2.386, '#b6a897')
+      k.box(0, 7.76, -1.091, 2.737, 0.051, 2.412, 'metal:#5d625f')
+      opening(k, 0, 6.292, ['w', 0, 0, 2.412, 1.193, 4], { ...benet, panes: [1, 1] })
+    })
+    const brick = coat(benetBrick).tint
+    k.at(-0.29, 0, 5.911, 0, () => {
+      k.box(0, 8.29, 0, 1.075, 4.93, 0.867, brick)
+      k.box(0, 10.951, 0, 0.961, 0.586, 0.762, brick)
+      for (const y of [9.889, 10.416, 10.481, 11.25]) k.box(0, y, 0, 1.223, 0.093, 1.023, brick)
+      for (const u of [-0.221, 0.221]) k.cyl(u, 11.344, 0, 0.096, 0.098, 0.156, '#a46145', 8)
+    })
+  },
 }
 
 const villa: House['usual'] = {

@@ -1,0 +1,52 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "Mount Pleasant Halls, arrival from Huntingdon Road",
+      "source": "https://commons.wikimedia.org/wiki/File:Mount_Pleasant_Halls.jpg",
+      "windows": "A narrow glazed slot rises through mottled dark brick alongside a framed stack of tall windows with fins and dark louvres. Horizontal ribs continue across a blank storey above a recessed ground light."
+    },
+    {
+      "name": "Mount Pleasant Halls, court behind Block G",
+      "source": "https://www.st-edmunds.cam.ac.uk/wp-content/uploads/2025/03/DSC_2668small-1.jpg",
+      "windows": "The pale brick range has five storeys at courtyard level with a partial timber-clad top storey. Paired openings sit above cream panels and doors facing the planted edge of the lawn."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Mount_Pleasant_Halls.jpg",
+      "description": "DroitetLiberté, 17 September 2019, Wikimedia Commons, CC BY-SA 4.0. The tower and seating court are visible from the service drive."
+    },
+    {
+      "url": "https://www.st-edmunds.cam.ac.uk/wp-content/uploads/2025/03/DSC_2668small-1.jpg",
+      "description": "St Edmund’s College accommodation photograph, camera timestamp 7 March 2024. The court side of Block G and the pale arm behind it show the blue curtains, bottom panels, clipped planting and lamps. Reference only."
+    },
+    {
+      "url": "https://www.st-edmunds.cam.ac.uk/wp-content/uploads/2025/03/Mount-Pleasant0550asmall.jpg",
+      "description": "St Edmund’s College photograph of a pale end bay and its fluted return. Camera timestamp 12 April 2019. Used for the ribbed courses, fins and metal louvres only."
+    },
+    {
+      "url": "https://www.st-edmunds.cam.ac.uk/college-life/accommodation/",
+      "description": "St Edmund’s College places the 2019 accommodation around two south-facing courts. Its description distinguishes the recessed storey on Huntingdon Road."
+    },
+    {
+      "url": "https://www.st-edmunds.cam.ac.uk/wp-content/uploads/2025/11/St-Edmunds-Accommodation-Handbook-2026-27-7.pdf#page=14",
+      "description": "The college distinguishes Blocks A and B from C, D, E, F and G in its fire assembly arrangements. Names in the planning application differ from the current letters."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s37606/161389FUL%20-%20Report.pdf",
+      "description": "Cambridge City Council application 16/1389/FUL, sections 2.7–2.9 and 8.17–8.22. These are proposals. The photographs and December 2019 Environment Agency surface take precedence for the built scheme."
+    }
+  ],
+  "issues": [
+    "The former continuous top floor projected over the low ends of both arms. The December 2019 Environment Agency surface steps from about 14.3 m to 17.3 m around 19 m along the two ranges. The long building is A in 16/1389/FUL and C to F on the completed site.",
+    "The model keeps the simplified mapped footprint. Its flatter terrain shows more of the low wall on the street. Small recesses, the return of the pale frame, setback and exact parapet heights are approximate.",
+    "The arrival board is based on the 2019 view and the badge is schematic. Temporary stakes and bare construction soil are omitted. The planted court uses the 2024 photograph. Rail positions are estimates and the existing service access and sloping paths remain clear.",
+    "The unseen elevations and entrance positions are estimates. The accommodation and communal rooms remain closed, with no interior model."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Bene’t House cycle shelter, court side",
+      "source": "https://commons.wikimedia.org/wiki/File:Bene%27t_House.jpg",
+      "windows": "The court photograph shows a dark canopy above bicycles, an iron gate, a pale plaque and a globe lamp. This is an open-sided shelter."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Bene%27t_House.jpg",
+      "description": "DroitetLiberté, Wikimedia Commons, CC BY-SA 4.0. The author gives 17 September 2019. The embedded camera clock reads 29 September 2019. Reference only."
+    },
+    {
+      "url": "https://www.st-edmunds.cam.ac.uk/wp-content/uploads/2025/11/St-Edmunds-Accommodation-Handbook-2026-27-7.pdf#page=28",
+      "description": "The 2026–27 accommodation handbook distinguishes Bene’t House staff cycle parking from the three student parking areas."
+    }
+  ],
+  "issues": [
+    "OpenStreetMap identifies an unnamed structure. The name describes the likely use from its position beside Bene’t House. The 2026–27 handbook reserves cycle parking here for staff.",
+    "The earlier plain footprint missed the sheltered racks. The December 2019 Environment Agency surface has 2–2.5 m returns under larger trees. The model uses a level 2.35 m roof and the timber finish of the college entrance shelter.",
+    "The framing, open back, gate position and number of cycles are estimates. Two additional hoops stand beside the wing where the photograph shows cycles through the gate. The mapped footprint remains closed to walking."
+  ]
+}

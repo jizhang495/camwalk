@@ -2,10 +2,12 @@ import type { Vec2 } from '../../../geo'
 import { rigid, type Kit } from '../../kit'
 import { foliage, leafyShrub } from '../../plants'
 import { yawOf } from '../../streetPlan'
+import { beam } from '../conduitShell'
 import { creeper } from '../defrevilleParts'
 import { coat } from '../homeFinish'
 import {
   benet,
+  benetFinial,
   eight,
   elterholm,
   endHouse,
@@ -15,12 +17,29 @@ import {
   studio,
   willow,
 } from '../ladyMargaretNorth'
-import { house, type House } from '../ladyMargaretParts'
+import { house, plate, type House } from '../ladyMargaretParts'
 import type { Place } from '../placePainters'
 import { gardenWall, gravelUV, pave } from '../placeParts'
 import { thicket } from '../ruralParts'
+import { barFence, cycleStand } from '../stEdmundsCycles'
 import { offset, plot } from '../yardPlan'
-import { boundary, court, edging, leaf, pier, screen, shrubs, yaw } from './plans/ladyMargaretNorth'
+import {
+  backing,
+  benetYaw,
+  boundary,
+  court,
+  edging,
+  forecourt,
+  gardenEnd,
+  holly,
+  hoops,
+  ironGate,
+  leaf,
+  pier,
+  screen,
+  shrubs,
+  yaw,
+} from './plans/ladyMargaretNorth'
 
 // Sources and estimates are with the specifications in ladyMargaretNorth.ts.
 const houses: Record<string, House> = {
@@ -185,8 +204,113 @@ function* endGarden(k: Kit) {
   thicket(k, [court(10.92, 20.61), court(13.85, 19.24), court(15.52, 18.04)], 1.21, 1.66, evergreen)
 }
 
+// The scroll in the garden wall rises twice, from a low pier on
+// the lawn to the matching ball finials either side of the porch.
+function benetWall(k: Kit) {
+  const brick = 'brick:#904b37:#b19b83:0.76'
+  const coping = coat('brick:#725547').tint
+  rigid(k, k.ground(...gardenEnd), () =>
+    k.at(gardenEnd[0], 0, gardenEnd[1], benetYaw + Math.PI / 2, () => {
+      const ramp = (start: number, end: number, base: number, rise: number) => {
+        let x = start,
+          y = base
+        for (let i = 1; i <= 6; i++) {
+          const a = (i * Math.PI) / 12
+          const u = start + Math.sin(a) * (end - start),
+            h = base + rise * (1 - Math.cos(a))
+          const ring: Vec2[] = [
+            [x, -0.23],
+            [u, -0.23],
+            [u, h],
+            [x, y],
+          ]
+          plate(k, ring, 0.122, brick)
+          plate(k, ring.reverse(), -0.122, brick)
+          beam(k, [x, y, 0], [u, h, 0], 0.126, 0.311, coping)
+          x = u
+          y = h
+        }
+      }
+      ramp(0.14, 2.409, 0.715, 0.994)
+      ramp(3.167, 5.265, 1.775, 0.954)
+      for (const [a, b, h] of [
+        [2.38, 3.17, 1.72],
+        [5.22, 7.44, 2.75],
+      ]) {
+        k.box((a + b) / 2, h / 2 - 0.095, 0, b - a, h + 0.19, 0.262, coat(brick).tint)
+        k.box((a + b) / 2, h, 0, b - a, 0.106, 0.324, coping)
+      }
+      for (const [x, h] of [
+        [0, 0.903],
+        [3.16, 1.842],
+        [6.22, 3.138],
+      ]) {
+        k.box(x, h / 2 - 0.124, 0, 0.436, h + 0.25, 0.425, coat(brick).tint)
+        k.box(x, h, 0, 0.491, 0.111, 0.48, coping)
+      }
+      benetFinial(k, 6.22, 3.172, 0)
+      k.box(4.88, 1.38, 0.143, 0.312, 0.337, 0.031, '#2a537e')
+      for (let i = 0; i < 3; i++)
+        k.box(4.88, 1.304 + i * 0.062, 0.165, i ? 0.229 : 0.16, 0.016, 0.008, '#cec9bc')
+    })
+  )
+}
+
+function* benetCourt(k: Kit) {
+  const f = forecourt
+  pave(
+    k,
+    [
+      f(8.02, 0),
+      f(13.53, 0),
+      f(13.47, -1.93),
+      f(17.47, -1.96),
+      f(18.89, -5.075),
+      f(22.088, -5.075),
+      f(22.514, 4.773),
+      f(21.24, 5.6),
+      f(20.83, 13.99),
+      f(23.51, 17.43),
+      f(21, 20.12),
+      f(16.47, 16.48),
+      f(6.82, 11.79),
+      f(5.32, 8.95),
+      f(8.02, 7.23),
+    ],
+    -0.014,
+    'looseGravel:#bca17a',
+    gravelUV
+  )
+  benetWall(k)
+  // The 2019 view also has bicycles against the wing, on the far
+  // side of the open gate. Leave the gravel in front of the door clear.
+  for (const [i, [x, z]] of hoops.entries())
+    rigid(k, k.ground(x, z), () => k.at(x, 0.024, z, benetYaw, () => cycleStand(k, 7 + i, 1)))
+  const [a, b, c] = ironGate
+  barFence(k, ...a, ...b, 1.96, 0.107)
+  barFence(k, ...b, ...c, 1.96, 0.107)
+  rigid(k, k.ground(...a), () =>
+    k.at(a[0], 0, a[1], yawOf(a, b), () => {
+      k.box(0, 0.937, 0, 0.134, 2.138, 0.134, '#222525')
+      k.box(0.172, 1.004, 0.037, 0.371, 0.173, 0.106, '#2b2d2d')
+      k.box(0.181, 1.002, 0.099, 0.242, 0.037, 0.03, 'metal:#50504c')
+      k.box(0.881, 1.419, 0.046, 0.306, 0.387, 0.031, 'metal:#b99656')
+      k.box(0.881, 1.419, 0.065, 0.273, 0.352, 0.018, '#b7a06f')
+    })
+  )
+  yield
+  thicket(k, holly, 1.88, 2.91, { core: ['#466245', '#58764e', '#567349'], size: 0.51, sprays: 11 })
+  thicket(k, backing, 1.58, 1.73, { size: 0.39, sprays: 12 })
+  for (const [i, [x, z]] of backing.entries())
+    rigid(k, k.ground(x, z), () =>
+      leafyShrub(k, [x, 0, z], 1.84, 1.996 + i * 0.17, foliage('#638553'), { seed: x, cards: 57 })
+    )
+}
+
 export default {
   *paint(k) {
+    yield* benetCourt(k)
+    yield
     endCourt(k)
     yield
     yield* endGarden(k)
