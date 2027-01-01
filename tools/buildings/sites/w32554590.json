@@ -1,0 +1,35 @@
+{
+  "references": [
+    {
+      "url": "https://thackrayuk.com/project/life-sciences/building-315-cambridge-science-park/",
+      "description": "Thackray UK, Building 315. The refurbishment account identifies the repaint, replacement cycle shelters and renewed glazing. The finished entrance and forecourt are visible in a wide aerial view."
+    },
+    {
+      "url": "https://thackrayuk.com/wp-content/uploads/CSP_V4_84_LR-1-1440x828.jpg",
+      "description": "Thackray UK completion gallery. The pale entrance piers, new charcoal frames and the two groups of covered cycle stands take precedence over the earlier letting photograph."
+    },
+    {
+      "url": "https://www.bidwells.co.uk/properties/milton-road-cambridge-cb4-0wg4/340198/",
+      "description": "Bidwells, Unit 315. The earlier frontal view locates the double-height projecting entrance between two offset wings. The painted finishes predate the refurbishment."
+    },
+    {
+      "url": "https://docs.planning.org.uk/20240521/179/SDSA5VDXIUB00/hjn9loulfzm4u2fj.pdf#page=1",
+      "description": "Bidwells, Unit 330 application, May 2024. The site plan locates 315 between 406 and 316."
+    },
+    {
+      "url": "https://docs.planning.org.uk/20260527/179/TFA7VHDX0BI00/ji4eew91bm4okdla.pdf#page=29",
+      "description": "Ramboll, Cambridge Science Park planning submission, May 2026, PDF p. 29. The existing schedule confirms two storeys. Its area differs from the map outline."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The paired pitches and central flat strip follow the Environment Agency TL4560 returns and the refurbishment gallery. The rear windows, roof equipment, drainage and exact proportions of the entrance glass are estimates.",
+    "The vestibule, landing and internal doors are inferred from views through the reflective glass. The laboratory and office spaces are private. The doors remain closed.",
+    "The court, lamp standards, cycle stores and planting follow the completion view with offsets to keep the mapped drives clear. The contractor vehicles, old sign and temporary works are omitted."
+  ]
+}
