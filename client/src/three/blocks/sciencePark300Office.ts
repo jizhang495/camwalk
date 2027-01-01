@@ -32,7 +32,19 @@ export function stair(k: Kit, w: number) {
   k.box(w / 2, 3.225, -3.526, w, 6.597, 0.191, plaster)
   k.box(w / 2, 0.016, -1.803, w, 0.16, 3.593, floor)
   k.box(w / 2, 6.333, -1.843, w, 0.159, 3.449, plaster)
-  for (const x of [0.012, w - 0.012]) k.box(x, 3.233, -1.874, 0.153, 6.415, 3.42, plaster)
+  for (const x of [0.012, w - 0.012]) k.box(x, 3.233, -2.391, 0.153, 6.415, 2.376, plaster)
+  // Closed glazed escape doors in the two short returns.
+  for (const [x, z, yaw] of [
+    [0, -1.218, -Math.PI / 2],
+    [w, 0, Math.PI / 2],
+  ]) {
+    k.at(x, 0, z, yaw, () => {
+      k.at(0, 0.079, -0.036, 0, () => glazing(k, 1.218, 6.377, 1, clear, frame))
+      for (const y of [0.079, 1.769, 2.318, 3.447, 5.013]) k.box(0.609, y, 0.009, 1.218, 0.079, 0.081, frame)
+      k.box(1.051, 1.157, 0.078, 0.041, 0.418, 0.063, silver)
+      k.box(0.611, 0, -0.04, 1.21, 0.172, 0.18, stone)
+    })
+  }
   k.box((w + 4.584) / 2, 3.198, -2.616, w - 4.584, 0.176, 1.467, stone)
   k.box(1.042, 1.708, -1.832, 1.872, 0.177, 3.292, stone)
   for (let i = 0; i < 10; i++) {
@@ -53,10 +65,9 @@ export function stair(k: Kit, w: number) {
 
 // In the April 2025 photograph the two rows of windows turn through
 // 45 degrees. The view continues along the back of the circulation core.
-export function openPlan(k: Kit, ring: Vec2[]) {
+export function openPlan(k: Kit, ring: Vec2[], upper: Vec2[]) {
   const carpet = 'matte:#908f92',
     white = 'render:#ece9e2'
-  const upper = ring.filter((_, i) => i !== 2 && i !== 3)
   deck(k, upper, 3.419, carpet)
   deck(k, upper, 6.189, white, true)
   along(k, ring[15], ring[0], () => {

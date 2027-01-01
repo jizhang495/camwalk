@@ -91,15 +91,39 @@ function office(k: Kit, w: number, count: number) {
   }
 }
 
+const stairHalf = 3.237,
+  recess = 1.218
 function end(k: Kit, w: number) {
-  // Recess the ends beside the stair instead of projecting over the path.
-  const l = w / 2 - 3.237,
-    r = w / 2 + 3.237
-  k.at(0, 0, -1.218, 0, () => pier(k, 0, l))
-  k.at(r, 0, -1.218, 0, () => pier(k, 0, w - r))
-  for (const x of [l, r]) k.at(x, 0, 0, Math.PI / 2, () => pier(k, 0, 1.218))
+  const l = w / 2 - stairHalf,
+    r = w / 2 + stairHalf
+  k.at(0, 0, -recess, 0, () => pier(k, 0, l))
+  k.at(r, 0, -recess, 0, () => pier(k, 0, w - r))
+  for (const x of [0.106, w - 0.106]) k.box(x, 3.09, -0.641, 0.203, 6.877, 1.313, wall)
+  k.box(w / 2, 6.443, -0.614, w, 0.136, 1.315, 'render:#d6cfc1')
   k.at(l, 0, 0, 0, () => stair(k, r - l))
 }
+
+// Keep the open office slab behind the recessed brickwork and out of
+// the two glazed stairwells. The outer roof still covers both returns.
+const upper = corners.flatMap((a, i) => {
+  if (i === 2 || i === 3 || i === 7 || i === 15) return []
+  if (i !== 6 && i !== 14) return [a]
+  const [x, z] = corners[i + 1]
+  const dx = x - a[0],
+    dz = z - a[1],
+    w = Math.hypot(dx, dz)
+  const point = (u: number, d: number): Vec2 => [a[0] + (dx * u + dz * d) / w, a[1] + (dz * u - dx * d) / w]
+  const l = w / 2 - stairHalf,
+    r = w / 2 + stairHalf
+  return [
+    point(0.082, recess + 0.061),
+    point(l, recess + 0.061),
+    point(l, 3.527),
+    point(r, 3.527),
+    point(r, recess + 0.061),
+    point(w - 0.082, recess + 0.061),
+  ]
+})
 
 function entrance(k: Kit, w: number) {
   const x = w / 2
@@ -177,7 +201,7 @@ export default {
           } else office(k, w, Math.max(1, Math.round(w / 5.109)))
         })
       )
-      openPlan(k, corners)
+      openPlan(k, corners, upper)
       crown(k)
     })
     return true

@@ -46,15 +46,24 @@ export function entrance(k: Kit, turn: Vec2, left: Vec2) {
   along(k, bay[2], bay[3], (w) => fins(k, w))
   along(k, bay[3], bay[4], (w) => fins(k, w))
   const outline: Vec2[] = [turn, ...bay, [36.6, -13.57], left]
-  deck(k, outline, 0.073, 'matte:#696863')
+  deck(k, outline, 0.094, 'matte:#696863')
   deck(k, outline, 3.41, 'matte:#696863')
   deck(k, outline, 3.182, grey, true)
   const cap = outline.filter((_, i) => i !== 1 && i !== 2)
   deck(k, cap, high - 0.017, 'metal:#8b8a87')
   deck(k, cap, high - 0.294, grey, true)
-  k.box(27.907, 3.404, -13.151, 12.912, 7.186, 0.168, grey)
+  // Close the return in front of the old office eaves. The shell and
+  // the new entrance meet at different angles behind the upper glass.
+  k.box(28.036, 3.43, -14.174, 13.069, 7.067, 0.171, grey)
+  k.box(34.572, 3.43, -17.09, 0.181, 7.059, 6.034, grey)
+  k.at(34.461, 0, -19.816, -Math.PI / 2, () => {
+    for (const y of [0.116, 3.491]) {
+      panel(k, 2.687, y + 1.288, 0.017, 5.374, 2.576, 'glass:#69777c')
+      for (let i = 0; i <= 5; i++) k.box(i * 1.074, y + 1.287, 0.041, 0.063, 2.587, 0.103, frame)
+    }
+  })
   k.box(29.717, 0.096, -18.226, 2.974, 0.042, 1.679, 'matte:#423e39')
-  k.at(25.156, 0.078, -14.256, 0, () => lounge(k, 2.621, 'matte:#54646c'))
+  k.at(25.156, 0.095, -14.804, Math.PI, () => lounge(k, 2.621, 'matte:#54646c'))
   k.box(29.451, 3.122, -16.587, 2.318, 0.058, 0.625, 'light:#f8f3e8')
   for (const x of [26.364, 30.443]) k.box(x, 6.905, -16.272, 0.648, 0.053, 2.436, 'light:#fff8e8')
 }

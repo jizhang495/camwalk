@@ -18,9 +18,10 @@ const grey = 'metal:#939699',
 // The long back range rises well above the two occupied floors.
 // The flue tops are visible above the louvres in the letting photograph.
 function vent(k: Kit, x: number, z: number, h: number, direction: number) {
-  const y = h - 1.11
+  const y = h - 1.11,
+    foot = 12.071
   k.at(x, 0, z, 0, () => {
-    k.box(0, (y + 12.868) / 2, 0, 1.331, y - 12.868, 3.195, grey)
+    k.box(0, (y + foot) / 2, 0, 1.331, y - foot, 3.195, grey)
     k.box(0, y - 0.442, 0, 1.369, 0.776, 3.216, screen)
     const a = h + (direction > 0 ? 0 : -0.814),
       b = h + (direction > 0 ? -0.814 : 0)
@@ -113,7 +114,7 @@ function spine(k: Kit) {
     [26.78, -4.303, 16.553],
     [36.624, -4.759, 15.917],
   ])
-    vent(k, x, z, h, z < -10 ? 1 : -1)
+    vent(k, x, z, h, z < -10 ? -1 : 1)
   for (const x of [5.932, 18.221, 32.412]) k.box(x, 14.248, -11.072, 0.599, 4.388, 0.797, grey)
   for (let i = 0; i <= 19; i++) k.box(i * 3.521, 10.477, -16.591, 0.076, 2.225, 0.135, ivory)
   k.at(0.123, 0, 0.012, 0, () => {
