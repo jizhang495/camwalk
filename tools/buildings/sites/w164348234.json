@@ -1,0 +1,25 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "Schlumberger research centre reception",
+      "address": "High Cross, Madingley Road, Cambridge CB3 0EL",
+      "source": "https://www.hopkins.co.uk/projects/workplace/schlumberger-cambridge-research-centre/",
+      "windows": "Hopkins Architects’ undated photograph scr-dg-n5 looks north from the approach and shows the revolving door, glazed atrium, white bridge balustrade, bowed roof ribs and scalloped canopy. The Winter Garden is visible beyond. The oblique detail scr-ts-n6 shows external blinds projecting above the recessed ground floor on branching brackets."
+    },
+    {
+      "name": "Broadwalk and garden",
+      "source": "https://cambridgeshiregardenstrust.org.uk/wp-content/uploads/2019/11/cambridgeshire_gardens_trust_newsletter_2012_11-1.pdf#page=6",
+      "windows": "The November 2012 account dates the two-storey reception building to 1992 and describes the uncovered paved route through the garden to the 1985 laboratory. Historic England also records the move of reception from the Winter Garden into this atrium. https://historicengland.org.uk/listing/the-list/list-entry/1438644"
+    }
+  ],
+  "issues": [
+    "The two squares follow the mapped outer corners and 7 m opening. The Environment Agency 2022 composite on TL4055 uses flight P_10771 of 11 December 2019. Most side decks return about 6.7 m above the model datum, with higher returns around 7.1 m over the hall ends. Recess depths, screen pitch, canopy curves, bridge position and garden-side closure are estimates. The undated images leave present furnishings and signage uncertain.",
+    "The model shows the glazed hall and view along the garden axis. The upper offices and rooms behind the blinds are opaque. Access remains closed. The light paving follows the gap between the mapped lawns and meets the existing approach. The extent of the planting beds is uncertain."
+  ]
+}
