@@ -1,0 +1,47 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "Bidwells Residential",
+      "address": "54 High Street, Trumpington",
+      "source": "https://www.bidwells.co.uk/offices/cambridge-residential/",
+      "windows": "Two angled glass walls meet beside a pale column. A large display, desks, meeting table, lounge seats and pendant lights are visible from the drive. The glass rises above the meeting area to the sloping timber soffit."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.bidwells.co.uk/offices/cambridge-residential/",
+      "description": "Current branch and street address. The residential agency is separate from the main Bidwell House office on Maris Lane."
+    },
+    {
+      "url": "https://www.bidwells.co.uk/globalassets/offices/resi-office/bidwells-resi-office-1-1.jpg",
+      "description": "Leo Hillier for Bidwells, undated. The low view beside the sign shows the deep timber return, panel joints and corner glazing beside the north entrance."
+    },
+    {
+      "url": "https://teulo-media.s3.amazonaws.com/images/MillworksLtd_BidwellsHQ_Cambridge_TimberCladR.width-1200.jpg",
+      "description": "Millworks via Teulo, 21 January 2021 by camera metadata. The frontal view shows the ridges, panel seams, black window frames and the larch running over the folds."
+    },
+    {
+      "url": "https://millworks.co.uk/projects/siberian-larch/bidwells-cambridge-hq/",
+      "description": "The supplier identifies Siberian larch and profile MW6 on the building."
+    },
+    {
+      "url": "https://www.bidwells.co.uk/contentassets/dc2ffbbd055e4d7ab7af64cc1de8ee9c/bidwells-residential-office-10.jpg",
+      "description": "Bidwells, undated twilight photograph looking past the office towards No. 52. The screen, workstations and hanging lights can be seen through the glass. The side view also shows the second white gable."
+    },
+    {
+      "url": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=18",
+      "description": "The October 2025 draft conservation area appraisal describes the distinctive modern roof at 54 to 56 High Street."
+    }
+  ],
+  "issues": [
+    "The previous three-storey brick block filled part of the forecourt. The gold panels, overhanging timber and office glazing now follow three views of the same building. The glass line falls behind the straight mapped frontage. The drive stays open and the office doors are shut.",
+    "The local Environment Agency surface data predates the roof. Ridge heights, folds, soffit depth and pavement widths are estimated from a joint camera fit. The rear range and the north return rely partly on the mapped outline. Their roof, windows and the screen south of the building are less certain.",
+    "The interior uses the twilight view for furniture types and relative positions. Finishes, the rear partition and seating layout are estimates. The digital display uses an invented house and omits listing and customer details."
+  ]
+}
