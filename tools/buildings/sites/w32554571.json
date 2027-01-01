@@ -1,0 +1,43 @@
+{
+  "references": [
+    {
+      "url": "https://cambridgesciencepark.co.uk/property/unit-310/",
+      "description": "Cambridge Science Park, Unit 310. The operator shows the curved office and describes a two-storey building with ancillary offices and parking."
+    },
+    {
+      "url": "https://www.creativeplaces.com/media/r53ludi2/310-csp.png",
+      "description": "Creative Places, 310 Cambridge Science Park. The larger photograph shows the curved window band, covered entrance, lawn and roof screens."
+    },
+    {
+      "url": "https://homes.bidwells.co.uk/globalassets/kato/cb4/building-310-cambridge-science-park_344335/image-1.jpeg",
+      "description": "Bidwells letting gallery, oblique view. The different roof levels, external stair, planted turning head and picnic tables are visible. The capture date is unknown."
+    },
+    {
+      "url": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/c2113e1605d28f0ce807533f2c17a422-letting344335.pdf#page=2",
+      "description": "Bidwells and Creative Places, PDF created November 2024, p. 2. The brochure reports a central atrium and breakout area, with refurbishment planned for 2025."
+    },
+    {
+      "url": "https://www.sdc.co.uk/wp-content/uploads/2025/07/Newsletter_2025_v1.03web.pdf#page=20",
+      "description": "SDC summer 2025 project update, PDF p. 20. Refurbishment works were under way. Earlier fit-out and plant details are therefore provisional."
+    },
+    {
+      "url": "https://docs.planning.org.uk/20260527/179/TFA7VHDX0BI00/ji4eew91bm4okdla.pdf#page=29",
+      "description": "Ramboll, Cambridge Science Park planning submission, May 2026, PDF p. 29. The existing building schedule lists two storeys and a footprint of 3,005 square metres."
+    },
+    {
+      "url": "https://www.tftconsultants.com/projects/310-science-park-cambridge",
+      "description": "TFT, Science Park 310. The building was constructed in 1989 and extended in 2008. Further extensions described as options are omitted."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The Environment Agency TL4560 surface follows three distinct roof levels. It supports a taller screened wing, lower circular roof and flat return. Vent positions and the window pattern are estimates.",
+    "The glass link and seating suggest the atrium and breakout space. The exact room layout after refurbishment is uncertain. The laboratory and service areas stay closed.",
+    "The parking, tree positions and picnic tables are approximate. The drive, adjoining paths and entrance approaches remain clear. Old signs and temporary compounds are omitted."
+  ]
+}
