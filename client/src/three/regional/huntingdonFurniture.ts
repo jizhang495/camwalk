@@ -44,7 +44,7 @@ export function wand(k: Kit, outer: boolean) {
   if (!outer) for (const y of [0.6, 0.78]) k.cyl(0, y, 0, 0.046, 0.046, 0.08, '#e9e8e2', 8)
 }
 
-function busShelter(k: Kit, w: number, d: number) {
+export function busShelter(k: Kit, w: number, d: number) {
   for (const x of [-1, 1])
     for (const z of [-1, 1]) k.box((x * (w - 0.08)) / 2, 1.12, (z * (d - 0.1)) / 2, 0.07, 2.4, 0.07, steel)
   k.box(0, 2.34, 0.05, w + 0.16, 0.09, d + 0.24, steel)
@@ -95,7 +95,7 @@ function seat(k: Kit, w: number) {
 }
 
 /** Pedestrian guard rail with upright bars. */
-function guardRail(k: Kit, a: Vec2, b: Vec2) {
+export function guardRail(k: Kit, a: Vec2, b: Vec2) {
   const d = length(a, b),
     n = Math.round(d / 0.17)
   k.at((a[0] + b[0]) / 2, 0.04, (a[1] + b[1]) / 2, yawOf(a, b), () => {
