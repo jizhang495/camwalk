@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.openstreetmap.org/way/205900156",
+      "description": "Garage outline in D11 B014."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/205980560",
+      "description": "Associated private parking area."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7579630",
+      "description": "Jeff Gogarty, Central Avenue towards Circus Drive, 20 August 2023. Geograph 7579630, CC BY-SA 2.0. The row of five houses turns at the pale two-sided bay. Context for finishes only. This garage is outside the photograph."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. At the bend of w205959041. The clearest ridge returns are on the side away from the drive, so the eaves and opening width follow the two-bay depth.",
+    "TL4060 gives a high point close to 4.2 m. The pair of bays towards w205980560, door colour and brick tint are estimated. Keep the doors closed and the turn clear."
+  ]
+}

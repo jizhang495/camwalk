@@ -1,4 +1,5 @@
 import type { HomeChange } from '../homeTypes'
+import { courtGarage } from '../orchardCourtStores'
 import type { StreetStudy } from '../streetStudies'
 
 // The boarded side of no. 5, all of no. 7, the lower room over the
@@ -40,6 +41,18 @@ const tall = {
 } satisfies HomeChange
 
 export default {
+  blocks: [
+    // Rosehip Road and the drive through to the court behind 7.
+    ['w205900157', 'store', courtGarage(1, 3, 4.222, { garageDoor: '#8a7766', wall: 'gault:#c7a378' })],
+    ['w206161546', 'store', courtGarage(0, 2, 4.277, { wall: 'gault:#d6b48c' })],
+    [
+      'w206161550',
+      'store',
+      courtGarage(1, 1, 4.166, { ridges: 'along', wall: 'gault:#cfb385', garageDoor: '#514c48' }),
+    ],
+    ['w206161551', 'store', courtGarage(2, 2, 4.461, { ridges: 'along', wall: 'gault:#c7a07d' })],
+    ['w206272728', 'store', courtGarage(2, 1, 3.47, { eaves: 2.397, ridges: 'across', garageDoor: '#565250' })],
+  ],
   homes: [
     // The first pair of roofs stop either side of the shared drive.
     {

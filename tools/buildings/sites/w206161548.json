@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/4115591/doc_0_0.pdf#page=1",
+      "description": "Tylers, 45 Chieftain Way. The far right of the cover photograph, approximately pixels 849–968, shows a blank stock wall and the slate slope at the far end of the parking court."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/206161548",
+      "description": "Garage footprint between the two private parking areas."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/205980566",
+      "description": "Court seen from Chieftain Way."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/206272768",
+      "description": "Opposite parking court reached via the covered drive at 5 Vales Place."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. Garage range between Vales Place and Chieftain Way. The sightline through w205959042 passes between 45 and 47 to the blank rear wall of this range. Its low gable and dark slate agree with the survey ridge near 4.5 m.",
+    "The adjacent parking areas explain the two opposite bearings on the garage. Keep the wall towards w205980566 blind as in the photograph. Four closed doors on the opposite side are estimated from its 11.2 m width. The grey cars visible in the foreground remain within the private court."
+  ]
+}

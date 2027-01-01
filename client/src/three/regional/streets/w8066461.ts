@@ -1,4 +1,5 @@
 import type { HomeChange } from '../homeTypes'
+import { courtGarage } from '../orchardCourtStores'
 import type { StreetStudy } from '../streetStudies'
 
 // The lower red-brick group and its short gables are behind the street
@@ -69,6 +70,9 @@ const west = {
 } satisfies HomeChange
 
 export default {
+  blocks: [
+    ['w205900161', 'store', courtGarage(3, 4, 4.634, { wall: 'brick:#af6347', cover: 'plain:#685040' })],
+  ],
   homes: [
     {
       type: 'flushRow',

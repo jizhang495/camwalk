@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://alto-live.s3.amazonaws.com/f9K3ToAXQleAQ29SV9AeSrFLnMI/iCydPbaGOnsu7zFGBgDa8wN9F88/Brochure/%5B0%5D/UaO8EtzloEGeDDIs8yWc5A.pdf#page=1",
+      "description": "Radcliffe & Rust, 103 Chieftain Way, cover photograph. Reference for finishes and the upper railings farther west. This house is not individually visible."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928396",
+      "description": "Mapped address and outline on w8066452."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 83 Chieftain Way. The last high bay before the gap. Its end wall is exposed towards the junction and TL4060 gives the main ridge at about 11 m.",
+    "The number and positions of end lights are estimated. Keep the side approach and the turn towards w23255064 clear of an added wing."
+  ]
+}

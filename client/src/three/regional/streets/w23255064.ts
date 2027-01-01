@@ -1,4 +1,5 @@
 import type { HomeChange } from '../homeTypes'
+import { courtGarage } from '../orchardCourtStores'
 import type { StreetStudy } from '../streetStudies'
 
 // The two arms meet by no. 19. Carry the pale wall and black joinery
@@ -75,6 +76,28 @@ const short = {
 } satisfies HomeChange
 
 export default {
+  blocks: [
+    // The short eastward return on w205900166 has its own ridge.
+    ['w205900156', 'store', courtGarage(3, 2, 4.162, { ridges: 'along', garageDoor: '#575555' })],
+    [
+      'w205900166',
+      'store',
+      courtGarage(4, 3, 4.201, {
+        bars: [
+          { at: [0.015, 13.352, 0, 6.35], ridges: 'along', roof: 'gable', eaves: 2.448, ridge: 4.111 },
+          { at: [6.785, 13.334, 0, 9.052], ridges: 'across', roof: 'gable', eaves: 2.439, ridge: 4.208 },
+        ],
+        garageDoor: '#5c5952',
+        walls: { 0: ['.'], 1: ['.'], 2: ['.'], 3: ['.'], 4: ['.'], 5: ['GGG'] },
+      }),
+    ],
+    ['w206134438', 'store', courtGarage(0, 4, 4.224, { wall: 'gault:#d2b98b', garageDoor: '#5b5148' })],
+    [
+      'w206134440',
+      'store',
+      courtGarage(2, 1, 4.18, { wall: 'gault:#d2b98b', ridges: 'along', garageDoor: '#5b5148' }),
+    ],
+  ],
   homes: [
     {
       type: 'flushRow',
@@ -82,7 +105,22 @@ export default {
       homes: [
         ['w869928395', 'L', { paint: '#31413e' }],
         ['w205900155', 'R', { wall: 'gault:#d9be8b' }],
-        ['w869928409', 'R', { edge: 1, paint: '#54362d' }],
+        [
+          'w869928409',
+          'R',
+          {
+            edge: 1,
+            paint: '#54362d',
+            upper: 'board:#e7e0d5',
+            split: 2.46,
+            walls: {
+              right: {
+                lower: [[0.425, 0.81, 1, 2.109, 1.32]],
+                upper: [[0.425, 0.762, 1, 4.891, 1.276]],
+              },
+            },
+          },
+        ],
       ],
     },
     {

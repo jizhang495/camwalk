@@ -1,6 +1,10 @@
 {
   "references": [
     {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c4a0f75c-cc05-4a04-a136-a509f53c940a",
+      "description": "87 Chieftain Way, exterior photograph in the Rightmove sales archive. EXIF credits Duncan Andison of takenfromthetop.com. Modified 26 September 2020, photograph undated. The edge of the gable and three vertically aligned dark frames are visible at the far left."
+    },
+    {
       "url": "https://www.geograph.org.uk/photo/7579630",
       "description": "Jeff Gogarty, Central Avenue towards Circus Drive. Geograph 7579630, CC BY-SA 2.0, 20 August 2023. Materials reference from the same avenue. This frontage is outside the view."
     },
@@ -17,6 +21,6 @@
   },
   "issues": [
     "D11 B014. 20 Central Avenue. The end of the Chieftain Way bend is addressed on Central Avenue. The long face and ridge towards that street rise to approximately 11.2 m in TL4060.",
-    "The raw building outline has no type beyond building=yes. Its address, shared walls with no. 85 and the surveyed roof support a house here. Estimate openings from the other end houses and leave the corner clear."
+    "The address, shared wall with no. 85 and the surveyed roof support a house here. The 87 Chieftain Way photograph shows a short run of pale weatherboarding and one narrow window to each floor of the end facing the turn. The principal entrance, remaining openings and extent of boarding are estimates."
   ]
 }

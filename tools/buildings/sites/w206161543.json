@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/dc2cd05c-4fa0-4527-b441-65585ee4109e",
+      "description": "89 Chieftain Way, exterior photograph in the Rightmove sales archive. The EXIF capture field gives 24 July 2023 and modification 3 January 2025. Bare trees make the original date uncertain."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c4a0f75c-cc05-4a04-a136-a509f53c940a",
+      "description": "87 Chieftain Way, exterior photograph in the Rightmove sales archive. EXIF credits Duncan Andison of takenfromthetop.com. Modified 26 September 2020, photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/206161543",
+      "description": "Mapped address and outline on w938235805."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 91 Chieftain Way. The visible end facing the shed beside 89A shows a raised coping, buff wall and dark upper lights on two floors. A drainpipe picks out the small setback beneath the verge. Keep the discontinuity in the roof and the gap by the shed.",
+    "The front turns onto w938235805 beside the row beginning at 93. TL4060 indicates a peak near 11 m, with a lower rear projection. Openings beyond the cropped right edge, the concealed door and the precise rear depth are inferred."
+  ]
+}

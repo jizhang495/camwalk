@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.openstreetmap.org/way/206272726",
+      "description": "Garage outline in D11 B014."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/205980559",
+      "description": "Associated private parking area."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/19598113/1618136967/document-0.pdf#page=1",
+      "description": "Sharman Quinney, May 2026, Stanley Avenue. Context for finishes only. This garage is outside the photograph."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "default",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. The map records a garage beside the turning area. The last returns in TL4060 are close to ground level throughout the 5.4 by 6.6 m outline. Scattered first returns reach 2.5 m without a coherent ridge. No contemporary street photograph confirms the roof or doors.",
+    "Retain the mapped footprint and existing treatment pending fresh street or aerial evidence. Do not infer doors or new access through the plot from the absence of high returns."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/4d81d619-dfa6-4886-80ab-508edaab2003",
+      "description": "51 Chieftain Way, public Rightmove sales archive. First photograph credited to Duncan Andison of takenfromthetop.com, modified 23 September 2020. No exposure date. The buff and white lower houses at the far right give a reference for nearby finishes. Only no. 53 is clearly exposed."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928331",
+      "description": "Mapped address and outline on w23255074."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 59 Chieftain Way. A shallower trapezoidal plan starts the turn towards Stanley Avenue. Keep the broad front separate from the smaller 5 m bays immediately east of it. The ridge reaches just below 8 m.",
+    "Carry the sloping roof to the midpoint of its angled party wall with 61. Entrance position, number of casements and exact eaves are inferred."
+  ]
+}

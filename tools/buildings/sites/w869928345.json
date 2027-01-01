@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://alto-live.s3.amazonaws.com/f9K3ToAXQleAQ29SV9AeSrFLnMI/iCydPbaGOnsu7zFGBgDa8wN9F88/Brochure/%5B0%5D/UaO8EtzloEGeDDIs8yWc5A.pdf#page=1",
+      "description": "Radcliffe & Rust, 103 Chieftain Way, cover photograph. Reference for finishes and the upper railings farther west. This house is not individually visible."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928345",
+      "description": "Mapped address and outline on w8066452."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 73 Chieftain Way. A 5 m frontage on the alignment of 71 and 75. The best roof returns approach 8.4 m. The rear slope is poorly sampled.",
+    "Retain a continuous two-storey range with a short planting bed. The individual openings and stock tone are estimates."
+  ]
+}

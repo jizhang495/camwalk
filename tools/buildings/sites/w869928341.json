@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://alto-live.s3.amazonaws.com/f9K3ToAXQleAQ29SV9AeSrFLnMI/iCydPbaGOnsu7zFGBgDa8wN9F88/Brochure/%5B0%5D/UaO8EtzloEGeDDIs8yWc5A.pdf#page=1",
+      "description": "Radcliffe & Rust, 103 Chieftain Way, cover photograph. Reference for finishes and the upper railings farther west. This house is not individually visible."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928341",
+      "description": "Mapped address and outline on w8066452."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/19598113/1618136967/document-0.pdf#page=1",
+      "description": "Sharman Quinney, May 2026, red brick corner facing the other end of Stanley Avenue."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 65 Chieftain Way. This house turns back against 2 Stanley Avenue. Its roof reaches about 11 m before the terrace drops by a full floor. Follow the tall corner, leaving the junction and gate open.",
+    "The red brick, white window trim and low rails are inferred from the colour of the nearby corner at 24 Stanley Avenue. The entrance position and colour remain estimates."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://propertyauctions.io/listings/413cf4eca36ff5ba5d21a70dcffd7157",
+      "description": "Sharman Quinney via iamsold, Vales Place, July 2025 auction. Gable at 25 Chieftain Way, material context only."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928300",
+      "description": "Mapped address and outline on w23255074."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 21 Chieftain Way. The step at the rear meets 35 Stanley Avenue. TL4060 shows one ridge rising close to 9.5 m over an 8 m-deep main plan, then dropping towards the rear shoulder.",
+    "The pale upper finish and three-storey division follow neighbouring housing. Door, sills and the short rear extension are estimates. Keep the junction open."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/4d81d619-dfa6-4886-80ab-508edaab2003",
+      "description": "51 Chieftain Way, public Rightmove sales archive. First photograph credited to Duncan Andison of takenfromthetop.com, modified 23 September 2020. No exposure date."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/802fc7dd-9c00-4240-a2b9-1c05fb8d7c37",
+      "description": "49 Chieftain Way, public Rightmove sales archive. Undated close view showing the door number, the three-storey projection and the weathered side of the neighbouring house."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928325",
+      "description": "Mapped address and outline on w23255074."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 51 Chieftain Way. The pale brick elevation continues the render band at 49 beneath a single wide slate roof, with a lead dormer, flanking rooflights and high gable copings. The two photographs agree on window spacing.",
+    "The door near the right gable and the small square light above are distinct from the larger pairs of lights nearer 49. Use the two mapped footprints for collision. The precise party line behind the continuous facade and the rear windows are inferred. Keep the break before no. 53."
+  ]
+}

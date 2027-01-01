@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c4a0f75c-cc05-4a04-a136-a509f53c940a",
+      "description": "87 Chieftain Way, exterior photograph in the Rightmove sales archive. EXIF credits Duncan Andison of takenfromthetop.com. Modified 26 September 2020, photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928408",
+      "description": "Mapped address and outline on w8066452."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B014. 85 Chieftain Way. The first house on Chieftain Way after 20 Central Avenue. The width drops from 5.6 m at the rear to 4.1 m at the front. The door and small high window sit on the left, reversing the other houses in the group.",
+    "Follow the turn in both the eaves and the shared ridge near 11.3 m. Keep the upper strip white and the dark window rising above it in a squat metal dormer. Rear openings, the iron boundary depth and the first rooflight slope are estimates."
+  ]
+}
