@@ -57,8 +57,9 @@ export const huntingdonStablesGround = new Map<string, OpenFloor>([
   ['w155194951', floor(pens, west)],
 ])
 export const screen = [yard(-25.81, 35.48), yard(-25.81, 44.46)]
+export const field = (u: number, v: number) => west(u, -v)
 export default {
   bounds: [-2729, -2846, -2708, -2822],
-  homes: [...huntingdonStablesGround.keys()],
+  homes: [...huntingdonStablesGround.keys(), 'w155194950'],
   walls: [['screen', screen, 0.139, 2.46]],
 } satisfies PlacePlan

@@ -1,3 +1,4 @@
+import type { Vec2 } from '../../../geo'
 import type { Kit } from '../../kit'
 import { flat, rect, wall, type Opening } from '../hillsVillas'
 import { cladding } from '../homeModern'
@@ -65,7 +66,195 @@ function outlet(k: Kit, x: number, v: number, h: number) {
   }
 }
 
+// A field-side view on sheet 27 resolves the second range as open steel
+// framing. The six bays, light downpipe and bales are visible in front
+// of the partly enclosed shed shown from across the apron on sheet 22.
+// https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=115
+const steel = 'metal:#2f3736'
+function openBarn(k: Kit, [l, r, f, b, h, top]: Span) {
+  const peak = (f + b) / 2
+  const centre = (l + r) / 2
+  const width = r - l
+  for (const v of [f, b]) {
+    const a = Math.min(peak, v),
+      c = Math.max(peak, v)
+    const lo = v < peak ? h : top,
+      hi = v < peak ? top : h
+    // Turn the corrugated sheet over to show the underside between
+    // the steel purlins. Keep the same rib direction along both faces.
+    sheet(
+      k,
+      [
+        [l - 0.11, lo, -a],
+        [r + 0.11, lo, -a],
+        [r + 0.11, hi, -c],
+        [l - 0.11, hi, -c],
+      ],
+      'ribbedMetal:#878a81'
+    )
+    sheet(
+      k,
+      [
+        [l - 0.11, hi - 0.073, -c],
+        [r + 0.11, hi - 0.073, -c],
+        [r + 0.11, lo - 0.073, -a],
+        [l - 0.11, lo - 0.073, -a],
+      ],
+      'ribbedMetal:#53595a'
+    )
+    k.box(centre, h - 0.089, -v, width + 0.221, 0.184, 0.13, steel)
+    for (const t of [1 / 3, 2 / 3])
+      k.box(centre, h + (top - h) * t - 0.111, -v + t * (v - peak), width, 0.108, 0.073, steel)
+    const d = peak - v
+    for (let i = 0; i <= 6; i++) {
+      const x = l + 0.073 + (i * (width - 0.146)) / 6
+      k.box(x, (h - 0.59) / 2, -v, 0.133, h + 0.59, 0.125, steel)
+      const slope = Math.atan((top - h) / d)
+      k.box(x, (top + h) / 2 - 0.16, -(v + peak) / 2, 0.146, 0.196, Math.hypot(d, top - h), steel, slope)
+      k.rod(x, h - 0.836, -v, x, h - 0.024, -v - 0.229 * d, 0.041, steel, 5)
+    }
+  }
+  k.box(centre, top, -peak, width + 0.233, 0.091, 0.153, zinc)
+  const white = 'metal:#ced4cb'
+  k.cyl(r - 0.223, h / 2 - 0.14, -b - 0.139, 0.066, 0.066, h + 0.111, white, 8)
+  k.rod(r - 0.223, h - 0.184, -b - 0.139, r - 0.223, h - 0.052, -b + 0.02, 0.068, white, 8)
+  for (let j = 0; j < 5; j++) k.cyl(r - 0.223, 0.381 + j * 1.23, -b - 0.139, 0.073, 0.073, 0.061, white, 8)
+  hay(k)
+}
+
+// Estimate four courses. Draw individual faces where the stack steps
+// back, including the twine on the exposed ends. Omit buried courses.
+function hay(k: Kit) {
+  const straw = ['thatch:#957746', 'thatch:#9e8958', 'thatch:#816c47', 'thatch:#b09a6c']
+  k.box(14, 0.431, -16.923, 14.93, 1.344, 4.31, '#685838')
+  for (let j = 0; j < 4; j++) {
+    const count = 8 - Math.max(0, j - 1)
+    const y = 0.729 * j - (j ? 0.157 : 0.398)
+    for (let i = 0; i < count; i++) {
+      const l = 6.03 + i * 2.046 + j * 0.451,
+        r = l + 2.032
+      const v = 19.616 - 0.124 * j + 0.095 * Math.sin(i * 2.4 + j)
+      const h = 0.729 * j + 0.603 + 0.043 * Math.sin(5 * i - j)
+      const tint = straw[(3 * i + j) % 4]
+      sheet(
+        k,
+        [
+          [r, y, -v],
+          [l, y, -v],
+          [l, h, -v],
+          [r, h, -v],
+        ],
+        tint
+      )
+      for (const x of [r - 0.33, l + 0.33])
+        sheet(
+          k,
+          [
+            [x, y, -v - 0.017],
+            [x - 0.023, y, -v - 0.017],
+            [x - 0.023, h, -v - 0.017],
+            [x, h, -v - 0.017],
+          ],
+          '#716047'
+        )
+      sheet(
+        k,
+        [
+          [l, h, -14.69],
+          [r, h, -14.69],
+          [r, h, -v],
+          [l, h, -v],
+        ],
+        tint
+      )
+      sheet(
+        k,
+        [
+          [l, y, -14.69],
+          [r, y, -14.69],
+          [r, h, -14.69],
+          [l, h, -14.69],
+        ],
+        tint
+      )
+      for (const x of [l, r]) {
+        const w = x === l ? 14.69 : v
+        const pieces = (x === l && i === 0) || (x === r && i === count - 1) ? 4 : 1
+        for (let n = 0; n < pieces; n++) {
+          const a = w + ((14.69 + v - 2 * w) * n) / pieces,
+            b = w + ((14.69 + v - 2 * w) * (n + 0.996)) / pieces
+          sheet(
+            k,
+            [
+              [x, y, -b],
+              [x, y, -a],
+              [x, h, -a],
+              [x, h, -b],
+            ],
+            straw[(i + n + j) % 4]
+          )
+        }
+      }
+    }
+  }
+}
+
+// The modern stables behind the open barn are only partly visible.
+// Follow the step in the 1 m height survey, the pale panels and the
+// low roof strip on the yard side. Door spacing is an estimate.
+function stables(k: Kit, l: number, r: number, high = false) {
+  const eave = high ? 4.69 : 3.91,
+    top = high ? 5.66 : 4.92
+  const sill = high ? 4.64 : 4.29
+  const side = high ? 3.57 : 3.39
+  const pale = 'ribbedMetal:#b6b7aa'
+  const w = r - l
+  k.at(0, 0, -1.64, 0, () => wall(k, [l, r, -0.54, eave], pale))
+  k.at(0, 0, -14.33, Math.PI, () => {
+    wall(k, [-r, -l, -0.54, side], pale)
+    const n = Math.round(w / 4.28)
+    for (let i = 0; i < n; i++) {
+      const x = -r + ((i + 0.5) * w) / n
+      flat(k, x - 1.46, x + 1.46, 0.077, 2.674, 0.041, 'metal:#696e69')
+      k.box(x, 2.644, 0.069, 3.02, 0.096, 0.118, zinc)
+      k.box(x, 1.362, 0.056, 0.054, 2.628, 0.046, steel)
+    }
+  })
+  for (const s of [-1, 1])
+    k.at(s < 0 ? l : r, 0, 0, (s * Math.PI) / 2, () => {
+      if (!high && (s < 0 ? l > -61 : r < -3)) return
+      const face: Vec2[] = [
+        [1.64, -0.54],
+        [14.33, -0.54],
+        [14.33, side],
+        [11.39, 3.73],
+        [11.39, sill],
+        [8.07, top],
+        [1.64, eave],
+      ]
+      wall(k, s < 0 ? face.reverse().map(([x, y]): Vec2 => [-x, y]) : face, pale)
+    })
+  for (const [a, y, b, t] of [
+    [1.64, eave, 8.07, top],
+    [8.07, top, 11.39, sill],
+    [11.39, 3.73, 14.33, side],
+  ])
+    sheet(
+      k,
+      [
+        [l, y, -a],
+        [r, y, -a],
+        [r, t, -b],
+        [l, t, -b],
+      ],
+      'ribbedMetal:#9a9d92'
+    )
+  k.box((l + r) / 2, (sill + 3.73) / 2, -11.39, w, sill - 3.73, 0.076, 'glass:#35444b')
+  k.box((l + r) / 2, side, -14.33, w, 0.113, 0.237, steel)
+}
+
 function barn(k: Kit, span: Span) {
+  if (span === pens[1]) return openBarn(k, span)
   const [l, r, f, b, h, top, at = (f + b) / 2] = span
   const isNear = span === near,
     high = isNear || span === far
@@ -154,6 +343,13 @@ export default {
     },
     w155194979(k) {
       sheds(k, store)
+    },
+    w155194950(k) {
+      k.at(pensOrigin[0], 0, pensOrigin[1], pensYaw, () => {
+        stables(k, -61.07, -34.58)
+        stables(k, -34.58, -26.76, true)
+        stables(k, -26.76, -2.86)
+      })
     },
     w155194951(k) {
       sheds(k, pens)

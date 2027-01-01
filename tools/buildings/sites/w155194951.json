@@ -1,33 +1,42 @@
 {
   "assessment": {
-    "exterior": "basic",
-    "interior": "none",
+    "exterior": "detailed",
+    "interior": "partial",
     "materials": "customised",
     "priority": "ordinary"
   },
   "frontages": [
     {
-      "name": "Gabled ranges behind the curved store",
+      "name": "Hay barn and adjoining agricultural range",
       "address": "307 Huntingdon Road, Girton",
-      "source": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=112&viewrect=670,252,202,151",
-      "windows": "A low grey gable and a second pitched roof are just visible at the far end of the concrete apron. No upper-storey window grid is visible."
+      "windows": "A white drainpipe runs down the end of a six-bay steel frame. The open side reveals bales behind the field gate and a lower partly enclosed shed.",
+      "source": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=115&viewrect=93,252,297,223"
     }
   ],
   "references": [
     {
-      "url": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=112&viewrect=670,252,202,151",
-      "description": "MD Ecology, Eddington Environmental Statement, September 2025, volume 3 part 3, PDF p.112, top left photograph on sheet 22. The 2024 survey groups these buildings as modern offices and stables. No individual exposure date is given. Reference only."
+      "url": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=115&viewrect=93,252,297,223",
+      "description": "MD Ecology, Eddington Environmental Statement, September 2025, volume 3 part 3, PDF p.115, sheet 27, the steel posts, open hay barn and roof behind. The farm survey identifies an open barn and a partly enclosed building immediately behind it. The survey report gives no exposure date."
+    },
+    {
+      "url": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=106",
+      "description": "MD Ecology, Figure 3. This plan distinguishes the farm buildings from the two houses at 301 and 303 Huntingdon Road."
     },
     {
       "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
-      "description": "The Environment Agency 1 m height grid resolves two narrow parallel roofs. One rises to about 5.3 m and the other to about 6.5 m."
+      "description": "Environment Agency 1 m composite. The range nearest the field rises to about 6.5 m. The roof closer to the concrete apron reaches about 5.3 m."
     },
     {
-      "url": "https://www.em.admin.cam.ac.uk/news/university-cambridge-welcomes-approval-3800-new-homes-eddington",
-      "description": "University of Cambridge Estates Division, 2026. Outline approval for future phases of Eddington. The present model retains the last documented buildings."
+      "url": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=112&viewrect=670,252,202,151",
+      "description": "MD Ecology, sheet 22. The low end of the agricultural range remains visible to the right of the curved store."
+    },
+    {
+      "url": "https://eddington-cambridge.co.uk/news-and-updates/university-of-cambridge-welcomes-approval-for-up-to-3800-new-homes-at-eddington",
+      "description": "University of Cambridge, 16 September 2026. The committee approved an outline scheme for future phases of Eddington, subject to agreement. The survey remains the most recent direct evidence here."
     }
   ],
   "issues": [
-    "The nearer gable aligns with the small roof to the right of the store in the survey photograph. Most of the elevation is hidden. Side openings and finishes are estimates, with no signs or public entry."
+    "The earlier model enclosed both ranges because the field side was hidden from the apron. The oblique farm photograph shows clear sky and the lower structure between the steel posts.",
+    "The stored hay, rail position and individual braces are estimates. Keep the private farm boundary, gate and building access restrictions."
   ]
 }
