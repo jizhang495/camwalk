@@ -1,0 +1,50 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Fen Ditton Recreation Ground Pavilion",
+      "address": "Recreation Ground, off Church Street, Fen Ditton",
+      "source": "https://fenditton-pc.gov.uk/the-parish/the-pavilion/",
+      "windows": "A round fanlight arches over the white pair facing the basketball goal. Full-height lights and two timber doors open onto the covered side. The glazing gives a view of the timber trusses, serving area, wall photographs and stacked chairs."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://fenditton-pc.gov.uk/the-parish/the-pavilion/",
+      "description": "Fen Ditton Parish Council. Photographs 1 and 5 show the yellow brick, fanlight, pointed fence and open side. Photographs 2–4 show the club room from three angles. The council describes changing rooms, a serving area, the five-bar gate and the need for fire access. The building is hired privately."
+    },
+    {
+      "url": "https://fenditton-pc.gov.uk/the-parish/recreation-ground/",
+      "description": "The trust lists a basketball court, football and cricket fields, a children’s play area and grassland for general use at the Church Street grounds."
+    },
+    {
+      "url": "https://fenditton-pc.gov.uk/chairmans-report-annual-parish-meeting-may-2026/",
+      "description": "The chairman reported that deterioration of the roof had delayed energy improvements in May 2026."
+    },
+    {
+      "url": "https://fenditton-pc.gov.uk/agenda-september-2026/",
+      "description": "Item 2026/163 and its appendix describe roof repairs before proposed solar works. The proposal and a separate design for a larger pavilion do not establish the final appearance."
+    },
+    {
+      "url": "https://www.courtsoftheworld.com/united-kingdom/cambridge/fen-ditton-recreation-ground/",
+      "description": "Basketball England identifies a full outdoor court in its 2025 entry. A high laser return also lies on the far baseline."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/305516903",
+      "description": "The court lies west of the building. The straight footway w1210612451 runs along its northern frontage from w367700625."
+    },
+    {
+      "url": "https://environment.data.gov.uk/survey",
+      "description": "The Environment Agency 1 m surface and terrain models indicate a single ridge over the room and the gallery. The gallery rail is too fine to resolve."
+    }
+  ],
+  "issues": [
+    "A tall brown shell with high glazing occupied the full outline. Its solid walls closed off the sheltered walk. The room and the service area were empty ground. The court lacked the two goals.",
+    "The private room can be viewed through the closed glazing. The photographs in its frames are represented by simple tonal shapes. The changing and shower rooms remain closed.",
+    "The front posts and rail sit slightly inside the mapped footway. The gate stands open beside the path. Gate angle, bench, far side of the low fence, kitchen depth, rear windows and present roof finish are estimates. The far goal matches the near goal in form and colour by estimate."
+  ]
+}
