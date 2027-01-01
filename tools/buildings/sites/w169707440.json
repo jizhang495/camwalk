@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "619 Newmarket Road",
+      "source": "https://commons.wikimedia.org/wiki/File:Rainclouds_over_Newmarket_Road_-_geograph.org.uk_-_8147646.jpg",
+      "windows": "Vertical timber boarding and pale masonry piers interrupt the hedged edge in the 2025 view. The drive and verge break up the footway."
+    },
+    {
+      "name": "619 Newmarket Road",
+      "source": "https://commons.wikimedia.org/wiki/File:Newmarket_Rd_-_geograph.org.uk_-_6891199.jpg",
+      "windows": "The earlier photograph shows more continuous hedging. The newer view takes precedence on the immediate street edge."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Only the street boundary is assessed. The house is set back out of frame. Individual plot limits, gate openings and the line of the drive are approximate."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "625 Newmarket Road",
+      "source": "https://commons.wikimedia.org/wiki/File:Rainclouds_over_Newmarket_Road_-_geograph.org.uk_-_8147646.jpg",
+      "windows": "The line of roofs continues behind the young tree and hedge beyond 623. The verge and telegraph pole are prominent from this approach."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Only the approach and parts of the roof are visible. The roof level uses the 2019 survey. Bay type, brickwork, rear openings and door position are estimates from the nearby houses."
+  ]
+}

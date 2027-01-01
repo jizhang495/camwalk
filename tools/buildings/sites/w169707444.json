@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "591 Newmarket Road",
+      "source": "https://commons.wikimedia.org/wiki/File:Bungalows_on_Newmarket_Road_-_geograph.org.uk_-_5480397.jpg",
+      "windows": "The tree at the right edge of the 2017 view partly hides a pale two-storey house with a shallow dark hip, white side casements and brick at the entrance."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The roof height follows the 2019 survey on TL4555. Most of the front and the lower storey are hidden, so the side wing, entrance and boundary are estimated."
+  ]
+}

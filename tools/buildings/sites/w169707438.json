@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "Peasgood & Skeates",
+      "address": "617 Newmarket Road, Cambridge CB5 8PA",
+      "source": "https://peasgoodandskeates.co.uk/offices-cambridge-newmarket-road/",
+      "windows": "The operator confirms its Newmarket Road premises and customer parking."
+    },
+    {
+      "name": "Peasgood & Skeates",
+      "source": "https://commons.wikimedia.org/wiki/File:Newmarket_Rd_-_geograph.org.uk_-_6891199.jpg",
+      "windows": "An arched ivory sign stands inside the clipped hedge beside a wide pale vehicle crossing opposite Malden Close."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The 2020 evidence covers the entrance. The building stands well behind it and its interior was not assessed. The parking layout and sign proportions are estimates."
+  ]
+}
