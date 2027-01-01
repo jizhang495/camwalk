@@ -22,8 +22,10 @@ function front(model: BuildingDetail) {
 
 test('the name at 29 Bridge Street fits entirely on the existing fascia', () => {
   const { boxes, signs } = front(bridge)
-  assert.equal(signs.length, 1)
-  const [x, y, z, w, h, name, background] = signs[0]
+  // The smaller sign inside the window sits behind the shopfront.
+  const outside = signs.filter(([, , z]) => z > 0)
+  assert.equal(outside.length, 1)
+  const [x, y, z, w, h, name, background] = outside[0]
   assert.equal(name, 'Typically British')
   assert.equal(background, 'transparent')
   assert.ok(
