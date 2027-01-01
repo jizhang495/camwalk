@@ -1,0 +1,36 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Oak Cottage",
+      "address": "Burnt Close, Grantchester",
+      "source": "https://assets.reapit.net/bid/live/pdf.php?p=CAL060027&t=L#page=1",
+      "windows": "White divided casements flank the oak entrance. The darker right-hand light sits in a tile-hung face over a timber kitchen window. Rooflights punctuate the long slope over the hall."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://assets.reapit.net/bid/live/pdf.php?p=CAL060027&t=L#page=1",
+      "description": "Bidwells, Cambridge, particulars dated 7 May 2025. The August 2022 cover photograph shows the oak porch, left casements, rooflights, right-hand garage, side boards and closed five-bar gates. Exposure day unknown."
+    },
+    {
+      "url": "https://assets.reapit.net/bid/live/pdf.php?p=CAL060027&t=L#page=2",
+      "description": "The reverse photograph, garden room and sitting room show the tiled rear, the glazed oak gable and the pale brick fireplace behind divided doors. The plan locates the projecting entrance and garage. The agent dates these photographs to August 2022."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m surface survey. The fitted roof reaches 26.24 m above datum. Its unequal slopes meet behind the tall edge of the projecting entrance hall."
+    }
+  ],
+  "issues": [
+    "The earlier view showed a red two-storey bay with a clipped roof, a plain door and an unbroken lawn. The broad tiled slope, projecting porch and green garage door are the distinctive features in the cover photograph.",
+    "The mapped address is No. 9. Bidwells calls Oak Cottage No. 10. The garage, front projection, rear garden room and survey outline identify the same plot. The address record is unchanged.",
+    "Compared with the earlier footprint, the gable and hall move about 1.5 m south and 2.6 m east. The garden room and garage use the dimensions implied by the photograph and plan.",
+    "Only the portion of the sitting room visible from the garden room is suggested. Planting, furniture, gate width and hidden finishes are estimates. Both gates and the private house stay closed."
+  ]
+}
