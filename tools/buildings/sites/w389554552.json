@@ -1,0 +1,32 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Dormer pair",
+      "address": "5 Avalon Way, Trumpington",
+      "source": "https://media.onthemarket.com/properties/17076578/1545924262/image-0-1024x1024.jpg",
+      "windows": "The broad casement and metal dormer line up over the projecting ground-floor bay. A narrow upper window faces the common canopy."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/17076578/1545924262/image-0-1024x1024.jpg",
+      "description": "Cooke Curtis & Co via OnTheMarket, undated. Matching flat dormers, warm timber garage doors and a common canopy over the two entrances. The photo shows both homes."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Avalon_Way_-_Bead_Road_-_geograph.org.uk_-_5405106.jpg",
+      "photographer": "Mr Ignavy",
+      "date": "2016-08-07",
+      "description": "Mr Ignavy, Geograph 5405106, 7 August 2016. From the junction looking west the end gable has a narrow upper window. The reverse also shows the Bead Road plate, low garden walls and dormer pair."
+    }
+  ],
+  "issues": [
+    "The eastern half had a shallow hipped roof and an open lawn. The listing photograph and measured heights put both homes under the same ridge. The single garages have much lower eaves.",
+    "The Environment Agency one-metre survey informs the footprint and roof heights. The rear glazing, door recesses and planting positions are estimates. The private house and garage doors stay closed."
+  ]
+}

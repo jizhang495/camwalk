@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "South side near Hereward Road",
+      "address": "3 Avalon Way, Trumpington",
+      "source": "https://commons.wikimedia.org/wiki/File:View_along_Avalon_Way_-_geograph.org.uk_-_7561372.jpg",
+      "windows": "The measured two-storey roof and low link are clearer than the windows. The bay and screened porch follow nearby houses of comparable width."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:View_along_Avalon_Way_-_geograph.org.uk_-_7561372.jpg",
+      "photographer": "Mr Ignavy",
+      "date": "2023-07-29",
+      "description": "Mr Ignavy, Geograph 7561372, 29 July 2023. The shared block-paved approach shows three light stock gables, low garages, contrasting timber canopies, projecting grey bays and planting strips."
+    },
+    {
+      "url": "https://trumpingtonresidentsassociation.org/wp-content/uploads/TM_2875_0316-398x262-1-1.jpg",
+      "photographer": "Andrew Roberts",
+      "date": "2016-03-04",
+      "description": "Andrew Roberts, Trumpington Residents Association, 4 March 2016. The houses facing Hereward Road have red stock walls, roof panels, projecting bays and low timber garage doors. The end house on Avalon Way has a cream gable and panels high on the roof."
+    }
+  ],
+  "issues": [
+    "The cropped end in the 2016 junction view leaves the full south wall unseen. The former hip and Georgian glazing are poor matches to this stretch. The side entrance position and colour are estimates.",
+    "The Environment Agency one-metre survey informs the footprint and roof heights. The rear glazing, door recesses and planting positions are estimates. The private house and garage doors stay closed."
+  ]
+}

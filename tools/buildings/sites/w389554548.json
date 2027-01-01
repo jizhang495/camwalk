@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Red brick houses",
+      "address": "11 Hereward Road, Trumpington",
+      "source": "https://trumpingtonresidentsassociation.org/wp-content/uploads/TM_2875_0316-398x262-1-1.jpg",
+      "windows": "Red stock, dark framed bays, narrow landing lights and wood door screens. The linking garage roofs sit well below the line of the photovoltaic panels."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://trumpingtonresidentsassociation.org/wp-content/uploads/TM_2875_0316-398x262-1-1.jpg",
+      "photographer": "Andrew Roberts",
+      "date": "2016-03-04",
+      "description": "Andrew Roberts, Trumpington Residents Association, 4 March 2016. The houses facing Hereward Road have red stock walls, roof panels, projecting bays and low timber garage doors. The end house on Avalon Way has a cream gable and panels high on the roof."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:View_along_Hereward_Road_-_geograph.org.uk_-_7562206.jpg",
+      "photographer": "Mr Ignavy",
+      "date": "2023-07-29",
+      "description": "Mr Ignavy, Geograph 7562206, 29 July 2023. From No 10 the gabled fronts, lower garage roofs and narrow bedroom windows give way to a pair with doors close together. The red row is partly obscured."
+    }
+  ],
+  "issues": [
+    "Only part of this front is visible in 2016. The roof height and garage link are measured. The bay and screen follow No 13. The old front line reached closer to the walk than the survey supports.",
+    "The Environment Agency one-metre survey informs the footprint and roof heights. The rear glazing, door recesses and planting positions are estimates. The private house and garage doors stay closed."
+  ]
+}

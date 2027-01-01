@@ -1,0 +1,32 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Dormer pair",
+      "address": "8 Bead Road, Trumpington",
+      "source": "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/TM_1007_0224.jpg",
+      "windows": "Grey roof dormers, a narrow central light and a taller outer bedroom frame. The shared door canopy repeats the lower pair near the bend."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/TM_1007_0224.jpg",
+      "photographer": "Andrew Roberts",
+      "date": "2024-02-01",
+      "description": "Andrew Roberts, Trumpington Local History Group, 1 February 2024. From the bend, four west gables step up to the red return. The opposite frontage changes from a two-storey pair to a taller pair with dormers and chimney stacks."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/17076578/1545924262/image-0-1024x1024.jpg",
+      "description": "Cooke Curtis & Co via OnTheMarket, undated. Matching flat dormers, warm timber garage doors and a common canopy over the two entrances. The photo shows both homes."
+    }
+  ],
+  "issues": [
+    "The second roof dormer and stack were lost in the previous two storeys. The precise ground-floor openings are partly obscured by cars and follow the related Avalon Way pair.",
+    "The Environment Agency one-metre survey informs the footprint and roof heights. The rear glazing, door recesses and planting positions are estimates. The private house and garage doors stay closed."
+  ]
+}

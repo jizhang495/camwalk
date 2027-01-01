@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Red brick houses",
+      "address": "15 Hereward Road, Trumpington",
+      "source": "https://trumpingtonresidentsassociation.org/wp-content/uploads/TM_2875_0316-398x262-1-1.jpg",
+      "windows": "Red stock, dark framed bays, narrow landing lights and wood door screens. The linking garage roofs sit well below the line of the photovoltaic panels."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://trumpingtonresidentsassociation.org/wp-content/uploads/TM_2875_0316-398x262-1-1.jpg",
+      "photographer": "Andrew Roberts",
+      "date": "2016-03-04",
+      "description": "Andrew Roberts, Trumpington Residents Association, 4 March 2016. The houses facing Hereward Road have red stock walls, roof panels, projecting bays and low timber garage doors. The end house on Avalon Way has a cream gable and panels high on the roof."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Avalon_Way_-_Bead_Road_-_geograph.org.uk_-_5405106.jpg",
+      "photographer": "Mr Ignavy",
+      "date": "2016-08-07",
+      "description": "Mr Ignavy, Geograph 5405106, 7 August 2016. From the junction looking west the end gable has a narrow upper window. The reverse also shows the Bead Road plate, low garden walls and dormer pair."
+    }
+  ],
+  "issues": [
+    "The reverse photograph shows the narrow landing light in the previously overglazed Avalon Way gable. The front belongs on Hereward Road. The old front line reached closer to the walk than the survey supports.",
+    "The Environment Agency one-metre survey informs the footprint and roof heights. The rear glazing, door recesses and planting positions are estimates. The private house and garage doors stay closed."
+  ]
+}

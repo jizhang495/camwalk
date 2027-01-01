@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Houses east of Bead Road",
+      "address": "Avalon Way, Trumpington",
+      "source": "https://commons.wikimedia.org/wiki/File:View_along_Avalon_Way_-_geograph.org.uk_-_7561372.jpg",
+      "windows": "Pale walls, dark timber door screens and two-storey bays under a long clay roof with high solar panels. Three separate rear ridges turn away from the street."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:View_along_Avalon_Way_-_geograph.org.uk_-_7561372.jpg",
+      "photographer": "Mr Ignavy",
+      "date": "2023-07-29",
+      "description": "Mr Ignavy, Geograph 7561372, 29 July 2023. The shared block-paved approach shows three light stock gables, low garages, contrasting timber canopies, projecting grey bays and planting strips."
+    },
+    {
+      "url": "https://trumpingtonresidentsassociation.org/wp-content/uploads/TM_2875_0316-398x262-1-1.jpg",
+      "photographer": "Andrew Roberts",
+      "date": "2016-03-04",
+      "description": "Andrew Roberts, Trumpington Residents Association, 4 March 2016. The houses facing Hereward Road have red stock walls, roof panels, projecting bays and low timber garage doors. The end house on Avalon Way has a cream gable and panels high on the roof."
+    }
+  ],
+  "issues": [
+    "One anonymous hipped volume concealed the regular frontage and rear wings. The roof returns and stacks guide the division into three fronts. Numbering, party walls and individual door details are uncertain. The original single footprint ID is retained.",
+    "The Environment Agency one-metre survey informs the footprint and roof heights. The rear glazing, door recesses and planting positions are estimates. The private house and garage doors stay closed."
+  ]
+}

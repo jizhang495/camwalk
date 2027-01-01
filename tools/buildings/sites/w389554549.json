@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "East gables",
+      "address": "10 Hereward Road, Trumpington",
+      "source": "https://commons.wikimedia.org/wiki/File:View_along_Hereward_Road_-_geograph.org.uk_-_7562206.jpg",
+      "windows": "The roof ridge returns at right angles to the street. A projecting grey bay and oak screen stand under unequal upper lights."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:View_along_Hereward_Road_-_geograph.org.uk_-_7562206.jpg",
+      "photographer": "Mr Ignavy",
+      "date": "2023-07-29",
+      "description": "Mr Ignavy, Geograph 7562206, 29 July 2023. From No 10 the gabled fronts, lower garage roofs and narrow bedroom windows give way to a pair with doors close together. The red row is partly obscured."
+    },
+    {
+      "url": "https://trumpingtonresidentsassociation.org/wp-content/uploads/TM_2875_0316-398x262-1-1.jpg",
+      "photographer": "Andrew Roberts",
+      "date": "2016-03-04",
+      "description": "Andrew Roberts, Trumpington Residents Association, 4 March 2016. The houses facing Hereward Road have red stock walls, roof panels, projecting bays and low timber garage doors. The end house on Avalon Way has a cream gable and panels high on the roof."
+    }
+  ],
+  "issues": [
+    "The 2023 frame shows a horizontal glazed panel and hanging basket at the numbered door. The old burgundy door, grid sash and hipped roof missed this arrangement. The garden wall sits farther back to keep a clear walking strip.",
+    "The Environment Agency one-metre survey informs the footprint and roof heights. The rear glazing, door recesses and planting positions are estimates. The private house and garage doors stay closed."
+  ]
+}

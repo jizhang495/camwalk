@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Pale stock house",
+      "address": "12 Avalon Way, Trumpington",
+      "source": "https://commons.wikimedia.org/wiki/File:View_along_Avalon_Way_-_geograph.org.uk_-_7561372.jpg",
+      "windows": "A square bay stands below a tall grey frame with a band of brown boards. The narrower light is above the sheltered timber entrance."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:View_along_Avalon_Way_-_geograph.org.uk_-_7561372.jpg",
+      "photographer": "Mr Ignavy",
+      "date": "2023-07-29",
+      "description": "Mr Ignavy, Geograph 7561372, 29 July 2023. The shared block-paved approach shows three light stock gables, low garages, contrasting timber canopies, projecting grey bays and planting strips."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Avalon_Way_-_Bead_Road_-_geograph.org.uk_-_5405106.jpg",
+      "photographer": "Mr Ignavy",
+      "date": "2016-08-07",
+      "description": "Mr Ignavy, Geograph 5405106, 7 August 2016. From the junction looking west the end gable has a narrow upper window. The reverse also shows the Bead Road plate, low garden walls and dormer pair."
+    }
+  ],
+  "issues": [
+    "The old hipped roof and gap before the next house missed the street profile. The reverse view shows a low garage beside the first tall front. Four dark panels face the street.",
+    "The Environment Agency one-metre survey informs the footprint and roof heights. The rear glazing, door recesses and planting positions are estimates. The private house and garage doors stay closed."
+  ]
+}
