@@ -267,7 +267,7 @@ test('buses follow riders on Castle Street in both directions and can pass on th
   const street = [[north[0], north[1] - 800], north, south, [south[0], south[1] + 800]]
   for (const path of [street, street.slice().reverse()]) {
     const line = path.flat().map((n) => Math.round(n * 100))
-    const { links, advance } = districtTraffic({
+    const { links, advance, place } = districtTraffic({
       ways: [],
       junctions: 0,
       links: [{ name: '', width: 8, ring: -1, line, junction: -1, moves: [] }],
@@ -278,16 +278,25 @@ test('buses follow riders on Castle Street in both directions and can pass on th
     const rider = cycles[0]
     motors.splice(0, motors.length, bus)
     cycles.splice(1)
+    const clear = (bus.length + rider.length) / 2
+    // Both wide approaches run north/south, so X measures separation.
+    const x = (v: Vehicle) => place(v, 0, new Vector3()).x
     function gap(at: number) {
       bus.at = at
+      bus.out = 0
       rider.at = at + 14
       bus.speed = 9
       rider.speed = 4
-      for (let i = 0; i < 25; i++) advance(0.2, away)
+      for (let i = 0; i < 25; i++) {
+        advance(0.2, away)
+        if (Math.abs(rider.at - bus.at) < clear) assert.ok(Math.abs(x(bus) - x(rider)) > 1.275 + 0.3)
+      }
       return rider.at - bus.at
     }
     assert.ok(gap(200) < 0)
-    assert.ok(gap(links[0].length / 2) > (bus.length + rider.length) / 2)
+    // The rider is still alongside as the bus enters the following zone.
+    assert.ok(gap(links[0].narrow![0] - 16) < -clear)
+    assert.ok(gap(links[0].length / 2) > clear)
   }
 })
 

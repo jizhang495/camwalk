@@ -559,7 +559,12 @@ export function districtTraffic(network: Network, seed = 7) {
       if (d > reach + 9 || d < -reach) continue
       if (v.kind === 'car') target = wide || v.crossing ? 0.25 : 0.42
       else if (wide) target = 0.6
-      else if (d > v.length / 2) gap = Math.min(gap, d - (c.length + v.length) / 2 - 1.5)
+      else {
+        // A bus already passing when the road narrows must not pull
+        // back onto the rider. Keep some space until they are clear.
+        if (v.link.narrow && d < reach) target = Math.min(v.out, 0.42)
+        if (d > v.length / 2) gap = Math.min(gap, d - (c.length + v.length) / 2 - 1.5)
+      }
     }
     v.out += Math.max(-0.35 * dt, Math.min(0.5 * dt, target - v.out)) * Math.min(1, v.speed)
     return Math.max(0, gap)
