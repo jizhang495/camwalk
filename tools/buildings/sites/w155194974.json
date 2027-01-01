@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Covered storage bays at the farm",
+      "address": "307 Huntingdon Road, Girton",
+      "source": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=112&viewrect=670,252,202,151",
+      "windows": "Banded metal shutters between buff brick piers, plain grey service doors and round lights below a shallow arched roof. A low metal canopy projects over the side yard."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=112&viewrect=670,252,202,151",
+      "description": "MD Ecology, Eddington Environmental Statement, September 2025, volume 3 part 3, PDF p.112, top left photograph on sheet 22. The 2024 survey groups these buildings as modern offices and stables. No individual exposure date is given. Reference only."
+    },
+    {
+      "url": "https://www.em.admin.cam.ac.uk/news/university-cambridge-welcomes-approval-3800-new-homes-eddington",
+      "description": "University of Cambridge Estates Division, 2026. Outline approval for future phases of Eddington. The present model retains the last documented buildings."
+    }
+  ],
+  "issues": [
+    "The previous generic three-storey façade missed the low roof and roller doors. The 1 m Environment Agency composite resolves the shallow curve and a lower roof beyond it. The setback to the front wall follows that grid. Hidden shutters, rear details and canopy depth are estimates.",
+    "The concrete apron and pen rails follow the photograph. The projecting return stops short of the service lane. The wall and the collision outline follow the same measured front line.",
+    "The historic map name is unconfirmed. There is no new public pin, signage or indoor access. The precise current use and redevelopment timetable are unknown."
+  ]
+}
