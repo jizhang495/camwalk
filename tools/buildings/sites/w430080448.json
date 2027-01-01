@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "58 Elfleda Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/54563860-d173-4254-a4c5-7a0b0c83ef76",
+      "windows": "The other half has a white door beneath a brick arch. Timber pickets screen the lower part of the canted bay, and the pebble finish continues between floors."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": ["The side passage and lower garden are hidden by railings. The rear is unseen."]
+}

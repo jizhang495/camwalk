@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "11 Stanesfield Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/59b7952a-6a35-48da-8cfe-426b03a8b67d",
+      "windows": "The left-hand door sits under a pale bracketed hood beside a three-light window. A box at low level separates the two front doors. The warm block drive curves away to the left."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": ["Perspective correction leaves the side wall and end of the drive approximate."]
+}

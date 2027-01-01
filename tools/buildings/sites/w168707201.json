@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "28 Stanesfield Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/2d5a866d-d4ea-48a4-8254-9310bcaf3883",
+      "windows": "A long, low tiled slope with a roof light runs over the plain timber door and three very tall lights in the projecting wing. A hedge borders the gravel drive."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The May 2016 listing is older than the survey. The depth of the wing, roof and join with the original wall are estimated."
+  ]
+}

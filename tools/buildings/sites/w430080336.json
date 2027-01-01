@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "36 Elfleda Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/73f9a181-c83e-4814-a180-384e9fff0978",
+      "windows": "A second broad bay and arched entrance sit behind a brick boundary and a lower scalloped timber gate."
+    }
+  ],
+  "assessment": {
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Only part of the glazed entry and garden are visible. The ground floor is inferred behind the wall."
+  ]
+}

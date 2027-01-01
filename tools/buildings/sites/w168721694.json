@@ -1,0 +1,16 @@
+{
+  "frontages": [
+    {
+      "name": "35 Elfleda Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/73f9a181-c83e-4814-a180-384e9fff0978",
+      "windows": "Dark frames and a recessed opening in a brick arch sit beside the two-storey box bay. The end wall has a small upper light."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": ["The distant driveway and garden gate are estimated."]
+}

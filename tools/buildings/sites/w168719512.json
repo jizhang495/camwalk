@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "8 Elfleda Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/e0c2e513-b2d4-4cb7-aadb-3f94e07c10c3",
+      "windows": "A white door under a pale slab, a cream panel and two angled bays stand beside a wide brick drive and a clipped hedge. The reverse view gives the shared chimney and the full hip."
+    },
+    {
+      "name": "8 Elfleda Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/b087170f-5fae-427f-9034-284df677da7f",
+      "windows": "The view from 7 confirms the shared chimney and the low hip over the pair."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": ["The paved frontage and darker gate are estimated from both views. The rear cannot be seen."]
+}

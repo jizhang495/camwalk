@@ -1,0 +1,21 @@
+{
+  "frontages": [
+    {
+      "name": "46 Stanesfield Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/189b9306-ed4d-4209-9e7b-db134a6cb9bd",
+      "windows": "The close view confirms the grey roof shaft, narrow central lights, three-light outer windows and dark vertical pipe. The view from 44 shows the full rail and hedge."
+    },
+    {
+      "name": "46 Stanesfield Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/0bbec070-9ca1-463a-83c3-4db3b65972d9",
+      "windows": "The full image from 44 includes the left-hand rail and the plants behind it."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": ["A marketing caption obscures one corner. Timber colour varies between the two views."]
+}

@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "37 Stanesfield Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/420e3ecf-2781-4656-ac35-c6165da58415",
+      "windows": "The white door, pale canopy, three upper windows and block paving meet a low utility wing with a white door and small top light. A second image from 39 shows the door at the other end repainted white."
+    },
+    {
+      "name": "37 Stanesfield Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/e5ce5094-c1b7-4d48-8e79-7c4a167c1ad8",
+      "windows": "The photograph associated with 39 shows the white replacement finish on the right-hand side door."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The side door nearest the next terrace looks red in the 2019 listing and white in the 2023 advert. The latter guides the model. Neither photograph has a capture date."
+  ]
+}

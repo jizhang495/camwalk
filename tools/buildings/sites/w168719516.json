@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "25 Elfleda Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/8f2a75eb-2485-4bc0-b112-47eb10db23c9",
+      "windows": "A blue door and clipped front growth are visible beside a narrow porch. Dense ivy hides the apron and parts of the brickwork in the older view."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The June 2016 advert predates the 2019 survey. The old garage does not fit between the mapped side walls, so a narrower gate marks the passage. Current ivy coverage is unknown."
+  ]
+}

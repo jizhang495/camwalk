@@ -1,0 +1,14 @@
+{
+  "frontages": [
+    {
+      "name": "15 Elfleda Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/996552e5-f1d8-4460-964f-99d6fa9e7fbb",
+      "windows": "Only the neighbouring gable, corner of the bay, render and a television dish are visible to the left of 14."
+    }
+  ],
+  "assessment": {
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": ["Only part of this half of the pair is visible. The door, hand and drive follow the shared plan."]
+}

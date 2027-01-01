@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "32 Elfleda Road",
+      "source": "https://www.rightmove.co.uk/house-prices/details/cb651f3e-5815-4b4c-8cbb-78fa571da883",
+      "windows": "The second raised bay has a similar gable and high sill. The two ground-floor windows extend down to a brown brick plinth."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The left return and the number of separate dwellings are uncertain. The shared front drive is visible."
+  ]
+}
