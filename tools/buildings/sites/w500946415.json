@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Garden front",
+      "address": "303 Huntingdon Road, Girton",
+      "source": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=112",
+      "windows": "White three-light casement with closed curtains beneath a smaller bedroom window. The gable has white bargeboards, red brick lintel and sill, buff roughcast and an exposed brick plinth. A narrow light sits under the sloping roof beside the panelled door."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=112",
+      "description": "MD Ecology for the University of Cambridge, Eddington environmental statement, September 2025, volume 3 part 3. PDF page 112, sheet 21, left photograph of the pair. The report dates the inspection of No. 303 to 20 August 2024 and gives no separate exposure date. Reference only."
+    },
+    {
+      "url": "https://www.em.admin.cam.ac.uk/news/university-cambridge-welcomes-approval-3800-new-homes-eddington",
+      "description": "University of Cambridge Estates Division, 2026. Outline approval for future phases of Eddington. This does not establish changes to either cottage."
+    }
+  ],
+  "issues": [
+    "The previous low brick wing with a vent missed the two storeys and entrance at No. 303. The nearer gable and return follow the survey image. The path and fence continue only as far as the visible garden.",
+    "The 16 December 2026 map places the two footprints too far back. The 1 m Environment Agency composite shows paired roof peaks near 7.4 m and a centre stack above 8 m. The model and collision use that surveyed alignment together. The mapped address order is retained.",
+    "Rear and side openings, roof junctions, exact party line and planting are estimates. The last documented exterior is retained pending direct evidence of redevelopment. Both homes remain private."
+  ]
+}
