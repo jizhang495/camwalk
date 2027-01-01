@@ -1,14 +1,38 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "frontages": [
     {
       "name": "Roger Needham Building",
       "address": "7 J J Thomson Avenue, Cambridge CB3 0RB",
       "source": "https://www.cambridge2000.com/cambridge2000/html/2002/P3275652.html",
-      "windows": "RMJM building, recorded March 2002. The December 2026 OSM extract gives the three levels, western approach and open inner court. The AccessAble survey describes the covered pair of doors and card reader. The Civil Engineering Division lists separate postcodes for Roger Needham and the adjoining Civil Engineering Building at https://civileng.eng.cam.ac.uk/contact-us."
+      "windows": "The March 2002 record identifies RMJM. The Civil Engineering Division distinguishes this address from the newer Civil Engineering Building next door. https://civileng.eng.cam.ac.uk/contact-us"
+    },
+    {
+      "name": "West entrance and sheltered galleries",
+      "source": "https://commons.wikimedia.org/wiki/File:Roger_Needham_Building,_West_Cambridge_site_-_geograph.org.uk_-_5766443.jpg",
+      "windows": "Ben Harris, 8 May 2018, Geograph 5766443. Three shallow roofs rise towards the south, each projecting beyond its glass. Silver columns, fine stays and a warm panelled soffit frame the tall central screen. The north wing has a deep red parapet and a setback behind glass rails. Three ribbons of windows with pale projecting shades and narrow ochre panels light the south wing. The broad glass reveals horizontal crossings and a diagonal flight."
+    },
+    {
+      "name": "Main entrance, reception and visitor bays",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/roger-needham-building",
+      "windows": "A slight incline separates two pairs of manual doors. The outer pair has one working leaf with 0.89 m clearance. The inner pair gives 1.98 m. The guide records 1.38 m between bollards, reception 5 m inside, a 1.09 m counter with a section at 0.86 m, chairs, sofas and tables. The visitor court has two accessible bays measuring 2.30 by 4.92 m with 1.10 m transfer strips."
+    },
+    {
+      "name": "Planned conversion for Engineering",
+      "source": "https://www.eng.cam.ac.uk/uploads/pages/files/engineering-newsletter-38-digital.pdf#page=3",
+      "windows": "Engineering newsletter 38 sets a target of late 2028 for the start of construction. The model omits future department labels and the former Microsoft signs."
     }
   ],
   "issues": [
-    "The Environment Agency survey of 11 December 2019 gives 12.7 m eaves and a 14.2 m high point. The roof plant, glazing grid, brick colours, door bay and court elevations are estimates. The private path w161871536 is mapped over the building edge. No new public route is inferred there."
+    "The Environment Agency surface model on TL4055, 11 December 2019, resolves three rising roof profiles with high edges near 14.2 m. Their precise overhangs, local registration, supports and courtyard junctions are estimates. The rear screen, side windows and inner court retain their earlier approximations.",
+    "The planning character study describes brick and four storeys. https://www.greatercambridgeplanning.org/media/sdse15zx/suburbs-and-approaches-madingley-road.pdf#page=19 The model follows the three rows of lights in the photograph and the three mapped levels, with dark glazing under the roofs. The red facing material, thin courses and panel joints are inferred from the image.",
+    "The public approach ends at the private strip w161871536. The outer doors remain closed at its mapped edge. The deeper glazing, internal stair, screen positions, desk and furniture are estimated from the single outside view and access survey. No access to the offices is implied.",
+    "Parking positions, vehicle colours, paving margins, trees and the lamp and cabinets on w419363784 are estimated. The temporary cones and tape in the 2018 photograph are omitted."
   ],
   "lastVerified": "2026-12-26"
 }
