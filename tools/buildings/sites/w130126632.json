@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "1–4 The Green",
+      "address": "1–4 The Green, Cambridge CB4 1RP",
+      "source": "https://democracy.cambridge.gov.uk/documents/g4854/Public%20reports%20pack%2024th-Jun-2026%2010.00%20Planning.pdf?T=10#page=183",
+      "windows": "Two floors stand at an angle to the rest of the street. The outer casements are wider than the inner pair beside the covered entrance."
+    }
+  ],
+  "issues": [
+    "The June 2026 planning report identifies brick walls, contoured roof tiles and uPVC glazing. Permission for insulation does not confirm that rendering is complete. The brick colour and window positions are estimates. The shared doorway and hips are estimates."
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The Environment Agency surface survey guides the ridge position and eaves heights."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/g4856/Public%2Breports%2Bpack%2B02nd-Sep-2026%2B10.00%2BPlanning.pdf?T=10#page=13",
+      "description": "Minutes of the decision to grant permission for external insulation at Nos. 1–4, 11 and 12."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

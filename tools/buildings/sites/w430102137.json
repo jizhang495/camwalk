@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "16 The Green",
+      "address": "16 The Green, Cambridge CB4 1RP",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The end pair turns towards the cycle route. A small upper casement sits above the left-hand entrance."
+    }
+  ],
+  "issues": [
+    "The survey places the common ridge and stack. The photo of No. 15 gives context only. The mirrored window arrangement, brick tint and garden at No. 16 are estimates."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c67b2752-24fb-4c2e-9ffc-d5d68d1ef906",
+      "description": "The haart photograph shows the adjoining gable, casements and garden at No. 15."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}
