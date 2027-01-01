@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Jubilee House",
+      "address": "23 Broadway, Grantchester",
+      "source": "https://media.onthemarket.com/properties/7234890/1032357467/document-0.pdf#page=1",
+      "windows": "The split upper light and dining room window face into the enclosed front garden. A lower slate roof runs over two small high windows and a recessed glazed entrance."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/7234890/1032357467/document-0.pdf#page=1",
+      "description": "Redmayne Arnold & Harris, Cambridge. July 2019 particulars, exposure undated. The cover shows the mono-pitch roof, tile hanging, chequered trellis, pergola and tall return along the garage. The description says only the garage door can be seen from the road."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/7234890/1032357467/document-0.pdf#page=3",
+      "description": "Ground and first floor plans locate the two-storey range, the shorter return and the glazed approach. The projecting room and the set-back bathroom windows fix the entrance recess."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/7234890/1032357467/document-0.pdf#page=4",
+      "description": "The two lower garden views show the tile-hung return, landing stack, rear patio, kitchen-garden door and shaded path. The upper sitting room and piano were visible at the date of the sale photos."
+    },
+    {
+      "url": "https://plota.co.uk/application/kwnhaqxv",
+      "description": "Application 25/04581/HFUL approved on 20 January 2026. The proposal includes a new wall and gates and a replacement for the garage and shed. No later photograph confirming construction has been located."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m surface and terrain survey. The two roof planes agree with the 2019 plan. Heights, pitch and position have been fitted to those measurements."
+    }
+  ],
+  "issues": [
+    "In the earlier view the low range and tall wing shared a hipped roof, with ten similar windows facing an open lawn. The garden photographs show a mono-pitch, a recessed entrance and a distinct lower roof over the bedrooms.",
+    "The earlier footprint began about 1.6 m west and 3.7 m north of the surveyed corner. The garden and garage are set back from the lane and both house and garage remain private.",
+    "The older garage is retained pending a confirmed view of the work. Its front door, garden boundaries and details hidden by trees are estimates.",
+    "Two rooms are suggested behind the glass. The arrangement and garden furniture follow the old particulars and may have changed. No private access is added."
+  ]
+}
