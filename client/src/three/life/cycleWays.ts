@@ -63,4 +63,8 @@ export const cycleWays: CycleWay[] = [
   // towards Newmarket Road. Leave the grass path between ponds to walkers.
   // https://www.geograph.org.uk/photo/8074346
   { name: 'Ditton Meadows', ways: ['w1190510316', 'w1190510315', 'w508703897'], offset: 0.69, pace: 4.2, count: 17, ends: [7, 12] },
+  // The north bank passes under both bridges. Leave the inland edge for
+  // walkers and turn before the junctions at either end of the asphalt.
+  // https://www.geograph.org.uk/photo/7854023
+  { name: 'Cam Towpath', ways: ['w586715859'], offset: 0.48, middle: 0.28, pace: 3.4, count: 3, ends: [7.5, 8.5] },
 ]
