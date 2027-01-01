@@ -26,7 +26,10 @@ import { beadBendGround } from './places/plans/beadBend'
 import { beadRoadGround } from './places/plans/beadRoad'
 import { otterCloseGround } from './places/plans/otterClose'
 import { chargerCornerGround } from './places/plans/chargerCorner'
+import { northStationGround } from './cambridgeNorth'
+import { carmineRoadGround } from './places/plans/carmineRoad'
 import { churchLanePairsGround } from './places/plans/churchLanePairs'
+import { cosmexClinicGround } from './places/plans/cosmexClinic'
 import { bidwellsResidentialGround } from './places/plans/bidwellsResidential'
 import { ashGround } from './places/plans/girtonCourts'
 import { herewardRoadGround } from './places/plans/herewardRoad'
@@ -35,12 +38,15 @@ import { huntingdonCottagesGround } from './places/plans/huntingdonCottages'
 import { huntingdonStablesGround } from './places/plans/huntingdonStables'
 import { huntingdonYardGround } from './places/plans/huntingdonYard'
 import { johnLewisDepotGround } from './places/plans/johnLewisDepot'
+import { mrcChaucerGround } from './places/plans/mrcChaucer'
 import { oldHouseGround } from './places/plans/oldHouse'
+import { researchStationGround } from './places/plans/researchStation'
 import { ryleGround } from './places/plans/ryleYard'
 import { shellTrumpingtonGround } from './places/plans/shellTrumpington'
 import { sloaneCourtGround } from './places/plans/sloaneCourt'
 import { soleDuckGround } from './places/plans/soleDuck'
 import { stoneCrossGround } from './places/plans/stoneCross'
+import { swirlesGround } from './places/plans/swirlesCourt'
 import { trumpingtonMewsGround } from './places/plans/trumpingtonMews'
 import { trumpingtonParkRideGround } from './places/plans/trumpingtonParkRide'
 import { whitlocksGround } from './places/plans/whitlocks'
@@ -376,7 +382,9 @@ for (const site of region.buildings)
   else if (site.id === 'w150904765' && site.points.length === 6) flats.set(site, bakeHouseGround)
   else if (site.id === 'w150904767' && site.points.length === 4) flats.set(site, vicarageGround)
   else if (site.id === 'w274229458' && site.points.length === 4) flats.set(site, ashGround)
+  else if (site.id === 'w464096021' && site.points.length === 20) flats.set(site, northStationGround(site))
   else if (site.id === 'w501347120') flats.set(site, ryleGround(site))
+  else if (site.id === 'w501347169') flats.set(site, swirlesGround(site))
   else if (ansteyGround.has(site.id)) flats.set(site, ansteyGround.get(site.id)!)
   else if (ansteyEastGround.has(site.id)) flats.set(site, ansteyEastGround.get(site.id)!)
   else if (avalonMeadowsGround.has(site.id)) flats.set(site, avalonMeadowsGround.get(site.id)!)
@@ -385,7 +393,11 @@ for (const site of region.buildings)
   else if (otterCloseGround.has(site.id)) flats.set(site, otterCloseGround.get(site.id)!)
   else if (beadRoadGround.has(site.id)) flats.set(site, beadRoadGround.get(site.id)!)
   else if (chargerCornerGround.has(site.id)) flats.set(site, chargerCornerGround.get(site.id)!)
+  else if (carmineRoadGround.has(site.id)) flats.set(site, carmineRoadGround.get(site.id)!)
   else if (churchLanePairsGround.has(site.id)) flats.set(site, churchLanePairsGround.get(site.id)!)
+  else if (cosmexClinicGround.has(site.id)) flats.set(site, cosmexClinicGround.get(site.id)!)
+  else if (mrcChaucerGround.has(site.id)) flats.set(site, mrcChaucerGround.get(site.id)!)
+  else if (researchStationGround.has(site.id)) flats.set(site, researchStationGround.get(site.id)!)
   else if (bidwellsResidentialGround.has(site.id)) flats.set(site, bidwellsResidentialGround.get(site.id)!)
   else if (herewardRoadGround.has(site.id)) flats.set(site, herewardRoadGround.get(site.id)!)
   else if (highStreetCottagesGround.has(site.id)) flats.set(site, highStreetCottagesGround.get(site.id)!)

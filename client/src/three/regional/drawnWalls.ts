@@ -5,18 +5,22 @@ import { terrainHeight } from '@camwalk/shared'
 import type { Feature, Vec2 } from '../../geo'
 import { region } from '../../geo/region'
 import type { OpenFloor } from './homePlan'
+import { anchorWalls } from './anchorPlots'
 import { arburyCourtWalls } from './arburyCourtPlan'
 import { blueBallWalls } from './blueBallPlan'
 import { cavendishMoleWalls } from './cavendishMole'
 import { chestertonWmcWalls } from './chestertonWmcPlan'
+import { doveWalls } from './dovePlots'
 import { fenGalleryWalls } from './fenGalleryPlan'
 import { fenPloughWalls } from './fenPloughPlan'
 import { fenShepherdsWalls } from './fenShepherdsPlan'
 import { greenDragonWalls } from './greenDragonPlan'
 import { hardwickWalls } from './hardwickPlan'
 import { furnessWalls, keelsonWalls } from './hillsPavilions'
+import { ospreySchoolWalls } from './ospreySchoolPlots'
 import { broadwayWalls } from './places/plans/broadwayCottages'
 import { burntWalls } from './places/plans/burntClose'
+import { burntCottageWalls } from './places/plans/burntCottage'
 import { centralPassage } from './places/plans/centralAvenue'
 import { chedworthWallRings } from './places/plans/chedworthWall'
 import {
@@ -27,6 +31,8 @@ import {
 } from './places/plans/chestertonClubCourt'
 import { cromeWalls } from './places/plans/cromeDitch'
 import { groveWall } from './places/plans/driftwayGrove'
+import { fallowfieldCourtWalls } from './places/plans/fallowfieldCourt'
+import { fenRecWalk } from './places/plans/fenRecPavilion'
 import { ferryWalls } from './places/plans/ferryLane'
 import { groomWalls } from './places/plans/gentleGroom'
 import { grantchesterBaysWalls } from './places/plans/grantchesterBays'
@@ -73,8 +79,17 @@ import { orchardSweetpeaArchPassages } from './places/plans/orchardSweetpeaArch'
 import { orchardSweetpeaPassages } from './places/plans/orchardSweetpeaBridge'
 import { orchardRoom } from './places/plans/orchardTeaGarden'
 import { pearlPassage } from './places/plans/pearlClose'
+import { orchardChariotCornerWalls } from './places/plans/orchardChariotCorner'
+import { orchardChariotGreenWalls } from './places/plans/orchardChariotGreen'
+import { orchardChariotWayWalls } from './places/plans/orchardChariotWay'
+import { orchardFoxgloveCornerWalls } from './places/plans/orchardFoxgloveCorner'
+import { orchardFoxgloveEastWalls } from './places/plans/orchardFoxgloveEast'
+import { orchardFoxgloveNorthWalls } from './places/plans/orchardFoxgloveNorth'
+import { orchardFoxgloveRingWalls } from './places/plans/orchardFoxgloveRing'
+import { orchardFoxgloveWayWalls } from './places/plans/orchardFoxgloveWay'
 import { kinsmanPassage } from './places/plans/railwayGreen'
 import { rosehipPassage } from './places/plans/rosehipRoad'
+import { scalesWalls } from './places/plans/scalesBarn'
 import { avenueEnd, ospreyCorner } from './places/plans/shepherdGreen'
 import { silverGroveWalls } from './places/plans/silverGrove'
 import { sladwellWalls } from './places/plans/sladwellClose'
@@ -118,7 +133,21 @@ const walls: Record<string, Walls> = {
   ...orchardCranesbillNorthWalls,
   ...orchardCranesbillSouthWalls,
   ...orchardCranesbillWestWalls,
+  ...anchorWalls,
   ...burntWalls,
+  ...burntCottageWalls,
+  ...doveWalls,
+  ...fallowfieldCourtWalls,
+  ...orchardChariotCornerWalls,
+  ...orchardChariotGreenWalls,
+  ...orchardChariotWayWalls,
+  ...orchardFoxgloveCornerWalls,
+  ...orchardFoxgloveEastWalls,
+  ...orchardFoxgloveNorthWalls,
+  ...orchardFoxgloveRingWalls,
+  ...orchardFoxgloveWayWalls,
+  ...ospreySchoolWalls,
+  ...scalesWalls,
   ...lisaCourtWalls,
   ...oakWalls,
   ...orchardCranesbillBendWalls,
@@ -212,6 +241,7 @@ const walls: Record<string, Walls> = {
   w82623473: { corners: 11, cuts: [orchardRoom], above: [[2.37, 3.75, 0]] },
   w108883430: redLionWalls,
   w179316433: rupertBrookeWalls,
+  w94342171: fenRecWalk,
   w211724267: fenPloughWalls,
   w211713393: fenGalleryWalls,
   w211713399: fenShepherdsWalls,
