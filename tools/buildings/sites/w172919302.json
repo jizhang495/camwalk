@@ -1,0 +1,26 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none"
+  },
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6336827",
+      "date": "2019-11-14",
+      "photographer": "Rod Allday",
+      "description": "Queuing at traffic lights on Hills Road. Raised southbound view. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite. The 2019 surface and terrain returns guide the approximate heights and spacing of the tree crowns."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s43415/180806FUL%20-%20Report.pdf",
+      "description": "Cambridge City Council, 18/0806/FUL, sections 8.44–8.49. The report records the driveway to the building behind 289 and the trees between 289 and 291."
+    }
+  ],
+  "issues": [
+    "The former open lawn missed the tree cover and hedge beside the footway. Keep a clear drive towards the rear of 289. Tree crowns, paving and hedge extents are estimates.",
+    "The road photograph predates the new flats next door and does not resolve the elevation of 289. Its private house model is unchanged."
+  ]
+}
