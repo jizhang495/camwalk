@@ -27,7 +27,7 @@ export default {
       rigid(k, p.datum, () => {
         const east = volumes[0].walls.find((wall) => wall.source.includes(1))!
         k.at(south[0], 0, south[1], yaw, () => {
-          retail(k)
+          eastShopfronts(k)
           for (const { x, low, w } of east.openings)
             balustrade(k, x - w / 2, x + w / 2, low, -0.07, '#403a32', 0.97)
         })
@@ -128,7 +128,7 @@ const wood = 'plank:#c49f79'
 const clinicFloor = 0.298,
   studioFloor = 0.382
 const piers = [0.17, 7.33, 13.46, 19.59, 25.66]
-function retail(k: Kit) {
+export function eastShopfronts(k: Kit) {
   for (const x of piers) k.box(x, 2.03, -0.378, 0.36, 4.06, 0.862, bronze)
   for (let i = 0; i < 4; i++) {
     const l = piers[i] + 0.18,
