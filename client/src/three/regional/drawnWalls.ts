@@ -16,6 +16,7 @@ import { greenDragonWalls } from './greenDragonPlan'
 import { hardwickWalls } from './hardwickPlan'
 import { furnessWalls, keelsonWalls } from './hillsPavilions'
 import { broadwayWalls } from './places/plans/broadwayCottages'
+import { burntWalls } from './places/plans/burntClose'
 import { centralPassage } from './places/plans/centralAvenue'
 import { chedworthWallRings } from './places/plans/chedworthWall'
 import {
@@ -31,28 +32,42 @@ import { groomWalls } from './places/plans/gentleGroom'
 import { grantchesterBaysWalls } from './places/plans/grantchesterBays'
 import { grantchesterWestWalls } from './places/plans/grantchesterWest'
 import { gardenWalls } from './places/plans/grantchesterGardens'
+import { greenEndSouthWalls } from './places/plans/greenEndCourtSouth'
 import { hardwickTerraceWalls } from './places/plans/hardwickTerrace'
 import { hardwickWestWalls } from './places/plans/hardwickWest'
+import { jubileeWalls } from './places/plans/jubileeHouse'
 import { kendalCornerWalls } from './places/plans/kendalCorner'
 import { berwickPassage, dovePassage } from './places/plans/kestrelRise'
 import { lammasEndWall } from './places/plans/lammasEnd'
 import { croftersWall, lammasToiletsWall } from './places/plans/lammasPool'
+import { lisaCourtWalls } from './places/plans/lisaCourt'
 import { marmaladePassage } from './places/plans/marmaladeLane'
 import { mertonNorthWalls } from './places/plans/mertonNorth'
 import { daisyWalls } from './places/plans/mertonSouth'
 import { coopWalls } from './places/plans/newnhamCoop'
 import { nuttersWalls } from './places/plans/nuttersCourt'
 import { novoDentalWalls } from './places/plans/novoDental'
+import { oakWalls } from './places/plans/oakCottage'
 import { orchardAsterMewsPassages } from './places/plans/orchardAsterMews'
 import { orchardAsterPassages } from './places/plans/orchardAsterWay'
 import { orchardButtercupPassages } from './places/plans/orchardButtercupCourt'
 import { chambersRecesses } from './places/plans/orchardChambers'
 import { orchardCornellPassage } from './places/plans/orchardCornell'
+import { orchardCranesbillBendWalls } from './places/plans/orchardCranesbillBend'
+import { orchardCranesbillEastWalls } from './places/plans/orchardCranesbillEast'
+import { orchardCranesbillMewsDrives } from './places/plans/orchardCranesbillMews'
+import { orchardCranesbillNorthWalls } from './places/plans/orchardCranesbillNorth'
+import { orchardCranesbillPairDrives } from './places/plans/orchardCranesbillPairs'
+import { orchardCranesbillWalls } from './places/plans/orchardCranesbillGreen'
+import { orchardCranesbillSouthWalls } from './places/plans/orchardCranesbillSouth'
+import { orchardCranesbillWestWalls } from './places/plans/orchardCranesbillWest'
 import { grahamRecesses } from './places/plans/orchardEast'
 import { orchardPassage } from './places/plans/orchardGate'
 import { orchardIceniRecesses } from './places/plans/orchardIceniRow'
 import { orchardIceniDrives } from './places/plans/orchardIceniCourt'
 import { orchardIceniWestRecesses } from './places/plans/orchardIceniWest'
+import { meadowWalls } from './places/plans/meadowCottage'
+import { orchardRingDrives } from './places/plans/orchardRingPairs'
 import { orchardStanleyPassages } from './places/plans/orchardStanley'
 import { orchardSweetpeaArchPassages } from './places/plans/orchardSweetpeaArch'
 import { orchardSweetpeaPassages } from './places/plans/orchardSweetpeaBridge'
@@ -60,8 +75,10 @@ import { orchardRoom } from './places/plans/orchardTeaGarden'
 import { pearlPassage } from './places/plans/pearlClose'
 import { kinsmanPassage } from './places/plans/railwayGreen'
 import { rosehipPassage } from './places/plans/rosehipRoad'
+import { avenueEnd, ospreyCorner } from './places/plans/shepherdGreen'
 import { silverGroveWalls } from './places/plans/silverGrove'
 import { sladwellWalls } from './places/plans/sladwellClose'
+import { symondsWalls } from './places/plans/symondsLane'
 import { tabrumWalls } from './places/plans/tabrumClose'
 import { valesPassage } from './places/plans/valesPlace'
 import { waitroseWalls } from './places/plans/waitrose'
@@ -69,6 +86,7 @@ import { bankCornerWalls, bankGableWalls } from './places/plans/waterStreetBank'
 import { redLionWalls } from './redLionPlan'
 import { rupertBrookeWalls } from './rupertBrookePlan'
 import { wolfsonHallWalls } from './wolfsonHallPlan'
+import { plots as jupiterPlots } from './jupiterPlots'
 import { studios } from './maythorpePlots'
 
 /** Lists of numbers are X and Z in metres, by turns. */
@@ -96,6 +114,27 @@ const southPorch = [
   3530.795, -1950.053, 3529.845, -1949.839, 3529.97, -1949.269,
 ]
 const walls: Record<string, Walls> = {
+  ...orchardCranesbillEastWalls,
+  ...orchardCranesbillNorthWalls,
+  ...orchardCranesbillSouthWalls,
+  ...orchardCranesbillWestWalls,
+  ...burntWalls,
+  ...lisaCourtWalls,
+  ...oakWalls,
+  ...orchardCranesbillBendWalls,
+  ...orchardCranesbillMewsDrives,
+  ...orchardCranesbillPairDrives,
+  ...orchardCranesbillWalls,
+  ...orchardRingDrives,
+  ...greenEndSouthWalls,
+  ...jubileeWalls,
+  ...meadowWalls,
+  ...symondsWalls,
+  ...Object.fromEntries(
+    Object.entries(jupiterPlots).map(([id, p]) => [id, { corners: 4, ring: p.ring.flat() }])
+  ),
+  w1201814949: { corners: 4, parts: ospreyCorner.map((ring) => ring.flat()) },
+  w1087794828: { corners: 6, ring: avenueEnd.flat() },
   w995663242: { corners: 4, ring: studios.flat() },
   w620818160: kinsmanPassage,
   ...hardwickWalls,

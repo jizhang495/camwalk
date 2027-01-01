@@ -19,9 +19,13 @@ import { stMarksGround } from './stMarksPlan'
 import { trumpingtonChurchGround } from './trumpingtonChurchPlan'
 import { ansteyGround } from './places/plans/ansteyFarm'
 import { ansteyEastGround } from './places/plans/ansteyEast'
+import { avalonMeadowsGround } from './places/plans/avalonMeadows'
 import { avalonWayGround } from './places/plans/avalonWay'
 import { bakeHouseGround, vicarageGround } from './places/plans/bakeHouse'
+import { beadBendGround } from './places/plans/beadBend'
 import { beadRoadGround } from './places/plans/beadRoad'
+import { otterCloseGround } from './places/plans/otterClose'
+import { chargerCornerGround } from './places/plans/chargerCorner'
 import { churchLanePairsGround } from './places/plans/churchLanePairs'
 import { bidwellsResidentialGround } from './places/plans/bidwellsResidential'
 import { ashGround } from './places/plans/girtonCourts'
@@ -32,6 +36,7 @@ import { huntingdonStablesGround } from './places/plans/huntingdonStables'
 import { huntingdonYardGround } from './places/plans/huntingdonYard'
 import { johnLewisDepotGround } from './places/plans/johnLewisDepot'
 import { oldHouseGround } from './places/plans/oldHouse'
+import { ryleGround } from './places/plans/ryleYard'
 import { shellTrumpingtonGround } from './places/plans/shellTrumpington'
 import { sloaneCourtGround } from './places/plans/sloaneCourt'
 import { soleDuckGround } from './places/plans/soleDuck'
@@ -371,10 +376,15 @@ for (const site of region.buildings)
   else if (site.id === 'w150904765' && site.points.length === 6) flats.set(site, bakeHouseGround)
   else if (site.id === 'w150904767' && site.points.length === 4) flats.set(site, vicarageGround)
   else if (site.id === 'w274229458' && site.points.length === 4) flats.set(site, ashGround)
+  else if (site.id === 'w501347120') flats.set(site, ryleGround(site))
   else if (ansteyGround.has(site.id)) flats.set(site, ansteyGround.get(site.id)!)
   else if (ansteyEastGround.has(site.id)) flats.set(site, ansteyEastGround.get(site.id)!)
+  else if (avalonMeadowsGround.has(site.id)) flats.set(site, avalonMeadowsGround.get(site.id)!)
   else if (avalonWayGround.has(site.id)) flats.set(site, avalonWayGround.get(site.id)!)
+  else if (beadBendGround.has(site.id)) flats.set(site, beadBendGround.get(site.id)!)
+  else if (otterCloseGround.has(site.id)) flats.set(site, otterCloseGround.get(site.id)!)
   else if (beadRoadGround.has(site.id)) flats.set(site, beadRoadGround.get(site.id)!)
+  else if (chargerCornerGround.has(site.id)) flats.set(site, chargerCornerGround.get(site.id)!)
   else if (churchLanePairsGround.has(site.id)) flats.set(site, churchLanePairsGround.get(site.id)!)
   else if (bidwellsResidentialGround.has(site.id)) flats.set(site, bidwellsResidentialGround.get(site.id)!)
   else if (herewardRoadGround.has(site.id)) flats.set(site, herewardRoadGround.get(site.id)!)
