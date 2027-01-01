@@ -1,0 +1,48 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "84 Renard Way",
+      "address": "84 Renard Way, Trumpington, Cambridge CB2 9EW",
+      "source": "https://www.rightmove.co.uk/house-prices/details/13b1d3a0-ce52-4594-b890-6f8976d92cfc",
+      "windows": "The right half of the two-storey pair seen at the left of the No. 60 view. Slim upper lights and a flat parapet below the sightline to the four-storey villas. The shared entrance follows the clearer view of the other pair at Nos. 28 and 30."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/09213f79-16c3-4d9d-b1cd-1aa2a40fe3eb",
+      "date": "2023-05-10",
+      "description": "Rightmove index, view towards the pair from No. 108. Canon EOS 6D EXIF date. The low pair is in warmer orange brick between two pale apartment blocks."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/g3045/Public%20reports%20pack%2014th-Dec-2016%2010.30%20Joint%20Development%20Control%20Committee%20-%20Cambridge%20Fringes.pdf?T=10#page=24",
+      "description": "Joint Development Control Committee, Riverside Phase 9, 14 December 2016, 16/1488/REM and S/2176/16/RM, printed pp. 24–25. Sections 8.16 to 8.23 identify four-storey Villa A, two-storey Villa B, tall glazed entrances, the green corridors and brick changes around the crescent."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4050, last return surface against bare terrain. Upper samples near 6.8 m above ground. The shared parapet absorbs the small difference between the two footings. Footprints follow the map where the rasters differ."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/13b1d3a0-ce52-4594-b890-6f8976d92cfc",
+      "date": "2024-04-13",
+      "description": "Rightmove index image for 60 Renard Way. EXIF date taken on iPhone 11. Yellow brick replaces the terracotta seen east of the green. The entrance and upper oriel are flanked by metal balcony frames."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/18a285d2-c6af-44b5-9e11-38b7c6f52f9d",
+      "description": "Rightmove index, 98 Renard Way, undated. Pale brick, a dark entrance hood, metal balcony posts and a gap beside the herringbone apron towards the park."
+    },
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/08pFyQmv5W0sTstY57RUE4EITb0/Brochure/%5B0%5D/MMLF5-zfSUa5Jir4jEom_A.pdf#page=1",
+      "description": "Redmayne Arnold & Harris, 46 Renard Way, cover, undated. The upper oriel, perforated ground floor panels, projecting hood and metal stair screen repeat along the court. The two smaller homes behind share a brick porch and dark garage leaves."
+    }
+  ],
+  "issues": [
+    "The earlier shell had a shallow hip roof and regular grid windows. Keep the shared party wall and both private entrances closed. Rear windows, side elevations and the layout behind the porch are estimates.",
+    "The shallower covered approach fits the shorter setback to w921305033. The return openings and garage panels are approximate. The brick colour follows the nearer dated image."
+  ]
+}
