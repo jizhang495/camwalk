@@ -52,12 +52,12 @@ export const brickTop = 9.7
  * The courses of windows and panels between brick piers, down to the ground.
  * `open` are the windows from left to right. Between them the wall is brick.
  */
-export function coursed(k: Kit, l: number, r: number, open: Vec2[], low: number, storeys = 2) {
+export function coursed(k: Kit, l: number, r: number, open: Vec2[], low: number, storeys = 2, piers = brick) {
   const deep = 0.24
   let x = l
   for (const [a, b] of [...open, [r, r] as Vec2]) {
     if (a - x > 0.02)
-      k.box((x + a) / 2, (low - 0.3 + brickTop) / 2, -0.15, a - x, brickTop - low + 0.3, 0.3, brick)
+      k.box((x + a) / 2, (low - 0.3 + brickTop) / 2, -0.15, a - x, brickTop - low + 0.3, 0.3, piers)
     x = b
   }
   for (let s = 0; s < storeys; s++) {
@@ -211,8 +211,13 @@ export function plan({ points }: Feature): Plan {
 
 const over = 1.3,
   notch = 2.9
-/** One of the square pavilions. `court` gives it the glazed hall and terrace of the two beside the lawn. */
-export function pavilion(k: Kit, site: Feature, court = false) {
+/** Only E and F have an outer entrance and a return entrance beside the court. */
+export type CourtHall = {
+  wall(k: Kit, half: number, low: number, terrace: boolean): void
+  hall(k: Kit, outline: [l: number, r: number, z: number], from: number): void
+}
+
+export function pavilion(k: Kit, site: Feature, court?: CourtHall) {
   const { at, yaw, out, hall } = plan(site)
   k.at(at[0], -foundationLevel(site), at[1], yaw, () => {
     const face = out - over,
@@ -224,6 +229,7 @@ export function pavilion(k: Kit, site: Feature, court = false) {
         // Main wall. The corner windows run on round the return.
         k.at(0, 0, face, 0, () => {
           const low = foot(k, -half, half, 0.4) - 0.1
+          if (court && s % 2 === 0) return court.wall(k, half, low, !s)
           const inner = half - 2.05 - 0.95,
             n = Math.round((2 * inner + 0.95) / bay),
             step = (2 * inner + 0.95) / n
@@ -254,7 +260,7 @@ export function pavilion(k: Kit, site: Feature, court = false) {
               panel
             )
           })
-        if (front) glazedHall(k, hall, face, court)
+        if (front) (court?.hall ?? glazedHall)(k, hall, face)
         // Second floor, set back on the lower roof
         const up = 7.15,
           cut = 2.1,
@@ -299,17 +305,17 @@ export function pavilion(k: Kit, site: Feature, court = false) {
   })
 }
 
-/** Flat-roofed glass hall between a pavilion and the court or the middle building. */
-function glazedHall(k: Kit, [l, r, z]: [number, number, number], from: number, court: boolean) {
+/** Flat-roofed links between the other pavilions and the middle building. */
+function glazedHall(k: Kit, [l, r, z]: [number, number, number], from: number) {
   const top = 9.35,
-    set = court ? 0.9 : 0.25,
+    set = 0.25,
     front = z - set
-  k.box((l + r) / 2, top - 0.18, (from + z) / 2, r - l, 0.36, z - from, court ? edge : zinc)
+  k.box((l + r) / 2, top - 0.18, (from + z) / 2, r - l, 0.36, z - from, zinc)
   k.box((l + r) / 2, top - 0.39, (from + z) / 2 - 0.1, r - l - 0.4, 0.06, z - from - 0.2, timber)
-  const wall = (x: number, at: number, w: number, yaw: number, door = false) =>
+  const wall = (x: number, at: number, w: number, yaw: number) =>
     k.at(x, 0, at, yaw, () => {
       const low = foot(k, -w / 2, w / 2, 0.3)
-      quad(k, -w / 2, w / 2, low - 0.4, top - 0.4, 0, court ? clear : glass)
+      quad(k, -w / 2, w / 2, low - 0.4, top - 0.4, 0, glass)
       const n = Math.max(1, Math.round(w / 1.45))
       for (let i = 0; i <= n; i++)
         k.box(
@@ -322,34 +328,11 @@ function glazedHall(k: Kit, [l, r, z]: [number, number, number], from: number, c
           steel
         )
       k.box(0, low + 2.45, 0.05, w, 0.12, 0.14, steel)
-      if (!door) return
-      const y = k.ground(0, 0.4)
-      for (const s of [-1, 1]) {
-        quad(k, s * 0.5 - 0.46, s * 0.5 + 0.46, y + 0.05, y + 2.35, 0.03, dark)
-        k.box(s * 0.12, y + 1.1, 0.1, 0.04, 0.9, 0.05, edge)
-      }
-      k.box(0, y + 0.02, 0.3, 2.4, 0.06, 0.7, stone)
     })
-  wall((l + r) / 2, front, r - l - 2 * set, 0, court)
+  wall((l + r) / 2, front, r - l - 2 * set, 0)
   for (const m of [-1, 1]) {
     const x = m > 0 ? r - set : l + set
     if (front - from > 0.4) wall(x, (from + front) / 2, front - from, (m * Math.PI) / 2)
-  }
-  if (!court) return
-  // Terrace with planters over the hall
-  rail(
-    k,
-    [
-      [l + 0.12, from + 0.2],
-      [l + 0.12, z - 0.12],
-      [r - 0.12, z - 0.12],
-      [r - 0.12, from + 0.2],
-    ],
-    () => top
-  )
-  for (const x of [l + 1.4, r - 1.4]) {
-    k.box(x, top + 0.3, z - 0.7, 1.7, 0.6, 0.6, timber)
-    k.box(x, top + 0.78, z - 0.7, 1.6, 0.45, 0.55, 'foliage:#5f7f45')
   }
 }
 

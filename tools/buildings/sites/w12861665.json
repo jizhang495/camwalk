@@ -1,4 +1,10 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "frontages": [
     {
       "name": "Pavilion E, all sides",
@@ -7,12 +13,24 @@
     {
       "name": "Bays, courses and roof lantern",
       "source": "https://www.cullinanstudio.com/project-cms"
+    },
+    {
+      "name": "North entrance and car park, 12 and 13 August 2024",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/faulkes-institute-for-geometry-pavilion-e",
+      "windows": "Tall and narrow lights under projecting vents, paired steel doors, rose entrance hall and inner doors. Low brick returns, recessed lamps, planted signs and parked cars."
+    },
+    {
+      "name": "South common room and terrace, August 2024",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/faulkes-institute-for-geometry-pavilion-e",
+      "windows": "Black lettered corner panel behind a bench, glazed side entry, second door and terrace with a rounded metal edge."
     }
   ],
   "issues": [
     "Heights, roof slopes and the raised storeys are measured from the Environment Agency 1 m lidar flown on 11 December 2019.",
     "The panorama is dated 16 August 2008. The window layout is taken from the pavilions it shows and repeated on the sides that no photograph shows.",
-    "Ground-floor doors and the finishes of the plant screens are estimated."
+    "AccessAble photographs from August 2024 guide the paired doors, card reader at 1.08 m and the second screen. The reported 1.37 m clear opening includes the extension. Keep all university entrances shut.",
+    "The roof, lantern, side elevations and existing stair are retained. Forecourt planting, parked vehicles, wall lengths and metal finishes are estimated. Mapped paths stay clear.",
+    "Hall depth, furniture positions and thresholds are estimates against the smoothed terrain. The outer sill is below its apparent height in the survey, so the glazed header is taller. Only spaces visible through the doors and common room glass are fitted. No offices or lower floors are open."
   ],
   "lastVerified": "2026-12-25"
 }

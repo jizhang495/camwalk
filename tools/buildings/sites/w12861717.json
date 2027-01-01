@@ -1,4 +1,10 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "frontages": [
     {
       "name": "Pavilion F, all sides",
@@ -7,12 +13,24 @@
     {
       "name": "Bays, courses and roof lantern",
       "source": "https://www.cullinanstudio.com/project-cms"
+    },
+    {
+      "name": "South entrance and lawn, 29 May 2019",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/mathematics-pavilion-f",
+      "windows": "A single narrow leaf between glazed panels, card reader and pale lamp walls. Continuous upper bands and two tiers of roof."
+    },
+    {
+      "name": "North common room and terrace, May and June 2019",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/mathematics-pavilion-f",
+      "windows": "Side entrance and inner screen, turquoise chairs, notice board, railings and a single leaf onto the balcony."
     }
   ],
   "issues": [
     "Heights, roof slopes and the raised storeys are measured from the Environment Agency 1 m lidar flown on 11 December 2019.",
     "The panorama is dated 16 August 2008. The window layout is taken from the pavilions it shows and repeated on the sides that no photograph shows.",
-    "Ground-floor doors and the finishes of the plant screens are estimated."
+    "The May and June 2019 AccessAble survey gives 80 cm at the main door and balcony, 85 cm at the rear and 90 cm at the second rear door. The small photographs leave some panel divisions uncertain. Keep card access and the university entrances shut.",
+    "The existing roof, lantern, long sides and stair are retained. Lawn edging, porch dimensions and metal colours are estimated.",
+    "Hall depth, furniture positions and thresholds are estimates against the smoothed terrain. The outer sill is below its apparent height in the survey, so the glazed header is taller. Only spaces visible through the doors and common room glass are fitted. No offices or lower floors are open."
   ],
   "lastVerified": "2026-12-25"
 }
