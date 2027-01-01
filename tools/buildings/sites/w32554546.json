@@ -1,0 +1,39 @@
+{
+  "references": [
+    {
+      "url": "https://cambridgesciencepark.co.uk/property/unit-316/",
+      "description": "Cambridge Science Park, Unit 316. The operator describes a refurbished two-storey building with a full-height reception and upper office floor."
+    },
+    {
+      "url": "https://peterdann.com/case-study-316-cambridge-science-park/",
+      "description": "Peter Dann, 19 May 2025. The completion photograph by Harrison Bunning shows the curved entrance, terminal glazing, roof profile, seats, planting beds and paved approach."
+    },
+    {
+      "url": "https://coel.co.uk/projects/316-cambridge-science-park-cambridge/",
+      "description": "COEL, refurbishment of 316 Cambridge Science Park. The arrival view and the May 2025 gallery show the narrow ventilators, dark spandrels and upper and lower landings of the staircase."
+    },
+    {
+      "url": "https://www.drayton-windows.co.uk/project/316-cambridge-science-park/",
+      "description": "Drayton Windows, 316 Cambridge Science Park. The view from inside the corner confirms dark opening panels alternating with full-height window glass."
+    },
+    {
+      "url": "https://www.bidwells.co.uk/projects/316-cambridge-science-park/",
+      "description": "Bidwells, 316 Cambridge Science Park. The project account describes the retained structure, curtain walling, opening windows and landscaping."
+    },
+    {
+      "url": "https://docs.planning.org.uk/20240521/179/SDSA5VDXIUB00/hjn9loulfzm4u2fj.pdf#page=1",
+      "description": "Bidwells, Unit 330 photovoltaic proposal, May 2024. The context plan distinguishes 316 and 315 on opposite sides of their parking areas."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Four mapped points fit the curved entrance. The twelve lights and stair glazing follow the completed building photographs. Environment Agency TL4560 samples show a low sloping roof around a flatter centre. The roof samples and the mapped walls differ by several metres. The wall positions follow the mapped outline.",
+    "The landing and entrance photographs constrain the stair turn, glazing and hanging lamps. The stair angles, ceiling heights and exact position of the hall are estimates. The building remains closed to walkers, including the laboratories and private offices.",
+    "The mapped service loop through the newer court remains clear. The seats, young trees, posts and cycle stands are approximate and sit back from the drive. Ground levels, verge widths and the inaccessible elevations are estimates."
+  ]
+}
