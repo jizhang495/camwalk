@@ -1,0 +1,29 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Gildenhowe, sixth house in the long western terrace",
+      "windows": "The opening over the garage is at the far edge of the street photograph. Paired upper windows and a small bathroom light follow the western terrace pattern.",
+      "source": "https://www.onthemarket.com/details/17778159/"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/17778159/",
+      "description": "Savills Cambridge, 1 Gildenhowe, archived by OnTheMarket. The front photograph looks along eight houses from the west. The particulars date the house to 2024. The date of the photograph is unknown."
+    },
+    {
+      "url": "https://www.knightspark-eddington.co.uk/wp-content/uploads/2021/10/Knights_Park_Athena_brochure_FINAL-Phase-LR.pdf#page=23",
+      "description": "Hill, Knights Park Athena final phase, printed pages 44–47. The Bennett plan shows eight plots, integral garages, front and back terraces and a full-height third storey. The marketing illustrations are renderings."
+    }
+  ],
+  "issues": [
+    "The garage begins behind the darker car at the far edge of the view. The continuous folded band at the top of the wall and the left-side garages carry on towards the last two houses beside the footway.",
+    "The game camera catches only part of this house. The oblique view and the eight-plot plan support the rhythm of bays. The door surround, rear windows and roof slope are estimated."
+  ]
+}

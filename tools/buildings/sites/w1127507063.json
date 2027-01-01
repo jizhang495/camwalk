@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Gildenhowe, last western house at the crossing to Milne Gardens",
+      "windows": "Two openings break the pale upper metal surface near the junction. The lower levels are partly masked by the opposite roof.",
+      "source": "https://bennettconstruction.co.uk/resources/projects/project-present-made-of-eddington/Eddington0030.jpg"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://bennettconstruction.co.uk/resources/projects/project-present-made-of-eddington/Eddington0030.jpg",
+      "description": "Bennett Construction, Present Made of Eddington, photograph 30. The six houses at the edge of the neighbouring development appear at left. Undated aerial photograph."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/17778159/",
+      "description": "Savills Cambridge, 1 Gildenhowe, archived by OnTheMarket. The front photograph looks along eight houses from the west. The particulars date the house to 2024. The date of the photograph is unknown."
+    },
+    {
+      "url": "https://www.knightspark-eddington.co.uk/wp-content/uploads/2021/10/Knights_Park_Athena_brochure_FINAL-Phase-LR.pdf#page=23",
+      "description": "Hill, Knights Park Athena final phase, printed pages 44–47. The Bennett plan shows eight plots, integral garages, front and back terraces and a full-height third storey. The marketing illustrations are renderings."
+    }
+  ],
+  "issues": [
+    "The upper windows are visible in the corner of the elevated view. A continuous top band runs to the end of this terrace. The repeated low side roofs begin beyond the crossing at No. 17. The end wall and the rail at the foot of the garden stop clear of the walk.",
+    "The aerial view does not establish the positions of the front door or windows on the return. Their dimensions and the left-hand garage follow the eight-plot plan and the photograph taken from the opposite end."
+  ]
+}

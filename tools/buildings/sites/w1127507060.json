@@ -1,0 +1,29 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Gildenhowe, first house beyond the middle of the western terrace",
+      "windows": "A narrow rail spans the small opening next to a deeper railed bay. The pair of tall windows at roof level sits above the brick piers.",
+      "source": "https://www.onthemarket.com/details/17778159/"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/17778159/",
+      "description": "Savills Cambridge, 1 Gildenhowe, archived by OnTheMarket. The front photograph looks along eight houses from the west. The particulars date the house to 2024. The date of the photograph is unknown."
+    },
+    {
+      "url": "https://www.knightspark-eddington.co.uk/wp-content/uploads/2021/10/Knights_Park_Athena_brochure_FINAL-Phase-LR.pdf#page=23",
+      "description": "Hill, Knights Park Athena final phase, printed pages 44–47. The Bennett plan shows eight plots, integral garages, front and back terraces and a full-height third storey. The marketing illustrations are renderings."
+    }
+  ],
+  "issues": [
+    "The visible soffit and the dark band below it continue the line of the garages on this side of the crossing. This house keeps the earlier handing and footprint. The main change is the deep opening above the shutter and the folded top.",
+    "The angle makes it difficult to distinguish the divisions behind the railing. The proportions of the three lights and the upper metalwork follow the closer views along the same terrace."
+  ]
+}

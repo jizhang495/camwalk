@@ -1,0 +1,43 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Gildenhowe, No. 17 at the footway to Milne Gardens",
+      "source": "https://www.onthemarket.com/details/20988386/",
+      "windows": "A three-part window over the entrance has a shallow hood. A smaller single pane sits above. A pair of wider panes occupies the metal room over the garage."
+    },
+    {
+      "name": "End wall by the play area",
+      "source": "https://www.onthemarket.com/details/20988386/",
+      "windows": "A railed opening runs under the projecting metal room. A single recessed light punctures the taller brick return."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/20988386/",
+      "description": "Savills Cambridge, 17 Gildenhowe, front photograph via OnTheMarket. The listing appeared in December 2026. The date of exposure is unknown."
+    },
+    {
+      "url": "https://www.zoopla.co.uk/for-sale/details/75018831/",
+      "description": "Zoopla, Savills Cambridge, No. 17. The listing dated 18 December 2026 describes the sloping zinc roof, upper terraces, block paving, garage and rear gate."
+    },
+    {
+      "url": "https://bennettconstruction.co.uk/resources/projects/project-present-made-of-eddington/Eddington0030.jpg",
+      "description": "Bennett Construction, Present Made of Eddington, photograph 30. The six houses at the edge of the neighbouring development appear at left. Undated aerial photograph."
+    },
+    {
+      "url": "https://www.knightspark-eddington.co.uk/wp-content/uploads/2021/10/Knights_Park_Athena_brochure_FINAL-Phase-LR.pdf#page=14",
+      "description": "Hill, Knights Park Athena final phase, printed pages 26–27 and 42–47. The master plan shows five Brookner A houses and one Brookner B end house. The marketing illustrations are renderings."
+    }
+  ],
+  "issues": [
+    "The photograph identifies No. 17 by the panel beside the entrance, the path and the play area beyond. The earlier roof continued across the garage and hid the step between the upper room and the brick wall. The bronze return projects over a dark rail towards the crossing.",
+    "The next five houses repeat the tall brick bay with a low link on its left. The views support the six roof breaks. The sloping zinc roof, side balcony, entrance depths and the west edge of the planting were estimated from the elevated camera.",
+    "The driveway and rear access gate retain their earlier positions. The sale particulars describe enclosed living rooms and a kitchen looking towards the garden. The entrance is private."
+  ]
+}

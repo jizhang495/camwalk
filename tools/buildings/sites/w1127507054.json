@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Gildenhowe, fifth tall wall before the eastern end",
+      "windows": "The deep middle window has a projecting head. The upper pane appears as a small dark opening high in the buff brick wall.",
+      "source": "https://www.onthemarket.com/details/20988386/"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/20988386/",
+      "description": "Savills Cambridge, 17 Gildenhowe, front photograph via OnTheMarket. The listing appeared in December 2026. The date of exposure is unknown."
+    },
+    {
+      "url": "https://bennettconstruction.co.uk/resources/projects/project-present-made-of-eddington/Eddington0030.jpg",
+      "description": "Bennett Construction, Present Made of Eddington, photograph 30. The six houses at the edge of the neighbouring development appear at left. Undated aerial photograph."
+    },
+    {
+      "url": "https://www.knightspark-eddington.co.uk/wp-content/uploads/2021/10/Knights_Park_Athena_brochure_FINAL-Phase-LR.pdf#page=14",
+      "description": "Hill, Knights Park Athena final phase, printed pages 26–27 and 42–47. The master plan shows five Brookner A houses and one Brookner B end house. The marketing illustrations are renderings."
+    }
+  ],
+  "issues": [
+    "Only one more tall roof follows this house in the street view. The upper outline agrees with the elevated photograph, including the marked drop across the narrow bay on its left. The earlier row of broad dormers obscured that gap.",
+    "A planted strip stands between the paved drives. Its depth and the narrow panes over the garage were estimated from the nearer threshold at No. 19."
+  ]
+}

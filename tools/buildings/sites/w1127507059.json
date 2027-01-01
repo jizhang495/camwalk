@@ -1,0 +1,29 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Gildenhowe, fourth house opposite the dark parked car",
+      "windows": "A small high-silled opening between two wider bays is visible above the car. The two upper lights sit under a straight zinc coping.",
+      "source": "https://www.onthemarket.com/details/17778159/"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/17778159/",
+      "description": "Savills Cambridge, 1 Gildenhowe, archived by OnTheMarket. The front photograph looks along eight houses from the west. The particulars date the house to 2024. The date of the photograph is unknown."
+    },
+    {
+      "url": "https://www.knightspark-eddington.co.uk/wp-content/uploads/2021/10/Knights_Park_Athena_brochure_FINAL-Phase-LR.pdf#page=23",
+      "description": "Hill, Knights Park Athena final phase, printed pages 44–47. The Bennett plan shows eight plots, integral garages, front and back terraces and a full-height third storey. The marketing illustrations are renderings."
+    }
+  ],
+  "issues": [
+    "The upper rail in the centre of the eight-house run falls directly above a loggia. The previous dormer and alternating garage arrangement interrupted the repeated bay spacing. The darker garage colour was retained.",
+    "Foliage and the car obscure the garage foot. The doorway and the side window inside its metal frame follow No. 1. The rear side of the house is unseen."
+  ]
+}

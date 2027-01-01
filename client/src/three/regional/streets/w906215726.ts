@@ -1,8 +1,8 @@
-import type { HomeChange } from '../homeTypes'
+import { bennett, brookner } from '../gildenhoweHouses'
 import type { StreetStudy } from '../streetStudies'
 
 // Gildenhowe at the footway through to Milne Gardens. The west-side row
-// continues south of the crossing in w585442405. Follow its zinc profiles.
+// continues south of the crossing in w585442405. See gildenhoweHouses.
 // Buff brick, folded roof, integral parking and enclosed backs to the park:
 // https://www.onthemarket.com/details/17778159/ (built 2024)
 // https://search.savills.com/je/en/property-detail/gbcarscas260266 (seen Dec 2026)
@@ -13,80 +13,11 @@ import type { StreetStudy } from '../streetStudies'
 // No reliable height fit in the EA 2022 regional composite. Roof pitches,
 // colours, garage positions, balcony bays and garden boundaries are estimates.
 
-const park = {
-  road: 'w585442405',
-  edge: 0,
-  eaves: 6.45,
-  ridge: 9.95,
-  floors: 2,
-  knee: [2.75, 1.1],
-  cover: 'zinc:#8b8680',
-  parapet: 0,
-  wall: 'brick:#c2b7a3',
-  trim: '#746a5c',
-  frame: '#4b433b',
-  gutter: '#655f57',
-  paint: '#59514a',
-  dormerWall: 'zinc:#c2bdb1',
-  dormers: [
-    [0.27, 2.3, 2, 8.94, 2],
-    [0.72, 2.65, 2, 8.94, 2],
-  ],
-  drive: 'full',
-  paving: 'block',
-  garden: 'paved',
-  door: 3.85,
-  porch: 'hood',
-  hood: '#706354',
-  lower: [
-    [0.2, 2.25, 2],
-    [0.758, 2.9, 0],
-  ],
-  upperWindows: [
-    [0.25, 2.55, 2],
-    [0.72, 2.8, 2],
-  ],
-  heads: [2.57, 5.85],
-  tall: [2.43, 2.15],
-  juliet: 'glass:#675845',
-  patches: [[0.448, 1.43, 0.11, 2.49, 'zinc:#655747']],
-  walls: {
-    rear: {
-      lower: [
-        [0.26, 3.65, 3, 2.56, 2.45],
-        [0.75, 3.48, 3, 2.56, 2.45],
-      ],
-      upper: [
-        [0.25, 2.65, 2],
-        [0.72, 2.85, 2],
-      ],
-    },
-    left: {
-      lower: [[0.42, 1.32, 1]],
-      upper: [
-        [0.42, 1.32, 1],
-        [0.74, 1.46, 1],
-      ],
-    },
-    right: {
-      lower: [[0.66, 1.44, 1]],
-      upper: [
-        [0.29, 1.26, 1],
-        [0.66, 1.44, 1],
-      ],
-    },
-  },
-  flatBacks: true,
-} satisfies HomeChange
-
 export default {
   homes: [
-    // The last pair below the crossing, facing the dormers across the street.
+    // The last two loggias before the path to Milne Gardens.
     {
-      type: 'cubeTown',
-      ...park,
-      depth: 11.65,
-      ridgeAt: 4.25,
+      ...bennett,
       fences: [
         ['rail', [0.04, 11.78], [0.04, 15.95], 1.02],
         ['rail', [0.04, 15.95], [3.74, 15.95], 1.02],
@@ -94,20 +25,12 @@ export default {
       ],
       homes: [
         ['w1127507062', 'R'],
-        ['w1127507063', 'L'],
+        ['w1127507063', 'R'],
       ],
     },
-    // The six houses across the path have shallower plans and wider drives.
+    // The six houses across the path have low side wings over the garage.
     {
-      type: 'cubeTown',
-      ...park,
-      depth: 10.88,
-      ridgeAt: 5.44,
-      wall: 'brick:#c7bba4',
-      cover: 'zinc:#928b81',
-      band: 'brick:#b1a58f',
-      bandHigh: 0.16,
-      bandAt: [3.06],
+      ...brookner,
       fences: [
         ['rail', [0.04, 10.95], [0.04, 14.85], 1.04],
         ['rail', [0.04, 14.85], [3.56, 14.85], 1.04],
@@ -115,11 +38,11 @@ export default {
       ],
       homes: [
         ['w1127507050', 'R'],
-        ['w1127507051', 'L'],
+        ['w1127507051', 'R'],
         ['w1127507052', 'R'],
-        ['w1127507053', 'L'],
+        ['w1127507053', 'R'],
         ['w1127507054', 'R'],
-        ['w1127507055', 'L'],
+        ['w1127507055', 'R'],
       ],
     },
     // First detached villa to the east of the corner building.
