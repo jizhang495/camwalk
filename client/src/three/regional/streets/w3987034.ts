@@ -80,31 +80,46 @@ export default {
         ],
       },
     ],
+    // Bradmore Court, Palmers Walk. Three rows of white-framed lights above
+    // closely spaced dark header courses. Rear openings remain estimates.
+    // https://www.geograph.org.uk/photo/8389316 (21 August 2026)
     [
       'w134555064',
       'councilFlats',
       {
-        front: 4,
-        eaves: 8.7,
-        ridge: 10.6,
+        front: 5,
+        floors: 3,
+        eaves: 7.915,
+        ridge: 10.667,
         paths: false,
-        wall: 'brick:#b17c59',
-        cover: 'slate:#5b5e61',
-        frame: '#f4efe3',
+        wall: 'painted:#c6b795',
+        cover: 'slate:#656664',
+        frame: '#e4e2d9',
+        trim: '#efece4',
+        gutter: '#d2d1ca',
         roof: 'hip',
         glazing: 'top',
         usual: ['w'],
         walls: {
-          4: ['wwWgwWww', 'wwWDwWww'],
+          4: ['wwWgwWww', 'wwWgwWww', 'wwWDwWww'],
           3: ['n.'],
-          5: ['WwwnwwWwwnW', 'WwwdwwWwwdW'],
+          5: ['.'],
           6: ['wwn'],
           0: ['wnwwnww'],
-          1: ['wnwwnw', 'wdwwnw'],
+          1: ['wnwwnw', 'wnwwnw', 'wdwwnw'],
         },
+        overhang: 0.251,
         bands: [
-          [2.84, 0.14, 'gault:#d0ba93'],
-          [5.76, 0.1, 'gault:#d0ba93'],
+          [0.752, 0.076, 'brick:#58524c'],
+          [1.383, 0.076, 'brick:#58524c'],
+          [2.135, 0.079, 'brick:#58524c'],
+          [2.237, 0.136, 'portland:#a49b8e'],
+        ],
+        // The 2022 EA TL4555 composite puts the two ridges at 18.64 and
+        // 18.78 above the game datum, at right angles over the two arms.
+        bars: [
+          { at: [0, 32.26, 0, 9.481], ridges: 'along', ridgeAt: 4.742 },
+          { at: [-0.259, 9.699, 0, 31.538], ridges: 'across', ridgeAt: 5.111, ridge: 10.806 },
         ],
       },
     ],
