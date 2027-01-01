@@ -1,0 +1,38 @@
+{
+  "references": [
+    {
+      "url": "https://www.cambridgemechatronics.com/en/contact/locations/",
+      "description": "Cambridge Mechatronics lists Building 306 as its Cambridge office."
+    },
+    {
+      "url": "https://assets.savills.com/properties/GB0405L301739/eb5a0dccde5e3b285148ad53cde3ceb1-306-cambridge-science-park.pdf#page=1",
+      "description": "Savills, Building 306, 27 May 2025. The photographs and plans document fitted offices, a shared breakout space and covered cycle parking."
+    },
+    {
+      "url": "https://assets.savills.com/properties/GB0405L301739/eb5a0dccde5e3b285148ad53cde3ceb1-306-cambridge-science-park.pdf#page=2",
+      "description": "Savills, PDF p. 2. The fitted office shows workstations, dark chairs, pale screen partitions, recessed lighting and carpet tiles."
+    },
+    {
+      "url": "https://assets.savills.com/properties/GB0405L301739/eb5a0dccde5e3b285148ad53cde3ceb1-306-cambridge-science-park.pdf#page=4",
+      "description": "Savills, PDF p. 4. The ground floor plan shows the projected entrance and adjoining bay beside the inner drive."
+    },
+    {
+      "url": "https://assets.savills.com/properties/GB0405L301739/eb5a0dccde5e3b285148ad53cde3ceb1-306-cambridge-science-park.pdf#page=5",
+      "description": "Savills, PDF p. 5. The first floor plan gives the relative sizes of the office wings."
+    },
+    {
+      "url": "https://docs.planning.org.uk/20260527/179/TFA7VHDX0BI00/ji4eew91bm4okdla.pdf#page=29",
+      "description": "Ramboll, Cambridge Science Park planning submission, May 2026, PDF p. 29. The existing building schedule confirms two storeys. The area in the schedule differs from the mapped outline and is not used to scale the walls."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The Savills plan and Environment Agency TL4560 samples both show an extra flat-roofed bay on the inner court. A local collision outline encloses the private bay between the older wings, clear of w53019234. The door recess, fin spacing and roof junctions are estimated.",
+    "The fitted upper office, seating and closed reception are representative. Desk positions, the exact room shown in the photograph and floor heights are uncertain. The tenant name is omitted from the facade."
+  ]
+}
