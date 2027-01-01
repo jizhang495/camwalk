@@ -27,7 +27,7 @@ const datum = 0.5
 const union: BuildingDetail = {
   id: 'w132297255',
   name: 'Cambridge Union',
-  aliases: ['Cambridge Union Society', 'The Cambridge Union', 'Union Society'],
+  aliases: ['Cambridge Union Society', 'The Cambridge Union', 'Union Society', 'The Orator'],
   view: [118, -495.1, 130.6, -505.2, 6],
   mass(k, site) {
     const foot = (a: Vec2, b: Vec2) =>

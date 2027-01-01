@@ -1,10 +1,22 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "frontages": [
     {
       "name": "The Cambridge Union",
       "address": "9a Bridge Street, Cambridge CB2 1UB",
       "source": "https://historicengland.org.uk/listing/the-list/list-entry/1331810",
       "windows": "The garden front follows The wub’s frontal view of 19 March 2016, ExecElect’s of 22 August 2015, Cmglee’s panorama and Hugh Venables’ view of 10 May 2025. John Sutton’s views of 11 June 2021 show Round Church Street with its six bays, two dormers and the new entrance, and his view of 1 September 2021 from Park Street shows the chamber, the back and the plate over its doors. A site photograph published by Construction Management during the works shows the corner bay with its open loggia. https://commons.wikimedia.org/wiki/File:Cambridge_Union_building.jpg https://commons.wikimedia.org/wiki/File:The_Cambridge_Union_Building.jpg https://commons.wikimedia.org/wiki/File:Cambridge_Union_Society.jpg https://commons.wikimedia.org/wiki/File:The_Orator_garden_-_geograph.org.uk_-_8164116.jpg https://www.geograph.org.uk/photo/6864783 https://www.geograph.org.uk/photo/6864775 https://www.geograph.org.uk/photo/6950195 https://constructionmanagement.co.uk/morgan-sindall-takes-stage-cambridge/"
+    },
+    {
+      "name": "The Orator",
+      "address": "Round Church Street, Cambridge CB5 8AD",
+      "source": "https://cus.org/the-orator",
+      "windows": "The triple windows looking onto Round Church Street lead to a projecting end bay beneath the loggia. The entrance glazing returns towards the adjacent Ramanujan House."
     }
   ],
   "issues": [
@@ -12,7 +24,49 @@
     "Heights are scaled from photographs on the ridges of the survey and may be 0.3 m out. The survey is older than the bay and the link of 2021, so their heights of about 9 and 11 m are estimates from photographs.",
     "The south-east side, the windows of the houses towards Park Street, the stacks behind the front and the inner roofs are partly estimates. No close photograph of them was found.",
     "The planted beds and paving before the entrance follow the view of 2016. Their exact edges and plants are estimates.",
-    "The words on the plates beside the door, round the carved arms and on the street side of the new entrance are left out, as is the small upper line of the plate at the back. The timber stair, handrails and bicycle racks in the yard behind are not modelled."
+    "The words on the plates beside the door, round the carved arms and on the street side of the new entrance are left out, as is the small upper line of the plate at the back. The timber stair, handrails and bicycle racks in the yard behind are not modelled.",
+    "The bar and garden are open to customers of the real venue. In the game the garden remains accessible. The Union, bar, lift, stair and offices stay closed. The interior is a view from outside.",
+    "The bar arrangement follows the end bay and triple sashes in Richard Fraser’s photographs. Floor height, room length, furniture spacing, finishes and the portions of the stair behind the doors are estimates. The camera at the entrance is fitted to the six bays and two dormers.",
+    "The September 2026 announcement uses a May 2025 photograph. The model retains the pictured pergola, sign and fountain and adds the reported bench backs. The positions of movable chairs, lamps and plants are estimates. The arrangement of any further pergolas is unknown.",
+    "The temporary board and street cabinets visible in CAMRA’s 2021 view are omitted. The mapped carriageway on Round Church Street encroaches on the pavement. The model leaves the approach free."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-25",
+  "references": [
+    {
+      "url": "https://cus.org/the-orator",
+      "description": "The Cambridge Union confirms the Orator Brasserie and Bar and its public beer garden with festive lighting. The website mentions both the yellow door and dining beyond the Round Church."
+    },
+    {
+      "url": "https://camra.org.uk/pubs/orator-cambridge-194381",
+      "description": "CAMRA’s exterior, published 22 June 2021, shows the limestone fins, arms, dark entrance doors and stair. Its listing explains the approach from Round Church Street via a stair or lift."
+    },
+    {
+      "url": "https://www.bbcarchitects.co.uk/project/cambridge-union-society/",
+      "description": "Architects bb+c describe the changes in 2018–21, including restoration of the Round Church Street wall, new entrances and the bar."
+    },
+    {
+      "url": "https://www.bbcarchitects.co.uk/wp-content/uploads/2023/12/Richard-Fraser-Photography-1073-copy.jpg",
+      "photographer": "Richard Fraser",
+      "description": "The upper landing and display case face the tall glass and limestone link. A red carpet, glass guards, timber rail and lift door are visible."
+    },
+    {
+      "url": "https://www.bbcarchitects.co.uk/wp-content/uploads/2023/12/Richard-Fraser-Photography-1176-copy.jpg",
+      "photographer": "Richard Fraser",
+      "description": "The bar faces the tall triple sashes, with sage panels, lamps, oak chairs, a tan banquette and tables in the bay under the loggia. The counter is bright yellow with a metal top."
+    },
+    {
+      "url": "https://www.bbcarchitects.co.uk/wp-content/uploads/2023/12/795_CUS_211123_Image009-copy-1.jpg",
+      "description": "Before-and-after pair from bb+c. The glazed projection overlooks the dark entrance frame and carved stone pier with the stair visible inside."
+    },
+    {
+      "url": "https://www.bbcarchitects.co.uk/wp-content/uploads/2023/12/795_CUS_211123_Image010-785x442-1-copy-1-scaled.jpg",
+      "description": "The paired photographs published by bb+c show the restored street windows, two dormers and the glazed oriel beneath an open loggia at the churchyard end."
+    },
+    {
+      "url": "https://cambsedition.co.uk/food-drink/cambridge-food-news-september26/",
+      "photographer": "Bartlomiej Fajer",
+      "description": "Bartlomiej Fajer’s photograph shows the hanging timber board, lamps, potted foliage, slatted tables and wicker chairs. EXIF dates the photograph to 14 May 2025. The accompanying article announced benches with backs and new pergolas for September 2026.",
+      "date": "2025-05-14"
+    }
+  ]
 }

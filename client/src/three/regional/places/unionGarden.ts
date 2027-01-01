@@ -1,5 +1,6 @@
 import type { Vec2 } from '../../../geo'
 import type { Kit } from '../../kit'
+import { foliage, leafyShrub } from '../../plants'
 import { yawOf } from '../../streetPlan'
 import { festoon } from '../festoon'
 import { parked, stand } from '../parkerFurniture'
@@ -72,7 +73,8 @@ const edging = (k: Kit, line: Vec2[]) =>
 
 function chair(k: Kit) {
   k.box(0, 0.2, 0, 0.6, 0.4, 0.58, wicker)
-  k.box(0, 0.43, 0.02, 0.5, 0.08, 0.5, '#4c4f54')
+  k.box(0, 0.43, 0.02, 0.5, 0.08, 0.5, '#77746f')
+  k.box(0, 0.648, -0.151, 0.427, 0.341, 0.132, '#9b968d', -0.167)
   k.box(0, 0.64, -0.26, 0.6, 0.56, 0.1, wicker, -0.12)
   for (const s of [-1, 1]) k.box(s * 0.27, 0.48, 0.02, 0.1, 0.3, 0.56, wicker)
 }
@@ -89,6 +91,9 @@ function bench(k: Kit) {
   for (let i = 0; i < 5; i++) k.box(0, 0.72, (i - 2) * 0.145, 1.75, 0.04, 0.135, wood)
   for (const s of [-1, 1]) {
     for (const o of [0, 0.145]) k.box(0, 0.44, s * (0.6 + o), 1.75, 0.04, 0.135, wood)
+    // Backrests reported for the September 2026 refit. Exact profiles estimated.
+    for (const y of [0.714, 0.841]) k.box(0, y, s * 0.72, 1.75, 0.105, 0.042, wood)
+    for (const x of [-0.638, 0.638]) k.box(x, 0.589, s * 0.668, 0.057, 0.615, 0.053, black)
     k.box(s * 0.62, 0.4, 0, 0.05, 0.1, 1.45, wood)
     for (const t of [-1, 1]) k.box(s * 0.62, 0.35, t * 0.42, 0.05, 0.86, 0.1, wood, t * 0.5)
   }
@@ -114,6 +119,30 @@ function vase(k: Kit) {
   k.cyl(0, 0.99, 0, 0.3, 0.12, 0.24, urn, 16)
   k.cyl(0, 1.13, 0, 0.36, 0.31, 0.06, urn, 16)
 }
+/** Planks behind the dark lettering of the large hanging board. */
+function boarding(k: Kit, y: number, r: number) {
+  const plank = (2 * r) / 12,
+    half = (h: number) => Math.sqrt(r * r - h * h)
+  for (let j = 0; j < 12; j++) {
+    const b = -r + plank * j + 0.0015,
+      t = b + plank - 0.003
+    const ink = 'weatheredOak:' + ['#a67243', '#b17e4e', '#ac7546', '#af7b49'][(j * 3 + Math.floor(j / 3)) % 4]
+    const a = half(b),
+      c = half(t),
+      z = 0.0245
+    k.tri([-a, y + b, z], [a, y + b, z], [c, y + t, z], ink, [
+      [b, -a],
+      [b, a],
+      [t, c],
+    ])
+    k.tri([-a, y + b, z], [c, y + t, z], [-c, y + t, z], ink, [
+      [b, -a],
+      [t, c],
+      [t, -c],
+    ])
+  }
+}
+
 /** Round board in oiled wood with a black rim. Words from the photograph of 10 May 2025. */
 function disc(k: Kit, y: number, r: number, words: [string, number, number, number][], arrow = false) {
   k.cyl(0, y, 0, r, r, 0.03, black, 28, Math.PI / 2)
@@ -121,11 +150,12 @@ function disc(k: Kit, y: number, r: number, words: [string, number, number, numb
     k.at(0, 0, 0, s > 0 ? 0 : Math.PI, () => {
       k.cyl(0, y, 0.017, r - 0.03, r - 0.03, 0.012, oak, 28, Math.PI / 2)
       if (s < 0) return
+      if (!arrow) boarding(k, y, r - 0.033)
       for (const [text, x, dy, high] of words)
-        k.sign(x, y + dy, 0.026, text.length * high * 0.62, high * 1.15, text, '#b98c55', navy, 0, {
+        k.sign(x, y + dy, 0.028, text.length * high * 0.62, high * 1.15, text, 'transparent', navy, 0, {
           border: false,
           height: 0.86,
-          font: 'Georgia, serif',
+          font: text === 'Garden' ? 'Segoe Script, cursive' : 'Georgia, serif',
           pixelsPerMetre: 340,
         })
       if (arrow) {
@@ -171,7 +201,9 @@ function shelter(k: Kit) {
       for (const t of [-1, 1])
         for (const p of [-0.45, 0.45]) {
           k.box(x + p, 0.45, t * 0.68, 0.44, 0.03, 0.42, oak)
-          for (let i = 0; i < 3; i++) k.box(x + p, 0.64 + i * 0.11, t * 0.89, 0.42, 0.07, 0.025, oak)
+          k.box(x + p, 0.903, t * 0.89, 0.435, 0.048, 0.033, black)
+          for (let i = 0; i < 6; i++)
+            k.box(x + p + (i - 2.5) * 0.063, 0.742, t * 0.89, 0.051, 0.274, 0.025, oak)
           for (const [m, o] of [
             [-0.2, 0.5],
             [0.2, 0.5],
@@ -181,10 +213,22 @@ function shelter(k: Kit) {
             k.box(x + p + m, o > 0.6 ? 0.45 : 0.22, t * o, 0.03, o > 0.6 ? 0.92 : 0.46, 0.03, black)
         }
     }
+    // Metal hanging straps and the short front run of lamps are visible
+    // in Bartlomiej Fajer's photograph for Cambridge Edition (September 2026).
+    k.at(-long / 2 - 0.062, 0, 0.2, -Math.PI / 2, () => {
+      for (const x of [-0.309, 0.309]) k.box(x, 2.393, 0, 0.019, 0.241, 0.023, black)
+      const run = (x: number) => 2.482 - 0.129 * (1 - (x / 1.65) ** 2)
+      for (let i = 0; i < 9; i++) {
+        const x = -1.65 + i * 0.3667
+        k.rod(x, run(x), 0.067, x + 0.3667, run(x + 0.3667), 0.067, 0.006, black, 4)
+        k.cyl(x, run(x) - 0.035, 0.067, 0.021, 0.02, 0.065, black, 5)
+        k.ball(x, run(x) - 0.091, 0.067, 0.033, 0.039, 0.033, 'light:#fff0c8')
+      }
+    })
     // The round board hangs in the front towards the church.
     k.at(-long / 2 - 0.06, 0, 0.2, -Math.PI / 2, () =>
       disc(k, 1.72, 0.66, [
-        ['the', -0.28, 0.3, 0.13],
+        ['The', -0.28, 0.3, 0.13],
         ['Orator', 0, 0.1, 0.27],
         ['Garden', 0.18, -0.16, 0.17],
       ])
@@ -275,7 +319,20 @@ function* paint(k: Kit) {
   yield
   for (const [i, [x, z, size]] of shrubs.entries())
     shrub(k, x, z, size, ['#4d6b3c', '#7d9148', '#58773f', '#45613a'][i % 4])
-  for (let i = 0; i < 5; i++) shrub(k, ...walk(1.7 + i * 0.55, 2.0 + i * 0.75), 0.32 + (i % 2) * 0.1, '#9aae54')
+  // Keep the walk clear. The taller foliage in front of each corner
+  // post is in tubs, distinct from the bedding beside the urns.
+  for (const p of [posts[0], posts[3]])
+    stand(k, p, walkYaw, () => {
+      k.cyl(0.134, 0.157, 0, 0.228, 0.184, 0.315, 'matte:#555948', 10)
+      for (const s of [-1, 1]) {
+        k.rod(0.134, 0.283, 0, 0.134 + s * 0.176, 1.28, 0.157 * s, 0.009, '#708045', 5)
+        leafyShrub(k, [0.134 + 0.121 * s, 0.256, 0.104 * s], 0.389, 1.013 + 0.139 * s, foliage('#708c43'), {
+          sides: 5,
+          cards: 16,
+          seed: s + 91,
+        })
+      }
+    })
   yield
   // The yard
   tiled(k, yard, 0.012, 'asphalt:#8f9091')

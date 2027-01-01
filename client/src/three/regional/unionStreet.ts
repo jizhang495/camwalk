@@ -1,5 +1,6 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
+import { orator } from './oratorRooms'
 import { cutCorner, dormer, squinch, squinchLevels, type Foot } from './unionGarden'
 import { end, endLength, loggia, place, street, streetLength, wing } from './unionPlan'
 import {
@@ -58,6 +59,7 @@ export function streetFront(k: Kit, foot: Foot) {
     w = streetLength,
     base = foot(a, b)
   on(k, a, b, () => {
+    orator(k, bays)
     const tall = bays.map(
         (x): Lights => ({
           x,
@@ -70,6 +72,7 @@ export function streetFront(k: Kit, foot: Foot) {
           head: 0.16,
           tint: fresh,
           rail: 0.68,
+          clear: true,
         })
       ),
       cellar = bays.flatMap((x) =>
@@ -155,7 +158,12 @@ export function churchEnd(k: Kit, foot: Foot) {
       round: Arch = { x: 9.6, half: 0.85, foot: 6.0, spring: 8.1, rise: 0.85 },
       slit = rect(9.76, 10.04, 11.5, 12.6),
       low: Lights = { x: 8.6, low: 1.0, high: 4.0, w: 0.78, gap: 0.24, tint: sooty, rail: 0.64, column: true },
-      holes = [hole(archLine(round, 0.05)), slit, lightHole(low)]
+      holes = [
+        hole(archLine(round, 0.05)),
+        slit,
+        lightHole(low),
+        rect(bay.l + 0.04, bay.r - 0.04, 0.942, 4.132),
+      ]
     face(k, ring, holes, red)
     bands(
       k,
@@ -254,7 +262,9 @@ export function churchEnd(k: Kit, foot: Foot) {
       )
     })
     belt(k, bay, 0.62, 0.16, 0.1, stone)
-    stage(k, bay, [0.72, 4.5], [1.0, 4.05], [0.86, 0.78], sooty, { n: 2, rail: 0.64 })
+    stage(k, bay, [0.72, 4.5], [1.0, 4.05], [0.86, 0.78], sooty, { n: 2, rail: 0.64, clear: true })
+    lid(k, cantedLine(bay), 0.996, white)
+    lid(k, cantedLine(bay), 4.054, white, true)
     belt(k, bay, 4.42, 0.13, 0.13, worn)
     apron(k, bay, 4.55, 5.5)
     belt(k, bay, 5.44, 0.14, 0.12, stone)

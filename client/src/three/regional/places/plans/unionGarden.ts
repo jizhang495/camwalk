@@ -10,6 +10,9 @@ import type { PlacePlan } from '../../places'
 //     lawns, rope-top edging, gravel along the church and the path along the front
 //   https://www.geograph.org.uk/photo/4421164, tiles of the path and the wall of the hostel
 //   https://www.geograph.org.uk/photo/6950195 and 7865646 (1 September 2021 and 28 July 2023), the yard
+//   https://cambsedition.co.uk/food-drink/cambridge-food-news-september26/
+//     Bartlomiej Fajer, 14 May 2025, the sign, lights and pots. The accompanying
+//     report describes bench backs added in the subsequent garden refit.
 // Distances are scaled from the two gables. The chairs were moved about, so their places are estimates.
 
 /** Metres along the path from its bend towards the door, then to its right. */
@@ -128,7 +131,7 @@ export default {
     box('far-pole', farPole, 0, 0.12, 0.12, 3.6),
     ...urns.map((p, i) => box('urn-' + i, p, walkYaw, 0.6, 0.6, 1.2)),
     ...sets.map(({ at, yaw }, i) => box('set-' + i, at, yaw, 2.5, 2, 0.95)),
-    ...picnic.map(({ at, yaw }, i) => box('picnic-' + i, at, yaw, 1.8, 1.5, 0.75)),
+    ...picnic.map(({ at, yaw }, i) => box('picnic-' + i, at, yaw, 1.8, 1.5, 0.9)),
     ...shrubs.map(([x, z, size], i) => box('shrub-' + i, [x, z], 0, size * 0.8, size * 0.8, size * 0.9)),
     ...cars.map(({ at, yaw }, i) => box('car-' + i, at, yaw, 4.3, 1.8, 1.45)),
   ],
