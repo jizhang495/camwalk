@@ -5,6 +5,7 @@ import { foundationLevel } from '../foundations'
 import { terrain, type Kit } from '../kit'
 import { yawOf } from '../streetPlan'
 import { walkHeight } from '../walkHeight'
+import { beanTheory } from './beanTheory'
 import { bend, flatsRing, forecourt, grey, lobby, red, tables } from './millCornerPlan'
 import {
   boxWindow,
@@ -476,42 +477,17 @@ function groundFloor(k: Kit, site: Feature) {
     }
 }
 
-/** What shows behind the clear glass: a plain cafe without a name, and the stair to the flats. */
+/** The cafe and the separate stair hall seen behind the closed glazing. */
 function rooms(k: Kit) {
   const wall = (a: Vec2, b: Vec2, tint: string) =>
     k.at((a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2, yawOf(a, b), () =>
       k.box(0, 1.48, -0.05, Math.hypot(b[0] - a[0], b[1] - a[1]) + 0.06, 2.9, 0.08, tint)
     )
   const back: Vec2[] = [red(1.45, 2.55), red(1.45, 5), grey(-3.2, 5.9), grey(-0.2, 5.9)]
-  wall(back[1], back[0], '#8d857a')
-  wall(back[2], back[1], '#6f675d')
-  wall(back[3], back[2], '#8d857a')
-  // Counter with a dark top, shelves behind it and three lamps over it.
-  block(k, red, [3.2, 5.6], [3.6, 4.2], [0.03, 1.02], 'matte:#8d6f52')
-  block(k, red, [3.12, 5.68], [3.54, 4.26], [1.02, 1.07], '#38352f')
-  for (const y of [1.5, 1.9, 2.3]) block(k, red, [2.4, 4.4], [4.95, 5.2], [y, y + 0.04], 'matte:#8d6f52')
-  for (const u of [3.5, 4.4, 5.3]) {
-    const [x, z] = red(u, 3.9)
-    k.rod(x, 2.9, z, x, 2.15, z, 0.01, dark, 5)
-    k.cyl(x, 2.07, z, 0.05, 0.15, 0.17, dark, 10)
-    k.cyl(x, 1.98, z, 0.1, 0.1, 0.02, '!#ffe2b0', 10)
-  }
-  for (const [x, z] of [
-    red(2.3, 1.5),
-    red(4.9, 1.5),
-    grey(-5, 2),
-    grey(-3.2, 1.6),
-    grey(-1.4, 2.2),
-    grey(-2.6, 4),
-  ]) {
-    k.box(x, 0.74, z, 0.62, 0.04, 0.62, 'matte:#a5855f')
-    k.cyl(x, 0.38, z, 0.03, 0.03, 0.7, dark, 6)
-    for (const s of [-1, 1]) {
-      k.box(x + s * 0.55, 0.45, z, 0.36, 0.04, 0.36, 'matte:#8d6f52')
-      k.box(x + s * 0.72, 0.66, z, 0.03, 0.4, 0.34, 'matte:#8d6f52')
-      k.cyl(x + s * 0.55, 0.23, z, 0.03, 0.14, 0.42, dark, 6)
-    }
-  }
+  wall(back[1], back[0], '#b6ab9b')
+  wall(back[2], back[1], '#d8d3c5')
+  wall(back[3], back[2], '#223141')
+  beanTheory(k)
   // Stair hall: white walls, dark treads and a round mirror.
   const hall = '#b5b0a7'
   wall(red(1.3, 2.5), red(1.3, 6.4), hall)
@@ -539,6 +515,9 @@ function pavement(k: Kit, site: Feature) {
   for (const { at, yaw } of tables)
     k.at(at[0], walkHeight(...at) - level, at[1], yaw, () => {
       k.cyl(0, 0.72, 0, 0.29, 0.29, 0.03, 'metal:#c3c6c7', 16)
+      // Small tent cards on the tables, visible on 26 May 2023.
+      k.box(0, 0.819, -0.097, 0.137, 0.164, 0.021, '#f0ebdd', -0.108)
+      k.box(0, 0.746, -0.097, 0.163, 0.021, 0.068, dark)
       k.cyl(0, 0.37, 0, 0.025, 0.025, 0.7, dark, 6)
       k.cyl(0, 0.02, 0, 0.05, 0.2, 0.035, dark, 10)
       for (const s of [-1, 1]) {
