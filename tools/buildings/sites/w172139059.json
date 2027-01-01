@@ -1,0 +1,47 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb2-8qe.html",
+      "description": "Rightmove, CB2 8QE. The sale of 242 Hills Road is dated 29 May 2020. The date of the photograph is not given."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/dir/property-photo/cddbf0da4/71490598/cddbf0da4c48b5ba289014b71731e258_max_296x197.jpg",
+      "description": "Rightmove public image. Garden side with two low gables, light render, broad roof and mature trees."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/dir/property-photo/7e37fda07/134855810/7e37fda07e912a088d4edd853d7dbfd6_max_296x197.jpg",
+      "description": "The adjacent house at No. 244. The tall pine is immediately beyond the fence on the north side."
+    },
+    {
+      "url": "https://planindex.co.uk/planning-applications/cambridge/26-0361-ttpo",
+      "description": "2026 tree application identifying the Austrian pine T9 overhanging the roof at 244 Hills Road. The proposal was refused."
+    },
+    {
+      "url": "https://planindex.co.uk/planning-applications/cambridge/26-1014-ttpo",
+      "description": "Subsequent 2026 application for work on the southern crown of the same Austrian pine."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency, 2022 composite 1 m surface and terrain models, tile TL4555. A roof around 8.5 m high steps down behind the house. The two ends of the garden projection are roughly 3 m high."
+    }
+  ],
+  "issues": [
+    "The previous rear had two full brick storeys to the garden edge. Preserve the right-hand door and the grouped windows on the street while bringing the rear down to the height of the photographed bays.",
+    "The front openings, path to the door, side chimney and roof junctions are estimates. A photograph from Hills Road would clarify the street elevation.",
+    "The estimated pine follows the tall crown in Environment Agency surface data for TL4555. Its trunk lines up with the boundary in the neighbouring photograph. Current pruning is uncertain.",
+    "Keep the house and garden private."
+  ],
+  "frontages": [
+    {
+      "name": "Hills Road · garden elevation",
+      "source": "https://media.rightmove.co.uk/dir/property-photo/cddbf0da4/71490598/cddbf0da4c48b5ba289014b71731e258_max_296x197.jpg",
+      "windows": "Two glazed bays have separate low gabled roofs beneath the lighter upper wall. The nearer wing has the broader group of panes."
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Hills Road · timbered gable and stone arch",
+      "source": "https://www.rightmove.co.uk/house-prices/cb2-8qe.html",
+      "windows": "The wider southern bay is left of a dark recessed door. The narrower northern bay sits below a tall framed gable. A small first-floor casement lines up over the arch."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb2-8qe.html",
+      "description": "Rightmove, CB2 8QE. The index shows a sale at 244 Hills Road on 31 August 2023. The lead photograph has no separate exposure date."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/dir/property-photo/7e37fda07/134855810/7e37fda07e912a088d4edd853d7dbfd6_max_296x197.jpg",
+      "description": "Raised oblique lead image. Red brick below render, arched entrance and a framed outer gable. The division of the casements, chimney, low hedges and tall pine are visible."
+    },
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/xfnrP-ePUKEGHkydjjNIuLF7Xu4/Brochure/%5B0%5D/pDY7TlY-4UWLsH2sI_G1vw.pdf#page=1",
+      "description": "Redmayne Arnold and Harris, 244 Hills Road. The agent explicitly dates the brochure photographs to September 2018. They show the front arch, black door, two bays and clipped entrance hedges. The description identifies two driveway entrances."
+    },
+    {
+      "url": "https://plota.co.uk/application/133792",
+      "description": "Cambridge 26/00822/S73, changes to the roof and windows of the rear extensions permitted under 25/00500/HFUL. These records do not confirm the work was built."
+    },
+    {
+      "url": "https://planindex.co.uk/planning-applications/cambridge/26-0361-ttpo",
+      "description": "Cambridge 26/0361/TTPO, refused. The application places the neighbouring Austrian pine over the roof of No. 244."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency, 2022 composite 1 m surface and terrain models, tile TL4555. Roof levels change behind the front hip. The neighbouring crown reaches about 25 m above ground."
+    }
+  ],
+  "issues": [
+    "The earlier model had a convincing hipped silhouette but placed a blue door and chimney at the north end. The photographs put the arch in the middle, the chimney to the south and a framed gable to the north.",
+    "The roof steps down at the garden end in Environment Agency 1 m surface data (TL4555). The lower return follows that profile. Later work is unconfirmed.",
+    "The porch depth, spacing of the timber, hedge lines and drive edges are estimates. The tall pine overhangs the roof from the northern side. Its stem and crown are approximated from the photograph and surface data.",
+    "Private home. Keep all openings closed and omit a public stop."
+  ]
+}

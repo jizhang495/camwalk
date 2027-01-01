@@ -1,0 +1,27 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "default",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://planindex.co.uk/planning-applications/cambridge/26-1159-ttpo",
+      "description": "Cambridge 26/1159/TTPO, October 2026. This application concerns the beech at 246 Hills Road and describes a limb above the carriageway, cycleways and path."
+    },
+    {
+      "url": "https://planindex.co.uk/planning-applications/cambridge/21-0119-ttpo",
+      "description": "Earlier works proposed on a beech at the same property in 2021."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency, 2022 composite 1 m surface and terrain models, tile TL4555. A canopy about 17–18 m high reaches the path south of the house."
+    }
+  ],
+  "issues": [
+    "The hip, chimney, dark green door and divided sash group remain in place. Neither the adjacent view nor tree records support a more specific street elevation.",
+    "The stem is estimated inside the garden. The crown extends toward the road, where the application identifies a large limb. The proposed crown reduction is unconfirmed.",
+    "Retain the private entrance. No player destination."
+  ]
+}

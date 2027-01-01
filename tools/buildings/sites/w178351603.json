@@ -1,0 +1,46 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Hills Road · Northern rendered bay",
+      "source": "https://www.rightmove.co.uk/house-prices/cb2-8qe.html",
+      "windows": "An upper gable and grouped front lights are visible beyond the neighbouring house. The remainder is partly hidden by trees."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb2-8qe.html",
+      "description": "Rightmove sales index for Hills Road CB2 8QE. The No. 230 transaction is dated 29 Oct 2024. The photograph is undated."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/dir/property-photo/00da974d8/148294223/00da974d8edf5e112590a0c2de9c400d_max_296x197.jpeg",
+      "description": "Elevated view towards the front of No. 230. A painted gable and the window beneath it rise above two tiers of divided lights. A broad gravel drive leads to two pale garage doors on the left."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m last-return surface and terrain models, TL4555. The main ridge is about 10 m high. A second shared ridge runs towards the fields. A smaller pitched roof stands beside the drive to the south."
+    },
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/xfnrP-ePUKEGHkydjjNIuLF7Xu4/Brochure/%5B0%5D/pJOSBcmyO0SJWMQXo87vWw.pdf",
+      "description": "Redmayne Arnold & Harris particulars for No. 230. The house had a two-storey addition and a double garage in 2000. The description records the side bay and a courtyard."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/14929906/",
+      "description": "Archived Redmayne Arnold & Harris listing for the semi-detached house and garage, corroborating its layout."
+    },
+    {
+      "url": "https://planindex.co.uk/planning-applications/cambridge/26-03910-hful",
+      "description": "Cambridge 26/03910/HFUL, validated 22 October 2026. The application describes three existing storeys at No. 230 and proposes a rear extension and infill to the courtyard. Completion is unconfirmed."
+    }
+  ],
+  "issues": [
+    "The right-hand green door remains. The original hip and flat brown elevation omitted the high gable visible in the photograph and the shared rear ridge recorded by the surface model.",
+    "The neighbouring photograph provides limited evidence. The entrance position, ground-floor details, northern wall and drive are estimates. The application for the adjoining house supplies context only.",
+    "Private residence. Preserve the closed entrance and omit a public destination."
+  ]
+}
