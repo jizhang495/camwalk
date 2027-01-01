@@ -74,10 +74,9 @@ export function tallWindow(k: Kit, { l, r, low, high }: Hole, open = false) {
     h = high - low,
     z = -0.17,
     bar = high - 0.33 * h
-  panel(k, x, (low + bar) / 2, z, w, bar - low, pane, 1, 0.8)
-  panel(k, x, (bar + high) / 2, z, w, high - bar, open ? '#22282b' : pane, 0.9, 0.7)
-  // The pale wall of the hall shows through the glass over dark furniture.
-  panel(k, x, (low + 0.8 + bar) / 2, z + 0.006, w - 0.1, bar - low - 0.8, 'glass:#77705f', 0.85, 1)
+  const clear = 'plateGlass:#a2b3bd'
+  panel(k, x, (low + bar) / 2, z, w, bar - low, clear)
+  if (!open) panel(k, x, (bar + high) / 2, z, w, high - bar, clear)
   for (const s of both) k.box(x + s * (w / 2 - 0.035), y, z + 0.04, 0.07, h, 0.1, steel)
   k.box(x, high - 0.035, z + 0.04, w, 0.07, 0.1, steel)
   k.box(x, low + 0.04, z + 0.04, w, 0.08, 0.1, steel)
@@ -93,7 +92,10 @@ export function tallWindow(k: Kit, { l, r, low, high }: Hole, open = false) {
         const lean = 0.3
         const mid = (d: number): [number, number] => [-d * Math.cos(lean), d * Math.sin(lean)]
         const [my, mz] = mid(tall / 2)
-        k.box(0, my, mz, wide - 0.08, tall - 0.1, 0.012, 'glass:#a9bac0', -lean)
+        // A single sheet in its tilted frame leaves the aperture open below.
+        const a = (wide - 0.08) / 2
+        const point = (u: number, d: number): Point => [u, ...mid(d)]
+        sheet(k, point(-a, tall), point(a, tall), point(a, 0), point(-a, 0), clear)
         for (const d of [0.03, tall - 0.03]) {
           const [py, pz] = mid(d)
           k.box(0, py, pz, wide, 0.06, 0.035, steel, -lean)
