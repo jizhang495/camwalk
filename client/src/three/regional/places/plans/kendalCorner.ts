@@ -86,7 +86,8 @@ export const yard: Yard = {
     { kind: 'palings', line: [turn(4.31, 3.86), turn(7.1, 3.86)], height: 0.92, tint: '#cda976' },
     {
       kind: 'privet',
-      line: [at(13.05, 7.86), at(13.01, 10.34), at(9.81, 9.74)],
+      // Turn inside the back of the pavement at the tightest part of the bend.
+      line: [at(13.05, 7.86), at(13.01, 10.34), at(9.81, 9)],
       height: 1.13,
       depth: 0.56,
       tint: '#668141',
