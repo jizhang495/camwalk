@@ -28,6 +28,16 @@ test('Abbey–Chesterton carries walkers on both sides above two open riverside 
   }
 })
 
+test('The jetty rail stops walkers at river level but leaves the bridge footway clear', () => {
+  const x = 2679.04,
+    z = -1788.55
+  const deck = walkHeight(x, z)
+  const below = walkHeight(x, z, terrainHeight(x, z))
+  assert.ok(deck - below > 2.55)
+  assert.ok(streetClear(x, z, radius, false, deck))
+  assert.ok(!streetClear(x, z, radius, false, below))
+})
+
 const guards = abbeyFloors.flatMap(({ corners: [a, b, c, d], rails }) =>
   [
     [a, d],
@@ -84,6 +94,8 @@ test('The guide stays on the selected level across and below the Chisholm Trail 
     [[2681.5, -1818.8], [2697, -1821.15], false],
     [[2668, -1787.55], [2682.5, -1786.2], false],
     [[2625.6, -1771.9], [2683.2, -1785.9], false],
+    [[2683.2, -1785.9], [2711, -1783.15], false],
+    [[2694.1, -1776.9], [2678.71, -1746.34], false],
   ]
   for (const [a, b, upper] of trips) {
     follow(a, b, upper)

@@ -61,8 +61,10 @@ test('Each street owns a mapped way, uses the flags or pedestrian paving and cle
         const x = p.x + (p.dx * j) / n,
           z = p.z + (p.dz * j) / n
         const msg = way.id + ' ' + p.action + ' at ' + x + ', ' + z
-        assert.ok(streetClear(x, z, 0.44), msg)
+        // Use the floor on which People draws this walker. A towpath
+        // rail below the bridge should only stop someone on the towpath.
         const y = walkHeight(x, z)
+        assert.ok(streetClear(x, z, 0.44, false, y), msg)
         assert.ok(Math.abs(y - previous) < 0.08, msg)
         previous = y
         if (way.tags.highway !== 'pedestrian') {

@@ -948,6 +948,7 @@ const gardenWalks = new Set([
   // The short end turns at the doorways of the Carisbrooke and
   // Farringford flats leave little room between opposite end walls.
   'w1005437474',
+  'w1005437476',
   'w1005437541',
   // The paths between the terraces of Thoday Street and Ross Street.
   'w151748339',
@@ -1007,11 +1008,16 @@ function grid() {
     const { highway, access, foot } = f.tags
     if (!highway || foot === 'no' || access === 'private' || access === 'no' || highway.startsWith('motorway'))
       continue
-    // The 80 cm gate at Ditton Meadows is narrower than one grid cell.
-    if (f.id === 'w1190510314') {
+    // The 80 cm gate at Ditton Meadows and the dogleg between the
+    // maisonettes at Lisa Court are both narrower than a grid cell.
+    if (f.id === 'w1190510314' || f.id === 'w781135434') {
       graph.guide(f.points)
       continue
     }
+    // Keep the lower route along the jetty and round the base of the
+    // Chisholm Trail ramp. Retain the full width for joining paths.
+    if (f.id === 'w1272168382') graph.guide(f.points)
+    if (f.id === 'w508703890') graph.guide(f.points.slice(2, 5))
     // Wellbrook Way. The surveyed footway runs between w486138192 and
     // w1098930166. Its mapped axis is only 24 cm from the first wall,
     // 69 cm from the opposite corner. Follow the middle through the pinch.
