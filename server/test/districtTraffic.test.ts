@@ -265,7 +265,7 @@ test('buses follow riders on Castle Street in both directions and can pass on th
     (id) => region.roads.find((r) => r.id === id)!.points.at(-1)!
   )
   const street = [[north[0], north[1] - 800], north, south, [south[0], south[1] + 800]]
-  for (const path of [street, street.toReversed()]) {
+  for (const path of [street, street.slice().reverse()]) {
     const line = path.flat().map((n) => Math.round(n * 100))
     const { links, advance } = districtTraffic({
       ways: [],
