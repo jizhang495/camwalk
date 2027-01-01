@@ -6,8 +6,9 @@ import type { Vec2 } from '../../geo'
 
 /** Distance along the way, then the kerb and the back of the pavement from the mapped line. */
 export type Edge = [s: number, kerb: number, back: number][]
-/** Between two entries, and in line with the last two beyond the end of the table. */
+/** One entry sets a constant offset. Otherwise interpolate and extend the final segment. */
 const offset = (part: 1 | 2) => (edge: Edge, s: number) => {
+  if (edge.length === 1) return edge[0][part]
   const i = Math.max(
       1,
       edge.findIndex((p, j) => p[0] >= s || j === edge.length - 1)
