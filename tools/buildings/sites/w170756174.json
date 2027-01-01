@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "62 and 64 Hurst Park Avenue",
+      "source": "https://www.rightmove.co.uk/house-prices/details/5a991952-de6e-4f56-bb5f-051fa3ebdae6",
+      "windows": "The two projecting bays have broad white lights below timbered gables. Brick quoins frame the arches of the recessed front doors between them. A dark gate closes the side return at No. 64."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite terrain and last returns, 2022 TL4560. The two wings crest at about 7.4 m, the main hip at 8.1 m. The left rear extension remains two storeys."
+    },
+    {
+      "url": "https://www.cambridge.gov.uk/media/pzxaave0/tree-work-schedule-2571-west-chesterton-cambridge-city-council.pdf#page=34",
+      "description": "Cambridge City Council, arboricultural works schedule 2571, May 2026, sheet 30. Item 425512 records a Midland hawthorn outside Nos. 62 and 64."
+    }
+  ],
+  "issues": [
+    "The sales archive records a 2023 sale but gives no photograph date. A tree partly hides No. 62. Rear details, canopy and the side store are estimates. The model follows the mapped footprint where the 1 m height grid is offset from it. Both houses, gates and side store remain private."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}
