@@ -20,7 +20,10 @@ export default {
       type: 'lowSemi',
       edge: 1,
       fill: true,
-      stretch: [3.691, -4.171, -1.96, 0.6],
+      stretch: [3.691, -4.171],
+      // Leave the strip between the old outline and the measured front
+      // open all the way to the two doorsteps.
+      setBack: 1.96,
       depth: 5.742,
       at: [10.113],
       eaves: 4.614,
