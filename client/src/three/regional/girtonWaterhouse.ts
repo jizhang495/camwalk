@@ -31,6 +31,8 @@ type Pitch = [
 ]
 type Range = {
   eaves: number
+  // Split elevations close at the lower eave, below both roof pitches.
+  cap?: number
   ridge: number
   cover?: string
   wall?: string
@@ -176,7 +178,7 @@ export function ranges(k: Kit, site: Feature, o: Range) {
     if (bays) rangeFace(k, site, f, base, bays, o)
     else quad(k, -f.w / 2, f.w / 2, base, eaves, 0, wall)
   })
-  level(k, site.points, eaves, ridge === eaves ? 'metal:#777274' : cover)
+  level(k, site.points, o.cap ?? eaves, ridge === eaves ? 'metal:#777274' : cover)
   for (const [edge, depth, left, right, stacks = 0, rise = ridge - eaves] of o.roofs) {
     const [x, z] = site.points[edge],
       [u, v] = site.points[(edge + 1) % site.points.length]

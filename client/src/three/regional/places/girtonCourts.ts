@@ -2,11 +2,14 @@ import type { Feature } from '../../../geo'
 import { rigid, type Kit } from '../../kit'
 import { clump, foliage, leafyShrub } from '../../plants'
 import { box, on } from '../churchillCollegeGrids'
+import { ashCourt, ashGym, coveredWalk, swimmingPool } from '../girtonAshCourt'
 import { buff, cloister, cloisterGarden, gardenFront, poolFront } from '../girtonCloister'
-import { chapelRooms, early, hospitalRoof } from '../girtonDormers'
+import { chapelRooms, early, hospitalRoof, woodlandsCorner, woodlandsEave } from '../girtonDormers'
 import { archive } from '../girtonDuke'
 import { russet, tiles } from '../girtonJoinery'
+import { newWing } from '../girtonNewWing'
 import { chair, table } from '../girtonReading'
+import { westRange } from '../girtonSocialHub'
 import { stanley } from '../girtonStanley'
 import { ranges, red } from '../girtonWaterhouse'
 import { pave, pitched, walls } from '../placeParts'
@@ -125,25 +128,14 @@ export default {
   *paint(k) {
     yield* campbellCourt(k)
     yield* cloisterGarden(k)
+    yield* ashCourt(k)
   },
   homes: {
     w155223718: cloister,
 
+    w155223721: westRange,
+
     // Early court. The short ends of Old Wing abut Orchard and Hospital.
-    // Private steps w155223798 meet the middle of edge 7 and w155223782
-    // reaches the third bay of the rear wall (edge 22).
-    w155223721: (k, b) =>
-      ranges(k, b, {
-        eaves: 10.1,
-        ridge: 13.9,
-        bays: { 1: 3, 3: 2, 5: 1, 7: 'wdw', 9: 1, 11: 2, 13: 1, 16: 3, 18: 3, 22: 'wwd' },
-        roofs: [
-          [1, 9.25, 0, 35.7, 3],
-          [7, 6.2, 0, 0, 0, 2.81],
-          [16, 10, -0.03, 0, 0, 3.4],
-          [22, 6, 0, 0, 0, 2.6],
-        ],
-      }),
     w155223722: (k, b) =>
       ranges(k, b, {
         eaves: 7.51,
@@ -198,18 +190,7 @@ export default {
     w155223765: stanley,
 
     // Lower ranges on the service side of the cloister.
-    w155223725: (k, b) =>
-      ranges(k, b, {
-        eaves: 3.8,
-        ridge: 6.4,
-        floors: 1,
-        bays: { 1: 3, 3: 1, 4: 2, 6: 'wdw', 7: 'wwww..' },
-        roofs: [
-          [7, 10.11, 0, 0],
-          [1, 7.6, 0, 0, 0, 2.43],
-          [3, 8, 0, 0, 0, 1.31],
-        ],
-      }),
+    w155223725: swimmingPool,
     w155223728: (k, b) =>
       ranges(k, b, {
         eaves: 5.3,
@@ -280,29 +261,29 @@ export default {
       ranges(k, b, {
         eaves: 10.3,
         ridge: 12.9,
+        cap: woodlandsEave,
+        cover: tiles,
+        wall: russet,
+        side(k, { w }, base, i) {
+          if (i === 20) {
+            quad(k, -w / 2, w / 2, base, woodlandsEave, 0, russet)
+            return true
+          }
+          if (i !== 21) return false
+          woodlandsCorner(k, w, base)
+          return true
+        },
         // The private steps on w155223788 come up to the last bay of edge 17.
-        bays: { 1: 2, 3: 7, 5: 2, 7: 'wwwwd', 9: 2, 13: 2, 15: 4, 17: 'wwwd', 19: 6, 21: 3 },
+        bays: { 1: 2, 3: 7, 5: 2, 7: 'wwwwd', 9: 2, 13: 2, 15: 4, 17: 'wwwd', 19: 6 },
         roofs: [
-          [3, 7.5, 19.63, 26.64, 5],
+          [3, 7.5, 7.87, 26.64, 4],
           [1, 6.1, 0, 0, 0, 2.29],
           [5, 6.1, 0, 0, 0, 2.29],
           [13, 8, 0, 0, 0, 2.21],
           [17, 10.9, 0, 0, 0, 2.47],
         ],
       }),
-    w155223737: (k, b) =>
-      ranges(k, b, {
-        eaves: 9.5,
-        ridge: 12.5,
-        later: true,
-        bays: { 0: 1, 2: 2, 4: 7, 6: 3, 8: 8, 10: 2, 13: 2, 15: '..wwwwwwwwwwwwwww', 17: 2 },
-        roofs: [
-          [15, 8.29, 2.5, 14.42, 4],
-          [2, 6, 0, 0, 0, 2.52],
-          [6, 6, 0, 0, 0, 2.65],
-          [10, 6, 0, 0, 0, 2.52],
-        ],
-      }),
+    w155223737: newWing,
     w155223738: archive,
     w155223740: (k, b) =>
       ranges(k, b, {
@@ -318,8 +299,8 @@ export default {
 
     // Ash Court return, pool and gym. Leave attached walls blank.
     w155223764: service(5.73, 6.22, 0, 3, 7.92, [0], red),
-    w273081503: service(3.2, 4, 1, 7, 4.71, [], red),
-    w274229458: service(3, 3, 3, 17, 2.97, [2, 15], red),
+    w273081503: ashGym,
+    w274229458: coveredWalk,
     w155223745: service(2.76, 3.45, 1, 1, 5.1, [0], 'brick:#925947'),
     w155223746: service(2.53, 2.53, 1, 2, 2.7, [0, 1], 'metal:#807d78'),
     w61568822: service(3.8, 6.1, 0, 6, 9.45, [0, 1, 4], 'brick:#a16651'),

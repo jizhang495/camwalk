@@ -1,0 +1,19 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Girton College, service range behind the Dining Hall",
+      "address": "Girton College, Huntingdon Road, Cambridge CB3 0JG",
+      "source": "https://www.girton.cam.ac.uk/news/cloister-court-plaque",
+      "windows": "The college’s 2026 aerial shows the lower roof forms behind the Dining Hall on the service side of the court. See also the garden elevation of Ash Court from Orchard Drive. https://www.alliesandmorrison.com/projects/ash-court"
+    }
+  ],
+  "issues": [
+    "Assessment only. The existing model distinguishes the projecting wings and retains three short pitched roof sections. Adjoining walls obscure the lower elevations in the available views. No current evidence for changing the doors, room uses or private access."
+  ]
+}

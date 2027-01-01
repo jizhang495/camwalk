@@ -1,0 +1,20 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Girton College, Woodlands Wing",
+      "address": "Girton College, Huntingdon Road, Cambridge CB3 0JG",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0007/P7281929.html",
+      "windows": "The western corner appears at the right edge of the 28 July 2000 view of Chapel Wing. Two levels of windows lead up to a lower tiled eave with white dormers. The wing runs along the other side of the court. The visitor map identifies the adjoining ranges. https://www.girton.cam.ac.uk/sites/default/files/2025-04/Visitor-Map-2025.pdf"
+    }
+  ],
+  "issues": [
+    "Only the corner is visible in this photograph. The 2022 EA survey supports a continuous ridge near 12.9 m and the original two projecting bays. The earlier model used the same full three levels across the entire front. The first bays are adjusted. Remaining openings, roof returns, stacks and the door at w155223788 are retained as earlier estimates.",
+    "The control camera turns towards the junction from the same photographic station. It does not establish details beyond the western end. No student rooms are opened."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "Girton College, west range of Cloister Court",
+      "address": "Girton College, Huntingdon Road, Cambridge CB3 0JG",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0006/P6041096.html",
+      "windows": "Cambridge 2000, 4 June 2000. The two gables rise from different eaves levels. Tall chimneys flank the taller gable and three tall, narrow lights. The upper windows and dormers have white-painted frames. The former car park and planting in this image predate the restored court."
+    },
+    {
+      "name": "Social Hub café and terrace",
+      "source": "https://www.girton.cam.ac.uk/news/cloister-court-plaque",
+      "windows": "On 15 December 2026 the college reported the restored garden and its new Frank Wilkinson Terrace beside the Social Hub. The aerial in this article shows the gables, chimneys and unbroken approach to the café. AccessAble describes a single 84 cm door opening onto the terrace. https://www.accessable.co.uk/girton-college/access-guides/social-hub"
+    },
+    {
+      "name": "Social Hub interior",
+      "source": "https://www.girton.cam.ac.uk/dining-and-socialising",
+      "windows": "The college dates the opening to 2019. Its current undated photograph shows pale round tables, red and grey chairs, indoor plants and a counter clad in narrow timber strips. The furniture supplier describes the refurbishment and planting. https://ewop.co.uk/collections/girton-college-university-of-cambridge/cafe"
+    }
+  ],
+  "issues": [
+    "The earlier single roof and three matching storeys concealed the two different eaves levels. The west range retains the mapped projections and the rear door at w155223782. The 2022 EA composite supports a lower roof beside the terrace, a main ridge near 13.4 m, a short turret near the tower and a flat central return. The dormer roofs above the tall lights follow the later aerial. Window and chimney spacing is approximate.",
+    "The model aligns a closed entry with the end of w155223798. Ground-level window proportions, changes since the 2000 photograph, and exact positions of the counter and tables are estimates. The interior view is diagnostic. The cellar and private rooms are omitted. No new access is implied."
+  ]
+}

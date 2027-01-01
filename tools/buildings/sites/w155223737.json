@@ -1,0 +1,25 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Girton College, New Wing",
+      "address": "Girton College, Huntingdon Road, Cambridge CB3 0JG",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0007/P7281925.html",
+      "windows": "Cambridge 2000, 28 July 2000. The outer lawn face has two visible projecting gables with triple casements flanking a narrow pier. Pairs of smaller windows, pale bands, drainpipes and broad stacks run along the intervening walls. A tree screens the far end."
+    },
+    {
+      "name": "Woodlands Court extensions",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1331334",
+      "windows": "Historic England records the completion of the later ranges by Michael Waterhouse in 1931–32, with paler red brick, stone surrounds, tiled roofs and shallow arched heads. The visitor map distinguishes New Wing from Woodlands Wing. https://www.girton.cam.ac.uk/sites/default/files/2025-04/Visitor-Map-2025.pdf"
+    }
+  ],
+  "issues": [
+    "The earlier model placed shorter roofs over the projections and repeated the same window size throughout. The 2022 EA survey supports a main ridge near 12.5 m with six stack groups and a roughly 19 m tree off the far corner. Eaves, leadwork, ivy extent and the tree-screened third bay are estimated.",
+    "The lawn image shows the outer elevation. Court-side details remain approximate. The New Court project by Gort Scott is a separate proposal. The model adds no speculative construction or public entrance through the private wing. https://gortscott.com/projects/girton-college-cambridge"
+  ]
+}

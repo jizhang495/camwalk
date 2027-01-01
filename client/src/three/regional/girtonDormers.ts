@@ -1,13 +1,90 @@
 import type { Kit } from '../kit'
 import { clump, foliage, leafyShrub } from '../plants'
-import { dormer, oxblood, pointed, rooms, russet, sash, terra, tiles } from './girtonJoinery'
+import { dormer, oxblood, paint, pointed, rooms, russet, sash, terra, tiles } from './girtonJoinery'
 import { pitched, sheet } from './placeParts'
-import { climber, hole, pierced, quad, type Hole } from './wychfieldParts'
+import { climber, glass, hole, pierced, quad, type Hole } from './wychfieldParts'
 
 // The 1873 ranges meet at the corner of Emily Davies Court. Hospital
 // Wing has a darker pitch with broad dormers on each side of the stack.
 // https://www.cambridge2000.com/cambridge2000/html/0007/P7281931.html
 export const hospitalRoof = 'slate:#817c75'
+
+// A short lead-topped dormer. The single pitch runs into the main slope.
+export function shedLight(k: Kit, x: number, eaves: number, w: number, n: number) {
+  k.at(x, eaves, -0.039, 0, () => {
+    const g = hole(0, w - 0.184, 0.229, 1.396, 0.109)
+    pierced(k, [-w / 2, w / 2], [0, 1.748], [g], paint)
+    glass(k, g, -0.105, { frame: paint, lights: n, bars: [0.623, 0.827], bar: 0.053 })
+    k.box(0, 2.129, -1.112, w + 0.229, 0.132, 2.661, 'metal:#756963', 0.261)
+    for (const s of [-1, 1]) {
+      const u = (s * w) / 2
+      sheet(
+        k,
+        [
+          [u, 0, 0],
+          [u, 0, -2.34],
+          [u, 2.363, -2.34],
+          [u, 1.769, 0],
+        ],
+        '#bcbab2'
+      )
+    }
+  })
+}
+
+// Only the short western corner appears at right in the Chapel Wing view.
+// Its ridge continues east at the same height, but the court eaves are
+// lower and its white attic sashes follow the slope. Keep the rear eaves.
+// https://www.cambridge2000.com/cambridge2000/html/0007/P7281929.html
+export const woodlandsEave = 7.816
+export function woodlandsCorner(k: Kit, w: number, base: number) {
+  const b = w / 2 + 0.064,
+    eave = woodlandsEave,
+    ridge = 12.9,
+    forward = 0.163,
+    rear = -7.53,
+    peak = -3.74
+  rooms(k, w, base, eave, 4, false)
+  for (let i = 0; i < 4; i++) shedLight(k, ((i - 1.5) * w) / 4, eave, 1.31, 2)
+  sheet(
+    k,
+    [
+      [-b, eave - 0.201, forward],
+      [b, eave - 0.201, forward],
+      [b, ridge, peak],
+      [-b, ridge, peak],
+    ],
+    tiles
+  )
+  sheet(
+    k,
+    [
+      [b, 10.32, rear],
+      [-b, 10.32, rear],
+      [-b, ridge, peak],
+      [b, ridge, peak],
+    ],
+    tiles
+  )
+  k.box(0, eave - 0.199, forward, w + 0.189, 0.121, 0.159, 'metal:#514740')
+  k.rod(-b, ridge, peak, b, ridge, peak, 0.086, oxblood, 6)
+  for (const x of [-b, b]) {
+    sheet(
+      k,
+      [
+        [x, eave, 0],
+        [x, eave, rear],
+        [x, 10.32, rear],
+        [x, ridge, peak],
+      ],
+      russet
+    )
+  }
+  k.at(0.371, 0, peak, 0, () => {
+    k.box(0, 13.36, 0, 1.094, 2.421, 0.741, russet)
+    for (const y of [14.241, 14.553]) k.box(0, y, 0, 1.238, 0.157, 0.84, oxblood)
+  })
+}
 
 function crossGable(k: Kit, x: number, eaves: number, cover: string) {
   k.at(x, eaves, 0.259, 0, () => {

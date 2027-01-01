@@ -1,13 +1,30 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "frontages": [
     {
       "name": "Girton College Ash Court",
       "address": "Girton College, Huntingdon Road, Cambridge CB3 0JG",
       "source": "https://www.ribaj.com/intelligence/ash-court-girton-college-cambridge/",
       "windows": "The 2013 accommodation wing has three storeys, brick cladding, fixed windows beside louvres to the north-east and shading frames towards the court. Photovoltaics occupy the south-west roof slope. See also https://www.girton.cam.ac.uk/pioneering-history/the-great-scheme"
+    },
+    {
+      "name": "Ash Court stair and kitchen bays",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2014/P31563869e.html",
+      "windows": "Cambridge 2000, 15 March 2014. The round stair has vertical terracotta ribs in offset bands. The projecting flat-roofed kitchens have three shaded lights across their fronts. Tall grey vents interrupt the standing seam roof above the solar panels. A white covered walk leads past the ground floor."
+    },
+    {
+      "name": "Garden elevation and stair tower",
+      "source": "https://www.alliesandmorrison.com/projects/ash-court",
+      "windows": "Nick Guttridge, undated photographs published by Allies and Morrison. The northeast bedroom fronts have deep fixed glazing and side louvres. Slim metal frames run up three storeys. The college confirms the kitchens and rooms are still in use. https://www.girton.cam.ac.uk/accommodation/ash-court"
     }
   ],
   "issues": [
-    "The 10.0–13.3 m range follows the 2022 EA composite. Bay counts, louvre dimensions, panel layout, cross roofs and colours are estimates. The camera faces the Orchard Drive elevation."
+    "The earlier model included louvres, sunshades and roof panels. The update retains those features and adjusts the directions of the openings, the kitchen roofs, fluted stair and spacing of the chimneys. The 2022 EA survey supports eaves near 9.4 m and ridge near 13.3 m. Flue positions, oriel depth and louvre divisions are estimates.",
+    "Keep rooms closed. The colonnade w274229458 runs outside the accommodation. The Orchard Drive photograph has vertical perspective correction and the camera position is approximate."
   ]
 }
