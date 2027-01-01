@@ -1,0 +1,53 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Y House from the public footpath",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2019/P31116076m.html",
+      "windows": "Behind the pines, a white setback and a cedar screen rise over the wide glazed terrace doors. A tall narrow light returns beside the chimney."
+    },
+    {
+      "name": "Raised garden deck and planted roof",
+      "source": "https://cdcstudio.co.uk/projects/y-house/",
+      "windows": "Pale window frames surround the sliding doors below a rendered band. Black frames reach down towards the projecting turquoise fascia."
+    },
+    {
+      "name": "Covered corner facing the south garden",
+      "source": "https://cdcstudio.co.uk/uploads/_1801x1350_crop_center-center_none_ns/cdcstudio-y-house-cambridge-overhang-5.jpg",
+      "windows": "The projecting upper floor shelters a glazed corner, pale brick fin and two full-height casements below the cedar."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/2019/P31116076m.html",
+      "date": "2019-03-11",
+      "description": "Cambridge 2000, P31116076m. The new home on the former garden is distinct from the original house at 83 Gough Way."
+    },
+    {
+      "url": "https://cdcstudio.co.uk/projects/y-house/",
+      "description": "Chadwick Dryer Clarke Studio. Site plan, roof plan, four elevations and Richard Chivers’ photographs establish the stepped volumes, central court, planted roof, separate garage, terrace, pines, sliding doors and hearth. Photographs undated."
+    },
+    {
+      "url": "https://www.woodleycoles.com/projects/y-house/",
+      "description": "Project surveyors describe brick, timber, render and a double-height kitchen and dining area behind the glazed wall."
+    },
+    {
+      "url": "https://cdcstudio.co.uk/uploads/_2250x3000_crop_center-center_none_ns/cdcstudio-y-house-cambridge-living-5.jpg",
+      "description": "Richard Chivers. A high window above the dining area, recessed strip light, grey floor, rounded joinery and a glass niche."
+    },
+    {
+      "url": "https://cdcstudio.co.uk/uploads/_1667x2222_crop_center-center_none_ns/cdcstudio-y-house-cambridge-living-view.jpg",
+      "description": "Richard Chivers. The terrace doors sit below exposed timber joists and face the tall pines."
+    }
+  ],
+  "issues": [
+    "The December 2019 Environment Agency height survey distinguishes the approximately 6.3 m main roof from the detached 2.9 m garage. The driveway gate, rear openings and roof lights are estimates. The six solar modules retained from the street study are unconfirmed.",
+    "The positions of the four central trunks follow the March 2019 photograph. Heights follow the 12–14 m canopy seen in the height survey. Crown widths, end trees and the young tree in the garden are approximate.",
+    "The terrace, dark bed and stepping slabs are private. Closed glazing reveals part of the split-level room. The visible joinery and depth of the interior are estimates."
+  ],
+  "lastVerified": "2027-01-01"
+}
