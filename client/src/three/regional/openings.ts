@@ -1,4 +1,5 @@
 import { yorkMarksRings } from './yorkMarksPlan'
+import { maxwellLevel } from './places/plans/maxwellGrounds'
 import { shellyRings } from './shellyPlan'
 import { laneRings } from './quaysideLanePlan'
 import { pubId, pubRing, southRowId, southRowRing } from './ainsworthModelsPlan'
@@ -621,7 +622,7 @@ if (from && to) {
     const u = w / 2 + 11.9 + along
     return [from[0] + u * x - out * z, from[1] + u * z + out * x]
   }
-  const floor = terrainHeight(...front(0, 0.3))
+  const floor = maxwellLevel
   for (const [l, r, low, high] of [
     [-2.68, 2.68, 3.9, 4.2],
     [-2.68, -2.44, 2.45, 3.9],

@@ -11,6 +11,8 @@ import { economicsFloors } from './economicsPlan'
 import type { Floor } from './placeFloors'
 import { typewriterFloors } from '../typewriterPlan'
 import { abbeyFloors } from './places/plans/abbeyChestertonBridge'
+import { cebStepsFloors } from './places/plans/cebSteps'
+import { maxwellFloors } from './places/plans/maxwellGrounds'
 import { newmarketFloors } from './places/plans/newmarketUnderpass'
 import { mathsBridgeFloors } from './places/plans/mathsBridge'
 import { hillsRoadSoffit } from './places/plans/hillsRoadBridge'
@@ -492,8 +494,7 @@ function makeDeck(roads: Map<string, Feature>, profile: Profile) {
       if (t >= 1 && profile.end !== undefined) y = end ? y + (tail[i] - y) * ((t - 1) / end) : tail[i]
       // Ease the back edge down to the forecourt over the first three
       // metres beyond the pier. A level crossfall left a 30 cm step.
-      if (pier && !i && t > pier)
-        y -= Math.min(1, (t - pier) / 3) * Math.max(0, y - ground(p) - 0.06)
+      if (pier && !i && t > pier) y -= Math.min(1, (t - pier) / 3) * Math.max(0, y - ground(p) - 0.06)
       p[1] = y
       const thin = y - regionalDeckDepth
       // Only the first three bays span the busway. The measured street
@@ -712,6 +713,8 @@ function millSteps(roads: Map<string, Feature>, left: Point, right: Point) {
 
 /** Raised squares, passages, ramps, flights and open walks in the western places and the courts. */
 export const placedFloors = [
+  ...cebStepsFloors,
+  ...maxwellFloors,
   ...newmarketFloors,
   ...rayDolbyFloors,
   ...libraryFloors,
