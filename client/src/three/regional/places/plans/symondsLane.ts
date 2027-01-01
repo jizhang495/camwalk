@@ -193,6 +193,7 @@ const boundary = guards(yard)
 export default {
   homes: ['w179316408'],
   bounds: [-1874, 2437, -1832, 2507],
+  ways: ['w4159762'],
   unraised: ['w4159762'],
   walls: boundary.walls,
   solids: [

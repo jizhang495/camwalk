@@ -7,6 +7,7 @@ import { coat, sheet as bead, type Point } from '../homeFinish'
 import { bar, casement, paintWall, type Hole } from '../homeFronts'
 import type { Place } from '../placePainters'
 import { gravelUV, houseDoor, pave, sheet } from '../placeParts'
+import { roadFinish } from '../roadFinish'
 import { paintYard } from '../yardParts'
 import {
   base,
@@ -529,6 +530,15 @@ function garageRange(k: Kit) {
 
 export default {
   homes: { w179316408: house },
+  // A single unkerbed lane, paved at the junction and changing to
+  // gravel where it runs into the cottage forecourt.
+  ribbon(k, way, index, { point, half }) {
+    const a = point(0, -half, -0.009),
+      b = point(0, half, -0.009),
+      c = point(1, half, -0.009),
+      d = point(1, -half, -0.009)
+    sheet(k, [a, b, c, d], roadFinish(way, false, index))
+  },
   *paint(k) {
     yield* paintYard(k, yard)
     pave(k, drive, 0.015, 'looseGravel:#b59977', gravelUV)
