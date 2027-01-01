@@ -1,4 +1,5 @@
 import type { Kit } from '../kit'
+import { panel } from '../wallPanel'
 
 // The opening is centred on (x, y). z is the face of the backing or
 // reveal, positive Z faces the street. All dimensions are in metres.
@@ -7,6 +8,8 @@ import type { Kit } from '../kit'
 const ivory = '#ede7d8'
 export type SashLights = 1 | 2 | 3 | 4
 
+// A clear pane is for a room with its own fittings behind the sash.
+// The default solid glazing backs ordinary houses.
 export function sashWindow(
   k: Kit,
   x: number,
@@ -15,7 +18,8 @@ export function sashWindow(
   w: number,
   h: number,
   lights: SashLights,
-  paint = ivory
+  paint = ivory,
+  clearGlass?: string
 ) {
   const stile = Math.min(0.053, 0.074 * w, 0.084 * h)
   const inner = w - 2 * stile
@@ -26,7 +30,8 @@ export function sashWindow(
     const face = z + (upper ? 0.039 : 0.017)
     k.box(x + (sign * (w - stile)) / 2, y, z + 0.032, stile, h, 0.072, paint)
     k.box(x, y + (sign * (h - stile)) / 2, z + 0.029, inner, stile, 0.066, paint)
-    k.box(x, level, face - 0.012, inner, height, 0.024, upper ? 'glass:#354153' : 'glass:#2e3643')
+    if (clearGlass) panel(k, x, level, face - 0.004, inner, height, clearGlass)
+    else k.box(x, level, face - 0.012, inner, height, 0.024, upper ? 'glass:#354153' : 'glass:#2e3643')
     for (let i = 1; i < lights; i++)
       k.box(x + (i / lights - 0.5) * inner, level, face + 0.008, 0.023, height, 0.021, paint)
     if (lights >= 3) k.box(x, level, face + 0.012, inner, 0.024, 0.021, paint)
