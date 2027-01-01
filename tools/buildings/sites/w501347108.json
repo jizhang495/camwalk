@@ -6,5 +6,61 @@
     "commons-166072494#regional-second/p095-4x",
     "commons-166072494#regional-second/p095-pass",
     "commons-166072494#regional-second/p095-reverse"
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "No. 5 The Skin Clinic",
+      "address": "11 Eddington Square, Cambridge CB3 1TT",
+      "source": "https://no5theskinclinic.co.uk/location/",
+      "windows": "Reception on the Wileman Way corner. Pale upholstered seating, the oak desk and the display shelf remain visible without exposing the treatment rooms."
+    },
+    {
+      "name": "R3FORM",
+      "address": "8–10 Eddington Square, Cambridge CB3 1TT",
+      "source": "https://r3formstudio.co.uk/eddington",
+      "windows": "The studio occupies the bays north of the clinic. Frosted lower glass screens the front row of reformers below the round arches."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://homes.bidwells.co.uk/properties/eddington-cambridge-cb3-0qz/341190/",
+      "description": "Bidwells, reference 341190. Image 7 gives the four deep openings and full-height glazing on the east wall of Block 2D. The old vinyl window covers predate the current businesses."
+    },
+    {
+      "url": "https://eddington-cambridge.co.uk/news-and-updates/beautician-and-skin-specialist-clinic-to-open-in-eddington",
+      "description": "Eddington Cambridge, 2024. Announcement of No. 5’s move from Mitcham’s Corner."
+    },
+    {
+      "url": "https://no5theskinclinic.co.uk/",
+      "description": "No. 5 The Skin Clinic, reception photograph. The operator identifies the corner by Wileman Way as Unit 11."
+    },
+    {
+      "url": "https://eddington-cambridge.co.uk/news-and-updates/r3form-launches-in-eddington",
+      "description": "Eddington Cambridge, 10 June 2025. R3FORM’s summer launch at Eddington."
+    },
+    {
+      "url": "https://peakpilates.co.uk/peak-pilates-projects/cambridge-studio/",
+      "description": "Peak Pilates, Cambridge studio. The full fit-out has 23 beds. Only the front rows are modelled here."
+    },
+    {
+      "url": "https://www.riba.org/media/dekfrvv5/east_2021_keyworker_groundfloor.jpg?autoorient=true&format=webp",
+      "description": "RIBA East 2021, Stanton Williams. The ground plan shows deep retail units and a south entrance to the court. The completed Wileman Way walk remains open."
+    },
+    {
+      "url": "https://images1.showcase.com/d2/imU0tylANYpAxohG_N5hO86WPJ3fDmg-21zsJ8T0aLs/document.pdf",
+      "description": "Bidwells, Eddington units. Approximate room widths and the clinic’s stepped corner come from the 8–10 and 11 leasing diagrams."
+    }
+  ],
+  "issues": [
+    "Preserve the Wileman Way screen, paved apron and public passage to the courtyard. The 2021 plan also suggests an opening at the north end. Public access there is unconfirmed. Keep that doorway closed.",
+    "The arrangement of lettering, room partitions, front desks and equipment is estimated from current operator photographs. Both frontages are seen through closed doors. The apartments remain private.",
+    "The earlier square elevation had eleven slots and an entrance halfway along. Nine upper groups and two pairs of recessed doors fit Bidwells’ corner view more closely. The exact depth and head height are estimates.",
+    "Three square stone posts with white bands cross the entrance from Wileman Way. The first two meet the paving directly. Treat the matching third as fixed and offset it about a metre east, clear of the walking line on w501347200. The stone type and post heights are estimates."
   ]
 }
