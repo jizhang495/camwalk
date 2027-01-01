@@ -1,0 +1,32 @@
+{
+  "frontages": [
+    {
+      "name": "36 Hurst Park Avenue, site of the former mill",
+      "source": "https://hpehistory.uk/the-mill/",
+      "windows": "The repeat photograph dated 1 May 2020 at the end of the estate history shows a dark timbered gable above a two-storey canted bay. Both rows of white casements have small divided top lights. A pair of upper windows sits over a round brick arch on the left. A lower gable and garage door are set back behind the brick wall, trellis and white-flowered shrub."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "2022 Environment Agency 1 m composite DTM and last-return DSM, TL4560. The main ridge is about 8 m above the garden, with a lower return on the front. A small ridge about 3.9 m high lies back to the right."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/g4015/Public%20reports%20pack%2001st-Sep-2021%2010.00%20Planning.pdf?T=10#page=49",
+      "description": "City planning papers for 1 September 2021, location plan around 24, 26, 32 and 36 on this bend of Hurst Park Avenue."
+    },
+    {
+      "url": "https://www.cambridge.gov.uk/media/pzxaave0/tree-work-schedule-2571-west-chesterton-cambridge-city-council.pdf#page=33",
+      "description": "Cambridge City Council, May 2026, West Chesterton tree consultation 2571, sheets 29, 31 and 66. The recorded species at No. 36 is provisional. The tree at the bend is interpreted as the golden rain tree in the schedule under 34."
+    }
+  ],
+  "issues": [
+    "The source is monochrome. Tints, depths of the bay and garage, parked car and planting are estimates. The arch shares the wall plane behind the canted bay. The mapped jog would set the door two metres farther back. The aerial and exact rear openings remain uncertain. The private house and garage stay shut."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "Dalegarth, north-west block on Hurst Park Avenue",
+      "source": "https://www.onthemarket.com/details/16334713/",
+      "windows": "A broad red brick pier divides the two ranges. Two dark tile-hung floors, pale infill between the paired white frames, larger end windows and a light brick ground storey under the continuous thin roof edge. One small tree on the verge near the join."
+    },
+    {
+      "name": "Beyond the central pier from the Milton Road end",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0004/P4100690.html",
+      "windows": "The dated oblique view of 10 April 2000 confirms the same window groups, three floors and dark fascia reaching the service drive."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "2022 Environment Agency 1 m composite DTM and last-return DSM, TL4555 and TL4560. Ground rises towards the side drive. The roof stays level with the adjoining south-east range and stands about 7.8 m above ground."
+    }
+  ],
+  "issues": [
+    "The property photograph is undated. The lower windows are partly hidden behind the hedge. The less visible outer wall follows the opposite end. Exact glazing, tiles and shared door position facing the rear walk are estimates. The flats remain private."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

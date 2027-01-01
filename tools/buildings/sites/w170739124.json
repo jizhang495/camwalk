@@ -1,0 +1,33 @@
+{
+  "frontages": [
+    {
+      "name": "2 Hurst Park Avenue and the adjoining semi",
+      "source": "https://www.onthemarket.com/details/10332457/",
+      "windows": "A pair of 1930s homes under one pale parapet. Horizontal steel window bars with little central vents and side casements, white heads, a pale blue front door under a shallow slab, narrow brick pier and widespread garden planting at No. 2."
+    },
+    {
+      "name": "Wall by 2A Hurst Park Avenue",
+      "source": "https://www.christie.com/news-resources/press-releases/hurst-park-dental-practice-cambridge-sold/",
+      "windows": "White-framed side lights, slim black pipes, pale brickwork and dark coping above the neighbouring timber boundary. Published 20 February 2024, photograph undated."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/4119514/doc_0_0.pdf",
+      "description": "Pocock & Shaw, letting particulars for October 2017. Earlier view of the blue front door and pale brick frontage."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "2022 Environment Agency 1 m DTM and last-return DSM, TL4555 and TL4560. A flat parapet about 6 m above local ground. One tall evergreen beside the practice."
+    }
+  ],
+  "issues": [
+    "The Bidwells capture date is unknown. The adjoining dwelling, covered rear wing and exact garden lines are estimated. The roof in the survey sits farther from the street than the mapped outline. Both dwellings remain private."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

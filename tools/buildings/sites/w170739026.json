@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "26 Hurst Park Avenue beyond the mill site",
+      "source": "https://hpehistory.uk/the-mill/",
+      "windows": "Two pale upper casements beneath the side eaves, the short chimney and dark undulating roof tiles are the parts of the house near No. 26 visible beyond the trees in the 1 May 2020 frame. The 2021 location plan and roof survey support this identification."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "2022 Environment Agency 1 m composite DTM and last-return DSM, TL4560. The main ridge of the hipped roof lies about 7 m above the ground on a footprint about 7.7 m wide."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/g4015/Public%20reports%20pack%2001st-Sep-2021%2010.00%20Planning.pdf?T=10#page=49",
+      "description": "City planning papers for 1 September 2021, location plan around 24, 26, 32 and 36 on this bend of Hurst Park Avenue."
+    }
+  ],
+  "issues": [
+    "Most of this house is screened by the trees and No. 32. Roof and approximate scale are the useful evidence. The wall tints, lower openings, boundary and front path are estimates. The house remains private."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

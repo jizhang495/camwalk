@@ -1,0 +1,33 @@
+{
+  "frontages": [
+    {
+      "name": "Entrance court, 2A Hurst Park Avenue",
+      "source": "https://www.christie.com/news-resources/press-releases/hurst-park-dental-practice-cambridge-sold/",
+      "windows": "Buff and pale stock brickwork, dark projecting roof bands, a low panelled wall, small white-framed windows and a glass entrance beneath the lighter canopy in the corner. Dull brown blinds, two narrow lights in the projecting wing and a small sign on the street side. The foreground has six steel posts, a slab walkway, cycle hoops and a faded accessible space."
+    },
+    {
+      "name": "Flat roof and return",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "2022 Environment Agency 1 m composite DTM and last-return DSM, TL4555 and TL4560. Two adjoining low ranges around 2.8–3.1 m with a small plant unit above."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.hurstparkdental.com/contact-us/",
+      "description": "Current practice contact page confirms 2A Hurst Park Avenue and outdoor cycle parking. The forecourt remains accessible from the pavement."
+    },
+    {
+      "url": "https://www.hurstparkdental.com/",
+      "description": "The November 2026 update identifies the current practice and five treatment rooms. Internal layout unavailable from the street."
+    }
+  ],
+  "issues": [
+    "The press photograph was published on 20 February 2024. Capture date is unknown. The projecting roof, frosted glass, blind heights, posts and marked bay are estimated. Side and rear wall openings have only survey and contextual support. The treatment rooms remain closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}
