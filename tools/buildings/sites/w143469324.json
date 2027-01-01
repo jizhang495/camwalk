@@ -1,0 +1,24 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Darwin College",
+      "address": "51 Newnham Road, Cambridge CB3 9EY",
+      "source": "https://www.darwin.cam.ac.uk/study/accommodation/off-site/",
+      "windows": "The college describes a hostel on both sides of the building. Its 2023–24 handbook shows the separate arched door, the covered entrance and the outline of the slate attic in its third photograph on page 15. https://www.darwin.cam.ac.uk/wp-content/uploads/2023/09/Accommodation-Handbook-23_24_0.pdf#page=15"
+    },
+    {
+      "name": "Brick range facing Newnham Road",
+      "source": "https://www.geograph.org.uk/photo/5396669",
+      "windows": "N Chadwick, 17 February 2017. Seven upper sashes span the private passage, four lower sashes and a blue door with a glazed arch. The view of 30 April 2016 shows the angled slate end, the inset lights and chimney stack. https://www.geograph.org.uk/photo/5011498"
+    }
+  ],
+  "issues": [
+    "The 2026 handbook confirms private college rooms. No interior or access is added. The carriage entrance remains outside public circulation and the separate footway on w1494372475 stays private. https://www.darwin.cam.ac.uk/wp-content/uploads/2026/01/Accommodation-Handbook-2026.docx",
+    "The 2022 EA heights guide a ridge near 9.8 m over the main block. The angle of the attic lights, depth of the covered approach, chimney dimensions and roof over the rear wing are estimates."
+  ]
+}
