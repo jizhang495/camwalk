@@ -79,6 +79,25 @@ test('cars yield on both sides of an occupied crossing and move off again', () =
   assert.ok(queue.every((v) => v.speed > 5))
 })
 
+test('cars leave the Madingley Road crossings and the Grange cycle box clear for a waiting walker', () => {
+  // Distances from the walking line to the outer stop bars in magRoadside
+  // and grangeSignals. Measure from the front bumper on each approach.
+  for (const [x, z, clearance] of [
+    [-437.4, -704.72, 6.05],
+    [-741.18, -794.7, 9.45],
+  ]) {
+    const { vehicles, advance } = trafficMotion()
+    for (let t = 0; t < 600; t++) advance(0.2, { x, z }, false, false)
+    const waiting = vehicles.filter(
+      (v) => v.kind === 'car' && v.speed < 0.01 && Math.hypot(v.pos.x - x, v.pos.z - z) < 15
+    )
+    assert.equal(new Set(waiting.map((v) => v.path)).size, 2)
+    for (const v of waiting) assert.ok(v.path.nearest(x, z) - v.at - v.length / 2 >= clearance)
+    for (let t = 0; t < 40; t++) advance(0.2, { x: 0, z: 0 }, false, false)
+    assert.ok(waiting.every((v) => v.speed > 1))
+  }
+})
+
 test('U1 yields to a walker on Silver Street and passes a rider beneath the same spot', () => {
   const { vehicles, advance } = trafficMotion()
   const [bus] = vehicles

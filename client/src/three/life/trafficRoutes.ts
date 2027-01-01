@@ -256,11 +256,12 @@ function lane(axis: Vec2[], bus: boolean) {
     bus
       ? [[31.53, 215.08, 3.9]] // Pitt Building
       : [
-          [-425.57, -194.92, 5.4],
-          [-379.82, 83.85, 3.4],
+          [-437.4, -704.72, 6.25], // Westminster College
+          [-741.18, -794.7, 9.7], // Grange Road, behind the westbound cycle box
+          [-425.57, -194.92, 5.4], // Burrell’s Walk
+          [-379.82, 83.85, 3.4], // King's
         ]
-  ) // Burrell’s Walk, King's
-    .map(([x, z, gap]) => ({ x, z, gap, at: nearest(x, z) }))
+  ).map(([x, z, gap]) => ({ x, z, gap, at: nearest(x, z) }))
   return {
     point,
     sample,
