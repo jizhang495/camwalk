@@ -1,0 +1,36 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "5 Forester Road",
+      "address": "5 Forester Road, Trumpington, Cambridge",
+      "source": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/08pFyQmv5W0sTstY57RUE4EITb0/Brochure/%5B0%5D/5ve_5I3urU-ENcL4ZlfaEQ.pdf#page=1",
+      "windows": "Dark aluminium casements and a slender companion light sit between pale heads and sills. A blue-grey hood spans the brick panel between the front door and the study window."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/08pFyQmv5W0sTstY57RUE4EITb0/Brochure/%5B0%5D/5ve_5I3urU-ENcL4ZlfaEQ.pdf#page=1",
+      "description": "Redmayne Arnold & Harris, 9 Forester Road. Undated. The first page shows the shelf over the door, a brick panel in contrasting stack bond, pale lintels, two types of casement and the drive paving."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/bef00893-f145-47f9-9f48-806bdd12167b",
+      "date": "2024-06-20",
+      "description": "Rightmove, 7 Forester Road. Exposure date from EXIF. Three narrow houses with clear drives between them. A pale car stands to the left, in front of a timber gate. The two window sizes and the dark canopy repeat down the row."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency, 2022 composite TL4050 at one metre. The ground model and the footprint guide the base. The new housing has incomplete or missing roof returns in this tile. Heights on those plots come from the finished streets and adjacent houses."
+    }
+  ],
+  "issues": [
+    "The initial views at 7 and 9 showed single-storey houses with low slate hips, white frames on the side walls and grass between the houses. Both photographs show three storeys, flat copings and paved side drives.",
+    "The more distant elevation at 5 follows the first page of the sales particulars for 9. The side gate, garden, rear windows and exact shade are estimates.",
+    "Private homes. The door screens and curtains show estimated room colours. No house or gated garden has a public entrance."
+  ]
+}

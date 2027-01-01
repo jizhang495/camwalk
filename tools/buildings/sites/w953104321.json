@@ -1,0 +1,42 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "End house on the field side of Oxbow Place",
+      "address": "End house on the field side of Oxbow Place, Trumpington, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Oxbow_Place_-_geograph.org.uk_-_7675774.jpg",
+      "windows": "Dark aluminium casements and a slender companion light sit between pale heads and sills. A blue-grey hood spans the brick panel between the front door and the study window. Two small windows face the approach to the red garage building."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Oxbow_Place_-_geograph.org.uk_-_7675774.jpg",
+      "date": "2023-10-07",
+      "description": "Mr Ignavy, Geograph 7675774, CC BY-SA 2.0. From the bend, looking past the two Oxbow Place plates. Open drives below two high garages, a long stepped wall and two narrow windows on the end house. The red house closing the view has solar panels and dark garage doors."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/bef00893-f145-47f9-9f48-806bdd12167b",
+      "date": "2024-06-20",
+      "description": "Rightmove, 7 Forester Road. Exposure date from EXIF. Three narrow houses with clear drives between them. A pale car stands to the left, in front of a timber gate. The two window sizes and the dark canopy repeat down the row."
+    },
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/08pFyQmv5W0sTstY57RUE4EITb0/Brochure/%5B0%5D/5ve_5I3urU-ENcL4ZlfaEQ.pdf#page=1",
+      "description": "Redmayne Arnold & Harris, 9 Forester Road. Undated. The first page shows the shelf over the door, a brick panel in contrasting stack bond, pale lintels, two types of casement and the drive paving."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency, 2022 composite TL4050 at one metre. The ground model and the footprint guide the base. The new housing has incomplete or missing roof returns in this tile. Heights on those plots come from the finished streets and adjacent houses."
+    }
+  ],
+  "issues": [
+    "The first walk towards Forester Road showed low houses with pitched roofs and repeated windows on the long walls. The end elevation in the photograph is three storeys high, with only two short side windows.",
+    "The end wall, low verge and paired Oxbow Place signs use Geograph 7675774. The narrow front is inferred from the continuation towards 9 Forester Road.",
+    "The map gives this plot a Forester Road label, but the row faces Oxbow Place. Its public street plate is visible in the photograph from the bend. The private door carries no number pending a more reliable address match.",
+    "Private homes. The door screens and curtains show estimated room colours. No house or gated garden has a public entrance."
+  ]
+}

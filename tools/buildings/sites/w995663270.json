@@ -1,0 +1,40 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "206 Osprey Drive",
+      "address": "206 Osprey Drive, Trumpington, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/9a002454-626b-4b21-b5ae-0bb119e9f77d",
+      "windows": "Warm brick below a flat coping. The entrance has a narrow sidelight and a dark hood. Narrow outer lights and taller divided panes sit between pale lintels and sills on the upper floors."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/9a002454-626b-4b21-b5ae-0bb119e9f77d",
+      "description": "Rightmove, 200 Osprey Drive. Undated. The two pairs facing the walk are different widths. Doors beneath flat hoods open towards the park, past a low railing and a strip of young planting."
+    },
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/Ev-Z4pNTEvQQ6EOCypHG0JRviF8/Brochure/%5B0%5D/rjmFZ7RUQkeEFR3CcyjKMQ.pdf#page=1",
+      "description": "Cheffins, Osprey Drive sales particulars, page 1. Undated. The view across Shepherd’s Green includes the gallery, the glazed entrance between two brick piers, a cycle stand, a small bench and the young trees on the lawn."
+    },
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/HXz9oiaxmkqQeGlv0AfmOw.pdf#page=7",
+      "description": "Cheffins, Osprey Drive sales brochure, page 7 lower right. Undated. The rear of 146 and the adjoining house have shorter lights and a pale band below the parapet. Above the wall the north end of the opposite flats has a narrow opening at the balcony return."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency, 2022 composite TL4050 at one metre. The ground model and the footprint guide the base. The new housing has incomplete or missing roof returns in this tile. Heights on those plots come from the finished streets and adjacent houses."
+    }
+  ],
+  "issues": [
+    "The first walk beside the green faced two-storey rear elevations with chimneys. The sales photograph shows entrances here, two further rows of windows, continuous parapets and a narrow iron fence.",
+    "This is the broader pair. The opening widths and entry spacing use the left side of the photograph from 200. The outer return and rear elevations are estimates.",
+    "The paved walk w1491018744 and the cycleway w996450135 stay open beside the low rails. The planting strip and exact sapling positions are estimates.",
+    "Private homes. The door screens and curtains show estimated room colours. No house or gated garden has a public entrance."
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Garage on the corner of Oxbow Place",
+      "address": "Garage on the corner of Oxbow Place, Trumpington, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Oxbow_Place_-_geograph.org.uk_-_7675774.jpg",
+      "windows": "Dark sectional doors face Oxbow Place below paired and narrow upper windows. A single rear door faces the garden."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Oxbow_Place_-_geograph.org.uk_-_7675774.jpg",
+      "date": "2023-10-07",
+      "description": "Mr Ignavy, Geograph 7675774, CC BY-SA 2.0. From the bend, looking past the two Oxbow Place plates. Open drives below two high garages, a long stepped wall and two narrow windows on the end house. The red house closing the view has solar panels and dark garage doors."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/9a002454-626b-4b21-b5ae-0bb119e9f77d",
+      "description": "Rightmove, 200 Osprey Drive. Undated. The two pairs facing the walk are different widths. Doors beneath flat hoods open towards the park, past a low railing and a strip of young planting."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency, 2022 composite TL4050 at one metre. The ground model and the footprint guide the base. The new housing has incomplete or missing roof returns in this tile. Heights on those plots come from the finished streets and adjacent houses."
+    }
+  ],
+  "issues": [
+    "On the first approach to the bend, small houses stood at the pavement edge with front doors and bright white frames. The photograph shows wide sectional doors with narrower casements above on the near pair and a low structure beyond.",
+    "The lower storey follows the view up the street. The hip, division into two bays, depth of the upper room, rear windows and neutral blinds are estimates.",
+    "Private accessory building. The garage doors stay closed. Keep the adjacent lane and the path to Shepherd’s Green clear."
+  ]
+}

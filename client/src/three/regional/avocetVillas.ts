@@ -29,7 +29,7 @@ function windows(k: Kit, x: number, w: number, small = false) {
 
 // The warmer stack-bond panels are confined to the doorway and the
 // short ground floor panels between lights on the end houses.
-function stack(k: Kit, x: number, w: number) {
+export function stack(k: Kit, x: number, w: number) {
   const h = 2.401
   panel(k, x, 1.161, 0.009, w, h, '#c8a074', 0.976, 0.875)
   const joint = '#98764f'
@@ -80,7 +80,7 @@ function principal(k: Kit, w: number, brick: Coat, i: number, label: number, cor
   wall(k, w, top, brick, holes, i === 4 ? 3 : i * 11)
 }
 
-function cornerEnd(k: Kit, w: number, brick: Coat, label: number, left: boolean) {
+export function cornerEnd(k: Kit, w: number, brick: Coat, label: number, left: boolean) {
   const x = (u: number) => w * (left ? 1 - u : u)
   const l = x(0.226),
     r = x(0.82)
