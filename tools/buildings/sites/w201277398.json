@@ -1,0 +1,36 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Middle house beside Honeysuckle Cottage",
+      "address": "36 High Street, Grantchester",
+      "source": "https://www.rightmove.co.uk/house-prices/details/81f6ed66-2ba8-4e97-b72c-0b00c2ef6bef",
+      "windows": "A smaller front gable with three divided white upper lights, a narrow band below the verge and a dark rainwater pipe in the valley. The lower window head just clears the hedge."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/81f6ed66-2ba8-4e97-b72c-0b00c2ef6bef",
+      "description": "The right edge of the undated photograph for the April 2014 sale of No. 38 shows the lower cross gable and grey render of No. 36."
+    },
+    {
+      "url": "https://www.accessable.co.uk/cambridgeshire/cambridgeshire-county-council/access-guides/grantchester",
+      "date": "2022-08-24",
+      "description": "Section 6, High Street to Mill Way, walking south. The photographs show the tall pale pickets, uneven planting and recessed wickets behind the parking bays. The date comes from the image metadata."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6472385",
+      "date": "2020-05-13",
+      "photographer": "John Sutton",
+      "description": "Looking north past the White Cottage. Tree crowns project over the parked cars on the west side. Foliage hides the houses. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The matched view initially showed a low brick house with a separate shallow roof. The 2022 Environment Agency TL4055 surface supports a common higher ridge and party wall stacks. The roofs are aligned on the mapped terrace.",
+    "Trees screen the house in the 2020 road view. The door, rear elevation and exact divisions between front gardens are estimates. Gates stay closed and there is no private interior."
+  ]
+}

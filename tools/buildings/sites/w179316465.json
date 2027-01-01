@@ -1,0 +1,19 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Detached house behind Honeysuckle Cottage",
+      "address": "40 High Street, Grantchester",
+      "source": "https://streetscan.co.uk/property/40-high-street-grantchester-cambridge-cb3-9nf",
+      "windows": "The 2013 energy survey records double glazing, cavity walls and a pitched roof. The position, divisions and frame colours of the windows are estimates."
+    }
+  ],
+  "issues": [
+    "From the service drive, the earlier model showed a single-storey red brick building with a low hipped roof and rows of gridded windows. The drive view is a walking check only. The public photographs of High Street do not show this house. A current photograph of the south and east elevations would establish the details.",
+    "The 2022 Environment Agency TL4055 surface has a higher east ridge at about 8.1 m, a lower west section at 7.1 m and a parallel rear pitch at 7.2 m. The roof is tied to the mapped T-shaped footprint, slightly northwest of the survey. The private entrance remains closed. No new barriers cross the drive."
+  ]
+}
