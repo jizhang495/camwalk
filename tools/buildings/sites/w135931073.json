@@ -1,0 +1,40 @@
+{
+  "frontages": [
+    {
+      "name": "Shan’s Green End Convenience Store",
+      "address": "192–194 Green End Road, Cambridge CB4 1RN",
+      "source": "https://www.geograph.org.uk/photo/6754217",
+      "windows": "A glazed central door separates two dark produce and off-licence posters from the clear window on the right. Five small upper casements and a tall pantile gable rise above a dark blue fascia."
+    },
+    {
+      "name": "Jars Court and the side drive",
+      "source": "https://www.geograph.org.uk/photo/4270377",
+      "windows": "The earlier view confirms the pale brickwork, blue-grey roof tiles, upper window spacing, rail ends and change to gravel towards No. 190. The shop has since changed its fascia."
+    }
+  ],
+  "issues": [
+    "The 2019 photograph supersedes the Premier sign of 2014. The current food register and map identify Shan’s. A later change of national branding could not be established.",
+    "The former model had three storeys and furniture displays. The right-hand window now frames stock and a counter in a closed shop. Their depth, the aisle and rear equipment are estimates. The upper flats remain private.",
+    "The painted rails sit between the parking area and the windows. The drive at No. 190 and the service lane on the other side remain clear. The car and bins represent the photographed use of the apron."
+  ],
+  "references": [
+    {
+      "url": "https://ratings.food.gov.uk/business/1472601/shans-green-end-convenience-store-cambridge",
+      "description": "The Food Standards Agency records the current trading name and street number."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s25647/140447FUL%20-%20Report.pdf#page=1",
+      "description": "The 2014 council report describes the convenience store and upper flats."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Two storeys beneath a broad gable. The local roof rises to about 8.8 m along the street."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

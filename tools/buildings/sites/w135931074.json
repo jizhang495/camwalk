@@ -1,0 +1,34 @@
+{
+  "frontages": [
+    {
+      "name": "TFC Cambridge",
+      "address": "190 Green End Road, Cambridge CB4 1RN",
+      "source": "https://www.geograph.org.uk/photo/4270377",
+      "windows": "The cream-painted end of the terrace has a broad display, a small glazed return and a three-light upper casement. Slate tiles, exposed rafter ends and a buff chimney remain visible above the fascia."
+    }
+  ],
+  "issues": [
+    "The November 2014 image records an estate agency. The outline and openings inform the shopfront. The later food register and delivery listing identify TFC Cambridge at No. 190 in place of the mapped sweet shop.",
+    "No current photograph verifies the takeaway fascia or interior. The simple lettering, order counter, collection window and menu panels are estimates. The shop is closed to entry and the side approach is clear."
+  ],
+  "references": [
+    {
+      "url": "https://ratings.food.gov.uk/business/2021784",
+      "description": "The Food Standards Agency lists TFC Cambridge at 190 Green End Road. No inspection date is inferred from this record."
+    },
+    {
+      "url": "https://www.ubereats.com/gb/store/tfc-cambridge/43AeeOsnSjmbRtXnyChsgw",
+      "description": "The takeaway listing identifies the business address and type of food served."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s58412/2101791FUL%20-%20Report.pdf#page=1",
+      "description": "The council describes the shared access between the two shops."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}
