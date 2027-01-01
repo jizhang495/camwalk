@@ -1,7 +1,24 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "frontages": [
     {
-      "name": "Whittle Laboratory",
+      "name": "Bennett Innovation Lab, Whittle Laboratory",
+      "address": "1 J J Thomson Avenue, Cambridge CB3 0DY",
+      "source": "https://commons.wikimedia.org/wiki/File:Whittle_front.jpg",
+      "windows": "TurboNCPP’s 29 June 2026 south photograph shows four folded metal bays either side of the glazed atrium. A narrow slot divides each group into pairs. Railings return across the lower eastern openings. Two lines of lettering, piers, the recessed doorway, three shallow steps, tactile strip and beds face the private spur. The University dates the opening to 20 July 2026. https://www.em.admin.cam.ac.uk/news/new-whittle-laboratory-officially-opened-his-majesty-king-charles"
+    },
+    {
+      "name": "National Centre for Propulsion and Power",
+      "source": "https://grimshaw.global/projects/education-and-science/whittle-laboratory/",
+      "windows": "Hufton + Crow’s photograph of the west elevation shows a deep angled display window towards the Madingley Road end, a double line of raised lettering and a high band of blind coffers. A red cycle track runs outside the pale footway. https://grimshaw.global/assets/crops/Crop.3a22dbc1.18012_n16_a3.jpg"
+    },
+    {
+      "name": "Retained low-speed hall",
       "address": "1 J J Thomson Avenue, Cambridge CB3 0DY",
       "source": "https://www.geograph.org.uk/photo/6069498",
       "windows": "The 21 February 2019 west view shows four tall narrow lights with cross rails between brick piers, a deep brick head, two lines of lettering at the right and a fan on a V support at the left. The 6 May 2022 photograph shows the yard and the silver louvres of the north hall. https://www.geograph.org.uk/photo/7720686"
@@ -13,8 +30,10 @@
     }
   ],
   "issues": [
-    "The map shows the laboratory before redevelopment. The 2020 plans proposed retaining the halls, removing offices and extending west across the old approach. Trinity Hall dates the opening of the New Whittle Laboratory to 20 July 2026. A current model needs revised footprints and access routes. https://www.trinhall.cam.ac.uk/news/trinity-hall-expertise-help-shape-cambridges-new-whittle-laboratory/",
-    "The survey supplies the 9 m hall datum. The 8.26 m north hall, 4.18 m offices, roof divisions and turrets are estimates. The fan, lettering and lights are scaled from the west photographs. The unobstructed camera looks towards this wall from the west. The entrance aligns with the end of the mapped path in the yard. Its details, the office glazing and the openings and grilles on the other elevations and in both courts are inferred."
+    "The new wing is fitted to the surviving hall corners, William Gates Building, Park and Cycle and Madingley Road crossing in the architect’s completion aerial, using Environment Agency ground levels. The western edge, north return, atrium and annex junctions are estimates to within a few metres. The earlier single-storey offices and enclosed courts have gone. https://grimshaw.global/assets/crops/Crop.c8800e46.18012_n67_a3.jpg",
+    "The 2020 report §§2.2–2.6 describes the retained halls, rear access via Clerk Maxwell Road and cycle parking on the east. The service route, rack positions, curve of the permissive west footpath and line of the south kerb are estimated from the aerial. The private spur and research entrances remain closed to public entry. https://democracy.cambridge.gov.uk/documents/s49998/191763FUL%20-%20Report.pdf#page=4",
+    "The October 2026 CIBSE Journal, page 28, shows the turbine display on a brick wall in the new interior. Keep the fan on the retained low-speed hall. Its precise position and the old lettering are uncertain. https://www.cibsejournal.com/cibsejournal-magazine/pdf/files/cibse_journal_october_2026.pdf#page=28",
+    "The earlier survey gives the 9 m low-speed hall. The 8.26 m high-speed hall and the new walls rising roughly 14 m above the approach are estimates. The side bays, north doors, rear louvres, roof plant, glazing depth and display contents are inferred. The glazed vestibule and terrace supply exterior depth only."
   ],
   "photoViews": [
     "commons-194811448#courts/ct09",

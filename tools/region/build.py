@@ -190,6 +190,31 @@ def riverside(uid, shape):
     return s.LineString(path)
 
 
+# Whittle Laboratory, opened July 2026. The source still shows the
+# demolished offices and a drive through the new west wing. Keep both
+# test halls. The service court now opens east towards Clerk Maxwell Road.
+# Fit the new walls and paths to the surviving hall corners and the cycle
+# track in Grimshaw's aerial. See tools/buildings/sites/r2192012.json.
+def whittle(uid, shape):
+    if uid == 'r2192012':
+        ring = list(shape.exterior.coords[:-1])
+        if len(ring) != 20 or ring[0] != (-1648.6, -861.9) or len(shape.interiors) != 2:
+            raise ValueError('Recheck the new Whittle Laboratory against the survey')
+        return s.Polygon([
+            (-1695.2, -866.2), *ring[17:19], (-1725, -910), (-1715.5, -909),
+            *ring[7:13], *ring[4:7], (-1752.4, -933.5), (-1758.7, -872.5), ring[19]
+        ])
+    path = list(shape.coords)
+    if uid == 'w129857427' and path[0] == (-1747.3, -861.8):
+        return s.LineString([(-1632.3, -882.5), (-1646.8, -883.9), (-1653, -886.7),
+                             (-1675.5, -889.8), (-1681.2, -891.9), (-1693.2, -895.6)])
+    if uid == 'w129857440' and path[-1] == (-1740, -904):
+        return s.LineString([*path[:-1], (-1718.5, -899.6)])
+    if uid == 'w164348396' and path[0] == (-1741.1, -893.3):
+        return s.LineString([(-1757.4, -900.7), *path[2:]])
+    raise ValueError('Recheck the Whittle approach ' + uid)
+
+
 def add(layer, uid, t, shape, keys):
     if uid in existing[layer] or not extent.intersects(shape):
         return
@@ -218,6 +243,9 @@ def add(layer, uid, t, shape, keys):
         return
     if layer == 'roads' and uid in ('w3875326', 'w3875506'):
         shape = riverside(uid, shape)
+    if uid == 'r2192012' and layer == 'buildings' or (
+            layer == 'roads' and uid in ('w129857427', 'w129857440', 'w164348396')):
+        shape = whittle(uid, shape)
     if layer == 'roads' and uid == 'w3997854':
         # Millington Road. At the mouth the TL4055 1 m DTM has gullies
         # near x=-683 and -676 at z=827 to 835. Follow the crown between
