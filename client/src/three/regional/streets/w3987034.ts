@@ -29,40 +29,54 @@ const campus: BlockOptions = {
 }
 export default {
   blocks: [
+    // Petersfield Terrace. The tall pair at 6–7 breaks the shared
+    // roofline, with a chimney against each of its two exposed gables.
+    // 2022 Environment Agency TL4555 1 m surface and terrain composites.
+    // https://www.greatercambridgeplanning.org/media/zjzh4vxb/the-kite-conservation-area-appraisal.pdf#page=42
     [
       'w134555062',
       'councilFlats',
       {
         front: 3,
         floors: 2,
-        eaves: 7.2,
-        ridge: 10.6,
+        eaves: 6.369,
+        ridge: 8.741,
         paths: false,
         roof: 'gable',
-        wall: 'gault:#c1ae88',
-        cover: 'slate:#575962',
-        trim: '#ece5cf',
-        gutter: '#3b3b39',
-        frame: '#eeeade',
+        ridges: 'along',
+        wall: 'gault:#928575',
+        cover: 'slate:#666461',
+        trim: '#e6ddc7',
+        gutter: '#343333',
+        frame: '#e8e4d8',
         door: '#344544',
         glazing: 'bars',
-        sizes: { w: [1.14, 1.77, 2] },
-        lintel: 'gault:#d5c19a',
+        sizes: { w: [1.112, 1.592, 2] },
+        lintel: 'gault:#a9987c',
         sill: '#ddd3b9',
-        overhang: 0.13,
+        overhang: 0.127,
+        bars: [
+          { at: [-0.14, 26.433, 0, 11.241], ridgeAt: 4.711, rearEaves: 5.884 },
+          { at: [26.433, 36.951, 0, 10.313], eaves: 9.027, ridge: 11.428, ridgeAt: 4.836, rearEaves: 8.643 },
+          { at: [36.951, 52.13, 0, 10.09], eaves: 6.356, ridge: 8.621, ridgeAt: 4.783, rearEaves: 5.939 },
+        ],
         walls: {
-          3: ['wwwwwwwwwwwwwwwwwwww', 'dwwddwwddwwddwwddwwd'],
+          3: ['.'],
           0: ['.w.'],
-          1: ['nwwnnwwnnwwnnwwnnwwn', 'dwwddwwddwwddwwddwwd'],
+          1: ['......wwww..........', 'nwwnnwwnnwwnnwwnnwwn', 'dwwddwwddwwddwwddwwd'],
           2: ['n.n'],
         },
+        stackWall: 'gault:#847460',
         stacks: [
-          [1.1, 5.2, 3],
-          [10.43, 5.2, 4],
-          [20.82, 5.2, 4],
-          [31.2, 5.2, 4],
-          [41.63, 5.2, 4],
-          [50.9, 5.2, 3],
+          [1.1, 4.72, 3],
+          [10.43, 4.79, 4],
+          [20.82, 4.71, 4],
+          [26.75, 4.69, 3],
+          [31.81, 4.86, 4],
+          [36.639, 4.79, 4],
+          [41.885, 4.81, 4],
+          [46.591, 4.815, 3],
+          [51.644, 4.786, 2],
         ],
       },
     ],
@@ -109,6 +123,10 @@ export default {
         walls: { 0: ['.LL.'], 1: ['.s'], 3: ['d.'] },
       },
     ],
+    // University Eye Clinic. The 2022 EA TL4555 points fall towards
+    // Bradmore Lane at 0.14 m per metre. Keep the higher north edge
+    // on Bradmore Street. Rear materials after 10/1272/FUL §2.9.
+    // https://democracy.cambridge.gov.uk/documents/s4704/10-1272%20ARU%20Cycle%20Shed%20Bradmore%20St.pdf#page=6
     [
       'w548862198',
       'councilFlats',
@@ -116,32 +134,38 @@ export default {
         front: 3,
         paths: false,
         floors: 2,
-        eaves: 6.8,
-        ridge: 6.8,
-        roof: 'flat',
+        levels: [13.304, 14.688],
+        roof: 'mono',
+        ridges: 'along',
+        overhang: 0.073,
         cover: 'felt:#73736c',
-        wall: 'brick:#a07656',
-        frame: '#55574d',
-        trim: '#cdc9b9',
-        piers: 0.14,
-        walls: { 0: ['.'], 1: ['WWWWWgWWWWW', 'WWWWWdWWWWW'], 2: ['nWn'], 3: ['WWgWWWWgWWW', 'WWDWWWWDWWW'] },
+        wall: 'gault:#bfab8c',
+        base: 'render:#b6b2a7',
+        frame: '#515356',
+        trim: '#7b7d78',
+        panel: 'board:#897960',
+        walls: { 0: ['.'], 1: ['.'], 2: ['nWn'], 3: ['WWgWWWWgWWW', 'WWDWWWWDWWW'] },
         bands: [
-          [3.21, 0.27, 'render:#c7c0af'],
-          [6.47, 0.26, 'render:#c7c0af'],
+          [3.21, 0.27, 'gault:#b5a187'],
+          [5.78, 0.236, 'gault:#c9b595'],
         ],
       },
     ],
+    // Existing Helmore wings along Bradmore Street. The EA 1 m roof
+    // sections and August 2026 view match the East Road corner height.
+    // https://www.geograph.org.uk/photo/8389178
     [
       'w135077614',
       'studentRooms',
       {
         ...campus,
         front: 3,
-        eaves: 14.1,
-        ridge: 14.1,
-        piers: 0.16,
-        wall: 'render:#c3beb1',
-        walls: { 0: ['.'], 1: ['WgWWW', 'WdWWW'], 2: ['.'], 3: ['XXXXX', 'XXDXX'] },
+        eaves: 14.06,
+        ridge: 14.06,
+        bands: [],
+        wall: 'gault:#b59877',
+        cover: 'felt:#65645e',
+        walls: { 0: ['.'], 1: ['WgWWW', 'WdWWW'], 2: ['.'], 3: ['.'] },
       },
     ],
     [
@@ -150,9 +174,12 @@ export default {
       {
         ...campus,
         front: 3,
-        eaves: 14.4,
-        ridge: 14.4,
-        walls: { 0: ['.'], 1: ['.'], 2: ['.'], 3: ['WWW', 'XXX'] },
+        eaves: 14.21,
+        ridge: 14.21,
+        bands: [],
+        wall: 'gault:#b59877',
+        cover: 'felt:#65645e',
+        walls: { 0: ['.'], 1: ['.'], 2: ['.'], 3: ['.'] },
       },
     ],
     [
@@ -161,12 +188,25 @@ export default {
       {
         ...campus,
         front: 3,
-        eaves: 14.4,
-        ridge: 14.4,
+        // Opus One has a low rendered wing, two steps of taller
+        // timber cladding and a southern return against Bradmore Street.
+        // https://timberdevelopment.uk/case-studies/opus-one-building-anglia-ruskin-university-cambridge/
+        eaves: 12.473,
+        ridge: 15.148,
+        wall: 'render:#cec4b3',
+        base: 'render:#cec4b3',
+        bands: [],
+        cover: 'felt:#686864',
+        bars: [
+          { at: [-18, 16, -0.5, 46], eaves: 6.297 },
+          { at: [-0.12, 15.582, -0.5, 14.707], eaves: 12.473, parapet: 0.133 },
+          { at: [4.579, 15.68, 13.94, 45.41], eaves: 15.148, parapet: 0.106 },
+          { at: [-17.416, 5.182, 13.77, 19.427], eaves: 7.726, parapet: 0.175 },
+        ],
         usual: ['.'],
         walls: {
-          3: ['WWgWW', 'XXDXX'],
-          4: ['WWWW.........'],
+          3: ['.'],
+          4: ['.'],
           7: ['nw'],
           9: ['WWWgWWW', 'WWWdWWW'],
           10: ['WWPWWPWW'],

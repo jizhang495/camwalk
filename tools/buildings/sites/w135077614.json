@@ -1,0 +1,24 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Helmore Building, Bradmore Street wing",
+      "source": "https://commons.wikimedia.org/wiki/File:Bradmore_Street_-_geograph.org.uk_-_8389178.jpg",
+      "windows": "Buff-brick piers separate tall narrow windows. The lower range has a continuous strip of glazing below a grey panelled roof."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.aru.ac.uk/arts-humanities-education-and-social-sciences/mumford-theatre/plan-your-visit",
+      "description": "University directions distinguish the Bradmore Street approach from the main Helmore entrance on East Road."
+    }
+  ],
+  "issues": [
+    "The earlier block had a flat frontage with a central door. The Environment Agency’s 2022 1 m TL4555 surface composite and the 21 August 2026 photograph show a lower projecting range and bicycle stands. Its depth, the tree heights and the partly obscured upper bays are estimated.",
+    "The upper floors follow the existing East Road model. Glimpses of the internal passage are indicative and the rear layout is uncertain. These rooms remain closed."
+  ]
+}

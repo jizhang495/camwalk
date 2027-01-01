@@ -1,0 +1,24 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Opus One, Bradmore Street",
+      "source": "https://commons.wikimedia.org/wiki/File:Bradmore_Street_-_geograph.org.uk_-_8389178.jpg",
+      "windows": "Horizontal hardwood boards over a dark brick base on the blind street end. Two parking signs and a screened gate face the parking bays. The eastern return has inset ribbons of windows and narrow grilles."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://timberdevelopment.uk/case-studies/opus-one-building-anglia-ruskin-university-cambridge/",
+      "description": "Timber Development UK, Opus One case study. The photographs show the slatted cumaru screen, exposed support gaps and glazed return. The project includes a lower rendered wing."
+    }
+  ],
+  "issues": [
+    "The former single roof and glazed door facing Bradmore Street did not match the 21 August 2026 photograph. Four roof zones follow the Environment Agency’s 2022 TL4555 1 m surface composite. Returns behind the adjacent block and the exact extent of the older timber cladding remain uncertain.",
+    "The wood has weathered since the project photographs. Its tone, slat spacing and small parking signs are estimated. No access from the parking bays."
+  ]
+}
