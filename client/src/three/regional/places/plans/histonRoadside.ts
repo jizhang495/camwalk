@@ -254,7 +254,7 @@ export const roadside = merge(gardens, cottage)
 const { walls, solids } = guards(roadside)
 
 export default {
-  bounds: [-406, -2573, -302, -2180],
+  bounds: [-406, -2567, -306, -2180],
   ways,
   unraised: ways,
   mouths: { w4072398: lane, w4076125: lane, w4076111: lane, w4076110: lane },
