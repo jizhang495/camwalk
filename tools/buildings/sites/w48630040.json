@@ -1,4 +1,5 @@
 {
+  "assessment": { "exterior": "detailed", "interior": "partial", "materials": "customised" },
   "frontages": [
     {
       "name": "Huntingdon Road front",
@@ -9,13 +10,18 @@
     {
       "name": "Victoria Road front",
       "source": "https://journeyre.io/wp-content/uploads/2026/09/journey_No1-Journey-Campus-brochure2-SEP26.pdf",
-      "windows": "Computer view in the letting brochure of September 2026: a tall corner bay, then four bays with a white top floor set back from the brick."
+      "windows": "The September 2026 letting brochure shows a tall corner bay and four bays with a white top floor set back from the brick. The two street elevations meet above planted beds in the aerial view and on the floor plans on page 11."
+    },
+    {
+      "name": "No. 1 Journey Campus reception",
+      "source": "https://journeyre.io/wp-content/uploads/2026/09/journey_No1-Journey-Campus-brochure2-SEP26.pdf#page=4",
+      "windows": "The Castle Street entrance design shows glazed doors in a dark surround under a shallow canopy, a hexagonal plaque, red paving, black planters and cycle stands. The office and reception are visible through closed glazing."
     }
   ],
   "issues": [
     "No photograph of the finished building was found. The brochure offers it from October 2026.",
-    "The map keeps the notched corner of the old office. The model closes it with a flat face where the views show a sharp corner.",
-    "The rear sides and the roof are estimates."
+    "The new corner is estimated over the former notch. The beds taper and the stands run along the office wall to keep clear of the mapped footway.",
+    "The rear sides, roof, depth of the rooms and office furnishings are estimates."
   ],
   "lastVerified": "2026-12-25"
 }

@@ -1,7 +1,6 @@
 import type { StreetStudy } from '../streetStudies'
 
-// Huntingdon Road from the junction with Histon Road to Priory Street, the north
-// side, and the old house at the top of Castle Street.
+// Huntingdon Road from the junction with Histon Road to Priory Street, the north side.
 //
 // "Cambridge Suburbs and Approaches: Huntingdon Road", March 2009, pages 20 to 22,
 // and the Castle and Victoria Road Conservation Area Appraisal, June 2012, page 28:
@@ -12,8 +11,6 @@ import type { StreetStudy } from '../streetStudies'
 //   Nos 32 to 38: two storeys, painted brick, slate, ground-floor bays.
 //   Nos 40 to 66: late 19th century, mostly gault brick and some of it painted,
 //     several bays, and steep roofs with dormers over some of the houses.
-//   No. 102 Castle Street: two storeys of gault brick under a hipped slate roof
-//     with a stack at each end, from page 18 of the appraisal.
 // https://www.greatercambridgeplanning.org/media/td5ddzww/suburbs-and-approaches-huntingdon-road.pdf
 // https://www.greatercambridgeplanning.org/media/4eqbltno/castle-and-victoria-road-conservation-area-appraisal-2012_with-addendum-2013.pdf
 //
@@ -28,8 +25,7 @@ import type { StreetStudy } from '../streetStudies'
 const cream = 'painted:#e4ded0',
   white = 'painted:#eceae4',
   grey = 'gault:#a59572',
-  red = 'brick:#94604c',
-  slate = 'slate:#66686c'
+  red = 'brick:#94604c'
 const doors = ['#33413c', '#7a2f2b', '#2b3d57', '#26282a'] as const
 // Nos 6 to 2. Hugh Venables, 20 August 2011, before the forecourt
 // next door was redeveloped. Weathered grey-brown brick runs behind all
@@ -230,44 +226,6 @@ export default {
               1: { paint: doors[1], bay: { base: cream, apron: cream } },
               2: { paint: doors[3], bay: { base: ivory, apron: ivory, paint: '#ebeae6' } },
             },
-          },
-        ],
-      ],
-    },
-    // No. 102 Castle Street.
-    {
-      type: 'flatFront',
-      thrift: true,
-      road: 'w141699657',
-      edge: 7,
-      eaves: 5.9,
-      ridge: 7.6,
-      depth: 7.4,
-      roof: 'hip',
-      wall: 'gault:#a59572',
-      cover: slate,
-      frame: '#45525a',
-      arch: 'gauged',
-      lintel: 'gault:#c0ac80',
-      stack: 'both',
-      pots: 4,
-      outrigger: false,
-      garden: 'paved',
-      homes: [
-        [
-          'w141699674',
-          'C',
-          {
-            lower: [
-              [0.17, 1.1, 1],
-              [0.83, 1.1, 1],
-            ],
-            upperWindows: [
-              [0.17, 1.05, 1],
-              [0.5, 1.05, 1],
-              [0.83, 1.05, 1],
-            ],
-            paint: '#26282a',
           },
         ],
       ],
