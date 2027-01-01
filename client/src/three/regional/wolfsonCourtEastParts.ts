@@ -7,7 +7,7 @@ import { hole, pierced, quad, type Hole } from './wychfieldParts'
 
 // A separate stair behind each pair of entrances. Read left to right
 // facing the wall, starting at the Sundial Garden end for Lee Court.
-const face = coat('gault:#c59a68:#b39a7a:0.45')
+export const face = coat('gault:#c59a68:#b39a7a:0.45')
 export const buff = face.tint
 const silver = 'metal:#a8b2ba'
 const split = 'matte:#4f443e'
@@ -23,7 +23,7 @@ const front = [3.44, 7.12, 10.84, 14.72, 18.27, 21.87, 25.37, 29.11, 32.77, 36.6
 const court = [1.87, 5.85, 9.13, 13.16, 16.48, 19.78, 23.47, 27.48, 30.04, 33.95, 37.37]
 const entrances = [3.86, 11.14, 25.46, 31.98]
 
-function door(k: Kit, x: number, letter: string, deep: number) {
+export function door(k: Kit, x: number, letter: string, deep: number) {
   const metal = 'metal:#9f9180'
   k.at(x, 0, -deep, 0, () => {
     k.box(0, 1.176, 0, 1.15, 2.4, 0.08, frame)
@@ -43,7 +43,7 @@ function door(k: Kit, x: number, letter: string, deep: number) {
   k.box(at, 2.281, 0.159, 0.189, 0.035, 0.157, frame)
 }
 
-function porch(k: Kit, l: number, r: number, d: number, letter: string) {
+export function porch(k: Kit, l: number, r: number, d: number, letter: string) {
   for (const side of [-1, 1])
     k.at(side === 1 ? r : l, 0, d / 2, (side * Math.PI) / 2, () => {
       quad(k, -d / 2, d / 2, -0.25, 2.83, 0, buff, face.gain)
@@ -59,7 +59,7 @@ function porch(k: Kit, l: number, r: number, d: number, letter: string) {
 
 // Bronze casements, handed in alternate groups. The long curtains and
 // the furnished study windows sit behind the bronze frames.
-function light(k: Kit, h: Hole, z: number, seed: number, study = false) {
+export function light(k: Kit, h: Hole, z: number, seed: number, study = false) {
   const { l, r, y, Y } = h
   const mid = (l + r) / 2
   const cut = l + (r - l) * (seed % 4 < 2 ? 0.3 : 0.7)

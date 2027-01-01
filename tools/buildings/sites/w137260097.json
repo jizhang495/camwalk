@@ -9,12 +9,57 @@
       "name": "Chancellor's Centre, front and east end",
       "source": "https://www.pdgarchitects.co.uk/our-projects/wolfson-college-cambridge/",
       "windows": "Photograph by the architects, undated. It shows the raised brick pier on the east gable."
+    },
+    {
+      "name": "W staircase, east entrance",
+      "source": "https://www.geograph.org.uk/photo/8138689",
+      "windows": "A recessed group of six tall lights between the brick clock tower and a projecting stair tower. Two ground-floor lights flank the controlled timber door."
+    },
+    {
+      "name": "Entrance to the foyer",
+      "source": "https://www.wolfson.cam.ac.uk/sites/default/files/2019-01/wolfson-chancellors-centre-cropped.jpg",
+      "windows": "The glazed outer doors stand back between two square piers. A pale horizontal marking continues across the side bays."
     }
   ],
   "issues": [
-    "Eaves, ridge and dome come from the lidar survey of December 2019.",
-    "No photograph shows the back or the west end. Both are estimates, and so are the details of the lantern on the dome.",
-    "The paving before the entrance is an estimate."
+    "The 2019 Environment Agency lidar gives the eaves, ridge and dome. The west end, rear, lantern height and precise tower widths are estimates. The relief of the arms is simplified.",
+    "The foyer, side corridor and stair glimpses are partial. The statue is simplified. Seating, stair depth and finishes are approximate. Both doors remain closed, and the side entrance requires a card.",
+    "The paving, bell profile, bench, pots and positions of the bicycle stands, posts and shrubs are estimates. The time on the clock is fixed. The parked car is representative."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2027-01-01",
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/8138689",
+      "description": "Stephen Craven, 25 August 2025. The clock, the two towers and the doorway at the end of the drive. The bell, short posts, mirror, cycle stands and low planting still appear here."
+    },
+    {
+      "url": "https://www.cambridge-colleges.co.uk/wp-content/uploads/2020/12/IMG_3762-1024x683.jpg",
+      "description": "Cambridge Colleges. The view along the drive gives a second angle on the clock, lantern and doorway. The photograph is undated."
+    },
+    {
+      "url": "https://www.cambridge-colleges.co.uk/wp-content/uploads/2020/12/IMG_3875-1024x683.jpg",
+      "description": "Cambridge Colleges, undated close view. The former eleventh bell of Great St Mary’s has a green patina and fine mouldings over a square plinth beside the W marker."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2019-01/wolfson-chancellors-centre-cropped.jpg",
+      "description": "Wolfson College, undated image in the January 2019 directory. Glazed lower bays, loop handles, two tiers of the metal lantern and silver arms on the central band of stone."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/about/conferences/chancellors-centre",
+      "description": "Two views of the foyer show the stair, columns, a circular opening and the figure between them."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/about/college-timeline",
+      "description": "The college dates the installation of the restored Prince Albert statue to 2004."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/wolfson-accessibility-guide-chancellors-centre",
+      "description": "The college records the 147 cm glazed main entrance, chairs, 86 cm side leaf with a locked extension, 114 cm card reader and corridor to a second door."
+    }
+  ]
 }

@@ -1,8 +1,14 @@
 {
   "frontages": [
     {
-      "name": "Court side",
-      "source": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf"
+      "name": "C to G facing West Court",
+      "source": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=14",
+      "windows": "Dark split casements sit between the projecting brick piers. A lamp and red staircase plate stand beside each recessed door."
+    },
+    {
+      "name": "K and L at the north end of West Court",
+      "source": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=15",
+      "windows": "The high lead fascia steps forward over the brick piers. Narrow stair lights rise between the wider student windows."
     },
     {
       "name": "South end",
@@ -13,6 +19,42 @@
       "source": "https://www.wolfson.cam.ac.uk/about/our-history"
     }
   ],
-  "issues": ["The west side with its five porches and the north side are estimated."],
-  "lastVerified": "2026-12-25"
+  "issues": [
+    "The measured roof and mapped porches are retained. The field and rear windows, threshold finishes and exact positions of the two J doors are estimates.",
+    "The student guide calls this side East Court in several entries. The college map and visitor guide place C to G, J, K and L in West Court. The two J slopes follow the student guide. The far side of L follows the north range in the accommodation guide.",
+    "The older guide photographs show large trees in West Court. The lower planting here follows the 2019 Environment Agency first returns and 2023 plan. Exact stem positions, current crown sizes and species are estimated.",
+    "Each staircase stays private and separate. A few furnished study windows provide approximate views in. Most of the rooms are screened by the curtains."
+  ],
+  "lastVerified": "2027-01-01",
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "references": [
+    {
+      "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=14",
+      "description": "Accommodation Guide 2026–27, section 4.2. Each staircase C to G has independent doors facing the court and the Western Field. The photograph is undated."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=15",
+      "description": "Accommodation Guide 2026–27, section 4.3 and plan on page 25. The photograph shows the north return. H and J differ from the paired K and L."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/accommodation",
+      "description": "The college describes a desk, chair and shelving as typical bedroom furnishings. The arrangement of the furniture and study lights is illustrative."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2024-05/2669-p10-03-a-proposed_site_plan.pdf",
+      "description": "Owers Warwick, drawing 2669-P10-03 rev A, 24 July 2023, based on the May survey. The trees in the north-west of West Court form a small group. Taller crowns stand across the range by the cycle shelters."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/wolfson-accessibility-guide-information-visitors",
+      "description": "The visitor guide identifies the paved approach to C, D, E, F, G, J, K and L in West Court."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/wolfson-accessibility-guide-information-students",
+      "description": "The student guide gives individual threshold heights, two shallow slopes to J and rear access to H and K. The entry names differ between the two accessibility guides."
+    }
+  ]
 }

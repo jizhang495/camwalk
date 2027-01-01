@@ -7,8 +7,39 @@
     {
       "name": "South side",
       "source": "https://www.cambridge-colleges.co.uk/wolfson-college/"
+    },
+    {
+      "name": "A staircase from Front Court",
+      "source": "https://www.cambridge-colleges.co.uk/wp-content/uploads/2020/12/IMG_3760-1024x683.jpg",
+      "windows": "An inset red entrance with two narrow vertical panes, globe lights, a small name stone and curtains in the windows between projecting brick piers."
     }
   ],
-  "issues": ["The north side and the glazed link are estimated."],
-  "lastVerified": "2026-12-25"
+  "issues": [
+    "The original 5.9 m roof height, three rooflights and link are retained. The north side, link details and paving between A and the Jack King Building are estimates.",
+    "The flats and bedrooms remain private behind curtains. Only a glimpse into the entrance lobby is modelled. Its dimensions, door recess and finishes are estimated."
+  ],
+  "lastVerified": "2027-01-01",
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "references": [
+    {
+      "url": "https://www.cambridge-colleges.co.uk/wp-content/uploads/2020/12/IMG_3760-1024x683.jpg",
+      "description": "Cambridge Colleges, undated in the December 2020 collection. The oblique view through the gates shows the brick piers, paired lamps and sign above the entrance to A."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/news/naming-ceremony-alborada-building-wolfson-college",
+      "description": "Wolfson College, 8 February 2017. A stone sign by the Cardozo Kindersley Workshop echoes the one on the Jack King Building opposite."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/about/governance",
+      "description": "The college photograph shows an octagonal crossing of pale flags and darker setts between the two buildings. The photograph is undated."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=13",
+      "description": "Wolfson College Accommodation Guide 2026–27, section 4.1. The photograph of A shows the red doors, dark frames and drawn curtains. Student rooms are on the ground floor and the flats upstairs are for academic visitors."
+    }
+  ]
 }
