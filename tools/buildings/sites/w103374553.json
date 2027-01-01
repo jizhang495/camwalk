@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "Lodge Cottage, Trinity Hall",
+      "address": "Wychfield, Huntingdon Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/5151181",
+      "windows": "N Chadwick’s 3 June 2016 view shows white timber casements under a hipped roof, a tile-hung upper storey and two arches beside the low wing. Dark railings line the garden."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.trinhall.cam.ac.uk/wp-content/uploads/2025/07/WychfieldVisitor2025-v1_Optimized.pdf",
+      "description": "Trinity Hall’s 2025 Wychfield visitor map identifies Lodge Cottage as 11 on Huntingdon Road. The Porters’ Lodge is a separate building."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The Environment Agency 1 m surface model at TL4055 supports a main ridge around 7.7 m above ground and a lower side wing."
+    }
+  ],
+  "issues": [
+    "The earlier building lacked the contrasting roof heights, garden arches and street railings. Side and rear windows, stacks, ironwork and the garden wall length remain estimates. The cottage stays private."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}
