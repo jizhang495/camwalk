@@ -1,128 +1,103 @@
 import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
+import { plot } from '../../yardPlan'
 
-// Eddington, S1. Distances along Milne Avenue from the Ridgeway and back
-// towards Dobb Way. The cycle tracks and garden walls turn separately.
-export function at(u: number, v: number): Vec2 {
-  return [-2219.7 + u * 0.785 - v * 0.6195, -2232.5 + u * 0.6195 + v * 0.785]
-}
-
-// 21/04036/REM, August 2022, §§10.70–71 and landscape plan. The two
-// planted verges flank the straight part of Milne. The avenue then gives
-// way to small groups on the lawn between the path and the cycle track.
-// https://democracy.cambridge.gov.uk/documents/s60021/21.04036.REM-EddingtonS1S2-JDCC-Report.pdf
-// https://democracy.cambridge.gov.uk/documents/s60042/Eddington%20S1S2%20drawing%20Pack%201.pdf
-// Tree locations, growth and individual plot boundaries are estimates.
-const planting = [
-  [22, -5.55, 5.4, 3.2],
-  [40, -5.6, 5.2, 3],
-  [69, -5.7, 5.8, 3.5],
-  [95, -5.6, 5.3, 3.1],
-  [127, -5.45, 5.7, 3.3],
-  [155, -5.35, 5.4, 3.2],
-  [167, -5.2, 5.6, 3.3],
-  [26, 6, 5.7, 3.3],
-  [46, 5.8, 5.4, 3.1],
-  [62, 5.5, 5.3, 3],
-  [78, 5.3, 5.6, 3.2],
-  [93, 5.2, 5.2, 3],
-  [115, 5.28, 5.3, 3],
-  [132, 5.42, 5.7, 3.2],
-  [153, 5.55, 5.3, 3.1],
-  [166, 5.62, 5.5, 3.2],
-  // Cross paths through the middle of S1.
-  [96, -31.5, 4.4, 3.2],
-  [116.7, -32.1, 5.2, 3.8],
-  [124.2, -31.9, 4.9, 3.6],
-  [79, -31.4, 4.8, 3.3],
-  [160, -31.8, 4.7, 3.1],
-  [146, -31.9, 4.6, 3.2],
-  // At the bend, the footpath weaves diagonally between the groups.
-  [201, 13, 5.5, 3.8],
-  [203, 19, 4.7, 3.6],
-  [216, 22, 5, 4],
-  [220, 26, 5.4, 3.9],
-  [200.5, 35, 6.2, 4.5],
-  [207.5, 38.5, 5.1, 3.6],
-  [211.8, 42.4, 5.5, 4.2],
-  [201.5, 53.1, 6.3, 4.6],
-  [205, 58.6, 4.7, 3.8],
-  [221, 61.6, 5.4, 4.2],
-  [219.7, 71, 5.7, 3.7],
-  [202, 74, 5.4, 3.8],
+// Milne Gardens w906215727. Local metres along Gildenhowe from the west
+// corner of No. 17 and then towards Milne Avenue. The Eddington Edition
+// photograph and the later view from Gildenhowe place the two slides
+// and the white wall in the angle of w906215729. Keep the walk clear.
+// https://eddington-cambridge.co.uk/wp-content/uploads/NWCD-Eddington-Edition_Summer-2024_UPDATED.pdf#page=2
+// https://www.onthemarket.com/details/20988386/
+// Locations and dimensions estimated. Allow about 2 m either way at
+// the tower, 4 m at the wall. The swings are recorded but off camera.
+export const yaw = 0.89421
+export const at = ([s, v]: Vec2): Vec2 => [
+  -2052.1 + 0.626135 * s - 0.779715 * v,
+  -2044.8 - 0.779715 * s - 0.626135 * v,
 ]
 
-type Fence = NonNullable<PlacePlan['walls']>[number]
-
-// Follow the changes of width from the gable-end houses to the wider
-// pairs. Leave a gate beside each screen and keep the paths behind clear.
-function backs(name: string, line: number, plots: Vec2[]): Fence[] {
-  const row: Fence[] = []
-  plots.forEach(([u, v], i) => {
-    row.push([name + '-side-' + i, [at(u, v), at(u, line)], 0.1, 1.64])
-    if (i > 0) row.push([name + '-back-' + i, [at(plots[i - 1][0] + 1.45, line), at(u, line)], 0.1, 1.64])
-  })
-  return row
-}
-
-export default {
-  bounds: [-2213, -2244, -2025, -2046],
-  trees: planting.map(([u, v, h, d]): [number, number, number, number] => [...at(u, v), h, d]),
-  walls: [
-    ...backs('ridgeway', -28.7, [
-      [19.5, -22.4],
-      [26.4, -21.7],
-      [33.5, -22.4],
-      [40.6, -21.9],
-      [47.6, -22.6],
-      [52.5, -23.7],
-    ]),
-    ...backs('west', -29.2, [
-      [63.55, -23.8],
-      [68.1, -23],
-      [75, -22.4],
-      [82.2, -23],
-      [89.2, -22.6],
-      [96.3, -23.3],
-      [103.3, -22.8],
-      [110.3, -23.4],
-      [115.3, -24.5],
-    ]),
-    ...backs('east', -29.5, [
-      [125, -24.5],
-      [129.9, -23.5],
-      [136.9, -22.9],
-      [144, -23.5],
-      [151, -22.9],
-      [158.1, -23.5],
-      [165.1, -22.9],
-      [172.3, -23.5],
-      [176.3, -24.4],
-    ]),
-    ...backs('park', -30, [
-      [186.2, -25.1],
-      [190.9, -25],
-      [195.8, -24.2],
-      [202.8, -23.5],
-      [209.9, -24],
-      [216.9, -23.5],
-      [224, -24],
-    ]),
-    ...backs('court', 26.8, [
-      [105.2, 21.1],
-      [110.2, 21.2],
-      [115.1, 21.2],
-      [121.9, 19.6],
-      [128.7, 20.1],
-      [135.5, 19.6],
-      [142.3, 20.1],
-      [149.1, 19.6],
-      [155.9, 20],
-      [162.7, 19.6],
-      [169.4, 21.1],
-      [174.3, 21.1],
-      [179.2, 21.1],
-      [184.1, 21.1],
-    ]),
+// Openings towards the Gildenhowe footway and the west return of the path.
+export const rails: Vec2[][] = [
+  [
+    [-9.94, 31.72],
+    [-7.05, 28.95],
+    [-6.38, 27.42],
+    [-5.94, 27.42],
   ],
+  [
+    [-3.99, 27.14],
+    [4.65, 26.8],
+    [8.9, 30.48],
+    [14.8, 36.73],
+    [14.8, 41.66],
+    [13.92, 42.87],
+    [-14.15, 42.87],
+    [-16, 40.21],
+    [-16, 37.43],
+    [-11.63, 33.32],
+  ],
+]
+export const wall: Vec2[] = [
+  [7.1, 31.35],
+  [7.1, 29.43],
+  [5.2, 27.95],
+  [4.48, 27.61],
+]
+export const tower: Vec2 = [1.36, 34.35]
+export const beam: Vec2 = [-4.6, 40.2]
+export const seat: Vec2 = [12.61, 39.87]
+export const seesaw: Vec2 = [-2.26, 29.92]
+export const bumps: [Vec2, number, number, string][] = [
+  [[3.33, 29.94], 1.12, 0.37, 'aggregate:#e2a53d'],
+  [[-3.04, 27.84], 1.04, 0.44, 'aggregate:#da8065'],
+]
+const ground = (p: Vec2, w: number, d: number) => plot(at(p), yaw, w, d)
+const solids: NonNullable<PlacePlan['solids']> = [
+  ['tower', ground([1.5, 34.35], 1.33, 1.7), 3.49],
+  ['bridge', plot(at([2.36, 35.28]), yaw + 0.68, 1.71, 0.87), 2.02],
+  ['deck', ground([3.21, 35.8], 1.01, 1.84), 3.13],
+  ['ramp', ground([4.35, 35.75], 1.53, 0.76), 1.95],
+  ['chute', plot(at([2.14, 33.44]), yaw + 0.83, 0.61, 1.67), 1.28],
+  ['slide', ground([5.98, 30.39], 2.3, 0.63), 1.57],
+  ['seat', ground(seat, 1.82, 0.64), 0.9],
+  ['rocker', ground(seesaw, 0.48, 1.54), 0.84],
+]
+for (const s of [-1, 1]) {
+  const [x, v] = beam
+  solids.push(
+    ['frame' + s, ground([x + s * 2.3, v], 0.18, 2.16), 2.47],
+    ['swing' + s, ground([x + s * 1.02, v], 0.39, 0.39), 0.78]
+  )
+}
+bumps.forEach(([p, r, h], i) => solids.push(['bump' + i, ground(p, r, r), h]))
+
+// Saplings along the green in the July 2024 photograph. Tree heights,
+// genera and the extent of the planting behind the wall are estimates.
+const stems: [number, number, number, number][] = [
+  // A long clear stem beside the seesaw frames the orange roof.
+  [-7.83, 34.18, 6.68, 1.98],
+  [-13.82, 40.14, 4.1, 2.4],
+  [-11.4, 44.5, 6.2, 3.4],
+  [-4.2, 44.74, 6.6, 3.91],
+  [1.42, 44.41, 5.9, 3.4],
+  [6.86, 44.57, 5.7, 3.47],
+  [12.9, 44.84, 5.8, 3.64],
+  [17.82, 44.76, 5.4, 3.4],
+  [17.51, 40.74, 4.4, 2.6],
+  [20.35, 34.22, 4.3, 2.46],
+  [17.39, 31.61, 5.2, 3.19],
+  [15.32, 28.9, 6.1, 3.4],
+  [16.81, 21.34, 5.67, 3.15],
+  [11.18, 21.4, 5.61, 3.42],
+  [5.24, 21.23, 5.66, 3.41],
+  [-1.13, 21.52, 6.15, 3.9],
+]
+export default {
+  bounds: [-2095, -2083, -2069, -2055],
+  solids,
+  walls: [
+    ['climbing', wall.map(at), 0.27, 3.09],
+    ...rails.map((row, i): NonNullable<PlacePlan['walls']>[number] => ['rail' + i, row.map(at), 0.08, 0.95]),
+  ],
+  trees: stems.map(([x, v, h, d]) => [...at([x, v]), h, d]),
 } satisfies PlacePlan
