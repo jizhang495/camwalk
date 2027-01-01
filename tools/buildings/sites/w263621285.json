@@ -1,0 +1,40 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "South Green Lodge",
+      "address": "South Green Road, Newnham",
+      "source": "https://www.greatercambridgeplanning.org/media/5hpl4d2j/newnham-croft-conservation-area-appraisal.pdf#page=37",
+      "windows": "Projecting ground-floor bays and pairs of windows rise to individual dormers. The three stepped sections follow the five bay centres in the mapped frontage."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/2978149",
+      "date": "2012-06-04",
+      "photographer": "John Sutton",
+      "description": "The oblique view shows the canted bays, alternating chimneys, dormers on the Lodge and cars parked nose to the hedge. Historical evidence for permanent features. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6062232",
+      "date": "2019-02-17",
+      "photographer": "John Sutton",
+      "description": "The terrace end wall and college bays are visible beyond work on the south approach. Temporary scaffolding excluded. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/5hpl4d2j/newnham-croft-conservation-area-appraisal.pdf#page=37",
+      "description": "Newnham Croft Conservation Area Appraisal, 2013, page 37. Distinguishes the continuous Nos. 1–8 from the northern infill No. 9, sports hall, student houses and Innisfree at the south end."
+    },
+    {
+      "url": "https://www.catzjcr.com/finding-your-way-about",
+      "description": "St Catharine’s JCR identifies South Green Lodge as college accommodation. The closed doors retain residential access restrictions."
+    }
+  ],
+  "issues": [
+    "The 2022 Environment Agency TL4055 roof profile confirms the stepped ridge around 9–9.5 m above the ground. The farther east bays, rear windows and masonry colours are estimates."
+  ]
+}

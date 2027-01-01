@@ -1,0 +1,55 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "South Green Road terrace and northern infill",
+      "address": "1–9 South Green Road, Newnham",
+      "source": "https://www.greatercambridgeplanning.org/media/5hpl4d2j/newnham-croft-conservation-area-appraisal.pdf#page=37",
+      "windows": "Recessed upper sashes above stone bays and paired arched entrances. The No. 4 listing fixes the centre bays, doors and roof lights. Other joinery, including the wider infill at No. 9, is partly inferred."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.pocock.co.uk/property/south-green-road-cambridge-cambridgeshire/",
+      "description": "Pocock + Shaw particulars published 22 September 2026, photographs undated. Two angles show the paired doors of Nos. 3 and 4, perforated bay caps, red brick bands, shared passage and front gardens. The measured front bedroom at No. 4 is 4.85 m across. The reverse view shows the low sports ground hedge."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:South_Green_Road,_Cambridge._Gas_lamp.jpg",
+      "date": "2022-01-22",
+      "photographer": "Smb1001",
+      "description": "The lantern, ladder rest, controller box, No. 5 sash and bay, and neighbouring arches seen from the street. CC BY-SA 4.0."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1393949",
+      "description": "Grade II gas lamp between Nos. 4 and 5, circa 1889. Octagonal plinth, fluted shaft, four supports and round finial."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/0zhbwsaq/south-newnham-street-appraisal-area-a.pdf#page=18",
+      "description": "South Newnham Street Appraisal, Area A, page 18. Southern pair and private front gardens looking north."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/2978149",
+      "date": "2012-06-04",
+      "photographer": "John Sutton",
+      "description": "The oblique view shows the canted bays, alternating chimneys, dormers on the Lodge and cars parked nose to the hedge. Historical evidence for permanent features. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6062232",
+      "date": "2019-02-17",
+      "photographer": "John Sutton",
+      "description": "The terrace end wall and college bays are visible beyond work on the south approach. Temporary scaffolding excluded. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/5hpl4d2j/newnham-croft-conservation-area-appraisal.pdf#page=37",
+      "description": "Newnham Croft Conservation Area Appraisal, 2013, page 37. Distinguishes the continuous Nos. 1–8 from the northern infill No. 9, sports hall, student houses and Innisfree at the south end."
+    }
+  ],
+  "issues": [
+    "The 2022 Environment Agency TL4055 roof strip shows stacks along a common ridge about 8.5 m high and shorter rear returns. The roof group lies roughly 4–5 m along the street from the map. The terrace, lodge and adjacent buildings keep their relative mapped alignment.",
+    "The private homes and shared rear passage have no public entry. The sale board is temporary. Colours away from the middle four doors and the arrangement of the back windows remain estimates."
+  ]
+}

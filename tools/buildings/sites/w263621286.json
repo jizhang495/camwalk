@@ -1,0 +1,28 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "St Catharine’s College courts",
+      "address": "South Green Road, Newnham",
+      "source": "https://www.greatercambridgeplanning.org/media/5hpl4d2j/newnham-croft-conservation-area-appraisal.pdf#page=37",
+      "windows": "The road sightline ends mainly at the infill and the Lodge. The existing upper lights and piers have been retained as estimates on the taller return. Openings obscured by No. 9 remain unverified."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/5hpl4d2j/newnham-croft-conservation-area-appraisal.pdf#page=37",
+      "description": "Newnham Croft Conservation Area Appraisal, 2013, page 37. Distinguishes the continuous Nos. 1–8 from the northern infill No. 9, sports hall, student houses and Innisfree at the south end."
+    },
+    {
+      "url": "https://mcr.caths.cam.ac.uk/current-students/guide",
+      "description": "The college MCR guide locates the bookable squash and badminton courts at South Green Lodge."
+    }
+  ],
+  "issues": [
+    "The 2022 Environment Agency TL4055 surface has a flat northern block around 8.1 m high and a lower roof falling from about 6.8 m to 4.5 m towards the Lodge. The finishes are estimates. No interior is shown and the booking restriction remains."
+  ]
+}

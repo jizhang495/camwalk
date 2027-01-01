@@ -1,0 +1,40 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Innisfree",
+      "address": "1B South Green Road, Newnham",
+      "source": "https://democracy.cambridge.gov.uk/documents/s69515/24.04582.FUL%201b%20South%20Newnham%20committee%20report.pdf#page=4",
+      "windows": "Horizontal cladding above the garage and door are based on the available approach views. The arrangement of the remaining openings is estimated."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/2978149",
+      "date": "2012-06-04",
+      "photographer": "John Sutton",
+      "description": "The oblique view shows the canted bays, alternating chimneys, dormers on the Lodge and cars parked nose to the hedge. Historical evidence for permanent features. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6062232",
+      "date": "2019-02-17",
+      "photographer": "John Sutton",
+      "description": "The terrace end wall and college bays are visible beyond work on the south approach. Temporary scaffolding excluded. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/0zhbwsaq/south-newnham-street-appraisal-area-a.pdf#page=18",
+      "description": "The southern end view shows the garage door, dark horizontal cladding, white fascia and side fence."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s69515/24.04582.FUL%201b%20South%20Newnham%20committee%20report.pdf#page=4",
+      "description": "Cambridge City Council, 24/04582/FUL, June 2025, sections 2 and 3. The existing mid-century house and the replacement scheme are separate."
+    }
+  ],
+  "issues": [
+    "The 2022 Environment Agency TL4055 profile reaches roughly 6.2 m, with a lower rear wing. Innisfree is partly screened. The finished appearance after the later planning decision has not been established. Retain the last supported mass and keep the home private."
+  ]
+}
