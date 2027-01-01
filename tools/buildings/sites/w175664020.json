@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "1 Barton Close, Wolfson College",
+      "address": "1 Barton Close, Cambridge",
+      "source": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=8&search=1%20Barton%20Close",
+      "windows": "The east front in the guide has pairs of three-light white casements on both levels. A central white door has a diamond pane beneath the fanlight. A timber gate fills the brick arch in the low northern wing."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=9",
+      "description": "Wolfson College, Accommodation Guide 2026–27. Its plan on page 8 puts the house south of Barton House. The description on page 9 records the shared kitchen and eight rooms."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s72988/26-00797-FUL%201%20Barton%20Close%20Committee%20final.pdf#page=13",
+      "description": "Cambridge 26/00797/FUL, section 12. The external proposals concern doors and windows to the north, west and south, the conservatory roof and new panels on the south roof."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/news/cambridge-city-councils-planning-committee-1-july-2026",
+      "date": "2026-07-01",
+      "description": "The committee approved the eight-bedroom scheme at 1 Barton Close on 1 July 2026."
+    }
+  ],
+  "issues": [
+    "The college photograph is undated. The pale brick, hipped tiles, two low beds and central path follow this view. The 2019 survey informs the eaves and ridge. The garage and rear walls are estimates. Installation of the proposed panels is unconfirmed.",
+    "The window views of a study desk and the shared table suggest the uses described in the guide. The furniture and room positions are estimates. Both the entrance and garden gate stay closed."
+  ],
+  "lastVerified": "2027-01-01"
+}

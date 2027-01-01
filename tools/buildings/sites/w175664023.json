@@ -1,0 +1,30 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "38 Barton Road",
+      "address": "38 Barton Road, Cambridge",
+      "source": "https://www.geograph.org.uk/photo/6829486",
+      "windows": "The return to Barton Road has two different groups of white windows under a hip and short gable. Four upper openings face Barton Close, including a tall stair light."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s12366/11-1587-FUL%20Appendix%20A.pdf#page=3",
+      "description": "Planning appeal APP/Q0505/A/11/2144941, paragraph 10, identifies 38 Barton Road on this side of the junction, opposite 36."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s5956/11-0783-CL2PD%202%20Barton%20Close.pdf#page=6",
+      "description": "The location plan for 2 Barton Close shows the west side of the street in order. The red corner house at 38 Barton Road lies south of 1 Barton Close."
+    }
+  ],
+  "issues": [
+    "David Howard’s 2 May 2021 view from Barton Road shows the black fence below a high clipped hedge, a street plate, the smaller gable and paired roof lights. The 2019 survey informs the eaves and ridge. The roof and chimney profiles are estimates.",
+    "The hedge hides the foot of the walls. The existing path and door position remain estimates. The private rooms are unmodelled."
+  ],
+  "lastVerified": "2027-01-01"
+}
