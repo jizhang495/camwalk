@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "The paddock end of the northern pair",
+      "address": "7 Cromeditch Close, Grantchester",
+      "source": "https://fs-06.apex27.co.uk/data_f678/listing_1052124_0031_2b20f66e.pdf#page=1",
+      "windows": "The porch has a glazed return, a white fanlight door and low rails. Two bedroom casements project beyond the sitting room. A lower rail runs across its window."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://fs-06.apex27.co.uk/data_f678/listing_1052124_0031_2b20f66e.pdf#page=1",
+      "description": "Pocock & Shaw, No. 7, October 2026 brochure. The undated cover photograph shows the end bungalow, solar array, rails, path and boundary tree. The rear views show a separate brick shed, heat pump, conservatory, wire and timber fences."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite, TL4055. The northern pair at the paddock has a continuous ridge about 4.53 m above ground. The two slopes and central recess set the line of both homes."
+    },
+    {
+      "url": "https://uprn.uk/postcode/cb39nr",
+      "description": "Twelve address points in the close agree with the positions of the six pairs. The order of the points suggests the numbering away from the house in the photograph."
+    }
+  ],
+  "issues": [
+    "The path, garden fixtures and sitting-room recess follow the photographs. The depth of the rear garden and precise positions of the trees and shed are estimated.",
+    "The entrance remains private. There is no public interior."
+  ]
+}

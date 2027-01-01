@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Adjoining the paddock house",
+      "address": "Cromeditch Close, Grantchester",
+      "source": "https://fs-06.apex27.co.uk/data_f678/listing_1052124_0031_2b20f66e.pdf#page=1",
+      "windows": "The sitting-room casement has a low horizontal rail and a single opening light on the left. The shallow gutter and boards continue across the pair."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://fs-06.apex27.co.uk/data_f678/listing_1052124_0031_2b20f66e.pdf#page=1",
+      "description": "Pocock & Shaw, No. 7, October 2026 brochure. At the left of the undated cover photograph the opening light, porch return, gutter, low planting and corner of a second solar array identify the other half of the pair."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite, TL4055. The northern pair at the paddock has a continuous ridge about 4.53 m above ground. The two slopes and central recess set the line of both homes."
+    },
+    {
+      "url": "https://uprn.uk/postcode/cb39nr",
+      "description": "Twelve address points in the close agree with the positions of the six pairs. The order of the points suggests the numbering away from the house in the photograph."
+    },
+    {
+      "url": "https://grantchester.parish.uk/property",
+      "description": "The 2014 Grantchester roof airspace register records a lease at No. 5. The cover photograph supports a front array."
+    }
+  ],
+  "issues": [
+    "The outer bedroom wall and the finishes at the rear are inferred from the adjoining bungalow.",
+    "The entrance remains private. There is no public interior."
+  ]
+}

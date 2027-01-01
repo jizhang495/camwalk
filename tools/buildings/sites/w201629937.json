@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "The southern pair by the northern spur, right half",
+      "address": "Cromeditch Close, Grantchester",
+      "source": "https://fs-06.apex27.co.uk/data_f678/listing_1052124_0031_2b20f66e.pdf#page=1",
+      "windows": "A recessed sitting room, white boarding, a small glazed porch and two forward bedroom casements follow the matching end pair."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://fs-06.apex27.co.uk/data_f678/listing_1052124_0031_2b20f66e.pdf#page=1",
+      "description": "Pocock & Shaw, No. 7, October 2026 brochure. The two bedrooms, return beside the porch and recessed sitting room in the sales plan explain the same stepped roofline here. The photograph shows another pair on this close."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite, TL4055. The southern pair by the northern spur has a continuous ridge about 4.56 m above ground. The two slopes and central recess set the line of both homes."
+    },
+    {
+      "url": "https://uprn.uk/postcode/cb39nr",
+      "description": "Twelve address points in the close agree with the positions of the six pairs. The order of the points suggests the numbering away from the house in the photograph."
+    },
+    {
+      "url": "https://grantchester.parish.uk/property",
+      "description": "The 2014 Grantchester roof airspace register records a lease at No. 6. The position on the southern roof slope and current extent of the panels are estimates."
+    }
+  ],
+  "issues": [
+    "The measured roof and paired plan replace the previous two-storey frontage. Brick colours, glazing, rear doors and planting are estimates based on the photographed pair.",
+    "The entrance remains private. There is no public interior."
+  ]
+}
