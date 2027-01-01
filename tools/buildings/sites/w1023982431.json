@@ -1,0 +1,25 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Converted office",
+      "address": "32 Newnham Road, Cambridge CB3 9EY",
+      "source": "https://rah.co.uk/property/newnham-road-cambridge/",
+      "windows": "The first and final exterior views in the 30 Newnham Road sale particulars show the completed change next door. On No. 32 a sash window and green door have replaced the display. New pale stock brick sits within white posts below the numbered fascia. Undated."
+    },
+    {
+      "name": "Former Academy of Ancient Music",
+      "address": "32 Newnham Road, Cambridge CB3 9EY",
+      "source": "https://www.geograph.org.uk/photo/2211155",
+      "windows": "Alan Murray-Rust, 26 December 2010. The pair of upper sashes, central attic window, former shop frame and iron ties are useful for measuring the frontage. The pale blue paint and Academy lettering predate the conversion. John Sutton’s northward view on 16 February 2022 shows the white wall. https://www.geograph.org.uk/photo/7097621"
+    }
+  ],
+  "issues": [
+    "The 2022 housing report records the proposed residential conversion as unstarted at the March 2021 survey. The later sale photographs show the completed exterior. The house remains private. https://www.scambs.gov.uk/media/22298/138-lpa-proof-of-evidence-appendix-eg3-greater-cambridge-housing-trajectory-and-five-year-housing-land-supply-report-1422.pdf#page=486",
+    "The two front views place the division from No. 30 about 0.8 m north of the mapped split. The two models share the visual division. Both footprints remain closed. Heights follow the 2022 EA survey. Rear openings, joinery depths, materials and ironwork are estimates."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Mid-terrace house",
+      "address": "30 Newnham Road, Cambridge CB3 9EY",
+      "source": "https://rah.co.uk/property/newnham-road-cambridge/",
+      "windows": "The agent’s exterior photographs show exposed gault beside the cream wall of No. 28. Both houses share the same dark mansard. No. 30 has a brown recessed door, a chequered step, arched brick heads, a multi-pane dormer and two red pots behind the ridge. The photographs are undated."
+    },
+    {
+      "name": "View towards Malting Lane",
+      "address": "30 Newnham Road, Cambridge CB3 9EY",
+      "source": "https://www.geograph.org.uk/photo/7097621",
+      "windows": "John Sutton, 16 February 2022. The tall window, unpainted wall and cream neighbour are visible beside the white former office. The older conservation appraisal describes stucco and groups the two houses under one mansard. https://democracy.cambridge.gov.uk/documents/s4087/West%2520Cambridge%2520CAA.pdf#page=45"
+    }
+  ],
+  "issues": [
+    "The shared roof follows the existing measured profile at No. 28. The line between Nos. 30 and 32 is fitted to both frontal photographs. No change to either private boundary. The rear extension, sash divisions and net curtains are estimates."
+  ]
+}
