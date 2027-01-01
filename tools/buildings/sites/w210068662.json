@@ -1,4 +1,10 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
   "frontages": [
     {
       "name": "Crofters",
@@ -7,8 +13,31 @@
       "windows": "The Cam Valley Forum application of 2023 shows the pool on the left of the dark boarded kiosk, the green pool board, the right-hand serving hatch and a peaked white canopy. The March 2021 local account lists drinks, ice creams and pastries. https://stmarksnewnham.org/wp-content/uploads/2021/03/2021-03-seek.pdf#page=6"
     }
   ],
+  "references": [
+    {
+      "url": "https://camvalleyforum.uk/wp-content/uploads/2023/11/21486-CAMBRIDGE-redacted-final-bathing_water_application.pdf#page=21",
+      "description": "Cam Valley Forum, 2023 application, page 21, first photograph. Circular picnic tables and a red parasol stand either side of the path to the serving hatch. The temporary menu board and bins vary with use."
+    },
+    {
+      "url": "https://panoramax.openstreetmap.fr/#focus=pic&pic=a00b6d45-a299-453a-b149-ef89675372a4",
+      "description": "Panoramax, maxwellward, 9 March 2026, CC BY-SA 4.0. Hedge and end of the kiosk beside the toilet block, seen from the pool path."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency TL4055. The ridge returns place the kiosk about 1.2 m west and 2.24 m south of its map position. The shift keeps the same kiosk plan and clears the sightline from the pool path."
+    },
+    {
+      "url": "https://www.better.org.uk/leisure-centre/cambridge/cambridge-splashpads/facilities",
+      "description": "Better, Cambridge Splashpads. The photograph of Lammas Land shows the blue summer pool and its wide paved edge. The date is unknown."
+    },
+    {
+      "url": "https://www.cambridge.gov.uk/lammas-land-pool",
+      "description": "City Council, 23 May 2026. The seasonal pool is 20 to 33 centimetres deep. The page confirms a refreshment kiosk and wheelchair access."
+    }
+  ],
   "issues": [
     "Crofters is named in the Food Standards Agency inspection of 6 June 2024 and Cambridge City Council’s walks listing reviewed 14 April 2026. https://ratings.food.gov.uk/business/1691700/crofters-cambridge https://www.cambridge.gov.uk/wellbeing-walks",
-    "The pool and Driftway paths suggest a west front on OSM way 210068662. The Environment Agency 2022 last-return surface shows a low pitched roof nearby, slightly offset from the footprint. The ridge height of 3.47 m, gable ends, staff door, ventilation and counter fittings are estimates. The signs and canopy use simplified lettering and colours. The temporary canopy is shortened to clear the path. https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178"
+    "The hatch already has a pastry case, drinks and espresso machine visible from outside. Staff space remains closed. The ridge height of 3.47 m, staff door, vents and menu colours are estimates. The temporary canopy stops above the counter to leave headroom on the path.",
+    "The pool stays water for navigation. Its width follows the mapped edge. The worn paving, bench and summer vegetation are estimates."
   ]
 }

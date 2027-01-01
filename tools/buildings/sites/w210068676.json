@@ -1,14 +1,42 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
   "frontages": [
     {
       "name": "Lammas Land public toilets",
       "address": "Beside Lammas Land paddling pool, Newnham, Cambridge",
-      "source": "https://camvalleyforum.uk/wp-content/uploads/2023/11/21486-CAMBRIDGE-redacted-final-bathing_water_application.pdf#page=19",
-      "windows": "The Cam Valley Forum 2023 application records six cubicles and shows four stainless doors in blue surrounds, dark brickwork, round lights and a perforated metal roof guard. The council’s February to July 2022 environmental report, PDF page 13, shows the central symbols, raised lettering and door pulls at repainting. https://democracy.cambridge.gov.uk/documents/s60236/Environmental%20Report%20-%20Feb%20to%20July%202022.pdf#page=13"
+      "source": "https://panoramax.openstreetmap.fr/#focus=pic&pic=a00b6d45-a299-453a-b149-ef89675372a4",
+      "windows": "Two stainless doors face the kiosk. The blue panel between them carries the access symbols. The drinking fountain stands below the three north lights among two rows of framed pictures. The four other doors face the stream."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://panoramax.openstreetmap.fr/#focus=pic&pic=a00b6d45-a299-453a-b149-ef89675372a4",
+      "description": "maxwellward, Panoramax, 9 March 2026, CC BY-SA 4.0. North and west walls from the lawn. The end beyond the doors is partly hidden by the hedge. The metal guard stands above the roof edge."
+    },
+    {
+      "url": "https://camvalleyforum.uk/wp-content/uploads/2023/11/21486-CAMBRIDGE-redacted-final-bathing_water_application.pdf#page=19",
+      "description": "Cam Valley Forum bathing water application, 2023, page 19. The pool beyond the right end identifies the view of the eastern cubicles. The left wall has round lights."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s60236/Environmental%20Report%20-%20Feb%20to%20July%202022.pdf#page=13",
+      "description": "City Council environmental report, February to July 2022, page 13. The repainting photograph shows the central symbols, raised lettering and door pulls."
+    },
+    {
+      "url": "https://www.cambridge.gov.uk/lammas-land-pool",
+      "description": "Cambridge City Council, reviewed 23 May 2026. Accessible toilets, paths, pool and refreshment kiosk."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The Environment Agency TL4055 roof survey supports a nearly square building with two raised features. The local ring extends the short dimension of the mapped block southwards."
     }
   ],
   "issues": [
-    "The council confirms the toilets beside the pool. https://www.cambridge.gov.uk/lammas-land-pool",
-    "The four-door face is placed on the northern path and the other two doors on the kiosk side from the pool sightline and paths at OSM way 210068676. The Environment Agency 2022 last-return surface shows a low, roughly level roof offset from the outline. The exact orientation, rear lighting, remaining door layout and 2.55 m roof height are estimates. https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178"
+    "The mapped 4.95 m depth put four doors on the end with the fountain. The revised 6.42 by 7.12 m walls, 2.55 m eaves and roof housings are estimates. The picture frames contain simple river scenes.",
+    "The paved approach stays clear. The cubicle doors stay closed and there is no view inside."
   ]
 }
