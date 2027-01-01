@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "146 Green End Road",
+      "address": "146 Green End Road, Cambridge CB4 1RN",
+      "source": "https://www.rightmove.co.uk/house-prices/details/9006914f-b0c4-452e-8066-eef40dfafd66",
+      "windows": "Buff brick and red quoins surround a four-light projecting window. One tiled roof reaches across the white entrance and short hall light. Beside the paved drive a low planting strip follows the lawn."
+    }
+  ],
+  "issues": [
+    "The May 2023 listing shows a lean-to across the front and a side gate. The exact glazing depth, rear opening pattern and garden planting are estimates."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/b317da62-0169-4929-8fd5-74908bae22ca",
+      "description": "The older view shows both bays, the drive and the shared chimney."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The measured eaves and ridge tie the two bays to one hipped roof."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "140 Green End Road",
+      "address": "140 Green End Road, Cambridge CB4 1RN",
+      "source": "https://www.rightmove.co.uk/house-prices/details/d51b7077-671f-4f87-91ee-bdeb91b496d7",
+      "windows": "Cream render stops at a red brick corner. White casements and a shallow glazed entrance sit under tiled covers, beside a dark drive and a gate in the gap to the gable."
+    }
+  ],
+  "issues": [
+    "The February 2014 listing predates the 2023 sale. The present door colour, exact porch width and rear changes are unconfirmed. The view is oblique and the lens is estimated."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb4-1rn.html",
+      "description": "The postcode archive records a later transaction without a confirmed replacement view."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The surface model gives the height and orientation of the paired hip."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

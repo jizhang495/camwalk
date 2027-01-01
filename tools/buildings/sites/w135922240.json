@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "170 Green End Road",
+      "address": "170 Green End Road, Cambridge CB4 1RN",
+      "source": "https://www.rightmove.co.uk/house-prices/details/f3a62838-e5f8-4f99-9ad4-4083112a541a",
+      "windows": "The pair at the bend has a plain brick face, red corners and tiled projecting bays. A white entrance and side light stand against a brick lintel at the left."
+    }
+  ],
+  "issues": [
+    "The February 2006 view shows both bays. The March 2021 photograph next door shows the white entrance. The present front boundary and rear openings remain uncertain."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/0e6da696-6c1e-434f-93a0-8c840c384473",
+      "description": "The older view from the corner shows the entire front and its connection to the next bay."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The roof survey places the short stepped pair beside the curve of Enniskillen Road."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

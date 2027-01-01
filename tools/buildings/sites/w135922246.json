@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "138 Green End Road",
+      "address": "138 Green End Road, Cambridge CB4 1RN",
+      "source": "https://www.rightmove.co.uk/house-prices/details/d51b7077-671f-4f87-91ee-bdeb91b496d7",
+      "windows": "The shared hip returns over a pale rendered corner and tiled bay. A white hall window and the exposed red brick quoins are visible to the right of the entrance at 136."
+    }
+  ],
+  "issues": [
+    "The 2014 photograph from 140 shows the main bay and the 2022 listing at 136 confirms the light finish. The door colour, garden layout and rear openings are estimates."
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e36791ed-60ec-4b71-9302-903d30d8a714",
+      "description": "The later view across the drive includes the hall light and left corner."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The survey gives the common hip and height of the paired roof."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

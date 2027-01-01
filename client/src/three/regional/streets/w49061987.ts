@@ -1,3 +1,4 @@
+import { greenEndEven } from '../greenEndEven'
 import { greenEndPairs } from '../greenEndPairs'
 import type { StreetStudy } from '../streetStudies'
 
@@ -89,6 +90,7 @@ export default {
     },
 
     ...greenEndPairs,
+    ...greenEndEven,
 
     // D10 B225. Nos. 129–135 face the grass and the footway. Only 133
     // has the two rooflights. The fence and hedge sit in greenEndBays.
@@ -545,6 +547,128 @@ export default {
       bins: false,
       screen: false,
       homes: [['w135919633', 'L']],
+    },
+    // D10 B262. No. 178 has a green door at the end wall, then the
+    // full-height pebbledash porch, shared slate hood and yellow brick.
+    // The chimney at the next party line belongs to the takeaway.
+    // https://www.rightmove.co.uk/house-prices/details/382a0c36-194f-436f-9177-841a291cb57b
+    // https://www.rightmove.co.uk/house-prices/details/b1017b35-60ba-4ddd-b990-6abb03c6884e
+    {
+      type: 'cottage',
+      edge: 2,
+      eaves: 5.345,
+      ridge: 7.781,
+      overhang: 0.138,
+      cover: 'slate:#504c47',
+      crest: '#575149',
+      wall: 'painted:#e4decb',
+      frame: white,
+      trim: '#beb8a8',
+      gutter: '#403833',
+      pipe: '#383331',
+      door: 0.847,
+      doorStyle: 'panel',
+      glazing: 'top',
+      lower: [[0.661, 1.012, 1]],
+      upperWindows: [[0.661, 1.011, 1]],
+      tall: [1.339, 1.388],
+      heads: [2.462, 4.902],
+      stack: 'none',
+      stackWall: 'gault:#9a8b62',
+      stackBand: 'gault:#9d8c66',
+      stackHigh: 1.122,
+      pots: 4,
+      porch: 'none',
+      garden: 'none',
+      drive: 'none',
+      bins: false,
+      screen: false,
+      each: {
+        0: {
+          wall: 'render:#e5dbc5',
+          paint: '#325739',
+          door: 0.899,
+          glazing: 'sash',
+          stack: 'left',
+          stackIn: 0.167,
+          pots: 2,
+          lower: [[0.632, 1.005, 1, 2.474, 1.521]],
+          upperWindows: [[0.619, 1.021, 1, 4.896, 1.563]],
+          walls: {
+            left: {
+              lower: [[0.399, 0.792, 1, 2.471, 1.282]],
+              upper: [
+                [0.318, 0.707, 1, 4.775, 1.026],
+                [0.639, 0.678, 1, 4.775, 1.026],
+              ],
+            },
+          },
+        },
+        1: {
+          wall: 'dash:#b19775',
+          paint: '#302828',
+          doorStyle: 'none',
+          door: 0.999,
+          lower: [[0.651, 0.912, 2, 2.406, 1.186]],
+          upperWindows: [[0.654, 0.962, 1, 4.835, 1.208]],
+          add: [
+            {
+              at: [0.047, 1.941, -1.087, 0.018],
+              wing: {
+                roof: 'lean',
+                eaves: 2.433,
+                ridge: 3.067,
+                wall: 'dash:#b19775',
+                trim: '#403531',
+                cover: 'slate:#635951',
+                paint: '#242027',
+                walls: {
+                  front: { door: 0.531 },
+                  left: { lower: [] },
+                  right: { lower: [[0.477, 0.436, 1, 1.888, 0.614]] },
+                },
+              },
+            },
+          ],
+        },
+        2: {
+          wall: 'painted:#e6e3dc',
+          paint: '#c9d3ad',
+          doorStyle: 'half',
+          glazing: 'sash',
+          stack: 'left',
+          upperWindows: [[0.602, 1.014, 1, 4.884, 1.454]],
+          porch: 'lean',
+          porchShared: true,
+          porchSize: [3.651, 0.737],
+          hood: 'slate:#766862',
+        },
+        3: {
+          wall: 'render:#e8ddc4',
+          paint: '#222332',
+          frame: '#60332b',
+          doorStyle: 'stained',
+          upperWindows: [[0.677, 1.261, 2, 4.87, 1.093]],
+          lower: [[0.674, 1.272, 2, 2.466, 1.302]],
+          porch: 'lean',
+          porchShared: true,
+          porchSize: [3.651, 0.737],
+          hood: 'slate:#655e5a',
+        },
+        4: {
+          wall: 'gault:#cdb78b',
+          paint: '#251827',
+          frame: '#554035',
+          stack: 'left',
+          glazing: 'top',
+          door: 0.893,
+          doorStyle: 'panel',
+          lower: [[0.616, 0.921, 1, 2.564, 1.238]],
+          upperWindows: [[0.619, 0.922, 1, 4.919, 1.203]],
+          lintel: 'gault:#d5c39e',
+        },
+      },
+      homes: [['w135931069', 'RLRLR']],
     },
     // D10 B262. The narrow terrace shares No. 190’s ridgeline. Its
     // rear neighbour faces the driveway through the gap beside Shan’s.

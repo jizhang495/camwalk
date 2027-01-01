@@ -1,0 +1,37 @@
+{
+  "frontages": [
+    {
+      "name": "160 Green End Road",
+      "address": "160 Green End Road, Cambridge CB4 1RN",
+      "source": "https://www.rightmove.co.uk/house-prices/details/d4127c11-a55b-45a7-8a16-4c9725cda397",
+      "windows": "The pale blue-green door sits beside the short hall light, with a tall brick corner over the wooden gate. The central bay pane is undivided. Two wide casements sit under a darker gutter."
+    }
+  ],
+  "issues": [
+    "The January 2025 exterior view shows the entrance hidden in the older view from No. 158. The door detail, depth of the hardstanding and layout behind the house are estimates. The private house remains closed."
+  ],
+  "references": [
+    {
+      "url": "https://www.zoopla.co.uk/for-sale/details/74421304/",
+      "description": "The listing of 5 October 2026 identifies No. 160 and confirms replacement windows, a privet hedge and a side gate."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/property-brochure/33a67d0f5/93928074/33a67d0f522e7bfbc950e72fccf388b2.pdf",
+      "description": "Redmayne Arnold & Harris show the casements without top lights, the clipped hedge, side gate and narrow drive. The 2026 listing gives no photograph date."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/dc354b43-0661-4d07-94e7-8f839bda3ca0",
+      "description": "The earlier spring view shows the bay and the bare cream upper wall above the clipped hedge."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The roof survey locates the ridge and the return over the pale wall."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}
