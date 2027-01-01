@@ -1,12 +1,28 @@
+import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
+import { post } from '../../yardPlan'
 
 // The view from 5 Pearce Close shows two distinct screens either side of the
 // crossing. Fit them inside the mapped paths. Depth, height and species are
 // estimates. The existing birches and two young street trees are in goughWay.
 // https://media.onthemarket.com/properties/17123497/1600933156/image-10-1024x1024.jpg
+// The first lamp stands beside the hedge across footway w433457226.
+// The second is on the northern verge of Stukeley Close.
+export const lamps: [at: Vec2, yaw: number, height: number][] = [
+  [[-1296.303, 568.184], -0.109, 5.27],
+  [[-1335.665, 551.504], 2.925, 4.96],
+]
+
+const solids: NonNullable<PlacePlan['solids']> = lamps.map(([at, , height], i) => [
+  'lamp-' + i,
+  post(at, 0.3),
+  height,
+])
+
 export default {
   bounds: [-1343.62, 543.15, -1288.71, 578.21],
   homes: ['w176178441'],
+  solids,
   walls: [
     [
       'pearce',

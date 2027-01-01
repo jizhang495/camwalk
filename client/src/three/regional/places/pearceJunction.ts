@@ -3,10 +3,12 @@ import { foundationLevel } from '../../foundations'
 import type { Kit } from '../../kit'
 import { roofPanels } from '../goughRoofPanels'
 import { homePlans, roofHeight } from '../homePlan'
+import { lamp } from '../kerbPosts'
+import { stand } from '../parkerFurniture'
 import { hedge, sheet, shrub, type P3 } from '../placeParts'
 import type { Place } from '../placePainters'
 import { paintHome } from '../suburbanHome'
-import plan from './plans/pearceJunction'
+import plan, { lamps } from './plans/pearceJunction'
 
 // Look west from 5 Pearce Close. The solar bank sits on the shallow
 // south slope. The count and spacing of the modules are estimates.
@@ -28,6 +30,7 @@ function gable(k: Kit, site: Feature) {
 export default {
   homes: { w176178441: gable },
   *paint(k) {
+    for (const [at, yaw, height] of lamps) stand(k, at, yaw, () => lamp(k, { side: 1, kind: 'lamp', height }))
     for (const [name, line, depth, height] of plan.walls) {
       hedge(k, line, height, depth, name === 'pearce' ? '#536533' : '#466039')
       yield

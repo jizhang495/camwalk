@@ -48,13 +48,10 @@ const sixties: HomeChange = {
 }
 
 export default {
-  // Two lamps in the view west from No. 5. The nearer one stands across
-  // the separate path by the hedge. Heights and offsets are estimates.
+  // The kerbside lamp in the view west from No. 5. The lamp beyond the
+  // separate path is part of the planted strip in pearceJunction.
   // https://media.onthemarket.com/properties/17123497/1600933156/image-10-1024x1024.jpg
-  posts: [
-    [0, 1, 13.15, 'lamp', 0.31, 6.17],
-    [0, 1, 19.42, 'lamp', 3.86, 5.27],
-  ],
+  posts: [[0, 1, 13.15, 'lamp', 0.31, 6.17]],
   homes: [
     // South side, from the west, then down the gravel drive.
     {
