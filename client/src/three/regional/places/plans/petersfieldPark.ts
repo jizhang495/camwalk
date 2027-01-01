@@ -175,8 +175,10 @@ const walls: Walls = [
     0.24,
     1.2,
   ]),
-  ['low-road', [side(17.45, 1.9), side(26.5, 1.9)], 0.24, 1.2],
-  ['low-shop', [side(31.1, 1.9), side(36.9, 1.9)], 0.24, 1.2],
+  // Return towards the two doorsteps beside the Mill Road arch.
+  // https://www.geograph.org.uk/photo/4040435
+  ['low-road', [side(17.45, 1.9), side(22.62, 1.9), side(23.33, 1.24)], 0.24, 1.2],
+  ['low-shop', [side(32.87, 1.24), side(33.54, 1.9), side(36.9, 1.9)], 0.24, 1.2],
   // Yard behind the flats
   [
     'yard',
@@ -204,6 +206,8 @@ export default {
     [1013, 151, 17, 7, 'Tilia'],
     [1014, 166, 25, 10, 'Tilia'],
     [1014, 196, 20, 7, 'Tilia'],
+    // EA TL4555, 2022. Crown over the low wall beside the private drive.
+    [...side(21.817, 1.119), 11.327, 5.718],
     [966, 175, 24, 13, 'Tilia'],
     [976, 184, 19, 9, 'Tilia'],
     [970, 146, 18, 9, 'Tilia'],
@@ -242,6 +246,9 @@ export default {
       3,
     ]),
     ['stair-road', [side(14, 0), side(18.5, 0), side(18.5, 1.75), side(14, 1.75)], 3],
+    ['mill-west-step', [side(23.669, 0), side(25.266, 0), side(25.266, 0.644), side(23.669, 0.644)], 0.247],
+    ['mill-east-step', [side(31.121, 0), side(32.614, 0), side(32.614, 0.64), side(31.121, 0.64)], 0.254],
+    ['mill-pier', [side(30.885, 0.09), side(31.221, 0.09), side(31.221, 0.425), side(30.885, 0.425)], 2.43],
     ['bay-north-a', [wing(9, 0), wing(14, 0), wing(14, 1.8), wing(9, 1.8)], 3],
     ['bay-north-b', [wing(21, 0), wing(26, 0), wing(26, 2), wing(21, 2)], 3],
     ['phone', square(phone.x, phone.z, 0.5), 2.4],

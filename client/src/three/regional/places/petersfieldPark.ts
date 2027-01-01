@@ -358,11 +358,11 @@ function* ground(k: Kit) {
   )
   // Planted strip between the low wall and the flats, and lawn on the north side
   pave(k, [...[0, 30, 60, 103.8].map((t) => front(t, verge(t))), front(103.8, 0), front(0, 0)], -0.024, soil)
-  pave(k, [side(0, 0), side(0, 1.9), side(26.5, 1.9), side(26.5, 0)], -0.024, soil)
-  pave(k, [side(31.1, 0), side(31.1, 1.9), side(37, 1.9), side(37, 0)], -0.024, soil)
-  // Flags beside the drive, as far as the gates of the archway
-  pave(k, [side(26.4, -0.05), side(26.4, 2.2), side(31.2, 2.2), side(31.2, -0.05)], -0.028, flags)
-  pave(k, [side(26.9, -1.6), side(26.9, 0), side(30.3, 0), side(30.3, -1.6)], -0.03, flags)
+  pave(k, [side(0, 0), side(0, 1.9), side(23.33, 1.9), side(23.33, 0)], -0.024, soil)
+  pave(k, [side(32.87, 0), side(32.87, 1.9), side(37, 1.9), side(37, 0)], -0.024, soil)
+  // Both doorsteps open onto the flags beside the drive. The passage
+  // has its own sloping floor under the private gates.
+  pave(k, [side(23.33, -0.05), side(23.33, 2.2), side(32.87, 2.2), side(32.87, -0.05)], -0.028, flags)
   pave(
     k,
     [
@@ -886,7 +886,7 @@ function* planting(k: Kit) {
     )
     if (i % 4 === 3) yield
   }
-  for (const [i, s] of [1.8, 4.1, 6.2, 9, 11.4, 13.1, 19.3, 21.7, 24.2, 32.4, 34.6].entries())
+  for (const [i, s] of [1.8, 4.1, 6.2, 9, 11.4, 13.1, 19.3, 20.7, 22.48, 33.71, 35.6].entries())
     shrub(k, ...side(s, 0.98), 1.15 + (i % 3) * 0.16, ['#56783f', '#4c6b3a', '#7a8a4a'][i % 3])
   yield
   // Along the north front, and at the end of the low wall
