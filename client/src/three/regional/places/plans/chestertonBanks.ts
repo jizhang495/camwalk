@@ -23,7 +23,7 @@ export const south: Vec2[] = [
 ]
 
 export default {
-  bounds: [2576, -1827, 2689, -1756],
+  bounds: [2577, -1825, 2686, -1758],
   walls: [
     [
       'fingerpost',

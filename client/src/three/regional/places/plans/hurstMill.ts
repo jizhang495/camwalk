@@ -37,7 +37,7 @@ export const yard: Yard = {
 }
 const { walls, solids } = guards(yard)
 export default {
-  bounds: [737, -1814, 775, -1778],
+  bounds: [736, -1814, 764, -1791],
   // Cambridge City Council 2571, 2026, sheets 29 and 66. No. 36's own
   // tree record is provisional. Positions by the kerb, crown sizes and
   // heights are estimates for Nos. 32 and 34 on the council schedule.

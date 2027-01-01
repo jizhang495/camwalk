@@ -141,7 +141,7 @@ walls.push([
 ])
 export default {
   homes: ['w262423580', 'w262423581', 'w262423582', 'w262423583', 'w262423584'],
-  bounds: [-36, -3186, 18, -3127],
+  bounds: [-34, -3182, 14, -3130],
   walls,
   solids,
   trees: [

@@ -45,7 +45,7 @@ export const hedges: Vec2[][] = [
   ],
 ]
 export default {
-  bounds: [1251, -3591, 1294, -3548],
+  bounds: [1260, -3591, 1291, -3552],
   solids: [
     ...tables.map(([x, z, a], i): [string, Quad, number] => [
       'table-' + i,

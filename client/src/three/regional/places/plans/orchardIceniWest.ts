@@ -249,7 +249,7 @@ for (const [i, p] of lamps.entries()) solids.push(['lamp-' + i, post(p, 0.104), 
 
 export default {
   homes: Object.keys(plots),
-  bounds: [-106, -3163, -46, -3105],
+  bounds: [-103, -3158, -49, -3108],
   walls,
   solids,
   trees: [

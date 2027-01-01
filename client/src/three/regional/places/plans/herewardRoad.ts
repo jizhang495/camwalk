@@ -115,7 +115,7 @@ export const margins = { [-1]: [3.36, 4.832], 1: [2.54, 3.805] } as const
 const way = 'w389554559'
 export default {
   homes: [...herewardRoadGround.keys()],
-  bounds: [-820, 3541, -766, 3609],
+  bounds: [-816, 3545, -776, 3608],
   ways: [way],
   unraised: [way],
   kerbs: { [way]: { [-1]: [[0, ...margins[-1]]], 1: [[0, ...margins[1]]] } },

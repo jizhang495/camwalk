@@ -141,7 +141,7 @@ const { walls, solids } = guards(yards)
 export const margins = { [-1]: [2.71, 4.013], 1: [3.19, 4.67] } as const
 const way = 'w375514456'
 export default {
-  bounds: [-814, 3508, -753, 3555],
+  bounds: [-816, 3514, -761, 3554],
   homes: [...avalonWayGround.keys()],
   ways: [way],
   unraised: [way],

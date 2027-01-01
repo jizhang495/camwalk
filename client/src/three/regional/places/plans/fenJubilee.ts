@@ -25,6 +25,6 @@ export const yard: Yard = {
   ],
 }
 export default {
-  bounds: [3607, -1914, 3637, -1894],
+  bounds: [3606, -1906, 3633, -1894],
   homes: ['w211724230', 'w677150660', 'w677150659', 'w677150658', 'w677150661', 'w677150662'],
 } satisfies PlacePlan

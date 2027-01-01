@@ -112,7 +112,7 @@ solids.push(
 
 export default {
   homes: ['w868757915', 'w868757916', 'w868757917'],
-  bounds: [-105, -3245, -35, -3160],
+  bounds: [-97, -3241, -41, -3172],
   walls,
   solids,
   trees: [

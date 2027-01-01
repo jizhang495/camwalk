@@ -358,7 +358,7 @@ export const yard: Yard = {
 }
 const fixed = guards(yard)
 export default {
-  bounds: [2699, -666, 2920, -426],
+  bounds: [2706, -659, 2912, -457],
   // The 2026 work list gives species and counts. Approximate positions
   // and crown spans combine the 2019 returns and street photographs.
   // https://www.cambridge.gov.uk/media/wptjq1k2/schedule-2569-cambridge-city-council.pdf

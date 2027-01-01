@@ -92,7 +92,7 @@ export const forecourt: Yard = {
 export const hoops = [at(-0.983, 7.835), at(-0.983, 8.75)]
 const guarded = guards(forecourt)
 export default {
-  bounds: [1958, -1844, 1992, -1804],
+  bounds: [1961, -1843, 1984, -1806],
   walls: guarded.walls,
   solids: [
     ...guarded.solids,

@@ -60,4 +60,4 @@ for (const [i, x] of posts.concat(tall).entries())
   solids.push(['column-' + i, post(p(x, colonnade), 0.204), x > corner ? 10.781 : 8.728])
 for (const [i, x] of stops.entries()) solids.push(['bollard-' + i, post(p(x, -2.696), 0.166), 0.941])
 
-export default { bounds: [-720, 3844, -643, 3886], solids } satisfies PlacePlan
+export default { bounds: [-720, 3850, -640, 3887], solids } satisfies PlacePlan

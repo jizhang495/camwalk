@@ -124,7 +124,7 @@ export const yard: Yard = {
 const boundary = guards(yard)
 export default {
   homes: Object.keys(nuttersWalls),
-  bounds: [-1826, 2590, -1755, 2649],
+  bounds: [-1824, 2593, -1759, 2647],
   walls: boundary.walls,
   solids: [...boundary.solids, ...bushes(yard)],
 } satisfies PlacePlan

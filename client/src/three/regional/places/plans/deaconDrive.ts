@@ -9,7 +9,7 @@ for (const h of plots) if (!h.pair) solids.push(['gable-' + h.n, h.ring, 10.142]
 for (const { n, ring } of links) solids.push(['garage-' + n, ring, 6.733])
 
 export default {
-  bounds: [-886, 4170, -741, 4306],
+  bounds: [-884, 4173, -752, 4304],
   homes: plots.map((p) => p.id),
   walls,
   solids,

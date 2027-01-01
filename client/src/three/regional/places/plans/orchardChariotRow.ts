@@ -117,7 +117,7 @@ for (const [i, p] of [flank(2.794, 0.974), flank(6.29, 0.974)].entries())
   solids.push(['leg-' + i, post(p, 0.083), 8.786])
 export default {
   homes: [...Object.keys(openings), 'w262226517'],
-  bounds: [-4, -3215, 47, -3169],
+  bounds: [1, -3213, 44, -3177],
   walls,
   solids,
   // Shift the mapped trunks towards the kerb and clear of the footway.

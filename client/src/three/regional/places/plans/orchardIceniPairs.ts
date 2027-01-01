@@ -93,7 +93,7 @@ const { walls, solids } = guards(garden)
 for (const [i, p] of rails.entries()) walls.push(['rail-' + i, p, 0.059, 1.042])
 export default {
   homes: ['w192671079', 'w192671135', 'w262289385', 'w868757918', 'w868757919'],
-  bounds: [-102, -3175, -40, -3145],
+  bounds: [-98, -3176, -44, -3151],
   walls,
   solids,
   trees: [

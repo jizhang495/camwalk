@@ -115,7 +115,7 @@ const { walls, solids } = guards(garden)
 for (const [i, p] of rails.entries()) walls.push(['rail-' + i, p, 0.057, 1.024])
 export default {
   homes: ['w262226518', 'w262600691'],
-  bounds: [11, -3163, 48, -3126],
+  bounds: [12, -3159, 46, -3128],
   walls,
   solids,
 } satisfies PlacePlan

@@ -24,7 +24,7 @@ export const beds = [
 ]
 
 export default {
-  bounds: [1405, -3482, 1468, -3402],
+  bounds: [1412, -3483, 1466, -3409],
   solids: [
     ...lights.map((x, i): [string, Quad, number] => ['lamp-' + i, post(map(x, lane), 0.163), 5.997]),
     ...bollards.map((x, i): [string, Quad, number] => ['post-' + i, post(map(x, 2.134), 0.166), 0.955]),

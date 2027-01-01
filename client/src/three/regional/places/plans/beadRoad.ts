@@ -83,7 +83,7 @@ export const yards: Yard = {
 }
 const { walls, solids } = guards(yards)
 export default {
-  bounds: [-784, 3473, -735, 3533],
+  bounds: [-781, 3476, -749, 3524],
   homes: [...beadRoadGround.keys()],
   walls,
   solids: [...solids, ...bushes(yards), ['lamp', post(lamp, 0.184), 6.192]],

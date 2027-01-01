@@ -7,7 +7,7 @@ import type { PlacePlan } from '../../places'
 // https://www.geograph.org.uk/photo/6317755
 // https://homes.bidwells.co.uk/properties/rudduck-way-cambridge-cambridgeshire2/rps_bid-CAM260415/
 export default {
-  bounds: [-2144, -1839, -2032, -1775],
+  bounds: [-2143, -1839, -2032, -1782],
   trees: [
     [-2117.22, -1792.69, 4.82, 2.51],
     [-2113.85, -1791, 4.68, 2.22],

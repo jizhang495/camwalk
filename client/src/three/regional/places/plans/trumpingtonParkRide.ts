@@ -158,7 +158,7 @@ export const verge = [
 ]
 export const backRail = [p(-38.41, 30.017), p(1.843, 29.988), p(2.631, 31.523), p(12.62, 31.713)]
 export default {
-  bounds: [-719, 4011, -640, 4077],
+  bounds: [-718, 4014, -641, 4076],
   solids,
   walls: [
     ['loop', verge, 0.161, 0.641],

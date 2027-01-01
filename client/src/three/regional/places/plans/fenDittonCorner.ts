@@ -77,7 +77,7 @@ export const yard: Yard = {
 }
 const boundary = guards(yard)
 export default {
-  bounds: [3775, -1828, 3813, -1794],
+  bounds: [3775, -1826, 3811, -1798],
   homes: ['w211713421', 'w211713402'],
   walls: boundary.walls,
   solids: [...boundary.solids, ...bushes(yard)],

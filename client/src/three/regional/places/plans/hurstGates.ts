@@ -70,7 +70,7 @@ export const yard: Yard = {
 }
 const { walls } = guards(yard)
 export default {
-  bounds: [729, -1789, 751, -1762],
+  bounds: [729, -1789, 750, -1765],
   walls: [
     ...walls,
     ['side', [at(-0.748, 0.254), at(1.471, 0.254)], 0.095, 1.987],

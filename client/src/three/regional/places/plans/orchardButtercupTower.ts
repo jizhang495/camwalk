@@ -84,7 +84,7 @@ for (const u of [-2.139, -0.221, 0.631, 5.211]) solids.push(['leg-' + u, post(so
 
 export default {
   homes: ['w262226519', 'w262226520', 'w868477872', 'w868477871'],
-  bounds: [7, -3132, 61, -3102],
+  bounds: [8, -3120, 62, -3105],
   walls,
   solids,
 } satisfies PlacePlan

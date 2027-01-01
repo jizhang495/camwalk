@@ -11,7 +11,7 @@ solids.push(['court-store', storeRing, 3.111])
 solids.push(['picnic', plot(picnic, yaw, 1.877, 1.72), 0.776])
 
 export default {
-  bounds: [-945, 4180, -776, 4324],
+  bounds: [-936, 4189, -798, 4318],
   homes: [...homes.map((r) => r[0]), 'w995663244', 'w995663243', 'w995663242', 'w995663241', 'w1255736805'],
   walls,
   solids,

@@ -95,7 +95,7 @@ for (const [i, p] of lamps.entries()) solids.push(['lamp-' + i, post(p, 0.124), 
 
 export default {
   homes: ['w262226507', 'w262226508', 'w262226509', 'w262289386', 'w262234093'],
-  bounds: [-46, -3224, 2, -3146],
+  bounds: [-44, -3222, -6, -3151],
   walls,
   solids,
   // The centres of the two EA canopy returns have been set back onto

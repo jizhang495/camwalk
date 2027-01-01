@@ -73,7 +73,7 @@ for (const [i, p] of columns.entries()) solids.push(['column-' + i, post(p, 0.07
 
 export default {
   homes: ['w262269426', 'w262298761'],
-  bounds: [31, -3183, 69, -3121],
+  bounds: [34, -3178, 63, -3130],
   walls,
   solids,
   trees: [
