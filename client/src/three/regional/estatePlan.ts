@@ -19,21 +19,27 @@ import { stMarksGround } from './stMarksPlan'
 import { trumpingtonChurchGround } from './trumpingtonChurchPlan'
 import { ansteyGround } from './places/plans/ansteyFarm'
 import { ansteyEastGround } from './places/plans/ansteyEast'
+import { avalonWayGround } from './places/plans/avalonWay'
 import { bakeHouseGround, vicarageGround } from './places/plans/bakeHouse'
+import { beadRoadGround } from './places/plans/beadRoad'
 import { churchLanePairsGround } from './places/plans/churchLanePairs'
 import { bidwellsResidentialGround } from './places/plans/bidwellsResidential'
 import { ashGround } from './places/plans/girtonCourts'
+import { herewardRoadGround } from './places/plans/herewardRoad'
 import { highStreetCottagesGround } from './places/plans/highStreetCottages'
 import { huntingdonCottagesGround } from './places/plans/huntingdonCottages'
 import { huntingdonStablesGround } from './places/plans/huntingdonStables'
 import { huntingdonYardGround } from './places/plans/huntingdonYard'
+import { johnLewisDepotGround } from './places/plans/johnLewisDepot'
 import { oldHouseGround } from './places/plans/oldHouse'
 import { shellTrumpingtonGround } from './places/plans/shellTrumpington'
 import { sloaneCourtGround } from './places/plans/sloaneCourt'
 import { soleDuckGround } from './places/plans/soleDuck'
 import { stoneCrossGround } from './places/plans/stoneCross'
 import { trumpingtonMewsGround } from './places/plans/trumpingtonMews'
+import { trumpingtonParkRideGround } from './places/plans/trumpingtonParkRide'
 import { whitlocksGround } from './places/plans/whitlocks'
+import { wildlifeTrustOfficeGround } from './places/plans/wildlifeTrustOffice'
 import { winchmoreDriveGround } from './places/plans/winchmoreDrive'
 import { cottageGround } from './places/plans/trumpingtonCottages'
 import { stairGround } from './goldingPlan'
@@ -367,19 +373,25 @@ for (const site of region.buildings)
   else if (site.id === 'w274229458' && site.points.length === 4) flats.set(site, ashGround)
   else if (ansteyGround.has(site.id)) flats.set(site, ansteyGround.get(site.id)!)
   else if (ansteyEastGround.has(site.id)) flats.set(site, ansteyEastGround.get(site.id)!)
+  else if (avalonWayGround.has(site.id)) flats.set(site, avalonWayGround.get(site.id)!)
+  else if (beadRoadGround.has(site.id)) flats.set(site, beadRoadGround.get(site.id)!)
   else if (churchLanePairsGround.has(site.id)) flats.set(site, churchLanePairsGround.get(site.id)!)
   else if (bidwellsResidentialGround.has(site.id)) flats.set(site, bidwellsResidentialGround.get(site.id)!)
+  else if (herewardRoadGround.has(site.id)) flats.set(site, herewardRoadGround.get(site.id)!)
   else if (highStreetCottagesGround.has(site.id)) flats.set(site, highStreetCottagesGround.get(site.id)!)
   else if (huntingdonCottagesGround.has(site.id)) flats.set(site, huntingdonCottagesGround.get(site.id)!)
   else if (huntingdonStablesGround.has(site.id)) flats.set(site, huntingdonStablesGround.get(site.id)!)
   else if (huntingdonYardGround.has(site.id)) flats.set(site, huntingdonYardGround.get(site.id)!)
+  else if (johnLewisDepotGround.has(site.id)) flats.set(site, johnLewisDepotGround.get(site.id)!)
   else if (oldHouseGround.has(site.id)) flats.set(site, oldHouseGround.get(site.id)!)
   else if (shellTrumpingtonGround.has(site.id)) flats.set(site, shellTrumpingtonGround.get(site.id)!)
   else if (sloaneCourtGround.has(site.id)) flats.set(site, sloaneCourtGround.get(site.id)!)
   else if (soleDuckGround.has(site.id)) flats.set(site, soleDuckGround.get(site.id)!)
   else if (stoneCrossGround.has(site.id)) flats.set(site, stoneCrossGround.get(site.id)!)
   else if (trumpingtonMewsGround.has(site.id)) flats.set(site, trumpingtonMewsGround.get(site.id)!)
+  else if (trumpingtonParkRideGround.has(site.id)) flats.set(site, trumpingtonParkRideGround.get(site.id)!)
   else if (whitlocksGround.has(site.id)) flats.set(site, whitlocksGround.get(site.id)!)
+  else if (wildlifeTrustOfficeGround.has(site.id)) flats.set(site, wildlifeTrustOfficeGround.get(site.id)!)
   else if (winchmoreDriveGround.has(site.id)) flats.set(site, winchmoreDriveGround.get(site.id)!)
   else if (site.points.length === 4 && cottageGround.has(site.id)) flats.set(site, cottageGround.get(site.id)!)
   else if (drawnFloors.has(site)) flats.set(site, drawnFloors.get(site)!)
