@@ -8,6 +8,10 @@ import garage, {
   forecourt,
   shellTrumpingtonGround,
 } from '../../client/src/three/regional/places/plans/shellTrumpington'
+import station, {
+  terminal,
+  trumpingtonParkRideGround,
+} from '../../client/src/three/regional/places/plans/trumpingtonParkRide'
 
 const inside = ([x, z]: Vec2, ring: Vec2[]) =>
   ring.reduce((odd, [x0, z0], i) => {
@@ -96,4 +100,32 @@ test('The Trumpington filling station keeps the pump lanes open and the shop clo
   assert.ok(covers(obstacles, [-346.739, 3425.242]), 'pump island')
   assert.ok(covers(solid, [-354.742, 3412.053]), 'shop entrance')
   assert.ok(covers(solid, [-345.088, 3412.305]), 'cash machine')
+})
+
+test('Trumpington Park & Ride keeps both waiting room doors open and the service wing closed', () => {
+  const { ceilings, solid, walks } = trumpingtonParkRideGround.get('w32857850')!
+  const obstacles = [...solid, ...guards(station)]
+  const { at } = terminal
+  // From the path behind the roof to the boarding apron, allow the
+  // documented metre of clear width at the automatic doors.
+  for (let z = -3; z < 19; z += 0.05) {
+    for (const x of [-0.817, -0.32, 0.177]) {
+      assert.ok(!covers(obstacles, at(x, z)), 'waiting room aisle blocked at ' + at(x, z))
+    }
+  }
+  assert.ok(covers(ceilings, at(-0.32, 5)))
+  assert.ok(walks.some((line) => line.length > 1 && line.every((q) => !covers(obstacles, q))))
+  assert.ok(!covers(obstacles, at(5.611, 5.155)), 'public approach to counter')
+  assert.ok(covers(solid, at(6.815, 5.155)), 'counter')
+  assert.ok(covers(solid, at(11.94, 8.325)), 'service door')
+  // The double-decker sits in a separate lay-by beside w465010889.
+  checkDrive(
+    'w465010889',
+    [
+      [-667.6, 4044.1],
+      [-643.1, 4041.4],
+      [-632.7, 4038.8],
+    ],
+    obstacles
+  )
 })

@@ -1,0 +1,61 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "Trumpington Park & Ride",
+      "address": "Hauxton Road, Trumpington",
+      "source": "https://cambridgeparkandride.info/trumpington-about.shtml",
+      "windows": "A green curtain wall turns around the waiting area below a tall folded-metal pyramid. A lower pitched roof continues over the long return with its blockwork, clerestory and framed notices."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://cambridgeparkandride.info/trumpington-about.shtml",
+      "description": "The operator lists a heated daytime waiting area, vending and accessible facilities. The bus stands face the car park."
+    },
+    {
+      "url": "https://www.accessable.co.uk/cambridgeshire/cambridgeshire-county-council/access-guides/trumpington-park-ride",
+      "description": "AccessAble records level approaches and single automatic doors with metre-wide openings at the front and side. It also describes the office counter, seats and ticket area."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7700511",
+      "photographer": "Mr Ignavy",
+      "date": "2024-01-21",
+      "description": "Behind the visitor information box, a low kerb with a tubular rail curves away towards the stops. The bus is alongside the paved apron. Geograph, CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7305757",
+      "photographer": "John Sutton",
+      "date": "2022-10-08",
+      "description": "Looking along the stands past purple rails, the glass shelter and the row of notice cases in the peach wall. Geograph, CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/6638805",
+      "photographer": "Peter S",
+      "date": "2020-09-15",
+      "description": "The blue shelter has a rising fabric roof, an open centre and a dark information board above the pavement. Geograph, CC BY-SA 2.0."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Trumpington_Park_and_Ride_-_geograph.org.uk_-_3265888.jpg",
+      "photographer": "Richard Vince",
+      "date": "2012-08-12",
+      "description": "The curtain wall wraps around the corner of the waiting room. The sliding entrance, low masonry and narrow bench tops show beneath the original eaves. Geograph, CC BY-SA 2.0."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Trumpington_Park_and_Ride_facility_-_geograph.org.uk_-_5372761.jpg",
+      "photographer": "Christopher Hilton",
+      "date": "2017-04-30",
+      "description": "The later view from the bus loop shows the west canopy, solar array, two ticket machines and twin-head lamps. Geograph, CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The earlier opaque multi-storey block and grass apron missed the low canopy and glazed public room. The Environment Agency one-metre survey guides both roof planes and the diagonal east end. The mapped outline includes the eaves above the path on the car park side.",
+    "The public room represents daytime opening. The second door position, seating layout, display and counter fittings are estimates. Staff areas and toilet doors remain closed.",
+    "Later views take precedence over the older stop layout. One stationary double-decker stands clear of the through route and pedestrian crossing. Its livery and position are illustrative. The extent of paving and the ends of the rails are estimates."
+  ]
+}
