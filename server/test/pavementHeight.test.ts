@@ -13,7 +13,7 @@ import {
   raisedFootway,
   roadSection,
 } from '../../client/src/three/regional/footways'
-import { onWater } from '../../client/src/three/streetPlan'
+import { nearest, onWater, roadWidth } from '../../client/src/three/streetPlan'
 import { walkHeight } from '../../client/src/three/walkHeight'
 
 test('Silver Street carries both footways continuously over the two skew approach joints', () => {
@@ -207,6 +207,22 @@ test('The Hills Road approach leaves both lower routes clear of duplicate ground
         hits++
       }
     assert.ok(hits > 150, id)
+  }
+})
+
+test('The two-way Orchard Park busway leaves the separate cycle path clear around the bend', () => {
+  const busway = region.roads.find((f) => f.id === 'w368373412')!
+  const cycleway = region.roads.find((f) => f.id === 'w42582139')!
+  const margin = roadWidth(cycleway) / 2
+  assert.ok(roadWidth(busway) >= 2 * 2.6, 'both bus lanes fit')
+  for (let i = 0; i < busway.points.length - 1; i++) {
+    const { d, half, point } = roadSection(busway, i)
+    const steps = Math.ceil(d * 2)
+    for (let j = 0; j <= steps; j++) {
+      const [x, , z] = point(j / steps, half, 0)
+      for (let k = 1; k < cycleway.points.length; k++)
+        assert.ok(nearest(x, z, cycleway.points[k - 1], cycleway.points[k]) >= margin ** 2, `at ${x}, ${z}`)
+    }
   }
 })
 

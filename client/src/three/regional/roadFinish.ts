@@ -1,5 +1,4 @@
 import type { Feature } from '../../geo'
-import { hillsGuideway } from '../roadPlan'
 import { streets } from './roadSection'
 import { stationTracks } from './stationRails'
 import { studies } from './streetStudies'
@@ -20,7 +19,6 @@ export function walkFinish(id: string, segment: number, side: number, corner = f
 // may still supply a surveyed cross section, forecourt or bridge surface.
 export function roadFinish({ id, tags }: Pick<Feature, 'id' | 'tags'>, rail = false, index = 0): string {
   if (rail) return stationTracks.has(id) ? 'aggregate:#816854' : 'asphalt:#a79584'
-  if (hillsGuideway.has(id)) return 'aggregate:#abaaa0'
   const surveyed = studies.get(id)?.surface
   if (surveyed) return surveyed
   // Cool grey tarmac in front of the Red Bull, Geograph 7846398.
@@ -55,6 +53,7 @@ export function roadFinish({ id, tags }: Pick<Feature, 'id' | 'tags'>, rail = fa
   if (id === 'w43407810' || id === 'w947874751') return 'asphalt:#94928e'
   if (id === 'w53580498' || id === 'w3992990' || id === 'w3992971') return 'asphalt:#9c9e9f'
   const { highway, surface } = tags
+  if (highway === 'bus_guideway' && !surface) return 'aggregate:#abaaa0'
   // Julian Paren, May 2019, geograph.org.uk/photo/6151534. Estimate
   // the same earth trail beyond the bend to the Second Island glade.
   if (!surface && id === 'w740998416') return 'aggregate:#987654'
@@ -78,6 +77,7 @@ export function roadFinish({ id, tags }: Pick<Feature, 'id' | 'tags'>, rail = fa
   if (surface === 'asphalt' && id === 'w4196839') return 'asphalt:#cca986'
   if (surface === 'asphalt' && id === 'w4235444') return 'asphalt:#e0c8b0'
   return streets.has(highway) ||
+    highway === 'busway' ||
     highway === 'cycleway' ||
     highway === 'service' ||
     /^(asphalt|paved|tarmac)$/.test(surface)
