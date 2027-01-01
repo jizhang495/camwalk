@@ -1,0 +1,54 @@
+{
+  "frontages": [
+    {
+      "name": "Abbey Leisure Complex",
+      "address": "Pool Way, Whitehill Road, Cambridge CB5 8NT",
+      "source": "https://cambridge.gov.uk/abbey-leisure-complex-pools",
+      "windows": "The council lists two pools, a first-floor gym and cycle racks at the Pool Way entrance. The white hall and low brick wing share one footprint."
+    },
+    {
+      "name": "Abbey Leisure Complex",
+      "address": "Pool Way, Whitehill Road, Cambridge CB5 8NT",
+      "source": "https://www.better.org.uk/leisure-centre/cambridge/abbeyleisurecomplex/facilities",
+      "windows": "Better lists the 25 m pool, teaching pool, gym and studios. The two 2026 views show a dark title on a pale square board above the five activity panels."
+    },
+    {
+      "name": "Abbey Leisure Complex",
+      "address": "Pool Way, Whitehill Road, Cambridge CB5 8NT",
+      "source": "https://www.accessable.co.uk/greenwich-leisure-limited-better/greenwich-leisure-limited-better-cambridgeshire/access-guides/abbey-leisure-complex",
+      "windows": "The entrance has a slight incline, a mat and automatic doors with a 1.4 m opening. Reception is about 6 m ahead. The 1.06 m desk drops to 0.76 m at the accessible end. The lobby has seating and vinyl flooring. The parking survey gives 4.75 m long bays, with transfer strips at least 1.2 m wide."
+    },
+    {
+      "name": "Abbey Leisure Complex",
+      "address": "Pool Way, Whitehill Road, Cambridge CB5 8NT",
+      "source": "https://cambridge.gov.uk/news/2025/10/21/pitch-perfect-a-whole-new-ball-game-at-abbey-leisure-complex",
+      "windows": "The council confirmed the new 3G pitch in October 2025. The corresponding panel is just right of the entrance in both 2026 views."
+    },
+    {
+      "name": "Abbey Leisure Complex",
+      "address": "Pool Way, Whitehill Road, Cambridge CB5 8NT",
+      "source": "https://cambridge.gov.uk/news/2026/10/21/more-than-8-million-investment-set-to-improve-leisure-facilities-and-widen-access-across-cambridge",
+      "windows": "The October 2026 announcement proposes investment across several sites. The model retains the entrance, signs and canopy photographed in August."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/4829827",
+      "photographer": "Hugh Venables",
+      "date": "2015-11-01",
+      "description": "The high mast tips and the triangulated frame extend above the newer views. The former green sign and temporary skip have been omitted."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "issues": [
+    "The Environment Agency 2022 composite on TL4555 uses the 11 December 2019 survey P_10771 here. It gives a 3.6 m west wing and approximately 9 m over the vaulted hall. The crest on the 1 m grid falls about 2 m east of the entrance axis in the mapped footprint. The model follows the photographic centreline. The rear, side windows and mast height are estimates.",
+    "The glazed entrance stays closed. The lobby includes reception, a table, seats and a 0.95 m swing gate. Their positions, finishes, desk fittings and wayfinding signs are estimates. The turnstiles, pool halls, gym and changing rooms are outside the model.",
+    "The illustrated panels simplify the changing promotional artwork. The parking layout at the head of w126619755, tree species, canopy widths and 8–16 m tree heights are approximate. The public Pool Way approach and footbridge w1013593536 remain clear. The bridge reaches the west wall, where no public entrance has been confirmed."
+  ],
+  "lastVerified": "2027-01-01"
+}
