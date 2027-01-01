@@ -2,6 +2,7 @@ import { terrainHeight } from '@camwalk/shared'
 import type { Feature, Vec2 } from '../../geo'
 import { region } from '../../geo/region'
 import { bridgePavements, length } from '../roadPlan'
+import { magdaleneNorthPier } from './magdaleneBridge'
 import { buckinghamFloors } from './buckinghamDecks'
 import { courtFloors } from './chapelCourtLevels'
 import { chapelWalkFloors } from './chapelCourtPlan'
@@ -375,6 +376,10 @@ function makeDeck(roads: Map<string, Feature>, profile: Profile) {
   if (fork) knots.push(south, north)
   const portal = first.way.id === 'w3709356' ? 1.8 / first.total : 0
   if (portal) knots.push(portal)
+  // The west rail ends at the stone pier. The dry pavement continues
+  // in front of No. 31 Magdalene Street, across the shop entrance.
+  const pier = first.way.id === 'w1447831381' ? 1 + (magdaleneNorthPier - first.total) : 0
+  if (pier) knots.push(pier, pier + 3)
   // Cut the rail and join each stair or platform to the actual outer
   // edge. A mapped node in the middle of a lane is not the kerb.
   type Join = (a: Point, b: Point) => void
@@ -484,6 +489,10 @@ function makeDeck(roads: Map<string, Feature>, profile: Profile) {
       if (fork && p[1]) y = p[1]
       if (t <= 0 && profile.start !== undefined) y = start ? y + (foot[i] - y) * (-t / start) : foot[i]
       if (t >= 1 && profile.end !== undefined) y = end ? y + (tail[i] - y) * ((t - 1) / end) : tail[i]
+      // Ease the back edge down to the forecourt over the first three
+      // metres beyond the pier. A level crossfall left a 30 cm step.
+      if (pier && !i && t > pier)
+        y -= Math.min(1, (t - pier) / 3) * Math.max(0, y - ground(p) - 0.06)
       p[1] = y
       const thin = y - regionalDeckDepth
       // Only the first three bays span the busway. The measured street
@@ -510,6 +519,7 @@ function makeDeck(roads: Map<string, Feature>, profile: Profile) {
       let rails = (i === 0 ? 1 : 0) | (i === tracks.length - 1 ? 2 : 0)
       if (fork && (s === 0 || u === 1)) rails = fork
       const paving = walks & rails
+      if (pier && i === 0 && s >= pier) rails = 0
       for (const g of gates)
         if (g.lane === i && s >= g.start && u <= g.end) {
           rails &= g.side < 0 ? 2 : 1

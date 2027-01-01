@@ -338,7 +338,7 @@ export function bridgeRibbon(
       const brickParapet = hillsEnd !== undefined && start >= 0 && end <= hillsEnd + 0.001
       const fascia = fen ? 'castConcrete:#a7a698' : stone
       quad(k, l, t, s, r, fen ? 'stone:#605f58' : 'stone:#8b8274')
-      if (rails & 1) quad(k, a, d, t, l, fascia)
+      if (rails & 1 || f.id === 'w1447831381') quad(k, a, d, t, l, fascia)
       if (rails & 2) quad(k, c, b, r, s, fascia)
       if (rails & 4) quad(k, b, a, l, r, stone)
       // Seal the exposed lip at each dry approach without adding a
