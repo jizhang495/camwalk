@@ -1,0 +1,47 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Anglia Orthodontics",
+      "address": "Lammas Field Pavilion, Driftway, Cambridge CB3 9PA",
+      "source": "https://www.angliaorthodontics.co.uk/find-us/cambridge/",
+      "windows": "Two low cross gables flank the entrance facing the Driftway. Glazed doors give a view of the reception area. The doors stay closed and the other rooms have privacy glass."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.angliaorthodontics.co.uk/find-us/cambridge/",
+      "description": "The operator confirms the Cambridge address and limited parking with an accessible space available by arrangement."
+    },
+    {
+      "url": "https://www.cqc.org.uk/location/1-14492521459",
+      "description": "The Care Quality Commission also lists Anglia Orthodontics at Lammas Field Pavilion, CB3 9PA."
+    },
+    {
+      "url": "https://www.greatercambridge.org.uk/asset-library/Sustainable-Transport/Active-Travel-Projects/Greater-Cambridge-Greenways/Barton-and-Haslingfield-Greenway-Pre-Consultation-Overview-May-2018.pdf#page=24",
+      "description": "Greater Cambridge Partnership, Barton and Haslingfield Greenway pre-consultation overview, May 2018, page 46. The existing aerial at lower left shows the double cross gable at the right edge and the trees west of the building."
+    },
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/xfnrP-ePUKEGHkydjjNIuLF7Xu4/Brochure/%5B0%5D/px1CxTd-wkCtwiIV4sCKrw.pdf#page=1",
+      "description": "Redmayne Arnold & Harris, 18 Lammas Field, cover. The far left edge of the photograph shows part of the end of the Pavilion across the gardens. The photograph has no date."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/5hpl4d2j/newnham-croft-conservation-area-appraisal.pdf#page=15",
+      "description": "Cambridge City Council, Newnham Croft Conservation Area Appraisal, 2013, page 15. The building stands back from the Driftway. The former office use has changed."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/209786210",
+      "description": "The fence marks a private boundary. The entrance and the side drive remain open."
+    }
+  ],
+  "issues": [
+    "The former multi-storey block was too tall. The 2022 Environment Agency 1 m composite, TL4055, shows eaves around three metres, a ridge at 6.6 metres and a lower roof behind the western half. The building retains its mapped outline.",
+    "The aerial views show only part of the building. The door and window layout, practice sign, parking surface, fence and individual trees are estimates.",
+    "No recent close view of the entrance or interior was available. The closed vestibule and visible waiting area are illustrative. No treatment rooms are modelled."
+  ]
+}
