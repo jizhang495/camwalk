@@ -318,6 +318,15 @@ export const regionalApproaches = [
   ...regionalStops.values(),
   ...regionalCourtViews,
   ...regionalStreetViews,
+  // Both service drives named The Perse School are private (w4040873,
+  // w4040873.2). Keep that search on the east pavement of Trumpington Road.
+  {
+    name: 'The Perse Prep School',
+    pos: [4.8, 2418], // w1113730543
+    view: [105.5, 2425.5], // w172275062
+    pitch: 0.034,
+    aliases: ['The Perse School', 'Perse Prep', 'Perse Preparatory School', 'Perse Prep, Trumpington Road'],
+  } satisfies Viewpoint,
   ...siteViews,
   stationShop('Caffè Nero', [1316.4, 1056], [1308.39, 1052.38], 'Nero Station Square'),
   stationShop('Greggs', [1323.6, 1041.6], [1315.14, 1037.72]),

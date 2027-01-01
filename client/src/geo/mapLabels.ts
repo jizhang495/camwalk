@@ -77,6 +77,7 @@ export const addressLabels: Record<string, string> = {
   'Unit 11, Cambridge Retail Park': 'Coldham’s Lane',
   'Centre for Mathematical Sciences': 'Wilberforce Road',
   'Coton Countryside Reserve': 'Grass path east of the M11',
+  'The Perse Prep School': 'Trumpington Road · Exterior only',
   'The Perse Sports Centre': 'Long Road · Exterior only',
   'Downing Site': 'University of Cambridge · Downing Street entrance',
   'Social Anthropology': 'Main entrance · Free School Lane',
