@@ -8,8 +8,8 @@ import type { StreetStudy } from '../streetStudies'
 // height survey flown on 11 December 2019. The outlines of w153056172 and w169842492
 // are larger than the buildings, so their main blocks follow the survey.
 // Seen from the air, about 2003 to 2010 (cullinanstudio.com/project-cms): brown hipped
-// roofs, one of orange tiles, buff, white and pink walls along Clarkson Road, and timber
-// framing in one gable to the north.
+// roofs, one of orange tiles, buff, white and pink walls along Clarkson Road and a gable to the north.
+// No. 25 Madingley Road, identified from the sale plan, is drawn in places/madingleyVilla.ts.
 //
 // Estimates: windows, doors, porches, chimneys, gardens and all colours not named above.
 const buff = 'gault:#cdb88c',
@@ -223,25 +223,6 @@ export default {
           },
         ],
       ],
-    },
-    // Large gabled house with timber framing
-    {
-      ...villa,
-      ...deep,
-      ...four,
-      type: 'infill',
-      roof: 'gable',
-      edge: [5, 9],
-      door: 4.9,
-      eaves: 7.1,
-      ridge: 10.6,
-      wall: red,
-      upper: 'render:#e8e0cc',
-      split: 3.1,
-      cover: 'plain:#69493a',
-      front: { eaves: 7.1, ridge: 9.7, roof: 'gable', timber: '#3d3029' },
-      stack: 'both',
-      homes: [['w169842504', 'C']],
     },
     // Single-storey house round a garden court
     {

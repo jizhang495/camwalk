@@ -1,0 +1,30 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "North drive",
+      "address": "25 Madingley Road",
+      "source": "https://www.bidwells.co.uk/globalassets/reapit/cb3/madingley-road-cambridge_cam250673/picture-no.-46.jpg",
+      "windows": "Bidwells Residential, CAM250673, photograph 46, undated. Roughcast walls, leaded casements, white drainpipes and a hipped stair bay with a three-light window above a small square opening. One dormer faces the drive."
+    },
+    {
+      "name": "South garden",
+      "source": "https://www.bidwells.co.uk/globalassets/reapit/cb3/madingley-road-cambridge_cam250673/picture-no.-45.jpg",
+      "windows": "Bidwells Residential, CAM250673, photograph 45, undated. Two dormers, three chimneys, two rows of leaded casements and a canted bay with glazed garden doors. A low outbuilding carries solar panels."
+    },
+    {
+      "name": "Site and garden boundaries",
+      "source": "https://www.bidwells-residential.co.uk/properties/madingley-road-cambridge2/rps_bid-CAM250673/",
+      "windows": "The site plan in photograph 38 locates the stair projection on the north, the canted bay on the south and the two smaller buildings to the west. Roof heights and planting are estimated from Environment Agency lidar, TL4055, December 2019."
+    }
+  ],
+  "issues": [
+    "The sale photographs are undated. The 2026 planning application 26/03365/HFUL concerns the drive, fence, windows and render. Completion has not been confirmed.",
+    "The end windows, dormer widths, planting, outbuilding details and positions of the stacks are estimates. No interior is modelled."
+  ]
+}
