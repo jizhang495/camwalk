@@ -9,6 +9,6 @@ export default {
     [0, -1, 'flags:#ada99e'],
     [1, -1, 'flags:#beb6a1'],
   ],
-  posts: [[1, 1, 25.284, 'lamp', 0.165, 5.728]],
+  posts: [[1, 1, 25.284, 'lamp', 0.25, 5.728]],
   parking: [[1, 12.988, -1.908, 6, true]],
 } satisfies StreetStudy
