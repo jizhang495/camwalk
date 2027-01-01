@@ -49,6 +49,40 @@ function trefoil(k: Kit, x: number, w: number, low: number, high: number, z: num
     }
 }
 
+// The west window has a brown middle band, short horizontal cames and
+// patches of green and blue. Suggest the colour and weight of the leading
+// without reproducing the design. Keep the shared glass for evening light.
+function westGlass(k: Kit, x: number, w: number, t: number, blind: boolean) {
+  const a = tiers[t - 1],
+    b = tiers[t],
+    h = b - a
+  const lead = '#8b8276'
+  if (blind) {
+    panel(k, x, (a + b) / 2, -0.14, w, h, 'glass:#505659')
+    for (let i = 1; i < 4; i++) {
+      panel(k, x, a + (i * h) / 4, -0.127, w, 0.014, lead)
+      panel(k, x + (i / 4 - 0.5) * w, (a + b) / 2, -0.127, 0.014, h, lead)
+    }
+    return
+  }
+  const warm = t === 2 || t === 3
+  panel(k, x, (a + b) / 2, -0.14, w, h, warm ? 'leaded:#cf805d' : 'leaded:#7c968a')
+  if (t === 2) panel(k, x, a + h / 6, -0.138, w, h / 3, 'leaded:#a99f89')
+  const r = w * 0.45,
+    y = a + h * (t === 4 ? 0.32 : 0.69)
+  for (const s of both) {
+    const u = x + s * r
+    stroke(k, u, y + 0.06, x, y - 0.023, -0.135, 0.062, t === 2 ? '#437796' : '#4a775f')
+    stroke(k, u, y + 0.079, x, y + 0.008, -0.13, 0.012, lead)
+    stroke(k, u, a + 0.08, x + 0.29 * s * r, b - 0.04, -0.13, 0.014, lead)
+  }
+  const lines = t < 3 ? 6 : 3
+  for (let i = 1; i <= lines; i++) {
+    const h1 = t < 3 ? tiers[1] + (t === 1 ? 0 : 0.485) - i * 0.069 : a + (i * h) / 4
+    stroke(k, x - w / 2, h1, x + w / 2, h1 + 0.012 * ((i % 3) - 1), -0.128, 0.011, lead)
+  }
+}
+
 // Lights in one plane of the window. The splayed sides carry blind panels
 // and a canopied niche below the single glazed light at the top.
 function lights(k: Kit, w: number, n: number, blind: boolean) {
@@ -67,7 +101,8 @@ function lights(k: Kit, w: number, n: number, blind: boolean) {
     for (let t = 1; t < tiers.length; t++) {
       const [a, b] = [tiers[t - 1], tiers[t]]
       const glazed = !blind || t === 4
-      panel(k, x, (a + b) / 2, -0.14, light + 0.02, b - a, glazed ? leads : 'portland:#cdbb98', 1, 0.8)
+      if (glazed) westGlass(k, x, light + 0.02, t, blind)
+      else panel(k, x, (a + b) / 2, -0.14, light + 0.02, b - a, 'portland:#cdbb98', 1, 0.8)
       if (t === 4) trefoil(k, x, light, b - 0.46, b, -0.06)
       if (!blind || t !== 1) continue
       // The empty niche has a small canopy and a pedestal.

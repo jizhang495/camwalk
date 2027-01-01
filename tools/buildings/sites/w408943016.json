@@ -1,4 +1,10 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
   "frontages": [
     {
       "name": "Greenhalgh Building",
@@ -9,6 +15,18 @@
   ],
   "issues": [
     "The map still shows the outline of an earlier house. The public laser survey gives the walls and roof used here, with an open yard on the east side.",
-    "No photograph of the east and south sides was found, so their windows are estimates. The wall and railings beside the path follow the 2017 view, and their far ends are estimates."
+    "No photograph of the east and south sides was found, so their windows are estimates. The wall and railings beside the path follow the 2017 view, and their far ends are estimates.",
+    "The garden view confirmed the narrow gable, the blocked doorway, the low railings and the smaller glazed room. These were retained. The flowering climber now turns over the corner towards the green door. Its spread, season and the paving between the door and path w86332933 are approximate. The gate stays closed."
+  ],
+  "references": [
+    {
+      "url": "https://www.wesley.cam.ac.uk/about/about-3/history/",
+      "description": "Wesley House records the 2025 transfer of the site to Jesus College and the move to St Giles Court."
+    },
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/56673d86a976aff9578ae437/1507728575914-H8USD503KGX1DZSF5Y2L/CGA-WH-0013.jpg",
+      "photographer": "Peter Cook",
+      "description": "The garden side of the Greenhalgh Building, with a former opening in the narrow gable, ironwork on the dwarf wall, smaller return windows and a purple flowering climber on the boundary."
+    }
   ]
 }

@@ -1,4 +1,10 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
   "frontages": [
     {
       "name": "Wesley House Chapel",
@@ -9,6 +15,27 @@
   ],
   "issues": [
     "Heights on the west front are scaled from an oblique photograph. The apse windows and the low side roofs are estimates.",
-    "The court has no open route yet, so the review camera looks at the east end. Move it to the west front at [304.5, -538.5] once the gate passage opens."
+    "The upper loggia gives a partial view of the court side. The turrets, four tiers of the canted window, trefoils and pierced cresting already agreed with the photograph. The brown middle band, blue and green highlights and leading suggest the glass at a distance. The design of the window is not reproduced.",
+    "The entrance stays closed and the public review camera stays on the eastern side. Jesus College announced future archive use in July 2026. The works and interior fit-out have not been confirmed."
+  ],
+  "references": [
+    {
+      "url": "https://www.wesley.cam.ac.uk/about/about-3/history/",
+      "description": "Wesley House records the 2025 transfer of the site to Jesus College and the move to St Giles Court."
+    },
+    {
+      "url": "https://www.jesus.cam.ac.uk/articles/philanthropic-gift-secures-reading-room-new-archives-centre",
+      "description": "Jesus College announced plans for archive storage in the former chapel and a separate reading room on 3 July 2026. The announcement does not confirm completion."
+    },
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/56673d86a976aff9578ae437/1507728728421-Y927Z6ZEIZMLG82U3U5Z/CGA-WH-0021.jpg",
+      "photographer": "Peter Cook",
+      "description": "The chapel from the upper loggia of the Gutteridge Building. Crowned turrets, stone tracery, a pierced parapet and rectangular leaded lights run across the west end."
+    },
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/56673d86a976aff9578ae437/1506692789277-Z0HOWELKGLDZWTC736GZ/CGA-WH-0054.jpg",
+      "photographer": "Peter Cook",
+      "description": "The stair tower and western end of the chapel seen at eye level from the lawn."
+    }
   ]
 }

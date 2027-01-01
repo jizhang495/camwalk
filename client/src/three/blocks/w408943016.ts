@@ -141,18 +141,19 @@ function boundary(k: Kit) {
 
 /** Wisteria over the wall beyond the garden door, in flower as in the view of 2017. */
 function wisteria(k: Kit) {
-  const [, a, b] = gardenWall,
-    long = 6.4,
+  const [end, a, b] = gardenWall,
     leaf = foliage('#6f8c46'),
     flower = foliage('#b9acdd')
   let seed = 4711
   const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647
   const [x, z] = a
-  k.at(x, walkHeight(x, z), z, yawOf(b, a), () => {
-    for (let i = 0; i < 760; i++) {
-      const u = -random() * long,
+  // Most of the growth hangs down the long wall towards the path. The
+  // terminal spray turns the corner and reaches over the green garden door.
+  const spray = (overDoor: boolean, count: number) => {
+    for (let i = 0; i < count; i++) {
+      const u = overDoor ? random() * 2.19 : -random() * 6.4,
         mass = random(),
-        high = 0.45 + 2.15 * Math.sqrt(mass),
+        high = overDoor ? 1.07 + 0.41 * u + (1.56 - 0.48 * u) * Math.sqrt(mass) : 0.45 + 2.15 * Math.sqrt(mass),
         turn = (random() - 0.5) * 2.4,
         size = 0.42 + 0.2 * random(),
         out = 0.16 + 0.34 * random() * (0.4 + mass) - (high > 2.2 ? 0.25 * random() : 0),
@@ -169,7 +170,9 @@ function wisteria(k: Kit) {
         [0.7 * light, light]
       )
     }
-  })
+  }
+  k.at(x, walkHeight(x, z), z, yawOf(b, a), () => spray(false, 642))
+  k.at(x, walkHeight(x, z), z, yawOf(a, end), () => spray(true, 118))
 }
 
 const model: BuildingDetail = {
