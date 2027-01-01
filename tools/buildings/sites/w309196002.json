@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "lastVerified": "2027-01-01",
+  "frontages": [
+    {
+      "name": "Ashtree Cottage",
+      "address": "19 High Street, Fen Ditton, Cambridge CB5 8ST",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1127397",
+      "windows": "The lower pantiled end and a boarded door accompany a horizontal sash with shutters beneath the overhanging thatch."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1127397",
+      "description": "Historic England 1127397, early nineteenth-century pair. Shared straw thatch and tall ridge stack, lower pantiled end sections, a dormer at No. 21 and a horizontal shuttered sash and boarded entrance at No. 19."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=9",
+      "description": "Paragraph 7.12 and the photograph of Ashtree and Jasmine Cottages show an attic under thatch, beside the former National School."
+    }
+  ],
+  "issues": [
+    "The first view from across High Street showed a full-height brick house over two rows of modern windows. The council image shows a much lower pair sharing a single thatched ridge and small dark-framed windows.",
+    "The 2022 Environment Agency surface places both halves of the thatched frontage over the outline tagged No. 21. The mapped outline at No. 19 covers the lower eastern return. The boarded door and shuttered sash under the thatch belong to No. 19. The rear ranges and shutters are approximate.",
+    "The house remains private."
+  ]
+}

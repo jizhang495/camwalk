@@ -1,0 +1,30 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "27 High Street",
+      "address": "27 High Street, Fen Ditton, Cambridge CB5 8ST",
+      "source": "https://www.openstreetmap.org/way/677150652",
+      "windows": "The former School House pair has a shallow slate roof and a long range behind the street-facing windows."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=9",
+      "description": "Paragraph 7.12 identifies the adjoining houses as the former School House, built in gault brick with a slate roof and two full storeys."
+    },
+    {
+      "url": "https://www.fendittongallery.com/ancient-shepherds",
+      "description": "The photograph on the gallery’s restaurant partnership page looks along the former school frontage. It shows pale painted brick, white frames and dark rainwater goods beyond the side gate."
+    }
+  ],
+  "issues": [
+    "The first oblique view showed dark brick above the gallery hedge. The visible far half appears warmer in the gallery photograph with a shared low slate roof.",
+    "Most of the house is hidden from that viewpoint. The upper window rhythm and separate lower return use the 2022 Environment Agency surface and neighbouring house as guides. Door and ground-floor details are estimates.",
+    "The house remains private."
+  ]
+}

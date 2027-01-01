@@ -1,0 +1,32 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "8 High Street",
+      "address": "8 High Street, Fen Ditton, Cambridge CB5 8ST",
+      "source": "https://www.openstreetmap.org/way/211724292",
+      "windows": "The modern house is set behind the wall, with a pink brick front and a long return extending away from the street."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=10",
+      "description": "Paragraph 7.19 describes a later twentieth-century house in pink brick set back behind the wall between the Walled Cottage pair and Musgrave Farmhouse."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/8191797",
+      "photographer": "John Sutton",
+      "date": "2025-11-11",
+      "description": "Looking west across the junction in November 2025. The photographer reports a new roof being fitted at Walled Cottage. Scaffolding conceals some of the striped wall. The jettied front of Musgrave Farmhouse is visible beyond. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "In the first view past the farmhouse, a tall brown brick block stood in open grass. The appraisal describes pink brick and a long wall beside the road.",
+    "Only the broad roof profile, low eastern range and setback come from the 2022 Environment Agency surface. The elevation is partly obscured in the street views. Its openings and the break for the drive are estimates.",
+    "The house remains private."
+  ]
+}
