@@ -29,11 +29,13 @@ export const bank: Vec2[][] = [
   ],
 ]
 
+// At the bend the full width of the verge is used by people walking
+// abreast. Put the last two columns behind the separate footpath.
 export const lamps: [at: Vec2, yaw: number][] = [
-  [[-982.9, -815.2], 3.12],
-  [[-1023, -817.8], 3.03],
-  [[-1066.4, -825.8], 2.9],
-  [[-1102, -834.6], 2.9],
+  [[-982.9, -815.84], 3.12],
+  [[-1023, -818.4], 3.03],
+  [[-1066.4, -822.6], 2.9],
+  [[-1102, -832.1], 2.9],
 ]
 export const sign: Vec2 = [-1053.8, -832.5]
 
