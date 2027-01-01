@@ -351,14 +351,19 @@ function entrance(k: Kit) {
     const a = t(i),
       [x, , z] = p(a, 0),
       low = foot(k, x - 0.5, x + 0.5, z) - 0.3,
-      base = i === n / 2 ? floor + 2.36 : low
-    k.box(x, (base + top(a)) / 2, z + 0.05, 0.09, top(a) - base, 0.14, steel)
+      base = i === n / 2 ? floor + 2.36 : low,
+      post = i === n ? soffit : top(a)
+    k.box(x, (base + post) / 2, z + 0.05, 0.09, post - base, 0.14, steel)
     if (i === n) break
-    const b = t(i + 1),
+    // The last chord meets D's eastern return about 11% of the
+    // way along. Only the lower pane continues under the landing.
+    const last = i === n - 1,
+      b = last ? a + (t(n) - a) * 0.11 : t(i + 1),
       [X, , Z] = p(b, 0),
       lobby = i >= 5 && i < 11,
       sill = lobby ? head : low - 0.3
     face(k, [p(a, sill), p(b, sill), p(b, top(b)), p(a, top(a))], glass)
+    if (last) face(k, [p(b, sill), p(t(n), sill), p(t(n), soffit), p(b, soffit)], glass)
     if (lobby) {
       face(k, [p(a, low), p(b, low), p(b, head), p(a, head)], pane)
       face(k, [p(a, floor), p(b, floor), [X, floor, -2.56], [x, floor, -2.56]], 'pavers:#836e62')
@@ -419,15 +424,17 @@ function sides(k: Kit) {
     if (w < 0.1) continue
     k.at((a[0] + b[0]) / 2, 0, (a[1] + b[1]) / 2, Math.atan2(a[1] - b[1], b[0] - a[0]), () => {
       const low = foot(k, -w / 2, w / 2, 0.3) - 0.4
-      const head = i === bridge ? soffit : 9.1
+      // The ground-floor links to D and H meet the straight, glazed
+      // sides. Keep the lower storey continuous under each opening.
+      const linked = (a[0] > 0 && b[1] >= -14.5) || (a[0] < 0 && a[1] >= -44.5 && b[1] <= -38.5)
+      const head = linked || i === bridge ? soffit : 9.1
       quad(k, -w / 2, w / 2, low, head, 0, glass)
-      // The high return is rendered red up to the push plate.
-      const post = i === bridge + 1 ? soffit : 9.1
+      const post = linked || i === bridge + 1 ? soffit : 9.1
       k.box(-w / 2, (low + post) / 2, 0.05, 0.3, post - low, 0.3, concrete)
       k.box(0, (low + head) / 2, 0.03, 0.07, head - low, 0.1, steel)
-      if (i === bridge) {
-        k.box(0, level - 0.14, 0.04, w + 0.04, 0.28, 0.24, concrete)
-        mathsBridgeLobby(k)
+      if (i === bridge || linked) {
+        k.box(0, level - 0.14, 0.04, w + 0.04, linked ? 0.266 : 0.28, 0.24, concrete)
+        if (i === bridge) mathsBridgeLobby(k)
       } else k.box(0, 5.75, 0.04, w + 0.04, 0.4, 0.24, concrete)
     })
   }

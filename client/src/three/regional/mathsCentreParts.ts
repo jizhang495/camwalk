@@ -215,10 +215,10 @@ const over = 1.3,
 export type PavilionEntrance = {
   wall(k: Kit, half: number, low: number, terrace: boolean): void
   upper?(k: Kit): void
-  hall?(k: Kit, outline: [l: number, r: number, z: number], from: number): void
+  hall(k: Kit, outline: [l: number, r: number, z: number], from: number): void
 }
 
-export function pavilion(k: Kit, site: Feature, entry?: PavilionEntrance) {
+export function pavilion(k: Kit, site: Feature, entry: PavilionEntrance) {
   const { at, yaw, out, hall } = plan(site)
   k.at(at[0], -foundationLevel(site), at[1], yaw, () => {
     const face = out - over,
@@ -230,7 +230,7 @@ export function pavilion(k: Kit, site: Feature, entry?: PavilionEntrance) {
         // Main wall. The corner windows run on round the return.
         k.at(0, 0, face, 0, () => {
           const low = foot(k, -half, half, 0.4) - 0.1
-          if (entry && (s === 2 || (!s && entry.hall))) return entry.wall(k, half, low, !s)
+          if (s === 2 || front) return entry.wall(k, half, low, !s)
           const inner = half - 2.05 - 0.95,
             n = Math.round((2 * inner + 0.95) / bay),
             step = (2 * inner + 0.95) / n
@@ -261,7 +261,7 @@ export function pavilion(k: Kit, site: Feature, entry?: PavilionEntrance) {
               panel
             )
           })
-        if (front) (entry?.hall ?? glazedHall)(k, hall, face)
+        if (front) entry.hall(k, hall, face)
         // Second floor, set back on the lower roof
         const up = 7.15,
           cut = 2.1,
@@ -272,7 +272,7 @@ export function pavilion(k: Kit, site: Feature, entry?: PavilionEntrance) {
           // Ends just under the upper roof
           quad(k, -long, long, 14.75, 15.4, -0.04, steel)
           k.box(0, 13.9, 0, 0.95, 2, 0.14, steel)
-          if (s === 2) entry?.upper?.(k)
+          if (s === 2) entry.upper?.(k)
           // Lower lights open outwards
           for (const m of [-1, 1]) k.box((m * (long + 0.55)) / 2, 13, 0.14, long - 0.7, 0.62, 0.05, panel, -0.3)
         })
@@ -305,37 +305,6 @@ export function pavilion(k: Kit, site: Feature, entry?: PavilionEntrance) {
     tier(k, { out: 3.4, notch: 0.5, within: 1.6, low: 18.4, high: 18.7, over: 0.8 })
     lantern(k, 18.65)
   })
-}
-
-/** Flat-roofed links between the other pavilions and the middle building. */
-function glazedHall(k: Kit, [l, r, z]: [number, number, number], from: number) {
-  const top = 9.35,
-    set = 0.25,
-    front = z - set
-  k.box((l + r) / 2, top - 0.18, (from + z) / 2, r - l, 0.36, z - from, zinc)
-  k.box((l + r) / 2, top - 0.39, (from + z) / 2 - 0.1, r - l - 0.4, 0.06, z - from - 0.2, timber)
-  const wall = (x: number, at: number, w: number, yaw: number) =>
-    k.at(x, 0, at, yaw, () => {
-      const low = foot(k, -w / 2, w / 2, 0.3)
-      quad(k, -w / 2, w / 2, low - 0.4, top - 0.4, 0, glass)
-      const n = Math.max(1, Math.round(w / 1.45))
-      for (let i = 0; i <= n; i++)
-        k.box(
-          ((i / n - 0.5) * w * (w - 0.08)) / w,
-          (low + top) / 2 - 0.3,
-          0.04,
-          0.08,
-          top - low - 0.3,
-          0.12,
-          steel
-        )
-      k.box(0, low + 2.45, 0.05, w, 0.12, 0.14, steel)
-    })
-  wall((l + r) / 2, front, r - l - 2 * set, 0)
-  for (const m of [-1, 1]) {
-    const x = m > 0 ? r - set : l + set
-    if (front - from > 0.4) wall(x, (from + front) / 2, front - from, (m * Math.PI) / 2)
-  }
 }
 
 /** Steel handrail on posts in the current frame, over a floor at the given height. */

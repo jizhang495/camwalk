@@ -11,6 +11,7 @@ import {
   type PavilionEntrance,
 } from '../regional/mathsCentreParts'
 import type { P3 } from '../regional/placeParts'
+import { linkHall, linkWall } from './mathsPavilionLinks'
 
 // Street entrances of the six square pavilions. AccessAble, 12–19
 // August 2024 (C, E, G, H), 2019 (F) and measurements only (D).
@@ -368,5 +369,9 @@ export function entryDoor(k: Kit, half: number, low: number, wing: Wing) {
 }
 
 export function outerEntrance(wing: Lobby): PavilionEntrance {
-  return { wall: (k, half, low) => entryDoor(k, half, low, wing), upper: (k) => upperLouvres(k, wing) }
+  return {
+    wall: (k, half, low, terrace) => (terrace ? linkWall(k, half, low) : entryDoor(k, half, low, wing)),
+    upper: (k) => upperLouvres(k, wing),
+    hall: (k, outline, from) => linkHall(k, outline, from, wing),
+  }
 }

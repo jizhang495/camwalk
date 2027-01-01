@@ -23,17 +23,20 @@
       "name": "Corfield Institute for Applied Mathematics",
       "source": "https://www.maths.cam.ac.uk/friends/newsletters/news12",
       "windows": "Use the University spelling on the bronze sign beside the path."
+    },
+    {
+      "name": "Communal space between Pavilion G and the central building",
+      "source": "https://www.cms.cam.ac.uk/comfortable-design",
+      "windows": "The architects describe the communal landing opposite the entrance. A building map photographed on 2 September 2024 confirms the connection on two floors. https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/mathematics-pavilion-a-central-core"
     }
   ],
   "issues": [
     "Heights, roof slopes and the raised storeys are measured from the Environment Agency 1 m lidar flown on 11 December 2019.",
     "The panorama is dated 16 August 2008. The window layout is taken from the pavilions it shows and repeated on the sides that no photograph shows.",
     "The guide gives 80 and 83 cm clear widths, a reader 1.05 m up and a 90 cm lift opening 7 m ahead. Model only what is visible through the controlled entrances. Both pairs stay closed.",
-    "The existing roofline, lantern, glazed corners and court link are retained. The w135774008 walk approaches off centre. The lamp walls and paving widen to leave the full path clear. The ground is smoothed, so the glazed header is taller. Internal depth, planting and shade positions are estimates."
+    "The existing roofline, lantern and glazed corners are retained. The w135774008 walk approaches off centre. The lamp walls and paving widen to leave the full path clear. The ground is smoothed, so the glazed header is taller. Internal depth, planting and shade positions are estimates.",
+    "The former glazed hall stopped short of the core. The two-storey return reaches the side of the core beneath its eaves. Framing and rail spacing follow D as estimates. The interior of this link is unresolved and remains closed."
   ],
   "lastVerified": "2026-12-25",
-  "photoViews": [
-    "ref-b80e02f9a5fd478b#streets-bx/pavgentry",
-    "ref-fe7293cc8c143ff7#streets-bx/pavglawn"
-  ]
+  "photoViews": ["ref-b80e02f9a5fd478b#streets-bx/pavgentry", "ref-fe7293cc8c143ff7#streets-bx/pavglawn"]
 }

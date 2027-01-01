@@ -33,13 +33,19 @@
       "name": "Pavilion colour key, 2 October 2025",
       "source": "https://www.maths.cam.ac.uk/postgrad/files/handbooks/Research%20Student%20Handbook%202025-2026.pdf#page=2",
       "windows": "D is yellow on the centre plan. The centre uses the internal colours to identify each pavilion."
+    },
+    {
+      "name": "Ground-floor link from D to the Weston Room",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/mathematics-pavilion-a-central-core",
+      "windows": "The 2 September 2024 survey shows the single black glazed door with a silver pull on the right, a ribbed mat, two extinguishers, the concrete rib and table beyond. The separate lower-ground pair has dark leaves and narrow vision panels."
     }
   ],
   "issues": [
     "Heights, roof slopes and the raised storeys are measured from the Environment Agency 1 m lidar flown on 11 December 2019.",
     "The panorama is dated 16 August 2008. The window layout is taken from the pavilions it shows and repeated on the sides that no photograph shows.",
     "No dated close view of the north entrance was available. Use the measured clearances and the 2024 views of adjacent C and E to estimate the vestibule, lift front, brick lamp walls, upper lights and thresholds. The ground is smoothed. Sign details and planting are unresolved.",
-    "The guide reports a held-open door, a locked leaf and a card reader. Keep the controlled boundary closed. Only the view through the first and second screens to the lift is fitted. Plant screens, other entrances, internal colours and fixtures are approximate."
+    "The guide reports a held-open door, a locked leaf and a card reader. Keep the controlled boundary closed. The entrance interior reaches the lift. Plant screens, other entrances, internal colours and fixtures are approximate.",
+    "The former hall stopped short of the core and followed the corner notch too far east. The return now follows the narrower projection of the mapped outline. Screen depth, rail spacing and the view of the common room behind the door are estimates. The link stays closed."
   ],
   "lastVerified": "2026-12-25"
 }
