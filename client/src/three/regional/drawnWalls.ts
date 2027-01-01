@@ -9,6 +9,7 @@ import { arburyCourtWalls } from './arburyCourtPlan'
 import { blueBallWalls } from './blueBallPlan'
 import { cavendishMoleWalls } from './cavendishMole'
 import { chestertonWmcWalls } from './chestertonWmcPlan'
+import { fenPloughWalls } from './fenPloughPlan'
 import { greenDragonWalls } from './greenDragonPlan'
 import { hardwickWalls } from './hardwickPlan'
 import { furnessWalls, keelsonWalls } from './hillsPavilions'
@@ -21,17 +22,23 @@ import {
   clubCourtShop,
   clubCourtTerrace,
 } from './places/plans/chestertonClubCourt'
+import { groveWall } from './places/plans/driftwayGrove'
 import { ferryWalls } from './places/plans/ferryLane'
+import { groomWalls } from './places/plans/gentleGroom'
 import { grantchesterBaysWalls } from './places/plans/grantchesterBays'
 import { grantchesterWestWalls } from './places/plans/grantchesterWest'
 import { gardenWalls } from './places/plans/grantchesterGardens'
 import { hardwickTerraceWalls } from './places/plans/hardwickTerrace'
 import { hardwickWestWalls } from './places/plans/hardwickWest'
+import { berwickPassage, dovePassage } from './places/plans/kestrelRise'
 import { lammasEndWall } from './places/plans/lammasEnd'
 import { marmaladePassage } from './places/plans/marmaladeLane'
 import { mertonNorthWalls } from './places/plans/mertonNorth'
 import { daisyWalls } from './places/plans/mertonSouth'
 import { coopWalls } from './places/plans/newnhamCoop'
+import { chambersRecesses } from './places/plans/orchardChambers'
+import { grahamRecesses } from './places/plans/orchardEast'
+import { orchardPassage } from './places/plans/orchardGate'
 import { orchardRoom } from './places/plans/orchardTeaGarden'
 import { pearlPassage } from './places/plans/pearlClose'
 import { rosehipPassage } from './places/plans/rosehipRoad'
@@ -68,12 +75,17 @@ const southPorch = [
 const walls: Record<string, Walls> = {
   ...hardwickWalls,
   ...broadwayWalls,
+  ...chambersRecesses,
   ...chedworthWallRings,
   ...ferryWalls,
   ...grantchesterBaysWalls,
   ...grantchesterWestWalls,
   ...gardenWalls,
+  ...grahamRecesses,
+  ...groomWalls,
   ...hardwickWestWalls,
+  w262729090: orchardPassage,
+  w209774044: groveWall,
   w174759673: hardwickTerraceWalls,
   w174759668: mertonNorthWalls,
   w175664018: daisyWalls,
@@ -116,6 +128,9 @@ const walls: Record<string, Walls> = {
   w82623473: { corners: 11, cuts: [orchardRoom], above: [[2.37, 3.75, 0]] },
   w108883430: redLionWalls,
   w179316433: rupertBrookeWalls,
+  w211724267: fenPloughWalls,
+  w653651366: dovePassage,
+  w620818161: berwickPassage,
   // The Red Bull. The mapped Barton Road elevation reaches the kerb. The
   // recessed pub front leaves a continuous footway between the two gables.
   w174752202: {
