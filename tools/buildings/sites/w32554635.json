@@ -1,0 +1,35 @@
+{
+  "references": [
+    {
+      "url": "https://cambridgesciencepark.co.uk/property/unit-334/",
+      "description": "Cambridge Science Park, Unit 334. The operator describes one renovated building with six office suites, meeting rooms and a shared kitchen beside a lakeside terrace."
+    },
+    {
+      "url": "https://www.sdc.co.uk/projects/building-334-335/",
+      "description": "SDC, Building 334 and 335. The contractor reports completion in May 2026. The July gallery shows the two bowed fronts, photovoltaic panels, new garden paths, arrival court, kitchen and reception from both ends."
+    },
+    {
+      "url": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/9a2af1dd35934f6454d2db1a6c2cf0c6-csp-master-brochure-334-csp-17-08-26-final.pdf#page=4",
+      "description": "Bidwells, brochure dated 17 August 2026, PDF pp. 2–5. The floor plan distinguishes the curved entrance stair from the shared breakout area under the far bow. The side wings retain separate suites."
+    },
+    {
+      "url": "https://cambridgesciencepark.co.uk/cambridge-science-park-sets-a-new-benchmark-for-sustainable-workplaces/",
+      "description": "Cambridge Science Park, account of the 334 refurbishment. The work included solar panels, LED lighting and replacement heating and cooling."
+    },
+    {
+      "url": "https://docs.planning.org.uk/20240521/179/SDSA5VDXIUB00/hjn9loulfzm4u2fj.pdf#page=1",
+      "description": "Bidwells, Unit 330 photovoltaic proposal, May 2024. The context map identifies 332 and the paired wings of 334 and 335 beside the pond."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The current letting name is 334. The original 334 and 335 wings share the same footprint. Environment Agency TL4560 samples give a central roof near 9.7 m and side ridges near 10.8 m. They do not line up exactly with the mapped eaves. The shell follows the existing collision outline. The smaller gables, glazing, roof lights and panel counts are estimates.",
+    "The lower stair, balcony, desk and pendant lights follow the post-refit reception photographs. The heights, stair curve, seating and kitchen fittings are inferred. The workspaces and tenant terrace doors remain closed.",
+    "The planted beds, benches, bollards and picnic tables are estimated from the 2026 gallery. The short pale path runs inside the plot. The older footway w1279028431 and the mapped vehicle approaches w4013837 and w53015744 remain clear."
+  ]
+}
