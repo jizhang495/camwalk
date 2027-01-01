@@ -37,7 +37,7 @@ export const orchardStanleyPassages = {
 export const avenue = frameAt([340.4, -3390.4], Math.atan2(-5.6, -7.4))
 export const way = frameAt([365.7, -3385.7], Math.atan2(7.7, -21.4))
 const side = frameAt([371, -3381.1], Math.atan2(4.6, -5.3))
-export const lamps = [way(10.154, 4.323), avenue(-2.487, 5.137)]
+export const lamps = [way(10.154, 4.323), avenue(-2.487, 4.64)]
 export const lampHeights = [10.437, 6.48]
 const court: Yard = {
   edges: [
@@ -154,10 +154,10 @@ export default {
   ],
   bounds: [296, -3418, 390, -3348],
   trees: [
-    [...avenue(0.64, 5.224), 6.43, 4.24],
-    [...avenue(6.42, 4.87), 5.642, 3.276],
-    [...avenue(15.54, 4.441), 6.139, 3.944],
-    [...avenue(24, 4.334), 6.09, 4.27],
+    [...avenue(0.64, 3.817), 6.43, 4.24],
+    [...avenue(6.42, 3.566), 5.642, 3.276],
+    [...avenue(15.54, 3.191), 6.139, 3.944],
+    [...avenue(24, 2.854), 6.09, 4.27],
   ],
   walls,
   solids,
