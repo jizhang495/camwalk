@@ -1,0 +1,55 @@
+{
+  "id": "ref-ea56c850a92ca04f",
+  "url": "https://www.rightmove.co.uk/house-prices/details/40721005-32c2-48af-b1a4-17c0f3b029fe",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/72450b46b/53589734/72450b46b67dbb168f74662129b6be04.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ddba5cf3929f8b842db45e60d5e1bcbfd38fdbe5a5c5bef1e8bfae9de013001f",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bx/och43": {
+      "name": "Chariot Way · full curve from the west",
+      "targets": [
+        "w262269425",
+        "w262269424",
+        "w262269423",
+        "w262269422",
+        "w262269421",
+        "w262269420",
+        "w262269419",
+        "w262226517"
+      ],
+      "cameraBlock": "B018",
+      "fit": "estimated",
+      "note": "Link only. All seven canopies and chimney stacks, the change of door hand, outer rail and edge of the western flats align the curve. The houses are the subject. Only a strip of the outer flats is visible. The leafless trees and white doors differ from the May 2026 cover. Use the later cover for colour and leaf cover. Source credit 49 Chariot Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [22.546062,-3225.049783],
+        "view": [22.692696345967622,-3214.0507603903047],
+        "heading": 179.236202,
+        "pitch": 0.155472,
+        "vfov": 30.829969,
+        "zoom": 2.78292007078119,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6699978000554445,
+        "eyeY": 8.951826
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "18220bcc7e9a6270132e9d88345659d7910cd245b8e77b98282e11313ca6e4c1",
+          "elevation": 7.281828199944556,
+          "absoluteEye": 8.951826
+        },
+        {
+          "version": "after",
+          "sha256": "92e3d5e2becc34709c71a1d7da52629b2b7855639a40d9b714c4b02a7b4b6a84",
+          "elevation": 7.281828199944556,
+          "absoluteEye": 8.951826
+        }
+      ]
+    }
+  }
+}

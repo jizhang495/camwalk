@@ -1,0 +1,86 @@
+{
+  "id": "commons-173043111",
+  "url": "https://commons.wikimedia.org/wiki/File:1338552_II_THE_BARON_OF_BEEF_PUBLIC_HOUSE,_19,_BRIDGE_STREET_Cambridge_20250614_0001.jpg",
+  "page": 173043111,
+  "photographer": "Tilman2007",
+  "date": "2025-06-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "24f47861935c29bd0a2baa05e6b42e0b9dbe99282b184fc6ca91cd03ea928dba",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/1338552_II_THE_BARON_OF_BEEF_PUBLIC_HOUSE%2C_19%2C_BRIDGE_STREET_Cambridge_20250614_0001.jpg/1920px-1338552_II_THE_BARON_OF_BEEF_PUBLIC_HOUSE%2C_19%2C_BRIDGE_STREET_Cambridge_20250614_0001.jpg",
+  "width": 1920,
+  "height": 2880,
+  "views": {
+    "streets-by/bhc-beef": {
+      "name": "The Baron of Beef · Bridge Street",
+      "targets": [
+        "w191541101"
+      ],
+      "cameraBlock": "B504-02",
+      "fit": "estimated",
+      "note": "June 2025 oblique view. Fit to the top lights, door, pub name and blank middle openings, from inside the opposing pavement. Vertical convergence differs. The open leaf in the photograph does not change the access limit. Source credit Tilman2007 · The Baron of Beef, Bridge Street · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [32.32,-528.397],
+        "view": [36.29375310414482,-538.654157806493],
+        "heading": 21.177,
+        "pitch": 0.20708,
+        "vfov": 51.475,
+        "zoom": 1.591720843115121,
+        "viewSize": [800,1200],
+        "eyeHeight": 1.6394771594256152,
+        "eyeY": 4.839
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9c269dd7e4e0c84a56c21f1846bffe724173854e43137340e365c9391563c4ef",
+          "elevation": 3.199522840574385,
+          "absoluteEye": 4.839
+        },
+        {
+          "version": "after",
+          "sha256": "c0e0329be1a3b88d445629367b9e4e4e74e4e46215c75b66d727823a7d76c2e3",
+          "elevation": 3.199522840574385,
+          "absoluteEye": 4.839
+        }
+      ]
+    },
+    "streets-by/bhc-beef-4x": {
+      "name": "Baron of Beef · timber front",
+      "targets": [
+        "w191541101"
+      ],
+      "role": "support",
+      "cameraBlock": "B504-02",
+      "status": "Zoom control",
+      "note": "Fourfold crop of the June 2025 view. Look at the door case, patterned lights and window tables. Source credit Tilman2007 · The Baron of Beef, Bridge Street · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [32.32,-528.397],
+        "view": [36.21450828837119,-538.6845072389675],
+        "heading": 20.735,
+        "pitch": 0.01742,
+        "vfov": 13.744,
+        "zoom": 6.366935359935001,
+        "viewSize": [800,1200],
+        "eyeHeight": 1.6394771594256152,
+        "eyeY": 4.839
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b63c0b49548d70229742199a7ed813de84b1eca3b24d8e4d42c235d91d186014",
+          "elevation": 3.199522840574385,
+          "absoluteEye": 4.839
+        },
+        {
+          "version": "after",
+          "sha256": "d35030c32cdac1373154e197e127c3e65581d56671fb86a39b77e4b5cb2f8604",
+          "elevation": 3.199522840574385,
+          "absoluteEye": 4.839
+        }
+      ]
+    }
+  }
+}

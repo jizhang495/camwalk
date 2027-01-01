@@ -1,0 +1,51 @@
+{
+  "id": "ref-c80d3bc468e5d230",
+  "url": "https://www.rightmove.co.uk/house-prices/details/97643da8-95b2-4e63-99ee-e20a5acec671",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/656f5cc41/150324779/656f5cc41ecfb3457fbffc010bcabbb7_max_296x197.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "70fb0c11bd6033136bcca8ec39cf44a64df322aad94cd8b921c60e87df4a2000",
+  "width": 296,
+  "height": 197,
+  "views": {
+    "streets-ca/may245": {
+      "name": "Court behind 227–255 Osprey Drive",
+      "targets": [
+        "w995663244",
+        "w1165487904"
+      ],
+      "role": "support",
+      "cameraBlock": "B856",
+      "status": "Detail control",
+      "note": "Aerial control of the rear return, inset parking, roof outline, paving and the small triangular lawn. Camera height and roll are approximate. No pedestrian access is inferred from this viewpoint. Source credit Rightmove · 245 Osprey Drive, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-872.076,4219.82],
+        "view": [-882.669599916488,4216.857629191106],
+        "heading": 285.623,
+        "pitch": -0.51341,
+        "rollDeg": 0,
+        "vfov": 41.243,
+        "zoom": 2.0391167297672523,
+        "viewSize": [1184,788],
+        "eyeHeight": 22.221366653919223,
+        "eyeY": 33.82
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8bcb4a5bcc6c7530ca6d59e371a3211305b3bb202ad9413e5b553cc93b89cbee",
+          "elevation": 11.598633346080778,
+          "absoluteEye": 33.82
+        },
+        {
+          "version": "after",
+          "sha256": "5c3488c3584b9b838306d1d3e4d9379c4e1bf90d98f57cc98ca1dd995d633c5f",
+          "elevation": 11.598633346080778,
+          "absoluteEye": 33.82
+        }
+      ]
+    }
+  }
+}

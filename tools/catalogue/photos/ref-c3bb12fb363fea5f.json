@@ -1,0 +1,52 @@
+{
+  "id": "ref-c3bb12fb363fea5f",
+  "url": "https://www.rightmove.co.uk/house-prices/details/ddbecbf3-338b-4b2d-83f2-9c782ee64975",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/307dd5e91/151370894/307dd5e91a8b554d47058dea7149cc0d_max_296x197.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3d3ec779160395bcde2334a308f5a5d9a5e0527bf9a359db3760b1e7404acab6",
+  "width": 295,
+  "height": 197,
+  "views": {
+    "streets-ca/may14": {
+      "name": "14 and 16 Maythorpe Road",
+      "targets": [
+        "w995663233",
+        "w995663234",
+        "w995663240",
+        "w995663239"
+      ],
+      "cameraBlock": "B845",
+      "fit": "estimated",
+      "note": "Across the short branch from Osprey Drive. The continuous parapet over 14 and 16 and lower pitched eaves at 12 fix the central pair. A smaller difference in width is likely at the eastern edge. Source credit Rightmove · 14 Maythorpe Road, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-856.5,4256.814],
+        "view": [-849.0903327851001,4248.684004196531],
+        "heading": 42.346,
+        "pitch": 0.05151,
+        "rollDeg": 0,
+        "vfov": 61.41,
+        "zoom": 1.292069073057828,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.3643362228870366,
+        "eyeY": 13.27
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9a60d99751c39746c6ba1f65d7291155c51ae7a0d2662124f0df8abf33cfaba2",
+          "elevation": 11.905663777112963,
+          "absoluteEye": 13.27
+        },
+        {
+          "version": "after",
+          "sha256": "2cf122fdb2b1f1d912d35cd72ef31554d5ace92ee3cbcf5972eac9db9ef749f1",
+          "elevation": 11.905663777112963,
+          "absoluteEye": 13.27
+        }
+      ]
+    }
+  }
+}

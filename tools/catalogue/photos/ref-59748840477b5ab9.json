@@ -1,0 +1,53 @@
+{
+  "id": "ref-59748840477b5ab9",
+  "url": "https://www.rightmove.co.uk/house-prices/details/b1741e9c-0514-4f45-912c-f77b6f3067ba",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/b3c9c3c1c/68249488/b3c9c3c1cb38007d7e35599c472ba7b9_max_656x437.jpg"
+  ],
+  "date": "2018-10-17",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2cad4d6a4a66e6397143dece2c02573b04a31133c3696494dc81a9a70f2bde9e",
+  "width": 656,
+  "height": 437,
+  "views": {
+    "streets-bz/ger-156": {
+      "name": "The white porch beyond the garden tree at 156 Green End Road",
+      "targets": [
+        "w430102125"
+      ],
+      "context": [
+        "w49061987",
+        "w135922255",
+        "w135922245"
+      ],
+      "cameraBlock": "B262",
+      "fit": "estimated",
+      "note": "The original photograph is dated 17 October 2018. The foremost tree trunk and bay are clear, while branches obscure much of the upper storey. The March 2024 view shows later changes to planting and paving at No. 154. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2035.6064,-1953.2558],
+        "view": [2046.3823642679013,-1951.0470460306963],
+        "heading": 101.5835,
+        "pitch": 0.0658,
+        "vfov": 45.5705,
+        "zoom": 1.8267150190102397,
+        "viewSize": [1200,799],
+        "eyeHeight": 1.62,
+        "eyeY": 4.048414305638388
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b1ec8c1a051a5a7d6b405a394b06a212f32456a58e93d9a48ea32c27c767771c",
+          "elevation": 2.4284143056383876
+        },
+        {
+          "version": "after",
+          "sha256": "93a0baec19f2d30331634f855824d264352e8ab72d63685d9656b38521a205cb",
+          "elevation": 2.4284143056383876,
+          "absoluteEye": 4.048414305638388
+        }
+      ]
+    }
+  }
+}

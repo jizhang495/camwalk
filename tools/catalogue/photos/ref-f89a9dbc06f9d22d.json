@@ -1,0 +1,50 @@
+{
+  "id": "ref-f89a9dbc06f9d22d",
+  "url": "https://www.rightmove.co.uk/house-prices/details/4d354a75-d8bc-45da-b1f2-24af2ad905c4",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/9e9ca84ce/24544629/9e9ca84ce073852cb679efc20ea2ba36.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "915fda637b795ccda239ff5e09bc55c447bfaa974d79bcd447d1da36ed242e65",
+  "width": 694,
+  "height": 520,
+  "views": {
+    "streets-bx/oic3": {
+      "name": "Iceni Way · pink square bay and suspended canopy",
+      "targets": [
+        "w262226508",
+        "w262226507",
+        "w262226509"
+      ],
+      "cameraBlock": "B044",
+      "fit": "estimated",
+      "note": "Link only. Fit to the pink bay, party piers and small overdoor light. No. 1 retains the pale upper band and no. 5 changes to pale render on the ground floor. Check colour against the closer no. 1 view. Source credit 3 Iceni Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-35.035075,-3212.899059],
+        "view": [-25.36279683504899,-3207.6600671981537],
+        "heading": 118.442201,
+        "pitch": 0.20393,
+        "vfov": 48.653207,
+        "zoom": 1.6973391516550886,
+        "viewSize": [694,520],
+        "eyeHeight": 1.5349992855749122,
+        "eyeY": 8.554175
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7b7b282b2e0cb653ae118685e157c1f2af5d2e70249353788bb65411cff26f2d",
+          "elevation": 7.019175714425089,
+          "absoluteEye": 8.554175
+        },
+        {
+          "version": "after",
+          "sha256": "0e964c6804453add5ef0646de485452e498239d096eeae3b649c0c90dd5db678",
+          "elevation": 7.019175714425089,
+          "absoluteEye": 8.554175
+        }
+      ]
+    }
+  }
+}

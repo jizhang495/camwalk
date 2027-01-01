@@ -1,0 +1,51 @@
+{
+  "id": "ref-bb1d51247a057808",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/sectionimages/2d94d9d1-3a37-304f-b9a5-e8777c7d0e84",
+  "aliases": [
+    "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/mathematics-pavilion-b"
+  ],
+  "photographer": "AccessAble",
+  "date": "2024-08-15",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "be3c7155f5c91085d48f6769954081aee7f6bcfda284a9c58744c4fb1ec837ae",
+  "width": 1195,
+  "height": 900,
+  "views": {
+    "streets-by/rausingsouth": {
+      "name": "Pavilion B from the lawn",
+      "targets": [
+        "w12861611"
+      ],
+      "cameraBlock": "B440",
+      "fit": "estimated",
+      "note": "The survey gives no individual photographer or reuse licence. EXIF 2024-08-15 at 09:02, Pixel 7, 24 mm equivalent. Fitted to the rear lintel, outer posts, vents and left return. The lawn entrance has a reader post, brick lights, sign and drainage strip. The grass level is approximate. Source credit AccessAble · survey photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1133.56676957,-673.29753929],
+        "view": [-1131.4213981297485,-684.086301099557],
+        "heading": 11.24669619,
+        "pitch": -0.14464753,
+        "rollDeg": 0.71592826,
+        "vfov": 51.73351339,
+        "zoom": 1.5825837751555825,
+        "viewSize": [1195,900],
+        "eyeHeight": 1.6008975547406274,
+        "eyeY": 7.191702
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fa8b57b59d94e0d38ca14a686871241c6c25b26bae7c53e090965917dd75d268",
+          "elevation": 5.590804445259373,
+          "absoluteEye": 7.191702
+        },
+        {
+          "version": "after",
+          "sha256": "ead1e6c45ee0ae239e8b16b4ded919a9df122ded54540f2cdf60b58b606f843c",
+          "elevation": 5.590804445259373,
+          "absoluteEye": 7.191702
+        }
+      ]
+    }
+  }
+}

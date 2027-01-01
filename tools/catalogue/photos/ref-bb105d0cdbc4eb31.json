@@ -1,0 +1,53 @@
+{
+  "id": "ref-bb105d0cdbc4eb31",
+  "url": "https://www.rightmove.co.uk/house-prices/details/fecbf380-821b-4c9b-bad9-0e517f299a6e",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/fef40be60/145767416/fef40be609a72bec2534698b2548f9c5_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "162acd51dc28a2536c364838f72e370cad1af459739d78bb27e2ecb573a75b69",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bz/ger-154": {
+      "name": "Red door and low square bay on the paved front at 154 Green End Road",
+      "targets": [
+        "w135922255",
+        "w430102125"
+      ],
+      "context": [
+        "w49061987",
+        "w430102123",
+        "w135922245"
+      ],
+      "cameraBlock": "B262",
+      "fit": "estimated",
+      "note": "The March 2024 archive shows a red door and wide glazing under a single tiled cover. The top of the neighbouring tree and the clipped drive hedge are visible on the right. The shared ridge, party wall and corner bricks anchor the fit. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2039.5415,-1965.2763],
+        "view": [2046.8248693263656,-1957.0329674666275],
+        "heading": 138.5379,
+        "pitch": -0.00632,
+        "vfov": 45.7575,
+        "zoom": 1.8183985361777475,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.62,
+        "eyeY": 4.03792402473539
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bbf02ef9424e60ceba9534fe869e45d4e6b741eade261155b73036cf5a5a55a8",
+          "elevation": 2.41792402473539
+        },
+        {
+          "version": "after",
+          "sha256": "b7a8961a94f321ec516c19d5becc44e5eab221e4084698770117cacdc98ff0e6",
+          "elevation": 2.41792402473539,
+          "absoluteEye": 4.03792402473539
+        }
+      ]
+    }
+  }
+}

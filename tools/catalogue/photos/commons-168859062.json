@@ -1,0 +1,61 @@
+{
+  "id": "commons-168859062",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Fen_Rivers_Way_and_Cycle_Route_11_approaching_the_Chesterton_Railway_Bridge_-_geograph.org.uk_-_7854549.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7854549"
+  ],
+  "page": 168859062,
+  "photographer": "Tim Heaton",
+  "date": "2024-08-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "098ef95d17a18bf5500c5c00ece8deaac1e6f7bf303b831d8714f9f71d261001",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/b/bb/The_Fen_Rivers_Way_and_Cycle_Route_11_approaching_the_Chesterton_Railway_Bridge_-_geograph.org.uk_-_7854549.jpg",
+  "width": 1280,
+  "height": 854,
+  "views": {
+    "streets-ca/fentowfork": {
+      "name": "Cam Towpath at the Fen Road fork",
+      "targets": [
+        "w586715859",
+        "w13262169",
+        "w304067419"
+      ],
+      "context": [
+        "w991555429",
+        "w4276086",
+        "w208455524",
+        "w38503098"
+      ],
+      "cameraBlock": "B278",
+      "fit": "estimated",
+      "note": "Estimate looking east from Cambridge FP 13 where the asphalt begins. Match the blue direction blades, worn grass lip, overhanging foliage and five visible red truss plates. The camera geotag lies upstream of the photographed junction. Use the mapped side path and 24 mm equivalent EXIF as controls. Chris Heaton 7854023 confirms the post on the river side. OSM April 2026 retains the unlit shared path.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2589.12,-1796.73],
+        "view": [2600.104213339527,-1797.3191157031945],
+        "heading": 86.93,
+        "pitch": 0.0827,
+        "vfov": 54.656,
+        "zoom": 1.484887889950271,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.5888118246942748,
+        "eyeY": 2.44
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "80f296caeb7806b6dc8f7aa62738f60260a444d1b04db2d4ccd23fbd65d5a5d1",
+          "elevation": 0.8511881753057251,
+          "absoluteEye": 2.44
+        },
+        {
+          "version": "after",
+          "sha256": "3d8e9e816d4aeeafa60653016047b7ccb7a3934f2acd0ff538e10740fedfc4d9",
+          "elevation": 0.8511881753057251,
+          "absoluteEye": 2.44
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "ref-3ed817996fb82e77",
+  "url": "https://www.rightmove.co.uk/house-prices/details/f6a5b2ba-9b2d-47f6-a953-552adda370f5",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/79550547f/85856578/79550547fda25e12693c7b525a5c6937.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "03bcb09b93c66d6307216e4893c3fcc63c9338dce9b29659fc03b348d12a8df4",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bx/oic23": {
+      "name": "Iceni Way · recessed entrances and low box hedges",
+      "targets": [
+        "w868757897",
+        "w868757898",
+        "w868757899",
+        "w868757900",
+        "w868757901",
+        "w868757902"
+      ],
+      "cameraBlock": "B053",
+      "fit": "estimated",
+      "note": "Link only. Elevated view of the central terrace. Fit the rendered panel, blue door pair and upper corbels to the surveyed party lines. The precise camera elevation and strength of vertical correction are uncertain. Source credit 23 Iceni Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-8.620539,-3105.657541],
+        "view": [-14.092324072627424,-3115.2000547211833],
+        "heading": 330.169554,
+        "pitch": 0.039711,
+        "vfov": 58.730418,
+        "zoom": 1.363721553534515,
+        "viewSize": [1024,683],
+        "eyeHeight": 3.520009528408078,
+        "eyeY": 10.494598
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f1f22d9b4dcd428f2f19b4c21ec8e4eaca619753443e0a731718112ef90ddedb",
+          "elevation": 6.974588471591922,
+          "absoluteEye": 10.494598
+        },
+        {
+          "version": "after",
+          "sha256": "a1a6126b3c5b0d59ab134a3a57efc2a232a184e645082b1aadfd0e3dd53465cd",
+          "elevation": 6.974588471591922,
+          "absoluteEye": 10.494598
+        }
+      ]
+    }
+  }
+}

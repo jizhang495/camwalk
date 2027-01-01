@@ -1,0 +1,46 @@
+{
+  "id": "ref-3d8d8daedb25addf",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/0007/P7211799.html",
+  "date": "2000-07-21",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3d8d8daedb25addf0ce992aff38f92f79fa9176f61df9a7514548ac77ce7578e",
+  "width": 600,
+  "height": 800,
+  "views": {
+    "streets-bz/wbp-field-octagon-s": {
+      "name": "Wolfson College, Western Field octagon from the S and T corner",
+      "targets": [
+        "w24620470"
+      ],
+      "cameraBlock": "B617-01",
+      "fit": "estimated",
+      "note": "The earlier photograph shows the door in the northern court under the octagon. Fit to the sill row, lead fascia, door and octagon. Heights and camera parameters estimated. Later photographs inform planting and room details. Source credit Cambridge 2000, photograph P7211799.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1191.109,575.754],
+        "view": [-1200.3253105410674,581.7589662788903],
+        "heading": 236.9134,
+        "pitch": 0.13251,
+        "vfov": 30.2794,
+        "zoom": 2.836025693372053,
+        "viewSize": [870,1160],
+        "eyeHeight": 1.6200077824983579,
+        "eyeY": 7.150091
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5f00262ecaed7bced512c3c8b7dd2ba5c11c81385604d33eabbed715d8639caf",
+          "elevation": 5.530083217501642,
+          "absoluteEye": 7.150091
+        },
+        {
+          "version": "after",
+          "sha256": "5c20dc9469ecbd705f7292f77cb4f768e6d5f3b0deb29669f069f375e5dcb0f6",
+          "elevation": 5.530083217501642,
+          "absoluteEye": 7.150091
+        }
+      ]
+    }
+  }
+}

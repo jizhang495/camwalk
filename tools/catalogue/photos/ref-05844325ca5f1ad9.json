@@ -1,0 +1,50 @@
+{
+  "id": "ref-05844325ca5f1ad9",
+  "url": "https://i0.wp.com/david-miller.co.uk/wp-content/uploads/2017/08/Wildlife-Trust_08.jpg?fit=768%2C512&ssl=1",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9f2376f43ccf3aceb9376370f7ec168765af065c213bc8c704c9a45c997797e9",
+  "width": 768,
+  "height": 512,
+  "views": {
+    "streets-ca/pat4": {
+      "name": "Wildlife Trust Office, maintenance store",
+      "targets": [
+        "w459594298"
+      ],
+      "role": "support",
+      "context": [
+        "w1535787636"
+      ],
+      "cameraBlock": "B830",
+      "status": "Detail control",
+      "note": "The project gallery published by 2 August 2017 also shows the trailer, quad and mower behind a raised shutter. The comparison looks across a restricted threshold. The game keeps the shutter partly raised and the room closed to players. The physical shutter setting and equipment positions can change. Source credit David Miller Architects.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-802.2656,3417.2259],
+        "view": [-812.9924257644626,3414.789671558564],
+        "heading": 282.7957,
+        "pitch": -0.018122,
+        "rollDeg": 0.0455,
+        "vfov": 56.6088,
+        "zoom": 1.424818728124439,
+        "viewSize": [1152,768],
+        "eyeHeight": 1.6128213040053847,
+        "eyeY": 13.121
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e4744dc76f687af01dd920c0affab24568af7c61bb9ef42834778b6dd731b61e",
+          "elevation": 11.508178695994616,
+          "absoluteEye": 13.121
+        },
+        {
+          "version": "after",
+          "sha256": "bc7420e83297a0e9bdf5e07cc1b86206bf55522ce18ead74545dce5c99e55bd1",
+          "elevation": 11.508178695994616,
+          "absoluteEye": 13.121
+        }
+      ]
+    }
+  }
+}

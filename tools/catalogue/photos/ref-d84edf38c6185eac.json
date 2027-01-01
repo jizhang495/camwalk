@@ -1,0 +1,51 @@
+{
+  "id": "ref-d84edf38c6185eac",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/venueimages/229b1248-f42d-f84f-bc70-4c09e581ee9e",
+  "aliases": [
+    "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/mathematics-pavilion-b"
+  ],
+  "photographer": "AccessAble",
+  "date": "2024-08-15",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3d84feefb03a1cf8b76c5ab51068771bca1d4504dbdbc4d13874f69b2784ede8",
+  "width": 1195,
+  "height": 900,
+  "views": {
+    "streets-by/rausingpark": {
+      "name": "Märit and Hans Rausing Pavilion from the car park",
+      "targets": [
+        "w12861611"
+      ],
+      "cameraBlock": "B440",
+      "fit": "estimated",
+      "note": "The survey gives no individual photographer or reuse licence. EXIF 2024-08-15 at 10:13, Pixel 7, 24 mm equivalent. Fitted to the two lantern crowns, upper roof and corner returns. The west end behind the tree and camera height are approximate. Source credit AccessAble · survey photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1134.3238548,-746.37348146],
+        "view": [-1129.824684992494,-736.3356793577852],
+        "heading": 155.85699891,
+        "pitch": 0.12863149,
+        "rollDeg": 0.82576676,
+        "vfov": 50.5866513,
+        "zoom": 1.6237823356763426,
+        "viewSize": [1195,900],
+        "eyeHeight": 0.9975473441009468,
+        "eyeY": 7.36931218
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bf554c057840f864d969506474ff48bf4f5f1ad8ffff03293ff61c1090a9b235",
+          "elevation": 6.371764835899053,
+          "absoluteEye": 7.36931218
+        },
+        {
+          "version": "after",
+          "sha256": "8b7173c604f65bd793dfb88903d03a3527f1b813513d0d8e348e620cc5b2ea2a",
+          "elevation": 6.371764835899053,
+          "absoluteEye": 7.36931218
+        }
+      ]
+    }
+  }
+}

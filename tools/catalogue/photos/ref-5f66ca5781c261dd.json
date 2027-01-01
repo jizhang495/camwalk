@@ -1,0 +1,55 @@
+{
+  "id": "ref-5f66ca5781c261dd",
+  "url": "https://www.onthemarket.com/details/20153069/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/20153069/1637762107/image-0-1024x1024.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d7397a0a51187486eefb696957bc049f611656214f421b688f4a579c3086cfab",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-bz/gerard-road-14": {
+      "name": "Gerard Road · Door hood and side link at 14",
+      "targets": [
+        "w168707213",
+        "w430080131"
+      ],
+      "context": [
+        "w430080055",
+        "w3752199",
+        "w3752198"
+      ],
+      "cameraBlock": "B445",
+      "fit": "estimated",
+      "note": "The ridge ends, chimney, gravel strip and close-set canopy over the red door match the earlier view of 14. The current image is clearer about the low brick range towards 12, the trees and the front boundary. The 2026 sale gallery is later than the archived July 2006 advert. The photograph is undated. Estimated lens height 1.45 m above game terrain. No private access implied. Source credit haart Cambridge via OnTheMarket · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2828.688596259221,-650.8724274829635],
+        "view": [2838.845687612356,-655.0953998063484],
+        "heading": 67.42412414544987,
+        "pitch": -0.03304741899979429,
+        "rollDeg": -0.626073073988115,
+        "vfov": 78.96566998855272,
+        "zoom": 0.9314104500557261,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.4500833539263818,
+        "eyeY": 4.7000834683673
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e7cf210403bbeb6f27b5f4703f876ad3cdd7571d0f11a476f2b5ce9eac07f323",
+          "elevation": 3.250000114440918,
+          "absoluteEye": 4.7000834683673
+        },
+        {
+          "version": "after",
+          "sha256": "1c336877ab9754b6a199dfb8b83b78102b8d410f81119e3619c2d173786ccfd3",
+          "elevation": 3.250000114440918,
+          "absoluteEye": 4.7000834683673
+        }
+      ]
+    }
+  }
+}

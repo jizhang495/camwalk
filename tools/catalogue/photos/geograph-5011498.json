@@ -1,0 +1,102 @@
+{
+  "id": "geograph-5011498",
+  "url": "https://commons.wikimedia.org/wiki/File:Terrace_row,_Newnham_Rd_-_geograph.org.uk_-_5011498.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5011498"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2016-04-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "93408386616eb84e373b346ec1e31ba8d06da43f2c5affd1c50a9c2fec580fb9",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/73/Terrace_row%2C_Newnham_Rd_-_geograph.org.uk_-_5011498.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-ca/newnham-mansard-row": {
+      "name": "Newnham Road · roofline above the shops",
+      "targets": [
+        "w143469324",
+        "w143469317",
+        "w143469325"
+      ],
+      "context": [
+        "w143469327",
+        "w3812661"
+      ],
+      "cameraBlock": "B630-05-U1",
+      "fit": "estimated",
+      "note": "N Chadwick, 30 April 2016. Compare the roofline from the side, especially the high slate cheeks, paired dormers, band and chimney stacks. The road signs and temporary traffic are outside the building study.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-323.368719,601.288716],
+        "view": [-313.30455843663805,596.8488204882937],
+        "heading": 66.194892,
+        "pitch": 0.093881,
+        "rollDeg": 2.164457,
+        "vfov": 35.17738,
+        "zoom": 2.420578880380722,
+        "viewSize": [1152,767],
+        "eyeHeight": 1.609230059232428,
+        "eyeY": 4.561779
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "88af3055c81f27beefefeb444b335a80ff5d31f461e0ea833ab671b9dd002c96",
+          "elevation": 2.9525489407675716,
+          "absoluteEye": 4.561779
+        },
+        {
+          "version": "after",
+          "sha256": "b59cf137ff6b7146e1f9ea2e2f10881f3313824be26856cac5b86cee152f175b",
+          "elevation": 2.9525489407675716,
+          "absoluteEye": 4.561779
+        }
+      ]
+    },
+    "streets-ca/newnham-mansard-row-4x": {
+      "name": "Newnham Road · roofline above the shops · 4×",
+      "targets": [
+        "w143469324",
+        "w143469317",
+        "w143469325"
+      ],
+      "role": "support",
+      "context": [
+        "w143469327",
+        "w3812661"
+      ],
+      "cameraBlock": "B630-05-U1",
+      "status": "Zoom control",
+      "note": "N Chadwick, 30 April 2016. Compare the roofline from the side, especially the high slate cheeks, paired dormers, band and chimney stacks. The road signs and temporary traffic are outside the building study.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-323.368719,601.288716],
+        "view": [-313.30455843663805,596.8488204882937],
+        "heading": 66.194892,
+        "pitch": 0.093881,
+        "rollDeg": 2.164457,
+        "vfov": 9.062481,
+        "zoom": 9.682315821633052,
+        "viewSize": [1152,767],
+        "eyeHeight": 1.609230059232428,
+        "eyeY": 4.561779
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "496fc01bd77363fff476c63e86aeb980a08bad994d4de1b8c23c85910a68657e",
+          "elevation": 2.9525489407675716,
+          "absoluteEye": 4.561779
+        },
+        {
+          "version": "after",
+          "sha256": "65a668df2978217b561069de8b99f3a6a25573df37fee99444155da111ed9df4",
+          "elevation": 2.9525489407675716,
+          "absoluteEye": 4.561779
+        }
+      ]
+    }
+  }
+}

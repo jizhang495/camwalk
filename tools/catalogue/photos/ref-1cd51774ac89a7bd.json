@@ -1,0 +1,81 @@
+{
+  "id": "ref-1cd51774ac89a7bd",
+  "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=16",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1cd51774ac89a7bd229191285c86ca68fd6e5dc81c80098a61575055e05e4589",
+  "width": 354,
+  "height": 266,
+  "views": {
+    "streets-bz/wbp-field-s": {
+      "name": "Wolfson College, S Block beside the Western Field",
+      "targets": [
+        "w24620470"
+      ],
+      "cameraBlock": "B617-01",
+      "fit": "estimated",
+      "note": "Fit to two pale bays, the corner and the four windows between them. The right edge reaches the junction with R Block. Camera parameters estimated. Source credit Wolfson College, University of Cambridge, Accommodation Guide 2026–27, page 16, right photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1197.624,597.041],
+        "view": [-1206.8539743069516,591.0570569610823],
+        "heading": 302.956,
+        "pitch": 0.10085,
+        "vfov": 36.2224,
+        "zoom": 2.346086770982723,
+        "viewSize": [1062,798],
+        "eyeHeight": 1.619995212998866,
+        "eyeY": 7.143178
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5aec65c6ea6d6accad6a2e13a4659b448e800f544d22e9f72fa3568d638e93a3",
+          "elevation": 5.523182787001134,
+          "absoluteEye": 7.143178
+        },
+        {
+          "version": "after",
+          "sha256": "ff09d3d76ee7df8d5addbf88721023ade810d3a4af3dbb34bde5070496ff64ea",
+          "elevation": 5.523182787001134,
+          "absoluteEye": 7.143178
+        }
+      ]
+    },
+    "streets-bz/wbp-field-s-4x": {
+      "name": "Wolfson College, S Block beside the Western Field at 4×",
+      "targets": [
+        "w24620470"
+      ],
+      "role": "support",
+      "cameraBlock": "B617-01",
+      "status": "Zoom control",
+      "note": "Same camera at 4×. Detail of the window and bay relief. The 354 × 266 original cannot resolve small fittings. Source credit Wolfson College, University of Cambridge, Accommodation Guide 2026–27, page 16, right photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1197.624,597.041],
+        "view": [-1206.8539743069516,591.0570569610823],
+        "heading": 302.956,
+        "pitch": 0.10085,
+        "vfov": 9.349,
+        "zoom": 9.384321141909975,
+        "viewSize": [1062,798],
+        "eyeHeight": 1.619995212998866,
+        "eyeY": 7.143178
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7460eb29d1f9095e1de2afa9e41c43040464b409df7b25cc052b186c9971c0da",
+          "elevation": 5.523182787001134,
+          "absoluteEye": 7.143178
+        },
+        {
+          "version": "after",
+          "sha256": "912dbea4afe3c8469dfa013b03e2d6ffd6a41e942df3bf9eb87f2e073f7437d3",
+          "elevation": 5.523182787001134,
+          "absoluteEye": 7.143178
+        }
+      ]
+    }
+  }
+}

@@ -67,5 +67,16 @@
     "exterior": "detailed",
     "interior": "partial",
     "materials": "customised"
-  }
+  },
+  "photoViews": [
+    "ref-1666b819ecd55050#streets-bz/wbp-field-v",
+    "ref-1666b819ecd55050#streets-bz/wbp-field-v-4x",
+    "ref-1cd51774ac89a7bd#streets-bz/wbp-field-s",
+    "ref-1cd51774ac89a7bd#streets-bz/wbp-field-s-4x",
+    "ref-3d8d8daedb25addf#streets-bz/wbp-field-octagon-s",
+    "ref-7cb48d7699b2bf8b#streets-bz/wbp-field-t",
+    "ref-7cb48d7699b2bf8b#streets-bz/wbp-field-t-4x",
+    "ref-f26bb2504aaa3932#streets-bz/wbp-field-planting",
+    "ref-f26bb2504aaa3932#streets-bz/wbp-field-planting-4x"
+  ]
 }

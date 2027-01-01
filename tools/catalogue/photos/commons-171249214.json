@@ -1,0 +1,61 @@
+{
+  "id": "commons-171249214",
+  "url": "https://commons.wikimedia.org/wiki/File:Two_bridges_over_the_River_Cam_-_geograph.org.uk_-_7989823.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7989823"
+  ],
+  "page": 171249214,
+  "photographer": "John Sutton",
+  "date": "2025-03-04",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "146b7c871478e9f3a2e896b36898d1267efbfd37e59974b99b973fa6c2479433",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Two_bridges_over_the_River_Cam_-_geograph.org.uk_-_7989823.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-bz/abbeydeck": {
+      "name": "Chisholm Trail across the Cam from the south",
+      "targets": [
+        "w508703888",
+        "w508703891"
+      ],
+      "context": [
+        "w38503098",
+        "w1003740771",
+        "w208455524",
+        "w4276086"
+      ],
+      "cameraBlock": "G003",
+      "fit": "estimated",
+      "note": "From the west edge of the upper landing. Fit the Fen Line upper and lower chords, the bridge divider and the east rail. The camera sits just inside the walking edge. Fixed eye level references the reconstructed upper deck in both captures.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2673.057,-1779.308],
+        "view": [2672.5835163333645,-1790.2978049672154],
+        "heading": 357.533,
+        "pitch": 0.07388,
+        "rollDeg": -0.404,
+        "vfov": 58.9364,
+        "zoom": 1.358003919393552,
+        "viewSize": [1280,960],
+        "eyeHeight": 4.29965838126093,
+        "eyeY": 5.4
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d234bf7dbd03f0f39103d2e5ef869c6205dafa0ddc56725a9c3615771ab3557a",
+          "elevation": 1.10034161873907,
+          "absoluteEye": 5.4
+        },
+        {
+          "version": "after",
+          "sha256": "c7325644164372f8c246a7815b18c52667b8619d9b8ee407cba469c87152fb69",
+          "elevation": 3.742302920000837,
+          "absoluteEye": 5.4
+        }
+      ]
+    }
+  }
+}

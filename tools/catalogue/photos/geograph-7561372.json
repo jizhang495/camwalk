@@ -1,0 +1,107 @@
+{
+  "id": "geograph-7561372",
+  "url": "https://commons.wikimedia.org/wiki/File:View_along_Avalon_Way_-_geograph.org.uk_-_7561372.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7561372"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2023-07-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "2d0e2474266bcb99f0df77969d9a80918120258280db3ac325b6dcb5b7e403e5",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "streets-ca/pav1": {
+      "name": "Avalon Way from the west",
+      "targets": [
+        "w389554544",
+        "w389554556",
+        "w389554566"
+      ],
+      "context": [
+        "w389554563",
+        "w389554565",
+        "w389554547",
+        "w389554552",
+        "w389554554",
+        "w375514456"
+      ],
+      "cameraBlock": "B818",
+      "fit": "estimated",
+      "note": "July 2023 eastward view. Fit the three pale gables and eaves, the first garage and the chimneys across Bead Road. The real kerb line overlaps the imported road edge. Plant height, parked cars and glazing reflections vary. Source credit Mr Ignavy / Geograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-813.5451,3518.0872],
+        "view": [-802.7255990098323,3520.0717398267],
+        "heading": 100.3938,
+        "pitch": 0.01616,
+        "rollDeg": 0.527,
+        "vfov": 55.9647,
+        "zoom": 1.4442052626803012,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.8257580101139919,
+        "eyeY": 12.15
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9191321aa181bf03819102056021e306cdc7bce7e24b85f71cfc36a816bf51ca",
+          "elevation": 10.324241989886008,
+          "absoluteEye": 12.15
+        },
+        {
+          "version": "after",
+          "sha256": "1b565934482d16ab79f7d8ddfa805acecc465da480b906c8b20a95df254325b4",
+          "elevation": 10.283281951248647,
+          "absoluteEye": 12.15
+        }
+      ]
+    },
+    "streets-ca/pav4": {
+      "name": "Avalon Way, fourfold detail",
+      "targets": [
+        "w389554556"
+      ],
+      "role": "support",
+      "context": [
+        "w389554563",
+        "w389554565",
+        "w389554547",
+        "w389554552",
+        "w389554554",
+        "w375514456"
+      ],
+      "cameraBlock": "B818",
+      "status": "Zoom control",
+      "note": "4× zoom at the same eye for No 10. Check the tall grey sashes and narrow brown infill, projecting corner bay and wood entrance screen. No separate reference. Source credit Mr Ignavy / Geograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-813.5451,3518.0872],
+        "view": [-802.7255990098323,3520.0717398267],
+        "heading": 100.3938,
+        "pitch": 0.01616,
+        "rollDeg": 0.527,
+        "vfov": 15.1325,
+        "zoom": 5.776803214267867,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.8257580101139919,
+        "eyeY": 12.15
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a15d8d3fb08c52b0f943f9798d590e82d715109103483416a27c595cde130c69",
+          "elevation": 10.324241989886008,
+          "absoluteEye": 12.15
+        },
+        {
+          "version": "after",
+          "sha256": "2dad6f4b803f6cc552b1347052e4315f521120bef702c4cddf0760c3b83b4694",
+          "elevation": 10.283281951248647,
+          "absoluteEye": 12.15
+        }
+      ]
+    }
+  }
+}

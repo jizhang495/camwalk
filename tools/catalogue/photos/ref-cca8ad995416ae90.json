@@ -1,0 +1,53 @@
+{
+  "id": "ref-cca8ad995416ae90",
+  "url": "https://www.onthemarket.com/uk-house-prices/ploughman-way-cambridge-cb2/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/18689005/1625712207/image-0-480x320.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "cca8ad995416ae906eedab307f77c8b1233ff7f3499d5ba2ce9af5f085a5db02",
+  "width": 480,
+  "height": 320,
+  "views": {
+    "streets-by/ploughtwentythree": {
+      "name": "19–25 Ploughman Way",
+      "targets": [
+        "w860629734",
+        "w860629733",
+        "w860629735",
+        "w860629730",
+        "w860629729"
+      ],
+      "cameraBlock": "B849",
+      "fit": "estimated",
+      "note": "The No. 23 gable, the connection to No. 25 and both lower parapets line up across the bend. Listing perspective correction and a slight slope make the extreme right approximate. Source credit OnTheMarket · 23 Ploughman Way.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-915.305,4119.346],
+        "view": [-904.901112054591,4115.774009571769],
+        "heading": 71.051,
+        "pitch": 0.26526,
+        "rollDeg": 0,
+        "vfov": 46.846,
+        "zoom": 1.771236951797675,
+        "viewSize": [960,640],
+        "eyeHeight": 1.3843714200258255,
+        "eyeY": 12.797
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b79dd0a41d4638c6ec8a82ac798c555538eb9f96d4d58ecd6a54df14caa0960e",
+          "elevation": 11.412628579974175,
+          "absoluteEye": 12.797
+        },
+        {
+          "version": "after",
+          "sha256": "8c327a15814bb19026d723eaa1290d16105a816c5e6e2be25a278f1fd6adb8e9",
+          "elevation": 11.412628579974175,
+          "absoluteEye": 12.797
+        }
+      ]
+    }
+  }
+}

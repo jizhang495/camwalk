@@ -1,0 +1,53 @@
+{
+  "id": "ref-233a4a87dab972f9",
+  "url": "https://www.rightmove.co.uk/house-prices/details/61839fd8-c2c6-489f-8f10-23f9e36317c6",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/2d8ae262c/35918297/2d8ae262ce20061e8e91959585e33326_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "158749d957fd7128cabb1ceb294ef6933dd4c773f38db68a12b27a05e1fa6bfe",
+  "width": 656,
+  "height": 437,
+  "views": {
+    "streets-ca/pcaris9": {
+      "name": "Carisbrooke Road, rear garden room at No. 9",
+      "targets": [
+        "w163129701"
+      ],
+      "context": [
+        "w4076110",
+        "w4076121",
+        "w163129690"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "The rear lean-to, boarding and gable of the garage identify the old detached house. The archive records a 2012 sale but does not establish the photo date. Verify the covered rear elevation against the survey. This is a private control position, no new access. Source credit Rightmove, 9 Carisbrooke Road sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-445.9366,-2278.2879],
+        "view": [-456.91367923398036,-2278.9976404391164],
+        "heading": 273.6994,
+        "pitch": -0.0249,
+        "vfov": 58.8134,
+        "zoom": 1.361413758540344,
+        "viewSize": [1152,767],
+        "eyeHeight": 1.5126003694653498,
+        "eyeY": 9.7362
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8b09e4b48f3f2897d95eb907e01d815f88c9fbc080e4440a5f2d55886fff515f",
+          "elevation": 8.22359963053465,
+          "absoluteEye": 9.7362
+        },
+        {
+          "version": "after",
+          "sha256": "c2584c91a111eca4326bd3d384183ee5fe48b3782f2af831104682a12a489f2b",
+          "elevation": 8.22359963053465,
+          "absoluteEye": 9.7362
+        }
+      ]
+    }
+  }
+}

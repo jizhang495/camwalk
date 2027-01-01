@@ -1,5 +1,9 @@
 {
-  "photoViews": ["commons-164670326#finishes/fm-milne-b", "commons-164670326#streets-k/fm-milne-b"],
+  "photoViews": [
+    "commons-164670326#finishes/fm-milne-b",
+    "commons-164670326#streets-k/fm-milne-b",
+    "geograph-8247206#streets-by/psf-lane"
+  ],
   "assessment": {
     "exterior": "detailed",
     "interior": "none",

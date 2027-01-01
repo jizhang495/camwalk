@@ -1,0 +1,59 @@
+{
+  "id": "commons-170206726",
+  "url": "https://commons.wikimedia.org/wiki/File:At_Fen_Road_Level_Crossing_-_geograph.org.uk_-_7920747.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7920747"
+  ],
+  "page": 170206726,
+  "photographer": "John Sutton",
+  "date": "2024-11-11",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "4d8bacbaebd620a8857c79e48c2c3fcc1cd9aec86930f6c60ad2b3fc2004ef98",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/1/1b/At_Fen_Road_Level_Crossing_-_geograph.org.uk_-_7920747.jpg",
+  "width": 1280,
+  "height": 1280,
+  "views": {
+    "streets-by/fenroadsign": {
+      "name": "Fen Road, height warning and Chesterton Junction from the northeast",
+      "targets": [
+        "w58739416",
+        "n21137493",
+        "n2187493137"
+      ],
+      "context": [
+        "w3693992",
+        "w208455499"
+      ],
+      "cameraBlock": "B216",
+      "fit": "estimated",
+      "note": "Looking southwest from beside the housing on the southeast side of Fen Road. Fit the height warning, rail signal pair and narrow approach. Estimate the square crop of the 6.079 mm SX60 HS image from the 2024 sign and gate positions. The registered camera point is displaced along the approach. The photo shows full barriers closed for a train. The game represents the train-free interval, gates raised and signals dark. Network Rail’s Ely Area Capacity Enhancement presentation, slide 23, confirms CCTV and full barriers. Geograph 8438781 confirms the crossing in October 2026.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2741.82,-1915.78],
+        "view": [2732.1973222723323,-1910.4504528007117],
+        "heading": 241.02,
+        "pitch": 0.0825,
+        "vfov": 44.01,
+        "zoom": 1.8987238689981052,
+        "viewSize": [1280,1280],
+        "eyeHeight": 1.612196823518699,
+        "eyeY": 3.31
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fd1dcd6ed8ad870cfeab26473a28835e62494177e3d569c5d9a5fc122df8f733",
+          "elevation": 1.697803176481301,
+          "absoluteEye": 3.31
+        },
+        {
+          "version": "after",
+          "sha256": "b210a7e03e6aba255f8f3877937cf3a083fb7fb189fac076ebd0db6560b74ba9",
+          "elevation": 1.697803176481301,
+          "absoluteEye": 3.31
+        }
+      ]
+    }
+  }
+}

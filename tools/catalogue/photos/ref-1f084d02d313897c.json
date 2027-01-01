@@ -1,0 +1,81 @@
+{
+  "id": "ref-1f084d02d313897c",
+  "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=16",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1f084d02d313897c8f95083b1157490d18acdb2bbad19a066644e2a0d0edfbec",
+  "width": 354,
+  "height": 266,
+  "views": {
+    "streets-bz/wbp-field-r": {
+      "name": "Wolfson College, R Block across the Western Field",
+      "targets": [
+        "w137260099"
+      ],
+      "cameraBlock": "B617-01",
+      "fit": "estimated",
+      "note": "The entrance below the projecting bay, sills and eaves line up with the north range. The depth of the opening and any doors within are uncertain. The cedar cannot date this undated photograph. Camera parameters estimated. Source credit Wolfson College, University of Cambridge, Accommodation Guide 2026–27, page 16, left photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1199.811,598.867],
+        "view": [-1199.618908355014,587.8686773642556],
+        "heading": 1.0006,
+        "pitch": 0.13306,
+        "vfov": 51.4905,
+        "zoom": 1.591170592468119,
+        "viewSize": [1062,798],
+        "eyeHeight": 1.6199955155432217,
+        "eyeY": 7.14205
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2a43deea2b152b62980948165836e2c3f0c914567d2cc34398d0488d52ddcf83",
+          "elevation": 5.5220544844567785,
+          "absoluteEye": 7.14205
+        },
+        {
+          "version": "after",
+          "sha256": "5fd0d5ab4c5b6cf985720bfe4ad2233994fb0119a323de45931aad479ce27359",
+          "elevation": 5.5220544844567785,
+          "absoluteEye": 7.14205
+        }
+      ]
+    },
+    "streets-bz/wbp-field-r-4x": {
+      "name": "Wolfson College, R Block across the Western Field at 4×",
+      "targets": [
+        "w137260099"
+      ],
+      "role": "support",
+      "cameraBlock": "B617-01",
+      "status": "Zoom control",
+      "note": "Same camera at 4×. Detail of the window and bay relief. The 354 × 266 original cannot resolve small fittings. Source credit Wolfson College, University of Cambridge, Accommodation Guide 2026–27, page 16, left photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1199.811,598.867],
+        "view": [-1199.618908355014,587.8686773642556],
+        "heading": 1.0006,
+        "pitch": 0.13306,
+        "vfov": 13.7488,
+        "zoom": 6.364691061426558,
+        "viewSize": [1062,798],
+        "eyeHeight": 1.6199955155432217,
+        "eyeY": 7.14205
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "33c280ff053a8ea78a794dbdefcd1353f97fc31216e3cef1d2fe07136979b972",
+          "elevation": 5.5220544844567785,
+          "absoluteEye": 7.14205
+        },
+        {
+          "version": "after",
+          "sha256": "f860d35700e3f64886145718f4c4d929c4b5360485598dc4d2456068ea5c4d66",
+          "elevation": 5.5220544844567785,
+          "absoluteEye": 7.14205
+        }
+      ]
+    }
+  }
+}

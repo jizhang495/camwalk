@@ -1,0 +1,52 @@
+{
+  "id": "ref-f4a187ba60b573eb",
+  "url": "https://www.rightmove.co.uk/house-prices/details/f45b8f12-b6c4-4ac2-9e2b-6c6c955521a3",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/95e1d24da/33270533/95e1d24da83148034f76d402646e0c4b_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c5529709a399c7c65e43ae617f187a11742ce4599f4eff3b3fdec0df44d59c83",
+  "width": 656,
+  "height": 435,
+  "views": {
+    "streets-bx/pcaris16": {
+      "name": "Carisbrooke Road, entrance and garage at No. 16",
+      "targets": [
+        "w163036864"
+      ],
+      "context": [
+        "w4076110",
+        "w163036857"
+      ],
+      "cameraBlock": "B196",
+      "fit": "estimated",
+      "note": "Undated archive from the 2011 sale record. Fit the right gable, chimney and garage wing, checking the 2022 composite for later roof changes. The flowering tree partly hides the dormer. Source credit Rightmove, 16 Carisbrooke Road sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-506.063,-2268.558],
+        "view": [-516.932246174291,-2270.2490019522934],
+        "heading": 278.843,
+        "pitch": 0.10714,
+        "vfov": 51.3,
+        "zoom": 1.5979548470878144,
+        "viewSize": [1152,764],
+        "eyeHeight": 1.4857549129724514,
+        "eyeY": 10.025
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "17f6c8b53015eee639797c7347f122924408efb6e0d3fd744e0aac2105504186",
+          "elevation": 8.539245087027549,
+          "absoluteEye": 10.025
+        },
+        {
+          "version": "after",
+          "sha256": "a591b6e8849d7e6fafa7908d4c88cd099d7818626b61dc84bca0b9d938873960",
+          "elevation": 8.539245087027549,
+          "absoluteEye": 10.025
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "id": "geograph-5396669",
+  "url": "https://commons.wikimedia.org/wiki/File:Terrace,_Newnham_Rd_-_geograph.org.uk_-_5396669.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5396669"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2017-02-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "768f3fa759b6db472bbd3729ce5eb977b7f466dfbbc98c9309f09a653f4962ca",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Terrace%2C_Newnham_Rd_-_geograph.org.uk_-_5396669.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-ca/newnham-mansard": {
+      "name": "51 Newnham Road · blue doorway and slate attic",
+      "targets": [
+        "w143469324",
+        "w143469317"
+      ],
+      "context": [
+        "w143469325",
+        "w3812661"
+      ],
+      "cameraBlock": "B630-05-U1",
+      "fit": "estimated",
+      "note": "N Chadwick, 17 February 2017. The distinctive hipped slate end has a row of high inset windows and the blue door beside the corner. Align the low string course, the shop passage and the gallery parapet.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-319.395658,595.62525],
+        "view": [-308.53787326731106,593.8621530943859],
+        "heading": 80.776762,
+        "pitch": 0.142126,
+        "rollDeg": -0.831292,
+        "vfov": 39.274897,
+        "zoom": 2.1504557994648508,
+        "viewSize": [1152,767],
+        "eyeHeight": 1.5883449982977806,
+        "eyeY": 4.527014
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e0c8e4c9b175d649af73b11db4fea8630d13605d612b09ac0d3914ab69fcb710",
+          "elevation": 2.9386690017022197,
+          "absoluteEye": 4.527014
+        },
+        {
+          "version": "after",
+          "sha256": "2b4d0d7f5da800a8a997c28c01b47c5506ed5c674b05ac684184b016d2bba004",
+          "elevation": 2.9386690017022197,
+          "absoluteEye": 4.527014
+        }
+      ]
+    },
+    "streets-ca/newnham-mansard-4x": {
+      "name": "51 Newnham Road · blue doorway and slate attic · 4×",
+      "targets": [
+        "w143469324",
+        "w143469317"
+      ],
+      "role": "support",
+      "context": [
+        "w143469325",
+        "w3812661"
+      ],
+      "cameraBlock": "B630-05-U1",
+      "status": "Zoom control",
+      "note": "N Chadwick, 17 February 2017. The distinctive hipped slate end has a row of high inset windows and the blue door beside the corner. Align the low string course, the shop passage and the gallery parapet.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-319.395658,595.62525],
+        "view": [-308.53787326731106,593.8621530943859],
+        "heading": 80.776762,
+        "pitch": 0.142126,
+        "rollDeg": -0.831292,
+        "vfov": 10.195172,
+        "zoom": 8.601823411023064,
+        "viewSize": [1152,767],
+        "eyeHeight": 1.5883449982977806,
+        "eyeY": 4.527014
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "eee736a8daf7759daba2a2cc01c01cbcb408687edf1c30cd40d7d1dd4d37b5fc",
+          "elevation": 2.9386690017022197,
+          "absoluteEye": 4.527014
+        },
+        {
+          "version": "after",
+          "sha256": "c99c0e8edd527459c81ff612f691bc0369e4d1d85045025741faa1603e8c59d3",
+          "elevation": 2.9386690017022197,
+          "absoluteEye": 4.527014
+        }
+      ]
+    }
+  }
+}

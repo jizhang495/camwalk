@@ -30,5 +30,9 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-1e552ee110f37837#streets-ca/ger-184",
+    "ref-3ff53ac50b2bc88c#streets-ca/ger-178"
+  ]
 }

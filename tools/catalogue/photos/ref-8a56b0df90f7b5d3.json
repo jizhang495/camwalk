@@ -1,0 +1,54 @@
+{
+  "id": "ref-8a56b0df90f7b5d3",
+  "url": "https://www.rightmove.co.uk/house-prices/details/28aca4a3-c7e3-41cd-b340-d10b2a5f7042",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/b2c19c091/94942530/b2c19c091453f986c828e97896a1a75f_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "63188790861da63c63b0ec694309608004d45e5d11f876df6137bd6b10d36e23",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-bz/whitehill-close-12": {
+      "name": "Whitehill Close · Lower return beside 12",
+      "targets": [
+        "w430080064"
+      ],
+      "context": [
+        "w168714061",
+        "w3752192",
+        "w718122887"
+      ],
+      "cameraBlock": "B445",
+      "fit": "estimated",
+      "note": "This more recent advert constrains the side garden, red step, two-light window and low outbuilding. Image areas over the upper glass and door appear partly obscured. The earlier wider angle helps establish the shape. The advert is dated October 2026. Estimated lens height 1.32 m above game terrain. No private access implied. Source credit Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2868.143947293457,-465.9615512232658],
+        "view": [2878.857668711713,-463.4683257276457],
+        "heading": 103.10032682960389,
+        "pitch": 0.0110652076326719,
+        "rollDeg": 0.1640935232393358,
+        "vfov": 62.607670521437434,
+        "zoom": 1.2618409013366958,
+        "viewSize": [1200,899],
+        "eyeHeight": 1.3195740466431207,
+        "eyeY": 5.132235749650347
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "152e86006a29b73802d57391d1bc42a619f8c4d7dbafa18cad7396064ec9559b",
+          "elevation": 3.812661703007226,
+          "absoluteEye": 5.132235749650347
+        },
+        {
+          "version": "after",
+          "sha256": "cc2ca23982c51dfc1b69b6ae36b3ba75172b680e4b8f3cffad722c3551f455a9",
+          "elevation": 3.812661703007226,
+          "absoluteEye": 5.132235749650347
+        }
+      ]
+    }
+  }
+}

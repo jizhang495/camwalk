@@ -1,0 +1,95 @@
+{
+  "id": "ref-72a2fb78f8e964b4",
+  "url": "https://homes.bidwells.co.uk/properties/rudduck-way-cambridge-cambridgeshire2/rps_bid-CAM260415/",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "db60f7149a0d22e77d88d1a74f4919ca576592824edddf2c8b456fe08254ac75",
+  "width": 1600,
+  "height": 900,
+  "views": {
+    "streets-ca/pvo-beech": {
+      "name": "Turing Way, the inhabited link between Ash and Beech",
+      "targets": [
+        "w640386511",
+        "w640386510"
+      ],
+      "context": [
+        "w501347173",
+        "w501347210",
+        "w938363222",
+        "w501347202"
+      ],
+      "cameraBlock": "B277",
+      "fit": "estimated",
+      "note": "Link only. Elevated view from across Turing Way. The Beech Building floor bands and four facade corners fit the camera about 9 m above ground. The projecting cornice, garage doors and the two suspended levels of the bridge are visible. The listing is recent but the photograph is undated. The temporary marketing board and road furniture are unreliable for current conditions. Ash appears on the left where the bridge abuts. Source credit Bidwells, Rudduck Way CAM260415, Picture No. 17.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2085.84938,-1762.30651],
+        "view": [-2078.646359247107,-1770.6201429022508],
+        "heading": 40.906008,
+        "pitch": -0.0103976,
+        "vfov": 42.590871,
+        "zoom": 1.9685553199374215,
+        "viewSize": [1280,720],
+        "eyeHeight": 8.42304418696165,
+        "eyeY": 25.6937
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b1f8f4f917d907c2b76e836da943f4101837d86528ae4ee85e011619781e4953",
+          "elevation": 17.27065581303835,
+          "absoluteEye": 25.6937
+        },
+        {
+          "version": "after",
+          "sha256": "31e5d338f4828e856cc7b721484b5d8254fa27b79f45232bdb98f27336d9b42c",
+          "elevation": 17.27065581303835,
+          "absoluteEye": 25.6937
+        }
+      ]
+    },
+    "streets-ca/pvo-beech-4x": {
+      "name": "Ash and Beech, suspended balcony and upper terrace, 4×",
+      "targets": [
+        "w640386511",
+        "w640386510"
+      ],
+      "role": "support",
+      "context": [
+        "w501347173",
+        "w501347210",
+        "w938363222",
+        "w501347202"
+      ],
+      "cameraBlock": "B277",
+      "status": "Zoom control",
+      "note": "Link only. Elevated same-position inspection at 4×. Re-centred onto the suspended deck, about 268 px, 498 px in the original. Recentring changes perspective near the edge of the original frame. Inspect the rods, flush base, inset glazing, upper glass guard and clear passage beneath. Source credit Bidwells, Rudduck Way CAM260415, Picture No. 17.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2085.84938,-1762.30651],
+        "view": [-2082.7869716832056,-1772.8716250159962],
+        "heading": 16.16478,
+        "pitch": -0.0481409,
+        "vfov": 11.13157,
+        "zoom": 7.874221025126422,
+        "viewSize": [1280,720],
+        "eyeHeight": 8.42304418696165,
+        "eyeY": 25.6937
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b753c3ba81b0da6171b42468c037646d6642b2f486fabe887ff28653c8907ebd",
+          "elevation": 17.27065581303835,
+          "absoluteEye": 25.6937
+        },
+        {
+          "version": "after",
+          "sha256": "a006fabbdb585855321614d29275df0b8ce0312fad2136ab38ad3757a1fd036c",
+          "elevation": 17.27065581303835,
+          "absoluteEye": 25.6937
+        }
+      ]
+    }
+  }
+}

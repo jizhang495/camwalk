@@ -1,0 +1,51 @@
+{
+  "id": "ref-75ebaa1946faa802",
+  "url": "https://www.camre.ac.uk/wp-content/uploads/2026/07/HE_Prospectus2027_WEB.pdf#page=30",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ecf6f0e5e358531215473954a8923fc72fd70b95fbb910405a61deb32799abf0",
+  "width": 1440,
+  "height": 960,
+  "views": {
+    "streets-ca/cy-crc-approach": {
+      "name": "Cambridge Regional College, approach to main reception",
+      "targets": [
+        "r306624",
+        "w45867575"
+      ],
+      "context": [
+        "w45869117",
+        "w45869118"
+      ],
+      "cameraBlock": "B006",
+      "fit": "estimated",
+      "note": "Higher Education Prospectus 2027/28, PDF p. 30. The entrance may predate publication. The canopy corners, fascia, bollards and door frames set this view. The exact orientation where the ranges meet, depth of the setback and position of the planters are estimates. Source credit Cambridge Regional College.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1180.929,-3432.052],
+        "view": [1177.4750829843586,-3442.495680254061],
+        "heading": 341.7,
+        "pitch": 0.0161,
+        "rollDeg": 0.212,
+        "vfov": 51.578,
+        "zoom": 1.5880701188029642,
+        "viewSize": [1440,960],
+        "eyeHeight": 1.640176318407061,
+        "eyeY": 9.163
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f7ed038a56fbffd946a6ecf1a6b8f9153fec2017ecc6be4ebeb52388934d10b6",
+          "elevation": 7.522823681592939,
+          "absoluteEye": 9.163
+        },
+        {
+          "version": "after",
+          "sha256": "6de5d7661d4e0d9574a53cf9e104a5cdc8f9f02b6e23ea8a8cdc8ff7cbeca199",
+          "elevation": 7.522823681592939,
+          "absoluteEye": 9.163
+        }
+      ]
+    }
+  }
+}

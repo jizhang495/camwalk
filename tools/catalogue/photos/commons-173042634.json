@@ -1,0 +1,86 @@
+{
+  "id": "commons-173042634",
+  "url": "https://commons.wikimedia.org/wiki/File:1331842_II_25_AND_26,_BRIDGE_STREET_Cambridge_20250614_0001.jpg",
+  "page": 173042634,
+  "photographer": "Tilman2007",
+  "date": "2025-06-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "254d08ccd854f2202730b4a52fa408ab68408265f9bae30b56ff47788c8004b9",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/1331842_II_25_AND_26%2C_BRIDGE_STREET_Cambridge_20250614_0001.jpg/1920px-1331842_II_25_AND_26%2C_BRIDGE_STREET_Cambridge_20250614_0001.jpg",
+  "width": 1920,
+  "height": 2880,
+  "views": {
+    "streets-ca/steak-kobe": {
+      "name": "Kobe · covered way and street range",
+      "targets": [
+        "w191541528"
+      ],
+      "cameraBlock": "B504-02",
+      "fit": "estimated",
+      "note": "June 2025. Fit to both shopfront ends, the upper sashes, cove and dormers. Vertical correction makes the camera height approximate. The rack of temporary scooters is incidental. Source credit Tilman2007 · 25–26 Bridge Street, Cambridge · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-9.481,-586.434],
+        "view": [-11.662005462534252,-597.2156146829867],
+        "heading": 348.564,
+        "pitch": 0.19114,
+        "vfov": 42.296,
+        "zoom": 1.9836248847942193,
+        "viewSize": [800,1200],
+        "eyeHeight": 1.6161174406260281,
+        "eyeY": 4.215
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bd8892e8f624f01c32770afb8842c4a8b178cb982f0aba17626f85a9ae337ea4",
+          "elevation": 2.5988825593739717,
+          "absoluteEye": 4.215
+        },
+        {
+          "version": "after",
+          "sha256": "2ef13a86a607da3c818d3653b7d9de3541a4842e4dbec0bd0ad7296e8dff0835",
+          "elevation": 2.5988825593739717,
+          "absoluteEye": 4.215
+        }
+      ]
+    },
+    "streets-ca/steak-kobe-4x": {
+      "name": "Kobe · stepped entrance and lamps",
+      "targets": [
+        "w191541528"
+      ],
+      "role": "support",
+      "cameraBlock": "B504-02",
+      "status": "Zoom control",
+      "note": "From the identical position, centre the two orange blinds and the lantern frame. A fourfold zoom crops the reference to exclude the scooter rack. Source credit Tilman2007 · 25–26 Bridge Street, Cambridge · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-9.481,-586.434],
+        "view": [-12.537363313644672,-597.0008653485793],
+        "heading": 343.868,
+        "pitch": 0.02388,
+        "vfov": 11.048,
+        "zoom": 7.934158666217002,
+        "viewSize": [800,1200],
+        "eyeHeight": 1.6161174406260281,
+        "eyeY": 4.215
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1815635c35b0387aade232d50877abab5751d8ea105797b2a05ddc15ae34ac0e",
+          "elevation": 2.5988825593739717,
+          "absoluteEye": 4.215
+        },
+        {
+          "version": "after",
+          "sha256": "79685d6ce4b76037cbcb41c5cdbea675b3d73f010d969785c7735637e84924f8",
+          "elevation": 2.5988825593739717,
+          "absoluteEye": 4.215
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "geograph-4124267",
+  "url": "https://commons.wikimedia.org/wiki/File:Newnham_Rd_-_geograph.org.uk_-_4124267.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4124267"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2014-05-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "a74de042c0c78d205a242c0690e6b47e099fc3fd897a51df726d69f7ea10ac20",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/8/8d/Newnham_Rd_-_geograph.org.uk_-_4124267.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "streets-ca/newnham-dental-row": {
+      "name": "Newnham Road · blue door and carriage passage",
+      "targets": [
+        "w143469327",
+        "w143469325"
+      ],
+      "context": [
+        "w143469276",
+        "w3812661",
+        "w143469319"
+      ],
+      "cameraBlock": "B630-03",
+      "fit": "estimated",
+      "note": "N Chadwick, 28 May 2014. Match the brick piers, six-over-six sashes, lower band and deep rectangular carriage entrance on the right. The old barber window shows the cream spandrels and bowed riser. Signage and tenant names have changed. Keep the private drive closed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-307.982306,583.251892],
+        "view": [-299.9256924969338,575.7625009124541],
+        "heading": 47.089607,
+        "pitch": -0.040969,
+        "rollDeg": 1.459027,
+        "vfov": 17.140479,
+        "zoom": 5.091598908258627,
+        "viewSize": [1152,774],
+        "eyeHeight": 1.6059024982096561,
+        "eyeY": 4.325894
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "49178fb358b00908b1389297a2608c4b46f001a5692e5e68d95997e2893905d4",
+          "elevation": 2.7199915017903438,
+          "absoluteEye": 4.325894
+        },
+        {
+          "version": "after",
+          "sha256": "8aec0782ce250344983b910c46d037002c14b307f04c884e76d793f9ac03e6b5",
+          "elevation": 2.7199915017903438,
+          "absoluteEye": 4.325894
+        }
+      ]
+    }
+  }
+}

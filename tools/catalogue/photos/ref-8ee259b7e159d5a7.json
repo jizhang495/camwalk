@@ -1,0 +1,51 @@
+{
+  "id": "ref-8ee259b7e159d5a7",
+  "url": "https://www.rightmove.co.uk/house-prices/details/485e9164-677a-45fb-8be7-f09ccc791a94",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/c6268db24/128899958/c6268db246db8a88f5f735fc819efe1b.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b53b4590eadf5ee04cb50faf38f0b4c1e8998c6f1d3ca7a04e03b1ad7a3540a1",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bx/oic15": {
+      "name": "Iceni Way · corner tree and paired blue panels",
+      "targets": [
+        "w868757895",
+        "w868757896",
+        "w868757897",
+        "w868757898"
+      ],
+      "cameraBlock": "B053",
+      "fit": "estimated",
+      "note": "Link only. Fit to the first buttress, short corbel, door pair and blue panel. The tall foreground tree screens the change in roof height at the west end. The verticals have been corrected in the photograph. Source credit 15 Iceni Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-29.397269,-3101.239324],
+        "view": [-34.41192793406214,-3111.0297885331584],
+        "heading": 332.878554,
+        "pitch": 0.179149,
+        "vfov": 47.321131,
+        "zoom": 1.7512936528644611,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6260017313891044,
+        "eyeY": 8.559239
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "91df088461a72658263df6c6a380939ab8e3055ba1ea4fadc5fe323665cbfe37",
+          "elevation": 6.933237268610895,
+          "absoluteEye": 8.559239
+        },
+        {
+          "version": "after",
+          "sha256": "0e099c91d87a818574ac3bac2e1cd4e8563179c712fcc0a59b5cf2de07d9690c",
+          "elevation": 6.933237268610895,
+          "absoluteEye": 8.559239
+        }
+      ]
+    }
+  }
+}

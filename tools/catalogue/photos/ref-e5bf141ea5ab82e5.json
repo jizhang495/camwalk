@@ -1,0 +1,51 @@
+{
+  "id": "ref-e5bf141ea5ab82e5",
+  "url": "https://www.rightmove.co.uk/house-prices/details/3590d846-3988-4e52-8b9e-cf4498e3dbd3",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/26e9a7439/145763294/26e9a7439a00b4f283b2a78a0e11b85f.jpg"
+  ],
+  "date": "2022-04-21",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "44f9455bdce8921fed2370b01f0e392e0b8153b7056556cba14074710d0d900b",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bx/och27": {
+      "name": "Chariot Way · eastern corner seen across the paving",
+      "targets": [
+        "w262269426",
+        "w262298761",
+        "w868477871"
+      ],
+      "cameraBlock": "B038",
+      "fit": "estimated",
+      "note": "Link only. Exposure date from EXIF DateTimeOriginal. Wide context for the eastern entrance. Fit the four corner windows, balcony uprights and radiating hips. The camera is corrected for verticals in the photograph, so the outer return is approximate. Source credit 27 Chariot Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [69.097838,-3175.876186],
+        "view": [60.97617211177094,-3168.4573893859947],
+        "heading": 227.589628,
+        "pitch": 0.115718,
+        "vfov": 55.097713,
+        "zoom": 1.470957644414998,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6790032133485084,
+        "eyeY": 8.634701
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7e6a061afa3d414e6287bef8cab76db53598cf12212c2047242d5fcfb17942ee",
+          "elevation": 6.955697786651491,
+          "absoluteEye": 8.634701
+        },
+        {
+          "version": "after",
+          "sha256": "e018e719fc71cd7b2a321517514b23257fc28d9314cf670b90b9a5f6e1a1812b",
+          "elevation": 6.955697786651491,
+          "absoluteEye": 8.634701
+        }
+      ]
+    }
+  }
+}

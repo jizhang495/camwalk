@@ -1,0 +1,49 @@
+{
+  "id": "ref-0027234268cb26c3",
+  "url": "https://www.rightmove.co.uk/house-prices/details/d44fb1dd-e92a-49b9-8e54-18957ac2ed96",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/4803fa398/150321377/4803fa39859a4287db8db332a93c6ef4_max_296x197.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c281f0a1bca6fc81648cce2fbf6bdd9cf8b1b25908e08ec53d7c5cf64f585b87",
+  "width": 296,
+  "height": 197,
+  "views": {
+    "streets-ca/may233": {
+      "name": "Osprey Drive garden front",
+      "targets": [
+        "w995663244"
+      ],
+      "cameraBlock": "B845",
+      "fit": "estimated",
+      "note": "From the eastern path. The long front and two balcony groups establish the angle. Check the rail and paving approach as well as the projected corner. Source credit Rightmove · 233 Osprey Drive, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-913.679,4173.715],
+        "view": [-913.1857608561554,4184.7039360334375],
+        "heading": 177.43,
+        "pitch": -0.00907,
+        "rollDeg": 0,
+        "vfov": 57.823,
+        "zoom": 1.389351273168692,
+        "viewSize": [1184,788],
+        "eyeHeight": 1.8099998855590815,
+        "eyeY": 13.31
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d27a96257818bd8a940fa63a9ded1d3a51b66510ce1c52480948bc564f1b21df",
+          "elevation": 11.500000114440919,
+          "absoluteEye": 13.31
+        },
+        {
+          "version": "after",
+          "sha256": "dc3687b8adda8c5a6ee0796d46896360fbda28c2fc3c6b76fab0d6ac94743578",
+          "elevation": 11.500000114440919,
+          "absoluteEye": 13.31
+        }
+      ]
+    }
+  }
+}

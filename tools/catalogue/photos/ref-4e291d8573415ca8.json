@@ -1,0 +1,53 @@
+{
+  "id": "ref-4e291d8573415ca8",
+  "url": "https://www.rightmove.co.uk/house-prices/details/09494c83-4ad2-44f0-b6e2-0c18d3ada87f",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/f9c4af517/51705110/f9c4af517733bda66798c18e7e109926_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "143ea3b791bea9dc89e5e45396cc51732281e2af45532e1c995a2da01d7a9810",
+  "width": 656,
+  "height": 437,
+  "views": {
+    "streets-bz/ger-130": {
+      "name": "The tapered pair of flats opposite Kendal Way",
+      "targets": [
+        "w135922253"
+      ],
+      "context": [
+        "w49061987",
+        "w135922244",
+        "w4008212",
+        "w4008208"
+      ],
+      "cameraBlock": "B225",
+      "fit": "estimated",
+      "note": "The April 2015 listing shows two entrances, dark casements in the short end, a timber fence and clipped privet. The fit follows both corners of the narrow face and the roof above. The fence hides the door thresholds. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2083.122,-2042.5196],
+        "view": [2091.7356831288275,-2035.6782212678913],
+        "heading": 128.4582,
+        "pitch": 0.08945,
+        "vfov": 33.1627,
+        "zoom": 2.5770107617690714,
+        "viewSize": [1200,799],
+        "eyeHeight": 1.62,
+        "eyeY": 4.0602452327311065
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3936c2415b0fbd794ed39db8b3a21174f045b6b2f0fec890fe9fa8668b32d39e",
+          "elevation": 2.4402452327311064
+        },
+        {
+          "version": "after",
+          "sha256": "e365f70b337d75ab20d332d3762ec383c58d9f6d3ecefe8997983eb44a87ac98",
+          "elevation": 2.4402452327311064,
+          "absoluteEye": 4.0602452327311065
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "ref-8e9122a6a652e295",
+  "url": "https://indiecambridge.com/wp-content/uploads/2023/05/2105-bean-theory-indie-cambridge-001-scaled.jpg",
+  "aliases": [
+    "https://indiecambridge.com/indies/bean-theory/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6aa9051b8d4d0acf6e7f5089eee11ee5e9afa2c7a8fa498260d8c23b07815d0b",
+  "width": 2560,
+  "height": 1707,
+  "views": {
+    "streets-by/newnham-bean-mill": {
+      "name": "Bean Theory and Newnham Mill across Newnham Road",
+      "targets": [
+        "w143469303"
+      ],
+      "context": [
+        "w3812661",
+        "w3993085",
+        "w143469256"
+      ],
+      "cameraBlock": "B615",
+      "fit": "estimated",
+      "note": "Undated image in the Indie Cambridge profile of Bean Theory. Align the staggered gables of the café, then the mill as context. The old ground plan makes the link look shorter. Check the shopfront and outdoor seats.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-266.52,501.28],
+        "view": [-259.569709143114,509.8060458012309],
+        "heading": 140.813653,
+        "pitch": 0.103974,
+        "rollDeg": 2.1,
+        "vfov": 44.557379,
+        "zoom": 1.8729204312263563,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.7545690408082049,
+        "eyeY": 3.515072
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7d1e21bb6098ad862781bbe84dcc9c71b08dcb9b9707579dee6b13e4bca7ba03",
+          "elevation": 1.7605029591917951,
+          "absoluteEye": 3.515072
+        },
+        {
+          "version": "after",
+          "sha256": "8523396333c8d9f907c2fec20615c411c63eaf5feb328fc620d13d27e7a87bf7",
+          "elevation": 1.7605029591917951,
+          "absoluteEye": 3.515072
+        }
+      ]
+    }
+  }
+}

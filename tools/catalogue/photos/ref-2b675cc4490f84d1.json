@@ -1,0 +1,55 @@
+{
+  "id": "ref-2b675cc4490f84d1",
+  "url": "https://www.rightmove.co.uk/house-prices/details/c418a0f2-4838-4fd1-a05c-4adb8fc4c311",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/c7ff71763/43218610/c7ff7176398bb017feb38025b17cb10e_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f5f76522d1a0a40a7035542a2e6d7e17096314b40f93e11d5fce08209b3b352e",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-bz/thorleye-24": {
+      "name": "Thorleye Road · Dark recessed door and low brick link",
+      "targets": [
+        "w168714064",
+        "w430080238"
+      ],
+      "context": [
+        "w430080199",
+        "w430080260",
+        "w3752195"
+      ],
+      "cameraBlock": "B445",
+      "fit": "estimated",
+      "note": "The two roof finishes and end chimney establish the end of four. The circular gravel island, deep common roof over 26 and the end gate are estimated from this older image. The advert is dated February 2014. Estimated lens height 1.86 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2821.113968961381,-561.8941245153517],
+        "view": [2826.205928089871,-552.1436397974626],
+        "heading": 152.4252544455669,
+        "pitch": 0.08235766832610902,
+        "rollDeg": 0.7572574690483126,
+        "vfov": 49.919901386410665,
+        "zoom": 1.6485455516190546,
+        "viewSize": [1200,899],
+        "eyeHeight": 1.8456182382664412,
+        "eyeY": 5.891335117488503
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e4dbad67c8cd16087cb3e022c6d014ab4a7174926a0579a740dac9bf6a825eeb",
+          "elevation": 4.045716879222062,
+          "absoluteEye": 5.891335117488503
+        },
+        {
+          "version": "after",
+          "sha256": "2b97cebb9c1a90d35ee6f38069d66e1e26b2079a5fa5f298f0e2fdeb11800195",
+          "elevation": 4.045716879222062,
+          "absoluteEye": 5.891335117488503
+        }
+      ]
+    }
+  }
+}

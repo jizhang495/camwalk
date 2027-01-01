@@ -1,0 +1,51 @@
+{
+  "id": "ref-ac7b24153a5fae54",
+  "url": "https://www.rightmove.co.uk/house-prices/details/94863c2f-a0ee-4e27-bcd2-ac7c4ee772d4",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/c06f94157/92321964/c06f9415730b5fed03988f079a98eb5a.jpeg"
+  ],
+  "date": "2020-03-09",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "eae2c0f770d877a3063cdb4cef1a920fab9df7ffaea9248168ca2575538de94f",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ca/ore20": {
+      "name": "Ring Fort Road · street-wide rhythm of projecting bays",
+      "targets": [
+        "w868757915",
+        "w868757916",
+        "w868757917"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. EXIF 9 March 2020. Winter tree cover exposes both balconies and the full run of stepped roofs. Compare the other listing views for the central bay and verge. Framing across the junction and edge perspective are approximate. Source credit 20 Ring Fort Road, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-104.216102,-3233.411788],
+        "view": [-95.05281120678399,-3227.3262229614056],
+        "heading": 123.589107,
+        "pitch": 0.063565,
+        "vfov": 53.35312,
+        "zoom": 1.5272160738230736,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.7419995328728568,
+        "eyeY": 8.916325
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "611fa1a48d5df2221b7bbf171d9a7ff5a186ffb59cd99a95f8d63e6743e713ce",
+          "elevation": 7.174325467127144,
+          "absoluteEye": 8.916325
+        },
+        {
+          "version": "after",
+          "sha256": "a33ace2f51ec5b5ab63a14d834f3f1b24d7ca50bd3714f0c6120fb8b9601320e",
+          "elevation": 7.174325467127144,
+          "absoluteEye": 8.916325
+        }
+      ]
+    }
+  }
+}

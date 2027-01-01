@@ -41,5 +41,10 @@
     "The thresholds are lower than the photographs due to terrain smoothing. The dark header and wall lamps fit the resulting ground level. Forecourt widths, mast heights, planting and sign positions are estimated. The service lane remains clear.",
     "The covered bridge to A was missing above the estimated lower door. The two higher doors face the lower and roof-level walks. Their positions and finishes are inferred. The doors and roof remain closed. See Pavilion A for the bridge levels and photographic evidence."
   ],
-  "lastVerified": "2026-12-25"
+  "lastVerified": "2026-12-25",
+  "photoViews": [
+    "ref-9c8fcaa0dccf95be#streets-by/rausingnorth",
+    "ref-bb1d51247a057808#streets-by/rausingsouth",
+    "ref-d84edf38c6185eac#streets-by/rausingpark"
+  ]
 }

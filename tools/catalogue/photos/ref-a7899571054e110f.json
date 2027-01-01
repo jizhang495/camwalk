@@ -1,0 +1,54 @@
+{
+  "id": "ref-a7899571054e110f",
+  "url": "https://www.rightmove.co.uk/properties/88470141",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/96f7041c1/88470141/96f7041c100198610dde05444056a158.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "745cb58988c8dbbe4e0926941ecb2186a87428cbab115a4d9c5a3a3cae274854",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bx/och31": {
+      "name": "Chariot Way · white crescent and red end door",
+      "targets": [
+        "w262269425",
+        "w262269424",
+        "w262269423",
+        "w262269422",
+        "w262269421",
+        "w262269420",
+        "w262269426"
+      ],
+      "cameraBlock": "B018",
+      "fit": "estimated",
+      "note": "Link only. Published 14 May 2026, exposure undated. Six canopies, red door, changing façade angle and parapet fit the curve. The upper storey is partly hidden by street trees. The flats appear in the left margin. Source credit Sharman Quinney, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [30.220917,-3209.208111],
+        "view": [28.816454304315226,-3198.298139206433],
+        "heading": 187.335458,
+        "pitch": 0.192991,
+        "vfov": 47.684861,
+        "zoom": 1.7362796182299922,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.650008327407269,
+        "eyeY": 8.921638
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "126eaf9de43cc58650893fbcb3f3a164f540ac8a063e6eba42b99d967d8cac56",
+          "elevation": 7.271629672592731,
+          "absoluteEye": 8.921638
+        },
+        {
+          "version": "after",
+          "sha256": "1767e4d99d9da5cc4bc6c20116ab9cd47d16c8a427f000505c68f59c96ba48f3",
+          "elevation": 7.271629672592731,
+          "absoluteEye": 8.921638
+        }
+      ]
+    }
+  }
+}

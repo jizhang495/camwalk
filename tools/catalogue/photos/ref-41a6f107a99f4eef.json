@@ -1,0 +1,51 @@
+{
+  "id": "ref-41a6f107a99f4eef",
+  "url": "https://www.rightmove.co.uk/house-prices/details/55fd9312-66e8-47b1-b841-2ee0b9dfacd7",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/7ebab1f80/160715057/7ebab1f8007ae0a910db13bc979cac91.jpeg"
+  ],
+  "date": "2022-02-08",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3e063b6e181ebc2e24ec7be1229e65d05f6e5e513021fb14d16d8a36ff464502",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ca/ore10": {
+      "name": "Ring Fort Road · sign and apartment return at Iceni Way",
+      "targets": [
+        "w868757917",
+        "w868757915",
+        "w868757916"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. EXIF 8 February 2022. Fit to the no-entry corner, south return, entrance and stepped party lines. Two balconies are visible behind the warning sign. The foreground block paving and road layout are estimated from this junction alone. Source credit 10 Ring Fort Road, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-104.843467,-3188.534616],
+        "view": [-93.86559502227595,-3189.2319873793244],
+        "heading": 86.365159,
+        "pitch": 0.151705,
+        "vfov": 62.68143,
+        "zoom": 1.2600132741472385,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6280060549108093,
+        "eyeY": 8.862319
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5a9d55bd0ce1834a3bd281e72b09e6ef98e52b67903134d1c88efa3aaf38613c",
+          "elevation": 7.23431294508919,
+          "absoluteEye": 8.862319
+        },
+        {
+          "version": "after",
+          "sha256": "a894f7a04d1951d7903feccc9aae3a48bdf5f53a6eadcc9a802ae7027704bc76",
+          "elevation": 7.23431294508919,
+          "absoluteEye": 8.862319
+        }
+      ]
+    }
+  }
+}

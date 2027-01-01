@@ -1,0 +1,54 @@
+{
+  "id": "ref-7eda4887857e4699",
+  "url": "https://www.rightmove.co.uk/house-prices/details/b317da62-0169-4929-8fd5-74908bae22ca",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/6a1aee177/68704874/6a1aee17776c44815a982d067dd2d56f_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "16ebf1774098a00dd1e1fb6d78343acb7856d16e47bc04c1ff740a1b192bda7d",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bz/ger-148": {
+      "name": "The front drive and the second gable seen from 148 Green End Road",
+      "targets": [
+        "w430102115",
+        "w135922242"
+      ],
+      "context": [
+        "w49061987",
+        "w135922243",
+        "w135922241",
+        "w135922250"
+      ],
+      "cameraBlock": "B262",
+      "fit": "estimated",
+      "note": "The September 2017 sale archive gives the longer view across the gravel. The later photograph from 146 takes precedence for the door and the solar panels. The verge and side room of the second gable are to the left. The EXIF clock reads 1 January 2000 at 00:00:19, consistent with an unset camera. The September 2017 edit date cannot establish the exposure. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2047.5107,-1978.8254],
+        "view": [2058.22479669325,-1976.3337876610342],
+        "heading": 103.0917,
+        "pitch": -0.045,
+        "vfov": 57.414,
+        "zoom": 1.4011450007498063,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.62,
+        "eyeY": 4.053831102266908
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "afc0a1900c5d8da07b6e77b2af2c3e65908a32884c211838cb88dcee89a5aa50",
+          "elevation": 2.4338311022669075
+        },
+        {
+          "version": "after",
+          "sha256": "05683a8596be6ccd4a56aebdfebcc50195a34c3ad368742c7c56b759df53c7ee",
+          "elevation": 2.4338311022669075,
+          "absoluteEye": 4.053831102266908
+        }
+      ]
+    }
+  }
+}

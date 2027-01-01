@@ -1,0 +1,55 @@
+{
+  "id": "ref-8df92c1ef3d92b07",
+  "url": "https://hpehistory.uk/1927-cambridge-estates-ltd-buys-the-land/",
+  "aliases": [
+    "https://hpehistory.uk/wp-content/uploads/2020/05/hpa-e1589014713622.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c0615f3036bb7ac4f5ab8a1929b0ef1318e430f948e44192a8809237ac8ec778",
+  "width": 1398,
+  "height": 952,
+  "views": {
+    "streets-by/hurstbend": {
+      "name": "Dalegarth, Hurst Park Avenue from the old Milton Road approach",
+      "targets": [
+        "w191235193",
+        "w27117957"
+      ],
+      "context": [
+        "w4075970",
+        "w170739124",
+        "w45827327"
+      ],
+      "cameraBlock": "B264",
+      "fit": "estimated",
+      "note": "Link only. The estate history captions the downhill repeat by May 2020. Fitted to the near return and tile spandrels at Dalegarth and the long kerb alignment. The Copenhagen crossing at Milton Road opened in July 2024. Keep the newer sapling and do not restore old markings, car positions or signs on the altered approach. Source credit Hurst Park estate history, Cambridge Estates Ltd, May 2020 repeat view.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [884.38,-1608.47],
+        "view": [877.5262150394169,-1617.0738149511762],
+        "heading": 321.45923,
+        "pitch": 0.141343,
+        "rollDeg": -0.524863,
+        "vfov": 31.277756,
+        "zoom": 2.741074174394344,
+        "viewSize": [1398,952],
+        "eyeHeight": 1.727391335568428,
+        "eyeY": 6.89821
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "771d89079562d9a3d8e6d7dc9b75483f905f1f7dbe4ed7c4a700ed7448c08b18",
+          "elevation": 5.170818664431572,
+          "absoluteEye": 6.89821
+        },
+        {
+          "version": "after",
+          "sha256": "206f774e9415cc7461bd38da6df4c73477a04d04c18392ed6cf70464c4e5cfc4",
+          "elevation": 5.170818664431572,
+          "absoluteEye": 6.89821
+        }
+      ]
+    }
+  }
+}

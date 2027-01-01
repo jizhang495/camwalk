@@ -34,5 +34,9 @@
     "exterior": "detailed",
     "interior": "partial",
     "materials": "customised"
-  }
+  },
+  "photoViews": [
+    "ref-1f084d02d313897c#streets-bz/wbp-field-r",
+    "ref-1f084d02d313897c#streets-bz/wbp-field-r-4x"
+  ]
 }

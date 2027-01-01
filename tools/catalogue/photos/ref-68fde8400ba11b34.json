@@ -1,0 +1,95 @@
+{
+  "id": "ref-68fde8400ba11b34",
+  "url": "https://isabelhastie.co.uk/properties/hurst-park-avenue-1552972",
+  "aliases": [
+    "https://loopcrm.b-cdn.net/propertyimages/c15adf59-8221-431a-89c3-08dafaf6622b/1552972/29-Hurst-Park-Avenue-02_1792142316715.jpg"
+  ],
+  "date": "2026-10-14",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6bdbb35f1848a6fe391ee2a87c3f74206dca851cc3a45600c9a389e37149e526",
+  "width": 1599,
+  "height": 1066,
+  "views": {
+    "streets-bz/hurst29": {
+      "name": "Hurst Park Avenue, No. 29, glazed timber gate and bay",
+      "targets": [
+        "w170739015"
+      ],
+      "context": [
+        "w4075970",
+        "w170739031"
+      ],
+      "cameraBlock": "B245",
+      "fit": "estimated",
+      "note": "Link only. DateTimeOriginal in the exterior photograph is 14 October 2026. No. 29 appears in the source filename. Fitted to the end gable, canted bay, gate, porch pillar and side return. The paired entrance is partly hidden by the garden tree. Source credit Isabel Hastie, 29 Hurst Park Avenue, gallery photograph 2.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [749.9,-1771.24],
+        "view": [746.1362702523228,-1760.903930225349],
+        "heading": 200.00836,
+        "pitch": 0.108578,
+        "rollDeg": 0.282674,
+        "vfov": 60.806176,
+        "zoom": 1.307715700366925,
+        "viewSize": [1599,1066],
+        "eyeHeight": 1.7625004577636716,
+        "eyeY": 9.6125
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "191b0f8a5dc7a5f4886613dfa3937e6c6304c6c6380a2ddafecfb7dfb5ae0c1d",
+          "elevation": 7.849999542236329,
+          "absoluteEye": 9.6125
+        },
+        {
+          "version": "after",
+          "sha256": "84b4df13dcc4d3a5f0da73815ccb0ee3c5f7ce26ba67e5a5c723be359a32412c",
+          "elevation": 7.849999542236329,
+          "absoluteEye": 9.6125
+        }
+      ]
+    },
+    "streets-bz/hurst29-4x": {
+      "name": "29 Hurst Park Avenue, tile edge, brickwork and paired porch",
+      "targets": [
+        "w170739015"
+      ],
+      "role": "support",
+      "context": [
+        "w4075970",
+        "w170739031"
+      ],
+      "cameraBlock": "B245",
+      "status": "Zoom control",
+      "note": "Same eye at fourfold magnification. Compare the stepping red quoins, leaded top lights and dark lintel above the recessed entrance. The private doors and garage remain closed. Source credit Isabel Hastie, 29 Hurst Park Avenue, gallery photograph 2.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [749.9,-1771.24],
+        "view": [746.1362702523228,-1760.903930225349],
+        "heading": 200.00836,
+        "pitch": 0.108578,
+        "rollDeg": 0.282674,
+        "vfov": 16.690652,
+        "zoom": 5.230862825133314,
+        "viewSize": [1599,1066],
+        "eyeHeight": 1.7625004577636716,
+        "eyeY": 9.6125
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ca22e3367e1b8b3574382e8acded865e3205f9b9adae911e660badde9ea48870",
+          "elevation": 7.849999542236329,
+          "absoluteEye": 9.6125
+        },
+        {
+          "version": "after",
+          "sha256": "c3bcb869a10b076ac13e866c887513ae44d95c28d7aa4c7c2a3603b84651585a",
+          "elevation": 7.849999542236329,
+          "absoluteEye": 9.6125
+        }
+      ]
+    }
+  }
+}

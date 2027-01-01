@@ -1,0 +1,55 @@
+{
+  "id": "ref-23306ba75ac5114e",
+  "url": "https://www.rightmove.co.uk/house-prices/details/6cd53f27-767e-4681-b9f6-5d8fbd4dc80e",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/fcfee83d7/88734012/fcfee83d79d74a83e05efea444312612_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e47515a1bb1b614c80132233f5ebc23edb0266b75ee5257845b4f4ba2b694b9d",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-bz/thorleye-25": {
+      "name": "Thorleye Road · White lean-to beside Gerard Road",
+      "targets": [
+        "w430080228",
+        "w168711280"
+      ],
+      "context": [
+        "w3752195",
+        "w3752199",
+        "w168707202"
+      ],
+      "cameraBlock": "B445",
+      "fit": "estimated",
+      "note": "The eaves, chimney and gravel indicate the near end of the pair. The height and setback of the pale side room are approximate. The canopy and verge tree sit by the junction. The advert is dated May 2026. Estimated lens height 1.37 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2817.485503285502,-567.959681485535],
+        "view": [2814.187374286303,-578.4536009203621],
+        "heading": 342.55261264497074,
+        "pitch": -0.005621545654750275,
+        "rollDeg": 0.13865029000722892,
+        "vfov": 81.29174271751197,
+        "zoom": 0.8938065413542279,
+        "viewSize": [1200,899],
+        "eyeHeight": 1.3315804090469143,
+        "eyeY": 5.377764150285999
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "607f537f9e38b2ca490ef695df9827845939eef0fcc38afad501c8c7da248d8e",
+          "elevation": 4.046183741239084,
+          "absoluteEye": 5.377764150285999
+        },
+        {
+          "version": "after",
+          "sha256": "6ef0470d572e3563d35c0d7f787e02af0caf00b2403788af8d753500b104696f",
+          "elevation": 4.046183741239084,
+          "absoluteEye": 5.377764150285999
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "ref-b6a802821cf38ea1",
+  "url": "https://www.onthemarket.com/details/15996437/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/15996437/1514666480/image-0-1024x1024.webp"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a763a077e6e51d8ec9a4de7224234669894f57a9e95b904c0c6e8ffe4aaf1151",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bz/deacon12": {
+      "name": "Anchor Road corner of Deacon Drive",
+      "targets": [
+        "w1165312197",
+        "w1165312198",
+        "w1165312199",
+        "w1165312203",
+        "w1165312202",
+        "w1165312201"
+      ],
+      "cameraBlock": "B856",
+      "fit": "estimated",
+      "note": "The buff gable at the junction is attributed to No. 12 by comparing the two adjacent gables and the double garage with the views at 8 and 10. The east arm curves slightly. Strong vertical correction and the position of the cross street make the framing approximate. Source credit haart Cambridge · Deacon Drive, Trumpington.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-781.384,4255.098],
+        "view": [-772.5122012531089,4261.601167458605],
+        "heading": 126.242,
+        "pitch": 0.04366,
+        "rollDeg": 0,
+        "vfov": 79.918,
+        "zoom": 0.9157947732091223,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.7427969484001906,
+        "eyeY": 13.925
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5f4c7e6d960d7d0c948e9bcb722467bafdeef251d69d76b27081621e9ed0b192",
+          "elevation": 12.18220305159981,
+          "absoluteEye": 13.925
+        },
+        {
+          "version": "after",
+          "sha256": "9b5acb0059c93537964f30d0dbb66fa9ff06ccf65cd2ed0a4ac977cf60df087a",
+          "elevation": 12.18220305159981,
+          "absoluteEye": 13.925
+        }
+      ]
+    }
+  }
+}

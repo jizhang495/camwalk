@@ -1,0 +1,107 @@
+{
+  "id": "commons-195918035",
+  "url": "https://commons.wikimedia.org/wiki/File:Cruising_down_the_Cam_-_geograph.org.uk_-_8344613.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8344613"
+  ],
+  "page": 195918035,
+  "photographer": "John Sutton",
+  "date": "2026-06-18",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "de71db6b70a99b3fbaa34163dd56bde3c6945759e06ab5a0d1af0e455dc6a4a5",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Cruising_down_the_Cam_-_geograph.org.uk_-_8344613.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-bz/abbeycam": {
+      "name": "Abbey–Chesterton Bridge from Ditton Meadows",
+      "targets": [
+        "w508703888"
+      ],
+      "context": [
+        "w1024638285",
+        "w508703891",
+        "w208455524",
+        "w4276086",
+        "w304067419",
+        "w148820820"
+      ],
+      "cameraBlock": "G003",
+      "fit": "estimated",
+      "note": "South bank near John Sutton’s June 2026 station. Match the full span between both footings, the camber and folded pale blue panels in front of the rail truss. Estimated from the two spans and the north-bank steps. The passing cruiser is incidental.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2764.215,-1795.097],
+        "view": [2753.8010540893356,-1798.6395598893664],
+        "heading": 288.787,
+        "pitch": 0.02552,
+        "rollDeg": -0.125,
+        "vfov": 58.6007,
+        "zoom": 1.3673410392601284,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.6298698842078418,
+        "eyeY": 2.689
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "70f4f18cdc25cbeb00da07ce60942d4f36d862dc7320ffb757957a0cfee3cca6",
+          "elevation": 1.0591301157921582,
+          "absoluteEye": 2.689
+        },
+        {
+          "version": "after",
+          "sha256": "bea844eb3a3eb1502ad1afb94da0728184591a2b1724bf3e2e118c7607af4343",
+          "elevation": 1.0591301157921582,
+          "absoluteEye": 2.689
+        }
+      ]
+    },
+    "streets-bz/abbeycam-4x": {
+      "name": "Abbey–Chesterton Bridge · lattice and north abutment",
+      "targets": [
+        "w508703888"
+      ],
+      "role": "support",
+      "context": [
+        "w1024638285",
+        "w508703891",
+        "w208455524",
+        "w4276086",
+        "w304067419",
+        "w148820820"
+      ],
+      "cameraBlock": "G003",
+      "status": "Zoom control",
+      "note": "Same spot on Ditton Meadows, facing the north bays and towpath. Check clearance, the soffit and repeated inverted triangles.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2764.215,-1795.097],
+        "view": [2753.781005610204,-1798.5800677676007],
+        "heading": 288.46,
+        "pitch": 0.022,
+        "rollDeg": -0.125,
+        "vfov": 15.977,
+        "zoom": 5.467778016527556,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.6298698842078418,
+        "eyeY": 2.689
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "aa3eed06d448fa301ca2d08d90d9d6912b72e79973d51619a7ec8193a0a77a43",
+          "elevation": 1.0591301157921582,
+          "absoluteEye": 2.689
+        },
+        {
+          "version": "after",
+          "sha256": "94653095beaa1223357b4ce7e74ea772a1294d55629f4c016e04bb80eb90dcdf",
+          "elevation": 1.0591301157921582,
+          "absoluteEye": 2.689
+        }
+      ]
+    }
+  }
+}

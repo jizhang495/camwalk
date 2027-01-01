@@ -1,0 +1,55 @@
+{
+  "id": "ref-6c33661d65f6568c",
+  "url": "https://www.rightmove.co.uk/house-prices/details/7a61a02c-55b5-4cff-9fc8-82d8407f61bb",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/9e4366e84/32000128/9e4366e846fd4229d1d663f319de6c17_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e457bd9ae2970a36c4b7d3d5118ca24765e7065d76758273aafc30e0fe0544d6",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-bz/gerard-close-3": {
+      "name": "Gerard Close · Short footway below the red vine",
+      "targets": [
+        "w168707219",
+        "w430080364",
+        "w3752200"
+      ],
+      "context": [
+        "w168707210",
+        "w430080534"
+      ],
+      "cameraBlock": "B445",
+      "fit": "estimated",
+      "note": "The red brick front, simple canopy, end ridge, chimney and paired kitchen windows locate the southern edge of the close. The exposed verge and low front fence are supported by this earlier image only. The advert is dated November 2011. Estimated lens height 1.95 m above game terrain. No private access implied. The EXIF clock reads 3 February 2005 at 20:17:40. The time is inconsistent with the daylight scene and the capture date is unconfirmed. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2773.3825126160264,-628.1302150844867],
+        "view": [2771.87256553314,-617.2343415625114],
+        "heading": 187.8897830409294,
+        "pitch": 0.05653880181185965,
+        "rollDeg": -0.986360965111044,
+        "vfov": 49.95368581983053,
+        "zoom": 1.6472759245346074,
+        "viewSize": [1200,899],
+        "eyeHeight": 1.9503752442608624,
+        "eyeY": 5.034012367503666
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "522c6fc226044805665fbf65abdca586b5b7adcd36e4529e8712df2e3aabf3cf",
+          "elevation": 3.083637123242804,
+          "absoluteEye": 5.034012367503666
+        },
+        {
+          "version": "after",
+          "sha256": "51432df4cf70a9dca3a8c393b6fc8be70e75516e9852afcb603156ed4c173180",
+          "elevation": 3.083637123242804,
+          "absoluteEye": 5.034012367503666
+        }
+      ]
+    }
+  }
+}

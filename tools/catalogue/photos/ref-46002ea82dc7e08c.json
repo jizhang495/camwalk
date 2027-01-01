@@ -1,0 +1,84 @@
+{
+  "id": "ref-46002ea82dc7e08c",
+  "url": "https://www.cote.co.uk/_next/image?url=https%3A%2F%2Fcote-renaissance-be.azurewebsites.net%2Fwp-content%2Fuploads%2F2024%2F06%2Fweb__05__cote-brasserie__interiors__cambridge-2024.jpg&w=1080&q=75",
+  "aliases": [
+    "https://www.cote.co.uk/restaurant/cambridge"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2ea5f978dfa8fd0b363ff64c606ffd43c4e026596794dec340b9365738ca7613",
+  "width": 1080,
+  "height": 720,
+  "views": {
+    "streets-bz/cbr-tables": {
+      "name": "Côte · menu and pavement tables",
+      "targets": [
+        "w191541526"
+      ],
+      "cameraBlock": "B436",
+      "fit": "estimated",
+      "note": "The operator photograph shows the new blinds, the glazed entry and window fittings. June 2025 shows more windbreaks and fewer potted trees. The operator file names refer to 2024 without a confirmed capture date. Source credit Côte Brasserie · Cambridge restaurant gallery.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-12.544,-588.561],
+        "view": [-1.6231856153220239,-589.8785026282367],
+        "heading": 83.121,
+        "pitch": 0.0488,
+        "vfov": 26.927,
+        "zoom": 3.2051405393394123,
+        "viewSize": [1080,720],
+        "eyeHeight": 1.6940512223690734,
+        "eyeY": 4.248
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "53e9a01ea5edfed0d37a9f673041f5ba2639ed9f765ca9d1c8d290f5a26e02ef",
+          "elevation": 2.553948777630927,
+          "absoluteEye": 4.248
+        },
+        {
+          "version": "after",
+          "sha256": "74758aade571eb5234d70c45eaa4550fb6d4a2ea1348498e3840f2b0a6c090a3",
+          "elevation": 2.553948777630927,
+          "absoluteEye": 4.248
+        }
+      ]
+    },
+    "streets-bz/cbr-tables-4x": {
+      "name": "Côte · pendants through the front glass",
+      "targets": [
+        "w191541526"
+      ],
+      "role": "support",
+      "cameraBlock": "B436",
+      "status": "Zoom control",
+      "note": "Fourfold crop of the same window. The globes, pendant heights, table lamps and low café curtains are visible. Door stays closed. Source credit Côte Brasserie · Cambridge restaurant gallery.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-12.544,-588.561],
+        "view": [-1.5935983758143077,-589.6044099237747],
+        "heading": 84.557,
+        "pitch": 0.00967,
+        "vfov": 6.85,
+        "zoom": 12.821085673926124,
+        "viewSize": [1080,720],
+        "eyeHeight": 1.6940512223690734,
+        "eyeY": 4.248
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "71b28b60003eb66a7b20392293a698256ed817a00d342d9bbddd5abe0f003b31",
+          "elevation": 2.553948777630927,
+          "absoluteEye": 4.248
+        },
+        {
+          "version": "after",
+          "sha256": "53b9de38a05db1b4e046b4d98a293f4f0667eb16f4e0eb9023badd72094bd655",
+          "elevation": 2.553948777630927,
+          "absoluteEye": 4.248
+        }
+      ]
+    }
+  }
+}

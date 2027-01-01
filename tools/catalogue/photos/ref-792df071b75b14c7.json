@@ -1,0 +1,48 @@
+{
+  "id": "ref-792df071b75b14c7",
+  "url": "https://www.kobe-restaurant.co.uk/images/real/cambridge-4.jpg",
+  "aliases": [
+    "https://www.kobe-restaurant.co.uk/cambridge/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4bd41db6deb5df744bf4d3bd66b763e5af28b8b0d2ecc80a6ab29f19bab90425",
+  "width": 1440,
+  "height": 1800,
+  "views": {
+    "streets-ca/steak-tier": {
+      "name": "Kobe · window table from indoors",
+      "targets": [
+        "w191541528"
+      ],
+      "cameraBlock": "B436",
+      "fit": "estimated",
+      "note": "Comparison from a non-playable indoor position. The room is closed to players. Facing the street with the window at right constrains the seating orientation. Table distance, camera height and angle are estimates. Source credit Kobe Steakhouse · Cambridge gallery.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-12.605,-606.824],
+        "view": [-8.682316880799622,-596.5472029724071],
+        "heading": 159.108,
+        "pitch": -0.16711,
+        "vfov": 61.298,
+        "zoom": 1.2949502450692731,
+        "viewSize": [864,1080],
+        "eyeHeight": 1.639601307272911,
+        "eyeY": 4.05
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "20d6f33182098d09da5cec3f6f7db6191d01b7221d319fa5bebcbb8fd78deb19",
+          "elevation": 2.410398692727089,
+          "absoluteEye": 4.05
+        },
+        {
+          "version": "after",
+          "sha256": "081f2643f3876f1969f36dfadb2fa9a632284c4ecd6a7434b5f6acd535d1191a",
+          "elevation": 2.410398692727089,
+          "absoluteEye": 4.05
+        }
+      ]
+    }
+  }
+}

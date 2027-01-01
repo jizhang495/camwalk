@@ -1,0 +1,52 @@
+{
+  "id": "ref-c1e89a84baaf6eb9",
+  "url": "https://prestigebuildingandbrickwork.co.uk/project/carisbrooke-road-extension/",
+  "aliases": [
+    "https://prestigebuildingandbrickwork.co.uk/wp-content/uploads/2026/08/carisbrooke-road-project-img-1.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c7bc1456c1146c02f24210e1b82aa3bcd12dcaae458afd8bab34b37da3df8ab1",
+  "width": 1440,
+  "height": 1920,
+  "views": {
+    "streets-ca/pcaris7": {
+      "name": "Carisbrooke Road, No. 7 after replacement of the garage",
+      "targets": [
+        "w163129690"
+      ],
+      "context": [
+        "w4076110",
+        "w163129701"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "The number and rooflight identify the right-hand extension. The builder’s programme included finishing work in November 2025, but the actual image date is unknown. Match the bargeboard, off-centre three lights and paired dark doors. Temporary building materials are excluded. Source credit Prestige Building and Brickwork, Carisbrooke Road project.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-466.5424,-2299.1124],
+        "view": [-459.74823903458287,-2290.4614245188186],
+        "heading": 141.8552,
+        "pitch": 0.1633,
+        "vfov": 52.088,
+        "zoom": 1.570191906712525,
+        "viewSize": [864,1152],
+        "eyeHeight": 1.7565041229486482,
+        "eyeY": 10.1613
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c11008bf505c50325bcf35957074662cd7b8e311945d068453c745736db75069",
+          "elevation": 8.404795877051352,
+          "absoluteEye": 10.1613
+        },
+        {
+          "version": "after",
+          "sha256": "993b116be38826ce8335492fe67b6a67be38ff0685e38cbd586531deec95a8bf",
+          "elevation": 8.404795877051352,
+          "absoluteEye": 10.1613
+        }
+      ]
+    }
+  }
+}

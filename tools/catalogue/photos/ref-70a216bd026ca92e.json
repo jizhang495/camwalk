@@ -1,0 +1,53 @@
+{
+  "id": "ref-70a216bd026ca92e",
+  "url": "https://www.rightmove.co.uk/house-prices/details/2138ee3b-6ba1-46fc-a96e-7fc75f64e447",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/fc027f7ac/65490499/fc027f7ace1b12325fbeee24f62a1f56_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "26257c849e1e3f21ea4e1506cabed0688471fc45292a18d3a02150a568a6a4fd",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bz/ger-142": {
+      "name": "Two brick gables and the carport at 142 Green End Road",
+      "targets": [
+        "w135922243",
+        "w135922242"
+      ],
+      "context": [
+        "w49061987",
+        "w430102113",
+        "w135922241"
+      ],
+      "cameraBlock": "B262",
+      "fit": "estimated",
+      "note": "The May 2018 listing shows a carport to the right of the white door. Both detached outlines carry 142 on the map. The archive views from 140 and 146 confirm the order of the two gables. The map itself is unchanged. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2061.5667,-1997.2729],
+        "view": [2072.5609273428445,-1996.91657832813],
+        "heading": 91.8563,
+        "pitch": -0.01339,
+        "vfov": 56.6721,
+        "zoom": 1.4229353211080495,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.62,
+        "eyeY": 4.082197373045971
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cc094b14ac16a6cc7b8ceca1d1fa0914ea56687a52ee2a2d1979283d66cfc00a",
+          "elevation": 2.4621973730459707
+        },
+        {
+          "version": "after",
+          "sha256": "f2ba726cac3ba7ba0d7099da17a8a10f256efafa06957cd20267ddeb44c5916d",
+          "elevation": 2.4621973730459707,
+          "absoluteEye": 4.082197373045971
+        }
+      ]
+    }
+  }
+}

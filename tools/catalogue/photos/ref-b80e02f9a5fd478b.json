@@ -1,0 +1,51 @@
+{
+  "id": "ref-b80e02f9a5fd478b",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/sectionimages/0e22d26d-f8db-f744-a42b-29dc7eb41aff",
+  "aliases": [
+    "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/mathematics-pavilion-g"
+  ],
+  "photographer": "AccessAble",
+  "date": "2024-08-19",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ce17550f7ca2b66d67575ec3244aa9e7b1d33d23bf6422421b85ae274c6a0069",
+  "width": 1200,
+  "height": 900,
+  "views": {
+    "streets-bx/pavgentry": {
+      "name": "Corfield Institute, Pavilion G entrance",
+      "targets": [
+        "w12861696"
+      ],
+      "cameraBlock": "B440",
+      "fit": "estimated",
+      "note": "The survey gives no individual photographer or reuse licence. EXIF 2024-08-19 at 12:18, iPhone 7, 28 mm equivalent. Fitted to the door surround, upper vent and side piers. Surveyed 80 cm door with locked extension and a 105 cm reader. Path centre differs from the measured opening. Source credit AccessAble · survey photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1075.1051752,-641.78776307],
+        "view": [-1070.5301155766754,-651.7912039501683],
+        "heading": 24.57692082,
+        "pitch": -0.08513839,
+        "rollDeg": -0.25867652,
+        "vfov": 48.42000624,
+        "zoom": 1.706583050556203,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.7357366729486303,
+        "eyeY": 6.93218862
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0b9abebe59a590ec24f5409dcfa21f6c388433b9903a3ddea066e10a0c3c1c18",
+          "elevation": 5.1964519470513695,
+          "absoluteEye": 6.93218862
+        },
+        {
+          "version": "after",
+          "sha256": "f291862f17bc7dc02d672c214ff8aaed6f49ca37344eb98943fc6c7fa8e9678e",
+          "elevation": 5.1964519470513695,
+          "absoluteEye": 6.93218862
+        }
+      ]
+    }
+  }
+}

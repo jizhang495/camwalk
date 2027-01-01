@@ -1,0 +1,53 @@
+{
+  "id": "ref-8b561c84e6e0441f",
+  "url": "https://www.rightmove.co.uk/house-prices/details/91b8f4fc-50fa-435d-8232-85ffa46e14fd",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/45269b8c5/71610034/45269b8c52e9ab867f72f56c7bec8e11_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e2dbf5d85fd71218bdba21984feee4923d67231da23c52583f4c16cbdde520d7",
+  "width": 656,
+  "height": 437,
+  "views": {
+    "streets-bz/ger-162": {
+      "name": "Red brick dressings around the entrance at 162 Green End Road",
+      "targets": [
+        "w135922254",
+        "w430102140"
+      ],
+      "context": [
+        "w49061987",
+        "w430102138",
+        "w430102141"
+      ],
+      "cameraBlock": "B262",
+      "fit": "estimated",
+      "note": "The May 2019 listing shows the black door, short hall light and soldier course. The bay next door adjoins a glazed porch. The low hedge and wood gate confirm the setting of the drive. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2029.6267,-1936.5201],
+        "view": [2035.98072065624,-1927.540878346645],
+        "heading": 144.7154,
+        "pitch": 0.04274,
+        "vfov": 52.2897,
+        "zoom": 1.5632108280002572,
+        "viewSize": [1200,799],
+        "eyeHeight": 1.62,
+        "eyeY": 3.9774179211676133
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d8bf7a94bfb3e467120b3e5f22d8ac0fbb3bb9b7e21a29240f10c7c4ba412c89",
+          "elevation": 2.357417921167613
+        },
+        {
+          "version": "after",
+          "sha256": "a19db0c3892a33c0dac9f586b99b447041d97f7f31925b53b2b2a96306db102f",
+          "elevation": 2.357417921167613,
+          "absoluteEye": 3.9774179211676133
+        }
+      ]
+    }
+  }
+}

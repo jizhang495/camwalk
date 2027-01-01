@@ -1,0 +1,20 @@
+{
+  "batch": "streets-ca",
+  "note": "Fitted daylight comparisons at the same world eye and lens. Dates refer to the photographs. Zoom and walking controls are supplementary. See site notes for newer changes.",
+  "versions": {
+    "before": {
+      "status": "local",
+      "comparisonRevision": "8339f58207dbec92555d5594cd0b5f6e3d967931",
+      "snapshotHead": "8339f58207dbec92555d5594cd0b5f6e3d967931",
+      "note": "Local working copy. The comparison revision is a fallback and can produce different pixels.",
+      "timestamp": "2027-01-01T08:39:28.674Z",
+      "round": "a7a51562df2fe8d339ca084f431486f76c313357d339e0a8ded52e52e5fd3b13"
+    },
+    "after": {
+      "status": "exact",
+      "revision": "75b5b0f8fc9b6268252c325bc4263eb2433a53b8",
+      "timestamp": "2027-01-01T09:52:08.818Z",
+      "round": "b21635910a30d6ed3122871643cb52386041542f07eab338182c3ea1d7e2472d"
+    }
+  }
+}

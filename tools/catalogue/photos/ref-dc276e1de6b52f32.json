@@ -1,0 +1,52 @@
+{
+  "id": "ref-dc276e1de6b52f32",
+  "url": "https://www.rightmove.co.uk/house-prices/details/5609d75e-8f6d-47a6-a746-72d01313d9cd",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/942a57894/74077918/942a57894c43dd2068167f2ecbff05f2_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "78b6a429a4c7af938d6a9e9b66ddddae78318779ed7f3d2a1b85277f2e1d3773",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-bz/ger-164": {
+      "name": "The white porch and low overhang of 164 Green End Road",
+      "targets": [
+        "w430102140"
+      ],
+      "context": [
+        "w49061987",
+        "w135922254",
+        "w430102141"
+      ],
+      "cameraBlock": "B262",
+      "fit": "estimated",
+      "note": "The September 2019 listing looks back towards 162. A narrow unpaved garden separates the paths. The nearly flat roof and coarse grass are visible beside the gate. The September and May images support the step between successive pairs. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2024.6363,-1926.6415],
+        "view": [2035.2854720474447,-1923.8855728050403],
+        "heading": 104.5094,
+        "pitch": 0.11126,
+        "vfov": 67.4035,
+        "zoom": 1.150482154913962,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.62,
+        "eyeY": 3.912047864581643
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "701b50d556096fadd34a5572c5dffbbb6691f65a76c28819943517fcff0a6c8c",
+          "elevation": 2.292047864581643
+        },
+        {
+          "version": "after",
+          "sha256": "702766e71bf17e1644d34a0f286267da5feb31ae7cdf541434b2a962e410c170",
+          "elevation": 2.292047864581643,
+          "absoluteEye": 3.912047864581643
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "id": "geograph-2972578",
+  "url": "https://commons.wikimedia.org/wiki/File:Newnham_Road,_Cambridge_-_geograph.org.uk_-_2972578.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/2972578"
+  ],
+  "photographer": "Stephen McKay",
+  "date": "2012-05-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "aefae64730123cae8df8838b5437a296f19d9727835fc8bbcd56a9d7ba02c7b9",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/6/64/Newnham_Road%2C_Cambridge_-_geograph.org.uk_-_2972578.jpg",
+  "width": 1280,
+  "height": 856,
+  "views": {
+    "streets-bz/newnham-dining-bend": {
+      "name": "The Newnham Road bend from the north",
+      "targets": [
+        "w143469318",
+        "w143469302",
+        "w143469319"
+      ],
+      "context": [
+        "w3812661",
+        "w143469265",
+        "w143469303"
+      ],
+      "cameraBlock": "B620",
+      "fit": "estimated",
+      "note": "Stephen McKay, 27 May 2012. Align the chimney over the hipped shop, the four lights in the projecting timbered gable and the flat-roofed restaurant. India House at the left was replaced in 2020–23. Sala Thong moved from the corner premises to 37 Newnham Road on 16 June 2026.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-260.65,489.14],
+        "view": [-261.3847921013083,500.11543076912494],
+        "heading": 183.830169,
+        "pitch": 0.035595,
+        "rollDeg": -0.440497,
+        "vfov": 20.693609,
+        "zoom": 4.202808935450288,
+        "viewSize": [1280,856],
+        "eyeHeight": 1.635165164386624,
+        "eyeY": 3.124333
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5ca5afd1daabf33cbd59317cb86e71876c5962e16955096c603b9d0585078a36",
+          "elevation": 1.489167835613376,
+          "absoluteEye": 3.124333
+        },
+        {
+          "version": "after",
+          "sha256": "e23dbdf6b0098a510873e3da6251b65d59897cfc6c068c6f3d18287e8739b982",
+          "elevation": 1.489167835613376,
+          "absoluteEye": 3.124333
+        }
+      ]
+    },
+    "streets-bz/newnham-dining-bend-4x": {
+      "name": "The Newnham Road bend from the north · 4×",
+      "targets": [
+        "w143469318",
+        "w143469302",
+        "w143469319"
+      ],
+      "role": "support",
+      "context": [
+        "w3812661",
+        "w143469265",
+        "w143469303"
+      ],
+      "cameraBlock": "B620",
+      "status": "Zoom control",
+      "note": "Stephen McKay, 27 May 2012. Align the chimney over the hipped shop, the four lights in the projecting timbered gable and the flat-roofed restaurant. India House at the left was replaced in 2020–23. Sala Thong moved from the corner premises to 37 Newnham Road on 16 June 2026.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-260.65,489.14],
+        "view": [-261.3847921013083,500.11543076912494],
+        "heading": 183.830169,
+        "pitch": 0.035595,
+        "rollDeg": -0.440497,
+        "vfov": 5.226755,
+        "zoom": 16.81123559436336,
+        "viewSize": [1280,856],
+        "eyeHeight": 1.635165164386624,
+        "eyeY": 3.124333
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7e27ac0a024cfe8e2dcf3676e077f5d23971d1e05e555f0405a20a8d0f56cb35",
+          "elevation": 1.489167835613376,
+          "absoluteEye": 3.124333
+        },
+        {
+          "version": "after",
+          "sha256": "b94479040a162aa802ee11f2f4337d22e010731c69a035da7385c8cdf0af460b",
+          "elevation": 1.489167835613376,
+          "absoluteEye": 3.124333
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "ref-6d518a1ed36d9fad",
+  "url": "https://www.rightmove.co.uk/house-prices/details/77f86121-2026-46c1-9f6b-9813d28e1e3e",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/042236182/159610217/0422361829bf21288f7a99cb636d8bbb_max_656x437.jpeg"
+  ],
+  "date": "2025-01-20",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "adb7a8624431281c3a623da2ad24cd3561b4ea1e0798d372551ec82ae802590a",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-bz/whitehill-close-10a": {
+      "name": "Whitehill Close · Shallow canopy and side doors",
+      "targets": [
+        "w168714076",
+        "w430080009"
+      ],
+      "context": [
+        "w168714061",
+        "w3752192"
+      ],
+      "cameraBlock": "B445",
+      "fit": "estimated",
+      "note": "The low return, open gap, wall ends, two outside doors and asymmetric canopy locate the eastern pair. The two upper and two lower addresses do not imply four equal-width houses. The advert is dated March 2025. Estimated lens height 1.52 m above game terrain. No private access implied. The original EXIF timestamp is 20 January 2025 at 13:55:30. Source credit Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2867.018390372358,-478.59441433883535],
+        "view": [2876.135590101116,-484.74881675547505],
+        "heading": 55.97938678982524,
+        "pitch": -0.03170573145042099,
+        "rollDeg": -0.4146669272569773,
+        "vfov": 68.13592493455987,
+        "zoom": 1.1347034091042532,
+        "viewSize": [1200,899],
+        "eyeHeight": 1.5197715008285373,
+        "eyeY": 5.562263740916519
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4e7abc961d4e536f191dac6012823eb8742a3019dc6eaf651ad61cba6c453997",
+          "elevation": 4.042492240087982,
+          "absoluteEye": 5.562263740916519
+        },
+        {
+          "version": "after",
+          "sha256": "1ba8e75522c69181fb454a3bb0af87b141c9ed3965918e0a33a100ee73fc595a",
+          "elevation": 4.100963257811148,
+          "absoluteEye": 5.562263740916519
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "geograph-645386",
+  "url": "https://commons.wikimedia.org/wiki/File:John_Lewis_service_building_-_geograph.org.uk_-_645386.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/645386"
+  ],
+  "photographer": "Sebastian Ballard",
+  "date": "2007-12-24",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "107481e0b249a71f0ad73d9dff0cf92f348171137e776f7164b911e643e822ad",
+  "width": 640,
+  "height": 482,
+  "views": {
+    "streets-bz/paj2": {
+      "name": "John Lewis, service building from the west",
+      "targets": [
+        "w4079950"
+      ],
+      "context": [
+        "w32857852",
+        "w778224748"
+      ],
+      "cameraBlock": "B845-I1",
+      "fit": "estimated",
+      "note": "24 December 2007. The historic return angle locates the blades over the timber glazing, the high canopy and the three steel uprights. Later evidence takes priority for signage. Source credit Sebastian Ballard / Geograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-684.827,3875.495],
+        "view": [-674.4103366696623,3871.9604384907884],
+        "heading": 71.257,
+        "pitch": 0.15462,
+        "rollDeg": -1.532,
+        "vfov": 33.668,
+        "zoom": 2.536069676110878,
+        "viewSize": [1120,844],
+        "eyeHeight": 1.5454772412180926,
+        "eyeY": 13.862
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "eff2736ad641bbef864ff9d6360909933bc467e3c6144ae034e7fafb712492c7",
+          "elevation": 12.316522758781907,
+          "absoluteEye": 13.862
+        },
+        {
+          "version": "after",
+          "sha256": "5bc628923ce5628d6fc1913a6cfd315e5cdd28b5abf2962d59c692239190be09",
+          "elevation": 12.316522758781907,
+          "absoluteEye": 13.862
+        }
+      ]
+    }
+  }
+}

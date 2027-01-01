@@ -1,0 +1,50 @@
+{
+  "id": "ref-d0d54cac35ce60a6",
+  "url": "https://www.rightmove.co.uk/house-prices/details/2fbbc01a-2269-4a68-a508-2382c5d0bb3a",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/620cac410/166866830/620cac410eded0fad89215d1e3168b00.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a97cbb2627bc31273155516370985aa7111ee4f736f1aa6dc93d701e7982eea2",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ca/ore22": {
+      "name": "Ring Fort Road · stair bay from the verge",
+      "targets": [
+        "w868757915",
+        "w868757916",
+        "w868757917"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. Oblique view across the road. Fitted on the paired raised parapets, left gable, pink projections and landing windows. Trees hide most of the north wing and the foreground is seasonal. Source credit 22 Ring Fort Road, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-104.48619,-3211.123007],
+        "view": [-93.4957291292108,-3211.5810133838545],
+        "heading": 87.613689,
+        "pitch": 0.09002,
+        "vfov": 47.735869,
+        "zoom": 1.7341913444725745,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.9340051914660634,
+        "eyeY": 9.224837
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b9828f79efedba382a108e6014da274cf27fbf75d893d268b8e0e88dc84977e0",
+          "elevation": 7.290831808533937,
+          "absoluteEye": 9.224837
+        },
+        {
+          "version": "after",
+          "sha256": "869f48624ed048df5ac7617e1bfc1eb603d69c55aecb67fb2fa4f49587483e3e",
+          "elevation": 7.290831808533937,
+          "absoluteEye": 9.224837
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "ref-797cb732304fa9de",
+  "url": "https://www.rightmove.co.uk/house-prices/details/8e755ad9-4ab7-49a8-958f-8edb64a75b33",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/0f4233ece/145763714/0f4233ece009c484aa43ed7bfcffa6a5_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9b48d0cce9f62e258f1d135a8ab0b54eaf38a2c6cd17890dfe70211ad69316c0",
+  "width": 656,
+  "height": 436,
+  "views": {
+    "streets-ca/pcaris7wide": {
+      "name": "Carisbrooke Road, dormers and recessed side entrances",
+      "targets": [
+        "w163129690",
+        "w163129709"
+      ],
+      "context": [
+        "w4076110",
+        "w163129727"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "Earlier view of No. 7 with the matching roof and return of the next house. Use this for the existing left dormer, tiled slope, low frontage planting and the neighbour’s narrow gable window. The later builder photograph supersedes this view at the garage and adjoining cladding. Source credit Rightmove, 7 Carisbrooke Road sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-470.5113,-2298.6221],
+        "view": [-459.53755447548434,-2297.8625546338944],
+        "heading": 93.9594,
+        "pitch": 0.0335,
+        "vfov": 57.9857,
+        "zoom": 1.3847020223380275,
+        "viewSize": [1152,766],
+        "eyeHeight": 1.4228032765068548,
+        "eyeY": 9.9161
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "db6471148821b8051e5da8e00d5ed10a7e31453051907f1f1eaafc8c351023bb",
+          "elevation": 8.493296723493145,
+          "absoluteEye": 9.9161
+        },
+        {
+          "version": "after",
+          "sha256": "44e40bec7e42ec4346b1cf794ed855b2d5cb6666055c35fd3cf8e7259919bb05",
+          "elevation": 8.493296723493145,
+          "absoluteEye": 9.9161
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "ref-e501567038dbf68d",
+  "url": "https://www.rightmove.co.uk/house-prices/details/c61c8952-ac29-4213-b098-420de4258ea2",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/a9c74e193/87621813/a9c74e1931d9642c4d25253ab9e23575_max_296x197.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5c5bc085dbf7867c8150ff2f81baab7137dfe72077be9f40a945f5a5a87b8fcd",
+  "width": 295,
+  "height": 197,
+  "views": {
+    "streets-ca/may251": {
+      "name": "Osprey Drive west elevation",
+      "targets": [
+        "w995663244"
+      ],
+      "cameraBlock": "B845",
+      "fit": "estimated",
+      "note": "The near corner and the recessed entrance along the street are used to fit this elevated agency view. Camera height is estimated from the paving and top of the parked car. Source credit Rightmove · 251 Osprey Drive, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-940.41,4205.548],
+        "view": [-929.9830175875876,4209.052003106625],
+        "heading": 108.575,
+        "pitch": 0.07588,
+        "rollDeg": 0,
+        "vfov": 65.329,
+        "zoom": 1.1968651596486448,
+        "viewSize": [1180,788],
+        "eyeHeight": 4.486657843351377,
+        "eyeY": 16.206
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "780103d7bfacca2ae3724c21530ff20a8b7b824067e5c426c0490f464a826864",
+          "elevation": 11.719342156648622,
+          "absoluteEye": 16.206
+        },
+        {
+          "version": "after",
+          "sha256": "b8effbc396a5d76f323932fd846e60ebfe99c132f2cf07de7d0a3429a6db93a5",
+          "elevation": 11.719342156648622,
+          "absoluteEye": 16.206
+        }
+      ]
+    }
+  }
+}

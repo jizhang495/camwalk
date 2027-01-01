@@ -1,0 +1,96 @@
+{
+  "id": "ref-26d71c63d329be68",
+  "url": "https://www.cheffins.co.uk/residential/property/4-bed-hurst-park-avenue-cambridge-cb4-34918807",
+  "aliases": [
+    "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Photo/%5B3%5D/xN4ZpBvRokOqZUP-ndxdZQ.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9efa98339e117138db18298b9747665c4d46ed061ac37f5fba03e0916ce20b89",
+  "width": 1654,
+  "height": 1080,
+  "views": {
+    "streets-ca/hurst31": {
+      "name": "31 and 33 Hurst Park Avenue, gates and paired gables",
+      "targets": [
+        "w170739031"
+      ],
+      "context": [
+        "w4075970",
+        "w170739015",
+        "w170739123"
+      ],
+      "cameraBlock": "B245",
+      "fit": "estimated",
+      "note": "Cheffins links its public listing to a report identifying No. 31. The agent page was updated in 2026. The cover photo looks over the footway towards the paired gables. Matched at the left side gate, bay lights, porch and the dark garage of No. 29 just beyond. Approximate lens and viewpoint. Source credit Cheffins Cambridge, Hurst Park Avenue, property 34918807, cover photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [750.76,-1772.01],
+        "view": [739.9141003000456,-1770.1752085408614],
+        "heading": 260.398229,
+        "pitch": 0.110758,
+        "rollDeg": -0.424072,
+        "vfov": 51.862697,
+        "zoom": 1.5780496170882352,
+        "viewSize": [1654,1080],
+        "eyeHeight": 1.7619758994267318,
+        "eyeY": 9.6635
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2cc4f58d3450bfd08e52438d32d8472b18daecfcd1717722144e079bb391553c",
+          "elevation": 7.901524100573269,
+          "absoluteEye": 9.6635
+        },
+        {
+          "version": "after",
+          "sha256": "4dc67f18508254126bd145376fe99541d95c0ea3250aed35f90b014d3012fc4d",
+          "elevation": 7.901524100573269,
+          "absoluteEye": 9.6635
+        }
+      ]
+    },
+    "streets-ca/hurst31-4x": {
+      "name": "Hurst Park Avenue, close view of canted bay and storm porch",
+      "targets": [
+        "w170739031"
+      ],
+      "role": "support",
+      "context": [
+        "w4075970",
+        "w170739015",
+        "w170739123"
+      ],
+      "cameraBlock": "B245",
+      "status": "Zoom control",
+      "note": "Fourfold detail at the same eye. Check the three main lights, leaded upper panes, stepped brick margin, brick porch and dormer. Source credit Cheffins Cambridge, Hurst Park Avenue, property 34918807, cover photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [750.76,-1772.01],
+        "view": [739.9141003000456,-1770.1752085408614],
+        "heading": 260.398229,
+        "pitch": 0.110758,
+        "rollDeg": -0.424072,
+        "vfov": 13.862028,
+        "zoom": 6.312198531836677,
+        "viewSize": [1654,1080],
+        "eyeHeight": 1.7619758994267318,
+        "eyeY": 9.6635
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7148edbba3f6a1dcfbbea1675838fa3bc5b8ae2a181d2d0e1ddfa6beb9e12ab8",
+          "elevation": 7.901524100573269,
+          "absoluteEye": 9.6635
+        },
+        {
+          "version": "after",
+          "sha256": "07cce18303ba061a01cebe3337ffa0d1a6f140c28413788db2eac736e8a5f662",
+          "elevation": 7.901524100573269,
+          "absoluteEye": 9.6635
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "ref-12fd4f9dd602c9d4",
+  "url": "https://www.rightmove.co.uk/house-prices/details/611dd8de-4f9c-4c52-9f46-b69db22d23df",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/6484bc221/139687109/6484bc22113ce8774a8158b7a4af24f2_max_656x437.jpg"
+  ],
+  "date": "2023-09-05",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "df58095464d2e4e5723b697685b7c3090f3cfa832cdc95ec6932bdafe4a559a1",
+  "width": 656,
+  "height": 437,
+  "views": {
+    "streets-bx/pcaris28": {
+      "name": "Carisbrooke Road, recessed porch at No. 28",
+      "targets": [
+        "w163036867",
+        "w189224334"
+      ],
+      "context": [
+        "w4076110",
+        "w189224333",
+        "w163036862"
+      ],
+      "cameraBlock": "B196",
+      "fit": "estimated",
+      "note": "The number plate, shared chimney, left garage and rooflight across the party line identify the pair. September 2023 listing photograph. Match the front pier, dark timber recess and red gable. Application 24/00573/HFUL approved further changes in 2024. Their completion has not been verified. Source credit Rightmove, 28 Carisbrooke Road sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-563.582,-2218.608],
+        "view": [-566.8465241366658,-2229.112422028895],
+        "heading": 342.736,
+        "pitch": 0.07674,
+        "vfov": 54.68,
+        "zoom": 1.484125671861112,
+        "viewSize": [1152,767],
+        "eyeHeight": 1.811687711477278,
+        "eyeY": 10.623
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "999cb7dc5b0b7154535cac70a9a111d0ce1fb57343ad98b7a5d17e1250eac2b6",
+          "elevation": 8.811312288522721,
+          "absoluteEye": 10.623
+        },
+        {
+          "version": "after",
+          "sha256": "e04aaa42bbd27af7fc3e83333b31983cc12541b07bb9d23505eb04bd9e22c20d",
+          "elevation": 8.811312288522721,
+          "absoluteEye": 10.623
+        }
+      ]
+    }
+  }
+}

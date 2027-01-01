@@ -1,0 +1,54 @@
+{
+  "id": "ref-132acbdbe2ef0253",
+  "url": "https://www.rightmove.co.uk/house-prices/details/069641ae-a8da-4210-a47c-2772a388ea93",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/3adc8c85c/76939111/3adc8c85c5226e045dfa1164aca4522d_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "edef520b8a2fea9ed3ec939b7cd429302e3c0b337932745b95970d9b41a77f87",
+  "width": 656,
+  "height": 437,
+  "views": {
+    "streets-bz/thorleye-39": {
+      "name": "Thorleye Road · Detached house on the Scout drive",
+      "targets": [
+        "w168711288"
+      ],
+      "context": [
+        "w430080344",
+        "w3752195",
+        "w613056116"
+      ],
+      "cameraBlock": "B445",
+      "fit": "estimated",
+      "note": "The gable ends and tilted eaves constrain the camera and setback of the timber entrance. The lawn, smaller side light and square boundary hedge are visible from the street. The advert is dated January 2020. Estimated lens height 1.47 m above game terrain. No private access implied. The EXIF clock reads 30 May 2020 at 12:15:26, later than the January 2020 listing. The exposure date is unconfirmed. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2904.608378793078,-573.8605690692541],
+        "view": [2909.8155194682204,-583.5500316956993],
+        "heading": 28.2536917635299,
+        "pitch": 0.04677044167977748,
+        "rollDeg": -0.19313202194153425,
+        "vfov": 52.87170356348342,
+        "zoom": 1.543344623250219,
+        "viewSize": [1200,799],
+        "eyeHeight": 1.4726768971396993,
+        "eyeY": 6.012771220666178
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "51dc18c14d956dde9aa82dcc6f93a334a3c0f7ae07b35c706961c6e11c928db6",
+          "elevation": 4.540094323526478,
+          "absoluteEye": 6.012771220666178
+        },
+        {
+          "version": "after",
+          "sha256": "0975992a4a98b765d5ededc953ccd3c2ebc41e559ba0484dce6bc3c14a10ebea",
+          "elevation": 4.540094323526478,
+          "absoluteEye": 6.012771220666178
+        }
+      ]
+    }
+  }
+}

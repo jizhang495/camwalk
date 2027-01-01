@@ -1,0 +1,55 @@
+{
+  "id": "ref-73020cb217220814",
+  "url": "https://www.pocock.co.uk/property/thorleye-road-cambridge-cambridgeshire/",
+  "aliases": [
+    "https://www.pocock.co.uk/content/uploads/listing_985489_0027_dfee1572_1500x1000.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "78558b8b6f5cbee49c25fc1533b2bb588350a2b38d0c2d5391365ffbdd7f90fa",
+  "width": 1500,
+  "height": 992,
+  "views": {
+    "streets-bz/thorleye-35": {
+      "name": "Thorleye Road · Hip above the enclosed brown porch",
+      "targets": [
+        "w168711292",
+        "w430080344"
+      ],
+      "context": [
+        "w3752195",
+        "w430080312",
+        "w168711288"
+      ],
+      "cameraBlock": "B445",
+      "fit": "estimated",
+      "note": "The brick courses, porch, side door, retaining wall and tall joint stack establish this low aspect. The picture gives unequal apparent widths at the outer corners. The agent’s own brochure confirms number 35. Pocock & Shaw listed the house on 7 October 2026. Estimated lens height 1.72 m above game terrain. No private access implied. Source credit Pocock & Shaw · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2887.297408124711,-573.302998009303],
+        "view": [2890.5556198551317,-583.809379704242],
+        "heading": 17.229572547314888,
+        "pitch": 0.09765432827123383,
+        "rollDeg": 0.009453185381611362,
+        "vfov": 53.272142117417225,
+        "zoom": 1.5299101068151293,
+        "viewSize": [1200,794],
+        "eyeHeight": 1.7170666809844102,
+        "eyeY": 6.2047953233459445
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6119595fc6b232650741a33c9837ff1fdd0b920fe40099543659cd20fa7c9348",
+          "elevation": 4.487728642361534,
+          "absoluteEye": 6.2047953233459445
+        },
+        {
+          "version": "after",
+          "sha256": "470bcd5b65b72e8439f123a980619c30f75a332f2b8ecffab0935386be79cd61",
+          "elevation": 4.487728642361534,
+          "absoluteEye": 6.2047953233459445
+        }
+      ]
+    }
+  }
+}

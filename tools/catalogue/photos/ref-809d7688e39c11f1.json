@@ -1,0 +1,50 @@
+{
+  "id": "ref-809d7688e39c11f1",
+  "url": "https://www.rightmove.co.uk/house-prices/details/9fe5ae52-1743-4988-9304-ccfae85561a4",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/ea538675d/48870063/ea538675d986f401e27da65d971186fc.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3ad1a7913115e24b5a6a81aaefdde394efbcbf4f2cc73fa44473bf95e5767912",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ca/oie18": {
+      "name": "Iceni Way · corbel and eastern end house",
+      "targets": [
+        "w868757909",
+        "w868757910",
+        "w868757912"
+      ],
+      "cameraBlock": "B053",
+      "fit": "estimated",
+      "note": "Link only. Matched to the right return, short central corbel, lamp and corners of the three recessed doors. The pale-blue edge is No. 20. November 2026 gives the later door colours. Source credit 18 Iceni Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-71.228168,-3114.444691],
+        "view": [-63.51217828825611,-3122.284557246835],
+        "heading": 44.543744,
+        "pitch": 0.169282,
+        "vfov": 51.524443,
+        "zoom": 1.5899666919827087,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.650002410518855,
+        "eyeY": 8.742691
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1bd521ec3c33c1e27bf11ae8b7c2929ad37a31c1e3a79336f793529478032320",
+          "elevation": 7.0926885894811456,
+          "absoluteEye": 8.742691
+        },
+        {
+          "version": "after",
+          "sha256": "85a76eb049aa9aefce25e54b9c7bd1a0d4b5e28c51ccc69c889709e66029f254",
+          "elevation": 7.0926885894811456,
+          "absoluteEye": 8.742691
+        }
+      ]
+    }
+  }
+}

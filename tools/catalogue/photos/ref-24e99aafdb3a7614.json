@@ -1,0 +1,93 @@
+{
+  "id": "ref-24e99aafdb3a7614",
+  "url": "https://cambridgesciencepark.co.uk/wp-content/uploads/2026/02/Unit-406.webp",
+  "aliases": [
+    "https://cambridgesciencepark.co.uk/property/unit-406/",
+    "https://www.novaloca.com/office-space/to-let/cambridge/406-cambridge-science-park/291092"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "008b9a7a36345c2ad1f6cc2dc78df1ff10ac80c9c689f0f2e80d91183a8c8111",
+  "width": 2000,
+  "height": 1634,
+  "views": {
+    "streets-bw-next/cy-406": {
+      "name": "406 Cambridge Science Park, front court",
+      "targets": [
+        "w32554580"
+      ],
+      "context": [
+        "w1059887031"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "The official listing uses an upload path dated February 2026. DTRE’s March 2026 letting repeats the image. Eye position and dimensions estimated from the column spacing, eaves and roof samples. Source credit Cambridge Science Park, Unit 406 property listing.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1334.94,-3351.56],
+        "view": [1345.838590697115,-3353.050208313209],
+        "heading": 82.214,
+        "pitch": 0.1395,
+        "rollDeg": -1.028,
+        "vfov": 49.588,
+        "zoom": 1.66110457095531,
+        "viewSize": [1280,1046],
+        "eyeHeight": 1.8099360977411258,
+        "eyeY": 8.608
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "eceb7fdc6df4c699bf044854dbf0de66a8d008da6f1c443e3d01cb1b4f257624",
+          "elevation": 6.798063902258875,
+          "absoluteEye": 8.608
+        },
+        {
+          "version": "after",
+          "sha256": "646dedd1e5646dea595609795d456f7817249be8b9f9ef2d10b6d6bdcdcd01f9",
+          "elevation": 6.798063902258875,
+          "absoluteEye": 8.608
+        }
+      ]
+    },
+    "streets-bw-next/cy-406-4x": {
+      "name": "406 Cambridge Science Park, front court (4×)",
+      "targets": [
+        "w32554580"
+      ],
+      "role": "support",
+      "context": [
+        "w1059887031"
+      ],
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "Fourfold detail on the mullions, white posts and upper floors seen through the entrance glazing. Source credit Cambridge Science Park, Unit 406 property listing.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1334.94,-3351.56],
+        "view": [1345.838590697115,-3353.050208313209],
+        "heading": 82.214,
+        "pitch": 0.1395,
+        "rollDeg": -1.028,
+        "vfov": 13.17518,
+        "zoom": 6.644417787358258,
+        "viewSize": [1280,1046],
+        "eyeHeight": 1.8099360977411258,
+        "eyeY": 8.608
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "100e97638931562814b463534234f6fed00607f3ff2d9e863ef4a19b220636e4",
+          "elevation": 6.798063902258875,
+          "absoluteEye": 8.608
+        },
+        {
+          "version": "after",
+          "sha256": "ac8735510d290c2d01947126991820d4415117a0f2549b117512908c33d20b06",
+          "elevation": 6.798063902258875,
+          "absoluteEye": 8.608
+        }
+      ]
+    }
+  }
+}

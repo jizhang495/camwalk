@@ -1,0 +1,102 @@
+{
+  "id": "geograph-6317755",
+  "url": "https://www.geograph.org.uk/photo/6317755",
+  "photographer": "John Sutton",
+  "date": "2019-11-10",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "df5628ac980a901a661bc054441a92b0260fb11a0574164d207502752d08f1a0",
+  "download": "https://s0.geograph.org.uk/geophotos/06/31/77/6317755_b60fcc4b.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-bz/pvo-turing": {
+      "name": "Turing Way across Veteran Oak Gardens towards Ash and Beech",
+      "targets": [
+        "w640386509",
+        "w640386510",
+        "w640386511"
+      ],
+      "context": [
+        "w501347173",
+        "w501347210",
+        "w938363222",
+        "w938363223"
+      ],
+      "cameraBlock": "B277",
+      "fit": "estimated",
+      "note": "Looking east from Turing Way towards Eddington Avenue. The Oak Building is partly visible at the left. The lower corners and projecting rooflines of Ash and Beech set the fit with the road bend. Typical residual about 7 px at 640 px width. This dated photograph shows a younger landscape and a building site beyond the junction. Use it for the apartment elevations, leaving subsequent development intact. Source credit John Sutton, Geograph 6317755, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2145.45329,-1758.45],
+        "view": [-2135.9259521228314,-1763.948166328356],
+        "heading": 60.011028,
+        "pitch": 0.0664317,
+        "rollDeg": 0.0573,
+        "vfov": 45.258708,
+        "zoom": 1.8407260448222738,
+        "viewSize": [1280,852],
+        "eyeHeight": 1.7136153847539397,
+        "eyeY": 18.2
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "eb81cd6133011a200550ca388af216d306ba674192194428f9440b5b351296c4",
+          "elevation": 16.48638461524606,
+          "absoluteEye": 18.2
+        },
+        {
+          "version": "after",
+          "sha256": "f4484ec9820ec481128aa6f400889d4e908ac841a49e7337b793d20661f39d03",
+          "elevation": 16.48638461524606,
+          "absoluteEye": 18.2
+        }
+      ]
+    },
+    "streets-bz/pvo-turing-4x": {
+      "name": "Ash and Beech, concrete bands and cornices from Turing Way, 4×",
+      "targets": [
+        "w640386510",
+        "w640386511"
+      ],
+      "role": "support",
+      "context": [
+        "w501347173",
+        "w501347210",
+        "w938363222",
+        "w938363223"
+      ],
+      "cameraBlock": "B277",
+      "status": "Zoom control",
+      "note": "Fourfold detail at the same camera position, centred about 14 px right and 40 px above the optical centre of the original. Look for the chamfered southeast corner, recessed openings and paired rails behind the pale brick grid. The suspended passage is partly obscured. Source credit John Sutton, Geograph 6317755, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2145.45329,-1758.45],
+        "view": [-2135.7789368680424,-1763.6851591645514],
+        "heading": 61.5805,
+        "pitch": 0.1445561,
+        "rollDeg": 0.0573,
+        "vfov": 11.89923,
+        "zoom": 7.362907244621376,
+        "viewSize": [1280,852],
+        "eyeHeight": 1.7136153847539397,
+        "eyeY": 18.2
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ce3b0625e7e1b69b76ac8085b5bcdf27e5a1be157ecca100af83f0942d50bfa8",
+          "elevation": 16.48638461524606,
+          "absoluteEye": 18.2
+        },
+        {
+          "version": "after",
+          "sha256": "c34d438c2d99d17e857084410c532f9b6755ae2ac3dbdaaf64abfdee444b94ab",
+          "elevation": 16.48638461524606,
+          "absoluteEye": 18.2
+        }
+      ]
+    }
+  }
+}

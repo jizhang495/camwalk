@@ -1,0 +1,52 @@
+{
+  "id": "ref-2162fb45de6b602a",
+  "url": "https://www.rightmove.co.uk/house-prices/details/bc8944f5-d547-408d-853b-700754c609fe",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/e3d9fbaac/166655960/e3d9fbaac61a948bf8fda61827489a73_max_296x197.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5ecd33a89108d2ab952ae5a8e3ffb752b9c0281e1ac75871bbd0bf592f0a9baa",
+  "width": 296,
+  "height": 197,
+  "views": {
+    "streets-ca/may16": {
+      "name": "Drive beside 16 Maythorpe Road",
+      "targets": [
+        "w995663234",
+        "w995663233",
+        "w995663240",
+        "w995663242"
+      ],
+      "cameraBlock": "B845",
+      "fit": "estimated",
+      "note": "The garage wall at left and the driveway to the side of 16 set the camera. Its position stays in the public lane, clear of that wall. The agent photo appears to have perspective correction. Source credit Bidwells via Rightmove · 16 Maythorpe Road, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-857.157,4248.073],
+        "view": [-846.8951332733557,4244.111423131556],
+        "heading": 68.891,
+        "pitch": 0.12279,
+        "rollDeg": 0,
+        "vfov": 69.32,
+        "zoom": 1.109815548037657,
+        "viewSize": [1184,788],
+        "eyeHeight": 1.6648668351173352,
+        "eyeY": 13.473
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7f5797c2f580e4d89482b21d32d7d6de57ac64e44b0c1341cd9cff629da0a4c8",
+          "elevation": 11.808133164882666,
+          "absoluteEye": 13.473
+        },
+        {
+          "version": "after",
+          "sha256": "6e08c24519cc0c9c4291bbeca915fbf39cc528c9c268112b6156f57c0c705bf2",
+          "elevation": 11.808133164882666,
+          "absoluteEye": 13.473
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "id": "geograph-7700511",
+  "url": "https://www.geograph.org.uk/photo/7700511",
+  "aliases": [
+    "https://s0.geograph.org.uk/geophotos/07/70/05/7700511_102c9ec0.jpg"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2024-01-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "f05b9d08e5387b954204856076d91fa533227618afc1ed668f8518f2f69db916",
+  "width": 640,
+  "height": 469,
+  "views": {
+    "streets-bz/pap5": {
+      "name": "Trumpington Park & Ride, boarding apron",
+      "targets": [
+        "w32857850"
+      ],
+      "role": "support",
+      "context": [
+        "w1051966737",
+        "w465010889",
+        "w44605899"
+      ],
+      "cameraBlock": "B845-T1",
+      "status": "Detail control",
+      "note": "21 January 2024. The pyramid eave, two lamp columns and blue shelter frame set the sightline. Compare the information box, rail, platform paving and boarding kerb. The service, bus occupancy and poster change. Most of the building is out of frame. Source credit Mr Ignavy / Geograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-694.352,4038.568],
+        "view": [-684.103396496559,4042.563763535203],
+        "heading": 111.3,
+        "pitch": 0.00059,
+        "rollDeg": -0.014,
+        "vfov": 50.174,
+        "zoom": 1.6390357059216816,
+        "viewSize": [1120,821],
+        "eyeHeight": 1.7378370904922331,
+        "eyeY": 14.225
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "423afada44cf49d3b482dd318c3179635ba2def5e30129debc4c09bc810a1f42",
+          "elevation": 12.487162909507767,
+          "absoluteEye": 14.225
+        },
+        {
+          "version": "after",
+          "sha256": "fe345e38d2c4efc8b6851bf2685ab778ba9f5648cdcdcf69e64fc3ffec48ad11",
+          "elevation": 12.487162909507767,
+          "absoluteEye": 14.225
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "ref-b5b2885cac5fec12",
+  "url": "https://www.rightmove.co.uk/house-prices/details/281b0e25-a06e-4700-b1fe-591bbdbfec47",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/46ebc6020/85335178/46ebc6020f0ad59bc54c1191b9594c58_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6c05b5856cf20e3dcedf2f17be6631e3a4896534e373711b84e34caf4588f573",
+  "width": 656,
+  "height": 437,
+  "views": {
+    "streets-ca/pfarr8": {
+      "name": "Farringford Close, walk from Badminton beside No. 8",
+      "targets": [
+        "w1005437546",
+        "w1005437547",
+        "w4076121"
+      ],
+      "context": [
+        "w4076157",
+        "w1005437543",
+        "w1005437541"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "At the end of the public walk the clipped hedges turn in at the low entrance, leaving an open lawn behind a concrete kerb. Match this side along the street, looking back towards the garage entrance. The archive records a 2021 sale but does not establish the photo date. Source credit Rightmove, 8 Farringford Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-428.2151,-2240.797],
+        "view": [-439.03651480836527,-2238.822922609092],
+        "heading": 259.6616,
+        "pitch": 0.1635,
+        "vfov": 61.4805,
+        "zoom": 1.2902603370681367,
+        "viewSize": [1104,735],
+        "eyeHeight": 1.1386190699875343,
+        "eyeY": 9.7071
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f7c04314080cb303e10ae006acaffa2e3adba96b15d28faa7e7ea4a1a6398e02",
+          "elevation": 8.568480930012466,
+          "absoluteEye": 9.7071
+        },
+        {
+          "version": "after",
+          "sha256": "5957e9414e7369ec68f052f327ff26765b07b0c4e1c67269b840c35f7572a947",
+          "elevation": 8.568480930012466,
+          "absoluteEye": 9.7071
+        }
+      ]
+    }
+  }
+}

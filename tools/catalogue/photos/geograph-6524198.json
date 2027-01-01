@@ -1,0 +1,60 @@
+{
+  "id": "geograph-6524198",
+  "url": "https://commons.wikimedia.org/wiki/File:A_new_view_of_Newnham_Mill_-_geograph.org.uk_-_6524198.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6524198"
+  ],
+  "photographer": "John Sutton",
+  "date": "2020-07-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "048ef0c10bf8dfbff5b0b7d4fc967dadfdc677a8aa8dd8aab52cee8eee0acbc3",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/d3/A_new_view_of_Newnham_Mill_-_geograph.org.uk_-_6524198.jpg",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-bz/newnham-dining-mill": {
+      "name": "The mill junction and half-timbered restaurant gable",
+      "targets": [
+        "w143469318",
+        "w143469302"
+      ],
+      "context": [
+        "w3812661",
+        "w143469319",
+        "w143469256",
+        "w143469303"
+      ],
+      "cameraBlock": "B630-05-U8",
+      "fit": "estimated",
+      "note": "John Sutton, 1 July 2020. Compare the timbered gable on the right above the brass lamps, the pyramid roof and the corner door. The centre of the photograph was a temporary construction site and now contains Bean Theory. The restaurant moved to 37 Newnham Road on 16 June 2026.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-265.64,511.08571],
+        "view": [-259.57612850596024,520.263371058449],
+        "heading": 146.546431,
+        "pitch": 0.08041,
+        "rollDeg": -0.248784,
+        "vfov": 45.543113,
+        "zoom": 1.8279384324900816,
+        "viewSize": [1152,767],
+        "eyeHeight": 1.7020587580662734,
+        "eyeY": 3.496423
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b577e0cca6aabd6f5e7ff2b2740270cacb19e27be938b3d7da5d8f13bfd0ca29",
+          "elevation": 1.7943642419337267,
+          "absoluteEye": 3.496423
+        },
+        {
+          "version": "after",
+          "sha256": "6711247061849ed1ee594e2ec6ad62e7b2c9d469b7e127edab262c13541bdd59",
+          "elevation": 1.7943642419337267,
+          "absoluteEye": 3.496423
+        }
+      ]
+    }
+  }
+}

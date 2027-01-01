@@ -1,0 +1,58 @@
+{
+  "id": "ref-696945e437084d33",
+  "url": "https://www.onthemarket.com/details/17580813/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/17580813/1616220221/image-0-1024x1024.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "8eba19b7c999d8ac89da1700a50781274e261982b4f76b5030179dffd53e30f9",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-ca/ger-novo": {
+      "name": "The new curved corner beside Shan’s",
+      "targets": [
+        "w135931275",
+        "w135931273"
+      ],
+      "context": [
+        "w3905963",
+        "w944046149",
+        "w135931078",
+        "w944046151",
+        "w135931073",
+        "w135931272",
+        "w430102197"
+      ],
+      "cameraBlock": "B291",
+      "fit": "estimated",
+      "note": "The elevated letting photograph shows the completed apartment block and its empty commercial shell. Camera height, radius and set-back are estimates from the window grid, the two corners and the adjoining houses. The newer Novo gallery determines the tenant, entrance and room behind the glazing. Source credit Bidwells, Cambridge, via OnTheMarket.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1946.769,-1823.6915],
+        "view": [1957.7268416288882,-1824.6536365995564],
+        "heading": 84.9821,
+        "pitch": -0.22701,
+        "vfov": 46.4817,
+        "zoom": 1.7867886372376254,
+        "viewSize": [1200,799],
+        "eyeHeight": 9.550999885559083,
+        "eyeY": 12.051
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6e5a65c208b5a8a4bb3bf64869f06e947ab44e25c45b9a5146680d43a6dec7b8",
+          "elevation": 2.500000114440918,
+          "absoluteEye": 12.051
+        },
+        {
+          "version": "after",
+          "sha256": "a73e38010151569e1643c422805331cdc915a859faeee354a5fe92b481c41cb3",
+          "elevation": 2.500000114440918,
+          "absoluteEye": 12.051
+        }
+      ]
+    }
+  }
+}

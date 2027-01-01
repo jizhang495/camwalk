@@ -1,0 +1,51 @@
+{
+  "id": "ref-62ec504f9eb67d84",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/venueimages/50359156-ff61-3047-8cf2-fc9a0270184f",
+  "aliases": [
+    "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/mathematics-pavilion-c"
+  ],
+  "photographer": "AccessAble",
+  "date": "2024-08-15",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "36880bac45a00ee51624cfae352e3bdbe5a834dcb02146b79dd77f6dc555046c",
+  "width": 1195,
+  "height": 900,
+  "views": {
+    "streets-bx/pavcpark": {
+      "name": "Pavilion C from the east car park",
+      "targets": [
+        "w12861641"
+      ],
+      "cameraBlock": "B440",
+      "fit": "estimated",
+      "note": "The survey gives no individual photographer or reuse licence. EXIF 2024-08-15 at 11:07, Pixel 7, 24 mm equivalent. Fitted to the near return and far corner, entrance and lantern. Lens and roof height estimated. Keep the foreground hedge and tree in view. Source credit AccessAble · survey photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1061.42264025,-736.52179293],
+        "view": [-1069.4892648058792,-729.0431855546601],
+        "heading": 227.16624931,
+        "pitch": 0.08747246,
+        "rollDeg": 0.2842513,
+        "vfov": 50.09491021,
+        "zoom": 1.6419860302863547,
+        "viewSize": [1195,900],
+        "eyeHeight": 2.079445020933055,
+        "eyeY": 7.79095946
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f6c811217d13d419c4747386de5ccfaceb5843c52f7660b8817ade56647f859a",
+          "elevation": 5.711514439066945,
+          "absoluteEye": 7.79095946
+        },
+        {
+          "version": "after",
+          "sha256": "5a7ef48e8168ea6676c2aa73ca82814f2a3e481b03f6033671bed4e37d6cde98",
+          "elevation": 5.711514439066945,
+          "absoluteEye": 7.79095946
+        }
+      ]
+    }
+  }
+}

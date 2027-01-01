@@ -1,0 +1,50 @@
+{
+  "id": "ref-7abf25cc7b8a24c2",
+  "url": "https://www.rightmove.co.uk/properties/91698522",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/37230b2da/91698522/37230b2dac423424116706d2434772b1.jpeg"
+  ],
+  "date": "2026-08-03",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "389d07334ac059b7c856f1057401cfe1b4c949d4d5112e377c0ce379c04a3671",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bx/och21": {
+      "name": "Chariot Way · recessed stair windows and rounded balconies",
+      "targets": [
+        "w262269426",
+        "w262298761"
+      ],
+      "cameraBlock": "B053",
+      "fit": "estimated",
+      "note": "Link only. Exposure date from EXIF DateTimeOriginal. August 2026 view of the eastern entrance. Close fit to the canopy, door, blind ground-floor windows and stair lights. The lens distortion and exact setback at the first round balcony are uncertain. Source credit Pure, Manchester via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [57.48231,-3166.184359],
+        "view": [49.88149426466496,-3158.2327805304453],
+        "heading": 223.707992,
+        "pitch": 0.317694,
+        "vfov": 72.472954,
+        "zoom": 1.0470200978268684,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.5980010069957373,
+        "eyeY": 8.488735
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8c1016101bc93c5625cfd3c7d3eb503993b8a3725d8b68b23d25ea8ed6cb8628",
+          "elevation": 6.890733993004263,
+          "absoluteEye": 8.488735
+        },
+        {
+          "version": "after",
+          "sha256": "5fd64d6c9f913e34bbcb94b0bf7d26c82efeacdd0f141b74693c0a26bbbe255a",
+          "elevation": 6.890733993004263,
+          "absoluteEye": 8.488735
+        }
+      ]
+    }
+  }
+}

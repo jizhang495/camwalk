@@ -1,0 +1,53 @@
+{
+  "id": "ref-1e552ee110f37837",
+  "url": "https://www.rightmove.co.uk/house-prices/details/b1017b35-60ba-4ddd-b990-6abb03c6884e",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/347c19c73/124224956/347c19c73c63f37ea84671e1dcbc2d6e_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e40166250e12ebbf9a182bd21f22b4539d04a379b74674a9add89da3474d319c",
+  "width": 656,
+  "height": 437,
+  "views": {
+    "streets-ca/ger-184": {
+      "name": "The five cottages beside No. 188",
+      "targets": [
+        "w135931069"
+      ],
+      "context": [
+        "w49061987",
+        "w135931077",
+        "w135931074"
+      ],
+      "cameraBlock": "B225",
+      "fit": "estimated",
+      "note": "The June 2022 archive shows the two joined door covers, clipped hedges and narrow yellow brick frontage from an elevated position. This is a high camera, about five metres above the building datum. Height and framing follow the roof, wall joints and door heads. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1980.7345,-1875.3771],
+        "view": [1989.3904179955148,-1868.5892370332833],
+        "heading": 128.1031,
+        "pitch": -0.05157,
+        "vfov": 48.6666,
+        "zoom": 1.6968107905953154,
+        "viewSize": [1200,799],
+        "eyeHeight": 4.934042362091109,
+        "eyeY": 7.404
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e8540c197b78166ea9432f692bcf74b016349bb54314d5ea9fa5fbe8cbfb27b2",
+          "elevation": 2.469957637908891,
+          "absoluteEye": 7.404
+        },
+        {
+          "version": "after",
+          "sha256": "648ed6192a6b172da8133d05d7acc8d6dc00d3b33f142343177924c9c6382182",
+          "elevation": 2.469957637908891,
+          "absoluteEye": 7.404
+        }
+      ]
+    }
+  }
+}

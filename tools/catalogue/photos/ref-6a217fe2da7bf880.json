@@ -1,0 +1,50 @@
+{
+  "id": "ref-6a217fe2da7bf880",
+  "url": "https://cdn.novaloca.com/imgs/xl_793_299193_c41e9bee-484c-44fa-bc85-fcda3af6e0fb.jpg",
+  "aliases": [
+    "https://www.novaloca.com/office-space/to-let/cambridge/406-cambridge-science-park/291092"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "10135c0c55a2b10d6d4573085dcef59ea75b2f2bc1becbeb782e3163e6d77c5a",
+  "width": 800,
+  "height": 450,
+  "views": {
+    "streets-bx/cy-406-foyer": {
+      "name": "406 Cambridge Science Park, upgraded atrium",
+      "targets": [
+        "w32554580"
+      ],
+      "role": "support",
+      "cameraBlock": "B005",
+      "status": "Detail control",
+      "note": "The letting updated 20 March 2026 identifies recent work to the service core and atrium. The timber seating screen, glass balustrade and lift guide the fit. Room position and dimensions are estimated. The camera matches the private entrance photograph. Access remains restricted. Source credit DTRE via NovaLoca, 406 Cambridge Science Park, IMG_0075.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1364.04,-3353.39],
+        "view": [1374.904751886542,-3351.6703586292833],
+        "heading": 98.994,
+        "pitch": 0.0181,
+        "rollDeg": -0.498,
+        "vfov": 37.48,
+        "zoom": 2.261769243281021,
+        "viewSize": [800,450],
+        "eyeHeight": 1.6337167028784734,
+        "eyeY": 8.567
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "64e86d78ff4488d21be000fd1d2a922f5f06206fbe2afa503f7f6a0bd71e9c00",
+          "elevation": 6.933283297121527,
+          "absoluteEye": 8.567
+        },
+        {
+          "version": "after",
+          "sha256": "cd0ce67aa39f7cd3709d76feb76cc3d8d270b094086080533dd1e13f7753af26",
+          "elevation": 6.933283297121527,
+          "absoluteEye": 8.567
+        }
+      ]
+    }
+  }
+}

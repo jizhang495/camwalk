@@ -1,0 +1,53 @@
+{
+  "id": "ref-9b3295be5f79f829",
+  "url": "https://www.onthemarket.com/uk-house-prices/ploughman-way-cambridge-cb2/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/17007121/1571145170/image-0-480x320.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9b3295be5f79f82966569bfbe3adbd563265254d0e321d9673f1ccfdcb6bcd24",
+  "width": 480,
+  "height": 320,
+  "views": {
+    "streets-by/ploughfifteen": {
+      "name": "13–21 Ploughman Way",
+      "targets": [
+        "w860629736",
+        "w860629737",
+        "w860629729",
+        "w860629730",
+        "w860629735"
+      ],
+      "cameraBlock": "B849",
+      "fit": "estimated",
+      "note": "The near hip, No. 15 ridge and paired flat parapets set this angle. A lightly rectified listing view, with narrow variations in setback and projection expected at either edge. Source credit OnTheMarket · 15 Ploughman Way.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-898.256,4075.459],
+        "view": [-891.7172713511403,4084.304621948545],
+        "heading": 143.528,
+        "pitch": 0.08305,
+        "rollDeg": 0,
+        "vfov": 57.161,
+        "zoom": 1.408517638132094,
+        "viewSize": [960,640],
+        "eyeHeight": 2.1431853614523995,
+        "eyeY": 13.332
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f3b4c07a7c349067a70cdb6da427b2e0cd0397c020674400a2c14f446ce293d3",
+          "elevation": 11.188814638547601,
+          "absoluteEye": 13.332
+        },
+        {
+          "version": "after",
+          "sha256": "75f3caaacf1cc241e7e1c62a27d7491d0f1ac136a7fd0b6ce728c23b1f17751a",
+          "elevation": 11.188814638547601,
+          "absoluteEye": 13.332
+        }
+      ]
+    }
+  }
+}

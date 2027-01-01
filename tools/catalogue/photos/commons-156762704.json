@@ -1,0 +1,60 @@
+{
+  "id": "commons-156762704",
+  "url": "https://commons.wikimedia.org/wiki/File:A_southbound_train_at_Fen_Road_crossing_-_geograph.org.uk_-_7104335.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7104335"
+  ],
+  "page": 156762704,
+  "photographer": "John Sutton",
+  "date": "2022-02-24",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "e67c189ff4da8439441a5df21b1362e2123604ac6d54989b644e07196473694f",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/5d/A_southbound_train_at_Fen_Road_crossing_-_geograph.org.uk_-_7104335.jpg",
+  "width": 1280,
+  "height": 914,
+  "views": {
+    "streets-bz/abbeylanding": {
+      "name": "Abbey–Chesterton Bridge north landing",
+      "targets": [
+        "w1024638285",
+        "w1013754915"
+      ],
+      "context": [
+        "w508703888",
+        "w508703894",
+        "w1013754914"
+      ],
+      "cameraBlock": "B216",
+      "fit": "estimated",
+      "note": "North landing from the pedestrian edge on the elevated approach. The join of metal screen and timber rail, tactile paving and path turn set the fit. February 2022 evidence for the upper landing only. Ignore passing train and temporary works near the track. Fixed eye height over game water.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2693.412,-1828.953],
+        "view": [2691.801858003483,-1839.8345184028265],
+        "heading": 351.583,
+        "pitch": 0.02006,
+        "rollDeg": 0.021,
+        "vfov": 62.8503,
+        "zoom": 1.2558434899336655,
+        "viewSize": [1280,914],
+        "eyeHeight": 3.988954029969872,
+        "eyeY": 5.4
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6b75b25e3190c4b7ee9160ec1f954c157e467871a7441e21ec8f8d565f238071",
+          "elevation": 1.4110459700301283,
+          "absoluteEye": 5.4
+        },
+        {
+          "version": "after",
+          "sha256": "1af8caa88fcbcdd6a36e9232ab862d73257373f4647a67844209e354f34569df",
+          "elevation": 3.757602442295642,
+          "absoluteEye": 5.4
+        }
+      ]
+    }
+  }
+}

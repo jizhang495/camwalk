@@ -1,0 +1,81 @@
+{
+  "id": "ref-098037a2481ee459",
+  "url": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/de7a73e78c2ab3ef74997841adbd8eae-letting385486.pdf#page=1",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6677a78aef687b470e0e0ceb392824fe52caf93cd66b09d8c5475dbba68b0c9d",
+  "width": 1440,
+  "height": 870,
+  "views": {
+    "streets-ca/steak-office": {
+      "name": "No. 27–28 · former Wildwood doorway",
+      "targets": [
+        "w191541529"
+      ],
+      "cameraBlock": "B436",
+      "fit": "estimated",
+      "note": "Undated letting photograph, cropped to exclude the brochure. Former shop name shown in the reference was already obsolete by the time of U3AC’s 2025–26 and 2026–27 programmes. Position estimated from the steps, middle brick pier, window heads and fascia. Source credit Cheffins · 27–28 Bridge Street letting particulars, cover photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-22.889,-605.897],
+        "view": [-16.866929117040666,-615.1021432514988],
+        "heading": 33.193,
+        "pitch": 0.03543,
+        "vfov": 57.727,
+        "zoom": 1.3921057605448082,
+        "viewSize": [1248,754],
+        "eyeHeight": 1.6463437709808346,
+        "eyeY": 3.973
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d6122ff17ee2b73f672680b2df4c7e2afe68d5ff8819b3068dd166d95ef9ac53",
+          "elevation": 2.3266562290191652,
+          "absoluteEye": 3.973
+        },
+        {
+          "version": "after",
+          "sha256": "3b5b7818c92b92c8800c1a90d7518e8b0c6ae1e00e7fea9a0ad057f6e0af0752",
+          "elevation": 2.3266562290191652,
+          "absoluteEye": 3.973
+        }
+      ]
+    },
+    "streets-ca/steak-office-4x": {
+      "name": "No. 27–28 · recessed doorway",
+      "targets": [
+        "w191541529"
+      ],
+      "role": "support",
+      "cameraBlock": "B436",
+      "status": "Zoom control",
+      "note": "From the same point, centre the inset double doors and step. The letting photograph records an earlier tenant. The current fit-out remains uncertain. Source credit Cheffins · 27–28 Bridge Street letting particulars, cover photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-22.889,-605.897],
+        "view": [-18.067262500396772,-615.7839028257043],
+        "heading": 25.998,
+        "pitch": -0.0677,
+        "vfov": 15.692,
+        "zoom": 5.568371569171781,
+        "viewSize": [1248,754],
+        "eyeHeight": 1.6463437709808346,
+        "eyeY": 3.973
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "af6b34b74bed418a1c1e44183fca310845d8e884495a453f6e40140be01c3096",
+          "elevation": 2.3266562290191652,
+          "absoluteEye": 3.973
+        },
+        {
+          "version": "after",
+          "sha256": "d23b1a6d6a11625dc2f297a764190b1ba5b818cf3e3e816ea1a3730166a0d974",
+          "elevation": 2.3266562290191652,
+          "absoluteEye": 3.973
+        }
+      ]
+    }
+  }
+}

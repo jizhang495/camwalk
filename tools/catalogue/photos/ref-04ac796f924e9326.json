@@ -1,0 +1,86 @@
+{
+  "id": "ref-04ac796f924e9326",
+  "url": "https://grantchester.org.uk/wp/wp-content/uploads/2024/11/Grantchester-playground-September-2024-copy-1024x426.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f7cbe14ea0780e2a83cee9eac5b32ceb95b44c3b89b23c34a1356196ac834b59",
+  "width": 1024,
+  "height": 426,
+  "views": {
+    "streets-ca/gc-rec-lawn": {
+      "name": "Grantchester · recreation ground from the west",
+      "targets": [
+        "w4159720"
+      ],
+      "context": [
+        "w4159723"
+      ],
+      "cameraBlock": "B800",
+      "fit": "estimated",
+      "note": "Public walk w4159720 through Grantchester Recreation Ground (raw w4159760). Approximate eye-level fit east from between the picnic area and exercise ladder using the fenced north boundary, pyramid roof and measured eastern mound. Boat, toddler play tower, roundabout, swings and raised double slide. The parish file identifies September 2024, exact day unknown. Source credit Grantchester Village · parish recreation ground.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1844.73811,2795.53602],
+        "view": [-1833.7894321616884,2794.4746748191737],
+        "heading": 84.46315,
+        "pitch": 0.0076,
+        "rollDeg": -0.26609,
+        "vfov": 30.06834,
+        "zoom": 2.8568870652518528,
+        "viewSize": [1024,426],
+        "eyeHeight": 1.6269417086315094,
+        "eyeY": 14.62801
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "909fb523ab47d96b5e2caf53a0f95961f7bd332b05c118e1db55210b84d64dbb",
+          "elevation": 13.00106829136849,
+          "absoluteEye": 14.62801
+        },
+        {
+          "version": "after",
+          "sha256": "2def5b9cd63db38e73aa313b227b0f17848c14846058b7047a46f357f47f7c41",
+          "elevation": 13.00106829136849,
+          "absoluteEye": 14.62801
+        }
+      ]
+    },
+    "streets-ca/gc-rec-lawn-4x": {
+      "name": "Grantchester · play tower from the lawn · 4×",
+      "targets": [
+        "w4159720"
+      ],
+      "role": "support",
+      "cameraBlock": "B800",
+      "status": "Zoom control",
+      "note": "Same estimated position inside w4159760, public walk w4159720. Fourfold optical control on the toddler tower, crawl tube, steps and red funnels in the parish image labelled September 2024. The exposure date is unknown. Source credit Grantchester Village · parish recreation ground.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1844.73811,2795.53602],
+        "view": [-1834.0520994919898,2792.9265795575498],
+        "heading": 76.27737,
+        "pitch": -0.01802,
+        "rollDeg": -0.26609,
+        "vfov": 7.68296,
+        "zoom": 11.427549063998491,
+        "viewSize": [1024,426],
+        "eyeHeight": 1.6269417086315094,
+        "eyeY": 14.62801
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cca54e25c960297b0ff55e3b3e4ff6f0ed2ffd2b592a91d5b7980fedfee0515f",
+          "elevation": 13.00106829136849,
+          "absoluteEye": 14.62801
+        },
+        {
+          "version": "after",
+          "sha256": "644b5abb28b0ee9e2b1bab9a6d41b0add55ce1c9e0afadd5793a2e2bd090b3c1",
+          "elevation": 13.00106829136849,
+          "absoluteEye": 14.62801
+        }
+      ]
+    }
+  }
+}

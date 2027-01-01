@@ -1,0 +1,51 @@
+{
+  "id": "ref-649b8d4a28309dac",
+  "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=10&zoom=215,43,252",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6da4cac522e2a0f17dbc7ff9a1bb1a4bc30145f25e8ee6703968601750943958",
+  "width": 230,
+  "height": 171,
+  "views": {
+    "streets-by/fdjunction": {
+      "name": "High Street from High Ditch Road",
+      "targets": [
+        "w211713421",
+        "w211713402"
+      ],
+      "context": [
+        "w3702267",
+        "w211713399",
+        "w677150656",
+        "w677150657"
+      ],
+      "fit": "estimated",
+      "note": "Image Im0 (45 0 R), PDF page 10 of the 2006 appraisal. Match the two left-hand silhouettes to the brick ranges and stacks behind the hedge. The Walled Cottage gable and pub opposite anchor this older view. The pedestrian island and planting may have changed. Source credit South Cambridgeshire District Council · Fen Ditton Conservation Area Appraisal, p. 8.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3826.8249,-1808.6545],
+        "view": [3816.8301070189095,-1813.2484213385894],
+        "heading": 294.685,
+        "pitch": 0.02809,
+        "vfov": 41.74758,
+        "zoom": 2.0121922603862563,
+        "viewSize": [1092,812],
+        "eyeHeight": 1.5193527503073234,
+        "eyeY": 9.0911
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "38134c845955354699f62b6260fe9bec1d5709b5e3a959a7ebaa9efe112c784a",
+          "elevation": 7.571747249692677,
+          "absoluteEye": 9.0911
+        },
+        {
+          "version": "after",
+          "sha256": "bd7c55281f9f2a1ae45b4b74e7537bafd45993455a20a91c03b49106cf889a29",
+          "elevation": 7.571747249692677,
+          "absoluteEye": 9.0911
+        }
+      ]
+    }
+  }
+}

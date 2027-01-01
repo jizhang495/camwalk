@@ -1,0 +1,61 @@
+{
+  "id": "commons-168427863",
+  "url": "https://commons.wikimedia.org/wiki/File:Crossing_the_Cam_at_Ditton_Meadows_-_geograph.org.uk_-_7824587.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7824587"
+  ],
+  "page": 168427863,
+  "photographer": "John Sutton",
+  "date": "2024-07-18",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "0022fe8ee242a5b49d74a664fa77a5820447908170c5a1f9b940fd01a0e7fd7d",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/1/19/Crossing_the_Cam_at_Ditton_Meadows_-_geograph.org.uk_-_7824587.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-ca/abbeymead": {
+      "name": "Chisholm Trail and planted edge from Ditton Meadows",
+      "targets": [
+        "w148820820",
+        "w508703888"
+      ],
+      "context": [
+        "w1013754912",
+        "w1013754914",
+        "w208455524",
+        "w4276086"
+      ],
+      "cameraBlock": "G003",
+      "fit": "estimated",
+      "note": "Telephoto from the grazed field, fitting both stair mouths and the downstream face of the steelwork. A longer focal length than the June 2026 bank approach. Use to check the height of the bordering scrub and visibility of the concrete approaches. Distant railway alignment is approximate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2821.65131,-1696.96232],
+        "view": [2813.1773594932756,-1703.9760324840975],
+        "heading": 309.61385,
+        "pitch": 0.02822,
+        "rollDeg": 0.10114,
+        "vfov": 23.73633,
+        "zoom": 3.651280941264928,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.639999885559082,
+        "eyeY": 2.14
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b9d7aa6fb76c2f8f66e2ca37f4fd24024f6c12b1dc1d9877dd4d2f6618474aef",
+          "elevation": 0.5000001144409181,
+          "absoluteEye": 2.14
+        },
+        {
+          "version": "after",
+          "sha256": "6abfc30e79bab989f29db38db621f1c45a3bf7c84f146186794e4a1e6d5435a8",
+          "elevation": 0.5000001144409181,
+          "absoluteEye": 2.14
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "ref-c6aa24643c4d0d99",
+  "url": "https://www.rightmove.co.uk/house-prices/details/9006914f-b0c4-452e-8066-eef40dfafd66",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/df47b8b2a/134440361/df47b8b2a058a653969efb25e395571a_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "43b7f6b99912a4203bccb3160ff3a39b95fabfa43b3160579eef70d084427f49",
+  "width": 656,
+  "height": 434,
+  "views": {
+    "streets-bz/ger-146": {
+      "name": "The red brick dressings and tiled roofs at 146 and 148 Green End Road",
+      "targets": [
+        "w135922241",
+        "w430102115"
+      ],
+      "context": [
+        "w49061987",
+        "w135922242",
+        "w135922250"
+      ],
+      "cameraBlock": "B262",
+      "fit": "estimated",
+      "note": "The May 2023 listing places a solar array over the right bay and a single dark lean-to over the left. The common downpipe, ridge and door heads anchor this near-frontal view. The edge of the photograph also shows the detached house beyond the gate. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2053.5112,-1987.0892],
+        "view": [2062.715029220384,-1981.065121009648],
+        "heading": 123.2055,
+        "pitch": 0.01657,
+        "vfov": 51.9613,
+        "zoom": 1.574602917873351,
+        "viewSize": [1200,794],
+        "eyeHeight": 1.62,
+        "eyeY": 4.0431223880350595
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "02b395dee1901fe1f1cdf1b8f87b829f914e4eb0d8f373007a0d5eda1d9e645e",
+          "elevation": 2.4231223880350594
+        },
+        {
+          "version": "after",
+          "sha256": "fa3c2fc6756e2ecc60d183388f3a75d034e638b801d7f0eec5fd2086efc26136",
+          "elevation": 2.4231223880350594,
+          "absoluteEye": 4.0431223880350595
+        }
+      ]
+    }
+  }
+}

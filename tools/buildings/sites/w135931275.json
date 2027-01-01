@@ -34,5 +34,9 @@
     "interior": "partial",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-696945e437084d33#streets-ca/ger-novo",
+    "ref-a1a8bd37af6c8546#streets-ca/ger-novo-door"
+  ]
 }

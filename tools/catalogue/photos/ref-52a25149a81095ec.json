@@ -1,0 +1,90 @@
+{
+  "id": "ref-52a25149a81095ec",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2025/P62310668o.html",
+  "date": "2025-06-23",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "52a25149a81095ec0a87c23a4faa3dafe034465fc302eb3e17bb28c3e9c4111b",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-ca/ppc-five": {
+      "name": "5 Pearce Close from the south-west",
+      "targets": [
+        "w1343551593"
+      ],
+      "context": [
+        "w176178453",
+        "w24620470"
+      ],
+      "cameraBlock": "B617-07",
+      "fit": "estimated",
+      "note": "The 2025 infill house on the former garden of No. 6. Fit to the front corners, sills, roof outline and the base of the side wall. The northern roof edge and side depth are less certain. The assumed camera height is 1.62 m above the mapped ground. Source credit Cambridge 2000, photograph P62310668o.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1280.447,571.561],
+        "view": [-1269.581086084673,569.8487164999024],
+        "heading": 81.0448,
+        "pitch": 0.14172,
+        "vfov": 42.05308,
+        "zoom": 1.9961908992513249,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.6200088322157837,
+        "eyeY": 7.150537
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "166c70e0371418e1a7ff5f6ac22bcc28d8b84b20117af047f88d4c7dd6b6b4f1",
+          "elevation": 5.530528167784216,
+          "absoluteEye": 7.150537
+        },
+        {
+          "version": "after",
+          "sha256": "4b5037ec5c2bdfef1dce84c7fbede0a0443e68b9a412c1ebc0ea5bd75a1cad0e",
+          "elevation": 5.530528167784216,
+          "absoluteEye": 7.150537
+        }
+      ]
+    },
+    "streets-ca/ppc-five-4x": {
+      "name": "5 Pearce Close from the south-west at 4×",
+      "targets": [
+        "w1343551593"
+      ],
+      "role": "support",
+      "context": [
+        "w176178453",
+        "w24620470"
+      ],
+      "cameraBlock": "B617-07",
+      "status": "Zoom control",
+      "note": "Same camera with 4× magnification, checking the depth and materials of the frontage. Small fixtures are estimates. Source credit Cambridge 2000, photograph P62310668o.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1280.447,571.561],
+        "view": [-1269.581086084673,569.8487164999024],
+        "heading": 81.0448,
+        "pitch": 0.14172,
+        "vfov": 10.97841,
+        "zoom": 7.9847637782518,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.6200088322157837,
+        "eyeY": 7.150537
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d31d58646e025f9420cfe9bec061e4419e1f94d4f00d19915424f77f12b225bd",
+          "elevation": 5.530528167784216,
+          "absoluteEye": 7.150537
+        },
+        {
+          "version": "after",
+          "sha256": "fb70fc69dba3b8301f2cf549ed05723340212d02e65a8baeba9d9ad2e78a5d48",
+          "elevation": 5.530528167784216,
+          "absoluteEye": 7.150537
+        }
+      ]
+    }
+  }
+}

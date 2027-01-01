@@ -1,0 +1,56 @@
+{
+  "id": "geograph-3265888",
+  "url": "https://commons.wikimedia.org/wiki/File:Trumpington_Park_and_Ride_-_geograph.org.uk_-_3265888.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3265888"
+  ],
+  "photographer": "Richard Vince",
+  "date": "2012-08-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "ba2120f4127299a72ff1016558c30d8ba3799c3dda9ceb66e6acd0564a6d9e32",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-by/pap2": {
+      "name": "Trumpington Park & Ride, waiting room and roof junction",
+      "targets": [
+        "w32857850"
+      ],
+      "context": [
+        "w465010889",
+        "w44605899"
+      ],
+      "cameraBlock": "B845-T1",
+      "fit": "estimated",
+      "note": "12 August 2012. The line of the green curtain wall, two lighting columns and roof junction place the camera beside the bus lane. A later photograph shows the solar array and the shelter beside the waiting area. The stop layout and vehicles have changed. Source credit Richard Vince / Geograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-653.442,4046.276],
+        "view": [-663.3957514301499,4041.593817553022],
+        "heading": 295.192,
+        "pitch": 0.05753,
+        "rollDeg": -0.168,
+        "vfov": 40.071,
+        "zoom": 2.1041562066500856,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.7336704884767524,
+        "eyeY": 14.132
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f9932d6f271176be4905b1b1a121c6dde966b045403f7596b751a75da2c46a78",
+          "elevation": 12.398329511523247,
+          "absoluteEye": 14.132
+        },
+        {
+          "version": "after",
+          "sha256": "8328aca1a3c26329d8fa0b294eaeaa70e7325bed14ab9d9a466235bc44275f68",
+          "elevation": 12.398329511523247,
+          "absoluteEye": 14.132
+        }
+      ]
+    }
+  }
+}

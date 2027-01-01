@@ -1,0 +1,53 @@
+{
+  "id": "ref-99d133bc018c87bc",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2023/P5263196o.html",
+  "aliases": [
+    "https://www.cambridge2000.com/cambridge2000/images/2023/P5263196o.jpg",
+    "https://cambridge2000.com/cambridge2000/html/2023/P5263196o.html"
+  ],
+  "date": "2023-05-26",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0040dcbe7cd2ab1dea55b9f5bd55c5e035718c15e1950393673f42d91601dde1",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-by/newnham-bean-corner": {
+      "name": "31 Newnham Road · café and residential stair from the crossing",
+      "targets": [
+        "w143469303"
+      ],
+      "context": [
+        "w3812661",
+        "w3993085",
+        "w143469256"
+      ],
+      "cameraBlock": "B630-05-U8",
+      "fit": "estimated",
+      "note": "26 May 2023. Match both tiled gables, stair, the deep lobby recess, glazing and pavement tables. The in-game outline approximates the new building on the site of India House. Check the shop fit-out against the operator's newer photography. Source credit Cambridge 2000.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-266.02,512.326647],
+        "view": [-259.343169677903,521.0684967384665],
+        "heading": 142.628214,
+        "pitch": 0.150698,
+        "rollDeg": 0.217143,
+        "vfov": 36.346207,
+        "zoom": 2.3375360046843885,
+        "viewSize": [1168,876],
+        "eyeY": 3.42644
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6086019294108ba86b78497990adbad23e2ab84ddb8becc27a41221d7ba2c8d4",
+          "absoluteEye": 3.42644
+        },
+        {
+          "version": "after",
+          "sha256": "dd4137efc19762c87f160705cab419bd16f3bff7d3a497b9371e7c83153acb65",
+          "absoluteEye": 3.42644
+        }
+      ]
+    }
+  }
+}

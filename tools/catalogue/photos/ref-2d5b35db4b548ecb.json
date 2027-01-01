@@ -1,0 +1,52 @@
+{
+  "id": "ref-2d5b35db4b548ecb",
+  "url": "https://www.rightmove.co.uk/house-prices/details/659243f2-1265-402e-a650-13c51762f939",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/f69da8fe4/150215048/f69da8fe426495d7a9d9f42963aeb78c_max_296x197.jpg"
+  ],
+  "date": "2024-07-08",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "073247b58b298789a0c2f9ec0242ce47afa1b7cc6ab753b6b7dbd96889b6f023",
+  "width": 227,
+  "height": 197,
+  "views": {
+    "streets-bz/deacon10": {
+      "name": "10 Deacon Drive and its neighbours",
+      "targets": [
+        "w1165312198",
+        "w1165312197",
+        "w1165312199"
+      ],
+      "cameraBlock": "B856",
+      "fit": "estimated",
+      "note": "Exposure date from EXIF. The corner gable, two garage links and upper window pairs are the anchors. The pale flare over the central house is incidental. The game camera stays on the public approach. Source credit Rightmove · 10 Deacon Drive, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-785.378,4262.56],
+        "view": [-774.5143307405423,4264.286467555767],
+        "heading": 99.03,
+        "pitch": 0.21109,
+        "rollDeg": 0,
+        "vfov": 72.057,
+        "zoom": 1.0550309957340407,
+        "viewSize": [908,788],
+        "eyeHeight": 1.8437265619039351,
+        "eyeY": 14.079
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "13d007a4522acc5598c7274f1bcaa873ef9394684eb54ec8a41677a3bb4eb452",
+          "elevation": 12.235273438096065,
+          "absoluteEye": 14.079
+        },
+        {
+          "version": "after",
+          "sha256": "d769aafa6bcb3aba7f4a3f7a5b171b7cc706ebaf7600d4819682f7f44043a814",
+          "elevation": 12.235273438096065,
+          "absoluteEye": 14.079
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "ref-4ca5c3e4462dc9ac",
+  "url": "https://www.rightmove.co.uk/house-prices/details/f4e5fab0-fd90-4d78-8f88-9a93801199b6",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/9ef9705ff/125264489/9ef9705ff4ba9af85b726cfea3ccdf3d_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7dc5854e57134864b2d85e2aac0d50dd0070ec55398b48269cb63cef63d9cfba",
+  "width": 654,
+  "height": 437,
+  "views": {
+    "streets-bz/thorleye-40": {
+      "name": "Thorleye Road · Wide porch spanning a side room",
+      "targets": [
+        "w168714083",
+        "w430080388"
+      ],
+      "context": [
+        "w430080350",
+        "w3752195"
+      ],
+      "cameraBlock": "B445",
+      "fit": "estimated",
+      "note": "The pair shares a ridge. At the right the nearer tiles run over the enclosed porch and the three lower lights. The depth and angle of the roof are estimated from the gable and low eaves. The advert is dated July 2022. Estimated lens height 1.88 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2889.9460305582124,-566.9308909450579],
+        "view": [2893.551233426475,-556.5384652282836],
+        "heading": 160.8679934292934,
+        "pitch": 0.05804931009036792,
+        "rollDeg": 0.28195197155976526,
+        "vfov": 54.53895307221089,
+        "zoom": 1.4886140665577312,
+        "viewSize": [1200,802],
+        "eyeHeight": 1.8331941641651106,
+        "eyeY": 6.481851522078939
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "00630ba633697baf4ab702ad1530d086b9b8c34f3cc0d743b6a0380e90c8329f",
+          "elevation": 4.648657357913828,
+          "absoluteEye": 6.481851522078939
+        },
+        {
+          "version": "after",
+          "sha256": "0f952795837c98a028fff745e8ddbafbb77cfa0fe912fb8cafaa3b3394f79d82",
+          "elevation": 4.648657357913828,
+          "absoluteEye": 6.481851522078939
+        }
+      ]
+    }
+  }
+}

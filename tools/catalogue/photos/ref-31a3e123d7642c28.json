@@ -1,0 +1,51 @@
+{
+  "id": "ref-31a3e123d7642c28",
+  "url": "https://www.vebra.com/details/property/34911984",
+  "aliases": [
+    "https://alto3-alto-media.s3.amazonaws.com/Hc9BvD_P1m36BO2-QHtP1xHU5mI/-noFwpoJPgo-hsgBK9dnqQTwjgc/Photo/%5B2%5D/eUKtQg319UqOxRj0JH04xw.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "bc1328d99f284c99b5b6908715ceeb3b5bf01f59ba513514ed8df9a60f3c802b",
+  "width": 400,
+  "height": 300,
+  "views": {
+    "streets-by/ploughthirtytwo": {
+      "name": "30–34 Ploughman Way",
+      "targets": [
+        "w860629812",
+        "w860629813",
+        "w694358298"
+      ],
+      "cameraBlock": "B845",
+      "fit": "estimated",
+      "note": "The live Gray & Toynbee gallery locates No. 32 through its material information link. Window heads, downpipe and front eaves set the framing. The surveyed gap to the adjacent pair appears a little wider than the photographed one. The small listing image looks corrected for vertical perspective. Source credit Gray & Toynbee · 32 Ploughman Way.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-907.456,4120.809],
+        "view": [-917.8586404517168,4117.233378147468],
+        "heading": 288.969,
+        "pitch": 0.05655,
+        "rollDeg": 0,
+        "vfov": 46.621,
+        "zoom": 1.7808149327655256,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.6794743019938423,
+        "eyeY": 13.107
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "21ed8acf8ab4e690b8431927ad970c8eed713a4af79d872d17d1e3fbd9043726",
+          "elevation": 11.427525698006157,
+          "absoluteEye": 13.107
+        },
+        {
+          "version": "after",
+          "sha256": "303d8cc5c10a1afc41e4a2418f55fa007312a8b46d0e069c16984fe94f1ca348",
+          "elevation": 11.427525698006157,
+          "absoluteEye": 13.107
+        }
+      ]
+    }
+  }
+}

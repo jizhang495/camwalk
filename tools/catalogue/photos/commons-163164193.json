@@ -1,0 +1,55 @@
+{
+  "id": "commons-163164193",
+  "url": "https://commons.wikimedia.org/wiki/File:Historic_Buildings_on_the_Eastern_side_of_Bridge_Street_-_geograph.org.uk_-_7513190.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7513190"
+  ],
+  "page": 163164193,
+  "photographer": "Sandy Gerrard",
+  "date": "2023-04-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "a13e5a1c8455660dcecd80504a51b9ae79aacb5a456a36bd3766ac9f92f78384",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/71/Historic_Buildings_on_the_Eastern_side_of_Bridge_Street_-_geograph.org.uk_-_7513190.jpg",
+  "width": 1600,
+  "height": 900,
+  "views": {
+    "streets-by/bhc-bridge": {
+      "name": "Bridge Street · Portugal Place to Blackmoor Head Yard",
+      "targets": [
+        "w191541099",
+        "w191541100",
+        "w191541101"
+      ],
+      "cameraBlock": "B504-09",
+      "fit": "estimated",
+      "note": "The approach in April 2023 shows all three fronts. Position constrained by the measured college wall. The fit uses the three roof levels, pub signboards, shop windows and gable. The outer edges differ slightly with the wider field of view. Source credit Sandy Gerrard · Geograph 7513190 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [23.622,-539.889],
+        "view": [34.52996194741293,-541.308988082271],
+        "heading": 82.583,
+        "pitch": 0.27154,
+        "vfov": 70.976,
+        "zoom": 1.0762294768179022,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.8733825827389987,
+        "eyeY": 4.842
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "38c6376677de1804911344a79b65e7e115901ad9b4dbc5a97c7b7c2bb9a65cf3",
+          "elevation": 2.968617417261001,
+          "absoluteEye": 4.842
+        },
+        {
+          "version": "after",
+          "sha256": "423381e1dcd8dde6889a5c0983e7d50aab6123a906fa49351d1d1850e8eb693f",
+          "elevation": 2.968617417261001,
+          "absoluteEye": 4.842
+        }
+      ]
+    }
+  }
+}

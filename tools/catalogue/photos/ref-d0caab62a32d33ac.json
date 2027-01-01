@@ -1,0 +1,48 @@
+{
+  "id": "ref-d0caab62a32d33ac",
+  "url": "https://www.rightmove.co.uk/house-prices/details/b1d7bd48-cf64-406f-a238-eee58bc222db",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/92bca774e/161165591/92bca774eed45de386ac8e440e6a0d4e.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "69c16f0f870f810bea7566ab3c7125d04949309b87581a40b5bf7685636b257d",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-ca/ore14": {
+      "name": "Ring Fort Road · shared entrance with cream staircase",
+      "targets": [
+        "w868757915"
+      ],
+      "cameraBlock": "B044",
+      "fit": "estimated",
+      "note": "Link only. TuckerGardner image. Fit close to the pavement on the four-part landing windows, curved canopy and two ends of the hedge. The photograph does not show the ridge. Source credit TuckerGardner via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-78.164483,-3211.227094],
+        "view": [-67.19371961546116,-3212.028561878621],
+        "heading": 85.821686,
+        "pitch": 0.201996,
+        "vfov": 79.580382,
+        "zoom": 0.9212951291575653,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.6869979238489865,
+        "eyeY": 8.801915
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "863c969d769b08e3709949117926375e3ddd720a7afd579e7b8347824081a886",
+          "elevation": 7.114917076151013,
+          "absoluteEye": 8.801915
+        },
+        {
+          "version": "after",
+          "sha256": "558137f9b305d40027528c7ca8b17843e686c8e57481143388cfad5ab1cbbcfd",
+          "elevation": 7.114917076151013,
+          "absoluteEye": 8.801915
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "ref-d3280b821f6bf211",
+  "url": "https://www.rightmove.co.uk/house-prices/details/c86d94a6-df21-4b46-9be8-9f7a983df35b",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/d808a715d/45296947/d808a715d99fea1ebab076040340d819_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7156691daabe89a5e91252b435d8c7638b50c883def37c83f33873376d526f20",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-bx/pcaris26": {
+      "name": "Carisbrooke Road, rooflight and side drive at No. 26",
+      "targets": [
+        "w189224334",
+        "w163036867"
+      ],
+      "context": [
+        "w4076110",
+        "w163036862"
+      ],
+      "cameraBlock": "B196",
+      "fit": "estimated",
+      "note": "Right half of the pair beside No. 28. The high WC light, rooflight and brick gable remain visible in the 2023 neighbouring view. Earlier image undated, from the 2014 sale record. The tree conceals much of the left house. Source credit Rightmove, 26 Carisbrooke Road sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-550.946,-2234.65],
+        "view": [-561.9170190049674,-2233.852038852673],
+        "heading": 265.84,
+        "pitch": 0.03523,
+        "vfov": 52.741,
+        "zoom": 1.5477706218274647,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.8896910107135785,
+        "eyeY": 10.563
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b46fb8d4a7ddaa7a2d862e47954049c0bb6a2fcf31a22bba373126c65dfa82ef",
+          "elevation": 8.673308989286422,
+          "absoluteEye": 10.563
+        },
+        {
+          "version": "after",
+          "sha256": "c0f90e7ef6a4dc8bf1f5a76dea2315c26adf742aa7951d116259777f3ca6be1b",
+          "elevation": 8.673308989286422,
+          "absoluteEye": 10.563
+        }
+      ]
+    }
+  }
+}

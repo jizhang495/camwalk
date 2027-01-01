@@ -1,0 +1,50 @@
+{
+  "id": "ref-1f3110b3d938687c",
+  "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=10&zoom=215,43,578",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "dec0abada6ef110ffce76d213c8bf7c3668f70f4343472847ef0c779a2edacfd",
+  "width": 231,
+  "height": 173,
+  "views": {
+    "streets-by/fdcorner": {
+      "name": "No. 1 across the crossroads",
+      "targets": [
+        "w211713421",
+        "w211713402"
+      ],
+      "context": [
+        "w3702267",
+        "w1113762793",
+        "w49706961"
+      ],
+      "fit": "estimated",
+      "note": "Image Im1 (46 0 R), PDF page 10 of the 2006 appraisal. Fit the low sloping return, hipped corner, paired upper openings and high chimney beyond the hedge. The camera is across the junction and the foreground furniture may have changed. Source credit South Cambridgeshire District Council · Fen Ditton Conservation Area Appraisal, p. 8.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3826.0498,-1810.1445],
+        "view": [3815.3016610567743,-1807.8040920746332],
+        "heading": 257.7156,
+        "pitch": 0.09868,
+        "vfov": 38.92764,
+        "zoom": 2.1712208014982983,
+        "viewSize": [1092,818],
+        "eyeHeight": 1.56028653691709,
+        "eyeY": 9.1365
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "770e48d6c1bca4539bdadaa6f5aa5d6eed74f92436f41239be7ea008540eb7f6",
+          "elevation": 7.57621346308291,
+          "absoluteEye": 9.1365
+        },
+        {
+          "version": "after",
+          "sha256": "2c23a9c04aaffa4fe75833ddd57635047d329b40c38af8da407ea55bd1d5dd3b",
+          "elevation": 7.57621346308291,
+          "absoluteEye": 9.1365
+        }
+      ]
+    }
+  }
+}

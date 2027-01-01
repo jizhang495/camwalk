@@ -1,0 +1,100 @@
+{
+  "id": "geograph-5011499",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Rice_Boat_-_geograph.org.uk_-_5011499.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5011499"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2016-04-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "24a1953f032ef4869d721756d4a37400f091da9263f746027783ec58def0c5ec",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/f/fe/The_Rice_Boat_-_geograph.org.uk_-_5011499.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-bz/newnham-dining-flat": {
+      "name": "37 Newnham Road · flat roof and recessed glazed entrance",
+      "targets": [
+        "w143469319"
+      ],
+      "context": [
+        "w3812661",
+        "w143469318",
+        "w143469327"
+      ],
+      "cameraBlock": "B630-05-U1",
+      "fit": "estimated",
+      "note": "N Chadwick, 30 April 2016. Compare the parapet, brown brick, slight step and three-part shop, with the middle door well behind the windows. The sign names the former Rice Boat. Sala Thong moved next door to No. 37 on 16 June 2026. Use the old view for the building only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-275.107739,541.668323],
+        "view": [-265.6964602621903,547.3628671010894],
+        "heading": 121.177149,
+        "pitch": 0.134506,
+        "rollDeg": 2.110716,
+        "vfov": 44.533859,
+        "zoom": 1.8740167774040484,
+        "viewSize": [1152,767],
+        "eyeHeight": 1.5747120281269975,
+        "eyeY": 3.676678
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f416137ca12a81f3bf19758eef0fda7367e57f1a8c226b4095d0d09c22acc0b0",
+          "elevation": 2.1019659718730024,
+          "absoluteEye": 3.676678
+        },
+        {
+          "version": "after",
+          "sha256": "84091c11ba684b70ff12b8e6602942d62c3468c4b9db7213a141853d62f1a27a",
+          "elevation": 2.1019659718730024,
+          "absoluteEye": 3.676678
+        }
+      ]
+    },
+    "streets-bz/newnham-dining-flat-4x": {
+      "name": "37 Newnham Road · flat roof and recessed glazed entrance · 4×",
+      "targets": [
+        "w143469319"
+      ],
+      "role": "support",
+      "context": [
+        "w3812661",
+        "w143469318",
+        "w143469327"
+      ],
+      "cameraBlock": "B630-05-U1",
+      "status": "Zoom control",
+      "note": "N Chadwick, 30 April 2016. Compare the parapet, brown brick, slight step and three-part shop, with the middle door well behind the windows. The sign names the former Rice Boat. Sala Thong moved next door to No. 37 on 16 June 2026. Use the old view for the building only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-275.107739,541.668323],
+        "view": [-265.6964602621903,547.3628671010894],
+        "heading": 121.177149,
+        "pitch": 0.134506,
+        "rollDeg": 2.110716,
+        "vfov": 11.689329,
+        "zoom": 7.496067048824577,
+        "viewSize": [1152,767],
+        "eyeHeight": 1.5747120281269975,
+        "eyeY": 3.676678
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "50e648b3290e276f64a0ea6180625c8b0fbd753b44087c6eb96c680c248c3908",
+          "elevation": 2.1019659718730024,
+          "absoluteEye": 3.676678
+        },
+        {
+          "version": "after",
+          "sha256": "6c6b0d3c46b53aab9bb4b62abf3ab8f7945410c2eb30f0cf932a3e6c1f91f41d",
+          "elevation": 2.1019659718730024,
+          "absoluteEye": 3.676678
+        }
+      ]
+    }
+  }
+}
