@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Chesterton Primary School",
+      "address": "149 Green End Road, Cambridge CB4 1RW",
+      "source": "https://www.openstreetmap.org/way/312096027",
+      "windows": "The single-storey classroom ranges have pale transoms and sheltered openings below their pitched tile roofs. The diagonal hall has taller lights. Two gates and a white noticeboard face the public pavement on Green End Road."
+    },
+    {
+      "name": "Chestnut Nursery Schools at Chesterton",
+      "source": "https://www.chestnut-nursery.com/nurseries/chesterton/",
+      "windows": "Red brick and white-framed openings onto outdoor play space. The nursery shares its sign and entrance with the school."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Chesterton_Primary_School,_Cambridge.jpg",
+      "date": "2022-10-16",
+      "photographer": "Smb1001",
+      "description": "CC BY-SA 4.0. Both closed entrances on w127812303, the two notices, separate pedestrian gate, fence, lamp and hedges. The gate node n1413877555 fixes the distance from the pavement."
+    },
+    {
+      "url": "https://capturingcambridge.org/wp-content/uploads/2022/10/Shirley-School-2-Land-acquisition-and-build-.pdf#page=7",
+      "description": "Capturing Cambridge, Shirley School. Photograph published on 19 August 1932 showing the original hall, hipped classroom roofs and covered walk. Use for the oldest parts only."
+    }
+  ],
+  "issues": [
+    "The 48-point school footprint formerly rose to a level three-storey parapet. The model follows the individual hipped and gabled ranges and the taller hall. Roofs, fascia heights and the turn of the two main wings use differences between the local TL4560 1 m Environment Agency surface and terrain grids. The best overall match to the footprint is about 2 m along the classroom range and 1.5 m across it. This offset is applied to the survey only.",
+    "The 1932 view supports the original hall, covered walk and high windows. The present nursery gallery shows white frames, lower play areas and red brick below tiled eaves. Roof junctions, glazing and the depth and rhythm of the covered walks are estimated. The old Shirley school on Green End Road is distinct from the later Nuffield Road site. https://capturingcambridge.org/chesterton-2/green-end-road/chesterton-primary-shirley-school/",
+    "The October 2022 entrance photograph constrains the two separate gates, sign and hedge profiles. Individual notices, lamps, plants and garden boundaries are estimates. No public route leads through the gates, classroom entrances or private grounds."
+  ]
+}
