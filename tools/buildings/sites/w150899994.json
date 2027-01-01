@@ -1,0 +1,39 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "landmark"
+  },
+  "frontages": [
+    {
+      "name": "Thatched cottage",
+      "address": "52 High Street, Trumpington",
+      "windows": "Three pale, leaded casements face the street under the low eaves. Two smaller lights sit inside deep, arched openings cut through the thatch. The tiled porch is on the south gable.",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1099185"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.theedkins.co.uk/jo/walks/listed/trhigh52.jpg",
+      "date": "2019-11-21",
+      "photographer": "Jo Edkins",
+      "description": "The original EXIF dates the view of the deep dormer reveals, scalloped ridge, running hare and low dark palings. The hoarding and barriers on the neighbouring site are temporary."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:52_High_Street,_Trumpington.jpg",
+      "date": "2016-09-18",
+      "photographer": "Whn64",
+      "description": "The southern gable and tiled canopy stand beside a low rear extension. The earlier, lighter ridge and the same animal figure are visible in this view. CC BY-SA 4.0 via Wikimedia Commons."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1099185",
+      "description": "Historic England identifies the Grade II eighteenth-century cottage by its timber frame, plaster finish, gable and central stack."
+    }
+  ],
+  "issues": [
+    "The earlier low brick house had an entrance on the High Street and a shallow tiled roof. The new private threshold and tiled porch face south. The closed house has no public access.",
+    "Two photographs and the Environment Agency surface guide the roof section. The thatch colour follows the later image. The depth of the rear addition, ridge cutwork, planting and the position of the palings are estimates.",
+    "The pedestrian perimeter rail on High Street remains. The 2019 view was taken across it, outside the current playable boundary. The 2016 view is from within the playable approach."
+  ]
+}
