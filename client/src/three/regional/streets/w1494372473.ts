@@ -6,7 +6,8 @@ import type { StreetStudy } from '../streetStudies'
 // https://www.greatercambridgeplanning.org/media/1498/historic-core-appraisal-2016-fen-causeway.pdf
 // https://www.greatercambridgeplanning.org/media/5hpl4d2j/newnham-croft-conservation-area-appraisal.pdf
 // OSM alignment and EA 2022 height. Window rhythm, stair placements and
-// bay projections are estimates. Model the curved bays with splays.
+// bay projections are estimates. The walking plan uses splays under
+// the curved bows of each building.
 // The service way meets a change in wall angle. Keep the passage
 // inside the straight eastern stretch, slightly east of the survey node
 // at (-231.8, 642.2). Its precise width and clear height are unknown.
@@ -30,20 +31,32 @@ export default {
         canopy: 'slab',
         usual: ['wWw'],
         pitch: 3.39,
-        bay: [2.86, 0.81],
-        finishes: { b: 'brick:#875a43' },
+        // Five six-flat staircases here and two on the rear range.
+        // https://www.darwin.cam.ac.uk/study/accommodation/flats/
+        // Match the rows either side of the red door and the turn east in
+        // N Chadwick, 12 March 2016, Geograph 5024288 and 5024289.
+        bay: [3.08, 0.58],
+        finishes: { b: 'brick:#875a43', r: 'brick:#ae7a62:#c9b9a8:0.86' },
+        clad: { 1: ['r'], 2: ['r'], 5: ['r'], 6: ['r'] },
         usualClad: ['b'],
         streetClad: ['b'],
         sizes: { w: [1.44, 1.36, 2], W: [2.21, 1.42, 3], T: [3.54, 2.54, 0] },
         paths: false,
         walls: {
-          1: ['WwCww', 'TwCww'],
+          1: ['WCWnWC', 'TCWDWC'],
+          2: ['.sw'],
           3: ['wWgwww', 'wWDwww'],
           4: ['wwgwWwwwgwWwwgwww', 'wwDwWwwwDwWwwDwww'],
-          5: ['wwW', 'wnw'],
-          6: ['CwWwCwwCwWwwCwCw', 'CwWwCwwCwWwwCwCw'],
+          5: ['w..'],
+          6: ['wnwCCCCnCCCCnCCCwnw', 'wDwCCCCDCCCCDCCCwDw'],
         },
-        widths: { 1: [3.98, 3.2, 4.1, 3.27, 3.32] },
+        widths: {
+          // Keep the existing T opening and total exactly. Fit the
+          // eastern bows between the passage and end wall.
+          1: [3.98, 3.28, 2.44, 2.45, 2.44, 3.28],
+          2: [2.37, 3.19, 3.58],
+          6: [3.05, 3.1, 3.15, ...Array(13).fill(3.325), 4.3, 3.95, 4.76],
+        },
         bands: [[8.51, 0.19, 'tile:#894c37']],
       },
     ],
