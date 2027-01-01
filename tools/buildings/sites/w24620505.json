@@ -1,18 +1,63 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
   "frontages": [
     {
       "name": "Entrance front",
-      "source": "https://www.cambridge-colleges.co.uk/wolfson-college/"
+      "source": "https://www.cambridge-colleges.co.uk/wolfson-college/",
+      "windows": "Five tall lights sit behind paired concrete ribs. The foyer and Porters’ Lodge stand back under the arcade."
     },
     {
       "name": "Court side",
-      "source": "https://www.cambridge-colleges.co.uk/wolfson-college/"
+      "source": "https://www.cambridge-colleges.co.uk/wolfson-college/",
+      "windows": "Full-height bronze frames on the east and west sides of the Club Room, with exposed aggregate panels at the ends and lead sills above."
     },
     {
       "name": "Rooms and outline",
       "source": "https://www.wolfson.cam.ac.uk/sites/default/files/2023-07/college_plan_colour_latest.pdf"
     }
   ],
-  "issues": ["The kitchen side and the yard are estimated. No photograph was found."],
-  "lastVerified": "2026-12-25"
+  "issues": [
+    "The original measured roof, raised lantern and kitchen are retained. The kitchen elevations and service yard are estimates. The west colonnade is inferred from the east.",
+    "The covered walk is open outside the closed foyer and Club Room. The interior layout, seat positions and planting are approximate. The upper hall is not furnished.",
+    "The step heights and front ramp width follow the access guide. The ramp length and level at the foot are estimated from the photograph and local terrain. The precise position of the secondary slope from East Court is uncertain."
+  ],
+  "lastVerified": "2027-01-01",
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/8138691",
+      "description": "Stephen Craven, 25 August 2025, CC BY-SA 2.0. The open lawn and rising central path lead to the recessed entrance. The seats and pots appear beside the outer piers."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/8138675",
+      "description": "Stephen Craven, 25 August 2025, CC BY-SA 2.0. A second angle through the railings shows the five lights and the east end of the front."
+    },
+    {
+      "url": "https://www.cambridge-colleges.co.uk/wp-content/uploads/2020/12/IMG_3760-1024x683.jpg",
+      "description": "Cambridge Colleges. Entrance through the gates, with timber door and glazed side panels. The December 2020 directory gives no exposure date."
+    },
+    {
+      "url": "https://www.cambridge-colleges.co.uk/wp-content/uploads/2020/12/IMG_3771-1024x683.jpg",
+      "description": "Cambridge Colleges. The East Court side shows the fluted urn, downpipes, exposed aggregate and two steps. The date of exposure is unknown."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/wolfson-accessibility-guide-main-buildings",
+      "description": "Wolfson records a 2.67 m front ramp, 7 cm and 11 cm steps, a 1.11 m opening and a 73 cm lowered desk. Its guide identifies the foyer screens, pigeonholes and Club Room entrances."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/news/head-porter-mike-wignall-new-porters-lodge",
+      "description": "Account of the 2020 renovation, including the move of the pigeonholes across the lobby."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/news/students-lead-reburbishment-club-room",
+      "description": "Wolfson, 13 October 2018. The Club Room photograph shows full-height glazing, pool table and leather chairs. The account identifies the timber wall and trophy case."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/college-life/food",
+      "description": "The Den in the Club Room. The photograph shows the fluted red counter and a suspended brass shelf."
+    }
+  ]
 }
