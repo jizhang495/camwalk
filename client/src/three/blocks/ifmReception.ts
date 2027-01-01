@@ -54,7 +54,7 @@ function range(k: Kit, w: number) {
   k.at(0, 0, -frontTrim, 0, () => {
     // Roof returns from 2019 are about 20.1 and 22.9 m above the Cam.
     // The taller part starts 14.6 m in from the projecting end.
-    k.box(w / 2, 7.989, -3.962, w, 0.633, 7.881, 'metal:#666662')
+    k.box(w / 2 + 0.066, 7.989, -3.962, w - 0.132, 0.633, 7.881, 'metal:#666662')
     k.box(21.832, 9.375, -4.397, 14.367, 2.906, 7.547, 'metal:#484542')
     k.box(21.832, 10.858, -4.4, 14.482, 0.092, 7.611, graphite)
     k.box(w / 2, (top + base) / 2, -0.107, w, top - base, 0.21, dark)
@@ -145,8 +145,10 @@ function approach(k: Kit, grade: number) {
       k.cyl(u, grade + (i + 1) * rise + 0.427, -2.591 - i * 0.376, 0.029, 0.029, 0.924, silver, 7)
     k.rod(u, grade + 1.021, -2.545, u, high + 0.899, -3.766, 0.037, silver, 8)
   }
-  k.box(x, high - 0.079, -4.513, 2.549, 0.159, 1.224, stone)
-  k.box(x, grade - 0.096, -1.294, 2.539, 0.191, 2.258, 'flags:#cfc4ac')
+  const height = high - grade + 0.288
+  k.box(x, high - height / 2, -4.513, 2.549, height, 1.224, stone)
+  // Continue the flags to the ramp wall, beneath the side of the landing.
+  k.box(-0.995, grade - 0.096, -2.323, 4.228, 0.191, 4.316, 'flags:#cfc4ac')
   for (const z of [-4.123, -2.232])
     k.box(x, z < -3 ? high + 0.009 : grade + 0.009, z, 2.291, 0.019, 0.258, '#b39f78')
   const l = 1.114,
@@ -172,8 +174,7 @@ function approach(k: Kit, grade: number) {
       ],
       stone
     )
-  k.box(1.828, high - 0.098, -4.802, 1.451, 0.196, 0.649, stone)
-  k.box(0.278, high - 0.111, -4.824, 1.656, 0.221, 0.642, stone)
+  k.box(0.994, high - height / 2, -4.802, 3.119, height, 0.649, stone)
   const side = '#f0ece1'
   for (const u of [-3.224, 0.938, 2.698]) {
     k.box(u, grade + 0.267, -2.633, 0.202, 1.478, 4.9, side)
@@ -209,8 +210,9 @@ export function ifmReception(k: Kit, site: Feature, face: Elevation, foot: numbe
   k.at(0.35, 0, 0, 0, () => {
     approach(k, grade)
     k.at(0, grade + 0.636, -5.121, 0, () => foyer(k))
-    k.box(-0.35, 3.644, -2.849, w, 0.735, 0.317, '#ae865d')
-    k.box(-0.35, 4.094, -5.213, w, 0.184, 4.953, '#9c7556')
+    // Stop the soffit inside the east return instead of masking its cladding.
+    k.box(-0.284, 3.644, -2.849, w - 0.132, 0.735, 0.317, '#ae865d')
+    k.box(-0.284, 4.094, -5.213, w - 0.132, 0.184, 4.953, '#9c7556')
     for (const s of [-1, 1]) {
       const l = 5.024,
         r = w / 2 - s * 0.35,
