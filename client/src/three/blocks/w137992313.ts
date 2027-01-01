@@ -4,6 +4,7 @@ import { sashWindow } from './sashWindow'
 import { pitch, plate, type Point } from '../regional/magdaleneRiver'
 import { forecourt, pipe, stack, streetDoor } from '../regional/magdaleneStreet'
 import { axes, pubId, ways } from '../regional/quaysidePlan'
+import { pickerelRoom, pickerelWindow } from '../regional/pickerelInn'
 import { outline, paveWay } from '../regional/quaysideParts'
 import { along } from '../regional/wallFrame'
 import type { BuildingDetail } from './types'
@@ -84,60 +85,78 @@ const model: BuildingDetail = {
     const F = axes(p[1], p[2])
     along(k, p[1], p[2], (w) => {
       forecourt(k, p[1], p[2])
-      const first = [2.6, 5.9, 8.85],
+      const first = [2.6, 5.79, 8.85],
         second = [2.7, 5.9, 9.05, 12.05]
       const holes = [
-        ...first.map((x) => rect(x - 0.41, 3.55, x + 0.41, 5.1)),
+        ...first.map((x) => rect(x - 0.41, 3.41, x + 0.41, 4.96)),
         ...second.map((x) => rect(x - 0.41, 6.22, x + 0.41, 7.77)),
       ]
       // The arch leaves a pier of 0.3 m to No. 29.
-      const arch = outline({ x: mid, sill: 0, w: r - l, h: clear, arch: 0.28 }).slice(2)
+      const head = clear + 0.736
+      const arch = outline({ x: mid, sill: 0, w: r - l, h: head, arch: 0.28 }).slice(2)
+      const bays = [
+        [3.538, 5.978],
+        [6.819, 9.126],
+      ]
+      // The narrow shut passage by No. 31 is separate from the pub door
+      // and from the open carriage arch leading to the courtyard.
+      const passage = outline({ x: 0.855, sill: 0, w: 1.341, h: 2.316, arch: 0.22 })
       plate(
         k,
         [[0, base], [l, base], ...arch.slice().reverse(), [r, base], [w, base], [w, eaves], [0, eaves]],
         [
-          rect(0.55, base + 0.01, 1.55, 2.62),
-          rect(2.25, 1.05, 5.05, 2.55),
-          rect(5.75, 1.05, 9.1, 2.55),
+          passage,
+          rect(2.138, 0.012, 3.194, 2.441),
+          ...bays.map(([a, b]) => rect(a, 1.311, b, 2.471)),
           ...holes,
         ],
         wall
       )
-      for (const x of first) light(k, x, 3.55)
+      for (const x of first) light(k, x, 3.41)
       for (const x of second) light(k, x, 6.22)
       k.box(w / 2, 5.72, 0.02, w, 0.14, 0.08, wall)
-      // Pub front: two broad windows between pilasters under a long board.
-      streetDoor(k, { x: 1.05, w: 1, foot: 0.17, top: 2.55, paint: ink, glass: 1.1 })
-      for (const [a, b] of [
-        [2.25, 5.05],
-        [5.75, 9.1],
-      ]) {
-        const c = (a + b) / 2,
-          run = b - a
-        k.box(c, 1.8, -0.16, run, 1.5, 0.02, 'shopWindow:#6f6557')
-        for (let i = 0; i <= 3; i++) k.box(a + (run * i) / 3, 1.8, 0.0, 0.07, 1.5, 0.1, ink)
-        k.box(c, 2.2, 0.0, run, 0.045, 0.08, ink)
-        k.box(c, 1.02, 0.07, run + 0.12, 0.08, 0.2, ink)
-        k.box(c, 0.6, 0.02, run, 0.76, 0.06, ink)
-        for (let i = 0; i < 3; i++)
-          k.box(a + (run * (i + 0.5)) / 3, 0.6, 0.055, run / 3 - 0.2, 0.5, 0.02, 'enamel:#2f383b')
+      plate(k, passage, [], '#231c1b', -0.193)
+      for (let i = 0; i < 11; i++) {
+        const h = 2.09 + 0.216 * Math.sin(((i + 0.5) * Math.PI) / 11)
+        k.box(0.248 + i * 0.121, h / 2, -0.155, 0.115, h, 0.054, 'weatheredOak:#3d302b')
       }
-      for (const x of [0.35, 1.9, 5.4, 9.35]) {
-        k.box(x, 1.36, 0.05, 0.26, 2.4, 0.12, ink)
-        k.box(x, 2.5, 0.08, 0.32, 0.14, 0.18, ink)
+      for (const x of [0.194, 1.516]) k.box(x, 1.041, -0.073, 0.07, 2.083, 0.155, ink)
+      k.box(0.855, 1.119, -0.119, 1.33, 0.152, 0.044, ink)
+      // Two paired windows with shallow segmental tops. The new paint is
+      // dark, the bright surrounds and sill follow the earlier joinery.
+      streetDoor(k, { x: 2.666, w: 1.056, foot: 0.126, top: 2.465, paint: ink, glass: 1.103, clear: true })
+      for (const [a, b] of bays) pickerelWindow(k, a, b)
+      for (const x of [1.953, 3.362, 6.161, 6.647, 9.31]) {
+        k.box(x, 1.308, 0.037, 0.354, 2.497, 0.124, ink)
+        k.box(x, 2.484, 0.075, 0.396, 0.103, 0.18, ink)
       }
-      k.box(4.85, 2.88, 0.1, 9.4, 0.5, 0.18, ink)
-      k.box(4.85, 3.16, 0.16, 9.6, 0.08, 0.34, ink)
-      // Lettered so on the board of 9 July 2016.
-      k.sign(4.85, 2.88, 0.196, 3.6, 0.36, 'THE PICKEREL INN', 'transparent', '#d9c48b', 0, {
+      k.box(9.964, 0.69, 0.025, 1.06, 1.282, 0.087, ink)
+      k.box(9.964, 0.681, 0.074, 0.804, 0.879, 0.03, 'enamel:#42423c')
+      k.box(5.699, 2.787, 0.112, 7.973, 0.533, 0.184, ink)
+      k.box(5.699, 3.093, 0.157, 8.183, 0.092, 0.341, 'weatheredOak:#44322a')
+      const gilt = '#dfca91'
+      for (const y of [2.546, 3.024]) k.box(5.699, y, 0.207, 7.922, 0.018, 0.017, gilt)
+      for (const x of [2.105, 9.219])
+        k.sign(x, 2.798, 0.211, 0.245, 0.166, '30', 'transparent', gilt, 0, {
+          border: false,
+          weight: 500,
+          height: 0.82,
+        })
+      k.sign(5.645, 2.795, 0.211, 4.213, 0.399, 'THE PICKEREL INN', 'transparent', gilt, 0, {
         border: false,
         weight: 600,
-        height: 0.7,
-        tracking: 0.05,
-        pixelsPerMetre: 260,
+        height: 0.77,
+        tracking: 0.034,
+        pixelsPerMetre: 325,
       })
+      pickerelRoom(k)
       // Timber lining of the arch, the lantern over it and the yard walls.
-      for (const x of [l, r]) k.box(x + (x === l ? 0.09 : -0.09), 1.5, -0.12, 0.18, 3.15, 0.3, ink)
+      // The projecting arch is taller than the ceiling behind the fascia.
+      // Draw the soffit inside the existing jambs, leaving the way clear.
+      for (const x of [l, r])
+        k.box(x + (x === l ? 0.09 : -0.09), (head - 0.25) / 2, -0.12, 0.18, head - 0.25, 0.3, ink)
+      k.box(mid, (head + 3.07) / 2, -0.296, r - l, head - 3.07, 0.158, ink)
+      k.box(mid, 3.591, -0.18, r - l - 0.244, 0.141, 0.127, 'weatheredOak:#3b3531')
       for (let i = 1; i < arch.length; i++) {
         const [a, b] = [arch[i - 1], arch[i]]
         k.box(
@@ -157,7 +176,7 @@ const model: BuildingDetail = {
       k.rod(9.75, 3.8, 0.02, 9.75, 4.34, 0.58, 0.014, ink, 6)
       k.cyl(9.75, 4.6, 0.66, 0.15, 0.09, 0.36, 'glass:#8f9a94', 6)
       k.cyl(9.75, 4.86, 0.66, 0.03, 0.18, 0.16, ink, 6)
-      sign(k, 6.9, 5.5)
+      sign(k, 7.122, 5.647)
       const deep = F.local(p[0])[1]
       paveWay(k, l, r, 5.3, 'flags:#c9c3b7', 0.5)
       along(k, [l, 0], [l, -5.45], (run) => plate(k, rect(0, base, run, 3.15), [], wall))

@@ -35,6 +35,13 @@ function offset(points: [number, number][], x: number, z: number) {
   )
 }
 
+// Retain the number-only rule elsewhere. These are the two ranges
+// whose shop names have photographic and operator evidence.
+const fascias = new Map([
+  [corner.id, ['FOOTBALL FINERY', 'UNIVERSITY GROCERS & NEWSAGENTS']],
+  [houses.id, ['BOWNS', 'BOWNS BIS', 'WHAT THE FLEUR', 'TEA APOTHECARY', 'IL BARBIERE', 'SAVE THE CHILDREN']],
+])
+
 test('Each Magdalene model draws sound solids in both scopes and has a public view', () => {
   for (const [model, budget] of models) {
     const [x, z] = model.view
@@ -56,7 +63,8 @@ test('Each Magdalene model draws sound solids in both scopes and has a public vi
         return tri(...args)
       }
       k.sign = (_x, _y, _z, _w, _h, text) => {
-        assert.match(text, /^\d\d[AaBb]?$/, 'Fascias carry street numbers only')
+        if (!fascias.get(model.id)?.includes(text))
+          assert.match(text, /^\d\d[AaBb]?$/, model.id + ' has an unrecorded fascia')
       }
       assert.equal(model.mass!(k, site(model)), true)
       assert.ok(triangles > 100 && triangles < budget, `${model.id} ${triangles}`)

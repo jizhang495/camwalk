@@ -4,12 +4,39 @@
       "name": "26–28A Magdalene Street",
       "address": "26–28A Magdalene Street, Cambridge",
       "source": "https://commons.wikimedia.org/wiki/File:27-28_Magdalene_Street,_Cambridge.jpg",
-      "windows": "Photographed on 14 August 2022. Ochre render over two green shopfronts, three first-floor sashes and three white dormers in a tiled mansard. https://historicengland.org.uk/listing/the-list/list-entry/1101458"
+      "windows": "Photographed on 14 August 2022. Ochre render over two green shopfronts, three first-floor sashes and three white dormers in a tiled mansard. https://historicengland.org.uk/listing/the-list/list-entry/1101458 At right the shared fascia reads UNIVERSITY GROCERS & NEWSAGENTS. The coloured cartons, white window panels, flag and stepped glazing remain useful evidence. At left the former leather shop has changed use."
     }
   ],
   "issues": [
     "The rear wall, the flank to Cross Keys Yard and their openings are estimates. The hanging sign for the yard is left out.",
-    "Tenants were last evidenced in August 2022. Fascias show street numbers only.",
+    "Football Finery records a December 2024 opening at No. 28. https://www.footballfinery.co.uk/pages/about-us The undated operator views show the white fascia, green door, lettering, colourful shirt displays, miniature borders and rails. https://www.footballfinery.co.uk/pages/visit-us-in-store Designs are simplified and stock changes.",
+    "No. 26–27 follows the visible numbers, the October 2026 map survey and a local directory. https://www.cambridge.co.uk/listings/1986/ The food register lists the grocer at No. 29 in May 2024, conflicting with the photographed businesses. https://ratings.food.gov.uk/business/1712193/university-grocers-and-newsagent-cambridge",
+    "Keep the three dormers, upper sashes, cream mullions and the lower stepped case at No. 27. The fittings, stock, depth and proportions behind the two closed doors are estimates.",
     "The kerb bollards are seen in street views from 2016 to 2024. Their spacing is an estimate. https://www.geograph.org.uk/photo/5223151 https://www.geograph.org.uk/photo/7797455"
-  ]
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:27-28_Magdalene_Street,_Cambridge.jpg",
+      "photographer": "Smb1001",
+      "date": "2022-08-14",
+      "description": "Green joinery, stepped lights, stock and the name of University Grocers & Newsagents. The tenant next door has since changed."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7906691",
+      "photographer": "N Chadwick",
+      "date": "2023-07-28",
+      "description": "The pale University Grocers fascia survives, with low stepped windows and a deep central threshold."
+    },
+    {
+      "url": "https://cdn.shopify.com/s/files/1/0681/3076/7126/files/cambridge-shop-front.png?v=1772809282",
+      "description": "Football Finery. White fascia, glazed green door, shirts and miniature sticker border."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "lastVerified": "2027-01-01"
 }

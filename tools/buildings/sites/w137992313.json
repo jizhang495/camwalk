@@ -3,10 +3,33 @@
     {
       "name": "The Pickerel Inn",
       "source": "https://www.geograph.org.uk/photo/7906682",
-      "windows": "N Chadwick’s view of 28 July 2023 shows off-white painted brick with dark joinery. Jo and Steve Turner’s view of 9 July 2016 shows the rows of small sashes, the lettered board, the carriage arch, the lantern and the scrolled sign bracket. https://www.geograph.org.uk/photo/6822109"
+      "windows": "N Chadwick’s view of 28 July 2023 shows off-white painted brick with dark joinery. Jo and Steve Turner’s view of 9 July 2016 shows the rows of small sashes, the lettered board, the carriage arch, the lantern and the scrolled sign bracket. https://www.geograph.org.uk/photo/6822109 Capturing Cambridge’s frontage dated 3 January 2018 in the image data separates the small passage gate, glazed entrance, two pairs of window lights and wide open carriageway. Its street number and lettering remain useful despite a later repaint. https://capturingcambridge.org/centre/magdalene-street/30-magdalene-street-pickerel-inn/"
     }
   ],
   "issues": [
-    "The second window from the left on the top floor is hidden by the sign in the photograph and is inferred from the row below. The picture on the hanging sign is simplified. The yard side and the chimney stacks are estimates. Eaves and ridge follow the 2022 lidar surface."
-  ]
+    "The 2018 photo resolves all four upper sashes. Keep the 2023 dark joinery, off-white brick, pictorial sign and scrolled bracket. The yard side, stacks and lettering colours are estimates. Eaves and ridge follow the 2022 lidar surface.",
+    "The pub reopened after refurbishment in autumn 2026. The current gallery shows the dark timber bar, brass, coloured stools, timber beams and green and red rooms. https://www.greeneking.co.uk/pubs/cambridgeshire/pickerel-inn The bar is to the right according to the descriptions at Pubs Galore. https://www.pubsgalore.co.uk/pubs/2664/ Counter length, seating positions and depth behind the glass are inferred.",
+    "Application 26/02589/ADV includes the projecting sign, lettering and lanterns. The exact installed lettering and lights remain uncertain. https://planindex.co.uk/planning-applications/cambridge/26-02589-adv",
+    "The pub and small side door stay shut. The taller face of the main arch leaves its original route and ceiling clear."
+  ],
+  "references": [
+    {
+      "url": "https://cms.capturingcambridge.org/wp-content/uploads/2018/01/Magdalene30-1024x768.jpg",
+      "date": "2018-01-03",
+      "description": "Capturing Cambridge. Four upper sashes, two doors and a tall arched carriage entry."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7906682",
+      "photographer": "N Chadwick",
+      "date": "2023-07-28",
+      "description": "No. 30 seen from the bridge. Cream brick and black trim retained in place of the dated finish."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "lastVerified": "2027-01-01"
 }

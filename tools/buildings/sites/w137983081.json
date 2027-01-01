@@ -4,25 +4,25 @@
       "name": "25–25A Magdalene Street",
       "address": "25–25A Magdalene Street, Cambridge",
       "source": "https://commons.wikimedia.org/wiki/File:25_Magdalene_Street,_Cambridge.jpg",
-      "windows": "Photographed on 14 August 2022. Double-jettied timber front with two canted bays, two sashes above, a pair of boarded carriageway doors and one central shop door."
+      "windows": "Photographed on 14 August 2022. Double-jettied timber front with two canted bays, two sashes above, a pair of boarded carriageway doors and one central shop door. The Bowns operator shows pale walls, exposed beams, pale bench seating, slim rails and wall mirrors. https://www.bownscambridge.com/"
     },
     {
       "name": "24 Magdalene Street",
       "address": "24 Magdalene Street, Cambridge",
       "source": "https://commons.wikimedia.org/wiki/File:24_Magdalene_Street,_Cambridge.jpg",
-      "windows": "Photographed on 14 August 2022. Yellow painted brick, three storeys behind a parapet, two sashes on each upper floor. https://historicengland.org.uk/listing/the-list/list-entry/1347908"
+      "windows": "Photographed on 14 August 2022. Yellow painted brick, three storeys behind a parapet, two sashes on each upper floor. https://historicengland.org.uk/listing/the-list/list-entry/1347908 The Bowns Bis fascia is also visible in the RGL 2026 photograph. https://capturingcambridge.org/centre/magdalene-street/24-magdalene-street/ Both shops remain on the operator’s site. https://www.bownscambridge.com/pages/about"
     },
     {
       "name": "23 Magdalene Street",
       "address": "23 Magdalene Street, Cambridge",
       "source": "https://commons.wikimedia.org/wiki/File:23_Magdalene_Street,_Cambridge.jpg",
-      "windows": "Photographed on 14 August 2022. Pink render under one front gable with red joinery, a wide first-floor casement and a five-light attic casement. https://historicengland.org.uk/listing/the-list/list-entry/1126159"
+      "windows": "Photographed on 14 August 2022. Pink render under one front gable with red joinery, a wide first-floor casement and a five-light attic casement. https://historicengland.org.uk/listing/the-list/list-entry/1126159 What the Fleur’s shop photos show the red door, hanging pots and bouquets in metal buckets, with tiers of boxes on the pavement. https://www.whatthefleur.co.uk/about"
     },
     {
       "name": "21–22 Magdalene Street",
       "address": "21–22 Magdalene Street, Cambridge",
       "source": "https://commons.wikimedia.org/wiki/File:21-22_Magdalene_Street,_Cambridge.jpg",
-      "windows": "Photographed on 14 August 2022. Long tiled roof, pale render, blue joinery and one blocked window. https://historicengland.org.uk/listing/the-list/list-entry/1331874"
+      "windows": "Photographed on 14 August 2022. Long tiled roof, pale render, blue joinery and one blocked window. https://historicengland.org.uk/listing/the-list/list-entry/1331874 The older cycle display at No. 22A is superseded by Tea Apothecary, which opened its shop in 2024. https://tea-apothecary.co.uk/ The present shop views show two low three-light windows, tea tins and illuminated shelving. https://tea-apothecary.co.uk/pages/about-us"
     },
     {
       "name": "Benson Court timber range",
@@ -35,7 +35,50 @@
     "The mapped street line is one to two metres behind the real one. The jetties and bays lean over the pavement above head height, with no collision of their own.",
     "Plot widths, eaves and ridge heights are estimated from the plan and photographs. LiDAR gives a single average of 6.8 m and 10.1 m for the five houses.",
     "The yard sides of the street houses, their doors and windows, the chimney positions and the south-west gable of the timber range are estimates.",
-    "Tenants were last evidenced in August 2022. Fascias show street numbers only, and the window displays are generic.",
+    "At No. 22 the operator confirms the Il Barbiere lettering and striped barber’s pole. https://www.histonbarbers.uk/ Save the Children confirms the shop at No. 21. https://www.savethechildren.org.uk/shop/community-charity-shops/cambridge",
+    "Keep the distinct timber bays, upper windows, roofs, old boarded doors and private Benson Court range. The depth and furnishings of the shop rooms are estimates from shopfront and interior photographs. Stock rotates and all doors remain closed.",
+    "The flowers, boxes and shallow street display at No. 23 are estimates. Both tables leave the door and mapped footway clear.",
     "The kerb bollards are seen in street views from 2016 to 2024. Their spacing is an estimate. The paving between the houses and the mapped footway is an estimate too. https://www.geograph.org.uk/photo/5223151 https://www.geograph.org.uk/photo/7797455"
-  ]
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:21-22_Magdalene_Street,_Cambridge.jpg",
+      "date": "2022-08-14",
+      "photographer": "Smb1001",
+      "description": "Nos 21–22. Blue frames, street numbers and pale shop signs. The tenant at No. 22A has since changed."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:23_Magdalene_Street,_Cambridge.jpg",
+      "date": "2022-08-14",
+      "photographer": "Smb1001",
+      "description": "No. 23. Jettied gable, red timber and wide right-hand window."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:24_Magdalene_Street,_Cambridge.jpg",
+      "date": "2022-08-14",
+      "photographer": "Smb1001",
+      "description": "No. 24. Two dress displays and the iron bracket below the sashes."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:25_Magdalene_Street,_Cambridge.jpg",
+      "date": "2022-08-14",
+      "photographer": "Smb1001",
+      "description": "No. 25. Old timber gate and two projecting upper windows."
+    },
+    {
+      "url": "https://tea-apothecary.co.uk/cdn/shop/files/IMG_1649.jpg?v=1743168847&width=1000",
+      "description": "Tea Apothecary at No. 22A. Lowered sills, glazed doors and tea displays."
+    },
+    {
+      "url": "https://images.squarespace-cdn.com/content/v1/64d93342691d7c340f0eac99/5f4bd179-3f18-471d-8153-103e53c1f592/shop+7.jpeg?format=750w",
+      "description": "What the Fleur. Display boxes on shallow tables and potted flowers at the sill."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "lastVerified": "2027-01-01"
 }

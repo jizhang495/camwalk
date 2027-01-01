@@ -2,6 +2,7 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { pitch, plate, type Point } from '../regional/magdaleneRiver'
 import { fascia, forecourt, framedSash, pipe, shopWindow, stack, streetDoor } from '../regional/magdaleneStreet'
+import { audioVisual } from '../regional/magdaleneDisplays'
 import { along } from '../regional/wallFrame'
 import type { BuildingDetail } from './types'
 
@@ -27,6 +28,7 @@ const rect = (l: number, b: number, r: number, t: number): Vec2[] => [
 const model: BuildingDetail = {
   id: 'w137983082',
   name: '29 Magdalene Street',
+  aliases: ['Audio Visual Consultancy'],
   view: [-89.9, -676.55, -96.4, -670.3, 3],
   wall: pink,
   roof: slate,
@@ -52,9 +54,9 @@ const model: BuildingDetail = {
         [10.85, w],
       ]
       for (const [l, r] of parts) plate(k, rect(l, base, r, jetty), [], painted)
-      for (const [l, r, cols, seed] of [
-        [0.35, 5, 8, 31],
-        [6.55, 9.62, 6, 47],
+      for (const [l, r, cols] of [
+        [0.35, 5, 9],
+        [6.55, 9.62, 5],
       ])
         shopWindow(k, {
           x: (l + r) / 2,
@@ -62,12 +64,12 @@ const model: BuildingDetail = {
           sill: 0.62,
           top: 2.38,
           cols,
-          bars: [0.97, 1.32, 1.68, 2.03],
+          bars: l < 1 ? [1.04, 1.49, 1.95, 2.198] : [2.17],
           foot: 0,
           riser: painted,
           ledge: red,
-          stock: 'shelves',
-          seed,
+          stock: 'clear',
+          seed: 0,
         })
       for (const [l, r] of [
         [0.3, 5.05],
@@ -76,10 +78,12 @@ const model: BuildingDetail = {
         k.box((l + r) / 2, 2.44, 0.03, r - l, 0.1, 0.12, red)
         for (const x of [l, r]) k.box(x, 1.5, 0.03, 0.12, 1.85, 0.12, red)
       }
-      streetDoor(k, { x: 5.68, w: 1.28, foot: 0, top: 2.42, paint: red, leaves: 2, glass: 0.85 })
+      streetDoor(k, { x: 5.68, w: 1.28, foot: 0, top: 2.42, paint: red, leaves: 2, glass: 0.85, clear: true })
+      for (const x of [5.36, 6]) for (const y of [1.23, 1.64]) k.box(x, y, -0.095, 0.46, 0.036, 0.041, red)
       streetDoor(k, { x: 10.41, w: 0.86, foot: 0, top: 2.42, paint: red })
       k.box(w / 2, 2.52, 0.02, w, 0.1, 0.1, red)
       k.at(0, 0, jut - 0.05, 0, () => fascia(k, 0.02, w - 0.02, 2.54, 2.9, '#efece4', [[0.4, '29']]))
+      audioVisual(k)
       // First floor, standing out over the shop.
       k.at(0, 0, jut, 0, () => {
         plate(k, rect(0, jetty, w, eaves + 0.05), [], pink)
