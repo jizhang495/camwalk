@@ -25,6 +25,7 @@ import { grantaApproach, landingRoute } from './landingRoute'
 import { servicePinLevel } from './servicePin'
 import { coreJunctions, parsonsGate, parsonsPassage } from './coreJunctions'
 import {
+  chisholmCut,
   cityStops,
   dockPoint,
   millQuay,
@@ -1039,6 +1040,8 @@ function grid() {
         ((riversideWalk(f) || f.id === 'w1421108252' || f.id === 'w3992997') && 'centreline')
     )
   }
+  // Join the two trail ramps beneath the road deck at ground level.
+  stroke([chisholmCut.north, chisholmCut.south], 1.8, false, true)
   for (const f of streetAxes)
     stroke(
       f.points,
