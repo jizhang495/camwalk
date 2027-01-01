@@ -3,6 +3,7 @@ import type { Vec2 } from '../../../geo'
 import { region } from '../../../geo/region'
 import { absolute, rigid, terrain, type Kit } from '../../kit'
 import { clump, foliage, leafyShrub } from '../../plants'
+import { bendWarning } from '../bendWarning'
 import { buswayBarrier } from '../buswayBarrier'
 import { dim } from '../homeFinish'
 import { roundel } from '../madingleyFurniture'
@@ -146,19 +147,7 @@ function warning(k: Kit, [x, z]: Vec2) {
   rigid(k, k.ground(x, z), () =>
     k.at(x, 0, z, -0.53, () => {
       k.cyl(0, 1.11, 0, 0.037, 0.037, 2.48, 'metal:#939997', 8)
-      for (const [r, depth, finish] of [
-        [0.43, 0.04, 'enamel:#af2623'],
-        [0.309, 0.045, '#f1f0e8'],
-      ] as const)
-        k.tri([-0.866 * r, 2.12 - r / 2, depth], [0.866 * r, 2.12 - r / 2, depth], [0, 2.12 + r, depth], finish)
-      const line: Vec2[] = [
-        [-0.06, 1.997],
-        [-0.06, 2.055],
-        [0.061, 2.132],
-        [-0.021, 2.206],
-        [-0.021, 2.256],
-      ]
-      for (let i = 1; i < line.length; i++) k.rod(...line[i - 1], 0.051, ...line[i], 0.051, 0.018, '#1d2021', 5)
+      bendWarning(k, 2.12)
     })
   )
 }

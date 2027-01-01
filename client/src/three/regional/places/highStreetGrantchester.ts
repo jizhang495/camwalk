@@ -1,18 +1,26 @@
-import type { Kit } from '../../kit'
-import { foliage, leafyShrub } from '../../plants'
+import type { Vec2 } from '../../../geo'
+import { absolute, type Kit } from '../../kit'
+import { clump, foliage, leafyShrub } from '../../plants'
 import { panel } from '../../blocks/botolphMasonry'
+import { bendWarning } from '../bendWarning'
 import { onGround } from '../brickWalls'
 import { clippedHedge } from '../clippedHedge'
+import { serviceWire, timberPole } from '../kerbPosts'
+import { backPavement } from '../pavementBacks'
 import type { Place } from '../placePainters'
 import { along, alongParts, gardenWall, gravelUV, pave, shrub } from '../placeParts'
+import { beside } from '../ruralParts'
 import { bench } from '../wychfieldParts'
 import {
   at,
   brick,
+  cabinet,
   east,
   gate,
+  greenHedge,
   low,
   mail,
+  pole,
   privet,
   rail,
   row,
@@ -20,6 +28,7 @@ import {
   screen,
   seat,
   seatYaw,
+  warning,
   west,
   wicket,
   yaw,
@@ -58,6 +67,117 @@ function letterBox(k: Kit) {
   k.box(0, 1.101, 0.252, 0.166, 0.277, 0.036, '#7d2223')
   panel(k, 0, 1.101, 0.273, 0.133, 0.24, '#d8d0bb')
   for (let j = 0; j < 5; j++) panel(k, 0, 1.171 - 0.024 * j, 0.276, 0.094, 0.008, '#78614f')
+}
+
+// Green metal housing with a projecting lid, plinth and a recessed
+// end panel. Its narrow end catches the sunlight in Geograph 7077248.
+function streetCabinet(k: Kit) {
+  const paint = 'enamel:#596447'
+  k.box(0, 0.041, 0, 0.859, 0.168, 0.461, 'castConcrete:#948c7a')
+  k.box(0, 0.808, 0, 0.831, 1.372, 0.422, paint)
+  k.box(0, 1.506, 0, 0.871, 0.05, 0.463, 'enamel:#777f5d')
+  for (const side of [-1, 1]) {
+    k.box(side * 0.419, 0.824, 0, 0.016, 1.271, 0.332, '#343c2d')
+    k.box(side * 0.429, 0.826, 0, 0.014, 1.232, 0.298, paint)
+    k.box(side * 0.204, 0.813, 0.215, 0.396, 1.29, 0.02, 'enamel:#636e50')
+    k.box(side * 0.056, 0.91, 0.23, 0.021, 0.131, 0.018, '#292e29')
+  }
+  k.box(0.181, 1.124, 0.228, 0.237, 0.13, 0.01, '#d0c9aa')
+}
+
+// The reverse angle (Geograph 5716423) shows the double bend and
+// supplementary plate. The three fastening rails face the distillery view.
+function approachSign(k: Kit) {
+  const zinc = 'metal:#969890'
+  k.cyl(0, 1.054, -0.037, 0.035, 0.035, 2.304, zinc, 8)
+  k.box(0, 1.638, 0.02, 0.858, 1.272, 0.029, 'enamel:#b4b5a5')
+  for (const y of [1.104, 1.568, 2.166]) {
+    k.box(0, y, -0.006, 0.739, 0.032, 0.032, zinc)
+    k.box(0, y, -0.055, 0.097, 0.048, 0.055, 'metal:#666a60')
+  }
+  bendWarning(k, 1.819)
+  k.box(0, 1.295, 0.041, 0.72, 0.476, 0.01, '#303332')
+  k.box(0, 1.295, 0.051, 0.67, 0.426, 0.012, '#e3e1d4')
+  // The small fraction on the distance plate is indistinct.
+  k.sign(0, 1.382, 0.062, 0.332, 0.174, 'For', 'transparent', '#282b26', 0, { border: false, weight: 700 })
+  k.sign(0.071, 1.196, 0.062, 0.367, 0.17, 'mile', 'transparent', '#282b26', 0, { border: false, weight: 700 })
+  for (const y of [1.164, 1.225]) k.box(-0.196, y, 0.062, 0.073, 0.031, 0.009, '#45463e')
+}
+
+function villageGreen(k: Kit) {
+  // Follow the back of the sloping verge to the level of the green.
+  // The wedge widens from the postbox to the tree outside No. 21.
+  backPavement(k, 'w48654407', 10, 1, [-1579.31, -1558.34], [2.94, 9.54])
+  // The worn track skirts the inside of the bend, then joins the row
+  // at the first gate. It has no kerb and stays below the walking step.
+  const hedgeEdge: Vec2[] = [
+    [-1579.89, 2642.33],
+    [-1578.28, 2643.04],
+    [-1577.08, 2644.14],
+    [-1574.64, 2645.01],
+    [-1572.16, 2645.78],
+    [-1569.28, 2646.97],
+    [-1566.09, 2648.13],
+    [-1562.83, 2649.17],
+    [-1559.43, 2650.26],
+    [-1556.49, 2651.02],
+    [-1555.78, 2651.51],
+    row(-0.77, 8.517),
+  ]
+  const grassEdge: Vec2[] = [
+    row(-1.117, 9.233),
+    [-1556.54, 2652.09],
+    [-1559.61, 2650.98],
+    [-1561.27, 2650.39],
+    [-1562.94, 2649.89],
+    [-1566.45, 2648.8],
+    [-1568.24, 2648.12],
+    [-1569.67, 2647.61],
+    [-1572.46, 2646.46],
+    [-1575.09, 2645.71],
+    [-1577.23, 2645.07],
+    [-1578.49, 2643.78],
+    [-1579.15, 2643.53],
+    [-1580.47, 2643.47],
+  ]
+  pave(k, [...hedgeEdge, ...grassEdge], 0.016, 'aggregate:#977c5d', gravelUV)
+  clippedHedge(k, greenHedge, 0.853, 0.688, '#8c8c41')
+  // Irregular regrowth at the shoulders and short tufts on both
+  // margins of the trodden strip. Leave the middle and gate open.
+  for (let i = 0; i < 40; i++) {
+    const x = -1574.8 + i * 0.412
+    const z = 2644.34 + (x + 1574.8) * 0.332
+    if (i % 3 === 0)
+      planting(
+        k,
+        [x, z + 0.175],
+        0.59 + 0.11 * Math.cos(i),
+        0.882 + 0.1 * Math.sin(i),
+        i % 2 ? '#87913e' : '#737e37'
+      )
+    const edge = beside(i % 2 ? grassEdge : hedgeEdge, 3.8 + i * 0.46, -0.107 + 0.114 * Math.sin(i * 1.677))
+    onGround(k, [edge.x, edge.z], 0, () =>
+      clump(k, [0, -0.039, 0], 0.148 + 0.046 * Math.cos(i), 0.327, i % 3 ? '#83924b' : '#aaa460', {
+        seed: i,
+        cards: 6,
+      })
+    )
+  }
+  planting(k, greenHedge[1], 0.903, 1.019, '#637831')
+  planting(k, greenHedge[3], 0.962, 1.173, '#819144')
+  planting(k, greenHedge[5], 1.131, 1.278, '#545f2c')
+  onGround(k, mail, yaw + Math.PI, () => letterBox(k))
+  onGround(k, seat, seatYaw, () => bench(k, 1.69, 'matte:#456644'))
+  onGround(k, cabinet, yaw + Math.PI, () => streetCabinet(k))
+  onGround(k, warning, -1.693, () => k.at(0, -0.1, 0, 0, () => approachSign(k)))
+  onGround(k, pole.at, yaw, () => timberPole(k, 2, pole.height))
+  // Drops fan out above the path. Estimate the attachments at the
+  // gutter corners of the two nearest buildings on the 2018 view.
+  absolute(k, () => {
+    const front = row(0.16, 0.04)
+    serviceWire(k, pole, front, k.ground(...front) + 4.9)
+    serviceWire(k, pole, [-1584.1, 2659.6], k.ground(-1584.1, 2659.6) + 5.16)
+  })
 }
 
 function* grounds(k: Kit) {
@@ -136,8 +256,7 @@ function* grounds(k: Kit) {
   ] as const)
     shrub(k, ...at(x, z), h, col)
   yield
-  onGround(k, mail, yaw + Math.PI, () => letterBox(k))
-  onGround(k, seat, seatYaw, () => bench(k, 1.69, 'matte:#456644'))
+  villageGreen(k)
 }
 
 function gardens(k: Kit) {

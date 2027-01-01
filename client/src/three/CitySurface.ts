@@ -1,4 +1,4 @@
-import { allTrees } from '../geo/trees'
+import { allTrees, trunkRadius } from '../geo/trees'
 import { xuFence } from '../geo/xuZhimo'
 import { parsonsGate, parsonsGateHeight } from '../geo/coreJunctions'
 import { anchorSteps, bankApron, bankOpening, bridgeSection, deckSteps, raised } from './bridgeProfile'
@@ -862,7 +862,7 @@ export function collisionTrimesh(fields?: TerrainField[]) {
   // narrow conduit head. Match the top stone in MarketStonework.
   barrier(...fountain, 0.44, 2.38, terrainHeight(...fountain))
   for (const { pos, r, h } of marketFurniture) barrier(...pos, r, h)
-  for (const t of allTrees) barrier(...t.point, 0.17, 3, terrainHeight(...t.point))
+  for (const t of allTrees) barrier(...t.point, trunkRadius(t.tags, 0.17), 3, terrainHeight(...t.point))
   for (const { pos, r, h } of sidneyFurniture) barrier(...pos, r, h)
   // The Silver Street piers, benches and cart already include the grade.
   for (const { pos, r, h, absolute } of streetObstacles) {

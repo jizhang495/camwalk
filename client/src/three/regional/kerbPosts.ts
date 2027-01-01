@@ -21,13 +21,13 @@ export function paintPosts(k: Kit, id: string, index: number) {
     if (post.way !== id || post.segment !== index) return
     const [x, z] = post.at
     rigid(k, k.ground(x, z), () =>
-      k.at(x, 0, z, post.yaw, () => (post.kind === 'pole' ? pole(k, i, post.height) : lamp(k, post)))
+      k.at(x, 0, z, post.yaw, () => (post.kind === 'pole' ? timberPole(k, i, post.height) : lamp(k, post)))
     )
     if (post.kind === 'pole') absolute(k, () => later(k, () => wires(k, post)))
   })
 }
 
-function pole(k: Kit, i: number, tall: number) {
+export function timberPole(k: Kit, i: number, tall: number) {
   const ring = ringHeight(tall)
   k.cyl(0, tall / 2 - 0.1, 0, 0.098, 0.14, tall + 0.2, timber[i % timber.length], 10)
   k.cyl(0, tall + 0.02, 0, 0.1, 0.105, 0.05, iron, 10)
@@ -85,12 +85,13 @@ function hung(k: Kit, a: V, b: V, thick: number) {
   for (let i = 0; i < pieces; i++) k.rod(...at(i), ...at(i + 1), thick, wire, 3)
 }
 
-const head = ({ at: [x, z], height }: KerbPost, [u, v]: Vec2): V => {
+type WireSupport = Pick<KerbPost, 'at' | 'height'>
+const head = ({ at: [x, z], height }: WireSupport, [u, v]: Vec2): V => {
   const d = Math.hypot(u - x, v - z)
   return [x + ((u - x) / d) * 0.24, terrainHeight(x, z) + ringHeight(height) + 0.05, z + ((v - z) / d) * 0.24]
 }
 /** A telephone drop from a pole to the nearest eaves. Both heights are absolute. */
-export function serviceWire(k: Kit, post: KerbPost, home: Vec2, height: number) {
+export function serviceWire(k: Kit, post: WireSupport, home: Vec2, height: number) {
   hung(k, head(post, home), [home[0], height, home[1]], 0.006)
 }
 function* wires(k: Kit, post: KerbPost) {

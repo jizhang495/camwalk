@@ -1,7 +1,7 @@
 import { bridgeSection } from '@camwalk/shared'
 import nodes from '../geo/fixtures.json'
 import type { Vec2 } from '../geo'
-import { allTrees } from '../geo/trees'
+import { allTrees, trunkRadius } from '../geo/trees'
 import { xuBenchObstacles, xuZhimoObstacles } from '../geo/xuZhimo'
 import { landmarkObstacles } from '../geo/landmarkSites'
 import { sidneyFurniture } from './SidneyPaving'
@@ -119,7 +119,7 @@ for (const node of nodes) {
     footprint.some(
       ({ pos: [a, b] }) =>
         !streetClear(a, b, r + 0.02) ||
-        allTrees.some((t) => overlaps(a, b, t.point, r + 0.27)) ||
+        allTrees.some((t) => overlaps(a, b, t.point, r + trunkRadius(t.tags, 0.27))) ||
         sidneyFurniture.some((o) => overlaps(a, b, o.pos, o.r + r + 0.17)) ||
         streetObstacles.some((o) => overlaps(a, b, o.pos, o.r + r))
     )
