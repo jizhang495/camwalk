@@ -45,5 +45,13 @@ export default {
     [2870.8, -1868.5, 24.9, 3.28, 'Populus'],
     [2873.7, -1869.3, 26.2, 3.54, 'Populus'],
     [2877.1, -1872.3, 25.8, 3.09, 'Populus'],
+    // Beyond the court, the west crown stands in w305740739 (F007).
+    // TL4560 first returns locate three peaks missed by the lower returns.
+    // Fit their spread and the estimated poplar height to both seasons.
+    // https://www.geograph.org.uk/photo/8052233 (John Sutton, 20 May 2025)
+    // https://www.geograph.org.uk/photo/8279205 (John Sutton, 26 March 2026)
+    [2816.94, -1909.25, 25.3, 11.58],
+    [2828, -1910.92, 36.8, 6.62, 'Populus'],
+    [2833.91, -1907.74, 26.16, 13.25],
   ],
 } satisfies PlacePlan
