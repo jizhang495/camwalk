@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "57 Green End Road",
+      "address": "57 Green End Road, Cambridge CB4 1RU",
+      "source": "https://www.rightmove.co.uk/house-prices/details/51bf8ac6-21b9-44d3-abab-73274cd78f23",
+      "windows": "Part of a second glazed entrance and low white wall lies just left of No. 55 under the same red tiled roof."
+    }
+  ],
+  "issues": [
+    "Only the edge of this home is visible in a listing from 2007. The low roof follows the Environment Agency surface. The projecting end, current opening sizes, finishes and front garden are estimates. The photograph is undated."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

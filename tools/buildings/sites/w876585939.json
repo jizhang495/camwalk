@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "28 Green End Road",
+      "address": "28 Green End Road, Cambridge CB4 1RY",
+      "source": "https://www.rightmove.co.uk/house-prices/details/4e68e05b-7be1-48cf-9877-c49518adc858",
+      "windows": "Three broad lights and two canted returns fill each level of the bay. Buff brick below and a pale rendered apron between give way to dark concrete tiles above. The low wall alongside the gravel drive is also buff brick."
+    }
+  ],
+  "issues": [
+    "The 2025 listing shows no entrance beside the bay. The side door is an estimate. The first game view had two front entrances, flat walls and separate stacks. It now has a bay on each side of one shared chimney. The hatchback represents the parked car in the undated photograph."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

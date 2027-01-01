@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "48 Green End Road",
+      "address": "48 Green End Road, Cambridge CB4 1RY",
+      "source": "https://www.rightmove.co.uk/house-prices/details/a325874b-61d5-4156-98ac-82e6097eb951",
+      "windows": "The second upper bay and a short run of red brick extend beyond the hedge in the photograph of No. 46. A single hip and chimney span the two homes."
+    }
+  ],
+  "issues": [
+    "The visible section supports a matching two-storey bay. A mirrored door, ground-floor details and paving are inferred. The photo in the 2019 listing is undated."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

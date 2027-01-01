@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "34 Green End Road",
+      "address": "34 Green End Road, Cambridge CB4 1RY",
+      "source": "https://www.openstreetmap.org/way/876585938",
+      "windows": "A higher return to the right of the common front opening and a broad ridge behind it agree with the paired footprint of No. 32."
+    }
+  ],
+  "issues": [
+    "The corner at the drive towards No. 36 appears in the walking view. The Environment Agency surface guides the two roof levels. No direct photograph confirms the doors or colour of the joinery. The reference shows the nearby No. 28 pair. https://www.rightmove.co.uk/house-prices/details/4e68e05b-7be1-48cf-9877-c49518adc858"
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

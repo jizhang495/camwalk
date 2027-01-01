@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "32 Green End Road",
+      "address": "32 Green End Road, Cambridge CB4 1RY",
+      "source": "https://www.openstreetmap.org/way/131219861",
+      "windows": "On the next plot beyond No. 30 a deeper roof rises behind two projecting upper storeys. The Environment Agency 1 m surface gives the main ridge across both sides."
+    }
+  ],
+  "issues": [
+    "The first walking view showed a flat front at this end of the pair. The depth of the projection and recessed doorway are estimates. No direct image of No. 32 was found. The No. 28 listing is used solely for local materials. https://www.rightmove.co.uk/house-prices/details/4e68e05b-7be1-48cf-9877-c49518adc858"
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

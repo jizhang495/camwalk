@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "42 Green End Road",
+      "address": "42 Green End Road, Cambridge CB4 1RY",
+      "source": "https://www.openstreetmap.org/way/131219896",
+      "windows": "The Environment Agency 1 m survey shows the same roof level continuing from No. 44 across this plot beside 40B. The small side gap remains open."
+    }
+  ],
+  "issues": [
+    "The reference at No. 46 shows only the other end at No. 44. The front bay, porch and wall colour here use that nearby evidence. The studio approach and access along the side wall are separate. https://www.rightmove.co.uk/house-prices/details/a325874b-61d5-4156-98ac-82e6097eb951"
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

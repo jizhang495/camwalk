@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "35 Green End Road",
+      "address": "35 Green End Road, Cambridge CB4 1RU",
+      "source": "https://www.rightmove.co.uk/house-prices/details/5bdd284e-794b-4d3e-8ffd-deb5daf6e87c",
+      "windows": "A narrow blue entrance under a shallow canopy sits between the paired sashes and the next section of hedge. The pale brick and dark tiled roof continue to No. 33."
+    }
+  ],
+  "issues": [
+    "The 2021 listing at No. 37 and later listing of 37a show this part of the row together. The precise allotment of doors to the flats is uncertain. The model places the visible door near the mapped party line and keeps the infill solid. No private access is opened. https://www.rightmove.co.uk/house-prices/details/2ef5fe2b-cac6-48e4-94a2-63e750fa327e"
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

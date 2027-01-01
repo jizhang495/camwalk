@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "30 Green End Road",
+      "address": "30 Green End Road, Cambridge CB4 1RY",
+      "source": "https://www.rightmove.co.uk/house-prices/details/4e68e05b-7be1-48cf-9877-c49518adc858",
+      "windows": "The right-hand bay at No. 30 carries red hanging tiles between the two white transomed windows. It shares the buff brick, hipped roof and chimney of No. 28."
+    }
+  ],
+  "issues": [
+    "The 2025 sale photograph of No. 28 shows the upper part of the adjacent frontage. The drive, sill and door position on the return are estimates. No connection through the party wall is open."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

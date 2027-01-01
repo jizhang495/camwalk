@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "47 Green End Road",
+      "address": "47 Green End Road, Cambridge CB4 1RU",
+      "source": "https://www.openstreetmap.org/way/876585771",
+      "windows": "The second plot shares its roof and a stack with No. 45. The central ridge sits just under eight metres above the ground in the Environment Agency survey."
+    }
+  ],
+  "issues": [
+    "Window and door positions and the light render are estimates. No direct photograph of this house was located. The linked terrace guides the scale of openings only. https://www.rightmove.co.uk/house-prices/details/5bdd284e-794b-4d3e-8ffd-deb5daf6e87c"
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

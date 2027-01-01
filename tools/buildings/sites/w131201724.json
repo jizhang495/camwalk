@@ -1,0 +1,19 @@
+{
+  "frontages": [
+    {
+      "name": "43 Green End Road",
+      "address": "43 Green End Road, Cambridge CB4 1RU",
+      "source": "https://www.openstreetmap.org/way/131201724",
+      "windows": "This end closes the long shallow row under one roof with Nos. 33 to 41. The Environment Agency surface and mapped end wall guide the final hip and chimney."
+    }
+  ],
+  "issues": [
+    "The No. 37 sale photo stops short of this frontage. Sash spacing, garden treatment and door position are inferred from the row. The private return has not been checked against a photograph. https://www.rightmove.co.uk/house-prices/details/5bdd284e-794b-4d3e-8ffd-deb5daf6e87c"
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}
