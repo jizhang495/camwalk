@@ -20,6 +20,16 @@
       "name": "42 Tavistock Road, Cambridge application 25/03779/CLUED",
       "source": "https://plota.co.uk/application/d7d1xava",
       "windows": "The certificate granted on 21 November 2025 records an existing single-storey rear extension. Its position agrees with a lower strip of roof in the 2022 composite."
+    },
+    {
+      "name": "42 Tavistock Road, Bidwells CAM250243 floor plan",
+      "source": "https://homes.bidwells.co.uk/globalassets/reapit/cb4/tavistock-road-cambridge_cam250243/picture-no.-11.jpg",
+      "windows": "The plan shows a 3.29 by 3.11 m utility room beyond the kitchen with a side door and rear casement. The upper rooms have windows of different widths. The garage is marked 5.23 by 2.52 m internally, with a door on the garden side."
+    },
+    {
+      "name": "42 Tavistock Road, Bidwells CAM250243 garden",
+      "source": "https://homes.bidwells.co.uk/globalassets/reapit/cb4/tavistock-road-cambridge_cam250243/picture-no.-12.jpg?width=1600&height=900",
+      "windows": "A narrow fascia caps the brick garage. A short, high white window looks over the lawn alongside a timber door."
     }
   ],
   "assessment": {
@@ -29,7 +39,7 @@
     "priority": "ordinary"
   },
   "issues": [
-    "The Bidwells image is undated. The porch depth and dormer width are estimates. The rear extension and its openings still need modelling. The driveway and doorway remain private."
+    "The Bidwells photographs are undated. The utility roof pitch, window heads, garage position and porch depth are estimates. The mapped separation from No. 40 is too narrow for the shared vehicle drive. The adjusted end walls and two strips of concrete approximate the photographed approach. The house and garage remain private."
   ],
   "photoViews": [
     "ref-a15bae3fd9e27ff3#streets-bp-current/tavp42",

@@ -99,6 +99,8 @@ export default {
         ],
       ],
     },
+    // The floor plan and garden of No. 42 show the single-storey utility
+    // extension and detached brick garage, with their doors on the returns.
     // The pair at No. 44 faces the other arm. The 2026 listing for
     // No. 42 shows its stepped frontage and a pale shutter on No. 44.
     // https://www.rightmove.co.uk/house-prices/details/decc614f-0d23-4f00-9d20-e419b851c57e
@@ -110,6 +112,8 @@ export default {
       depth: 6.74,
       eaves: 3.86,
       rearEaves: 4.76,
+      floors: 2,
+      upperWindows: [],
       ridgeAt: 3.87,
       ridge: 7.17,
       overhang: 0.19,
@@ -139,21 +143,64 @@ export default {
           'w190443590',
           'L',
           {
+            // Leave space for the shared vehicle drive beside the gable.
+            stretch: [-0.7, 0.24],
             paint: '#ebeae2',
             glazing: 'plain',
             porch: 'none',
-            drive: 'side',
+            drive: 'none',
             paving: 'concrete',
-            walls: { left: { lower: [[0.44, 1.06, 2, 2.12, 1.02]], gable: [[0.402, 1.13, 2, 5.22, 1.05]] } },
+            walls: {
+              left: { lower: [[0.44, 1.06, 2, 2.12, 1.02]], gable: [[0.402, 1.13, 2, 5.22, 1.05]] },
+              rear: {
+                lower: [[0.751, 1.27, 2, 2.18, 1.22]],
+                upper: [
+                  [0.314, 2.16, 3, 4.59, 1.02],
+                  [0.764, 1.25, 2, 4.59, 1.02],
+                ],
+              },
+            },
             add: [
               {
-                at: [3.46, 7.16, -1.09, 0],
+                at: [3.18, 6.7, -1.09, 0],
                 wing: {
                   eaves: 2.79,
                   ridge: 3.85,
                   roof: 'lean',
                   wall: 'render:#e3dfd6',
                   walls: { front: { lower: [[0.51, 2.27, 3, 2.2, 1.29]] } },
+                },
+              },
+              {
+                at: [3.02, 6.65, 6.74, 10.12],
+                wing: {
+                  eaves: 2.58,
+                  ridge: 3.42,
+                  roof: 'lean',
+                  wall: brick,
+                  cover: tiles,
+                  trim: '#eeeade',
+                  walls: {
+                    rear: { lower: [[0.529, 1.56, 2, 2.15, 1.19]] },
+                    left: { door: 0.386 },
+                    right: {},
+                  },
+                },
+              },
+              {
+                at: [-2.89, 0, 13.38, 18.93],
+                wing: {
+                  eaves: 2.39,
+                  roof: 'flat',
+                  wall: brick,
+                  trim: '#d9d9d4',
+                  garage: true,
+                  paint: '#d6cdc1',
+                  walls: {
+                    right: { door: 0.8, lower: [[0.535, 1.13, 2, 2.08, 0.61]] },
+                    rear: { lower: [[0.505, 1.32, 2, 2.1, 0.71]] },
+                    left: {},
+                  },
                 },
               },
             ],
@@ -164,7 +211,8 @@ export default {
           'R',
           {
             edge: 4,
-            main: [0, 7.39],
+            stretch: [-0.24, 0],
+            main: [0, 7.15],
             side: { garage: true, eaves: 2.64, roof: 'flat', wall: brick, paint: '#dedbd4', trim: '#e8e8dc' },
             stack: 'left',
             stackIn: 0.38,
@@ -194,7 +242,20 @@ export default {
             patches: [[0.576, 2.04, 0.07, 2.79, 'plank:#70534a']],
             dormers: [[0.82, 3.33, 3, 5.02, 1.26]],
             dormerWall: 'plank:#786053',
-            walls: { right: { gable: [[0.64, 1.17, 2, 5.21, 1.02]] } },
+            walls: {
+              right: { gable: [[0.64, 1.17, 2, 5.21, 1.02]] },
+              // Mirror the two upper rooms of No. 42. The window widths here are estimates.
+              rear: {
+                lower: [
+                  [0.282, 1.64, 2, 2.12, 2],
+                  [0.715, 1.18, 2, 2.12, 1.17],
+                ],
+                upper: [
+                  [0.234, 1.25, 2, 4.59, 1.02],
+                  [0.685, 2.16, 3, 4.59, 1.02],
+                ],
+              },
+            },
           },
         ],
       ],
