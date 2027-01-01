@@ -24,12 +24,32 @@ test('Eddington has separate district, supermarket, hotel and community approach
   assert.deepEqual(resolveWaypoint('Hyatt Centric Cambridge'), hotel)
   assert.deepEqual(resolveWaypoint('Storey’s Field Community Centre'), centre)
   assert.ok(isCentre(...resolveWaypoint('Sainsburys')!.pos))
-  // Two smaller branches share a mapped name. The plain search picks the
-  // one on Mill Road and still lists the shop on Station Square after it.
-  const local = searchWaypoints('Sainsbury’s Local').map(({ name }) => name)
-  assert.deepEqual(local.slice(0, 2), ['Sainsbury’s Mill Road', 'Sainsbury’s Local · Station Square'])
-  assert.equal(resolveWaypoint('Sainsbury’s Local')!.name, local[0])
-  assert.equal(resolveWaypoint('Sainsburys Station Square')!.name, local[1])
+})
+
+test('Sainsbury’s Local defaults to Mill Road and lists each branch at its own approach', () => {
+  const local = searchWaypoints('Sainsbury’s Local')
+  assert.equal(local[0]?.name, 'Sainsbury’s Mill Road')
+  assert.deepEqual(resolveWaypoint('Sainsbury’s Local'), local[0])
+  assert.deepEqual(
+    resolveWaypoint('Sainsburys Trumpington Meadows'),
+    resolveWaypoint('Sainsburys Local, Kestrel Rise')
+  )
+  const positions = new Set<string>()
+  for (const [query, name] of [
+    ['Sainsburys Mill Road', 'Sainsbury’s Mill Road'],
+    ['Sainsburys Station Square', 'Sainsbury’s Local · Station Square'],
+    ['Sainsburys Local, Kestrel Rise', 'Sainsbury’s Local, Trumpington Meadows'],
+  ]) {
+    const branch = resolveWaypoint(query)
+    assert.ok(branch, query)
+    assert.equal(branch.name, name)
+    assert.deepEqual(
+      local.filter((p) => p.name === name),
+      [branch]
+    )
+    positions.add(branch.pos.join(','))
+  }
+  assert.equal(positions.size, 3)
 })
 
 test('Paving follows the re-entrant edges of the hall and joins across Eddington Avenue', () => {

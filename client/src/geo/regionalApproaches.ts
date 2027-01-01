@@ -23,7 +23,10 @@ export const regionalAddresses: Record<string, string> = {
   'The Orchard Tea Garden': '47 Mill Way, Grantchester',
   'Cambridge Distillery, Grantchester': '20 High Street, Grantchester',
   'The Meadow Lark': '22 Church Lane, Trumpington',
+  'Cooke Curtis & Co': '40 High Street, Trumpington',
+  'Bidwells Residential': '54 High Street, Trumpington',
   'Waitrose & Partners, Cambridge': '50 Hauxton Road, Trumpington',
+  'Cafe Trumpington': '77 Osprey Drive, Trumpington Meadows',
   'Kingsway Cambridge Lakes Golf Course': '19 Trumpington Road',
   'First Church of Christ, Scientist': '58 Panton Street',
   'Cambridge Central Mosque': '309–313 Mill Road',
@@ -39,15 +42,23 @@ export const regionalAddresses: Record<string, string> = {
   'Kings Head, Fen Ditton': '50 High Street, Fen Ditton',
   'Fen Ditton Village Hall': '3 Church Street, Fen Ditton',
   'Abbey Lounge': '530 Newmarket Road',
+  'RSPCA Clinic': '1 Pool Way, Whitehill Road',
   'The Warehouse Indoor Skatepark': '3 Coldham’s Lane',
   'The Green Dragon': '5 Water Street, Chesterton',
   "Chesterton Working Men's Club": '172 High Street, Chesterton',
   'Bite Street India': '180 High Street, Chesterton',
   'F J & F J Farrington': '2–4 Ferry Lane, Chesterton',
   'Langdon House': '20 Union Lane, Chesterton',
+  'Brown’s Field Community Centre': '31A Green End Road',
+  'R.I Studio': '40B Green End Road',
   'Trinity Centre': '24 Cambridge Science Park, Milton Road',
+  'Excelitas Noblelight': '161 Cambridge Science Park',
+  'OMED Health Cambridge Clinic': '162 Cambridge Science Park',
+  'Thomas Graham House': '290 Cambridge Science Park',
   'St Laurence’s Catholic Church': '91 Milton Road',
+  'Co-op Food, Milton Road': '129 Milton Road',
   'The Golden Hind': '355 Milton Road',
+  'Co-op, 414 Milton Road': '414 Milton Road',
   "Hickory's Smokehouse": '205 Milton Road',
   'Arbury Road Baptist Church': '20 Arbury Road',
   'Parish Church of the Good Shepherd': 'Mansel Way, Arbury',
@@ -58,6 +69,8 @@ export const regionalAddresses: Record<string, string> = {
   'Cambridge Pianoforte Centre': '10–12 Kings Hedges Road',
   'Hazelwood Stores': '1A Hazelwood Close',
   Budgens: '50 Arbury Court',
+  'Roger Needham Building': '7 J J Thomson Avenue',
+  'Nanoscience Centre': '11 J J Thomson Avenue',
   'William Gates Building': '15 J J Thomson Avenue',
   'Physics of Medicine': '19 J J Thomson Avenue',
 }
@@ -100,6 +113,10 @@ const regionAliases: Record<string, string[]> = {
   'West Hub': ['West Cambridge', 'West Cambridge Hub'],
   'Coton Countryside Reserve': ['Coton Reserve', 'Coton Countryside Reserve east'],
   'The Perse Sports Centre': ['Perse Sports Centre, Long Road', 'Perse swimming pool'],
+  // Wesley House moved to 24 Castle Street in August 2025. Keep searches
+  // for its former Jesus Lane buildings at the Gutteridge frontage.
+  'St Giles Court': ['Wesley House', 'Wesley House, St Giles Court'],
+  'Gutteridge Building': ['Former Wesley House, Jesus Lane'],
   Grantchester: ['Grantchester village', ...highStreetAliases('Grantchester')],
   Trumpington: ['Trumpington village', ...highStreetAliases('Trumpington')],
   // Fen Ditton High Street is already the full road name on w3702267.
@@ -112,6 +129,20 @@ const regionAliases: Record<string, string[]> = {
   'The Red Bull': ['Newnham Red Bull'],
   "St Mark's (Newnham Parish Church)": ['Newnham Church'],
   'The Green Dragon': ['Green Dragon, Chesterton'],
+  'Premier Inn Cambridge North (Girton)': ['Premier Inn Girton', 'Premier Inn Huntingdon Road'],
+  Crofters: ['Lammas Land kiosk'],
+  'Co-op Food, Milton Road': ['Co-op, 129 Milton Road'],
+  'Co-op, 414 Milton Road': ['Co-op Green End Road', 'Co-op Food, 414 Milton Road'],
+  'The Plough, Fen Ditton': ['Fen Ditton Plough'],
+  'Sainsbury’s Local, Trumpington Meadows': ['Sainsbury’s Trumpington Meadows', 'Trumpington Meadows Local'],
+  'Abbey Leisure Complex': ['Abbey swimming pool', 'Abbey Leisure Complex, Whitehill Road'],
+  'RSPCA Clinic': ['RSPCA Cambridge'],
+  'Helmore Building': ['ARU East Road', 'ARU Cambridge', 'Anglia Ruskin University, East Road'],
+  'Science Centre': ['ARU Science Centre', 'Anglia Ruskin University Science Centre'],
+  'University Eye Clinic': ['ARU Eye Clinic', 'Anglia Ruskin University Eye Clinic'],
+  'Thomas Graham House': ['Royal Society of Chemistry'],
+  'OMED Health Cambridge Clinic': ['OMED Health Clinic'],
+  'Owlstone Medical, 183 Cambridge Science Park': ['Owlstone Medical', '183 Cambridge Science Park'],
   'The Warehouse Indoor Skatepark': ['Cam Skate', 'Cam Skate Warehouse'],
   'Waitrose & Partners, Cambridge': ['Waitrose Trumpington', 'Trumpington Waitrose'],
   'The Golden Hind': ['Golden Hind, Milton Road', '355 Milton Road, Cambridge CB4 1SP'],
@@ -121,6 +152,8 @@ const regionAliases: Record<string, string[]> = {
   // Both shops share the public approach to w126246147.
   'Carlton Terrace': ['1 Carlton Terrace', '3–4 Carlton Terrace'],
   // The avenue is mapped with both JJ and J J on different sections.
+  'Roger Needham Building': ['7 JJ Thomson Avenue'],
+  'Nanoscience Centre': ['11 JJ Thomson Avenue'],
   'William Gates Building': ['15 JJ Thomson Avenue'],
   'Physics of Medicine': ['19 JJ Thomson Avenue'],
   // The laboratory moved here from the buildings south of it in 2025.
@@ -148,6 +181,11 @@ for (const block of regionalBlockViews) {
   const { name, pos, view, pitch } = block
   const prior = regionalStops.get(name)?.aliases ?? regionAliases[name] ?? []
   const aliases = new Set([...prior, ...block.aliases])
+  // Keep the unqualified company name at Owlstone’s headquarters, No. 183.
+  // The clinic has its own address and qualified company alias at No. 162.
+  if (block.id === 'w28875318') aliases.delete('Owlstone Medical Ltd')
+  // Excelitas acquired the Noblelight business in 2024.
+  if (block.id === 'w28875314') aliases.delete('Heraeus Noblelight Ltd')
   if (regionalAddresses[name]) aliases.add(regionalAddresses[name])
   regionalStops.set(name, {
     name,

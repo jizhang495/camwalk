@@ -108,3 +108,18 @@ test('Regional blocks keep one arrival per place without claiming a centre stree
   }
   assert.deepEqual(resolveWaypoint('Cambridge Station')?.pos, views.find((v) => v.id === 'w5639400')?.pos)
 })
+
+test('Wesley House searches follow the college to Castle Street and retain its Jesus Lane frontage', () => {
+  for (const [id, ...queries] of [
+    ['w127761108', 'Wesley House', 'Wesley House, St Giles Court', '24 Castle Street'],
+    ['w408942229', 'Wesley House Jesus Lane', 'Former Wesley House'],
+  ]) {
+    const site = views.find((v) => v.id === id)
+    assert.ok(site?.connected && !('partOf' in site), id)
+    for (const query of queries) {
+      const result = resolveWaypoint(query)
+      assert.equal(result?.name, site.name, query)
+      assert.deepEqual(result?.pos, site.pos, query)
+    }
+  }
+})
