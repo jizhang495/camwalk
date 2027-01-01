@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Church Lane cottages",
+      "address": "17–19 Church Lane, Trumpington",
+      "source": "https://trumpingtonlocalhistorygroup.org/streets_resource/Church_Lane.htm",
+      "windows": "Six paired casements above three wider three-light windows and three navy doors. Shallow brick arches and projecting sills mark the openings."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=26",
+      "description": "The October 2025 draft conservation area appraisal shows all three gault fronts from the west, with the two white cottages beyond the gate. The photograph has no capture date."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/16080934/",
+      "description": "Saint Andrews Bureau letting particulars for No. 17, offered in 2026. The opening photograph shows the segmental brick heads, white casements, panelled doors and side gate. The image itself is undated."
+    },
+    {
+      "url": "https://trumpingtonlocalhistorygroup.org/streets_resource/Church_Lane.htm",
+      "description": "Trumpington Local History Group dates the gault terrace by its occupants and gives its present numbers as 17, 18 and 19. Elm and Cedar Cottages at 14 and 15 were under construction in 1901."
+    }
+  ],
+  "issues": [
+    "The original model had three different door finishes, sash windows and a tall return towards the bend. The three entrances follow the public face in both photographs. All remain private and shut.",
+    "The corrected wall line, slate ridge and two shared stacks follow the street views and Environment Agency surface survey. The garden windows, service runs, gate details and extent of the small garage are estimates.",
+    "The public walk continues in front of the dark threshold strip. The mapped road is straighter than the road in the photographs, leaving a wider strip in front of No. 17. The bin positions reflect the appraisal view."
+  ]
+}
