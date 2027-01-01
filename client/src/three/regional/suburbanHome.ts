@@ -845,9 +845,17 @@ function paintSeam(k: Kit, plan: HomePlan) {
     other = next.main.edges.find((e) => e.face === 'left' && joinedEdge(e))
   if (!mine || !other) return
   const here = (p: Vec2) => toLocal(plan.frame, toWorld(next.frame, p))
+  const rear = here(other.p),
+    front = here(other.q)
+  // A stepped pair already has a side wall beyond the shorter house
+  // (e.g. 4 and 6 Stanley Avenue). Close only the width of the joint.
+  const end = (p: Vec2, q: Vec2, v: number): Vec2 => {
+    if (Math.abs(p[1] - v) <= 0.12 || (p[1] - v) * (q[1] - v) >= 0) return p
+    return [p[0] + ((v - p[1]) / (q[1] - p[1])) * (q[0] - p[0]), v]
+  }
   const strips: [face: 'front' | 'rear', a: Vec2, b: Vec2][] = [
-    ['front', mine.p, here(other.q)],
-    ['rear', here(other.p), mine.q],
+    ['front', end(mine.p, mine.q, front[1]), end(front, rear, mine.p[1])],
+    ['rear', end(rear, front, mine.q[1]), end(mine.q, mine.p, rear[1])],
   ]
   for (const [face, a, b] of strips) {
     const w = Math.hypot(b[0] - a[0], b[1] - a[1])
