@@ -1,0 +1,30 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "President’s Lodge, Wolfson College",
+      "source": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=8&search=President",
+      "windows": "The college plan identifies the Lodge and private garden east of the Lee Library. The pale hipped wings and polygonal bay in the existing model match the broad outline in the aerial photograph."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.wolfson.cam.ac.uk/about/college-timeline",
+      "date": "2006-06-08",
+      "description": "College Timeline, oblique aerial view. The original exposure is dated June 2006 in the photograph metadata. July 2018 is the edit date."
+    },
+    {
+      "url": "https://www.parksandgardens.org/places/wolfson-college-cambridge",
+      "description": "The garden survey describes the President’s Lodge in the eastern grounds."
+    }
+  ],
+  "issues": [
+    "The recent college plan and the older aerial only establish the position, broad roof form and garden. The joinery and northern entrance are estimates, with no matched ground photograph. The private rooms remain unmodelled.",
+    "The existing wings and bay are retained. The roof edges now cover the measured perimeter and paving connects the north step to the service drive."
+  ],
+  "lastVerified": "2027-01-01"
+}

@@ -18,7 +18,7 @@ import type { StreetStudy } from '../streetStudies'
 // https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=8
 //
 // Seen: the end gable of 40 with its red tiles, https://www.geograph.org.uk/photo/6829486
-// (no date noted). The white gables of 6 Grantchester Road, the flat roofs and pale frame of
+// (David Howard, 2 May 2021). The white gables of 6 Grantchester Road, the flat roofs and pale frame of
 // 4, and the pair with two bays across the road stand at the edges of sales
 // photographs of 2A, https://www.rightmove.co.uk/properties/168223925 (about autumn 2025).
 // That pair seems to have replaced the low house of the survey. Its place and height
@@ -91,24 +91,56 @@ const college: BlockOptions = {
   sizes: { W: [1.9, 1.3, 4], w: [1.2, 1.25, 2], n: [0.6, 1.1, 1] },
 }
 
+// The low garages sit at opposite ends of the fronts. The place painter
+// supplies the two porches, the round lights and the glazed study bays.
+const bartonHouses: BlockOptions = {
+  ...college,
+  roof: 'gable',
+  wall: 'brick:#724438',
+  stackWall: 'brick:#774c40',
+  gutter: '#51453d',
+  glazing: 'top',
+  canopy: 'none',
+  overhang: 0.28,
+  door: '#e5e1d5',
+  garageDoor: '#44352b',
+  sizes: {
+    W: [1.72, 1.31, 3],
+    w: [1.05, 1.28, 2],
+    n: [0.55, 0.55, 1],
+    s: [0.86, 1.22, 1],
+    D: [1.05, 2.19, 0],
+    G: [1.79, 2.06, 0],
+  },
+}
+
 export default {
   blocks: [
-    // Chadwick House, 42 Barton Road. A store closes its east end.
+    // Chadwick (42) and Wei Wang (40). The guide shows the circular
+    // lights between the outer study windows, opposite-handed garages
+    // and five white casements above. The canopy at 40 is swept copper.
+    // https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=8
+    // https://www.greatercambridgeplanning.org/media/sglbrhgx/suburbs-and-approaches-barton-road.pdf#page=19
     [
       'w117302165',
       'councilFlats',
       {
-        ...college,
+        ...bartonHouses,
         front: 5,
         eaves: 5.9,
-        ridge: 8.3,
-        roof: 'gable',
+        ridge: 8.45,
+        trim: '#534333',
+        usual: ['s'],
+        cover: 'pantile:#55483f',
+        crest: '#65534c',
         bars: [
-          { at: [0, 14.3, 0, 8.3], eaves: 5.9, ridge: 8.3, roof: 'gable' },
-          { at: [14.2, 16.5, 0, 3.9], roof: 'flat', eaves: 2.45, parapet: 0.1 },
+          { at: [0, 14.3, 0, 8.4], roof: 'gable' },
+          { at: [14.2, 16.5, -0.35, 3.9], roof: 'flat', eaves: 2.45, parapet: 0.1 },
         ],
+        displayWindows: { 5: [0.94, 2.52] },
+        widths: { 5: [3.58, 2.91, 2.03, 2.76, 2.98, 2.16] },
         walls: {
-          5: ['W.nn.W.', 'W.wD.WL'],
+          5: ['WwwwW.', 'W.DnWG'],
           4: ['.w.', '.w.'],
           3: ['w.w.w', 'W.n.W'],
           2: ['...', '.w.'],
@@ -116,9 +148,55 @@ export default {
           0: ['.', '.'],
         },
         stacks: [
-          [1.2, 4.2, 3],
-          [13, 4.2, 3],
+          [3.86, 4.15, 1],
+          [9.66, 4.15, 1],
         ],
+        mitrePaths: true,
+        paths: [
+          [
+            [7.505, 0],
+            [7.505, -1.66],
+            [10.62, -1.71],
+          ],
+        ],
+      },
+    ],
+    [
+      'w192972948',
+      'councilFlats',
+      {
+        ...bartonHouses,
+        front: 3,
+        eaves: 5.82,
+        ridge: 8.31,
+        wall: 'brick:#7a4d40',
+        cover: 'pantile:#72503d',
+        crest: '#88513f',
+        gutter: '#deddd3',
+        displayWindows: { 3: [0.93, 2.48] },
+        widths: { 0: [3.47, 1.25, 3.19], 3: [4.35, 1.37, 2.32, 1.43, 4.29] },
+        walls: {
+          0: ['s.s', '.w.'],
+          1: ['w.w.w', 'W.n.W'],
+          2: ['..n', '...'],
+          3: ['WwwwW', 'WnDnW'],
+        },
+        stacks: [
+          [4.14, 4, 1],
+          [9.31, 4, 1],
+        ],
+        add: [
+          {
+            at: [-2.6, 0, 0.6, 5.8],
+            roof: 'flat',
+            eaves: 2.46,
+            parapet: 0.085,
+            street: ['G'],
+            sizes: { G: [2.12, 2.08, 0] },
+            garageDoor: '#e9e6dc',
+          },
+        ],
+        paths: false,
       },
     ],
     // Williams House, 74 Barton Road. The south wing ends in a hip of its own.
@@ -409,7 +487,7 @@ export default {
         ['w175292546', 'L', { edge: [3, 9], door: 1, side: 3.3, footway: 6.25 }],
       ],
     },
-    // 40 and the two houses east of Barton Close.
+    // The two houses east of Barton Close.
     {
       type: 'detached',
       ...thirties,
@@ -427,22 +505,6 @@ export default {
         [0.83, 1.7, 4],
       ],
       homes: [
-        [
-          'w192972948',
-          'C',
-          {
-            edge: 3,
-            roof: 'gable',
-            eaves: 5.9,
-            ridge: 8.2,
-            hood: 'zinc:#7fa08c',
-            porch: 'gable',
-            cover: 'pantile:#93503d',
-            crest: '#93503d',
-            stack: 'both',
-            add: [{ at: [-2.6, 0, 0.6, 5.8], wing: { eaves: 2.5, garage: true } }],
-          },
-        ],
         [
           'w175888405',
           'C',

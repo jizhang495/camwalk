@@ -1,0 +1,30 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Chadwick House, Wolfson College",
+      "address": "42 Barton Road, Cambridge",
+      "source": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=8&search=Chadwick",
+      "windows": "Five banks of white casements at the upper floor, a round light beside the porch and a dark garage door under a flat roof on the east."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=9",
+      "description": "The 2026–27 accommodation guide describes the refurbishment of Chadwick House and three bedrooms on each floor."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/sglbrhgx/suburbs-and-approaches-barton-road.pdf#page=19",
+      "description": "Barton Road, Cambridge Suburbs and Approaches, 2009. Architectural context for the north side of the road at Barton Close."
+    }
+  ],
+  "issues": [
+    "The entrance canopy and the climbing stems follow the front photograph in the guide. The side and rear walls are less clear.",
+    "The guide was issued in November 2026. The photograph is undated. The roof follows the 2019 Environment Agency survey. Positions of the desks, chairs, curtains, lamps and planting are estimates. The house stays private."
+  ],
+  "lastVerified": "2027-01-01"
+}

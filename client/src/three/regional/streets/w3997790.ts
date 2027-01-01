@@ -10,9 +10,10 @@ import type { StreetStudy } from '../streetStudies'
 //
 // Seen: Plommer, Norton and Barton House and the way in to Toda House, in the college
 // guide to accommodation for 2026 (chapters 2 and 3). Roofs, chimneys and walls of all
-// college houses and of the three houses round the loop, in an air photograph of about 2018.
+// college houses and of the three houses round the loop, in the college aerial
+// photograph dated 8 June 2006 (EXIF, the 2018 date is for the edit).
 // https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf
-// https://www.wolfson.cam.ac.uk/about/our-history
+// https://www.wolfson.cam.ac.uk/about/college-timeline
 // Uses and outlines of the stores: college plan of July 2023.
 // https://www.wolfson.cam.ac.uk/sites/default/files/2023-07/college_plan_colour_latest.pdf
 // Toda House is of 1993. Selwyn Gardens House has its bay and gault brick from a photograph
@@ -28,7 +29,7 @@ const red = 'brick:#8f5a48'
 const brown = 'plain:#5c4a41'
 const rust = 'plain:#8f4a3b'
 const slate = 'slate:#5d6167'
-const buff = 'gault:#b8976a'
+const buff = 'brick:#c1a889'
 const cream = 'render:#e4dfd0'
 const pale = 'gault:#b99f77'
 const tan = 'brick:#a0765a'
@@ -354,15 +355,15 @@ export default {
         ridge: 8,
         wall: cream,
         cover: slate,
-        crest: '#d8d6ce',
+        crest: '#888b89',
         door: '#31424a',
         glazing: 'bars',
         bars: [
-          { at: [-9.2, 8.4, 0, 8] },
-          { at: [-9.2, -2.3, 0, 11.2], ridges: 'across', ridge: 7.7 },
-          { at: [-0.4, 5.6, 0, 10.2], ridges: 'across', ridge: 7.7 },
-          { at: [8.3, 10.5, 3.9, 7.3], roof: 'flat', eaves: 2.8 },
-          { at: [-3.2, 0, -2.1, 0], roof: 'flat', eaves: 3 },
+          { at: [-9.2, 8.4, -0.16, 8.05] },
+          { at: [-9.2, -2.22, -0.16, 11.24], ridges: 'across', ridge: 7.7 },
+          { at: [-0.55, 5.64, 0, 10.2], ridges: 'across', ridge: 7.7 },
+          { at: [8.3, 10.53, 3.9, 7.37], roof: 'flat', eaves: 2.8 },
+          { at: [-3.24, 0.04, -2.16, 0], roof: 'flat', eaves: 3 },
         ],
         walls: {
           0: ['w.w', 'W.W'],
@@ -376,6 +377,13 @@ export default {
           18: ['w.w'],
           19: ['w.w.w'],
         },
+        // A short paved threshold meets the private drive on the north.
+        paths: [
+          [
+            [2.57, 10.12],
+            [2.67, 12.62],
+          ],
+        ],
         stacks: [
           [-6, 5.4, 3],
           [4.6, 5.2, 3],
@@ -389,31 +397,34 @@ export default {
       {
         ...house,
         front: 2,
-        eaves: 5.2,
-        ridge: 8.3,
+        eaves: 5.46,
+        ridge: 8.52,
         roof: 'gable',
         wall: cream,
-        cover: rust,
+        cover: 'plain:#674f48',
         door: '#5c3b2e',
         canopy: 'slab',
         slab: '#e6e4dc',
         frame: '#dfe2e4',
         bars: [
-          { at: [0, 6.9, 0, 10.7], ridges: 'across' },
-          { at: [-7.3, 2, 1.4, 9.5], ridges: 'along' },
+          { at: [-0.37, 6.97, 0, 10.77], ridges: 'across' },
+          { at: [-7.37, 2, 1.31, 9.58], ridges: 'along', ridge: 8.32 },
         ],
         walls: {
           0: ['w.w', 'W.n'],
           1: ['.'],
           2: ['ww', 'dW'],
           3: ['w..w'],
-          4: ['.w', '.W'],
+          4: ['.WW.', '.WW.'],
           5: ['.'],
-          6: ['W.w', 'W.n'],
+          6: ['W.W', 'W.W'],
           7: ['.w.', 'w.w', 'W.w'],
         },
-        dormers: [5.2, 1.2, 0.8],
-        dormerWall: `board:${white}`,
+        // The west gable has a broad bank of windows behind the tree.
+        // The adjoining tiled slope is uninterrupted in the guide.
+        widths: { 4: [1.67, 1.99, 1.99, 1.61], 6: [2.94, 0.77, 3.23] },
+        glazing: 'top',
+        displayWindows: { 6: [0.85, 2.36] },
         stacks: [[3.4, 6.6, 3]],
       },
     ],
@@ -428,12 +439,12 @@ export default {
         ridge: 7.7,
         wall: 'brick:#80503f',
         cover: 'pantile:#5c4a41',
-        glazing: 'bars',
+        glazing: 'top',
         garageDoor: '#2f5a4a',
         door: '#e6e4dc',
         bars: [
-          { at: [0, 11, 0, 10.9] },
-          { at: [-1.9, 4.1, 4.2, 13.4], ridges: 'across', eaves: 5, ridge: 6.7 },
+          { at: [-0.07, 11.02, 0, 11.01], ridges: 'along', ridgeAt: 3.17 },
+          { at: [-1.91, 4.16, 4.18, 13.4], ridges: 'across', eaves: 5, ridge: 6.7 },
         ],
         walls: {
           0: ['W.w', 'w.W'],
@@ -441,11 +452,13 @@ export default {
           2: ['W', 'G'],
           3: ['w..'],
           5: ['w', 'n'],
-          6: ['W.w.W', 'W.w.W'],
+          6: ['WwW', 'WwW'],
           7: ['w.w.w', 'W.d.W'],
         },
-        sizes: { ...house.sizes, G: [2.4, 2.05, 0] },
-        stacks: [[2.4, 4.4, 3]],
+        sizes: { ...house.sizes, W: [2.07, 1.28, 4], w: [1.48, 1.26, 3], G: [2.4, 2.05, 0] },
+        widths: { 6: [4.58, 2.1, 4.31] },
+        displayWindows: { 6: [0.91, 2.27] },
+        stacks: [[7.94, 4.21, 2]],
       },
     ],
     // Plommer House: roughcast under red tiles, with a white dormer to the south.
@@ -458,35 +471,38 @@ export default {
         eaves: 5.9,
         ridge: 9.4,
         wall: 'dash:#dfd8c4',
-        cover: rust,
+        cover: 'plain:#604d41',
+        stackWall: 'brick:#5a4139',
         glazing: 'top',
         door: '#3d4a44',
         overhang: 0.5,
         bars: [
-          { at: [0, 17.8, 0, 9.8], ridges: 'along' },
-          { at: [0, 7.4, 0, 14.1], ridges: 'across', ridge: 8.5 },
-          { at: [7.4, 11.4, 9.8, 14.1], roof: 'flat', eaves: 3.2 },
-          { at: [11.4, 21.8, 9.8, 12.2], roof: 'flat', eaves: 3.1 },
-          { at: [7.3, 10.7, -1.9, 0], eaves: 2.7, ridge: 3.5, roof: 'mono' },
+          { at: [-0.02, 17.86, 0, 9.94], ridges: 'along' },
+          { at: [-0.02, 7.42, 0, 14.17], ridges: 'across', ridge: 8.5 },
+          { at: [7.4, 11.44, 9.8, 14.17], roof: 'flat', eaves: 3.2 },
+          { at: [11.4, 21.85, 9.8, 12.25], roof: 'flat', eaves: 3.1 },
+          { at: [7.27, 10.71, -1.95, 0], eaves: 2.7, ridge: 3.5, roof: 'mono' },
         ],
         walls: {
           8: ['w.w', 'W.w'],
           0: ['w.w', 'w.W'],
-          1: ['w..w', 'W..w'],
+          1: ['W.W', 'W.W'],
           10: ['.', 'd'],
           7: ['w.w.w', 'w.W.w'],
           6: ['ww.', 'W.w'],
         },
+        widths: { 1: [4.44, 1.03, 4.36] },
+        displayWindows: { 1: [0.87, 2.62] },
         stacks: [
           [6.4, 6, 4],
           [13.4, 6.4, 3],
         ],
         add: [
           {
-            at: [13.6, 15.9, 3.1, 6.9],
-            above: 6.7,
-            eaves: 8.25,
-            ridge: 8.25,
+            at: [13.6, 16.42, 2.92, 7.02],
+            above: 6.85,
+            eaves: 8.57,
+            ridge: 8.57,
             type: 'oriel',
             wall: `board:${white}`,
             frame: white,
@@ -544,27 +560,29 @@ export default {
         glazing: 'bars',
         door: '#46382e',
         bands: [
-          [2.6, 0.3, tan],
-          [3.35, 0.3, tan],
+          [2.58, 0.225, 'brick:#aa896d'],
+          [3.48, 0.15, 'brick:#b19371'],
         ],
         bars: [
-          { at: [0, 7.2, 0, 11] },
-          { at: [-1.1, 7, 3, 17], ridges: 'across' },
-          { at: [0, 12.6, 3, 10.9], ridges: 'along' },
-          { at: [12.5, 15, 6.3, 8.7], roof: 'flat', eaves: 3.4 },
+          { at: [-0.02, 7.23, -0.02, 11.12] },
+          { at: [-1.13, 7.04, 2.81, 17.05], ridges: 'across' },
+          { at: [0, 12.72, 3, 11.15], ridges: 'along' },
+          { at: [12.39, 15, 6.22, 8.76], roof: 'flat', eaves: 3.4 },
         ],
         walls: {
-          0: ['.w', 'w.'],
+          0: ['w.w', 'w.w'],
           1: ['w'],
           6: ['w.w'],
           7: ['w.w'],
           8: ['w.w'],
           9: ['w.w.w.w'],
           12: ['w.w', 'w.w'],
-          13: ['.', '.'],
+          13: ['.', 'd'],
           5: ['.'],
         },
-        sizes: { ...house.sizes, w: [1.05, 1.5, 2] },
+        displayWindows: { 0: [0.79, 2.35] },
+        widths: { 0: [2.45, 0.45, 2.45] },
+        sizes: { ...house.sizes, w: [0.96, 1.5, 2] },
       },
     ],
     // Fuchs House: two hipped roofs side by side and a low wing at each end.
