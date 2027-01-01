@@ -2,6 +2,7 @@ import type { Feature } from '../../geo'
 import { panel } from '../blocks/botolphMasonry'
 import { edge } from '../blocks/kestrelRiseFlats'
 import type { Kit } from '../kit'
+import { kitchen } from './anchorKitchen'
 import { coat } from './homeFinish'
 import { ploughBack, ploughFront, ploughWall } from './ploughmanHouses'
 import { ploughRoof } from './ploughmanRoofs'
@@ -71,7 +72,10 @@ export function deaconHouse(k: Kit, f: Feature, house: House) {
     ploughFront(k, w, brick, n, right, high, pair, peak)
     if (n === 48) shutters(k, w)
   })
-  edge(k, c, d, (w) => ploughBack(k, w, brick, n, right, high, pair, peak))
+  edge(k, c, d, (w) => {
+    if (n === 12) kitchen(k, w, brick, high, ridge)
+    else ploughBack(k, w, brick, n, right, high, pair, peak)
+  })
   function side(w: number, left: boolean) {
     const terminal = n === 15 || n === 25 || n === 35
     const bathroom = !pair && n >= 14 && n !== 50 && (!left || terminal)

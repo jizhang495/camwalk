@@ -20,7 +20,15 @@ const top = 8.585
 
 // The broad upper casement sits towards the party wall. At 14 and
 // 16 it is above the entrance, with a narrower light over the study.
-function street(k: Kit, w: number, brick: Coat, n: number | undefined, form: Row[3], left: boolean, h: number) {
+export function maythorpeFront(
+  k: Kit,
+  w: number,
+  brick: Coat,
+  n: number | undefined,
+  form: Row[3],
+  left: boolean,
+  h: number
+) {
   const small = form === 'low',
     tall = form === 'avenue',
     wide = form === 'wide'
@@ -69,7 +77,7 @@ function build(k: Kit, p: Vec2[], n: Row[1], form: Row[3], join?: Row[4]) {
   if (small) ploughRoof(k, p, high, ridge, false, n === 26 ? 0 : 2)
   else flatRoof(k, p, high - 0.047, 'metal:#837e72')
   const [a, b, c, d] = p
-  edge(k, a, b, (w) => street(k, w, brick, n, form, left, high))
+  edge(k, a, b, (w) => maythorpeFront(k, w, brick, n, form, left, high))
   edge(k, c, d, (w) => {
     if (!tall) return ploughBack(k, w, brick, n ?? 1, left, high, small)
     const sliders = opening(w * 0.46, Math.min(w * 0.5, 2.634), 0.134, 2.223, 'recess')

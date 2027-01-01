@@ -35,15 +35,30 @@
     {
       "url": "https://www.onthemarket.com/details/19017133/",
       "description": "Cheffins, 48 Deacon Drive, front photograph and floor plan. The gable has slatted shutters, two side lights and a charging point. The plan gives 3.91 m of clear internal width across the living room. A paved terrace, fenced garden and timber shed are described."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/15996437/#/photos/20",
+      "description": "haart Cambridge, Deacon Drive gallery, photograph 20. The garden view shows the upper storeys and rear casements of the first pairs on Anchor Road, downpipes on the returns, the lamp and the height of the buff wall."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/15996437/#/photos/22",
+      "description": "haart Cambridge, photograph 22. The reverse angle shows the pale rear gable, lower wing with two rooflights, double doors and narrow casements, side store and water butt."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/15996437/#/photos/2",
+      "description": "haart Cambridge, photograph 2. The short breakfast bar projects from the long worktop on the garage side. The light-coloured kitchen is visible through the closed rear doors."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/15996437/#/photos/3",
+      "description": "haart Cambridge, photograph 3. Two rooflights above the glazed exit, side lights and pale floor running the length of the room."
     }
   ],
   "issues": [
     "The first view kept the approach from Anchor Road and the intervals between the three-storey houses. It missed the pale corner gable, lower garage roofs and the run of railings. The open grass between houses gave a misleading view into the private gardens.",
     "The buff gable is placed at the Anchor Road corner by comparison with the view at 10. The corner photograph shows the change in paving and an opening in the metal rail.",
-    "The documented room dimensions and the matching gables support about 4.5 m across the outer brick faces. The lower garages stand back from the pavement. Their returns, side access and rear openings are estimates. All house and garage doors remain private."
+    "The documented room dimensions and the matching gables support about 4.5 m across the outer brick faces. The lower garages stand back from the pavement. Their returns, side access and rear openings are estimates. All house and garage doors remain private.",
+    "The buff gable, dark upper frames and red neighbour were recognisable in the initial reverse view. The glazed kitchen projection, water butt, garden enclosure and timber store were absent.",
+    "The opposing garden photographs place the double doors between narrow side lights under a pair of roof windows. The shaded kitchen includes the return of the breakfast bar and the pale floor. The depth of this projection, the timber store and the corner of the garden wall are estimated. Keep the private garden enclosed and the front entrance and garage closed."
   ],
-  "photoViews": [
-    "ref-2d5b35db4b548ecb#streets-bz/deacon10",
-    "ref-b6a802821cf38ea1#streets-bz/deacon12"
-  ]
+  "photoViews": ["ref-2d5b35db4b548ecb#streets-bz/deacon10", "ref-b6a802821cf38ea1#streets-bz/deacon12"]
 }

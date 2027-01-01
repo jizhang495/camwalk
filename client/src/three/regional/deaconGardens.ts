@@ -164,7 +164,8 @@ function fronts(row: House[], depths: number[]) {
     }
     if (n === 8) cars.push(parked(at(3.997, 0.164), at(3.997, -1.389), 4, 0.939))
     if (n === 10 || n === 6) bins.push([...at(2.649, -1.874), h.yaw, '#444e56'])
-    strip(h, -1.972, 2.014, -h.d + 0.063, -h.d - 1.761, 'flags:#b9ab98')
+    // The kitchen and larger garden terrace at 12 extend into Anchor Road's study.
+    if (n !== 12) strip(h, -1.972, 2.014, -h.d + 0.063, -h.d - 1.761, 'flags:#b9ab98')
   }
 }
 
