@@ -461,18 +461,18 @@ function stand(k: Kit) {
 }
 
 function parapet(k: Kit, u: number, start: number) {
-  // Large weathered panels over a dark masonry foot. The two eastern
-  // ends have small pale boards, unreadable in the winter photograph.
-  const facing = ['castConcrete:#8f8873', 'castConcrete:#88836f', 'castConcrete:#928b74']
+  // September 2024, AccessAble. The cross path ends in weathered
+  // brickwork. The tablet on the central pier carries the house number.
+  const facing = ['stock:#a18d75:#928165:0.71', 'stock:#8b7f6b:#86765f:0.64', 'stock:#a69579:#8a7c66:0.76']
   along(k, [institute(u, start), institute(u, bridgeEnd)], 2.22, (size, i, last) => {
-    k.box(0, -0.018, 0, size, 0.389, 0.23, 'stock:#827962')
-    k.box(0, 0.46, 0, size, 0.58, 0.211, 'castConcrete:#6b6858')
-    k.box(0, 0.46, 0, size - 0.012, 0.566, 0.23, facing[i % 3])
-    k.box(0, 0.756, 0, size - 0.006, 0.028, 0.236, 'honedStone:#b4a98d')
-    if (last) {
-      k.box(size / 2 - 0.012, 0.435, 0, 0.026, 0.658, 0.233, 'castConcrete:#c5b696')
-      if (u > -2) k.box(size / 2 + 0.006, 0.543, 0, 0.012, 0.196, 0.181, 'enamel:#cfcfc4')
-    }
+    k.box(0, 0.246, 0, size, 0.932, 0.23, facing[i % 3])
+    k.box(0, 0.743, 0, size, 0.063, 0.236, 'stock:#d2b990:#948162:0.66')
+    if (!last || u < -2) return
+    k.at(size / 2, 0.571, 0, Math.PI / 2, () => {
+      k.box(0, 0, 0, 0.222, 0.209, 0.018, 'honedStone:#d6c9b5')
+      if (u < 0)
+        k.sign(0, 0, 0.013, 0.13, 0.083, '20', 'transparent', '#685f54', 0, { border: false, weight: 500 })
+    })
   })
 }
 
@@ -551,8 +551,21 @@ function* newtonGarden(k: Kit) {
   clarksonVerge(k)
   yield
   for (const [u, start] of parapets) parapet(k, u, start)
-  for (const [x, z] of posts)
+  // Three square timber posts with tape in opposite colours on the two walks.
+  for (const [i, [x, z]] of posts.entries())
     rigid(k, k.ground(x, z), () => {
+      if (i < 3) {
+        k.at(x, 0, z, newtonYaw, () => {
+          const wood = 'weatheredOak:#ae9d8a'
+          k.box(0, 0.334, 0, 0.126, 0.821, 0.128, wood)
+          k.cyl(0, 0.77, 0, 0.031, 0.073, 0.072, wood, 8)
+          for (const y of [0.527, 0.687]) {
+            k.box(0, y, 0, 0.132, 0.053, 0.133, 'enamel:#e0ddd4')
+            k.box(0, y, 0.069, 0.049, 0.048, 0.006, i === 2 ? '#387f63' : '#b84942', 0, 0, -0.56)
+          }
+        })
+        return
+      }
       k.cyl(x, 0.34, z, 0.073, 0.076, 0.84, edge, 12)
       k.cyl(x, 0.786, z, 0.055, 0.073, 0.055, edge, 12)
       k.cyl(x, 0.82, z, 0.021, 0.055, 0.019, edge, 12)
