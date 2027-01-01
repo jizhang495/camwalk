@@ -1,0 +1,43 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Five gables",
+      "address": "Charger Road green, Trumpington",
+      "source": "https://trumpingtonresidentsassociation.org/wp-content/uploads/TM_2881_0316-1-1.jpg",
+      "windows": "Pairs of narrow windows span the two upper floors under pointed light-coloured gables. Dark lines mark the valleys and the returns beside the entrances."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://trumpingtonresidentsassociation.org/wp-content/uploads/TM_2881_0316-1-1.jpg",
+      "photographer": "Andrew Roberts",
+      "date": "2016-03-04",
+      "description": "Trumpington Residents Association. The oblique view from Osprey Drive records the stepped gables, end entrance and beds across the green."
+    },
+    {
+      "url": "https://trumpingtonresidentsassociation.org/wp-content/uploads/TM_2878_0316-396x260-1-1.jpg",
+      "photographer": "Andrew Roberts",
+      "date": "2016-03-04",
+      "description": "Trumpington Residents Association. Looking across the green from Charger Road, four timber canopies stand beside the low garden walls. Slim guard rails protect the taller lights."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/18559895/1613293651/image-33-1024x1024.jpg",
+      "description": "Cooke Curtis & Co via OnTheMarket, undated. The high view over the south gardens shows the garage roofs, solar panels, five gables on the green and three covered parking spaces west of Hereward Road."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/18559895/1613293651/image-31-1024x1024.jpg",
+      "description": "Cooke Curtis & Co via OnTheMarket, undated. The low elevated photograph shows the street plates, low rail, two dormers and the corner of the range to the west."
+    }
+  ],
+  "issues": [
+    "The former low hip had two storeys, a single door and no sign of the five tall peaks visible from either side of the lawn.",
+    "The five ridge peaks are visible across the shared lawn and confirmed by the one-metre surface survey. Keep them under one footprint. Individual addresses and internal subdivisions are unconfirmed.",
+    "The 2016 views show the entrances and upper lights. The recent undated Hereward Road aerial confirms the street silhouette. Rear windows and internal divisions are estimates. Doors stay private."
+  ]
+}

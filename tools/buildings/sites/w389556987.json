@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "South side",
+      "address": "7 Charger Road, Trumpington",
+      "source": "https://media.onthemarket.com/properties/18559895/1613293651/image-33-1024x1024.jpg",
+      "windows": "A low garage links the pale walls. Grey windows and a timber canopy face Charger Road. The roof panels face the garden."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/18559895/1613293651/image-33-1024x1024.jpg",
+      "description": "Cooke Curtis & Co via OnTheMarket, undated. The high view over the south gardens shows the garage roofs, solar panels, five gables on the green and three covered parking spaces west of Hereward Road."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/18559895/1613293651/image-32-1024x1024.jpg",
+      "description": "Cooke Curtis & Co via OnTheMarket, undated. The reverse view shows the fenced gardens, open backs to the covered drives and the dormer-free houses on the far side of Charger Road."
+    }
+  ],
+  "issues": [
+    "The old hip and regular square windows continued across a step down to a garage roof in the elevated view.",
+    "The largely blind near gable and two narrow side lights are seen across Carmine Road. Front details are inferred from Nos 9 and 11.",
+    "The Environment Agency one-metre survey sets the roof levels. Houses and garages are private."
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Three houses west of Hereward Road",
+      "address": "Charger Road, Trumpington",
+      "source": "https://media.onthemarket.com/properties/18559895/1613293651/image-33-1024x1024.jpg",
+      "windows": "Three long, low tiled fronts have narrow upper windows and timber entrance screens beside open parking bays. Three short ridges turn towards the gardens."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/18559895/1613293651/image-33-1024x1024.jpg",
+      "description": "Cooke Curtis & Co via OnTheMarket, undated. The high view over the south gardens shows the garage roofs, solar panels, five gables on the green and three covered parking spaces west of Hereward Road."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/18559895/1613293651/image-31-1024x1024.jpg",
+      "description": "Cooke Curtis & Co via OnTheMarket, undated. The low elevated photograph shows the street plates, low rail, two dormers and the corner of the range to the west."
+    },
+    {
+      "url": "https://www.bidwells.co.uk/globalassets/reapit/cb2/charger-road-trumpington-cambridge_cam260351/picture-no.-17.jpg?height=900&width=1600",
+      "description": "Bidwells, parcel plan for No 24. The paired lines round the bend separate four homes from the three with rear wings. Parking is behind the houses."
+    }
+  ],
+  "issues": [
+    "The old low hipped range filled the three parking openings and lost the rear ridges visible in the elevated Hereward Road view.",
+    "The property plan and surface survey confirm three rear wings on this single footprint. The covered parking spaces stay open in front and stop at the rear garden line.",
+    "Door detail, fences, panels and glazing placement are estimates. The houses remain closed."
+  ]
+}

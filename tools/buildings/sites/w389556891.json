@@ -1,0 +1,39 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Green-side end",
+      "address": "10 Charger Road, Trumpington",
+      "source": "https://media.onthemarket.com/properties/18559895/1613293651/image-34-1024x1024.jpg",
+      "windows": "A second pale brick gable turns the corner. The high room over its garage stands a small step above the one at No 2. A tall light and a narrow landing window face Charger Road."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/18559895/1613293651/image-34-1024x1024.jpg",
+      "description": "Cooke Curtis & Co via OnTheMarket, undated. Both gables, the stepped range with rooms above the garage doors, a corner canopy and railings face Charger Road."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/18559895/1613293651/image-31-1024x1024.jpg",
+      "description": "Cooke Curtis & Co via OnTheMarket, undated. The low elevated photograph shows the street plates, low rail, two dormers and the corner of the range to the west."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/18559895/1613293651/image-33-1024x1024.jpg",
+      "description": "Cooke Curtis & Co via OnTheMarket, undated. The high view over the south gardens shows the garage roofs, solar panels, five gables on the green and three covered parking spaces west of Hereward Road."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/18559895/1613293651/image-32-1024x1024.jpg",
+      "description": "Cooke Curtis & Co via OnTheMarket, undated. The reverse view shows the fenced gardens, open backs to the covered drives and the dormer-free houses on the far side of Charger Road."
+    }
+  ],
+  "issues": [
+    "The earlier second box left a strip of grass between the houses where the street photographs show two adjoining garage doors.",
+    "The green-side wall is set back slightly from the apparent edge in the one-metre survey to clear the mapped footway. The end windows and entrance use the proportions of the opposite house. The kitchen and upper lights are estimated.",
+    "The house and drive are private. The timber shutter closes the public end of the drive."
+  ]
+}

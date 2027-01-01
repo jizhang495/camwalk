@@ -1,0 +1,37 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "South side",
+      "address": "9 Charger Road, Trumpington",
+      "source": "https://media.onthemarket.com/properties/18559895/1613293651/image-32-1024x1024.jpg",
+      "windows": "A low garage links the pale walls. Grey windows and a timber canopy face Charger Road. The roof panels face the garden."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/18559895/1613293651/image-32-1024x1024.jpg",
+      "description": "Cooke Curtis & Co via OnTheMarket, undated. The reverse view shows the fenced gardens, open backs to the covered drives and the dormer-free houses on the far side of Charger Road."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:View_along_Hereward_Road_-_geograph.org.uk_-_7562206.jpg",
+      "photographer": "Mr Ignavy",
+      "date": "2023-07-29",
+      "description": "From Hereward Road the two pale fronts opposite the junction have steep clay roofs and lower garage links. The corner trees conceal parts of the ground floor."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/18559895/1613293651/image-33-1024x1024.jpg",
+      "description": "Cooke Curtis & Co via OnTheMarket, undated. The high view over the south gardens shows the garage roofs, solar panels, five gables on the green and three covered parking spaces west of Hereward Road."
+    }
+  ],
+  "issues": [
+    "The older high hip filled the west garage link where the Hereward Road view shows a step down to red tiles.",
+    "The lower link lies west of the taller ridge. Rear windows, panel lengths and the apparent door recess come from an elevated view. Ground detail remains approximate.",
+    "The Environment Agency one-metre survey sets the roof levels. Houses and garages are private."
+  ]
+}
