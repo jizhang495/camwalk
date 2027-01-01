@@ -412,6 +412,9 @@ export function navigationGrid() {
       if (crossesWall(p, q)) return false
       const from = guided.get(a),
         to = guided.get(b)
+      // Snapping to a garden path can stretch a step past the normal
+      // diagonal and across a building corner, as at the end of Eden Street.
+      if (!from && !to && (q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2 > 2 * step ** 2 + 1e-6) return clearStep(a, b)
       return (!from || clearGuide(p, q, from)) && (!to || to === from || clearGuide(p, q, to))
     })
   // Between the corners of two benches, neither cardinal neighbour is free.

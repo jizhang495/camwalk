@@ -77,6 +77,20 @@ test('The mapped paths between the gardens carry a route from end to end', () =>
   }
 })
 
+test('The route past the first garden on Eden Street clears the end of the terrace', () => {
+  const corner = toWorld(home('w172031010-0').frame, [0, 0])
+  const west: Vec2 = [823.2, -133.2],
+    east: Vec2 = [828, -133.2]
+  for (const [from, to] of [
+    [west, east],
+    [east, west],
+  ]) {
+    const route = walkingRoute(from, to)
+    assert.ok(route.length > 1 && distance(route.at(-1)!, to) < 1)
+    for (let i = 1; i < route.length; i++) assert.ok(nearest(...corner, route[i - 1], route[i]) > radius ** 2)
+  }
+})
+
 test('People walk into every passage and parking bay, and out behind it', () => {
   let through = 0
   let count = 0

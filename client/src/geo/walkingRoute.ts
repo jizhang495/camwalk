@@ -981,6 +981,8 @@ const gardenWalks = new Set([
   // then around the chancel buttresses to the north gate.
   'w211713396',
   'w367700634',
+  // The narrow asphalt path between the gardens off Chieftain Way.
+  'w206882126',
 ])
 function grid() {
   const graph = navigationGrid()
