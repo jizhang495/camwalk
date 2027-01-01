@@ -1,0 +1,40 @@
+{
+  "references": [
+    {
+      "url": "https://peterdann.com/portfolio/330-cambridge-science-park/",
+      "description": "Peter Dann, 330 Cambridge Science Park. The engineering account identifies a replacement entrance in aluminium and glass. The photograph shows the stair, deep frame, louvres and sloping tiled roofs."
+    },
+    {
+      "url": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/219a34e4a0be1e550856a71457f3ea0e-2026-09-01-320-329-csp-marketing-brochure.pdf#page=1",
+      "description": "Bidwells, September 2026 brochure for 320 to 329, PDF p. 1. The aerial photograph shows 330 across the road, including the framed entrance and two dark panel banks on the inner slopes of the northern wing."
+    },
+    {
+      "url": "https://docs.planning.org.uk/20240521/179/SDSA5VDXIUB00/hjn9loulfzm4u2fj.pdf#page=1",
+      "description": "Bidwells, Unit 330 photovoltaic proposal, May 2024. This plan locates the buildings and service roads. Its proposed panel layout does not establish final positions."
+    },
+    {
+      "url": "https://www.cambridgenetwork.co.uk/news/endomag-secures-cambridge-science-park-space-new-uk-headquarters",
+      "description": "Cambridge Network, 15 November 2021. Endomag took part of the premises after the refurbishment."
+    },
+    {
+      "url": "https://docs.planning.org.uk/20251113/179/T593O7DXFI200/7wa125726vgc6uv5.pdf#page=12",
+      "description": "Place Marque, November 2025 signage application, PDF p. 12. The existing approach photograph and proposed replacement distinguish the service entrance. Current sign design is unconfirmed."
+    },
+    {
+      "url": "https://cambridgesciencepark.co.uk/new-pond-project-boosts-park-biodiversity/",
+      "description": "Cambridge Science Park, 17 November 2025. The park records the restored pond near Unit 330. The photograph documents the planting and rocky margins, not the entrance."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The two arms retain their mapped outlines. The entrance photograph supports a wider glazed hall in place of the earlier short recesses. A separate local solid covers this projection. The service drive and doors remain in their original access states.",
+    "The sloping roofs, window strips and raised central section follow the Environment Agency TL4560 heights. The rear windows, meeting of the ridges and dimensions of each louvre are estimated. The aerial photograph supports two solar arrays. Module counts and margins are estimates. Other slopes in the 2024 proposal are unverified.",
+    "The lower stair and entrance screen are visible through the glass. The internal partition, stair pitch and planting strips are inferred. The old empty interior view predates later occupation. Laboratory, service and office areas remain closed.",
+    "The restored pond and its planting beside the service loop have not been modelled. Its outline and relationship to the existing island need a closer ground comparison."
+  ]
+}
