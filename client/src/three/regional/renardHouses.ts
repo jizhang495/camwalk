@@ -5,7 +5,7 @@ import { flatRoof } from '../blocks/sidneyCourts'
 import type { Kit } from '../kit'
 import { coat } from './homeFinish'
 import { porches } from './places/plans/renardRiverside'
-import { elevation, iron, opening, pale, pipe } from './renardLights'
+import { elevation, iron, opening, oriel, pale, pipe, rail } from './renardLights'
 
 function entry(k: Kit, door: number, garage: number) {
   k.at(door, 0, -0.126, 0, () => {
@@ -48,15 +48,23 @@ function canopy(k: Kit, index: number, tint: string) {
 }
 
 export function pair(k: Kit, { points: p }: Feature, i: number) {
-  const west = i > 1
+  const pairIndex = Math.floor(i / 2)
+  const screened = pairIndex >= 2
   const left = i % 2 === 0
-  const brick = coat(west ? 'brick:#b67d61:#d5a77b:0.53' : 'brick:#b27551:#d4a785:0.56')
-  const h = [6.77, 6.725, 6.779, 6.754][i]
+  const brick = coat(
+    [
+      'brick:#b27551:#d4a785:0.56',
+      'brick:#b67d61:#d5a77b:0.53',
+      'gault:#d5a77b:#dcc1a2:0.53',
+      'brick:#b27551:#d4a785:0.56',
+    ][pairIndex]
+  )
+  const h = [6.77, 6.725, 6.779, 6.754, 6.671, 6.686, 6.793, 6.749][i]
   flatRoof(k, p, h - 0.032, '#69645e')
   edge(k, p[0], p[1], (w) => {
     const u = (x: number) => (left ? x : w - x)
     const door = u(w - 1.175),
-      garage = u(2.331)
+      garage = u(screened ? 2.099 : 2.331)
     elevation(
       k,
       w,
@@ -73,23 +81,41 @@ export function pair(k: Kit, { points: p }: Feature, i: number) {
     )
     pipe(k, u(0.325), h - 0.362)
     entry(k, door, garage)
+    if (screened) k.at(garage, 3.293, 0.11, 0, () => rail(k, 1.93, 0, 'metal:#777c7f'))
   })
   const j = left ? 3 : 1
   edge(k, p[j], p[(j + 1) % 4], (w) => {
     const u = (f: number) => (left ? w * (1 - f) : w * f)
-    elevation(
-      k,
-      w,
-      h,
-      -0.432,
-      brick,
-      [
-        opening(u(0.336), 0.549, 3.529, 5.593),
-        opening(u(0.698), 0.838, 3.361, 5.593),
-        opening(u(0.716), 1.026, 1.02, 2.401),
-      ],
-      i
-    )
+    if (screened) {
+      const x = u(0.483)
+      elevation(
+        k,
+        w,
+        h,
+        -0.432,
+        brick,
+        [
+          opening(u(0.203), 0.553, 3.389, 5.536),
+          opening(x, 1.437, 3.414, 5.499),
+          opening(u(0.695), 0.743, 0.901, 2.447),
+        ],
+        i
+      )
+      oriel(k, x, 3.414, 1.436)
+    } else
+      elevation(
+        k,
+        w,
+        h,
+        -0.432,
+        brick,
+        [
+          opening(u(0.336), 0.549, 3.529, 5.593),
+          opening(u(0.698), 0.838, 3.361, 5.593),
+          opening(u(0.716), 1.026, 1.02, 2.401),
+        ],
+        i
+      )
   })
   edge(k, p[2], p[3], (w) => {
     elevation(
@@ -108,5 +134,5 @@ export function pair(k: Kit, { points: p }: Feature, i: number) {
     )
     pipe(k, left ? w - 0.254 : 0.254, h - 0.327)
   })
-  if (left) canopy(k, west ? 1 : 0, brick.tint)
+  if (left) canopy(k, pairIndex, brick.tint)
 }

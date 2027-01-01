@@ -1,0 +1,48 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "56–80 Charger Road",
+      "address": "56–80 Charger Road, Trumpington, Cambridge CB2 9EA",
+      "source": "https://www.rightmove.co.uk/properties/171153677",
+      "windows": "At the corner facing the meadow the brickwork drops a full storey. Paired side casements and narrow fixed panes alternate above dark sills. Three sliding doors face the outer stack of steel decks."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/g3045/Public%20reports%20pack%2014th-Dec-2016%2010.30%20Joint%20Development%20Control%20Committee%20-%20Cambridge%20Fringes.pdf?T=10#page=24",
+      "description": "Joint Development Control Committee, Riverside Phase 9, 14 December 2016, 16/1488/REM and S/2176/16/RM, sections 8.16–8.23. Eight principal Villa A blocks alternate with four pairs of two-storey Villa B houses. Brick colours change along the crescent."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4050, last return surface less bare terrain. The lower roof reads close to 9 m. About 12.3 m of brickwork steps up to the street side, with a higher central service area. The garden edge does not coincide exactly with the mapped ring."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/properties/171153677",
+      "description": "Bidwells, 60 Charger Road, listed on Rightmove 19 January 2026. Exposure date unknown. The pale timber seat between planters overlooks the grassland. The nearest wing has dark-framed casements and a projecting screen with grey metal posts."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/00633723-fb77-4d8d-9881-88bd27f74adc",
+      "description": "Rightmove CB2 9EA image for 68 Charger Road. Undated second view of the pale slatted bench, flowerpots and floor-to-ceiling openings behind the garden balconies."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/ec02bb3b-3eeb-41f0-8f3c-81388a66d7c1",
+      "description": "Rightmove CB2 9EA photograph for 28 Charger Road. Date unknown. Four storeys of red brick, a central glazed stair with white rods, ventilating brickwork and a projecting light beside the top-floor windows."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Flats_with_a_great_view_-_geograph.org.uk_-_7675048.jpg",
+      "date": "2023-08-09",
+      "description": "Mr Ignavy, Flats with a great view, Geograph 7675048, CC BY-SA 2.0. Middle of three brick villas. The photograph separates the outer frames from the lower parapet and the deep terrace above. The dry grass extends along a low estate rail."
+    }
+  ],
+  "issues": [
+    "The earlier meadow view showed a hipped two-storey block with gridded windows. The roof terrace, decks, boundary planting and seat were absent.",
+    "The stair arrangement follows the corresponding entrance at No. 28. Glazing, blinds and the depth of the roof terrace are approximate. Access to homes, lobbies and secure stores stays closed.",
+    "The small paved seat, two planters, taller grass and rail are based on the garden photographs. Keep access to the meadow clear around the private garden and the side path w685911539."
+  ]
+}

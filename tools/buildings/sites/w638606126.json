@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "52 Charger Road",
+      "address": "52 Charger Road, Trumpington, Cambridge CB2 9EA",
+      "source": "https://www.rightmove.co.uk/house-prices/details/02ab5f02-e5bf-410c-a61c-0cfd9099c631",
+      "windows": "The second house has a broad glazed opening over the garage, a narrow upper light and a front door set behind the shared canopy. The darker garage door is recessed below the brick lintel."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/g3045/Public%20reports%20pack%2014th-Dec-2016%2010.30%20Joint%20Development%20Control%20Committee%20-%20Cambridge%20Fringes.pdf?T=10#page=24",
+      "description": "Joint Development Control Committee, Riverside Phase 9, 14 December 2016, 16/1488/REM and S/2176/16/RM, sections 8.16–8.23. Eight principal Villa A blocks alternate with four pairs of two-storey Villa B houses. Brick colours change along the crescent."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4050, last return surface less bare terrain. Samples over this pair reach about 6.6 m. The two map rings share a single party wall."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/02ab5f02-e5bf-410c-a61c-0cfd9099c631",
+      "description": "Rightmove CB2 9EA photograph for 54 Charger Road. Exposure date unknown. The projecting light in the end elevation, dark garage doors, brick and timber canopy and upper Juliet rails distinguish the pair."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/properties/171153677",
+      "description": "Bidwells, 60 Charger Road, listed on Rightmove 19 January 2026. Exposure date unknown. The pale timber seat between planters overlooks the grassland. The nearest wing has dark-framed casements and a projecting screen with grey metal posts."
+    }
+  ],
+  "issues": [
+    "The original pair had two storeys but separate blue and green doors set directly on grass. The garage aperture, shared canopy and Juliet rail were missing.",
+    "Both garage doors and private entrances stay closed. The rail detail, side light positions and rear openings are estimates. The intermediate path leads past the shared planting to the sitting area."
+  ]
+}

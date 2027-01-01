@@ -85,14 +85,24 @@ export function pipe(k: Kit, x: number, top: number) {
 }
 
 // Slender flat steel pickets with a turned return and box-section
-// handrail. Use a single face for each intermediate blade.
-export function rail(k: Kit, w: number, y: number, tint = iron) {
+// handrail. Add short fins to the denser screens facing the meadow.
+export function rail(k: Kit, w: number, y: number, tint = iron, fins = false) {
   const n = Math.ceil(w / 0.132)
   k.box(0, y + 1.034, 0, w, 0.047, 0.054, tint)
   k.box(0, y + 0.063, 0, w, 0.041, 0.032, tint)
   for (let i = 0; i <= n; i++) {
     const x = (i / n - 0.5) * (w - 0.037)
     if (i === 0 || i === n || i === Math.floor(n / 2)) k.box(x, y + 0.549, 0, 0.042, 0.982, 0.038, tint)
+    else if (fins)
+      sheet(
+        k,
+        [x - 0.015, y + 0.075, -0.056],
+        [x + 0.015, y + 0.075, 0.042],
+        [x + 0.015, y + 1.029, 0.042],
+        [x - 0.015, y + 1.029, -0.056],
+        tint,
+        0.784
+      )
     else panel(k, x, y + 0.55, 0, 0.023, 0.957, tint)
   }
 }

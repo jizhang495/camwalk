@@ -1,0 +1,48 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "26–50 Charger Road",
+      "address": "26–50 Charger Road, Trumpington, Cambridge CB2 9EA",
+      "source": "https://www.rightmove.co.uk/house-prices/details/ec02bb3b-3eeb-41f0-8f3c-81388a66d7c1",
+      "windows": "The north end of the red crescent. A tall stair window with fan bracing sits beneath a deep lintel band. One framed bay projects farther east than its neighbours. The garden façade has three-storey balcony stacks with pale grey railings."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/g3045/Public%20reports%20pack%2014th-Dec-2016%2010.30%20Joint%20Development%20Control%20Committee%20-%20Cambridge%20Fringes.pdf?T=10#page=24",
+      "description": "Joint Development Control Committee, Riverside Phase 9, 14 December 2016, 16/1488/REM and S/2176/16/RM, sections 8.16–8.23. Eight principal Villa A blocks alternate with four pairs of two-storey Villa B houses. Brick colours change along the crescent."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4050, last return surface less bare terrain. The front roof returns are near 12.3 m, with a local peak around 13.4 m over the core and a lower section close to 9 m. The footprint and the scan differ slightly at the entrance."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/ec02bb3b-3eeb-41f0-8f3c-81388a66d7c1",
+      "description": "Rightmove CB2 9EA photograph for 28 Charger Road. Date unknown. Four storeys of red brick, a central glazed stair with white rods, ventilating brickwork and a projecting light beside the top-floor windows."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/11148053/",
+      "description": "OnTheMarket, 40 Charger Road, archive listing, exposure date unknown. The park photograph shows steel balcony decks, a lowered wing carrying a roof terrace and two young trees by the separate garden rail."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/02ab5f02-e5bf-410c-a61c-0cfd9099c631",
+      "description": "Rightmove CB2 9EA photograph for 54 Charger Road. Exposure date unknown. The projecting light in the end elevation, dark garage doors, brick and timber canopy and upper Juliet rails distinguish the pair."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Flats_with_a_great_view_-_geograph.org.uk_-_7675048.jpg",
+      "date": "2023-08-09",
+      "description": "Mr Ignavy, Flats with a great view, Geograph 7675048, CC BY-SA 2.0. Third block at left. The four-storey upper wing aligns with the nearer villas. Grey deck rails and square casements face the rough grass."
+    }
+  ],
+  "issues": [
+    "Two storeys of brown brick and a hipped roof stood on the correct outline. The earlier view had a blue door where the glazed stair rises and an unplanted strip alongside the drive.",
+    "Stair and rail positions behind the closed lobby glass are estimates. Keep private flats, lobby doors and cycle stores closed.",
+    "The foreground trees are set back from w832594070 at the edge of Greenway Park w832594071. The service lane w918251008 stays clear. Vehicles and planting near the glazed stair vary between photographs."
+  ]
+}

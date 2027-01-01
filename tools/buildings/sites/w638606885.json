@@ -29,13 +29,17 @@
     {
       "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/08pFyQmv5W0sTstY57RUE4EITb0/Brochure/%5B0%5D/V7AbLo_MGkClvUbqGU3uFw.pdf#page=1",
       "description": "Redmayne Arnold & Harris, 56 Renard Way, front cover. The shaded apartment entrance faces away from the green. A taller balcony stack with a slatted canopy turns towards the park. Includes a picnic table and young trees. Exposure date unknown."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Flats_with_a_great_view_-_geograph.org.uk_-_7675048.jpg",
+      "date": "2023-08-09",
+      "description": "Mr Ignavy, Flats with a great view, Geograph 7675048, CC BY-SA 2.0. Nearest block on the right. Recessed paired slits, square casements, grey fins on the corner decks, two young trees and a narrow strip of tall grass in front of the park rail."
     }
   ],
   "issues": [
     "The earlier three-storey shell had a hip roof and regular grid windows. The stair and landings are visible through closed glazing. Their internal arrangement, furnishings and curtain colours are estimates. Keep both the common entrance and the private apartments closed.",
-    "This is the distant block in the matched view. Its court face is partly obscured by Nos. 28 and 30. Return glazing, balcony widths and the garden wing follow the measured outline and the nearer example."
+    "This is the distant block in the matched view. Its court face is partly obscured by Nos. 28 and 30. Return glazing, balcony widths and the garden wing follow the measured outline and the nearer example.",
+    "The court, entrance and heights remain as in the matched street view. From the park the first version had full-height glass on the short return and two shallow decks. The August 2023 view shows short casements, paired slits and wider metal screens. Their depth and the planting along the rail are estimated."
   ],
-  "photoViews": [
-    "ref-280ee5cf6d6f39da#streets-bl/riverfront"
-  ]
+  "photoViews": ["ref-280ee5cf6d6f39da#streets-bl/riverfront"]
 }
