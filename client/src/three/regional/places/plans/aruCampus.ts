@@ -69,6 +69,19 @@ export const saplings: [number, number, number, number][] = [
   [...passage(25.192, 2.417), 5.812, 4.367],
 ]
 
+// The low Ruskin entrance sits between the mapped studio front and the
+// service drive. 2022 TL4555 puts the eaves of the flat range approx.
+// 6.6 m above the pavement. The historic photo shows the raised walk.
+// https://www.cambridge2000.com/cambridge2000/html/0005/P5160924.html
+export const ruskinAxis = 18.712
+export const ruskinSpan = 16.493
+export const ruskinDepth = 4.483
+const driveYaw = Math.atan2(-12.9, 25.2)
+const south = (z: number): Vec2 => [
+  1180.3 + ruskinAxis * Math.cos(driveYaw) + z * Math.sin(driveYaw),
+  143.6 - ruskinAxis * Math.sin(driveYaw) + z * Math.cos(driveYaw),
+]
+
 type Solid = [string, Quad, number]
 export default {
   bounds: [1092, -4, 1207, 162],
@@ -82,6 +95,8 @@ export default {
     ['hedge', clipped, 0.943, 1.956],
   ],
   solids: [
+    ['ruskin-entrance', plot(south(ruskinDepth / 2), driveYaw, ruskinSpan, ruskinDepth), 7.25],
+    ['ruskin-rail', plot(south(ruskinDepth + 0.541), driveYaw, 11.596, 1.164), 1.297],
     ['door-projection', plot(passage(16.504, 0.612), swinhoeYaw, 5.772, 1.224), 11.26],
     ...porch.map((p, i): Solid => ['porch-' + i, plot(p, swinhoeYaw, 1.444, 2.222), 1.899]),
     ['passage-bin', plot(blueBin, swinhoeYaw, 0.487, 0.487), 0.997],
