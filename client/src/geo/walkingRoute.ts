@@ -995,6 +995,11 @@ function grid() {
     const { highway, access, foot } = f.tags
     if (!highway || foot === 'no' || access === 'private' || access === 'no' || highway.startsWith('motorway'))
       continue
+    // The 80 cm gate at Ditton Meadows is narrower than one grid cell.
+    if (f.id === 'w1190510314') {
+      graph.guide(f.points)
+      continue
+    }
     // Wellbrook Way. The surveyed footway runs between w486138192 and
     // w1098930166. Its mapped axis is only 24 cm from the first wall,
     // 69 cm from the opposite corner. Follow the middle through the pinch.

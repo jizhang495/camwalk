@@ -35,7 +35,7 @@ export const cycleWays: CycleWay[] = [
   { name: 'Cheddars Lane', ways: ['w3875403', 'w372591240'], offset: 0.75, pace: 4.2, count: 8, ends: [8, 8] },
   // Over the railway on Coldhams Lane Cycle Bridge, 2 m wide.
   { name: "Coldham's Lane", ways: ['w4276096', 'w4276095', 'w3753023'], offset: 0.55, pace: 4.2, count: 7, ends: [10, 64] },
-  // Opened on 23 December 2021. The path runs on north beyond the map.
+  // This section of the Chisholm Trail opened on 23 December 2021.
   // https://www.greatercambridge.org.uk/sustainable-transport-programme/active-travel-projects/chisholm-trail/chisholm-trail-phase-1
   { name: 'Chisholm Trail', ways: ['w52015578'], offset: 0.9, pace: 4.8, count: 5, ends: [4, 8] },
   { name: 'Carter Bridge', ways: ['w5236371', 'w3709356', 'w4276098'], offset: 0.62, pace: 4.4, count: 9, ends: [8, 20] },
@@ -59,4 +59,8 @@ export const cycleWays: CycleWay[] = [
   // https://cambridgeppf.org/grantchester-meadows/
   // https://www.geograph.org.uk/photo/7565107
   { name: 'Grantchester Meadows', ways: ['w4159699'], offset: 0.55, pace: 3.6, count: 9, ends: [226, 730] },
+  // Follow the Chisholm Trail south from the Abbey–Chesterton Bridge fork
+  // towards Newmarket Road. Leave the grass path between ponds to walkers.
+  // https://www.geograph.org.uk/photo/8074346
+  { name: 'Ditton Meadows', ways: ['w1190510316', 'w1190510315', 'w508703897'], offset: 0.69, pace: 4.2, count: 17, ends: [7, 12] },
 ]
