@@ -22,6 +22,12 @@ const cream = 'gault:#cfb789',
   oak = '#9a683c'
 
 export default {
+  // Ben Harris, 8 June 2008, Geograph 836621. Asphalt around the chapel
+  // entrance. The kerb fit keeps the footway clear of the projecting bays.
+  walks: [
+    [0, -1, 'asphalt:#aaa6a0'],
+    [1, -1, 'asphalt:#aaa6a0'],
+  ],
   homes: [
     // Two small houses with a garage each at the corner of Priory Street.
     {
@@ -132,36 +138,38 @@ export default {
     },
   ],
   blocks: [
-    // Westfield House. The model adds the pointed door and the stone windows.
+    // Westfield House. The model adds the pointed door, stone windows and
+    // climber. The tall front stack and tiles follow Geograph 6674891 (2019).
     [
       'w158290691',
       'councilFlats',
       {
         front: 7,
         floors: 2,
-        eaves: 5.8,
+        eaves: 6.95,
         ridge: 8.8,
-        ground: 3.1,
+        ground: 3.95,
+        head: 2.7,
         roof: 'gable',
         overhang: 0.32,
-        wall: 'gault:#a59572',
-        cover: 'plain:#5c4b41',
-        crest: '#9c5340',
-        trim: '#8c3f33',
-        gutter: '#8c3f33',
+        wall: 'gault:#b3a180',
+        cover: 'agedClay:#5e4c3d',
+        crest: '#94604b',
+        trim: '#774034',
+        gutter: '#483934',
         lintel: red,
         frame: '#efece3',
         door: '#6b2a2c',
         bands: [
           [0.75, 0.15, red],
           [2.9, 0.24, red],
-          [3.95, 0.15, red],
-          [5.3, 0.24, red],
+          [4.65, 0.11, red],
+          [5.86, 0.11, red],
         ],
         canopy: 'none',
         sizes: { W: [1.65, 1.5, 3], w: [1.05, 1.35, 2] },
         bars: [
-          { at: [-0.1, 14.6, 0, 8.2] },
+          { at: [-0.1, 11.6, 0, 8.2] },
           { at: [8.9, 14.6, -0.1, 24.2], ridges: 'across', ridge: 9.4 },
           { at: [-0.1, 8.9, 8, 24.2], ridges: 'across', ridge: 8.6 },
           { at: [4.8, 12.5, 23.9, 26.4], roof: 'flat', eaves: 3 },
@@ -169,59 +177,56 @@ export default {
         gablets: [
           [7, 0.2, 2.5, 1.7],
           [7, 0.505, 2.1, 1.5],
+          [0, 0.246, 2.1, 1.48],
         ],
         walls: {
           7: ['WwW', '...'],
-          0: ['w.W..w.W', 'W..W.wDW'],
+          0: ['..wW.w.W', '...W.wDW'],
           1: ['.', '.'],
           3: ['...', 'w.w'],
           6: ['w.W..W.w', 'W..W..W.'],
         },
         widths: { 7: [5.8, 3.1, 5.6] },
         stacks: [
-          [14.1, 3.6, 2],
-          [14.1, 5.6, 2],
+          [14.1, 3.65, 3],
           [14.1, 14, 3],
           [0.8, 6.2, 3],
         ],
         stackWall: red,
       },
     ],
-    // Resurrection Lutheran Church. The model adds the cross and the name.
+    // Resurrection Lutheran Church. Geograph 836621 and the December 2019
+    // Environment Agency heights agree on a tall hall to the east, a lower
+    // meeting room and a recessed entrance to the west. The lane-facing
+    // windows and the paired doors are in blocks/w158290121.ts.
     [
       'w158290121',
       'store',
       {
         front: 12,
         floors: 1,
-        eaves: 3.7,
+        eaves: 3.3,
         ridge: 7.3,
-        wall: 'painted:#efeee8',
-        cover: 'slate:#66686c',
-        trim: '#e9e7df',
+        wall: 'render:#e0ddd6',
+        cover: 'felt:#686b6a',
+        trim: '#9b9da0',
         frame: '#54483d',
         door: '#6e4a31',
         sill: '#dcd9cf',
-        sizes: { w: [0.5, 2, 1], D: [1.7, 2.2, 2] },
+        sizes: { w: [0.5, 2, 1] },
         usual: ['.'],
         street: ['.'],
         bars: [
-          { at: [-18, 20, -2, 15], roof: 'flat', eaves: 3.7, parapet: 0.2 },
-          { turret: [-9.1, 5.6, 6.1], sides: 8, eaves: 3.9, ridge: 7.3 },
-          { turret: [2.95, 5.9, 6.1], sides: 8, eaves: 3.9, ridge: 7.3 },
+          { at: [-18, 20, -2, 15], roof: 'flat', eaves: 2.94 },
+          { at: [-4, 8.05, -1, 14], roof: 'flat', eaves: 3.3, parapet: 0.12 },
+          { at: [-17, -2.9, -1, 14], roof: 'flat', eaves: 6.77, parapet: 0.16 },
         ],
         walls: {
-          12: ['wDw'],
           8: ['w.w'],
-          9: ['w.w'],
-          10: ['w.'],
           5: ['w.w'],
           7: ['w.w'],
           3: ['w.w'],
           2: ['w.w'],
-          13: ['w'],
-          14: ['w.w'],
-          15: ['w.'],
           17: ['w.w.w'],
         },
       },

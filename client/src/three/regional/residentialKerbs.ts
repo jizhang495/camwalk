@@ -13,6 +13,69 @@ export type KerbFit = {
 }
 
 export const residentialKerbs: Record<string, KerbFit | undefined> = {
+  // At Benson Place the mapped centre line passes 2.28 m from the
+  // corner of w166456176. The footway follows the flats round the
+  // turn into Westfield Lane. Both roads share the same mitre there.
+  w4076095: {
+    kerbs: [
+      [0, 0],
+      [1.55, 0.05],
+      [1.94, 0.04],
+    ],
+  },
+
+  // Westfield Lane from Benson Place. The chapel corner is just 2.50 m
+  // from the mapped line, and the shed opposite the steps is 3.59 m
+  // from it. Retain the footway visible in Geograph 836621. Continue
+  // past the fronts of w166456169 and w161768100 (2.65 and 2.50 m).
+  // The next pinch is between w161764281 and w161768124 (2.25 and
+  // 3.57 m). Keep a metre each side before widening to meet Westfield Road.
+  w108508527: {
+    kerbs: [
+      [1.94, 0.04],
+      [1.21, -0.42],
+      [1.73, 0.16],
+      [0.56, 0],
+      [1.12, -0.46],
+      [0.64, 0],
+      [0, 0],
+    ],
+    bends: {
+      0: [
+        [7.9, 1.75, 0.1],
+        [15.8, 1.75, 0.1],
+        [23.5, 1.49, 0.24],
+        [28.5, 1.41, 0.09],
+      ],
+      1: [
+        [10.7, 1.21, -0.42],
+        [16.45, 1.61, 0.15],
+        [33.5, 1.65, 0.16],
+      ],
+      2: [
+        [5.1, 1.73, 0.23],
+        [18.5, 1.4, 0.18],
+        [35.7, 0.73, 0.08],
+      ],
+      3: [
+        [6.3, 0.56, 0],
+        [17.85, 0.93, -0.35],
+        [28.9, 1.02, -0.45],
+      ],
+      4: [
+        [5, 1.74, -0.42],
+        [18.5, 1.33, -0.36],
+        [29.4, 0.44, -0.15],
+      ],
+      5: [
+        [8, 0.82, 0],
+        [21.5, 0.89, 0],
+        [30.6, 1.17, 0],
+        [39.6, 1.16, 0],
+      ],
+    },
+  },
+
   // At Tabrum Close the lane runs about 3.7 m from the western front
   // walls. The lamp posts and the brick screen put both kerbs west of
   // the mapped centre line. Keep the old turn into the short spur.

@@ -4,12 +4,14 @@
       "name": "Huntingdon Road front",
       "address": "1 Huntingdon Road, Cambridge",
       "source": "https://www.greatercambridgeplanning.org/media/td5ddzww/suburbs-and-approaches-huntingdon-road.pdf",
-      "windows": "Study of March 2009: neo-Georgian red brick of about 1910, six bays with the middle two set back, sashes with glazing bars and a doorcase with a curved hood."
+      "windows": "The March 2009 study describes a neo-Georgian house built around 1910. N Chadwick’s photograph of 24 September 2019 shows six upper sashes, two recessed bays, a curved white hood, tall stacks either side of a three-part dormer and a timber gate between clipped hedges."
     }
   ],
+  "assessment": { "exterior": "detailed", "materials": "customised" },
   "issues": [
-    "The study describes the front in words. The windows of the additions at both ends are estimates.",
-    "The name is confirmed by the practice, which gives this address beside news of 16 October 2026: https://www.huntingdonroadsurgery.nhs.uk/"
+    "The recessed bays follow the mapped width. Sash sizes, colours and the modern additions are estimates. The December 2019 Environment Agency survey helps locate the hedges.",
+    "The gate stands open along the garden path to preserve access. The 2019 photograph shows it shut. The temporary campaign banner is omitted.",
+    "On 9 December 2026 the practice confirmed the Eddington branch will supplement Huntingdon Road. https://eddington-cambridge.co.uk/news-and-updates/huntingdon-road-surgery-to-provide-nhs-gp-services-at-eddington"
   ],
   "lastVerified": "2026-12-25"
 }

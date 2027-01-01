@@ -11,6 +11,9 @@ import type { StreetStudy } from '../streetStudies'
 // "Cambridge Suburbs and Approaches: Huntingdon Road", March 2009, pages 27 to 28.
 // https://www.greatercambridgeplanning.org/media/td5ddzww/suburbs-and-approaches-huntingdon-road.pdf
 // https://www.cambridge2000.com/cambridge2000/html/0007/P7201709.html
+// The front of Rolleston follows https://www.geograph.org.uk/photo/6663692
+// (N Chadwick, 24 September 2019). See blocks/w130065907.ts for the doorcase,
+// glazing bars on the three front walls and the hipped dormer.
 // Buckingham House, 2000 to 2001, and Canning and Eliza Fok House, 2004 to 2006,
 // are by R H Partnership. The second is two blocks joined by a stair, one half a
 // floor lower, in colours that follow the older college buildings.
@@ -23,10 +26,9 @@ import type { StreetStudy } from '../streetStudies'
 // https://www.cambridge2000.com/cambridge2000/html/0003/P3310394.html
 //
 // Eaves and ridges follow the Environment Agency 1 m survey of 11 December
-// 2019 where available. It has no heights for Clover House. The descriptions
-// above were read, but no photograph could be opened. The bricks and roofs
-// of the college buildings, all windows and doors, and everything about the
-// last two houses are estimates.
+// 2019 where available. It has no heights for Clover House. The finishes and
+// openings of the college buildings, the openings of the surgery additions
+// and everything about the last two houses are estimates.
 const white = 'gault:#d3ccba',
   red = 'brick:#97573f',
   tile = 'plain:#74483a',
@@ -40,22 +42,29 @@ export default {
       {
         front: 3,
         floors: 2,
-        eaves: 6.2,
+        ground: 3.1,
+        head: 2.69,
+        eaves: 6.53,
         ridge: 9.4,
         roof: 'hip',
-        overhang: 0.4,
-        wall: red,
-        cover: tile,
-        crest: '#7d4a3a',
-        lintel: 'brick:#a5634a',
+        overhang: 0.31,
+        wall: 'brick:#89614e',
+        cover: 'agedClay:#56493b',
+        crest: '#574b3f',
         frame: '#f1efe8',
-        glazing: 'bars',
-        gutter: '#e9e6dc',
-        trim: '#efece3',
-        sill: '#d9d1c0',
-        canopy: 'hood',
-        door: '#26353a',
-        sizes: { w: [1.05, 1.75, 2], D: [1.5, 2.4, 2], F: [1.8, 2.2, 3], W: [1.8, 1.4, 3] },
+        gutter: '#262526',
+        trim: '#675747',
+        sill: '#d9c7a9',
+        canopy: 'none',
+        door: '#543d30',
+        sizes: {
+          n: [0.97, 1.8, 1],
+          s: [0.49, 1.72, 1],
+          w: [1.05, 1.75, 2],
+          D: [0.88, 2.18, 1],
+          F: [1.8, 2.2, 3],
+          W: [1.8, 1.4, 3],
+        },
         bars: [
           { at: [0, 5.95, 0, 12.9], ridge: 8.7 },
           { at: [9.1, 14.25, 0, 12.9], ridge: 8.7 },
@@ -65,22 +74,39 @@ export default {
           { at: [20, 26.6, 0, 16.4], roof: 'flat', eaves: 3.4, parapet: 0.3 },
         ],
         walls: {
-          3: ['ww', 'ww'],
-          5: ['ww', '.D'],
-          7: ['ww', 'ww'],
+          3: ['.nn.', '.nn.'],
+          5: ['n.n', 'sDs'],
+          7: ['.nn.', '.nn.'],
           9: ['WW', 'FF'],
           11: ['.', 'F'],
           2: ['w.w', 'w.w'],
           12: ['....', 'W.WW'],
           1: ['w.w.w', 'w.w.w'],
         },
-        widths: { 5: [1, 1.4] },
-        dormers: undefined,
-        stacks: [
-          [1.4, 6.4, 4],
-          [12.9, 6.4, 4],
+        widths: { 3: [5, 14, 14, 7], 5: [7, 8, 7], 7: [1, 4, 4, 1] },
+        // The 2003–04 eastern extension is absent from the mapped outline.
+        // Its low ridge and footprint follow the 2019 surface model. A
+        // rooflight is visible just above the paling in Geograph 6663692.
+        add: [
+          {
+            at: [-6.6, 0.07, 0.75, 7.3],
+            eaves: 2.68,
+            ridge: 5.37,
+            roof: 'gable',
+            ridges: 'along',
+            overhang: 0.23,
+            roofLights: 3.2,
+            head: 2.21,
+            sizes: { s: [0.78, 0.59, 1] },
+            walls: { 0: ['sss'], 2: ['sss'], 3: ['s.s'] },
+          },
         ],
-        stackWall: red,
+        stacks: [
+          [0.35, 8.3, 1],
+          [4.72, 3.4, 4],
+          [9.75, 3.4, 4],
+        ],
+        stackWall: 'brick:#975f45',
       },
     ],
     [
