@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "16 and 16a Rayson Way",
+      "source": "https://www.rightmove.co.uk/house-prices/details/1e8634e6-a6e1-48a4-8f35-f9dd05dd881f",
+      "windows": "The red brick gable has a white glazed side door, a narrow stair light and two short three-light windows near the front. Open timber palings wrap around the broad side garden."
+    },
+    {
+      "name": "16 and 16a Rayson Way",
+      "source": "https://www.geograph.org.uk/photo/6054211",
+      "windows": "The winter view across the green shows the same gable, with the entrance just beyond the timber fence and a young upright street tree by the kerb."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The February 2019 advert and John Sutton’s photograph from 9 February 2019 agree on the gable openings. The side store depth and gate positions are estimates. The flat entrances remain private."
+  ]
+}
