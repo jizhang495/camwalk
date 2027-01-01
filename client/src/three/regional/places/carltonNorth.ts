@@ -87,7 +87,33 @@ export default {
     }
     sapling(k, ...front(5.81, 2.25), 2.16, 1.71)
     shrub(k, ...front(0.98, 2.3), 0.88, '#7d8c4e')
+    shrub(k, ...front(5.81, 2.25), 1.36, '#778148')
     yield
+    // The gravel at No. 89 meets a narrow concrete path to its dark garage.
+    terrain(k, () =>
+      k.at(204.1, 0, -2230.8, 1.3325, () => {
+        k.convexGround(
+          [
+            [0.48, 0.03],
+            [0.48, 5.6],
+            [7.75, 6.2],
+            [7.75, 0.03],
+          ],
+          -0.009,
+          'aggregate:#ceb893'
+        )
+        k.convexGround(
+          [
+            [7.75, -2.6],
+            [7.75, 6.2],
+            [8.96, 6.2],
+            [8.96, -2.6],
+          ],
+          -0.008,
+          'asphalt:#c5b8a7'
+        )
+      })
+    )
     terrain(k, () => k.at(rack[0], 0, rack[1], railYaw, () => wheelRack(k)))
     terrain(k, () =>
       k.at(235.7, 0, -2240.3, -1.9513, () =>

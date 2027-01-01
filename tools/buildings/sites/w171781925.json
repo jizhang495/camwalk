@@ -1,0 +1,34 @@
+{
+  "frontages": [
+    {
+      "name": "9 Brimley Road",
+      "address": "9 Brimley Road, Cambridge CB4 2DQ",
+      "source": "https://www.openstreetmap.org/way/171781925",
+      "windows": "Mapped frontage about 7.8 m. Last house in the four-home row, with its return towards Wavell Way. A final chimney and short end wall finish the continuous ridge."
+    },
+    {
+      "name": "9 Brimley Road roof survey",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite, 2022. The 90th percentile of 42 last returns in the outline is 6.5 m above the terrain."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/f31626f19/34248228/f31626f1987cf2da69316a2b05864097.jpg",
+      "description": "Rightmove public archive, 3 Brimley Road. Street comparison. Photograph date unknown. Four short tiled roofs line up with the end wall. A conifer partly hides the first white canopy. Black wrought iron and patterned low masonry run across the nearest garden."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/9c9cc4366/173468609/9c9cc43666316b44747ffa3ba2e52766.jpeg",
+      "description": "Rightmove public archive, 7 Wavell Way. Street comparison. Photograph date unknown. Grey lean-to on an enclosed brick porch. A white door opens on the side. The forecourt alternates pale and red squared slabs against a tall hedge."
+    }
+  ],
+  "issues": [
+    "Only a narrow part of the elevation is visible at the right of the street photograph. Planting and drive finish follow the adjacent plots. Private interiors remain closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

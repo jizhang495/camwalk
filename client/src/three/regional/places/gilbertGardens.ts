@@ -11,8 +11,7 @@ import { gate } from './plans/gilbertGardens'
 function plant(k: Kit, x: number, z: number, width: number, high: number, tint: string, base = 0) {
   leafyShrub(k, [x, base, z], width, high, foliage(tint), {
     seed: x * 7 - z * 3 + base,
-    size: Math.min(0.25, 0.14 + high * 0.05),
-    cards: Math.round(18 + width * 28),
+    cards: Math.min(190, Math.round(18 + width * high * 54)),
   })
 }
 

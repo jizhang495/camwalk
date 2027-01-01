@@ -1,0 +1,34 @@
+{
+  "frontages": [
+    {
+      "name": "60 Carlton Way",
+      "address": "60 Carlton Way, Cambridge CB4 2DG",
+      "source": "https://www.openstreetmap.org/way/1350943638",
+      "windows": "Mapped frontage about 7.5 m. The last wide house sits immediately against the narrower, deeper return. Its canopy and pale joinery follow the earlier group."
+    },
+    {
+      "name": "60 Carlton Way roof survey",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite, 2022. The 90th percentile of 43 last returns in the outline is 6.5 m above the terrain."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/ccb8d0532/74396453/ccb8d0532c018dab2243a6cc77f83035.jpg",
+      "description": "Rightmove public archive, 79 Carlton Way. Street comparison. Photograph date unknown. Red brick and a patch of pale rendering down to an open brick drive. The passage lies to the left of a white door with a broad glazed sidelight."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/9a0bd3d26/96192146/9a0bd3d26fc425a2750c7a26e439cdbf.jpg",
+      "description": "Rightmove public archive, 89 Carlton Way. Street comparison. Photograph date unknown. An exposed brick gable above a gravel approach beside a tall clipped front hedge and a side garage."
+    }
+  ],
+  "issues": [
+    "The wall positions are mapped. Entrance hand, window spacing and drive finish are estimated. Private interiors remain closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "frontages": [
+    {
+      "name": "70 Carlton Way",
+      "address": "70 Carlton Way, Cambridge CB4 2DG",
+      "source": "https://www.openstreetmap.org/way/1350943623",
+      "windows": "Mapped frontage about 7.9 m. The exposed north gable faces the bend towards Alex Wood Road. Keep the end drive clear where the walking route bends around the corner."
+    },
+    {
+      "name": "70 Carlton Way roof survey",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite, 2022. The 90th percentile of 46 last returns in the outline is 6.3 m above the terrain."
+    },
+    {
+      "name": "Alex Wood Road and Kingsway",
+      "source": "https://cambridge.gov.uk/media/cmxnebnv/north-cambridge-framework-report-2026.pdf#page=46",
+      "windows": "Cambridge City Council, North Cambridge Framework for Change, 2026, page 46. Keep the walking and cycling routes around the open green and the view towards the end of Alex Wood Road."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/ccb8d0532/74396453/ccb8d0532c018dab2243a6cc77f83035.jpg",
+      "description": "Rightmove public archive, 79 Carlton Way. Street comparison. Photograph date unknown. Red brick and a patch of pale rendering down to an open brick drive. The passage lies to the left of a white door with a broad glazed sidelight."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/property-photo/9a0bd3d26/96192146/9a0bd3d26fc425a2750c7a26e439cdbf.jpg",
+      "description": "Rightmove public archive, 89 Carlton Way. Street comparison. Photograph date unknown. An exposed brick gable above a gravel approach beside a tall clipped front hedge and a side garage."
+    }
+  ],
+  "issues": [
+    "Roof height and footprint follow the survey. Brick colour, windows and the end boundary are estimates. Private interiors remain closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}
