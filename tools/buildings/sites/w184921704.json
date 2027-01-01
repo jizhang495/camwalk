@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Cambridge Property Lettings via Street, Garages on Carisbrooke Road, photograph undated",
+      "source": "https://street.co.uk/platform/properties/2bbb249f-b2e7-4939-8641-8eaedf6a91c3",
+      "windows": "The garage row at the next bend of Carisbrooke Road has low brick piers, pale and blue metal shutters and a narrow fascia. This is a comparison for the garages along w122106976."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The 21.84 m row has a low continuous roof and faces the service route. Eight openings fit its length. A shallow slope runs up from about 2.2 m at the front to about 2.4 m at the rear."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The bay widths and shutter colours follow nearby garage rows. Keep all bays private and leave the service lane open."
+  ]
+}

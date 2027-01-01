@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 9 Lexington Close, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/5b8d1d8c-048a-48b9-a05e-16d11d612e3c",
+      "windows": "The photographed room nearby establishes the roof height and broad upper casement pattern on the short terrace facing the turn."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The slope peaks at about 6.25 m over a 6.9 m plan. The roof continues to the next bay on the inner side."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Comparison with another part of the terrace. The front is outside the photo, so its colour and openings remain estimates."
+  ]
+}

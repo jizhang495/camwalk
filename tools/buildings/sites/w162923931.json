@@ -1,0 +1,38 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 23 Lexington Close, 6 January 2026, EXIF",
+      "source": "https://www.rightmove.co.uk/house-prices/details/c41f7434-60fd-4982-967b-4e837e871a44",
+      "windows": "Beyond the right brick pier, the top light and entrance recess repeat. The private doorway is at the left of this end bay."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The end beside the gap begins the 19.8 m roof. It has a return over 7 m a little left of the middle of this outline."
+    },
+    {
+      "name": "Lexington Close address index, CB4 3LS",
+      "source": "https://www.propertypassport.uk/postcode/cb4-3ls",
+      "windows": "The public address index and OS Open UPRN help confirm the house order beside the road."
+    },
+    {
+      "name": "OS Open UPRN, 22 Lexington Close",
+      "source": "https://uprns.io/uprns/200004192555",
+      "windows": "The address point helps identify this part of the street. Offsets from mapped outlines vary by several metres. Contains OS data © Crown copyright and database right 2026."
+    },
+    {
+      "name": "Council tax address index, CB4 3LS",
+      "source": "https://mungo.good-stuff.co.uk/cb43ls",
+      "windows": "The index ends at 24. The last three frontages span four map outlines. The photograph of the middle house and neighbouring bays supports three openings for this short terrace."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The 19.8 m row has four map outlines but three visible frontages. The high light beside this doorway falls in the next outline. The details at the outer end are estimated."
+  ]
+}

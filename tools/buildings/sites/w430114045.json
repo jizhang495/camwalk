@@ -1,0 +1,34 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 20 Lexington Close, photograph undated",
+      "address": "20 Lexington Close, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/62aeaa0f-9cdf-4270-9c65-f726ce874302",
+      "windows": "The reflected sky in the high light, the side panel, a light-coloured door and the broad casement sit in a painted lower wall. The front footpath crosses the lawn at an angle."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The 8.3 m deep roof rises to the same height as its neighbours. It falls to about 5 m at the back."
+    },
+    {
+      "name": "Lexington Close address index, CB4 3LS",
+      "source": "https://www.propertypassport.uk/postcode/cb4-3ls",
+      "windows": "The public address index and OS Open UPRN help confirm the house order beside the road."
+    },
+    {
+      "name": "OS Open UPRN, 20 Lexington Close",
+      "source": "https://uprns.io/uprns/200004192553",
+      "windows": "The address point helps identify this part of the street. Offsets from mapped outlines vary by several metres. Contains OS data © Crown copyright and database right 2026."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Current planting and the depth of the recess are uncertain. The door is reached from the path and remains closed."
+  ]
+}

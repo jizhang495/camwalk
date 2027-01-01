@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 9 Lexington Close, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/5b8d1d8c-048a-48b9-a05e-16d11d612e3c",
+      "windows": "The pale horizontal boards above the neighbouring window and the red brick pier survive on the right side of the view."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The last roof returns suggest a low room about 2 m deep to the right of the main wall. The main ridge sits lower than on the wider terraces."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The front return lies outside the view. Its projection follows the low roof in the survey. The arrangement of the entrance is estimated."
+  ]
+}

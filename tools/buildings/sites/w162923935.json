@@ -1,0 +1,39 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 13 Lexington Close, photograph undated",
+      "address": "13 Lexington Close, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/dd18a7c1-0277-498d-b1e6-df7ab2ad27e3",
+      "windows": "A red door stands in a light recess. The warm wall beneath the ochre hanging tiles has a wide casement with one pane at each end. A clipped hedge marks the edge of the garden."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The 6.46 m bay has a low tiled roof. A short stack rises to just over 7 m near the middle of the slope."
+    },
+    {
+      "name": "Lexington Close address index, CB4 3LS",
+      "source": "https://www.propertypassport.uk/postcode/cb4-3ls",
+      "windows": "The public address index and OS Open UPRN help confirm the house order beside the road."
+    },
+    {
+      "name": "OS Open UPRN, 13 Lexington Close",
+      "source": "https://uprns.io/uprns/200004192545",
+      "windows": "The address point helps identify this part of the street. Offsets from mapped outlines vary by several metres. Contains OS data © Crown copyright and database right 2026."
+    },
+    {
+      "name": "Cambridge City Council, order 02225, page 66",
+      "source": "https://www.cambridge.gov.uk/media/sqjbrirj/tree-work-schedule-2225-compressed.pdf#page=66",
+      "windows": "The tree schedule lists an ash, nettle tree and Swedish whitebeam opposite Nos. 12 to 17. Trunk positions are estimates from first-return heights."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The photograph and archive date may differ. The planting and hedge width are approximate. Keep the shared approach open."
+  ]
+}

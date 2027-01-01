@@ -1,0 +1,33 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 20 Lexington Close, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/62aeaa0f-9cdf-4270-9c65-f726ce874302",
+      "windows": "The next bay on the left shows the tall window beyond the brick pier and the same deep belt of clay tiles."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The return nearest the gap reaches about 6.6 m. The next roof begins about 1.3 m nearer the road."
+    },
+    {
+      "name": "Lexington Close address index, CB4 3LS",
+      "source": "https://www.propertypassport.uk/postcode/cb4-3ls",
+      "windows": "The public address index and OS Open UPRN help confirm the house order beside the road."
+    },
+    {
+      "name": "OS Open UPRN, 21 Lexington Close",
+      "source": "https://uprns.io/uprns/200004192554",
+      "windows": "The address point helps identify this part of the street. Offsets from mapped outlines vary by several metres. Contains OS data © Crown copyright and database right 2026."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Only part of this front is visible. A matching entrance and upper lights are estimated. The short walk to the green must stay clear."
+  ]
+}

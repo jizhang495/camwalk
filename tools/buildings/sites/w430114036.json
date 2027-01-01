@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 13 Lexington Close, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/dd18a7c1-0277-498d-b1e6-df7ab2ad27e3",
+      "windows": "The nearby end of the terrace shows a clay tile band broken at the top of each brick pier, with low brick stacks at the ridge."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "A point above 7 m stands at the ridge behind the central front. The general roof height is about 6.6 m."
+    },
+    {
+      "name": "Cambridge City Council, order 02225, page 66",
+      "source": "https://www.cambridge.gov.uk/media/sqjbrirj/tree-work-schedule-2225-compressed.pdf#page=66",
+      "windows": "The tree schedule lists an ash, nettle tree and Swedish whitebeam opposite Nos. 12 to 17. Trunk positions are estimates from first-return heights."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "This front is outside the photograph. Its openings and finish are estimates based on the adjacent visible bays."
+  ]
+}
