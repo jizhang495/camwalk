@@ -1,0 +1,42 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Fen Road flats, pair beside the bridge",
+      "source": "https://www.geograph.org.uk/photo/8070418",
+      "windows": "Two wide gables over recessed openings and glass rails. Brick piers divide the broad bays on both floors."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/8344613",
+      "date": "2026-06-18",
+      "photographer": "John Sutton",
+      "description": "From Ditton Meadows across the Cam. The right edge shows one of the western balconies, glass rails and the dark screen beneath the projecting roof."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/8070418",
+      "date": "2025-06-12",
+      "photographer": "John Sutton",
+      "description": "The west roof carries a long dark solar array. Recessed balconies are split by brick piers below adjoining screened gables."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s35649/160617FUL%20-%20Report.pdf#page=3",
+      "date": "2016-08-31",
+      "description": "Cambridge City Council, 16/0617/FUL, sections 2 and 8. Three two-storey blocks on the former Hayling House site. The plans describe buff brick, grey stair links, glazing and balconies at both levels. Private gates separate the site from Fen Road and the towpath."
+    },
+    {
+      "url": "https://www.nparchitects.co.uk/portfolios/fen-road-chesterton/",
+      "description": "NP Architects describes fourteen flats across three blocks with repeated gables, sheltered balconies and shading on the river side."
+    }
+  ],
+  "issues": [
+    "The earlier hip and small windows missed the adjoining gables, west-facing solar array and deep river openings. The 2026 view confirms the glass rails on the nearer bay.",
+    "Panel count, rear doors, roof heights and details behind the screens are estimates. All residential entrances stay closed."
+  ]
+}

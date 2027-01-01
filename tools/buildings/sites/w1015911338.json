@@ -1,0 +1,42 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Fen Road flats, eastern pair",
+      "source": "https://www.geograph.org.uk/photo/7064995",
+      "windows": "Small high windows between dark strips on the brick flank. Two pairs of recessed glazed openings face the river."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/8070418",
+      "date": "2025-06-12",
+      "photographer": "John Sutton",
+      "description": "The middle block seen across the bridge approach. Three dark strips divide the west flank, with a pair of small high lights, two glazed balconies and deep louvres."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7064995",
+      "date": "2022-01-09",
+      "photographer": "John Sutton",
+      "description": "From the south steps of Abbey–Chesterton Bridge. The first pair stands clear of the later blocks, showing two narrow gables above recessed balconies and a long brick flank with small high windows."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s35649/160617FUL%20-%20Report.pdf#page=3",
+      "date": "2016-08-31",
+      "description": "Cambridge City Council, 16/0617/FUL, sections 2 and 8. Three two-storey blocks on the former Hayling House site. The plans describe buff brick, grey stair links, glazing and balconies at both levels. Private gates separate the site from Fen Road and the towpath."
+    },
+    {
+      "url": "https://www.nparchitects.co.uk/portfolios/fen-road-chesterton/",
+      "description": "NP Architects describes fourteen flats across three blocks with repeated gables, sheltered balconies and shading on the river side."
+    }
+  ],
+  "issues": [
+    "The previous uniform grid missed the recessed river elevations and separate pitched roofs. The January 2022 view shows the east pair before the June 2025 landscaping.",
+    "The roof heights, rear openings and stair door are estimates. The flats and the private path to the towpath remain closed."
+  ]
+}
