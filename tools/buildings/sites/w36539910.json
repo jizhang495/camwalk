@@ -1,0 +1,35 @@
+{
+  "references": [
+    {
+      "url": "https://scambs.moderngov.co.uk/documents/s138730/Commercial%20investment%20report%20-%20Carter%20Jonas.pdf#page=8",
+      "description": "Carter Jonas for South Cambridgeshire District Council, Commercial Investments Summary, 5 March 2025. Photo of the entrance drive and 1989 core between two lower wings. The property was refurbished in 2021."
+    },
+    {
+      "url": "https://assets.ctfassets.net/2u48p9m6vmwh/cfcbf10c-fd78-464f-b3e8-65c974188fe5/6ea4bee64aa84d7b91641b9fd3801f31/BROCHURE_20014174.pdf#page=1",
+      "description": "Carter Jonas, Suite 1, 270 Cambridge Science Park, April 2025. The uncropped front photograph shows a deep roof lip, tall corner posts and the sloping brick base."
+    },
+    {
+      "url": "https://assets.ctfassets.net/2u48p9m6vmwh/cfcbf10c-fd78-464f-b3e8-65c974188fe5/6ea4bee64aa84d7b91641b9fd3801f31/BROCHURE_20014174.pdf#page=2",
+      "description": "The atrium after refurbishment. Window bars, seating and the timber display units run under a planted wall. The opening stair and white bridge face the desk."
+    },
+    {
+      "url": "https://assets.ctfassets.net/2u48p9m6vmwh/cfcbf10c-fd78-464f-b3e8-65c974188fe5/6ea4bee64aa84d7b91641b9fd3801f31/BROCHURE_20014174.pdf#page=3",
+      "description": "The letting plan shows a triple-height hall with seating on one side, and an offset stair beside reception. The north-west court photograph on page 4 shows the diamond windows and double-arm lamps."
+    },
+    {
+      "url": "https://find-and-update.company-information.service.gov.uk/company/02889888",
+      "description": "Companies House, Altium UK’s registered office at Parallax at 270 Cambridge Science Park."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The previous uniform three-storey brick block omitted the tall link, glazed hall and entrance court. The two-storey wings now step down from the three-storey core. The panelled walls, dark window bands, lower brickwork and central gable follow the two agent photographs.",
+    "Environment Agency TL4560 samples put the ridges near 9.7 m and 13.2 m. Roof hips, diamond panes, vents, tree types and parking lights are approximate. Posts and lamps have collision. The mapped turn beside the door and both rear aisles stay clear.",
+    "The lobby is seen through the glass. Its planted wall, timber bar, seats, lights, stairs and desk use the letting photographs and plan. The stairs and upper gallery are simplified. The suites stay private with no new entrance route."
+  ]
+}
