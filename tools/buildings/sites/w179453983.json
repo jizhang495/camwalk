@@ -1,0 +1,53 @@
+{
+  "frontages": [
+    {
+      "name": "Cambridgeshire Register Office",
+      "address": "Ascham Road, Cambridge CB4 2BD",
+      "source": "https://www.cambridgeshire.gov.uk/residents/births-deaths-and-marriages/registration-offices",
+      "windows": "Converted offices behind the listed south front. The registration service is by appointment. No visitor destination or new access through the building."
+    },
+    {
+      "name": "Former Roger Ascham School double classroom",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1126001",
+      "windows": "The 1927 open-air classroom has six bays, the second and fifth with glazed double doors. Groups of four folding leaves face the forecourt and six-light returns wrap around the brick piers."
+    },
+    {
+      "name": "Brooke Room garden",
+      "source": "https://www.cambridgeshireceremonies.co.uk/ceremony-rooms/the-brooke-room",
+      "windows": "Low timber pergola and bench beside the outdoor photography area. Garden furnishings follow the operator's description and the lattice backdrop in later venue photographs."
+    },
+    {
+      "name": "Roof survey",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "2022 Environment Agency 1 m composite DTM and last-return DSM, TL4555 and TL4560. Hipped roof to just over 5 m. The north-west wing is about 3.4 m and the east roof falls in two steps from approximately 4.2 m to 3.1 m."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.theedkins.co.uk/jo/walks/listed/wchest.htm",
+      "description": "Jo Edkins, West Chesterton listed buildings. EXIF 5 April 2019. White joinery, dark uprights, central downpipe, weathered brown tile, low cycle rack, forecourt and parking before conversion."
+    },
+    {
+      "url": "https://docs.planning.org.uk/20210722/42/QTEPI2DY01100/ft8d0btqxocm3uvj.pdf#page=1",
+      "description": "YMD Boon, 2021, proposed extension and canopy. Form of the link and central lantern. Roof heights checked against the later survey."
+    },
+    {
+      "url": "https://docs.planning.org.uk/20210722/42/QTEPI2DY01100/9d9c00hzb0uuwsap.pdf#page=1",
+      "description": "YMD Boon, construction details for the register office conversion. Section through stepped flat roofs and fascia."
+    },
+    {
+      "url": "https://www.chrisboland.com/cambridge-register-office-wedding-photographer/",
+      "description": "Chris Boland, outdoor ceremony photographs. Timber beams, boarded screen and trellis with school hall in the background. Used privately for garden details."
+    }
+  ],
+  "issues": [
+    "The April 2019 view predates the new offices. The rear windows, canopy, garden location, planting and parking layout are estimates. No reliance on the same car or equipment still being present.",
+    "Office and ceremony rooms remain closed. The current access arrangements and seasonal conditions differ from the reference."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

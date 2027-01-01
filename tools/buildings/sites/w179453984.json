@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Ascham Road, north-west half of the semi-detached pair",
+      "source": "https://cambridgecarbonfootprint.org/wp-content/uploads/2021/09/Redfern-Ascham-Road-Case-Study-FINAL.pdf#page=1",
+      "windows": "The 2014 article describes joint insulation works on both houses. Only the edge and chimney of this half are visible. The pale walls, paired front gable and canted bay are inferred from its neighbour and the shared ridge."
+    },
+    {
+      "name": "Roof survey",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 2022 composite 1 m DTM and last returns, TL4555. The ridge continues above the central party line at about 8.6 m. The back falls beyond 8 m depth."
+    }
+  ],
+  "issues": [
+    "No corresponding close view of this half was found. The entrance colour, openings, rear pitch and garden are estimates. The private house remains closed."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

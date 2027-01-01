@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "Ascham Road, last red gable",
+      "source": "https://www.rightmove.co.uk/house-prices/details/296c0919-75be-49fe-ab5d-14bfc5b6b0f6",
+      "windows": "Red tile hanging over darker masonry, narrow white windows on the left and wide frames on the right. Timber fencing and a small front garden separate it from the darker house."
+    },
+    {
+      "name": "Roof survey",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 2022 1 m DTM and last-return DSM, TL4555. A third shallow ridge near 6.2 m and a lower flat link on the left."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridge.gov.uk/media/pzxaave0/tree-work-schedule-2571-west-chesterton-cambridge-city-council.pdf#page=50",
+      "description": "Cambridge City Council, May 2026 tree works consultation 2571 for West Chesterton. Sheets 2, 3 and 46 identify the Portuguese laurel on this frontage. Tree positions and spread are approximate."
+    }
+  ],
+  "issues": [
+    "The Rightmove exterior is undated. Only the oblique frontage and part of the garden are visible. The left return, side door, hedge and back windows are provisional. The private house remains closed."
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}
