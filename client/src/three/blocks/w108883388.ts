@@ -44,7 +44,7 @@ function skylights(k: Kit, w: number) {
 export default {
   id: 'w108883388',
   name: 'Boarded barn, Mill Way',
-  view: [-1494.92, 3008.17, -1524.35, 3020.15, 3.54],
+  view: [-1495.902, 3008.57, -1524.35, 3020.15, 3.54],
   wall,
   roof,
   eaves,

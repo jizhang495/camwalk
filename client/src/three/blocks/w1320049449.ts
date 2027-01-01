@@ -287,7 +287,9 @@ function centre(k: Kit, outline: Vec2[]) {
 export default {
   id: 'w1320049449',
   name: 'The Perse Sports Centre',
-  view: [1324.1, 2687.6, 1309.6, 2681.9, 3.34],
+  // Arrive on the Long Road path outside the school. The photographs
+  // of the east entrance use a separate camera inside the grounds.
+  view: [1347, 2758.6, 1315.5, 2696.9, 5.8],
   wall: brick.tint,
   roof: 'matte:#757c81',
   eaves: hall,

@@ -174,7 +174,7 @@ function cottage(k: Kit) {
 export default {
   id: 'w179316449',
   name: 'Merton House Cottage',
-  view: [-1623.314, 2432.512, -1660, 2438.4, 4.21],
+  view: [-1624.31, 2432.672, -1660, 2438.4, 4.21],
   wall,
   roof,
   eaves,
