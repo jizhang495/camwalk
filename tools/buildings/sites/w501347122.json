@@ -1,0 +1,43 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Ridgeway terrace",
+      "windows": "Tall paired windows and short guards repeat above shared stair entrances. Only the last two bays rise to five storeys alongside Block 8A.",
+      "source": "https://architecturetoday.co.uk/ryle-yard/"
+    },
+    {
+      "name": "Garden side",
+      "windows": "A narrower mixture of tall and short lights, with the high end visible above the lower roof when looking down the garden.",
+      "source": "https://architecturetoday.co.uk/ryle-yard/"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://architecturetoday.co.uk/ryle-yard/",
+      "description": "Hans van der Heijden, Architecture Today, 6 March 2018. David Grandorge photographs the two five-storey ends, the lower terrace and the glazed brickwork at the south lobby. The exact exposure dates are unreported."
+    },
+    {
+      "url": "https://atlive-wp.s3.eu-west-2.amazonaws.com/wp-content/uploads/ML-and-WWM-Ryle-Yard-Drawings-AT.pdf",
+      "description": "Maccreanor Lavington and Witherford Watson Mann, Ryle Yard plans published by Architecture Today. The north corner has separate ground-floor doors and upper gallery access."
+    },
+    {
+      "url": "https://wwmarchitects.co.uk/projects/northwest-cambridge",
+      "description": "Witherford Watson Mann, North West Cambridge. Building form, sheltered entrances and material of the residential frontage."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s45818/190156finalreport.pdf#page=3",
+      "description": "Cambridge City Council, 19/0156/FUL, section 1.6. The court serves the rear of the key worker homes and includes private amenity space. The shared vehicle route does not establish a public path through the housing."
+    }
+  ],
+  "issues": [
+    "The mapped three levels apply along most of the terrace. Preserve the additional two storeys at the short south end and keep the wall against w501347120 blank. The main roof is about 10.4 m above the local ground in the 11 December 2019 survey.",
+    "The garden faces the private court. Opening widths, stair entrance positions and the two upper windows near the step in the roof are estimates. Flats and garden doors remain closed.",
+    "Low pale stone borders contain the planted strips at w501347058 and w501347037. Keep the existing avenue trees and the mid-block opening. Pull the north end clear of the cycleway. Bedding height and species are estimates."
+  ]
+}

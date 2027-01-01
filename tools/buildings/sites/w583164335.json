@@ -1,0 +1,42 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Veteran Oak Gardens, east return",
+      "windows": "The long brick frontage drops one storey at its eastern end. A fine concrete grid surrounds the first two storeys and wraps around the end.",
+      "source": "https://www.maccreanorlavington.com/work/detail/nw-cambridge-ryle-yard/"
+    },
+    {
+      "name": "Ryle Yard galleries",
+      "windows": "Pale brick piers support an upper canopy. Bronze guards and timber soffits follow the turn in the court below the step in the roof.",
+      "source": "https://architecturetoday.co.uk/ryle-yard/"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://architecturetoday.co.uk/ryle-yard/",
+      "description": "Hans van der Heijden, Architecture Today, 6 March 2018. David Grandorge photographs the two five-storey ends, the lower terrace and the glazed brickwork at the south lobby. The exact exposure dates are unreported."
+    },
+    {
+      "url": "https://atlive-wp.s3.eu-west-2.amazonaws.com/wp-content/uploads/ML-and-WWM-Ryle-Yard-Drawings-AT.pdf",
+      "description": "Maccreanor Lavington and Witherford Watson Mann, Ryle Yard plans published by Architecture Today. The north corner has separate ground-floor doors and upper gallery access."
+    },
+    {
+      "url": "https://www.maccreanorlavington.com/work/detail/nw-cambridge-ryle-yard/",
+      "description": "Maccreanor Lavington, North West Cambridge, Ryle Yard. The corner facing Veteran Oak Gardens combines two-storey street entrances with gallery access above."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s45818/190156finalreport.pdf#page=3",
+      "description": "Cambridge City Council, 19/0156/FUL, section 1.6. The court serves the rear of the key worker homes and includes private amenity space. The shared vehicle route does not establish a public path through the housing."
+    }
+  ],
+  "issues": [
+    "Use the sheltered access decks and the lower east return visible from the courtyard. The five mapped levels do not extend to the very end. The 2019 roof survey is incomplete here. Use the common roof line on w583164336 and estimate the parapet step from the photographs.",
+    "The gallery supports sit on the pier lines of the upper openings. The return bay, door widths and floor depths are approximate. Preserve the service route and the private access to the apartments."
+  ]
+}

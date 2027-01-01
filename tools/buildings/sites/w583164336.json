@@ -1,0 +1,39 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Corner of Veteran Oak Gardens and the Ridgeway",
+      "windows": "The dark two-light windows have simple guards. Pale horizontal and vertical ribs pick out the two lower storeys, with a tall glazed opening at the corner.",
+      "source": "https://architecturetoday.co.uk/ryle-yard/"
+    },
+    {
+      "name": "Court behind Veteran Oak Gardens",
+      "windows": "Four bays of access galleries continue into the next range, with a darker soffit behind the pale front edge.",
+      "source": "https://atlive-wp.s3.eu-west-2.amazonaws.com/wp-content/uploads/ML-and-WWM-Ryle-Yard-Drawings-AT.pdf"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://architecturetoday.co.uk/ryle-yard/",
+      "description": "Hans van der Heijden, Architecture Today, 6 March 2018. David Grandorge photographs the two five-storey ends, the lower terrace and the glazed brickwork at the south lobby. The exact exposure dates are unreported."
+    },
+    {
+      "url": "https://atlive-wp.s3.eu-west-2.amazonaws.com/wp-content/uploads/ML-and-WWM-Ryle-Yard-Drawings-AT.pdf",
+      "description": "Maccreanor Lavington and Witherford Watson Mann, Ryle Yard plans published by Architecture Today. The north corner has separate ground-floor doors and upper gallery access."
+    },
+    {
+      "url": "https://www.maccreanorlavington.com/work/detail/nw-cambridge-ryle-yard/",
+      "description": "Maccreanor Lavington, North West Cambridge, Ryle Yard. The corner facing Veteran Oak Gardens combines two-storey street entrances with gallery access above."
+    }
+  ],
+  "issues": [
+    "The 11 December 2019 Environment Agency survey places the roof about 16.5 to 17.5 m high. Allow for the half-metre change of ground level across the joint with w583164335. Keep the parapet and floors level across both buildings.",
+    "The casement divisions and the exact width of the exposed piers are estimated from the corner view. Gallery and ground-floor doors remain closed.",
+    "The photograph shows young trees, low planting and pale stone coping at the end of the Ridgeway. The model keeps the taller mapped trees and allows for the cycleway beside the bed."
+  ]
+}
