@@ -65,11 +65,13 @@ export default {
       strip(k, section, edge + 0.36, half, asphalt, level, t, u)
     }
 
-    if (index < 2) strip(k, section, -half, half, asphalt, level)
+    // The red lane continues over Girton Road and past the stop. The
+    // junction, lane markings and shelter are in northwestRoadside.
+    if (index < 2) track(0, 1, 'opening')
     else if (index === 2) {
-      // Start just inside w15n18. The service road joins further west.
+      // Start the divider just inside w15n18. Keep the service road clear.
       const start = 13.3 / d
-      strip(k, section, -half, half, asphalt, level, 0, start)
+      track(0, start, 'opening')
       track(start, 1, 'kerb')
     } else if (index === 3) {
       // Leave the divider open across the angled Bandon path w4195902.
