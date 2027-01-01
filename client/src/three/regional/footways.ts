@@ -83,6 +83,11 @@ const rounded: Record<string, [number[], number[]] | undefined> = {
   ],
   w434890578: [[], [0, 46]],
   w87281293: [[], [99, 134]],
+  // Drop both kerbs onto the flush surface between the Fen Road barriers.
+  w58739416: [
+    [629, 859],
+    [629, 859],
+  ],
 }
 function stationsAt(cuts: number[], extra: number[] = []) {
   const openings = cuts.map((s) => [s - clearance, s + clearance])
