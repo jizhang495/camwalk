@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Hills Road · plank panel over the entrance",
+      "source": "https://www.rightmove.co.uk/house-prices/cb2-8qe.html",
+      "windows": "White window groups sit either side of a dark central panel. Brick returns frame the black door. The lower wing on the right has a timber door and high triangular light."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb2-8qe.html",
+      "description": "Rightmove, Hills Road CB2 8QE. The index associates this exterior with No. 274 and records the sale on 24 Jun 2020. The exposure date is unknown."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/dir/property-photo/7714c5b29/122689397/7714c5b29c07e235ffacc39d2ed55a77_max_296x197.jpg",
+      "description": "Rightmove public lead image at No. 274. Low hipped roof, short south stack, white render, broad casements and gravel approach."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/8351373/1289495081/document-0.pdf#page=1",
+      "description": "Redmayne Arnold & Harris, public brochure for No. 274, Hills Road. The lead photograph shows the dark central boarding, red entrance and glazing above the utility door. The description confirms the utility extension, roof lights and gravel forecourt."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface and terrain models. Regional survey estimates yield 5.7 m eaves and a 7.7 m ridge."
+    }
+  ],
+  "issues": [
+    "The pale finish and shallow hip were close. The former five bays put the door at the far end and missed the dark panel, red entrance and side wing.",
+    "The exact ends of the utility wing, positions of the side windows and rear roof, and the depth of the hedge are estimates. The model leaves the side and cycle approaches open.",
+    "This is a private home. Keep the entrances closed and avoid a visitor destination."
+  ]
+}
