@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/1096cd83-dc95-4638-afc9-cff61ee2224d",
+      "description": "5 Sweetpea Way, Cambridge via Rightmove. Photograph undated. Gable, canopy and raised front beds."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262596862",
+      "description": "Mapped footprint of w262596862. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/70091053",
+      "description": "The street and its narrow paved edge."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 5 Sweetpea Way. The charcoal front door faces a gap in the raised hedge. Dark mullions and stone heads sit under the loose slate eaves between the projecting gable and the end pier. The lamp stands on the short approach to the left.",
+    "The roof continues behind the low frontage and is estimated from its height section. Cars and planting may have changed. Private rooms stay closed."
+  ]
+}

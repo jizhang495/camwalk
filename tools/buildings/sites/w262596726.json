@@ -1,0 +1,34 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/0f52e23d-6348-4de3-aeda-aebbae2b6ac8",
+      "description": "37 Sweetpea Way, Cambridge via Rightmove. Photograph undated. Yellow and blue doors at the second arch."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/93ab461f-8fa3-438c-a1d7-4035da577ce2",
+      "description": "29 Sweetpea Way, Cambridge via Rightmove. Photograph undated. Brick terrace and planting along the busway."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262596726",
+      "description": "Mapped footprint of w262596726. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928294",
+      "description": "The service lane goes under the house."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928295",
+      "description": "Connection back to Sweetpea Way."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 39 Sweetpea Way. The blue door to the right of the yellow one at no. 37 belongs to the lower two-storey bridge. The render continues across the opening beneath a slate roof and buff upper brick.",
+    "The left jamb is set nearer to the door to keep the mapped service line walkable. The soffit, full width and far windows are inferred. Keep the dwelling closed."
+  ]
+}

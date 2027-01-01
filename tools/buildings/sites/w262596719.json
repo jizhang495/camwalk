@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.sharmanquinney.co.uk/properties/22297233/sales/ORP102514",
+      "description": "Sharman Quinney, Orchard Park. Current sale listing, exposure date unknown. projecting bay at no. 29."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/93ab461f-8fa3-438c-a1d7-4035da577ce2",
+      "description": "29 Sweetpea Way, Cambridge via Rightmove. Photograph undated. Brick terrace and planting along the busway."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262596719",
+      "description": "Mapped footprint of w262596719. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 27 Sweetpea Way. The near foreground shows the left half of the pair with buff brick over a blue-grey ground floor. The dark pipe and light stone lintels continue to the adjoining pink door.",
+    "The other side, door colour and rear are inferred from the adjoining half and the roof profile. The planting stops at the footway."
+  ]
+}

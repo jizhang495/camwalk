@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/baeaeaae-62b2-43c1-bbc0-c5e23396e350",
+      "description": "44 Sweetpea Way, Cambridge via Rightmove. 3 December 2020 from EXIF. Sheltered entrance under the red gable."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/8c8ded29-5c78-42c9-9cbc-bc86f1d68e93",
+      "description": "36 Sweetpea Way, Cambridge via Rightmove. Photograph undated. Red brick bridge over the shared drive."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928293",
+      "description": "Mapped footprint of w869928293. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. Red brick wing beside 36 Sweetpea Way. The low red brick wing stands between the projecting dormers at no. 36 and the red gable with a curved balcony. Both street-facing elevations appear mostly blind. The slate roof rises steeply toward the rear wall.",
+    "Use and internal access to this small wing are unconfirmed. The hip at the street corner joins two eaves seen separately. No garage or entrance has been invented on those walls."
+  ]
+}
