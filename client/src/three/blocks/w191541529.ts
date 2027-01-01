@@ -1,17 +1,8 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
-import {
-  at,
-  brown,
-  footway,
-  front,
-  planes,
-  rect,
-  shopfront,
-  tileOld,
-  type Light,
-} from '../regional/bridgeLaneParts'
+import { at, brown, footway, front, planes, rect, tileOld, type Light } from '../regional/bridgeLaneParts'
 import { joints, office, officeId, officeSide } from '../regional/bridgeLanePlan'
+import { bridgeOffice } from '../regional/bridgeOffice'
 import { plate, type Point } from '../regional/magdaleneRiver'
 import { along } from '../regional/wallFrame'
 import type { BuildingDetail } from './types'
@@ -20,12 +11,11 @@ import type { BuildingDetail } from './types'
 // framed windows, a tiled roof to the street and a long range behind it.
 // https://commons.wikimedia.org/wiki/File:29_Bridge_Street,_Cambridge.jpg (14 August 2022, its west end)
 // https://commons.wikimedia.org/wiki/File:25-26_Bridge_Street,_Cambridge.jpg (14 August 2022, its east end)
-// No photograph shows the middle of the front: how the windows divide there is
-// an estimate. Roofs follow the 2022 lidar surface, which gives the front 2.3 m
-// of the map plot of No. 26. The yard side is an estimate.
+// The Cheffins letting particulars record the middle of the frontage.
+// Roofs follow the 2022 lidar surface, which gives the front 2.3 m of the
+// map plot of No. 26. The yard side is an estimate.
 const frame = 'enamel:#2d2926',
   concrete = 'stone:#d8cdb4',
-  blue = 'enamel:#5a7286',
   top = 9.7
 
 /** A band of narrow lights in dark metal, every other one opening. */
@@ -47,6 +37,7 @@ function band(k: Kit, l: number, r: number, sill: number, h: number, count: numb
 const model: BuildingDetail = {
   id: officeId,
   name: '27–28 Bridge Street',
+  aliases: ['U3AC', 'University of the Third Age in Cambridge'],
   view: [-31.4, -602.2, -22.4, -611.7, 4.8],
   wall: brown,
   roof: tileOld,
@@ -65,33 +56,15 @@ const model: BuildingDetail = {
       ]
       const holes = [4.3, 7.1].flatMap((sill) => bands.map(([l, r]) => rect(l, sill, r, sill + 1.56)))
       plate(k, rect(0, 3.4, w, top), holes, brown)
-      for (const sill of [4.3, 7.1]) for (const [l, r] of bands) band(k, l, r, sill, 1.56, 6)
+      for (const sill of [4.3, 7.1])
+        for (const [l, r] of bands) {
+          band(k, l, r, sill, 1.56, 5)
+          k.box((l + r) / 2, sill - 0.382, 0.059, (r - l) * 0.665, 0.748, 0.15, brown)
+        }
       // Buff concrete beam under the eaves, and its end block.
       k.box(w / 2, top - 0.24, 0.1, w + 0.04, 0.46, 0.34, concrete)
       k.box(w / 2, top + 0.02, 0.14, w + 0.08, 0.08, 0.46, 'metal:#6f7476')
-      // Recessed entrance on the left, then a blue shop between brick piers.
-      plate(k, rect(0, base, w, 3.4), [rect(0.5, 0.2, 1.85, 2.72), rect(2.15, 0.2, w - 0.45, 3.3)], brown)
-      k.box(1.17, 1.46, -0.5, 1.35, 2.5, 0.03, 'glass:#2f3a42')
-      for (const x of [0.54, 1.17, 1.81]) k.box(x, 1.46, -0.46, 0.07, 2.5, 0.08, frame)
-      for (const y of [0.3, 1.2, 2.2, 2.68]) k.box(1.17, y, -0.46, 1.3, 0.08, 0.08, frame)
-      for (const s of [0.52, 1.83]) k.box(s, 1.46, -0.25, 0.04, 2.5, 0.48, brown)
-      k.box(1.17, 0.16, -0.18, 1.4, 0.14, 0.6, '#c9b04b')
-      k.box(1.17, 3.06, 0.05, 1.65, 0.62, 0.12, '#4b3b33')
-      k.at(2.15, 0, 0.02, 0, () =>
-        shopfront(
-          k,
-          0,
-          w - 2.6,
-          0.1,
-          blue,
-          [
-            { l: 0.2, r: 2.1, bays: 2, sill: 0.55 },
-            { l: 2.35, r: 3.3, bays: 1, door: true },
-            { l: 3.55, r: w - 2.8, bays: 3, sill: 0.55 },
-          ],
-          { foot: 0.24, head: 2.66, low: 2.74, high: 3.28, panel: 'enamel:#4f6576' }
-        )
-      )
+      bridgeOffice(k, w, base)
       planes(
         k,
         [

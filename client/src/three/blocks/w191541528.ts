@@ -15,6 +15,8 @@ import {
   type Light,
 } from '../regional/bridgeLaneParts'
 import { joints, tavern, tavernId, way } from '../regional/bridgeLanePlan'
+import { kobeDining } from '../regional/kobeDining'
+import { kobeFront } from '../regional/kobeFront'
 import { plate, type Point } from '../regional/magdaleneRiver'
 import { stack } from '../regional/magdaleneStreet'
 import { downpipe, paveWay } from '../regional/quaysideParts'
@@ -26,13 +28,13 @@ import type { BuildingDetail } from './types'
 // seventeenth behind it and a covered way to the garden at its right end.
 // https://commons.wikimedia.org/wiki/File:25-26_Bridge_Street,_Cambridge.jpg (14 August 2022)
 // https://www.geograph.org.uk/photo/6674839 (24 September 2019)
-// Three tenants followed each other between 2019 and 2026, so the boards stay
-// blank. Heights follow the 2022 lidar surface, and so does the west end of the
-// front: the map plot is 2.3 m wider. The garden side is an estimate.
-const red = 'enamel:#86383a',
-  redDark = 'enamel:#743033',
+// The June 2025 photograph supersedes the earlier red shopfront.
+// https://www.kobe-restaurant.co.uk/cambridge/
+// Heights and the 2.3 m adjustment of the western joint follow the 2022 lidar.
+const green = 'enamel:#123933',
+  greenDark = 'enamel:#092827',
   render = 'matte:#efece2',
-  frame = 'enamel:#33383b',
+  frame = 'enamel:#194034',
   eaves = 6.8,
   ridge = 9.4
 const { l, r, clear, deep } = way
@@ -40,6 +42,7 @@ const { l, r, clear, deep } = way
 const model: BuildingDetail = {
   id: tavernId,
   name: '25–26 Bridge Street',
+  aliases: ['Kobe Steakhouse', '24–26 Bridge Street'],
   view: [-21.7, -596, -14.2, -604.8, 3.6],
   wall: render,
   roof: tileOld,
@@ -63,60 +66,39 @@ const model: BuildingDetail = {
         left,
         l,
         base,
-        red,
+        green,
         [
-          { l: 2.95, r: 5.35, bays: 4, sill: 0.62 },
+          { l: 2.95, r: 5.35, bays: 1, sill: 0.018 },
           { l: 5.95, r: 6.95, bays: 1, door: true },
-          { l: 7.5, r: 10.3, bays: 5, sill: 0.62 },
+          { l: 7.5, r: 10.3, bays: 1, sill: 0.018 },
         ],
-        { foot: 0.02, head: 2.72, low: 2.84, high: 3.72, panel: redDark, cornice: 0.3, dining: true }
+        { foot: 0.405, head: 2.72, low: 2.84, high: 3.72, panel: greenDark, cornice: 0.3, clear: true }
       )
-      plate(k, rect(l, clear, r, 3.72), [], red)
+      plate(k, rect(l, clear, r, 3.72), [], green)
       plate(k, rect(r, base, w, clear), [], 'stock:#d8cbbd')
-      plate(k, rect(r, clear, w, 3.72), [], red)
-      k.box((l + w) / 2, 3.28, 0.06, w - l, 0.88, 0.14, red)
-      k.box((l + w) / 2, 3.75, 0.15, w - l + 0.04, 0.09, 0.3, red)
+      plate(k, rect(r, clear, w, 3.72), [], green)
+      k.box((l + w) / 2, 3.28, 0.06, w - l, 0.88, 0.14, green)
+      k.box((l + w) / 2, 3.75, 0.15, w - l + 0.04, 0.09, 0.3, green)
       for (const x of [2.5, 5.65, 7.22, 10.55]) {
-        k.box(x, 1.4, 0.05, 0.36, 2.72, 0.12, red)
-        k.box(x, 0.22, 0.07, 0.42, 0.44, 0.16, redDark)
-        for (const t of [-0.09, 0, 0.09]) k.box(x + t, 1.6, 0.115, 0.045, 1.9, 0.015, redDark)
-        k.box(x, 3.28, 0.15, 0.38, 0.92, 0.1, red)
-        k.box(x, 3.86, 0.16, 0.46, 0.16, 0.36, red)
+        k.box(x, 1.4, 0.05, 0.36, 2.72, 0.12, green)
+        k.box(x, 0.22, 0.07, 0.42, 0.44, 0.16, greenDark)
+        for (const t of [-0.09, 0, 0.09]) k.box(x + t, 1.6, 0.115, 0.045, 1.9, 0.015, greenDark)
+        k.box(x, 3.28, 0.15, 0.38, 0.92, 0.1, green)
+        k.box(x, 3.86, 0.16, 0.46, 0.16, 0.36, green)
       }
-      // Blank boards in raised mouldings.
+      // Keep the narrow board above the covered way unlettered.
       for (const [a, b] of [
         [2.8, 5.35],
         [7.5, 10.25],
         [10.85, w - 0.15],
       ])
         for (const s of sides) {
-          k.box((a + b) / 2, 3.28 + s * 0.28, 0.138, b - a, 0.03, 0.02, 'enamel:#b87c74')
-          k.box((a + b) / 2 + (s * (b - a)) / 2, 3.28, 0.138, 0.03, 0.56, 0.02, 'enamel:#b87c74')
+          k.box((a + b) / 2, 3.28 + s * 0.28, 0.138, b - a, 0.03, 0.02, 'enamel:#264e49')
+          k.box((a + b) / 2 + (s * (b - a)) / 2, 3.28, 0.138, 0.03, 0.56, 0.02, 'enamel:#264e49')
         }
-      // Dark folding windows behind the red frame, and grey awnings.
-      for (const [a, b] of [
-        [2.95, 5.35],
-        [7.5, 10.3],
-      ]) {
-        const n = Math.round((b - a) / 0.3)
-        for (let i = 1; i < n; i++) k.box(a + ((b - a) * i) / n, 1.05, -0.16, 0.025, 0.8, 0.025, black)
-        k.box((a + b) / 2, 1.46, -0.16, b - a, 0.035, 0.035, black)
-        const q: Point[] = [
-          [a - 0.1, 2.3, 1.15],
-          [b + 0.1, 2.3, 1.15],
-          [b + 0.1, 2.8, 0.14],
-          [a - 0.1, 2.8, 0.14],
-        ]
-        for (const [i, j, m] of [
-          [0, 1, 2],
-          [0, 2, 3],
-          [0, 2, 1],
-          [0, 3, 2],
-        ])
-          k.tri(q[i], q[j], q[m], 'matte:#8f9294')
-        k.box((a + b) / 2, 2.2, 1.15, b - a + 0.2, 0.2, 0.012, 'matte:#8f9294')
-      }
-      // Four steps up to the recessed door.
+      kobeFront(k, green)
+      kobeDining(k)
+      // Steps up to the recessed door.
       for (let i = 0; i < 3; i++)
         k.box(6.45, 0.06 + i * 0.13, 0.12 - i * 0.13, 1.3 - i * 0.06, 0.13, 0.52, 'stone:#a89f8c')
       // Lantern on a scrolled bracket over the door, and the sign bracket.
@@ -126,7 +108,7 @@ const model: BuildingDetail = {
       k.cyl(6.45, 3.8, 0.5, 0.04, 0.2, 0.18, black, 6)
       k.rod(6.6, 5.95, 0, 6.6, 5.95, 1.05, 0.02, black, 5)
       k.rod(6.6, 6.2, 0, 6.6, 5.97, 0.9, 0.013, black, 5)
-      k.box(6.6, 5.35, 0.62, 0.05, 0.95, 0.42, red)
+      k.cyl(6.45, 3.52, 0.5, 0.046, 0.052, 0.276, 'light:#ffd277', 6)
 
       // Two dark sashes far apart, the coved cornice and a gutter.
       const lights: Light[] = [5.1, 9.8].map((x) => ({

@@ -7,6 +7,30 @@
     }
   ],
   "issues": [
-    "The boards stay blank because the tenants changed between 2019 and 2026. The roofs of the 2022 lidar surface begin 2.3 m east of the map plot, and the front follows them. The garden side and the low rooms behind the wing are estimates. Whether the way is open to the public was not found out."
-  ]
+    "Retain the two dormers, coved cornice, stepped entrance and mapped covered way. Preserve its full width and height. The 2022 lidar surface places the western roof joint 2.3 m inside the map plot. The back rooms and garden elevation remain estimates.",
+    "The orange blinds, deep green window frames, hanging board and bowed rails were missing in the earlier red version. The operator gives 24–26 Bridge Street and the 2025 photograph places 24 over the menu box beside the covered way. Continue to use the mapped 25–26 front and the visible joint with Côte.",
+    "The Cambridge gallery shows a red banquette, green chairs, light tabletop and tiered chandelier beside the barred window. Their dimensions, mirrored seating across the entrance, street planting and room depth are estimates. The door and folding windows remain closed to players."
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:1331842_II_25_AND_26,_BRIDGE_STREET_Cambridge_20250614_0001.jpg",
+      "date": "2025-06-14",
+      "description": "Tilman2007. Kobe’s green, gold and orange shopfront. Two dormers and the coved cornice above, two topiaries on the paving and a covered way next to Côte."
+    },
+    {
+      "url": "https://www.kobe-restaurant.co.uk/cambridge/",
+      "description": "Kobe Steakhouse, Cambridge. The current operator gives the address and its Cambridge gallery."
+    },
+    {
+      "url": "https://www.kobe-restaurant.co.uk/images/real/cambridge-4.jpg",
+      "description": "Kobe Steakhouse Cambridge interior. Window seating, chandelier, chairs, planted ledge, dark wall and fittings. Date unknown."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "lastVerified": "2027-01-01"
 }
