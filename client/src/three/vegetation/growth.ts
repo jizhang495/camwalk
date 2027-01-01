@@ -361,7 +361,13 @@ export function grow(g: Grove, { id, point: [x, z], tags }: Marker, simple = fal
           spray(tip, a + side * 1.33, tilt(0, 1.15), spread * size * 0.66, 0.79 + 0.28 * t, true)
       }
       spray(fork, a, 0.69, spread * size * 0.95, 0.57 + t * 0.4)
-      if (weeping) for (let j = 0; j < 4; j++) hang(tip, a, j * 1.57, height * 0.6, clearOfPaths)
+      if (weeping) {
+        // Long sprays on the weeping willows reach the bank between
+        // paths. The ordinary pollards keep their shorter, open crown.
+        const sprays = pendulous ? 7 : 4
+        const drop = height * (pendulous ? 0.83 : 0.6)
+        for (let j = 0; j < sprays; j++) hang(tip, a, (j * 2 * Math.PI) / sprays, drop, clearOfPaths)
+      }
     }
     for (let i = 0; i < 6; i++) spray(top, angle + i * 2.4, r(pointed ? 0.3 : 0.83), tuft, 1.2)
     return

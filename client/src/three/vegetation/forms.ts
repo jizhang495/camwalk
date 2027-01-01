@@ -109,10 +109,12 @@ const lowCopper: Form = {
 }
 
 /** Undefined for a plain mapped tree, which has no surveyed size. */
-export function formOf({ genus, height, diameter_crown }: Marker['tags']): Form | undefined {
+export function formOf({ genus, height, diameter_crown, crown: shape }: Marker['tags']): Form | undefined {
   const crown = Number(diameter_crown),
     slender = Number(height) / crown
   if (!crown) return
+  if (genus === 'Salix' && shape === 'pendulous')
+    return { ...forms.Salix, branches: 16, base: 0.42, span: 0.54, leaf: '#d3dba3' }
   if (genus === 'Fagus sylvatica Purpurea') return slender > 1.3 ? copper : lowCopper
   // The surveys name any dark evergreen Taxus. A tall one is a conifer.
   if (genus === 'Taxus' && Number(height) > 10 && slender > 1.1) return conical

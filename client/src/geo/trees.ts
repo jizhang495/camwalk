@@ -8,6 +8,7 @@ export {
   centreTrees,
   grantaTrees,
   regionalBranchRadius,
+  regionalTree,
   regionalTreePoint,
   trinityTrees,
 } from './centreTrees'

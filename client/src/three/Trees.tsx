@@ -8,7 +8,7 @@ import type { Marker } from '../geo'
 import { region } from '../geo/region'
 import { outerWood } from './Region'
 import { homertonLimes } from './regional/homerton'
-import { centreTrees, grantaTrees, regionalTreePoint, surveyedTrees, trinityTrees } from '../geo/trees'
+import { centreTrees, grantaTrees, regionalTree, surveyedTrees, trinityTrees } from '../geo/trees'
 import { Model } from './Model'
 import { pavementLift } from './pavementHeight'
 import { queensGrove } from './queensGrove'
@@ -164,7 +164,7 @@ export function garden([twig, bark, normal]: T.Texture[]) {
     if (!plots.has(key)) plots.set(key, [])
     plots.get(key)!.push(tree)
   }
-  region.trees.forEach((point, i) => plot({ id: 'r' + (i + 1), point: regionalTreePoint(point), tags: {} }))
+  region.trees.forEach((point, i) => plot(regionalTree(point, i)))
   surveyedTrees.forEach(plot)
   homertonLimes.forEach((point, i) => plot({ id: 'h' + (148113995 + i), point, tags: { height: '14' } }))
   const active = new Map<string, ReturnType<typeof plant>>()
