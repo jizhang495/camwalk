@@ -17,7 +17,9 @@ import { pitch, plate, rect, type Point } from '../regional/magdaleneRiver'
 import { axes } from '../regional/quaysidePlan'
 import { downpipe } from '../regional/quaysideParts'
 import { rails } from '../regional/bridgeRowPlan'
-import { along, strip } from '../regional/wallFrame'
+import { along } from '../regional/wallFrame'
+import { schoolFront } from '../regional/csvpaFront'
+import { classroomReturn, staffordClassrooms } from '../regional/staffordClassrooms'
 import type { BuildingDetail } from './types'
 
 // Bridge House, 13 and 14 Round Church Street: offices, a court house from 1978 and
@@ -31,9 +33,7 @@ import type { BuildingDetail } from './types'
 // Roof heights follow the lidar survey. The courts, the backs and the division
 // between the blocks behind are estimates.
 const yellow = 'stock:#e6e2c8',
-  sunk = 'stock:#cdb98e',
   red = 'stock:#a8573f',
-  render = 'matte:#ece4d4',
   brown = 'enamel:#3d2b25',
   umber = 'stock:#957c6c',
   bronze = 'metal:#5a5350'
@@ -93,7 +93,7 @@ const model: BuildingDetail = {
   id: 'w1288750541',
   name: 'Bridge House, 13 and 14 Round Church Street',
   view: [99.6, -522.9, 95.5, -526.3, 4.4],
-  tenantUnverified: true,
+  aliases: ['Cambridge School of Visual & Performing Arts', 'CSVPA', '12 Round Church Street'],
   wall: yellow,
   roof: tile,
   eaves,
@@ -180,7 +180,8 @@ const model: BuildingDetail = {
       // Dark entrance bays to the car park below.
       for (let n = 0; n < 4; n++) k.box(l + 1.6 + n * 3.1, 1.45, 0.03, 2.5, 2.7, 0.05, '#23211f')
       // Return of the yellow range: small deep windows, one above another.
-      for (const y of [2.1, 4.7, 7.1]) for (const x of [2.4, 5.2]) lights(k, x, y, 0.62, 1.05, 1)
+      for (const y of [2.1, 4.7, 7.1]) lights(k, 5.2, y, 0.62, 1.05, 1)
+      classroomReturn(k, paving(k, site, p[12], p[13], 1.576))
       k.box(7.3, 3, 0.03, 0.2, 5.9, 0.08, umber)
     })
     forecourt(k, p[9], p[10], 0, 9.7, 1.3)
@@ -190,9 +191,7 @@ const model: BuildingDetail = {
     const roofRidge = 11.4
     const [a, c, d, e] = [p[9], p[10], p[11], p[12]]
     for (const [m, n, tint] of [
-      [a, c, yellow],
       [c, d, yellow],
-      [d, e, yellow],
       [e, b3, yellow],
       [b3, b2, yellow],
       [b2, b1, yellow],
@@ -245,66 +244,38 @@ const model: BuildingDetail = {
 
     // Round Church Street, left part: render over brick, then the square oriel.
     along(k, a, c, (w) => {
-      const foot = paving(k, site, a, c, 3),
-        z = 0.02
-      plate(k, rect(0, 2.95, w, eaves), [], render, 0.03)
-      for (const x of [0.75, 2.15, 3.6]) {
-        lights(k, x, foot + 1.62, 0.78, 1.5, 1, z)
-        k.box(x, foot + 1.72, 0.09, 0.7, 0.05, 0.03, brown)
-        k.box(x, foot + 0.8, 0.08, 0.98, 0.09, 0.18, 'stone:#b8ad98')
-      }
-      for (const y of [4.45, 7.15]) for (const x of [1.15, 3.15]) lights(k, x, y, 1.15, 1.45, 2, z)
-      k.box(2.35, 2.95, 0.07, 4.7, 0.1, 0.12, brown)
-      const l = 4.7,
-        r = 7.9,
-        out = 0.85,
-        m = (l + r) / 2
-      k.box(m, (3 + 8.95) / 2, out / 2, r - l, 5.95, out, render)
-      for (const y of [4.95, 7.95]) {
-        // Glass turns both corners.
-        k.box(m, y, out / 2, r - l + 0.09, 1.4, out + 0.09, brown)
-        for (let i = 0; i < 4; i++)
-          k.box(l + ((i + 0.5) * (r - l)) / 4, y, out + 0.05, (r - l) / 4 - 0.1, 1.22, 0.02, glass)
-        for (const x of [l - 0.05, r + 0.05]) k.box(x, y, out / 2 + 0.05, 0.02, 1.22, out - 0.2, glass)
-        k.box(m, y - 0.73, out / 2, r - l + 0.16, 0.07, out + 0.18, brown)
-      }
-      k.box(m, 9.02, out / 2, r - l + 0.36, 0.16, out + 0.36, brown)
-      k.box(m, 2.98, out / 2, r - l + 0.04, 0.07, out + 0.05, '#d8d0c0')
-      // Entrance under it, in shadow, and the brick beside it.
-      k.box(6.75, foot + 1.35, 0.03, 1.5, 2.75, 0.05, '#2a201c')
-      for (const x of [6.1, 6.75, 7.4]) k.box(x, foot + 1.3, 0.07, 0.09, 2.6, 0.06, brown)
-      k.box(6.75, foot + 2.2, 0.07, 1.4, 0.09, 0.06, brown)
-      for (const x of [6.43, 7.07]) k.box(x, foot + 1.25, 0.055, 0.5, 1.75, 0.02, glass)
-      k.box(6.75, foot + 0.04, 0.3, 1.7, 0.16, 0.6, red)
-      // Bronze relief: a round knot of leaves.
-      const x = 8.85,
-        y = foot + 1.75
-      k.cyl(x, y, 0.05, 0.56, 0.56, 0.1, '#4a332b', 20, Math.PI / 2)
-      for (let i = 0; i < 9; i++) {
-        const t = (i * Math.PI * 2) / 9
-        k.box(
-          x + 0.3 * Math.cos(t),
-          y + 0.3 * Math.sin(t),
-          0.11,
-          0.16,
-          0.42,
-          0.06,
-          i % 2 ? '#5b4035' : '#3c2923',
-          0,
-          0,
-          t + 0.7
-        )
-      }
-      k.ball(x, y, 0.11, 0.13, 0.13, 0.06, '#5b4035')
-      k.box(8.85, 2.98, 0.2, 1.75, 0.16, 0.4, brown)
-      strip(k, [8.05, 2.62, 0.12], [8.05, 2.9, 0.3], 0.1, 0.1, brown)
-      downpipe(k, w - 0.1, foot, eaves - 0.15, iron, 0.12)
+      const foot = paving(k, site, a, c, 3)
+      schoolFront(k, w, base, eaves, paving(k, site, a, c, 6.75))
+      downpipe(k, w - 0.1, paving(k, site, a, c, w - 0.1) - 0.09, eaves - 0.15, iron, 0.12)
       k.box(w / 2, eaves - 0.14, 0.32, w + 0.1, 0.12, 0.14, iron)
-      areaRails(k, rails[1].l, rails[1].r, rails[1].out, foot)
+      const { l, r, out } = rails[1]
+      areaRails(k, l, r, out, foot)
+      // Hoops over pairs of existing uprights. Keep the area rail's footprint.
+      const half = (r - l) / 34
+      for (let i = 0; i < 17; i++) {
+        const mid = l + (2 * i + 1) * half
+        for (let j = 0; j < 6; j++) {
+          const a = (Math.PI * j) / 6,
+            b = (Math.PI * (j + 1)) / 6
+          k.rod(
+            mid + half * Math.cos(a),
+            foot + 1 + half * Math.sin(a),
+            out,
+            mid + half * Math.cos(b),
+            foot + 1 + half * Math.sin(b),
+            out,
+            0.009,
+            iron,
+            4
+          )
+        }
+      }
     })
     // Right part: yellow brick with red arches in two storeys.
     along(k, d, e, (w) => {
       const foot = paving(k, site, d, e, 5)
+      plate(k, rect(0, base, 6.654, eaves), [], yellow)
+      staffordClassrooms(k, w, base, paving(k, site, d, e, 10.585))
       k.at(0, 0, 0.02, 0, () => {
         arched(k, 0.95, foot + 0.95, 0.95, 1.75, 0.2, false, 1)
         arched(k, 0.95, 4.2, 0.95, 1.15, 0.22, true, 1)
@@ -312,29 +283,13 @@ const model: BuildingDetail = {
         arched(k, 5.5, foot + 0.95, 1.65, 1.75, 0.62, false, 1)
         arched(k, 5.5, 4.45, 2.2, 0.75, 0.62, true, 2)
         lights(k, 5.5, 7.6, 1.7, 1.2, 2)
-        for (const x of [2.7, 8.1]) {
-          k.box(x, (base + 8.5) / 2, 0.02, 1.5, 8.5 - base, 0.14, yellow)
-          k.box(x, 8.5, 0.03, 1.56, 0.1, 0.18, red)
-        }
-        k.box(5.4, foot + 0.4, 0.03, 3.8, 0.16, 0.08, red)
-        // Side entrance with its little roof, a blank arch and the boxed window.
-        const x = 9.9
-        k.box(x, foot + 1.1, 0.02, 1.1, 2.2, 0.06, brown)
-        k.box(x, foot + 1.2, 0.055, 0.78, 1.7, 0.02, glass)
-        k.box(x, foot + 2.42, 0.4, 1.7, 0.1, 0.8, brown)
-        k.box(x, foot + 2.5, 0.38, 1.6, 0.08, 0.7, lead)
-        k.box(x, foot + 0.02, 0.2, 1.3, 0.12, 0.4, 'stone:#b8ad98')
-        for (const s of [-0.75, 0.75]) k.box(x + 0.9 + s, 4.0, 0.0, 0.07, 1.2, 0.05, sunk)
-        k.box(x + 0.9, 4.6, 0, 1.57, 0.08, 0.05, sunk)
-        k.box(10.9, 6.75, 0.24, 1.3, 1.55, 0.5, brown)
-        k.box(10.9, 6.8, 0.5, 1.1, 1.3, 0.02, glass)
-        k.box(10.9, 6.8, 0.52, 0.05, 1.3, 0.03, brown)
-        // White render strip at the corner of the lane.
-        k.box(w - 1.2, (foot + 0.9 + 8.4) / 2, 0.01, 1.35, 7.5 - foot, 0.05, render)
-        k.box(w - 1.2, foot + 0.86, 0.05, 1.5, 0.1, 0.16, 'stone:#a59c8c')
+        k.box(2.7, (base + 8.5) / 2, 0.02, 1.5, 8.5 - base, 0.14, yellow)
+        k.box(2.7, 8.5, 0.03, 1.56, 0.1, 0.18, red)
+        k.box(5.133, foot + 0.406, 0.03, 3.036, 0.16, 0.08, red)
       })
-      k.box(w / 2, eaves - 0.14, 0.32, w + 0.1, 0.12, 0.14, iron)
+      k.box(3.295, eaves - 0.14, 0.32, 6.704, 0.12, 0.14, iron)
       downpipe(k, 1.75, foot, eaves - 0.15, iron, 0.14)
+      downpipe(k, 6.655, paving(k, site, d, e, 6.655) - 0.042, eaves - 0.15, iron, 0.127)
     })
     // Back slope of the old roofs of 10 to 12 Bridge Street, which runs onto this outline.
     const back = 2.9,

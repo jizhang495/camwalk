@@ -1,16 +1,83 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "frontages": [
     {
       "name": "Bridge House, 13 and 14 Round Church Street",
       "address": "13–14 Round Church Street, Cambridge",
       "source": "https://www.geograph.org.uk/photo/7906597",
       "windows": "Cream render over yellow brick, a square oriel with glazed corners over the entrance, a round relief, and yellow brick with red arches in two storeys. The lane side has bronze floors that step out one over another. https://www.geograph.org.uk/photo/5402987 https://www.geograph.org.uk/photo/5402985 https://www.geograph.org.uk/photo/5385848 https://www.geograph.org.uk/photo/6497196"
+    },
+    {
+      "name": "Stafford House Cambridge classrooms",
+      "address": "12 Round Church Street, Cambridge",
+      "source": "https://www.britishcouncil.org/sites/default/files/stafford_house_cambridge_full_2025_pub.pdf#page=2",
+      "windows": "Three lower panes with privacy film, brown-framed windows, a pale bow at the lane and a glazed upper band. The separate street door has a short canopy and a projecting school board above."
     }
   ],
   "issues": [
     "Roof heights follow the lidar survey. The outline of the blocks behind, the inner court, the walls towards Jordan’s Yard and the backs are estimates.",
-    "Signs changed after 2023, so the panel below the oriel is blank and the tenant is not named.",
-    "The pattern of the round relief is only suggested."
+    "The 2017 advertising banners had gone by 2023. The 2023 name panel appears blank in July 2026, so the oriel panel stays plain. The plaque at the door follows the earlier photographs. CSVPA still gives this address.",
+    "Jo Edkins identifies Richard Bray’s relief as wood. Its depth, fluting, fixings and the small hatch below are estimates. The 2023 and 2026 photographs support three kerbside posts. The existing street study supplies the posts, bicycle, pavement and walking limits. Their exact positions are estimates.",
+    "The four-storey height at No. 12 follows the council appraisal and existing roof height. The width, curve, junction with the roof and classroom window positions are estimates from the oblique 2026 photograph.",
+    "The school entrances and studios stay closed. The short views behind the doors, blinds and studio worktops are estimates. The car park, gateway and existing railings retain their access limits."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2027-01-01",
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/8361780",
+      "date": "2026-07-07",
+      "photographer": "John Sutton",
+      "description": "Up Round Church Street. The blue school board appears at Nos. 12 and 15. The art school’s oriel has a plain panel and three black posts remain in front. The lane end has a glazed top storey over a bowed rendered wall."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7906597",
+      "date": "2023-07-28",
+      "photographer": "N Chadwick",
+      "description": "The school name survives on the projecting bay and on a small dark plaque. The large banners seen in 2017 have gone. The photograph shows the blind returns, hoop rail, timber relief, three black posts and brick arches."
+    },
+    {
+      "url": "https://www.edlanta.com/appdata/pics/e_b_p/csvpa-accommodation-brochure-40_49401085032_o.jpg",
+      "date": "2017-04-10",
+      "description": "CSVPA accommodation brochure photograph via EDLANTA. The EXIF date is 10 April 2017. Broad view of the oriel, arched glass door, two steps, timber wall piece and red brick detailing. The advertising banners, parked bicycles and fashion poster are historical."
+    },
+    {
+      "url": "https://www.theedkins.co.uk/jo/walks/scroundb.jpg",
+      "date": "2022-09-13",
+      "photographer": "Jo Edkins",
+      "description": "Jo Edkins’ photograph shows the name plaque beside the carving, uneven fluting, brick surround and a low hatch. Date from EXIF."
+    },
+    {
+      "url": "https://www.theedkins.co.uk/jo/walks/sculpture.htm#round",
+      "description": "Jo Edkins quotes Cambridge Sculpture Trails on Richard Bray’s untitled 2017 wood carving. The accompanying text locates it on Round Church Street despite the Thompson Lane heading."
+    },
+    {
+      "url": "https://www.csvpa.com/contact/",
+      "description": "The school gives 13–14 Round Church Street as its Cambridge address."
+    },
+    {
+      "url": "https://www.csvpa.com/cambridge/",
+      "description": "CSVPA identifies Bridge House as its main campus opposite the Round Church. It describes the studios, computer workstations and canteen."
+    },
+    {
+      "url": "https://a760032e8a6cccab9f27.b-cdn.net/wp-content/uploads/2023/02/prospectus-images-11-1024x683.jpg",
+      "description": "An undated CSVPA photograph shows studio workstations and framed art. Its precise room is unknown."
+    },
+    {
+      "url": "https://capturingcambridge.org/centre/ram-yard-round-church-street/13-14-round-church-street-bridge-house/",
+      "description": "Capturing Cambridge identifies the former court house and the school at this address from 2007."
+    },
+    {
+      "url": "https://www.britishcouncil.org/sites/default/files/stafford_house_cambridge_full_2025_pub.pdf#page=2",
+      "description": "British Council, October 2025 inspection. Stafford House occupies Nos. 12 and 15 with reception at 15. The art school uses No. 14. Separate street entrances have controlled card access."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/c4bnyrys/round-church-street.pdf#page=3",
+      "description": "The Historic Core Appraisal records dark plum brick at No. 15 and plaster with old tiles and slate at the corner building."
+    }
+  ]
 }

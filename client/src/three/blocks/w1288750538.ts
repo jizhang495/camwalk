@@ -2,7 +2,8 @@ import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { areaRails, felt, footOf, forecourt, glass, iron, paving } from '../regional/bridgeRow'
 import { pitch, plate, rect, type Point } from '../regional/magdaleneRiver'
-import { downpipe } from '../regional/quaysideParts'
+import { downpipe, pierced } from '../regional/quaysideParts'
+import { staffordDoors } from '../regional/staffordHouse'
 import { rails } from '../regional/bridgeRowPlan'
 import { along } from '../regional/wallFrame'
 import type { BuildingDetail } from './types'
@@ -71,6 +72,7 @@ function low(k: Kit, x: number, sill: number, h: number, w: number) {
 const model: BuildingDetail = {
   id: 'w1288750538',
   name: '15 Round Church Street',
+  aliases: ['Stafford House Cambridge', 'Stafford House International'],
   view: [92.1, -516.3, 87.7, -519.6, 5],
   wall: plum,
   eaves: top,
@@ -90,7 +92,16 @@ const model: BuildingDetail = {
         foot = (s: number) => paving(k, site, a, b, s)
       along(k, a, b, (w) => {
         const party = i === 4
-        plate(k, rect(0, base, w, top), [], plum)
+        const doorX = 3.5
+        if (i === 0)
+          pierced(
+            k,
+            rect(0, base, w, top),
+            [{ x: doorX, sill: foot(doorX) + 0.054, w: 1.36, h: 2.313 }],
+            plum,
+            0.232
+          )
+        else plate(k, rect(0, base, w, top), [], plum)
         // The parapet from behind, and its coping.
         k.box(w / 2, top - 0.28, -0.13, w, 0.56, 0.24, plum)
         k.box(w / 2, top + 0.04, -0.1, w + 0.08, 0.09, 0.36, stone)
@@ -100,8 +111,8 @@ const model: BuildingDetail = {
         if (i === 0) {
           tall(k, 2.75, 5.1, 8.1, 1.0)
           k.box(w / 2, 4.55, 0.04, w, 0.2, 0.1, stone)
-          // Doorway: pilasters, a panelled door and a round panel in a shouldered head.
-          const x = 3.5,
+          // The glazed entrance retains its flanking pilasters and roundel.
+          const x = doorX,
             g = foot(x),
             head = g + 2.45
           for (const s of [-1, 1]) {
@@ -137,6 +148,23 @@ const model: BuildingDetail = {
               t
             )
           }
+          // The pale surround sits inside a narrow arch of orange brick.
+          for (let n = 0; n < 25; n++) {
+            const t = ((n + 0.5) * Math.PI) / 25
+            k.box(
+              x + 1.054 * Math.cos(t),
+              head + 0.35 + 1.054 * Math.sin(t),
+              0.018,
+              0.154,
+              0.125,
+              0.047,
+              n % 4 ? '#bf7553' : '#b66e4c',
+              0,
+              0,
+              t
+            )
+          }
+          k.box(x, head + 1.374, 0.117, 0.19, 0.322, 0.277, stone)
           for (let n = 0; n < 10; n++) {
             const t = ((n + 0.5) * Math.PI) / 10
             k.box(
@@ -152,14 +180,7 @@ const model: BuildingDetail = {
               t
             )
           }
-          k.box(x, (g + head) / 2, 0.03, 1.36, head - g, 0.04, '#26302d')
-          for (const s of [-1, 1]) {
-            k.box(x + s * 0.34, g + 1.04, 0.07, 0.62, 2.04, 0.05, '#2c3834')
-            for (const y of [0.5, 1.45]) k.box(x + s * 0.34, g + y, 0.1, 0.4, 0.72, 0.02, '#354440')
-            k.ball(x + s * 0.08, g + 1.02, 0.13, 0.03, 0.03, 0.03, 'metal:#c2a566')
-          }
-          k.box(x, g + 2.26, 0.06, 1.24, 0.26, 0.03, glass)
-          k.box(x, g + 0.03, 0.2, 1.7, 0.14, 0.4, 'stone:#b9b1a0')
+          staffordDoors(k, x, g)
           low(k, 1.0, g + 1.05, 1.7, 0.66)
           // Lamp-side pipe and the terracotta vent high on the wall.
           downpipe(k, 0.15, g, 9.6, iron, 0.09)

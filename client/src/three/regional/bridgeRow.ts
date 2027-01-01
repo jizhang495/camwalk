@@ -117,6 +117,7 @@ export function shopRow(
     paint = dark,
     set = 0,
     sill = 0.42,
+    clear = false,
   }: {
     base: number
     foot: (s: number) => number
@@ -125,6 +126,8 @@ export function shopRow(
     paint?: string
     set?: number
     sill?: number
+    /** One pane in place of the opaque infill when there is a room behind it. */
+    clear?: boolean
   }
 ) {
   const z = set - 0.12
@@ -145,7 +148,8 @@ export function shopRow(
     }
     if (b.kind === 'door') {
       k.box(x, ground - 0.14, z - 0.05, w, 0.3, 0.5, 'stone:#a59c8c')
-      k.box(x, (ground + head) / 2, z - 0.2, w, head - ground, 0.04, 'shopWindow:#8a8071')
+      if (clear) plate(k, rect(l, ground, r, head), [], 'plateGlass:#79959a', z - 0.2)
+      else k.box(x, (ground + head) / 2, z - 0.2, w, head - ground, 0.04, 'shopWindow:#8a8071')
       for (const s of sides)
         k.box(x + s * (w / 2 - 0.05), (ground + head) / 2, z - 0.08, 0.1, head - ground, 0.24, paint)
       k.box(x, head - 0.06, z - 0.12, w - 0.2, 0.12, 0.2, paint)
@@ -176,7 +180,8 @@ export function shopRow(
     }
     // Arched lights over a plinth of bricks laid to a slope.
     const low = ground + sill
-    k.box(x, (low + head) / 2, z - 0.05, w, head - low, 0.02, 'shopWindow:#9c907d')
+    if (clear) plate(k, rect(l, low, r, head), [], 'plateGlass:#79959a', z - 0.05)
+    else k.box(x, (low + head) / 2, z - 0.05, w, head - low, 0.02, 'shopWindow:#9c907d')
     const each = w / b.lights
     for (let i = 0; i <= b.lights; i++)
       k.box(

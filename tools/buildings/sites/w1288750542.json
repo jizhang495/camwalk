@@ -1,17 +1,96 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "frontages": [
     {
       "name": "10 Bridge Street and 16 Round Church Street",
       "address": "10 Bridge Street, Cambridge",
       "source": "https://historicengland.org.uk/listing/the-list/list-entry/1121992",
       "windows": "The view of 14 August 2022 shows the gable with the date 1976 and the street name, the canted oriel, two dark sashes, the grey house with window boxes, three gabled dormers and both shopfronts. A view of 2017 agrees. https://commons.wikimedia.org/wiki/File:10_Bridge_Street,_Cambridge.jpg https://www.geograph.org.uk/photo/6497198"
+    },
+    {
+      "name": "TONI&GUY Cambridge",
+      "address": "10 Bridge Street, Cambridge",
+      "source": "https://toniandguy.com/pages/cambridge",
+      "windows": "Dark arched lights over sloping brickwork on both streets, fascia letters, a projecting sign towards Bridge Street and a glass door beside the corner."
+    },
+    {
+      "name": "Bould Brothers Coffee",
+      "address": "16 Round Church Street, Cambridge",
+      "source": "https://bouldbrotherscoffee.co.uk/",
+      "windows": "The door stands to the left of a divided display window. The projecting sign sits below the gutter beside the two window boxes. The January 2026 survey shows a striped awning and a bench with small tables."
     }
   ],
   "issues": [
     "Heights follow the lidar survey: eaves about 4.9 m, ridge about 8.2 m and gable about 8.6 m.",
     "The front to Bridge Street is seen only at a sharp angle, so its window positions and shop bays are within about half a metre.",
-    "The names of the salon and the café seen in August 2022 are left out because no later photograph confirms them.",
-    "The walls towards Bridge House are estimates."
+    "The walls towards Bridge House are estimates.",
+    "Both operators still list these addresses. The fascia positions and salon displays follow the 2022 photographs. Letterforms, emblems and campaign silhouettes are simplified. Current posters have not been verified.",
+    "The salon photograph confirms the dark chairs, tall mirrors, glass shelves and brick piers. The layout behind the entrance, rear walls, number of stations and sightlines between rooms are estimates.",
+    "The café layout follows the January 2026 survey. Counter depth, shelving, decorative finishes, stair turn, awning extension, seats and planters are estimated. The January 2026 access survey shows attached tables and timber seats.",
+    "Both interiors are views through the windows. The shops and upper floors stay closed. The outside bench and planters keep the door and pavement clear."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2027-01-01",
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:10_Bridge_Street,_Cambridge.jpg",
+      "date": "2022-08-14",
+      "photographer": "Smb1001",
+      "description": "Smb1001, CC BY-SA 4.0. Both salon façades, painted fascia letters, projecting boards, wall and gable lettering, windows, door and old roof. Stafford House has a blue blade sign beyond the café."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:16_Round_Church_Street,_Cambridge.jpg",
+      "date": "2022-08-14",
+      "photographer": "Smb1001",
+      "description": "Smb1001, CC BY-SA 4.0. Close view of No. 16 looking across the dormers, salon campaign displays, venetian blinds, café awning case, hanging board, lamps, stools and bench."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1121992",
+      "description": "Historic England lists the corner at 10 Bridge Street with No. 16 Round Church Street. The description mentions the sash windows and old tiles. The 2022 views show three dormers along Round Church Street."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/c4bnyrys/round-church-street.pdf#page=3",
+      "description": "The Historic Core Appraisal records dark plum brick at No. 15 and plaster with old tiles and slate at the corner building."
+    },
+    {
+      "url": "https://toniandguy.com/pages/cambridge",
+      "description": "The operator confirms the Cambridge salon at 10 Bridge Street, with current services and customer reviews through November 2026."
+    },
+    {
+      "url": "https://toniandguy.com/cdn/shop/files/bf8690eb13f3b97fbb8bc229bc50bd800a4b5da719cc90f113bf7b3f0af19212-large.jpg?v=1789029152&width=900",
+      "description": "TONI&GUY Cambridge. The undated salon photograph shows dark panelled walls, tall mirrors with glass ledges, a brick pier, pale product bottles and black salon chairs on chrome bases."
+    },
+    {
+      "url": "https://bouldbrotherscoffee.co.uk/",
+      "description": "Bould Brothers identifies Round Church Street as the original café, opened in December 2016. Its gallery distinguishes this room from the later Regent Street branch."
+    },
+    {
+      "url": "https://desktop.sociability.app/venuedetails/bould-brothers-coffee-round-church-street-cambridge",
+      "description": "Sociability surveyed No. 16 in January 2026. The door opens from the left of the bench, with stools at the window, counter to the right and stairs behind. The small tables attached to the outside bench postdate the 2022 views."
+    },
+    {
+      "url": "https://media.sociability.app/review/155242/8665_1767882542_image_0.jpg",
+      "description": "Sociability, January 2026 survey. The single blue-grey door has a raised panel, brass pull on the right and a letter plate."
+    },
+    {
+      "url": "https://media.sociability.app/review/155244/6461_1767882781_image_0.jpg",
+      "description": "Sociability, January 2026 survey. The awning shelters timber seats with fold-over textiles, small attached tables and a potted tree."
+    },
+    {
+      "url": "https://media.sociability.app/review/155261/8685_1767889375_image_0.jpg",
+      "description": "Sociability, January 2026 survey. From the door a water dispenser is to the left, stairs ahead and the pastry display to the right."
+    },
+    {
+      "url": "https://media.sociability.app/review/155261/4748_1767889375_image_1.jpg",
+      "description": "Sociability, January 2026 survey. The pale espresso machine faces the dark leather stools and stone window ledge, beneath warm pendants."
+    },
+    {
+      "url": "https://www.staffordhouse.com/wp-content/uploads/2026/02/SHI-Brochure-2027.pdf#page=11",
+      "description": "Stafford House International, 2027 brochure, page 11. Undated photograph of the arched surround, number board, glazed dark door and blue signs at No. 15. Next door are two planters, a bench and a striped awning."
+    }
+  ]
 }

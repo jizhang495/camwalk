@@ -3,9 +3,12 @@ import type { Kit } from '../kit'
 import { fillet, footOf, forecourt, gault, glass, lead, paving, shopRow, verge } from '../regional/bridgeRow'
 import { pitch, plate, rect, type Point } from '../regional/magdaleneRiver'
 import { framedSash, stack } from '../regional/magdaleneStreet'
+import { sashWindow } from './sashWindow'
 import { axes } from '../regional/quaysidePlan'
 import { cantedBay, downpipe } from '../regional/quaysideParts'
 import { along } from '../regional/wallFrame'
+import { coffeeFront } from '../regional/bouldBrothers'
+import { salon, salonBlade, salonName, windowCampaign } from '../regional/roundChurchSalon'
 import type { BuildingDetail } from './types'
 
 // 10 Bridge Street and 16 Round Church Street, the white corner house of the
@@ -16,6 +19,7 @@ import type { BuildingDetail } from './types'
 const white = 'matte:#f2f0ec',
   pale = 'matte:#c9c8c4',
   slate = 'slate:#85796a',
+  tile = 'plain:#86624e',
   frame = 'enamel:#4f5357',
   green = 'enamel:#36433f'
 const at = (s: number, h: number, d: number): Point => [s, h, -d]
@@ -27,9 +31,20 @@ const apex = 3.5,
   ridge = 8.2
 const gable = (s: number) => high - fall * Math.abs(s - apex)
 
+// Dark-painted glazing bars on the two pairs facing Round Church Street.
+function paintedSash(k: Kit, x: number, y: number, w: number, h: number, paint: string) {
+  sashWindow(k, x, y, 0.001, w, h, 3, paint)
+  for (const side of [-1, 1]) {
+    k.box(x + side * (w / 2 + 0.043), y, 0.038, 0.094, h + 0.175, 0.082, paint)
+    k.box(x, y + side * (h / 2 + 0.043), 0.038, w, 0.094, 0.082, paint)
+  }
+  k.box(x, y - h / 2 - 0.096, 0.06, w + 0.26, 0.055, 0.17, paint)
+}
+
 const model: BuildingDetail = {
   id: 'w1288750542',
   name: '10 Bridge Street and 16 Round Church Street',
+  aliases: ['TONI&GUY Cambridge', 'Bould Brothers Coffee, Round Church Street', '16 Round Church Street'],
   view: [73.6, -496.6, 73.2, -507.2, 3.8],
   wall: white,
   roof: slate,
@@ -62,7 +77,7 @@ const model: BuildingDetail = {
         white
       )
       plate(k, rect(6.35, 2.35, grey, eaves), [], white)
-      plate(k, rect(grey, base, w, eaves), [], pale)
+      coffeeFront(k, w, base, foot(12.86), eaves, pale)
       // Ground floor: a glass door between brick piers, then the arched lights.
       shopRow(
         k,
@@ -75,7 +90,7 @@ const model: BuildingDetail = {
           { l: 5.45, r: 5.8, kind: 'post' },
           { l: 5.8, r: 6.35, kind: 'brick' },
         ],
-        { base, foot, head: 2.35, top: 2.75 }
+        { base, foot, head: 2.35, top: 2.75, clear: true }
       )
       shopRow(
         k,
@@ -85,8 +100,10 @@ const model: BuildingDetail = {
           { l: 9.95, r: 11.7, kind: 'glass', lights: 2 },
           { l: 11.7, r: grey, kind: 'post' },
         ],
-        { base, foot, head: 2.22, top: 2.55, set: -0.06 }
+        { base, foot, head: 2.22, top: 2.55, set: -0.06, clear: true }
       )
+      windowCampaign(k, foot)
+      salon(k, Math.min(foot(0.9) + 0.027, foot(11.52) + 0.356), q)
       // Canted oriel on brackets.
       cantedBay(k, 3.15, 3.55, 2.1, 1.25, 0.42, 2, frame, { foot: 3.3, head: 4.98, frame, rows: 2, cols: 1 })
       k.box(3.15, 3.27, 0.22, 2.35, 0.1, 0.56, frame)
@@ -128,30 +145,21 @@ const model: BuildingDetail = {
         [11.4, 3.1, 11.85, 4.6],
       ])
         fillet(k, l, low, r, up, white)
-      for (const x of [9.25, 10.75]) framedSash(k, x, 3.72, 0.95, 1.45, frame)
+      for (const x of [9.25, 10.75]) {
+        paintedSash(k, x, 3.72, 0.95, 1.45, frame)
+        for (let i = 0; i < 23; i++)
+          if (i !== 11)
+            plate(k, rect(x - 0.39, 3.073 + i * 0.056, x + 0.39, 3.094 + i * 0.056), [], '#928c86', 0.031)
+      }
       // The grey house beyond, with its café front.
       for (const x of [13.35, 14.85]) {
-        framedSash(k, x, 3.92, 0.82, 1.15, green)
+        paintedSash(k, x, 3.92, 0.82, 1.15, green)
         k.box(x, 3.2, 0.2, 0.95, 0.2, 0.24, '#2b3230')
         for (let i = 0; i < 7; i++)
           k.ball(x - 0.42 + i * 0.14, 3.36 + 0.02 * (i % 2), 0.2, 0.12, 0.13, 0.13, '#43613a')
       }
-      const g = foot(14.2),
-        l = 12.35,
-        r = 16.0,
-        mid = (l + r) / 2
-      k.box(mid, (g + 2.2) / 2, 0.03, r - l, 2.2 - g, 0.03, 'shopWindow:#8d8370')
-      k.box(mid, 2.35, 0.08, r - l + 0.1, 0.36, 0.18, green)
-      k.box(mid, 2.56, 0.16, r - l + 0.3, 0.08, 0.36, green)
-      k.box(mid, 2.12, 0.16, r - l - 0.1, 0.12, 0.2, '#e6e2d6')
-      for (const x of [l + 0.09, l + 1.02, r - 0.09])
-        k.box(x, (base + 2.2) / 2, 0.08, 0.17, 2.2 - base, 0.16, green)
-      k.box((l + 1.02 + r) / 2, g + 0.3, 0.07, r - l - 1.1, 0.6, 0.12, green)
-      for (const x of [l + 1.85, l + 2.7]) k.box(x, (g + 2.75) / 2, 0.06, 0.06, 1.65, 0.07, green)
-      k.box((l + 1.02 + r) / 2, g + 1.75, 0.06, r - l - 1.1, 0.05, 0.06, green)
-      k.box(l + 0.55, g + 0.45, 0.06, 0.76, 0.9, 0.06, green)
-      for (const x of [l + 0.2, l + 0.9]) k.box(x, g + 1.05, 0.065, 0.08, 2.1, 0.07, green)
-      k.box(l + 0.55, g + 0.03, 0.12, 0.8, 0.1, 0.3, 'stone:#a59c8c')
+      for (const x of [13.35, 14.85])
+        for (const side of [-1, 1]) k.box(x + 0.31 * side, 3.054, 0.098, 0.034, 0.249, 0.095, 'metal:#afa387')
       downpipe(k, 6.5, foot(6.5), eaves - 0.2, iron(), 0.1)
       downpipe(k, w - 0.12, foot(w), eaves - 0.2, iron(), 0.1)
       k.box((6.4 + w) / 2, eaves - 0.12, 0.22, w - 6.4, 0.09, 0.12, iron())
@@ -179,7 +187,7 @@ const model: BuildingDetail = {
         ],
         slate
       )
-      // Roof along Round Church Street.
+      // Old tile runs down the Round Church Street slope.
       pitch(
         k,
         [
@@ -189,7 +197,7 @@ const model: BuildingDetail = {
           at(w + 0.1, ridge, 3),
           at(meet, ridge, 3),
         ],
-        slate
+        tile
       )
       pitch(
         k,
@@ -246,7 +254,7 @@ const model: BuildingDetail = {
               at(s + t * (half + 0.13), up - 0.17, reach(up - 0.17)),
               at(s, tip, reach(tip)),
             ],
-            slate
+            tile
           )
         }
       }
@@ -271,8 +279,15 @@ const model: BuildingDetail = {
           { l: 9.0, r: 9.35, kind: 'post' },
           { l: 9.35, r: run, kind: 'brick' },
         ],
-        { base: low, foot: ground, head: 2.35, top: 2.75 }
+        { base: low, foot: ground, head: 2.35, top: 2.75, clear: true }
       )
+      salonName(k, 4.817, 2.552, 0.118, 1.398, 0.251)
+      salonBlade(k, 6.772, 3.936)
+      k.sign(run - 0.921, 5.121, 0.038, 1.759, 0.184, 'BRIDGE STREET', '#d4d1c7', '#282927', 0, {
+        height: 0.71,
+        weight: 600,
+        pixelsPerMetre: 350,
+      })
       for (const x of [2.7, 5.5, 8.25]) framedSash(k, x, 4.12, 1.05, 1.7, frame)
       for (const [l, r] of [
         [0.3, 1.9],
