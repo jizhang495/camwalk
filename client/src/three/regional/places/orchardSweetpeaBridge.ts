@@ -1,5 +1,5 @@
 import type { Feature } from '../../../geo'
-import type { Kit } from '../../kit'
+import { terrain, type Kit } from '../../kit'
 import { coat, panel, shaded } from '../homeFinish'
 import { casement } from '../orchardAsterParts'
 import { door, garageDoor, pipe } from '../orchardFacades'
@@ -137,9 +137,11 @@ export default {
   homes: { w262427078: overway, w262596726: overway, w869928293: lowWing },
   *paint(k) {
     yield* paintYard(k, ground)
-    for (const [x, z] of posts) {
-      k.rod(x, -0.092, z, x, 0.969, z, 0.059, 'metal:#2b3a3a', 8)
-      k.rod(x, 0.942, z, x, 0.993, z, 0.078, 'metal:#1e2d2e', 8)
-    }
+    terrain(k, () => {
+      for (const [x, z] of posts) {
+        k.rod(x, -0.092, z, x, 0.969, z, 0.059, 'metal:#2b3a3a', 8)
+        k.rod(x, 0.942, z, x, 0.993, z, 0.078, 'metal:#1e2d2e', 8)
+      }
+    })
   },
 } satisfies Place

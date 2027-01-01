@@ -1,5 +1,5 @@
 import type { Feature } from '../../../geo'
-import type { Kit } from '../../kit'
+import { terrain, type Kit } from '../../kit'
 import { coat, panel } from '../homeFinish'
 import { casement } from '../orchardAsterParts'
 import { pipe, terrace } from '../orchardFacades'
@@ -106,12 +106,14 @@ export default {
   homes: { w262596788: gable, w262596862: pair, w262596785: pair },
   *paint(k) {
     yield* paintYard(k, garden)
-    k.at(199.2, 0, -3213.9, yaw, () => {
-      for (const [a, b] of beds) {
-        k.box((a + b) / 2, 0.084, 1.596, b - a, 0.411, 0.24, 'brick:#8a6c4a')
-        k.box((a + b) / 2, 0.286, 1.594, b - a + 0.034, 0.063, 0.252, '#957953')
-      }
-    })
+    terrain(k, () =>
+      k.at(199.2, 0, -3213.9, yaw, () => {
+        for (const [a, b] of beds) {
+          k.box((a + b) / 2, 0.084, 1.596, b - a, 0.411, 0.24, 'brick:#8a6c4a')
+          k.box((a + b) / 2, 0.286, 1.594, b - a + 0.034, 0.063, 0.252, '#957953')
+        }
+      })
+    )
     lampColumn(k, ...lamp, yaw, 6.188, 'metal:#888780')
   },
 } satisfies Place

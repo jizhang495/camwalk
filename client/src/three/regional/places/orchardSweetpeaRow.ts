@@ -1,5 +1,5 @@
 import type { Feature } from '../../../geo'
-import type { Kit } from '../../kit'
+import { rigid, type Kit } from '../../kit'
 import { windowGlass } from '../../wallPanel'
 import { panel } from '../homeFinish'
 import { dish } from '../matthewsVillaParts'
@@ -213,7 +213,7 @@ export default {
   },
   *paint(k) {
     yield* paintYard(k, garden)
-    seat(k)
+    rigid(k, k.ground(...bench), () => seat(k))
     lampColumn(k, ...lamp, facing, 5.979, 'metal:#2c363a')
   },
 } satisfies Place
