@@ -15,6 +15,8 @@ export type CycleWay = {
   // Metres from the mapped line to the middle of the ride, to the right when
   // setting out.
   middle?: number
+  // Shift the middle on a single marked way, tapering into shared approaches.
+  divider?: [way: string, offset: number]
   pace: number
   count: number
   // Metres left off at the two ends of the line.
@@ -67,4 +69,8 @@ export const cycleWays: CycleWay[] = [
   // walkers and turn before the junctions at either end of the asphalt.
   // https://www.geograph.org.uk/photo/7854023
   { name: 'Cam Towpath', ways: ['w586715859'], offset: 0.48, middle: 0.28, pace: 3.4, count: 3, ends: [7.5, 8.5] },
+  // Keep left in the cycle lane on the railway (west) side of the bridge.
+  // Both ramps are shared. Turn short of the junctions on the lower paths.
+  // https://www.geograph.org.uk/photo/7989823
+  { name: 'Abbey–Chesterton Bridge', ways: ['w508703891', 'w508703888', 'w1024638285', 'w508703894'], offset: 0.49, divider: ['w508703888', -0.78], pace: 3.7, count: 5, ends: [9, 19] },
 ]

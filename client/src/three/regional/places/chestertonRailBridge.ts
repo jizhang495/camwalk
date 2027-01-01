@@ -1,6 +1,7 @@
 import { rng } from '../../../art/pixel'
 import { absolute, terrain, type Kit } from '../../kit'
-import { clump, foliage, leafyShrub } from '../../plants'
+import { clump, foliage, leafSprays, leafyShrub } from '../../plants'
+import { sheetSign } from '../kingStreetEast'
 import { sheet, type P3 } from '../placeParts'
 import type { Place } from '../placePainters'
 import { flange, web, wire } from '../railOverhead'
@@ -49,7 +50,14 @@ function cross(k: Kit, i: number) {
     for (const y of portal ? [11.71, 12.45] : [11.87, 12.29]) k.box(0, y, 0, length, 0.055, 0.32, edge)
     for (const side of [-1, 1]) {
       const x = (side * length) / 2
-      if (portal) k.tri([x, 11.74, 0], [x - side * 1.52, 11.74, 0], [x, 10.46, 0], green)
+      if (portal) {
+        // The corner gusset is recessed behind a vertical cover plate.
+        const outside = i === 0 ? 1 : -1,
+          u = x - side * 0.41
+        k.tri([x, 11.74, 0], [x - side * 1.52, 11.74, 0], [x, 10.46, 0], green)
+        k.box(u, 12.08, outside * 0.081, 0.32, 0.68, 0.073, edge)
+        for (let j = 0; j < 4; j++) rivet(k, u, 11.84 + j * 0.16, outside * 0.118, outside, dark)
+      }
       k.rod(side * 2.27, 11.91, 0, side * 2.27, 11.18, 0, 0.056, wire, 6)
       k.rod(side * 2.27, 11.18, 0, side * 2.27, 10.58, 0, 0.015, wire, 4)
     }
@@ -72,10 +80,20 @@ function cross(k: Kit, i: number) {
   }
 }
 
+// The splice rivets have domed heads. Only the exposed part outside
+// each plate is visible.
+function rivet(k: Kit, x: number, y: number, z: number, side: number, tint = 'metal:#753d30') {
+  const rim = (i: number): P3 => {
+    const a = (i * Math.PI * side) / 3
+    return [x + 0.03 * Math.cos(a), y + 0.03 * Math.sin(a), z]
+  }
+  for (let i = 0; i < 6; i++) k.tri(rim(i), rim(i + 1), [x, y, z + side * 0.023], tint)
+}
+
 function truss(k: Kit, side: number) {
   const n = centre + side * half,
     s = start + skew * n
-  k.box(s + 18, 5.37, n, 36.52, 0.6, 0.33, side === 1 ? 'metal:#809795' : green)
+  k.box(s + 18, 5.37, n, 36.52, 0.6, 0.33, side === 1 ? 'metal:#859fa7' : green)
   // Two courses of rivets on the blue-grey side plate by the jetty.
   if (side === 1)
     for (let j = 0; j < 180; j++) {
@@ -114,7 +132,7 @@ function truss(k: Kit, side: number) {
       if (i < 5 || i > 7)
         k.tri([x - 0.28 * sign, 11.75, v], [x + 0.8 * sign, 11.75, v], [x + 0.49 * sign, 11.1, v], plate)
       for (const h of [0.14, 0.29])
-        k.cyl(u - sign * (h + 0.1), 5.65 + h, v, 0.029, 0.029, 0.054, 'metal:#753d30', 5, Math.PI / 2)
+        rivet(k, u - sign * (h + 0.1), 5.65 + h, v, side)
     }
   }
   for (const sign of [-1, 1])
@@ -130,6 +148,50 @@ function truss(k: Kit, side: number) {
       0,
       Math.atan2(-6.13, 3 * sign)
     )
+}
+
+// From the upper walkway in March 2025 the north abutment shows a
+// weathered light band and a red cluster on the east side. The marks
+// here are original. Keep the old stains visible between the strokes.
+// https://www.geograph.org.uk/photo/7989823
+function paintWall(k: Kit, width: number) {
+  sheetSign(
+    k,
+    [0, 2.85, 0.013],
+    width - 0.36,
+    2.57,
+    72,
+    (ctx, w, h) => {
+      const rand = rng(7989823)
+      ctx.scale(w / 1080, h / 250)
+      ctx.lineJoin = 'round'
+      ctx.lineCap = 'round'
+      for (let i = 0; i < 7; i++) {
+        const x = 46 + i * 98,
+          y = 42 + rand(48)
+        ctx.beginPath()
+        ctx.moveTo(x + 94, y)
+        ctx.lineTo(x - 6, y + 16)
+        ctx.lineTo(x + 57, 187)
+        ctx.lineTo(x + 109, 124 + rand(36))
+        ctx.closePath()
+        ctx.fillStyle = i % 3 ? '#bfb9a8' : '#858f88'
+        ctx.fill()
+        ctx.lineWidth = 13
+        ctx.strokeStyle = '#302c2b'
+        ctx.stroke()
+      }
+      for (let j = 0; j < 4; j++) {
+        ctx.beginPath()
+        ctx.arc(787 + j * 63, 141 - rand(41), 53, 0, Math.PI * 2)
+        ctx.fillStyle = '#9b5c59'
+        ctx.fill()
+        ctx.stroke()
+      }
+      for (let j = 0; j < 840; j++) ctx.clearRect(rand(1080), rand(250), 1 + rand(6), 2 + rand(12))
+    },
+    { clear: true, roughness: 0.96 }
+  )
 }
 
 // Bearings and stepped, weather-stained concrete wing walls. The toes are
@@ -155,6 +217,7 @@ function abutment(k: Kit, s: number, t: number) {
   k.at(s + skew * centre, 0, centre, -Math.atan2(1, skew), () => {
     const back = Math.sign(t - s)
     const width = (b - a) * Math.hypot(1, skew)
+    if (back > 0) paintWall(k, width)
     k.box(0, 4.31, 0, width, 0.2, 0.18, cap)
     k.box(0, 4.7, -back * 0.35, width - 0.43, 0.64, 0.6, dark)
   })
@@ -258,15 +321,31 @@ function skirt(k: Kit, a: Bank, b: Bank) {
       // meadow grass where the track returns to the level.
       const bush = !(j % 2) && toe - r > 1.4
       const fraction = bush ? 0.61 + rand(0.32) : rand()
-      const h = y + (k.ground(x, z + side * toe) - 0.2 - y) * fraction
-      const foot: P3 = [x, h - 0.12, z + side * (r + (toe - r) * fraction)]
-      if (bush)
-        leafyShrub(k, foot, Math.min(4, 1.48 * (toe - r)), y - h + 1.05 + rand(2.4), leaves[j % 3], {
-          seed: x,
-          cards: 38,
-          sides: 5,
-        })
-      else clump(k, foot, 0.24 + rand(0.3), 0.7, rand() < 0.5 ? '#788944' : '#96894f', { seed: x, cards: 3 })
+      const bottom = k.ground(x, z + side * toe)
+      const y0 = y + (bottom - 0.2 - y) * fraction - 0.12
+      const n = z + side * (r + (toe - r) * fraction)
+      if (!bush) {
+        const height = 0.24 + rand(0.3)
+        const tint = rand() < 0.5 ? '#788944' : '#96894f'
+        clump(k, [x, y0, n], height, 0.7, tint, { seed: x, cards: 3 })
+        continue
+      }
+      // On the steeper slopes the outer edges need to run down to
+      // grade, even when the middle of the bush stands halfway up.
+      const root = Math.min(bottom - 0.11, y0)
+      const width = Math.min(4, 1.48 * (toe - r)),
+        high = y + 0.93 + rand(2.4)
+      leafyShrub(k, [x, root, n], width, high - root, leaves[j % 3], {
+        seed: x,
+        cards: 38,
+        sides: 5,
+      })
+      if (side > 0 && x < 0) {
+        const shoots = rng(7854023 + x)
+        leafSprays(k, [x, root + (high - root) * 0.78, n], 0.93, leaves[(j + 1) % 3], shoots, 16)
+        const v = z + toe + 0.69
+        clump(k, [x, k.ground(x, v) - 0.06, v], 0.85, 1.8, '#92874a', { seed: x, cards: 5 })
+      }
     }
   }
 }
@@ -279,7 +358,10 @@ function growth(k: Kit) {
     [44, 6.17, 3.95, 4.7],
     [46, -3.97, 4.03, 6.8],
   ]) {
-    leafyShrub(k, [s, 5.1, n], w, h, foliage(s < 0 ? '#5c7233' : '#486734'), { seed: s, cards: 84, size: 0.58 })
+    const look = foliage(s < 0 ? '#5c7233' : '#486734')
+    leafyShrub(k, [s, 5.1, n], w, h, look, { seed: s, cards: 84, size: 0.58 })
+    const spray = rng(7881114 + s)
+    leafSprays(k, [s, 5.1 + h * 0.74, n], 1.09, look, spray, 23)
   }
 }
 

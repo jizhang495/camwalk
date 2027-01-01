@@ -203,7 +203,7 @@ function circuit({ name, pace, count, legs }: (typeof circuits)[number]) {
 
 // One line through a run of ways, whichever way each was drawn, less a few
 // metres at both ends.
-function axis({ ways, ends = [6, 6] }: CycleWay, roads: Map<string, Feature>) {
+function axis({ name, ways, divider, ends = [6, 6] }: CycleWay, roads: Map<string, Feature>) {
   const same = (p: Vec2, q: Vec2) => length(p, q) < 0.05
   const near = (p: Vec2, points: Vec2[]) => Math.min(...points.map((q) => length(p, q)))
   const line: Vec2[] = []
@@ -230,7 +230,16 @@ function axis({ ways, ends = [6, 6] }: CycleWay, roads: Map<string, Feature>) {
     line[0] = [a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]
     line.reverse()
   }
-  return line
+  if (!divider) return line
+  const [id, shift] = divider
+  const marked = roads.get(id)!.points
+  const path = { id: name, points: line, tags: {} }
+  return line.map((p, i): Vec2 => {
+    if (!marked.some((q) => same(p, q))) return p
+    const last = i === line.length - 1
+    const [x, , z] = roadSection(path, last ? i - 1 : i).point(last ? 1 : 0, shift, 0)
+    return [x, z]
+  })
 }
 
 // Out on the left of a mapped path, round a half circle and back on the other
