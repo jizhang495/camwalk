@@ -42,13 +42,20 @@ export const yard: Yard = {
       depth: 0.727,
       tint: '#617527',
     },
+    // The narrow upright shrub hugs the side of the window bay.
+    // Keep the paving between it and the side entrance clear.
+    {
+      kind: 'leaves',
+      line: [at(1.066, -1.841), at(1.078, -1.193)],
+      height: 1.162,
+      depth: 0.296,
+      tint: '#596f32',
+    },
   ],
   shrubs: [
     [...at(-5.657, -10.352), 0.781, '#806539'],
     [...at(-3.289, -10.476), 0.611, '#667a42'],
     [...at(-0.125, -4.79), 0.691, '#647f36'],
-    [...at(0.549, -1.878), 1.149, '#526632'],
-    [...at(0.58, -1.183), 0.917, '#637436'],
     [...at(0.22, -4.159), 0.94, '#637c39'],
     [...at(0.458, -3.507), 0.563, '#919544'],
     [...at(1.132, -0.589), 0.512, '#697a37'],
@@ -60,7 +67,7 @@ export const yard: Yard = {
 }
 const { walls } = guards(yard)
 export default {
-  bounds: [756, -1793, 777, -1769],
+  bounds: [755, -1794, 777, -1770],
   walls,
   solids: [...bushes(yard), ...thicketEnds(yard)],
   trees: [[764.99, -1771.83, 3.81, 3.627]],

@@ -324,6 +324,10 @@ export default {
             porchFoot: 'posts',
             porchFace: 'board:#e3e1d4',
             garden: 'wall',
+            // The angled frontage leaves a strip in front of the wall.
+            // Carry only the drive and the path to the pavement edge.
+            footway: 4.96,
+            crossing: 4.43,
             drive: 'front',
             paint: chalk,
           },

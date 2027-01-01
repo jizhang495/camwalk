@@ -238,6 +238,9 @@ export default {
             paint: '#e8e8df',
             // The white door and its sidelight face across the planted
             // garden, on the flank which projects ahead of No. 1.
+            // pearceClose paints that entrance. Keep the path beside
+            // the corner and leave the street-facing wall blank.
+            doorStyle: 'none',
             door: -0.694,
             porch: 'none',
             drive: 'none',
