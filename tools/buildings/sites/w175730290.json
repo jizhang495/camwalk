@@ -1,0 +1,23 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The nearer stairs overlook the green beneath a white glazed screen. Passage w879311605 follows the mapped party line. The open bay sits just west of it with paved approaches at both ends. The opening width, entry recess and rear windows are estimates. The flats remain private."
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/5936239",
+      "photographer": "N Chadwick",
+      "date": "2018-05-28",
+      "description": "Looking across the green to two recessed stair entrances. Top-hung window lights, white mullions, planting and a lamp beside the path."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4060. Roof profile estimated from the 1 m last-return surface above the corresponding terrain model."
+    }
+  ]
+}

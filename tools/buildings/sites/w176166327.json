@@ -1,0 +1,23 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The low wall turns the other corner of Chancellors Walk. The EA surface suggests two lower additions behind it. The main openings and treatment of the side room are estimates."
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/5795890",
+      "photographer": "N Chadwick",
+      "date": "2018-02-11",
+      "description": "The Chancellors Walk corner from an elevated position on Histon Road. Plain red brick, white bays, then pale walls and contrasting brickwork."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4060. Roof profile estimated from the 1 m last-return surface above the corresponding terrain model."
+    }
+  ]
+}
