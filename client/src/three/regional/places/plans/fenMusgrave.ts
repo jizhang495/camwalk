@@ -18,6 +18,12 @@ const h = frameAt(eight, eightAngle)
 const brick = 'stock:#bc9675'
 const coping = 'stone:#b8ab94'
 
+// Run the old tarmac under the flags along the road's axis. A darker
+// strip follows the red plinth in the 2022 view from the junction.
+// https://www.geograph.org.uk/photo/7346129
+const verge = (x: number) => c(x, 0.596 + 0.106 * x)
+const stain = [c(2.648, 0.724), c(6.2, 0.768), c(9.873, 0.807), c(13.356, 0.791), c(16.148, 0.851)]
+
 export const yard: Yard = {
   paving: [
     // Set the approach back inside the gate piers.
@@ -27,19 +33,24 @@ export const yard: Yard = {
       y: -0.013,
     },
     {
-      ring: [c(0.003, 0.017), c(2.638, 0.018), c(2.64, 0.811), c(0.004, 0.612)],
-      finish: 'flags:#afa58e',
+      ring: [c(0.003, 0.011), c(2.648, 0.011), verge(2.648), verge(0.003)],
+      finish: 'asphalt:#b49a87',
       y: -0.013,
     },
     {
-      ring: [c(16.137, 0.013), c(20.028, 0.009), c(20.132, 2.182), c(16.161, 1.852)],
-      finish: 'aggregate:#9c907e',
+      ring: [c(16.148, 0.011), c(20.061, 0.011), verge(20.061), verge(16.148)],
+      finish: 'asphalt:#ae9280',
       y: -0.013,
     },
     {
-      ring: [c(2.671, front + 0.006), c(16.153, front + 0.012), c(16.138, 1.847), c(2.671, 0.822)],
-      finish: 'aggregate:#ac9a88',
-      y: -0.014,
+      ring: [...stain, verge(16.148), verge(2.648)],
+      finish: 'asphalt:#c19d89',
+      y: -0.013,
+    },
+    {
+      ring: [c(2.648, front - 0.006), c(16.148, front - 0.006), ...stain.slice().reverse()],
+      finish: 'asphalt:#9f806e',
+      y: -0.013,
     },
     {
       ring: [m(-2.778, -5.349), m(-0.024, -5.351), m(-0.017, -0.019), m(-2.663, 0.126)],

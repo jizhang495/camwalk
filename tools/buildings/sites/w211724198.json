@@ -1,0 +1,30 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "22 High Street",
+      "address": "22 High Street, Fen Ditton, Cambridge CB5 8ST",
+      "source": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=11",
+      "windows": "A low detached house behind the historic boundary, set well back from High Street."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=11",
+      "description": "Paragraphs 7.21 and 7.24 place modern homes behind the brick walls on both sides of Flendyshe House. Two bungalows stand behind the wall towards Jubilee Cottages."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1157174",
+      "description": "The listing for the wall west of the former Rectory dates the chequered red and yellow brickwork to the late seventeenth century. It describes later work near the top and half-round gault copings."
+    }
+  ],
+  "issues": [
+    "The red two-storey frontage in the first view stood on an open lawn. Both the documented bungalow behind the long wall and its measured low roof differ from that view.",
+    "The wall is better documented than the bungalow. Openings, roof finish and garden arrangement are estimates.",
+    "The home remains private."
+  ]
+}
