@@ -2643,12 +2643,12 @@
       "buildings": {
         "w134555062": ["residential"],
         "w134555063": ["faith"],
-        "w548862198": ["utilities"],
+        "w548862198": ["health","university","utilities"],
         "w936814442": ["utilities"]
       },
       "evidence": {
         "w134555063": "amenity=place_of_worship",
-        "w548862198": "n8680402294 power=substation",
+        "w548862198": "ARU University Eye Clinic and teaching rooms, planning report 10/1272/FUL. https://www.aru.ac.uk/community-engagement/university-eye-clinic Indoor power node n8680402294 is mapped at the east end beside substation w936814442.",
         "w936814442": "power=substation"
       }
     },
