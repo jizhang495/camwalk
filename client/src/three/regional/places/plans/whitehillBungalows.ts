@@ -58,6 +58,7 @@ export const trellis = [
 const { walls, solids } = guards(drives)
 export default {
   bounds: [2794, -976, 2827, -957],
+  trees: [[2823.24, -955.13, 9.2, 6.62, 'Tilia']],
   walls,
   solids: [
     ...solids,

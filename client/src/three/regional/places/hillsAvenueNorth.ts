@@ -1,8 +1,9 @@
 import type { Vec2 } from '../../../geo'
-import { rigid, terrain, type Kit } from '../../kit'
+import { absolute, rigid, terrain, type Kit } from '../../kit'
 import { foliage, leafyShrub } from '../../plants'
 import { deck, gutter, hipped, onSite, pipe, plan, rect, wall, type Opening } from '../hillsVillas'
 import { coat } from '../homeFinish'
+import { lamp, serviceWire, timberPole } from '../kerbPosts'
 import type { Place } from '../placePainters'
 import { hedge, pave, sheet, shrub } from '../placeParts'
 import { palings } from '../yardParts'
@@ -12,7 +13,9 @@ import {
   bays,
   court,
   fencing,
+  lamps,
   markers,
+  poles,
   road,
   sapling,
   terrace,
@@ -262,6 +265,26 @@ function* gardens(k: Kit) {
     [5.35, 105.38],
   ])
     path(a, b, -1)
+  yield
+  const turn = yaw - Math.PI / 2
+  for (const [s, e, height] of lamps) {
+    const [x, z] = road(s, e)
+    rigid(k, k.ground(x, z), () =>
+      k.at(x, 0, z, turn, () => lamp(k, { side: e > 0 ? -1 : 1, height, kind: 'lamp' }))
+    )
+  }
+  for (const [
+    i,
+    {
+      at: [x, z],
+      height,
+    },
+  ] of poles.entries()) {
+    rigid(k, k.ground(x, z), () => k.at(x, 0, z, turn, () => timberPole(k, i, height)))
+  }
+  // The overhead wire crosses Hills Road south of Luard Road.
+  const end = poles[1]
+  absolute(k, () => serviceWire(k, poles[0], end.at, k.ground(...end.at) + end.height - 0.33))
   yield
   terrain(k, () => {
     for (const [x, z] of markers) {

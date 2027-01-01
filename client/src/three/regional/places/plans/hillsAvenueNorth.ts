@@ -10,6 +10,18 @@ export const road = (s: number, east: number) => across(east, s)
 export const court = frameAt([1521.8, 2258.6], Math.atan2(2.1, 7.3))
 export const terrace = frameAt([1529.6, 2275.3], Math.atan2(7.8, 28.3))
 export const sapling = road(94.9, 8.86)
+// The posts stand behind the separate pavement. A kerb post here
+// would stand in the red cycle track. Offsets and heights estimated.
+export const lamps = [
+  [-40.07, -8.37, 8.9],
+  [-9.13, 8.59, 8.7],
+  [34.75, -8.47, 8.83],
+  [40.27, 8.54, 8.94],
+]
+export const poles = [
+  { at: road(62.84, 9.12), height: 9.84 },
+  { at: road(78.94, -8.78), height: 8.62 },
+]
 export const bayDepth = 0.68
 export const bayHalf = 1.6
 export const bays = [
@@ -75,6 +87,16 @@ export default {
     ...fencing.map((line, i): NonNullable<PlacePlan['walls']>[number] => ['boards-' + i, line, 0.115, 1.72]),
   ],
   solids: [
+    ...lamps.map(([s, e, h], i): NonNullable<PlacePlan['solids']>[number] => [
+      'lamp-' + i,
+      post(road(s, e), 0.14),
+      h,
+    ]),
+    ...poles.map(({ at, height }, i): NonNullable<PlacePlan['solids']>[number] => [
+      'pole-' + i,
+      post(at, 0.28),
+      height,
+    ]),
     ...markers.map((p, i): NonNullable<PlacePlan['solids']>[number] => ['marker-' + i, post(p, 0.11), 0.42]),
     ...bays.map((at, i): NonNullable<PlacePlan['solids']>[number] => [
       'bay-' + i,

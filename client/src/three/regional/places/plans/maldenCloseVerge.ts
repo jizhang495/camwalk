@@ -20,6 +20,18 @@ const cap = 'stone:#ccc4aa'
 
 export const garden: Yard = {
   paving: [
+    // Level grass below the sapling opposite the Malden Close turn.
+    // The kerbs drop on both sides of the road here.
+    {
+      ring: [
+        [2970, -936.86],
+        [2965.88, -936.96],
+        [2965.93, -939.07],
+        [2970.05, -938.97],
+      ],
+      y: -0.003,
+      finish: 'grass:#b3c985',
+    },
     // Client parking behind the clipped hedge at 617. The entrance
     // stays open, as does the separate drive up the west side.
     {
@@ -125,6 +137,14 @@ export const garden: Yard = {
 const { solids, walls } = guards(garden)
 export default {
   bounds: [2952, -980, 2999, -936],
+  // The two mature crowns are across the road from the saplings in
+  // September 2025. Trunks stand clear of the cycleway w169994347.
+  trees: [
+    [2966.38, -938.69, 3.72, 2.68, 'Tilia'],
+    [3002.64, -936.93, 4.26, 3.07, 'Tilia'],
+    [2974.61, -927.64, 8.39, 6.04, 'Tilia'],
+    [3006.37, -926.97, 11.28, 8.12, 'Tilia'],
+  ],
   walls,
   solids: [
     ...solids,
