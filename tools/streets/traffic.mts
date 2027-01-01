@@ -131,8 +131,15 @@ const ways = [...named, ...joins]
 
 const oneWay = ({ tags }: Feature) => tags.oneway === 'yes' || /^(roundabout|circular)$/.test(tags.junction)
 // Metres from the axis to the middle of the left lane. One-way arms run on their own axis.
-function laneOffset(f: Feature) {
+function laneOffset(f: Feature, segment: number) {
   if (oneWay(f)) return 0
+  // Centre the approaches either side of the raised islands at Perne
+  // roundabout. The offsets blend back towards the ordinary lane at the
+  // far end of the segment. The eastern approach is outside the walk.
+  if (segment === 0) {
+    if (f.id === 'w3651125') return 1.9 // 1.3 m island on Cherry Hinton Road
+    if (f.id === 'w4040907' || f.id === 'w80432415') return 2.4 // 1.6 m and 1.5 m islands
+  }
   const w = roadWidth(f)
   return w >= 7.5 ? 1.86 : w >= 6.5 ? 1.66 : 1.45
 }
@@ -144,7 +151,7 @@ for (const way of ways)
     if (a === b) continue
     at.set(a, way.points[i - 1])
     at.set(b, way.points[i])
-    const offset = laneOffset(way)
+    const offset = laneOffset(way, i - 1)
     edges.push({ a, b, way, offset })
     if (!oneWay(way)) edges.push({ a: b, b: a, way, offset })
   }
@@ -318,6 +325,9 @@ function turnsBack(a: Lane, b: Lane) {
     to = b.edges[0].way.id
   if ((from === 'w504632124' && to === 'w367718570') || (from === 'w1059910101' && to === 'w504632123'))
     return true
+  // Coldhams Lane at the A1134. OSM r12692843 forbids the right turn
+  // across the end of the splitter at n2351289595.
+  if (from === 'w941094391' && to === 'w941094390') return true
   // The Histon Road slip (w53238699) branches off before Victoria Road
   // reaches Huntingdon Road. Don't loop back to it across the splitter.
   if (from === 'w136023194' && to === 'w4679009') return true
@@ -638,6 +648,30 @@ for (let pass = 0; pass < 3; pass++) {
   if (!moved) break
 }
 
+// At three two-way bends one kerb pinches the inside lane while there is
+// room on the other side. Move both wheel tracks together, leaving more
+// room for the outside of a bus to swing round. Offsets in metres east
+// and south, first in way order and then against it. Taper along the
+// metre samples, preserving the tangents at the ends of each link.
+function shareBend(id: string, [x, z]: Vec2, radius: number, forward: Vec2, reverse: Vec2) {
+  links.forEach(({ edges }, i) => {
+    const road = edges.find((e) => e.way.id === id)
+    if (!road) return
+    const [dx, dz] = road.a === key(road.way.points[0]) ? forward : reverse
+    const line = linkLines[i]
+    const gap = ([u, v]: Vec2) => Math.hypot(u - x, v - z)
+    const middle = line.reduce((best, p, j) => (gap(p) < gap(line[best]) ? j : best), 0)
+    for (let j = Math.max(2, middle - radius); j < Math.min(line.length - 2, middle + radius); j++) {
+      const taper = (1 + Math.cos(((j - middle) * Math.PI) / radius)) / 2
+      line[j][0] += dx * taper
+      line[j][1] += dz * taper
+    }
+  })
+}
+shareBend('w431083496', [-166.5, -757.4], 12, [-0.16, 0.71], [-0.32, 1.38]) // Castle Street
+shareBend('w434890578', [517, 1387.7], 15, [0, 0.31], [0, 0.73]) // Brooklands Avenue
+shareBend('w1328818227', [568, -979], 17, [-0.27, 0.07], [-0.52, 0.13]) // Victoria Avenue
+
 // Two moves collide if their lanes come within a car's width, until the other vehicle has
 // passed a spot this many metres along. Where both take the same way out, that is where the
 // lanes have joined: from there one follows the other. Moves from one lane do so from the start.
@@ -670,6 +704,20 @@ const ringIndex = (l: Lane) =>
 const clusters = [...new Set(links.flatMap((l) => (l.to ? [l.to] : [])))]
 const pack = (line: Vec2[]) =>
   simplify(line, 0.03).flatMap(([x, z]) => [Math.round(x * 100), Math.round(z * 100)])
+// A car passing a rider shifts 25 cm towards the middle of the road.
+// Allow that only if the outside tyre clears refuges and kerbs throughout
+// the turn, with a little room for steering and the packed line.
+function tightTurn(line: Vec2[]) {
+  const samples = resample(line, 0.5)
+  for (let i = 1; i < samples.length - 1; i++) {
+    const [x, z] = samples[i],
+      dx = samples[i + 1][0] - samples[i - 1][0],
+      dz = samples[i + 1][1] - samples[i - 1][1]
+    const r = 1.3 / Math.hypot(dx, dz)
+    if (blocked(x - dz * r, z + dx * r)) return true
+  }
+  return false
+}
 const network: Network = {
   links: links.map((l, i) => {
     const length = new Map<string, number>()
@@ -689,6 +737,7 @@ const network: Network = {
     to: m.to,
     conflicts: conflicts[i],
     together: together[i],
+    tight: tightTurn(moveLines[i]) || undefined,
     line: pack(moveLines[i]),
   })),
   junctions: clusters.length,

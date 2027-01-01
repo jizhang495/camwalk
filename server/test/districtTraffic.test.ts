@@ -42,6 +42,30 @@ test('the lanes of the main roads cross the player boundary on clear tarmac', ()
   assert.ok(pavementLift(x, z) <= 0.02)
 })
 
+test('both directions of tight bends clear the kerbs and leave room for oncoming traffic', () => {
+  const { links } = districtTraffic(network)
+  const p = new Vector3()
+  for (const [id, x, z] of [
+    ['w431083496', -169.3, -757.4],
+    ['w434890578', 516.7, 1387.7],
+    ['w1328818227', 567.5, -981],
+  ] as const) {
+    const lanes = links.filter((l) => l.nearest(x, z).distance < 5)
+    assert.equal(lanes.length, 2, id)
+    for (const [i, l] of lanes.entries()) {
+      const { at } = l.nearest(x, z)
+      for (let s = at - 5; s <= at + 5; s += 0.25) {
+        l.point(s, 0, p)
+        assert.ok(lanes[1 - i].nearest(p.x, p.z).distance >= 2.7, id + ' oncoming lane')
+        for (const side of [-1, 1]) {
+          l.point(s, side, p)
+          assert.ok(pavementLift(p.x, p.z) <= 0.02 && streetSurfaceClear(p.x, p.z, 0.12), id)
+        }
+      }
+    }
+  }
+})
+
 test('the lanes of the main roads follow the map and join without a gap', () => {
   const { links, moves } = network
   const roads = new Map(region.roads.map((f) => [f.id, f]))
@@ -115,7 +139,8 @@ test('the lanes of the main roads use the mapped one-way approaches', () => {
   const lanes = [...links, ...moves]
   // Milton Road southbound and Victoria Road eastbound meet on the A1134.
   // Without these slips all the traffic has to turn at Gilbert Road.
-  for (const id of ['w3993011', 'w37632867', 'w386908773']) {
+  // Retain both one-way arms of Elizabeth Way too.
+  for (const id of ['w3993011', 'w37632867', 'w386908773', 'w3994625', 'w31152416']) {
     const [a, b] = region.roads.find((f) => f.id === id)!.points
     const through = lanes.some((lane) => {
       const { distance, at } = lane.nearest((a[0] + b[0]) / 2, (a[1] + b[1]) / 2)
@@ -140,6 +165,15 @@ test('the lanes of the main roads use the mapped one-way approaches', () => {
         'does not double back'
       )
   }
+  // Coldhams Lane has a no-right-turn restriction at the tip of the
+  // splitter. Preserve both arms while respecting OSM r12692843.
+  const [exit, entry] = ['w941094391', 'w941094390'].map((id) => {
+    const [x, z] = region.roads.find((f) => f.id === id)!.points[1]
+    const arm = links.find((l) => l.nearest(x, z).distance < 1)
+    assert.ok(arm, id)
+    return arm
+  })
+  assert.ok(exit.moves.length && !exit.moves.some((m) => m.to === entry))
   // The two one-lane slips on Coldhams Lane were as narrow as footpaths.
   // Check both wheel tracks round the bends beside the triangular islands.
   for (const id of ['w895057910', 'w134577790']) {
@@ -187,6 +221,136 @@ test('the lanes of the main roads take turns past the Mill Road island and parke
         }
       }
     }
+  }
+})
+
+test('a car leaves room for a rider alongside it through a shared turn', () => {
+  // A quarter circle of radius nine metres. At this speed the two keep
+  // pace round the bend, as they do on Four Lamps Roundabout.
+  const bend = Array.from({ length: 17 }, (_, i) => (i * Math.PI) / 32).flatMap((a) => [
+    Math.round(900 * Math.sin(a)),
+    Math.round(900 * (1 - Math.cos(a))),
+  ])
+  const road = { name: '', width: 5.9, ring: -1 }
+  const { links, advance, place } = districtTraffic({
+    ways: [],
+    junctions: 1,
+    links: [
+      { ...road, line: [-22000, 0, 0, 0], junction: 0, moves: [0] },
+      { ...road, line: [900, 900, 900, 19000], junction: -1, moves: [] },
+    ],
+    moves: [{ line: bend, to: 1, conflicts: {}, together: {} }],
+  })
+  const [car, rider] = links[0].streams.map((row) => row[0])
+  car.at = links[0].length - 8
+  rider.at = links[0].length - 6
+  car.speed = rider.speed = 4
+  let together = false
+  for (let i = 0; i < 45; i++) {
+    advance(0.2, away)
+    if (!car.crossing || !rider.crossing || Math.abs(car.at - rider.at) > 2.5) continue
+    together = true
+    // Compare their tracks at the same distance into the turn.
+    const a = place(car, 0, new Vector3())
+    const b = place(rider, car.at - rider.at, new Vector3())
+    assert.ok(a.distanceTo(b) > 0.9 + 0.3)
+  }
+  assert.ok(together)
+})
+
+test('buses follow riders on Castle Street in both directions and can pass on the wider approaches', () => {
+  // Isolate one bus and one rider. Straighten the street between its
+  // mapped ends and extend each approach to separate width from curvature.
+  const [north, south] = ['w36885220', 'w431083496'].map(
+    (id) => region.roads.find((r) => r.id === id)!.points.at(-1)!
+  )
+  const street = [[north[0], north[1] - 800], north, south, [south[0], south[1] + 800]]
+  for (const path of [street, street.toReversed()]) {
+    const line = path.flat().map((n) => Math.round(n * 100))
+    const { links, advance } = districtTraffic({
+      ways: [],
+      junctions: 0,
+      links: [{ name: '', width: 8, ring: -1, line, junction: -1, moves: [] }],
+      moves: [],
+    })
+    const [motors, cycles] = links[0].streams
+    const bus = motors.find((v) => v.kind === 'bus')!
+    const rider = cycles[0]
+    motors.splice(0, motors.length, bus)
+    cycles.splice(1)
+    function gap(at: number) {
+      bus.at = at
+      rider.at = at + 14
+      bus.speed = 9
+      rider.speed = 4
+      for (let i = 0; i < 25; i++) advance(0.2, away)
+      return rider.at - bus.at
+    }
+    assert.ok(gap(200) < 0)
+    assert.ok(gap(links[0].length / 2) > (bus.length + rider.length) / 2)
+  }
+})
+
+test('a queue on a short road leaves the previous junction clear until it can move on', () => {
+  const road = { name: '', width: 8, ring: -1 }
+  const { links, advance } = districtTraffic({
+    ways: [],
+    junctions: 2,
+    links: [
+      { ...road, line: [-20500, 0, 0, 0], junction: 0, moves: [0] },
+      { ...road, line: [1500, 0, 2500, 0], junction: 1, moves: [1] },
+      { ...road, line: [4000, 0, 19000, 0], junction: -1, moves: [] },
+    ],
+    moves: [
+      { line: [0, 0, 1500, 0], to: 1, conflicts: {}, together: {} },
+      { line: [2500, 0, 4000, 0], to: 2, conflicts: {}, together: {} },
+    ],
+  })
+  const [waiting, moving, stopped] = links.map((l) => l.streams[0][0])
+  waiting.at = links[0].length - 2.6
+  waiting.speed = stopped.speed = 0
+  moving.at = 2.3
+  moving.speed = 3.5
+  stopped.at = 2.5
+  // A walker holds the far exit. The next car is moving but must stop
+  // on the ten metre link, which has no room for a second car behind it.
+  for (let i = 0; i < 40; i++) advance(0.2, { x: 46.2, z: 0 })
+  assert.equal(waiting.link.index, 0)
+  assert.ok(!waiting.granted && !waiting.crossing)
+  assert.ok(moving.speed < 0.001)
+  for (let i = 0; i < 90; i++) advance(0.2, away)
+  assert.equal(waiting.link.index, 2)
+})
+
+test('drivers leaving a roundabout continue past its splitter without immediately rejoining it', () => {
+  const road = { name: '', width: 8, ring: -1 }
+  const turn = (to: number, line: number[]) => ({ to, line, conflicts: {}, together: {} })
+  // One car, a section of ring, and two arms meeting at a splitter.
+  // Both choices exist in the graph, as at the foot of Elizabeth Way.
+  const sample: Network = {
+    ways: [],
+    junctions: 4,
+    links: [
+      { ...road, line: [-10000, 0, 0, 0], junction: 0, moves: [0] },
+      { ...road, ring: 0, line: [1000, 0, 3000, 0], junction: 1, moves: [1] },
+      { ...road, line: [4000, 0, 6000, 0], junction: 2, moves: [2, 3] },
+      { ...road, line: [6000, 600, 4000, 600], junction: 3, moves: [4] },
+      { ...road, line: [7000, 0, 10000, 0], junction: -1, moves: [] },
+    ],
+    moves: [
+      turn(1, [0, 0, 1000, 0]),
+      turn(2, [3000, 0, 4000, 0]),
+      turn(3, [6000, 0, 6500, 300, 6000, 600]),
+      turn(4, [6000, 0, 7000, 0]),
+      turn(1, [4000, 600, 1000, 600, 1000, 0]),
+    ],
+  }
+  for (const seed of [7, 17, 73]) {
+    const { vehicles, advance } = districtTraffic(sample, seed)
+    const car = vehicles[0]
+    for (let i = 0; i < 150 && car.link.index !== 2; i++) advance(0.2, away)
+    assert.equal(car.link.index, 2)
+    assert.equal(car.move?.to.index, 4)
   }
 })
 
