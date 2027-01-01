@@ -1,7 +1,6 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
 import { length, yawOf } from '../roadPlan'
-import { band } from '../regional/babbageParts'
 import { panel, sheet, type Point } from '../regional/westCambridgeLabs'
 
 // Leave the surveyed chords for the glazing and the door. Only the folded
@@ -26,10 +25,11 @@ function at([x, z]: Vec2, y: number): Point {
 export function drumBands(k: Kit, points: Vec2[]) {
   const wall = [...points.slice(18), ...points.slice(0, 6)]
   const normals = wall.map((p, i) => yawOf(wall[i - 1] ?? p, wall[i + 1] ?? p))
-  const rim = (depth: number) => {
-    const path = wall.map(
-      ([x, z], i): Vec2 => [x + depth * Math.sin(normals[i]), z + depth * Math.cos(normals[i])]
-    )
+  const rim = (depth: number, porch = false) => {
+    const path = wall.map(([x, z], i): Vec2 => {
+      const d = porch && i <= 3 ? 2.87 : depth
+      return [x + d * Math.sin(normals[i]), z + d * Math.cos(normals[i])]
+    })
     return round(round(path))
   }
   const inside = rim(-0.14)
@@ -42,18 +42,25 @@ export function drumBands(k: Kit, points: Vec2[]) {
     [8.84, 10.03, 1.49, 10.98],
     [12.53, 13.94, 0.63, 0],
   ]) {
-    const edge = rim(depth)
+    const entrance = bottom === 5.34
+    const edge = rim(depth, entrance)
     let u = 0
     for (let j = 1; j < edge.length; j++) {
       const a = edge[j - 1],
         b = edge[j],
         l = inside[j - 1],
         r = inside[j]
-      // Higher soffit over the north door. The south parapet steps up
-      // between the two inset stretches on the first floor.
-      const low = bottom < 3
-      const base = low && j <= 18 ? 3.16 : bottom
-      const top = low && j >= 40 && j <= 46 ? 4.66 : sill
+      // At the north door the entrance level rises over the lower
+      // floor. One folded band overhangs the column and doors here.
+      // AccessAble, 28 August 2024. Keep the other balconies intact.
+      const low = bottom < 3,
+        porch = entrance && j <= 18
+      if (low && j <= 18) {
+        u += length(a, b) * (0.2 / 0.225)
+        continue
+      }
+      const base = porch ? 4.313 : bottom
+      const top = porch ? 6.077 : low && j >= 40 && j <= 46 ? 4.66 : sill
       const lb = at(a, base),
         rb = at(b, base),
         lt = at(a, top),
@@ -75,7 +82,11 @@ export function drumBands(k: Kit, points: Vec2[]) {
       sheet(k, lb, at(l, base), at(r, base), rb, soffit)
       sheet(k, lt, rt, at(r, top), at(l, top), coping)
       if (j === 1) sheet(k, lb, lt, at(l, top), at(l, base), coping)
-      if (low && j === 19) sheet(k, lb, at(a, 3.16), at(l, 3.16), at(l, base), coping)
+      if (low && j === 19) sheet(k, lb, lt, at(l, top), at(l, base), coping)
+      if (porch && j === 18) {
+        sheet(k, rb, at(b, bottom), at(r, bottom), at(r, base), coping)
+        sheet(k, rt, at(b, sill), at(r, sill), at(r, top), coping)
+      }
       if (low && j === 40) sheet(k, at(a, sill), lt, at(l, top), at(l, sill), coping)
       if (low && j === 46) sheet(k, at(b, sill), at(r, sill), at(r, top), rt, coping)
       if (j === edge.length - 1) sheet(k, rb, at(r, base), at(r, top), rt, coping)
@@ -96,9 +107,11 @@ const skyPanes = ['glass:#a7d7ef', 'glass:#aadcf9', 'glass:#7da7d6', 'glass:#a9c
 const frame = 'metal:#1f232a'
 
 export function drumWindows(k: Kit, i: number, w: number) {
-  panel(k, 0, 6.97, 0.018, w, 13.8, frame)
-  if (i === 19 || i === 20) band(k, i === 19 ? -0.41 : 0.41, 1.73, w - 0.912, 3.08, 3)
-  else {
+  const north = i >= 18 && i <= 21
+  const door = i === 19 || i === 20
+  const base = door ? 4.285 : 0.07
+  panel(k, 0, (13.87 + base) / 2, 0.018, w, 13.87 - base, frame)
+  if (!door) {
     const n = Math.round(w / 1.65)
     for (let j = 0; j < n; j++) {
       const u = w * ((j + 0.5) / n - 0.5)
@@ -120,11 +133,12 @@ export function drumWindows(k: Kit, i: number, w: number) {
   for (let j = 0; j < n; j++) {
     const x = w * ((j + 0.5) / n - 0.5)
     const width = w / n - (j === 0 ? 0.22 : 0.073)
-    panel(k, x, 4.78, 0.041, width, 1.72, 'glass:#3e505f')
+    if (!north) panel(k, x, 4.78, 0.041, width, 1.72, 'glass:#3e505f')
+    else if (!door) panel(k, x, 3.565, 0.044, width, 1.41, 'glass:#323940')
     // The high middle lights turn blue around the southwest corner,
     // with a darker pair of returns beside the lab and on the west side.
     const glass = i === 2 || (i === 3 && j < 2) ? skyPanes : panes
-    panel(k, x, 8.02, 0.041, width, 2.03, glass[(i + j * 3) % glass.length])
+    panel(k, x, north ? 7.475 : 8.02, 0.041, width, north ? 2.812 : 2.03, glass[(i + j * 3) % glass.length])
     panel(k, x, 11.3, 0.041, width, 2.75, 'glass:#3a4e60')
   }
   k.box(0, 11.27, 0.119, 0.155, 2.6, 0.193, frame)

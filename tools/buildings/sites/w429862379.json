@@ -15,13 +15,19 @@
       "name": "North laboratory",
       "source": "https://www.geograph.org.uk/photo/6438067",
       "windows": "N Chadwick, 26 October 2018, CC BY-SA 2.0. Seen across the car park from the northeast, the glazed curtain wall has a narrow end light, six broad suspended piers, continuous dark mullions and a high screened plant level. Its windows lack the projecting shades of the south face."
+    },
+    {
+      "name": "W111-A entrance and Level 2 reception",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/department-of-chemical-engineering-and-biotechnology-building",
+      "windows": "AccessAble, 28 August 2024 by EXIF for the main steps, ramp, outer and inner doors. Five 15 cm rises with dark nosings, tactile strips and timber handrails. A planted bed separates the bypass ramp. The curved silver band projects over a round column and a dark glazed entrance. The single 1.04 m powered door adjoins a fixed light and a pair of leaves. Inside, a second 1.05 m door faces the gallery. The timber reception shelf is 75 cm high. Undated views in the same survey show a glazed booth and brown seats against an oak slatted wall. The department lists reception at https://www.ceb.cam.ac.uk/about/key-contacts/."
     }
   ],
   "issues": [
     "Environment Agency roof range 13.9–18.3 m. The intermediate roof deck, setback, pier spacing, copper panel joints, east service screens, balcony depths, 225 mm fold pitch and ground-floor infill are estimates. The silver highlights and copper colour vary substantially between direct sun and overcast light.",
-    "Hinge side, weather hood and sign proportions at W111-A are estimated. The five steps, bypass ramp and Level 2 landing need a measured profile."
+    "The 2019 surface survey rises about 0.8 m at the steps. The model ties the lower approach to the smoother game terrain. The ramp grade and rail returns, landing, treads, planting and northern overhang are estimates. Keep w1575395928 and the west path clear.",
+    "The gallery is visible through the controlled entrance. Estimate the depth of the vestibule, desk position and extent of the screen behind it. The atrium beyond the rail and the laboratories remain closed. Omit temporary notices and diagrams."
   ],
-  "lastVerified": "2026-12-28",
+  "lastVerified": "2027-01-01",
   "photoViews": [
     "commons-58696451#architecture/u-ceb",
     "commons-58696451#architecture/u-ceb-4x",
