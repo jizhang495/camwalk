@@ -74,7 +74,7 @@ export default {
       porchSize: [1.59, 0.26],
       stack: 'left',
       stackIn: 6.47,
-      stackHigh: 0.55,
+      stackHigh: 0.84,
       pots: 2,
       loft: ['lights'],
       roofLights: [0.285, 0.483, 0.706],
