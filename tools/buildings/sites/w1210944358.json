@@ -1,0 +1,34 @@
+{
+  "frontages": [
+    {
+      "name": "Chesterton swimming pool",
+      "address": "Gilbert Road, Cambridge CB4 3NY",
+      "source": "https://active.tela.org.uk/chesterton/",
+      "windows": "The sports centre operates the pool. A shared wall runs along the later extension, which largely conceals the earlier hall."
+    },
+    {
+      "name": "Roof survey",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite, 2022. The regional height range is 3.7 to 6.8 m above terrain. The existing model separates the lower deck and glazed roof lights."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/0008/P8312295.html",
+      "date": "2000-08-31",
+      "description": "Cambridge 2000, P8312295. The paired brick volumes have a regular run of raised lights. The photograph predates the addition of the sports centre."
+    },
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/2005/P31217278.html",
+      "date": "2005-03-12",
+      "description": "Cambridge 2000, P31217278. The 2004 sports centre now occupies the foreground of the older view."
+    }
+  ],
+  "issues": [
+    "The original photograph cannot establish today’s concealed walls or distinguish all roof bays. Existing roof and enclosure retained. The pool has no playable interior."
+  ],
+  "assessment": {
+    "interior": "none",
+    "priority": "ordinary"
+  }
+}

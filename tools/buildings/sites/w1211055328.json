@@ -1,0 +1,22 @@
+{
+  "frontages": [
+    {
+      "name": "Rex Freeman Hall",
+      "address": "Gilbert Road, Cambridge CB4 3NY",
+      "source": "https://ccc.tela.org.uk/about/venue-hire/rex-freeman-hall/",
+      "windows": "The college describes its traditional hall with raised stage. Its interior photograph shows high windows on both flanks. The existing model lifts the windows above the surrounding single-storey range."
+    },
+    {
+      "name": "Roof survey",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite, 2022. Regional eaves and ridge about 6.7 and 9.6 m. The raised roof and flanking windows are separate from the surrounding school walls."
+    }
+  ],
+  "issues": [
+    "The smaller end windows and exact subdivisions cannot be established from the interior photograph. Existing hall retained. The stage and seating remain outside the playable area."
+  ],
+  "assessment": {
+    "interior": "none",
+    "priority": "ordinary"
+  }
+}

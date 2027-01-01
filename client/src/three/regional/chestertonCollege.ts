@@ -1,6 +1,7 @@
 import type { Feature, Vec2 } from '../../geo'
 import { at, mix, opening, type Opening } from '../blocks/botolphMasonry'
 import type { Kit } from '../kit'
+import { chestertonLobby } from './chestertonLobby'
 import { plane } from './conduitShell'
 import { sheet, threshold, walls, type P3 } from './placeParts'
 import { deck, face, fronted, wall } from './trumpingtonRowParts'
@@ -320,32 +321,69 @@ export function music(k: Kit, site: Feature) {
   hip(k, [p[0], p[1], p[2], mix(p[5], p[0], 0.17)], 4.5, 8.5, 6.2)
 }
 
-// Low white reception and the long canteen elevation behind its forecourt.
+// The reception faces edge 1. The high strip of glass continues above
+// the entrance. The pale wall, lettering and seat occupy its left side.
 export function reception(k: Kit, site: Feature) {
   const screen = { across: 3, frame: slate, bars: [0.78] }
-  range(k, site, 3, white, {
-    0: { trim: slate },
-    1: {
-      windows: [opening(2.96, 5.32, 0.28, 2.58), opening(8.83, 1.37, 0.28, 2.58)],
-      doors: [[6.88, 2.12]],
-      look: screen,
-      trim: slate,
-      more() {
-        k.box(4.91, 2.78, 0.58, 9.82, 0.16, 1.4, white)
-        k.box(4.91, 2.89, 1.22, 9.82, 0.09, 0.12, slate)
-        for (const x of [0.35, 2.95, 5.7, 8.02, 9.54]) k.box(x, 1.39, 0.018, 0.085, 2.78, 0.13, slate)
-        k.sign(12.68, 1.84, 0.018, 5.6, 0.58, 'CHESTERTON COMMUNITY COLLEGE', white, '#273e60', 0, {
-          font: 'Arial,sans-serif',
-          height: 0.58,
-          border: false,
-          weight: 650,
-        })
-      },
-    },
-    2: { windows: ranks([1.7, 4.74], 2.61, [[0.28, 2.58]]), look: screen, trim: slate },
-    3: { windows: bank(0.58, 15.45, 4, 2.91, [[0.78, 2.48]]), look: screen, trim: slate },
+  const cream = 'render:#f3efdf'
+  fronted(k, site, 1, (p, grade) => {
+    const w = p[2][0]
+    const sill = grade(13.03) + 0.032
+    const entry = opening(13.03, 4.62, sill, 2.46, 0.1)
+    const clerestory = opening(w / 2, w - 0.37, 2.48, 2.94, 0.08)
+    wall(k, [0, w], [-0.54, 3.08], cream, [entry, clerestory])
+    light(k, clerestory, { across: 12, frame: slate, glass: 'glass:#38444b' })
+    chestertonLobby(k, entry, 'school')
+    k.box(13.03, sill - 0.056, 0.044, 4.66, 0.107, 0.37, stone)
+    for (const [l, r] of [
+      [0, 10.72],
+      [15.34, w],
+    ]) {
+      k.box((l + r) / 2, -0.08, 0.002, r - l, 0.5, 0.058, red)
+      k.box((l + r) / 2, 0.2, 0.018, r - l, 0.066, 0.096, slate)
+    }
+    for (const [i, windows] of [
+      [0, []],
+      [2, ranks([1.7, 4.74], 2.61, [[0.28, 2.58]])],
+      [3, bank(0.58, 15.45, 4, 2.91, [[0.78, 2.48]])],
+    ] as const)
+      face(k, p[i], p[(i + 1) % 4], (width) => {
+        wall(k, [0, width], [-0.56, 3.08], cream, [...windows])
+        for (const hole of windows) light(k, hole, screen)
+        k.box(width / 2, 3.064, -0.061, width, 0.12, 0.23, slate)
+      })
+    deck(k, p, 3.08, felt)
+    k.box(w / 2, 3.029, 0.28, w + 0.86, 0.178, 0.97, 'enamel:#a4a49c')
+    k.box(w / 2, 3.15, 0.34, w + 0.76, 0.085, 1.15, 'enamel:#d9d6cb')
+    k.box(w / 2, 2.967, 0.875, w + 0.82, 0.094, 0.081, 'enamel:#868883')
+
+    const type = { font: 'Arial,sans-serif', border: false, raised: true, weight: 800, height: 1.08 }
+    k.sign(4.77, 1.68, 0.042, 3.22, 0.424, 'CHESTERTON', 'transparent', '#75716a', 0, type)
+    k.sign(4.77, 1.31, 0.042, 3.22, 0.287, 'COMMUNITY COLLEGE', 'transparent', '#75716a', 0, type)
+    // Tapered tongues of the small flame beside the school name.
+    for (const [x, y, h, turn] of [
+      [2.57, 1.42, 0.57, -0.143],
+      [2.58, 1.72, 0.419, -0.062],
+      [2.7, 1.51, 0.83, -0.012],
+      [2.81, 1.37, 0.51, 0.093],
+    ]) {
+      for (let i = 0; i < 5; i++) {
+        const edge = (n: number, s: number): P3 => {
+          const t = n / 5
+          return [
+            x + Math.sin(t * Math.PI) * (turn + s * 0.074) + 0.071 * t * t,
+            y + h * (t - 0.5),
+            0.035 + h * 0.03,
+          ]
+        }
+        sheet(k, [edge(i, -1), edge(i, 1), edge(i + 1, 1), edge(i + 1, -1)], 'enamel:#75716a')
+      }
+    }
+    // Three pale concrete stools carry the low timber seat.
+    const seat = grade(8.04, 0.43)
+    for (const x of [6.53, 8.04, 9.55]) k.box(x, seat + 0.148, 0.43, 0.17, 0.54, 0.49, stone)
+    for (const z of [0.24, 0.4, 0.56]) k.box(8.04, seat + 0.436, z, 3.34, 0.093, 0.146, 'weatheredOak:#a98766')
   })
-  deck(k, site.points, 3, felt)
 }
 
 /** Raised louvred screen on a flat roof, within the surveyed height range. */
@@ -370,13 +408,19 @@ export function canteen(k: Kit, site: Feature) {
     {
       6: {
         windows: [
-          ...bank(0.28, 19.92, 5, 3.5, [[4.31, 6.79]]),
+          ...bank(0.28, 19.92, 5, 3.5, [[4.18, 6.37]]),
           ...ranks([2.24, 6.17, 14.03, 17.96], 3.49, [[0.42, 3.3]]),
         ],
         doors: [[10.1, 2.38]],
         look: bright,
         trim: slate,
         more() {
+          // White brow and set-back roof guard seen over the reception.
+          k.box(10.1, 7.02, 0.77, 20.58, 1.26, 1.76, 'render:#f8f5ec')
+          k.box(10.1, 7.65, 1.59, 20.58, 0.077, 0.16, steel)
+          for (const x of even(0.1, 20.1, 10)) k.box(x, 7.87, -0.34, 0.036, 0.73, 0.042, steel)
+          for (const h of [7.87, 8.22]) k.box(10.1, h, -0.34, 20.1, 0.03, 0.034, steel)
+          for (const x of [4.2, 8.13, 12.06, 15.99]) k.box(x, 5.04, 1.33, 0.125, 2.76, 0.13, white)
           k.box(10.1, 3.78, 0.14, 20.22, 0.31, 0.48, white)
           for (const x of [0.28, 4.2, 8.13, 12.06, 15.99, 19.92]) k.box(x, 3.68, 0.08, 0.16, 7.31, 0.25, slate)
           k.box(10.1, 2.72, 0.74, 3.9, 0.18, 1.68, white)
@@ -391,9 +435,15 @@ export function canteen(k: Kit, site: Feature) {
         look: bright,
       },
       8: {
-        windows: ranks([4.1], 4.21, [[0.48, 6.79]]),
+        // Glazed link to the old spine, with a yellow upright near the return.
+        windows: ranks([4.1], 7.74, [[0.48, 6.95]]),
         trim: slate,
-        look: { across: 4, bars: [0.46, 0.57], frame: slate },
+        look: { across: 6, bars: [0.46, 0.57, 0.89], frame: slate, glass: 'glass:#63818b' },
+        more() {
+          k.box(5.39, 3.69, 0.016, 0.15, 6.73, 0.17, 'enamel:#dbaf43')
+          for (const x of even(0.12, 8.09, 4)) k.box(x, 7.86, -0.31, 0.036, 0.73, 0.042, steel)
+          for (const h of [7.87, 8.22]) k.box(4.1, h, -0.31, 8.1, 0.03, 0.034, steel)
+        },
       },
       10: {
         windows: bank(0.3, 7.42, 2, 2.81, [

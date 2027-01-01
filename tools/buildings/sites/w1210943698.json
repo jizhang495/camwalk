@@ -1,0 +1,35 @@
+{
+  "frontages": [
+    {
+      "name": "Chesterton Community College reception",
+      "address": "Gilbert Road, Cambridge CB4 3NY",
+      "source": "https://ccc.tela.org.uk/contact/",
+      "windows": "The entrance is at the right end of the low block. A continuous high light and metal canopy run over the glazed screen and lettering."
+    },
+    {
+      "name": "Roof survey",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite, 2022. Last returns on the short flat roof near the entrance are about 3.05 m above the court."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/2020/P62419373m.html",
+      "date": "2020-06-24",
+      "description": "Cambridge 2000, P62419373m. Low white reception with the sign at left, a backless seat and the glazed lobby at right. A second white band with a roof guard stands behind it."
+    },
+    {
+      "url": "https://ccc.tela.org.uk/about/venue-hire/the-atrium/",
+      "description": "College photograph of the newer atrium. The dark paired doors, metal pulls and two lines of glass markings inform the entrance detailing. The room shown is farther inside the college."
+    }
+  ],
+  "issues": [
+    "The two-line name, emblem and seat are aligned from the 2020 forecourt photograph. The depth of the vestibule, desk, notices and inner screen are estimates. The entrance stays closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  }
+}

@@ -30,7 +30,7 @@ export const planters: Vec2[][] = [
 ]
 
 export default {
-  bounds: [146, -1660, 286, -1485],
+  bounds: [146, -1660, 292, -1485],
   homes: [
     'w462210975',
     'w1211055328',
@@ -45,6 +45,8 @@ export default {
     'w148825589',
   ],
   walls: [
+    // The timber seat outside w1210943698 stops short of the glazed doors.
+    ['seat', [point(124.25, 15.08), point(124.28, 11.75)], 0.5, 0.48],
     ...boundary.map((line, i): [string, Vec2[], number, number] => ['boundary' + i, line, 0.84, 1.8]),
     ...court.map((line, i): [string, Vec2[], number, number] => ['court' + i, line, 0.6, 0.92]),
     ...rails.map((line, i): [string, Vec2[], number, number] => ['rail' + i, line, 0.15, 1.65]),
