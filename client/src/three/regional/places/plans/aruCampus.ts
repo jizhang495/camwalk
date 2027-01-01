@@ -84,7 +84,7 @@ const south = (z: number): Vec2 => [
 
 type Solid = [string, Quad, number]
 export default {
-  bounds: [1092, -4, 1207, 162],
+  bounds: [1098, -3, 1206, 160],
   // EA TL4555, 2022 1 m first returns up to 16.06 m OD, ground
   // about 6.9 m. Keep the mapped trunk. The canopy is asymmetric
   // towards the east, so allow a metre either way on its spread.

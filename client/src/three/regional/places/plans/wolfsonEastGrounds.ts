@@ -8,5 +8,5 @@ export const lee = ruler([
 ])
 
 export default {
-  bounds: [-1097, 595, -1074, 638],
+  bounds: [-1092, 595, -1077, 637],
 } satisfies PlacePlan

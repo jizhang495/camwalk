@@ -184,7 +184,7 @@ for (const [i, u] of rack.entries()) {
 for (const [u, d, w, h] of boxes) solids.push(['cabinet-' + u, plot(bus(u, d), busYaw, w, 0.415), h])
 export default {
   homes: ['w262729090'],
-  bounds: [400, -3384, 458, -3329],
+  bounds: [401, -3373, 458, -3333],
   trees: [
     [...long(0.373, 1.864), 6.927, 5.199],
     [...long(10.457, 2.551), 5.992, 4.913],

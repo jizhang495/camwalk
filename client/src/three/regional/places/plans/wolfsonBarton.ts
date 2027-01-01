@@ -26,7 +26,7 @@ export const postSpace = 0.76
 export const projection = 0.88
 
 export default {
-  bounds: [-1095, 727, -1054, 751],
+  bounds: [-1091, 728, -1057, 749],
   homes: ['w117302165', 'w192972948'],
   solids: [
     ...solids.posts(

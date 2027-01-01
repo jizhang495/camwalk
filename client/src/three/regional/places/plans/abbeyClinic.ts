@@ -34,7 +34,7 @@ export const shrubs: NonNullable<Yard['shrubs']> = [
   [...at(-1.09, 4.84), 0.783, '#658343'],
 ]
 export default {
-  bounds: [2604, -633, 2628, -609],
+  bounds: [2604, -628, 2625, -609],
   trees,
   solids: [
     ...bushes({ shrubs }),

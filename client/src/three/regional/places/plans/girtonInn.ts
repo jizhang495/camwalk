@@ -54,7 +54,7 @@ for (const [i, x] of [5.53, 11.14].entries())
 benches.forEach((at, i) => solids.push(['table-' + i, plot(at, streetYaw, 2.44, 1.68), 0.778]))
 
 export default {
-  bounds: [-1666, -2065, -1594, -1968],
+  bounds: [-1661, -2053, -1599, -1970],
   walls,
   solids,
   // Canopy on the outer parking island. The EA composite puts the

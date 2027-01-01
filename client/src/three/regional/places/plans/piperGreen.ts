@@ -180,7 +180,7 @@ planting.forEach(({ stakes }, i) =>
 )
 
 export default {
-  bounds: [-978, 3762, -892, 3853],
+  bounds: [-967, 3768, -896, 3843],
   homes: [...houses.map((h) => h.id), ...garages],
   trees: planting.map(({ at: [x, z], h, w }) => [x, z, h, w]),
   solids,

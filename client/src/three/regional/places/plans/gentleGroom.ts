@@ -38,7 +38,7 @@ export const forecourt: Vec2[] = [
   front(-1.271, 5.081),
 ]
 export default {
-  bounds: [-1856, 2562, -1819, 2591],
+  bounds: [-1855, 2567, -1838, 2585],
   // The low crown beyond the drive is visible past the gable in
   // the later photograph. Keep the lane along the wall unobstructed.
   trees: [[-1824.1, 2585.5, 4.221, 4.879]],

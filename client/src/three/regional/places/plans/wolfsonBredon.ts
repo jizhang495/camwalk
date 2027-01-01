@@ -13,7 +13,7 @@ export const across = house.yaw(0) + Math.PI / 2
 export const screen = [house.at(20.985, -12.001), house.at(20.985, -13.26), house.at(24.266, -13.26)]
 
 export default {
-  bounds: [-1109, 572, -1081, 596],
+  bounds: [-1108, 573, -1079, 595],
   solids: stands.map((at, i): NonNullable<PlacePlan['solids']>[number] => [
     'stand' + i,
     boxAt(at, across, 1.96, 0.86),

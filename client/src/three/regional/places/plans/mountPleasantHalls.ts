@@ -64,7 +64,7 @@ lamps.forEach((p, i) => solids.push(['court-lamp-' + i, plot(p, yaw, 0.135, 0.13
 tables.forEach((p, i) => solids.push(['table-' + i, plot(p, yaw, 0.883, 0.883), 0.612]))
 
 export default {
-  bounds: [-522, -1099, -443, -1004],
+  bounds: [-526, -1094, -451, -1019],
   walls,
   solids,
   trees: [[...sapling, 5.66, 3.48]],

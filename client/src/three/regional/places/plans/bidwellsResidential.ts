@@ -31,7 +31,7 @@ export const board = p(15.498, 3.367)
 export const screen = [p(-6.424, -7.599), p(-0.072, -7.599)]
 
 export default {
-  bounds: [-364, 3374, -338, 3405],
+  bounds: [-357, 3373, -337, 3405],
   solids: [['sign', boxAt(board, sales.yaw, 1.924, 0.184), 1.171]],
   walls: [['screen', screen, 0.104, 1.866]],
 } satisfies PlacePlan

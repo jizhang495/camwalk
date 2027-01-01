@@ -76,7 +76,7 @@ const uprights = (key: string, points: Vec2[], width: number, h: number) =>
 
 const limes = [-17.68, -10.631, -3.222, 4.166, 12.752, 20.278, 27.852, 35.06]
 export default {
-  bounds: [1558, -3590, 1645, -3496],
+  bounds: [1572, -3586, 1638, -3500],
   trees: [
     ...limes.map((x, i): [number, number, number, number, string] => [
       ...map([x, i === 0 ? 4.342 : 3.935]),

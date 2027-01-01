@@ -29,7 +29,7 @@ export const yews: [at: [number, number], height: number, width: number][] = [
 ]
 
 export default {
-  bounds: [-1068, 594, -1041, 674],
+  bounds: [-1067, 594, -1043, 670],
   homes: ['w117302487', 'w137260113', 'w24620650', 'w24620676'],
   solids: [
     ['seat', boxAt(seat, norton.yaw(0), seatWidth, 0.58), 0.86],

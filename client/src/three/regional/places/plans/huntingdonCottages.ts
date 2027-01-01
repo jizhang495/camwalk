@@ -33,7 +33,7 @@ export const pickets = [
 ]
 export const entrances = [5.012, 12.368]
 export default {
-  bounds: [-2678, -2884, -2652, -2858],
+  bounds: [-2677, -2881, -2661, -2861],
   homes: [...huntingdonCottagesGround.keys()],
   trees: [[...court(4.241, -2.042), 11.677, 8.231]],
   walls: [

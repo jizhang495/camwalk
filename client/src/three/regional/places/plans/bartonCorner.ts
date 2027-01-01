@@ -12,7 +12,7 @@ export const corner = ruler([
 ])
 
 export default {
-  bounds: [-1054, 676, -1026, 756],
+  bounds: [-1047, 678, -1031, 755],
   homes: ['w175664020'],
   // The two young trees visible behind the southern hedge at No. 38.
   trees: [

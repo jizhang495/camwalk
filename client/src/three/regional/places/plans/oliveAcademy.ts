@@ -19,7 +19,7 @@ export const grounds: Yard = {
 }
 const { walls } = guards(grounds)
 export default {
-  bounds: [654, -1755, 724, -1671],
+  bounds: [654, -1754, 723, -1674],
   homes: ['w166075628', 'w1305770551', 'w166075632', 'w166075626', 'w166075635', 'w166075663'],
   // One broad crown behind the hall in the planning register elevation.
   // TL4560 also picks up the tree by the south-east end of the screen.

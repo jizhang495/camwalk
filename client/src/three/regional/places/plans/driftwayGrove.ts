@@ -64,7 +64,7 @@ export const northHedge = [
 ]
 export const eastHedge = [eastWall.at(-1)!, at(54.843, 3.924), at(59.384, 4.648), at(63.498, 5.484)]
 export default {
-  bounds: [-388, 849, -305, 914],
+  bounds: [-388, 853, -326, 911],
   ways: ['w44960948'],
   unraised: ['w44960948'],
   homes: ['w209774044'],

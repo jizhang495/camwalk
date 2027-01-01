@@ -54,7 +54,7 @@ const walls: NonNullable<PlacePlan['walls']> = [['pen', pen, 0.109, 1.249]]
 rails.forEach((line, i) => walls.push(['rail-' + i, line, 0.163, 1.258]))
 fence.forEach((line, i) => walls.push(['fence-' + i, line, 0.097, 2.131]))
 export default {
-  bounds: [-2770, -2949, -2684, -2857],
+  bounds: [-2746, -2938, -2707, -2898],
   homes: ['w155194974', 'w155194977'],
   walls,
   solids: [['garage', [range(l, f), range(r, f), range(r, d), range(l, d)], 3.064]],

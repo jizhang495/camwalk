@@ -22,7 +22,7 @@ type Wall = NonNullable<PlacePlan['walls']>[number]
 // OMED directions. Heights and crown widths estimated from the eaves.
 // Keep the tree trunks off w898112258 and the service road w4013853.
 export default {
-  bounds: [2120, -3310, 2180, -3237],
+  bounds: [2120, -3312, 2179, -3237],
   trees: [
     [2131.96, -3303.96, 12.3, 9.8, 'Acer'],
     [2139.69, -3296.16, 11.9, 5.41, 'Cedrus'],

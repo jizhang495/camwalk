@@ -45,7 +45,7 @@ export const palings = [p(stock[0], stock[3]), p(stock[0], 4.477), p(stock[1], 4
 export const bins = [p(-6.084, -2.94), p(-6.186, -3.711)]
 const ways = ['w4079992']
 export default {
-  bounds: [-350, 3239, -328, 3296],
+  bounds: [-346, 3240, -332, 3295],
   homes: ['w150898911', 'w150898910', 'w150899278'],
   ways,
   unraised: ways,

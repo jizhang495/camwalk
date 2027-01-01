@@ -12,7 +12,7 @@ const run = (a: number, b: number, out: number) => [field(a, out), field(b, out)
 // 4–5 m. Shrub returns cluster 18–20 m out and thin away for about
 // 30 m opposite the northern bays. Leave the four escapes clear.
 export default {
-  bounds: [-2426, -967, -2384, -814],
+  bounds: [-2425, -964, -2388, -816],
   walls: [
     ['bank-south', run(0, 17.7, 1.49), 2.4, 0.19],
     ['bank-garden', run(21.4, 39.1, 1.49), 2.4, 0.22],

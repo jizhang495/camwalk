@@ -130,7 +130,7 @@ export const yard: Yard = {
 }
 const fixed = guards(yard)
 export default {
-  bounds: [2860, -906, 2949, -827],
+  bounds: [2862, -891, 2945, -830],
   homes: ['r2257447', 'w169995325'],
   ways: [close],
   kerbs: { [close]: { [-1]: east, 1: west } },

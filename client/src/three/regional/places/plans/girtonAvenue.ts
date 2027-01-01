@@ -18,7 +18,7 @@ export const pairs: Vec2[] = [
 export const yew = [at(-12.4, 54.5), at(-5.42, 54.5), at(-5.29, 48)]
 export const borders = [-1, 1].map((s) => [at(s * 8.18, 2.28), at(s * 15.55, 2.28)])
 export default {
-  bounds: [-2363, -2723, -2299, -2652],
+  bounds: [-2358, -2722, -2302, -2672],
   trees: [
     [...at(-6.91, 18.3), 10.5, 13.9],
     [...at(-8.31, 29.86), 19.6, 18.6],

@@ -33,7 +33,7 @@ export const backing = [forecourt(2.26, 1.39), forecourt(5.45, 1.34), forecourt(
 const sweep = [gardenEnd, forecourt(8.22, 4.27), forecourt(8.22, 1.22), forecourt(8.22, 0)]
 
 export default {
-  bounds: [-596, -952, -528, -871],
+  bounds: [-595, -946, -537, -874],
   trees: [
     [...forecourt(10.11, 16.27), 11.44, 8.7],
     [...forecourt(15.26, 18.41), 7.941, 8.79],

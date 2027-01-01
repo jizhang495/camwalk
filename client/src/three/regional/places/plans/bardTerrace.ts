@@ -18,7 +18,7 @@ function area(name: string, x: number, a: number, z: number, b: number, h: numbe
 }
 export const posts = Array.from({ length: 12 }, (_, i) => 42.404 + 3.413 * i)
 export default {
-  bounds: [2052, -3551, 2216, -3441],
+  bounds: [2054, -3543, 2214, -3449],
   trees: [
     [...map(34.54, 9.71), 4.469, 3.768, 'Acer'],
     [...map(63.62, 5.961), 4.893, 4.175, 'Acer'],

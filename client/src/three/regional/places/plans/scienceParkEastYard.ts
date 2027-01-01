@@ -56,7 +56,7 @@ const obstacles = guards(yard)
 // Estimated crown centres along the Milton Road screen, the service
 // lane and the narrow strip north of the parking deck. Leave w4013853 open.
 export default {
-  bounds: [2181, -3359, 2254, -3229],
+  bounds: [2189, -3355, 2244, -3229],
   trees: [
     [...map(26.422, -64.118), 12.79, 12.83, 'Acer'],
     [...map(29.018, -54.474), 15.723, 15.936, 'Acer'],

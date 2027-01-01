@@ -53,7 +53,7 @@ export const rampWalls = canopies.flatMap(([l, r, b, f]) => [
 export const cycle = q(19.035, -1.079)
 
 export default {
-  bounds: [-394, 3309, -331, 3381],
+  bounds: [-393, 3306, -332, 3381],
   homes: [...whitlocksGround.keys()],
   trees: [
     [...p(9.167, -9.453), 12.81, 8.192],

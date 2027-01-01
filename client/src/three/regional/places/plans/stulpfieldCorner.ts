@@ -184,7 +184,7 @@ export const lane: Vec2[] = [
   [-1855.6, 2566.8],
 ]
 export default {
-  bounds: [-1925, 2504, -1837, 2626],
+  bounds: [-1922, 2507, -1844, 2619],
   trees: [[...coton(-5.216, -6.316), 6.106, 4.183]],
   walls: boundary.walls,
   solids: [

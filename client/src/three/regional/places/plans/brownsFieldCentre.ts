@@ -31,7 +31,7 @@ const planting = hedges.map(({ line, h, d }, i): NonNullable<PlacePlan['walls']>
 ])
 
 export default {
-  bounds: [1897, -2441, 1943, -2407],
+  bounds: [1902, -2433, 1940, -2413],
   walls: [['rail', rail, 0.112, 0.947], ...planting],
   solids: [
     ['west', [[1901.7, -2419.5], at(0, 0), [1900.6, -2429], [1898.6, -2426.8]], 3.311],

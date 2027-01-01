@@ -64,7 +64,7 @@ export const ashGround: OpenFloor = {
 
 // The private ranges and service buildings share the Tower Wing approach.
 export default {
-  bounds: [-2384, -2839, -2162, -2650],
+  bounds: [-2383, -2835, -2243, -2650],
   trees: [
     // Two young trees in P31563869e, with crown heights from the 2022 EA data.
     [...on(colonnade, 0.18, 5.76), 5.693, 3.164],

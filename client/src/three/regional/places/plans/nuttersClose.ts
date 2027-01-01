@@ -127,7 +127,7 @@ export const terrace = {
 
 const fence = guards(terrace)
 export default {
-  bounds: [-1929, 2582, -1794, 2687],
+  bounds: [-1928, 2581, -1800, 2681],
   trees: [
     [...north(11.419, 6.262), 4.119, 2.974],
     [...north(32.739, 5.368), 3.37, 2.279],

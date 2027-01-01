@@ -16,7 +16,7 @@ export const posts = Array.from({ length: 6 }, (_, i) => at(38.44 - 0.791 * i, 3
 export const direction = yaw + Math.atan2(-3.5, -0.791)
 
 export default {
-  bounds: [1444, 2511, 1536, 2577],
+  bounds: [1434, 2512, 1535, 2576],
   // Keep both mapped ribbons as they continue beyond the apron.
   trees: [[...at(44.1, -31.39), 5.39, 5.13]],
   walls: [

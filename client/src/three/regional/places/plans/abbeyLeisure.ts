@@ -62,7 +62,7 @@ export const yard = { cars, shrubs }
 
 type Solid = [string, Quad, number]
 export default {
-  bounds: [2534, -588, 2586, -535],
+  bounds: [2537, -584, 2583, -541],
   trees,
   solids: [
     ...guards(yard).solids,
