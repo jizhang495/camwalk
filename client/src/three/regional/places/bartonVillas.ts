@@ -1,6 +1,6 @@
 import type { Feature, Vec2 } from '../../../geo'
 import { bistro } from '../../blocks/displayJoinery'
-import { plainSash, sashWindow } from '../../blocks/sashWindow'
+import { sashWindow } from '../../blocks/sashWindow'
 import type { Kit } from '../../kit'
 import { panel } from '../../wallPanel'
 import { deck, opening } from '../accordiaParts'
@@ -29,6 +29,13 @@ const red = coat('brick:#a45638:#ba8b67:0.66').tint,
   iron = 'metal:#343131',
   wood = '#956a47'
 
+// Only the outward faces of these sashes are seen across the back gardens.
+function rearSash(k: Kit, x: number, y: number, w: number, h: number) {
+  panel(k, x, y, 0.039, w, h, '#d8d4ca')
+  panel(k, x, y, 0.048, w - 0.094, h - 0.105, 'glass:#414c5a')
+  panel(k, x, y, 0.068, w - 0.075, 0.056, '#e1ddce')
+}
+
 /** Glimpses of a study and a flat. Furnishings are illustrative. */
 function room(k: Kit, w: number, h: number, study: boolean) {
   const wall = study ? '#867660' : '#84766c'
@@ -52,13 +59,13 @@ function room(k: Kit, w: number, h: number, study: boolean) {
       k.box(0.08, 0.76 + i * 0.365, -2.54, 1.33, 0.036, 0.282, wood)
       for (let j = 0; j < 7; j++) {
         const height = 0.187 + ((i + 2 * j) % 4) * 0.029
-        k.box(
+        panel(
+          k,
           -0.48 + j * 0.093,
           0.78 + i * 0.365 + height / 2,
-          -2.53,
+          -2.425,
           0.082,
           height,
-          0.21,
           ['#714336', '#474242', '#aa8a62', '#466363'][(i + j) % 4]
         )
       }
@@ -69,7 +76,7 @@ function room(k: Kit, w: number, h: number, study: boolean) {
     panel(k, 0, 1.013, -2.641, 0.71, 0.55, '#778483')
   }
   const z = study ? -0.54 : -1.04
-  k.cyl(0.255, 0.383, z, 0.021, 0.021, 0.51, iron, 6)
+  k.box(0.255, 0.383, z, 0.042, 0.51, 0.042, iron)
   k.cyl(0.255, 0.693, z, 0.122, 0.183, 0.242, '#f1c785', 8)
 }
 
@@ -203,9 +210,9 @@ function crowSteps(k: Kit, x: number) {
 
 function lantern(k: Kit) {
   k.at(9.432, 0, -0.22, 0, () => {
-    for (let i = 0; i < 6; i++) {
-      const radius = 0.302 + i * 0.075
-      k.cyl(0, 3.164 + i * 0.137, 0, radius, radius, 0.153, brown, 8)
+    for (let i = 0; i < 3; i++) {
+      const radius = 0.302 + i * 0.15
+      k.cyl(0, 3.233 + i * 0.274, 0, radius + 0.075, radius, 0.29, brown, 8)
     }
     for (const y of [4.01, 7.75, 10.788, 11.25]) k.cyl(0, y, 0, 0.785, 0.685, 0.192, ashlar, 8)
     k.cyl(0, 7.644, 0, 0.665, 0.665, 7.14, red, 8)
@@ -275,7 +282,7 @@ function redHouse(k: Kit, site: Feature) {
     } else if (w > 3.7) {
       const n = Math.round(w / 2.69)
       for (let j = 0; j < n; j++)
-        for (const y of [2.53, 6.041, 9.34]) plainSash(k, ((j + 0.5) / n - 0.5) * w, y, 0, 1.082, 1.82)
+        for (const y of [2.53, 6.041, 9.34]) rearSash(k, ((j + 0.5) / n - 0.5) * w, y, 1.082, 1.82)
     }
   })
   atFront(k, site, 3, () => {
@@ -421,7 +428,7 @@ function bartonHouse(k: Kit, site: Feature) {
     if (i !== 2) {
       const n = i === 3 ? 4 : 2
       for (let j = 0; j < n; j++)
-        for (const y of [2.522, 6.117, 9.279]) plainSash(k, ((j + 0.5) / n - 0.5) * w, y, 0.012, 1.173, 1.875)
+        for (const y of [2.522, 6.117, 9.279]) rearSash(k, ((j + 0.5) / n - 0.5) * w, y, 1.173, 1.875)
     }
   })
   atFront(k, site, 1, () => {

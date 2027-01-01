@@ -1,8 +1,10 @@
 import type { Vec2 } from '../../../geo'
 import { foldedPane } from '../../blocks/collegeGlazing'
 import { terrain, type Kit } from '../../kit'
+import { panel } from '../../wallPanel'
 import { coat, type Coat } from '../homeFinish'
 import { bar, casement, paintWall, type Hole } from '../homeFronts'
+import { backWindow } from '../homeVilla'
 import type { Place } from '../placePainters'
 import { garageDoor, glazed, gravelUV, houseDoor, pave, pitched, sheet, shrub, stack } from '../placeParts'
 import { thicket } from '../ruralParts'
@@ -29,7 +31,7 @@ const eaves = 8.91
 
 // A sash can have two broad side lights, a full grid or just a meeting rail.
 type Sash = [x: number, low: number, w: number, h: number, cols: number, rows: number, curtain?: boolean]
-function windows(k: Kit, w: number, top: number, finish: Coat, lights: Sash[]) {
+function windows(k: Kit, w: number, top: number, finish: Coat, lights: Sash[], garden = false) {
   const deep = 0.127
   const holes = lights.map(
     ([x, low, w, h]): Hole => ({
@@ -54,6 +56,14 @@ function windows(k: Kit, w: number, top: number, finish: Coat, lights: Sash[]) {
     sills: 'street',
   })
   for (const [x, low, wide, h, cols, rows, curtain] of lights) {
+    k.box(x, low - 0.043, -0.016, wide + 0.13, 0.086, 0.23, stone)
+    // The garden sashes retain their recesses, stone sills and pane
+    // divisions. Only the north and east frames need projecting bars.
+    if (garden) {
+      backWindow(k, { x, low, top: low + h, w: wide, lights: cols, deep }, trim, true, 35)
+      for (const t of [0.25, 0.75]) panel(k, x, low + h * t, -deep + 0.015, wide - 0.09, 0.023, trim)
+      continue
+    }
     const y = low + h / 2
     casement(k, x, low, wide, h, -deep, 1, 'plain', trim, 35)
     if (curtain) foldedPane(k, x - wide / 2 + 0.05, low + h * 0.27, -deep + 0.01, wide - 0.1, h * 0.46)
@@ -61,7 +71,6 @@ function windows(k: Kit, w: number, top: number, finish: Coat, lights: Sash[]) {
       bar(k, x + (i / cols - 0.5) * wide, y, -0.088, rows === 2 ? 0.069 : 0.023, h - 0.08, 0.04, trim)
     for (let i = 1; i < rows; i++)
       bar(k, x, low + (h * i) / rows, -0.072, wide - 0.09, 2 * i === rows ? 0.052 : 0.022, 0.05, trim)
-    k.box(x, low - 0.043, -0.016, wide + 0.13, 0.086, 0.23, stone)
   }
 }
 
@@ -108,7 +117,7 @@ function entrance(k: Kit) {
       }
       const x = side * 0.78
       k.box(x, 1.52, 0.085, 0.39, 2.72, 0.23, trim)
-      for (let i = -2; i <= 2; i++) k.box(x + i * 0.061, 1.47, 0.201, 0.022, 2.23, 0.015, '#aca898')
+      for (let i = -2; i <= 2; i++) panel(k, x + i * 0.061, 1.47, 0.204, 0.022, 2.23, '#aca898')
       for (const y of [0.23, 2.66, 2.75]) k.box(x, y, 0.12, 0.456, 0.084, 0.256, trim)
       k.box(x, 2.82, 0.15, 0.508, 0.085, 0.29, trim)
     }
@@ -177,7 +186,7 @@ function side(k: Kit) {
   for (const x of [1.85, 3.92, 8.28]) {
     k.cyl(x, 4.39, 0.081, 0.048, 0.048, 8.9, iron, 8)
     k.cyl(x, 3.45, 0.089, 0.118, 0.055, 0.19, iron, 8)
-    for (const y of [1.04, 3.54, 6.26]) k.cyl(x, y, 0.081, 0.065, 0.065, 0.055, iron, 8)
+    for (const y of [1.04, 3.54, 6.26]) k.box(x, y, 0.081, 0.13, 0.055, 0.13, iron)
   }
   // The projecting ironwork high on the east wall.
   k.box(1.66, 7.99, 0.39, 0.076, 0.083, 0.84, iron)
@@ -188,12 +197,19 @@ function house(k: Kit) {
   front(k)
   k.at(0, 0, -9.15, -Math.PI / 2, () => side(k))
   k.at(15.8, 0, 0, Math.PI / 2, () => {
-    windows(k, 8.15, eaves, buff, [
-      [2.5, 3.85, 1.04, 1.62, 3, 4],
-      [5.99, 3.85, 1.04, 1.62, 3, 4],
-      [2.5, 6.86, 1.04, 1.35, 3, 4],
-      [5.99, 6.86, 1.04, 1.35, 3, 4],
-    ])
+    windows(
+      k,
+      8.15,
+      eaves,
+      buff,
+      [
+        [2.5, 3.85, 1.04, 1.62, 3, 4],
+        [5.99, 3.85, 1.04, 1.62, 3, 4],
+        [2.5, 6.86, 1.04, 1.35, 3, 4],
+        [5.99, 6.86, 1.04, 1.35, 3, 4],
+      ],
+      true
+    )
   })
   // Step the rear wall to the outline. The number and width of the
   // openings on these two stretches follow the listing by analogy.
@@ -201,7 +217,7 @@ function house(k: Kit) {
     const lights: Sash[] = []
     for (const y of [0.9, 3.87, 6.83])
       for (const x of [1.25, 3.22]) lights.push([x, y, 1, y > 6 ? 1.34 : 1.63, 3, 4])
-    windows(k, 4.5, eaves, buff, lights)
+    windows(k, 4.5, eaves, buff, lights, true)
   })
   k.at(11.3, 0, -8.15, Math.PI / 2, () => windows(k, 1, eaves, buff, []))
   k.at(11.3, 0, -9.15, Math.PI, () => {
@@ -209,7 +225,7 @@ function house(k: Kit) {
     for (const y of [0.9, 3.87, 6.83])
       for (const x of [1.42, 3.8, 7.22, 9.48])
         if (x < 5 || y > 6) lights.push([x, y, 1.06, y > 6 ? 1.38 : 1.61, 3, 4])
-    windows(k, 11.3, eaves, buff, lights)
+    windows(k, 11.3, eaves, buff, lights, true)
   })
   k.at(7.9, 0, -4.075, 0, () =>
     pitched(k, {
@@ -276,7 +292,7 @@ function studio(k: Kit) {
   k.box(-1.286, 1.25, -10.1, 2.57, 3.7, 2.01, buff.tint)
   k.at(-1.289, 0, -9.075, 0, () => {
     k.box(0, 1.16, 0, 2.17, 2.42, 0.066, green)
-    for (let i = -6; i <= 6; i++) k.box(i * 0.165, 1.19, 0.038, 0.019, 2.34, 0.02, '#20413d')
+    for (let i = -6; i <= 6; i++) panel(k, i * 0.165, 1.19, 0.038, 0.019, 2.34, '#20413d')
     k.box(0, 2.4, 0.061, 2.38, 0.145, 0.19, trim)
     for (const side of [-1, 1]) k.box(side * 0.055, 1.15, 0.07, 0.08, 0.25, 0.04, iron)
     sheet(
@@ -344,7 +360,7 @@ function studio(k: Kit) {
 
   k.at(4.89, 0, -17.88, Math.PI / 2, () => {
     for (const x of [-4.86, -1.62, 1.62, 4.86]) {
-      k.box(x, 0.78, 0.011, 2.76, 2.15, 0.04, '#493d30')
+      panel(k, x, 0.78, 0.031, 2.76, 2.15, '#493d30')
       for (let i = 0; i < 10; i++) {
         const point = (j: number): [number, number, number] => [
           x + 1.38 * Math.cos((j * Math.PI) / 10),
@@ -353,11 +369,12 @@ function studio(k: Kit) {
         ]
         k.tri([x, 1.84, 0.031], point(i), point(i + 1), '#493d30')
       }
-      glazed(k, x, 3.5, 1.26, 1.34, { lights: 3, transom: 0.5 })
+      backWindow(k, { x, low: 3.5, top: 4.84, w: 1.26, lights: 3, deep: -0.012 }, trim, true, 35)
     }
   })
   k.at(1.16, 0, -24.67, Math.PI, () => {
-    for (const x of [-1.9, 1.9]) glazed(k, x, 3.54, 1.57, 1.35, { transom: 0.48 })
+    for (const x of [-1.9, 1.9])
+      backWindow(k, { x, low: 3.54, top: 4.89, w: 1.57, lights: 2, deep: -0.012 }, trim, true, 35)
   })
   stack(k, 3.5, -23.88, 4.96, 7.7, buff.tint)
 }
