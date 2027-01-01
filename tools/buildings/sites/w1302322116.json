@@ -1,4 +1,31 @@
 {
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Ayrton Avenue, middle gable beside the garden with a blue cover",
+      "source": "https://bennettconstruction.co.uk/resources/projects/project-present-made-of-eddington/Eddington0030.jpg",
+      "windows": "The tall opening is on the left towards the next link. Its narrow neighbour stands over the opposite end of the patio doors."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://bennettconstruction.co.uk/resources/projects/project-present-made-of-eddington/Eddington0030.jpg",
+      "description": "Bennett Construction, Eddington 30. The eastern return and the row of rearmost pitches appear in an undated elevated view."
+    },
+    {
+      "url": "https://bennettconstruction.co.uk/projects/prc-residential/project-present-made-of-eddington",
+      "description": "Bennett Construction, Present Made of Eddington, project gallery. Views 28–30 show the built housing, including the flat links, private gardens and solar arrays. The exposure dates are unknown."
+    }
+  ],
+  "issues": [
+    "The roof meets w1302322115 directly. A separate strip of flat roofing divides the house from w1302322117. The original undivided lawn missed the timber partition between the two adjoining gables.",
+    "The blue cover in the photograph looks temporary. It obscures part of the patio, so that surface follows the neighbouring garden. The front entrance is private."
+  ],
   "photoViews": [
     "ref-fc3ae8b05c5d18ea#streets-br-current/pay-east"
   ]

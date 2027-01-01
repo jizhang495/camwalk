@@ -1,4 +1,31 @@
 {
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Ayrton Avenue, garden elevation behind the second sapling",
+      "source": "https://www.apachecapital.co.uk/apache-capital-and-nuveen-real-estate-refinance-the-uks-first-purpose-built-single-family-development/",
+      "windows": "A paired bedroom light descends close to the change of brick bond. The small neighbouring casement has a higher sill above the broad glazed doors."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.apachecapital.co.uk/apache-capital-and-nuveen-real-estate-refinance-the-uks-first-purpose-built-single-family-development/",
+      "description": "Billy Bolton, garden photograph 186, published in Apache Capital’s July 2026 announcement. The exposure date is unknown."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s60021/21.04036.REM-EddingtonS1S2-JDCC-Report.pdf#page=35",
+      "description": "Cambridge Joint Development Control Committee, 17 August 2022, 21/04036/REM §10.57. The specification identifies buff brick, slate and bronze metalwork."
+    }
+  ],
+  "issues": [
+    "The fourth ridge in the lawn view stands clear of the nearer roof. A young tree crosses the tall light, while the top of the timber screen passes below the door head. The earlier open lawn did not show the division between patios.",
+    "The hedge and trees are shown at an estimated stage of growth. The outer face against Ayrton Avenue is outside this photograph. The route to the private front door is retained."
+  ],
   "photoViews": [
     "ref-af9e1f33577a8855#streets-bq-current/pay-court",
     "ref-af9e1f33577a8855#streets-bq-current/pay-court-4x"

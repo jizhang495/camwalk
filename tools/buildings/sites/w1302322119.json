@@ -1,4 +1,31 @@
 {
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Ayrton Avenue, central pair in the short row towards Gildenhowe",
+      "source": "https://bennettconstruction.co.uk/resources/projects/project-present-made-of-eddington/Eddington0030.jpg",
+      "windows": "The upper pair lies towards the rooflight in the link to w1302322118. A shorter light stands beside the central valley. The lower bronze frame spans three panes."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://bennettconstruction.co.uk/resources/projects/project-present-made-of-eddington/Eddington0030.jpg",
+      "description": "Bennett Construction, Eddington 30. The eastern return and the row of rearmost pitches appear in an undated elevated view."
+    },
+    {
+      "url": "https://bennettconstruction.co.uk/projects/prc-residential/project-present-made-of-eddington",
+      "description": "Bennett Construction, Present Made of Eddington, project gallery. Views 28–30 show the built housing, including the flat links, private gardens and solar arrays. The exposure dates are unknown."
+    }
+  ],
+  "issues": [
+    "The rooflight and the slight recess of the link locate this gable in the oblique view. The garden doors of the adjacent two gables stand almost flush. Their patios are separated by a timber screen.",
+    "The aerial view compresses the widths of the upper panes. Their divisions and the depth of the recess are estimates from the other paired houses."
+  ],
   "photoViews": [
     "ref-fc3ae8b05c5d18ea#streets-br-current/pay-east"
   ]

@@ -1,4 +1,31 @@
 {
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Milne Avenue, east side of the high pair facing the terrace rail",
+      "source": "https://bennettconstruction.co.uk/resources/projects/project-present-made-of-eddington/Eddington0028.jpg",
+      "windows": "A small casement on each upper floor faces the corresponding stack at w1463230911. The taller lights stand towards the final two-storey link."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://bennettconstruction.co.uk/resources/projects/project-present-made-of-eddington/Eddington0028.jpg",
+      "description": "Bennett Construction, Eddington 28. Undated elevated view of the stepped garden elevation and adjacent houses."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s60021/21.04036.REM-EddingtonS1S2-JDCC-Report.pdf#page=35",
+      "description": "Cambridge Joint Development Control Committee, 17 August 2022, 21/04036/REM §10.57. The specification identifies buff brick, slate and bronze metalwork."
+    }
+  ],
+  "issues": [
+    "The paired roof edge was already at the right height. The photograph shows separate solar banks, a wider opening onto the garden and a narrow low wing leading towards w1463230917. The timber returns make the individual plots visible above the foreground parapet.",
+    "The terrace rail crosses this view well in front of the house. Its precise divisions and the obscured end of the private garden are estimates."
+  ],
   "photoViews": [
     "ref-905e5ed903c76146#streets-br-current/pay-terraces"
   ]

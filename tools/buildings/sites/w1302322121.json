@@ -1,4 +1,31 @@
 {
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Ayrton Avenue, outer house of the short row beside the turning",
+      "source": "https://bennettconstruction.co.uk/resources/projects/project-present-made-of-eddington/Eddington0030.jpg",
+      "windows": "The tall window faces the last rooflight. A shorter casement is towards the end of the row. The three lower glazed leaves open towards the garden."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://bennettconstruction.co.uk/resources/projects/project-present-made-of-eddington/Eddington0030.jpg",
+      "description": "Bennett Construction, Eddington 30. The eastern return and the row of rearmost pitches appear in an undated elevated view."
+    },
+    {
+      "url": "https://bennettconstruction.co.uk/projects/prc-residential/project-present-made-of-eddington",
+      "description": "Bennett Construction, Present Made of Eddington, project gallery. Views 28–30 show the built housing, including the flat links, private gardens and solar arrays. The exposure dates are unknown."
+    }
+  ],
+  "issues": [
+    "The view shows the last gable and a sliver of garden against the taller flat-roofed houses beyond. Its ridge ends short of the turning. The timber partition follows the party line through the low link.",
+    "This end appears close to the other buildings in projection. The mapped space beside it and the narrow front plot were retained. The side wall details and private patio dimensions are estimates."
+  ],
   "photoViews": [
     "ref-fc3ae8b05c5d18ea#streets-br-current/pay-east"
   ]

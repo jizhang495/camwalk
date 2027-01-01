@@ -1,4 +1,31 @@
 {
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Milne Avenue, east half of the first broad flat roof",
+      "source": "https://bennettconstruction.co.uk/resources/projects/project-present-made-of-eddington/Eddington0028.jpg",
+      "windows": "The narrow upper panes face their counterparts across the joint with w1463230901. Tall panes repeat beside the two-storey link to w1463230905."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://bennettconstruction.co.uk/resources/projects/project-present-made-of-eddington/Eddington0028.jpg",
+      "description": "Bennett Construction, Eddington 28. Undated elevated view of the stepped garden elevation and adjacent houses."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s60021/21.04036.REM-EddingtonS1S2-JDCC-Report.pdf#page=35",
+      "description": "Cambridge Joint Development Control Committee, 17 August 2022, 21/04036/REM §10.57. The specification identifies buff brick, slate and bronze metalwork."
+    }
+  ],
+  "issues": [
+    "The photograph separates the glazed doors in the high part from a narrower ground opening in the link. Their previous common sill treatment was too uniform. The patio is centred on the wide opening.",
+    "A low return across the end of the lawn belongs to the foreground flats. The screen separating this patio from its neighbour and the low roof finish are estimated."
+  ],
   "photoViews": [
     "ref-905e5ed903c76146#streets-br-current/pay-terraces"
   ]

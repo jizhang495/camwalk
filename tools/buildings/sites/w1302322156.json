@@ -1,4 +1,31 @@
 {
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Ayrton Avenue, end of the five-gable garden row",
+      "source": "https://www.apachecapital.co.uk/apache-capital-and-nuveen-real-estate-refinance-the-uks-first-purpose-built-single-family-development/",
+      "windows": "The last gable places the short opening to the left and the taller pair to the right. The side wall beside the break has no further row of bedroom lights."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.apachecapital.co.uk/apache-capital-and-nuveen-real-estate-refinance-the-uks-first-purpose-built-single-family-development/",
+      "description": "Billy Bolton, garden photograph 186, published in Apache Capital’s July 2026 announcement. The exposure date is unknown."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s60021/21.04036.REM-EddingtonS1S2-JDCC-Report.pdf#page=35",
+      "description": "Cambridge Joint Development Control Committee, 17 August 2022, 21/04036/REM §10.57. The specification identifies buff brick, slate and bronze metalwork."
+    }
+  ],
+  "issues": [
+    "This gable stops short of a differently aligned roof at the far right of the photograph. The roof break and the space towards the cross path were retained. The stone patio and timber divider follow the garden side of w1302322157.",
+    "One sapling partly screens the casements. The lower glazing and the end of the private patio are estimates. The low fencing does not extend across the mapped walk."
+  ],
   "photoViews": [
     "ref-af9e1f33577a8855#streets-bq-current/pay-court",
     "ref-af9e1f33577a8855#streets-bq-current/pay-court-4x"

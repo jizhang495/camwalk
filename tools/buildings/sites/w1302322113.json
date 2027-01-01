@@ -1,4 +1,31 @@
 {
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Ayrton Avenue, gable above the third gate at the shared walk",
+      "source": "https://bennettconstruction.co.uk/resources/projects/project-present-made-of-eddington/Eddington0030.jpg",
+      "windows": "The tall garden window sits against the low link. The shorter one faces the two narrow houses. A small opening on each floor belongs to the link itself."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://bennettconstruction.co.uk/resources/projects/project-present-made-of-eddington/Eddington0030.jpg",
+      "description": "Bennett Construction, Eddington 30. The eastern return and the row of rearmost pitches appear in an undated elevated view."
+    },
+    {
+      "url": "https://bennettconstruction.co.uk/projects/prc-residential/project-present-made-of-eddington",
+      "description": "Bennett Construction, Present Made of Eddington, project gallery. Views 28–30 show the built housing, including the flat links, private gardens and solar arrays. The exposure dates are unknown."
+    }
+  ],
+  "issues": [
+    "This is the first lower roof after the two end houses. The door now occupies its recess. Its path reaches the splayed corner of the existing shared walk, with a small overlap to keep the paving continuous.",
+    "The aerial photograph shows the patio and the roof step. The threshold at the third gate is hidden, so the width of the join and door detailing are estimates."
+  ],
   "photoViews": [
     "ref-fc3ae8b05c5d18ea#streets-br-current/pay-east"
   ]
