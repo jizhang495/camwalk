@@ -1,0 +1,39 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Rouse Building · Peter Hall court",
+      "source": "https://ehsmithclayproducts.co.uk/case_studies/perse-school-performing-arts-centre/",
+      "windows": "A recessed dark double light has acoustic louvres beneath the glass. Three framed notice cases hang on the buff brick wall between the window and the foyer."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://ehsmithclayproducts.co.uk/case_studies/perse-school-performing-arts-centre/",
+      "description": "EH Smith, Perse School Performing Arts Centre. IMG_1660 looks along the low east classroom wall towards the theatre. Its sill, paired grille, three framed cases, timber furniture and bin are visible. IMG_1709 shows the sloping sedum roof and climbing stems at the south end."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s29455/142070FUL%20-%20Report.pdf#page=8",
+      "date": "2015-06-03",
+      "description": "Cambridge City Council, 14/2070/FUL paragraphs 8.3, 8.11 and 8.13. The proposal puts a single-storey Classics wing east of the foyer, with dark metal windows, acoustic louvres and a partly planted roof."
+    },
+    {
+      "url": "https://www.perse.co.uk/our-school/facilities/",
+      "description": "The Perse School Upper campus aerial shows the lower roof adjoining the eastern side of Peter Hall. Its September 2026 upload does not date the exposure."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface and terrain models, TL4555. Local archive heights above ground indicate rough roof and planting profiles. The wall positions follow the mapped footprints."
+    }
+  ],
+  "issues": [
+    "The generic school block cut off the view of the theatre chimney and upper glazing. The surface survey puts the main roof near 3.4 m, with a raised strip towards the rear reaching about 4.8 m.",
+    "Retain the mapped name. The exact allocation of classrooms today, the side window spacing, the rooflight glazing and current notice contents are uncertain. The frames are left plain. The door at w1513929114 stays closed.",
+    "The courtyard view is oblique. Small errors in distance shift the near window more than the distant foyer. The table, seat and bin fit beside w1513929110. A second table in the photograph would obstruct the mapped approach and has been omitted."
+  ]
+}

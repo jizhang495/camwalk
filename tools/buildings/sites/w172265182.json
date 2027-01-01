@@ -1,0 +1,42 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Sixth Form Café · dining terrace",
+      "source": "https://www.aandslandscape.co.uk/project/dining-area-shade-at-the-perse-school-cambridge/",
+      "windows": "A low glazed room faces the field beside two tensioned canopies over timber picnic tables. A rail and gate keep the private terrace separate from the school paths."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.aandslandscape.co.uk/project/dining-area-shade-at-the-perse-school-cambridge/",
+      "description": "A&S Landscape, Dining Area Shade at The Perse School Cambridge. The installer specifies two central-post canopies measuring 6 by 6 and 8 by 8 m with grey steelwork. Its photograph shows the gable, round tables and a fence at the edge of the playing fields. The 2019 upload predates the recent refurbishment."
+    },
+    {
+      "url": "https://www.perse.co.uk/our-school/facilities/",
+      "description": "The operator names the Sixth Form Café separately from the Hersch Room. The aerial view shows the low field-side dining rooms, shaded terrace and adjoining pitched roof beside the playing fields. The September 2026 upload does not date the photograph."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface and terrain models, TL4555. Local archive heights above ground indicate rough roof and planting profiles. The wall positions follow the mapped footprints."
+    },
+    {
+      "url": "https://find-and-update.company-information.service.gov.uk/company/05977683/filing-history/MzUyNDEwMTg5NWFkaXF6a2N4/document#page=16",
+      "description": "The Perse School, trustees’ report for 2024–25, page 16. The Sixth Form Café was refurbished during that school year."
+    },
+    {
+      "url": "https://reports.isi.net/DownloadReport.aspx?r=ROU7162_20260224.pdf&s=7162&t=c#page=5",
+      "description": "Independent Schools Inspectorate, February 2026, page 5. Recent work expanded the sixth-form café and dining accommodation."
+    }
+  ],
+  "issues": [
+    "The earlier classroom shell had a plausible single-storey height and path alignment. It treated the entire footprint as one solid interior, obscuring the outdoor seating, light roof structures and neighbouring brick gable.",
+    "The 1 m surface identifies two small low volumes and the crossed dining-room ridges. The installer does not identify this precise courtyard. The placement follows the roof profiles, gable, fence and aerial view. The exact sail colours, heights, hardware, opening positions and post-refurbishment furniture are estimates.",
+    "The closed gate meets w1513929125. Retain the school-only footprint and the path beyond the field rail. Visible tables and a counter suggest the café without copying the separate sixth-form common room."
+  ]
+}

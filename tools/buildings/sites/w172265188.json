@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Staff Room · terrace gable",
+      "source": "https://www.aandslandscape.co.uk/project/dining-area-shade-at-the-perse-school-cambridge/",
+      "windows": "The brick gable above the sheltered tables has vertical grey cladding, a red lower door panel and a dark-framed window towards the playing fields."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.aandslandscape.co.uk/project/dining-area-shade-at-the-perse-school-cambridge/",
+      "description": "A&S Landscape, Dining Area Shade at The Perse School Cambridge. The installer specifies two central-post canopies measuring 6 by 6 and 8 by 8 m with grey steelwork. Its photograph shows the gable, round tables and a fence at the edge of the playing fields. The 2019 upload predates the recent refurbishment."
+    },
+    {
+      "url": "https://www.perse.co.uk/our-school/facilities/",
+      "description": "The operator names the Sixth Form Café separately from the Hersch Room. The aerial view shows the low field-side dining rooms, shaded terrace and adjoining pitched roof beside the playing fields. The September 2026 upload does not date the photograph."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface and terrain models, TL4555. Local archive heights above ground indicate rough roof and planting profiles. The wall positions follow the mapped footprints."
+    }
+  ],
+  "issues": [
+    "The previous classroom wall lacked the gable seen from the dining terrace. The mapped office link and field-side path remain in place.",
+    "Approaching from the east, w1513929123 met a blank wall. The narrow western spur w1513929124 meets the opposite face of the same link. Both private thresholds are estimated and remain closed.",
+    "The installer view likely shows this gable. The aerial photograph and height survey support a ridge just under 5.5 m and a low western extension. Other openings, the link roof and the current finish of the door remain estimates."
+  ]
+}

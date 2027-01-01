@@ -1,0 +1,60 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "Peter Hall Performing Arts Centre · quadrangle",
+      "source": "https://www.pricemyers.com/projects/peter-hall-performing-arts-centre-45",
+      "windows": "Six pairs of closed glass doors sit between concrete piers. The continuous upper screen turns the corners and shows a pale timber roof, hanging lights, the gallery and an oak stair."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.pricemyers.com/projects/peter-hall-performing-arts-centre-45",
+      "description": "Price & Myers, project header and foyer details. The roof grid, timber posts, glass transoms, concrete piers and stair balustrade set the entrance proportions. The project credits Philip Vile and Fred Howarth without identifying the photographer of each image."
+    },
+    {
+      "url": "https://www.rgcarter-construction.co.uk/project/perse-school-cambridge/",
+      "description": "R G Carter Construction, Perse School, Cambridge. The wider view includes both courtyard edges, the entrance apron and the lawn. The contractor reports completion in March 2018 and describes the sedum roof."
+    },
+    {
+      "url": "https://ehsmithclayproducts.co.uk/case_studies/perse-school-performing-arts-centre/",
+      "description": "EH Smith, building supplier. IMG_1660 shows the east doors and name pier, warm vertical rails, top-hung glass vents and perforated tower. IMG_1673 and IMG_1709 show the small service openings, pipework, climbing stems and buff brick to the south. The upload directory does not establish when these were taken."
+    },
+    {
+      "url": "https://www.pacegrade.com/project/peter-hall-performance-arts-centre-perse-school/",
+      "description": "The glazing contractor specifies laminated oak posts and iroko external caps. Philip Vile’s PAC4 photograph shows the dark door leaves below the projecting warm timber screen."
+    },
+    {
+      "url": "https://www.haworthtompkins.com/work/peter-hall-performing-arts-centre",
+      "description": "Haworth Tompkins describe the naturally ventilated theatre, glazed façade overlooking the courtyard, daytime café and rehearsal space. Their account identifies the hand-made brick and precast concrete."
+    },
+    {
+      "url": "https://timberdevelopment.uk/case-studies/peter-hall-performing-arts-centre-cambridge/",
+      "description": "Timber Development UK identify solid oak for the tables and benches in the foyer."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s29455/142070FUL%20-%20Report.pdf#page=8",
+      "date": "2015-06-03",
+      "description": "Cambridge City Council 14/2070/FUL, paragraphs 8.3 to 8.15. The proposal describes the 10.2 m auditorium, paired brick ventilation stacks, a west service wing, a photovoltaic array, grey metal frames and acoustic louvres. Its courtyard design calls for an avenue of limes, beech hedges and a small amphitheatre."
+    },
+    {
+      "url": "https://www.perse.co.uk/our-school/facilities/",
+      "description": "The Perse School facilities page confirms the name and use. The aerial photograph shows the circular seating, planting strips, rear auditorium roof, paired vents and adjoining low rooms. Its September 2026 upload does not establish the date of photography."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface and terrain models, TL4555. Local archive heights above ground indicate rough roof and planting profiles. The wall positions follow the mapped footprints."
+    }
+  ],
+  "issues": [
+    "The earlier three-storey red classroom shell lacked a theatre entrance. Retain the private approach, lawn and existing trees by the sports hall. The height survey supports a roughly 9 m foyer and two 15.7 m ventilation towers.",
+    "The front and wide cameras follow the roof corners, entrance piers and ventilators. Both photographs have corrected verticals and different lighting from normal play. Rear openings, the exact side returns, planting positions, seat lengths and grille divisions are estimates.",
+    "The foyer fit-out is limited to what is visible from the court. The auditorium and back-of-house rooms remain closed. Simple panels of colour suggest the scale of the textile hanging. The artist’s design and temporary performance displays are omitted.",
+    "The court seating follows the ring visible in the school aerial. The seat depths are approximate and the central paving remains level with the walk. The proposed reflection pool is absent from the current aerial."
+  ]
+}

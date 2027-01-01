@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Music Block · west wing",
+      "source": "https://www.perse.co.uk/our-school/facilities/",
+      "windows": "Tall narrow groups of pale-framed lights face the hockey pitches. The plain brick gable to the field has a dark projecting hood."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.perse.co.uk/our-school/facilities/",
+      "description": "The Perse School facilities photograph, aerial view of the Upper campus. The long music wing has seven narrow bays towards the hockey pitches and a projecting canopy under a gable. The right-angled wing returns toward the staff buildings. The September 2026 upload gives no exposure date."
+    },
+    {
+      "url": "https://register-of-charities.charitycommission.gov.uk/en/about-the-register-of-charities?_uk_gov_ccew_onereg_charitydetails_web_portlet_CharityDetailsPortlet_objectiveId=A11016383&_uk_gov_ccew_onereg_charitydetails_web_portlet_CharityDetailsPortlet_priv_r_p_mvcRenderCommandName=%2Ffull-print&_uk_gov_ccew_onereg_charitydetails_web_portlet_CharityDetailsPortlet_priv_r_p_organisationNumber=4033900&p_p_cacheability=cacheLevelPage&p_p_id=uk_gov_ccew_onereg_charitydetails_web_portlet_CharityDetailsPortlet&p_p_lifecycle=2&p_p_mode=view&p_p_resource_id=%2Faccounts-resource&p_p_state=maximized#page=23",
+      "description": "The Perse School trustees, annual report for 2019/20, page 23. The Music Block extension was complete that year. Use the later surface survey and school aerial for the footprint and roof."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface and terrain models, TL4555. Local archive heights above ground indicate rough roof and planting profiles. The wall positions follow the mapped footprints."
+    }
+  ],
+  "issues": [
+    "The previous model had the right two-storey scale, window reflections and stepped field edge. Its wide gridded windows and hipped roof missed the taller gable, field door and pale brick piers.",
+    "The 1 m survey puts the eaves near 6.4 m, the two main ridges near 9 m and the short return around 8.2 m. Retain the southern recess shared with the PER Block. The end of w1513929122 locates the east entrance.",
+    "Walking views are diagnostic. The aerial does not resolve fine details of the glazing, the secondary entrance, west door hardware, ridge junctions or the service returns. Rooms and all school doors remain closed."
+  ]
+}
