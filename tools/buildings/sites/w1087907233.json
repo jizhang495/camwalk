@@ -1,4 +1,10 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
   "frontages": [
     {
       "name": "Ramanujan House",
@@ -8,10 +14,67 @@
     }
   ],
   "issues": [
-    "The name comes from OpenStreetMap only. The builder’s announcement confirms student rooms of Trinity College over a shop here. The architect and the tenant of the shop were not found, so the glass carries no name. https://www.morgansindallconstruction.com/news/trinity-appoints-morgan-sindall-construction-to-deliver-landmark-10-million-student-accommodation-scheme/",
+    "Trinity College and its architects bb+c confirm the name and give the building’s address on Round Church Street. The retained 20 Park Street lettering is on the yard fence in the 2023 photograph.",
+    "The architects proposed a restaurant. Bidwells describes a shell and marks the unit under offer. The windows remain unlettered as no tenant could be confirmed. The model follows the letting plan for the 267 m² shell, columns and rear partitions. At the street it retains the porch recesses measured in photographs. The services, internal doors and finishes are estimates. The basement is out of sight.",
+    "The glazed stair has visible landings and short flights. The blue panels, timber and slim rails follow the architect’s photographs. The precise arrangement and number of steps visible from Park Street are estimates. The rooms above, shop, service doors and yard remain closed. Existing porches and the walk under the chamfer are retained.",
     "The building is younger than the laser survey. Its measures come from photographs, scaled on the length of the mapped outline, and may be 0.3 m out, its place about 1 m. The mapped outline is 2.4 m wider than the 14 m in the committee report of 2016 and in the photographs, so the wall to Round Church Street stands back from it.",
     "The two western stacks, the plant on the flat roof, the rooflights to Round Church Street, the end wall towards the Union and the insides of the porches are partly or wholly estimates.",
     "The street name plate at the corner cannot be read on the photographs and is left blank. The brick panels of the ground floor to the yard follow a view from the side, so their pattern is an estimate."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-26",
+  "references": [
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/2021/P51620961m.html",
+      "date": "2021-05-16",
+      "description": "Cambridge 2000 shows the finished Park Street gables, unequal pierced panels next to the service door, cut shop corner and grey cabinets facing Round Church Street. The page covers the adjacent Cambridge Union development too."
+    },
+    {
+      "url": "https://www.trin.cam.ac.uk/download/typical-accommodation-postgraduates/?wpdmdl=3036#page=7",
+      "description": "Trinity College identifies Ramanujan House by name on Round Church Street. Its postgraduate accommodation guide lists 39 study bedrooms and six flats over a commercial unit. It gives no retail tenant."
+    },
+    {
+      "url": "https://www.bbcarchitects.co.uk/project/ramanujan-house-round-church-street/",
+      "description": "The architects bb+c confirm the name, client and April 2021 completion. Their design includes a ground floor restaurant. Their section illustrates a possible arrangement."
+    },
+    {
+      "url": "https://www.bbcarchitects.co.uk/wp-content/uploads/2023/12/743-Trinity-Richard-Fraser-5-copy.jpg",
+      "photographer": "Richard Fraser",
+      "description": "The dusk photograph for bb+c shows the lit stair landing between the two gables, blank ground floor windows, recessed entrance and street cabinets."
+    },
+    {
+      "url": "https://www.bbcarchitects.co.uk/wp-content/uploads/2023/12/743-Trinity-Richard-Fraser-DSC1227-copy.jpg",
+      "photographer": "Richard Fraser",
+      "description": "The close view from Park Street shows the distinctive projecting brickwork, the opaque lower panels on the box windows and the single broad light at each storey in the narrow slot."
+    },
+    {
+      "url": "https://www.bbcarchitects.co.uk/wp-content/uploads/2023/12/743-Trinity-Richard-Fraser-DSF5343-HDR-copy.jpg",
+      "photographer": "Richard Fraser",
+      "description": "A study bedroom photographed for bb+c shows low strips of frosted glazing and a blind. The photograph confirms the existing privacy treatment."
+    },
+    {
+      "url": "https://www.bbcarchitects.co.uk/wp-content/uploads/2023/12/743-Trinity-Richard-Fraser-DSF5395-copy.jpg",
+      "photographer": "Richard Fraser",
+      "description": "The stairs have pale timber treads and handrails, slender steel uprights, recessed lighting and dark blue wall panels."
+    },
+    {
+      "url": "https://www.bbcarchitects.co.uk/wp-content/uploads/2023/12/743-Trinity-section-copy-1024x765.png",
+      "description": "Section by bb+c. The shop depth and location below the residences follow the drawing approximately. The seating is part of a proposal."
+    },
+    {
+      "url": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/88b531faea54006481aa2b2ac0d92e0e-letting340702.pdf#page=3",
+      "description": "Bidwells’ letting plan for 5 Round Church Street shows the irregular commercial floor under the residences. The red demise wraps around the lobby, with four columns and three rear risers. Page 2 describes a 267 m² ground floor shell, capped services and ductwork. The particulars predate the hotel’s opening."
+    },
+    {
+      "url": "https://www.bidwells.co.uk/properties/5-round-church-street-cambridge/340702/",
+      "description": "Bidwells marks the unit under offer. The quoted 4,026 square feet includes the basement. The listing does not identify an occupant."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/properties/773370300529169",
+      "description": "An earlier letting advert describes a commercial unit adjacent to the Union and opposite the hotel during construction. The advert has been removed and does not confirm a current occupant."
+    },
+    {
+      "url": "https://www.morgansindallconstruction.com/news/trinity-appoints-morgan-sindall-construction-to-deliver-landmark-10-million-student-accommodation-scheme/",
+      "description": "Morgan Sindall identifies Trinity College as the client for student accommodation."
+    }
+  ]
 }
