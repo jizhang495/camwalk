@@ -1,0 +1,62 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Main Hall and Reception · east drive",
+      "source": "https://smapse.com/the-perse-school/",
+      "windows": "Five paired lights rise to the central peak. Two smaller three-part gables stand to the left, one to the right. White fins separate the sets of windows above a much lower eave."
+    },
+    {
+      "name": "Main Hall · garden walk",
+      "source": "https://www.linkedin.com/posts/the-perse-school-cambridge_perse-earns-regional-school-honour-the-activity-7007052406609891328-4GEi",
+      "windows": "A row of pale posts shelters the lower window band and a glazed door under the long western eave."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.perse.co.uk/our-school/facilities/",
+      "description": "The Perse, Upper facilities. The school aerial looks east across the playing fields. The hall retains its four projecting gables, principal spire and long lower returns. September 2026 is an upload date only."
+    },
+    {
+      "url": "https://www.linkedin.com/posts/the-perse-school-cambridge_perse-earns-regional-school-honour-the-activity-7007052406609891328-4GEi",
+      "description": "The Perse School, Cambridge, Parent Power post. Autumn photograph looking across the rear lawn. Shows the white colonnade, low glazing, picket screen and two courtyard trees. Exposure date unknown."
+    },
+    {
+      "url": "https://www.cambridgeprivatetutors.co.uk/perse-entrance-exam",
+      "description": "Cambridge Private Tutors. The close east entrance photograph confirms the five paired lights, small wind vane, several timber verge posts and a clear apron. Neither the photograph nor the freestanding parking notices can be dated."
+    },
+    {
+      "url": "https://www.perse.co.uk/news/new-look-perse-charity-cabaret-proves-a-big-hit/",
+      "date": "2025-02-12",
+      "description": "The school distinguishes its Main Hall from the newer performing arts centre in an account of a fundraising event."
+    },
+    {
+      "url": "https://register-of-charities.charitycommission.gov.uk/en/charity-search?_uk_gov_ccew_onereg_charitydetails_web_portlet_CharityDetailsPortlet_objectiveId=A11987765&_uk_gov_ccew_onereg_charitydetails_web_portlet_CharityDetailsPortlet_priv_r_p_mvcRenderCommandName=%2Faccounts-and-annual-returns&_uk_gov_ccew_onereg_charitydetails_web_portlet_CharityDetailsPortlet_priv_r_p_organisationNumber=4033900&p_p_cacheability=cacheLevelPage&p_p_id=uk_gov_ccew_onereg_charitydetails_web_portlet_CharityDetailsPortlet&p_p_lifecycle=2&p_p_mode=view&p_p_resource_id=%2Faccounts-resource&p_p_state=maximized#page=22",
+      "description": "The Perse School trustees, 2020/21 annual report, page 22. A mezzanine in the Old Gym increased the space available for dining, meetings and learning. The mapped Old Gym label is historical."
+    },
+    {
+      "url": "https://smapse.com/the-perse-school/",
+      "description": "SMAPSE, The Perse School, Cambridge. Daylight front elevation with splayed white frames, a sheltered entrance and glazed doors. Exposure date unknown."
+    },
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/0004/P4070576.html",
+      "date": "2000-04-07",
+      "description": "© cambridge2000.com, P4070576. Robert Matthew, Johnson-Marshall and Partners, 1958–60. The east elevation shows the original scale of the hall, weather vane, double-height glazing and entrance porch. Use for the enduring form."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface and terrain models, TL4555. The low ridges sit near 4.7 m, the transverse hall ridge near 10 m and the highest returns near 16.4 m. The needle and vane are estimated from the photographs."
+    }
+  ],
+  "issues": [
+    "The earlier school shell kept the brick return and the bend of the drive. It placed a continuous hipped roof and a high band of windows across the hall. The three smaller gables, taller central roof and entrance were missing.",
+    "The frames and doors follow the external photographs. A shallow vestibule sits behind a closed glazed threshold aligned to the mapped canopy. The main hall, former gym and reception stay private. No new destination is added.",
+    "The lower annex roof intersections, side lights and fit of the entrance canopy to the mapped boundary are estimates. The 2000 photograph predates the alterations and does not establish a present-day sign or planting scheme.",
+    "Existing trees remain on the drive and the right of the garden. The clipped screen, smaller tree, garden bed, picket fence and six verge posts are estimates. The paved shoulder follows the posts, over 5.7 m from the drive centre. All paths retain their mapped routes and access."
+  ]
+}

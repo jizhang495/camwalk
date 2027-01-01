@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Offices · garden return",
+      "source": "https://www.linkedin.com/posts/the-perse-school-cambridge_perse-earns-regional-school-honour-the-activity-7007052406609891328-4GEi",
+      "windows": "Pale-framed upper windows in buff brick face the sheltered walk. A lower pitched wing meets the hall to the east."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.linkedin.com/posts/the-perse-school-cambridge_perse-earns-regional-school-honour-the-activity-7007052406609891328-4GEi",
+      "description": "The Perse School, Cambridge, Parent Power post. Autumn photograph looking across the rear lawn. Shows the white colonnade, low glazing, picket screen and two courtyard trees. Exposure date unknown."
+    },
+    {
+      "url": "https://www.perse.co.uk/our-school/facilities/",
+      "description": "The Perse, facilities. The school aerial shows the long range beside the garden, the shorter low roof at the east end and the link to the staff room. Its upload date does not establish the exposure."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface and terrain models, TL4555. The first 13 m of this range have a low ridge near 4.5 m. The tall section steps in by about 2.5 m above the café path and rises to about 7.8 m."
+    }
+  ],
+  "issues": [
+    "The previous building retained the wing and garden alignments. It repeated the tall red classroom wall along the café route, including the low section visible in the terrace and field views.",
+    "The school garden photograph shows only part of this wall at the left margin. Window spacing, the upper setback, ground-floor openings and the exact function of each room remain estimates. The garden and café views also show the neighbouring main hall, terrace and staff link.",
+    "The private path w1513929122 meets the café-facing doorway and w1513929121 ends on the garden side. Keep both closed, along with the link to w172265188."
+  ]
+}

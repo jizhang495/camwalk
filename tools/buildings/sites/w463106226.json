@@ -1,0 +1,43 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "South Block · west return",
+      "source": "https://www.rgcarter-construction.co.uk/project/perse-school-cambridge/",
+      "windows": "The lower zinc return faces the theatre, with a continuous window ribbon and a recessed ground floor at the north end."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.perse.co.uk/our-school/facilities/",
+      "description": "The Perse School, Upper facilities aerial. The photograph shows the paired teaching wings and their different roof profiles beyond the seating in Ellison Court. September 2026 is an upload date only."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/Data/Planning/20060426/Agenda/Item%204.4%20-%20060175FUL%20Perse%20Upper%20School%2C%20Hills%20Road.pdf",
+      "date": "2006-04-26",
+      "description": "Cambridge City Council 06/0175/FUL, paragraphs 8.9–8.14. The proposal sets out a three-storey classroom block and two-storey art and technology block linked at first-floor level. The elevations use zinc, glazing, timber ventilation panels and white render."
+    },
+    {
+      "url": "https://www.afpconsult.co.uk/2014/03/the-perse-upper-school-cambridge/",
+      "description": "Andrew Firebrace Partnership, The Perse Upper School, Cambridge, 31 March 2014. The photograph of Classroom Block C shows dark zinc, coupled lights, horizontal grilles and hopper windows. Its exposure date is unknown."
+    },
+    {
+      "url": "https://www.rgcarter-construction.co.uk/project/perse-school-cambridge/",
+      "description": "R G Carter Construction, Perse School, Cambridge. The classroom wing at the far left of the wider Peter Hall photograph is seen across the low Rouse wing. The photograph is undated."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite 1 m surface and terrain models, TL4555. Local roof heights above adjacent ground constrain the two eave lines and the raised centre of the northern wing."
+    }
+  ],
+  "issues": [
+    "The earlier block repeated the same three-storey red brick elevations as the neighbouring classrooms. The roof survey puts the eave near 8.1 m, with a steeper zinc roof rising to about 12.9 m. The lower silhouette keeps the theatre entrance and Rouse parapet legible.",
+    "The mapped private doorways stay closed. The current school lists classrooms and art studios on this site. Their distribution, the open lights, blind positions and lobby screens remain estimates.",
+    "The western wall is visible obliquely in the wider theatre photograph. The entrance axis follows w1513929115. Pairing and grilles follow the adjoining Classroom Block C and the council description. The eastern elevation, roof lights and far gable remain estimates."
+  ]
+}
