@@ -1,0 +1,28 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "House",
+      "address": "175 Kendal Way",
+      "source": "https://www.openstreetmap.org/way/430102159",
+      "windows": "Brown-red joinery, a red porch hood, a square bay under a tiled cap and a narrow light high on the exposed end."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6128683",
+      "date": "2019-04-22",
+      "photographer": "John Sutton",
+      "description": "Chesterton, Kendal Way, Geograph 6128683, CC BY-SA 2.0. April 2019 view towards the turning between Nos. 170–172 and 173–175. The pole, kerb and shared roof ends constrain the camera."
+    }
+  ],
+  "issues": [
+    "The previous generic brick face and full-depth end overlooked an empty verge. The measured end and lower side roof now sit behind clipped privet and timber pales. The exact return, parked car, planting and fence breaks are estimates.",
+    "Heights follow the Environment Agency surface grid across both halves of the pair. The rear glazing is estimated. This remains a private home."
+  ]
+}

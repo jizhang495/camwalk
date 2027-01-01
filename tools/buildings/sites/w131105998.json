@@ -1,0 +1,36 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "House",
+      "address": "97 Kendal Way",
+      "source": "https://www.openstreetmap.org/way/131105998",
+      "windows": "Darker roughcast, paired white upstairs casements, a square bay, outer glazed door and a low tiled side addition."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/4337850",
+      "date": "2014-08-20",
+      "photographer": "Hugh Venables",
+      "description": "Houses on Kendal Way, Geograph 4337850, CC BY-SA 2.0. August 2014 view during building works. The number on the pale half fixes the address."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s59495/22-0096-FUL%20-%20Land%20adj%20Kendal%20Way%20-Final.pdf#page=2",
+      "description": "The 2022 planning report distinguishes the gap between Nos. 97 and 99 from the houses on either side."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s72635/Appendix%201%20GC%20HT%20HLS%20FINAL%20April%202026.pdf#page=460",
+      "description": "The April 2026 housing trajectory records one permitted dwelling still to start at the survey date. The December 2026 map has no further outline here."
+    }
+  ],
+  "issues": [
+    "The end of the shared hip was missing. A lower side roof and picket return replace the open flank. The fence and planting at the edge of the neighbouring plot are estimates. The later permission for that plot does not establish when a new building appeared.",
+    "Heights follow the Environment Agency surface grid across both halves of the pair. The rear glazing is estimated. This remains a private home."
+  ]
+}

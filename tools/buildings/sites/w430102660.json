@@ -1,0 +1,28 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "House",
+      "address": "95 Kendal Way",
+      "source": "https://www.openstreetmap.org/way/430102660",
+      "windows": "Light roughcast front with white casements, a square bay, tiled hip and an outside entrance beside the number plate."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/4337850",
+      "date": "2014-08-20",
+      "photographer": "Hugh Venables",
+      "description": "Houses on Kendal Way, Geograph 4337850, CC BY-SA 2.0. August 2014 view during building works. The number on the pale half fixes the address."
+    }
+  ],
+  "issues": [
+    "The two halves previously had unrelated roof pitches and heavy dark windows. The low timber fence and gate follow the historic view. Its construction fencing, skip and temporary cabin are omitted. The frontage may have changed since the work.",
+    "Heights follow the Environment Agency surface grid across both halves of the pair. The rear glazing is estimated. This remains a private home."
+  ]
+}
