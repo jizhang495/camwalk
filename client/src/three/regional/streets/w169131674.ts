@@ -134,6 +134,5 @@ export default {
     { ...store, eaves: 2.5, ridge: 3.9, edge: 2, homes: [['w152188686', 'C']] },
     { ...store, eaves: 3.1, ridge: 5.3, edge: 1, homes: [['w148315491', 'C']] },
     { type: 'garage', road: 'w3997905', eaves: 2.7, ridge: 2.7, edge: 2, homes: [['w206113608', 'C']] },
-    { ...store, eaves: 2.3, ridge: 3.3, edge: 3, homes: [['w147318790', 'C']] },
   ],
 } satisfies StreetStudy
