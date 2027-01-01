@@ -51,6 +51,18 @@ export function roadFinish({ id, tags }: Pick<Feature, 'id' | 'tags'>, rail = fa
   // short of the long southern leg in the Cooke Curtis view of No. 2.
   // https://media.onthemarket.com/properties/18559895/1613293651/image-31-1024x1024.jpg
   if (id === 'w389554555' && index <= 2) return 'herringbone:#a59e92'
+  // The grey blocks at the doors of Carmine Road continue across the lane.
+  // https://www.onthemarket.com/details/20357971/
+  if (id === 'w389556889' && index === 0) return 'herringbone:#979188'
+  // Limit these finishes to the photographed sections by Nos. 1–3
+  // Dove Drive and the planted squares on Osprey Drive.
+  // See streets/w500806080 and streets/w833358848.
+  if (id === 'w500806080' && index === 2) return 'herringbone:#bfb4aa'
+  if (id === 'w833358848' && index === 4) return 'flags:#bfb4aa'
+  // Foxglove Way at Nos. 2, 6 and 14 has buff pavers. The curved
+  // pedestrian link beside Nos. 8 and 14 Chariot Way is cooler grey.
+  if (id === 'w26116015') return 'herringbone:#bba382'
+  if (id === 'w26115693') return 'herringbone:#a49f97'
   // Cranesbill Close. The road changes from asphalt beside the playing
   // field to red block paving opposite Nos. 40 and 44. The timber corner
   // at No. 20 has paler blocks. Keep the mixed sections as mapped.
