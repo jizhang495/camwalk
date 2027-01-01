@@ -5,7 +5,7 @@ import type { BuildingDetail } from './types'
 export default {
   id: 'w150899993',
   name: 'Shell Trumpington',
-  view: [-341.755, 3444.298, -348.363, 3426.074, 1.603],
+  view: [-341.755, 3444.298, -353.699, 3411.357, 1.541],
   wall,
   roof: slates,
   eaves: 3.306,

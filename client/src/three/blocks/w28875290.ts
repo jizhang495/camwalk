@@ -207,7 +207,7 @@ export default {
   id: 'w28875290',
   name: '101 Cambridge Science Park',
   aliases: ['One Zero One'],
-  view: [2190.781, -3201.069, 2197.741, -3191.784, 3.833],
+  view: [2190.781, -3201.069, 2199.994, -3188.779, 4.53],
   wall: cladding,
   roof: '#858989',
   eaves: top,

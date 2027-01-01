@@ -81,7 +81,7 @@ export default {
   id: 'w36539927',
   name: '140 Cambridge Science Park',
   aliases: ['Featurespace'],
-  view: [2102.07, -3218.72, 2091.68, -3232.37, 3.42],
+  view: [2102.07, -3218.72, 2090.005, -3234.571, 3.701],
   wall,
   roof: '#8a8d8b',
   eaves: top,
