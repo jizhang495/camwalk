@@ -1,0 +1,42 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Building B, garden court",
+      "address": "Swirles Court, Pheasant Drive, Cambridge CB3 1AQ",
+      "windows": "A single folded kitchen bay stands above the garden entrance. Two bedroom windows flank it on each side. The pale brickwork steps down along the western wing. White concrete edges retain the lawn.",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/2018/P40519618.html"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/2018/P40519618.html",
+      "description": "Cambridge 2000, 5 April 2018. The north and east ranges frame the raised lawn. The middle set of kitchen windows alternates right, left and right in its dark surround."
+    },
+    {
+      "url": "https://www.girton.cam.ac.uk/accommodation/swirles-court",
+      "description": "Girton College courtyard photograph. The western wing drops by one floor. The return under the two bedrooms is in shadow behind the paved garden walk."
+    },
+    {
+      "url": "https://rhpartnership.co.uk/projects/swirles-court-eddington",
+      "description": "R H Partnership, Swirles Court. The garden photographs show the retaining edge, three low timber seats on concrete supports and the line of clipped trees. Photographs undated."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m last returns, 11 December 2019. The north range reaches about 13.4 m. The roof drops to about 10.6 m near the midpoint of the outer west wall."
+    },
+    {
+      "url": "https://www.girton.cam.ac.uk/sites/default/files/2025-03/Postgraduate%20Accommodation%20slides%20for%202025.pdf#page=3",
+      "description": "Girton College postgraduate accommodation, 2025–26. The residential courts remain card controlled."
+    }
+  ],
+  "issues": [
+    "The previous glazed corner and unbroken upper level on the west gave the wrong silhouette. The eastern return beyond the matched photograph, side entrances and exact step position remain estimates.",
+    "The retaining edge follows w501347271 with a small inset from the mapped paths. The three estimated seats sit between the existing trees. Keep the entrances and the end of w501347258 closed. The garden camera is a private comparison view."
+  ]
+}
