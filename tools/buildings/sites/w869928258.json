@@ -1,0 +1,27 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/f9f6e606-ac42-4ff1-a0de-90b7e3691a93",
+      "description": "18 Topper Street via Rightmove. Original EXIF date.",
+      "date": "2017-05-18"
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/910bf229-38b1-4d86-8092-c27432de931d",
+      "description": "16 Topper Street via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928258",
+      "description": "Mapped footprint of w869928258. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 14 Topper Street. A gable with small stacked lights and a dormer is visible across Chambers Drive. The lower measured ridge separates the house from the higher four-house terrace beyond it.",
+    "The side and upper roof are the direct evidence. The front door, apron and second dormer follow the form opposite at no. 16. No projecting porch is assumed."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/52a0fc91-db3e-4e61-bfdc-6f5f608a30f2",
+      "description": "24 Topper Street, Cambridge via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928240",
+      "description": "Mapped footprint of w869928240. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 22 Topper Street. The third door visible at the right of the photograph has the same square vision pane and white canopy as no. 24. The upper casement sits between the pale soffit and the red brick sill.",
+    "The far end of the house is out of frame. Use the width of the adjoining pair for the return, window size and hedge break. The domestic entrance stays shut."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/52a0fc91-db3e-4e61-bfdc-6f5f608a30f2",
+      "description": "24 Topper Street, Cambridge via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/47cae877-8534-4063-be9c-c4a8c2121185",
+      "description": "26 Topper Street via Rightmove. Independent view of the rendered return and the paired canopies. Image modified in August 2017, capture date unknown."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928223",
+      "description": "Mapped footprint of w869928223. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 36 Topper Street. At the end before the angled bend the ridge runs out at the same height as no. 34. Retain a low eave and a small break in the boundary beside the private door.",
+    "The nearest clear photographed comparison is no. 26. Assume a similar wall and canopy. The tree on the verge uses the first-return cluster and leaves the corner footway clear."
+  ]
+}

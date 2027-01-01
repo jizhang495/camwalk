@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/27fe3234-4aac-4f7f-abf3-8fb345ac3a6b",
+      "description": "41 Graham Road via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/503ffdc3-c9be-4e29-9871-ba4d6c44331b",
+      "description": "52 Topper Street, Cambridge via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928219",
+      "description": "Mapped footprint of w869928219. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 38 Topper Street. On the southern half of the bend a high ridge continues from no. 40, with a lower wing on the south. The rear court view of the short hip at no. 40 supports the change in scale.",
+    "The upper lights and entrance are inferred from the same estate. The south return is less visible and follows the mapped angle. Keep the dwelling shut."
+  ]
+}

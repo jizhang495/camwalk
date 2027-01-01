@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/02e56fc9-9cbd-4498-8111-84c43300efce",
+      "description": "60 Topper Street via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/503ffdc3-c9be-4e29-9871-ba4d6c44331b",
+      "description": "52 Topper Street, Cambridge via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928215",
+      "description": "Mapped footprint of w869928215. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 54 Topper Street. The lower roof between no. 56 and the end of the return at no. 52 has the same approximate 7.3 m crest as no. 60. Retain the covered accommodation above the estimated garage side.",
+    "Windows, door hand and clipped hedge use the coach house at no. 60 as a comparison. The service doors and domestic interior stay shut."
+  ]
+}

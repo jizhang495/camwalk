@@ -1,0 +1,27 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/f9f6e606-ac42-4ff1-a0de-90b7e3691a93",
+      "description": "18 Topper Street via Rightmove. Original EXIF date.",
+      "date": "2017-05-18"
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/910bf229-38b1-4d86-8092-c27432de931d",
+      "description": "16 Topper Street via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928243",
+      "description": "Mapped footprint of w869928243. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 18 Topper Street. The deeper blue of this house ends at the neighbouring brick porch. The green glazed front door and small square window sit to the right of the two taller lights with their brick infill.",
+    "The image with an EXIF date of 18 May 2017 and the second undated photograph differ in light and saturation. Keep the distinct tone change without treating the colour as exact."
+  ]
+}

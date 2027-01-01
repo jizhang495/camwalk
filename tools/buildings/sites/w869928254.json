@@ -1,0 +1,27 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/f9f6e606-ac42-4ff1-a0de-90b7e3691a93",
+      "description": "18 Topper Street via Rightmove. Original EXIF date.",
+      "date": "2017-05-18"
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/910bf229-38b1-4d86-8092-c27432de931d",
+      "description": "16 Topper Street via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928254",
+      "description": "Mapped footprint of w869928254. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 12 Topper Street. The ridge behind the near gable of no. 14 rises to about 11 m. Its span and wall depth match the adjoining three plots and closely resemble the taller pair at nos. 18 and 20.",
+    "Only the roof break is visible in the street comparison. The lower blue finish and position of the entrance follow the better documented pair across the junction."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/f9f6e606-ac42-4ff1-a0de-90b7e3691a93",
+      "description": "18 Topper Street via Rightmove. Original EXIF date.",
+      "date": "2017-05-18"
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928256",
+      "description": "Mapped footprint of w869928256. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 8 Topper Street. The shared three-storey span with nos. 6, 10 and 12 repeats the width of no. 18. Use a paired window with masonry infill below the upper course.",
+    "The lower panels and entrance are inferred from the photographed terrace farther along Topper Street. The small verge tree follows the first returns."
+  ]
+}

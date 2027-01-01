@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/27fe3234-4aac-4f7f-abf3-8fb345ac3a6b",
+      "description": "41 Graham Road via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/503ffdc3-c9be-4e29-9871-ba4d6c44331b",
+      "description": "52 Topper Street, Cambridge via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://plota.co.uk/application/o85guizz",
+      "description": "South Cambridgeshire 25/05010/FUL via Plota. Approval on 5 August 2026 for a change of use and a single-storey rear extension at no. 40. Construction status is unconfirmed."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928218",
+      "description": "Mapped footprint of w869928218. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 40 Topper Street. The right of the garage-court view at 41 Graham Road shows a short hip beyond the two vehicles and a two-storey return with paired upper lights. The outline and survey put the three-storey core next to its mirror at no. 38.",
+    "The street face is estimated from nearby Topper Street houses. The August 2026 permission for a rear extension does not establish completion. Retain the mapped footprint and private doors pending newer photographs."
+  ]
+}

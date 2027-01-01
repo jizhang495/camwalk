@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/02e56fc9-9cbd-4498-8111-84c43300efce",
+      "description": "60 Topper Street via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/ba66d2f4-e933-4506-a758-cc712e8c27ff",
+      "description": "57 Graham Road via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928212",
+      "description": "Mapped footprint of w869928212. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 60 Topper Street. Three upper casements sit on a continuous pale course over an almost blank brick wall. The narrow green door is next to the blue Graham Road return. Keep the slate ridge lower than the neighbouring dormer house.",
+    "The photograph shows the street side and hedge opening. The estimated garage doors on the court face stay closed. Preserve the passing space along the red pavement."
+  ]
+}
