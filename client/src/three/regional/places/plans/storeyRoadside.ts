@@ -18,10 +18,11 @@ const axis: Vec2[] = [
 export const { at: on, yaw: heading, long: end } = ruler(axis)
 export const crossing = 75.76
 const oxford: Vec2[] = [axis[7], [-916.1, -1551.1]]
-export const zone = [-5.78, 5.7].map((o) => offset(oxford, 10.65, o))
+export const zone = [offset(oxford, 10.65, -5.78), offset(oxford, 9.45, 6.27)]
 export const patch = (right: number, ahead: number) => offset(oxford, 10.42 + ahead, -2.05 + right)
-export const roadName = offset(oxford, 14.8, -5.8)
 export const cornerYaw = Math.atan2(-30.8, 37.4)
+export const roadName = offset(oxford, 14.8, -6.03)
+export const plateYaw = cornerYaw + 1.17
 
 // Keep a clear landing on w1432131044 between the two central signals.
 export const signals: Vec2[] = [
@@ -131,7 +132,7 @@ export default {
       post(at, 0.15),
       3,
     ]),
-    ['street-plate', plot(roadName, cornerYaw + 0.56, 1.16, 0.06), 1.22],
+    ['street-plate', plot(roadName, plateYaw, 1.16, 0.06), 1.22],
     ['seat', plot(seat, heading(72.85), 1.65, 0.51), 0.93],
     ...islands.map(([s, o], i): [string, Quad, number] => ['keep-left-' + i, post(on(s, o), 0.36), 1.15]),
     ...cabinets.map(([s, w, h], i): [string, Quad, number] => [
@@ -144,7 +145,7 @@ export default {
   // crowns from the photographs. Keep the corner tree in surveyedGardensNorth.
   trees: [
     [-1085.3, -1607.9, 10.3, 7.3],
-    [-1068.3, -1635.2, 9, 6.6],
+    [-1069.4, -1636, 9, 6.6],
     [-1059.9, -1627.3, 12.7, 8.5],
     [-1051.9, -1617.6, 11.5, 9.6],
     [-1047.7, -1614.7, 9.4, 7.5],

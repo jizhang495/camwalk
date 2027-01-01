@@ -54,7 +54,9 @@ export const left: Vec2[] = [
 export const direction: Vec2 = [19.4, 0.35]
 export const binSpot: Vec2 = [-41.81, 9.67]
 export const cabinet: Vec2 = [-5.16, -13.4]
-export const shelter: Vec2 = [59.45, -10.59]
+// Keep the stop flag in place and the shelter on its Cambridge side,
+// beyond the front garden and central approach of w204826640.
+export const shelter: Vec2 = [66.87, -10.59]
 export const fence = line(-25.2, 15, -25.78, 11.74, -12.2, 11.37, 9.2, 11.42, 9.37, 16.7)
 export const returnFence = line(18.82, 16.35, 18.77, 11.48, 43.6, 11.2, 61.6, 10.95, 61.68, 14.7)
 export const college = line(

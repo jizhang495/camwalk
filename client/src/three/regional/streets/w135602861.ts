@@ -14,7 +14,9 @@ export default {
     [2, 1, 'asphalt:#a6a399'],
   ],
   verges: [
-    [1, 1, 16.58, 25.38],
-    [2, 1, 0.32, 13.62],
+    // Opposite Transport House, w164365667 lowers both kerbs. Stay
+    // beyond the 4.6 m drop and 1.5 m ramp on each side of the bend.
+    [1, 1, 16.58, 19.36],
+    [2, 1, 6.34, 13.62],
   ],
 } satisfies StreetStudy

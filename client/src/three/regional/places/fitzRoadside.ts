@@ -280,7 +280,6 @@ function corner(k: Kit) {
   thicket(k, garden, 0.83, 1.47, { sprays: 2, rough: 0.12 })
   shrub(k, ...at(2.25, -12.11), 3.12, '#49602f')
   shrub(k, ...at(-2.54, -11.75), 3.31, '#50683d')
-  shrub(k, ...at(4.93, -12.34), 2.67, '#536c3a')
 }
 
 export default {

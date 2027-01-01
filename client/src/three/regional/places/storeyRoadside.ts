@@ -20,6 +20,7 @@ import {
   islands,
   lights,
   on,
+  plateYaw,
   roadName,
   signals,
   heading,
@@ -252,7 +253,7 @@ function* oxfordCorner(k: Kit) {
     })
     yield
   }
-  stand(k, roadName, cornerYaw + 0.56, () => {
+  stand(k, roadName, plateYaw, () => {
     for (const x of [-0.46, 0.46]) k.box(x, 0.54, 0, 0.042, 1.26, 0.04, steel)
     k.box(0, 1.1, 0, 1.16, 0.24, 0.04, 'metal:#eceae0')
     k.sign(0, 1.1, 0.022, 1.12, 0.2, 'OXFORD ROAD', '#eceae0', '#232426', 0, { height: 0.7, border: false })

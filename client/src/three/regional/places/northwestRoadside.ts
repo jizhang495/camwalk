@@ -119,7 +119,7 @@ function verges(k: Kit) {
   lip(k, turn, -1, 1.63, 0.001, path)
   pave(k, line(30.95, -14.25, 32.03, -10.18, 40.21, -11.25, 34.74, -16.65), -0.004, path)
   // The inbound stop has a paved bay behind the existing kerb.
-  pave(k, line(56.65, -12.02, 56.7, -8.8, 63.65, -8.5, 63.56, -11.99), -0.011, path)
+  pave(k, line(61.56, -11.98, 61.6, -8.61, 69.18, -8.31, 69.09, -11.95), -0.011, path)
 
   const walks = [
     line(-90.94, 3.45, -79, 6.61, -45, 7.67, -31.9, 7.91),

@@ -24,7 +24,7 @@ export const markers = [at(19.5, 4.79), at(5.32, -6.24)]
 export const directions = at(4.55, 9.36)
 export const seat = at(-0.93, -9.29)
 export const green = at(-2.86, -9.33)
-export const grey = at(4.18, -9.51)
+export const grey = at(3.42, -9.51)
 
 // The clipped college edge follows the mapped path to the entrance drive
 // w4938257. Height and canopy estimates from the crossing photographs and
@@ -32,7 +32,8 @@ export const grey = at(4.18, -9.51)
 // Use the copper beech form for the dark red crown over the garden gate.
 // Tree species are approximations.
 export const college = [at(-11, 10.2), at(0, 10.41), at(27, 10.82), at(56, 10.62), at(91, 10.03)]
-export const garden = [at(-3.7, -10.38), at(1.6, -10.35), at(5.64, -10.41)]
+// Stop before the gate piers and tiled path to 130 Huntingdon Road.
+export const garden = [at(-3.7, -10.38), at(1.6, -10.35), at(3.61, -10.38)]
 const tree = (
   s: number,
   r: number,
