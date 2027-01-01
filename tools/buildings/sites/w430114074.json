@@ -1,0 +1,33 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 26 Belmore Close, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/89a2c959-7017-49b4-9faf-ba36f566cc82",
+      "windows": "The pair finishes at the service path end with a pale brick pier and narrow high casements. The porch screen adjoins the low room next door."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The ridge finishes at the west wall of the row. Low returns at the rear may include garden structures."
+    },
+    {
+      "name": "Cambridge City Council, order 02225, pages 17 and 18",
+      "source": "https://www.cambridge.gov.uk/media/sqjbrirj/tree-work-schedule-2225-compressed.pdf#page=17",
+      "windows": "The Sorbus groups are listed against Nos. 7, 19, 22, 23, 26 and 27. Positions are estimated from the distinct crowns on the green in the first returns."
+    },
+    {
+      "name": "Rightmove, 24 Belmore Close, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/99380637-a66e-4ecc-8e2c-ff51cafc0b98",
+      "windows": "At the far side of the group the white rails stop beside the last house, leaving a passage to the side."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Planting partly hides the lower wall. The end openings and depth of the rear garden are uncertain."
+  ]
+}

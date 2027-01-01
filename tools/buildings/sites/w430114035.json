@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 15 Belmore Close, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/2d83abf4-44ff-46b4-b4aa-63f444ff9ba0",
+      "windows": "The left side of the archive image shows a pale vertical pier, dark tile hanging and a low raised entrance joined to the neighbouring porch."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "A lower room stands about 2.4 m tall at the front. The crest appears at the same depth as in the next plot."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The edge of the porch is clear. The rest of the entrance and the planting are partly obscured."
+  ]
+}

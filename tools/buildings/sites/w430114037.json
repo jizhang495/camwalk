@@ -1,0 +1,39 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 15 Belmore Close, photograph undated",
+      "address": "15 Belmore Close, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/2d83abf4-44ff-46b4-b4aa-63f444ff9ba0",
+      "windows": "The wide lower window faces the green beside the paired low entrances. A short gap with a paved path separates the brown tiles here from the white boarding of the next terrace."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The eaves line finishes at the passage. A short band of low returns behind the house could include a patio cover."
+    },
+    {
+      "name": "Belmore Close address index, CB4 3NN",
+      "source": "https://www.propertypassport.uk/postcode/cb4-3nn",
+      "windows": "Property numbers cross-checked with OS Open UPRN and neighbouring gables."
+    },
+    {
+      "name": "OS Open UPRN, 15 Belmore Close",
+      "source": "https://uprns.io/uprns/200004192803",
+      "windows": "The address point supports the sequence along this part of the street. Offsets from the mapped outlines vary by several metres. Contains OS data © Crown copyright and database right 2026."
+    },
+    {
+      "name": "Pocock + Shaw, May 2026 listing via Rightmove",
+      "source": "https://www.rightmove.co.uk/properties/172594724",
+      "windows": "The same photograph appears in the sale history. The description confirms an end terrace facing open grass with front living room glazing and sliding doors to the rear. Listing date only."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The garden bicycle, bins and planting are temporary. The 2026 listing describes sliding doors to the back. The shape of any additional rear cover is uncertain."
+  ]
+}

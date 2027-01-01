@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 15 Belmore Close, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/2d83abf4-44ff-46b4-b4aa-63f444ff9ba0",
+      "windows": "The final house in the second terrace reaches the diagonal path. The pale frontage treatment follows the other end of this terrace."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The terrace finishes at the diagonal path. The 7.4 m ridge drops to about 5.3 m at both eaves."
+    },
+    {
+      "name": "Cambridge City Council, order 02225, pages 17 and 18",
+      "source": "https://www.cambridge.gov.uk/media/sqjbrirj/tree-work-schedule-2225-compressed.pdf#page=17",
+      "windows": "The Sorbus groups are listed against Nos. 7, 19, 22, 23, 26 and 27. Positions are estimated from the distinct crowns on the green in the first returns."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The survey leaves the entrance shape unclear. The front door and small canopy are estimates."
+  ]
+}

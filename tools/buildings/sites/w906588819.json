@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Bush & Co via Rightmove, Belmore Close listing published June 2026, undated photograph",
+      "source": "https://www.rightmove.co.uk/properties/90030873",
+      "windows": "Across the shared stack, the next front retains white horizontal boards beneath the small upper windows. Clipped shrubs stand behind a short run of white palings."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The section reaches the same ridge as the adjacent plot. A full-height projection is absent along its outer side."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Only the near half of this front is shown. The uncovered extent of the lower windows, side entrance and far end are estimates. Keep the shared service drive open."
+  ]
+}

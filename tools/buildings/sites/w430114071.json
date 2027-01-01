@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 26 Belmore Close, photograph undated",
+      "address": "26 Belmore Close, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/89a2c959-7017-49b4-9faf-ba36f566cc82",
+      "windows": "The paired stack, dark tile strip and broad lower window stand behind a planted garden. The paired brick rooms beside the doors share a shallow pale roof."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The ridge continues about 7.2 m above the garden. The projection stands about 2.4 m high at the party wall."
+    },
+    {
+      "name": "Cambridge City Council, order 02225, pages 17 and 18",
+      "source": "https://www.cambridge.gov.uk/media/sqjbrirj/tree-work-schedule-2225-compressed.pdf#page=17",
+      "windows": "The Sorbus groups are listed against Nos. 7, 19, 22, 23, 26 and 27. Positions are estimated from the distinct crowns on the green in the first returns."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Locations of the bins and shrubs may have changed. The brick recesses on the low entrance screens are shown as shallow shadows."
+  ]
+}
