@@ -149,7 +149,7 @@ function visitors(k: Kit) {
   }
   for (const x of bays)
     rigid(k, k.ground(x, 1.16), () => {
-      k.box(x, 0.386, 1.16, 0.041, 0.981, 0.051, zinc)
+      k.box(x, 0.386, 1.137, 0.041, 0.981, 0.023, zinc)
       k.box(x, 0.822, 1.16, 0.502, 0.379, 0.025, white)
       for (const [i, word] of ['Visitor', 'Parking'].entries())
         k.sign(x, 0.923 - i * 0.117, 1.179, 0.327, 0.092, word, 'transparent', ink, 0, letters)
