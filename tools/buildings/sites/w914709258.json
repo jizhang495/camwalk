@@ -5,11 +5,37 @@
       "address": "37 Eddington Avenue, Cambridge CB3 1SE",
       "source": "https://www.cambridge2000.com/cambridge2000/html/2022/P3260193o.html",
       "windows": "The 26 March 2022 view and dRMM’s photographs show alternating chamfered bays above the south colonnade, a curved banded corner and a folded metal roof. At the roof terrace the parapet projects once per pair of windows and drops to expose the balustrade. November 2022 imagery shows the timber portal on Eddington Avenue. The 17 April 2019 council report for 19/0156/FUL distinguishes the elongated blocks, darker rusticated north end and pale glass courtyard panels. Section 8.34 specifies Juliet balconies and expanded aluminium screening on Ryle Yard. dRMM and Frosts Landscapes document the three covered approaches to the garden from Eddington Avenue, Ridgeway Place and Ryle Yard. The glazing turns into the openings beneath a continuous aluminium soffit."
+    },
+    {
+      "name": "Hyatt Centric arrival on Eddington Avenue",
+      "source": "https://drmmstudio.com/project/turing-locke-hotel/",
+      "windows": "A dark folded-metal head carries individual Hyatt Centric letters over the oak-lined entrance. Two tall wooden door leaves stand between narrow sidelights. The adjacent colonnade stays open."
     }
   ],
   "issues": [
     "The 14.36 m parapet and 0.325 m terrace dips, bay pitch, corner radius and band projection, curtain positions, canopy supports and transition to the adjoining hotel are estimates. The Ryle Yard screen and Juliet rails follow design drawings. Their extent and spacing are unconfirmed.",
-    "The passage widths, column grid, planters and shutter are estimates from the mapped paving and architectural bays. The garden follows the terrain in place of the detailed terrace steps. The parking entrance on Ryle Yard stays closed. The private basement is outside the model."
+    "The passage widths, column grid, planters and shutter are estimates from the mapped paving and architectural bays. The garden follows the terrain in place of the detailed terrace steps. The parking entrance on Ryle Yard stays closed. The private basement is outside the model.",
+    "The revised portal follows the architect’s photograph. The game keeps the doors closed, the original jamb positions and all three public court approaches. The depth of the reveal, letter spacing and small access controls are estimated. Only partial views of the ground-floor rooms are modelled."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-26",
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "references": [
+    {
+      "url": "https://drmmstudio.com/wp2020/wp-content/uploads/2020/08/Doors.jpg",
+      "description": "dRMM Architects, Doors photograph. The portal head ends above the side returns. The image file records a March 2023 edit without a capture date."
+    },
+    {
+      "url": "https://drmmstudio.com/wp2020/wp-content/uploads/2020/08/0421_N71_WebsiteSmall.jpg",
+      "description": "Sarah Blee for dRMM, 11 July 2022. Alternating splayed windows above the east colonnade run up to the red Turing Locke return."
+    },
+    {
+      "url": "https://architecturetoday.co.uk/eddington-hotel-drmm-cambridge/",
+      "description": "Architecture Today, August 2023. The two hotel receptions face Eddington Avenue and the central court remains open to pedestrians."
+    }
+  ]
 }

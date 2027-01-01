@@ -129,7 +129,7 @@ function bays(k: Kit, start: number, end: number, h: number, n: number, z: numbe
   const low = z === south ? h - 0.325 : h
   panel(k, (start + end) / 2, (datum + low) / 2, z - 0.441, end - start, low - datum, dark)
   for (const [j, b] of floors.entries()) {
-    const reversed = j === 1
+    const reversed = z === east ? j !== 1 : j === 1
     const t = b + rise
     let last = start
     for (let i = 0; i < n; i++) {
@@ -227,8 +227,8 @@ function bend(k: Kit, x: number, h: number) {
   }
 }
 
-// The northern bays switch to vertical recesses in darker rusticated
-// blockwork. No new street entrance is implied on the adjoining frontage.
+// Ryle Yard has vertical recesses in darker rusticated blockwork.
+// Keep the Juliet rail where the screen stops.
 function returnBays(k: Kit, w: number, h: number, n: number, z: number, juliets = false) {
   const pitch = w / n,
     back = z - 0.218
@@ -391,43 +391,59 @@ function pendant(k: Kit, x: number, y: number) {
   for (let i = 0; i < 8; i++) k.tri([x, y, 0.142], rim(i), rim(i + 1), i < 4 ? '!#d7a368' : '!#f6ddad')
 }
 
+// The street photograph shows a dark standing-seam portal with a
+// warm timber reveal, opaque oak doors and separate letters along the
+// folded head. Keep the existing jamb positions and clear side walk.
+// https://drmmstudio.com/project/turing-locke-hotel/
 function lobby(k: Kit, x: number) {
-  const timber = ['#8c6649', '#86634c', '#936f52', '#79543d']
-  panel(k, x, 1.933, 0.346, 5.779, 4.013, '#4f3929')
-  for (const s of [-1, 1]) {
-    const u = x + s * 0.676
-    panel(k, u, 1.521, 0.382, 1.281, 3.112, '#a97e58')
-    pane(k, u, 1.595, 0.417, 1.069, 2.698, 'glass:#42555c')
-    panel(k, u - s * 0.43, 1.62, 0.44, 0.039, 2.616, '#86765c')
-    panel(k, u, 0.141, 0.458, 1.218, 0.132, bronze)
-    pane(k, x + s * 1.812, 1.789, 0.409, 0.824, 3.316, 'glass:#546365')
-    for (let i = 0; i < 7; i++) panel(k, x + s * (1.46 + 0.118 * i), 1.788, 0.441, 0.041, 3.208, '#5e5c4e')
-    const handle = x + s * 0.164
-    k.box(handle, 1.254, 0.55, 0.048, 1.294, 0.047, 'metal:#ddc097')
-    for (const y of [0.758, 1.75]) k.box(handle, y, 0.494, 0.038, 0.037, 0.118, 'metal:#ba9566')
-    // Staved returns to the timber portal, within the old column line.
-    const side = x + s * 2.265
-    wall(k, side, 1.519, side, 0.319, 0, 3.589, '#735341')
-    wall(k, x + s * 2.817, 1.519, x + s * 2.817, 0.294, 0, 3.589, '#705440')
-    panel(k, x + s * 2.541, 1.782, 1.519, 0.554, 3.616, '#453129')
-    for (let i = 0; i < 8; i++) {
-      panel(k, side + s * (0.039 + i * 0.068), 1.778, 1.539, 0.048, 3.619, timber[i % 4])
-      const z = 0.357 + i * 0.147
-      wall(k, side - s * 0.014, z, side - s * 0.014, z + 0.126, 0, 3.552, timber[i % 4])
+  const shell = 'enamel:#423d3a'
+  const timber = ['plank:#b7804c', 'plank:#ae7643', 'plank:#bf905f']
+  const front = 1.539
+  const head = 3.427
+  const rear = 0.341
+  const lining = 4.53
+  const leaf = 1.278
+  panel(k, x, 1.933, rear, 5.634, 4.013, dark)
+  for (const sign of [-1, 1]) {
+    const centre = x + (sign * leaf) / 2
+    const side = x + (sign * lining) / 2
+    const outer = x + sign * 2.817
+    const post = (side + outer) / 2
+    k.box(post, head / 2, (front + rear) / 2, 0.552, head, front - rear, shell)
+    k.box(post, 0.083, (front + rear) / 2, 0.557, 0.191, front - rear + 0.019, '#9d9280')
+    // The jambs turn into board lining under a matching timber ceiling.
+    for (let i = 0; i < 9; i++) {
+      const z = rear + ((i + 0.5) * (front - rear)) / 9
+      k.box(side - sign * 0.016, 1.745, z, 0.037, 3.351, 0.128, timber[i % 3])
+      if (!(i % 2)) k.box(outer, 1.798, z, 0.045, 3.271, 0.025, bronze)
     }
+    for (let i = 0; i < 3; i++) k.box(post + (i - 1) * 0.195, 1.792, front, 0.029, 3.291, 0.035, bronze)
+    // The doors stay shut. The access reader sits in the right reveal.
+    k.box(centre, 1.55, 0.396, leaf - 0.012, 3.1, 0.094, timber[sign + 1])
+    for (let j = 1; j < 8; j++) panel(k, centre + ((j - 4) * leaf) / 8, 1.572, 0.448, 0.009, 3.011, '#835532')
+    panel(k, x + sign * 0.18, 2.098, 0.45, 0.136, 0.171, '#e4ded5')
+    const pull = x + sign * 0.189
+    k.box(pull, 1.411, 0.481, 0.052, 1.046, 0.063, dark)
+    for (const y of [0.902, 1.924]) k.box(pull, y, 0.458, 0.041, 0.042, 0.099, steel)
+    const sidelight = x + sign * 1.779
+    pane(k, sidelight, 1.75, 0.391, 0.887, 3.262, 'glass:#4f5b5b')
+    for (const y of [1.186, 1.689])
+      for (let j = -4; j <= 4; j++) panel(k, sidelight + 0.09 * j, y, 0.405, 0.024, 0.052, '#ced2c7')
+    k.box(centre, 3.067, 0.491, 1.129, 0.057, 0.104, dark)
   }
-  pane(k, x, 3.297, 0.398, 2.647, 0.345, 'glass:#536167')
-  shelf(k, x, 3.442, 5.814, 0.344, 2.814, '#765947')
-  for (let i = 0; i < 36; i++) shelf(k, x + (i - 17.5) * 0.16, 3.427, 0.133, 0.347, 2.804, timber[i % 4])
-  for (const s of [-1, 1]) wall(k, x + s * 2.908, 0.341, x + s * 2.908, 2.819, 3.44, 3.968, '#815b42')
-  shelf(k, x, 3.968, 5.814, 0.344, 2.818, bronze)
-  panel(k, x, 3.704, 2.818, 5.821, 0.532, '#78543d')
-  panel(k, x, 3.484, 2.831, 5.819, 0.032, '#ab8365')
-  k.sign(x, 3.709, 2.842, 5.19, 0.382, 'HYATT CENTRIC CAMBRIDGE', 'transparent', '#fff2de', 0, {
+  k.box(x + 2.162, 1.354, 1.111, 0.154, 0.326, 0.216, dark)
+  panel(k, x, 3.242, 0.382, 2.582, 0.309, 'glass:#546365')
+  k.box(x, 3.69, (rear + front) / 2, 5.634, 0.526, front - rear, shell)
+  for (let i = -7; i <= 7; i++) k.box(x + i * 0.367, 3.692, front, 0.028, 0.523, 0.041, bronze)
+  for (let i = 0; i < 28; i++) shelf(k, x + (i - 13.5) * 0.16, 3.419, 0.157, rear, front, timber[i % 3])
+  k.box(x, 3.407, front - 0.173, 4.228, 0.027, 0.051, 'light:#ffddaa')
+  // Seat the letters on the projecting lip clear of the upper brick.
+  k.box(x, 3.989, front + 0.046, 4.58, 0.084, 0.191, steel)
+  k.sign(x, 4.217, front + 0.133, 4.362, 0.429, 'HYATT CENTRIC', 'transparent', '#242325', 0, {
     font: 'Arial,sans-serif',
-    weight: 500,
-    height: 0.738,
-    tracking: 0.092,
+    weight: 700,
+    height: 0.79,
+    tracking: 0.059,
     raised: true,
     border: false,
   })
@@ -584,9 +600,9 @@ const model: BuildingDetail = {
             canopy(k, span / 2, h)
           })
         } else if (i === 5 && gap) {
-          const splitAt = w * (17 / 23 - 0.5)
-          bays(k, -w / 2, splitAt, h, 17, east)
-          k.at((splitAt + w / 2) / 2, 0, 0, 0, () => returnBays(k, w / 2 - splitAt, h, 6, east))
+          // The dRMM east view carries the chamfers right up to the
+          // red north bar, including the six rooms over the passage.
+          bays(k, -w / 2, w / 2, h, 23, east)
           wall(k, w / 2, east, w / 2, 0, datum, h, split)
           arcade(k, w, east, 23, gap)
           lobby(k, -w / 4)

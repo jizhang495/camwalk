@@ -96,7 +96,7 @@ function plan(site: Feature) {
   for (const roof of covers) hotelOverhead.push({ roof, low: level + hotelDatum, high: level + hotelHeight })
   // The timber returns at the Hyatt lobby project beyond the glazing.
   // Keep the entrance doors recessed between them. The canopy continues
-  // past the colonnade towards Eddington Avenue.
+  // to the line of those returns in dRMM's Eddington Avenue view.
   const entry = (u: number, out: number) => at(5, 0.25 + u / width(5), out)
   solid.push([
     entry(-2.817, 0),
@@ -109,7 +109,7 @@ function plan(site: Feature) {
     entry(2.817, 0),
   ])
   hotelOverhead.push({
-    roof: [entry(-2.908, 0.341), entry(-2.908, 2.819), entry(2.908, 2.819), entry(2.908, 0.341)],
+    roof: [entry(-2.817, 0.341), entry(-2.817, 1.539), entry(2.817, 1.539), entry(2.817, 0.341)],
     low: level + 3.427,
     high: level + 3.968,
   })

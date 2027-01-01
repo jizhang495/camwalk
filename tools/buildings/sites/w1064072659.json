@@ -5,10 +5,41 @@
       "address": "47 Eddington Avenue, Cambridge CB3 1SE",
       "source": "https://drmmstudio.com/project/turing-locke-hotel/",
       "windows": "The north bar completes the shared hotel court. Council 19/0156/FUL §§2.12–2.15 and the July 2019 residents presentation show the rusticated north end and the east approach to the lobby. Red masonry is visible beside the Hyatt in the Cambridge 2000 photograph dated 26 March 2022. The three guest floors share the window levels of the adjoining model."
+    },
+    {
+      "name": "Turing Locke reception",
+      "source": "https://www.breaksandbites.co.uk/2024/04/25/take-a-look-at-this-aparthotel-in-cambridge/",
+      "windows": "Behind the blue-black portal, oak boards and two raised pulls lead into the hotel. Side windows reveal a faceted blue check-in desk, open shelving, hanging lights and a duct above the grey floor. The rooms beyond remain private."
     }
   ],
   "issues": [
-    "The 14.36 m parapet is carried from the Hyatt. Bay widths and counts, glazing bars, railing details, lobby canopy, courtyard panels and Ryle Yard service screens are estimates. The mapped hotel walls stay solid."
+    "The higher ground at the north end put the old parapet about a metre above the Hyatt. The 13.32 m height above this footprint’s datum meets the adjoining 14.36 m parapet. The guest windows align across the join.",
+    "The depth of the entrance, positions of the check-in stations and the room behind the display glazing are estimates. The doors stay closed. Only the ends of the portal walls project beyond the footprint.",
+    "The Ryle Yard shutters and the blind party walls retain their earlier locations. The northern room count and courtyard glazing remain estimates."
   ],
-  "lastVerified": "2026-12-26"
+  "lastVerified": "2026-12-26",
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "references": [
+    {
+      "url": "https://www.breaksandbites.co.uk/2024/04/25/take-a-look-at-this-aparthotel-in-cambridge/",
+      "description": "Breaks and Bites, published 25 April 2024. Exterior photographed on 22 March. The oak door leaves, lining, individual gold letters and narrower blue-grey upper windows supersede the earlier estimates. The reception photograph from 23 March shows the furnishings."
+    },
+    {
+      "url": "https://drmmstudio.com/wp2020/wp-content/uploads/2020/08/0421_N71_WebsiteSmall.jpg",
+      "description": "Sarah Blee for dRMM, 11 July 2022. The natural break in masonry marks the party wall. The two hotel wings share a roof line and floor heights."
+    },
+    {
+      "url": "https://www.lockeliving.com/en/cambridge/turing-locke",
+      "description": "The operator identifies this wing as Turing Locke on Eddington Avenue."
+    },
+    {
+      "url": "https://architecturetoday.co.uk/eddington-hotel-drmm-cambridge/",
+      "description": "Architecture Today, 8 August 2023. The north end has darker masonry, deep window returns and lower ground-floor ceilings as the pavement climbs away from Market Square."
+    }
+  ]
 }
