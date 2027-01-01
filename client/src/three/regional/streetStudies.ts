@@ -19,6 +19,8 @@ export type ShopRow = {
 }
 
 export type StreetStudy = {
+  // Whole carriageway, including its distant ribbon. Walks keep their own finish.
+  surface?: `${'asphalt' | 'aggregate' | 'flags' | 'herringbone' | 'setts'}:#${string}`
   // Keep the existing walls, opening sizes and entrances on these
   // adjoining buildings. Only replace legacy glazing and shop interiors.
   joinery?: string[]
