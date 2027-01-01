@@ -218,6 +218,8 @@ export default {
           {
             wall: 'gault:#b4a479',
             garden: 'hedge',
+            // Leave the full pavement around the inside of the bend.
+            footway: 4.78,
             drive: 'front',
             paving: 'gravel',
             add: [{ at: [0.036, 3.02, 7.325, 12.21], wing: [5.137, 6.188, 'gable'] }],
