@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "137 Green End Road",
+      "address": "137 Green End Road, Cambridge CB4 1RW",
+      "source": "https://www.geograph.org.uk/photo/2794956",
+      "windows": "Pale ochre roughcast, a white downpipe, two upper side windows and a ground-floor canted bay sit behind a short picket fence. The right-hand side room has a shallow flat roof."
+    }
+  ],
+  "issues": [
+    "The 2011 view gives the entrance and return. The later view confirms both upper side openings. The exact extent and windows of the low side room are estimates. This is a private dwelling."
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6754202",
+      "description": "The shop view includes the side room, upper casements and gate beside the store."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

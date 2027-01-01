@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "165 Green End Road",
+      "address": "165 Green End Road, Cambridge CB4 1RW",
+      "source": "https://www.rightmove.co.uk/house-prices/details/c0047ae2-79a6-4519-8741-697c10b324bb",
+      "windows": "Three white upper casements face the garden under a dark brown hip. A glazed patio door sits beside the lower, tiled utility room. Its door is on the return under a short white bracket."
+    }
+  ],
+  "issues": [
+    "The photograph belongs to the 2014 property archive and has no verified capture date. Only the garden elevation is matched. The earlier model missed the single-storey room, surfaced yard, gravel drive and iron gate.",
+    "The street entrance, brick tone and fence lengths are estimates. The gate belongs to the private garden. The house remains closed to entry."
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The height survey shows a hipped main roof, a much lower return and a narrow gap to the building next door."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

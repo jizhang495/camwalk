@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "139 Green End Road",
+      "address": "139 Green End Road, Cambridge CB4 1RW",
+      "source": "https://www.geograph.org.uk/photo/2794956",
+      "windows": "A short section of the left half is visible beside the shared downpipe. A small tiled bay roof and white upper windows sit below the continuous hip."
+    }
+  ],
+  "issues": [
+    "The 2011 image does not establish the far end or lower openings behind the hedge. The left entrance and garden are inferred from the paired plan. The interior remains private."
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The surface model supports the paired footprint and common roof section."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

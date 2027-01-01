@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "79 Green End Road",
+      "address": "79 Green End Road, Cambridge CB4 1RS",
+      "source": "https://www.rightmove.co.uk/house-prices/details/ded63cad-b432-4d1d-af3f-acffa9f5b17c",
+      "windows": "Only part of a front window, a chimney and the continuation of the slate hip are visible above and behind the hedge beside No. 77."
+    }
+  ],
+  "issues": [
+    "The photograph in the 2017 listing is undated. The roof is shared. The concealed openings, gate position and side entrance are inferred. This is a private bungalow."
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "A common ridge near 5.9 m and low eaves distinguish this pair from the two-storey houses along the street."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

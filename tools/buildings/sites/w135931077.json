@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "188 Green End Road",
+      "address": "188 Green End Road, Cambridge CB4 1RN",
+      "source": "https://www.geograph.org.uk/photo/4270377",
+      "windows": "At the extreme left of the 2014 photograph the painted terrace wall, roof and rainwater pipe continue beyond No. 190. Most of this frontage is outside the frame."
+    }
+  ],
+  "issues": [
+    "The terrace width follows the map. The low sill, door position, upper casement and paint colour are inferred. This remains private housing."
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The roof returns are consistent with the adjoining terrace at No. 190. The exact party line is estimated."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}
