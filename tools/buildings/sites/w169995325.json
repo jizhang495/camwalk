@@ -1,0 +1,26 @@
+{
+  "frontages": [
+    {
+      "name": "Kensington Court",
+      "address": "Quainton Close, Cambridge CB5 8LS",
+      "source": "https://www.onthemarket.com/details/11569813/",
+      "windows": "Carter Jonas shows the western block with three floors, white outer window stacks with opaque panels, timber infill, a high white fascia and dark roof trim. There is no public door in the middle of this face. The photograph is undated. January 2027 refers to availability of the flat."
+    },
+    {
+      "name": "Quainton Close",
+      "source": "https://greatercambridgeplanning.org/media/zexlm0tk/suburbs-and-approaches-newmarket-road.pdf#page=22",
+      "windows": "The October 2011 council study describes the cul-de-sac and retained mature trees. Its photograph faces along the access road towards the parking bays."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The former three-storey model had a raised roof and a central street door. The 11 December 2019 Environment Agency TL4555 1 m survey indicates two shallow slopes falling from about 10 m to the lower stair link. Its doors and the windows towards the garden are estimates. The flats remain private.",
+    "The northwest corner is 1.53 m from the mapped centre of w3752190. The original street overlapped the block. The taper follows the photographed verge and westward shift of the low ground in the survey. The minimum carriageway width is about 5.87 m. The parking layout, number of cars, timber rails, shrubs and tree dimensions are approximate.",
+    "The photograph shows the end of a garage row. The 2019 survey gives a footprint of roughly 10 by 5 m and a roof height of 2–3 m. Four bays share one roof in the model, set about 0.45 m forward to leave a gap to Rawlyn Court. Other rear garages are outside this study."
+  ]
+}
