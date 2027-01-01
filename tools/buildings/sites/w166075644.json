@@ -1,0 +1,36 @@
+{
+  "frontages": [
+    {
+      "name": "Castle School",
+      "address": "Courtney Way, Cambridge CB4 2EE",
+      "source": "https://www.castleschool.info/",
+      "windows": "The older low buff-brick ranges frame a green gabled hall and a wide glazed door bay. The curved elevation on the playing field side has a continuous timber canopy."
+    },
+    {
+      "name": "Roof survey",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite, 2022. Last returns on TL4560 put the entrance wings at about 2.9 m and the gable at 6.7 m. The eastern classrooms rise from 3.4 to 5.7 m behind the veranda."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Castle_School,_Cambridge.jpg",
+      "date": "2021-10-31",
+      "description": "Smb1001, CC BY-SA 4.0. The Courtney Way approach shows the blue board, green gate and clipped hedge, low pale brick walls, white casements and green gable."
+    },
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/2006/P62014182e.html",
+      "date": "2006-06-20",
+      "description": "Cambridge 2000, P62014182e. The curved teaching range has timber posts, a rising tiled canopy, round relief and pale end wall. The low fence follows the walk."
+    }
+  ],
+  "issues": [
+    "The drive and pedestrian gap stay clear. Gate positions, planting, the small roof returns and doors away from the photographed elevations are estimates. The school remains closed to public entry."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

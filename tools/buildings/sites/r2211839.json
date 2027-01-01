@@ -1,0 +1,41 @@
+{
+  "frontages": [
+    {
+      "name": "Milton Road Primary School",
+      "address": "Ascham Road, Cambridge CB4 2BD",
+      "source": "https://www.miltonroadschool.org.uk/our-contact-details-visiting-milton-road-school/",
+      "windows": "Single-storey teaching ranges surround an open court. The east wing has lime and blue panels between glazed bays and a deep eave on timber posts."
+    },
+    {
+      "name": "Roof survey",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite, 2022. Last returns on TL4555 and TL4560 give about 3.4 to 5.9 m on the teaching ranges. Opposed high roofs on the north side rise from the 5.2 m valley to about 8.5 m."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Milton_Road_Primary_School,_Cambridge.jpg",
+      "date": "2021-10-31",
+      "description": "Smb1001, CC BY-SA 4.0. Roadside entrance, school board with plum and white motif, post box, crossed wave rails and mature planting."
+    },
+    {
+      "url": "https://www.cambridge2000.com/cambridge2000/html/2006/P53117474.html",
+      "date": "2006-05-31",
+      "description": "Cambridge 2000, P53117474. Early view of the classroom wing with red tile slopes, pale exposed eaves, blue and yellow-green window panels, low metal fence and clerestory."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/Data/Planning/20030709/Agenda/C030429CC%20Milton%20Road%20Primary%20School%2C%20Ascham%20Road.pdf",
+      "date": "2003-07-09",
+      "description": "Cambridge City Council planning report C/03/0429/CC. The proposed courtyard, single-storey wings, higher halls and shallow monopitches inform the interpretation of the measured roofs."
+    }
+  ],
+  "issues": [
+    "The entrance photo shows the gates shut. Leaves fold along the drive in the model to maintain the mapped approach. Planting, colours behind it and internal courtyard elevations are estimates. The school remains closed to public entry."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}
