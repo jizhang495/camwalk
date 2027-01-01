@@ -1,0 +1,57 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Kinsman Way, Block Q",
+      "address": "Kinsman Way, Trumpington, Cambridge CB2 9FX",
+      "source": "https://www.rightmove.co.uk/house-prices/details/92729103-3bab-40e3-93d0-d078aabefdb6",
+      "windows": "The red brick park edge steps up to duplex rooms. Deep bays at the corners have grey guards and full-height glazing. Thin stair lights and larger paired casements face the green between the two public passages."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/d7d77ae2-48c1-4ae3-b6f3-56b02b8483c1",
+      "description": "Rightmove, 41 Kinsman Way. Undated. Brown shuttered doors, a central entrance, paired windows and the raised duplex on the western face. The open ground in front may predate later construction."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/92729103-3bab-40e3-93d0-d078aabefdb6",
+      "description": "Rightmove, 43 Kinsman Way. Undated. Stacked corner loggias, low rails, a line of clipped hedges and paths from the inner lawn. The walkway entrances are dark in this view."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/fae443d4-c004-4209-aecb-6f224fae8a7c",
+      "description": "Rightmove, 47 Kinsman Way. Undated wider view of the stepped roofs and the three raised sections across the rear green."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s33855/Trumpington%20Meadows.pdf#page=18",
+      "date": "2016-04-20",
+      "description": "Joint Development Control Committee, S/0107/16/RM, sections 8.21–8.27. The cranked Block Q terminates Railway Green. It has three storeys with some duplex homes on a fourth floor."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite TL4050, last return less terrain. Three higher areas sit over lower roofs around 9 m high. The survey grid and mapped corners differ slightly."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/1249378415",
+      "description": "OpenStreetMap contributors, ODbL. The eastern footway through the block is a building passage, linking w840176558 and w1249378416."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/1249378418",
+      "description": "OpenStreetMap contributors, ODbL. The western passage links w840176559 and w1249378417. Both footways carry the tunnel=building_passage tag."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Edge_of_Cambridge_c.2023_-_geograph.org.uk_-_7675921.jpg",
+      "date": "2023-10-07",
+      "description": "Mr Ignavy, Geograph 7675921, CC BY-SA 2.0. From the compacted path past the long grass. The stepped garage terraces between the Forester Road houses sit well behind the three-storey fronts. Above them, the rails align with the side doors. Both apartment blocks rise behind the houses."
+    }
+  ],
+  "issues": [
+    "The two-storey shell had an unbroken wall across the paths, industrial windows and a low hipped roof. The western and green-facing photographs establish the red brick, stacked corner balconies and raised duplex rooms. The eastern return and exact roof profile are estimated.",
+    "Both public passages follow the original footways between the green and Kinsman Way. Width, soffit height, lighting and side entrances are estimates. The glazing suggests communal halls behind locked doors. Homes and stores remain closed.",
+    "The low western rail and clipped beds are placed from the garden photograph. The route along the grass and both approaches stay open."
+  ]
+}

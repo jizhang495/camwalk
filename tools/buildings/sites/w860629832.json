@@ -1,0 +1,49 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Britannia Walk, western apartments",
+      "address": "14–20 Britannia Walk, Trumpington, Cambridge CB2 9GG",
+      "source": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/WdL0Vu0nhU-7h4z9aP7BdA.pdf#page=1",
+      "windows": "Wide loggias beside two paired lights overlook the green. The ochre side has a grey service door at the foot of the balcony and a blind ground floor. Tall narrow lights turn the corner. Dark guards and pale stone courses continue onto the western wing."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/WdL0Vu0nhU-7h4z9aP7BdA.pdf#page=1",
+      "description": "Cheffins, Britannia Walk brochure, cover. Exposure date unknown. The two brick colours meet at the entrance recess. Note the red planters, dark vertical bars, planting beds, staked street tree and the seat at the far end."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e0ec7a01-44ec-4ae8-b154-2859f7fa5358",
+      "description": "Rightmove, 18 Britannia Walk. Undated low-angle view of the entrance between the wings, dark double doors on the left, two tall upper casements and the paired galleries."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/5feec2ed-81a0-4482-8289-399ae469dda0",
+      "description": "Rightmove, 15 Britannia Walk. Undated meadow-side elevation. Three dark bays on the left, a short stepped return and an ochre gallery nearest the bollards."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite TL4050, last return less terrain. The three-storey building is close to 9.1 m high."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Half_finished_path_-_Trumpington_Meadows_-_geograph.org.uk_-_7675920.jpg",
+      "date": "2023-10-07",
+      "description": "Mr Ignavy, Geograph 7675920, CC BY-SA 2.0. The five flat parapets along Avocet Road interrupt the long view towards Britannia Walk. The unfinished park path has a strip of shorter grass and taller stems along its edges."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Edge_of_Cambridge_c.2023_-_geograph.org.uk_-_7675771.jpg",
+      "date": "2023-10-07",
+      "description": "Mr Ignavy, Geograph 7675771, CC BY-SA 2.0. From Hornet Road. Two cars stand clear of the grey paved strip. Black lanterns with curved arms, a low street plate, pale borders and small shrubs lead past five narrow fronts to the bollards at Britannia Walk."
+    }
+  ],
+  "issues": [
+    "The earlier model had the right flat roof height. It used one dark brick and gridded windows where the photographs show two brick colours, stacked balconies and blank store walls.",
+    "The lobby, service rooms and flats stay closed. The view behind the entrance glass, rear windows, loggia depth and planting are estimates. The addresses follow the mapped range.",
+    "Keep w766622780 and w986230671 open, including the clear line between the timber posts and the entrance to the garage court w995663194. The park bench, bin and young trees are placed from the oblique green view."
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "21 Avocet Road",
+      "address": "21 Avocet Road, Trumpington, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Edge_of_Cambridge_c.2023_-_geograph.org.uk_-_7675771.jpg",
+      "windows": "A wide casement to the right of the slender light, two stacked stone sills and a long blank flank facing the Hornet Road corner. The entrance is below the wide light."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Edge_of_Cambridge_c.2023_-_geograph.org.uk_-_7675771.jpg",
+      "date": "2023-10-07",
+      "description": "Mr Ignavy, Geograph 7675771, CC BY-SA 2.0. From Hornet Road. Two cars stand clear of the grey paved strip. Black lanterns with curved arms, a low street plate, pale borders and small shrubs lead past five narrow fronts to the bollards at Britannia Walk."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Edge_of_Cambridge_c.2023_-_geograph.org.uk_-_7675921.jpg",
+      "date": "2023-10-07",
+      "description": "Mr Ignavy, Geograph 7675921, CC BY-SA 2.0. From the compacted path past the long grass. The stepped garage terraces between the Forester Road houses sit well behind the three-storey fronts. Above them, the rails align with the side doors. Both apartment blocks rise behind the houses."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Half_finished_path_-_Trumpington_Meadows_-_geograph.org.uk_-_7675920.jpg",
+      "date": "2023-10-07",
+      "description": "Mr Ignavy, Geograph 7675920, CC BY-SA 2.0. The five flat parapets along Avocet Road interrupt the long view towards Britannia Walk. The unfinished park path has a strip of shorter grass and taller stems along its edges."
+    }
+  ],
+  "issues": [
+    "The earlier meadow view showed one storey under a hipped roof. The photograph shows a much taller house with a flat parapet, pale lintels and lower garaging.",
+    "The height survey lacks a useful return here. The approximately 9 m parapet, rear openings and lower links follow the proportions in the 2023 views. The lower link to the next house is an estimate between the mapped footprints.",
+    "The private houses and garages remain closed. Keep the turning head, driveways, path w766622780 and country park approaches open. The blinds, planting and parked cars represent the photographed street."
+  ]
+}
