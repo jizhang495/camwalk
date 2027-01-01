@@ -89,6 +89,28 @@ function gate(k: Kit, base: number, w: number, front: boolean) {
   }
 }
 
+// Each merlon stands on the continuous brick course below. The shallow
+// oversailing coping reads from the garden and from above the walk.
+function merlon(k: Kit, x: number, pitch: number) {
+  const a = pitch * 0.14,
+    b = pitch * 0.149
+  quad(k, x - a, x + a, 3.47, 3.803, 0.118, diaper)
+  quad(k, x - b, x + b, 3.803, 3.879, 0.118, terra)
+  k.at(x, 0, -0.192, Math.PI, () => quad(k, -a, a, 3.47, 3.879, 0, diaper))
+  for (const s of [-1, 1])
+    k.at(x + s * a, 0, -0.037, (s * Math.PI) / 2, () => quad(k, -0.155, 0.155, 3.47, 3.879, 0, diaper))
+  sheet(
+    k,
+    [
+      [x - b, 3.879, 0.118],
+      [x + b, 3.879, 0.118],
+      [x + b, 3.879, -0.192],
+      [x - b, 3.879, -0.192],
+    ],
+    terra
+  )
+}
+
 export function cloister(k: Kit, site: Feature) {
   const height = 3.48
   walls(k, site, height, ({ w }, base, i) => {
@@ -117,11 +139,7 @@ export function cloister(k: Kit, site: Feature) {
       pierced(k, [l, r], [base, height], openings, diaper)
       k.box((r + l) / 2, 3.16, 0.031, r - l, 0.222, 0.205, terra)
       k.box((r + l) / 2, 3.47, 0.012, r - l, 0.137, 0.247, oxblood)
-      for (let j = 0; j < n * 2; j++) {
-        const x = l + ((j + 0.5) * pitch) / 2
-        k.box(x, 3.65, -0.037, pitch * 0.281, 0.367, 0.31, diaper)
-        k.box(x, 3.84, -0.039, pitch * 0.298, 0.077, 0.351, terra)
-      }
+      for (let j = 0; j < n * 2; j++) merlon(k, l + ((j + 0.5) * pitch) / 2, pitch)
     }
   })
   level(k, site.points, height, 'metal:#686663')

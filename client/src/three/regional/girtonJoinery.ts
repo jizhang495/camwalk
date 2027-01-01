@@ -1,6 +1,7 @@
 import { collegeGlazing } from '../blocks/collegeGlazing'
 import type { Kit } from '../kit'
-import { sheet } from './placeParts'
+import { windowGlass } from '../wallPanel'
+import { sheet, type P3 } from './placeParts'
 import { hole, pierced, quad, type Hole } from './wychfieldParts'
 
 // Waterhouse's red brick, dark patterned panels and moulded terracotta.
@@ -25,27 +26,41 @@ export function pointed(
   z = 0.055,
   spandrel: string | false = finish
 ) {
-  const n = w > 1.6 ? 5 : 3
+  // Below the large gateways the moulding is a continuous chamfer.
+  // Its outside edge beds into the spandrel. Only the larger arches
+  // stand clear enough to see the full depth of each voussoir.
+  const large = w > 3 || (!spandrel && w > 0.35)
+  const n = large ? (w > 1.6 ? 5 : 3) : w > 1.6 ? 3 : 2
   for (const s of [-1, 1]) {
+    const edge = (t: number, d: number): P3 => [
+      x + s * (w / 2 + d) * (1 - t * t),
+      spring + (rise + d) * t * (1.23 - 0.23 * t),
+      z - d + 0.007,
+    ]
     let u = x + (s * w) / 2,
       y = spring
     for (let j = 1; j <= n; j++) {
       const t = j / n,
         v = x + ((s * w) / 2) * (1 - t * t),
         Y = spring + rise * t * (1.23 - 0.23 * t)
-      const a = Math.atan2(Y - y, v - u)
-      k.box(
-        (u + v) / 2,
-        (Y + y) / 2,
-        z,
-        Math.hypot(v - u, Y - y) + line * 0.32,
-        line,
-        line * 1.47,
-        finish,
-        0,
-        0,
-        a
-      )
+      if (large) {
+        k.box(
+          (u + v) / 2,
+          (Y + y) / 2,
+          z,
+          Math.hypot(v - u, Y - y) + line * 0.32,
+          line,
+          line * 1.47,
+          finish,
+          0,
+          0,
+          Math.atan2(Y - y, v - u)
+        )
+      } else {
+        const [a, b] = s < 0 ? [(j - 1) / n, t] : [t, (j - 1) / n]
+        const h = line / 2
+        sheet(k, [edge(a, -h), edge(b, -h), edge(b, h), edge(a, h)], finish)
+      }
       if (spandrel) {
         const [l, r, low, high] = s > 0 ? [v, u, Y, y] : [u, v, y, Y]
         sheet(
@@ -181,19 +196,37 @@ export function tracery(k: Kit, g: Hole, count: number, rise: number, seed: numb
       axis = Math.abs((2 * (i + 0.5)) / count - 1)
     const top = Y - rise * (0.36 + axis * axis * 0.78),
       h = top - y
-    collegeGlazing(k, x, (y + top) / 2, z + 0.023, step - 0.083, h, {
-      style: 'leaded',
-      seed: seed + i,
-      cols: 2,
-      rows: Math.max(3, Math.round(h / 0.82)),
-      skyRows: 0,
-    })
+    if (h < 2.5) {
+      // Each low light in the long cloister reflects one room through
+      // its six panes. The chapel lights above retain individual tints.
+      const a = step / 2 - 0.042
+      windowGlass(k, x, (y + top) / 2, z + 0.023, 2 * a, h, seed + i, true)
+      quad(k, x - 0.008, x + 0.008, y, top, z + 0.031, '#817e77')
+      for (const v of [y + h / 3, y + (2 * h) / 3])
+        quad(k, x - a, x + a, v - 0.008, v + 0.008, z + 0.035, '#928d83')
+    } else {
+      collegeGlazing(k, x, (y + top) / 2, z + 0.023, step - 0.083, h, {
+        style: 'leaded',
+        seed: seed + i,
+        cols: 2,
+        rows: Math.max(3, Math.round(h / 0.82)),
+        skyRows: 0,
+      })
+    }
     k.at(0, 0, z + 0.074, 0, () => pointed(k, x, top - step * 0.43, step - 0.107, step * 0.43, terra, 0.072))
     if (h > 2.5) k.box(x, y + h * 0.53, z + 0.077, step, 0.087, 0.12, terra)
   }
   for (let i = 0; i <= count; i++) {
     const top = Y - rise * (1 - Math.sqrt(1 - Math.abs((2 * i) / count - 1)))
-    k.box(l + step * i, (y + top) / 2, z / 2, 0.118, top - y, -z + 0.133, terra)
+    const x = l + step * i
+    // The rear is buried in glass, the ends in the head and sill.
+    quad(k, x - 0.059, x + 0.059, y, top, 0.0665, terra)
+    for (const s of [-1, 1]) {
+      const back = (i === 0 && s === -1) || (i === count && s === 1) ? 0 : z
+      k.at(x + s * 0.059, 0, 0, (s * Math.PI) / 2, () =>
+        quad(k, s < 0 ? back : -0.0665, s < 0 ? 0.0665 : -back, y, top, 0, terra)
+      )
+    }
   }
   pointed(k, (l + r) / 2, Y - rise, w, rise, terra, Math.min(0.165, w / 22), 0.055, wall)
   k.box((l + r) / 2, y - 0.08, -0.017, w + 0.32, 0.156, 0.39, terra)
