@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/1096cd83-dc95-4638-afc9-cff61ee2224d",
+      "description": "5 Sweetpea Way via Rightmove. Undated photograph. Local reference for buff brick, low front beds, shallow canopies and casement heads."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262596753",
+      "description": "Mapped footprint of w262596753. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 17 Sweetpea Way. A narrow, deep end house where the roof rises above the bend. In the survey its ridge runs across the street frontage. The front has a slate slope, a rooflight and dark frames.",
+    "The photo gives street context only. Ridge height is approximate towards the back and positions of the rooflight, stack and door are inferred. No public route into the house."
+  ]
+}

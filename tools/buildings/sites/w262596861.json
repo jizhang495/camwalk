@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/1096cd83-dc95-4638-afc9-cff61ee2224d",
+      "description": "5 Sweetpea Way via Rightmove. Undated photograph. Local reference for buff brick, low front beds, shallow canopies and casement heads."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262596861",
+      "description": "Mapped footprint of w262596861. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262596779",
+      "description": "Mapped side court with block paving between nos. 7 and 9."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 9 Sweetpea Way. Across the side drive, the low slate roof continues along the street towards no. 11. Keep the shallow paired lights, glass and metal canopy and raised beds used farther along the same pavement.",
+    "No. 7 is only partly visible in the reference. This next front is outside the crop. Surveyed proportions with neighbouring colour and trim estimates. The house remains closed."
+  ]
+}

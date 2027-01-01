@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/93ab461f-8fa3-438c-a1d7-4035da577ce2",
+      "description": "29 Sweetpea Way via Rightmove. Undated street view. Pale lower storeys, buff brick, dark slate, planted edges and paving near the busway."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/8dfe1b30-5410-4c75-aed2-6d085dd2c1f5",
+      "description": "70 Sweetpea Way, Cambridge via Rightmove. Photograph undated. Overhanging penthouse and paved verge."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262596718",
+      "description": "Mapped footprint of w262596718. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 25 Sweetpea Way. Turn the tall end along the front facing the busway. The long ridge lies perpendicular to no. 23 and reaches about eleven metres in the surface survey. The pale lower band and contrasting stone heads carry on the treatment by no. 29.",
+    "Most of the corner lies behind the tall flats in the view from the busway. The roof profile is surveyed. Colours, the exact openings and the setback are estimates. The house remains private."
+  ]
+}

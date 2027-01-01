@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e81660bb-edae-4dce-97d2-109446a40b72",
+      "description": "Hockeys via Rightmove. Undated aerial of the flats, with the two bends in the red brick terrace and the garage courts visible behind."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/8c8ded29-5c78-42c9-9cbc-bc86f1d68e93",
+      "description": "36 Sweetpea Way, Cambridge via Rightmove. Photograph undated. Red brick bridge over the shared drive."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262427080",
+      "description": "Mapped footprint of w262427080. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. Twin garage opposite the shared drive at 36 Sweetpea Way. The low roof behind the flats runs across the short face of this pair of bays. The clear approach is on the asphalt side of the nearby covered drive.",
+    "The aerial gives only the roof position. The two doors and pale brick are estimated from the footprint and the adjacent court. Keep both garages closed."
+  ]
+}

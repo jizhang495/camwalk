@@ -1,0 +1,38 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e81660bb-edae-4dce-97d2-109446a40b72",
+      "description": "Hockeys via Rightmove. Undated aerial of the flats, with the two bends in the red brick terrace and the garage courts visible behind."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/8c8ded29-5c78-42c9-9cbc-bc86f1d68e93",
+      "description": "36 Sweetpea Way, Cambridge via Rightmove. Photograph undated. Red brick bridge over the shared drive."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262596857",
+      "description": "Mapped footprint of w262596857. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/1240989696",
+      "description": "Service road under the house."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/1240989697",
+      "description": "Link between the covered drive and Sweetpea Way."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262596859",
+      "description": "Service court beyond the covered drive."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 12 Sweetpea Way. Two clay slopes meet over the narrow turn. A dark band below the red upper rooms lines up with the mapped drive, which passes between brick reveals below the second wing. The upper lights stop short of the opening.",
+    "The aerial shows only the tops of the lower openings. Estimate the 2.41 m clearance and shape of the reveals using the OSM centreline and the visible example across the court at no. 36. The doors remain private."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e81660bb-edae-4dce-97d2-109446a40b72",
+      "description": "Hockeys via Rightmove. Undated aerial of the flats, with the two bends in the red brick terrace and the garage courts visible behind."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262596854",
+      "description": "Mapped footprint of w262596854. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 10 Sweetpea Way. The red brick gable rises above no. 12. The survey records an 11.3 m ridge and the photograph shows small raised bays above the eaves, a dark clay roof with narrow pale trim, paired upper lights and a planted edge beside parked cars.",
+    "The exact glass sizes and the position of the private entrance are approximate. The rear is inferred."
+  ]
+}

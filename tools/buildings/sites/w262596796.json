@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/1096cd83-dc95-4638-afc9-cff61ee2224d",
+      "description": "5 Sweetpea Way via Rightmove. Undated photograph. Local reference for buff brick, low front beds, shallow canopies and casement heads."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/6472f28b-2670-40b2-a750-5d7528b5d610",
+      "description": "49 Sweetpea Way, Cambridge via Rightmove. Photograph undated. Light bay and top-floor render at the eastern end."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262596796",
+      "description": "Mapped footprint of w262596796. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 1 Sweetpea Way. At the northward turn, the taller end faces Aster Way. A lower roof steps down towards no. 3. The side wing repeats the red brick seen beside the pale gable at no. 3.",
+    "The upper return is partly concealed across the row. Level changes and ridge bearings come from the survey. Exact material boundaries, window count and entrance position are inferred. Private house."
+  ]
+}

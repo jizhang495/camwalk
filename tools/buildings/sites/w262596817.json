@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/2673e263-60e2-4c12-a3d0-dddfeda2517d",
+      "description": "2 Aster Way, Cambridge via Rightmove. Photograph undated. Pale brick at the bend."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/622373ce-f903-4e59-b813-e356934be7bb",
+      "description": "haart Cambridge, 3 Aster Way via Rightmove. Photograph undated. Covered drive between nos. 1 and 3."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262596817",
+      "description": "Mapped footprint of w262596817. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. Residential wing between 5 and 7 Aster Way. This narrower frontage is set back between the other two. Its roof rises well above the lower corner in the surface survey. Retain the break at the edge of no. 7 and carry a dormer on the street slope.",
+    "No independent street number is assumed. The attached wing, canopy and door use local details as estimates. No through-road is mapped beneath the wing."
+  ]
+}
