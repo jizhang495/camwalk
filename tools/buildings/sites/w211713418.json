@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Highfield House",
+      "address": "31 High Street, Fen Ditton, Cambridge CB5 8ST",
+      "source": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=9",
+      "windows": "The 2006 account describes gault brick, pale stone dressings and vertical sashes beneath a tall hipped slate roof."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=9",
+      "description": "Paragraph 7.10 places Highfield House, No. 31, behind a late twentieth-century bungalow. It describes a Victorian house in gault brick with stone dressings, vertical sash windows and a hipped slate roof."
+    },
+    {
+      "url": "https://environment.data.gov.uk/survey",
+      "description": "The Environment Agency 1 m terrain model and two surface returns distinguish the roof heights and the larger tree crowns. Rounded survey cells do not resolve the joinery."
+    },
+    {
+      "url": "https://publicnoticeportal.uk/notice/planning/6a2ac2a716e9df2fafb92ae7",
+      "description": "Notice 26/02068/S73 concerns changes to a proposed outbuilding in the plot at No. 31. The notice also describes the earlier garage proposal. It does not establish the current appearance of the garden buildings."
+    }
+  ],
+  "issues": [
+    "The tall generic block on the street hid Highfield House. The lower bungalow now lets its hipped roof and chimney show over the trees.",
+    "The street view is mostly over intervening roofs. The sash spacing and rear range are estimates. Recent proposals for the grounds are not treated as completed work.",
+    "The house remains private."
+  ]
+}

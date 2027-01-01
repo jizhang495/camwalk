@@ -1,0 +1,46 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "29 High Street",
+      "address": "29 High Street, Fen Ditton, Cambridge CB5 8ST",
+      "source": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=8&zoom=215,293,546",
+      "windows": "The low cream brick bungalow stands behind a white gabled outbuilding. The latter has a large dark boarded door, a smaller shutter above it and a louvred turret."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=8&zoom=215,293,546",
+      "description": "The photograph on page 6 of the appraisal shows a white gable above a dark door, an upper shutter and a louvred turret. The one-storey house lies farther back. The caption and body text differ about the numbering."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=9",
+      "description": "Paragraph 7.10 places Highfield House, No. 31, behind a late twentieth-century bungalow. It describes a Victorian house in gault brick with stone dressings, vertical sash windows and a hipped slate roof."
+    },
+    {
+      "url": "https://environment.data.gov.uk/survey",
+      "description": "The Environment Agency 1 m terrain model and two surface returns distinguish the roof heights and the larger tree crowns. Rounded survey cells do not resolve the joinery."
+    },
+    {
+      "url": "https://fenditton-pc.gov.uk/agenda-february-2026/",
+      "description": "The parish agenda records proposal 26/0047/TTCA to reduce the crown of a Robinia at the right of No. 29. The proposal gives a position, but no confirmation of the extent of later pruning."
+    },
+    {
+      "url": "https://fenditton-pc.gov.uk/minutes-of-3rd-dec-2024-meeting/",
+      "description": "Item 2024/86 concerns relocating a hornbeam outside No. 29 and replacing it with a mixture of trees. The minutes record approval but no evidence of completion."
+    },
+    {
+      "url": "https://planning-records.uk/cambridge/2026/index.html",
+      "description": "The index marks 26/0047/TTCA granted. This confirms permission to cut back the Robinia. The later extent of the crown remains an estimate."
+    }
+  ],
+  "issues": [
+    "The three-storey block at No. 29 left out the steep gable by the drive. The house now has a low spreading roof, with the white outbuilding, fence and trees in front.",
+    "Both returns distinguish the detached outbuilding from the bungalow. Its exact ownership is uncertain and the 2006 caption and body disagree on numbering. The pole and dark timber gate follow the older photograph. Their present condition and the extent of pruning are uncertain.",
+    "The house remains private."
+  ]
+}

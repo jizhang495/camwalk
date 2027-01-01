@@ -1,0 +1,30 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "27A High Street",
+      "address": "27A High Street, Fen Ditton, Cambridge CB5 8ST",
+      "source": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=9&zoom=215,70,288",
+      "windows": "A high gable rises behind the lower entrance range and the boarded shed."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=9&zoom=215,70,288",
+      "description": "The 2006 appraisal places a large horse chestnut on the verge by the black cart shed and describes No. 27A behind it. Its photograph shows clay pantiles, the rise of the roof behind and a rough drive."
+    },
+    {
+      "url": "https://environment.data.gov.uk/survey",
+      "description": "The Environment Agency 1 m terrain model and two surface returns distinguish the roof heights and the larger tree crowns. Rounded survey cells do not resolve the joinery."
+    }
+  ],
+  "issues": [
+    "The earlier roof did not rise behind the shed in the way the photograph shows. A high gable and lower entrance range now stand above the drive.",
+    "The cart shed screens the lower walls from the pavement. The positions and finishes of the smaller windows are estimates.",
+    "The house remains private."
+  ]
+}
