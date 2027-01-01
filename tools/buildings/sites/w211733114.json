@@ -1,0 +1,60 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "1 Horningsea Road",
+      "address": "1 Horningsea Road, Fen Ditton, Cambridge CB5 8SZ",
+      "source": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=23",
+      "windows": "A plain rendered gable overlooks the green. The replacement windows and dark door face Horningsea Road. A tall gault stack rises through the slate roof."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=23",
+      "description": "The view of Nos. 1 and 3 in the 2006 appraisal faces the west side of Horningsea Road. Paragraph 7.79 distinguishes the rendered nineteenth-century house at the pavement from the modern detached house set back to its right."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7348570",
+      "photographer": "Geographer",
+      "date": "2022-08-25",
+      "description": "The western approach to the marker on the green. The edge of the rendered gable, downpipe, cabinet and low brick wall are visible on the left. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://environment.data.gov.uk/survey",
+      "description": "The Environment Agency 1 m terrain model and two surface returns distinguish the roof heights and the larger tree crowns. Rounded survey cells do not resolve the joinery."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7346694",
+      "photographer": "Geographer",
+      "date": "2022-08-25",
+      "description": "A closer view of the carving and the iron curls on the western side of the village sign. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/673598",
+      "photographer": "Keith Edkins",
+      "date": "2008-01-30",
+      "description": "The eastern side of the village sign carries a boat beneath the church. The newer photograph from across the grass shows a different cap on the plinth. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://villagesignscambridge.blogspot.com/2021/02/",
+      "description": "The Fen Ditton entry for 20 February 2021 shows the western church, a plough and a basket. It also shows a timber building and a rowing eight on the eastern side."
+    },
+    {
+      "url": "https://fenditton-pc.gov.uk/agenda-december-2025/",
+      "description": "The December 2025 parish agenda records an expense for a repair to the village sign. It does not describe a change to the design."
+    },
+    {
+      "url": "https://www.greatercambridge.org.uk/greenways-end-of-year-update-2026",
+      "description": "The December 2026 update records that the Horningsea Greenway opened in June 2025. The older pictures establish the relationship of the marker and the end wall to the path, whose mapped width is retained."
+    }
+  ],
+  "issues": [
+    "The earlier house had dark brick, a broad hip and windows on the gable. A rendered end now looks over the path to the village marker, previously absent on the grass.",
+    "The openings on the garden side are estimates. The nearby village marker is a simplified carving and its recent repairs are uncertain.",
+    "The house remains private."
+  ]
+}
