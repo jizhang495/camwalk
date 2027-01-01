@@ -713,6 +713,7 @@
     "type": "Feature",
     "id": "B116",
     "properties": {
+      "photoViews": ["geograph-5108078#streets-qc-north/arq-verge","geograph-5527971#streets-qc-north/arq-gable"],
       "name": "Arbury Road · Somerset Close",
       "category": "residential",
       "buildings": {
@@ -1333,6 +1334,7 @@
     "type": "Feature",
     "id": "B147",
     "properties": {
+      "photoViews": ["geograph-5223118#streets-qc-north/hsq-roseford"],
       "name": "Roseford Road · Molewood Close",
       "category": "residential",
       "buildings": {
@@ -2318,6 +2320,7 @@
     "type": "Feature",
     "id": "B180",
     "properties": {
+      "photoViews": ["geograph-2524722#streets-qc-north/hsq-tudor","geograph-7188249#streets-qc-north/hsq-aingers","geograph-7188249#streets-qc-north/hsq-aingers-4x"],
       "name": "Hurrell Road · Borrowdale",
       "category": "residential",
       "buildings": {
@@ -3362,7 +3365,7 @@
     "type": "Feature",
     "id": "B233",
     "properties": {
-      "photoViews": ["commons-151249256#streets-aj/gilbertwest","commons-151249256#streets-aj/gilbertwest-4x","geograph-52415#streets-s/carltonterrace","geograph-52415#streets-s/carltonterrace-4x","ref-04e4e052e03647ac#streets-ar/gilbert142front","ref-0e3459fcea01418a#streets-aj/colwynclose","ref-0e3459fcea01418a#streets-aj/colwynclose-4x","ref-1c4c0edd9c4534ad#streets-ar/gilbert136","ref-9a343ba41b1438d9#streets-ar/gilbert134front","ref-bf73c5d89c761a2a#streets-s/carlton","ref-bf73c5d89c761a2a#streets-s/carlton-4x"],
+      "photoViews": ["commons-151249256#streets-aj/gilbertwest","commons-151249256#streets-aj/gilbertwest-4x","geograph-5223124#streets-qc-north/hsq-gilbert","geograph-52415#streets-s/carltonterrace","geograph-52415#streets-s/carltonterrace-4x","geograph-5936239#streets-qc-north/hsq-green","ref-04e4e052e03647ac#streets-ar/gilbert142front","ref-0e3459fcea01418a#streets-aj/colwynclose","ref-0e3459fcea01418a#streets-aj/colwynclose-4x","ref-1c4c0edd9c4534ad#streets-ar/gilbert136","ref-9a343ba41b1438d9#streets-ar/gilbert134front","ref-bf73c5d89c761a2a#streets-s/carlton","ref-bf73c5d89c761a2a#streets-s/carlton-4x"],
       "name": "Gilbert Road · Thirleby Close",
       "category": "residential",
       "buildings": {
@@ -6080,7 +6083,7 @@
     "type": "Feature",
     "id": "B400-01",
     "properties": {
-      "photoViews": ["commons-167242463#streets-o/ou03","commons-167242463#streets-o/ou03-4x"],
+      "photoViews": ["commons-167242463#streets-o/ou03","commons-167242463#streets-o/ou03-4x","geograph-6674874#streets-qa-huntingdon/cas-allways","geograph-6674874#streets-qa-huntingdon/cas-allways-4x","ref-70c11573d9bd1b72#streets-qa-huntingdon/cas-newton","ref-70c11573d9bd1b72#streets-qa-huntingdon/cas-newton-3x","ref-8c80a459be4a53ea#streets-qa-huntingdon/cas-tees"],
       "name": "Castle Park",
       "category": "office",
       "description": "Shire Hall, offices and associated buildings around Castle Park.",
@@ -6456,6 +6459,7 @@
     "type": "Feature",
     "id": "G043",
     "properties": {
+      "photoViews": ["commons-124263936#streets-qc-north/arq-st-laurence","geograph-5238338#streets-qc-north/arq-crossing"],
       "name": "St Albans Recreation Ground",
       "category": "green",
       "description": "Parkland and woodland around the separately mapped St Albans football pitch.",

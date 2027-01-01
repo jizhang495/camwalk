@@ -1,0 +1,51 @@
+{
+  "id": "geograph-5151517",
+  "url": "https://www.geograph.org.uk/photo/5151517",
+  "aliases": [
+    "https://s0.geograph.org.uk/geophotos/05/15/15/5151517_5dcce2e3.jpg"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2016-06-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "1e2ce8b21fc6e20e23839a07f8693a436cd7156329f8149012c29111e2b61c98",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-qc-north/gtr-exchange": {
+      "name": "Girton Telephone Exchange opposite Thornton Road",
+      "targets": [
+        "w171764951"
+      ],
+      "cameraBlock": "B212",
+      "fit": "estimated",
+      "note": "Fit the porch and brick gable from the Huntingdon Road verge opposite Thornton Road. Camera and lens estimated from the wing, gable and apron. Source credit N Chadwick · Geograph · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1857.7254,-2240.7177],
+        "view": [-1862.1319485058432,-2230.6388940059524],
+        "heading": 203.6154,
+        "pitch": 0.06231,
+        "vfov": 54.2082,
+        "zoom": 1.499223856466676,
+        "viewSize": [1280,852],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 18.584518289577964
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3aa597fe7bea58340c95b6c063db39a36748a7ca4a5dfa2973f95e547f32f638",
+          "elevation": 16.964518289577963,
+          "absoluteEye": 18.584518289577964
+        },
+        {
+          "version": "after",
+          "sha256": "e36dac1e8e4fda3fbb292863387e799e068c73b741a9a82521c9d8c5ca04ac04",
+          "elevation": 16.964518289577963,
+          "absoluteEye": 18.584518289577964
+        }
+      ]
+    }
+  }
+}

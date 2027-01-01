@@ -15,5 +15,10 @@
   ],
   "issues": [
     "The stair depth, garden boundary and projections are estimates from the two street views. The rear entrance and the shorter sides remain approximate."
+  ],
+  "photoViews": [
+    "geograph-6674874#streets-qa-huntingdon/cas-allways",
+    "geograph-6674874#streets-qa-huntingdon/cas-allways-4x",
+    "ref-8c80a459be4a53ea#streets-qa-huntingdon/cas-tees"
   ]
 }

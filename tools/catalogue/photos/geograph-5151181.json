@@ -1,0 +1,85 @@
+{
+  "id": "geograph-5151181",
+  "url": "https://www.geograph.org.uk/photo/5151181",
+  "photographer": "N Chadwick",
+  "date": "2016-06-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "eacaf0a58bf1f85bc05b8ad86a8e9221c7e80addbecc7545f3b16458129c4c8d",
+  "download": "https://s0.geograph.org.uk/geophotos/05/15/11/5151181_000e64a4.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-qa-huntingdon/fzh-lodge": {
+      "name": "Lodge Cottage, Wychfield, from across Huntingdon Road",
+      "targets": [
+        "w103374553"
+      ],
+      "cameraBlock": "B312",
+      "fit": "estimated",
+      "note": "Looking south-west from the opposite pavement. Fit the hipped roof, two arches, low side wing and railings. Trinity Hall’s 2025 visitor plan marks Lodge Cottage as no. 11. EA 1 m last-return heights corroborate both roof levels. Source credit N Chadwick · House, Huntingdon Rd · Geograph 5151181 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-844.56003,-1443.35686],
+        "view": [-852.0451463396054,-1435.2962748238126],
+        "heading": 222.88,
+        "pitch": 0.069,
+        "vfov": 24.76,
+        "zoom": 3.4958212490649094,
+        "viewSize": [1152,767],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 14.506019488717918
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4ced620257d267a4ba9cfd9eb66105f0aa77095a50edf44429034232792e7679",
+          "elevation": 12.886019488717917,
+          "absoluteEye": 14.506019488717918
+        },
+        {
+          "version": "after",
+          "sha256": "cf65b8e4e0bd6cc20b6818d6cf2b58deb59b930bec3dbebafc693ebde5076993",
+          "elevation": 12.886019488717917,
+          "absoluteEye": 14.506019488717918
+        }
+      ]
+    },
+    "streets-qa-huntingdon/fzh-lodge-4x": {
+      "name": "Lodge Cottage at Wychfield · tile hanging and window arch · 4×",
+      "targets": [
+        "w103374553"
+      ],
+      "role": "support",
+      "cameraBlock": "B312",
+      "status": "Zoom control",
+      "note": "4× control from the same pavement, at the eaves and right-hand window. The source is a full view. Source credit N Chadwick · House, Huntingdon Rd · Geograph 5151181 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-844.56003,-1443.35686],
+        "view": [-852.5996813863197,-1435.8492634747167],
+        "heading": 226.96,
+        "pitch": 0.062,
+        "vfov": 6.28186,
+        "zoom": 13.98329428053409,
+        "viewSize": [1152,767],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 14.506019488717918
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8836d7d0a04289be4fef62d5fda68d67f93f46398d75c44c695ecaa099397a23",
+          "elevation": 12.886019488717917,
+          "absoluteEye": 14.506019488717918
+        },
+        {
+          "version": "after",
+          "sha256": "12f74cc9abc9c5fe23ded763b70f254225f793c82d3f3771cc4bc8b0bb1c7c37",
+          "elevation": 12.886019488717917,
+          "absoluteEye": 14.506019488717918
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "id": "geograph-5352930",
+  "url": "https://www.geograph.org.uk/photo/5352930",
+  "photographer": "N Chadwick",
+  "date": "2017-01-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "b585e5d7a328a2a9d71a843693f705fad59add4d3429e8a2ad9931d8eb20d883",
+  "download": "https://s0.geograph.org.uk/geophotos/05/35/29/5352930_4e624e40.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-qb-madingley/pnr-london": {
+      "name": "A1303 approaching the M11 southbound slip road",
+      "targets": [
+        "w971237390",
+        "w444184543",
+        "w4162060",
+        "w53600492"
+      ],
+      "context": [
+        "w4162061",
+        "w34158496",
+        "w1033357150"
+      ],
+      "cameraBlock": "B427-U1",
+      "fit": "estimated",
+      "note": "West from an elevated vehicle towards the left turn onto the M11. Estimate eye height and focal length from the blue London flag, arrows, and the kerbs. Ignore temporary cones and transient traffic. The 2017 image is a winter view. Retain mapped drive access and current cycle routes. Source credit N Chadwick · Geograph 5352930 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2598.56,-1120.46],
+        "view": [-2609.2917234784495,-1122.8745623168786],
+        "heading": 282.68,
+        "pitch": -0.113,
+        "vfov": 35.89,
+        "zoom": 2.369326073853501,
+        "viewSize": [1280,852],
+        "eyeHeight": 3.6889042973518364,
+        "eyeY": 19.05
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8ae7ad522869fb521a8de1076cefd18419b711eb915c2c80f9c31a0607be8120",
+          "elevation": 15.361095702648164,
+          "absoluteEye": 19.05
+        },
+        {
+          "version": "after",
+          "sha256": "b479e51ce9bb34a196a3fa7c4fd8fcec70318d3464d7fa9707c78e6d1dd9cd3c",
+          "elevation": 15.361095702648164,
+          "absoluteEye": 19.05
+        }
+      ]
+    },
+    "streets-qb-madingley/pnr-slip": {
+      "name": "A1303 approaching the M11 southbound slip road",
+      "targets": [
+        "w971237390",
+        "w444184543",
+        "w4162060",
+        "w53600492"
+      ],
+      "context": [
+        "w4162061",
+        "w34158496",
+        "w1033357150"
+      ],
+      "cameraBlock": "B427-U1",
+      "fit": "estimated",
+      "note": "West from an elevated vehicle towards the left turn onto the M11. Estimate eye height and focal length from the blue London flag, arrows, and the kerbs. Ignore temporary cones and transient traffic. The 2017 image is a winter view. Retain mapped drive access and current cycle routes. Slightly longer lens from further back. Source credit N Chadwick · Geograph 5352930 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2588.81,-1117.26],
+        "view": [-2599.531085838001,-1119.7213651606805],
+        "heading": 282.93,
+        "pitch": -0.082,
+        "vfov": 27.08,
+        "zoom": 3.186345566830336,
+        "viewSize": [1280,852],
+        "eyeHeight": 3.822603606581687,
+        "eyeY": 18.91
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "881f2d26b028d7f8cff139f00521904d9421f7ddc479d52376b93378b6f8342a",
+          "elevation": 15.087396393418313,
+          "absoluteEye": 18.91
+        },
+        {
+          "version": "after",
+          "sha256": "255ad00c605a7693336eccdc084c1992b7a3cdde5ac88cbfc3adeb757d3a4fe2",
+          "elevation": 15.087396393418313,
+          "absoluteEye": 18.91
+        }
+      ]
+    }
+  }
+}

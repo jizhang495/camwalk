@@ -1,0 +1,57 @@
+{
+  "id": "commons-168885882",
+  "url": "https://commons.wikimedia.org/wiki/File:St_Faith%27s_School_-_geograph.org.uk_-_7856824.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7856824",
+    "https://upload.wikimedia.org/wikipedia/commons/8/8e/St_Faith%27s_School_-_geograph.org.uk_-_7856824.jpg"
+  ],
+  "page": 168885882,
+  "photographer": "N Chadwick",
+  "date": "2023-07-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "fa11e74232f4004e784f399cfbe33f0e5dfbde78f7acafaa8aa5c7198a885402",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-qe-south/trq-school": {
+      "name": "St Faith’s, School House and gate signs from the opposite side",
+      "targets": [
+        "w151769611"
+      ],
+      "context": [
+        "w151769620",
+        "w44848305"
+      ],
+      "cameraBlock": "B750-U3",
+      "fit": "estimated",
+      "note": "Compressed road view of the two gate signs, flanking planting and ironwork. Fit uses the two eaves, the porch and the central gate width. Source credit N Chadwick, St Faith's School (Geograph 7856824), CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [310.611,1606.204],
+        "view": [321.60207660111166,1606.6469843659715],
+        "heading": 92.308,
+        "pitch": 0.0396,
+        "vfov": 17.81,
+        "zoom": 4.89725160786302,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.62,
+        "eyeY": 7.67127086159587
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1f6126ff1715dba010955a62ac6ae392a3b0ea46e95761c4a4661e3330a669e7",
+          "elevation": 6.05127086159587,
+          "absoluteEye": 7.67127086159587
+        },
+        {
+          "version": "after",
+          "sha256": "28cb9e2ac880c0136ec7427b68fbcfe80066029c7961372410ac701168196d76",
+          "elevation": 6.05127086159587,
+          "absoluteEye": 7.67127086159587
+        }
+      ]
+    }
+  }
+}

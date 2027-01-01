@@ -1,0 +1,49 @@
+{
+  "id": "ref-2bff5b99071e7f89",
+  "url": "https://transport-initiatives.com/wp-content/uploads/2023/11/180929ah-huntingdon-road-at-oxford-road-cambridge.jpg",
+  "date": "2018-09-29",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6a48d6351f21329f1a40a278172defa16655bf08428d6ce288d3d0570988fac1",
+  "width": 4288,
+  "height": 2848,
+  "views": {
+    "streets-qa-huntingdon/fzh-across": {
+      "name": "Across Huntingdon Road to the bench at Oxford Road",
+      "targets": [
+        "w1434602140",
+        "w1032682158",
+        "w1032682162",
+        "w1292714668"
+      ],
+      "cameraBlock": "B341",
+      "fit": "estimated",
+      "note": "From the south-west path across the zebra and parallel cycle crossing. Centre on the two refuge posts and opposite bench. The 24 mm equivalent lens and date come from the original EXIF. Road widths are approximate. See https://transport-initiatives.com/huntingdon-road-parallel-cycle-pedestrian-crossing/. Source credit Transport Initiatives · Huntingdon Road Parallel Cycle Pedestrian Crossing · photo byline unspecified.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-942.7587,-1499.827],
+        "view": [-935.9562076510668,-1508.4714258249294],
+        "heading": 38.2,
+        "pitch": -0.127,
+        "vfov": 52.91,
+        "zoom": 1.542051640487091,
+        "viewSize": [1152,765],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 14.594542386591446
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9149aaf0864c42d464e86e50d4b38f4fb1933d4cf58137a3875ef9d7438f5f13",
+          "elevation": 12.974542386591445,
+          "absoluteEye": 14.594542386591446
+        },
+        {
+          "version": "after",
+          "sha256": "f4366cc8d854a621def5d5801b95ecbb60f3a1ea35a7da1c3aa7271902d9e9f6",
+          "elevation": 12.974542386591445,
+          "absoluteEye": 14.594542386591446
+        }
+      ]
+    }
+  }
+}

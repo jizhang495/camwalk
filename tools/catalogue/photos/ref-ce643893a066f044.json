@@ -1,0 +1,51 @@
+{
+  "id": "ref-ce643893a066f044",
+  "url": "https://greatercambridgeplanning.org/media/3q2l5vvm/suburbs-and-approaches-hills-road.pdf#page=24",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "259a66ccc5f304101a2e9f55050dadfe11588cd958f05a87156797f6d41a6b7e",
+  "width": 721,
+  "height": 643,
+  "views": {
+    "streets-qe-south/hlq-alliance": {
+      "name": "Alliance Court from Hills Road at Hills Avenue",
+      "targets": [
+        "w172818213",
+        "w173458693"
+      ],
+      "context": [
+        "w566807933",
+        "w3293397",
+        "w4235907"
+      ],
+      "cameraBlock": "B784-07",
+      "fit": "estimated",
+      "note": "Estimated from the corner of the nearer wing, its recessed window strip, the second block on the right and the Hills Avenue mouth. Survey published in March 2012, photographer and capture date unknown. The shot predates the cycleways. Check grounds and buildings against the later council application, sale details and current mapped footprints. Source credit Cambridge City Council, Cambridge Suburbs and Approaches, Hills Road, p. 20 (lower photograph), March 2012.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1504.33,2292.76],
+        "view": [1514.645445514953,2296.579893169715],
+        "heading": 110.32,
+        "pitch": 0.277,
+        "vfov": 43.02,
+        "zoom": 1.946976457744881,
+        "viewSize": [1154,1029],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 11.89872064292431
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "77960020496da55cf4efb75d85e1353c21c375470483e3bb7178589821c864d8",
+          "elevation": 10.27872064292431,
+          "absoluteEye": 11.89872064292431
+        },
+        {
+          "version": "after",
+          "sha256": "a603339fe2c1ffc804da4c756817ad48f3bd174fd5daf7b020d377b72888e91d",
+          "elevation": 10.27872064292431,
+          "absoluteEye": 11.89872064292431
+        }
+      ]
+    }
+  }
+}

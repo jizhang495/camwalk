@@ -1,0 +1,58 @@
+{
+  "id": "commons-135438641",
+  "url": "https://commons.wikimedia.org/wiki/File:Houses_on_Barton_Road,_Newnham_-_geograph.org.uk_-_5214503.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5214503"
+  ],
+  "page": 135438641,
+  "photographer": "JThomas",
+  "date": "2016-05-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "ef7beb3a6fbfe7593833751bd3498c64ad327bff06f324082e75591452dfbf01",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/6/66/Houses_on_Barton_Road%2C_Newnham_-_geograph.org.uk_-_5214503.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-qe-south/brv-barton": {
+      "name": "Barton House from the cycleway before its conversion",
+      "targets": [
+        "w175227167"
+      ],
+      "role": "support",
+      "context": [
+        "w44960951",
+        "w263621295"
+      ],
+      "cameraBlock": "B630-05",
+      "fit": "estimated",
+      "note": "View from 2016 for the stone bay and rear stacks. The 2025 photograph supersedes the old second-floor window and entrance door. Temporary sale boards and bins are omitted. Source credit JThomas, Geograph 5214503 via Wikimedia Commons, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-845.54,790.14],
+        "view": [-851.1063714053328,799.6276503612798],
+        "heading": 210.4,
+        "pitch": 0.2034,
+        "vfov": 49.896,
+        "zoom": 1.649444743304758,
+        "viewSize": [960,720],
+        "eyeHeight": 1.62,
+        "eyeY": 6.91231182217598
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "be4d4e6f7cbd8fae4b8fd809eeb9bab309fd1f1e4232ae7caaf2fdb7523347ef",
+          "elevation": 5.2923118221759795,
+          "absoluteEye": 6.91231182217598
+        },
+        {
+          "version": "after",
+          "sha256": "131c65aaead68b190b6c26a901d55832f585f4406be43e534f1577324c25562e",
+          "elevation": 5.2923118221759795,
+          "absoluteEye": 6.91231182217598
+        }
+      ]
+    }
+  }
+}

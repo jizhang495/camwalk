@@ -1,0 +1,60 @@
+{
+  "id": "geograph-5339773",
+  "url": "https://www.geograph.org.uk/photo/5339773",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Histon_Rd,_B1049_-_geograph.org.uk_-_5339773.jpg"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2016-10-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "4c1d2dadebe2cf38ddf6053aa488ef284b0be47f338d9194925dfc4308a358fb",
+  "download": "https://s0.geograph.org.uk/geophotos/05/33/97/5339773_bb70d28b.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-qc-north/hsq-brownlow": {
+      "name": "North from the turn for Brownlow Road",
+      "targets": [
+        "w993329362",
+        "w51772501",
+        "w993329358"
+      ],
+      "context": [
+        "w4076156",
+        "w176167844",
+        "w176130532",
+        "w176130534"
+      ],
+      "cameraBlock": "B168",
+      "fit": "estimated",
+      "note": "The verge, hedge and skyline remain useful in this elevated 2016 photograph. The 2021 works added a cycle bypass on the east. Use the later layout for the stops. Estimate the lens from the dropped kerb and distant signals. Source credit N Chadwick · Histon Rd, B1049 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-391.82,-2614.15],
+        "view": [-390.62437284602396,-2625.084828563296],
+        "heading": 6.24,
+        "pitch": -0.11173,
+        "vfov": 21.05,
+        "zoom": 4.130067966793743,
+        "viewSize": [1280,852],
+        "eyeHeight": 3.811355763196662,
+        "eyeY": 11.62
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "874d7434c79e4db841d1ca7e22f88dd0538c347b983602f7d5bd96f2e065c087",
+          "elevation": 7.808644236803337,
+          "absoluteEye": 11.62
+        },
+        {
+          "version": "after",
+          "sha256": "2d437797f4c64fe75e7907038693a41b7263d6027a2e02ff1d5eec8eda2cd385",
+          "elevation": 7.755218288302423,
+          "absoluteEye": 11.62
+        }
+      ]
+    }
+  }
+}

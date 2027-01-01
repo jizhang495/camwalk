@@ -1,0 +1,48 @@
+{
+  "id": "ref-e3b1fc5039b3d6e3",
+  "url": "https://www.bidwells.co.uk/globalassets/reapit/cb3/madingley-road-cambridge_cam250673/picture-no.-45.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "29bd0d970d5f57a6c6abbc86bad1ad87805c4fdf48bddcab1dd72f47358aa3b0",
+  "width": 1600,
+  "height": 1065,
+  "views": {
+    "streets-qb-madingley/chu-villa-garden": {
+      "name": "25 Madingley Road · south elevation with two dormers and the projecting bay",
+      "targets": [
+        "w169842504"
+      ],
+      "context": [
+        "w33721886"
+      ],
+      "cameraBlock": "B440",
+      "fit": "estimated",
+      "note": "From the garden looking north. Line up the eaves, the gable ends and the bay. Depth and eye level estimated from the December 2019 EA survey. Reference photograph undated. https://www.bidwells-residential.co.uk/properties/madingley-road-cambridge2/rps_bid-CAM250673/ Source credit Bidwells Residential · 25 Madingley Road, CAM250673, photograph 45 · reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1014.16,-757.81],
+        "view": [-1011.5723171513583,-768.5013000834718],
+        "heading": 13.606,
+        "pitch": 0.00026,
+        "vfov": 47.95,
+        "zoom": 1.7254704351086279,
+        "viewSize": [1120,746],
+        "eyeHeight": 2.073038385570051,
+        "eyeY": 8.516
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9d86223ffe99a726fa7ccf932e11593d60417ce671b9cb155734949cdbc54bc1",
+          "elevation": 6.442961614429949,
+          "absoluteEye": 8.516
+        },
+        {
+          "version": "after",
+          "sha256": "792ae4ae5c075156f18842fce9ab682f63dd6cfd2fe467eef3f88a5053861b4e",
+          "elevation": 6.442961614429949,
+          "absoluteEye": 8.516
+        }
+      ]
+    }
+  }
+}

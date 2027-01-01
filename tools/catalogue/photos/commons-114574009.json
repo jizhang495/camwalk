@@ -1,0 +1,92 @@
+{
+  "id": "commons-114574009",
+  "url": "https://commons.wikimedia.org/wiki/File:1_Millington_Road,_Cambridge.jpg",
+  "page": 114574009,
+  "photographer": "Smb1001",
+  "date": "2022-01-22",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "36cb95615067ecc6d36a592838ce6fe3e41e7e869cd28f51820189bae723b516",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/e8/1_Millington_Road%2C_Cambridge.jpg",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "streets-qe-south/brq-ramsey": {
+      "name": "Ramsey House from across Millington Road",
+      "targets": [
+        "w174922648"
+      ],
+      "context": [
+        "w3997854"
+      ],
+      "cameraBlock": "B685",
+      "fit": "estimated",
+      "note": "The stepped west front of 1 Millington Road, with curved door hood, picket fence and St Mark’s behind. Fitted the eaves and entrance against the Environment Agency roof position. The camera EXIF plots several metres north-west of the view. Source credit Smb1001, 1 Millington Road, Cambridge, Wikimedia Commons, CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-684.98,834.79],
+        "view": [-673.9805519980928,834.6798017543758],
+        "heading": 89.426,
+        "pitch": 0.17293,
+        "vfov": 52.002,
+        "zoom": 1.5731837831403486,
+        "viewSize": [1080,810],
+        "eyeHeight": 1.62,
+        "eyeY": 6.503274438977242
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "55ed417bb5286f731c1e3446a4301f899efd73b4ec83116e56672a4a97d1ad27",
+          "elevation": 4.883274438977242,
+          "absoluteEye": 6.503274438977242
+        },
+        {
+          "version": "after",
+          "sha256": "0d4f2270f70e9b14d13fb9352f6ebdbc66c6a411b2c9aa2a05090b7e2b3f4edd",
+          "elevation": 4.883274438977242,
+          "absoluteEye": 6.503274438977242
+        }
+      ]
+    },
+    "streets-qe-south/brq-ramsey-4x": {
+      "name": "Ramsey House west doorway and sashes · 4×",
+      "targets": [
+        "w174922648"
+      ],
+      "role": "support",
+      "context": [
+        "w3997854"
+      ],
+      "cameraBlock": "B685",
+      "status": "Zoom control",
+      "note": "Same eye as the west front photograph, close view of the gate, timber hood and Georgian sashes. Source credit Smb1001, 1 Millington Road, Cambridge, Wikimedia Commons, CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-684.98,834.79],
+        "view": [-674.1748402419845,832.728805539557],
+        "heading": 79.2,
+        "pitch": 0.15,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1080,810],
+        "eyeHeight": 1.62,
+        "eyeY": 6.503274438977242
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a01be2d5d7073ac39f455358e48b58b27fdbef1ed4b525d63625e30dd3c1ad14",
+          "elevation": 4.883274438977242,
+          "absoluteEye": 6.503274438977242
+        },
+        {
+          "version": "after",
+          "sha256": "4b576206548abb45bea048bfba41f0e700aa6c554743f1f2d205213af10a68dc",
+          "elevation": 4.883274438977242,
+          "absoluteEye": 6.503274438977242
+        }
+      ]
+    }
+  }
+}

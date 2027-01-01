@@ -1,0 +1,99 @@
+{
+  "id": "commons-139111493",
+  "url": "https://commons.wikimedia.org/wiki/File:House_on_Milton_Road,_Chesterton_-_geograph.org.uk_-_5560763.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5560763"
+  ],
+  "page": 139111493,
+  "photographer": "David Howard",
+  "date": "2017-10-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "bb90ef63d2d570d04332ca70392a3b17236e8e83be053194d19e5fee0dc866f0",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/f/f3/House_on_Milton_Road%2C_Chesterton_-_geograph.org.uk_-_5560763.jpg",
+  "width": 1987,
+  "height": 1491,
+  "views": {
+    "streets-qc-north/mtr-cottage": {
+      "name": "The cottage beside the former Milton Arms",
+      "targets": [
+        "w104927157"
+      ],
+      "context": [
+        "w104927166",
+        "w176781676",
+        "w104927159"
+      ],
+      "cameraBlock": "B239",
+      "fit": "estimated",
+      "note": "View from the pub end opposite 203. Match the long slate ridge, end gable and return against EA TL4560 and the grey guest house. The photographed pub garden and walking and cycling provision have since changed. The original Geograph pin is approximate. Source credit David Howard · House on Milton Road, Chesterton · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1303.386,-2055.95],
+        "view": [1292.7630552236935,-2058.8053536172497],
+        "heading": 285.045,
+        "pitch": 0.04758,
+        "vfov": 58.34,
+        "zoom": 1.3746596323526936,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.62,
+        "eyeY": 7.208434746325008
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "564ca0fbd61b80149d47199339652159d3a70894ffaf53d99c0a776167eeeb61",
+          "elevation": 5.5884347463250075,
+          "absoluteEye": 7.208434746325008
+        },
+        {
+          "version": "after",
+          "sha256": "b2e62c7cbd12e24f691119957d9ed96c8a899edff4e6ab9bf1a4bbc26c0d9785",
+          "elevation": 5.5884347463250075,
+          "absoluteEye": 7.208434746325008
+        }
+      ]
+    },
+    "streets-qc-north/mtr-cottage-4x": {
+      "name": "Milton Road cottage side window and gable",
+      "targets": [
+        "w104927157"
+      ],
+      "role": "support",
+      "context": [
+        "w104927166",
+        "w176781676",
+        "w104927159"
+      ],
+      "cameraBlock": "B239",
+      "status": "Zoom control",
+      "note": "Fourfold control from the same eye for the pub-side gable, near upper window and hedge. Source credit David Howard · House on Milton Road, Chesterton · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1303.386,-2055.95],
+        "view": [1292.7630552236935,-2058.8053536172497],
+        "heading": 285.045,
+        "pitch": 0.04758,
+        "vfov": 15.888478814354645,
+        "zoom": 5.4986385294107745,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.62,
+        "eyeY": 7.208434746325008
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9a86659230dd26c614f912118c7bde75cf4061839e6532b1e41e7e3307fd1f17",
+          "elevation": 5.5884347463250075,
+          "absoluteEye": 7.208434746325008
+        },
+        {
+          "version": "after",
+          "sha256": "2cfe4ab6c227217ce34dd5b6c533a569c851225a361d92870361b8ece4a697d2",
+          "elevation": 5.5884347463250075,
+          "absoluteEye": 7.208434746325008
+        }
+      ]
+    }
+  }
+}

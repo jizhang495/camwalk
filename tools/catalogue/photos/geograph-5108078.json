@@ -1,0 +1,51 @@
+{
+  "id": "geograph-5108078",
+  "url": "https://www.geograph.org.uk/photo/5108078",
+  "aliases": [
+    "https://s0.geograph.org.uk/geophotos/05/10/80/5108078_53482055.jpg"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2016-04-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "cdb8ede46cff5773294f9b4746ccc4c538e986bebbfe49d089734a59368401d7",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-qc-north/arq-verge": {
+      "name": "Arbury Road beside the Albemarle Way junction",
+      "targets": [
+        "w945552393"
+      ],
+      "cameraBlock": "B116",
+      "fit": "estimated",
+      "note": "Estimated from the Arbury Road axis, Albemarle Way mouth and first garage corner. Use the 2016 photograph for verge trees, post box and grass. Current red tracks supersede the older road layout. Source credit N Chadwick · Geograph · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [350.8041162784471,-2769.9912741305056],
+        "view": [360.4342260754473,-2764.6751679147005],
+        "heading": 118.9,
+        "pitch": -0.092,
+        "vfov": 23.9,
+        "zoom": 3.625544179187997,
+        "viewSize": [1280,852],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 9.319999923706057
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5575f1f34b555079d8248430e0bcee2192e843a938770efed3cbd15897142825",
+          "elevation": 7.699999923706056,
+          "absoluteEye": 9.319999923706057
+        },
+        {
+          "version": "after",
+          "sha256": "1b04ea1a7f9cd4127ba23c4551334833f1c39e74e4c4c604831748bf0f1e9f6c",
+          "elevation": 7.699999923706056,
+          "absoluteEye": 9.319999923706057
+        }
+      ]
+    }
+  }
+}

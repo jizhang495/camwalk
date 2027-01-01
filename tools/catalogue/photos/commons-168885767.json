@@ -1,0 +1,57 @@
+{
+  "id": "commons-168885767",
+  "url": "https://commons.wikimedia.org/wiki/File:St_Faith%27s_School_-_geograph.org.uk_-_7856814.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7856814",
+    "https://upload.wikimedia.org/wikipedia/commons/b/b6/St_Faith%27s_School_-_geograph.org.uk_-_7856814.jpg"
+  ],
+  "page": 168885767,
+  "photographer": "N Chadwick",
+  "date": "2023-07-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "ee5e75f216711115750f21daa9cf4698f4d41632cf25ea6e0e8b9fbba9f01507",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-qe-south/trq-iron": {
+      "name": "St Faith’s, School House gates at walking distance",
+      "targets": [
+        "w151769611"
+      ],
+      "context": [
+        "w151769620",
+        "w44848305"
+      ],
+      "cameraBlock": "B761",
+      "fit": "estimated",
+      "note": "View towards the school through the 2006 iron gates. The distance to the ends of the two central leaves and the setback from the drive are estimated. Source credit N Chadwick, St Faith's School (Geograph 7856814), CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [333.164,1605.787],
+        "view": [343.6499097446314,1609.1105067063938],
+        "heading": 107.586,
+        "pitch": 0.0092,
+        "vfov": 44.752,
+        "zoom": 1.8638904628852486,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.62,
+        "eyeY": 7.4912588107287945
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6a61fe575878711e461de8cc7f6d9ef80fa38b58cfca08ef31e2e6299f00ab40",
+          "elevation": 5.871258810728794,
+          "absoluteEye": 7.4912588107287945
+        },
+        {
+          "version": "after",
+          "sha256": "93c1e21f5ca3ef0caebc10c4f173b57197486838e5b7f8604be3aa733d51e10a",
+          "elevation": 5.871258810728794,
+          "absoluteEye": 7.4912588107287945
+        }
+      ]
+    }
+  }
+}

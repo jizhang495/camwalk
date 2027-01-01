@@ -1,0 +1,57 @@
+{
+  "id": "geograph-7652754",
+  "url": "https://www.geograph.org.uk/photo/7652754",
+  "photographer": "David Smith",
+  "date": "2023-09-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "722406df6fc632a114c108cbcffdd80e503f538ae2809d191a074cc29a154d41",
+  "download": "https://s0.geograph.org.uk/geophotos/07/65/27/7652754_8af7da05.jpg",
+  "width": 640,
+  "height": 479,
+  "views": {
+    "streets-qa-huntingdon/hbq-eastbound": {
+      "name": "Approach under Huntingdon Road from the A428",
+      "targets": [
+        "w4162126",
+        "w4195895",
+        "w791135413"
+      ],
+      "role": "support",
+      "context": [
+        "w3678087",
+        "w139515835",
+        "w4258571",
+        "w316655586"
+      ],
+      "status": "Detail control",
+      "note": "Control looking east. Camera beyond the playable edge. Compare the southern parapet, support, central lighting and road levels. No traffic simulation or lower carriageway works. Source credit David Smith · Geograph 7652754 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2975,-3040.7],
+        "view": [-2964.7938012071118,-3044.802865608334],
+        "heading": 68.1,
+        "pitch": 0.085,
+        "vfov": 24.6,
+        "zoom": 3.519279342534095,
+        "viewSize": [1280,958],
+        "eyeHeight": 2.1165287917852265,
+        "eyeY": 10.28
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0d9dd0ed664ce28d0a5475919b31f4aed22118889151376077b3506f51bcd30f",
+          "elevation": 8.163471208214773,
+          "absoluteEye": 10.28
+        },
+        {
+          "version": "after",
+          "sha256": "82cde5fde986e34daec83fc03557723e6e0b2ddf9c509fb0f3d6c4d3b4251d29",
+          "elevation": 8.163471208214773,
+          "absoluteEye": 10.28
+        }
+      ]
+    }
+  }
+}

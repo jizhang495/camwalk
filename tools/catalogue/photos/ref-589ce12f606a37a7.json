@@ -85,6 +85,152 @@
           "absoluteEye": 21.412
         }
       ]
+    },
+    "streets-qa-huntingdon/nwh-hedge": {
+      "name": "A1307 outer verge at Eddington VP33",
+      "targets": [
+        "w1328845510"
+      ],
+      "context": [
+        "w171764978",
+        "w396911690"
+      ],
+      "cameraBlock": "B084",
+      "fit": "estimated",
+      "note": "Reuse the streets-bo/pvr-33 survey camera to compare the footway, hedge and approach. Keep the existing roof and driveway. Link only. Original 50 mm frame from the Eddington assessment. Page 21 gives the 1 April 2025 exposure at 15:10 and the surveyed tripod location. The model uses this position and height, 26.792 m AOD less the river datum of 5.38 m. The stated 39.69° horizontal field fixes the framing. Heading and pitch are fitted estimates. The main roof and short chimney are visible between mature trees. The boundary hedge conceals most of the elevation. The height grid indicates a low link to the right. Source credit University of Cambridge, Future Phases of Eddington, Landscape and Visual Impact Assessment, September 2025, part 4, PDF p.22, viewpoint 33.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          -2399.129,
+          -2689.523
+        ],
+        "view": [
+          -2403.5172485488238,
+          -2679.4362128666385
+        ],
+        "heading": 203.51141,
+        "pitch": -0.001668,
+        "vfov": 27.06942,
+        "zoom": 3.1876385343871747,
+        "viewSize": [
+          1260,
+          840
+        ],
+        "eyeHeight": 1.951451233863832,
+        "eyeY": 21.412
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8ee36a2b79db3780de21e193d9fe185b2d1beb5de301ab7611f534ac1941a4e6",
+          "elevation": 19.460548766136167,
+          "absoluteEye": 21.412
+        },
+        {
+          "version": "after",
+          "sha256": "3162f8d2d426a453d404716cb5e9d69738874caba5c86f0e0bc8a739090108a5",
+          "elevation": 19.460548766136167,
+          "absoluteEye": 21.412
+        }
+      ]
+    },
+    "streets-qa-huntingdon/nwh-grange": {
+      "name": "Looking towards Girton College from the A1307 near Grange Drive",
+      "targets": [
+        "w3791922"
+      ],
+      "role": "support",
+      "context": [
+        "w396911690",
+        "w171764978"
+      ],
+      "cameraBlock": "B227",
+      "status": "Walking control",
+      "note": "Diagnostic view along the A1307 towards survey VP33. Eddington Transport Assessment September 2025 section 5.2.13 confirms the inbound bus lane. No optical match to the side-on photograph is claimed. Source credit University of Cambridge, Future Phases of Eddington, Landscape and Visual Impact Assessment, September 2025, part 4, PDF p.22, viewpoint 33.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          -2588.61,
+          -2838.103
+        ],
+        "view": [
+          -2580.0372823857538,
+          -2831.210358074991
+        ],
+        "heading": 128.8,
+        "pitch": -0.068,
+        "vfov": 56.2,
+        "zoom": 1.437075747143092,
+        "viewSize": [
+          1120,
+          746
+        ],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 15.777477480993266
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0a9c599493b6bd222793c01ba96caeb8017b16af33c2db171315ea0a92cf0e48",
+          "elevation": 14.157477480993265,
+          "absoluteEye": 15.777477480993266
+        },
+        {
+          "version": "after",
+          "sha256": "50d72d351af6bbee413dc92d6b653b37ceeb393d69fb2fc93c4f5df1a2c31473",
+          "elevation": 14.115299536824224,
+          "absoluteEye": 15.777477480993266
+        }
+      ]
+    },
+    "streets-qa-huntingdon/nwh-orchard": {
+      "name": "Approach to Orchard Drive from the shared path by Girton College",
+      "targets": [
+        "w1328845510"
+      ],
+      "role": "support",
+      "context": [
+        "w396911690",
+        "w171764978"
+      ],
+      "cameraBlock": "B084",
+      "status": "Walking control",
+      "note": "Diagnostic view along the A1307 towards survey VP33. Eddington Transport Assessment September 2025 section 5.2.13 confirms the inbound bus lane. No optical match to the side-on photograph is claimed. Source credit University of Cambridge, Future Phases of Eddington, Landscape and Visual Impact Assessment, September 2025, part 4, PDF p.22, viewpoint 33.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          -2375.521,
+          -2663.928
+        ],
+        "view": [
+          -2384.329045080436,
+          -2670.517259583671
+        ],
+        "heading": 306.8,
+        "pitch": -0.068,
+        "vfov": 56.2,
+        "zoom": 1.437075747143092,
+        "viewSize": [
+          1120,
+          746
+        ],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 21.2149047510624
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a4781ef0c1ad55e191ac822517daed11f67deccd6bed8fb2e213005590f26b0a",
+          "elevation": 19.594904751062398,
+          "absoluteEye": 21.2149047510624
+        },
+        {
+          "version": "after",
+          "sha256": "0b756a17c601f3ad743fc7a4504e3b128ce56d336b24f8c5f28b36aa54a0705f",
+          "elevation": 19.594904751062398,
+          "absoluteEye": 21.2149047510624
+        }
+      ]
     }
   }
 }

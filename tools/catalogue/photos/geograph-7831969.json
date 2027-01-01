@@ -1,0 +1,85 @@
+{
+  "id": "geograph-7831969",
+  "url": "https://www.geograph.org.uk/photo/7831969",
+  "photographer": "John Sutton",
+  "date": "2024-07-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "229d51535e205ef1f2bf034c074eec798939ec72703ebc25e0209c844c477f44",
+  "download": "https://s0.geograph.org.uk/geophotos/07/83/19/7831969_4a033dba.jpg",
+  "width": 640,
+  "height": 565,
+  "views": {
+    "streets-qd-east/crq-albion": {
+      "name": "Cherry Hinton Constitutional Club, facing the curved pediment from Old Swiss",
+      "targets": [
+        "w172228374"
+      ],
+      "cameraBlock": "B748",
+      "fit": "estimated",
+      "note": "Match the club pediment and window axes, villa dormer and kerb. The dessert trailer and other street furniture may have moved since July 2024. Membership restrictions remain. Source credit John Sutton, Geograph Britain and Ireland, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1784.223,1754.231],
+        "view": [1783.1419455670823,1765.177749349148],
+        "heading": 185.64,
+        "pitch": 0.106417,
+        "vfov": 38.8189,
+        "zoom": 2.1777965454928787,
+        "viewSize": [1152,1017],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 8.223986793369061
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4fe302322da8168aa33683ee91159ab8891f9e2ef28906be56333a0bc9ede37b",
+          "elevation": 6.60398679336906,
+          "absoluteEye": 8.223986793369061
+        },
+        {
+          "version": "after",
+          "sha256": "d17c955863657ee0092108141cb0669e030489ac3c95a2502222ff39f99b81b9",
+          "elevation": 6.60398679336906,
+          "absoluteEye": 8.223986793369061
+        }
+      ]
+    },
+    "streets-qd-east/crq-albion-zoom": {
+      "name": "Club pediment and upper joinery, detail from opposite side of road",
+      "targets": [
+        "w172228374"
+      ],
+      "role": "support",
+      "cameraBlock": "B748",
+      "status": "Detail control",
+      "note": "Diagnostic of the central pediment over the entrance and the windows to either side, from the same position. Source credit John Sutton, Geograph Britain and Ireland, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1784.223,1754.231],
+        "view": [1782.859573557655,1765.1461760561301],
+        "heading": 187.12,
+        "pitch": 0.2458,
+        "vfov": 11.25,
+        "zoom": 7.790801651961081,
+        "viewSize": [1152,1017],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 8.223986793369061
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cbeda67f8a10f28e920ba1bbd617fb42b81c204e42923f5039974b35f389035b",
+          "elevation": 6.60398679336906,
+          "absoluteEye": 8.223986793369061
+        },
+        {
+          "version": "after",
+          "sha256": "24291d2be34b2af814a04084a292c62a9165f6dcdd86249e10ff626949e4f472",
+          "elevation": 6.60398679336906,
+          "absoluteEye": 8.223986793369061
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "ref-cdc9bafce2ceaaaf",
+  "url": "https://images.cdn.inapub.co.uk/photos/d03b47cb-75c0-419d-8d13-0d3aba5c5f4e.jpg?width=500",
+  "aliases": [
+    "https://www.therockcambridge.co.uk/gallery"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "694fc620e3aacdef2b9325a55c37c0d924634eaebaf1876c9878e77f91e130a5",
+  "width": 500,
+  "height": 333,
+  "views": {
+    "streets-qd-east/crq-rock-west": {
+      "name": "The Rock from across the road at Coniston Road",
+      "targets": [
+        "w172294607"
+      ],
+      "cameraBlock": "B752",
+      "fit": "estimated",
+      "note": "Match the west gable, long white return, freestanding gold-lettered sign, navy upper bays and patio tree. The current operator shows this finish. Local CAMRA confirms the October 2026 refit, not the exposure date. Source credit The Rock, Cambridge, operator gallery. Photographer uncredited.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1990.49,1801.514],
+        "view": [1993.4296221368609,1812.1139349852947],
+        "heading": 164.5,
+        "pitch": 0.115,
+        "vfov": 26.83308,
+        "zoom": 3.2167821457080885,
+        "viewSize": [1200,799],
+        "eyeHeight": 1.62,
+        "eyeY": 5.657821496576075
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "80538f36667383f72dbf0c2bcd1f5f32fc4605c09121a8737749068c58db252f",
+          "elevation": 4.037821496576075,
+          "absoluteEye": 5.657821496576075
+        },
+        {
+          "version": "after",
+          "sha256": "52a9fe61124ab3ebd9268e0208323f2a662cbf0dc58293513399029856d4802f",
+          "elevation": 4.037821496576075,
+          "absoluteEye": 5.657821496576075
+        }
+      ]
+    }
+  }
+}

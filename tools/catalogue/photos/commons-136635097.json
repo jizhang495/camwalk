@@ -1,0 +1,52 @@
+{
+  "id": "commons-136635097",
+  "url": "https://commons.wikimedia.org/wiki/File:Madingley_Rd,_A1303_-_geograph.org.uk_-_5352613.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5352613"
+  ],
+  "page": 136635097,
+  "photographer": "N Chadwick",
+  "date": "2017-01-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "1c0638cdb0b461da4b69e1cb21b0791d1732c70b9c5a441ea0dbccad236dd636",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-qb-madingley/chu-hedgerley": {
+      "name": "Madingley Road · curve by Hedgerley Close",
+      "targets": [
+        "w33721886"
+      ],
+      "cameraBlock": "B438",
+      "fit": "estimated",
+      "note": "Elevated view to the west. Estimate eye height at 3.75 m and fit the long lens to the centre line, kerbs and track approaching the bend. Winter trees are bare, and some lamp fittings have since changed. Source credit N Chadwick · Madingley Rd, A1303 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1323.12,-882.72],
+        "view": [-1334.1192298563399,-882.850163617811],
+        "heading": 270.678,
+        "pitch": -0.02325,
+        "vfov": 22.249,
+        "zoom": 3.9022651469560965,
+        "viewSize": [960,639],
+        "eyeHeight": 3.747494382858269,
+        "eyeY": 13.88
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d70b8ab9da2e219f5c5ca2f6b2395c648eb720914186a13738301d3996035453",
+          "elevation": 10.132505617141732,
+          "absoluteEye": 13.88
+        },
+        {
+          "version": "after",
+          "sha256": "7f160ec0ec3d9cbe8dc8036090bf8138bb93d3102c17f4d237c9d4ecddb8d79e",
+          "elevation": 10.132505617141732,
+          "absoluteEye": 13.88
+        }
+      ]
+    }
+  }
+}

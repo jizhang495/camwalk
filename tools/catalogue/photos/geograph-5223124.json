@@ -1,0 +1,58 @@
+{
+  "id": "geograph-5223124",
+  "url": "https://www.geograph.org.uk/photo/5223124",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Histon_Rd_-_geograph.org.uk_-_5223124.jpg"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2016-06-18",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "6aff5053a336e0692c13dec83455938250d39c2e0d304da885c7f86818af7792",
+  "download": "https://s0.geograph.org.uk/geophotos/05/22/31/5223124_ac06f84b.jpg",
+  "width": 640,
+  "height": 486,
+  "views": {
+    "streets-qc-north/hsq-gilbert": {
+      "name": "Histon Road past Gilbert Close",
+      "targets": [
+        "w44143179"
+      ],
+      "context": [
+        "w4076002",
+        "w163147177",
+        "w163147178",
+        "w121176527"
+      ],
+      "cameraBlock": "B233",
+      "fit": "estimated",
+      "note": "Narrow elevated view down the slope. Estimate the lens and eye height from the side street, the white lines and the rise to the bend. The trees and planted boundaries predate the 2021 red cycle surfaces. Source credit N Chadwick · Histon Rd · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-362.39,-2154.28],
+        "view": [-361.71463354361214,-2143.3007522958274],
+        "heading": 176.48,
+        "pitch": -0.06777,
+        "vfov": 15.91,
+        "zoom": 5.491104359406748,
+        "viewSize": [1280,972],
+        "eyeHeight": 3.1617855483293535,
+        "eyeY": 12.38
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "db8f03a4c81e9387b0aabfb4fc8b2fdd8fe3e9a8ae3dcf65540970d7cd62b187",
+          "elevation": 9.218214451670647,
+          "absoluteEye": 12.38
+        },
+        {
+          "version": "after",
+          "sha256": "f78817c238e3609f711acddaa017c255506b902326d64f81c187752edd5ed66d",
+          "elevation": 9.218214451670647,
+          "absoluteEye": 12.38
+        }
+      ]
+    }
+  }
+}

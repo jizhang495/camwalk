@@ -1,0 +1,48 @@
+{
+  "id": "ref-9b61ebc8c7fc28f5",
+  "url": "https://www.greatercambridgeplanning.org/media/gzmdolnk/south-newnham-street-appraisal-area-b.pdf#page=13",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9b61ebc8c7fc28f511404bf9579da8ad77d9cd74f6868531a4463dc02132a654",
+  "width": 202,
+  "height": 164,
+  "views": {
+    "streets-qe-south/brq-lodge": {
+      "name": "Croft Lodge under the trees on Millington Road",
+      "targets": [
+        "w175103919"
+      ],
+      "context": [
+        "w3997854"
+      ],
+      "cameraBlock": "B685",
+      "fit": "estimated",
+      "note": "Second photograph on page 13. The mature tree partly hides the white lower floor and stepped red brick bays. Fitted to the east block. The angle, tree spread and lens are estimates. Source credit South Newnham Neighbourhood Plan, Street Appraisal Area B, page 13. Exposure date unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-676.15,836.9],
+        "view": [-687.1368675107558,836.3626525322483],
+        "heading": 272.8,
+        "pitch": 0.258,
+        "vfov": 40.5,
+        "zoom": 2.0799308130606713,
+        "viewSize": [1010,820],
+        "eyeHeight": 1.62,
+        "eyeY": 6.511085996925834
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "92e4339ad60ee11a918253f44abd5469ff5abf249a5e64984ef1b815b89d02e9",
+          "elevation": 4.891085996925834,
+          "absoluteEye": 6.511085996925834
+        },
+        {
+          "version": "after",
+          "sha256": "86d1d7b4a3eb8cd4be7955f3471c12e0b7eb0c203e378e169ac7f72344441a0b",
+          "elevation": 4.891085996925834,
+          "absoluteEye": 6.511085996925834
+        }
+      ]
+    }
+  }
+}

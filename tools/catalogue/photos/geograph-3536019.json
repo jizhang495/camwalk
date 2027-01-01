@@ -1,0 +1,51 @@
+{
+  "id": "geograph-3536019",
+  "url": "https://www.geograph.org.uk/photo/3536019",
+  "photographer": "Stanley Howe",
+  "date": "2013-06-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "c176937ff72281f250851cbf9d2fbc2ab7d9407d8437b9a8973ad9aa8fe0612e",
+  "download": "https://s0.geograph.org.uk/geophotos/03/53/60/3536019_b6b6d6ea.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-qa-huntingdon/how-lights": {
+      "name": "Lawrence Weaver Road from the opposite pavement",
+      "targets": [
+        "w1032682148",
+        "w1032682150",
+        "w155192034"
+      ],
+      "cameraBlock": "B254",
+      "fit": "estimated",
+      "note": "Match the paired streetlights, parallel road, island and parked cars. The 2013 horizon predates the Darwin Green development. Later road and cycle lane evidence takes precedence. Source credit Stanley Howe · Lawrence Weaver Road, Cambridge · Geograph 3536019 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1543.4,-1989],
+        "view": [-1535.434109524188,-1996.5858149810924],
+        "heading": 46.4,
+        "pitch": 0.072,
+        "vfov": 38.1,
+        "zoom": 2.222177872239506,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 20.26001593112946
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "56238f3c2c6a1d51d68d2eb7317c8e22b4272c308076863f91e34fba5c6a9b25",
+          "elevation": 18.640015931129458,
+          "absoluteEye": 20.26001593112946
+        },
+        {
+          "version": "after",
+          "sha256": "71d420aa587472e0e95338bf45e16dab1e5af187f0640b0d9582db05e06cc2c6",
+          "elevation": 18.640015931129458,
+          "absoluteEye": 20.26001593112946
+        }
+      ]
+    }
+  }
+}

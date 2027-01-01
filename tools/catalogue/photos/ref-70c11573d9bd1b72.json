@@ -1,0 +1,93 @@
+{
+  "id": "ref-70c11573d9bd1b72",
+  "url": "https://www.pubsgalore.co.uk/pubpictures/2705/#457120",
+  "aliases": [
+    "https://www.pubsgalore.co.uk/images/large/2501_3000/2705_333b081f.jpg?w=1"
+  ],
+  "photographer": "paulof horsham",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2cd2a500120ca865f94ffcae8ab46af1096bf31670ed90bb279c4ce6eaacc42e",
+  "width": 700,
+  "height": 466,
+  "views": {
+    "streets-qa-huntingdon/cas-newton": {
+      "name": "The Sir Isaac Newton and its clock bay, 84 Castle Street",
+      "targets": [
+        "w127812957"
+      ],
+      "context": [
+        "w36885220",
+        "w1428152373"
+      ],
+      "cameraBlock": "B404",
+      "fit": "estimated",
+      "note": "Pubs Galore records the October 2025 posting, not the camera date. The operator gallery shows the same blue frontage and wing clock. Fit to the party wall, brick piers, recessed bar and eaves. Source credit paulof horsham · Sir Isaac Newton · Pubs Galore image 457120.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-376.2872,-1026.6469],
+        "view": [-370.8244352927352,-1036.194580438361],
+        "heading": 29.7763,
+        "pitch": 0.087,
+        "vfov": 47.52844,
+        "zoom": 1.7427098280659734,
+        "viewSize": [1199,798],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 17.37935071042776
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b993814ee27b128c0618ec63e32bbc522e63c29dcc2c3fd45a584e56ce7385d9",
+          "elevation": 15.75935071042776,
+          "absoluteEye": 17.37935071042776
+        },
+        {
+          "version": "after",
+          "sha256": "5229c41ecfa71d199a5fb9b42f703f965cca266d09f133e6ef2be82472bd4e8a",
+          "elevation": 15.75935071042776,
+          "absoluteEye": 17.37935071042776
+        }
+      ]
+    },
+    "streets-qa-huntingdon/cas-newton-3x": {
+      "name": "Sir Isaac Newton entrance beside the blue front",
+      "targets": [
+        "w127812957"
+      ],
+      "role": "support",
+      "context": [
+        "w36885220",
+        "w1428152373"
+      ],
+      "cameraBlock": "B404",
+      "status": "Zoom control",
+      "note": "Detail of the entrance return and sash divisions at triple zoom. Source credit paulof horsham · Sir Isaac Newton · Pubs Galore image 457120.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-376.2872,-1026.6469],
+        "view": [-370.8244352927352,-1036.194580438361],
+        "heading": 29.7763,
+        "pitch": 0.087,
+        "vfov": 16.69925512379539,
+        "zoom": 5.22812948419792,
+        "viewSize": [1199,798],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 17.37935071042776
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1ee471c3cc0072ca99d006353c82682dd5e17cc53cdd12272c8854a3e9fd2e80",
+          "elevation": 15.75935071042776,
+          "absoluteEye": 17.37935071042776
+        },
+        {
+          "version": "after",
+          "sha256": "e127375734803c81f7719c92426377ca000ca64dc382b45d0aaf9eeb698d56a6",
+          "elevation": 15.75935071042776,
+          "absoluteEye": 17.37935071042776
+        }
+      ]
+    }
+  }
+}

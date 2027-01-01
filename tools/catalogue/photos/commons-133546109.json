@@ -1,0 +1,105 @@
+{
+  "id": "commons-133546109",
+  "url": "https://commons.wikimedia.org/wiki/File:McDonald%27s_by_Newmarket_Road_-_geograph.org.uk_-_4995085.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4995085"
+  ],
+  "page": 133546109,
+  "photographer": "Hugh Venables",
+  "date": "2016-06-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "8536a2521c5dd203969596df66f1fb74b5d03ddf664910c616e79a6acc9cb2a0",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/b/bf/McDonald%27s_by_Newmarket_Road_-_geograph.org.uk_-_4995085.jpg",
+  "width": 1600,
+  "height": 1200,
+  "views": {
+    "streets-qd-east/abq-wadloes": {
+      "name": "Wadloes Road · west side of the restaurant at 639 Newmarket Road",
+      "targets": [
+        "w122821758",
+        "w1059876823"
+      ],
+      "context": [
+        "w31159794",
+        "w49707555",
+        "w1059971366",
+        "w122821421"
+      ],
+      "cameraBlock": "B397",
+      "fit": "estimated",
+      "note": "Approximate position and lens across Wadloes Road, estimated against the eaves, two glazed corners and projecting bay. The 2016 photo predates applications for changes to the restaurant and access. The rear plant and finishes may have changed. Source credit Hugh Venables · McDonald's by Newmarket Road - geograph.org.uk - 4995085 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3097.1,-958.2],
+        "view": [3107.7792174232804,-960.83710356761],
+        "heading": 76.129,
+        "pitch": 0.01924,
+        "rollDeg": -0.063,
+        "vfov": 46.94,
+        "zoom": 1.7672611528869389,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 10.386872925758365
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "522694d13feafe9d98b3f7e644772007e619f4f7eaa96146824ea79a80306d49",
+          "elevation": 8.766872925758364,
+          "absoluteEye": 10.386872925758365
+        },
+        {
+          "version": "after",
+          "sha256": "9e0883896a372ddb5ea936f5650a5d44f62dcc31bea96ef7d371e77ce4f6873b",
+          "elevation": 8.766872925758364,
+          "absoluteEye": 10.386872925758365
+        }
+      ]
+    },
+    "streets-qd-east/abq-wadloes-4x": {
+      "name": "Wadloes Road · restaurant glazing, signs and hedge",
+      "targets": [
+        "w122821758",
+        "w1059876823"
+      ],
+      "role": "support",
+      "context": [
+        "w31159794",
+        "w49707555",
+        "w1059971366",
+        "w122821421"
+      ],
+      "cameraBlock": "B397",
+      "status": "Zoom control",
+      "note": "Fourfold view from the same spot towards the division between the brick service wall and the low dining windows. The crown and current signs may differ from 2016. Source credit Hugh Venables · McDonald's by Newmarket Road - geograph.org.uk - 4995085 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3097.1,-958.2],
+        "view": [3107.7055591161943,-961.1192663175714],
+        "heading": 74.61,
+        "pitch": 0.01546,
+        "rollDeg": -0.063,
+        "vfov": 12.4,
+        "zoom": 7.063364959858878,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 10.386872925758365
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b7e123d003addaa4d72496fca02c6973f714bfaa5edeb465231456be54812475",
+          "elevation": 8.766872925758364,
+          "absoluteEye": 10.386872925758365
+        },
+        {
+          "version": "after",
+          "sha256": "e269d50912a4143110c4ade8c9a5ee4ac6f3b3b4d6a60db213ba4e190cb070dd",
+          "elevation": 8.766872925758364,
+          "absoluteEye": 10.386872925758365
+        }
+      ]
+    }
+  }
+}

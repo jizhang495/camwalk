@@ -1,0 +1,52 @@
+{
+  "id": "ref-ec9bf4025a8380f2",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2023/P3272464o.html",
+  "aliases": [
+    "https://www.cambridge2000.com/cambridge2000/images/2023/P3272464o.jpg"
+  ],
+  "date": "2023-03-27",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c407a4d81f7cffe76c25bdfa8394eedda4fd41b59fc5e40f064e61641fc5c3c8",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-qe-south/trq-pebble": {
+      "name": "No. 28, pebble wall and entrance, Trumpington Road",
+      "targets": [
+        "w1280120213"
+      ],
+      "context": [
+        "w44848305"
+      ],
+      "cameraBlock": "B782",
+      "fit": "estimated",
+      "note": "Looking from the gravel forecourt towards the new house built in the former garden of 2 Barrow Road. The garage width, step in the frontage and upper corner are estimated from the oblique view. Source credit © cambridge2000.com, Cambridge 2000 Project, No. 28, pebble wall and entrance, Trumpington Road. Reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [145.16,2192.76],
+        "view": [155.31531238824277,2188.5327514507426],
+        "heading": 67.4,
+        "pitch": 0.083,
+        "vfov": 36.6,
+        "zoom": 2.3201824700688807,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 9.538496842384344
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8d1385e4ffe35a2241b595115c90c040a37cf0cb9f8f769952cefe01727c2968",
+          "elevation": 7.918496842384343,
+          "absoluteEye": 9.538496842384344
+        },
+        {
+          "version": "after",
+          "sha256": "5f771a50237753bfd7ff80d91bd9e9b71dfecaf36011a2ff4b14024f01d08b85",
+          "elevation": 7.918496842384343,
+          "absoluteEye": 9.538496842384344
+        }
+      ]
+    }
+  }
+}

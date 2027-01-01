@@ -3121,6 +3121,7 @@
     "type": "Feature",
     "id": "B374",
     "properties": {
+      "photoViews": ["commons-140402919#streets-qd-east/abq-pairs","commons-140402919#streets-qd-east/abq-pairs-4x"],
       "name": "Ditton Fields · Ditton Walk",
       "category": "residential",
       "buildings": {
@@ -3466,7 +3467,7 @@
     "type": "Feature",
     "id": "B397",
     "properties": {
-      "photoViews": ["geograph-7607471#streets-ab/ditton-fields","geograph-7607471#streets-ab/ditton-fields-4x","geograph-7607477#streets-ad-details/ditton-bungalows","geograph-7607477#streets-ad-details/ditton-bungalows-4x","ref-2b28108781deb57b#streets-cg/malden-corner","ref-4e160d35d5c0787a#streets-bj/chartwell","ref-4e160d35d5c0787a#streets-bj/chartwell-4x"],
+      "photoViews": ["commons-133546109#streets-qd-east/abq-wadloes","commons-133546109#streets-qd-east/abq-wadloes-4x","commons-138108952#streets-qd-east/abq-bungalows","commons-154304252#streets-qd-east/abq-east","commons-177052518#streets-qd-east/abq-malden","geograph-7607471#streets-ab/ditton-fields","geograph-7607471#streets-ab/ditton-fields-4x","geograph-7607477#streets-ad-details/ditton-bungalows","geograph-7607477#streets-ad-details/ditton-bungalows-4x","ref-2b28108781deb57b#streets-cg/malden-corner","ref-4e160d35d5c0787a#streets-bj/chartwell","ref-4e160d35d5c0787a#streets-bj/chartwell-4x"],
       "name": "Newmarket Road · Ditton Fields",
       "category": "residential",
       "buildings": {
@@ -3809,6 +3810,7 @@
     "type": "Feature",
     "id": "B402",
     "properties": {
+      "photoViews": ["commons-133546109#streets-qd-east/abq-wadloes","commons-133546109#streets-qd-east/abq-wadloes-4x","commons-13412614#streets-qd-east/abq-post","commons-13412614#streets-qd-east/abq-post-lane"],
       "name": "Cambridge Technopark",
       "category": "residential",
       "buildings": {

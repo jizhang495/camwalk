@@ -1,0 +1,51 @@
+{
+  "id": "geograph-6713332",
+  "url": "https://www.geograph.org.uk/photo/6713332",
+  "photographer": "Ben Harris",
+  "date": "2020-12-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "f2db8f68e7aaf2663ee337c712615621c7fa681db419b5ad78d1e6acbc5537a0",
+  "download": "https://s0.geograph.org.uk/geophotos/06/71/33/6713332_f9158d02.jpg",
+  "width": 640,
+  "height": 428,
+  "views": {
+    "streets-qa-huntingdon/sty-signals": {
+      "name": "Huntingdon Road, looking towards the signal crossing beyond Sherlock Road",
+      "targets": [
+        "w1032682160",
+        "w1032682155",
+        "w1432131044"
+      ],
+      "cameraBlock": "B238",
+      "fit": "estimated",
+      "note": "Southeast towards Storey’s Way. Telephoto fit from the white hatches, central signal pair, Sherlock Road corner wall, left path and distant beacons. Lane widths and winter foliage are approximate. Source credit Ben Harris · Geograph / 6713332 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1081.44,-1624.72],
+        "view": [-1073.1055320899445,-1617.541097252626],
+        "heading": 130.74,
+        "pitch": -0.018,
+        "vfov": 24.2,
+        "zoom": 3.579260613014253,
+        "viewSize": [1152,770],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 16.637989096641544
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c50794b95d667b47ee0e17612f9b110e0c1268deacfb2a43a50cb71c54543442",
+          "elevation": 15.017989096641543,
+          "absoluteEye": 16.637989096641544
+        },
+        {
+          "version": "after",
+          "sha256": "60abe3174dd34b0fa76e0bc08531c4b8ed7009b3354366017095cdd899e357c2",
+          "elevation": 15.017989096641543,
+          "absoluteEye": 16.637989096641544
+        }
+      ]
+    }
+  }
+}

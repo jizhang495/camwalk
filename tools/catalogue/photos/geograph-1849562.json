@@ -1,0 +1,51 @@
+{
+  "id": "geograph-1849562",
+  "url": "https://www.geograph.org.uk/photo/1849562",
+  "aliases": [
+    "https://s0.geograph.org.uk/geophotos/01/84/95/1849562_c4cb847f.jpg"
+  ],
+  "photographer": "Keith Edkins",
+  "date": "2010-05-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "74155903743554777f4716c7a20957d656630ff3b6cd3cadc0fc3e96bcae95ea",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-qc-north/gtr-pylon": {
+      "name": "Girton Service Station price sign and roadside hedge",
+      "targets": [
+        "w171753909"
+      ],
+      "cameraBlock": "B212",
+      "fit": "estimated",
+      "note": "Price pylon and hedge from the opposite pavement. Fit the right canopy corner, top and base of the sign. Use the period photograph only for proportions and rhythm. Modern prices and poster art are unspecified. Source credit Keith Edkins · Geograph · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1907.3166,-2284.4202],
+        "view": [-1896.4575307296593,-2282.6650320359754],
+        "heading": 99.1814,
+        "pitch": 0.025,
+        "vfov": 14.2922,
+        "zoom": 6.120316353192203,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 18.047614025354385
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "966d0adc41c8d4c33545b436981dd745b088900a5e248bc9f7a0c24239576fc6",
+          "elevation": 16.427614025354384,
+          "absoluteEye": 18.047614025354385
+        },
+        {
+          "version": "after",
+          "sha256": "964d4ae2698f14da154fd32006d9f3c8825da92023bcad23318595070eb79f6e",
+          "elevation": 16.427614025354384,
+          "absoluteEye": 18.047614025354385
+        }
+      ]
+    }
+  }
+}

@@ -31,5 +31,9 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "commons-138284276#streets-qc-north/mtr-tiles",
+    "commons-138284276#streets-qc-north/mtr-tiles-4x"
+  ]
 }

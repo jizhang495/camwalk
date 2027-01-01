@@ -1,0 +1,53 @@
+{
+  "id": "commons-124263936",
+  "url": "https://commons.wikimedia.org/wiki/File:St_Laurence_Catholic_Primary_School,_Arbury_Road,_Cambridge.jpg",
+  "aliases": [
+    "https://upload.wikimedia.org/wikipedia/commons/1/1f/St_Laurence_Catholic_Primary_School,_Arbury_Road,_Cambridge.jpg"
+  ],
+  "page": 124263936,
+  "photographer": "Smb1001",
+  "date": "2022-10-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "37c850c58175e988b70056e18d3aaf55f3f8cca0974a02a0be1e655f9e7f46f0",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "streets-qc-north/arq-st-laurence": {
+      "name": "St Laurence Catholic Primary School entrance on Arbury Road",
+      "targets": [
+        "w28594251",
+        "w945552393"
+      ],
+      "cameraBlock": "G043",
+      "fit": "estimated",
+      "note": "2022 view after cycleway works. The fit uses the front corners, clerestory and main entrance recess. Entrance canopy and first classroom footprint follow the photograph and EA height returns. Source credit Smb1001 · Wikimedia Commons · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [169.6479,-2950.2412],
+        "view": [180.02815234895377,-2953.8813045550974],
+        "heading": 70.67546,
+        "pitch": 0.08493,
+        "vfov": 51.92354,
+        "zoom": 1.5759213913118042,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 8.688809027791024
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1d229b46a0c6018a63f2ccdce4e95b8f60d86f95f18eb872cd2e80a76a4efbf0",
+          "elevation": 7.068809027791023,
+          "absoluteEye": 8.688809027791024
+        },
+        {
+          "version": "after",
+          "sha256": "28eeb753045fcce0a3586e343248cb85fa1f7d1edd49c8c1ce6cfec03c773230",
+          "elevation": 7.068809027791023,
+          "absoluteEye": 8.688809027791024
+        }
+      ]
+    }
+  }
+}

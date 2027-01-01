@@ -21,5 +21,8 @@
     "materials": "customised",
     "interior": "none",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-ec9bf4025a8380f2#streets-qe-south/trq-pebble"
+  ]
 }

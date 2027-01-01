@@ -1,0 +1,51 @@
+{
+  "id": "geograph-784836",
+  "url": "https://www.geograph.org.uk/photo/784836",
+  "aliases": [
+    "https://s0.geograph.org.uk/photos/78/48/784836_f89a8b0c.jpg"
+  ],
+  "photographer": "Mr Addlepated",
+  "date": "2008-04-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "15a350f08ebd87675402f1c649073a92325bd76d46cc8480305f985d52ce5a67",
+  "width": 640,
+  "height": 471,
+  "views": {
+    "streets-qb-madingley/mgr-round": {
+      "name": "Madingley Road arm of the Queen’s Road mini-roundabout",
+      "targets": [
+        "w3373129"
+      ],
+      "cameraBlock": "B457-02",
+      "fit": "estimated",
+      "note": "Sight between the traffic island and Westminster piers, following the centre line towards Lady Margaret Road. Pose estimated. Use this older photo for alignment only where corroborated by subsequent evidence. Source credit Mr Addlepated · Geograph 784836 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-379.05,-668.94],
+        "view": [-388.34274721139695,-674.8259875352463],
+        "heading": 302.35,
+        "pitch": 0.005,
+        "vfov": 36,
+        "zoom": 2.36158963853312,
+        "viewSize": [1088,801],
+        "eyeHeight": 1.62,
+        "eyeY": 5.185279156267647
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3b14280e0929b2bcf0e64ae6f845bc966babfd67d760fcd8c5292af91dcd5dfb",
+          "elevation": 3.565279156267647,
+          "absoluteEye": 5.185279156267647
+        },
+        {
+          "version": "after",
+          "sha256": "96392292fcdaba2c38e78ad7b544483779216b1033cef1ea154bbbaf6b21730e",
+          "elevation": 3.565279156267647,
+          "absoluteEye": 5.185279156267647
+        }
+      ]
+    }
+  }
+}

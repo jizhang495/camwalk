@@ -1,0 +1,87 @@
+{
+  "id": "geograph-3536623",
+  "url": "https://www.geograph.org.uk/photo/3536623",
+  "aliases": [
+    "https://s0.geograph.org.uk/geophotos/03/53/66/3536623_a16be5da.jpg"
+  ],
+  "photographer": "Stanley Howe",
+  "date": "2013-06-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "771ccf60d07b9cf9143597962b52abc695b6425cbb9d2d822c286303676832da",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-qc-north/gtr-forecourt": {
+      "name": "Girton Service Station from the inbound approach",
+      "targets": [
+        "w171753909"
+      ],
+      "cameraBlock": "B212",
+      "fit": "estimated",
+      "note": "Huntingdon Road opposite the petrol canopy, fitted to both fascia corners and first pump columns. Temporary works and vehicles in this image are historical. The shop identity needs later evidence. Source credit Stanley Howe · Geograph · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1879.5176,-2261.7316],
+        "view": [-1881.5336103298969,-2272.545281258006],
+        "heading": 349.4395,
+        "pitch": 0.0021,
+        "vfov": 42.4404,
+        "zoom": 1.9762202767134098,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 18.251886134862907
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bd34fad6c3a5494f661c2ae23061de73f88bbae13d58ddfbd43504fa3da2f4f8",
+          "elevation": 16.631886134862906,
+          "absoluteEye": 18.251886134862907
+        },
+        {
+          "version": "after",
+          "sha256": "f5643dc602851408c14255357ad56503644cb53f352fe9f6d9ffcc78c96cc6ba",
+          "elevation": 16.631886134862906,
+          "absoluteEye": 18.251886134862907
+        }
+      ]
+    },
+    "streets-qc-north/gtr-zoom": {
+      "name": "Girton canopy and shop glazing, 4× control",
+      "targets": [
+        "w171753909"
+      ],
+      "role": "support",
+      "cameraBlock": "B212",
+      "status": "Zoom control",
+      "note": "Same eye and orientation as the forecourt reference. Inspect fascia, glazing and column depth. Source credit Stanley Howe · Geograph · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1879.5176,-2261.7316],
+        "view": [-1881.5336103298969,-2272.545281258006],
+        "heading": 349.4395,
+        "pitch": 0.0021,
+        "vfov": 11.0887,
+        "zoom": 7.904855522385092,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 18.251886134862907
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6b3a708294bb7fbd174caff72ae6c657f66196ff3b35108ddbfc53382a93528d",
+          "elevation": 16.631886134862906,
+          "absoluteEye": 18.251886134862907
+        },
+        {
+          "version": "after",
+          "sha256": "04fa6c196ca2009fac523f7e3f457da8862281b761dc34ee94931d3ec24169a0",
+          "elevation": 16.631886134862906,
+          "absoluteEye": 18.251886134862907
+        }
+      ]
+    }
+  }
+}

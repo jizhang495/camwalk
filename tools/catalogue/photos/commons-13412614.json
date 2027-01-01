@@ -1,0 +1,102 @@
+{
+  "id": "commons-13412614",
+  "url": "https://commons.wikimedia.org/wiki/File:Former_Barnwell_Post_Office_-_geograph.org.uk_-_746949.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/746949"
+  ],
+  "page": 13412614,
+  "photographer": "Keith Edkins",
+  "date": "2008-04-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "368874c7cccb5636432972c2a407e37b78567d214b36da2b65a786daa149c979",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Former_Barnwell_Post_Office_-_geograph.org.uk_-_746949.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-qd-east/abq-post": {
+      "name": "641 and 643 Newmarket Road from the southeast",
+      "targets": [
+        "w1059971366",
+        "w122821421"
+      ],
+      "context": [
+        "w122821758",
+        "w31159794",
+        "w834727229"
+      ],
+      "fit": "estimated",
+      "note": "The 2008 image shows the former post office already closed. Match the gable, brickwork, bay and relative shop height. The Food Standards Agency confirms Papa Johns at 643 on 25 November 2026. This estimated long-lens view across both carriageways lies outside the current playable edge. Source credit Keith Edkins · Former Barnwell Post Office - geograph.org.uk - 746949 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3192.71,-923.34],
+        "view": [3184.6078658344195,-930.7801224427379],
+        "heading": 312.561,
+        "pitch": 0.05309,
+        "rollDeg": -0.586,
+        "vfov": 20.178,
+        "zoom": 4.312544514582861,
+        "viewSize": [640,480],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 10.468043159246449
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "265dc60f070f4b4153e9b8be7f505c2c719e78e97a6503d90b4dc3dc18bb4455",
+          "elevation": 8.848043159246448,
+          "absoluteEye": 10.468043159246449
+        },
+        {
+          "version": "after",
+          "sha256": "88829e019668b061cae1be0ef2f1614cb983137e93f1d66c284391dd7c27e2a2",
+          "elevation": 8.848043159246448,
+          "absoluteEye": 10.468043159246449
+        }
+      ]
+    },
+    "streets-qd-east/abq-post-lane": {
+      "name": "641 and 643 Newmarket Road from the eastbound carriageway",
+      "targets": [
+        "w1059971366",
+        "w122821421"
+      ],
+      "role": "support",
+      "context": [
+        "w122821758",
+        "w31159794",
+        "w834727229"
+      ],
+      "cameraBlock": "B402",
+      "status": "Detail control",
+      "note": "The 2008 view is across a road now at the map boundary. Move inside the perimeter and widen the field of view to align the front walls. The side and roof perspectives and foreground change. The former post office was replaced with Papa Johns. Source credit Keith Edkins · Former Barnwell Post Office - geograph.org.uk - 746949 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3179.17,-938.25],
+        "view": [3170.4881884566075,-945.0047130453496],
+        "heading": 307.884,
+        "pitch": 0.09809,
+        "rollDeg": -0.635,
+        "vfov": 38.0966,
+        "zoom": 2.222391600527576,
+        "viewSize": [640,480],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 10.571842846274379
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cce2027594c5f19930c0117f6385f6a6e3ea67cd78a78b3ee54a1568518b030c",
+          "elevation": 8.951842846274378,
+          "absoluteEye": 10.571842846274379
+        },
+        {
+          "version": "after",
+          "sha256": "07484fb06414be1117753022ed5d58809c3255d262ebc1ea7dd0db9af51dfc7f",
+          "elevation": 8.951842846274378,
+          "absoluteEye": 10.571842846274379
+        }
+      ]
+    }
+  }
+}

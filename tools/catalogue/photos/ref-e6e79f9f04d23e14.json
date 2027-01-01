@@ -85,6 +85,152 @@
           "absoluteEye": 21.224
         }
       ]
+    },
+    "streets-qa-huntingdon/nwh-verge": {
+      "name": "Huntingdon Road crossing the frame of Eddington VP33a",
+      "targets": [
+        "w53166350"
+      ],
+      "context": [
+        "w171764959",
+        "w396911690"
+      ],
+      "cameraBlock": "B084",
+      "fit": "estimated",
+      "note": "Use the same camera as streets-bo/pvr-33a to check the outer footway, drive and roadside planting. The earlier work on the house and trees is retained. Link only. Original 50 mm frame from the Eddington assessment. Page 23 gives the 1 April 2025 exposure at 15:26 and the surveyed tripod location. The model uses this position and height, 26.604 m AOD less the river datum of 5.38 m. The stated 39.9° horizontal field fixes the framing. Heading and pitch are fitted estimates. The tall landing window, three roof lights and setback of the wing identify the house. The centre of the entrance is between the wall piers. Source credit University of Cambridge, Future Phases of Eddington, Landscape and Visual Impact Assessment, September 2025, part 4, PDF p.24, viewpoint 33a.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          -2224.098,
+          -2538.209
+        ],
+        "view": [
+          -2230.852482723154,
+          -2529.527009263849
+        ],
+        "heading": 217.88248,
+        "pitch": 0.009746,
+        "vfov": 27.219111,
+        "zoom": 3.1694367467109186,
+        "viewSize": [
+          1260,
+          840
+        ],
+        "eyeHeight": 2.376494005322453,
+        "eyeY": 21.224
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2e0df4e5dbd6642538c1da5f5627a456d3705f6650f8508783d841103245a628",
+          "elevation": 18.847505994677547,
+          "absoluteEye": 21.224
+        },
+        {
+          "version": "after",
+          "sha256": "e8f8018586fd491681d22db8e859b989dcbe5984c22d0f09a502423a6cdb07ae",
+          "elevation": 18.847505994677547,
+          "absoluteEye": 21.224
+        }
+      ]
+    },
+    "streets-qa-huntingdon/nwh-tower": {
+      "name": "Huntingdon Road towards Cambridge from Tower Drive",
+      "targets": [
+        "w53166350"
+      ],
+      "role": "support",
+      "context": [
+        "w396911690",
+        "w171764959"
+      ],
+      "cameraBlock": "B084",
+      "status": "Walking control",
+      "note": "Walking control of the road leading past the survey viewpoint. No exact photographic match claimed. VP33a records the street at the w171764959 driveway and Eddington Transport Assessment September 2025 section 5.2.13 confirms the inbound bus lane. Source credit University of Cambridge, Future Phases of Eddington, Landscape and Visual Impact Assessment, September 2025, part 4, PDF p.24, viewpoint 33a.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          -2356.393,
+          -2646.127
+        ],
+        "view": [
+          -2348.6284127225344,
+          -2638.33526178503
+        ],
+        "heading": 135.1,
+        "pitch": -0.069,
+        "vfov": 56.2,
+        "zoom": 1.437075747143092,
+        "viewSize": [
+          1120,
+          746
+        ],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 21.24001191329956
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "18186fb85944d213de29b9c9db100385d5f499455a5324113740bd5589ced280",
+          "elevation": 19.62001191329956,
+          "absoluteEye": 21.24001191329956
+        },
+        {
+          "version": "after",
+          "sha256": "824e6d39d233ac2e4282236484a03c8c73a6301ef658bd067d703af55902a411",
+          "elevation": 19.62001191329956,
+          "absoluteEye": 21.24001191329956
+        }
+      ]
+    },
+    "streets-qa-huntingdon/nwh-west": {
+      "name": "College verge approaching Tower Drive",
+      "targets": [
+        "w53166350"
+      ],
+      "role": "support",
+      "context": [
+        "w396911690",
+        "w171764959"
+      ],
+      "cameraBlock": "B227-U1",
+      "status": "Walking control",
+      "note": "Walking control of the road leading past the survey viewpoint. No exact photographic match claimed. VP33a records the street at the w171764959 driveway and Eddington Transport Assessment September 2025 section 5.2.13 confirms the inbound bus lane. Source credit University of Cambridge, Future Phases of Eddington, Landscape and Visual Impact Assessment, September 2025, part 4, PDF p.24, viewpoint 33a.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          -2192.303,
+          -2496.779
+        ],
+        "view": [
+          -2200.554221765935,
+          -2504.05343051856
+        ],
+        "heading": 311.4,
+        "pitch": -0.069,
+        "vfov": 56.2,
+        "zoom": 1.437075747143092,
+        "viewSize": [
+          1120,
+          746
+        ],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 20.672433305382732
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f13c982f0b1191179d517a8ec25875a781e6e7d07c26448099311c4670863df1",
+          "elevation": 19.05243330538273,
+          "absoluteEye": 20.672433305382732
+        },
+        {
+          "version": "after",
+          "sha256": "6fc2af421a46d5c3c36da711fd4dc7c486b70986862b93b8d01982bd195af1c9",
+          "elevation": 19.05243330538273,
+          "absoluteEye": 20.672433305382732
+        }
+      ]
     }
   }
 }

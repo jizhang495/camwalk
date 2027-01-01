@@ -34,5 +34,9 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "commons-13501842#streets-qc-north/mtr-citygate",
+    "commons-13501842#streets-qc-north/mtr-citygate-4x"
+  ]
 }

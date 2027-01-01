@@ -1,0 +1,57 @@
+{
+  "id": "commons-168885806",
+  "url": "https://commons.wikimedia.org/wiki/File:St_Faith%27s_School_-_geograph.org.uk_-_7856818.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7856818",
+    "https://upload.wikimedia.org/wikipedia/commons/3/37/St_Faith%27s_School_-_geograph.org.uk_-_7856818.jpg"
+  ],
+  "page": 168885806,
+  "photographer": "N Chadwick",
+  "date": "2023-07-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "51393164f172354350e9928eaaa54067f9a4bb30e4eb3f55be1c5ee9eee0b5fa",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-qe-south/trq-signal": {
+      "name": "St Faith’s, Southfield signals and grey boarding",
+      "targets": [
+        "w151769618",
+        "w135510564"
+      ],
+      "context": [
+        "w44848305"
+      ],
+      "cameraBlock": "B761",
+      "fit": "estimated",
+      "note": "The sign, signal and red arch match the 2025 school site map and Geograph 4986236 and 7725407. The photographer’s position tag is north of this entrance. The iron leaves fold back to keep the service lane clear. Source credit N Chadwick, St Faith's School (Geograph 7856818), CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [263.803,1762.835],
+        "view": [273.0931780803189,1768.725041700698],
+        "heading": 122.375,
+        "pitch": 0.0215,
+        "vfov": 39.594,
+        "zoom": 2.1316828997842254,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 8.312369617968798
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "27e7cb4d6b529e7b2d639e8d2b3e3389d93c53dd6a159b63e0994fabde4883b7",
+          "elevation": 6.692369617968797,
+          "absoluteEye": 8.312369617968798
+        },
+        {
+          "version": "after",
+          "sha256": "422140b4ba1b9007845c32e9ac8377096abee7d349b2358c09b81523a8f40904",
+          "elevation": 6.692369617968797,
+          "absoluteEye": 8.312369617968798
+        }
+      ]
+    }
+  }
+}

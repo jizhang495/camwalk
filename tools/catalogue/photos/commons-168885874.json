@@ -1,0 +1,57 @@
+{
+  "id": "commons-168885874",
+  "url": "https://commons.wikimedia.org/wiki/File:St_Faith%27s_School_-_geograph.org.uk_-_7856823.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7856823",
+    "https://upload.wikimedia.org/wikipedia/commons/8/81/St_Faith%27s_School_-_geograph.org.uk_-_7856823.jpg"
+  ],
+  "page": 168885874,
+  "photographer": "N Chadwick",
+  "date": "2023-07-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "1438296509220297b20315da7795bb057060749c483e78ed590c6e5395c924cd",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-qe-south/trq-grey": {
+      "name": "St Faith’s, Gate 2 and grey boarding",
+      "targets": [
+        "w151769619"
+      ],
+      "context": [
+        "w135510567",
+        "w44848305"
+      ],
+      "cameraBlock": "B750-U3",
+      "fit": "estimated",
+      "note": "Use the labelled gate and 2025 school plan to identify the entrance. The position tag is further south. The photo shows the ironwork shut. Keep the mapped service drive open. Source credit N Chadwick, St Faith's School (Geograph 7856823), CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [296.132,1677.838],
+        "view": [306.23247856208974,1682.194642378801],
+        "heading": 113.332,
+        "pitch": 0.0276,
+        "vfov": 43.372,
+        "zoom": 1.929579856847866,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.62,
+        "eyeY": 7.881903204500674
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "768fe8e3979c72967a596d6bda6eed345ff4d1c2f6392dbd222702b1fbb2d3f8",
+          "elevation": 6.2619032045006735,
+          "absoluteEye": 7.881903204500674
+        },
+        {
+          "version": "after",
+          "sha256": "24b9ed48896f381246aa5deb2b51c48ec43e96502b85dc6a02d9d079a1e46ce2",
+          "elevation": 6.2619032045006735,
+          "absoluteEye": 7.881903204500674
+        }
+      ]
+    }
+  }
+}

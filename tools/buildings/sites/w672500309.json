@@ -60,5 +60,10 @@
     "materials": "customised",
     "interior": "none",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "commons-168886143#streets-qe-south/trq-nuffield-pier",
+    "commons-170606000#streets-qe-south/trq-nuffield-path",
+    "commons-170623669#streets-qe-south/trq-nuffield"
+  ]
 }

@@ -1,0 +1,101 @@
+{
+  "id": "commons-172937437",
+  "url": "https://commons.wikimedia.org/wiki/File:Newnham,_architectural_variety_-_geograph.org.uk_-_8078141.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8078141"
+  ],
+  "page": 172937437,
+  "photographer": "John Sutton",
+  "date": "2025-06-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "0a1457b420d98b31e4dcc526af0189e44499e9f4637a11650841501e575bc00f",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Newnham%2C_architectural_variety_-_geograph.org.uk_-_8078141.jpg",
+  "width": 1280,
+  "height": 1024,
+  "views": {
+    "streets-qe-south/brv-pair": {
+      "name": "Barton House and Red House from Grange Road",
+      "targets": [
+        "w175227167",
+        "w263621295"
+      ],
+      "context": [
+        "w44960951",
+        "w175227161",
+        "w1235798299"
+      ],
+      "cameraBlock": "B617-06",
+      "fit": "estimated",
+      "note": "2025 view from the north side of Barton Road. Fitted to the stepped gables, corner turret, later white oriel and nearest Ashworth Park gable. This supersedes the pre-conversion views of no. 31. Source credit John Sutton, Geograph 8078141 via Wikimedia Commons, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-885.39,785.39],
+        "view": [-876.6191251972554,792.0286561286589],
+        "heading": 127.122,
+        "pitch": 0.1259,
+        "vfov": 34.866,
+        "zoom": 2.4436103690743654,
+        "viewSize": [1280,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 7.257504054605962
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f4050ae6cafe310aebe69162af2b1e360fff341ab0d6f8ea1cbd3cca21e025e0",
+          "elevation": 5.637504054605962,
+          "absoluteEye": 7.257504054605962
+        },
+        {
+          "version": "after",
+          "sha256": "e8afc814462a871af8019bc2fb2dbc61f7a3745f039af07f4ba0b82430fbeb08",
+          "elevation": 5.637504054605962,
+          "absoluteEye": 7.257504054605962
+        }
+      ]
+    },
+    "streets-qe-south/brv-pair-4x": {
+      "name": "Barton Road · stepped gables and gabled oriel at 4×",
+      "targets": [
+        "w175227167",
+        "w263621295"
+      ],
+      "role": "support",
+      "context": [
+        "w44960951",
+        "w175227161",
+        "w1235798299"
+      ],
+      "cameraBlock": "B617-06",
+      "status": "Zoom control",
+      "note": "Same eye as the 2025 photograph, closer view of the two bay windows, cream brick bands and glazed turret. Source credit John Sutton, Geograph 8078141 via Wikimedia Commons, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-885.39,785.39],
+        "view": [-876.3573586995292,791.6678492445287],
+        "heading": 124.8,
+        "pitch": 0.18,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,1024],
+        "eyeHeight": 1.62,
+        "eyeY": 7.257504054605962
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f3c990876e6d5745efe0404b03b37c6709245ea77c5a0d093885ace1772f2d1a",
+          "elevation": 5.637504054605962,
+          "absoluteEye": 7.257504054605962
+        },
+        {
+          "version": "after",
+          "sha256": "6f263ca240e347c0be665e8f454cd7bff83be67ca11ddc7d837e1d1ec686a68b",
+          "elevation": 5.637504054605962,
+          "absoluteEye": 7.257504054605962
+        }
+      ]
+    }
+  }
+}

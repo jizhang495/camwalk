@@ -30,5 +30,10 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "commons-139117347#streets-qc-north/mtr-berry-bays",
+    "commons-139117347#streets-qc-north/mtr-berry-bays-4x",
+    "commons-153784597#streets-qc-north/mtr-berry-gardens"
+  ]
 }

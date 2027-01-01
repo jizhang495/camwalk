@@ -47,5 +47,10 @@
     "materials": "customised",
     "interior": "none",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "commons-168885767#streets-qe-south/trq-iron",
+    "commons-168885882#streets-qe-south/trq-school",
+    "commons-172605438#streets-qe-south/trq-porch"
+  ]
 }

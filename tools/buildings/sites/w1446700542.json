@@ -25,5 +25,8 @@
     "materials": "customised",
     "interior": "none",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-97634a82e593ca41#streets-qe-south/trq-gables"
+  ]
 }

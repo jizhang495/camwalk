@@ -1,0 +1,89 @@
+{
+  "id": "commons-13519082",
+  "url": "https://commons.wikimedia.org/wiki/File:Resurrection_Lutheran_Church_-_geograph.org.uk_-_836621.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/836621"
+  ],
+  "page": 13519082,
+  "photographer": "Ben Harris",
+  "date": "2008-06-08",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "a0a570b7ee8e458391d26ee5704bfb53f72236306fba70b4ce4cb9e558263da0",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/75/Resurrection_Lutheran_Church_-_geograph.org.uk_-_836621.jpg",
+  "width": 3008,
+  "height": 2000,
+  "views": {
+    "streets-qa-huntingdon/mur-church": {
+      "name": "Resurrection Lutheran Church from Westfield Lane",
+      "targets": [
+        "w158290121"
+      ],
+      "cameraBlock": "B352",
+      "fit": "estimated",
+      "note": "The entrance is on Westfield Lane. Match the projecting wall, the corner past the three round-headed windows, the return and the recessed doorway. The camera fit uses the 13 mm EXIF lens and mapped wall angles. Finishes and planting may have changed since 2008. Source credit Ben Harris · Resurrection Lutheran Church · 8 June 2008 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-553.12,-1266.8],
+        "view": [-552.4867957034447,-1255.8182400172457],
+        "heading": 176.7,
+        "pitch": 0.0047,
+        "vfov": 61.35,
+        "zoom": 1.2936113772797861,
+        "viewSize": [1128,750],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 15.849487361907954
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b7882d7509f7cdef3c48c6fd5f842026d880e607b66004b0a7c82841cd2b5e3f",
+          "elevation": 14.229487361907953,
+          "absoluteEye": 15.849487361907954
+        },
+        {
+          "version": "after",
+          "sha256": "01dcef53c8e50b710178aade7d44d3566556e99e58c7148661c6ff8ebc9c601d",
+          "elevation": 14.229487361907953,
+          "absoluteEye": 15.849487361907954
+        }
+      ]
+    },
+    "streets-qa-huntingdon/mur-chapel": {
+      "name": "Westfield Lane chapel entrance detail",
+      "targets": [
+        "w158290121"
+      ],
+      "role": "support",
+      "cameraBlock": "B352",
+      "status": "Detail control",
+      "note": "Zoom toward the entrance from the same position to check the doors, canopy and handrail. Use the dated photograph for permanent architectural features only. Source credit Ben Harris · Resurrection Lutheran Church · 8 June 2008 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-553.12,-1266.8],
+        "view": [-556.7012496990287,-1256.3992956684074],
+        "heading": 199,
+        "pitch": 0.008,
+        "vfov": 32,
+        "zoom": 2.675987221026766,
+        "viewSize": [1128,750],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 15.849487361907954
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6cbb5c7263530cf97e018b25414d77a21d3a2437d4844850bc7d2aa51de97bca",
+          "elevation": 14.229487361907953,
+          "absoluteEye": 15.849487361907954
+        },
+        {
+          "version": "after",
+          "sha256": "ee4286953741afa4dcd6d4cc1542a30908f6380f5e2b45b461b5e1429cfa8acf",
+          "elevation": 14.229487361907953,
+          "absoluteEye": 15.849487361907954
+        }
+      ]
+    }
+  }
+}

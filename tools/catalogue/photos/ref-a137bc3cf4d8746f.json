@@ -1,0 +1,97 @@
+{
+  "id": "ref-a137bc3cf4d8746f",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2020/P32119997.html",
+  "aliases": [
+    "https://www.cambridge2000.com/cambridge2000/images/2020/P32118485m.jpg"
+  ],
+  "date": "2020-03-21",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9dc256b52a1ef7b0b67509e5b37ab213f1774380294fdfb75d37a9f793c49479",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-qa-huntingdon/mph-corner": {
+      "name": "Mount Pleasant Halls, Huntingdon Road and Mount Pleasant from the junction",
+      "targets": [
+        "w695857783"
+      ],
+      "context": [
+        "w1539062231",
+        "w1587144777",
+        "w386908772",
+        "w141699656"
+      ],
+      "cameraBlock": "B404",
+      "fit": "estimated",
+      "note": "Fitted to the three parapet corners and large openings on both street fronts. Some perspective correction and uneven street levels. The 2020 view predates later planting and cycle parking. Source credit © cambridge2000.com, Cambridge 2000 Project, St Edmund’s College, Mount Pleasant Halls, 21 March 2020. Reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-423.84,-1078.657],
+        "view": [-434.508358273886,-1075.9763038702592],
+        "heading": 255.895,
+        "pitch": 0.12017,
+        "vfov": 47.204,
+        "zoom": 1.7561749818469705,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 17.241802621662618
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f868691a9ad228421d2cf3675d7cec480d9ffe76f8a960a1a79e492764a73ceb",
+          "elevation": 15.621802621662617,
+          "absoluteEye": 17.241802621662618
+        },
+        {
+          "version": "after",
+          "sha256": "4b3f900511230e07ad15c4ea4c060a16cac21797693b5415a62106ab91200c53",
+          "elevation": 15.621802621662617,
+          "absoluteEye": 17.241802621662618
+        }
+      ]
+    },
+    "streets-qa-huntingdon/mph-corner-4x": {
+      "name": "Mount Pleasant Halls, lower Huntingdon Road elevation and street edge · 4×",
+      "targets": [
+        "w695857783"
+      ],
+      "role": "support",
+      "context": [
+        "w1539062231",
+        "w1587144777",
+        "w386908772",
+        "w141699656"
+      ],
+      "cameraBlock": "B404",
+      "status": "Zoom control",
+      "note": "Detail from the junction. Check doors beneath deep lintels, cabinet positions and the front boundary. Source credit © cambridge2000.com, Cambridge 2000 Project, St Edmund’s College, Mount Pleasant Halls, 21 March 2020. Reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-423.84,-1078.657],
+        "view": [-434.8354941630808,-1078.3421855949048],
+        "heading": 268.36,
+        "pitch": 0.0143,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 17.241802621662618
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "838e64a1436d61cf092608568ccfaccf183135d80a22af55fab54dc3061bddff",
+          "elevation": 15.621802621662617,
+          "absoluteEye": 17.241802621662618
+        },
+        {
+          "version": "after",
+          "sha256": "3c4f0d397ad598a02074c234e36b33247bc7dacd2b150a609c5e4c6ad00132b8",
+          "elevation": 15.621802621662617,
+          "absoluteEye": 17.241802621662618
+        }
+      ]
+    }
+  }
+}

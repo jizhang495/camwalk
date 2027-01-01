@@ -1,0 +1,52 @@
+{
+  "id": "ref-a696bdd58cd4c0e2",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2012/P41256110e.html",
+  "aliases": [
+    "https://www.cambridge2000.com/cambridge2000/images/2012/P41256110e.jpg"
+  ],
+  "date": "2012-04-12",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "17b3b058c010875203588249a65d6bfbe359a3fad0c11e734db7a43d6ac95077",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-qe-south/trq-cedar": {
+      "name": "No. 20, timber slopes and balcony, Trumpington Road",
+      "targets": [
+        "w171554475"
+      ],
+      "context": [
+        "w44848305"
+      ],
+      "cameraBlock": "B770",
+      "fit": "estimated",
+      "note": "Estimated from the drive across the gate to the two differently pitched roofs, glazed entrance and garage bay. The trees and boundary may have matured. Source credit © cambridge2000.com, Cambridge 2000 Project, No. 20, timber slopes and balcony, Trumpington Road. Reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [199.313,2026.353],
+        "view": [210.1859676910509,2024.686094606955],
+        "heading": 81.284,
+        "pitch": 0.0295,
+        "vfov": 39.36,
+        "zoom": 2.1454205905146733,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 9.175649285495282
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "14c0ad01d0f469f26a0b12f0ee4b5ad5edb4ab0fa5e97b5e2cd63f2b3fc9c5ad",
+          "elevation": 7.5556492854952815,
+          "absoluteEye": 9.175649285495282
+        },
+        {
+          "version": "after",
+          "sha256": "f493b9b355f06182a4ff0cf7c44a8de871d3077a520c3f011148341f33f52ab7",
+          "elevation": 7.5556492854952815,
+          "absoluteEye": 9.175649285495282
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "geograph-5377278",
+  "url": "https://www.geograph.org.uk/photo/5377278",
+  "photographer": "N Chadwick",
+  "date": "2017-01-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "33aa6f5ee71b897afc12c3a63a46745b260547782da05f8affcd11409ad290e2",
+  "download": "https://s0.geograph.org.uk/geophotos/05/37/72/5377278_fbd6a0a7.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-qb-madingley/mgr-approach": {
+      "name": "Madingley Road, west along the tree verge towards Grange Road",
+      "targets": [
+        "w169131674"
+      ],
+      "cameraBlock": "B433",
+      "fit": "estimated",
+      "note": "Elevated westbound view towards Grange Road. Compare lamps, path beyond the verge, rows of winter trees and drive openings. Estimate lens, lane position and eye height. The vehicles are incidental. Source credit N Chadwick · Geograph 5377278 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-579,-751.42],
+        "view": [-589.7093679316048,-753.9318595712172],
+        "heading": 283.2,
+        "pitch": -0.024,
+        "vfov": 28.5,
+        "zoom": 3.0213572422685133,
+        "viewSize": [1080,719],
+        "eyeHeight": 3.2560686653852455,
+        "eyeY": 8.66
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "965879b0e07c32c1c08fec136d7715b39e07f98acb18f8dd448f4f50a05f29af",
+          "elevation": 5.403931334614755,
+          "absoluteEye": 8.66
+        },
+        {
+          "version": "after",
+          "sha256": "44d98b2f0f43c5b5eb9019591f505f1e1757ae72cde5bdd4cadf1c766670dfaa",
+          "elevation": 5.403931334614755,
+          "absoluteEye": 8.66
+        }
+      ]
+    }
+  }
+}

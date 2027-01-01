@@ -43,5 +43,9 @@
     "materials": "customised",
     "interior": "none",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "commons-166032426#streets-qe-south/trq-southfield",
+    "commons-168885806#streets-qe-south/trq-signal"
+  ]
 }

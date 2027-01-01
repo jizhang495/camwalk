@@ -105,6 +105,54 @@
         }
       ],
       "review": "ct09"
+    },
+    "streets-qb-madingley/clm-lab": {
+      "name": "Bennett Innovation Lab, entrance from the south",
+      "targets": [
+        "r2192012",
+        "w1236576001"
+      ],
+      "context": [
+        "w129857427"
+      ],
+      "cameraBlock": "B449",
+      "fit": "estimated",
+      "note": "South approach refined from the 2026 photograph and Grimshaw aerial. Camera distance, focal length, height of the three steps and centreline of the private spur are estimates. Match the two four-bay wings, the recessed entrance and the studio sign. Source credit TurboNCPP · CC0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          -1746.7,
+          -856.35
+        ],
+        "view": [
+          -1745.091187443763,
+          -867.2317150375708
+        ],
+        "heading": 8.41,
+        "pitch": 0.288,
+        "vfov": 76.6,
+        "zoom": 0.9716044876414178,
+        "viewSize": [
+          1152,
+          864
+        ],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 13.917667710185054
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ddde464cad3aa13817872cd22e4a9359b9fd5646accc78b474a3b1715b717533",
+          "elevation": 12.297667710185053,
+          "absoluteEye": 13.917667710185054
+        },
+        {
+          "version": "after",
+          "sha256": "4e2e61a14b7017f0fa8cbb64abb1860793dc02ab824d9862e096051d517e6c28",
+          "elevation": 12.297667710185053,
+          "absoluteEye": 13.917667710185054
+        }
+      ]
     }
   }
 }

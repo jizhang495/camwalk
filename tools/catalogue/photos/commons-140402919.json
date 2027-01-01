@@ -1,0 +1,107 @@
+{
+  "id": "commons-140402919",
+  "url": "https://commons.wikimedia.org/wiki/File:Houses_on_Newmarket_Road,_Cambridge_-_geograph.org.uk_-_5690929.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5690929"
+  ],
+  "page": 140402919,
+  "photographer": "Richard Vince",
+  "date": "2018-02-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "6191c0d62893080c42f40326b76bd5dd8972158adee6f0012746e0e4d83892e1",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Houses_on_Newmarket_Road%2C_Cambridge_-_geograph.org.uk_-_5690929.jpg",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-qd-east/abq-pairs": {
+      "name": "Newmarket Road · paired frontages opposite the Abbey Stadium",
+      "targets": [
+        "w169740917",
+        "w430080430",
+        "w169740931",
+        "w430080431",
+        "w169740934",
+        "w430080432",
+        "w169740919",
+        "w430080437",
+        "w54202529"
+      ],
+      "cameraBlock": "B374",
+      "fit": "estimated",
+      "note": "Estimate along the north pavement from the offsets of the first four linked rooflines, chimney stacks and rendered bays. The geotag does not fix the individual pair. The temporary letting board and parked vehicles describe the 2018 view only. Source credit Richard Vince · Houses on Newmarket Road, Cambridge - geograph.org.uk - 5690929 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2545.29,-1047.08],
+        "view": [2556.2711470906897,-1047.7237457360125],
+        "heading": 86.645,
+        "pitch": 0.09089,
+        "rollDeg": 0.456,
+        "vfov": 38.47,
+        "zoom": 2.19913657793183,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.62,
+        "eyeY": 4.994205415844917
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3d5e12bc54d2a89dac838c9f3805b69aae6d958868b7c9fd7d0284a1492d1f7c",
+          "elevation": 3.3742054158449166,
+          "absoluteEye": 4.994205415844917
+        },
+        {
+          "version": "after",
+          "sha256": "a3666c141ecb5849b86cba5e0e0b724461c702a416bcd1b55fa2f1bfc0a4df4e",
+          "elevation": 3.441892453104569,
+          "absoluteEye": 4.994205415844917
+        }
+      ]
+    },
+    "streets-qd-east/abq-pairs-4x": {
+      "name": "Newmarket Road · entrance arch and bays in the second pair",
+      "targets": [
+        "w169740917",
+        "w430080430",
+        "w169740931",
+        "w430080431",
+        "w169740934",
+        "w430080432",
+        "w169740919",
+        "w430080437",
+        "w54202529"
+      ],
+      "role": "support",
+      "cameraBlock": "B374",
+      "status": "Zoom control",
+      "note": "Fourfold detail from the same spot, centred on the entrance arch and bays of the second pair. Source credit Richard Vince · Houses on Newmarket Road, Cambridge - geograph.org.uk - 5690929 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2545.29,-1047.08],
+        "view": [2556.287587518223,-1046.849633381283],
+        "heading": 91.2,
+        "pitch": 0.01,
+        "rollDeg": 0.456,
+        "vfov": 9.97,
+        "zoom": 8.79711280278764,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.62,
+        "eyeY": 4.994205415844917
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0b6224fa3e76bc32933a068352e5e28dcf632d395a6f862cc82a7643874ec754",
+          "elevation": 3.3742054158449166,
+          "absoluteEye": 4.994205415844917
+        },
+        {
+          "version": "after",
+          "sha256": "160c26d6420205ec12def686adfd21d32499071aa1d13ac4b09b04196b3c9ce7",
+          "elevation": 3.441892453104569,
+          "absoluteEye": 4.994205415844917
+        }
+      ]
+    }
+  }
+}

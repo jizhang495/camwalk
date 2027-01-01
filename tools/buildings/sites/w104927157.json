@@ -32,5 +32,9 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "commons-139111493#streets-qc-north/mtr-cottage",
+    "commons-139111493#streets-qc-north/mtr-cottage-4x"
+  ]
 }

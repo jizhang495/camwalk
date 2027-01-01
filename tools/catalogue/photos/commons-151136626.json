@@ -1,0 +1,102 @@
+{
+  "id": "commons-151136626",
+  "url": "https://commons.wikimedia.org/wiki/File:Croft_Gardens_gone_-_geograph.org.uk_-_6539797.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6539797"
+  ],
+  "page": 151136626,
+  "photographer": "John Sutton",
+  "date": "2020-07-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "4ba2b4fc37d9439e53df2223c376f35fc472caf374b13601f3479edc4fb78bd2",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/0/07/Croft_Gardens_gone_-_geograph.org.uk_-_6539797.jpg",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-qe-south/bri-hips": {
+      "name": "Interwar hipped roofs beside the former Croft Gardens",
+      "targets": [
+        "w175292538",
+        "w175292552"
+      ],
+      "role": "support",
+      "context": [
+        "w44960951",
+        "w997797827",
+        "w209354823"
+      ],
+      "cameraBlock": "B630-05",
+      "fit": "estimated",
+      "note": "July 2020 view across Barton Road before the present college building rose. The two villas stand at the left edge of the frame. The newer building partly closes this angle. Fitted to the front and corner stacks of no. 21. Source credit John Sutton, Geograph 6539797 via Wikimedia Commons, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-809.9036,794.1391],
+        "view": [-806.3518263862122,804.5499070866961],
+        "heading": 161.1623,
+        "pitch": 0.1544,
+        "vfov": 62.236,
+        "zoom": 1.2711094432499124,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.62,
+        "eyeY": 6.801687815448643
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "84956129dde5e492696ec1237343a512a116f69f5bc22034452b6a8e3cdce739",
+          "elevation": 5.181687815448643,
+          "absoluteEye": 6.801687815448643
+        },
+        {
+          "version": "after",
+          "sha256": "ae949dd5409ba879e0d9294eb2349ff8d5c8b02dfc2d44c80ddf66110bc79675",
+          "elevation": 5.181687815448643,
+          "absoluteEye": 6.801687815448643
+        }
+      ]
+    },
+    "streets-qe-south/bri-casements": {
+      "name": "No. 21, white casements and front stack at 4x",
+      "targets": [
+        "w175292538",
+        "w175292552"
+      ],
+      "role": "support",
+      "context": [
+        "w44960951",
+        "w997797827",
+        "w209354823"
+      ],
+      "cameraBlock": "B630-05",
+      "status": "Zoom control",
+      "note": "Closer view from the same position to pick out the hipped roofs and panes at the left of the photograph. Source credit John Sutton, Geograph 6539797 via Wikimedia Commons, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-809.9036,794.1391],
+        "view": [-801.0486290814666,800.6651623680692],
+        "heading": 126.39,
+        "pitch": 0.141,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.62,
+        "eyeY": 6.801687815448643
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "57c92b7cee8f8ed22f79abb130a0b8e20a6eb58979279a072eaf651333f454a4",
+          "elevation": 5.181687815448643,
+          "absoluteEye": 6.801687815448643
+        },
+        {
+          "version": "after",
+          "sha256": "9062259feaa88fdc61a865a92165aad25ea3a1d806800193f7840b656c2b246c",
+          "elevation": 5.181687815448643,
+          "absoluteEye": 6.801687815448643
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "id": "commons-152199237",
+  "url": "https://commons.wikimedia.org/wiki/File:Huntingdon_Road_Surgery_-_geograph.org.uk_-_6663692.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6663692"
+  ],
+  "page": 152199237,
+  "photographer": "N Chadwick",
+  "date": "2019-09-24",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "9e6e68a2cdd236aecae79abe776173cf7b4c3e602494f7c486dd67c1b3f12e74",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/1/13/Huntingdon_Road_Surgery_-_geograph.org.uk_-_6663692.jpg",
+  "width": 1024,
+  "height": 685,
+  "views": {
+    "streets-qa-huntingdon/mur-surgery": {
+      "name": "Huntingdon Road Surgery",
+      "targets": [
+        "w130065907"
+      ],
+      "cameraBlock": "B366",
+      "fit": "estimated",
+      "note": "Align the two hipped roofs, the centre dormer, six windows and narrow garden gate from the opposite footway. The 2019 health campaign banner was temporary. The height of the hedge and the lens are estimated. Source credit N Chadwick · Huntingdon Road Surgery · 24 September 2019 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-488.45,-1141.4],
+        "view": [-495.7961581101815,-1133.2125729914574],
+        "heading": 221.9,
+        "pitch": 0.075,
+        "vfov": 27.68,
+        "zoom": 3.1146075999389877,
+        "viewSize": [1024,685],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 16.8141942346096
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "524dceaca1caeb92976ac27ff86e98e6d615e3fea6dec4eadcc53a5d0026fe02",
+          "elevation": 15.1941942346096,
+          "absoluteEye": 16.8141942346096
+        },
+        {
+          "version": "after",
+          "sha256": "61e9cb94aac57686a8db8892062b8ef5ad980e924a22260b81b9b8bff33301f0",
+          "elevation": 15.1941942346096,
+          "absoluteEye": 16.8141942346096
+        }
+      ]
+    },
+    "streets-qa-huntingdon/mur-gate": {
+      "name": "Huntingdon Road Surgery gate and door hood",
+      "targets": [
+        "w130065907"
+      ],
+      "role": "support",
+      "cameraBlock": "B366",
+      "status": "Detail control",
+      "note": "Detail control from the same spot. Focus on the gate, entrance hood and two small side windows between the projecting wings. Source credit N Chadwick · Huntingdon Road Surgery · 24 September 2019 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-488.45,-1141.4],
+        "view": [-495.7961581101815,-1133.2125729914574],
+        "heading": 221.9,
+        "pitch": 0.034,
+        "vfov": 14.3,
+        "zoom": 6.116943115718396,
+        "viewSize": [1024,685],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 16.8141942346096
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "15507a4c7e85cd207950ec6030a0c29ae2dc962cd4f6c2d7fd998a15be827f14",
+          "elevation": 15.1941942346096,
+          "absoluteEye": 16.8141942346096
+        },
+        {
+          "version": "after",
+          "sha256": "31280fcabd2b2e3b482863553488aa6e374465018ef9c605ba37a23dae394cad",
+          "elevation": 15.1941942346096,
+          "absoluteEye": 16.8141942346096
+        }
+      ]
+    }
+  }
+}

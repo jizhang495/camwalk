@@ -1,0 +1,52 @@
+{
+  "id": "commons-111150192",
+  "url": "https://commons.wikimedia.org/wiki/File:Churchill_College_from_Madingley_Road.jpg",
+  "page": 111150192,
+  "photographer": "Smb1001",
+  "date": "2021-10-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "35bc1184ed4f57a3d9bff1574f90920afe97ddf55188726ca78c138c7b777648",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "streets-qb-madingley/chu-east-fit": {
+      "name": "Madingley Road · Churchill East Court and its south lawn",
+      "targets": [
+        "r3183"
+      ],
+      "context": [
+        "w33721886"
+      ],
+      "cameraBlock": "B403",
+      "fit": "estimated",
+      "note": "Fit the long southern cornice, study bays, corner and stair tower to the northward view. East Court is set back behind a shared path, a rough grass lip and a rolling lawn with small specimen trees. Tree positions and ground height are estimates. Source credit Smb1001 · Churchill College from Madingley Road · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-971.68,-823.52],
+        "view": [-973.7140316508064,-834.3303059736307],
+        "heading": 349.344,
+        "pitch": 0.041,
+        "vfov": 45.466,
+        "zoom": 1.8313906680089231,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 8.866494030952452
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3ff3f9bc22ed765c54c26e1490d728cb847ec666c495d00bbed5e64ebfb1ed45",
+          "elevation": 7.2464940309524515,
+          "absoluteEye": 8.866494030952452
+        },
+        {
+          "version": "after",
+          "sha256": "c10fc9a1f6b42b68346a31dbbed9756a4a4b566ee5e478de7777d70f93061104",
+          "elevation": 7.2464940309524515,
+          "absoluteEye": 8.866494030952452
+        }
+      ]
+    }
+  }
+}

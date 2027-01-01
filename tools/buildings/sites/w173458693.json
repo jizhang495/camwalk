@@ -37,5 +37,8 @@
   "issues": [
     "The previous model repeated the same dark square-paned windows, with no garden paths or planting.",
     "Only the nearer corner is clear in the road view. Interior-facing wings, entrance positions, roof junctions and side windows are estimates. The private entrances are closed and the mapped garages remain separate."
+  ],
+  "photoViews": [
+    "ref-ce643893a066f044#streets-qe-south/hlq-alliance"
   ]
 }

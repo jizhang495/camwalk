@@ -1,0 +1,60 @@
+{
+  "id": "geograph-5795890",
+  "url": "https://www.geograph.org.uk/photo/5795890",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Chancellors_Walk_-_geograph.org.uk_-_5795890.jpg"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2018-02-11",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "7885c75d5958ba02b8a244fa06b698dbd4da0ddbdfed5bd732ccf8dacb8fa2b2",
+  "download": "https://s0.geograph.org.uk/geophotos/05/79/58/5795890_c5a66b4a.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-qc-north/hsq-chancellors-wall": {
+      "name": "Chancellors Walk brick corner and paired houses on Histon Road",
+      "targets": [
+        "w176165648",
+        "w176165649",
+        "w170089167",
+        "w176165643",
+        "w993329351"
+      ],
+      "context": [
+        "w4076125",
+        "w176166327"
+      ],
+      "cameraBlock": "B168",
+      "fit": "estimated",
+      "note": "Elevated oblique angle estimated from the Chancellors Walk corner and the side of the next pair of houses south along Histon Road. Keep the later cycle scheme. Source credit N Chadwick · Chancellors Walk · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-389.51,-2577.4],
+        "view": [-393.4430842163644,-2567.1271791339],
+        "heading": 200.95,
+        "pitch": -0.11556,
+        "vfov": 23.79,
+        "zoom": 3.642802988143043,
+        "viewSize": [1280,852],
+        "eyeHeight": 3.652721173763272,
+        "eyeY": 11.5
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6cc45f440a607218a652386f3a13cb9100d095960cd852d38ceed6a36b005ccd",
+          "elevation": 7.847278826236728,
+          "absoluteEye": 11.5
+        },
+        {
+          "version": "after",
+          "sha256": "617f3e4b2a710f39c8d30849e74ed1e668478ce3e500493f0c60767391644e8e",
+          "elevation": 7.847278826236728,
+          "absoluteEye": 11.5
+        }
+      ]
+    }
+  }
+}

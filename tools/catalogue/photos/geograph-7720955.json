@@ -1,0 +1,51 @@
+{
+  "id": "geograph-7720955",
+  "url": "https://www.geograph.org.uk/photo/7720955",
+  "photographer": "John Sutton",
+  "date": "2024-03-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "06cc90578a94db7991d0754c9e62e4babef3ff91ebcdafb5406e39f0e62dc65f",
+  "download": "https://s0.geograph.org.uk/geophotos/07/72/09/7720955_f2992d36.jpg",
+  "width": 512,
+  "height": 640,
+  "views": {
+    "streets-qd-east/crq-parade": {
+      "name": "Along the Post Office to Balzano’s and Fish n Chickn",
+      "targets": [
+        "w172294556",
+        "w172294581",
+        "w1156932097"
+      ],
+      "cameraBlock": "B767",
+      "fit": "estimated",
+      "note": "West along the shops. Fit the two-storey return by the store fascia, the white upper bays and shop blades. Check the post box, stainless stands and parked cycles against the 2022 view. Cars vary. Source credit John Sutton, Geograph Britain and Ireland, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2035.253,1830.57],
+        "view": [2024.3274523774598,1829.2923423198652],
+        "heading": 276.67,
+        "pitch": 0.0473,
+        "vfov": 55.3621,
+        "zoom": 1.4627177887461544,
+        "viewSize": [1080,1350],
+        "eyeHeight": 1.62,
+        "eyeY": 5.589303983971479
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2dea4a7cdc2fc63af4adaecd9c7509f0731bb412f671647c2169551ebbc250ad",
+          "elevation": 3.9693039839714785,
+          "absoluteEye": 5.589303983971479
+        },
+        {
+          "version": "after",
+          "sha256": "cc8cd3ed9bb717527065e122b0ae4a8605ea9b1885f8bc327143a1952e91cf24",
+          "elevation": 3.9693039839714785,
+          "absoluteEye": 5.589303983971479
+        }
+      ]
+    }
+  }
+}

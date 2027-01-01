@@ -1,0 +1,18 @@
+{
+  "batch": "streets-qb-madingley",
+  "note": "Fitted daylight comparisons at the same world eye and lens. Dates refer to the photographs. Zoom and walking controls are supplementary. See site notes for newer changes.",
+  "versions": {
+    "before": {
+      "status": "exact",
+      "revision": "4a4798c7222d4f65b47ff0d72d0632e2716216ba",
+      "timestamp": "2027-01-01T22:40:08.140Z",
+      "round": "8c74ed28127f4d05edc0da2d98e60d7ee808d8116f5c71805520453088d77526"
+    },
+    "after": {
+      "status": "exact",
+      "revision": "685da98f498f797ec787bdb185caa22d3571b3dc",
+      "timestamp": "2027-01-01T22:45:14.453Z",
+      "round": "272c07d0dafefd0c514a7be02b43f60993efcffed224925288096dc99e537f27"
+    }
+  }
+}

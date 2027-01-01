@@ -1,0 +1,60 @@
+{
+  "id": "geograph-7650129",
+  "url": "https://www.geograph.org.uk/photo/7650129",
+  "photographer": "Tim Heaton",
+  "date": "2023-10-22",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "e7c9ac5bf8043b58d59755a33b389ea4ed4dd927e1eabfa6a6b563df722d0727",
+  "download": "https://s0.geograph.org.uk/geophotos/07/65/01/7650129_cbd19a04.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-qe-south/hlq-avenue": {
+      "name": "Hills Road north from Hills Avenue",
+      "targets": [
+        "w566807933",
+        "w172152119",
+        "w212737164"
+      ],
+      "context": [
+        "w178351589",
+        "w178351603",
+        "w178351605",
+        "w172152118",
+        "w178352217",
+        "w566807934",
+        "w566807935"
+      ],
+      "cameraBlock": "B780",
+      "fit": "estimated",
+      "note": "Estimated eye at the east edge of the cycle strip just north of Hills Avenue. Match the western gables, Luard Road turning and vanishing point. The eastern houses are screened by boarding and foliage. This view supports the frontage landscape and cycle strip, not window details. Source credit Tim Heaton · Hills Road, Cambridge · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1515.86,2282.97],
+        "view": [1509.8368045415818,2273.765592551951],
+        "heading": 326.8,
+        "pitch": 0.129,
+        "vfov": 48.86,
+        "zoom": 1.6892113831927973,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 11.753316805362697
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5578a16d7f242ac00a8a44a6bdd9a20e782f554712e79fb28667cfc60397f2b6",
+          "elevation": 10.133316805362696,
+          "absoluteEye": 11.753316805362697
+        },
+        {
+          "version": "after",
+          "sha256": "99049cb2715bfc69fbe4e3f93e17aa41282e118bc41859c2d5ca5f37f154c219",
+          "elevation": 10.133316805362696,
+          "absoluteEye": 11.753316805362697
+        }
+      ]
+    }
+  }
+}

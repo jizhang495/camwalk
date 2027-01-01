@@ -1,0 +1,48 @@
+{
+  "id": "ref-e881095d79e75aed",
+  "url": "https://www.bidwells.co.uk/globalassets/reapit/cb3/madingley-road-cambridge_cam250673/picture-no.-46.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "dc87a7f7741392628f3210ba1552fbda6e2b3979bf6c6b068ebb919544032c5a",
+  "width": 1600,
+  "height": 1065,
+  "views": {
+    "streets-qb-madingley/chu-villa": {
+      "name": "25 Madingley Road · north entrance from the gravel drive",
+      "targets": [
+        "w169842504"
+      ],
+      "context": [
+        "w33721886"
+      ],
+      "cameraBlock": "B440",
+      "fit": "estimated",
+      "note": "From the east end of the front drive. Match the stair bay, leaded lights, eaves and rainwater pipes. The photograph appears perspective corrected. Plate 38 in the same listing confirms the footprint. Changes to the drive, windows and render applied for in 26/03365/HFUL have not been assumed complete. https://www.bidwells-residential.co.uk/properties/madingley-road-cambridge2/rps_bid-CAM250673/ Source credit Bidwells Residential · 25 Madingley Road, CAM250673, photograph 46 · reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-993.67,-806],
+        "view": [-1003.1634742485331,-800.4435670891806],
+        "heading": 239.66,
+        "pitch": 0.00092,
+        "vfov": 80.92,
+        "zoom": 0.8996955840906172,
+        "viewSize": [1120,746],
+        "eyeHeight": 1.8031202927231789,
+        "eyeY": 9
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9cd4ba2bf8ac8e2bc78b45ca72a7efa8f0270549e2b2609ae209831d565ba627",
+          "elevation": 7.196879707276821,
+          "absoluteEye": 9
+        },
+        {
+          "version": "after",
+          "sha256": "6b1c641cc5e6bdbd8d14e00757a1f0dfcbe4dc9144ab97b04fa16a3d0566c1ed",
+          "elevation": 7.196879707276821,
+          "absoluteEye": 9
+        }
+      ]
+    }
+  }
+}

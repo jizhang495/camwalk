@@ -48,6 +48,58 @@
           "when": "2026-12-27T18:45:16.552Z"
         }
       ]
+    },
+    "streets-qb-madingley/clm-refuge": {
+      "name": "Westbound Madingley Road towards J J Thomson Avenue",
+      "targets": [
+        "w241704362",
+        "w241704360",
+        "w135602857",
+        "w1388399067"
+      ],
+      "context": [
+        "w135602868",
+        "w241704364",
+        "w309418618"
+      ],
+      "cameraBlock": "B449",
+      "fit": "estimated",
+      "note": "Fit the south kerb and red cycle lane in front of the laboratory site, looking through the split carriageway to the lights at J J Thomson Avenue. Positions of the refuge islands, signs and cycle markings are estimates. Winter visibility and the north verge predate the 2026 laboratory opening. Source credit Hugh Venables · Geograph Britain and Ireland · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          -1674.1,
+          -952.8
+        ],
+        "view": [
+          -1684.5131418612725,
+          -956.3449226475356
+        ],
+        "heading": 288.8,
+        "pitch": -0.05,
+        "vfov": 37.65,
+        "zoom": 2.2507885326510038,
+        "viewSize": [
+          1152,
+          768
+        ],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 14.33500851631165
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "916a4da29d4656c23a3cd295f8fb686f026f12384d5e9119cf6147559f286419",
+          "elevation": 12.715008516311649,
+          "absoluteEye": 14.33500851631165
+        },
+        {
+          "version": "after",
+          "sha256": "2d6d7bd6e0dd971b48e4e0426a09465003d47e891606a8424f99338945405142",
+          "elevation": 12.715008516311649,
+          "absoluteEye": 14.33500851631165
+        }
+      ]
     }
   }
 }

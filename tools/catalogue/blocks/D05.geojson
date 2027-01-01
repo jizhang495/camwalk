@@ -154,6 +154,7 @@
     "type": "Feature",
     "id": "B750-U1",
     "properties": {
+      "photoViews": ["commons-168886143#streets-qe-south/trq-nuffield-pier"],
       "name": "Southacre",
       "category": "residential",
       "description": "Southacre flats and student housing alongside detached homes around Southacre Close and Southacre Drive.",
@@ -366,6 +367,7 @@
     "type": "Feature",
     "id": "B750-U3",
     "properties": {
+      "photoViews": ["commons-168885874#streets-qe-south/trq-grey","commons-168885882#streets-qe-south/trq-school"],
       "name": "Trumpington Road houses · 1",
       "category": "residential",
       "group": "Trumpington Road houses",
@@ -2596,6 +2598,7 @@
     "type": "Feature",
     "id": "G036",
     "properties": {
+      "photoViews": ["ref-97634a82e593ca41#streets-qe-south/trq-gables"],
       "name": "Woodland near Trumpington Road",
       "category": "green",
       "description": "Mapped here as woodland.",

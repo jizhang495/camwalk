@@ -1,0 +1,54 @@
+{
+  "id": "ref-ffc99d0d20d8d7fc",
+  "url": "https://www.melberry.co.uk/home/project-three-dapah",
+  "aliases": [
+    "https://images.squarespace-cdn.com/content/v1/5f9097cfdcc52e650ab3657c/1607532362538-28E8RS4BCKQTR6W51VJ6/P1.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1a96f6f85b8e6ec428494d0c32eb2ff3431b82e906e4976ccaa2d4bb86d1a929",
+  "width": 2500,
+  "height": 1404,
+  "views": {
+    "streets-qa-huntingdon/mph-service": {
+      "name": "Mount Pleasant Halls, looking over the service court towards C, G and F",
+      "targets": [
+        "w695857783",
+        "w695857780",
+        "w695857781"
+      ],
+      "context": [
+        "w860503966"
+      ],
+      "cameraBlock": "B395-03",
+      "fit": "estimated",
+      "note": "Fitted to the roof line of G and the two flanking stair cores. High viewpoint and probable corrected verticals. Mapped corners differ at B and the outer ends. Exposure date unknown. Source credit Melberry, Cambridge, Mount Pleasant Halls, PBSA project gallery. Reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-503.484,-1009.414],
+        "view": [-501.11347428780715,-1020.1555365682864],
+        "heading": 12.445,
+        "pitch": -0.149794,
+        "rollDeg": 0.554,
+        "vfov": 37.0525,
+        "zoom": 2.2898117261509783,
+        "viewSize": [1410,792],
+        "eyeHeight": 12.718415936112404,
+        "eyeY": 26.543
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "11dbbb8662ff1a9ab54306645c7c874e651f915e331c1044d140e26d2e8a7be0",
+          "elevation": 13.824584063887595,
+          "absoluteEye": 26.543
+        },
+        {
+          "version": "after",
+          "sha256": "1fbbeeff3628f72cb96f25d3f855657e02665534ddee391ef5f0159abf4369b6",
+          "elevation": 13.824584063887595,
+          "absoluteEye": 26.543
+        }
+      ]
+    }
+  }
+}

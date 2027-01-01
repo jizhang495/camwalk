@@ -1,0 +1,52 @@
+{
+  "id": "geograph-7348179",
+  "url": "https://www.geograph.org.uk/photo/7348179",
+  "photographer": "John Sutton",
+  "date": "2022-11-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "00ba90177e9ab9e9ede7def30a02789f5b119f823856d03b82daa05f65fb68d0",
+  "download": "https://s0.geograph.org.uk/geophotos/07/34/81/7348179_4e8991fe.jpg",
+  "width": 640,
+  "height": 640,
+  "views": {
+    "streets-qd-east/crq-racks": {
+      "name": "Cycle stands and the post box in front of the shops",
+      "targets": [
+        "w436110096",
+        "w172294556",
+        "w172294581",
+        "w1156932097"
+      ],
+      "cameraBlock": "B767",
+      "fit": "estimated",
+      "note": "Fit the gap between the Henry Rose wall, brick post office return and chip shop fascia, for the cycle stands, pavement and post box. The 2024 view takes precedence for minor changes. Source credit John Sutton, Geograph Britain and Ireland, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2033.529,1832.058],
+        "view": [2023.0655999447722,1828.6642912198804],
+        "heading": 287.97,
+        "pitch": 0.07058,
+        "vfov": 58.9651,
+        "zoom": 1.357210153800673,
+        "viewSize": [1080,1080],
+        "eyeHeight": 1.62,
+        "eyeY": 5.590039933547376
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "39531229af4f2754089dcdeb5881b2448140ffe442c156bacb9058447f2e9891",
+          "elevation": 3.970039933547376,
+          "absoluteEye": 5.590039933547376
+        },
+        {
+          "version": "after",
+          "sha256": "556f267ae0d67e3a9034c72c4bad3f56573f4979e950b5b5da114acd7f9f4834",
+          "elevation": 3.970039933547376,
+          "absoluteEye": 5.590039933547376
+        }
+      ]
+    }
+  }
+}

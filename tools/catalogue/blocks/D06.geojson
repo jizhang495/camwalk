@@ -4594,7 +4594,7 @@
     "type": "Feature",
     "id": "B748",
     "properties": {
-      "photoViews": ["commons-130138938#heldout-100/r-e13","commons-157103762#heldout-100/r-e13-support-1","commons-157103762#landmarks/exchange","commons-157103762#landmarks/exchange-1x","commons-157103762#landmarks/exchange-4x"],
+      "photoViews": ["commons-130138938#heldout-100/r-e13","commons-157103762#heldout-100/r-e13-support-1","commons-157103762#landmarks/exchange","commons-157103762#landmarks/exchange-1x","commons-157103762#landmarks/exchange-4x","geograph-7831969#streets-qd-east/crq-albion","geograph-7831969#streets-qd-east/crq-albion-zoom","geograph-7946496#streets-qd-east/crq-laundry","ref-8ab2bb42127b6dc7#streets-qd-east/crq-stir","ref-8ab2bb42127b6dc7#streets-qd-east/crq-stir-detail"],
       "name": "Sterne Close · Coleridge Road",
       "category": "residential",
       "buildings": {
@@ -4745,7 +4745,7 @@
     "type": "Feature",
     "id": "B752",
     "properties": {
-      "photoViews": ["commons-14153918#photo-first/p029","commons-152930480#streets-k/kx06","commons-152930480#streets-k/kx06-4x","commons-152930480#streets-k/kx06-turn","commons-156510015#landmarks/p036","commons-156510015#landmarks/p036-1x","commons-156510015#landmarks/p036-4x","commons-156510015#photo-first/p036","commons-156941154#landmarks/p045","commons-156941154#landmarks/p045-1x","commons-156941154#landmarks/p045-4x","commons-156941154#photo-first/p045","commons-157103762#landmarks/exchange","commons-157103762#landmarks/exchange-1x","commons-157103762#landmarks/exchange-4x"],
+      "photoViews": ["commons-14153918#photo-first/p029","commons-152930480#streets-k/kx06","commons-152930480#streets-k/kx06-4x","commons-152930480#streets-k/kx06-turn","commons-156510015#landmarks/p036","commons-156510015#landmarks/p036-1x","commons-156510015#landmarks/p036-4x","commons-156510015#photo-first/p036","commons-156941154#landmarks/p045","commons-156941154#landmarks/p045-1x","commons-156941154#landmarks/p045-4x","commons-156941154#photo-first/p045","commons-157103762#landmarks/exchange","commons-157103762#landmarks/exchange-1x","commons-157103762#landmarks/exchange-4x","geograph-6916737#streets-qd-east/crq-court","geograph-7913576#streets-qd-east/crq-cottages","ref-8ab690471fad12ee#streets-qd-east/crq-bleak","ref-cdc9bafce2ceaaaf#streets-qd-east/crq-rock-west"],
       "name": "Cowper Road",
       "category": "residential",
       "description": "Pairs of houses are common around Cowper Road. Median house footprints range from 52 to 53 m² across the original blocks.",
@@ -5294,6 +5294,7 @@
     "type": "Feature",
     "id": "B761",
     "properties": {
+      "photoViews": ["commons-166032426#streets-qe-south/trq-southfield","commons-168885767#streets-qe-south/trq-iron","commons-168885806#streets-qe-south/trq-signal","commons-170623669#streets-qe-south/trq-nuffield"],
       "name": "Bentley Road and Newton Road",
       "category": "residential",
       "description": "The homes around Bentley Road and Newton Road are grouped separately from St Faith's School.",
@@ -5342,6 +5343,7 @@
     "type": "Feature",
     "id": "B761-S1",
     "properties": {
+      "photoViews": ["commons-166032426#streets-qe-south/trq-southfield","commons-168885767#streets-qe-south/trq-iron","commons-168885806#streets-qe-south/trq-signal","commons-168885882#streets-qe-south/trq-school","commons-170606000#streets-qe-south/trq-nuffield-path","commons-172605438#streets-qe-south/trq-porch"],
       "name": "St Faith's School",
       "category": "school",
       "description": "The mapped school grounds on Trumpington Road form a separate site.",
@@ -5361,7 +5363,7 @@
     "type": "Feature",
     "id": "B762",
     "properties": {
-      "photoViews": ["commons-126612467#photo-first/p075","commons-126612467#regional-second/p075","commons-126612467#regional-second/p075-corner","commons-143764598#regional-second/rock-6103026","commons-143854232#photo-first/p074","commons-157389219#streets-m/mu06","commons-157389219#streets-m/mu06-4x"],
+      "photoViews": ["commons-126612467#photo-first/p075","commons-126612467#regional-second/p075","commons-126612467#regional-second/p075-corner","commons-143764598#regional-second/rock-6103026","commons-143854232#photo-first/p074","commons-157389219#streets-m/mu06","commons-157389219#streets-m/mu06-4x","geograph-7831969#streets-qd-east/crq-albion","geograph-7831969#streets-qd-east/crq-albion-zoom","geograph-7946496#streets-qd-east/crq-laundry","ref-8ab2bb42127b6dc7#streets-qd-east/crq-stir","ref-8ab2bb42127b6dc7#streets-qd-east/crq-stir-detail"],
       "name": "Cherry Hinton Road · Hartington Grove",
       "category": "residential",
       "buildings": {
@@ -5529,7 +5531,7 @@
     "type": "Feature",
     "id": "B765",
     "properties": {
-      "photoViews": ["commons-153858161#architecture/public-rock","commons-153858161#architecture/public-rock-entrance","commons-157389219#streets-m/mu06","commons-157389219#streets-m/mu06-4x","commons-166776833#cambridgewalks/jx14","commons-166776833#cambridgewalks/jx14-4x"],
+      "photoViews": ["commons-153858161#architecture/public-rock","commons-153858161#architecture/public-rock-entrance","commons-157389219#streets-m/mu06","commons-157389219#streets-m/mu06-4x","commons-166776833#cambridgewalks/jx14","commons-166776833#cambridgewalks/jx14-4x","geograph-4046361#streets-qd-east/crq-rock","geograph-6916737#streets-qd-east/crq-court","geograph-6916737#streets-qd-east/crq-sorrento","geograph-7913576#streets-qd-east/crq-bus","ref-0d57cb2815637e8e#streets-qd-east/crq-hotel","ref-8ab690471fad12ee#streets-qd-east/crq-bleak"],
       "name": "Blinco Grove · Hartington Grove",
       "category": "residential",
       "description": "The homes around Blinco Grove and Hartington Grove are grouped separately from Morley Memorial Primary School.",
@@ -5632,7 +5634,7 @@
     "type": "Feature",
     "id": "B767",
     "properties": {
-      "photoViews": ["commons-151364245#heldout-100/r-s02-support-1","commons-156510015#landmarks/p036","commons-156510015#landmarks/p036-1x","commons-156510015#landmarks/p036-4x","commons-156510015#photo-first/p036","commons-170885287#collegelanes/ix14","commons-170885287#collegelanes/ix14-4x","commons-172089150#heldout-100/r-s02","ref-211ddc7b8ea36d44#streets-ak/hinton11","ref-211ddc7b8ea36d44#streets-ak/hinton11-4x","ref-eb8e1988c45c1697#streets-al/hinton21"],
+      "photoViews": ["commons-151364245#heldout-100/r-s02-support-1","commons-156510015#landmarks/p036","commons-156510015#landmarks/p036-1x","commons-156510015#landmarks/p036-4x","commons-156510015#photo-first/p036","commons-170885287#collegelanes/ix14","commons-170885287#collegelanes/ix14-4x","commons-172089150#heldout-100/r-s02","geograph-4046361#streets-qd-east/crq-rock","geograph-7348179#streets-qd-east/crq-racks","geograph-7720955#streets-qd-east/crq-parade","geograph-7913576#streets-qd-east/crq-bus","geograph-7913576#streets-qd-east/crq-cottages","ref-211ddc7b8ea36d44#streets-ak/hinton11","ref-211ddc7b8ea36d44#streets-ak/hinton11-4x","ref-6cda1d6e037f87d6#streets-qd-east/crq-rock-east","ref-cdc9bafce2ceaaaf#streets-qd-east/crq-rock-west","ref-eb8e1988c45c1697#streets-al/hinton21"],
       "name": "Cherry Hinton Road · Hinton Avenue",
       "category": "residential",
       "buildings": {
@@ -5803,6 +5805,7 @@
     "type": "Feature",
     "id": "B770",
     "properties": {
+      "photoViews": ["commons-168886143#streets-qe-south/trq-nuffield-pier","commons-170606000#streets-qe-south/trq-nuffield-path","commons-170623669#streets-qe-south/trq-nuffield","ref-3cdcc3ba3d171694#streets-qe-south/trq-balcony","ref-a696bdd58cd4c0e2#streets-qe-south/trq-cedar"],
       "name": "Vicars Brook · Newton Road",
       "category": "residential",
       "buildings": {
@@ -6278,7 +6281,7 @@
     "type": "Feature",
     "id": "B780",
     "properties": {
-      "photoViews": ["ref-13af3978e7a3d375#streets-au/cavendish-4","ref-2278574f7f419d6f#streets-au/cavendish-6","ref-2afc0f78bd955a1e#streets-aj/cavendish-villas","ref-2afc0f78bd955a1e#streets-aj/cavendish-villas-4x","ref-8babe3b859d70f86#streets-an/cavendish-mole","ref-8babe3b859d70f86#streets-an/cavendish-mole-4x","ref-ea4cd5735791b9b1#streets-aw-recovery/cavendish-2a"],
+      "photoViews": ["geograph-7648651#streets-qe-south/hlq-luard","geograph-7650129#streets-qe-south/hlq-avenue","ref-13af3978e7a3d375#streets-au/cavendish-4","ref-2278574f7f419d6f#streets-au/cavendish-6","ref-2afc0f78bd955a1e#streets-aj/cavendish-villas","ref-2afc0f78bd955a1e#streets-aj/cavendish-villas-4x","ref-8babe3b859d70f86#streets-an/cavendish-mole","ref-8babe3b859d70f86#streets-an/cavendish-mole-4x","ref-ea4cd5735791b9b1#streets-aw-recovery/cavendish-2a"],
       "name": "Hills Avenue · Cavendish Avenue",
       "category": "residential",
       "buildings": {
@@ -6342,6 +6345,7 @@
     "type": "Feature",
     "id": "B782",
     "properties": {
+      "photoViews": ["ref-ec9bf4025a8380f2#streets-qe-south/trq-pebble"],
       "name": "Porson Road · Barrow Road",
       "category": "residential",
       "buildings": {
@@ -6603,7 +6607,7 @@
     "type": "Feature",
     "id": "B784-07",
     "properties": {
-      "photoViews": ["ref-453734cba15d2bf6#streets-bo/perse-gate"],
+      "photoViews": ["geograph-6336827#streets-qe-south/hlq-long","ref-453734cba15d2bf6#streets-bo/perse-gate","ref-ce643893a066f044#streets-qe-south/hlq-alliance"],
       "name": "Sedley Taylor Road and Luard Road",
       "category": "residential",
       "description": "Homes and gardens along Sedley Taylor Road and Luard Road. The gardens reach the edge of The Perse Upper School and Homerton College, both separate blocks.",
@@ -6908,7 +6912,7 @@
     "type": "Feature",
     "id": "B785",
     "properties": {
-      "photoViews": ["ref-0535a651b05adc8e#streets-ay/furness-glass","ref-2a05f81980ac2158#streets-ay/keelson-court","ref-6906f0e2bee689ec#streets-ay/keelson-entrance"],
+      "photoViews": ["ref-0535a651b05adc8e#streets-ay/furness-glass","ref-2a05f81980ac2158#streets-ay/keelson-court","ref-6906f0e2bee689ec#streets-ay/keelson-entrance","ref-ce643893a066f044#streets-qe-south/hlq-alliance"],
       "name": "Glebe Road · Hills Avenue",
       "category": "residential",
       "buildings": {
@@ -7080,6 +7084,7 @@
     "type": "Feature",
     "id": "B791",
     "properties": {
+      "photoViews": ["ref-97634a82e593ca41#streets-qe-south/trq-gables"],
       "name": "Long Road · Rutherford Road",
       "category": "residential",
       "description": "The homes around Long Road and Rutherford Road are grouped separately from The Perse Prep School.",
@@ -7452,6 +7457,7 @@
     "type": "Feature",
     "id": "B801",
     "properties": {
+      "photoViews": ["geograph-6336827#streets-qe-south/hlq-long","geograph-7281215#streets-qe-south/hlq-queen","geograph-7326208#streets-qe-south/hlq-flats","geograph-7326208#streets-qe-south/hlq-flats-4x"],
       "name": "Holbrook Road · Queen Edith's Way",
       "category": "residential",
       "buildings": {

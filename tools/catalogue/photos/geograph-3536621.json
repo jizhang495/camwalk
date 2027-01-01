@@ -1,0 +1,51 @@
+{
+  "id": "geograph-3536621",
+  "url": "https://www.geograph.org.uk/photo/3536621",
+  "aliases": [
+    "https://s0.geograph.org.uk/geophotos/03/53/66/3536621_338393ac.jpg"
+  ],
+  "photographer": "Stanley Howe",
+  "date": "2013-06-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "e377f5d0d01c74769a5fa81b9ce071fa3800da5b0c0e49e2b4e9f97a913479e9",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-qc-north/gtr-apron": {
+      "name": "Girton Telephone Exchange forecourt and rear wing",
+      "targets": [
+        "w171764951"
+      ],
+      "cameraBlock": "B212",
+      "fit": "estimated",
+      "note": "Oblique at the drive, fitted to the two gables and the porch. The site outline and photograph establish the view more closely than the original grid reference. Survey camera height and foreground width are estimated. Source credit Stanley Howe · Geograph · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1867.3891,-2240.4134],
+        "view": [-1866.6625008212457,-2229.4374237958787],
+        "heading": 176.2126,
+        "pitch": 0.06578,
+        "vfov": 43.6128,
+        "zoom": 1.9178330226495652,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 18.37216770194769
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fd1719d703ab09ab40b594f33c973b67cddaac9d832470d1644a27aa7f4a1bd9",
+          "elevation": 16.752167701947688,
+          "absoluteEye": 18.37216770194769
+        },
+        {
+          "version": "after",
+          "sha256": "4ed0d493fc0663b05f670d432d502b332a63539369198cc056040774d5d91b36",
+          "elevation": 16.752167701947688,
+          "absoluteEye": 18.37216770194769
+        }
+      ]
+    }
+  }
+}

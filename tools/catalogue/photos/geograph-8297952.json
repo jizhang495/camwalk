@@ -1,0 +1,50 @@
+{
+  "id": "geograph-8297952",
+  "url": "https://www.geograph.org.uk/photo/8297952",
+  "photographer": "Mr Addlepated",
+  "date": "2026-04-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "e5a4fb9e4d09b940342a4c0eac761fb5a20777c54536cafdea53278aafbc4fcc",
+  "download": "https://s0.geograph.org.uk/geophotos/08/29/79/8297952_011424b8.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-qa-huntingdon/sty-junction": {
+      "name": "Huntingdon Road at Oxford Road, Australia Court",
+      "targets": [
+        "w1032682157",
+        "w158283576"
+      ],
+      "cameraBlock": "B341",
+      "fit": "estimated",
+      "note": "North across the red cycle track. The corner hedge, wall of service boxes, grass median and tree at the brick flats set the scale. Position estimated against Oxford Road and the road axis. Source credit Mr Addlepated · Geograph / 8297952 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-954.13,-1509.22],
+        "view": [-952.8275563486285,-1520.1426205891719],
+        "heading": 6.8,
+        "pitch": -0.035,
+        "vfov": 51.5,
+        "zoom": 1.5908334946190792,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 14.677842516899116
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "649340fe448adc92e8b4f483ed60d601330b6e401eef08ee3fd98b9bd9845979",
+          "elevation": 13.057842516899115,
+          "absoluteEye": 14.677842516899116
+        },
+        {
+          "version": "after",
+          "sha256": "ad7e024d7a5aa37055a38f0ebd7ce1628e97d2beb52f804d9aaad8e2cddc3e14",
+          "elevation": 13.057842516899115,
+          "absoluteEye": 14.677842516899116
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "id": "commons-111151598",
+  "url": "https://commons.wikimedia.org/wiki/File:Studio_to_rear_of_35_Madingley_Road,_Cambridge.jpg",
+  "page": 111151598,
+  "photographer": "Smb1001",
+  "date": "2021-10-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "13905cb5ff2ab5d79b7520726cc2ef59e3f533647190bfb27eeea789a34ece3b",
+  "width": 3024,
+  "height": 4032,
+  "views": {
+    "streets-qb-madingley/chu-studio": {
+      "name": "35 Madingley Road · east wall and the Brock brothers’ studio",
+      "targets": [
+        "w169843788"
+      ],
+      "context": [
+        "w33721886"
+      ],
+      "cameraBlock": "B438",
+      "fit": "estimated",
+      "note": "South down the side of the house. Fit the garden doorway, tiled gable and buff east wall. The photographed scaffold, cone and sacks are temporary. The roof lantern and height of the wing are estimated. Source credit Smb1001 · Studio to rear of 35 Madingley Road, Cambridge · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1147.78,-841.74],
+        "view": [-1152.3690364129473,-831.7429631989953],
+        "heading": 204.657,
+        "pitch": 0.1341,
+        "vfov": 38.59,
+        "zoom": 2.191755055091225,
+        "viewSize": [810,1080],
+        "eyeHeight": 1.3901127392053656,
+        "eyeY": 9.49
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "902cad8eba6f61cbe9825fc6c563106040a40def3d40d1d15eb6072cea2145dd",
+          "elevation": 8.099887260794635,
+          "absoluteEye": 9.49
+        },
+        {
+          "version": "after",
+          "sha256": "6fa7ec19b13a5e69a11ae1468512fc10f2d3ff67213359f23fc2546f17c73588",
+          "elevation": 8.099887260794635,
+          "absoluteEye": 9.49
+        }
+      ]
+    }
+  }
+}

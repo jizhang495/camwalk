@@ -1,0 +1,53 @@
+{
+  "id": "geograph-7946496",
+  "url": "https://www.geograph.org.uk/photo/7946496",
+  "photographer": "John Sutton",
+  "date": "2024-12-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "23c0c9ef8b1419a86a5255283a65a5465c453d8abfe42b47e04a45e58a514bc6",
+  "download": "https://s0.geograph.org.uk/geophotos/07/94/64/7946496_b332a508.jpg",
+  "width": 640,
+  "height": 512,
+  "views": {
+    "streets-qd-east/crq-laundry": {
+      "name": "Old Swiss lane, looking south to the Constitutional Club",
+      "targets": [
+        "w172294733",
+        "w227720701",
+        "w172228374",
+        "w1463925130",
+        "w172294726"
+      ],
+      "cameraBlock": "B748",
+      "fit": "estimated",
+      "note": "Fit the copper-edged windows, western return and lane walls to the club pediment and adjoining villa dormer in the distance. Buildings across the lane are context. December view with leafless trees. Source credit John Sutton, Geograph Britain and Ireland, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1801.658,1691.76],
+        "view": [1798.333559937158,1702.2456138718042],
+        "heading": 197.5911,
+        "pitch": 0.091044,
+        "vfov": 35.0416,
+        "zoom": 2.4305732135243576,
+        "viewSize": [1120,896],
+        "eyeHeight": 1.6199999999999992,
+        "eyeY": 8.602169075369844
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6a90de3d7dddf5edf959cfbfdc1a0d0d1a3da44a93b8556740753761acb439ea",
+          "elevation": 6.982169075369844,
+          "absoluteEye": 8.602169075369844
+        },
+        {
+          "version": "after",
+          "sha256": "fcf4f1e544634818ba20a0467813ccf384cf49c48037a7c3d0d7af511acbf711",
+          "elevation": 6.982169075369844,
+          "absoluteEye": 8.602169075369844
+        }
+      ]
+    }
+  }
+}

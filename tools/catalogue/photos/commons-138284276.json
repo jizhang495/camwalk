@@ -1,0 +1,97 @@
+{
+  "id": "commons-138284276",
+  "url": "https://commons.wikimedia.org/wiki/File:Suburban_house_-_Cambridge_-_geograph.org.uk_-_5505720.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5505720"
+  ],
+  "page": 138284276,
+  "photographer": "Mr Ignavy",
+  "date": "2017-02-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "edf1f9978330aaa0a41c4e8b08027c8f1b8112c1401f41f173291f3beacd0e47",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/71/Suburban_house_-_Cambridge_-_geograph.org.uk_-_5505720.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-qc-north/mtr-tiles": {
+      "name": "Milton Road tile-hung pair by King’s Hedges Road",
+      "targets": [
+        "w429955984"
+      ],
+      "context": [
+        "w127908735",
+        "w1030384242"
+      ],
+      "cameraBlock": "B185",
+      "fit": "estimated",
+      "note": "View towards the junction across the southern garden boundary. Match the tiled upper storey and hipped roof of the end house. The companion house is mostly hidden. Use the 2017 photo for the side elevation, with mapped post-GCP kerbs and tracks. Source credit Mr Ignavy · Suburban house · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1883.841,-2572.953],
+        "view": [1881.8855102521068,-2583.7777891363244],
+        "heading": 349.76,
+        "pitch": 0.0124,
+        "vfov": 36.75,
+        "zoom": 2.310034822836313,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.62,
+        "eyeY": 6.268041575140345
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "677cced447b738ee3670de2493271a79f27a8be258f0d4d623260c7d066c96d6",
+          "elevation": 4.648041575140345,
+          "absoluteEye": 6.268041575140345
+        },
+        {
+          "version": "after",
+          "sha256": "9d9c3f25ec0629ac274afe7e4f5ce37904cd0721329606217fb210af993337df",
+          "elevation": 4.648041575140345,
+          "absoluteEye": 6.268041575140345
+        }
+      ]
+    },
+    "streets-qc-north/mtr-tiles-4x": {
+      "name": "Tile hanging and side details beside King’s Hedges Road",
+      "targets": [
+        "w429955984"
+      ],
+      "role": "support",
+      "context": [
+        "w127908735",
+        "w1030384242"
+      ],
+      "cameraBlock": "B185",
+      "status": "Zoom control",
+      "note": "Fourfold crop at the tile-hung wall above the driveway. Use the foliage and fence as approximate references only. Source credit Mr Ignavy · Suburban house · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1883.841,-2572.953],
+        "view": [1881.8855102521068,-2583.7777891363244],
+        "heading": 349.76,
+        "pitch": 0.0124,
+        "vfov": 9.49421889419746,
+        "zoom": 9.240139291345251,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.62,
+        "eyeY": 6.268041575140345
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bf420edcd4a35deea6687a518661b4e217b582e41e41b73bbbfba2ea952e1411",
+          "elevation": 4.648041575140345,
+          "absoluteEye": 6.268041575140345
+        },
+        {
+          "version": "after",
+          "sha256": "8dfa9aa5181b98baf2cd55823414ae1485fc6b74091ff6120d005b8ba79514dc",
+          "elevation": 4.648041575140345,
+          "absoluteEye": 6.268041575140345
+        }
+      ]
+    }
+  }
+}

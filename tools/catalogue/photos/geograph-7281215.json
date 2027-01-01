@@ -1,0 +1,51 @@
+{
+  "id": "geograph-7281215",
+  "url": "https://www.geograph.org.uk/photo/7281215",
+  "photographer": "John Sutton",
+  "date": "2022-09-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "468350d1d993d630fd4b5f3b67bc1ee0bed2475d4b6cc2df8068f9ac69feae60",
+  "download": "https://s0.geograph.org.uk/geophotos/07/28/12/7281215_26733362.jpg",
+  "width": 640,
+  "height": 512,
+  "views": {
+    "streets-qe-south/hlq-queen": {
+      "name": "291 Hills Road across Queen Edith’s Way",
+      "targets": [
+        "w1058191903"
+      ],
+      "context": [
+        "w1183793330"
+      ],
+      "fit": "estimated",
+      "note": "The real camera stands across Queen Edith’s Way just outside the playable edge, looking into B801. Fit the gable peaks, tile courses and recessed bays. The van and temporary site screens are not evidence of permanent landscaping. Survey position and height estimated. Source credit John Sutton · Queen Edith’s Way: flats nearer completion · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1783.78,2803.65],
+        "view": [1774.869541955096,2797.1999040759065],
+        "heading": 305.9,
+        "pitch": 0.08143,
+        "vfov": 35.78,
+        "zoom": 2.3771085077750564,
+        "viewSize": [1200,960],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 10.749405933676584
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "250ff760eaebcdc02db6bb25125e6e75dfdac11cc68f9191d287f776b103ec95",
+          "elevation": 9.129405933676583,
+          "absoluteEye": 10.749405933676584
+        },
+        {
+          "version": "after",
+          "sha256": "ef24f9cec9cbb675f07c62f3f3445ede3bf4810172793169abc316413f0dc9d9",
+          "elevation": 9.129405933676583,
+          "absoluteEye": 10.749405933676584
+        }
+      ]
+    }
+  }
+}

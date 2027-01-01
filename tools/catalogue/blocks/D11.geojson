@@ -2741,6 +2741,7 @@
     "type": "Feature",
     "id": "B060",
     "properties": {
+      "photoViews": ["geograph-5527971#streets-qc-north/arq-gable"],
       "name": "Callander Close and Strathcarron Court",
       "category": "residential",
       "description": "The homes around Callander Close and Strathcarron Court are grouped separately from St Laurence Catholic Primary School.",
@@ -2820,6 +2821,7 @@
     "type": "Feature",
     "id": "B060-S1",
     "properties": {
+      "photoViews": ["commons-124263936#streets-qc-north/arq-st-laurence","geograph-5238338#streets-qc-north/arq-crossing","geograph-5950354#streets-qc-north/arq-school"],
       "name": "St Laurence Catholic Primary School",
       "category": "school",
       "description": "The mapped school grounds on Arbury Road form a separate site.",
@@ -3652,6 +3654,7 @@
     "type": "Feature",
     "id": "B081",
     "properties": {
+      "photoViews": ["geograph-5950354#streets-qc-north/arq-school"],
       "name": "Abbots Close & Ashvale",
       "category": "residential",
       "description": "Pairs of houses are common around Abbots Close. Median house footprints range from 45 to 48 m² across the original blocks.",
@@ -5440,6 +5443,7 @@
     "type": "Feature",
     "id": "B142",
     "properties": {
+      "photoViews": ["commons-138284276#streets-qc-north/mtr-tiles","commons-138284276#streets-qc-north/mtr-tiles-4x"],
       "name": "Ramsden Square · Kings Hedges Road",
       "category": "residential",
       "buildings": {
@@ -6304,7 +6308,7 @@
     "type": "Feature",
     "id": "B184",
     "properties": {
-      "photoViews": ["ref-0d6581fbf1172268#streets-ax/birch15","ref-0d6581fbf1172268#streets-ax/birch15-4x","ref-37ef112dee232d66#streets-ae/arbury-baptist","ref-37ef112dee232d66#streets-ae/arbury-baptist-4x","ref-6140e254e50ff94e#streets-aw-recovery/marfield","ref-6140e254e50ff94e#streets-aw-recovery/marfield-4x","ref-6d40e832551648e1#streets-ar/arbury82-porch","ref-6d40e832551648e1#streets-ar/arbury82-porch-4x","ref-74d31a3635970bfd#streets-aq/milton201-front","ref-74d31a3635970bfd#streets-aq/milton201-front-4x","ref-8f9d114fd9ad951c#streets-aq-woodlands/woodlands","ref-8f9d114fd9ad951c#streets-aq-woodlands/woodlands-4x","ref-a92dbf52731c752e#streets-aq/arbury32","ref-a92dbf52731c752e#streets-aq/arbury32-4x","ref-b4f5591ea92d9831#streets-aq/milton201","ref-b4f5591ea92d9831#streets-aq/milton201-4x","ref-b8e834ae3f0884b2#streets-ad/hickorys-front","ref-c7bf63450a3abd8f#streets-ad/hickorys","ref-c7bf63450a3abd8f#streets-ad/hickorys-4x","ref-cd8235ce9092d75e#streets-ar/arbury82","ref-cd8235ce9092d75e#streets-ar/arbury82-4x","ref-f108a8d198c696b9#streets-ar/milton201-grey","ref-f108a8d198c696b9#streets-ar/milton201-grey-4x"],
+      "photoViews": ["commons-139111493#streets-qc-north/mtr-cottage","commons-139111493#streets-qc-north/mtr-cottage-4x","ref-0d6581fbf1172268#streets-ax/birch15","ref-0d6581fbf1172268#streets-ax/birch15-4x","ref-37ef112dee232d66#streets-ae/arbury-baptist","ref-37ef112dee232d66#streets-ae/arbury-baptist-4x","ref-6140e254e50ff94e#streets-aw-recovery/marfield","ref-6140e254e50ff94e#streets-aw-recovery/marfield-4x","ref-6d40e832551648e1#streets-ar/arbury82-porch","ref-6d40e832551648e1#streets-ar/arbury82-porch-4x","ref-74d31a3635970bfd#streets-aq/milton201-front","ref-74d31a3635970bfd#streets-aq/milton201-front-4x","ref-8f9d114fd9ad951c#streets-aq-woodlands/woodlands","ref-8f9d114fd9ad951c#streets-aq-woodlands/woodlands-4x","ref-a92dbf52731c752e#streets-aq/arbury32","ref-a92dbf52731c752e#streets-aq/arbury32-4x","ref-b4f5591ea92d9831#streets-aq/milton201","ref-b4f5591ea92d9831#streets-aq/milton201-4x","ref-b8e834ae3f0884b2#streets-ad/hickorys-front","ref-c7bf63450a3abd8f#streets-ad/hickorys","ref-c7bf63450a3abd8f#streets-ad/hickorys-4x","ref-cd8235ce9092d75e#streets-ar/arbury82","ref-cd8235ce9092d75e#streets-ar/arbury82-4x","ref-f108a8d198c696b9#streets-ar/milton201-grey","ref-f108a8d198c696b9#streets-ar/milton201-grey-4x"],
       "name": "Woodhead Drive and Arbury Road",
       "category": "residential",
       "description": "Houses around Woodhead Drive, College Fields and Hawkins Road extend towards Arbury Road and its local services.",
@@ -7279,6 +7283,7 @@
     "type": "Feature",
     "id": "B191",
     "properties": {
+      "photoViews": ["commons-13501842#streets-qc-north/mtr-citygate","commons-13501842#streets-qc-north/mtr-citygate-4x"],
       "name": "Robert Jennings Close · Woodhead Drive",
       "category": "residential",
       "buildings": {
@@ -7442,7 +7447,7 @@
     "type": "Feature",
     "id": "B246",
     "properties": {
-      "photoViews": ["geograph-4834532#streets-ai/arb-alnoor","geograph-4834532#streets-ai/arb-alnoor-4x","ref-b7fcd9a62bf0650c#streets-aw/berrylands","ref-b7fcd9a62bf0650c#streets-aw/berrylands-4x"],
+      "photoViews": ["commons-138284383#streets-qc-north/mtr-firs","commons-138284383#streets-qc-north/mtr-firs-4x","commons-139117347#streets-qc-north/mtr-berry-bays","commons-139117347#streets-qc-north/mtr-berry-bays-4x","commons-153784597#streets-qc-north/mtr-berry-gardens","geograph-4834532#streets-ai/arb-alnoor","geograph-4834532#streets-ai/arb-alnoor-4x","ref-b7fcd9a62bf0650c#streets-aw/berrylands","ref-b7fcd9a62bf0650c#streets-aw/berrylands-4x"],
       "name": "Berrylands · Birch Close",
       "category": "residential",
       "buildings": {

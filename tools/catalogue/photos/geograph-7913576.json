@@ -1,0 +1,90 @@
+{
+  "id": "geograph-7913576",
+  "url": "https://www.geograph.org.uk/photo/7913576",
+  "photographer": "John Sutton",
+  "date": "2024-11-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "5375d64cae6dabfdbe243904f690d88e054ea5d6a1f1baf6b8bb1e75b8559069",
+  "download": "https://s0.geograph.org.uk/geophotos/07/91/35/7913576_249dee0e.jpg",
+  "width": 640,
+  "height": 457,
+  "views": {
+    "streets-qd-east/crq-bus": {
+      "name": "Across Blinco Grove and past the Sorrento towards town",
+      "targets": [
+        "w172294607",
+        "w172294635",
+        "w436110096"
+      ],
+      "cameraBlock": "B767",
+      "fit": "estimated",
+      "note": "South pavement westbound. Match the pub rail and hedge to the hotel palm, Coniston Road corner and opposite terrace. The bus and passing pedestrians are transient. This shows the frontage before the 2026 pub refit. Source credit John Sutton, Geograph Britain and Ireland, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2010.832,1822.995],
+        "view": [2000.6840810159813,1818.7500335344323],
+        "heading": 292.7,
+        "pitch": 0.066,
+        "vfov": 37.301,
+        "zoom": 2.273435561478836,
+        "viewSize": [1080,771],
+        "eyeHeight": 1.62,
+        "eyeY": 5.696023321896789
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8cbb4506a4fb6f186157c38be213ba58b487da3ed41ec0e619b50612874c6319",
+          "elevation": 4.0760233218967885,
+          "absoluteEye": 5.696023321896789
+        },
+        {
+          "version": "after",
+          "sha256": "4eea3c717c9813a5c28ef7a327f2cb2ca662dc35955c7d0f043d6965a35e02de",
+          "elevation": 4.0760233218967885,
+          "absoluteEye": 5.696023321896789
+        }
+      ]
+    },
+    "streets-qd-east/crq-cottages": {
+      "name": "Bleak Cottages and the fence at Coniston Road",
+      "targets": [
+        "w171762847",
+        "w171762845",
+        "w171762840",
+        "w171762843"
+      ],
+      "role": "support",
+      "cameraBlock": "B767",
+      "status": "Detail control",
+      "note": "Center the corner pair with the two white bays. Detail of the right side of the 2024 photograph in crq-bus. Source credit John Sutton, Geograph Britain and Ireland, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2010.832,1822.995],
+        "view": [2002.952678622329,1815.3193049417414],
+        "heading": 314.25,
+        "pitch": 0.0471,
+        "vfov": 13.77,
+        "zoom": 6.35479736921984,
+        "viewSize": [1080,771],
+        "eyeHeight": 1.62,
+        "eyeY": 5.696023321896789
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "725b58dd089037de27d762bbf0bb4af060f9bc2ca70dd24a176104e6cb4cde28",
+          "elevation": 4.0760233218967885,
+          "absoluteEye": 5.696023321896789
+        },
+        {
+          "version": "after",
+          "sha256": "3e9694ee20d4bb733d7ee6224a016c9c062f06f2615b363d0751b83e5a36aae0",
+          "elevation": 4.0760233218967885,
+          "absoluteEye": 5.696023321896789
+        }
+      ]
+    }
+  }
+}

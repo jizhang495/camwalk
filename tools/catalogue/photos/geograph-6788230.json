@@ -1,0 +1,50 @@
+{
+  "id": "geograph-6788230",
+  "url": "https://www.geograph.org.uk/photo/6788230",
+  "photographer": "Tiger",
+  "date": "2021-03-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "bc31c7cc6198e99e8230eafbb349162d7ced2a80fa6fc26240e5d984c7b258c5",
+  "download": "https://s0.geograph.org.uk/geophotos/06/78/82/6788230_fe2db7c0.jpg",
+  "width": 427,
+  "height": 640,
+  "views": {
+    "streets-qa-huntingdon/sty-stop": {
+      "name": "All Souls Lane, looking northwest past the GR pillar box and bus flag",
+      "targets": [
+        "w1032682153",
+        "w1032682154"
+      ],
+      "cameraBlock": "B357-05",
+      "fit": "estimated",
+      "note": "Tiger photographed the outbound flag, lamp and red postbox together. The two OSM markers disagree with their visible order by several metres. Fit to the roadside cluster and let the photograph determine spacing. Stage two starts with the immediate foreground carriageway already painted. Source credit Tiger · Geograph / 6788230 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1108.41,-1634.74],
+        "view": [-1115.1822762285824,-1643.408118289674],
+        "heading": 322,
+        "pitch": -0.12,
+        "vfov": 60.38,
+        "zoom": 1.3189292084112465,
+        "viewSize": [770,1154],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 16.93713188290596
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c3b7b34506997bd1b87e953a7b73d59fa37dcf78fba4de19e9e0b0eac4f45e1a",
+          "elevation": 15.317131882905958,
+          "absoluteEye": 16.93713188290596
+        },
+        {
+          "version": "after",
+          "sha256": "6466780683399e274f43e01cfbde906490808b6c895af26fd1644076c2fbaa1c",
+          "elevation": 15.317131882905958,
+          "absoluteEye": 16.93713188290596
+        }
+      ]
+    }
+  }
+}

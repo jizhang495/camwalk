@@ -1,0 +1,49 @@
+{
+  "id": "ref-51193cca68b8928f",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2020/PA0720093.html",
+  "date": "2020-10-07",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "de917ba35cde5c4b0e89c0d15368492c9e6ec14f0939d5660496b08a5936ddde",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-qb-madingley/wmq-fray2": {
+      "name": "Fray House and the curved entrance at 34 Madingley Road",
+      "targets": [
+        "w860345525"
+      ],
+      "context": [
+        "w135602861"
+      ],
+      "cameraBlock": "B420",
+      "fit": "estimated",
+      "note": "Fit the four ribbon windows and position of the car park mouth. The survey of December 2019 shows a wider eastern block than the short front edge in the joined outline. Camera height, focal length, wall and gate positions estimated. Source credit © cambridge2000.com · Fray House, 34 Madingley Road.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2020.73,-1034.25],
+        "view": [-2015.2433065522816,-1043.7839496018578],
+        "heading": 29.92,
+        "pitch": -0.009,
+        "vfov": 32.34,
+        "zoom": 2.6463279030974047,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 15.146368972659111
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3c0563ef822b42305292c43bde13a4790883eacd4e9810fa92b4a9e3696a6ca8",
+          "elevation": 13.52636897265911,
+          "absoluteEye": 15.146368972659111
+        },
+        {
+          "version": "after",
+          "sha256": "cb965991b1f31fb683cd40eebbe07490b734fe7ca9b5c323a5ace74cb89d5242",
+          "elevation": 13.52636897265911,
+          "absoluteEye": 15.146368972659111
+        }
+      ]
+    }
+  }
+}

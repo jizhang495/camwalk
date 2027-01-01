@@ -1,0 +1,58 @@
+{
+  "id": "commons-138108952",
+  "url": "https://commons.wikimedia.org/wiki/File:Bungalows_on_Newmarket_Road_-_geograph.org.uk_-_5480397.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5480397"
+  ],
+  "page": 138108952,
+  "photographer": "Hugh Venables",
+  "date": "2017-07-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "05d8d695c68acf8029a30a640b8c4dd9dc626708d6b8993242d76a270b96ad61",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Bungalows_on_Newmarket_Road_-_geograph.org.uk_-_5480397.jpg",
+  "width": 1600,
+  "height": 1200,
+  "views": {
+    "streets-qd-east/abq-bungalows": {
+      "name": "Newmarket Road · bungalows east of Whitehill Road",
+      "targets": [
+        "w169707447",
+        "w169707443",
+        "w169707441",
+        "w169707444",
+        "w31278731"
+      ],
+      "cameraBlock": "B423",
+      "fit": "estimated",
+      "note": "Approximate fit from the dwarf wall, paired bungalows at 587 and 589, 585 next door and the width of Newmarket Road. The Environment Agency 2019 roof survey confirms the two low roofs. Planting, verge parking and boundary finishes describe the 2017 photograph only. Source credit Hugh Venables · Bungalows on Newmarket Road - geograph.org.uk - 5480397 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2814.81,-944.92],
+        "view": [2815.468886035915,-955.9002490496198],
+        "heading": 3.434,
+        "pitch": -0.01901,
+        "rollDeg": -0.346,
+        "vfov": 57.14,
+        "zoom": 1.4091322820632293,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 9.024910623431207
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d7b1415f797d8439c41360b14f465058415a7d27b5f4d1074438684709d08293",
+          "elevation": 7.404910623431206,
+          "absoluteEye": 9.024910623431207
+        },
+        {
+          "version": "after",
+          "sha256": "60471027bb73bf8c4707e7e5a730afaf723e52a7946f29f98539a534964159c7",
+          "elevation": 7.4679254948175,
+          "absoluteEye": 9.024910623431207
+        }
+      ]
+    }
+  }
+}

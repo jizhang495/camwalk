@@ -1,0 +1,59 @@
+{
+  "id": "commons-123319636",
+  "url": "https://commons.wikimedia.org/wiki/File:Barton_Rd_-_geograph.org.uk_-_3837678.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3837678"
+  ],
+  "page": 123319636,
+  "photographer": "N Chadwick",
+  "date": "2014-01-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "a0efca0957184b0b3acbfece29ace8907069213bddf78a9a8dc3146542a96ac8",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/7b/Barton_Rd_-_geograph.org.uk_-_3837678.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "streets-qe-south/brv-east": {
+      "name": "Looking west along Barton Road to the Red House",
+      "targets": [
+        "w263621295",
+        "w175227167"
+      ],
+      "role": "support",
+      "context": [
+        "w44960951",
+        "w175227161"
+      ],
+      "cameraBlock": "B630-05",
+      "fit": "estimated",
+      "note": "2014 view of the gault return and stepped gables before Stephen Taylor Court was built. The new villa now partly screens this wall from the east. Source credit N Chadwick, Geograph 3837678 via Wikimedia Commons, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-816.58,794.88],
+        "view": [-827.1685695344338,797.8603011952588],
+        "heading": 254.28,
+        "pitch": 0.0396,
+        "vfov": 45.29,
+        "zoom": 1.8393116250816153,
+        "viewSize": [1152,774],
+        "eyeHeight": 1.62,
+        "eyeY": 6.804003114700318
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "70602529bd6d1e26ac7448044e472852202efc9a454542f31ed985b5a4d566f1",
+          "elevation": 5.184003114700318,
+          "absoluteEye": 6.804003114700318
+        },
+        {
+          "version": "after",
+          "sha256": "6ce43b3f1053dafb34c3e14634d3dc96fa17e496ae9288d3b6f9ee39b9b97a21",
+          "elevation": 5.184003114700318,
+          "absoluteEye": 6.804003114700318
+        }
+      ]
+    }
+  }
+}

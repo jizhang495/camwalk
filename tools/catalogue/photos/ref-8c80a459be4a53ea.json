@@ -1,0 +1,50 @@
+{
+  "id": "ref-8c80a459be4a53ea",
+  "url": "https://teeslaw.com/offices/cambridge/",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "926ed76cd4e358d7ab3a0a50a30bc4a8b97a4ed3c9dc39444cb55cf5b368fb58",
+  "width": 1000,
+  "height": 667,
+  "views": {
+    "streets-qa-huntingdon/cas-tees": {
+      "name": "Titan House from Mount Pleasant",
+      "targets": [
+        "w48630013"
+      ],
+      "context": [
+        "w141699674",
+        "w141699657",
+        "w1428152373"
+      ],
+      "cameraBlock": "B395-03",
+      "fit": "estimated",
+      "note": "Perspective fit to the returns, eaves, glazed stair tower and No. 102. The tenant confirms the office at 3 Journey Campus. The photo date is unknown and the original appears perspective-corrected. Source credit Tees · Cambridge office at 3 Journey Campus.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-445.8415,-1062.7619],
+        "view": [-435.0912422103056,-1065.0925560138971],
+        "heading": 77.76758,
+        "pitch": 0.10728,
+        "vfov": 22.2341,
+        "zoom": 3.9049470917956555,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 16.66433420457244
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "eb1a12e3e5596ff5e33b8fa9fb13a93eb5927e56aefbb5c40cbb00c4d7decdf0",
+          "elevation": 15.04433420457244,
+          "absoluteEye": 16.66433420457244
+        },
+        {
+          "version": "after",
+          "sha256": "525b83dc4094f53f6e0f6d6f452d7710f79a7387db8ac8a3e2f7c03875caa4de",
+          "elevation": 15.04433420457244,
+          "absoluteEye": 16.66433420457244
+        }
+      ]
+    }
+  }
+}
