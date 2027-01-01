@@ -1,0 +1,38 @@
+{
+  "frontages": [
+    {
+      "name": "78A Kendal Way",
+      "address": "78A Kendal Way, Cambridge CB4 1LR",
+      "source": "https://www.onthemarket.com/details/14050568/",
+      "windows": "Fitted a continuous rendered first floor over the angled front, a pale blue entrance and low ramp, with a broad bay beneath a separate tiled cap. Used the two photographed elevations for the hip and rooflights because the survey does not capture the extension. End and rear windows, slope and paving extents are estimates."
+    }
+  ],
+  "issues": [
+    "The map shows the fold but treats the addition as an unnamed structure. The default brick corner with a parapet misses the drive, second entrance, bay and hipped return.",
+    "Both photographs are undated. The house doors remain closed. The photographs show different planting and opening angles of the roof lights."
+  ],
+  "references": [
+    {
+      "url": "https://www.onthemarket.com/details/17061118/",
+      "description": "Undated frontal photograph from the shared drive. A clear view of the original bay, the lamps, both numbers and the low landing."
+    },
+    {
+      "url": "https://www.cambridge.gov.uk/media/12124/foi-request-12622-hmo-register.pdf#page=33",
+      "description": "Cambridge City Council lists 78A Kendal Way as a separate residential address."
+    },
+    {
+      "url": "https://sab.co.uk/en/property/detail/room-3-kendal-way-cambridge/103035004858/?sort=price_asc",
+      "description": "The agent records a shared vehicle entrance serving 78 and 78A."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The surface model supports the older ridge. The separate hip at 78A is absent."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

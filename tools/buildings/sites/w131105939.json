@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "177 Kendal Way",
+      "address": "177 Kendal Way, Cambridge",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Kept the mapped end wall and first plot width. Estimated the two-storey render, bay, porch, window divisions and rear from the adjoining pair and the strip width. The photographs of No. 78 only show part of the next bay. Neither provides a direct elevation of 177."
+    }
+  ],
+  "issues": [
+    "The existing house has the footprint and street orientation of the short row. Its separate hipped roof and exposed party wall interrupted the roof line towards 78."
+  ],
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s41204/171481FUL%20-%20Report.pdf#page=7",
+      "description": "The January 2018 council report on No. 178 identifies the next house, 177B. It does not show these elevations."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/14050568/",
+      "description": "Undated view along the drive, including the corner, second bay, paving and the edge of the older house at the left."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}
