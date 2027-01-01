@@ -749,7 +749,8 @@ const fenced = new Set([
 export const placeFences = placeGuards.filter(({ id }) => {
   // Match a whole place or a particular run such as unionRoad-west-inner.
   // Each guard has only a few possible prefixes, even in a large district.
-  for (let i = id.indexOf('-'); i >= 0; i = id.indexOf('-', i + 1))
+  for (let i = id.indexOf('-'); i >= 0; i = id.indexOf('-', i + 1)) {
     if (fenced.has(id.slice(0, i))) return true
+  }
   return false
 })
