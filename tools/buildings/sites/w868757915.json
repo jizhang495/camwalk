@@ -1,0 +1,42 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/b1d7bd48-cf64-406f-a238-eee58bc222db",
+      "description": "TuckerGardner via Rightmove. Undated close view of the cream landing bay on Ring Fort Road with its curved canopy and clipped hedge."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/2fbbc01a-2269-4a68-a508-2382c5d0bb3a",
+      "description": "22 Ring Fort Road via Rightmove. Undated view of the southwest elevation from the opposite verge with mature trees and parking bays."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/94863c2f-a0ee-4e27-bcd2-ac7c4ee772d4",
+      "description": "20 Ring Fort Road via Rightmove. EXIF 9 March 2020. Winter view of the two upper balconies, stepped eaves and pink projections."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/55fd9312-66e8-47b1-b841-2ee0b9dfacd7",
+      "description": "10 Ring Fort Road via Rightmove. EXIF 8 February 2022. South return, curved entrance hood, signs and pale pavers at the Iceni Way junction."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/868757915",
+      "description": "Mapped footprint of w868757915. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/8066473",
+      "description": "Ring Fort Road. Kerbside parking occupies the edge of the carriageway. The through lane stays open."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/1395035010",
+      "description": "Footway around the bend between the hedge and tree line."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B044. Ring Fort Road, central stair. The street bends across a cream staircase. Four-light landings, a bow hood and double doors sit between the stock brick ranges. Replaced the red facades and hips, reinstated paired balconies, clipped hedge breaks, trees and parked bays where the view opens.",
+    "The March 2020 view sets balcony positions. Foliage in the later street photographs covers the lower windows. Rear and roof junctions estimated using mapped returns and EA heights. Residential doors remain closed."
+  ]
+}

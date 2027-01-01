@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/207743f2-15c2-4387-87cb-b027fe06595a",
+      "description": "38 Iceni Way, Cambridge via Rightmove. Undated. Red and green doors under the flat canopies behind the iron rails."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/192671079",
+      "description": "Mapped footprint of w192671079. Height estimates use Environment Agency one-metre LiDAR composite tile TL4060."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B044. 38 Iceni Way. Buff stock end house with a red glazed door, flat hood, white windows and black rail. Replaced the red-brick terrace and chimney.",
+    "Young tree and front hedge estimated to suit the current path. Rear face, unseen end wall and roof dimensions inferred from the footprint and LiDAR. Private entrances remain closed."
+  ]
+}
