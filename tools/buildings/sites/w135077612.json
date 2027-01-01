@@ -1,0 +1,32 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Ruskin Building, west wing",
+      "source": "https://www.aru.ac.uk/student-life/accommodation/accommodation-in-cambridge/swinhoe-hall",
+      "windows": "Two rows of pale, closely divided windows beside the projecting flue face the walk past Swinhoe House. The low lights have dark grilles."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://arunion.co.uk/assets/site_resources/Ruskin%20Campus%202026_120cm%20x%2089cm_PRINT.pdf#page=1",
+      "description": "Students’ Union campus map, 2026. The Swinhoe entrance faces Mumford, with the west wing of Ruskin just east of the hall."
+    },
+    {
+      "url": "https://www.aru.ac.uk/about-us/new-spaces/cambridge-new-developments/creative-quarter-construction",
+      "description": "ARU’s Creative Quarter timetable puts internal works at Coslett in 2026. External changes are scheduled from March 2027."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s66467/23-03907-FUL%20-%20ARU%20Committee%20Report%20final.pdf#page=17",
+      "description": "Cambridge planning committee, July 2024. Campus context and proposed redevelopment. Proposed elevations are excluded."
+    }
+  ],
+  "issues": [
+    "Chris Reeve’s Swinhoe view, 6 June 2018, covers the middle of the west wall. Bay spacing beyond that part, the doors and the shallow rooms behind two windows are estimates. The doors remain closed.",
+    "The earlier study’s flat roof, paired entrances and rooftop plant are retained. The 2022 Environment Agency 1 m surface composite, TL4555, supports the roof height. Changes during later phases of the Creative Quarter will need new photographs."
+  ]
+}
