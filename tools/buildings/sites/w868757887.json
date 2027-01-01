@@ -1,0 +1,38 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/properties/170871890",
+      "description": "Sharman Quinney, Ring Fort Road, Cambridge via Rightmove. Undated. Sharman Quinney listing added 27 April 2026. Dates for the image itself are unavailable. The four projecting brick bays and upper bathroom windows, roof edge and blue lamp align the frontal view across Ring Fort Road. Vertical correction and a slight crop affect the outermost bays."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/cb9d979c-46c8-4aad-8df8-5b8d31e3bb08",
+      "description": "44 Ring Fort Road, Cambridge via Rightmove. EXIF 1 April 2025. The front corner at No. 44, its first three projecting balconies and the gable above No. 36 fix this wide view south. The second row appears only in the distance. Small roll and wide lens distortion are approximate."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/206387a5-618b-4137-9dbe-fa4221cf8e2a",
+      "description": "40 Ring Fort Road via Rightmove. Undated. Close oblique view of the lower brickwork and recessed openings."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/d327f77b-7f36-4feb-9e67-c16b60612659",
+      "description": "38 Ring Fort Road, Cambridge via Rightmove. Undated. No. 38 and the gable at No. 36 place the camera on the opposite pavement. The blue lamp and the transition into the two gated bays at right help place the approach. Tree cover and vertical perspective correction leave the outer margins approximate."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/868757887",
+      "description": "Mapped footprint of w868757887. Roof levels and offsets estimated from Environment Agency one-metre LiDAR composite tile TL4060."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/8066473",
+      "description": "Ring Fort Road runs along the western frontage of the two rows."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B027. 42 Ring Fort Road. The second projecting bay in the Sharman Quinney photograph carries a narrow black balcony rail. A shared downpipe runs beside the recess. The blue street lamp sits opposite the next party wall.",
+    "The rear elevation and precise shade of the sheltered door are inferred. The front planting and hardstanding leave a clear approach to the closed threshold."
+  ]
+}

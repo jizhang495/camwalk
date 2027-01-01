@@ -1,0 +1,42 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/be34fb61-b0ad-4f26-af7f-890016f93583",
+      "description": "9 Foxglove Way, Cambridge via Rightmove. EXIF 22 December 2020. Archived at 9 Foxglove Way. The gabled stair, corner windows, street blade and two balconies identify the Chariot Way elevation. The logo masks the near hedge at right. Vertical correction, parallax and crop leave the outer corners less precise. The attached house behind the east return is out of sight."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/b74a7e02-bea8-4447-b8ac-412bc7238edb",
+      "description": "Tucker Gardner, 40 Chariot Way, Cambridge via Rightmove. Undated. The gable tip, corner returns and two porch hoods locate this view across the junction. The second balcony stack on the adjoining block is partly cropped on the right. The wide lens and rising roofline leave small edge discrepancies."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/93b4418c-1fd9-44a9-85b8-da10917f8d10",
+      "description": "46 Chariot Way, Cambridge via Rightmove. Undated. The paired windows on the tower, glazed entrance, hedge, black rail and terrace balcony align this view from the opposite pavement. Wide lens correction makes the overhanging gable approximate."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/ab542f40-2142-4b7e-bec6-7740e8e3e499",
+      "description": "1 Foxglove Way archive via Rightmove. EXIF August 2010. Used for the original gated house pattern and natural timber colour only. The unfinished frontage may depict another home on this development."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/8db4de2a-ea2e-4964-bf1a-529ddceee8d1",
+      "description": "11 Foxglove Way, Cambridge via Rightmove. EXIF 3 November 2022. The left metal gate, wide brick flank, bay window and change of direction at the corner locate the approach from the east side of Foxglove Way. Vertical correction and the steeply receding eaves make the pitch approximate."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262206605",
+      "description": "Mapped footprint of w262206605. Roof levels and offsets estimated from Environment Agency one-metre LiDAR composite tile TL4060."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/929923069",
+      "description": "The asphalt footway follows the bend in front of the stair and grit bin."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B027. Chariot Way and Foxglove Way flats. The December 2020 front view shows the second dark glass balcony stack and the end of the peach render. Narrow high-level windows lead into the buff corner. The height survey separates the rear two-storey house from the three-storey block.",
+    "The attached house takes its bay and gated drive from the same street. The 2010 archive image is a type reference only. Rear windows and roof joins are estimates. The homes and drives stay closed."
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/4a66ef88-113a-403c-a8b4-244bae0a87c4",
+      "description": "haart, 13 Foxglove Way, Cambridge via Rightmove. Undated. The corner downpipe, entrance canopy, projecting bay and barred opening identify No. 13. Only a partial bay of No. 11 appears at left. The earlier sliver of the next gate at right is superseded by the direct evidence for No. 15. This archive image carries a translucent agency watermark."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/8db4de2a-ea2e-4964-bf1a-529ddceee8d1",
+      "description": "11 Foxglove Way, Cambridge via Rightmove. EXIF 3 November 2022. The left metal gate, wide brick flank, bay window and change of direction at the corner locate the approach from the east side of Foxglove Way. Vertical correction and the steeply receding eaves make the pitch approximate."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262206608",
+      "description": "Mapped footprint of w262206608. Roof levels and offsets estimated from Environment Agency one-metre LiDAR composite tile TL4060."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/26116015",
+      "description": "The residential street bends east beside the two groups of houses."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B027. 13 Foxglove Way. No. 13 mirrors the projecting bay of No. 11. Pale boards and narrow white window returns frame the bay above the low red brick. The canopy sits to its right, with a tall barred opening beyond the entrance.",
+    "The rear wall, roof stack position, tree height and parking depth are approximate. The bars close off the sheltered parking space."
+  ]
+}

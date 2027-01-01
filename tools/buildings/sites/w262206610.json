@@ -1,0 +1,34 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/7a7e3c0e-c353-4f50-ab0f-9d3ecc203aba",
+      "description": "OpenRent, 15 Foxglove Way, Cambridge via Rightmove. Undated. Aerial height data and the front windows, entrance and white door at the former parking opening locate No. 15. The far right contains a narrow strip of No. 17’s side elevation, with a gated walk between. The original black side bars are retained. The view is fitted at the centre."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/b6f26295-f6c6-4995-b79b-899c24eacca6",
+      "description": "141 Chieftain Way, Cambridge via Rightmove. Undated. The corner light, twin roof tips, louvred service door and street blade identify the east end from the road junction. Foxglove Way’s two-storey houses recede at left. Some vertical correction affects the upper roof edges."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c78e06c8-e1d8-45a9-af40-99acf5e73e85",
+      "description": "Visum, 21 Foxglove Way, Cambridge via Rightmove. EXIF 3 July 2019. The gated drive, dark paired bay panels and the garage connection fix the location. The hedge largely hides the front door and the upper gable is cropped. The bars remain closed. The rear annex is independently described in the letting particulars."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262206610",
+      "description": "Mapped footprint of w262206610. Roof levels and offsets estimated from Environment Agency one-metre LiDAR composite tile TL4060."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/26116015",
+      "description": "The residential street bends east beside the two groups of houses."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B027. 17 Foxglove Way. The end gable is visible across the shared side path at No. 15. The roof steps back from the pair to the north. The measured outline and roof levels support a two-storey house here.",
+    "The front is not clear in the available photographs. The white bay, red plinth, gate and porch follow the facing pair as estimates. Keep the garden enclosed."
+  ]
+}

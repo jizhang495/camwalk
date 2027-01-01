@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/8db4de2a-ea2e-4964-bf1a-529ddceee8d1",
+      "description": "11 Foxglove Way, Cambridge via Rightmove. EXIF 3 November 2022. The left metal gate, wide brick flank, bay window and change of direction at the corner locate the approach from the east side of Foxglove Way. Vertical correction and the steeply receding eaves make the pitch approximate."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/4a66ef88-113a-403c-a8b4-244bae0a87c4",
+      "description": "haart, 13 Foxglove Way, Cambridge via Rightmove. Undated. The corner downpipe, entrance canopy, projecting bay and barred opening identify No. 13. Only a partial bay of No. 11 appears at left. The earlier sliver of the next gate at right is superseded by the direct evidence for No. 15. This archive image carries a translucent agency watermark."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262206607",
+      "description": "Mapped footprint of w262206607. Roof levels and offsets estimated from Environment Agency one-metre LiDAR composite tile TL4060."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/26116015",
+      "description": "The residential street bends east beside the two groups of houses."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B027. 11 Foxglove Way. No. 11 turns with the street. Two bands of dark boards separate the paired window storeys. The broad buff gable stands on red brick behind black bars and two waste bins. A slim lamp sits near the change of direction.",
+    "The November 2022 view replaces the generic block of flats. The back elevation and garden limits are estimates. Keep the metal drive gate and garden gate closed."
+  ]
+}
