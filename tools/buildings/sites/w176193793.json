@@ -1,0 +1,71 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Larchfield from the north-west lawn",
+      "source": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/FAn1mkNhII8ntQx_mkIGzzOI-Ik/Brochure/%5B0%5D/wOnoZxzLEE23okXtnChHbw.pdf#page=1",
+      "windows": "The north end shows two rows of white windows in dark brick over the white garden wall. The wider openings have two lights."
+    },
+    {
+      "name": "Shared entrance path",
+      "source": "https://www.onthemarket.com/details/12823203/",
+      "windows": "White windows flank the pale central section on this side. The two shared doors and some window divisions are estimated."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/FAn1mkNhII8ntQx_mkIGzzOI-Ik/Brochure/%5B0%5D/wOnoZxzLEE23okXtnChHbw.pdf#page=1",
+      "description": "Redmayne Arnold & Harris, No. 8. View across the grass to the north corner, white slatted screen, birch and saplings. Undated."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/20320440/",
+      "description": "Redmayne Arnold & Harris. The wider view of the same lawn shows the band interrupted by a dark pier and a little table before a tall central hedge. Undated."
+    },
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/FAn1mkNhII8ntQx_mkIGzzOI-Ik/Brochure/%5B0%5D/xKZx8CwtQkGvnQEGbxnfpA.pdf#page=1",
+      "description": "Redmayne Arnold & Harris, No. 4. Second angle from the west showing the same corner and upper casements before some of the planting. The vegetation suggests a sequence but neither photograph is dated."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/16308561/",
+      "description": "Cooke Curtis & Co. View from the south showing the shallow fascia, alternating lights and textured brick, tall end window, patio screen and border. Undated."
+    },
+    {
+      "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/FAn1mkNhII8ntQx_mkIGzzOI-Ik/Brochure/%5B0%5D/wOnoZxzLEE23okXtnChHbw.pdf#page=2",
+      "description": "No. 8 plan and interior pictures. A corner sitting room opens to the lawn through a two-part window and door. The furnished photograph guides the timber floor, sofa and colours."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/919630/doc_0_2.pdf#page=2",
+      "description": "Cheffins brochure for No. 8. A side window, garden door and dining opening at the far end. The carpet differs from the wood flooring shown by Redmayne Arnold & Harris."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/3452017/doc_0_1.pdf#page=2",
+      "description": "No. 12, pp. 2–3. The dimensions of the sitting room on the upper floor support the approximate depth of the corner rooms."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/12823203/",
+      "description": "Spens Avenue, 2022. Existing study of the partial east elevation in the background of a photograph taken along the footpath."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s56548/Environmental%20Report%20-%20Feb%20to%20July%202021.pdf#page=13",
+      "description": "Cambridge City Council environmental report, February to July 2021, p. 13. Residents planted twenty apple and pear trees here in April."
+    },
+    {
+      "url": "https://oc2.greatercambridgeplanning.org/download/attachment/30371#page=65",
+      "description": "South Newnham neighbourhood plan evidence base, pp. 64–65. The two connected outlines form one block of twelve flats."
+    },
+    {
+      "url": "https://capturingcambridge.org/newnham/gough-way/larchfield-gough-way-estate-newnham/",
+      "description": "Capturing Cambridge records an occupant in 1964. This is a guide to the period of the building."
+    }
+  ],
+  "issues": [
+    "Both outlines retain the eaves and ridge heights from the Environment Agency survey of 11 December 2019. The shared wall, window positions behind planting and depth of the patio screens are estimated.",
+    "The positions of the two trees near the northern end follow both brochure covers. Only visible staked saplings are represented. The species, heights, garden beds and survival of the wider planting are uncertain.",
+    "The brochure titles identify individual apartments. They do not establish their window positions. The two sitting rooms represent the published layouts. The furnishings and repeated handedness are estimates. Both entrances remain private."
+  ],
+  "lastVerified": "2027-01-01"
+}

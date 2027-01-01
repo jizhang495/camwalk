@@ -20,39 +20,57 @@ import type { StreetStudy } from '../streetStudies'
 //
 // Estimates: the other red houses follow w176193815. The three on the north side
 // follow houses of the same estate in Gough Way in sales photographs of 2022 to
-// 2025, listed in w3997891.ts. Doors and their colours, single windows, the west
-// side and the ends of the flats, and gardens are estimates too. The four houses
+// 2025, listed in w3997891.ts. Doors and their colours, single windows, the north
+// end of the flats and individual gardens are estimates too. The four houses
 // of 2013 beyond them are in ../places/spens.ts.
 const tiles = 'concrete:#5f544a'
 const buff = 'gault:#b09c7c'
 const brick = 'brick:#a8654c'
 const orange = 'brick:#a97c5d'
-/** Engineering brick on both sides of the buff strip with the stairs. */
-const clad = ['ddd..ddd']
-const flats: BlockOptions = {
-  front: 0,
-  eaves: 8.4,
-  ridge: 10.2,
-  roof: 'hip',
-  wall: buff,
-  cover: tiles,
-  crest: '#5a5047',
-  trim: '#4d352b',
-  gutter: '#e2e0d8',
-  panel: 'board:#e8e6de',
-  walls: {
-    0: ['nW.ww.Wn', 'nW.ww.Wn', 'nW..D.Wn'],
-    1: ['s...s'],
-    2: ['.W.ww.W.'],
-    3: ['s...s'],
-  },
-  widths: {
-    0: [2.6, 5.2, 1, 1.9, 1.9, 1, 5.2, 2.6],
-    2: [1.6, 5.6, 1.2, 1.9, 1.9, 1.2, 5.6, 1.6],
-  },
-  sizes: { W: [4.4, 1.3, 5] },
-  clad: { 0: clad, 2: clad },
-  finishes: { d: 'brick:#4e4c4c' },
+// Keep the east engineering brick and lighter entrance bay from the earlier
+// study. The two short approach paths end in the middle of their respective
+// outlines. On the lawn side each pair of flats has two groups of three
+// windows. The patio doors reach down to the floor. See places/larchfield.ts.
+// https://www.onthemarket.com/details/16308561/
+// https://media.onthemarket.com/properties/919630/doc_0_2.pdf#page=2
+function flats(gableEnd: 'left' | 'right'): BlockOptions {
+  return {
+    gableEnd,
+    front: 0,
+    eaves: 8.4,
+    ridge: 10.2,
+    roof: 'hip',
+    wall: buff,
+    cover: tiles,
+    crest: '#5a5047',
+    trim: '#4d352b',
+    gutter: '#e2e0d8',
+    panel: 'board:#e8e6de',
+    bands: [[8.043, 0.335, 'board:#735749']],
+    frame: '#e9e9e6',
+    walls: {
+      0: ['nW.w.w.Wn', 'nW..D..Wn'],
+      // The inner walls meet under the shared ridge.
+      1: [gableEnd === 'left' ? 'g' : '.'],
+      2: ['sws.sws', 'Fws.swF'],
+      3: [gableEnd === 'left' ? '.' : 'g'],
+    },
+    widths: {
+      0: [2.6, 5.2, 1, 1.35, 2.1, 1.35, 1, 5.2, 2.6],
+      2: [4.16, 2.53, 3.4, 1.66, 3.4, 2.53, 4.16],
+    },
+    sizes: {
+      W: [4.4, 1.3, 5],
+      s: [2.175, 1.488, 2],
+      w: [1.364, 1.512, 1],
+      F: [2.181, 2.14, 2],
+      g: [0.864, 2.2, 1],
+    },
+    displayWindows: { 2: [0.688, 2.2] },
+    recesses: { 2: { deep: 0.113, sill: 0.052 } },
+    clad: { 0: ['ddd...ddd'], 2: ['ddddddd', 'ppppppp'] },
+    finishes: { d: 'brick:#434345:#929086:0.67', p: 'painted:#e5e5de' },
+  }
 }
 const sixties: HomeChange = {
   wall: buff,
@@ -271,7 +289,7 @@ export default {
     },
   ],
   blocks: [
-    ['w192966813', 'councilFlats', { ...flats, gableEnd: 'right' }],
-    ['w176193793', 'councilFlats', { ...flats, gableEnd: 'left' }],
+    ['w192966813', 'councilFlats', flats('right')],
+    ['w176193793', 'councilFlats', flats('left')],
   ],
 } satisfies StreetStudy
