@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "200 Green End Road",
+      "address": "200 Green End Road, Cambridge CB4 1RL",
+      "source": "https://www.onthemarket.com/details/17580813/",
+      "windows": "White frames distinguish the tall canted bay and the small upper window beside the new apartment block. A pale arch shows behind the timber fence."
+    }
+  ],
+  "issues": [
+    "The high Bidwells view includes the red brick pair at the right edge. The lower door, recessed entrance and rear windows are estimates. The house stays private."
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The Environment Agency surface model locates the ridge and the step in roof height along the frontage."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "frontages": [
+    {
+      "name": "202 Green End Road",
+      "address": "202 Green End Road, Cambridge CB4 1RL",
+      "source": "https://www.onthemarket.com/details/17580813/",
+      "windows": "Brown frames surround the upper bay. A narrow window sits above the entrance. The shared stack and the roof light stand out on the clay tiles."
+    }
+  ],
+  "issues": [
+    "The hedge in the elevated photograph hides most of the ground floor. The lower lights, door colour and the rear openings are inferred from the other half of the pair and their roofline. The dwelling remains closed."
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The Environment Agency surface model locates the ridge and the step in roof height along the frontage."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}
