@@ -291,6 +291,66 @@ test('buses follow riders on Castle Street in both directions and can pass on th
   }
 })
 
+test('opposing traffic clears the sweep of a bus on the Castle Street bend', () => {
+  const corner = region.roads.find((r) => r.id === 'w431083496')!.points.at(-1)!
+  const station = (l: Vehicle['link']) => l.nearest(...corner)
+  const approaches = districtTraffic(network).links.filter((l) => station(l).distance < 6)
+  assert.equal(approaches.length, 2)
+  // Keep the actual tracks and extend the far ends to seed a bus on
+  // each side. The inside turn is the one coming from Castle Street.
+  const roads = approaches
+    .sort((a, b) => station(a).at - station(b).at)
+    .map((l) => {
+      const { line } = network.links[l.index]
+      return {
+        name: l.name,
+        width: l.width,
+        ring: -1,
+        moves: [],
+        junction: -1,
+        line: [...line, line.at(-2)! + 100000, line.at(-1)!],
+      }
+    })
+  for (const kinds of [
+    ['bus', 'bus'],
+    ['bus', 'car'],
+    ['car', 'car'],
+  ]) {
+    const { links, advance, place } = districtTraffic({ links: roads, moves: [], ways: [], junctions: 0 })
+    const pair = links.map((l, i) => {
+      const v = l.streams[0].find((v) => v.kind === kinds[i])!
+      l.streams[0].splice(0, l.streams[0].length, v)
+      l.streams[1].length = 0
+      v.at = station(l).at - 26
+      v.speed = 8
+      return v
+    })
+    // Use the renderer's axle offsets and the entire body including overhang.
+    const a = new Vector3(),
+      b = new Vector3(),
+      centre = new Vector3()
+    const body = (v: Vehicle): Body => {
+      const bus = v.kind === 'bus'
+      const { x, z } = place(v, 0, centre)
+      place(v, bus ? -2.65 : -1.379, a)
+      place(v, bus ? 3.2 : 1.343, b)
+        .sub(a)
+        .normalize()
+      return { x, z, u: b.x, w: b.z, long: v.length / 2, wide: bus ? 1.275 : 0.9 }
+    }
+    for (let i = 0; i < 125; i++) {
+      advance(0.2, away)
+      assert.ok(apart(body(pair[0]), body(pair[1])), kinds.join(' and '))
+      if (kinds[0] === 'car')
+        assert.ok(
+          pair.every((v) => v.speed > 0),
+          'ordinary traffic keeps moving'
+        )
+    }
+    for (const v of pair) assert.ok(v.at > station(v.link).at + 15, 'both clear the corner')
+  }
+})
+
 test('a queue on a short road leaves the previous junction clear until it can move on', () => {
   const road = { name: '', width: 8, ring: -1 }
   const { links, advance } = districtTraffic({

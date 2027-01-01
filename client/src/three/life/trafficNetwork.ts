@@ -131,7 +131,9 @@ type Link = Lane &
     side: number
     /** Metres along a wider link where buses follow cyclists. */
     narrow?: [number, number]
+    bend?: { stop: number; other: Approach }
   }
+type Approach = { link: Link; entry: number; exit: number; inner: boolean }
 type Move = Lane & {
   index: number
   from: Link
@@ -210,6 +212,7 @@ export function districtTraffic(network: Network, seed = 7) {
     return move
   })
   for (const m of moves) m.slowDown(m.to.pace(0))
+  const castle: Approach[] = []
   // Slow down for the junction itself, even with a clear way through.
   for (const l of links) {
     l.slowDown(l.junction < 0 ? 11.6 : 7.4)
@@ -219,9 +222,16 @@ export function districtTraffic(network: Network, seed = 7) {
     // and wait for the back of the bus to leave the bend at the far end.
     const north = l.nearest(-390.87, -1051.61)
     const south = l.nearest(-166.74, -751.18)
-    if (north.distance < 6 && south.distance < 6)
+    if (north.distance < 6 && south.distance < 6) {
       l.narrow = [Math.min(north.at, south.at) - 60, Math.max(north.at, south.at) + 8]
+      // A 12 m bus on the inside of the turn swings into the other lane.
+      // These are the limits of its swept path on each approach, measured
+      // at the front bumper on entry and the rear bumper on exit.
+      const inner = north.at < south.at
+      castle.push({ link: l, inner, entry: south.at - (inner ? 7 : 11), exit: south.at + (inner ? 3 : 16) })
+    }
   }
+  for (const a of castle) for (const b of castle) if (a !== b) a.link.bend = { stop: a.entry, other: b }
   const ways: ReadonlySet<string> = new Set(network.ways)
   const sources = links.filter((l) => !moves.some((m) => m.to === l))
   const junctions = Array.from({ length: network.junctions }, () => ({
@@ -468,6 +478,18 @@ export function districtTraffic(network: Network, seed = 7) {
     let gap = Infinity
     if (here.block > v.at) gap = here.block - v.at - half - 1.5
     if (before) gap = Math.min(gap, before.at - v.at - (before.length + v.length) / 2 - space)
+    // Yield to the nearer driver until their tail clears the turn. Break
+    // a tie the same way on both sides. Riders can use the kerbside space.
+    if (!v.crossing && !s && v.link.bend) {
+      const { stop, other } = v.link.bend
+      const distance = stop - half - v.at
+      if (distance >= 0 && distance < 45)
+        for (const o of other.link.streams[0]) {
+          if ((other.inner ? o : v).kind !== 'bus' || o.at - o.length / 2 > other.exit) continue
+          const ahead = other.entry - o.length / 2 - o.at
+          if (ahead < distance || (ahead === distance && o.id < v.id)) gap = Math.min(gap, distance)
+        }
+    }
     const rest = here.length - v.at
     if (rest > 45) return gap
     if (!v.crossing) {
