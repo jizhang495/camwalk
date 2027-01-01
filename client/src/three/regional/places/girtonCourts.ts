@@ -2,13 +2,16 @@ import type { Feature } from '../../../geo'
 import { rigid, type Kit } from '../../kit'
 import { clump, foliage, leafyShrub } from '../../plants'
 import { box, on } from '../churchillCollegeGrids'
+import { buff, cloister, cloisterGarden, gardenFront, poolFront } from '../girtonCloister'
+import { chapelRooms, early, hospitalRoof } from '../girtonDormers'
 import { archive } from '../girtonDuke'
+import { russet, tiles } from '../girtonJoinery'
 import { chair, table } from '../girtonReading'
 import { stanley } from '../girtonStanley'
-import { burnt, clay, hood, lights, ranges, red } from '../girtonWaterhouse'
+import { ranges, red } from '../girtonWaterhouse'
 import { pave, pitched, walls } from '../placeParts'
 import type { Place } from '../placePainters'
-import { hole, level, pierced, quad } from '../wychfieldParts'
+import { glass, hole, level, pierced, quad } from '../wychfieldParts'
 import { campbell, courtTables, laurels } from './plans/girtonCourts'
 
 // Girton College, Huntingdon Road. The early rooms, Stanley Library and
@@ -20,41 +23,6 @@ import { campbell, courtTables, laurels } from './plans/girtonCourts'
 // b4224293. EA 2022 1 m composite bounds where present. The precise rhythm of
 // openings, private doors, roof junctions, materials and plant are estimates.
 // No new route through any enclosed rooms, including the glazed cloister.
-
-function cloister(k: Kit, site: Feature) {
-  // The lower run joins the tall hall wall and turns back to the steps.
-  // No EA estimate on this narrow outline.
-  ranges(k, site, {
-    eaves: 3.66,
-    ridge: 4.83,
-    floors: 1,
-    bays: { 0: 1 },
-    roofs: [
-      [7, 3, 0, 0],
-      [2, 2.64, 1.5, 0, 0, 0.94],
-    ],
-    side(k, { w }, base, i) {
-      if (i !== 7 && i !== 1) return false
-      const n = i === 7 ? 22 : 15,
-        pitch = w / n
-      const openings = []
-      for (let j = 0; j < n; j++) {
-        const x = (j + 0.5 - n / 2) * pitch
-        const pane = hole(x, pitch - 0.65, 0.63, 2.15, 0.24)
-        openings.push(pane)
-        lights(k, pane, 3, clay, 'glass:#344347')
-        hood(k, x, 2.86, pitch - 0.63, 0.44, clay)
-        if (j > 0) {
-          k.box(x - pitch / 2, (base + 2.97) / 2, 0.064, 0.38, 2.97 - base, 0.23, red)
-          k.box(x - pitch / 2, 2.82, 0.066, 0.49, 0.16, 0.31, clay)
-        }
-      }
-      pierced(k, [-w / 2, w / 2], [base, 3.66], openings, red)
-      k.box(0, 3.51, 0.05, w, 0.14, 0.21, burnt)
-      return true
-    },
-  })
-}
 
 // The court was replanted in 2018. The College's July 2022 programme
 // shows the laurel bed flanked by dark metal folding chairs.
@@ -154,7 +122,10 @@ function service(
 }
 
 export default {
-  paint: campbellCourt,
+  *paint(k) {
+    yield* campbellCourt(k)
+    yield* cloisterGarden(k)
+  },
   homes: {
     w155223718: cloister,
 
@@ -175,9 +146,17 @@ export default {
       }),
     w155223722: (k, b) =>
       ranges(k, b, {
-        eaves: 10.1,
+        eaves: 7.51,
         ridge: 13.1,
-        bays: { 1: 'www..wwwwwwwwwwwwwwwwwwww', 7: 6, 9: 2, 11: 4, 15: 'wwwdwww', 16: 2, 17: 'www..', 18: 2 },
+        floors: 2,
+        cover: tiles,
+        wall: russet,
+        side(k, { w, h }, base, i) {
+          if (i !== 1) return false
+          early(k, w, base, h, false)
+          return true
+        },
+        bays: { 7: 6, 9: 2, 11: 4, 15: 'wwwdwww', 16: 2, 17: 'www..', 18: 2 },
         roofs: [
           [1, 7.94, 1.49, 0, 7],
           [9, 10, 0, 0, 0, 2.92],
@@ -186,9 +165,17 @@ export default {
       }),
     w155223723: (k, b) =>
       ranges(k, b, {
-        eaves: 10,
+        eaves: 7.51,
         ridge: 13.1,
-        bays: { 5: 2, 8: 2, 9: 'd', 10: 15, 12: 7, 13: 2, 14: 2, 16: 5, 18: 2 },
+        floors: 2,
+        cover: hospitalRoof,
+        wall: russet,
+        side(k, { w, h }, base, i) {
+          if (i !== 10) return false
+          early(k, w, base, h, true)
+          return true
+        },
+        bays: { 5: 2, 8: 2, 9: 'd', 12: 7, 13: 2, 14: 2, 16: 5, 18: 2 },
         roofs: [
           [10, 7.55, 8.2, 0, 5],
           [14, 11, 0, 0, 0, 2.44],
@@ -253,7 +240,23 @@ export default {
         ridge: 8.3,
         floors: 2,
         // Centre the door on the private steps w155223787. The bay spacing is estimated.
-        bays: { 0: 1, 1: 1, 12: 6, 14: 'wwwdww.' },
+        wall: buff,
+        bays: { 0: 1, 1: 1 },
+        side(k, { w }, base, i) {
+          if (i === 7) {
+            const slit = hole(0, 0.413, 3.68, 1.93, 0.198)
+            pierced(k, [-w / 2, w / 2], [base, 8.3], [slit], buff)
+            glass(k, slit, -0.189, { frame: '#bfa98e', bar: 0.039 })
+            return true
+          }
+          if (i === 12) {
+            gardenFront(k, w, base)
+            return true
+          }
+          if (i !== 14) return false
+          poolFront(k, w, base)
+          return true
+        },
         roofs: [],
       }),
 
@@ -261,13 +264,15 @@ export default {
     // Woodlands Court and the paired stair ends looking onto Orchard Drive.
     w155223732: (k, b) =>
       ranges(k, b, {
-        eaves: 10.5,
+        eaves: 7.85,
         ridge: 12.9,
-        bays: { 0: 5, 2: 2, 4: 4, 6: 2, 8: 'www...', 10: '..dww', 11: 6, 12: 1, 14: 2, 15: 'd.', 16: 4 },
+        floors: 2,
+        cover: tiles,
+        wall: russet,
+        side: (k, { w, h }, base, i) => chapelRooms(k, w, base, h, i),
+        bays: { 10: '..dww', 12: 1, 14: 2, 15: 'd.' },
         roofs: [
           [0, 7.91, 0, 46.3, 5],
-          [2, 5.9, 0, 0, 0, 2.15],
-          [6, 5.9, 0, 0, 0, 2.15],
           [14, 10, 3.47, 0, 0, 2.56],
         ],
       }),

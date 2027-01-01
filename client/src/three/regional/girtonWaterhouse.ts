@@ -32,6 +32,8 @@ type Pitch = [
 type Range = {
   eaves: number
   ridge: number
+  cover?: string
+  wall?: string
   // A number is a run of equal windows, d is a door, . is a blind bay.
   bays: Record<number, number | string>
   roofs: Pitch[]
@@ -112,7 +114,7 @@ export function rangeFace(
 ) {
   const { w, h } = f
   const trim = o.later ? limestone : clay
-  const finish = o.later ? pale : red
+  const finish = o.wall ?? (o.later ? pale : red)
   const rows = o.floors ?? (o.hall ? 1 : 3)
   const n = typeof schedule === 'number' ? schedule : schedule.length
   const step = w / n
@@ -165,7 +167,8 @@ export function rangeFace(
 // Each ridge follows its own mapped eave edge. The cross roofs pass into
 // the principal pitch. The level cap also closes the irregular bay corners.
 export function ranges(k: Kit, site: Feature, o: Range) {
-  const wall = o.later ? pale : red
+  const wall = o.wall ?? (o.later ? pale : red)
+  const cover = o.cover ?? tile
   const { eaves, ridge } = o
   walls(k, site, eaves, (f, base, i) => {
     if (o.side?.(k, f, base, i)) return
@@ -173,7 +176,7 @@ export function ranges(k: Kit, site: Feature, o: Range) {
     if (bays) rangeFace(k, site, f, base, bays, o)
     else quad(k, -f.w / 2, f.w / 2, base, eaves, 0, wall)
   })
-  level(k, site.points, eaves, ridge === eaves ? 'metal:#777274' : tile)
+  level(k, site.points, eaves, ridge === eaves ? 'metal:#777274' : cover)
   for (const [edge, depth, left, right, stacks = 0, rise = ridge - eaves] of o.roofs) {
     const [x, z] = site.points[edge],
       [u, v] = site.points[(edge + 1) % site.points.length]
@@ -186,7 +189,7 @@ export function ranges(k: Kit, site: Feature, o: Range) {
           d,
           eaves,
           ridge: eaves + rise,
-          finish: tile,
+          finish: cover,
           wall,
           over: 0.21,
           verge: 0.105,

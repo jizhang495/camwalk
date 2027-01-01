@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../../../geo'
 import { box, on, type Grid } from '../../churchillCollegeGrids'
 import type { PlacePlan } from '../../places'
+import { at, tower } from './girtonAvenue'
 
 // Campbell Court in the frame of the Duke Building's lawn elevation.
 // The tables can move. Keep the diagonal between the two gates clear.
@@ -12,14 +13,31 @@ export const courtTables: Vec2[] = [
 ]
 export const laurels: [number, number, number, number] = [9.2, -15.42, 13.93, -12.9]
 
+// The western terrace and the lawn follow the 2026 restoration, in the
+// same frame as the Tower Drive approach. Keep the east path to the gate.
+// https://www.girton.cam.ac.uk/news/cloister-court-plaque
+export const terrace: Vec2[] = [
+  [-35.16, -27.9],
+  [-35.05, -35.07],
+  [-35.21, -41.44],
+]
+export const pool: Grid = { at: at(29.35, -61.53), yaw: tower.yaw + 0.041 }
+export const seat: Vec2 = [18.12, -61.47]
+
 // The private ranges and service buildings share the Tower Wing approach.
 export default {
-  bounds: [-2273, -2678, -2243, -2650],
+  bounds: [-2344, -2780, -2233, -2650],
   trees: [
     [...on(campbell, 10.62, -14.38), 3.24, 1.36, 'Photinia'],
     [...on(campbell, 12.97, -14.83), 3.48, 1.58, 'Photinia'],
   ],
   solids: [
+    ['pool-bench', box(tower, seat[0] - 0.31, seat[1] - 1.09, seat[0] + 0.31, seat[1] + 1.09), 0.91],
+    ...terrace.map(([u, v], i): NonNullable<PlacePlan['solids']>[number] => [
+      'court-table-' + i,
+      box(tower, u - 0.68, v - 0.83, u + 0.68, v + 0.83),
+      0.83,
+    ]),
     ['laurels', box(campbell, ...laurels), 1.24],
     ...courtTables.map(([u, v], i): NonNullable<PlacePlan['solids']>[number] => [
       'study-table-' + i,

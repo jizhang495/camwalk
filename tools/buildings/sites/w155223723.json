@@ -1,0 +1,20 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "Girton College, Hospital Wing",
+      "address": "Girton College, Huntingdon Road, Cambridge CB3 0JG",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0007/P7281931.html",
+      "windows": "Cambridge 2000, 28 July 2000. The left side of Emily Davies Court shows two storeys of single and paired sashes below a darker roof. Paired groups of broad dormers, a brick cross-gable and tall stacks interrupt the pitch. The door in the corner is recessed."
+    }
+  ],
+  "issues": [
+    "The previous three equal floors obscured the attic and the difference from neighbouring Old Wing. The court elevation follows that photograph and the outer roof height follows the 2022 EA composite. Dormer dimensions, roof covering, planting and service-side windows are estimates.",
+    "Hospital Wing follows the local outline name. The College map shows this part of the early court. No medical use or public access is assumed. The corner door and existing return doors remain closed. https://www.girton.cam.ac.uk/sites/default/files/2025-04/Visitor-Map-2025.pdf"
+  ]
+}

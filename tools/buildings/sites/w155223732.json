@@ -1,0 +1,24 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "Girton College, Chapel Wing",
+      "address": "Girton College, Huntingdon Road, Cambridge CB3 0JG",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0007/P7281929.html",
+      "windows": "Woodlands Court, 28 July 2000. The projecting brick gables have two pairs of straight-headed upper sashes above two lower pairs of pointed lights. Smaller white dormers, narrow singles and tall stacks run between them."
+    },
+    {
+      "name": "Cloister Court return",
+      "source": "https://www.girton.cam.ac.uk/news/cloister-court-plaque",
+      "windows": "The December 2026 aerial confirms both gables, the smaller white attic windows and the taller return on the court side. The new gravel path follows the edge of the lawn to the gate."
+    }
+  ],
+  "issues": [
+    "The earlier three-level grid did not reflect the dormered roof. The eave height, white joinery, stack rhythm, planted margins and less visible rear details are estimates. Keep the existing doors on the court returns and all rooms closed. The College’s main site has residential and shared facilities. https://www.girton.cam.ac.uk/accommodation/main-site"
+  ]
+}

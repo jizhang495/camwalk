@@ -1,0 +1,24 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Girton College, Mistress’ Flat",
+      "address": "Girton College, Huntingdon Road, Cambridge CB3 0JG",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0006/P6041099.html",
+      "windows": "Cambridge 2000 identifies David Roberts’s 1962 building in a photograph taken on 4 June 2000. A dark framed upper storey projects over four small pairs of windows. A round brick stair with a low metal cap adjoins the entrance canopy. The hall gable and spire rise behind the flat roof."
+    },
+    {
+      "name": "Pool side",
+      "source": "https://www.girton.cam.ac.uk/news/cloister-court-plaque",
+      "windows": "The aerial published by Girton College on 15 December 2026 shows the continuous dark screen and pale footpath behind the formal pool. The upper framing is visible above the cloister in the 21 July 2014 view. https://commons.wikimedia.org/wiki/File:Girton_College,_Cambridge_university_002.jpg"
+    }
+  ],
+  "issues": [
+    "The outline name identifies the building. Current occupancy and room arrangement have not been inferred. The neighbouring steps w155223787 still meet the closed pool-side door. The canopies, mullion spacing, upper projection, pale brickwork and service-side openings are approximate."
+  ]
+}

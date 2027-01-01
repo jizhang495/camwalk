@@ -1,0 +1,20 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "frontages": [
+    {
+      "name": "Girton College, Old Wing",
+      "address": "Girton College, Huntingdon Road, Cambridge CB3 0JG",
+      "source": "https://www.cambridge2000.com/cambridge2000/html/0007/P7281931.html",
+      "windows": "The 28 July 2000 photograph across Emily Davies Court shows the range at right with paired white sashes, narrow singles and broad three-light dormers. A prominent gable breaks the pitch close to Hospital Wing. The red tiled roof contrasts with the darker slope around the corner."
+    }
+  ],
+  "issues": [
+    "The earlier model had three nearly identical floors. The matched court view places the upper rooms in the roof. The 2022 EA range of 10.1–13.1 m includes the dormers. The lowered court eave, glazing pattern, stack locations and details beyond the photo are estimates.",
+    "The wing name follows the college visitor map. Residential doors and shared walls stay closed. Current accommodation information describes the main building rather than the use of each window. https://www.girton.cam.ac.uk/sites/default/files/2025-04/Visitor-Map-2025.pdf https://www.girton.cam.ac.uk/accommodation/main-site"
+  ]
+}
