@@ -703,12 +703,9 @@ export default {
   verges: [
     [11, 1, 33.665, 35.6],
     [12, 1, 0, 6.282],
-    [12, 1, 24.948, 28.413],
-    [12, 1, 30.846, 34.202],
+    [12, 1, 24.948, 26.65],
+    [12, 1, 30.846, 33.245],
   ],
-  // The cables fan out over the verge at the Burnt Close end.
-  // https://www.geograph.org.uk/photo/6835263 (2 May 2021)
-  posts: [[12, 1, 30.94, 'pole', 5, 7.99]],
   walks: [
     [5, -1, 'grass:#949d58'],
     [6, -1, 'grass:#92a160'],

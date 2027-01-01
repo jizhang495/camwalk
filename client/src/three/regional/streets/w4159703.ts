@@ -170,7 +170,8 @@ export default {
   ],
   posts: [
     [1, 1, 10.873, 'lamp', 0.242, 5.45],
-    [5, -1, 47.81, 'lamp', 0.231, 5.291],
+    // On the raised pavement north of the dropped crossing to Tabrum Close.
+    [5, -1, 45.41, 'lamp', 0.231, 5.291],
   ],
   homes: [
     // The pair stands closer to the road and further south than the old
@@ -181,7 +182,9 @@ export default {
       type: 'lowSemi',
       edge: 0,
       fill: true,
-      setBack: -2.296,
+      // The porch projects 846 mm from the surveyed wall. Both stand
+      // forward of the old outline, which also runs too far back.
+      setBack: 0.846,
       depth: 6.152,
       ridgeAt: 2.985,
       levels: [17.316, 20.099],
@@ -221,7 +224,7 @@ export default {
           'w201593318',
           'L',
           {
-            stretch: [2.137, -2.178],
+            stretch: [2.137, -2.178, 3.142],
             stack: 'left',
             stackIn: 3.343,
             door: 2.481,
@@ -254,7 +257,7 @@ export default {
           'w201593325',
           'R',
           {
-            stretch: [2.263, -2.738],
+            stretch: [2.263, -2.738, 3.142],
             stack: 'right',
             stackIn: 3.096,
             wall: 'gault:#c2ac84:#a68c69:0.33',
@@ -292,7 +295,7 @@ export default {
       type: 'lowSemi',
       edge: 0,
       fill: true,
-      setBack: -0.667,
+      setBack: 1.03,
       depth: 5.441,
       ridgeAt: 2.762,
       levels: [18.275, 19.846],
@@ -309,7 +312,9 @@ export default {
       glazing: 'top',
       tall: [1.391, 1.142],
       heads: [2.168, 4.602],
-      porch: 'cheeks',
+      porch: 'hood',
+      porchSize: [1.68, 1.03],
+      porchFoot: 'both',
       porchPaint: '#e9ecdf',
       hood: '#e7e4d8',
       door: 3.483,
@@ -328,7 +333,7 @@ export default {
           'w201629971',
           'L',
           {
-            stretch: [0.142, 0.17],
+            stretch: [0.142, 0.17, 1.697],
             wall: 'gault:#c1a373:#af8357:0.33',
             stack: 'left',
             stackIn: 3.118,
@@ -345,7 +350,8 @@ export default {
           'w179424796',
           'R',
           {
-            stretch: [-0.107, -0.102],
+            stretch: [-0.107, -0.102, 1.44],
+            setBack: 0.773,
             stack: 'right',
             stackIn: 5.174,
             porch: 'none',

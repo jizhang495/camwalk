@@ -1,9 +1,10 @@
-import { rigid } from '../../kit'
+import { absolute, rigid } from '../../kit'
 import { leafCard } from '../../plants'
 import { clippedHedge } from '../clippedHedge'
+import { serviceWire, timberPole } from '../kerbPosts'
 import type { Place } from '../placePainters'
 import { paintYard, stand } from '../yardParts'
-import { clipped, gable, gardens, kerbYaw, stops } from './plans/cotonRoadSouth'
+import { clipped, gable, gardens, kerbYaw, pole, stops } from './plans/cotonRoadSouth'
 
 export default {
   *paint(k) {
@@ -19,6 +20,13 @@ export default {
       })
     }
     yield
+
+    rigid(k, k.ground(...pole.at), () =>
+      k.at(pole.at[0], 0, pole.at[1], kerbYaw, () => timberPole(k, 1, pole.height))
+    )
+    absolute(k, () => {
+      for (const end of pole.ends) serviceWire(k, pole, end, k.ground(...end) + 5.269)
+    })
 
     // A narrow fan of ivy follows the front of the projecting gable.
     // Stop at the left reveal of the first-floor casement.

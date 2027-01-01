@@ -17,8 +17,10 @@ export default {
       type: 'estateRow',
       edge: [7, 1],
       fill: true,
-      stretch: [-4.457, 3.023],
-      setBack: -2.493,
+      // Measure to the leading edge of the hoods. The last two homes
+      // stand another 1.954 m back from the run beside the corner.
+      stretch: [-4.457, 3.023, 3.382],
+      setBack: 0.889,
       depth: 5.902,
       at: [8.067, 16.191, 24.891, 33.425, 41.624],
       levels: [17.814, 19.296],
@@ -94,7 +96,7 @@ export default {
                 ],
               },
               4: {
-                setBack: -0.539,
+                setBack: 2.843,
                 depth: 6.119,
                 levels: [17.727, 19.221],
                 paint: '#292d30',
@@ -119,7 +121,7 @@ export default {
                 },
               },
               5: {
-                setBack: -0.539,
+                setBack: 2.843,
                 depth: 6.119,
                 levels: [17.727, 19.221],
                 paint: '#4b4d4d',

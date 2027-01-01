@@ -222,15 +222,19 @@ const boundary = guards({ ...gardens, edges: [...gardens.edges, ...clipped] })
 // clear behind even the wide stop. See Geograph 6835262 and 6835263.
 export const kerbYaw = Math.atan2(-7.2, 38.8)
 const kerb = frameAt([-1752.4, 2550.9], kerbYaw)
+// The timber pole stands back in the grass by the Burnt Close hedge.
+// David Howard, 2 May 2021, https://www.geograph.org.uk/photo/6835263.
+// The two service drops terminate at the outer eaves of the hipped pair.
+export const pole = { at: kerb(30.94, 7.95), height: 7.99, ends: [burnt(-1.814, -2.857), burnt(10.021, -2.9)] }
 export const stops = [
   { at: kerb(1.006, 3.294), width: 0.319, depth: 0.192, height: 0.143 },
   { at: kerb(2.643, 3.255), width: 0.256, depth: 0.189, height: 0.264 },
   { at: kerb(3.837, 3.271), width: 0.268, depth: 0.201, height: 0.232 },
-  { at: kerb(26.018, 3.282), width: 0.202, depth: 0.196, height: 0.284 },
-  { at: kerb(27.272, 3.291), width: 0.174, depth: 0.176, height: 0.205 },
+  { at: kerb(25.188, 3.282), width: 0.202, depth: 0.196, height: 0.284 },
+  { at: kerb(26.442, 3.291), width: 0.174, depth: 0.176, height: 0.205 },
 ]
 export default {
-  bounds: [-1851, 2530, -1719, 2591],
+  bounds: [-1847, 2532, -1720, 2583],
   trees: [
     [...brick(14.47, 10.989), 9.571, 6.003],
     [...corner(-7.092, 3.312), 5.927, 5.592],
@@ -243,6 +247,7 @@ export default {
   solids: [
     ...boundary.solids,
     ...bushes(gardens),
+    ['pole', plot(pole.at, kerbYaw, 0.3, 0.3), pole.height],
     ...stops.map(({ at, width, depth, height }, i): NonNullable<PlacePlan['solids']>[number] => [
       'stop-' + i,
       plot(at, kerbYaw, width, depth),
