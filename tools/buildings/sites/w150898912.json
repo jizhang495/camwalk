@@ -1,0 +1,43 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "British Pig Association",
+      "address": "40B High Street, Trumpington Mews",
+      "source": "https://pedigreepork.org/",
+      "windows": "Dark casements in pairs below a horizontal conduit. Above them is a broad unbroken patch of white brick, a downpipe and taller windows near the short return."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://pedigreepork.org/",
+      "description": "The British Pig Association gives its address as 40B Trumpington Mews."
+    },
+    {
+      "url": "https://dsillttpfzynfhlppjod.supabase.co/storage/v1/object/public/property-photos/listings/64041c9a-1e2b-4fea-9a94-8ac5e90e80c9/1792752976937-372a13054723ac5a961875a5d6504cb5.jpeg",
+      "description": "Trumpington Group photograph of Sloane Court. Camera metadata gives 20 October 2026. The left edge shows two low paired casements, the lamp, conduit, downpipe and glazed strip near the ridge."
+    },
+    {
+      "url": "https://lid.zoocdn.com/1024/768/846332a260bd3666af3ca396f69825ba9019af90.jpg",
+      "description": "Undated letting photograph of No. 40 from the opposite side of the street. At the right edge it shows the white side wall, slate roof and part of the lower return."
+    },
+    {
+      "url": "https://www.trumpingtongroup.com/property/commercial/trumpington-mews-40b-high-street-trumpington-cambridge-cb2-9",
+      "description": "Trumpington Group, undated office letting. The suite has exposed ties, a long glazed ridge, standing desks and a meeting table. The association gives the same street address. The listing describes one suite."
+    },
+    {
+      "url": "https://dsillttpfzynfhlppjod.supabase.co/storage/v1/object/public/property-photos/listings/b7cd7b29-e8cf-4d19-ae4a-f52cb0fe92fa/1792754041526-fa184cd864d2894c9ed0090c860973fd.jpeg",
+      "description": "The landlord’s second photograph shows black-framed glazing, desk screens and hanging strip lights. The upload date does not establish the camera date."
+    }
+  ],
+  "issues": [
+    "The previous office had brown brick and repeated broad bands of blue glazing. The two High Street photographs show the east end and much of the yard wall through the gap by No. 40. The front openings, black fitting over the conduit and glazing bar spacing are approximate.",
+    "Environment Agency one-metre surface and terrain measurements put the taller ridge near 6.7 metres and the return near 4 metres. The ranges follow the mapped mews. The edge of the return and the lower roof junctions are estimates. The paving keeps the turn from the end of Trumpington Mews to the public footway.",
+    "The letting photographs show the inside of a suite but do not locate it within the building. The roof light visible from High Street suggests the upper range. A partial office behind its windows uses those photographs. The location of the rear panes, exact layout and entrance are estimates. Private doors stay closed."
+  ]
+}
