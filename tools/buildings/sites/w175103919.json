@@ -1,0 +1,29 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Croft Lodge, east block",
+      "address": "Croft Lodge, Barton Road, Cambridge",
+      "source": "https://www.greatercambridgeplanning.org/media/gzmdolnk/south-newnham-street-appraisal-area-b.pdf#page=13",
+      "windows": "Broad horizontal white frames and pairs of smaller high windows step back along Millington Road. Concrete bands separate the red brick upper floors from the white base."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/gzmdolnk/south-newnham-street-appraisal-area-b.pdf#page=13",
+      "description": "South Newnham street appraisal, Area B, second picture on page 13. The east wall stands behind a low hedge and mature tree. The entry describes two flat roofs with lead trim, Tudor-inspired canopies and access from Barton Road. Exposure date unknown."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/sglbrhgx/suburbs-and-approaches-barton-road.pdf#page=16",
+      "description": "Cambridge City Council, Suburbs and Approaches, Barton Road, printed page 12. The beech hedge and mature planting screen the flats."
+    }
+  ],
+  "issues": [
+    "The Environment Agency TL4055 survey places this block farther south than the original outline, with a roof about 10.7 m above ground. The four-storey form follows this and the more specific Millington Road appraisal.",
+    "The western entrance, canopy, other elevations, paths and tree positions are estimates. The flats stay closed and the hedge has no public entrance from Millington Road."
+  ]
+}

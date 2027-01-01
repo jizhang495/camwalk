@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Ramsey House",
+      "address": "1 Millington Road, Cambridge",
+      "source": "https://www.greatercambridgeplanning.org/media/gzmdolnk/south-newnham-street-appraisal-area-b.pdf#page=13",
+      "windows": "Paired white sashes flank the curved porch. The wider windows on the projecting right side have four panes across. A single sash and a wide dormer sit above the front door."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:1_Millington_Road,_Cambridge.jpg",
+      "photographer": "Smb1001",
+      "date": "2022-01-22",
+      "description": "West front in winter. Brick dentils, splayed window heads, Millington Road nameplate, green door with a glazed side light, hanging lantern, clipped hedge and iron gate between open pickets. CC BY-SA 4.0."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/gzmdolnk/south-newnham-street-appraisal-area-b.pdf#page=13",
+      "description": "South Newnham street appraisal, Area B, first picture on page 13. Oblique view from the junction shows the north return, hipped roof and tall chimney above the corner garden. Exposure date unknown."
+    }
+  ],
+  "issues": [
+    "The original model sat on the pavement, leaving no garden. The Environment Agency TL4055 surface survey and the west photograph put the front about 7.2 m farther south. The north windows and porch depth are estimates.",
+    "The private house stays closed. The south and rear openings, hidden roof details and planting between the house and the St Mark’s drive are estimates. The church roof in the background does not line up exactly with the winter photograph."
+  ]
+}
