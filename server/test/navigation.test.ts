@@ -1333,6 +1333,13 @@ test('Regional aliases follow the published map and keep the main railway statio
     assert.deepEqual(publicApproach(pin), stop.pos, query)
   }
 })
+test('A village view does not redirect a walk to the driveway in the distance', () => {
+  const drive = region.roads.find((f) => f.id === 'w211736230')!
+  const end = drive.points.at(-1)!
+  assert.deepEqual(publicApproach(end), end)
+  const route = walkingRoute(drive.points[0], end)
+  assert.ok(route.length && distance(route.at(-1)!, end) < 1.5)
+})
 test('Homerton College faces Mary Allan from Hills Road and keeps its street namesake distinct', () => {
   const stop = resolveWaypoint('Homerton')!
   assert.equal(stop.name, 'Homerton College')

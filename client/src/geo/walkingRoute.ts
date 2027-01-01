@@ -736,6 +736,11 @@ const streetViewsAlongRoad = new Set([
   'St Andrew’s Street',
   'Trinity Street shops',
   'King’s Parade shops',
+  // Village and suburb views look down a road from the public stop.
+  // In Fen Ditton the sightline ends at the Ancient Shepherds drive.
+  ...region.pois.flatMap(({ tags }) =>
+    tags.place === 'village' || tags.place === 'suburb' ? [tags.name] : []
+  ),
 ])
 const physicalPins = new Map<string, Vec2>()
 for (const site of [...viewpoints, ...shopApproaches, ...regionalApproaches])
