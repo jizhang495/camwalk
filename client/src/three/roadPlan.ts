@@ -17,6 +17,12 @@ export function roadWidth({ id, tags }: Feature) {
   // Estimate from the five windows at the bend by Grantchester Village Hall.
   // https://www.geograph.org.uk/photo/6816807
   if (id === 'w4159700') return 3.6
+  // Bridle Way, Grantchester. Estimate the single lane between grass
+  // verges from the signs and bend in https://www.geograph.org.uk/photo/3424005.
+  if (id === 'w4159734') return 3.85
+  // Lammas Field. The 2022 EA profile (TL4055) and the narrow gap
+  // between w174752231 and w209786204 leave about 4 m for the drive.
+  if (id === 'w3997807') return 4
   // Leys playing fields. A single lane, parking and the margin at the boards.
   // Estimate from https://www.geograph.org.uk/photo/7559920, August 2023.
   if (id === 'w4040838') return 5.5

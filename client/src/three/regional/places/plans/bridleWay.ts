@@ -9,12 +9,17 @@ import type { PlacePlan } from '../../places'
 export const near: Vec2 = [-1954.17, 2494.79]
 export const far: Vec2 = [-1963.27, 2491.64]
 export const turn = Math.atan2(12.9, 15.6)
-export const hedgeHeights = [1.62, 1.62, 2.12, 1.62]
+export const gardenTree: Vec2 = [-1960.6, 2502.3]
+export const gardenFence: Vec2[] = [
+  [-1964.39, 2492.41],
+  [-1965.18, 2490.43],
+]
+export const hedgeHeights = [2.075, 1.71, 2.47, 1.76]
 export const verges: Vec2[][] = [
   [
     [-1952.49, 2495.29],
-    [-1957.8, 2499.68],
-    [-1961.45, 2502.76],
+    [-1957.55, 2498.74],
+    [-1961.45, 2502.23],
   ],
   [
     [-1963.75, 2505.05],
@@ -22,10 +27,12 @@ export const verges: Vec2[][] = [
     [-1962.8, 2507.83],
   ],
   [
-    [-1964.63, 2490.86],
-    [-1968.03, 2493.63],
-    [-1969.46, 2494.91],
-    [-1973.4, 2496.84],
+    gardenFence[0],
+    [-1965.54, 2494.87],
+    [-1967.02, 2496.78],
+    [-1969.85, 2498.22],
+    [-1972.35, 2499.48],
+    [-1973.91, 2498.94],
   ],
   [
     [-1981.27, 2500.01],
@@ -35,7 +42,12 @@ export const verges: Vec2[][] = [
 ]
 export default {
   bounds: [-1994, 2489, -1951, 2510],
-  walls: verges.map((v, i) => ['privet-' + i, v, 1.26, hedgeHeights[i]]),
+  ways: ['w4159734'],
+  unraised: ['w4159734'],
+  walls: [
+    ...verges.map((v, i): [string, Vec2[], number, number] => ['privet-' + i, v, 1.26, hedgeHeights[i]]),
+    ['pickets', gardenFence, 0.089, 1.21],
+  ],
   solids: [
     ['near', boxAt(near, turn - Math.PI, 1.18, 0.096), 0.73],
     ['far', boxAt(far, turn + 0.18, 1.25, 0.096), 0.73],
@@ -43,7 +55,7 @@ export default {
   // Clear first returns along the two garden edges in the EA 1 m
   // composite. Diameters estimated from the individual crown extents.
   trees: [
-    [-1960.6, 2502.3, 7.24, 3.68],
+    [...gardenTree, 7.24, 3.68],
     [-1973.7, 2508.9, 7.14, 3.12],
     [-1987.6, 2502.5, 6.58, 4.48],
   ],

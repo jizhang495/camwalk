@@ -217,6 +217,26 @@ def add(layer, uid, t, shape, keys):
         return
     if layer == 'roads' and uid in ('w3875326', 'w3875506'):
         shape = riverside(uid, shape)
+    if layer == 'roads' and uid == 'w3997807':
+        # Lammas Field. Centre the drive between the corner of 22
+        # Grantchester Street and the fence w209786204 opposite it.
+        # Keep the junction and the footpath w209786206 fixed.
+        path = list(shape.coords)
+        if path[:3] != [(-496.3, 918.6), (-476, 919.7), (-469.8, 921)]:
+            raise ValueError('Recheck the Lammas Field drive against the garden walls')
+        path[1] = (-476, 918.9)
+        shape = s.LineString(path)
+    if layer == 'roads' and uid == 'w4159734':
+        # Bridle Way, Grantchester. The straight chord passes 1.02 m from
+        # the corner of No 3. Follow the curve between the hedge lines
+        # (EA 1 m composite TL4055 and Geograph 3424005). Keep the Coton
+        # Road junction and the western approach to Nos 10 and 12.
+        path = list(shape.coords)
+        if path[1:4] != [(-1966.9, 2500), (-1986.6, 2508.3), (-2012.6, 2516.1)]:
+            raise ValueError('Recheck the Bridle Way bend and the corner of No 3')
+        path[1:4] = [(-1960.5, 2495.5), (-1965.7, 2499.8), (-1969.7, 2501.7),
+                     (-1986.6, 2505.8), (-2012.6, 2514.3)]
+        shape = s.LineString(path)
     if layer == 'buildings' and uid == 'w131219856':
         # At the service court in Chesterton (B125), nearest-decimetre
         # rounding cuts into w128399150. Round the north corner of the
