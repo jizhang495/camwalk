@@ -41,12 +41,18 @@ import { marmaladePassage } from './places/plans/marmaladeLane'
 import { mertonNorthWalls } from './places/plans/mertonNorth'
 import { daisyWalls } from './places/plans/mertonSouth'
 import { coopWalls } from './places/plans/newnhamCoop'
+import { nuttersWalls } from './places/plans/nuttersCourt'
+import { novoDentalWalls } from './places/plans/novoDental'
 import { orchardAsterMewsPassages } from './places/plans/orchardAsterMews'
 import { orchardAsterPassages } from './places/plans/orchardAsterWay'
+import { orchardButtercupPassages } from './places/plans/orchardButtercupCourt'
 import { chambersRecesses } from './places/plans/orchardChambers'
 import { orchardCornellPassage } from './places/plans/orchardCornell'
 import { grahamRecesses } from './places/plans/orchardEast'
 import { orchardPassage } from './places/plans/orchardGate'
+import { orchardIceniRecesses } from './places/plans/orchardIceniRow'
+import { orchardIceniDrives } from './places/plans/orchardIceniCourt'
+import { orchardIceniWestRecesses } from './places/plans/orchardIceniWest'
 import { orchardStanleyPassages } from './places/plans/orchardStanley'
 import { orchardSweetpeaArchPassages } from './places/plans/orchardSweetpeaArch'
 import { orchardSweetpeaPassages } from './places/plans/orchardSweetpeaBridge'
@@ -63,6 +69,7 @@ import { bankCornerWalls, bankGableWalls } from './places/plans/waterStreetBank'
 import { redLionWalls } from './redLionPlan'
 import { rupertBrookeWalls } from './rupertBrookePlan'
 import { wolfsonHallWalls } from './wolfsonHallPlan'
+import { studios } from './maythorpePlots'
 
 /** Lists of numbers are X and Z in metres, by turns. */
 type Walls = {
@@ -89,6 +96,7 @@ const southPorch = [
   3530.795, -1950.053, 3529.845, -1949.839, 3529.97, -1949.269,
 ]
 const walls: Record<string, Walls> = {
+  w995663242: { corners: 4, ring: studios.flat() },
   w620818160: kinsmanPassage,
   ...hardwickWalls,
   ...broadwayWalls,
@@ -103,8 +111,14 @@ const walls: Record<string, Walls> = {
   ...groomWalls,
   ...hardwickWestWalls,
   ...kendalCornerWalls,
+  ...nuttersWalls,
+  ...novoDentalWalls,
   ...orchardAsterMewsPassages,
   ...orchardAsterPassages,
+  ...orchardButtercupPassages,
+  ...orchardIceniRecesses,
+  ...orchardIceniDrives,
+  ...orchardIceniWestRecesses,
   ...orchardStanleyPassages,
   ...orchardSweetpeaArchPassages,
   ...orchardSweetpeaPassages,

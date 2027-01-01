@@ -942,6 +942,13 @@ const gardenWalks = new Set([
   'w289757389',
   // The path from Bridge Street past the Round Church to the garden of the Cambridge Union.
   'w1087907234',
+  // Blackmoor Head Yard narrows again beyond the lock-ups. Follow the
+  // lane to its blind end beside Wilde, without cutting through the hotel.
+  'w3992993',
+  // The short end turns at the doorways of the Carisbrooke and
+  // Farringford flats leave little room between opposite end walls.
+  'w1005437474',
+  'w1005437541',
   // The paths between the terraces of Thoday Street and Ross Street.
   'w151748339',
   'w152277741',
