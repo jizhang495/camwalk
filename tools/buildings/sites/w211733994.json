@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Coronation House",
+      "address": "102 Ditton Lane, Fen Ditton, Cambridge CB5 8SS",
+      "source": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=22&zoom=215,72,299",
+      "windows": "A central stack rises above clay ridge tiles. Pale replacement windows face the road. A narrow dark gate stands between the two sections of a low brick wall."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=22&zoom=215,72,299",
+      "description": "Page 20 of the council appraisal identifies Coronation House at No. 102. The photo shows a chimney at the centre of the ridge, pale replacement windows, red tiles and a barred gate between shrubs."
+    },
+    {
+      "url": "https://fenditton-pc.gov.uk/finishing-work-on-ditton-lane-starting-6th-jan/",
+      "description": "The parish announced finishing work on Ditton Lane for January 2025. The older photographs predate the alterations at the road edge."
+    },
+    {
+      "url": "https://environment.data.gov.uk/survey",
+      "description": "The Environment Agency 1 m terrain model and two surface returns distinguish the roof heights and the larger tree crowns. Rounded survey cells do not resolve the joinery."
+    }
+  ],
+  "issues": [
+    "The original hipped roof had its stack on the far left. The council photograph shows a much steeper roof, a central stack and a brick boundary wall behind the pavement.",
+    "The gate height, rear wing, lower windows and timber details are estimates. The hedge follows the more recent surface survey and leaves more of the wall visible than in the council photograph.",
+    "The house remains private."
+  ]
+}

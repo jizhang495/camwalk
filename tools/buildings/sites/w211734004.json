@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "104 Ditton Lane",
+      "address": "104 Ditton Lane, Fen Ditton, Cambridge CB5 8SS",
+      "source": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=22",
+      "windows": "A mid-century house with a low concrete tiled roof and a lower wing alongside. The drive passes the end of the clipped hedge."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=22",
+      "description": "South Cambridgeshire District Council, Fen Ditton Conservation Area Appraisal, page 20, paragraphs 7.73–74. The 1970s house has buff walls, aluminium-framed lights and an open tarmac forecourt with a low garage. The house at No. 104 has a concrete tile roof and dates to the mid-20th century."
+    },
+    {
+      "url": "https://fenditton-pc.gov.uk/minutes-of-meeting-august-2024/",
+      "description": "The August 2024 minutes record a proposal to remove a yew at No. 104 for highway works, 24/0766/TTCA. Completion of this specific work is uncertain."
+    },
+    {
+      "url": "https://fenditton-pc.gov.uk/finishing-work-on-ditton-lane-starting-6th-jan/",
+      "description": "The parish announced finishing work on Ditton Lane for January 2025. The older photographs predate the alterations at the road edge."
+    },
+    {
+      "url": "https://environment.data.gov.uk/survey",
+      "description": "The Environment Agency 1 m terrain model and two surface returns distinguish the roof heights and the larger tree crowns. Rounded survey cells do not resolve the joinery."
+    }
+  ],
+  "issues": [
+    "The former high rendered front had five equal bays behind bare grass. The lower roof, garage wing and hedge are visible in the survey.",
+    "The survey gives the roof profile and the depth of the lower wing. The exact wall finish, porch, windows and garage door are estimates. The roadside yew is omitted while its current status is unclear.",
+    "The house remains private."
+  ]
+}

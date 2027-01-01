@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "100 Ditton Lane",
+      "address": "100 Ditton Lane, Fen Ditton, Cambridge CB5 8SS",
+      "source": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=22",
+      "windows": "Aluminium-framed windows sit flush with pale buff brick. A low garage and open tarmac drive break the hedge line between the older houses."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=22",
+      "description": "South Cambridgeshire District Council, Fen Ditton Conservation Area Appraisal, page 20, paragraphs 7.73–74. The 1970s house has buff walls, aluminium-framed lights and an open tarmac forecourt with a low garage. The house at No. 104 has a concrete tile roof and dates to the mid-20th century."
+    },
+    {
+      "url": "https://fenditton-pc.gov.uk/finishing-work-on-ditton-lane-starting-6th-jan/",
+      "description": "The parish announced finishing work on Ditton Lane for January 2025. The older photographs predate the alterations at the road edge."
+    },
+    {
+      "url": "https://environment.data.gov.uk/survey",
+      "description": "The Environment Agency 1 m terrain model and two surface returns distinguish the roof heights and the larger tree crowns. Rounded survey cells do not resolve the joinery."
+    }
+  ],
+  "issues": [
+    "The former long red brick front had regular sash windows, an end chimney and no drive. The council describes a later house of buff brick with metal windows and a garage.",
+    "The game ground cannot follow the full basement drop. The garage sits at the lower end of the front elevation, with the door higher. Window divisions, the site of the entrance, outer wall heights and rear openings are estimates from the survey and text.",
+    "The house remains private."
+  ]
+}
