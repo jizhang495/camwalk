@@ -21,6 +21,7 @@ import {
   gardenRoom,
   glass,
   lead,
+  lights,
   metal,
   range,
   rect,
@@ -28,6 +29,7 @@ import {
   shell,
   timber,
 } from '../regional/wolfsonParts'
+import { link } from '../regional/wolfsonPassagePlan'
 import type { BuildingDetail } from './types'
 
 // Bredon House, 1914, the first home of the college. Red brick under brown tiles with a
@@ -58,6 +60,39 @@ function arch(k: Kit, x: number, w: number, spring: number, z: number, finish: s
   for (let i = 0; i <= n; i++)
     points.push([x + r * Math.cos((i * Math.PI) / n), spring + r * Math.sin((i * Math.PI) / n)])
   fan(k, points, z, finish)
+}
+
+// The upper floor continues over the step-free path to Lee Court.
+// The sill and pier at the garden end frame a narrow slot beside the opening.
+// https://www.cambridge-colleges.co.uk/wp-content/uploads/2020/12/IMG_3786-1024x683.jpg
+function courtPassage(k: Kit) {
+  const { west, east, north, south } = link
+  const stock = seen('gault:#ac7b4e:#916848:0.46')
+  const head = 2.3 // headroom in estatePlan
+  k.at(west, 0, -5, -Math.PI / 2, () => {
+    panel(k, 0, 5 + north, -0.35, 5.9, 0, stock)
+    panel(k, 5 + south, 8, -0.35, 5.9, 0, stock)
+    panel(k, 5 + north, 5 + south, head, 5.9, 0, stock)
+    range(k, 8, 'n', { h: 5.9, floors: 2, bare: true, edge: 0.35 })
+  })
+  k.at(east, 0, 3, Math.PI / 2, () => {
+    panel(k, 3 - north, 8, -0.35, 5.9, 0, stock)
+    panel(k, 0, 3 - north, head, 5.9, 0, stock)
+    lights(k, 6, 0.78, 0.9, 1.55, 15, 0.5)
+    lights(k, 2, 3.63, 0.9, 1.55, 11, 0.5)
+    lights(k, 6, 3.63, 0.9, 1.55, 18, 0.5)
+    k.box(4, 5.725, 0.06, 8.1, 0.35, 0.2, lead)
+  })
+  panel(k, west, east, -0.35, head, north, stock)
+  const pier = 0.322
+  k.at(0, 0, south, Math.PI, () => panel(k, -22.27, -west, -0.35, head, 0, stock))
+  k.at(22.27, 0, 3, Math.PI / 2, () => panel(k, 0, 3 - south, -0.35, head, 0, stock))
+  const w = east - 22.27
+  k.box(east - w / 2, 0.329, (south + 3) / 2, w, 1.04, 3 - south, stock)
+  k.box(east - w / 2, 0.877, (south + 3) / 2, w, 0.056, 3 - south + 0.024, lead)
+  k.box(east - pier / 2, (head + 0.905) / 2, south + pier / 2, pier, head - 0.905, pier, stock)
+  deck(k, rect(west, east, north, 3), head, '#857969', true)
+  deck(k, rect(west, east, -5, 3), 5.88, felt)
 }
 
 const model: BuildingDetail = {
@@ -252,14 +287,7 @@ const model: BuildingDetail = {
         [22.6, -8.4, 9.6, 2],
       ])
         stack(k, x, z, 6, top, red, pots)
-      // Joint to the east range, with a way through
-      shell(k, rect(20.6, 25.3, -5, 3), [-0.35, 5.9], brick, [
-        null,
-        (w) => range(k, w, 'nn', { h: 5.9, floors: 2, bare: true, edge: 0.35 }),
-        null,
-        (w) => range(k, w, 'n', { h: 5.9, floors: 2, bare: true, edge: 0.35 }),
-      ])
-      deck(k, rect(20.6, 25.3, -5, 3), 5.88, felt)
+      courtPassage(k)
       // College office
       const office = rect(24.6, 35, -12.2, -3.2)
       shell(k, office, [-0.35, 5.4], brick, [

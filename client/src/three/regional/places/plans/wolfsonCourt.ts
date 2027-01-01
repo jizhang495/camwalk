@@ -1,3 +1,4 @@
+import { boxAt } from '../../laidStreet'
 import type { PlacePlan } from '../../places'
 import { turned } from './wolfson'
 
@@ -40,7 +41,13 @@ export const horse = front(-4.7, -15.5)
 /** Middle of the pergola. It runs north from the corner of the hall. */
 export const pergola = front(-4.6, -3.3)
 export const ivy: Vec2[] = [front(-1.5, -5), front(-7.8, -5)]
-export const statue: Vec2 = [-1068.4, 599]
+// The standing bronze faces the library. The view through the passage gives
+// its bearing and height. The view towards the clock locates it beside the
+// crossing at the north-west corner of the lawn. Dimensions estimated.
+// https://www.cambridge-colleges.co.uk/wp-content/uploads/2020/12/IMG_3786-1024x683.jpg
+// https://www.wolfson.cam.ac.uk/sites/default/files/2020-03/39128355172_6df580492a_k.jpg
+export const statue: Vec2 = [-1073.953, 597.579]
+export const statueYaw = 0.498
 export const seat = front(47, 10.8)
 /** The two stone figures before the clock tower, drawn with the library. */
 const figures: Vec2[] = [
@@ -58,7 +65,7 @@ export default {
   solids: [
     ...beds.map((b, i): NonNullable<PlacePlan['solids']>[number] => ['bed' + i, box(...b), 0.45]),
     ['horse', box(-5.2, -4.2, -16.6, -14.4), 1.9],
-    ['statue', square(statue, 0.55), 2.6],
+    ['statue', boxAt(statue, statueYaw, 0.84, 0.778), 1.9],
     ['seat', square(seat, 0.6), 0.9],
     ...figures.map((at, i): NonNullable<PlacePlan['solids']>[number] => ['figure' + i, square(at, 0.4), 2.7]),
     ...[-7.4, -5.55, -3.7, -1.85].flatMap((u) =>

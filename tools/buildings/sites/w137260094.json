@@ -14,6 +14,11 @@
       "name": "Yard and porch",
       "source": "https://www.cambridge-colleges.co.uk/wolfson-college/",
       "windows": "A tall stair light rises beside the gabled porch. Smaller leaded windows and a lean-to canopy face the yard beside the cycle stands."
+    },
+    {
+      "name": "Lee Court passage",
+      "source": "https://www.cambridge-colleges.co.uk/wolfson-college/",
+      "windows": "The upper floor of the eastern link bridges a covered path to Lee Court. Two brick jambs frame the garden and the corner of Selwyn Gardens House."
     }
   ],
   "references": [
@@ -49,11 +54,28 @@
     {
       "url": "https://www.wolfson.cam.ac.uk/facilities/safety-security",
       "description": "The college shows bicycle racks behind Bredon House."
+    },
+    {
+      "url": "https://www.cambridge-colleges.co.uk/wp-content/uploads/2020/12/IMG_3786-1024x683.jpg",
+      "description": "Cambridge Colleges, Wolfson College gallery. An undated photograph in the December 2020 directory shows the brick opening, bench, bronze and white bay at the corner of Lee Court."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/wolfson-accessibility-guide-information-visitors",
+      "description": "The college describes concrete paths and benches on the step-free route through East Court and Lee Court."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/wolfson-accessibility-guide-information-students",
+      "description": "College guide to the connection between East Court and the Lee Library and Hall."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=25",
+      "description": "The map of Wolfson College marks a covered way between the College Office and M staircase, with Selwyn Gardens House to the east."
     }
   ],
   "issues": [
     "The EA survey from December 2019 informs the ridge levels. The eastern part of the yard and the east office windows remain estimates. The display of flower pots changes with the seasons.",
-    "The furnished recesses behind the larger windows suggest the communal rooms described by Wolfson. The placement of furniture, the slope and the number and colours of bicycles are illustrative. Entrances stay closed."
+    "The furnished recesses behind the larger windows suggest the communal rooms described by Wolfson. The placement of furniture, the slope and the number and colours of bicycles are illustrative. Entrances stay closed.",
+    "The opening follows the two mapped footways and the college plan. The 1.50 m width, 2.30 m headroom and brick finish are estimates. The path crosses under the offices. The doors into the buildings remain closed."
   ],
   "lastVerified": "2027-01-01",
   "photoViews": [

@@ -16,8 +16,9 @@ import type { StreetStudy } from '../streetStudies'
 // https://www.wolfson.cam.ac.uk/about/college-timeline
 // Uses and outlines of the stores: college plan of July 2023.
 // https://www.wolfson.cam.ac.uk/sites/default/files/2023-07/college_plan_colour_latest.pdf
-// Toda House is of 1993. Selwyn Gardens House has its bay and gault brick from a photograph
-// of December 2020: https://www.cambridge-colleges.co.uk/wolfson-college/
+// Toda House is of 1993. The white bay and slatted blinds at Selwyn Gardens House
+// face the garden. Undated view in the December 2020 directory.
+// https://www.cambridge-colleges.co.uk/wp-content/uploads/2020/12/IMG_3786-1024x683.jpg
 //
 // Estimates: the walls and windows of the five houses on the lane, of the house at the
 // end of Selwyn Gardens and of the two houses east of the loop which trees hide. Also the
@@ -522,15 +523,16 @@ export default {
         front: 1,
         eaves: 5.8,
         ridge: 8.5,
-        wall: pale,
+        wall: 'gault:#bc9e76:#b59d7e:0.43',
         cover: brown,
         glazing: 'bars',
         door: '#31424a',
         bay: [2.7, 0.8],
+        displayWindows: { 1: [0.78, 2.32] },
         bars: [
-          { at: [0, 13.6, 0, 7.8] },
-          { at: [5.3, 13.6, 0, 10.4], ridges: 'across' },
-          { at: [-1.6, 0, 1.6, 7.8], eaves: 5.6, ridge: 7, roof: 'hip' },
+          { at: [-0.012, 13.625, 0, 7.89] },
+          { at: [5.3, 13.625, 0, 10.455], ridges: 'across' },
+          { at: [-1.62, 0.01, 1.6, 7.89], eaves: 5.6, ridge: 7, roof: 'hip' },
         ],
         walls: {
           1: ['Cw.ww', 'Cw.ww'],

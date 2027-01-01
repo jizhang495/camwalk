@@ -1,13 +1,14 @@
-import { terrain, type Kit } from '../../kit'
+import { rigid, terrain, type Kit } from '../../kit'
+import { boxAt } from '../laidStreet'
 import { yawOf } from '../../streetPlan'
 import { bench } from '../girtonGarden'
 import type { Place } from '../placePainters'
-import { hedge, pave, shrub } from '../placeParts'
-import { seen, stone } from '../wolfsonParts'
-import { beds, front, gravel, horse, ivy, pergola, seat, statue } from './plans/wolfsonCourt'
+import { hedge, pave, shrub, type P3 } from '../placeParts'
+import { seen } from '../wolfsonParts'
+import { beds, front, gravel, horse, ivy, pergola, seat, statue, statueYaw } from './plans/wolfsonCourt'
 
 // Forecourt and garden of the Lee Seng Tee Hall, and the lawn before the library of Wolfson
-// College. Seen: gravel, raised beds and statue in December 2020, the stone horse and the
+// College. Seen: gravel, raised beds and statue in the December 2020 gallery, the stone horse and the
 // pergola beside the hall in November 2004.
 // https://www.cambridge-colleges.co.uk/wolfson-college/
 // https://commons.wikimedia.org/wiki/File:Wolfson_College,_Cambridge_(1).jpg
@@ -16,7 +17,6 @@ import { beds, front, gravel, horse, ivy, pergola, seat, statue } from './plans/
 // the horse shows a long side of the hall with a lawn, taken here as the north side.
 const grey = '#96948b',
   loose = 'aggregate:#cbbfa9',
-  bronze = 'metal:#4f8a80',
   aged = 'matte:#8f826d',
   edge = seen('brick:#8c6a52'),
   leaves = ['#5b7740', '#6c8748', '#4c6638']
@@ -50,21 +50,56 @@ function tang(k: Kit) {
     k.box(0.2, 1.27, 0, 0.07, 0.14, 0.26, grey)
   })
 }
-/** Standing bronze of a draped woman with her head bowed, on a square stone base. */
+// The standing bronze, seen from the link. The folds of the long garment,
+// orientation and profile are approximate. The pedestal remains clear of
+// the crossing between the footpaths at the north end of Lee Court.
 function draped(k: Kit) {
-  k.box(0, 0.4, 0, 1, 0.95, 1, stone)
-  k.box(0, 0.91, 0, 0.86, 0.09, 0.86, grey)
-  k.at(0, 0.95, 0, 0, () => {
-    k.cyl(0, 0.05, 0, 0.26, 0.3, 0.1, bronze, 10)
-    k.cyl(0, 0.5, 0, 0.17, 0.25, 0.9, bronze, 9)
-    k.cyl(0, 1.12, 0, 0.2, 0.16, 0.42, bronze, 9)
-    k.ball(0, 1.33, 0, 0.22, 0.12, 0.15, bronze)
-    k.rod(0, 1.36, 0, 0, 1.52, 0.06, 0.06, bronze, 7)
-    k.ball(0, 1.6, 0.09, 0.1, 0.13, 0.12, bronze)
+  const stone = seen('portland:#b8a176')
+  k.box(0, 0.016, 0, 0.812, 0.136, 0.751, stone)
+  k.box(0, 0.35, 0, 0.735, 0.568, 0.694, '#958663')
+  for (const mid of [0.214, 0.478]) k.box(0, mid, 0, 0.755, 0.257, 0.71, stone)
+  k.box(0, 0.625, 0, 0.803, 0.073, 0.749, stone)
+  k.box(0, 0.666, 0, 0.84, 0.037, 0.778, 'metal:#526f69')
+  const bronze = 'metal:#3c756c',
+    high = 'metal:#549688'
+  k.cyl(0, 0.703, 0, 0.212, 0.251, 0.055, bronze, 9)
+  k.at(0, 0.729, 0, 0, () => {
+    const profile = [
+      [0, 0.163, 0.141, 0.009],
+      [0.064, 0.127, 0.121, 0],
+      [0.308, 0.14, 0.117, -0.024],
+      [0.504, 0.118, 0.106, -0.044],
+      [0.665, 0.097, 0.082, -0.022],
+      [0.829, 0.132, 0.119, -0.03],
+      [0.936, 0.147, 0.103, -0.016],
+      [0.992, 0.074, 0.072, 0.022],
+    ].map(([y, w, d, z], i) =>
+      Array.from({ length: 14 }, (_, j): P3 => {
+        const a = (j * Math.PI) / 7 + 0.09 * i
+        const t = i > 5 ? 1 : j % 2 ? 0.892 : 1.084
+        return [Math.sin(a) * w * t + 0.016 * Math.cos(5.4 * y), y, z + Math.cos(a) * d * t]
+      })
+    )
+    for (let i = 1; i < profile.length; i++)
+      for (const [j, a] of profile[i - 1].entries()) {
+        const n = (j + 1) % 14
+        const tint = j % 3 ? bronze : high
+        k.tri(a, profile[i - 1][n], profile[i][n], tint)
+        k.tri(a, profile[i][n], profile[i][j], tint)
+        if (i === profile.length - 1) k.tri([0, 0.992, 0.022], profile[i][j], profile[i][n], bronze)
+      }
+    k.rod(0, 0.962, 0.013, 0.023, 1.069, 0.078, 0.058, bronze, 7)
+    k.ball(0.016, 1.057, 0.082, 0.082, 0.104, 0.092, bronze)
+    k.ball(0.004, 1.082, 0.041, 0.09, 0.088, 0.081, high)
     for (const s of [-1, 1]) {
-      k.rod(s * 0.2, 1.32, 0, s * 0.23, 1.02, 0.08, 0.055, bronze, 6)
-      k.rod(s * 0.23, 1.02, 0.08, 0, 1.12, 0.22, 0.045, bronze, 6)
+      k.rod(s * 0.121, 0.904, -0.021, s * 0.154, 0.723, 0.036, 0.05, bronze, 6)
+      const [u, y, d] = s < 0 ? [0.166, 0.536, 0.092] : [0.074, 0.623, 0.151]
+      k.rod(s * 0.154, 0.723, 0.036, s * u, y, d, 0.035, high, 6)
+      k.ball(s * u, y, d, 0.032, 0.045, 0.032, high)
     }
+    k.rod(-0.16, 0.513, 0.142, -0.169, 0.586, 0.051, 0.043, bronze, 7)
+    k.rod(-0.169, 0.586, 0.051, -0.17, 0.598, 0.041, 0.049, high, 7)
+    k.rod(-0.17, 0.598, 0.041, -0.171, 0.605, 0.036, 0.031, '#2c4d49', 7)
   })
 }
 
@@ -96,9 +131,11 @@ function* paint(k: Kit) {
       })
     }
     k.at(horse[0], 0, horse[1], out + Math.PI / 2, () => tang(k))
-    k.at(statue[0], 0, statue[1], (Math.PI * 170) / 180, () => draped(k))
     k.at(seat[0], 0, seat[1], out + Math.PI, () => bench(k, 'matte:#8b7a62'))
   })
+  yield
+  pave(k, boxAt(statue, statueYaw, 1.53, 1.48), -0.014, 'flags:#b9a895')
+  rigid(k, k.ground(...statue), () => k.at(statue[0], 0, statue[1], statueYaw, () => draped(k)))
   yield
   // Pergola, with the climbers which cover its top
   terrain(k, () =>
