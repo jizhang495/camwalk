@@ -48,7 +48,7 @@ function garage(
       trim: white,
       paint: '#ded9d0',
       walls: {
-        front: { door: 0.164, lower: [[0.645, 2.29, 0, 2.16, 2.16]] },
+        front: { door: 0.164, lower: [[0.645, 2.29, 0, 2.16]] },
         left: {},
         right: {},
         rear: { lower: [[0.674, 0.76, 2, 1.96, 0.52]] },
@@ -70,7 +70,7 @@ const newGable: Wing = {
   trim: white,
   paint: '#282b30',
   walls: {
-    front: { lower: [[0.392, 1.71, 0, 2.16, 2.12]], upper: [[0.352, 1.91, 3, 4.59, 1.15]] },
+    front: { lower: [[0.392, 1.71, 0, 2.16]], upper: [[0.352, 1.91, 3, 4.59, 1.15]] },
     left: {},
     right: {},
     rear: { lower: [[0.574, 1.9, 2, 2.18, 2.01]], upper: [[0.44, 1.66, 2, 4.55, 1.06]] },
@@ -233,7 +233,7 @@ const dormers: HomeRow = {
               wall: brick,
               trim: white,
               walls: {
-                front: { lower: [[0.433, 2.3, 0, 2.21, 2.21]], upper: [[0.484, 1.75, 3, 4.63, 1.18]] },
+                front: { lower: [[0.433, 2.3, 0, 2.21]], upper: [[0.484, 1.75, 3, 4.63, 1.18]] },
                 right: {},
               },
             },
