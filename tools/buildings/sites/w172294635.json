@@ -1,4 +1,5 @@
 {
+  "assessment": { "exterior": "detailed", "materials": "customised", "priority": "destination" },
   "frontages": [
     {
       "name": "Sorrento Hotel",
@@ -8,7 +9,8 @@
     }
   ],
   "issues": [
-    "One entrance serves the former houses. The frontage follows the local history and the present hotel photograph. The four bay positions, frame sizes, lettering and canopy pitch are estimates. https://capturingcambridge.org/coleridge/cherry-hinton-road/the-sorrento-hotel/",
+    "One entrance serves the former houses. The operator's entrance photograph shows black posts under a cream arch, a scalloped edge, pale capped brick walls, shrubs in urns and a palm. The July 2021 view along the terrace places the open parasol west of the palm. Estimate the size of the covered entrance, the bay positions and the garden furniture. https://capturingcambridge.org/coleridge/cherry-hinton-road/the-sorrento-hotel/",
+    "The July 2021 photograph shows a westbound 20 roundel and double yellow lines. A November 2024 view shows the same kerb treatment towards Blinco Grove. Their extents, the terrace sign, palm species and opening widths are estimates.",
     "Heights from the 2022 EA 1 m composite give 6.0 m eaves and 7.9 m ridge. The service roofs, side and rear openings and stack positions are inferred from the mapped outline. Leave the footway open in front of the bays."
   ]
 }

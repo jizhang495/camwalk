@@ -1,0 +1,14 @@
+{
+  "assessment": { "exterior": "detailed", "interior": "partial", "materials": "customised" },
+  "frontages": [
+    {
+      "name": "Fish 'n' Chickn",
+      "address": "202 Cherry Hinton Road, Cambridge CB1 7AW",
+      "source": "https://fishnchickn.co.uk/cambridge/",
+      "windows": "The blue shop and projecting sign are visible beyond the deli in 2022 and 2024. The current gallery at The Rock shows the shop's white letters on a blue fascia, pale glazing bars upstairs and a separate door beside the pub. https://www.therockcambridge.co.uk/gallery"
+    }
+  ],
+  "issues": [
+    "Estimate the lettering, window divisions and the arrangement of the service counter, hot cabinet and menu boards. The shop and upstairs flat stay closed."
+  ]
+}

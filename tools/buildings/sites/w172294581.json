@@ -1,0 +1,14 @@
+{
+  "assessment": { "exterior": "detailed", "interior": "partial", "materials": "customised" },
+  "frontages": [
+    {
+      "name": "Balzano's Delicatessen",
+      "address": "204 Cherry Hinton Road, Cambridge CB1 7AW",
+      "source": "https://ratings.food.gov.uk/business/1473622",
+      "windows": "The 2024 view from the cycle stands shows blue window frames above a dark fascia with pale lettering. A small red sign projects above the shop. The deli and café serve Italian specialities. https://indiecambridge.com/indies/balzanos-deli-and-cafe/"
+    }
+  ],
+  "issues": [
+    "The angle of the photographs limits estimates of the width of the front window and the upper projection. Infer the closed display, pastry counter and shelving from the trade. Retain the storage range at the rear of the shop."
+  ]
+}

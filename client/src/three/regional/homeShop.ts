@@ -1,5 +1,6 @@
 import type { Vec2 } from '../../geo'
 import type { Kit } from '../kit'
+import { fishAndChips, localStore } from './cherryParadeRooms'
 import { bettingShop, hearingClinic, supplyShop, washHouse } from './chestertonRooms'
 import { coat, dim, face, panel, sheet, type Coat, type Point } from './homeFinish'
 import type { Hole } from './homeFronts'
@@ -32,6 +33,8 @@ const rooms: Record<string, ShopRoom> = {
   'w135745815-0': supplyShop,
   w162211000: stampRoom,
   w166456165: beautyRoom,
+  w172294556: localStore,
+  w1156932097: fishAndChips,
   'w176494086-10': salon21,
   'w176494086-14': salon29,
   'w225443049-0': davies,

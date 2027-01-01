@@ -1,0 +1,14 @@
+{
+  "assessment": { "exterior": "detailed", "interior": "partial", "materials": "customised" },
+  "frontages": [
+    {
+      "name": "Cherry Hinton Road Post Office",
+      "address": "206 Cherry Hinton Road, Cambridge CB1 7AW",
+      "source": "https://www.royalmail.com/services-near-you/post-office/cherry-hinton-road-cb1-7aw",
+      "windows": "The 2022 and 2024 views from outside the showroom show red joinery, a light fascia, notices on the glazing, projecting off-licence and post office signs, a white upper bay and a red pillar box beyond the cycle stands."
+    }
+  ],
+  "issues": [
+    "The pillar box and stands stay in the same positions in both photographs. Parked vehicles and bicycles vary. Estimate the shop lettering, upper bay depth and contents behind the glass. The shop and the private entrance remain closed."
+  ]
+}
