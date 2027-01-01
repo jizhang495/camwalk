@@ -56,7 +56,7 @@ export function balcony(k: Kit, x: number, width: number, y: number, depth: numb
   k.box(x, mid, -depth, width, h, 0.136, 'paintedStock:#b9ab9c')
   for (const s of [-1, 1]) {
     k.box(x + (s * (width - 0.124)) / 2, mid, -depth / 2, 0.122, h, depth, brick)
-    k.box(x, mid + (s * h) / 2, -depth / 2, width, 0.078, depth, 'stone:#b9ae97')
+    k.box(x, mid + (s * h) / 2, -(depth + 0.027) / 2, width - 0.058, 0.078, depth - 0.027, 'stone:#b9ae97')
   }
   k.at(x, 0, -depth + 0.072, 0, () => window(k, 0, width - 0.519, y + 0.081, h - 0.152))
   panel(k, x, y + 0.494, -0.064, width - 0.218, 0.977, 'plateGlass:#a6b6af')
