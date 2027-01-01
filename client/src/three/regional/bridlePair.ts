@@ -146,7 +146,7 @@ function street(k: Kit, s: Site) {
     pipe(k, width - 0.135, 3.335, 5.037, 0.072, trim)
   })
   const nose = front + 0.195
-  strip(k, -0.078, width + 0.092, 2.497, nose, 3.418, -0.026, coat('mossyClay:#716350'), trim)
+  strip(k, -0.078, width + 0.092, 2.497, nose, 3.418, -0.026, coat('agedClay:#5e5345'), trim)
   const angle = Math.atan2(3.418 - 2.497, nose + 0.026)
   k.at(1.911, 2.997, 0.741, 0, () => {
     k.box(0, 0, 0, 0.976, 0.092, 0.814, 'metal:#55514b', angle)
