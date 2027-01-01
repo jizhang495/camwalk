@@ -1,11 +1,24 @@
 import type { Vec2 } from '../../../geo'
 import { absolute, rigid, terrain, type Kit } from '../../kit'
+import { coat } from '../homeFinish'
 import type { Place } from '../placePainters'
-import { alongParts, hedge, sheet, type P3 } from '../placeParts'
+import { alongParts, boardFence, garageDoor, hedge, pitched, sheet, type P3 } from '../placeParts'
 import { flange, railOverhead, web, wire } from '../railOverhead'
 import { frameAt } from '../solidSpans'
 import { north, origin as railOrigin, yaw as railYaw } from './plans/chestertonRailBridge'
-import { landings, lights, masts, origin, returnWire, units, verge, warning } from './plans/fenRoadCrossing'
+import {
+  garage,
+  landings,
+  lights,
+  masts,
+  origin,
+  pole,
+  returnWire,
+  screen,
+  units,
+  verge,
+  warning,
+} from './plans/fenRoadCrossing'
 
 // Fen Road, Chesterton Junction. Estimate positions and dimensions from
 // the two northeast approaches and the northward view along the track.
@@ -188,6 +201,55 @@ function paintBox(k: Kit) {
   }
 }
 
+// Pale stock brick and a dark ring over the closed garage door.
+// The photograph does not resolve the inset panel's function.
+function garageFront(k: Kit) {
+  const w = garage.length / 2,
+    d = garage.width / 2,
+    eaves = 2.79
+  const wall = coat('gault:#bca97d').tint
+  k.box(0, eaves / 2 - 0.17, 0, w * 2, eaves + 0.34, d * 2, wall)
+  pitched(k, {
+    w,
+    d,
+    eaves,
+    ridge: garage.ridge,
+    wall,
+    finish: coat('slate:#5b564c').tint,
+    trim: '#746553',
+    over: 0.14,
+    verge: 0.105,
+  })
+  k.at(w, 0, 0, Math.PI / 2, () => {
+    garageDoor(k, 0, -0.138, 2.8, '#c4ced0', '#584b3d')
+    k.box(0, 2.068, 0.032, 3.1, 0.13, 0.09, coat('brick:#8a6d53').tint)
+    k.cyl(0, 3.65, 0.073, 0.446, 0.446, 0.164, coat('brick:#754938').tint, 20, Math.PI / 2)
+    k.cyl(0, 3.65, 0.158, 0.318, 0.318, 0.026, 'metal:#4a4035', 20, Math.PI / 2)
+    k.cyl(0, 3.65, 0.176, 0.266, 0.266, 0.016, '#b69e76', 20, Math.PI / 2)
+    for (const side of [-1, 1]) k.box(side * (d - 0.064), 1.3, 0.051, 0.075, 2.85, 0.085, 'metal:#413a34')
+  })
+}
+
+// Tapered pole in the foreground of Sutton 7920747. The service drop
+// leaves the photograph to the left. Estimate its fixing at the near
+// eave of w1087774879, entirely on the private side of the pavement.
+function serviceDrop(k: Kit) {
+  const [x, z] = pole
+  const foot = k.ground(x, z)
+  k.cyl(x, foot + 4, z, 0.094, 0.114, 8.16, '#4a3f37', 10)
+  for (let i = 0; i < 11; i++) {
+    const step = i % 2 ? 1 : -1
+    k.box(x + step * 0.15, foot + 4.11 + i * 0.35, z, 0.13, 0.028, 0.034, web)
+  }
+  const h = foot + 6.85
+  k.cyl(x, h, z, 0.118, 0.118, 0.08, wire, 9)
+  const peg: P3 = [2734.04, 7.27, -1902.03]
+  k.box(...peg, 0.095, 0.16, 0.12, web)
+  const mid: P3 = [(x + peg[0]) / 2, (h + peg[1]) / 2 - 0.13, (z + peg[2]) / 2]
+  k.rod(x, h, z, ...mid, 0.009, wire, 4)
+  k.rod(...mid, ...peg, 0.009, wire, 4)
+}
+
 export default {
   *paint(k) {
     function beside([x, z]: Vec2, yaw: number, draw: () => void) {
@@ -205,6 +267,25 @@ export default {
     yield
     absolute(k, () => supply(k))
     yield
+    beside(garage.at, garage.yaw, () => garageFront(k))
+    yield
+    absolute(k, () => serviceDrop(k))
+    boardFence(k, screen, 1.83, '#493f3d')
+    yield* alongParts(k, screen, 1.83, (w) => {
+      for (let i = 1; i < 10; i++) {
+        const y = 0.1 + i * 0.17
+        sheet(
+          k,
+          [
+            [0.5 * w, y, -0.02],
+            [-0.5 * w, y, -0.02],
+            [-0.5 * w, y + 0.014, -0.02],
+            [0.5 * w, y + 0.014, -0.02],
+          ],
+          '#2e2928'
+        )
+      }
+    })
     hedge(k, verge, 1.65, 0.76, '#476233')
     yield* alongParts(k, returnWire, 2.8, (w) => {
       for (const side of [-1, 1]) k.box((side * w) / 2, 0.946, 0, 0.072, 2.05, 0.072, web)

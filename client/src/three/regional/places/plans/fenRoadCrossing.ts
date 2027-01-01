@@ -1,6 +1,7 @@
 import type { Vec2 } from '../../../../geo'
 import type { PlacePlan } from '../../places'
 import { frameAt } from '../../solidSpans'
+import { plot } from '../../yardPlan'
 
 // The two public level-crossing nodes are 6.1 m apart along w58739416.
 // Use the two surveyed tangents so the footways remain clear of every post.
@@ -36,9 +37,18 @@ export const verge: Vec2[] = [
   [2715.91, -1909.48],
 ]
 
+// The private screen follows the gap between the roadside corners of
+// w1328231246 and w1328231245, behind the level crossing warning.
+export const screen: Vec2[] = [
+  [2718.9, -1897.07],
+  [2728.98, -1903.46],
+]
+export const pole: Vec2 = [2731.86, -1906.64]
+
 const walls: NonNullable<PlacePlan['walls']> = [
   ['return', returnWire, 0.07, 1.96],
   ['hedge', verge, 0.76, 1.65],
+  ['screen', screen, 0.1, 1.89],
 ]
 function post(name: string, [x, z]: Vec2, width: number, height: number) {
   walls.push([
@@ -65,12 +75,26 @@ units.forEach(({ signal, barrier }, i) => {
   post('barrier' + i, barrier, 0.42, 5.72)
 })
 post('warning', warning, 0.13, 3.9)
+post('pole', pole, 0.228, 8.08)
 lights.forEach(({ position, height }, i) => post('flood' + i, position, 0.18, height))
 masts.forEach((p, i) => post('mast' + i, p, 0.2, 7.8))
 
+// D08 B177-U1. The EA TL4560 ridge just beyond the crossing runs
+// along Fen Road. Move the inferred garage 2 m back to clear the wider
+// game pavement. Its closed door faces the gap beyond the hedge.
+// https://www.geograph.org.uk/photo/7920747 (John Sutton, 11 November 2024)
+export const garage = {
+  at: frameAt(origin, landings[1].yaw)(29.35, -7.4),
+  yaw: landings[1].yaw,
+  length: 6.04,
+  width: 4.14,
+  ridge: 4.49,
+}
+
 export default {
-  bounds: [2666, -1913, 2732, -1853],
+  bounds: [2666, -1914, 2735, -1853],
   walls,
+  solids: [['garage', plot(garage.at, garage.yaw, garage.length, garage.width), garage.ridge]],
   trees: [
     [2671.65, -1884.08, 13.15, 8.1, 'Cedrus'],
     [2706.16, -1906.41, 12.38, 9.26],
