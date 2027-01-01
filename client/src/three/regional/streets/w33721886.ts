@@ -1,7 +1,7 @@
 import type { StreetStudy } from '../streetStudies'
 
 // Homes south of Madingley Road, on the gravel drive beyond Wilberforce Road, Cambridge.
-// They stand behind trees, and no photograph of them is known.
+// No. 35 and the adjoining studio are drawn in places/brockStudio.ts.
 // Outlines, storeys and the kind of each roof: OpenStreetMap. Eaves and ridges:
 // Environment Agency 1 m lidar, December 2019.
 // Estimated: brick, tiles, frames and every opening, after other houses of the road.
@@ -42,43 +42,6 @@ export default {
           2: ['.', '.'],
           7: ['w', 'w'],
           8: ['.', '.'],
-        },
-        paths: false,
-      },
-    ],
-    // House with a wing towards the garden
-    [
-      'w169843788',
-      'councilFlats',
-      {
-        floors: 2,
-        front: 12,
-        eaves: 6.2,
-        ridge: 9.2,
-        roof: 'hip',
-        wall: brick,
-        cover: tiles,
-        frame,
-        bars: [
-          { at: [0, 9.1, 0, 20.7] },
-          { at: [4.8, 11.8, 9.4, 20.7] },
-          { at: [5, 24.6, 15.8, 23.4], eaves: 5.6, ridge: 8.4 },
-        ],
-        walls: {
-          11: ['w.w.w.w', 'w.w.s.w'],
-          12: ['w', 'd'],
-          6: ['w.W.w', 'F.w.F'],
-          7: ['W', 'F'],
-          8: ['w.w.w', 'w.w.w'],
-          10: ['w.w', 'W.w'],
-          13: ['w', 'W'],
-          0: ['.', '.'],
-          1: ['w', 'w'],
-          2: ['.', '.'],
-          3: ['w', 'F'],
-          4: ['.', '.'],
-          5: ['.', '.'],
-          9: ['.', '.'],
         },
         paths: false,
       },

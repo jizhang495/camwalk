@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "lastVerified": "2027-01-01",
+  "frontages": [
+    {
+      "name": "North front",
+      "address": "35 Madingley Road",
+      "source": "https://commons.wikimedia.org/wiki/File:35_Madingley_Road,_Cambridge.jpg",
+      "windows": "Smb1001, 16 October 2021. Three storeys of painted brick, a pair of polygonal bays with twelve-pane sashes, a twenty-pane sash above the pedimented door and a stack of tripartite windows at the east end."
+    },
+    {
+      "name": "East side and studio",
+      "source": "https://commons.wikimedia.org/wiki/File:Studio_to_rear_of_35_Madingley_Road,_Cambridge.jpg",
+      "windows": "Smb1001, 16 October 2021. Recessed sash windows in buff brick face the side drive. At the far end a tiled gable shelters dark doors below the large studio window and roof glazing."
+    },
+    {
+      "name": "Garden elevations",
+      "source": "https://historicengland.org.uk/listing/the-list/list-entry/1331872",
+      "windows": "Historic England records a slate roof over the house and a tile-hung studio added in 1908 for the Brock brothers. The studio has four arches facing the garden and a long roof light."
+    }
+  ],
+  "issues": [
+    "The ground, eaves and setbacks follow the December 2019 Environment Agency survey. The bay depths, door details, planting, glazing and garage width are estimates from the photographs.",
+    "The comparison shows paler, less weathered brick on the side of the house and more sky above the hedge. The chimney pots, window rails and position of the bins are approximate.",
+    "The garden elevations are simplified. The stair, terrace and storage rooms are omitted. The studio arcade is indicated on the wall. The house and studio remain private.",
+    "Temporary scaffolding and building supplies visible in the 2021 side view are omitted. Later changes have not been confirmed."
+  ]
+}
