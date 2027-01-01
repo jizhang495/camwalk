@@ -218,6 +218,15 @@ def add(layer, uid, t, shape, keys):
         return
     if layer == 'roads' and uid in ('w3875326', 'w3875506'):
         shape = riverside(uid, shape)
+    if layer == 'roads' and uid == 'w3997854':
+        # Millington Road. At the mouth the TL4055 1 m DTM has gullies
+        # near x=-683 and -676 at z=827 to 835. Follow the crown between
+        # them back to Barton Road, keeping the next surveyed bend.
+        path = list(shape.coords)
+        if path[:2] != [(-672.9, 813.7), (-681.1, 879.5)]:
+            raise ValueError('Recheck the Millington Road entrance')
+        path[0] = (-678.8, 813.2)
+        shape = s.LineString(path)
     if layer == 'roads' and uid == 'w3997807':
         # Lammas Field. Centre the drive between the corner of 22
         # Grantchester Street and the fence w209786204 opposite it.
@@ -289,6 +298,15 @@ def add(layer, uid, t, shape, keys):
         path[1:4] = [(-1960.5, 2495.5), (-1965.7, 2499.8), (-1969.7, 2501.7),
                      (-1986.6, 2505.8), (-2012.6, 2514.3)]
         shape = s.LineString(path)
+    if layer == 'buildings' and uid in ('w174922648', 'w175103919'):
+        # Ramsey House and the east wing of Croft Lodge. The north roof
+        # edges in the EA TL4055 last-return survey start at z=827 and
+        # z=826. Retain the gardens visible from Barton Road (South
+        # Newnham street appraisal, area B, p. 13). West wing already fits.
+        front, dx, dz = (819.6, 0.3, 7.2) if uid == 'w174922648' else (818.1, 0.4, 7.6)
+        if shape.bounds[1] != front:
+            raise ValueError('Recheck the Barton Road frontage of ' + uid)
+        shape = s.Polygon([(x + dx, z + dz) for x, z in shape.exterior.coords])
     if layer == 'buildings' and uid == 'w131219856':
         # At the service court in Chesterton (B125), nearest-decimetre
         # rounding cuts into w128399150. Round the north corner of the
