@@ -1,0 +1,43 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "The Ash Building across Veteran Oak Gardens",
+      "windows": "The narrow garden face has four bays. Deep corner openings meet pairs of smaller lights. Concrete floor bands follow the change of angle in the frontage.",
+      "source": "https://www.geograph.org.uk/photo/6317755"
+    },
+    {
+      "name": "Passage to Rudduck Way",
+      "windows": "A two-storey glazed span meets the east wall. Full-height frames sit behind a screen of slim rods.",
+      "source": "https://homes.bidwells.co.uk/properties/rudduck-way-cambridge-cambridgeshire2/rps_bid-CAM260415/"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/6317755",
+      "description": "John Sutton, 10 November 2019, Eddington, up Turing Way, Geograph 6317755 (CC BY-SA 2.0). View across Veteran Oak Gardens showing the completed frontages, floor lines, overhanging roofs and young trees."
+    },
+    {
+      "url": "https://homes.bidwells.co.uk/properties/rudduck-way-cambridge-cambridgeshire2/rps_bid-CAM260415/",
+      "description": "Bidwells, Rudduck Way, reference CAM260415, The Beech Building. Photograph 17 gives an elevated view of the full Turing Way face and the suspended deck. No exposure date is supplied. The marketing board appears temporary."
+    },
+    {
+      "url": "https://homes.bidwells.co.uk/globalassets/reapit/cb3/rudduck-way-cambridge-cambridgeshire_cam260415/picture-no.-19.jpg?height=900&width=1600",
+      "description": "Bidwells, CAM260415, image 19. The plan locates the two sides of the elevated link, the access below and the garage entrance on Turing Way."
+    },
+    {
+      "url": "https://alisonbrooksarchitects.com/project/knights-park-cambridge/",
+      "description": "Alison Brooks Architects, Knight’s Park. The architects describe three faceted buildings with projecting cornices, concrete courses, inset balconies and a two-storey link."
+    }
+  ],
+  "issues": [
+    "The existing five approaches and public paths remain in place. The south-east corner receives the first and second floors of the Beech link, leaving the walk beneath open.",
+    "The 2019 view fixes the broad outline and the rhythm across the gardens. The set-back faces, rail spacing and depth of the bronze window heads are estimated. The bridge obscures part of the east wall.",
+    "The saplings follow the visible line of planting below the apartments. Locations and mature crown sizes are estimated. The later development beyond Eddington Avenue remains in place."
+  ]
+}

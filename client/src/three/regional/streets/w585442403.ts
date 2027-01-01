@@ -7,34 +7,42 @@ import type { StreetStudy } from '../streetStudies'
 // https://alisonbrooksarchitects.com/knights-park-reconnaisance-eddington-cambridge/ (25 August 2023)
 // https://www.ribaj.com/buildings/knights-park-cambridge-by-pollard-thomas-edwards-alison-brooks/ (15 May 2025)
 // https://www.geograph.org.uk/photo/6317755 (10 November 2019)
-// Inset balconies, tall glazing, pale brick piers and a glazed link.
-// The short span between Ash and Beech best fits the bridge. Its depth
-// and number of floors, the entrance bays, terrace handing and tints are
-// estimates. The full ground route on w938363222 stays open below.
+// These addresses enclose Veteran Oak Gardens. The 2019 photograph is
+// particularly clear about the fold at Ash. At Beech, the field of six
+// lights turns onto a longer run facing Turing Way. The two apartments
+// forming the link sit on the first and second floors, above w938363222.
+// https://homes.bidwells.co.uk/properties/rudduck-way-cambridge-cambridgeshire2/rps_bid-CAM260415/ (photos 17 & 19)
+// https://alisonbrooksarchitects.com/project/knights-park-cambridge/
+// The garage doors, angled cornices, rails and suspension rods follow the
+// same plan in veteranOakGardens. Rear openings and finishes estimated.
+const recess = { deep: 0.31, sill: 0.11 }
+const glass = { ...recess, screen: { deep: 1.32, frame: '#574c40', glass: '#444744', fullHeight: true } }
 const palazzo: BlockOptions = {
   floors: 5,
   eaves: 15.36,
   ridge: 15.36,
   parapet: 0.44,
-  ground: 3.34,
-  wall: 'brick:#cdc0a6',
-  base: 'brick:#ab9a80',
-  frame: '#463e36',
-  trim: '#76695b',
+  ground: 3.06,
+  storey: 3.05,
+  wall: 'brick:#c9b99d:#e1d6c6:0.85',
+  frame: '#594d42',
+  sill: '#786758',
+  trim: '#7b6c5a',
   head: 2.56,
   pitch: 3.2,
-  piers: 0.125,
-  rail: '#57483a',
+  rail: '#6d5948',
   slab: '#b9aa95',
   usual: ['FPF', 'FFF'],
-  panel: 'zinc:#897e6b',
+  panel: 'zinc:#857762',
   door: '#55463c',
   bands: [
-    [3.21, 0.18, 'brick:#d6c8ac'],
-    [15.07, 0.19, 'brick:#d6c8ac'],
+    [2.96, 0.12, 'portland:#d7cdbd'],
+    [6.01, 0.12, 'portland:#d7cdbd'],
+    [9.06, 0.12, 'portland:#d7cdbd'],
+    [12.11, 0.12, 'portland:#d7cdbd'],
   ],
   widths: {},
-  sizes: { F: [1.72, 2.27, 2], R: [2.97, 2.36, 3], J: [1.72, 2.26, 2], D: [2.12, 2.58, 2] },
+  sizes: { F: [1.45, 2.47, 2], R: [1.86, 2.47, 3], J: [1.57, 2.47, 2], D: [2.12, 2.58, 2] },
   solar: 16,
 }
 const rear: WallPlan = {
@@ -64,11 +72,12 @@ export default {
       {
         ...palazzo,
         front: 5,
+        recesses: { 1: recess, 2: recess, 3: recess },
         walls: {
           0: ['RFFJ', 'FFFd'],
           1: ['JFR', 'FFX'],
-          2: ['RFF', 'FFd'],
-          3: ['FJRF', 'FFFF'],
+          2: ['FRFR', 'FFFF', 'FFFd'],
+          3: ['FRFFF', 'FFFFF'],
           4: ['FRFF', 'FFFF'],
           5: ['FPgJ', 'FFDF'],
           6: ['FJFR', 'FFdF'],
@@ -86,15 +95,16 @@ export default {
       {
         ...palazzo,
         front: 3,
-        wall: 'brick:#c8baa2',
+        wall: 'brick:#c6b496:#ded2bf:0.8',
+        recesses: { 0: recess, 1: recess, 5: recess, 6: recess },
         walls: {
-          0: ['JRF', 'FFF'],
-          1: ['RFFJR', 'RFF..', 'RFF..', 'RFFJF', 'FFdFF'],
+          0: ['RFFR', 'FFFF'],
+          1: ['RFFFFFR', 'FFFFFFF', 'FF....F', 'FF....F', 'FFFdFFF'],
           2: ['JFRFFJR', 'FFFdFFF'],
           3: ['gF', 'DF'],
           4: ['RFJFFR', 'FFFdFF'],
-          5: ['FRFFJ', 'FFdFF'],
-          6: ['JFR', 'FFX'],
+          5: ['FFFFFFF', 'RFFFFFR', 'FFFdFFF'],
+          6: ['RRFR', 'RRFR', 'RFFR', 'RFFR', 'FFFF'],
         },
         widths: { 2: [1, 1, 1.5, 1, 1, 1, 1.5], 4: [1.5, 1, 1, 1, 1, 1.5] },
         clad: { 3: ['b.', '..'] },
@@ -135,31 +145,36 @@ export default {
         front: 6,
         eaves: 15.46,
         ridge: 15.46,
-        wall: 'brick:#d3c4a9',
+        wall: 'brick:#d4bfa4:#e2d7c7:0.9',
+        recesses: { 0: recess, 1: glass, 2: recess, 6: recess },
         walls: {
-          0: ['FJRF', 'FFdF'],
-          1: ['RFFJFRFJ', 'FFFFdFFF'],
+          // Two vehicle entrances across three upper bays. The little
+          // pedestrian doorway alongside remains on its own approach.
+          0: ['RRFFFR', 'FFFFFR', '...dFF'],
+          1: ['RFFFFFFFFFFR', 'FFFFRFFFFFFR', 'XXFFFFdFFFFF'],
           2: ['FJ', 'FF'],
           3: ['JFPgFFR', 'FFFDFLF'],
           4: ['RFFJF', 'FFdFF'],
           5: ['RJF', 'XFF'],
-          6: ['RFF', '..F', '..F', 'JFF', 'FFF'],
+          6: ['FFFR', 'FFFF', 'F...', 'F...', 'FFFF'],
         },
-        widths: { 1: [1.42, 1, 1, 1, 1, 1.42, 1, 1], 3: [1, 1, 1, 1.2, 1, 1, 1.45] },
+        widths: { 3: [1, 1, 1, 1.2, 1, 1, 1.45] },
         clad: { 3: ['...b...', '.......'] },
         finishes: { b: 'zinc:#756554' },
         add: [
           {
             type: 'cityFlats',
-            at: [0.42, 6.38, -9.7, 0],
-            above: 6.35,
+            at: [3.14, 10.17, -11.43, 0],
+            above: 3.04,
             floors: 2,
-            eaves: 12.46,
-            ridge: 12.46,
-            parapet: 0.24,
+            storey: 3.06,
+            eaves: 9.29,
+            ridge: 9.29,
+            parapet: 0.09,
             wall: 'zinc:#796c59',
+            recesses: { 1: glass, 3: glass },
             walls: { 0: ['.'], 1: ['XXX'], 2: ['.'], 3: ['XXX'] },
-            bands: [[9.35, 0.16, 'zinc:#655b4e']],
+            bands: [[5.98, 0.16, 'zinc:#9d896f']],
           },
         ],
       },
