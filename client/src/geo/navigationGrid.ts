@@ -400,6 +400,7 @@ export function navigationGrid() {
     found.set(a, known | bit | (open ? bit << 1 : 0))
     return open
   }
+  const stepParts = 9
   const clearStep = (a: number, b: number) =>
     once(steps, a, b, () => openStep(a, b, (x, z) => clearAt(x, z, 0.47, a >= count && b >= count)))
   // A cell moved onto the line of a gate can face its neighbour across the post or the wall beside it.
@@ -414,7 +415,13 @@ export function navigationGrid() {
         to = guided.get(b)
       // Snapping to a garden path can stretch a step past the normal
       // diagonal and across a building corner, as at the end of Eden Street.
-      if (!from && !to && (q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2 > 2 * step ** 2 + 1e-6) return clearStep(a, b)
+      const length2 = (q[0] - p[0]) ** 2 + (q[1] - p[1]) ** 2
+      if (!from && !to && length2 > 2 * step ** 2 + 1e-6) {
+        // Check the centreline against building footprints. Touching sample
+        // discs cover the line. crossesWall already handles the garden gates.
+        const halfGap = Math.sqrt(length2) / (2 * stepParts)
+        return openStep(a, b, (x, z) => streetClear(x, z, halfGap, true))
+      }
       return (!from || clearGuide(p, q, from)) && (!to || to === from || clearGuide(p, q, to))
     })
   // Between the corners of two benches, neither cardinal neighbour is free.
@@ -422,9 +429,9 @@ export function navigationGrid() {
   function openStep(a: number, b: number, clear: Clear) {
     const [x, z] = point(a),
       [u, v] = point(b)
-    for (let i = 1; i < 9; i++) {
-      const X = x + ((u - x) * i) / 9,
-        Z = z + ((v - z) * i) / 9
+    for (let i = 1; i < stepParts; i++) {
+      const X = x + ((u - x) * i) / stepParts,
+        Z = z + ((v - z) * i) / stepParts
       if (!clear(X, Z) || besideFurniture(X, Z)) return false
     }
     return true

@@ -91,6 +91,13 @@ test('The route past the first garden on Eden Street clears the end of the terra
   }
 })
 
+test('The narrow gate on Ross Street still leads to the doorstep', () => {
+  const p = home('w430040782')
+  const door = toWorld(p.frame, [p.door, -0.6])
+  const route = walkingRoute([2054.3, 645.77], door)
+  assert.ok(route.length > 1 && distance(route.at(-1)!, door) < 1)
+})
+
 test('People walk into every passage and parking bay, and out behind it', () => {
   let through = 0
   let count = 0
