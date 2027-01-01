@@ -1,0 +1,34 @@
+{
+  "frontages": [
+    {
+      "name": "198 Green End Road",
+      "address": "198 Green End Road, Cambridge CB4 1RL",
+      "source": "https://www.onthemarket.com/details/17580813/",
+      "windows": "Two stacked pairs of recessed balconies overlook the parking court. The upper rooms step back, leaving two storeys of pale brick towards the next pair of houses. The timber boundary drops to a low fence alongside the access."
+    }
+  ],
+  "issues": [
+    "The new building crosses the two former house plots. The apartment doors face Green End Road in the recess beneath the corner flats. The old survey roofs have been superseded.",
+    "The letting photograph was taken from well above the road. Its screen heights and car position are approximate, as are the side windows and rear cycle store doors. The flats are private."
+  ],
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/b17374/29%20Mar%20Plans%20Pack%2029th-Mar-2023%2010.00%20Planning.pdf?T=9#page=6",
+      "description": "The March 2023 committee drawings locate the two pairs of recessed balconies and show separate rear storage."
+    },
+    {
+      "url": "https://www.plottr.co.uk/application/cambridge/23-04466-s73",
+      "description": "The January 2024 decision on 23/04466/S73 removed the communal roof terrace. The roof follows the completed building in the letting photograph."
+    },
+    {
+      "url": "https://novodentalcare.co.uk/gallery/",
+      "description": "The operator records the practice entrance on the opposite return of the shared block."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}
