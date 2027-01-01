@@ -101,9 +101,11 @@ hoops.forEach(({ at, bikes }, i) =>
 posts.forEach((p, i) => solids.push(['cash-' + i, plot(p, shopYaw, 0.208, 0.208), 1.029]))
 
 export default {
-  bounds: [-914, 3790, -827, 3898],
+  bounds: [-903, 3798, -830, 3879],
   homes: ['w620818161'],
-  ways: ['w921305036'],
+  // The court painter lays the full width of Berwick's angled passage.
+  // Use the clearance for a place through both rows of brick jambs.
+  ways: ['w921305036', 'w923301056'],
   solids,
   trees: [
     [...school(32.154, 26.987), 4.18, 2.732],

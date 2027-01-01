@@ -983,6 +983,8 @@ const gardenWalks = new Set([
   'w367700634',
   // The narrow asphalt path between the gardens off Chieftain Way.
   'w206882126',
+  // The 1.23 m alley between the houses on Graham Road.
+  'w869928194',
 ])
 function grid() {
   const graph = navigationGrid()
