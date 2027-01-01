@@ -1,5 +1,22 @@
 {
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
   "frontages": [
+    {
+      "name": "Stir Old Swiss",
+      "address": "149 Cherry Hinton Road, Cambridge",
+      "source": "https://www.yourstir.co.uk/pages/old-swiss",
+      "windows": "Current operator photograph, date unconfirmed. Five warm-framed windows under three falling rooflines. A stepped brick band, orange surround and round Stir transfer mark the glazed corner. Green tiled piers support a dark canopy beyond the door. Black troughs border the café tables and the Old Swiss marker stands in grasses."
+    },
+    {
+      "name": "Old Swiss lane",
+      "source": "https://www.geograph.org.uk/photo/7946496",
+      "windows": "John Sutton, 26 December 2024, looking south. Bronze panels, dark-framed ground glazing, timber benches and round planters face a pedestrian lane with contrasting paved edges."
+    },
     {
       "name": "Old Swiss",
       "address": "149 Cherry Hinton Road, Cambridge",
@@ -18,6 +35,8 @@
     }
   ],
   "issues": [
-    "The OSM footprint unites several wings. Individual roof steps, front and rear heights, service openings, cladding divisions, chimney position and height are estimates. Keep the lane open. No tenant signage."
+    "The OSM footprint unites several wings. Individual roof steps, front and rear heights, service openings, cladding divisions, chimney position and height are estimates. Keep the lane open.",
+    "John Sutton’s 9 December 2023 view shows the bare unit before the café opened. Use the operator photograph for the later fit-out. The pastry case, lighting, table layout and adjoining tenant blinds are representative. External viewing only. https://www.geograph.org.uk/photo/7666536",
+    "The northward view shows the rebuilt chimney behind the court. Exact levels, count and spacing of trees, benches, pavement courses and terrace furniture are estimates. https://www.geograph.org.uk/photo/7768186"
   ]
 }

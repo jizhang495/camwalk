@@ -1,0 +1,18 @@
+{
+  "assessment": { "exterior": "detailed", "materials": "customised", "priority": "ordinary" },
+  "frontages": [
+    {
+      "name": "Old Swiss west range",
+      "source": "https://www.geograph.org.uk/photo/7946496",
+      "windows": "John Sutton, 26 December 2024. The western flank has alternating charcoal and pale standing seams, copper window linings and a paved apron with a square orange tree box."
+    },
+    {
+      "name": "Western roofline",
+      "source": "https://www.geograph.org.uk/photo/7768186",
+      "windows": "John Sutton, 7 May 2024. Multiple pitched roofs behind the cycle enclosure. Keep the clear approach alongside the trees."
+    }
+  ],
+  "issues": [
+    "The rear wall, door positions, height of each wing and the cladding and roof divisions are estimates. The individual tenants and the office interiors have not been assessed."
+  ]
+}

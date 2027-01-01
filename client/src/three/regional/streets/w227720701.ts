@@ -11,7 +11,9 @@ import type { StreetStudy } from '../streetStudies'
 // outline w172294733 joins several units. The EA 4.5–7.3 m range on
 // this ring cannot resolve the new storey. Heights there and on both
 // unmeasured west ranges, door bays and roof valleys are estimates.
-// Avoid assigning occupiers or unit numbers to individual volumes.
+// The south-west corner now houses Stir. The other leases can change.
+// https://www.yourstir.co.uk/pages/old-swiss
+// https://www.geograph.org.uk/photo/7946496
 const metal = 'zinc:#535a60'
 const clay = 'brick:#a05f48'
 const copper = '#ac7047'
@@ -48,16 +50,48 @@ export default {
         // The 18 m frontage faces south. Across the irregular old works
         // the ridge direction changes twice, opening onto the service lane.
         bars: [
-          { at: [-0.1, 18.7, -0.02, 17.93], roof: 'lean', eaves: 6.83, ridge: 9.59, cover: 'plain:#464950' },
+          {
+            at: [0, 6.14, -0.02, 6.13],
+            roof: 'lean',
+            ridges: 'across',
+            eaves: 7.69,
+            ridge: 9.67,
+            cover: 'plain:#45474c',
+          },
+          {
+            at: [6.14, 12.28, -0.02, 6.13],
+            roof: 'lean',
+            ridges: 'across',
+            eaves: 7.69,
+            ridge: 9.35,
+            cover: 'plain:#45474c',
+          },
+          {
+            at: [12.28, 18.61, -0.02, 6.13],
+            roof: 'lean',
+            ridges: 'across',
+            eaves: 7.69,
+            ridge: 9.21,
+            cover: 'plain:#45474c',
+          },
+          { at: [0, 18.61, 5.86, 17.93], roof: 'mono', eaves: 8.68, ridge: 9.32, cover: 'plain:#45474c' },
           { at: [-2.78, 18.8, 17.53, 65.25], roof: 'zigzag', gables: 2, eaves: 5.85, ridge: 7.67 },
           { at: [0.94, 18.7, 61, 69.76], roof: 'flat', eaves: 6.74 },
           { at: [18.35, 31.05, 42, 82.35], eaves: 6.33, ridge: 8.25 },
           { at: [30.55, 40.5, 48.9, 73.94], roof: 'lean', eaves: 5.8, ridge: 7.23, cover: 'zinc:#a76042' },
           { at: [11.62, 20.38, 65.15, 88.47], eaves: 5.68, ridge: 7.53 },
         ],
-        upper: 'tile:#46484e',
+        upper: 'tile:#414349',
+        wall: 'brick:#ae5f42',
+        frame: '#373c3e',
+        canopy: 'none',
+        overhang: 0.09,
+        widths: { 17: [4.8, 2.22, 3.91, 2.4, 5.09] },
+        head: 2.38,
+        sizes: { W: [2.216, 1.64, 1], F: [1.227, 2.01, 1] },
+        displayWindows: { 17: [0.03, 2.76], 16: [0.03, 2.76] },
         walls: {
-          17: ['WF.WFW', 'XXDXXX'],
+          17: ['WFWFW', '.....'],
           0: ['.W..W....F..', '....s..s....'],
           1: ['WwW', 'XDX'],
           3: ['FWw', 'FwD'],
@@ -67,16 +101,11 @@ export default {
           10: ['WWgW', 'WXDW'],
           11: ['wWw', 'wwL'],
           14: ['WF.FWwWWgWWwWF', 'XXDFWwWWDWWwXX'],
-          16: ['FwWwF', 'XDFXX'],
+          16: ['.W.W.', '.....'],
         },
-        clad: { 14: ['zzzzzzzzzzzzzz', '..............'], 4: ['a'], 3: ['a'] },
-        finishes: { a: 'zinc:#b66942', z: metal },
-        paths: [
-          [
-            [7.65, 0],
-            [7.65, -8.47],
-          ],
-        ],
+        clad: { 14: ['aaaaddddzzzzzz', 'aaaaddddzzzzzz'], 4: ['a'], 3: ['a'] },
+        finishes: { a: 'zinc:#9b563c', d: 'zinc:#8d9090', z: metal },
+        paths: false,
       },
     ],
     [
@@ -87,13 +116,14 @@ export default {
         front: 3,
         eaves: 6.49,
         ridge: 8.63,
-        bars: [
-          { at: [0, 14.46, 0, 13.7], roof: 'mono', eaves: 6.52, ridge: 8.73 },
-          { at: [0, 14.48, 13.46, 32.9], eaves: 6.52, ridge: 8.43 },
-        ],
-        walls: { 3: ['WFXW', 'XDXW'], 0: ['WPFwWgWPwW', 'XDFwWDXPwW'], 1: ['.WW.'], 2: ['w..Ww..W.w'] },
-        base: 'brick:#9e634b',
-        upper: 'tile:#495055',
+        bars: [{ edge: 0, deep: 14.5, roof: 'zigzag', gables: 4, eaves: 6.85, ridge: 8.64 }],
+        walls: { 3: ['WFXW', 'XDXW'], 0: ['W.F.WF..FW', '.DF.WD.F.W'], 1: ['.WW.'], 2: ['w..Ww..W.w'] },
+        wall: metal,
+        upper: metal,
+        canopy: 'none',
+        sizes: { W: [1.65, 1.94, 1], F: [1.23, 2.35, 1] },
+        clad: { 0: ['zzzzzzllll', 'zzzzzzllll'] },
+        finishes: { z: 'zinc:#454950', l: 'zinc:#929596' },
         roofLights: 5.55,
       },
     ],
@@ -160,13 +190,16 @@ export default {
       'store',
       {
         front: 2,
-        eaves: 2.49,
-        ridge: 2.96,
-        roof: 'mono',
-        wall: 'brick:#9c684a',
-        cover: 'zinc:#606265',
-        door: '#73756c',
-        walls: { 2: ['LLL'], 3: ['s'] },
+        eaves: 2.25,
+        ridge: 2.25,
+        roof: 'flat',
+        cover: 'felt:#2e2e2c',
+        trim: '#2b2c2a',
+        wall: 'plank:#9f896d',
+        clad: { 0: ['p'], 1: ['p'], 2: ['p'], 3: ['p'] },
+        finishes: { p: 'plank:#ab8965' },
+        walls: { 2: ['LLL'], 3: ['.'] },
+        door: '#433d37',
       },
     ],
     // Cherry Hinton Telephone Exchange, 152 Coleridge Road.
