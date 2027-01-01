@@ -2006,6 +2006,7 @@
     "type": "Feature",
     "id": "B220",
     "properties": {
+      "photoViews": ["geograph-7573481#streets-cg/northbusway"],
       "name": "Long Reach Road · Moss Bank",
       "category": "residential",
       "description": "Long Reach Road and Moss Bank form a narrow residential strip with 44 of 46 footprints tagged as houses.",
@@ -2571,6 +2572,7 @@
     "type": "Feature",
     "id": "B230",
     "properties": {
+      "photoViews": ["ref-06c0c82da3e0d0bb#streets-cf/ger-franks-3","ref-0b0b6590d92937d6#streets-cf/ger-franks-7","ref-3827901633a52af3#streets-ch/ger-green-15","ref-49b6ce7ba0d97eb6#streets-cg/ger-franks-39-return","ref-59250a51b5605ac7#streets-cf/ger-franks-7-low","ref-a3bcb8d1a1b66c85#streets-cg/ger-franks-31","ref-e8c3dbf9ff2bf7ef#streets-cf/ger-franks-11"],
       "name": "Frank's Lane · Cam Causeway",
       "category": "residential",
       "buildings": {
@@ -3474,6 +3476,7 @@
     "type": "Feature",
     "id": "B248",
     "properties": {
+      "photoViews": ["ref-219deedf3d502d7e#streets-cg/ger-fallow-41","ref-7ec66c988ef0d74a#streets-cg/ger-franks-49","ref-916bab2de16a3c78#streets-cg/ger-franks-43","ref-a3bcb8d1a1b66c85#streets-cg/ger-franks-31","ref-c6d7927f4604746f#streets-cg/ger-franks-49-return"],
       "name": "Fallowfield & Frank's Lane",
       "category": "residential",
       "description": "Pairs of houses are common around Fallowfield. Median house footprints range from 43 to 52 m² across the original blocks.",
@@ -3919,7 +3922,7 @@
     "type": "Feature",
     "id": "B262",
     "properties": {
-      "photoViews": ["commons-112908596#streets-bo/ger-mace-road","commons-127710862#streets-bp-current/ger-190","commons-127710862#streets-bp-current/ger-shans-pair","commons-153108804#streets-bp-current/ger-shans","commons-168327311#streets-bp-current/ger-cb4","commons-168327311#streets-bp-current/ger-cb4-window","commons-168327311#streets-bp-current/ger-grumpy","geograph-4958059#streets-ap/chesterton-methodist-east","geograph-4958059#streets-ap/chesterton-methodist-east-4x","ref-19c0686a3bffaf3e#streets-bz/ger-140","ref-1e552ee110f37837#streets-ca/ger-184","ref-2dc7687e3f032f8a#streets-ce/ger-lisa","ref-3ff53ac50b2bc88c#streets-ca/ger-178","ref-4e24aec5ff8b258e#streets-cd/ger-210","ref-4e291d8573415ca8#streets-bz/ger-130","ref-59748840477b5ab9#streets-bz/ger-156","ref-5abed5c613957f16#streets-bz/ger-158","ref-62e1f5ba223bdbd4#streets-cc/ger-207","ref-696945e437084d33#streets-ca/ger-novo","ref-70a216bd026ca92e#streets-bz/ger-142","ref-7579da4a4a117ea6#streets-bz/ger-136","ref-7892d66bf2612cd0#streets-bz/ger-172","ref-7a03fb92a98ec466#streets-bz/ger-168","ref-7eda4887857e4699#streets-bz/ger-148","ref-866881eaed065179#streets-cd/ger-mermaid","ref-8b561c84e6e0441f#streets-bz/ger-162","ref-a1a8bd37af6c8546#streets-ca/ger-novo-door","ref-bb105d0cdbc4eb31#streets-bz/ger-154","ref-c0ec0f37b7d5fcd2#streets-bu/ger-139","ref-c4d348b4dc1bd6dd#streets-ce/ger-lisa-gable","ref-c6aa24643c4d0d99#streets-bz/ger-146","ref-c7630f53c54fdab8#streets-bu/ger-143","ref-dc276e1de6b52f32#streets-bz/ger-164","ref-ecd93c173827edcf#streets-bz/ger-160"],
+      "photoViews": ["commons-112908596#streets-bo/ger-mace-road","commons-127710862#streets-bp-current/ger-190","commons-127710862#streets-bp-current/ger-shans-pair","commons-153108804#streets-bp-current/ger-shans","commons-168327311#streets-bp-current/ger-cb4","commons-168327311#streets-bp-current/ger-cb4-window","commons-168327311#streets-bp-current/ger-grumpy","geograph-4958059#streets-ap/chesterton-methodist-east","geograph-4958059#streets-ap/chesterton-methodist-east-4x","ref-06c0c82da3e0d0bb#streets-cf/ger-franks-3","ref-0b0b6590d92937d6#streets-cf/ger-franks-7","ref-18cd725dbaf322a4#streets-cg/ger-fallow-39","ref-19c0686a3bffaf3e#streets-bz/ger-140","ref-1e552ee110f37837#streets-ca/ger-184","ref-219deedf3d502d7e#streets-cg/ger-fallow-41","ref-2dc7687e3f032f8a#streets-ce/ger-lisa","ref-3ff53ac50b2bc88c#streets-ca/ger-178","ref-4e24aec5ff8b258e#streets-cd/ger-210","ref-4e291d8573415ca8#streets-bz/ger-130","ref-59250a51b5605ac7#streets-cf/ger-franks-7-low","ref-59748840477b5ab9#streets-bz/ger-156","ref-5abed5c613957f16#streets-bz/ger-158","ref-62e1f5ba223bdbd4#streets-cc/ger-207","ref-696945e437084d33#streets-ca/ger-novo","ref-70a216bd026ca92e#streets-bz/ger-142","ref-7579da4a4a117ea6#streets-bz/ger-136","ref-7892d66bf2612cd0#streets-bz/ger-172","ref-7a03fb92a98ec466#streets-bz/ger-168","ref-7eda4887857e4699#streets-bz/ger-148","ref-866881eaed065179#streets-cd/ger-mermaid","ref-8b561c84e6e0441f#streets-bz/ger-162","ref-a1a8bd37af6c8546#streets-ca/ger-novo-door","ref-bb105d0cdbc4eb31#streets-bz/ger-154","ref-c0ec0f37b7d5fcd2#streets-bu/ger-139","ref-c4d348b4dc1bd6dd#streets-ce/ger-lisa-gable","ref-c6aa24643c4d0d99#streets-bz/ger-146","ref-c7630f53c54fdab8#streets-bu/ger-143","ref-dc276e1de6b52f32#streets-bz/ger-164","ref-e8c3dbf9ff2bf7ef#streets-cf/ger-franks-11","ref-ecd93c173827edcf#streets-bz/ger-160"],
       "name": "Fallowfield",
       "category": "residential",
       "description": "Pairs of houses and terraced rows are common around Fallowfield. Median house footprints range from 46 to 51 m² across the original blocks.",

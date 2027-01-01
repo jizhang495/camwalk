@@ -1,0 +1,53 @@
+{
+  "id": "ref-18cd725dbaf322a4",
+  "url": "https://www.rightmove.co.uk/house-prices/details/9190ea37-071f-4e4b-8cf3-fa80b5cae1fe",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/6fdd0694d/134698541/6fdd0694d395488c7e29d4f3f685b5a1_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "bf709aa230ef149973219c491da574221e02a86dd91df5068347f01ab8ef2c57",
+  "width": 656,
+  "height": 437,
+  "views": {
+    "streets-cg/ger-fallow-39": {
+      "name": "The blue entrance at 39 Fallowfield",
+      "targets": [
+        "w135975530"
+      ],
+      "context": [
+        "w4008097",
+        "w135966369",
+        "w430102354",
+        "w135975531"
+      ],
+      "cameraBlock": "B262",
+      "fit": "estimated",
+      "note": "The 2023 sale archive shows the blue door, roofed porch, two-storey balcony and the shift to red brick. The date of the photograph is unknown. The block returns at an angle beyond the frame. The camera fit uses the lower windows and the scale of the door. Source credit Public sale archive for 39 Fallowfield via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2191.0816,-1944.7527],
+        "view": [2185.3917131401577,-1935.3386048484629],
+        "heading": 211.1488,
+        "pitch": 0.23263,
+        "vfov": 72.6868,
+        "zoom": 1.0429324380970981,
+        "viewSize": [1200,799],
+        "eyeHeight": 1.62,
+        "eyeY": 3.8473541116788983
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3f606a749011ce91f6c6132f829f36f16844d5b1db46f951a2a621428c32f85f",
+          "elevation": 2.227354111678898
+        },
+        {
+          "version": "after",
+          "sha256": "2a0020181f718d420a29c533ac15e48d3f2fee9add461bbf07f027869258de9a",
+          "elevation": 2.227354111678898,
+          "absoluteEye": 3.8473541116788983
+        }
+      ]
+    }
+  }
+}

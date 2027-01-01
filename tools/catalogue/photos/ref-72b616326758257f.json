@@ -1,0 +1,54 @@
+{
+  "id": "ref-72b616326758257f",
+  "url": "https://www.rightmove.co.uk/house-prices/details/bbc939e6-cd55-4c08-a303-3131374c1bb6",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/8e9e41f86/166722296/8e9e41f86f4ffd0341fd224f27bff302_max_296x197.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f36a39ae00100cf5c8e379e38772113e41097f77d79d46840c1e4baaf52508c9",
+  "width": 295,
+  "height": 197,
+  "views": {
+    "streets-ch/ospreybend": {
+      "name": "The bend from above the western footway",
+      "targets": [
+        "w502718611",
+        "w833358848"
+      ],
+      "context": [
+        "w531236361",
+        "w835065506"
+      ],
+      "cameraBlock": "B838",
+      "fit": "estimated",
+      "note": "Reverse above the junction, aligned on the end parapet, kerb and side gate. This survey view cannot date vegetation or resolve fine details of the paving. Source credit Rightmove · 103 Osprey Drive, Trumpington, CB2 9FU.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-978.2253,3927.25882],
+        "view": [-969.4934251692989,3920.568949901039],
+        "heading": 52.5427,
+        "pitch": 0.00276,
+        "rollDeg": 0,
+        "vfov": 63.70479,
+        "zoom": 1.2350484942815168,
+        "viewSize": [1180,788],
+        "eyeHeight": 5.768386528189183,
+        "eyeY": 16.03826
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c65a5145e5b36ca3d1db4a9aff883b8b06becc79ae3e3dd62b5be30fb0788812",
+          "elevation": 10.269873471810818,
+          "absoluteEye": 16.03826
+        },
+        {
+          "version": "after",
+          "sha256": "f72c711288629e82f8adcced22ba2331fa9be3d7c5aca2d4747b3a257f4e0b62",
+          "elevation": 10.269873471810818,
+          "absoluteEye": 16.03826
+        }
+      ]
+    }
+  }
+}

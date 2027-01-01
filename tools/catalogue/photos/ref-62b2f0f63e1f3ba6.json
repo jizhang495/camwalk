@@ -1,0 +1,94 @@
+{
+  "id": "ref-62b2f0f63e1f3ba6",
+  "url": "https://cdn.prod.website-files.com/61079f7ef530a68056924e44/61c0dcf7ff2e6d52ccf33b31_Bidwells%20Cambridge%20Science%20Park%203.png",
+  "aliases": [
+    "https://www.gbuild.co.uk/case-studies/332-cambridge-science-park"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3e21dac5cb572fac38bec5a6d1fd97f0750b2f4d618d63d30bbda51ed01684c9",
+  "width": 800,
+  "height": 240,
+  "views": {
+    "streets-cg/cy-332-wing": {
+      "name": "332 Cambridge Science Park, the wing beside the entrance",
+      "targets": [
+        "w32554638"
+      ],
+      "context": [
+        "w53025661",
+        "w1279028428"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Green Building Design Consultants project photograph. The date is unknown. The long crop shows the gabled truss, pale stone and angular brick wing. Use for the shell only as the entrance changed in December 2025.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1710.154,-3307.238],
+        "view": [1701.5403813500304,-3314.0794599138558],
+        "heading": 308.45874,
+        "pitch": 0.128123,
+        "rollDeg": -0.1221,
+        "vfov": 24.953923,
+        "zoom": 3.467786592584149,
+        "viewSize": [1200,360],
+        "eyeHeight": 1.7610828612565994,
+        "eyeY": 7.7462
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c87d36c7347e390bd9d7ca7dbf571761d2ad104e79b30dab94b4228babf07965",
+          "elevation": 5.985117138743401,
+          "absoluteEye": 7.7462
+        },
+        {
+          "version": "after",
+          "sha256": "f77e68fbf79ef49364e64f06f21db02f93dd4e41afba664803f4d49916d84a5e",
+          "elevation": 5.985117138743401,
+          "absoluteEye": 7.7462
+        }
+      ]
+    },
+    "streets-cg/cy-332-wing-4x": {
+      "name": "332 Cambridge Science Park, the wing beside the entrance detail",
+      "targets": [
+        "w32554638"
+      ],
+      "role": "support",
+      "context": [
+        "w53025661",
+        "w1279028428"
+      ],
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "Green Building Design Consultants project photograph. The date is unknown. The long crop shows the gabled truss, pale stone and angular brick wing. Use for the shell only as the entrance changed in December 2025.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1710.154,-3307.238],
+        "view": [1701.5403813500304,-3314.0794599138558],
+        "heading": 308.45874,
+        "pitch": 0.128123,
+        "rollDeg": -0.1221,
+        "vfov": 6.332545773118599,
+        "zoom": 13.871146370336596,
+        "viewSize": [1200,360],
+        "eyeHeight": 1.7610828612565994,
+        "eyeY": 7.7462
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2dc4db7b067cac6d75210ff6659f228e615129d1d0963c08216c8d649583f2f8",
+          "elevation": 5.985117138743401,
+          "absoluteEye": 7.7462
+        },
+        {
+          "version": "after",
+          "sha256": "2a63ae12fd1a1f74bdfaecc848e71292e399d2d92240d3d130b1a82cb5851337",
+          "elevation": 5.985117138743401,
+          "absoluteEye": 7.7462
+        }
+      ]
+    }
+  }
+}

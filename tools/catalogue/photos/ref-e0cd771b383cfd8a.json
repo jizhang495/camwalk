@@ -1,0 +1,51 @@
+{
+  "id": "ref-e0cd771b383cfd8a",
+  "url": "https://www.rightmove.co.uk/properties/170871890",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/3eaa6be22/170871890/3eaa6be22ccc6c43cb50401ff95be695.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9bbcd47cc3999bf0aa7af62dd98ebdf583ea511568d06581cf69d60f2b23ca58",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-cf/ofrapril": {
+      "name": "Ring Fort Road · brick bays across the north row",
+      "targets": [
+        "w868757888",
+        "w868757887",
+        "w868757886",
+        "w868757885"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. Sharman Quinney listing added 27 April 2026. Dates for the image itself are unavailable. The four projecting brick bays and upper bathroom windows, roof edge and blue lamp align the frontal view across Ring Fort Road. Vertical correction and a slight crop affect the outermost bays. Source credit Sharman Quinney, Ring Fort Road, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-67.133581,-3331.73065],
+        "view": [-56.17818866942513,-3332.720285732571],
+        "heading": 84.838298,
+        "pitch": 0.178591,
+        "vfov": 46.711892,
+        "zoom": 1.7769352835599868,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.610003373211443,
+        "eyeY": 8.933317
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "baf3c36b86e64545b2d88ab6b37fc6bcf97d25dd4efccf30e49b673f165bbb7e",
+          "elevation": 7.323313626788558,
+          "absoluteEye": 8.933317
+        },
+        {
+          "version": "after",
+          "sha256": "942a1d839a59bc75c8eaae484e3b4a080d6c909a6840794810ccf0fa37f147ec",
+          "elevation": 7.323313626788558,
+          "absoluteEye": 8.933317
+        }
+      ]
+    }
+  }
+}

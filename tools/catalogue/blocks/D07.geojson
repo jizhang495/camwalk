@@ -6,7 +6,7 @@
     "type": "Feature",
     "id": "B415",
     "properties": {
-      "photoViews": ["ref-4e160d35d5c0787a#streets-bj/chartwell","ref-4e160d35d5c0787a#streets-bj/chartwell-4x","ref-c49487918a29472e#streets-cb/rawlyn-43"],
+      "photoViews": ["ref-010f1848aaf436b7#streets-cg/rawlyn-close-10","ref-2b28108781deb57b#streets-cg/malden-corner","ref-4e160d35d5c0787a#streets-bj/chartwell","ref-4e160d35d5c0787a#streets-bj/chartwell-4x","ref-5c6033040e2e9a25#streets-cg/rawlyn-close-5","ref-67c0614854fb0ea9#streets-cg/rawlyn-close-15","ref-a70bb02b4ea678a6#streets-cg/malden-2","ref-c49487918a29472e#streets-cb/rawlyn-43"],
       "name": "Rawlyn Close · Newmarket Road",
       "category": "residential",
       "buildings": {
@@ -51,7 +51,7 @@
     "type": "Feature",
     "id": "B423",
     "properties": {
-      "photoViews": ["commons-127917022#streets-ce/norton-grove","commons-163870854#streets-bq-current/whitehill-junction","ref-1403d701bf27996b#streets-cb/rawlyn-32","ref-19a9a05d72d326c1#streets-bv/holyoake-steps","ref-1a7b3f1f76527b81#streets-bp-current/whitehill-35a","ref-1ae19cc92e2d7b7d#streets-bu/stanesfield-11","ref-27f15a52538be156#streets-bs-current/whitehill-end","ref-29b82f3a67e2d5a6#streets-bp-current/whitehill-33","ref-2da76a98aca3acc0#streets-bu/stanesfield-47","ref-2eccccc6db2615b5#streets-bl/rawlyn","ref-2eccccc6db2615b5#streets-bl/rawlyn-4x","ref-46c6d883c00f7922#streets-bu/elfleda-35","ref-47dfe9b5d6e2d8a7#streets-bu/stanesfield-37","ref-540f74ccf4df35b1#streets-bp-current/whitehill-21a","ref-56342c090344e9b3#streets-bu/elfleda-44","ref-6bc8d9c9e2f32930#streets-ce/norton-21","ref-8f267f0cf6f6da20#streets-bp-current/whitehill-5","ref-93aafb7e40e86d2e#streets-cb/rawlyn-35","ref-b1f7400c8072ebbf#streets-cb/rawlyn-41","ref-ba3d1b18bc771155#streets-bu/stanesfield-29","ref-c49487918a29472e#streets-cb/rawlyn-43","ref-c688fd2575e7c715#streets-bu/elfleda-54","ref-c80c7dd8ba335d98#streets-bu/stanesfield-21","ref-cd2e2ce079bd20a0#streets-bu/elfleda-57","ref-d11d40e60c6ef928#streets-bl/kensington","ref-d11d40e60c6ef928#streets-bl/kensington-4x","ref-d4595977f0e34c88#streets-bv/holyoake-corner","ref-ddf97305613186b7#streets-bu/elfleda-61","ref-e63c2c05f1c0e928#streets-bu/stanesfield-39","ref-eb4e002a5d934270#streets-cb/rawlyn-27","ref-f64e08c3a2d7a2a4#streets-ce/norton-3"],
+      "photoViews": ["commons-127917022#streets-ce/norton-grove","commons-163870854#streets-bq-current/whitehill-junction","ref-010f1848aaf436b7#streets-cg/rawlyn-close-10","ref-037a1722bc6c3d11#streets-cg/quainton-3","ref-102a29cb7a4efe7a#streets-cg/quainton-14","ref-1403d701bf27996b#streets-cb/rawlyn-32","ref-19a9a05d72d326c1#streets-bv/holyoake-steps","ref-1a7b3f1f76527b81#streets-bp-current/whitehill-35a","ref-1ae19cc92e2d7b7d#streets-bu/stanesfield-11","ref-27f15a52538be156#streets-bs-current/whitehill-end","ref-29b82f3a67e2d5a6#streets-bp-current/whitehill-33","ref-2da76a98aca3acc0#streets-bu/stanesfield-47","ref-2eccccc6db2615b5#streets-bl/rawlyn","ref-2eccccc6db2615b5#streets-bl/rawlyn-4x","ref-45fb4ee500a60e9c#streets-cg/quainton-12","ref-46c6d883c00f7922#streets-bu/elfleda-35","ref-47dfe9b5d6e2d8a7#streets-bu/stanesfield-37","ref-540f74ccf4df35b1#streets-bp-current/whitehill-21a","ref-56342c090344e9b3#streets-bu/elfleda-44","ref-6bc8d9c9e2f32930#streets-ce/norton-21","ref-8f267f0cf6f6da20#streets-bp-current/whitehill-5","ref-93aafb7e40e86d2e#streets-cb/rawlyn-35","ref-a704ee672cd7d9de#streets-cg/quainton-row","ref-b1f7400c8072ebbf#streets-cb/rawlyn-41","ref-ba3d1b18bc771155#streets-bu/stanesfield-29","ref-c3dc6a567b2a54c4#streets-cg/rawlyn-close-4","ref-c49487918a29472e#streets-cb/rawlyn-43","ref-c688fd2575e7c715#streets-bu/elfleda-54","ref-c80c7dd8ba335d98#streets-bu/stanesfield-21","ref-cd2e2ce079bd20a0#streets-bu/elfleda-57","ref-d11d40e60c6ef928#streets-bl/kensington","ref-d11d40e60c6ef928#streets-bl/kensington-4x","ref-d4595977f0e34c88#streets-bv/holyoake-corner","ref-ddf97305613186b7#streets-bu/elfleda-61","ref-e63c2c05f1c0e928#streets-bu/stanesfield-39","ref-eb4e002a5d934270#streets-cb/rawlyn-27","ref-efb0472ac3109212#streets-cg/rawlyn-close-14","ref-f64e08c3a2d7a2a4#streets-ce/norton-3"],
       "name": "Rawlyn Road",
       "category": "residential",
       "description": "Pairs of houses are common around Rawlyn Road. Median house footprints range from 53 to 55 m² across the original blocks.",
@@ -973,7 +973,7 @@
     "type": "Feature",
     "id": "B451",
     "properties": {
-      "photoViews": ["commons-150718493#streets-ce/rayson-pipe","ref-8837fec1de8758c0#streets-ce/rayson-15a","ref-b4b2117b47758bfe#streets-ce/rayson-garden"],
+      "photoViews": ["commons-150718493#streets-ce/rayson-pipe","ref-24c62a95bca31265#streets-cg/thorleye-50","ref-54feeab92bacb7ec#streets-cg/thorleye-48","ref-8837fec1de8758c0#streets-ce/rayson-15a","ref-b4b2117b47758bfe#streets-ce/rayson-garden"],
       "name": "Rayson Way · Rawlyn Road",
       "category": "residential",
       "buildings": {
@@ -1046,7 +1046,7 @@
     "type": "Feature",
     "id": "B467",
     "properties": {
-      "photoViews": ["commons-150717539#streets-cd/galfrid-school"],
+      "photoViews": ["commons-150717539#streets-cd/galfrid-school","ref-24c62a95bca31265#streets-cg/thorleye-50","ref-54feeab92bacb7ec#streets-cg/thorleye-48"],
       "name": "Galfrid Road and Galfrid Close",
       "category": "residential",
       "description": "Houses on Galfrid Road and Galfrid Close occupy the frontage next to the school site.",
@@ -5762,7 +5762,7 @@
     "type": "Feature",
     "id": "G028",
     "properties": {
-      "photoViews": ["commons-164941328#streets-t/abbey-common","commons-164941328#streets-t/abbey-common-4x"],
+      "photoViews": ["commons-164941328#streets-t/abbey-common","commons-164941328#streets-t/abbey-common-4x","geograph-7072165#streets-cf/trailover","geograph-7359529#streets-cf/trailcut","geograph-7359529#streets-cf/trailcut-4x"],
       "name": "Coldham’s Common by the main drain",
       "category": "green",
       "description": "Mapped here as parkland and woodland. The area includes part of Coldham's Common. Nearby reference point is East Cambridge Main Drain.",

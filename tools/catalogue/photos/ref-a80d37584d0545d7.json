@@ -1,0 +1,47 @@
+{
+  "id": "ref-a80d37584d0545d7",
+  "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=22&zoom=215,72,299",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4fd08541b9c8cf67444a8d8d7cec9bf0d7c6ee5f29b79f66a2ca6c05bf4235bf",
+  "width": 230,
+  "height": 264,
+  "views": {
+    "streets-cf/fdcoronation": {
+      "name": "The chimney above the gate at Coronation House",
+      "targets": [
+        "w211733994"
+      ],
+      "context": [
+        "w49706961"
+      ],
+      "fit": "estimated",
+      "note": "PDF page 22, Im1 (154 0 R). Compare the chimney pots, ridge tiles, white lights, hedge shoulders and gate. The conservation appraisal predates the footway works. Source credit South Cambridgeshire District Council · Fen Ditton Conservation Area Appraisal, p. 20.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3803.5378,-1765.9023],
+        "view": [3793.8816327916616,-1771.1709274156183],
+        "heading": 298.6179,
+        "pitch": 0.05546,
+        "vfov": 38.91242,
+        "zoom": 2.172139061463528,
+        "viewSize": [1150,1320],
+        "eyeHeight": 1.6315547831028638,
+        "eyeY": 9.7226
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6b37ccd3b9021f0e165eea2927a2b696bc1369f01df03f68ec0aaec538d0728f",
+          "elevation": 8.091045216897136,
+          "absoluteEye": 9.7226
+        },
+        {
+          "version": "after",
+          "sha256": "5cea31827b5a959aa79a92c3bcaa6c2b498f8aff40d661c96d586760329c6be5",
+          "elevation": 8.091045216897136,
+          "absoluteEye": 9.7226
+        }
+      ]
+    }
+  }
+}

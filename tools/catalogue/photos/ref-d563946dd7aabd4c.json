@@ -1,0 +1,94 @@
+{
+  "id": "ref-d563946dd7aabd4c",
+  "url": "https://www.bidwells.co.uk/globalassets/kato/cb4/building-315-cambridge-science-park_340198/image-2.jpeg",
+  "aliases": [
+    "https://www.bidwells.co.uk/properties/milton-road-cambridge-cb4-0wg4/340198/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f80c2b8adafa6421000de9da6880531f9e652fcd3a90a07cc1e829143e70788e",
+  "width": 6016,
+  "height": 4000,
+  "views": {
+    "streets-cf/cy-315-front": {
+      "name": "315 Cambridge Science Park, earlier view from the car park",
+      "targets": [
+        "w32554590"
+      ],
+      "context": [
+        "w53011166",
+        "w53011167"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Bidwells letting photograph. The glazed entrance, two gable ends and eaves set this angle. The date of the photograph and current occupier are uncertain. The old identification board is omitted.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1453.601,-3289.3],
+        "view": [1447.5151322180045,-3298.463089726728],
+        "heading": 326.409,
+        "pitch": 0.075438,
+        "rollDeg": 0.2631,
+        "vfov": 42.245303,
+        "zoom": 1.986236002028383,
+        "viewSize": [1350,898],
+        "eyeHeight": 2.004479587113858,
+        "eyeY": 8.3201
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6bb28b1818e260c6dce90d912578fb315f48f088acaa76cfa6f371c9c01593b9",
+          "elevation": 6.315620412886142,
+          "absoluteEye": 8.3201
+        },
+        {
+          "version": "after",
+          "sha256": "6ed9dafb3d248cb97e996e8cd95b1f1dcd26873ec672e845f8b1782062f7e8a4",
+          "elevation": 6.315620412886142,
+          "absoluteEye": 8.3201
+        }
+      ]
+    },
+    "streets-cf/cy-315-front-4x": {
+      "name": "315 Cambridge Science Park, earlier view from the car park detail",
+      "targets": [
+        "w32554590"
+      ],
+      "role": "support",
+      "context": [
+        "w53011166",
+        "w53011167"
+      ],
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "Bidwells letting photograph. The glazed entrance, two gable ends and eaves set this angle. The date of the photograph and current occupier are uncertain. The old identification board is omitted.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1453.601,-3289.3],
+        "view": [1447.5151322180045,-3298.463089726728],
+        "heading": 326.409,
+        "pitch": 0.075438,
+        "rollDeg": 0.2631,
+        "vfov": 11.033094807057255,
+        "zoom": 7.944944008113532,
+        "viewSize": [1350,898],
+        "eyeHeight": 2.004479587113858,
+        "eyeY": 8.3201
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "955173e39c68808f6382ad9070d61116442974d80dd23f26fe760fc5da0a4079",
+          "elevation": 6.315620412886142,
+          "absoluteEye": 8.3201
+        },
+        {
+          "version": "after",
+          "sha256": "b67582cef574c6f0dab05d42c529d756e3b2ff7dd25a11f79da34c70ff23a279",
+          "elevation": 6.315620412886142,
+          "absoluteEye": 8.3201
+        }
+      ]
+    }
+  }
+}

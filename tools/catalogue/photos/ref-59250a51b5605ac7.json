@@ -1,0 +1,52 @@
+{
+  "id": "ref-59250a51b5605ac7",
+  "url": "https://www.rightmove.co.uk/house-prices/details/815b43f0-0abc-4887-a73f-4e859de3008a",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/cd1154836/21279005/cd1154836d8d0887291dbeb80b19fc76_max_296x197.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c76e2160645d4c308dc24bd7e4f0f1cf73369fc24d48d1a51038334e0479662d",
+  "width": 295,
+  "height": 197,
+  "views": {
+    "streets-cf/ger-franks-7-low": {
+      "name": "The return wall of No. 7 from Frank’s Lane",
+      "targets": [
+        "w130127360",
+        "w430102653"
+      ],
+      "context": [
+        "w4008206",
+        "w430102473"
+      ],
+      "cameraBlock": "B262",
+      "fit": "estimated",
+      "note": "An archived sale indexed in July 2008 shows the end wall, tiled hip, screened boundary and a partial view of No. 9. The end corner, front door, canted bay and stack constrain the fit. The property record gives no date for the photograph. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2160.4979,-2032.8268],
+        "view": [2170.4019328433023,-2037.6132531167439],
+        "heading": 64.2063,
+        "pitch": 0.12566,
+        "vfov": 47.2924,
+        "zoom": 1.7524888817073911,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.62,
+        "eyeY": 4.122585650116204
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "43d8880582f2f7d493eaa85d14b5872ca4ecaa9707836b0525fa76ff3702195c",
+          "elevation": 2.5025856501162043
+        },
+        {
+          "version": "after",
+          "sha256": "9a5376bbe976e7d295e890f1e9d577f01a20c2e4e90fa584af07ed5c0e8d38ef",
+          "elevation": 2.5025856501162043,
+          "absoluteEye": 4.122585650116204
+        }
+      ]
+    }
+  }
+}

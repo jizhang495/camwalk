@@ -1,0 +1,50 @@
+{
+  "id": "ref-211b586ae76c0821",
+  "url": "https://www.rightmove.co.uk/house-prices/details/2c89011c-3a9d-46b0-8b83-9421b2607d3c",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/629889779/160207112/62988977935b2c688e20e1ff373b7cac.jpeg"
+  ],
+  "date": "2025-03-24",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "588229c3b139eca3eeaa9e44dbee843b2c88a087ab6dfbf239c768f2ce0c7d37",
+  "width": 1024,
+  "height": 478,
+  "views": {
+    "streets-cg/oex10": {
+      "name": "Foxglove Way · paired timber bays",
+      "targets": [
+        "w262206614",
+        "w262289382"
+      ],
+      "cameraBlock": "B027",
+      "fit": "estimated",
+      "note": "Link only. The roof edge, red doors and lamp resolve the paired fronts. This March 2025 image shows grey boards at No. 8 and darker brown boards at No. 10. The wide crop leaves the lower kerb and outer ends approximate. Photograph dated by EXIF. Source credit 10 Foxglove Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-8.933863,-3317.381855],
+        "view": [2.0091626757449443,-3318.4999735357496],
+        "heading": 84.165972,
+        "pitch": 0.136562,
+        "vfov": 40.697389,
+        "zoom": 2.0689487952479393,
+        "viewSize": [1024,478],
+        "eyeHeight": 1.647002020623086,
+        "eyeY": 8.791855
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e2d64b0c6f77e3e8e44da222017e821d9368e4f2973472e1253a3dfe8b8501f6",
+          "elevation": 7.144852979376914,
+          "absoluteEye": 8.791855
+        },
+        {
+          "version": "after",
+          "sha256": "184c9433152537778ccf534607f18c422d41c291cfdb7acf7a77e24459e2c723",
+          "elevation": 7.144852979376914,
+          "absoluteEye": 8.791855
+        }
+      ]
+    }
+  }
+}

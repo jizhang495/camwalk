@@ -1,0 +1,54 @@
+{
+  "id": "geograph-5005670",
+  "url": "https://www.geograph.org.uk/photo/5005670",
+  "photographer": "N Chadwick",
+  "date": "2016-03-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "177ae04a52b733705da6d88a98a73f2d31299c25c4dc33efe2d3e4d830445e84",
+  "download": "https://s0.geograph.org.uk/geophotos/05/00/56/5005670_9af2c41c.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-cg/ctnscaleslane": {
+      "name": "Pearces Yard at the east end of the barn",
+      "targets": [
+        "w179316434"
+      ],
+      "context": [
+        "w4159758",
+        "w4159701"
+      ],
+      "cameraBlock": "B786",
+      "fit": "estimated",
+      "note": "Secondary east view from the lane entrance at approximately 1.53 m. Compare the sign, gable light and length of the boundary wall. The repair sheet hides part of the roof and leaves this framing less certain. The tree on the verge does not appear in the later surface survey.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1784.25021,2539.88255],
+        "view": [-1791.3345595182539,2531.4675638500876],
+        "heading": 319.90688,
+        "pitch": 0.038481,
+        "rollDeg": 2.95839,
+        "vfov": 38.24997,
+        "zoom": 2.212786966017347,
+        "viewSize": [1280,852],
+        "eyeHeight": 1.5296633967208813,
+        "eyeY": 13.61533
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d55a1457f6881a7c23fed5186d542632c86a0fc89ae616e7ba7811ec160bd2db",
+          "elevation": 12.085666603279119,
+          "absoluteEye": 13.61533
+        },
+        {
+          "version": "after",
+          "sha256": "d135f545ef0cc178b6a050d34783fb1e31ded47c53630d596f59b0c2b18fca0f",
+          "elevation": 12.085666603279119,
+          "absoluteEye": 13.61533
+        }
+      ]
+    }
+  }
+}

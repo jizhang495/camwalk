@@ -28,5 +28,9 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-3fc8ddba7de7899a#streets-cg/highfieldpaired",
+    "ref-3fc8ddba7de7899a#streets-cg/highfieldpaired-4x"
+  ]
 }

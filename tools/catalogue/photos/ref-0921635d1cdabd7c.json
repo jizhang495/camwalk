@@ -1,0 +1,94 @@
+{
+  "id": "ref-0921635d1cdabd7c",
+  "url": "https://cambridgecarbonfootprint.org/wp-content/uploads/2025/10/Highfield-Avenue-2025_FINAL-DRAFT-1.pdf#page=1",
+  "aliases": [
+    "https://cambridgecarbonfootprint.org/events/bold-beautiful-and-energy-efficient-highfield-avenue/"
+  ],
+  "photographer": "Anna Pamphilon",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0921635d1cdabd7c17a5ebce79c6c647bf7d857700dd0b58ce2209938c6aca1b",
+  "width": 984,
+  "height": 704,
+  "views": {
+    "streets-cf/highfieldred": {
+      "name": "Highfield Avenue, garden room with external blind",
+      "targets": [
+        "w170739084"
+      ],
+      "role": "support",
+      "context": [
+        "w170739063"
+      ],
+      "cameraBlock": "B245",
+      "status": "Supplementary view",
+      "note": "The Highfield Avenue case study records a November 2024 to May 2025 retrofit and shows the red garden room and external insulation. The study omits the street number. Identification with No. 21 is estimated from the triangular loft window, boarded cheek, former conservatory, neighbouring roof and side path in the 2022 sales archive. Exposure unknown. Private garden comparison only. Source credit Anna Pamphilon via Cambridge Carbon Footprint, Open Eco Homes 2025, Highfield Avenue, page 1, lower photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [656.42,-2109.61],
+        "view": [664.2071265325477,-2101.840787661153],
+        "heading": 134.93402,
+        "pitch": 0.158903,
+        "rollDeg": -0.45935,
+        "vfov": 50.878788,
+        "zoom": 1.6131235207754997,
+        "viewSize": [984,704],
+        "eyeHeight": 1.281620336055754,
+        "eyeY": 9.068
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "34e9587267ba2a9c6f08cbaaf4b74066e7aebb4999d12392c9bffeebe5d396cb",
+          "elevation": 7.7863796639442455,
+          "absoluteEye": 9.068
+        },
+        {
+          "version": "after",
+          "sha256": "e7d1d0c6e5fa091d89ebf357140796d5f227b031ffb0177933e6117dc8ada35f",
+          "elevation": 7.7863796639442455,
+          "absoluteEye": 9.068
+        }
+      ]
+    },
+    "streets-cf/highfieldred-4x": {
+      "name": "Blind within the red timber grid",
+      "targets": [
+        "w170739084"
+      ],
+      "role": "support",
+      "context": [
+        "w170739063"
+      ],
+      "cameraBlock": "B245",
+      "status": "Zoom control",
+      "note": "4× garden detail of the external blind, red battens and loft glazing. The case study reports completion in May 2025 without identifying a street number. The estimated match with No. 21 uses the 2022 archive. The exposure date is unknown. Source credit Anna Pamphilon via Cambridge Carbon Footprint, Open Eco Homes 2025, Highfield Avenue, page 1, lower photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [656.42,-2109.61],
+        "view": [664.2071265325477,-2101.840787661153],
+        "heading": 134.93402,
+        "pitch": 0.158903,
+        "rollDeg": -0.45935,
+        "vfov": 13.563466,
+        "zoom": 6.452494102102465,
+        "viewSize": [984,704],
+        "eyeHeight": 1.281620336055754,
+        "eyeY": 9.068
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3e73b30dd419c9453b0f8d3c430bb1dbeb34de79171f85f11047f94cf0d05eec",
+          "elevation": 7.7863796639442455,
+          "absoluteEye": 9.068
+        },
+        {
+          "version": "after",
+          "sha256": "9dc0ce4063e6121cab04b8a731036e031db829800cca8868b370476c10c86581",
+          "elevation": 7.7863796639442455,
+          "absoluteEye": 9.068
+        }
+      ]
+    }
+  }
+}

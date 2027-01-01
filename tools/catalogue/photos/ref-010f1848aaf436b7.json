@@ -1,0 +1,58 @@
+{
+  "id": "ref-010f1848aaf436b7",
+  "url": "https://www.rightmove.co.uk/house-prices/details/b16755a5-f39d-4e6b-9596-9137766ffed8",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/92624e027/35038725/92624e027cb0774dace98677a4a482c3_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "672e4a70c3db035ebec07caa1611163d4edbf3cd9931108a608b5c7b7acd1181",
+  "width": 656,
+  "height": 437,
+  "views": {
+    "streets-cg/rawlyn-close-10": {
+      "name": "Rawlyn Close · Along the southern verge",
+      "targets": [
+        "w169584666",
+        "w430080059",
+        "w430080542",
+        "w169584639",
+        "w3752186"
+      ],
+      "context": [
+        "w169584654",
+        "w430080372",
+        "w3752179"
+      ],
+      "cameraBlock": "B415",
+      "fit": "estimated",
+      "note": "The June 2015 advert includes the white hipped pair, pale yellow neighbours, rail fence and clipped roadside trees. The numbered listing and visible roof spacing suggest 10 in the nearer white half. Current trees and the public route towards Barnwell Road take precedence over temporary roadworks, parking and signs. Estimated lens height 1.69 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3009.69942,-829.24159],
+        "view": [3017.323387907697,-821.3122070894319],
+        "heading": 136.12495,
+        "pitch": 0.0439,
+        "rollDeg": -0.38039,
+        "vfov": 57.71252,
+        "zoom": 1.392521955838625,
+        "viewSize": [1200,799],
+        "eyeHeight": 1.6315678417027106,
+        "eyeY": 7.95133
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e77b72762de3919480c5fb61dcab29fb8b5056f020486a04cbe36dce3053d512",
+          "elevation": 6.319762158297289,
+          "absoluteEye": 7.95133
+        },
+        {
+          "version": "after",
+          "sha256": "da1700fef9d7a00f4580fc5bc989d207926b369445ef3ff3f42805e3c831f887",
+          "elevation": 6.305080832331852,
+          "absoluteEye": 7.95133
+        }
+      ]
+    }
+  }
+}

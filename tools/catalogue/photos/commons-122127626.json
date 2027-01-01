@@ -1,0 +1,86 @@
+{
+  "id": "commons-122127626",
+  "url": "https://commons.wikimedia.org/wiki/File:18_Magdalene_Street,_Cambridge.jpg",
+  "page": 122127626,
+  "photographer": "Smb1001",
+  "date": "2022-08-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "74c4d18b08fc17a05abefc94958e3426d1ef24c56493744613dabcc35d126350",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/ea/18_Magdalene_Street%2C_Cambridge.jpg",
+  "width": 3024,
+  "height": 4032,
+  "views": {
+    "streets-ch/ms-pottery": {
+      "name": "Country Traditionals · No. 18",
+      "targets": [
+        "w137983078"
+      ],
+      "cameraBlock": "B411-01",
+      "fit": "estimated",
+      "note": "Fit the paired pottery displays, interleaved sashes and rainwater pipe. The court stays private. The pavement level and exact depth of the doorway are approximate. Source credit Smb1001 · 18 Magdalene Street, Cambridge · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-135.518,-721.994],
+        "view": [-143.9394270564576,-714.9173082352866],
+        "heading": 229.959,
+        "pitch": 0.19741,
+        "vfov": 63.367,
+        "zoom": 1.243208927519769,
+        "viewSize": [768,1024],
+        "eyeHeight": 1.6170829425986026,
+        "eyeY": 4.348
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d0cb4b8ad67214ca49ad6c644ee5f637a7c0189c39a96042333c65df6a20c6d5",
+          "elevation": 2.7309170574013972,
+          "absoluteEye": 4.348
+        },
+        {
+          "version": "after",
+          "sha256": "b7da3fdcd795bf9a8bdce252157d27efd795b411c73bc4c291ff921dce396354",
+          "elevation": 2.7309170574013972,
+          "absoluteEye": 4.348
+        }
+      ]
+    },
+    "streets-ch/ms-pottery-4x": {
+      "name": "Country Traditionals · pottery display",
+      "targets": [
+        "w137983078"
+      ],
+      "role": "support",
+      "cameraBlock": "B411-01",
+      "status": "Zoom control",
+      "note": "The left-hand window contains blue patterned dishes. Check shelf spill onto the sash and door from the same station. Source credit Smb1001 · 18 Magdalene Street, Cambridge · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-135.518,-721.994],
+        "view": [-142.22427174678882,-713.2747156682316],
+        "heading": 217.565,
+        "pitch": -0.00544,
+        "vfov": 17.544,
+        "zoom": 4.9727034120406515,
+        "viewSize": [768,1024],
+        "eyeHeight": 1.6170829425986026,
+        "eyeY": 4.348
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ff138d15a4d815b159e31bcdc50c399935a9057a90609d1553d2cbda9435b980",
+          "elevation": 2.7309170574013972,
+          "absoluteEye": 4.348
+        },
+        {
+          "version": "after",
+          "sha256": "c6e05db244ac7f36c1040e98c80f6a8adadca5b45dbe04703e0a89c53e1509fe",
+          "elevation": 2.7309170574013972,
+          "absoluteEye": 4.348
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "ref-cffecb92a84f88d3",
+  "url": "https://cdn.worldofplaygrounds.com/wp-content/uploads/2025/08/Fen_Ditton_Recreation_Ground_20250808_180448_003.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3e94c27fc7dffea74a75e9d8bfa34b8d0fdfd273be49d4bf57a80f2e2ec98d1c",
+  "width": 512,
+  "height": 384,
+  "views": {
+    "streets-cf/fdmound": {
+      "name": "Steel slide on the grassy mound",
+      "targets": [
+        "w367700642"
+      ],
+      "context": [
+        "w94342170",
+        "w367700633"
+      ],
+      "cameraBlock": "B202",
+      "fit": "estimated",
+      "note": "Gallery photograph 3 on https://worldofplaygrounds.com/playgrounds/united-kingdom/england/cambridge-6/fen-ditton-recreation-ground/ The filename suggests publication in August 2025. The date of photography is unconfirmed. Compare the slide profile, rubber mat, low rope crossing, hanging logs and the hedge behind the seat. Survey returns locate the mound and larger frames. Source credit World of Playgrounds · Fen Ditton Recreation Ground.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3573.7698,-2339.4003],
+        "view": [3584.7322649612324,-2338.4923561835926],
+        "heading": 94.7346,
+        "pitch": -0.04895,
+        "vfov": 48.97719,
+        "zoom": 1.6846339679290443,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.4616228742510033,
+        "eyeY": 6.5192
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e050b0c26484635563a8180e290d0e77e4a0a1b572f15a360ad0501b8d6c77b9",
+          "elevation": 5.057577125748996,
+          "absoluteEye": 6.5192
+        },
+        {
+          "version": "after",
+          "sha256": "fdabaa7b168a8707f22b5938f9ea7a9cc9658b65397f6376aac7c726ac7c8cc0",
+          "elevation": 5.057577125748996,
+          "absoluteEye": 6.5192
+        }
+      ]
+    }
+  }
+}

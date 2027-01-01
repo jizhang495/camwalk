@@ -1,0 +1,53 @@
+{
+  "id": "ref-a51edefcec08be86",
+  "url": "https://www.rightmove.co.uk/properties/95306433",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/d4651f398/95306433/d4651f3986eeb8f422cb9b502ac8673b_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3bf846bc75cbdffcb257de1b39b7f714cc95ecd99cc573cbb79b904ee4d1a0d3",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-cf/plex7": {
+      "name": "Lexington Close, garden and bicycle at the end of the terrace",
+      "targets": [
+        "w162923949",
+        "w430114114"
+      ],
+      "context": [
+        "w4076112",
+        "w430114127"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "Purplebricks listing added 10 November 2026. The marked bins, end gable and bicycle support this match. Estimate the lean and offset of the near tree. Image capture date unknown. Source credit Purplebricks via Rightmove, Lexington Close sale listing, November 2026.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-475.4219,-2106.869],
+        "view": [-471.015122814437,-2096.790293989961],
+        "heading": 156.3833,
+        "pitch": -0.00931,
+        "vfov": 68.4403,
+        "zoom": 1.128233672564988,
+        "viewSize": [1152,769],
+        "eyeHeight": 1.6733605473462276,
+        "eyeY": 10.4602
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f3fdaa069814c34b6f58627aeed8209f950b250768b078979687f98d42b442b8",
+          "elevation": 8.786839452653773,
+          "absoluteEye": 10.4602
+        },
+        {
+          "version": "after",
+          "sha256": "f1f53b84b9dbffc09aee81cde4b25159651155777098cda47a82ed220aa1f036",
+          "elevation": 8.786839452653773,
+          "absoluteEye": 10.4602
+        }
+      ]
+    }
+  }
+}

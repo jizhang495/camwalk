@@ -1,0 +1,57 @@
+{
+  "id": "ref-f78e23c87cd382e7",
+  "url": "https://www.rightmove.co.uk/house-prices/details/c33174f9-177f-4a0c-915d-b774d7d197dd",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/f523641d2/172513382/f523641d26138ef416738f803fcbc593_max_296x197.jpeg"
+  ],
+  "date": "2026-06-22",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0d4a306de7e1ecc9e774fa1c8fdb6337bf565e146737ccf7d3a4f4c9023037f9",
+  "width": 263,
+  "height": 197,
+  "views": {
+    "streets-ch/ospreyparapet": {
+      "name": "Parapet and roof sequence from above Osprey Drive",
+      "targets": [
+        "w502718611",
+        "w502718607",
+        "w531236361",
+        "w833358848"
+      ],
+      "context": [
+        "w502718608",
+        "w531236360"
+      ],
+      "cameraBlock": "B834",
+      "fit": "estimated",
+      "note": "Rightmove house history at No. 91. The DJI image has EXIF capture 22 June 2026. Survey viewpoint only. Fitted using the flat roof, gable join, street doors and boundary of the verge. Height is an estimate. Source credit Rightmove · 91 Osprey Drive, Trumpington, CB2 9FU.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-959.80713,3880.06016],
+        "view": [-956.7988135375875,3890.6408042177204],
+        "heading": 164.12835,
+        "pitch": -0.3889,
+        "rollDeg": 0,
+        "vfov": 52.17509,
+        "zoom": 1.5671714603781801,
+        "viewSize": [1052,788],
+        "eyeHeight": 16.25682343987823,
+        "eyeY": 26.73684
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d4efad5f7928731ae359a9330e3901d8e2ff7add3722506dc4dc636196d44830",
+          "elevation": 10.480016560121772,
+          "absoluteEye": 26.73684
+        },
+        {
+          "version": "after",
+          "sha256": "f76b236e5f3c8a9865f312769580c3f37ab4790ccbe7a2bb55e99956592a23ab",
+          "elevation": 10.480016560121772,
+          "absoluteEye": 26.73684
+        }
+      ]
+    }
+  }
+}

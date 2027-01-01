@@ -1,0 +1,50 @@
+{
+  "id": "commons-122127635",
+  "url": "https://commons.wikimedia.org/wiki/File:24_Magdalene_Street,_Cambridge.jpg",
+  "page": 122127635,
+  "photographer": "Smb1001",
+  "date": "2022-08-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "9f75bfb67e6ba5581fbc4f73ddc689704f288019d47343ebf6ef014a36e00429",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/0/02/24_Magdalene_Street%2C_Cambridge.jpg",
+  "width": 3024,
+  "height": 4032,
+  "views": {
+    "streets-cg/ms-bis": {
+      "name": "Bowns Bis · 24 Magdalene Street",
+      "targets": [
+        "w137983081"
+      ],
+      "cameraBlock": "B411-01",
+      "fit": "estimated",
+      "note": "The paired shop lights and two tiers of sashes establish the view. The later Capturing Cambridge photograph confirms the lettered fascia at No. 24. The sale notices are temporary. Source credit Smb1001 · 24 Magdalene Street, Cambridge · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-114.141,-698.93],
+        "view": [-121.99563101804222,-691.2290408668524],
+        "heading": 225.566,
+        "pitch": 0.25538,
+        "vfov": 58.404,
+        "zoom": 1.37285745310633,
+        "viewSize": [768,1024],
+        "eyeHeight": 1.4663747221529508,
+        "eyeY": 3.578
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1edfc9b50235366731b6659ef96b840dbe4359ec7b0ac85145b6724efbb42334",
+          "elevation": 2.111625277847049,
+          "absoluteEye": 3.578
+        },
+        {
+          "version": "after",
+          "sha256": "0fdfc5e465113ed581890d3448b0793c7a5c14f48fce92f3e36144d2d0153f59",
+          "elevation": 2.111625277847049,
+          "absoluteEye": 3.578
+        }
+      ]
+    }
+  }
+}

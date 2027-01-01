@@ -1,0 +1,54 @@
+{
+  "id": "ref-07f46de7231bff5c",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/sectionimages/31b58afb-7ddd-344e-9c35-d1f8653c4561",
+  "aliases": [
+    "https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/department-of-chemical-engineering-and-biotechnology-building"
+  ],
+  "photographer": "AccessAble",
+  "date": "2024-08-28",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f45717a0210ed6c7a8e167a9a611b83e023fa695759ec7fca948be54686bbf7a",
+  "width": 1200,
+  "height": 900,
+  "views": {
+    "streets-cf/cebdoor": {
+      "name": "CEB outer doors beneath the silver drum",
+      "targets": [
+        "w429862379"
+      ],
+      "context": [
+        "w603618789"
+      ],
+      "cameraBlock": "B449",
+      "fit": "estimated",
+      "note": "AccessAble survey. Photographer and licence unstated. iPhone 7 EXIF 11:12:48, 28 mm equivalent. Fit the dark jambs and threshold of the 1.04 m automatic leaf, side panel and adjacent pair. Reflections obscure the lobby. The entrance is access controlled. Source credit AccessAble · survey photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2176.61199359,-601.48324584],
+        "view": [-2171.3476225312997,-591.8247574822747],
+        "heading": 151.40735246,
+        "pitch": -0.0313217,
+        "rollDeg": 0.14724081,
+        "vfov": 49.99229068,
+        "zoom": 1.6458271107003573,
+        "viewSize": [1200,900],
+        "eyeHeight": 2.4865114702695923,
+        "eyeY": 14.55743531
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0420031b931055265893e98db1a1dabbdaeedcd4a44ca12842f7fc2a0bfad840",
+          "elevation": 12.070923839730408,
+          "absoluteEye": 14.55743531
+        },
+        {
+          "version": "after",
+          "sha256": "761856436df154aed442c2a30a289e6e7c1c4138a7756cf89eb2a15acfc4ed90",
+          "elevation": 13.216699066351943,
+          "absoluteEye": 14.55743531
+        }
+      ]
+    }
+  }
+}

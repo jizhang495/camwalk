@@ -1,0 +1,49 @@
+{
+  "id": "ref-244ea65f8c0d799b",
+  "url": "https://coel.co.uk/wp-content/uploads/2025/05/316_CSP0047-1350x900.jpg",
+  "aliases": [
+    "https://coel.co.uk/projects/316-cambridge-science-park-cambridge/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e5a9248ab3a61d7ddf16d2e86a6aa00818f56b918473b7e1fdac8065bf9ecc38",
+  "width": 1350,
+  "height": 900,
+  "views": {
+    "streets-cf/cy-316-landing": {
+      "name": "316 Cambridge Science Park, the glass balustrade and pendant lights",
+      "targets": [
+        "w32554546"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "COEL completion gallery, May 2025 upload. This reverse view uses the upper flight, curved glazing and internal doors. The floor height and location in the building are estimates. This internal comparison camera grants no public access.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1518.782,-3314.602],
+        "view": [1509.9896087625546,-3307.9918671475],
+        "heading": 233.0641,
+        "pitch": -0.000027,
+        "rollDeg": -0.2731,
+        "vfov": 52.891417,
+        "zoom": 1.5426788316991993,
+        "viewSize": [1350,900],
+        "eyeHeight": 4.989929855275154,
+        "eyeY": 11.4818
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "76a6d8580aebd73cf158ee000c1a6d4eb9808cdc1c6889e52d0d9ec9643b447b",
+          "elevation": 6.491870144724846,
+          "absoluteEye": 11.4818
+        },
+        {
+          "version": "after",
+          "sha256": "6284f4ca66e8c230528d32c62e5b1c3e191c310ac306cbdaac1119ddebf49870",
+          "elevation": 6.491870144724846,
+          "absoluteEye": 11.4818
+        }
+      ]
+    }
+  }
+}

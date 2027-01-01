@@ -1,0 +1,52 @@
+{
+  "id": "commons-114574821",
+  "url": "https://commons.wikimedia.org/wiki/File:South_Green_Road,_Cambridge._Gas_lamp.jpg",
+  "page": 114574821,
+  "photographer": "Smb1001",
+  "date": "2022-01-22",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "8505e9ddefb9e313fabb8257f91720d867af4f6910e18250044175ac769404b6",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/4/4d/South_Green_Road%2C_Cambridge._Gas_lamp.jpg",
+  "width": 3024,
+  "height": 4032,
+  "views": {
+    "streets-cf/gc-sg-lamp": {
+      "name": "Newnham · South Green Road, listed lamp",
+      "targets": [
+        "w3997794",
+        "w175266561"
+      ],
+      "cameraBlock": "B715",
+      "fit": "estimated",
+      "note": "Smb1001, January 2022. Fit to the pillar, iron lantern and windows of No. 5. Position estimated from the façade and checked against the other side of the lamp in the 2026 listing.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-786.3086,1168.16313],
+        "view": [-782.3973645244267,1157.881970675555],
+        "heading": 20.82819,
+        "pitch": 0.05176,
+        "rollDeg": -0.27092,
+        "vfov": 44.57887,
+        "zoom": 1.8719196235583857,
+        "viewSize": [900,1200],
+        "eyeHeight": 1.7317169457784276,
+        "eyeY": 6.56678
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f9ed9350b02d2c8f6d59affc8718182f202b62901b92fd88cbb104ab3e8cc811",
+          "elevation": 4.835063054221572,
+          "absoluteEye": 6.56678
+        },
+        {
+          "version": "after",
+          "sha256": "601ab404ce8a573f029d79028233e5a5bb449322acd79a236953cbca99f6c493",
+          "elevation": 4.835063054221572,
+          "absoluteEye": 6.56678
+        }
+      ]
+    }
+  }
+}

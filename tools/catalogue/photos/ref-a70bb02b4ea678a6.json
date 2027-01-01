@@ -1,0 +1,55 @@
+{
+  "id": "ref-a70bb02b4ea678a6",
+  "url": "https://www.rightmove.co.uk/house-prices/details/9ac08218-69ce-4b95-9f30-bbd80d7e42ae",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/d56990a2a/35105163/d56990a2af2220f183e5ea4e3d74b1ef_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "bef14bee18c37262e479ae166ca4b6d4d646289f04e7b8debceb6c49bca2d357",
+  "width": 656,
+  "height": 434,
+  "views": {
+    "streets-cg/malden-2": {
+      "name": "Malden Close · 2 and the full-height stair window",
+      "targets": [
+        "w169994350",
+        "w3752189"
+      ],
+      "context": [
+        "w430553267",
+        "w169994352",
+        "w37566472"
+      ],
+      "cameraBlock": "B415",
+      "fit": "estimated",
+      "note": "The June 2015 advert shows a detached house with a double-height dark-framed window, narrow side panes, garage and red block paving. The survey supports the setback, main ridge and lower garage. The position of the projection behind the walk is estimated. Estimated lens height 1.73 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2980.40313,-880.27584],
+        "view": [2988.430940504268,-872.7555834546711],
+        "heading": 133.13029,
+        "pitch": 0.04215,
+        "rollDeg": 0.23076,
+        "vfov": 57.50642,
+        "zoom": 1.3984666085439228,
+        "viewSize": [1200,794],
+        "eyeHeight": 1.7274004132050171,
+        "eyeY": 8.10152
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "817a7642b1e13b9a4ff15c62992b5a6bc22ad1f3c8674af9838bc6995efb6ec7",
+          "elevation": 6.374119586794984,
+          "absoluteEye": 8.10152
+        },
+        {
+          "version": "after",
+          "sha256": "e62cdc2dd617e7a3589644885659f6412ffef21a5378c1acc6d794715c7923a0",
+          "elevation": 6.374119586794984,
+          "absoluteEye": 8.10152
+        }
+      ]
+    }
+  }
+}

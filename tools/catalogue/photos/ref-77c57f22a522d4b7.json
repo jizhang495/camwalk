@@ -1,0 +1,49 @@
+{
+  "id": "ref-77c57f22a522d4b7",
+  "url": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=116&viewrect=93,228,319,239",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "be761f6b91ee4bf34ce2040497d700318d6e2b28a5339307d457f59d2dc9a99c",
+  "width": 938,
+  "height": 703,
+  "views": {
+    "streets-cg/phf-barn-two": {
+      "name": "Disused Barn 2 from the side of the pens",
+      "targets": [
+        "w155194958"
+      ],
+      "context": [
+        "w155194963"
+      ],
+      "cameraBlock": "B227",
+      "fit": "estimated",
+      "note": "Link only. Undated photograph in the September 2025 report. The survey plan on PDF p.106 identifies the buildings. Estimated eye height on the private farm. The gable truss, missing strips of boarding and rusty metal patch survive. Vertical convergence and camera roll are estimates. Source credit MD Ecology, Eddington Environmental Statement, September 2025, volume 3 part 3, PDF p.116, sheet 29, the broken gable and open side of disused Barn 2.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2776.03511,-2745.80353],
+        "view": [-2765.0812393905094,-2746.8098692422764],
+        "heading": 84.750934,
+        "pitch": 0.0746028,
+        "rollDeg": 2.738738,
+        "vfov": 42.968471,
+        "zoom": 1.949545905404478,
+        "viewSize": [938,703],
+        "eyeHeight": 1.638976258845915,
+        "eyeY": 10.58278
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4532af5cc18c676c0aa58309ace2af489f03f9e6a2552cc35c7e9d1ee14be963",
+          "elevation": 8.943803741154085,
+          "absoluteEye": 10.58278
+        },
+        {
+          "version": "after",
+          "sha256": "f5b3391c3f3a79f1dbb0fd411e55c1b2d426858663c480525048f900c9ea1012",
+          "elevation": 8.943803741154085,
+          "absoluteEye": 10.58278
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "ref-be5a2b4a4f432b29",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2018/P41819694.html",
+  "date": "2018-04-18",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9ee8d519bbdda82e8567d8de0dcce214cf90322b20ff4c55d1faa87ed47d650c",
+  "width": 500,
+  "height": 375,
+  "views": {
+    "streets-cg/psw-turing": {
+      "name": "Swirles Court C from the Pheasant Drive crossing",
+      "targets": [
+        "w501347168"
+      ],
+      "context": [
+        "w501347173"
+      ],
+      "cameraBlock": "G069",
+      "fit": "estimated",
+      "note": "Link only. Approximate standing camera fitted to the mapped corners and roof heights. Long south-west elevation seen from across the junction. Mapped planting by the cycleway crosses the sight line. Check the folded kitchens, entrance bay spacing and higher north end. Source credit © cambridge2000.com, Girton College, Swirles Court Building C, 18 April 2018.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2274.35165,-1631.36224],
+        "view": [-2268.879032539872,-1640.9042763725517],
+        "heading": 29.835444,
+        "pitch": 0.2010395,
+        "vfov": 38.349549,
+        "zoom": 2.206590535169026,
+        "viewSize": [960,720],
+        "eyeHeight": 1.6459206592452524,
+        "eyeY": 13.36592
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a04910e60c3b598b4c9f9ad00cba2635a68957d37991ddf3304d1ff5b31aebc0",
+          "elevation": 11.719999340754747,
+          "absoluteEye": 13.36592
+        },
+        {
+          "version": "after",
+          "sha256": "869dcd52f3a499d797ddbeb2957814ccb0a3736856df8dc6a7d0ca07dd10fc9f",
+          "elevation": 11.719999340754747,
+          "absoluteEye": 13.36592
+        }
+      ]
+    }
+  }
+}

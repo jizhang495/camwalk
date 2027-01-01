@@ -1,0 +1,54 @@
+{
+  "id": "ref-dcee5da6e88f645a",
+  "url": "https://www.sdc.co.uk/wp-content/uploads/2026/07/SDC_334335-Building_F-11-1200x800.jpg",
+  "aliases": [
+    "https://www.sdc.co.uk/projects/building-334-335/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d25d6e89c9fea7aca6b0fb2683439b10ce37035eae6c6d8a85747ea31a458a20",
+  "width": 1200,
+  "height": 800,
+  "views": {
+    "streets-cg/cy-334-street": {
+      "name": "334 Cambridge Science Park, the planted arrival court",
+      "targets": [
+        "w32554635"
+      ],
+      "context": [
+        "w4013837",
+        "w53015744",
+        "w53015727"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "SDC completion gallery, published July 2026 after the May refurbishment. The end gable, three bays along the return and glazed opening guide this oblique estimate. The mapped service lane constrains the planting beds.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1748.379,-3241.176],
+        "view": [1746.7636145457159,-3252.056741235508],
+        "heading": 351.55539,
+        "pitch": 0.111416,
+        "rollDeg": -0.4107,
+        "vfov": 42.689915,
+        "zoom": 1.963538165127167,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.9248015509247764,
+        "eyeY": 7.559
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "877dba7d38abd96c3c579687211fa3357f37d8952e8d5f68842c0348199454b6",
+          "elevation": 5.634198449075224,
+          "absoluteEye": 7.559
+        },
+        {
+          "version": "after",
+          "sha256": "a8a386f672254949f119e053986b54a5117194e46dd7727649b7ca984f63a982",
+          "elevation": 5.634198449075224,
+          "absoluteEye": 7.559
+        }
+      ]
+    }
+  }
+}

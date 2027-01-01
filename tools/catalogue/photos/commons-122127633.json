@@ -1,0 +1,50 @@
+{
+  "id": "commons-122127633",
+  "url": "https://commons.wikimedia.org/wiki/File:23_Magdalene_Street,_Cambridge.jpg",
+  "page": 122127633,
+  "photographer": "Smb1001",
+  "date": "2022-08-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "b519bb216320b6f38cc3d9fa03ee454429fecc71b17da985592bc2655f4db578",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/6/64/23_Magdalene_Street%2C_Cambridge.jpg",
+  "width": 3024,
+  "height": 4032,
+  "views": {
+    "streets-cg/ms-gable": {
+      "name": "What the Fleur · 23 Magdalene Street",
+      "targets": [
+        "w137983081"
+      ],
+      "cameraBlock": "B411-01",
+      "fit": "estimated",
+      "note": "The pink gable, sliding window and white brick riser align the college-side view. The door, bollard spacing and jetty projection are estimates. Source credit Smb1001 · 23 Magdalene Street, Cambridge · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-116.946,-703.348],
+        "view": [-125.45690454574543,-696.379176296303],
+        "heading": 230.689,
+        "pitch": 0.15585,
+        "vfov": 61.247,
+        "zoom": 1.296265358768558,
+        "viewSize": [768,1024],
+        "eyeHeight": 1.4973081223171416,
+        "eyeY": 3.753
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6b63e6df9eb2a669428524c984c9934469c79f9ed0790fb8062f4af46970ff1c",
+          "elevation": 2.2556918776828585,
+          "absoluteEye": 3.753
+        },
+        {
+          "version": "after",
+          "sha256": "f437ed8bf89c3551c1ad723a772b7bcbf6850a41d35d1478eb5807b794052c13",
+          "elevation": 2.2556918776828585,
+          "absoluteEye": 3.753
+        }
+      ]
+    }
+  }
+}

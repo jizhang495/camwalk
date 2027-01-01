@@ -1,0 +1,55 @@
+{
+  "id": "ref-67c0614854fb0ea9",
+  "url": "https://www.rightmove.co.uk/house-prices/details/712e7311-7e30-44dd-9a31-c1263ffda4eb",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/ccd2ff13e/27390749/ccd2ff13e7ea38f562aad991ff8138a6_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f068175fa54d1f693083a4b0973afd2007100682916438cfe5e1013da9d4b28c",
+  "width": 400,
+  "height": 300,
+  "views": {
+    "streets-cg/rawlyn-close-15": {
+      "name": "Rawlyn Close · The last northern pair",
+      "targets": [
+        "w430080118",
+        "w169584621",
+        "w3752186"
+      ],
+      "context": [
+        "w430080031",
+        "w3752179"
+      ],
+      "cameraBlock": "B415",
+      "fit": "estimated",
+      "note": "October 2009 advert with a narrow gate, privet, shallow hood and rear gate beside the house. The December 2019 survey still records the paired ridge. Use the low-resolution view as architectural evidence. The redevelopment east of the property means planting around the end of the street is uncertain. Estimated lens height 1.73 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3021.24608,-826.90053],
+        "view": [3015.5624775049628,-836.3184205641554],
+        "heading": 328.88944,
+        "pitch": 0.02934,
+        "rollDeg": 0.16027,
+        "vfov": 50.03227,
+        "zoom": 1.6443289196289985,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.734728098335566,
+        "eyeY": 8.11842
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d684d8065804e35008281287b62a84ef2f86cff4a2652aa208248775bfba56bb",
+          "elevation": 6.3836919016644345,
+          "absoluteEye": 8.11842
+        },
+        {
+          "version": "after",
+          "sha256": "8e0de34ddc0e65615db695ab2c05da897afd74ea78c4048ecc5559aa92c13ae2",
+          "elevation": 6.3836919016644345,
+          "absoluteEye": 8.11842
+        }
+      ]
+    }
+  }
+}

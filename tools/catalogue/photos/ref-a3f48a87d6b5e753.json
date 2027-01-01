@@ -1,0 +1,53 @@
+{
+  "id": "ref-a3f48a87d6b5e753",
+  "url": "https://thackrayuk.com/wp-content/uploads/CSP_V4_84_LR-1-1440x828.jpg",
+  "aliases": [
+    "https://thackrayuk.com/project/life-sciences/building-315-cambridge-science-park/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0f174fc1622a8dd29f25228939699f5b58135d0170e924e8729507752ab4a45d",
+  "width": 1440,
+  "height": 828,
+  "views": {
+    "streets-cf/cy-315-court": {
+      "name": "315 Cambridge Science Park, refurbished entrance and cycle parking",
+      "targets": [
+        "w32554590"
+      ],
+      "context": [
+        "w53011166",
+        "w53011167"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Thackray UK completion gallery, undated. The pale portal, repainted frames, flat side canopy and paired cycle shelters supersede the red and blue finishes in the earlier Bidwells photograph. The gable ends, stepped roof and paving constrain this oblique view. Height and lens shift are estimates.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1484.718,-3282.603],
+        "view": [1476.8559453003713,-3290.2963800049165],
+        "heading": 314.37874,
+        "pitch": -0.232544,
+        "rollDeg": -0.3451,
+        "vfov": 38.11755,
+        "zoom": 2.2210752409419507,
+        "viewSize": [1280,736],
+        "eyeHeight": 24.240177937549355,
+        "eyeY": 30.3667
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d7a5896e407be9e5fead5875f604d282bbf4e785b17aa2fec8967d7f95bdc88d",
+          "elevation": 6.126522062450649,
+          "absoluteEye": 30.3667
+        },
+        {
+          "version": "after",
+          "sha256": "e67aada7bdcb263bde1e3b61b867b5b5871613a6f247063cad12c241526f4af9",
+          "elevation": 6.126522062450649,
+          "absoluteEye": 30.3667
+        }
+      ]
+    }
+  }
+}

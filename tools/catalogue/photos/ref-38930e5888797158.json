@@ -1,0 +1,53 @@
+{
+  "id": "ref-38930e5888797158",
+  "url": "https://www.sdc.co.uk/wp-content/uploads/2026/07/SDC_334335-Building_F-5-1200x800.jpg",
+  "aliases": [
+    "https://www.sdc.co.uk/projects/building-334-335/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a3a3b0c0f6124375dd5aaeca822e10fd122d890b5ba7bfae98d30b3a308958ca",
+  "width": 1200,
+  "height": 800,
+  "views": {
+    "streets-cg/cy-334-path": {
+      "name": "334 Cambridge Science Park, the walk to the terrace",
+      "targets": [
+        "w32554635"
+      ],
+      "context": [
+        "w1279028431",
+        "w24369011"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "SDC completion gallery, published July 2026 after the May refurbishment. The two solar gables and the bench line set the angle. The new garden walk is on the building side of the existing path. Bench and tree positions are estimates.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1807.9,-3283.336],
+        "view": [1798.7027748870244,-3289.370156960276],
+        "heading": 303.26826,
+        "pitch": 0.058147,
+        "rollDeg": -0.057,
+        "vfov": 50.71799,
+        "zoom": 1.6189761631092792,
+        "viewSize": [1200,800],
+        "eyeHeight": 2.034443157458308,
+        "eyeY": 7.5154
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3b725c1241a270622d19732a96dc400ad302f91802666c6f5bd099b5dbc3666d",
+          "elevation": 5.4809568425416915,
+          "absoluteEye": 7.5154
+        },
+        {
+          "version": "after",
+          "sha256": "a2efd2d97ddbb5a567413ce7504376dc692ac1cb43f549aaed7644205eab0a67",
+          "elevation": 5.4809568425416915,
+          "absoluteEye": 7.5154
+        }
+      ]
+    }
+  }
+}

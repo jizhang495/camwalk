@@ -1,0 +1,53 @@
+{
+  "id": "ref-857016a86d79409c",
+  "url": "https://www.rightmove.co.uk/properties/93522657",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/70babb85a/93522657/70babb85aac5951a164d61e2aede9418_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "189c994670ad91ad8889a2bec033d19f2a9b8ebefcb970fea28968b035e68c4b",
+  "width": 571,
+  "height": 437,
+  "views": {
+    "streets-cg/pling30a": {
+      "name": "Lingholme Close, brick entrance beneath the rendered tower",
+      "targets": [
+        "w126946672"
+      ],
+      "context": [
+        "w430114084",
+        "w4076107",
+        "w126946670"
+      ],
+      "cameraBlock": "B251",
+      "fit": "estimated",
+      "note": "The agency page names the detached three-storey house at 30a. Hedge, edge of the garage lane, brick pier and narrow gap to No. 30 confirm the aspect. Perspective and overhang depth estimated. Publication date only. Source credit Redmayne Arnold and Harris via Rightmove, listing reduced 24 September 2026.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-517.2877,-1930.6082],
+        "view": [-527.6984264968293,-1927.0561901734065],
+        "heading": 251.161,
+        "pitch": 0.02042,
+        "vfov": 48.48,
+        "zoom": 1.7041969618813155,
+        "viewSize": [1152,882],
+        "eyeHeight": 1.653478445172306,
+        "eyeY": 12.4213
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ff6fde49a4a905297fe85a8f72de2532fb5cbfdf8d8e1b50f8eb769239239499",
+          "elevation": 10.767821554827695,
+          "absoluteEye": 12.4213
+        },
+        {
+          "version": "after",
+          "sha256": "5b372b4462c5092be8df7ce24b65f1746503509641c2fbe006a0253779220742",
+          "elevation": 10.767821554827695,
+          "absoluteEye": 12.4213
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "ref-219deedf3d502d7e",
+  "url": "https://www.rightmove.co.uk/house-prices/details/ccd9d47a-6e72-4f38-a5a0-353439e5bc8a",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/4be624635/66502709/4be62463542d96d8e3b96c0f9954c430_max_656x437.jpg"
+  ],
+  "date": "2017-05-19",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "be67357ebaeb0f485f922063dcc07c7560096446654fe46312c9398b0b90f871",
+  "width": 656,
+  "height": 437,
+  "views": {
+    "streets-cg/ger-fallow-41": {
+      "name": "The red entrance and the central drive at 41 Fallowfield",
+      "targets": [
+        "w135975530",
+        "w135975531"
+      ],
+      "context": [
+        "w4008097",
+        "w876585836",
+        "w876585837"
+      ],
+      "cameraBlock": "B248",
+      "fit": "estimated",
+      "note": "The photograph is dated in its original metadata. The roof steps, balcony gables, drive and red door constrain the fit. Trees partly screen the frontage. The survey supports the varying roof heights. The older image does not establish the current treatment of the gates. Source credit Public sale archive for 41 Fallowfield via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2186.1788,-1965.0672],
+        "view": [2181.081522808387,-1955.3194943606272],
+        "heading": 207.606,
+        "pitch": 0.08931,
+        "vfov": 50.8421,
+        "zoom": 1.6144558282794252,
+        "viewSize": [1200,799],
+        "eyeHeight": 1.62,
+        "eyeY": 3.8881923007667076
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "82541030d49fcd040f0fc504d76234592edd6ac35c9bf2f921c5eae10d7f5d7c",
+          "elevation": 2.2681923007667075
+        },
+        {
+          "version": "after",
+          "sha256": "63d134e07975d120ef2fcd76f4dbdfe3d1d2bec9c6f9500c4ba19166870434e1",
+          "elevation": 2.2681923007667075,
+          "absoluteEye": 3.8881923007667076
+        }
+      ]
+    }
+  }
+}

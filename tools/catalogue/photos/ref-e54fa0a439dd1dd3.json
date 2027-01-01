@@ -1,0 +1,52 @@
+{
+  "id": "ref-e54fa0a439dd1dd3",
+  "url": "https://assets-global.website-files.com/6144601a12e4fb3c79b252f7/651447ca17d3b97201eb3126_UKVC_Cambridge.jpg",
+  "aliases": [
+    "https://www.ukveinclinic.com/our-clinics"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a0977b7f70046a3ca8254720c882e2ac033c39c6a1a598ccda4976d49a692204",
+  "width": 467,
+  "height": 533,
+  "views": {
+    "streets-cg/pacz1": {
+      "name": "Cosmex at the Gate House",
+      "targets": [
+        "w150901467"
+      ],
+      "context": [
+        "w32861783"
+      ],
+      "cameraBlock": "B822",
+      "fit": "estimated",
+      "note": "An undated photograph from the former co-occupant. The current operator and CQC retain the Cosmex name at this address. The central gable, diamond panes, entrance canopy and two pots determine the view from the court. The upright framing implies an elevated effective eye of about 2.9 m. The source may have been cropped or corrected for perspective. Source credit UK Vein Clinic.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-429.767,3465.867],
+        "view": [-424.3419880875264,3456.297817916378],
+        "heading": 29.55,
+        "pitch": 0.048782,
+        "rollDeg": -0.206,
+        "vfov": 45.317,
+        "zoom": 1.8380926939625521,
+        "viewSize": [934,1066],
+        "eyeHeight": 2.891333729565144,
+        "eyeY": 14.303
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9ec6a9e9a4b6ec0ad7a2d354271424155cdca570635bf5914cc2bcb9eea5d5c6",
+          "elevation": 11.411666270434857,
+          "absoluteEye": 14.303
+        },
+        {
+          "version": "after",
+          "sha256": "caf07c0e351b951a70f182611317f448aa41b05525c074932067ddb1594be5b4",
+          "elevation": 11.411666270434857,
+          "absoluteEye": 14.303
+        }
+      ]
+    }
+  }
+}

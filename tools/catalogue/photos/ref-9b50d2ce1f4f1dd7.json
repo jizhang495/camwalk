@@ -1,0 +1,89 @@
+{
+  "id": "ref-9b50d2ce1f4f1dd7",
+  "url": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=115&viewrect=93,252,297,223",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7e797008ddbc73283f733e10e54083a544d9c093fa8811ef9ebb58fcef314d3c",
+  "width": 870,
+  "height": 653,
+  "views": {
+    "streets-cg/phf-open": {
+      "name": "Open barn behind the partly enclosed range",
+      "targets": [
+        "w155194951"
+      ],
+      "context": [
+        "w155194950"
+      ],
+      "cameraBlock": "B227",
+      "fit": "estimated",
+      "note": "Link only. Undated photograph in the September 2025 report. The survey plan on PDF p.106 identifies the buildings. Estimated eye height on the private farm. Six steel bays, a pale drainpipe, stored hay, the low stable roof behind and a field gate. The foreground gate is cropped. Source credit MD Ecology, Eddington Environmental Statement, September 2025, volume 3 part 3, PDF p.115, sheet 27, the steel posts, open hay barn and roof behind.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2782.71662,-2956.6563],
+        "view": [-2782.685269653019,-2945.6563446748296],
+        "heading": 179.836705,
+        "pitch": 0.247838,
+        "rollDeg": 3.870793,
+        "vfov": 64.355522,
+        "zoom": 1.2195440922159604,
+        "viewSize": [870,653],
+        "eyeHeight": 1.6714075564742128,
+        "eyeY": 11.40594
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "574ede40f4044c88cb56f37e4cf205c937df381c0382dc0320191c2216c87336",
+          "elevation": 9.734532443525787,
+          "absoluteEye": 11.40594
+        },
+        {
+          "version": "after",
+          "sha256": "d43419ac7ae74c17ffc25f356c05dfa0aa5fd8335612f778095afcebaffb7ed5",
+          "elevation": 9.734532443525787,
+          "absoluteEye": 11.40594
+        }
+      ]
+    },
+    "streets-cg/phf-open-4x": {
+      "name": "Open barn, 4×",
+      "targets": [
+        "w155194951"
+      ],
+      "role": "support",
+      "context": [
+        "w155194950"
+      ],
+      "cameraBlock": "B227",
+      "status": "Zoom control",
+      "note": "Link only. Same-centre inspection at 4×. Check the slender column, underside of the roof, stored bales and short stretch of the dark shed behind. Source credit MD Ecology, Eddington Environmental Statement, September 2025, volume 3 part 3, PDF p.115, sheet 27, the steel posts, open hay barn and roof behind.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2782.71662,-2956.6563],
+        "view": [-2782.685269653019,-2945.6563446748296],
+        "heading": 179.836705,
+        "pitch": 0.247838,
+        "rollDeg": 3.870793,
+        "vfov": 17.87852,
+        "zoom": 4.878176447992887,
+        "viewSize": [870,653],
+        "eyeHeight": 1.6714075564742128,
+        "eyeY": 11.40594
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "42fa93c798aee016c3cb7a560d1374505a3be5b476e47a983ba8a2eaed052d5d",
+          "elevation": 9.734532443525787,
+          "absoluteEye": 11.40594
+        },
+        {
+          "version": "after",
+          "sha256": "0d14ab59c7a2662eb47d17df19b9e83812e5064048f5ef525a43c3ca72ef1d6b",
+          "elevation": 9.734532443525787,
+          "absoluteEye": 11.40594
+        }
+      ]
+    }
+  }
+}

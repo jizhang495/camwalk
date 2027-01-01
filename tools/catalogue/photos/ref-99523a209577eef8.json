@@ -1,0 +1,53 @@
+{
+  "id": "ref-99523a209577eef8",
+  "url": "https://coel.co.uk/wp-content/uploads/2025/02/316-Cambridge-Science-Park-Build-Maintain-1350x900.jpg",
+  "aliases": [
+    "https://coel.co.uk/projects/316-cambridge-science-park-cambridge/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "8c8ded6fbbac32c67e9f7f32af0d2fc5996ff1a23adb934e3a8c525b365643d7",
+  "width": 1350,
+  "height": 900,
+  "views": {
+    "streets-cf/cy-316-door": {
+      "name": "316 Cambridge Science Park, the curved reception glazing",
+      "targets": [
+        "w32554546"
+      ],
+      "context": [
+        "w48872631",
+        "w237378904"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "COEL completion gallery, February 2025 upload. The curved entrance, opener panels, lower hoods and rainwater pipes guide the view. The camera is near the verge, with height and lens shift estimated.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1553.282,-3296.081],
+        "view": [1543.1605244726422,-3300.3886366082925],
+        "heading": 293.0543,
+        "pitch": 0.0641,
+        "rollDeg": -0.5322,
+        "vfov": 25.003182,
+        "zoom": 3.460733591055982,
+        "viewSize": [1350,900],
+        "eyeHeight": 1.3865019755661478,
+        "eyeY": 7.683
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9a3b2e8844b9b8292023b776dca350d022b61b0d19969db650610431342b2e51",
+          "elevation": 6.296498024433852,
+          "absoluteEye": 7.683
+        },
+        {
+          "version": "after",
+          "sha256": "4ae895fe4e9926e1165aa298fbdfb049820ad6d85f9b6db012fb48927da395ea",
+          "elevation": 6.296498024433852,
+          "absoluteEye": 7.683
+        }
+      ]
+    }
+  }
+}

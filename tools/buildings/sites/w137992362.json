@@ -41,5 +41,10 @@
     "materials": "customised",
     "priority": "destination"
   },
-  "lastVerified": "2027-01-01"
+  "lastVerified": "2027-01-01",
+  "photoViews": [
+    "commons-170008359#streets-cf/ms-bridge",
+    "commons-199924975#streets-cg/ms-oriel",
+    "ref-ce8d685ede8fb43d#streets-cf/ms-deli"
+  ]
 }

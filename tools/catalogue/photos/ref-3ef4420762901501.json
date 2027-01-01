@@ -1,0 +1,55 @@
+{
+  "id": "ref-3ef4420762901501",
+  "url": "https://www.rightmove.co.uk/house-prices/details/d8a165ce-aa10-4c0c-9094-2f4d62bef2a9",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/7cfbddc47/30360598/7cfbddc4703479dab431e4bbfee23c22_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4a55fba434bb0c33cf74e5df1e8b750415911f73131472669be83b5c226c3705",
+  "width": 653,
+  "height": 437,
+  "views": {
+    "streets-cf/plex18": {
+      "name": "Lexington Close, end wall by the white rail",
+      "targets": [
+        "w162923933",
+        "w430114043"
+      ],
+      "context": [
+        "w4076112",
+        "w430114045",
+        "w89902875",
+        "w89902880"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "The rail, white gravel and public cut-through at the right are clear. The satellite dish and arrangement of the bins are uncertain today. The archive has no firm capture date. Source credit Rightmove, 18 Lexington Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-452.1492,-2148.0527],
+        "view": [-462.87670991630205,-2150.4859141286047],
+        "heading": 282.7796,
+        "pitch": 0.0324,
+        "vfov": 51.4581,
+        "zoom": 1.5923211458087743,
+        "viewSize": [1152,771],
+        "eyeHeight": 1.683861780321596,
+        "eyeY": 10.3326
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2c42dbc88a6c6e12b65def42eb5df11d1a987a80569a40679448d30960a0302d",
+          "elevation": 8.648738219678403,
+          "absoluteEye": 10.3326
+        },
+        {
+          "version": "after",
+          "sha256": "b4cbb88f7540dd0f0121c518ab5175a7a7a6c254265df7aaa2ded88bb6bc7021",
+          "elevation": 8.648738219678403,
+          "absoluteEye": 10.3326
+        }
+      ]
+    }
+  }
+}

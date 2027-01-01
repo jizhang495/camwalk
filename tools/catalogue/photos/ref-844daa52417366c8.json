@@ -1,0 +1,49 @@
+{
+  "id": "ref-844daa52417366c8",
+  "url": "https://www.rightmove.co.uk/house-prices/details/dd3e6229-cd4e-44d7-b1cb-7cfeb36961d0",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/705361cec/80183689/705361cecc5a9e9ce6bc15226158f919.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7e89e3f91599cb130df1efd57ae77710f768e4e6f91758993afa76cb06b4ede8",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-cg/oex12": {
+      "name": "Foxglove Way · rear return and garden beds",
+      "targets": [
+        "w262289381",
+        "w262206615"
+      ],
+      "cameraBlock": "B018",
+      "fit": "estimated",
+      "note": "Link only. The end gable, board gate, two projecting additions and angled wing place the rear corner. Garden planting obscures the lower part of No. 14 and the heights of the extensions are estimated. The camera is in a private garden. A comparison from this position grants no new access. Source credit 12 Foxglove Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [13.941804,-3333.853105],
+        "view": [3.087233908274994,-3335.635886008377],
+        "heading": 279.327125,
+        "pitch": -0.042035,
+        "vfov": 81.922236,
+        "zoom": 0.8839194899264606,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.7190007035926573,
+        "eyeY": 8.775432
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9e3486cd6e5a9fc1e3550c9af0ca53ee5f4cdb5f12d50a23afa89632f19cac12",
+          "elevation": 7.056431296407343,
+          "absoluteEye": 8.775432
+        },
+        {
+          "version": "after",
+          "sha256": "4dc182001f47d84199f0c3f2cfe06e97414b1a9f9d6c368e7603d58a06959905",
+          "elevation": 7.056431296407343,
+          "absoluteEye": 8.775432
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "ref-4f4621881fb52f46",
+  "url": "https://www.rightmove.co.uk/house-prices/details/b74a7e02-bea8-4447-b8ac-412bc7238edb",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/6f38e6fa6/161832803/6f38e6fa648d78205ab68366f27cf1d6.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "aeeeab284c17a80e1be7290503725d7f79357787dada3aa80cbabe993b51d942",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-cf/ofc40": {
+      "name": "Chariot Way · diagonal gable on the bend",
+      "targets": [
+        "w262206603",
+        "w262206605"
+      ],
+      "cameraBlock": "B044",
+      "fit": "estimated",
+      "note": "Link only. The gable tip, corner returns and two porch hoods locate this view across the junction. The second balcony stack on the adjoining block is partly cropped on the right. The wide lens and rising roofline leave small edge discrepancies. Source credit Tucker Gardner, 40 Chariot Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-66.512482,-3248.085026],
+        "view": [-57.25121248329161,-3254.0204187367017],
+        "heading": 57.344869,
+        "pitch": 0.197991,
+        "vfov": 52.211421,
+        "zoom": 1.5659142025575195,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.6000004577636702,
+        "eyeY": 8.95
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e0633edbce2b0dfa795cd3919c9e921b756d98c9fd6ee9026bbe15d4b1608499",
+          "elevation": 7.349999542236329,
+          "absoluteEye": 8.95
+        },
+        {
+          "version": "after",
+          "sha256": "43a71714aa2b1266fdda647c386c963833bb28e0dcfa8a8ae8ba1b780e10afd6",
+          "elevation": 7.349999542236329,
+          "absoluteEye": 8.95
+        }
+      ]
+    }
+  }
+}

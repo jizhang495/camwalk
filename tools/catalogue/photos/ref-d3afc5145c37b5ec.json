@@ -1,0 +1,50 @@
+{
+  "id": "ref-d3afc5145c37b5ec",
+  "url": "https://www.princebuild.co.uk/wp-content/uploads/2026/07/WhatsApp-Image-2026-01-23-at-12.34.294-1-768x1024.jpeg",
+  "aliases": [
+    "https://www.princebuild.co.uk/case-study/cambridge-science-park-full-refurbishment/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "44759f1bc679867447f4d00ef449b6d0fa978ae82affa224d9a46a452ef91667",
+  "width": 768,
+  "height": 1024,
+  "views": {
+    "streets-cg/cy-332-entry": {
+      "name": "332 Cambridge Science Park, the glazed lobby from the gallery",
+      "targets": [
+        "w32554638"
+      ],
+      "role": "support",
+      "cameraBlock": "B005",
+      "status": "Supplementary view",
+      "note": "Princebuild, refurbishment completed December 2025. The photograph was uploaded in July 2026. The trusses, rail returns and door openings constrain the private lobby check. The stair depth and distortion of the wide lens are estimated.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1678.393,-3323.739],
+        "view": [1674.8602620498111,-3313.321718081222],
+        "heading": 198.73297,
+        "pitch": -0.118068,
+        "rollDeg": -0.9309,
+        "vfov": 99.480509,
+        "zoom": 0.6498143291533087,
+        "viewSize": [768,1024],
+        "eyeHeight": 5.842472321611642,
+        "eyeY": 11.9892
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "00360605979a26b73ceb40a2ff5e054b67b0d08dd085e481f698167171a450e6",
+          "elevation": 6.146727678388358,
+          "absoluteEye": 11.9892
+        },
+        {
+          "version": "after",
+          "sha256": "593b15c0d25a47e481f0294ffa24b2c1388da4deccd8aadb53dbe81550c11811",
+          "elevation": 6.146727678388358,
+          "absoluteEye": 11.9892
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "id": "ref-8bdcac3dced4ddf3",
+  "url": "https://www.onthemarket.com/details/18426324/",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "59703e4879ac37938d4e502f9b4d858c23aafc62c46e858f66e082a15624190d",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-cf/psr-porch": {
+      "name": "Spens Avenue, house by the trees at the bend",
+      "targets": [
+        "w176193814"
+      ],
+      "context": [
+        "w192964748"
+      ],
+      "cameraBlock": "B617-07",
+      "fit": "estimated",
+      "note": "The agency location, porch projection and neighbouring black boarded house match this plot. Fit to the upper casements, lobby walls and eaves. Some residual convergence compared with the corrected verticals in the photograph. Private path. Source credit Hockeys, Cambridge, via OnTheMarket, Spens Avenue.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1222.52,516.519],
+        "view": [-1218.2351227519912,526.6501315739899],
+        "heading": 157.074475,
+        "pitch": 0.113589,
+        "vfov": 67.982866,
+        "zoom": 1.1379760369944847,
+        "viewSize": [1280,852],
+        "eyeHeight": 1.6599877166483372,
+        "eyeY": 7.452366
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3b807c9d18a46126420df7298d4d4095e5761393ec3dd3872402b37a549ae47a",
+          "elevation": 5.792378283351662,
+          "absoluteEye": 7.452366
+        },
+        {
+          "version": "after",
+          "sha256": "1686984056b57f5fc16aabc22e0f2f5ff2aaa9f283be6c5c729c991f30921467",
+          "elevation": 5.792378283351662,
+          "absoluteEye": 7.452366
+        }
+      ]
+    },
+    "streets-cf/psr-porch-4x": {
+      "name": "Spens Avenue, house by the trees at the bend at 4×",
+      "targets": [
+        "w176193814"
+      ],
+      "role": "support",
+      "context": [
+        "w192964748"
+      ],
+      "cameraBlock": "B617-07",
+      "status": "Zoom control",
+      "note": "Same viewpoint, 4×. Check the tiled lobby, white entry door and WC window. Source credit Hockeys, Cambridge, via OnTheMarket, Spens Avenue.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1222.52,516.519],
+        "view": [-1218.2351227519912,526.6501315739899],
+        "heading": 157.074475,
+        "pitch": 0.113589,
+        "vfov": 19.137096,
+        "zoom": 4.551904148077028,
+        "viewSize": [1280,852],
+        "eyeHeight": 1.6599877166483372,
+        "eyeY": 7.452366
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e1e69353ef7628cc95a2dad82b1c6f6806033263d290baa4ba24d4f51b5701ff",
+          "elevation": 5.792378283351662,
+          "absoluteEye": 7.452366
+        },
+        {
+          "version": "after",
+          "sha256": "80c377c83ec3415832bd2ffcd3d62a3c7648d9b4c3773c96238618a1f35a4c2d",
+          "elevation": 5.792378283351662,
+          "absoluteEye": 7.452366
+        }
+      ]
+    }
+  }
+}

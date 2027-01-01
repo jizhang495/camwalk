@@ -176,7 +176,7 @@
     "type": "Feature",
     "id": "B227",
     "properties": {
-      "photoViews": ["ref-4404d87764912944#streets-bm-current/pyf-return","ref-510489fb041f8ad7#streets-bm-current/pyf-gable","ref-510489fb041f8ad7#streets-bm-current/pyf-gable-4x","ref-7006a0d4afc07440#streets-bm-current/pyf-store","ref-7006a0d4afc07440#streets-bm-current/pyf-store-4x","ref-d77a76cce3431e0e#streets-bo/pyf-hall","ref-d77a76cce3431e0e#streets-bo/pyf-hall-4x"],
+      "photoViews": ["ref-28a50030d12b36bb#streets-cf/phf-render","ref-4404d87764912944#streets-bm-current/pyf-return","ref-510489fb041f8ad7#streets-bm-current/pyf-gable","ref-510489fb041f8ad7#streets-bm-current/pyf-gable-4x","ref-6c83d38b370e5400#streets-cf/phf-yard","ref-6d0aca0254dda873#streets-cf/phf-sheds","ref-7006a0d4afc07440#streets-bm-current/pyf-store","ref-7006a0d4afc07440#streets-bm-current/pyf-store-4x","ref-77c57f22a522d4b7#streets-cg/phf-barn-two","ref-78fa810e365dbc98#streets-cf/phf-brick","ref-78fa810e365dbc98#streets-cf/phf-brick-4x","ref-9b50d2ce1f4f1dd7#streets-cg/phf-open","ref-9b50d2ce1f4f1dd7#streets-cg/phf-open-4x","ref-d77a76cce3431e0e#streets-bo/pyf-hall","ref-d77a76cce3431e0e#streets-bo/pyf-hall-4x","ref-db555a8a104d4914#streets-cg/phf-pens","ref-ec7eba5a2819e753#streets-cf/phf-row","ref-f260c5cb7ce70a1a#streets-cg/phf-barn-one"],
       "name": "North West Cambridge research station",
       "category": "university",
       "description": "Research buildings, stables, animal pens and stores near Huntingdon Road.",
@@ -733,7 +733,7 @@
     "type": "Feature",
     "id": "B299",
     "properties": {
-      "photoViews": ["commons-138836883#finishes/ni-eddington","commons-138836883#finishes/ni-link","commons-138836883#finishes/ni-seat","commons-138836883#finishes/ni-seat-4x","commons-138836883#finishes/ni-slot-end","commons-138836883#finishes/ni-slots","commons-138836883#photo-first/p086","commons-166072494#photo-first/p095","commons-166072494#regional-second/p095","commons-166072494#regional-second/p095-1x","commons-166072494#regional-second/p095-4x","commons-166072494#regional-second/p095-pass","commons-166072494#regional-second/p095-reverse","commons-172624057#courts/ct08-paving","ref-045ec94a20661998#streets-cb/peds-cycles","ref-16afb3ba6498bfb5#streets-ce/pry-recess","ref-1a7d808d279bd5c8#streets-cb/peds-pizzica","ref-1a7d808d279bd5c8#streets-cb/peds-pizzica-4x","ref-34370d83d16abb6e#streets-cb/peds-west","ref-758866b82322ad20#streets-cc/pem-dulcedo","ref-758866b82322ad20#streets-cc/pem-dulcedo-4x","ref-8bff8c4850b5fb68#streets-ce/pry-ridgeway","ref-960125804d8962c3#streets-cb/peds-east","ref-a92e5b31ba055157#streets-ce/pry-approach","ref-d612de954d2aea14#streets-cc/pem-wileman","ref-d612de954d2aea14#streets-cc/pem-wileman-4x","ref-e40663dcbc814263#streets-ce/pry-oak","ref-e40663dcbc814263#streets-ce/pry-oak-4x","ref-f48e171579c705bb#streets-cb/peds-produce"],
+      "photoViews": ["commons-138836883#finishes/ni-eddington","commons-138836883#finishes/ni-link","commons-138836883#finishes/ni-seat","commons-138836883#finishes/ni-seat-4x","commons-138836883#finishes/ni-slot-end","commons-138836883#finishes/ni-slots","commons-138836883#photo-first/p086","commons-166072494#photo-first/p095","commons-166072494#regional-second/p095","commons-166072494#regional-second/p095-1x","commons-166072494#regional-second/p095-4x","commons-166072494#regional-second/p095-pass","commons-166072494#regional-second/p095-reverse","commons-172624057#courts/ct08-paving","ref-045ec94a20661998#streets-cb/peds-cycles","ref-16afb3ba6498bfb5#streets-ce/pry-recess","ref-1a7d808d279bd5c8#streets-cb/peds-pizzica","ref-1a7d808d279bd5c8#streets-cb/peds-pizzica-4x","ref-34370d83d16abb6e#streets-cb/peds-west","ref-758866b82322ad20#streets-cc/pem-dulcedo","ref-758866b82322ad20#streets-cc/pem-dulcedo-4x","ref-8bff8c4850b5fb68#streets-ce/pry-ridgeway","ref-960125804d8962c3#streets-cb/peds-east","ref-a92e5b31ba055157#streets-ce/pry-approach","ref-d612de954d2aea14#streets-cc/pem-wileman","ref-d612de954d2aea14#streets-cc/pem-wileman-4x","ref-dfd2beb94c4c798b#streets-cg/psw-lodge","ref-dfd2beb94c4c798b#streets-cg/psw-lodge-4x","ref-e40663dcbc814263#streets-ce/pry-oak","ref-e40663dcbc814263#streets-ce/pry-oak-4x","ref-e6fa3a1cb2ae40d5#streets-cg/psw-charcoal","ref-f48e171579c705bb#streets-cb/peds-produce"],
       "name": "Eddington Avenue flats",
       "category": "residential",
       "description": "Apartment blocks around Eddington Avenue and Burkitt Lane, with their service buildings.",
@@ -763,6 +763,7 @@
     "type": "Feature",
     "id": "B299-U1",
     "properties": {
+      "photoViews": ["ref-937e8c734b3f6b7b#streets-cg/psw-corner","ref-be5a2b4a4f432b29#streets-cg/psw-turing","ref-dfd2beb94c4c798b#streets-cg/psw-lodge","ref-dfd2beb94c4c798b#streets-cg/psw-lodge-4x","ref-e6fa3a1cb2ae40d5#streets-cg/psw-charcoal","ref-e9e02538ba861eff#streets-cg/psw-garden"],
       "name": "Swirles Court",
       "category": "residential",
       "description": "Four residential buildings provide student accommodation at Eddington.",
@@ -1942,7 +1943,7 @@
     "type": "Feature",
     "id": "G069",
     "properties": {
-      "photoViews": ["commons-166814756#cambridgewalks/jx10","commons-166814756#cambridgewalks/jx10-4x"],
+      "photoViews": ["commons-166814756#cambridgewalks/jx10","commons-166814756#cambridgewalks/jx10-4x","ref-937e8c734b3f6b7b#streets-cg/psw-corner","ref-be5a2b4a4f432b29#streets-cg/psw-turing"],
       "name": "North West Cambridge proposed development · Appleton Way",
       "category": "residential",
       "group": "North West Cambridge proposed development",

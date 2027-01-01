@@ -1,0 +1,54 @@
+{
+  "id": "commons-170008359",
+  "url": "https://www.geograph.org.uk/photo/7906682",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Magdalene_Bridge_-_geograph.org.uk_-_7906682.jpg"
+  ],
+  "page": 170008359,
+  "photographer": "N Chadwick",
+  "date": "2023-07-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "241fc5b4279b73f5868e2a6641d0b572de55efb8f8f14fcdeacc1039aca078cf",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/0/00/Magdalene_Bridge_-_geograph.org.uk_-_7906682.jpg",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-cf/ms-bridge": {
+      "name": "Frédéric’s and the Pickerel · from Magdalene Bridge",
+      "targets": [
+        "w137992362",
+        "w137992313"
+      ],
+      "cameraBlock": "B436",
+      "fit": "estimated",
+      "note": "Fit the pink corner, three sashes and adjoining inn from the eastern approach. The bridge level and mapped junction of the rear range are estimates. The end wall in the map is shorter than photographed, and passing traffic obscures the ground floor. Source credit N Chadwick · Geograph 7906682 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-52.186,-643.11],
+        "view": [-62.91149328142316,-645.5520880144144],
+        "heading": 282.827,
+        "pitch": -0.0518,
+        "vfov": 37.576,
+        "zoom": 2.2555566003611385,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.6201213245390282,
+        "eyeY": 3.956
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4bb7c8666005c8504e32826fb60fdd38fa3ba87c4c81e32c1ad535652642036d",
+          "elevation": 2.3358786754609717,
+          "absoluteEye": 3.956
+        },
+        {
+          "version": "after",
+          "sha256": "9d6c92f22edd787ca0153ebf34e5be17b6872f76e2c02639a969b42612fe3c13",
+          "elevation": 2.3358786754609717,
+          "absoluteEye": 3.956
+        }
+      ]
+    }
+  }
+}

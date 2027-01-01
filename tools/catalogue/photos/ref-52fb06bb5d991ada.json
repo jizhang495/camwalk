@@ -1,0 +1,54 @@
+{
+  "id": "ref-52fb06bb5d991ada",
+  "url": "https://www.rightmove.co.uk/house-prices/details/7a635d03-2df9-4926-adf1-99adf724e297",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/94a597976/172779875/94a597976c3d2e753494246a034cb7c4_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2bd5354eae1da37a9ad42a318654245ede9b3da94a03e9ca62bfc657c18372f3",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-cg/pling37": {
+      "name": "Lingholme Close, boarded store and white entrance at the end of the row",
+      "targets": [
+        "w885693270",
+        "w885693266"
+      ],
+      "context": [
+        "w885693265",
+        "w4076107",
+        "w1443079206"
+      ],
+      "cameraBlock": "B251",
+      "fit": "estimated",
+      "note": "The numbered archive references Rightmove property 172779875, which was marked reduced on 20 April 2026. This ties the dark boarded store and metal canopy to the end beside the green. Hedge depths estimated. Source credit Rightmove, 37 Lingholme Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-502.5842,-1918.1827],
+        "view": [-495.88104837690804,-1926.9043832273271],
+        "heading": 37.5445,
+        "pitch": -0.02052,
+        "vfov": 48.041,
+        "zoom": 1.721786435113654,
+        "viewSize": [1152,769],
+        "eyeHeight": 1.4031667516887225,
+        "eyeY": 12.4053
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b5b77e2a5cc1ffa132a299c588afae40d49321baf594c6df9f732de0752ea1f6",
+          "elevation": 11.002133248311278,
+          "absoluteEye": 12.4053
+        },
+        {
+          "version": "after",
+          "sha256": "e11232541ee211136ebff86f069ee37bebd7044a9910483d8bc45bc1c41512e0",
+          "elevation": 11.002133248311278,
+          "absoluteEye": 12.4053
+        }
+      ]
+    }
+  }
+}

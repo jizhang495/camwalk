@@ -1,0 +1,51 @@
+{
+  "id": "ref-4ce2b50ee468226f",
+  "url": "https://www.onthemarket.com/details/15397962/",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "76d693c7e8070563c65242d72aa51be14ff1b56ada62beb849a87b1ff8402dc4",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ce-next/fdgrey": {
+      "name": "The two rendered cottages beside the bungalow",
+      "targets": [
+        "w800526299",
+        "w800526300",
+        "w211724200"
+      ],
+      "context": [
+        "w3702285",
+        "w309196003"
+      ],
+      "cameraBlock": "B175",
+      "fit": "estimated",
+      "note": "First exterior photo. Fit the two contrasting window designs, side passage and hipped red roof to the left. A small plaque sits beside the grey door. Source credit Haart, Cambridge · Church Street, Fen Ditton, sales particulars.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3544.8905,-2084.0643],
+        "view": [3553.2414847818295,-2076.904617522847],
+        "heading": 130.608,
+        "pitch": -0.00309,
+        "vfov": 64.39645,
+        "zoom": 1.2185782976645794,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.4470289861410883,
+        "eyeY": 8.7534
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3a7f6169780f9545dd08f45ee2cb650c4a486035bed67796f90c60d2207f3971",
+          "elevation": 7.306371013858911,
+          "absoluteEye": 8.7534
+        },
+        {
+          "version": "after",
+          "sha256": "f1cbae359763a292dbc7c546a2a4717c3193127b8cd10ff9985c88bcd91aa4fc",
+          "elevation": 7.306371013858911,
+          "absoluteEye": 8.7534
+        }
+      ]
+    }
+  }
+}

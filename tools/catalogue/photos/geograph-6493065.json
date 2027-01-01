@@ -1,0 +1,57 @@
+{
+  "id": "geograph-6493065",
+  "url": "https://commons.wikimedia.org/wiki/File:Silver_Street,_Darwin_College_-_geograph.org.uk_-_6493065.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6493065"
+  ],
+  "photographer": "John Sutton",
+  "date": "2020-05-31",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "199ab532bb80b5a73749c8e7f6cc65810b721848128cc8047b5569f5b252d123",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Silver_Street%2C_Darwin_College_-_geograph.org.uk_-_6493065.jpg",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-cf/newnham-hermitage-silver": {
+      "name": "The Hermitage · west along Silver Street",
+      "targets": [
+        "w27090727"
+      ],
+      "context": [
+        "w138164880",
+        "w143469258"
+      ],
+      "cameraBlock": "B583",
+      "fit": "estimated",
+      "note": "John Sutton, 31 May 2020. Check the two upper silhouettes, hipped roof and boarded oriel beyond the earlier gatehouse. The Grange is closest to the viewer.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-232.173821,319.152771],
+        "view": [-238.3194595895062,328.2758804659207],
+        "heading": 213.965556,
+        "pitch": 0.192645,
+        "rollDeg": -1.091665,
+        "vfov": 45.955574,
+        "zoom": 1.8096594200869658,
+        "viewSize": [1152,767],
+        "eyeHeight": 1.4742459878159524,
+        "eyeY": 3.019457
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a366cf7d9158e1074f7dfd2c3b9c637db047f503a394678f68c4b3234db09b4d",
+          "elevation": 1.5452110121840477,
+          "absoluteEye": 3.019457
+        },
+        {
+          "version": "after",
+          "sha256": "a45d77f9bbd91035e16a638173b471d2e0dfbc7be5a07306a0be8d0436f334f7",
+          "elevation": 1.5452110121840477,
+          "absoluteEye": 3.019457
+        }
+      ]
+    }
+  }
+}

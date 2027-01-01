@@ -1,0 +1,101 @@
+{
+  "id": "ref-c23ae190841dfd33",
+  "url": "https://www.onthemarket.com/details/15996437/#/photos/20",
+  "aliases": [
+    "https://media.onthemarket.com/properties/15996437/1514666480/image-19-1024x1024.webp"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "500d581abf1e7c8d56f5268e99fdf948dee0ee1adea8bbc1552ea0670fbe4b0d",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-cf/anchorwalls": {
+      "name": "Three pairs across the garden wall on Anchor Road",
+      "targets": [
+        "w1165312197",
+        "w1165312206",
+        "w1165312207",
+        "w1165312210",
+        "w1165312211",
+        "w1165312209",
+        "w864011509"
+      ],
+      "context": [
+        "w864011510"
+      ],
+      "cameraBlock": "B845",
+      "fit": "estimated",
+      "note": "From the haart gallery, photo 20. The reverse from the garden at 12 Deacon Drive locates the lamp between two long garden walls, two buff parapets and the return of No. 1. Fit based on the roof corners, upper openings and near wall junctions. The vertical correction and the exact garden dimensions are estimated. Private survey viewpoint only. The camera is inside the garden at No. 12. Its two boundary walls, shed and paving are visible. The house itself is behind the camera. Source credit haart Cambridge · Deacon Drive, Trumpington.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-759.73696,4262.53597],
+        "view": [-748.7404930763356,4262.257195545008],
+        "heading": 88.54779,
+        "pitch": -0.07363,
+        "rollDeg": 0,
+        "vfov": 76.2944,
+        "zoom": 0.9769498541957007,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.5165100210785845,
+        "eyeY": 13.83858
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "48a58e86a17014c23712f6ae5ef273a971ef81589d2e6d8f3edad5f7c35b53e9",
+          "elevation": 12.322069978921416,
+          "absoluteEye": 13.83858
+        },
+        {
+          "version": "after",
+          "sha256": "907f533f6781f0db72c2a29b2a9d504f7d9d12d0b8da84c9f57a1fd83740a748",
+          "elevation": 12.322069978921416,
+          "absoluteEye": 13.83858
+        }
+      ]
+    },
+    "streets-cf/anchorwalls-4x": {
+      "name": "Rear casements and end wall on Anchor Road",
+      "targets": [
+        "w1165312206",
+        "w1165312207",
+        "w864011509"
+      ],
+      "role": "support",
+      "context": [
+        "w1165312197",
+        "w1165312209"
+      ],
+      "cameraBlock": "B845",
+      "status": "Zoom control",
+      "note": "Detail from the same position as anchorwalls. Check the narrow vent openings, the four window columns on the nearer pair and the lamp post. The outermost edge of the game view extends slightly beyond the photographed area. Source credit haart Cambridge · Deacon Drive, Trumpington.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-759.73696,4262.53597],
+        "view": [-750.6830912075733,4256.2887738377585],
+        "heading": 55.39421,
+        "pitch": 0.20116,
+        "rollDeg": 0,
+        "vfov": 22.21828,
+        "zoom": 3.9077985208042927,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.5165100210785845,
+        "eyeY": 13.83858
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "11f7f41ae76c1effab91efb38eb489601362f5ae0fb68f48c6160a65b1e5185a",
+          "elevation": 12.322069978921416,
+          "absoluteEye": 13.83858
+        },
+        {
+          "version": "after",
+          "sha256": "2bb545e7bc46e698cc1775820b66c71a7e022aea41fcd5e8d49b043b3f2ecee0",
+          "elevation": 12.322069978921416,
+          "absoluteEye": 13.83858
+        }
+      ]
+    }
+  }
+}

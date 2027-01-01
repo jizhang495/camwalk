@@ -1,0 +1,51 @@
+{
+  "id": "ref-5bb046a7a7bf2d10",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/sectionimages/bb2b204a-3bfe-af47-9eef-3d84c00c0efd",
+  "aliases": [
+    "https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/department-of-chemical-engineering-and-biotechnology-building"
+  ],
+  "photographer": "AccessAble",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7a91690dad4827c2f85ffdee2aa71fba9d5918e99b6670739aa45ad5e09264f8",
+  "width": 1200,
+  "height": 900,
+  "views": {
+    "streets-cf/cebbooth": {
+      "name": "CEB level 2 reception window",
+      "targets": [
+        "w429862379"
+      ],
+      "role": "support",
+      "cameraBlock": "B449",
+      "status": "Supplementary view",
+      "note": "AccessAble survey. Photographer and licence unstated. No capture date in this image. Fitted view of a closed interior. Fit the window jambs, timber shelf at 75 cm and visitor table by the glazed rail. The split window, first aid facilities, shelving and floor directory are visible. Exact room position and depth are uncertain. Source credit AccessAble · survey photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2172.88606442,-589.73927974],
+        "view": [-2162.304806647135,-586.7331220687876],
+        "heading": 105.85996016,
+        "pitch": -0.07475526,
+        "rollDeg": -0.48762887,
+        "vfov": 49.65677759,
+        "zoom": 1.6584891409241225,
+        "viewSize": [1200,900],
+        "eyeHeight": 3.1733370671919072,
+        "eyeY": 14.75480298
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ecd98b25782073aa84d7d45b6c9c5388eba1f8c0e2d88ea742ca19f6f90def86",
+          "elevation": 11.581465912808092,
+          "absoluteEye": 14.75480298
+        },
+        {
+          "version": "after",
+          "sha256": "80987a138bbf2727bf09f09403b0381ad6a0eef7cb6b6dda740c9769d337eb0b",
+          "elevation": 11.581465912808092,
+          "absoluteEye": 14.75480298
+        }
+      ]
+    }
+  }
+}

@@ -36,5 +36,12 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-0921635d1cdabd7c#streets-cf/highfieldred",
+    "ref-0921635d1cdabd7c#streets-cf/highfieldred-4x",
+    "ref-576dcdbbc13c7b17#streets-cf/highfieldroses",
+    "ref-576dcdbbc13c7b17#streets-cf/highfieldroses-4x",
+    "ref-9283f419c4834e42#streets-cf/highfieldlamp"
+  ]
 }

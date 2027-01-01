@@ -1,0 +1,49 @@
+{
+  "id": "ref-40fb02ac71b94aed",
+  "url": "https://www.rightmove.co.uk/house-prices/details/b6f26295-f6c6-4995-b79b-899c24eacca6",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/861860e71/150798509/861860e71c7dc5d6687cd9c3c3ae9cf4.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "77164e51be16520d1cc40c1a13fec586589f975a0339c8137828c96398b2dad4",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-cf/ofn141": {
+      "name": "Chieftain Way · stair lantern at Foxglove Way",
+      "targets": [
+        "w262206621",
+        "w262206619"
+      ],
+      "cameraBlock": "B018",
+      "fit": "estimated",
+      "note": "Link only. The corner light, twin roof tips, louvred service door and street blade identify the east end from the road junction. Foxglove Way’s two-storey houses recede at left. Some vertical correction affects the upper roof edges. Source credit 141 Chieftain Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-13.759639,-3374.810407],
+        "view": [-21.65158498181479,-3367.1476928189727],
+        "heading": 225.844317,
+        "pitch": 0.178089,
+        "vfov": 70.807506,
+        "zoom": 1.0795841962167403,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6157642908513807,
+        "eyeY": 8.627001
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b0fa1a94c8d3a86c13cafb5a879572966661eac660a6b502270b94c52c83e969",
+          "elevation": 7.011236709148619,
+          "absoluteEye": 8.627001
+        },
+        {
+          "version": "after",
+          "sha256": "1fe2db21a3b8295dc3df896281c985c905432a2eeaa7155613a8d6df7d039bc0",
+          "elevation": 7.011236709148619,
+          "absoluteEye": 8.627001
+        }
+      ]
+    }
+  }
+}

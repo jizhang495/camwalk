@@ -1,0 +1,96 @@
+{
+  "id": "geograph-3953156",
+  "url": "https://commons.wikimedia.org/wiki/File:Wisteria_by_the_parlour_of_The_Hermitage_-_geograph.org.uk_-_3953156.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/3953156"
+  ],
+  "photographer": "Julian Paren",
+  "date": "2014-04-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "fe2f34c73c474a6cf038112cfc0177d85202c8615a440db6d4899242808ff6f3",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Wisteria_by_the_parlour_of_The_Hermitage_-_geograph.org.uk_-_3953156.jpg",
+  "width": 1400,
+  "height": 1131,
+  "views": {
+    "streets-cf/newnham-hermitage-wisteria": {
+      "name": "The Hermitage · garden bow and wisteria",
+      "targets": [
+        "w27090727"
+      ],
+      "context": [
+        "w138164880"
+      ],
+      "cameraBlock": "B620",
+      "fit": "estimated",
+      "note": "Julian Paren, 23 April 2014. Match the first lower and upper sash, the flowering trunk and the end of the canopy. A private garden viewpoint. The verticals seem corrected. The scale and position of flowers are estimates.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-268.24783,386.208827],
+        "view": [-261.8666221619029,377.24890587718824],
+        "heading": 35.458266,
+        "pitch": 0.213589,
+        "rollDeg": -3.880292,
+        "vfov": 52.045142,
+        "zoom": 1.571681755086411,
+        "viewSize": [1152,931],
+        "eyeHeight": 1.6550291233120236,
+        "eyeY": 3.697198
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a54f72975bb9d07042e3c396427bb2f4b43d2528a5f8504ed87e9dffa595db44",
+          "elevation": 2.0421688766879766,
+          "absoluteEye": 3.697198
+        },
+        {
+          "version": "after",
+          "sha256": "3b85c225ef218d640e4a7e84a85177f1f6b379ea97b5b958761bdb8d5cf8d0bf",
+          "elevation": 2.0421688766879766,
+          "absoluteEye": 3.697198
+        }
+      ]
+    },
+    "streets-cf/newnham-hermitage-wisteria-4x": {
+      "name": "The Hermitage · garden bow and wisteria · 4×",
+      "targets": [
+        "w27090727"
+      ],
+      "role": "support",
+      "context": [
+        "w138164880"
+      ],
+      "cameraBlock": "B620",
+      "status": "Zoom control",
+      "note": "Julian Paren, 23 April 2014. Match the first lower and upper sash, the flowering trunk and the end of the canopy. A private garden viewpoint. The verticals seem corrected. The scale and position of flowers are estimates.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-268.24783,386.208827],
+        "view": [-261.8666221619029,377.24890587718824],
+        "heading": 35.458266,
+        "pitch": 0.213589,
+        "rollDeg": -3.880292,
+        "vfov": 13.917642,
+        "zoom": 6.286727135170682,
+        "viewSize": [1152,931],
+        "eyeHeight": 1.6550291233120236,
+        "eyeY": 3.697198
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8b0a3368fc2a66a5f7d0db653b6fa9cfe72c8b620be652a03ca29396550e98b1",
+          "elevation": 2.0421688766879766,
+          "absoluteEye": 3.697198
+        },
+        {
+          "version": "after",
+          "sha256": "664350b72e434bd478e675258be54ade125917b106a0e802e9a7cd17f5311129",
+          "elevation": 2.0421688766879766,
+          "absoluteEye": 3.697198
+        }
+      ]
+    }
+  }
+}

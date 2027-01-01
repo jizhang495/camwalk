@@ -1,0 +1,50 @@
+{
+  "id": "ref-f62e093fa90ec454",
+  "url": "https://www.rightmove.co.uk/house-prices/details/0fb18ea8-5719-43db-932c-e911788af307",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/f796880cd/153535148/f796880cd73e2d844a329ed6f9558330.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e8505f2571d9e9148cd3ae77add76d9ef097bc487af6ab5107d93cc39ca40c33",
+  "width": 1024,
+  "height": 696,
+  "views": {
+    "streets-ch/ocd28": {
+      "name": "Circus Drive · timber balconies above the path",
+      "targets": [
+        "w262206623",
+        "w262206632",
+        "w262206630"
+      ],
+      "cameraBlock": "B038",
+      "fit": "estimated",
+      "note": "Link only. The timber panel, wraparound windows, returning pink stair and crest fix this long view across Circus Drive. The existing street tree aligns the path at left. Other branches obscure the adjoining houses and the bottom of the rail. Source credit 28 Circus Drive, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [75.36616,-3241.802853],
+        "view": [67.75526556515942,-3249.7447851264865],
+        "heading": 316.219341,
+        "pitch": 0.080723,
+        "vfov": 25.956763,
+        "zoom": 3.329389168578217,
+        "viewSize": [1024,696],
+        "eyeHeight": 1.5339922538742439,
+        "eyeY": 8.925945
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8be0878716c7c551bb41cc244942e045f477c1c8a95445e51993a99712ed86fc",
+          "elevation": 7.391952746125757,
+          "absoluteEye": 8.925945
+        },
+        {
+          "version": "after",
+          "sha256": "e7ff7c76410e33cc0a00df150ef1182ce80e16806f22e591335b3397e0228fee",
+          "elevation": 7.391952746125757,
+          "absoluteEye": 8.925945
+        }
+      ]
+    }
+  }
+}

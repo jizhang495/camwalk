@@ -1,0 +1,95 @@
+{
+  "id": "ref-f6a9a3bba4272007",
+  "url": "https://media.rightmove.co.uk/property-photo/47e749cb7/149169221/47e749cb75f0f2efd5f00204c0bd67c9.jpeg",
+  "aliases": [
+    "https://www.rightmove.co.uk/house-prices/details/355cb377-3d2a-4a1c-b4d3-f71e6afb42cf"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f6a9a3bba42720072659ec28c32b7e39e987fcb34a954f7519c54dadd8924e5d",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-cg/highfieldpergola": {
+      "name": "30 Highfield Avenue, gabled garden room and neighbouring zinc return",
+      "targets": [
+        "w170756167",
+        "w430531499",
+        "w170756146"
+      ],
+      "context": [
+        "w4075971"
+      ],
+      "cameraBlock": "B232",
+      "fit": "estimated",
+      "note": "The overhead view distinguishes the dormers and pergola from the metal-clad work next door. The camera is fitted to the gable, windows, dormer, terrace and zinc wall. This garden comparison confers no public access. The listing date is known but the exposure date is unknown. Source credit Rightmove, 30 Highfield Avenue, June 2024 sales archive, garden view.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [670.38,-2025.6],
+        "view": [665.3442505892881,-2035.3796333199416],
+        "heading": 332.75506,
+        "pitch": -0.026396,
+        "rollDeg": -0.03281,
+        "vfov": 58.451178,
+        "zoom": 1.3715312698271185,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.9678002670288084,
+        "eyeY": 9.3678
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0be8db34328818c8e320a31425c68ea50ee46d57ad4fdd7f6aca552aa416753c",
+          "elevation": 7.399999732971192,
+          "absoluteEye": 9.3678
+        },
+        {
+          "version": "after",
+          "sha256": "28aeb5f2770fc372d19174fba46c464dbb35318e78ead4282be97bfb44688508",
+          "elevation": 7.399999732971192,
+          "absoluteEye": 9.3678
+        }
+      ]
+    },
+    "streets-cg/highfieldpergola-4x": {
+      "name": "Pergola and sliding garden doors",
+      "targets": [
+        "w170756167",
+        "w430531499"
+      ],
+      "role": "support",
+      "context": [
+        "w4075971"
+      ],
+      "cameraBlock": "B232",
+      "status": "Zoom control",
+      "note": "Fourfold centre crop of the same matched view. Photograph date unknown. Source credit Rightmove, 30 Highfield Avenue, June 2024 sales archive, garden view.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [670.38,-2025.6],
+        "view": [665.3442505892881,-2035.3796333199416],
+        "heading": 332.75506,
+        "pitch": -0.026396,
+        "rollDeg": -0.03281,
+        "vfov": 15.924255,
+        "zoom": 5.486125086587287,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.9678002670288084,
+        "eyeY": 9.3678
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "77ce66e17194d6ba9383a99db119f078e206d7aa0b9b99e4c7e65200316e15aa",
+          "elevation": 7.399999732971192,
+          "absoluteEye": 9.3678
+        },
+        {
+          "version": "after",
+          "sha256": "0943762cad677b37a8662361a416666da788674cd5aea861824c0132a6836f71",
+          "elevation": 7.399999732971192,
+          "absoluteEye": 9.3678
+        }
+      ]
+    }
+  }
+}

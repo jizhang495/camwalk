@@ -28,5 +28,9 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-a4d033f6f9897749#streets-cf/highfieldpassage",
+    "ref-a4d033f6f9897749#streets-cf/highfieldpassage-4x"
+  ]
 }

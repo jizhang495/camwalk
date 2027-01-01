@@ -1,0 +1,52 @@
+{
+  "id": "ref-5a39492a825e34dd",
+  "url": "https://www.rightmove.co.uk/house-prices/details/8c317506-b22b-4ca2-80aa-e0129f99c92a",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/e17585d16/87478288/e17585d16eea521f823fe1d79a75c792_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d84726c1045139b3860a5e2be1e0205dd72af83ca0f5e1765a1daa4be426445b",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-cf/plex1": {
+      "name": "Lexington Close, first hanging tiles at the bend",
+      "targets": [
+        "w162923883"
+      ],
+      "context": [
+        "w4076112",
+        "w430114049"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "The tree, brick end, two upper lights and outer hedge fit this side of the bend. Estimate the planting growth since this undated view. Source credit Rightmove, 1 Lexington Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-506.0592,-2074.5719],
+        "view": [-498.30125192258856,-2066.773551352486],
+        "heading": 135.1488,
+        "pitch": 0.05261,
+        "vfov": 49.4596,
+        "zoom": 1.666005517306117,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.573037820968839,
+        "eyeY": 10.5867
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8ec827d8228ebbedd077049259a4c8b6950de958383bed8c6a109d34d8d6c565",
+          "elevation": 9.013662179031162,
+          "absoluteEye": 10.5867
+        },
+        {
+          "version": "after",
+          "sha256": "9c31d9e446a9852e3e7dc8c37c0eb088a41f8e290a72bac00a424af9b30eeddb",
+          "elevation": 9.013662179031162,
+          "absoluteEye": 10.5867
+        }
+      ]
+    }
+  }
+}

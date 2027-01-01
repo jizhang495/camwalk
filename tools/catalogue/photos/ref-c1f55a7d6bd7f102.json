@@ -1,0 +1,90 @@
+{
+  "id": "ref-c1f55a7d6bd7f102",
+  "url": "https://media.onthemarket.com/properties/17123497/1600933156/image-10-1024x1024.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2de2933cc6c83030908f2c1adad90cd4e02335be27a783f8adf929bebd008484",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-cf/pjc-terrace": {
+      "name": "Pearce Close, west over the Gough Way crossing",
+      "targets": [
+        "w176178448",
+        "w176178449",
+        "w176178441"
+      ],
+      "context": [
+        "w1343551593"
+      ],
+      "cameraBlock": "B617-07",
+      "fit": "estimated",
+      "note": "From the roof terrace of 5 Pearce Close. Fit to the near red gable on the left, pale windows beyond and the gable with solar modules to the right. Stukeley Close continues west. Camera above a private deck for comparison only. Height, crop, hedge and kerb positions are approximate. The listing was current in 2025. Photograph undated. Source credit Bidwells, Cambridge New Homes, via OnTheMarket, Pearce Close, Picture No. 32.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1264.074,570.133],
+        "view": [-1274.9097401519718,568.2391321696206],
+        "heading": 279.914,
+        "pitch": -0.042126,
+        "vfov": 30.317,
+        "zoom": 2.8323390477199855,
+        "viewSize": [1280,852],
+        "eyeHeight": 7.288904689520595,
+        "eyeY": 12.812
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4373d47c0e1ecf38723dda297111c275636c9edc3d03f56719b2541a4515af51",
+          "elevation": 5.5230953104794045,
+          "absoluteEye": 12.812
+        },
+        {
+          "version": "after",
+          "sha256": "33a7c40e8524f05ac3f67cfcc77011d9fc0601ff0d4dc8a2f71b692ab4d55215",
+          "elevation": 5.5230953104794045,
+          "absoluteEye": 12.812
+        }
+      ]
+    },
+    "streets-cf/pjc-north": {
+      "name": "Gough Way, gable over the garages at 4×",
+      "targets": [
+        "w176178441"
+      ],
+      "role": "support",
+      "context": [
+        "w176178448",
+        "w176178449"
+      ],
+      "cameraBlock": "B617-07",
+      "status": "Zoom control",
+      "note": "Zoom towards the solar roof from the same terrace position. This re-centres on the gable at the right of the Bidwells view. Supporting detail only. A narrow strip at the edge lies beyond the photograph. Source credit Bidwells, Cambridge New Homes, via OnTheMarket, Pearce Close, Picture No. 32.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1264.074,570.133],
+        "view": [-1273.9051561364759,565.1985933466898],
+        "heading": 296.65277,
+        "pitch": -0.0092,
+        "vfov": 7.749347,
+        "zoom": 11.329356423691703,
+        "viewSize": [1280,852],
+        "eyeHeight": 7.288904689520595,
+        "eyeY": 12.812
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "521085edabd66d21af03642050698a6484d259659a2175a06ee5ca5a8e61e475",
+          "elevation": 5.5230953104794045,
+          "absoluteEye": 12.812
+        },
+        {
+          "version": "after",
+          "sha256": "4dd82811cc89926a232858e7c139ed4010993141a2378c7ad9bd56ffe2b2d9f1",
+          "elevation": 5.5230953104794045,
+          "absoluteEye": 12.812
+        }
+      ]
+    }
+  }
+}

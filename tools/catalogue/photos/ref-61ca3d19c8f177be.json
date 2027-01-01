@@ -1,0 +1,49 @@
+{
+  "id": "ref-61ca3d19c8f177be",
+  "url": "https://cdn.worldofplaygrounds.com/wp-content/uploads/2025/08/Fen_Ditton_Recreation_Ground_20250808_180447_002.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e9e18803e2c2ce2a0ae93d502acb6d6e1a7f6d63fc58ba45db788fe86848151e",
+  "width": 384,
+  "height": 512,
+  "views": {
+    "streets-cf/fdboat": {
+      "name": "The timber boat and the three swing frames",
+      "targets": [
+        "w367700642"
+      ],
+      "context": [
+        "w94342170",
+        "w367700633"
+      ],
+      "cameraBlock": "B202",
+      "fit": "estimated",
+      "note": "Gallery photograph 2 on https://worldofplaygrounds.com/playgrounds/united-kingdom/england/cambridge-6/fen-ditton-recreation-ground/ The filename suggests publication in August 2025. The date of photography is unconfirmed. Compare the forward mast with the three A-frames behind it. The photograph and the hedge line constrain the small equipment more closely than the laser returns. Source credit World of Playgrounds · Fen Ditton Recreation Ground.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3571.5278,-2334.414],
+        "view": [3578.2870427586595,-2343.092285391108],
+        "heading": 37.9139,
+        "pitch": -0.11827,
+        "vfov": 69.25658,
+        "zoom": 1.1111296442719854,
+        "viewSize": [768,1024],
+        "eyeHeight": 1.2551263927459768,
+        "eyeY": 6.4387
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "db6a50479dbf90e3b117d757d321a065bf929fda4962b3ae861fd2cb61e50b5d",
+          "elevation": 5.183573607254023,
+          "absoluteEye": 6.4387
+        },
+        {
+          "version": "after",
+          "sha256": "2dd88b73f39f0470608b0cc111211d05aa92d3d42002428ef7a336aa6c15e006",
+          "elevation": 5.183573607254023,
+          "absoluteEye": 6.4387
+        }
+      ]
+    }
+  }
+}

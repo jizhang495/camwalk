@@ -1,0 +1,50 @@
+{
+  "id": "ref-6616689fdf96fe51",
+  "url": "https://www.rightmove.co.uk/house-prices/details/bf8bf8b9-5d86-452a-9651-587eed7552d7",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/8d22757b3/89558217/8d22757b356dcdb6655a76ca5fdc4d1b.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "30e898c3033e85f2806392b1d1c8c665114c4649796079032ac5f2977afb67e6",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-ch/ocd24": {
+      "name": "Circus Drive · east stair and blue lamp",
+      "targets": [
+        "w262206623",
+        "w262206632",
+        "w262206630"
+      ],
+      "cameraBlock": "B038",
+      "fit": "estimated",
+      "note": "Link only. The angled entrance, small stair lights and three stacked corner windows place this view across the end of the footway. The existing tree at left and terminal bollards locate the brick projections of Nos. 2 and 4 Chariot Way. The kerb curve, roof pitch and hidden wall joins are approximate. Source credit 24 Circus Drive, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [73.629643,-3266.28387],
+        "view": [63.165600294192224,-3269.675596735902],
+        "heading": 287.959147,
+        "pitch": 0.114087,
+        "vfov": 28.266989,
+        "zoom": 3.04731605152547,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.633999185503276,
+        "eyeY": 8.529448
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6b3f18a5ec49584bb1075c4f971b1542e30c3ed43cee3fbde12c79625704e65d",
+          "elevation": 6.895448814496724,
+          "absoluteEye": 8.529448
+        },
+        {
+          "version": "after",
+          "sha256": "5dd682fd1afd8aa76c6722db23ebf39ebd62cad7f6edd453f26035100895045a",
+          "elevation": 6.895448814496724,
+          "absoluteEye": 8.529448
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "id": "ref-60c5576196d34f11",
+  "url": "https://peterdann.com/wp-content/uploads/2025/07/330-Camb-Science-Park-low-res-1536x639.jpg",
+  "aliases": [
+    "https://peterdann.com/portfolio/330-cambridge-science-park/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d0606cff0bb6457ef6526e979297ae8bd6d03feeb2ab66ca5a209daaae8e8459",
+  "width": 1536,
+  "height": 639,
+  "views": {
+    "streets-cf/cy-330-front": {
+      "name": "330 Cambridge Science Park, the two-storey entrance and louvres",
+      "targets": [
+        "w36538546"
+      ],
+      "context": [
+        "w4013843",
+        "w53025659"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Peter Dann project page, July 2025 upload. The entrance box and its junction with the two wings set the view. The photograph may predate occupation. The older fit-out, temporary notices and proposed signage are omitted.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1584.315,-3368.638],
+        "view": [1595.3127808942331,-3368.4170579206148],
+        "heading": 91.1509,
+        "pitch": 0.11581,
+        "rollDeg": 0.0896,
+        "vfov": 34.004363,
+        "zoom": 2.509471753780652,
+        "viewSize": [1344,559],
+        "eyeHeight": 2.0319166093707093,
+        "eyeY": 8.0859
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "88d2a675f6c0239ff5ca628c117fabde3d1a7fd8a5e3506a6889f40d5c5f8d21",
+          "elevation": 6.053983390629291,
+          "absoluteEye": 8.0859
+        },
+        {
+          "version": "after",
+          "sha256": "33b4f241dfb749a49b833accaa6c484ad623f8ddac76ef1549232f5e84712ff4",
+          "elevation": 6.053983390629291,
+          "absoluteEye": 8.0859
+        }
+      ]
+    },
+    "streets-cf/cy-330-front-4x": {
+      "name": "330 Cambridge Science Park, the two-storey entrance and louvres detail",
+      "targets": [
+        "w36538546"
+      ],
+      "role": "support",
+      "context": [
+        "w4013843",
+        "w53025659"
+      ],
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "Peter Dann project page, July 2025 upload. The entrance box and its junction with the two wings set the view. The photograph may predate occupation. The older fit-out, temporary notices and proposed signage are omitted.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1584.315,-3368.638],
+        "view": [1595.3127808942331,-3368.4170579206148],
+        "heading": 91.1509,
+        "pitch": 0.11581,
+        "rollDeg": 0.0896,
+        "vfov": 8.742728523935282,
+        "zoom": 10.037887015122609,
+        "viewSize": [1344,559],
+        "eyeHeight": 2.0319166093707093,
+        "eyeY": 8.0859
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ac259b29462450409e1421fc8e0bccb84b623d38f525df7608d66baed4bacbe1",
+          "elevation": 6.053983390629291,
+          "absoluteEye": 8.0859
+        },
+        {
+          "version": "after",
+          "sha256": "d2c3cc13255b0d747733037acf1ddcf342c9133027aceaf0ba5706e70e5c3929",
+          "elevation": 6.053983390629291,
+          "absoluteEye": 8.0859
+        }
+      ]
+    }
+  }
+}

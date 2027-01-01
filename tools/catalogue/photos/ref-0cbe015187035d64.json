@@ -1,0 +1,92 @@
+{
+  "id": "ref-0cbe015187035d64",
+  "url": "https://commons.wikimedia.org/wiki/File:Cognition_and_Brain_Sciences_Unit,_15_Chaucer_Road,_Cambridge.jpg",
+  "photographer": "Smb1001",
+  "date": "2022-03-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "8a9e643533d3badb4f67cf6a3a3c37b93b2baf2bbf76f6aa9de285f8e49de7d5",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "streets-cf/pauc1": {
+      "name": "15 Chaucer Road from the gate",
+      "targets": [
+        "w33173057"
+      ],
+      "context": [
+        "w48203923"
+      ],
+      "cameraBlock": "B750-U13",
+      "fit": "estimated",
+      "note": "The gate on Chaucer Road in March 2022. Start from the EXIF position and 26 mm equivalent, then fit the left brick stack, white cornice, window centres, downpipes and projecting porch to the one-metre survey. The corrected position is about 5 m from the phone fix. The AccessAble guide confirms the stepped entrance. Pier offsets, canopy extents and parked vehicles are approximate. Source credit Smb1001 / Wikimedia Commons.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [142.56,1253.461],
+        "view": [133.55803545811253,1259.7827588048422],
+        "heading": 234.921,
+        "pitch": 0.005201,
+        "rollDeg": -0.064,
+        "vfov": 53.102,
+        "zoom": 1.5355953313730486,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.7532955174148057,
+        "eyeY": 6.209
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6c776b73d85e061e45e0f181457ee5aa809ec29573ba322f8c24bf688844b5f4",
+          "elevation": 4.455704482585194,
+          "absoluteEye": 6.209
+        },
+        {
+          "version": "after",
+          "sha256": "462d3d6b5c67c7baaf197b40079c5d8375857eb959b83ceb7fec79705f20ccff",
+          "elevation": 4.455704482585194,
+          "absoluteEye": 6.209
+        }
+      ]
+    },
+    "streets-cf/pauc2": {
+      "name": "The Chaucer Road windows and cast rainwater heads at 4x",
+      "targets": [
+        "w33173057"
+      ],
+      "role": "support",
+      "context": [
+        "w48203923"
+      ],
+      "cameraBlock": "B750-U13",
+      "status": "Zoom control",
+      "note": "Four times the reach at the same gate position, to check the lower opening pattern, sill course and two rows of cast drainage fittings. Source credit Smb1001 / Wikimedia Commons.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [142.56,1253.461],
+        "view": [133.55803545811253,1259.7827588048422],
+        "heading": 234.921,
+        "pitch": 0.005201,
+        "rollDeg": -0.064,
+        "vfov": 14.241,
+        "zoom": 6.14254988825983,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.7532955174148057,
+        "eyeY": 6.209
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a9508594b8250c24fa28658e05d5ae6896bb93ab3828d793a1801b6121bcfd6b",
+          "elevation": 4.455704482585194,
+          "absoluteEye": 6.209
+        },
+        {
+          "version": "after",
+          "sha256": "6ce15f8fa02a61ba332db55390b107c371ab1209377a2b3560b651eafbbb28e0",
+          "elevation": 4.455704482585194,
+          "absoluteEye": 6.209
+        }
+      ]
+    }
+  }
+}

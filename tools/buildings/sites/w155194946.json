@@ -38,5 +38,9 @@
   "issues": [
     "Model only the visible depth of the storage bays. The materials behind the posts are estimates. Keep private access at the existing threshold.",
     "The roof edge, brick repair and window proportions derive from two views. The apparent tilt varies between them. The hidden side remains plain."
+  ],
+  "photoViews": [
+    "ref-6c83d38b370e5400#streets-cf/phf-yard",
+    "ref-6d0aca0254dda873#streets-cf/phf-sheds"
   ]
 }

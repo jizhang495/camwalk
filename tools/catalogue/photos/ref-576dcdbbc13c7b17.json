@@ -1,0 +1,92 @@
+{
+  "id": "ref-576dcdbbc13c7b17",
+  "url": "https://www.rightmove.co.uk/house-prices/details/756abbda-073d-440a-b758-30af1898322c",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/c2a5f83d8/121962719/c2a5f83d85402d6f8748198b1762596c.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "576dcdbbc13c7b172df0a91977ada22591237881f0c679f6427e8c4418634453",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-cf/highfieldroses": {
+      "name": "21 Highfield Avenue, arched porch and trained climber",
+      "targets": [
+        "w170739084"
+      ],
+      "context": [
+        "w4075971"
+      ],
+      "cameraBlock": "B232",
+      "fit": "estimated",
+      "note": "The 2022 sales archive shows trained stems, the bay, timber gate and triangular loft window. Its listing date does not establish the exposure date. Use this angle for the retained frontage. Cambridge Carbon Footprint reports the rear retrofit finished in May 2025. The house number in the study is inferred from the roof and adjoining plots. Source credit Rightmove, 21 Highfield Avenue, April to November 2022 sales archive, cover photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [678.52,-2083.92],
+        "view": [671.7645460161514,-2092.601235019979],
+        "heading": 322.11111,
+        "pitch": 0.020869,
+        "rollDeg": 0.36265,
+        "vfov": 43.10628,
+        "zoom": 1.942687285035114,
+        "viewSize": [1024,683],
+        "eyeHeight": 2.3712499560284837,
+        "eyeY": 10.097
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d2111a048a9c62e3028591ec2e8debcc4565eaea491301ea31b821e1f122cae7",
+          "elevation": 7.725750043971516,
+          "absoluteEye": 10.097
+        },
+        {
+          "version": "after",
+          "sha256": "4e9d8f2262066e90b2b9bf4ba7424718466399453e783234504a3140d13dc554",
+          "elevation": 7.725750043971516,
+          "absoluteEye": 10.097
+        }
+      ]
+    },
+    "streets-cf/highfieldroses-4x": {
+      "name": "Porch hood and brickwork at the front return",
+      "targets": [
+        "w170739084"
+      ],
+      "role": "support",
+      "context": [
+        "w4075971"
+      ],
+      "cameraBlock": "B232",
+      "status": "Zoom control",
+      "note": "Fourfold centre crop from the same camera. Photograph date unknown. Source credit Rightmove, 21 Highfield Avenue, April to November 2022 sales archive, cover photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [678.52,-2083.92],
+        "view": [671.7645460161514,-2092.601235019979],
+        "heading": 322.11111,
+        "pitch": 0.020869,
+        "rollDeg": 0.36265,
+        "vfov": 11.278844,
+        "zoom": 7.770749047434038,
+        "viewSize": [1024,683],
+        "eyeHeight": 2.3712499560284837,
+        "eyeY": 10.097
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cd1c15f2fb6285e5f37afa7dc3d382892d484f8ef4e8f19a20f7fc8afe588cdb",
+          "elevation": 7.725750043971516,
+          "absoluteEye": 10.097
+        },
+        {
+          "version": "after",
+          "sha256": "87116379e31502f49bbcdc4fd6a358187f2eb741e742913d9b02fe017b5eccdc",
+          "elevation": 7.725750043971516,
+          "absoluteEye": 10.097
+        }
+      ]
+    }
+  }
+}

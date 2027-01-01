@@ -1,0 +1,104 @@
+{
+  "id": "geograph-7052722",
+  "url": "https://www.geograph.org.uk/photo/7052722",
+  "photographer": "John Sutton",
+  "date": "2021-12-24",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "42ece0277efcdf60b4eba589a71edf46604751a85a125b090409dc90e672006f",
+  "download": "https://s0.geograph.org.uk/geophotos/07/05/27/7052722_45828c6b.jpg",
+  "width": 640,
+  "height": 457,
+  "views": {
+    "streets-cf/trailbend": {
+      "name": "Chisholm Trail bend and Leper Chapel",
+      "targets": [
+        "w923024318",
+        "w1012633544",
+        "w1022659150"
+      ],
+      "context": [
+        "w1012633545",
+        "w3875384",
+        "w4188083",
+        "w44020544",
+        "w1062471609"
+      ],
+      "cameraBlock": "B340",
+      "fit": "estimated",
+      "note": "Fit the turn, north lintel, parapet and both chapel roof levels from the rising link. This opening-day view predates the mural panels, removal of temporary work fences and growth on the banks. The hedged chapel grounds stay in place. The mapped chapel differs slightly from the height survey.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2454.673352,-1096.668387],
+        "view": [2443.987173322679,-1094.0596353298758],
+        "heading": 256.281063,
+        "pitch": 0.013193,
+        "rollDeg": -0.025272,
+        "vfov": 44.062225,
+        "zoom": 1.8962357083814385,
+        "viewSize": [1280,914],
+        "eyeHeight": 1.709738439910374,
+        "eyeY": 3.661648
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "50d0d9b8aed607555714ba7e74ac47b802095001570c634ee4663f3e632fa0b0",
+          "elevation": 1.951909560089626,
+          "absoluteEye": 3.661648
+        },
+        {
+          "version": "after",
+          "sha256": "9052bd9e3c2e56011e74d5388a381a2c22d59fbc70a1f239e28c10ab46c0c996",
+          "elevation": 1.9519280179117975,
+          "absoluteEye": 3.661648
+        }
+      ]
+    },
+    "streets-cf/trailbend-4x": {
+      "name": "North turn and Newmarket Road rail",
+      "targets": [
+        "w923024318",
+        "w1012633544"
+      ],
+      "role": "support",
+      "context": [
+        "w1012633545",
+        "w3875384",
+        "w4188083",
+        "w44020544",
+        "w1062471609"
+      ],
+      "cameraBlock": "B340",
+      "status": "Zoom control",
+      "note": "Same station at 4×. Check the broken sight line around the wing, the marker, the lamps and the upper guards. Exclude temporary fences.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2454.673352,-1096.668387],
+        "view": [2445.499177587995,-1090.5992417670932],
+        "heading": 236.513501,
+        "pitch": -0.019921,
+        "rollDeg": -0.025272,
+        "vfov": 11.553292,
+        "zoom": 7.584942984004673,
+        "viewSize": [1280,914],
+        "eyeHeight": 1.709738439910374,
+        "eyeY": 3.661648
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1002f50e682408d396ec9becb2fc1c3b36f7396738371547f98d89361bc08e21",
+          "elevation": 1.951909560089626,
+          "absoluteEye": 3.661648
+        },
+        {
+          "version": "after",
+          "sha256": "b287447b3b941bf78528b51be072ac1e2104351837b7000c05751637ac0fe750",
+          "elevation": 1.9519280179117975,
+          "absoluteEye": 3.661648
+        }
+      ]
+    }
+  }
+}

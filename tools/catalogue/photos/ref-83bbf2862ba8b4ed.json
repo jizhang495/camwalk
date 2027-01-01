@@ -1,0 +1,53 @@
+{
+  "id": "ref-83bbf2862ba8b4ed",
+  "url": "https://www.rightmove.co.uk/house-prices/details/cb9d979c-46c8-4aad-8df8-5b8d31e3bb08",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/47b2ef1f0/160109717/47b2ef1f0503b37fa9d7f543892c5d23.jpeg"
+  ],
+  "date": "2025-04-01",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d14401c07ec0a8c212fee23aa44c5a17c11fd6cd1c8481f28e4e7bcf18bd6e86",
+  "width": 1024,
+  "height": 791,
+  "views": {
+    "streets-cf/ofr44": {
+      "name": "Ring Fort Road · bus flag and paired gables",
+      "targets": [
+        "w868757888",
+        "w868757887",
+        "w868757886",
+        "w868757885",
+        "w868757884"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. The front corner at No. 44, its first three projecting balconies and the gable above No. 36 fix this wide view south. The second row appears only in the distance. Small roll and wide lens distortion are approximate. Photograph dated by EXIF. Source credit 44 Ring Fort Road, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-66.253475,-3339.365559],
+        "view": [-57.52827712696176,-3332.6669828769473],
+        "heading": 127.514448,
+        "pitch": 0.115172,
+        "vfov": 83.936391,
+        "zoom": 0.8531548583646619,
+        "viewSize": [1024,791],
+        "eyeHeight": 1.553687048391538,
+        "eyeY": 8.991035
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2bac429b590ef9d93eb39952f0f94c3694cbd779058e7ab0b3688ef9503f8b6e",
+          "elevation": 7.437347951608462,
+          "absoluteEye": 8.991035
+        },
+        {
+          "version": "after",
+          "sha256": "c45f9c76447979234b556d2237cd05d9c406db7df30d8ebfb96fe503c0068d95",
+          "elevation": 7.437347951608462,
+          "absoluteEye": 8.991035
+        }
+      ]
+    }
+  }
+}

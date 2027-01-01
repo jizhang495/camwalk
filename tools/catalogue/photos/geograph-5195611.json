@@ -1,0 +1,53 @@
+{
+  "id": "geograph-5195611",
+  "url": "https://www.geograph.org.uk/photo/5195611",
+  "photographer": "John Sutton",
+  "date": "2016-11-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "dc273e4181544d39f2076a6130f47726356d794e4152f7ba069596620554e9b0",
+  "download": "https://s0.geograph.org.uk/geophotos/05/19/56/5195611_a41e3232.jpg",
+  "width": 640,
+  "height": 458,
+  "views": {
+    "streets-cg/ctnscales": {
+      "name": "The new ridge on Scales Barn",
+      "targets": [
+        "w179316434"
+      ],
+      "context": [
+        "w4159701"
+      ],
+      "cameraBlock": "B799",
+      "fit": "estimated",
+      "note": "Matched from the opposite verge at about 1.52 m against the brick corners, six windows, ridge and sign. The photograph shows the new ridge being finished. Its pale straw, the ladder and the temporary work platform are evidence of the repair. The game shows the finished roof after weathering.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1841.48141,2532.90391],
+        "view": [-1831.0546985415672,2529.399100709527],
+        "heading": 71.42057,
+        "pitch": 0.065436,
+        "rollDeg": -0.07802,
+        "vfov": 31.6851,
+        "zoom": 2.7040097667928884,
+        "viewSize": [1280,916],
+        "eyeHeight": 1.519018807723521,
+        "eyeY": 13.43897
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bc3daa2b971dc748572d339272ba0ce1931bf85fa6bf1879a7a6b7c48f3fc11c",
+          "elevation": 11.919951192276478,
+          "absoluteEye": 13.43897
+        },
+        {
+          "version": "after",
+          "sha256": "7a1817ced4b4babeede62885761812a5127b20f66a04d42b414777efc10c5f62",
+          "elevation": 11.919951192276478,
+          "absoluteEye": 13.43897
+        }
+      ]
+    }
+  }
+}

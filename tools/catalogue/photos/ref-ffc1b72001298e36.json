@@ -1,0 +1,52 @@
+{
+  "id": "ref-ffc1b72001298e36",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/sectionimages/c09403ea-9cb1-6142-afeb-9ddcbb02ee49",
+  "aliases": [
+    "https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/civil-engineering-building"
+  ],
+  "photographer": "AccessAble",
+  "date": "2024-08-20",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ad0a01b5a39d32ae38e509a0a0102160307915b280b62aa05561be2d6282fc92",
+  "width": 1200,
+  "height": 900,
+  "views": {
+    "streets-cf/civilfoyer": {
+      "name": "Reception foyer facing the seating area",
+      "targets": [
+        "r9133710"
+      ],
+      "role": "support",
+      "cameraBlock": "B449",
+      "status": "Supplementary view",
+      "note": "AccessAble survey. Photographer and licence unstated. Pixel 7 EXIF 13:08:20, 24 mm equivalent. Fitted view of a closed interior. Fit the sill, timber posts and grey sofa facing two dark chairs. The television, chartreuse seating and staircase are visible beyond. Exact lobby depth, stair geometry and camera position are uncertain. Source credit AccessAble · survey photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1590.92331939,-744.14127077],
+        "view": [-1588.152852589995,-754.786669480714],
+        "heading": 14.58764134,
+        "pitch": -0.05749511,
+        "rollDeg": 0.58109305,
+        "vfov": 53.71822651,
+        "zoom": 1.5151629158072264,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.3704292297561516,
+        "eyeY": 12.03152313
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "714eec5906a019183e90fdf0c2ba8e629057e7782212342329abcc70d773e96e",
+          "elevation": 10.661093900243849,
+          "absoluteEye": 12.03152313
+        },
+        {
+          "version": "after",
+          "sha256": "40a35a5b856dd5ada54e4bf569abcf40902033b800b5335b7b84a9c9382403ae",
+          "elevation": 10.661093900243849,
+          "absoluteEye": 12.03152313
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "ref-690a2807ee0a9135",
+  "url": "https://www.rightmove.co.uk/house-prices/details/7b921137-5363-4254-9f42-df10c9a34c46",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/48278e52b/79456487/48278e52bb6dc5f2252f332f45510783.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b87cab57310edf09a2f7fc5a6898a39cf70ee88bb64bce3626be13cd172691d4",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-cg/oex6": {
+      "name": "Foxglove Way · turn from No. 6 to No. 8",
+      "targets": [
+        "w262206622",
+        "w262289383",
+        "w262289382"
+      ],
+      "cameraBlock": "B027",
+      "fit": "estimated",
+      "note": "Link only. The pale gable, gate and canopy locate No. 6. Part of No. 4 appears at right and the bins in front of No. 8 mark the bend. The parked car hides part of the lower brickwork. Vertical correction and the cropped right-hand bay leave the roof less precise. A translucent agency mark crosses the wall. Source credit haart, 6 Foxglove Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-5.242962,-3296.99332],
+        "view": [5.738460906381436,-3297.632343435565],
+        "heading": 86.669639,
+        "pitch": 0.145998,
+        "vfov": 80.460007,
+        "zoom": 0.9070449856776166,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.613004848269405,
+        "eyeY": 8.668361
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a7ea45506ac6c87c674c35104c4cec374eff98ea9ddea1803e2b7312f6f7e016",
+          "elevation": 7.055356151730596,
+          "absoluteEye": 8.668361
+        },
+        {
+          "version": "after",
+          "sha256": "66963fcebf6aaa6e7177b59b0cfb66fd973c9fafd9e8b81a3cafc37f67d78843",
+          "elevation": 7.055356151730596,
+          "absoluteEye": 8.668361
+        }
+      ]
+    }
+  }
+}

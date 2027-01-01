@@ -1,0 +1,55 @@
+{
+  "id": "ref-3cf596f81163a886",
+  "url": "https://www.rightmove.co.uk/house-prices/details/d5607e2e-0c8c-45ac-8d9d-36c7646b7f89",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/5e7c9a333/113893418/5e7c9a333ebd20f1eeb1bfed9603ab29_max_296x197.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "fda471cfe25977a2c4100a732e79430de0990270e2a89b904f2f176ae6fa3c57",
+  "width": 295,
+  "height": 197,
+  "views": {
+    "streets-ch/ospreydove": {
+      "name": "Solar roof and end gable at Dove Drive",
+      "targets": [
+        "w531236360",
+        "w531236361",
+        "w833358848",
+        "w500806080"
+      ],
+      "context": [
+        "w502718611"
+      ],
+      "cameraBlock": "B838",
+      "fit": "estimated",
+      "note": "Rightmove history at No. 117. The file shows a 2021 modification date without an original capture stamp. Fit to the end wall, southern openings, roof line and kerb at Dove Drive. Source credit Rightmove · 117 Osprey Drive, Trumpington, CB2 9FU.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-981.50439,3982.5789],
+        "view": [-973.8604774419604,3974.668741922879],
+        "heading": 44.01934,
+        "pitch": 0.19175,
+        "rollDeg": 0,
+        "vfov": 48.82182,
+        "zoom": 1.6907071395481716,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.734236188817622,
+        "eyeY": 11.60428
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ee93e5e9afbe017fd2c509e780e1066ba62525d4f6cd74840df403594c11daf7",
+          "elevation": 9.870043811182377,
+          "absoluteEye": 11.60428
+        },
+        {
+          "version": "after",
+          "sha256": "ddd3fdd0328368e78820ee614bfb433643ab38e82910b98f396e61b24f30e116",
+          "elevation": 9.870043811182377,
+          "absoluteEye": 11.60428
+        }
+      ]
+    }
+  }
+}

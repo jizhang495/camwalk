@@ -1,0 +1,86 @@
+{
+  "id": "commons-122127628",
+  "url": "https://commons.wikimedia.org/wiki/File:20_Magdalene_Street,_Cambridge.jpg",
+  "page": 122127628,
+  "photographer": "Smb1001",
+  "date": "2022-08-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "39f7465d5dc24ff16e9d902b09b5e8eee288df830168ff12d2ff51ccb6cd574a",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/ea/20_Magdalene_Street%2C_Cambridge.jpg",
+  "width": 3024,
+  "height": 4032,
+  "views": {
+    "streets-ch/ms-twenty": {
+      "name": "No. 20 and the mouth of the college passage",
+      "targets": [
+        "w137983087"
+      ],
+      "cameraBlock": "B411-01",
+      "fit": "estimated",
+      "note": "The sliding sash, casement and lower cornice fix the view. The former Groovy Garage lettering dates the photograph. Fridge now lists this address. The exact dormer rise and the camera height are estimates. Source credit Smb1001 · 20 Magdalene Street, Cambridge · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-131.077,-715.95],
+        "view": [-138.09176990259246,-707.4769248077406],
+        "heading": 219.621,
+        "pitch": 0.16413,
+        "vfov": 50.912,
+        "zoom": 1.6119189882787446,
+        "viewSize": [768,1024],
+        "eyeHeight": 1.622254701912408,
+        "eyeY": 4.171
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ddbc63c03d04e2aa8ee96994607325327d62f523966bfc1247d5d8b78dc16d28",
+          "elevation": 2.548745298087592,
+          "absoluteEye": 4.171
+        },
+        {
+          "version": "after",
+          "sha256": "0c7824afbdccc23023659c12046f568e915463e0c7a7eafbd5837088c83dd90b",
+          "elevation": 2.548745298087592,
+          "absoluteEye": 4.171
+        }
+      ]
+    },
+    "streets-ch/ms-twenty-4x": {
+      "name": "No. 20 · the horizontal sash",
+      "targets": [
+        "w137983087"
+      ],
+      "role": "support",
+      "cameraBlock": "B411-01",
+      "status": "Zoom control",
+      "note": "Check the low display and the older sash from the same position. Stock and light levels are estimates. Source credit Smb1001 · 20 Magdalene Street, Cambridge · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-131.077,-715.95],
+        "view": [-138.64193435625327,-707.9642772283545],
+        "heading": 223.45,
+        "pitch": -0.04136,
+        "vfov": 13.574,
+        "zoom": 6.447439597948766,
+        "viewSize": [768,1024],
+        "eyeHeight": 1.622254701912408,
+        "eyeY": 4.171
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "80c1e3131370047332d523621f8be4d08344cc0b1c9f85283d58afbb8af1988d",
+          "elevation": 2.548745298087592,
+          "absoluteEye": 4.171
+        },
+        {
+          "version": "after",
+          "sha256": "6417343f619bd439a10371a85c3808363ac7a636cb95f8ee98fbcbd46945228d",
+          "elevation": 2.548745298087592,
+          "absoluteEye": 4.171
+        }
+      ]
+    }
+  }
+}

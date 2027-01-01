@@ -1,0 +1,49 @@
+{
+  "id": "ref-a9cbfa188d1a2225",
+  "url": "https://coel.co.uk/wp-content/uploads/2025/05/316_CSP0045-1350x900.jpg",
+  "aliases": [
+    "https://coel.co.uk/projects/316-cambridge-science-park-cambridge/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e017d18641d52a2c16612943b09425d6b8dcb8c42657515d9453dc6263de711a",
+  "width": 1350,
+  "height": 900,
+  "views": {
+    "streets-cf/cy-316-stair": {
+      "name": "316 Cambridge Science Park, the entrance hall and lower flight",
+      "targets": [
+        "w32554546"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "COEL completion gallery, May 2025 upload. The stair nosings, landing and two-leaf doorway constrain this private comparison angle. The placement in the building and dimensions are estimates. The exterior doors stay closed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1520.107,-3311.986],
+        "view": [1509.1981282709544,-3313.3989818113578],
+        "heading": 277.3802,
+        "pitch": 0.003268,
+        "rollDeg": 0.0155,
+        "vfov": 58.721412,
+        "zoom": 1.3639723748475459,
+        "viewSize": [1350,900],
+        "eyeHeight": 1.6105803690195106,
+        "eyeY": 8.1104
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "93456c588f6e15442533843aba75ff8ff8a880525edaba0d5317fbfedaed61d0",
+          "elevation": 6.49981963098049,
+          "absoluteEye": 8.1104
+        },
+        {
+          "version": "after",
+          "sha256": "e21ceaffb9ad15ce9d132049d092e9350169a52af6ee34cfb47bc967daec39a0",
+          "elevation": 6.49981963098049,
+          "absoluteEye": 8.1104
+        }
+      ]
+    }
+  }
+}

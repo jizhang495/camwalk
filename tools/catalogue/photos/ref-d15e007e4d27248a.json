@@ -1,0 +1,49 @@
+{
+  "id": "ref-d15e007e4d27248a",
+  "url": "https://cms.capturingcambridge.org/wp-content/uploads/2018/01/Magdalene30-1024x768.jpg",
+  "aliases": [
+    "https://capturingcambridge.org/centre/magdalene-street/30-magdalene-street-pickerel-inn/"
+  ],
+  "date": "2018-01-03",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "dd72c2be10e03dcd176d065da317c650dc8b93f0d0a0d2fa9acfb90215dbec62",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-cf/ms-inn": {
+      "name": "The Pickerel Inn · street elevation",
+      "targets": [
+        "w137992313"
+      ],
+      "cameraBlock": "B411-01",
+      "fit": "estimated",
+      "note": "Dated from the photograph’s EXIF data. The upper sashes constrain the angle. The older light blue paint is superseded by the later white frontage, but the private passage at left, pub entrance, paired windows and much larger yard arch are distinct. Source credit Capturing Cambridge · 30 Magdalene Street.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-80.504,-669.416],
+        "view": [-87.4259274794239,-660.8669111614397],
+        "heading": 218.996,
+        "pitch": 0.20908,
+        "vfov": 47.977,
+        "zoom": 1.7243760083358228,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.4705193212032297,
+        "eyeY": 3.503
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d9e36079e83284178d2ba6d6ff132a1838b77dccd67bb0574d596f568be587de",
+          "elevation": 2.0324806787967704,
+          "absoluteEye": 3.503
+        },
+        {
+          "version": "after",
+          "sha256": "efff7536e82869222cb47a55e533dd1409f0dc90eff930d9cf916e33f6d93032",
+          "elevation": 2.0324806787967704,
+          "absoluteEye": 3.503
+        }
+      ]
+    }
+  }
+}

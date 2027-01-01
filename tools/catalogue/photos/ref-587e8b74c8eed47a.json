@@ -1,0 +1,92 @@
+{
+  "id": "ref-587e8b74c8eed47a",
+  "url": "https://www.pocock.co.uk/property/south-green-road-cambridge-cambridgeshire/",
+  "aliases": [
+    "https://www.pocock.co.uk/content/uploads/listing_961633_0039_2f011493_1500x1000.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c9eaab14806a6dc28a66f2ea4d25dae76a8788daa2eba4103efd774f1fb00f55",
+  "width": 1494,
+  "height": 1000,
+  "views": {
+    "streets-cf/gc-sg-bays": {
+      "name": "Newnham · South Green Road, Nos. 3 and 4",
+      "targets": [
+        "w175266561"
+      ],
+      "context": [
+        "w3997794"
+      ],
+      "cameraBlock": "B715",
+      "fit": "estimated",
+      "note": "Pocock + Shaw listing published 22 September 2026. Capture undated. Fitted to the passage, door pair, window heads and stacks. The original appears to have some perspective correction. The temporary sale board is excluded. Source credit Pocock + Shaw · South Green Road listing · No. 4.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-789.37911,1169.67533],
+        "view": [-779.6269651883002,1164.5865510136775],
+        "heading": 62.44394,
+        "pitch": 0.13387,
+        "rollDeg": -0.10446,
+        "vfov": 47.60255,
+        "zoom": 1.7396583267031642,
+        "viewSize": [1494,1000],
+        "eyeHeight": 1.7313850010758634,
+        "eyeY": 6.54253
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bbd27f97b30d28aa71570fef79872c775291412cc5947a68d1214e0bb7c264bd",
+          "elevation": 4.811144998924137,
+          "absoluteEye": 6.54253
+        },
+        {
+          "version": "after",
+          "sha256": "e45ab25fa78e540e347c079261a764c12ccb4b2b0b2339fe83efed8f343582fc",
+          "elevation": 4.811144998924137,
+          "absoluteEye": 6.54253
+        }
+      ]
+    },
+    "streets-cf/gc-sg-bays-4x": {
+      "name": "Newnham · South Green Road door arches at 4×",
+      "targets": [
+        "w175266561"
+      ],
+      "role": "support",
+      "context": [
+        "w3997794"
+      ],
+      "cameraBlock": "B715",
+      "status": "Zoom control",
+      "note": "Same camera centred on the two fanlights. Check the keystones, striped Gault brick and panelled doors. Source credit Pocock + Shaw · South Green Road listing · No. 4.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-789.37911,1169.67533],
+        "view": [-778.8266134585843,1166.5697194733223],
+        "heading": 73.60079,
+        "pitch": 0.0567,
+        "rollDeg": -0.10446,
+        "vfov": 12.58514,
+        "zoom": 6.958634083193473,
+        "viewSize": [1494,1000],
+        "eyeHeight": 1.7313850010758634,
+        "eyeY": 6.54253
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "69f7c4bb40472a67e1016e58e05bef6725909adf470371c1afece73950358d8b",
+          "elevation": 4.811144998924137,
+          "absoluteEye": 6.54253
+        },
+        {
+          "version": "after",
+          "sha256": "8f63fffd1133a9e1bfe00b79a555163d6fd799f39224ea010931187038848a18",
+          "elevation": 4.811144998924137,
+          "absoluteEye": 6.54253
+        }
+      ]
+    }
+  }
+}

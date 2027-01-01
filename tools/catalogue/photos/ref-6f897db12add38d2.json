@@ -1,0 +1,54 @@
+{
+  "id": "ref-6f897db12add38d2",
+  "url": "https://www.rightmove.co.uk/house-prices/details/43ed0957-5592-4168-9448-a0300a003b66",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/d76eef7da/170759552/d76eef7da24b120e7673cfd32d2ab16d_max_296x197.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c88daf43994277534da63b85ddea85cf5bf6f0e4869073f34f4f828fb474d4b1",
+  "width": 296,
+  "height": 197,
+  "views": {
+    "streets-ch/ospreyportal": {
+      "name": "Sheltered front entrance on Osprey Drive",
+      "targets": [
+        "w502718611",
+        "w833358848"
+      ],
+      "context": [
+        "w502718607",
+        "w531236361"
+      ],
+      "cameraBlock": "B834",
+      "fit": "estimated",
+      "note": "Wide view from the Rightmove history at No. 95. Date unknown. Check the central entrance, railings and two end balconies against the 2026 aerial. Source credit Rightmove · 95 Osprey Drive, Trumpington, CB2 9FU.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-972.08673,3901.83415],
+        "view": [-962.481177908047,3907.1945015751094],
+        "heading": 119.16358,
+        "pitch": 0.13043,
+        "rollDeg": 0,
+        "vfov": 60.3656,
+        "zoom": 1.3193106027705637,
+        "viewSize": [1184,788],
+        "eyeHeight": 1.6557263174444437,
+        "eyeY": 12.07234
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7a010b95eea74cbb42f19a7bcfbdeb4a1b33312b9755e134b7020d06e3af5868",
+          "elevation": 10.416613682555557,
+          "absoluteEye": 12.07234
+        },
+        {
+          "version": "after",
+          "sha256": "5a5ac1b79efc99d47ff547c78ee9a1392811f46b37fcd2dd72ac424f32f8187b",
+          "elevation": 10.416613682555557,
+          "absoluteEye": 12.07234
+        }
+      ]
+    }
+  }
+}

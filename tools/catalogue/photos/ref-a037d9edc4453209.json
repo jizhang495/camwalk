@@ -1,0 +1,93 @@
+{
+  "id": "ref-a037d9edc4453209",
+  "url": "https://www.rightmove.co.uk/properties/96425796",
+  "aliases": [
+    "https://www.rightmove.co.uk/house-prices/details/bc86a25c-1ff4-4b9e-9c15-ebf66f1edcee",
+    "https://media.rightmove.co.uk/property-photo/89ba2ace7/96425796/89ba2ace78abe1dbd439733a452de8af.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a037d9edc44532098f2e31a20cb8f4e6fd14a200b910aba7df68ef6d74e9d5e6",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-cf/highfieldgravel": {
+      "name": "14 Highfield Avenue, garage and leaded door",
+      "targets": [
+        "w170756166"
+      ],
+      "context": [
+        "w4075971"
+      ],
+      "cameraBlock": "B232",
+      "fit": "estimated",
+      "note": "The door number and the December letting archive identify the address. Fit uses the canopy, chimney and sidelights. The listing date is not a photograph date. Source credit OpenRent via Rightmove, 14 Highfield Avenue, 14 December 2026 letting advertisement, cover photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [705.65,-2108.58],
+        "view": [711.8022328557704,-2099.4613361237307],
+        "heading": 145.99302,
+        "pitch": 0.26291,
+        "rollDeg": 1.016072,
+        "vfov": 48.212898,
+        "zoom": 1.7148631004028319,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.8342855148315405,
+        "eyeY": 9.4005
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "edf30eb8d81ded40ddc44443d004aebe14eb04d750b9a584c8bdf210b9bccb7a",
+          "elevation": 7.566214485168459,
+          "absoluteEye": 9.4005
+        },
+        {
+          "version": "after",
+          "sha256": "43a8e8d3d5974e491d28c3b41a065a9e2bd3305efe17dd6dbc9c41c8cbceffc9",
+          "elevation": 7.566214485168459,
+          "absoluteEye": 9.4005
+        }
+      ]
+    },
+    "streets-cf/highfieldgravel-4x": {
+      "name": "No. 14 upper lights and red brick return",
+      "targets": [
+        "w170756166"
+      ],
+      "role": "support",
+      "context": [
+        "w4075971"
+      ],
+      "cameraBlock": "B232",
+      "status": "Zoom control",
+      "note": "Fourfold centre crop from the same position. Photograph date unknown. Source credit OpenRent via Rightmove, 14 Highfield Avenue, 14 December 2026 letting advertisement, cover photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [705.65,-2108.58],
+        "view": [711.8022328557704,-2099.4613361237307],
+        "heading": 145.99302,
+        "pitch": 0.26291,
+        "rollDeg": 1.016072,
+        "vfov": 12.765619,
+        "zoom": 6.859452341468206,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.8342855148315405,
+        "eyeY": 9.4005
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f892c1013b2ba39a536cbd0de33040cb7ce42290d0130e1333c93f6884f97d13",
+          "elevation": 7.566214485168459,
+          "absoluteEye": 9.4005
+        },
+        {
+          "version": "after",
+          "sha256": "ddfa260f24a3893a0c6c839bb09a25f6525c9bfd5669c0581e1fe0b56bf542e1",
+          "elevation": 7.566214485168459,
+          "absoluteEye": 9.4005
+        }
+      ]
+    }
+  }
+}

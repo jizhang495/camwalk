@@ -1,0 +1,50 @@
+{
+  "id": "ref-e12b5ccbf6f80325",
+  "url": "https://www.princebuild.co.uk/wp-content/uploads/2026/07/WhatsApp-Image-2026-01-23-at-12.34.26-768x1024.jpeg",
+  "aliases": [
+    "https://www.princebuild.co.uk/case-study/cambridge-science-park-full-refurbishment/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2ad03a25c109142ae2eab9ef09ccae19c12b3639c56654dbc68068febb695b57",
+  "width": 768,
+  "height": 1024,
+  "views": {
+    "streets-cg/cy-332-stair": {
+      "name": "332 Cambridge Science Park, the replacement stair",
+      "targets": [
+        "w32554638"
+      ],
+      "role": "support",
+      "cameraBlock": "B005",
+      "status": "Supplementary view",
+      "note": "Princebuild, refurbishment completed December 2025. The photograph was uploaded in July 2026. The base treads, landing posts and narrow glazed door guide this estimated comparison. The enclosed stair is assigned to the rear as the front has a glazed end.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1670.968,-3344.683],
+        "view": [1674.254704251569,-3355.180503282339],
+        "heading": 17.38502,
+        "pitch": 0.032896,
+        "rollDeg": 0.2023,
+        "vfov": 97.852215,
+        "zoom": 0.6687665197786898,
+        "viewSize": [768,1024],
+        "eyeHeight": 1.8288672725021833,
+        "eyeY": 8.0246
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ca96dcf2b7059eb7a1fb98561a05c9115537a77e9a1ecc3d38692eb4229ea4d5",
+          "elevation": 6.195732727497816,
+          "absoluteEye": 8.0246
+        },
+        {
+          "version": "after",
+          "sha256": "a7ca2834772b3198a75101531ff96ab06628b7fb69b135e228652f555a78d7a3",
+          "elevation": 6.195732727497816,
+          "absoluteEye": 8.0246
+        }
+      ]
+    }
+  }
+}

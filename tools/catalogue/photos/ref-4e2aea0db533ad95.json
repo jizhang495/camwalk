@@ -1,0 +1,81 @@
+{
+  "id": "ref-4e2aea0db533ad95",
+  "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/rKE3Z_e5rEq6rL3ZeA6aNw.pdf#page=6",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3886647fb100eae5472421a7654eb6159eba68f8d0282303c68d03f591ecaad9",
+  "width": 1163,
+  "height": 741,
+  "views": {
+    "streets-cg/pstuke-west": {
+      "name": "1 Stukeley Close, breakfast bay and rear roof",
+      "targets": [
+        "w176178449"
+      ],
+      "cameraBlock": "B628-R1",
+      "fit": "estimated",
+      "note": "Fit to the upper windows, solar panels, patio doors and angled end of the kitchen. Vertical correction in the photograph leaves some uncertainty at the eaves. The listing appeared in October 2026. Photograph undated. Private grounds. Source credit Cheffins, Stukeley Close, brochure page 6, breakfast bay and rear roof.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1354.238,573.329],
+        "view": [-1343.742266878485,570.0366473090005],
+        "heading": 72.584148,
+        "pitch": 0.019429,
+        "vfov": 79.216145,
+        "zoom": 0.9272729605652451,
+        "viewSize": [1356,864],
+        "eyeHeight": 1.908024915426969,
+        "eyeY": 7.334375
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4cd0cef52277b6b470f3106bcf3eb72cb6cf525a8c04d72512676655ecebfd3d",
+          "elevation": 5.426350084573031,
+          "absoluteEye": 7.334375
+        },
+        {
+          "version": "after",
+          "sha256": "44237aa535cd5196cca69203a28153f5f53ba5a6c60eb39a43df4af4568324f5",
+          "elevation": 5.426350084573031,
+          "absoluteEye": 7.334375
+        }
+      ]
+    },
+    "streets-cg/pstuke-west-4x": {
+      "name": "1 Stukeley Close, breakfast bay and rear roof at 4×",
+      "targets": [
+        "w176178449"
+      ],
+      "role": "support",
+      "cameraBlock": "B628-R1",
+      "status": "Zoom control",
+      "note": "Same viewpoint, 4×. Inspect the white mullions, threshold and glimpse into the dining room. Source credit Cheffins, Stukeley Close, brochure page 6, breakfast bay and rear roof.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1354.238,573.329],
+        "view": [-1343.742266878485,570.0366473090005],
+        "heading": 72.584148,
+        "pitch": 0.019429,
+        "vfov": 23.376625,
+        "zoom": 3.709091883162853,
+        "viewSize": [1356,864],
+        "eyeHeight": 1.908024915426969,
+        "eyeY": 7.334375
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e13ba62b458a68d1909e8ef8e51bb1a198094efaf87fc1018abddfe13ddc2b46",
+          "elevation": 5.426350084573031,
+          "absoluteEye": 7.334375
+        },
+        {
+          "version": "after",
+          "sha256": "e6034910575d06401b16639f82e72b9bc4dbe66ffdef326a85b14613e74c5277",
+          "elevation": 5.426350084573031,
+          "absoluteEye": 7.334375
+        }
+      ]
+    }
+  }
+}

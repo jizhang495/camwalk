@@ -1,0 +1,56 @@
+{
+  "id": "ref-037a1722bc6c3d11",
+  "url": "https://www.rightmove.co.uk/house-prices/details/7f86f3c4-e39a-46df-a414-871907165da5",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/1904e5f84/63324903/1904e5f8456ff3148ca9c41a893e0a03_max_656x437.jpg"
+  ],
+  "date": "2019-06-27",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e30fae1529fc98505fa4546fce2b247de148c53d663525179b9ebcf4903bc62c",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-cg/quainton-3": {
+      "name": "Quainton Close · 3 between two low garage roofs",
+      "targets": [
+        "w169994965",
+        "w169994963",
+        "w169994960",
+        "w3752190"
+      ],
+      "context": [
+        "w169994962"
+      ],
+      "cameraBlock": "B423",
+      "fit": "estimated",
+      "note": "The original EXIF time of 15:30 on 27 June 2019 agrees with the advert date. The June 2019 advert shows a continuous staggered trio of white and red brick fronts with blue garage doors and tall chimneys. The roof survey confirms the step and low front wings. The road and the relative roof lines place the camera opposite the middle home. Earlier colours may have changed. Estimated lens height 1.88 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2878.75535,-910.35605],
+        "view": [2889.6867844838926,-909.1297791798464],
+        "heading": 96.40059,
+        "pitch": -0.02858,
+        "rollDeg": -0.18998,
+        "vfov": 44.88348,
+        "zoom": 1.85783214745228,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.87948728123218,
+        "eyeY": 9.21921
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d7990e48ffb4c598d3261ac00e4cfd66ca1c78b2bf082ef25693caf20013b00b",
+          "elevation": 7.3397227187678205,
+          "absoluteEye": 9.21921
+        },
+        {
+          "version": "after",
+          "sha256": "bf1fb679775deb303008875173bfa0fa23c2157ec7f9fb521386faec00ba2735",
+          "elevation": 7.3397227187678205,
+          "absoluteEye": 9.21921
+        }
+      ]
+    }
+  }
+}

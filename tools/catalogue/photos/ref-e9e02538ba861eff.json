@@ -1,0 +1,49 @@
+{
+  "id": "ref-e9e02538ba861eff",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2018/P40519618.html",
+  "date": "2018-04-05",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "342f2d61eb4d71e234862e8e041df2c6aa8386ba7fd0d1880e2f60d02a48dbdb",
+  "width": 500,
+  "height": 375,
+  "views": {
+    "streets-cg/psw-garden": {
+      "name": "Swirles Court B around the garden lawn",
+      "targets": [
+        "w501347170"
+      ],
+      "context": [
+        "w501347258"
+      ],
+      "cameraBlock": "B299-U1",
+      "fit": "estimated",
+      "note": "Link only. Approximate standing camera fitted to the mapped corners and roof heights. Private court view. The standing estimate is in front of the mapped tree line. Look for the alternating kitchen bays, central entry and low retaining edge of the raised lawn. Source credit © cambridge2000.com, Girton College, Swirles Court Building B, 5 April 2018.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2197.22318,-1696.43211],
+        "view": [-2193.8288313230073,-1706.8953024888629],
+        "heading": 17.973504,
+        "pitch": 0.1327405,
+        "vfov": 46.802439,
+        "zoom": 1.7730845058275566,
+        "viewSize": [960,720],
+        "eyeHeight": 1.6429008457863326,
+        "eyeY": 16.9164
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b94ba7772922034ba4c3fc1acd50daae7800db0bd8b57aa2752faf7c84968bbd",
+          "elevation": 15.273499154213667,
+          "absoluteEye": 16.9164
+        },
+        {
+          "version": "after",
+          "sha256": "d138640beeca91f50accce3455e7b14d1c8b5846741168b7b5d8b1169448a16c",
+          "elevation": 15.273499154213667,
+          "absoluteEye": 16.9164
+        }
+      ]
+    }
+  }
+}

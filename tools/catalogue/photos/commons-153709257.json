@@ -1,0 +1,54 @@
+{
+  "id": "commons-153709257",
+  "url": "https://www.geograph.org.uk/photo/6822109",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:29_and_30,_The_Pickerel_Inn,_Magdalene_Street,_Cambridge_-_geograph.org.uk_-_6822109.jpg"
+  ],
+  "page": 153709257,
+  "photographer": "Jo and Steve Turner",
+  "date": "2016-07-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "392cea799b5cddefda62c3edf63287cb60bbece2d395c6a0f8234af9e6837e75",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/db/29_and_30%2C_The_Pickerel_Inn%2C_Magdalene_Street%2C_Cambridge_-_geograph.org.uk_-_6822109.jpg",
+  "width": 5184,
+  "height": 3456,
+  "views": {
+    "streets-cf/ms-pickerel": {
+      "name": "The Pickerel Inn and No. 29 · towards the bridge",
+      "targets": [
+        "w137992313",
+        "w137983082"
+      ],
+      "cameraBlock": "B411-01",
+      "fit": "estimated",
+      "note": "Fit to the college pavement, the carriage opening and the shared wall. The blue paint and former electronics sign were replaced by 2023. Retain today’s off-white inn and the operator’s confirmed lettering at No. 29. Upper windows and projected jetty constrain the fit. Source credit Jo and Steve Turner · Geograph 6822109 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-95.51,-681.821],
+        "view": [-94.76891899854407,-670.8459920752065],
+        "heading": 176.137,
+        "pitch": 0.13426,
+        "vfov": 35.272,
+        "zoom": 2.4136582648897775,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.5051174997538368,
+        "eyeY": 3.295
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "451dc17d265236e5b6d629ff3e064377e4fbe23a0aae15506b4ee5ec40539c07",
+          "elevation": 1.7898825002461631,
+          "absoluteEye": 3.295
+        },
+        {
+          "version": "after",
+          "sha256": "22c37ba8cafcee09e8e98d619a3cf451c39ebd8af7aca607276b47cc2ca18853",
+          "elevation": 1.7898825002461631,
+          "absoluteEye": 3.295
+        }
+      ]
+    }
+  }
+}

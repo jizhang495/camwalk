@@ -1,0 +1,54 @@
+{
+  "id": "ref-203489d810a5c79b",
+  "url": "https://www.rightmove.co.uk/house-prices/details/19951da7-3528-4877-9759-6e5f0f63858a",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/93267a6ca/115372193/93267a6ca5415b6269948992aff32667_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "44e56adb227e036946a2e97e40d2f87baf175aeee97bac600619ca68120ebb5b",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-ch/pwarwick26": {
+      "name": "Warwick Road, the iron gate and paired additions",
+      "targets": [
+        "w126946567"
+      ],
+      "context": [
+        "w126946674",
+        "w932155234",
+        "w4076106",
+        "w932155236"
+      ],
+      "cameraBlock": "B251",
+      "fit": "estimated",
+      "note": "The numbered archive, later view from No. 24 and approved report agree on the two depths of the front and the shallow slope on No. 28. The April 2022 sale record does not date the photographs. Hedge height, ground elevation and the entrance behind the gate are estimates. Source credit Rightmove, 26 Warwick Road sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-556.3398,-1962.3759],
+        "view": [-548.747508683235,-1954.4161818792766],
+        "heading": 136.3534,
+        "pitch": 0.07022,
+        "vfov": 76.157,
+        "zoom": 0.9793650128744745,
+        "viewSize": [1152,769],
+        "eyeHeight": 1.8716742999196008,
+        "eyeY": 11.8553
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a42d4f3536abf4c8c02627cd56fd349b074eb3e59fb65ac8e3f69b3d512312d8",
+          "elevation": 9.983625700080399,
+          "absoluteEye": 11.8553
+        },
+        {
+          "version": "after",
+          "sha256": "c367ec2233bf5d73e97e29fb3558a772b7615a0e6e39093df4cbea6a62b441df",
+          "elevation": 9.983625700080399,
+          "absoluteEye": 11.8553
+        }
+      ]
+    }
+  }
+}

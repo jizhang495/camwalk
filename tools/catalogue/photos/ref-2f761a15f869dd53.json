@@ -1,0 +1,51 @@
+{
+  "id": "ref-2f761a15f869dd53",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/sectionimages/c9c68971-1b45-e84b-8a07-480c2e601882",
+  "aliases": [
+    "https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/department-of-physics-maxwell-centre"
+  ],
+  "photographer": "AccessAble",
+  "date": "2024-08-19",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "dc7d417c119db324a9eebdba9410bad4512c273fc0a0bf4d56f7b75fe2cd97b7",
+  "width": 1200,
+  "height": 900,
+  "views": {
+    "streets-cg/maxwellnorth": {
+      "name": "Maxwell Centre from the crossing at The Green",
+      "targets": [
+        "w390253291"
+      ],
+      "cameraBlock": "B420",
+      "fit": "estimated",
+      "note": "AccessAble survey, Pixel 7 EXIF 14:21:57. Photographer and licence unstated. Align the northern eaves, the three coloured blade rows and the folded sills. Framing favours the building. The road crossing has a looser fit. Source credit AccessAble · survey photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1828.11356738,-745.1083348],
+        "view": [-1819.3681164498907,-738.4362220889426],
+        "heading": 127.34087223,
+        "pitch": -0.03744128,
+        "rollDeg": 0.4673994,
+        "vfov": 53.71069207,
+        "zoom": 1.5154101145286947,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.4578744417063199,
+        "eyeY": 15.21931527
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "097ccea200d2e04fe306b58b8317ab520dd4611194cfc0ea492bce367ec9e9d0",
+          "elevation": 13.76144082829368,
+          "absoluteEye": 15.21931527
+        },
+        {
+          "version": "after",
+          "sha256": "1c6b5abfe613bc396f08af7621e418daa02de7d5952369243b360ada8c9e983d",
+          "elevation": 13.76144082829368,
+          "absoluteEye": 15.21931527
+        }
+      ]
+    }
+  }
+}

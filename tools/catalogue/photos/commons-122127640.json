@@ -1,0 +1,50 @@
+{
+  "id": "commons-122127640",
+  "url": "https://commons.wikimedia.org/wiki/File:27-28_Magdalene_Street,_Cambridge.jpg",
+  "page": 122127640,
+  "photographer": "Smb1001",
+  "date": "2022-08-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "3ab945074ff580367ccc4302585586c44fab3e3abd17deb4754c678fe53328da",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/3/32/27-28_Magdalene_Street%2C_Cambridge.jpg",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "streets-cf/ms-grocer": {
+      "name": "University Grocers and No. 28 · south approach",
+      "targets": [
+        "w137983092"
+      ],
+      "cameraBlock": "B411-01",
+      "fit": "estimated",
+      "note": "Three dormers above the shared fascia, the two doorways and the stepped display at Nos. 26–28. The 2022 photograph predates Football Finery at No. 28. The opposite kerb and camera level are estimates. Source credit Smb1001 · 27-28 Magdalene Street, Cambridge · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-94.054,-680.424],
+        "view": [-104.97652963483407,-679.1207938090341],
+        "heading": 263.196,
+        "pitch": 0.12937,
+        "vfov": 37.675,
+        "zoom": 2.2491817786889747,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.8141830057203783,
+        "eyeY": 3.627
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "aea87a1fd54e7170dd75e0f441e517c02dc005ca7ad6704acc037acfafc6ecf4",
+          "elevation": 1.8128169942796215,
+          "absoluteEye": 3.627
+        },
+        {
+          "version": "after",
+          "sha256": "d4464d0492e80a612cfcfd1adce990abbca27c24aaa95ee7d34e78daa547d537",
+          "elevation": 1.8128169942796215,
+          "absoluteEye": 3.627
+        }
+      ]
+    }
+  }
+}

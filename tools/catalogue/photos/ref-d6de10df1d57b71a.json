@@ -1,0 +1,47 @@
+{
+  "id": "ref-d6de10df1d57b71a",
+  "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=22&zoom=215,294,112",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a87f246ec7970eafa239239610866afcfab4c8a6d3943721a7b2ecf2de87aca7",
+  "width": 230,
+  "height": 173,
+  "views": {
+    "streets-cf/fdpickets": {
+      "name": "A white picket fence and the bay of the villa",
+      "targets": [
+        "w211734006"
+      ],
+      "context": [
+        "w49706961"
+      ],
+      "fit": "estimated",
+      "note": "PDF page 22, Im2 (155 0 R). Match the view through the gateway to the white bay, doorway, two trees and pickets. The extent of today's tree cover is uncertain. Source credit South Cambridgeshire District Council · Fen Ditton Conservation Area Appraisal, p. 20.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3787.7868,-1728.9088],
+        "view": [3779.143989090666,-1735.7133440394998],
+        "heading": 308.2136,
+        "pitch": 0.02645,
+        "vfov": 26.26473,
+        "zoom": 3.2889741511979933,
+        "viewSize": [1150,865],
+        "eyeHeight": 1.5335513053229253,
+        "eyeY": 9.4022
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5df9173abc5f7a09c26d5d22af412e38d887da40dcd7c1cc6a008320f67ca6ac",
+          "elevation": 7.868648694677075,
+          "absoluteEye": 9.4022
+        },
+        {
+          "version": "after",
+          "sha256": "2973a2291764dd44e1c46d1cc5e726e9cf59935f299a31e742569d83c428d72c",
+          "elevation": 7.868648694677075,
+          "absoluteEye": 9.4022
+        }
+      ]
+    }
+  }
+}

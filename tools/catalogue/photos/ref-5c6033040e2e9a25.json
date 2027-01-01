@@ -1,0 +1,55 @@
+{
+  "id": "ref-5c6033040e2e9a25",
+  "url": "https://www.rightmove.co.uk/house-prices/details/b7899d8c-a015-43d7-a2ec-04d2cdb724f2",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/6aa841d0f/128642492/6aa841d0f0f5fc9a0c7494fd0313fef8_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ed8965a89e9614fa9e33fc4932d71c7f92cc13f55e4b596d3ef8f26dac604ad8",
+  "width": 656,
+  "height": 434,
+  "views": {
+    "streets-cg/rawlyn-close-5": {
+      "name": "Rawlyn Close · 5 and the flat porch",
+      "targets": [
+        "w169584631",
+        "w430080493",
+        "w3752186"
+      ],
+      "context": [
+        "w430080278",
+        "w54202525"
+      ],
+      "cameraBlock": "B415",
+      "fit": "estimated",
+      "note": "From the November 2022 advert, confirmed by the number above the low garage. The shared flat roof over the garage and entry, recessed leaf and side window distinguish this gabled pair. Vegetation obscures the neighbouring entrance. Small roll and wide-angle corrections are estimates. Estimated lens height 1.78 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2968.54142,-825.11022],
+        "view": [2973.263282245643,-835.045209528589],
+        "heading": 25.42062,
+        "pitch": 0.03174,
+        "rollDeg": 1.98128,
+        "vfov": 60.01505,
+        "zoom": 1.3286463101654478,
+        "viewSize": [1200,794],
+        "eyeHeight": 1.7054470785902698,
+        "eyeY": 7.78478
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3c87d75fd5d5bcd3403dd599c0b8c0f17dcd67b6f821adde408688407831d554",
+          "elevation": 6.07933292140973,
+          "absoluteEye": 7.78478
+        },
+        {
+          "version": "after",
+          "sha256": "2c6b5f01751e388e406f71901d999a6e9c07f17cfca79fafbedb284016bb9126",
+          "elevation": 6.064293940153135,
+          "absoluteEye": 7.78478
+        }
+      ]
+    }
+  }
+}

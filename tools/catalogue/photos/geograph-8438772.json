@@ -1,0 +1,104 @@
+{
+  "id": "geograph-8438772",
+  "url": "https://www.geograph.org.uk/photo/8438772",
+  "photographer": "Stephen Craven",
+  "date": "2026-10-19",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "bdd648e17b905e8b8566ff89d7494680ad0fa39a0312ef4cf2ad5e1c258a854f",
+  "download": "https://s0.geograph.org.uk/geophotos/08/43/87/8438772_34bf921b.jpg",
+  "width": 640,
+  "height": 481,
+  "views": {
+    "streets-cg/northscreen": {
+      "name": "Cambridge North from the shared path",
+      "targets": [
+        "w464096021"
+      ],
+      "context": [
+        "w496339910",
+        "w495036682",
+        "w464097695",
+        "w556972942",
+        "w1435215301",
+        "w1435215303",
+        "w1435215304",
+        "n4592511848",
+        "n6482969227",
+        "n9044405558"
+      ],
+      "cameraBlock": "B197",
+      "fit": "estimated",
+      "note": "Fit the four corners of the aluminium fascia, the two glazed stair heads, the recessed plane of the doors and the sculpture across the forecourt. The camera is about 6.4 m north-east of the reported pin. The hotel side is visible at the left edge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2702.317157,-2237.945015],
+        "view": [2711.6793265714377,-2232.1700880813587],
+        "heading": 121.667796,
+        "pitch": 0.076221,
+        "rollDeg": -1.279812,
+        "vfov": 41.769161,
+        "zoom": 2.011054561121889,
+        "viewSize": [640,481],
+        "eyeHeight": 1.3359810888835972,
+        "eyeY": 3.569039
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5401e0e0a1f37c81f168e06391bfdd498f5b19c9d9e8c3b2b232104975c3f981",
+          "elevation": 2.233057911116403,
+          "absoluteEye": 3.569039
+        },
+        {
+          "version": "after",
+          "sha256": "ede801524e74259224d6e387a1c4e41ea3015ff1b4d909b8b38f10a33107128f",
+          "elevation": 2.233057911116403,
+          "absoluteEye": 3.569039
+        }
+      ]
+    },
+    "streets-cg/northscreen-4x": {
+      "name": "Cambridge North screen and coffee counter",
+      "targets": [
+        "w464096021"
+      ],
+      "role": "support",
+      "context": [
+        "w1435215304",
+        "n4592511848",
+        "n6482969227"
+      ],
+      "cameraBlock": "B197",
+      "status": "Zoom control",
+      "note": "Same public approach. Centre on the entrance under the transition between fine and coarse perforations, with Costa to its left. The glass line stays closed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2702.317157,-2237.945015],
+        "view": [2711.945953616008,-2232.6265306550426],
+        "heading": 118.91415,
+        "pitch": 0.057394,
+        "rollDeg": -1.279812,
+        "vfov": 10.89776,
+        "zoom": 8.044217652111826,
+        "viewSize": [640,481],
+        "eyeHeight": 1.3359810888835972,
+        "eyeY": 3.569039
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f8b8de594641237e8f7cb50a7102f08f535221f8e5519255d5924a837b012f3c",
+          "elevation": 2.233057911116403,
+          "absoluteEye": 3.569039
+        },
+        {
+          "version": "after",
+          "sha256": "6b56cc85e5eadedf434b84c38d299685590ce20e4fd649adffbdbdbe3ab54c50",
+          "elevation": 2.233057911116403,
+          "absoluteEye": 3.569039
+        }
+      ]
+    }
+  }
+}

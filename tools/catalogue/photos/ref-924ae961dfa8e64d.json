@@ -1,0 +1,93 @@
+{
+  "id": "ref-924ae961dfa8e64d",
+  "url": "https://www.rightmove.co.uk/house-prices/details/3fae2990-fd72-4471-bd3e-d49c6fb54546",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/42b082ff5/137280263/42b082ff5e19f07e8f52bd783313706d.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "924ae961dfa8e64d7a9d6d0951044b8cea046d6ed2e7e62d9caac15e98a8d0e9",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-cf/highfieldarch": {
+      "name": "13 and 15 Highfield Avenue, twin bays and brick arch",
+      "targets": [
+        "w170739118",
+        "w430531413"
+      ],
+      "context": [
+        "w4075971"
+      ],
+      "cameraBlock": "B232",
+      "fit": "estimated",
+      "note": "Camera aligned to the two tiled gables, white double arch and low garden wall. The archive dates the sale campaign. The 2026 porch approval does not confirm construction. Source credit Rightmove, 13 Highfield Avenue, July to October 2023 sales archive, cover photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [705.9,-2108.77],
+        "view": [698.818046205641,-2117.1870024625496],
+        "heading": 319.92319,
+        "pitch": 0.012819,
+        "rollDeg": -0.645258,
+        "vfov": 44.990886,
+        "zoom": 1.8529080338579893,
+        "viewSize": [1024,682],
+        "eyeHeight": 2.2815534322142597,
+        "eyeY": 9.8458
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7d995c27793d5a3e2691d7826d665bb0781063ec28ae0da28dc71519fceff8ca",
+          "elevation": 7.564246567785741,
+          "absoluteEye": 9.8458
+        },
+        {
+          "version": "after",
+          "sha256": "d92403e7c207e0b8cb01f9100b670457aa8b09ea1def363988085ca2f54bc164",
+          "elevation": 7.564246567785741,
+          "absoluteEye": 9.8458
+        }
+      ]
+    },
+    "streets-cf/highfieldarch-4x": {
+      "name": "No. 13 timber-framed box bay and stretcher bond",
+      "targets": [
+        "w170739118"
+      ],
+      "role": "support",
+      "context": [
+        "w4075971"
+      ],
+      "cameraBlock": "B232",
+      "status": "Zoom control",
+      "note": "Fourfold centre crop from the same position. Photograph date unknown. Source credit Rightmove, 13 Highfield Avenue, July to October 2023 sales archive, cover photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [705.9,-2108.77],
+        "view": [698.818046205641,-2117.1870024625496],
+        "heading": 319.92319,
+        "pitch": 0.012819,
+        "rollDeg": -0.645258,
+        "vfov": 11.821559,
+        "zoom": 7.411632006272462,
+        "viewSize": [1024,682],
+        "eyeHeight": 2.2815534322142597,
+        "eyeY": 9.8458
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e337540ec0edecb534327534ae5c4f7678515c12b47e993844bb3b81f97d1f67",
+          "elevation": 7.564246567785741,
+          "absoluteEye": 9.8458
+        },
+        {
+          "version": "after",
+          "sha256": "8657700845d292cd713e25507dd4ce1083ce4c4599f413090f9cbd4de1985b75",
+          "elevation": 7.564246567785741,
+          "absoluteEye": 9.8458
+        }
+      ]
+    }
+  }
+}

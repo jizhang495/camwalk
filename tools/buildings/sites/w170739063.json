@@ -28,5 +28,9 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-9283f419c4834e42#streets-cf/highfieldlamp",
+    "ref-9283f419c4834e42#streets-cf/highfieldlamp-4x"
+  ]
 }

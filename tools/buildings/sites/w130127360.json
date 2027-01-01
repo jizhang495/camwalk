@@ -25,5 +25,9 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-0b0b6590d92937d6#streets-cf/ger-franks-7",
+    "ref-59250a51b5605ac7#streets-cf/ger-franks-7-low"
+  ]
 }

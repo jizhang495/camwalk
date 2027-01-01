@@ -28,5 +28,9 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-92cd0673bc6d36e9#streets-cg/highfieldovals",
+    "ref-f6a9a3bba4272007#streets-cg/highfieldpergola"
+  ]
 }

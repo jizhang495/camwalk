@@ -80,5 +80,15 @@
     "materials": "customised",
     "priority": "destination"
   },
-  "lastVerified": "2027-01-01"
+  "lastVerified": "2027-01-01",
+  "photoViews": [
+    "commons-122127630#streets-cg/ms-barber-4x",
+    "commons-122127630#streets-cg/ms-blue",
+    "commons-122127633#streets-cg/ms-gable",
+    "commons-122127635#streets-cg/ms-bis",
+    "commons-122127636#streets-cg/ms-bowns-4x",
+    "commons-122127636#streets-cg/ms-jetty",
+    "ref-79bb08f760f20ffe#streets-cg/ms-tea",
+    "ref-fa66ebd8a046638e#streets-cg/ms-fleur"
+  ]
 }

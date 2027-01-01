@@ -1,0 +1,48 @@
+{
+  "id": "ref-28a50030d12b36bb",
+  "url": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=113&viewrect=93,213,296,221",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7af876f4b70c97a91cae29acd0af489f4bbf1a138fec6580b0442467b865c7dc",
+  "width": 868,
+  "height": 648,
+  "views": {
+    "streets-cf/phf-render": {
+      "name": "Rendered outbuilding, the garden elevation",
+      "targets": [
+        "w155194972"
+      ],
+      "context": [
+        "w103805134"
+      ],
+      "cameraBlock": "B227",
+      "fit": "estimated",
+      "note": "Link only. Undated survey photograph in the September 2025 report. Figure 3 on PDF p.106 locates the farm buildings. Standing camera estimated within the private yard. The four high windows, inset doorway and shallow flush verge are the principal checks. The report identifies this former unit as disused. Source credit MD Ecology, Eddington Environmental Statement, September 2025, volume 3 part 3, PDF p.113, sheet 23, the rendered outbuilding as viewed across the grass.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2654.19001,-2828.90747],
+        "view": [-2661.2462017631588,-2837.3460811298914],
+        "heading": 320.098331,
+        "pitch": 0.0127276,
+        "vfov": 52.431382,
+        "zoom": 1.5583369075192577,
+        "viewSize": [868,648],
+        "eyeHeight": 1.4771985062479942,
+        "eyeY": 13.39413
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8953b4c4c794894f8b4d105ce8febdd96bed2d625588ad019a0ef832508e8c73",
+          "elevation": 11.916931493752006,
+          "absoluteEye": 13.39413
+        },
+        {
+          "version": "after",
+          "sha256": "a2658c1b4ee54883d81e7a574294555f4af2d221c9b68a8d46fdf7ef1124bbb0",
+          "elevation": 11.916931493752006,
+          "absoluteEye": 13.39413
+        }
+      ]
+    }
+  }
+}

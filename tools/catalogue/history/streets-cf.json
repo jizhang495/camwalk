@@ -1,0 +1,18 @@
+{
+  "batch": "streets-cf",
+  "note": "Fitted daylight comparisons at the same world eye and lens. Dates refer to the photographs. Zoom and walking controls are supplementary. See site notes for newer changes.",
+  "versions": {
+    "before": {
+      "status": "exact",
+      "revision": "32358ccc2902f82e1309ccc27dc4614a54cb117c",
+      "timestamp": "2027-01-01T11:39:16.267Z",
+      "round": "cb9f1d25bd1903004559731b07c73f7a6cae397cbf7b7635971438a14d66b68e"
+    },
+    "after": {
+      "status": "exact",
+      "revision": "1362f9f1f36b5a15270cf34e8a9ec80a188063b8",
+      "timestamp": "2027-01-01T13:10:19.963Z",
+      "round": "e4dbd6669c93c061a965314e9ea10a85a5c98ae8a8cdd6b0d2bc4b8ee431907a"
+    }
+  }
+}

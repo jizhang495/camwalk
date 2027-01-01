@@ -32,6 +32,12 @@
     "commons-58696451#architecture/u-ceb",
     "commons-58696451#architecture/u-ceb-4x",
     "commons-58696451#architecture/u-ceb-step-l",
-    "commons-58696451#architecture/u-ceb-step-r"
+    "commons-58696451#architecture/u-ceb-step-r",
+    "ref-07f46de7231bff5c#streets-cf/cebdoor",
+    "ref-243b45c9431667ae#streets-cf/cebramp",
+    "ref-5bb046a7a7bf2d10#streets-cf/cebbooth",
+    "ref-97b685eaaa1782d8#streets-cf/cebrise",
+    "ref-97b685eaaa1782d8#streets-cf/cebrise-4x",
+    "ref-e7d03253afd78531#streets-cf/cebscreen"
   ]
 }

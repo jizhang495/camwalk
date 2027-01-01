@@ -25,5 +25,9 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-7ec66c988ef0d74a#streets-cg/ger-franks-49",
+    "ref-c6d7927f4604746f#streets-cg/ger-franks-49-return"
+  ]
 }

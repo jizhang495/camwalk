@@ -1,0 +1,54 @@
+{
+  "id": "ref-a3bcb8d1a1b66c85",
+  "url": "https://www.rightmove.co.uk/house-prices/details/d64fee1c-0ff3-4345-92cb-15718b75ca3f",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/f91c2803d/90356230/f91c2803d834eb0ce1a6b0bf0772bc49_max_296x197.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0b4d03f5a6376d8f59276b4a3a7f2a9ca289f8a7e89b2ac4fd463b887d6b12c0",
+  "width": 295,
+  "height": 197,
+  "views": {
+    "streets-cg/ger-franks-31": {
+      "name": "The rendered and brick houses at the bend",
+      "targets": [
+        "w130127358",
+        "w430102294"
+      ],
+      "context": [
+        "w4008206",
+        "w130127373",
+        "w430102248",
+        "w130127355"
+      ],
+      "cameraBlock": "B248",
+      "fit": "estimated",
+      "note": "The property record indexed in September 2021 shows the rendered half at No. 29 beside the brickwork and canted bay of No. 31. The door, bay heads, eaves and stack constrain the fit. The visible edge of the previous pair helps set the angle. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2226.2783,-1985.0958],
+        "view": [2230.3822343764737,-1995.3015690858454],
+        "heading": 21.906,
+        "pitch": 0.04131,
+        "vfov": 54.6539,
+        "zoom": 1.4849546134291567,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.62,
+        "eyeY": 3.9234267034679653
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "afc7de12c0f79d3c4d433b56b458f51a9ba9601568c58252d57c4f41c73dfaee",
+          "elevation": 2.303426703467965
+        },
+        {
+          "version": "after",
+          "sha256": "0ea19751e7cdc9a5850307ae14149fab14c4d7ecf128fa190f7d12a7743e1594",
+          "elevation": 2.303426703467965,
+          "absoluteEye": 3.9234267034679653
+        }
+      ]
+    }
+  }
+}

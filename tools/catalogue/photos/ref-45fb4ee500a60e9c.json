@@ -1,0 +1,55 @@
+{
+  "id": "ref-45fb4ee500a60e9c",
+  "url": "https://bushandco.co.uk/property/quainton-close-cambridge",
+  "aliases": [
+    "https://api.bushandco.co.uk/wp-content/uploads/2026/07/HcsshC03akGs3I3CA4bkxw.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b36f863837d84680d3cd9c96144a99ef945499bdfed8135ccbd542a4f4ea9917",
+  "width": 1620,
+  "height": 1080,
+  "views": {
+    "streets-cg/quainton-12": {
+      "name": "Quainton Close · 12 and the stepped return",
+      "targets": [
+        "w169994964",
+        "w3752190"
+      ],
+      "context": [
+        "w169994961",
+        "w169995053",
+        "w169995325"
+      ],
+      "cameraBlock": "B423",
+      "fit": "estimated",
+      "note": "The advert was published on 22 July 2026. Number 12 is legible on the door and the map pin is near the centre of the southern offset house. The stepped neighbouring gable, white lower addition, central light and low hedge guide the fit. The high viewpoint and possible perspective correction are estimates. Estimated lens height 2.24 m above game terrain. No private access implied. Source credit Bush & Co · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2870.9003,-888.26712],
+        "view": [2861.5217166501698,-894.0153522804744],
+        "heading": 301.50457,
+        "pitch": 0.04067,
+        "rollDeg": 0.20423,
+        "vfov": 55.54199,
+        "zoom": 1.4571526739076315,
+        "viewSize": [1200,800],
+        "eyeHeight": 2.188248040113592,
+        "eyeY": 9.4758
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ff6a00ab6f37e07abd4e2abfab66e3de01c5aeb56f28ab8176e21de657df6eb0",
+          "elevation": 7.287551959886407,
+          "absoluteEye": 9.4758
+        },
+        {
+          "version": "after",
+          "sha256": "c4acfaab71b2d70f26edcebb1d722767a6172c3b78efab9ed8abf92153d88d21",
+          "elevation": 7.287551959886407,
+          "absoluteEye": 9.4758
+        }
+      ]
+    }
+  }
+}

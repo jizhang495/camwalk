@@ -1,0 +1,53 @@
+{
+  "id": "ref-916bab2de16a3c78",
+  "url": "https://www.rightmove.co.uk/house-prices/details/4b849355-b95b-46f3-9e72-926d56258f4b",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/5ae92cf38/21069119/5ae92cf38221aec974dce84f69d0b65f_max_296x197.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "996833b2ac0a23f4d9f42c355866ba87a5e985b6e75c80c8fd2a94260186bca6",
+  "width": 263,
+  "height": 197,
+  "views": {
+    "streets-cg/ger-franks-43": {
+      "name": "The pale door and tiled bays at Nos. 41 and 43",
+      "targets": [
+        "w130127363",
+        "w430102404"
+      ],
+      "context": [
+        "w4008206",
+        "w430102357",
+        "w130127357"
+      ],
+      "cameraBlock": "B248",
+      "fit": "estimated",
+      "note": "The Rightmove history for No. 43 includes this undated photograph. The door, upper lights and canted bays guide the fit. The planting hides part of No. 41. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2254.13,-1954.5699],
+        "view": [2260.2701192497275,-1963.6967250557973],
+        "heading": 33.9309,
+        "pitch": 0.11246,
+        "vfov": 39.3828,
+        "zoom": 2.1440751542398484,
+        "viewSize": [1200,899],
+        "eyeHeight": 1.62,
+        "eyeY": 3.9200000667572024
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cafaf88a79517fd152b18876b157a34b29e6384c94f1b8968360415ce4a4e3fd",
+          "elevation": 2.3000000667572023
+        },
+        {
+          "version": "after",
+          "sha256": "0ac8c8a3d92e1579d72e38e1544c9bff0128ea9b057c18dd25f55bc10ecf1e6f",
+          "elevation": 2.3000000667572023,
+          "absoluteEye": 3.9200000667572024
+        }
+      ]
+    }
+  }
+}

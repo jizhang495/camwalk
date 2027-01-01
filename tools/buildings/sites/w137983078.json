@@ -36,5 +36,9 @@
     "interior": "partial",
     "materials": "customised",
     "priority": "destination"
-  }
+  },
+  "photoViews": [
+    "commons-122127626#streets-ch/ms-pottery",
+    "commons-122127626#streets-ch/ms-pottery-4x"
+  ]
 }

@@ -1,0 +1,54 @@
+{
+  "id": "ref-fe6d2b6e3c60c5bb",
+  "url": "https://media.onthemarket.com/properties/20357971/1645109567/image-0-1024x1024.jpg",
+  "aliases": [
+    "https://www.onthemarket.com/details/20357971/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "bca14ead0bfa48a3a952d3b262d35d948dfbefc01584b56e3f366034708fdab6",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-cf/pajc1": {
+      "name": "Carmine Road at No 4",
+      "targets": [
+        "w453555804"
+      ],
+      "context": [
+        "w453555801",
+        "w453555797",
+        "w389556889"
+      ],
+      "cameraBlock": "B829",
+      "fit": "estimated",
+      "note": "The September 2026 marketing particulars do not date the photograph. The camera fit uses the three unequal first-floor windows, side gable, canopy, low wall and top of the garage. The effective eye is about 2.3 m due to apparent vertical correction. No 6 is partly seen to the left, No 2 only at the edge. Source credit Strutt & Parker via OnTheMarket.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-843.362,3686.764],
+        "view": [-832.4824852131909,3688.387624957804],
+        "heading": 98.488,
+        "pitch": 0.106483,
+        "rollDeg": -0.328,
+        "vfov": 54.974,
+        "zoom": 1.474838349081255,
+        "viewSize": [1152,768],
+        "eyeHeight": 2.2320774369390506,
+        "eyeY": 12.064
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "85cbaad81eda22865c4b3404df589326e18e2f30baad6110133fc857f24060b4",
+          "elevation": 9.83192256306095,
+          "absoluteEye": 12.064
+        },
+        {
+          "version": "after",
+          "sha256": "d068819aca222989ed511cf03d713bbdd4d80330beb1f25987646b05455d4b4f",
+          "elevation": 9.83192256306095,
+          "absoluteEye": 12.064
+        }
+      ]
+    }
+  }
+}

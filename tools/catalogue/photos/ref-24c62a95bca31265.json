@@ -1,0 +1,54 @@
+{
+  "id": "ref-24c62a95bca31265",
+  "url": "https://www.rightmove.co.uk/house-prices/details/44d1906d-c28a-402d-a6e4-b0fd088dd87e",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/1d219579e/30902042/1d219579ead58199f164ae574c02a30c_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "baab79e66ade9b662a053314de90ebc1d50752558ab00ca20b3cbae02037ef55",
+  "width": 620,
+  "height": 414,
+  "views": {
+    "streets-cg/thorleye-50": {
+      "name": "Thorleye Road · 50 at the footpath",
+      "targets": [
+        "w169573080"
+      ],
+      "context": [
+        "w169573073",
+        "w226419706",
+        "w3752195"
+      ],
+      "cameraBlock": "B451",
+      "fit": "estimated",
+      "note": "The August 2010 advert shows the gravel beside the door, low store, centred stack and stepped hedge at the eastern end of the pair. The dates of exposure and planting are unknown. The 2004 report about the Galfrid Road site locates the adjoining gardens. The 2019 roof survey constrains height. Door colours, kerb treatment and vegetation may have changed. Estimated lens height 1.70 m above game terrain. No private access implied. Source credit haart marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2984.2743,-582.78897],
+        "view": [2986.1534734121365,-571.9506718269878],
+        "heading": 170.16369,
+        "pitch": 0.05877,
+        "rollDeg": 0.60145,
+        "vfov": 28.96692,
+        "zoom": 2.9705706713295457,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.7017611762776967,
+        "eyeY": 6.51567
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d2b1f2aa535afa32d2c45cb0905c3cbfb7a43d36d4d9381bc2b4f2c99353ec8f",
+          "elevation": 4.813908823722303,
+          "absoluteEye": 6.51567
+        },
+        {
+          "version": "after",
+          "sha256": "6ed00f85d0ae91a685cd2dba4a42d1cde66e95ec5be72435be1ea524838c9ff0",
+          "elevation": 4.813908823722303,
+          "absoluteEye": 6.51567
+        }
+      ]
+    }
+  }
+}

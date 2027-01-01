@@ -1,0 +1,55 @@
+{
+  "id": "ref-3cc2fc759ddcda38",
+  "url": "https://www.rightmove.co.uk/house-prices/details/dd18a7c1-0277-498d-b1e6-df7ab2ad27e3",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/8e5961e9c/22507080/8e5961e9c20b60327b1246f788238583_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ce6e354fec79220ef7f584b5bab50cf7692e401fea651fe70b388dc86f432cc1",
+  "width": 656,
+  "height": 437,
+  "views": {
+    "streets-cf/plex13": {
+      "name": "Lexington Close, red door beyond the green",
+      "targets": [
+        "w162923935",
+        "w430114033"
+      ],
+      "context": [
+        "w4076112",
+        "w430114036",
+        "w89902875",
+        "w122106985"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "The path runs across the front just beyond the last brick pier. The 2012 sale record does not date the photograph. The red door and sand-coloured tiles may have changed. Source credit Rightmove, 13 Lexington Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-440.5817,-2129.5256],
+        "view": [-434.03553229778487,-2138.3657181222015],
+        "heading": 36.5202,
+        "pitch": -0.01443,
+        "vfov": 55.034,
+        "zoom": 1.4729542238086704,
+        "viewSize": [1152,767],
+        "eyeHeight": 1.456338188266752,
+        "eyeY": 10.2468
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "65bb34ab92e1c9d5b6f854cd332ff55c18cbe20d20f35c9e5539a505dbc56d61",
+          "elevation": 8.790461811733248,
+          "absoluteEye": 10.2468
+        },
+        {
+          "version": "after",
+          "sha256": "1d2d4449e8f1c5fbc7f8411a6f48a68e68fb2c1c8e84ba0b8f5f4ffd7fe6ea44",
+          "elevation": 8.790461811733248,
+          "absoluteEye": 10.2468
+        }
+      ]
+    }
+  }
+}

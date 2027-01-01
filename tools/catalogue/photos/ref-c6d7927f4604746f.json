@@ -1,0 +1,53 @@
+{
+  "id": "ref-c6d7927f4604746f",
+  "url": "https://rah.co.uk/property/franks-lane-cambridge/",
+  "aliases": [
+    "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/xfnrP-ePUKEGHkydjjNIuLF7Xu4/Photo/%5B3%5D/gDdA7bKDFkqdHLVcGHjwgQ.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b131ee1eca8c7bac3a025d656b8b08255018ad62ace54654e34879037732317b",
+  "width": 1620,
+  "height": 1080,
+  "views": {
+    "streets-cg/ger-franks-49-return": {
+      "name": "A low gable underneath a dormer",
+      "targets": [
+        "w130127364",
+        "w430102440",
+        "w130127357"
+      ],
+      "context": [
+        "w4008206",
+        "w430102487"
+      ],
+      "cameraBlock": "B248",
+      "fit": "estimated",
+      "note": "The September 2026 sale listing places the rear dormer beside the last hip. The listing location, street sequence and roof survey identify the house as No. 49. The lower gable, stacks and adjoining roofline guide the fit. The photograph is undated. This garden view implies no public access. Source credit Redmayne Arnold & Harris.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2300.0753,-1961.6062],
+        "view": [2291.2023209817535,-1955.1046430063438],
+        "heading": 233.7684,
+        "pitch": 0.01133,
+        "vfov": 58.4822,
+        "zoom": 1.3706602982282645,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 3.820000162124634
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "94c0f9e86c915ba6066087a95c8c5e1720ed796573f36eddd63b3d1b57473bd6",
+          "elevation": 2.200000162124634
+        },
+        {
+          "version": "after",
+          "sha256": "cf33bb46070ec9e066610bc564b911aa0e191d389e98f58a09bf7fbf3ffc78e0",
+          "elevation": 2.200000162124634,
+          "absoluteEye": 3.820000162124634
+        }
+      ]
+    }
+  }
+}

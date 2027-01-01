@@ -1,0 +1,49 @@
+{
+  "id": "ref-879c56e0cfd79cca",
+  "url": "https://commons.wikimedia.org/wiki/File:MRC_Cognition_and_Brain_Sciences_Unit,_Main_entrances.jpg",
+  "photographer": "BSEKevin",
+  "date": "2024-10-04",
+  "licence": "https://creativecommons.org/licenses/by/4.0",
+  "licenceName": "CC BY 4.0",
+  "sha256": "f0a8e5a8bab41d6ff0003d1c29b6620ec9f8a6da17a132b0ffc33a5032239934",
+  "width": 2048,
+  "height": 1536,
+  "views": {
+    "streets-cf/pauc3": {
+      "name": "Stepped porch and accessible entrance on Chaucer Road",
+      "targets": [
+        "w33173057"
+      ],
+      "cameraBlock": "B750-U13",
+      "fit": "estimated",
+      "note": "October 2024 from the west side of the forecourt. The old glazed porch stands beside a higher hipped roof and a separate glazed passage. Fit the cornice, narrow lights, porch and two ends of the ramp against the gate photograph and the surface survey. Source credit BSEKevin / Wikimedia Commons.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [113.462,1242.641],
+        "view": [115.19491388252275,1253.5036428402927],
+        "heading": 170.936,
+        "pitch": 0.363168,
+        "rollDeg": 1.698,
+        "vfov": 56.359,
+        "zoom": 1.4322890668885373,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.684058794766666,
+        "eyeY": 6.146
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e98e391d356c3b54bb10dfd2199242cb2eb495545009f722f89b75fc605161cb",
+          "elevation": 4.461941205233334,
+          "absoluteEye": 6.146
+        },
+        {
+          "version": "after",
+          "sha256": "43497336a16e884595e72377086554b42ff01c01419b37fe209ca76e02fed207",
+          "elevation": 4.461941205233334,
+          "absoluteEye": 6.146
+        }
+      ]
+    }
+  }
+}

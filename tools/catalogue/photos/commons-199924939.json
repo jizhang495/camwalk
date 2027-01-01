@@ -1,0 +1,54 @@
+{
+  "id": "commons-199924939",
+  "url": "https://commons.wikimedia.org/wiki/File:1126161_II_31,_MAGDALENE_STREET_Cambridge_20260523_0001.jpg",
+  "page": 199924939,
+  "photographer": "Tilman2007",
+  "date": "2026-05-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "c7f32deaf28d06b3883e881afe2aa11202c6905f57cb146350f548bcc26e94fd",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/1126161_II_31%2C_MAGDALENE_STREET_Cambridge_20260523_0001.jpg/1920px-1126161_II_31%2C_MAGDALENE_STREET_Cambridge_20260523_0001.jpg",
+  "width": 1920,
+  "height": 1280,
+  "views": {
+    "streets-cg/ms-punt": {
+      "name": "The river ranges behind No. 31",
+      "targets": [
+        "w137992306"
+      ],
+      "role": "support",
+      "context": [
+        "w137992362"
+      ],
+      "cameraBlock": "B504-02",
+      "status": "Supplementary view",
+      "note": "Check the white Benson Court gable, stepped return and flue from the Cam. The building on the near bank masks most of the pink corner in the game. Use the closer river view for the oriel at No. 31. The bank position and oblique sash widths are estimates. Source credit Tilman2007 · No. 31 Magdalene Street · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-102.545,-591.637],
+        "view": [-100.02790714445833,-602.3451391266914],
+        "heading": 13.228,
+        "pitch": 0.12812,
+        "vfov": 24.432,
+        "zoom": 3.5442358842184656,
+        "viewSize": [1152,768],
+        "eyeHeight": 0.3296486281715354,
+        "eyeY": 1.374
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "18c02743265b3028367bd5589fddb050683c42daaec35bec36cd6e8ac19a30da",
+          "elevation": 1.0443513718284647,
+          "absoluteEye": 1.374
+        },
+        {
+          "version": "after",
+          "sha256": "a7495e82aa96bcb812431f206fd9dd16b29879aa7c7b22ab95f2e58a4906207a",
+          "elevation": 1.0443513718284647,
+          "absoluteEye": 1.374
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,89 @@
+{
+  "id": "ref-fa62c25dbb67a772",
+  "url": "https://www.onthemarket.com/details/12823203/",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0dc4c0d590576c19d9f2ad6df13b1dcaac953ebdf4f11da8344b53c9760c6797",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-cf/psr-path": {
+      "name": "Spens Avenue, red brick houses above the footpath",
+      "targets": [
+        "w176193815",
+        "w176193812"
+      ],
+      "context": [
+        "w176193837"
+      ],
+      "cameraBlock": "B617-07",
+      "fit": "estimated",
+      "note": "White porch next door to the west and Larchfield beyond the garden identify the houses across the path. Fit to the windows, tiled door hood, neighbouring porch, hedge and path. Tree cover varies seasonally. Date unconfirmed. Source credit Bidwells, Cambridge Residential Lettings, via OnTheMarket, Spens Avenue.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1239.898,480.122],
+        "view": [-1245.0676926761764,489.83149420072374],
+        "heading": 208.032483,
+        "pitch": -0.031833,
+        "vfov": 81.965259,
+        "zoom": 0.8832493994089158,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.7099923012971843,
+        "eyeY": 7.135825
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f999e67ff8ab19c6b0c45026bec0122781e0e9a73990bff7558016d28ccf517f",
+          "elevation": 5.425832698702815,
+          "absoluteEye": 7.135825
+        },
+        {
+          "version": "after",
+          "sha256": "22bb181bab504e8760e62c523c4d1ece800a2c404fd2de506facd3d3810d2968",
+          "elevation": 5.425832698702815,
+          "absoluteEye": 7.135825
+        }
+      ]
+    },
+    "streets-cf/psr-path-4x": {
+      "name": "Spens Avenue, red brick houses above the footpath at 4×",
+      "targets": [
+        "w176193815",
+        "w176193812"
+      ],
+      "role": "support",
+      "context": [
+        "w176193837"
+      ],
+      "cameraBlock": "B617-07",
+      "status": "Zoom control",
+      "note": "Same viewpoint, 4×. Inspect the narrow sidelight, dark tiles and barred windows. Source credit Bidwells, Cambridge Residential Lettings, via OnTheMarket, Spens Avenue.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1239.898,480.122],
+        "view": [-1245.0676926761764,489.83149420072374],
+        "heading": 208.032483,
+        "pitch": -0.031833,
+        "vfov": 24.507372,
+        "zoom": 3.532997639137814,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.7099923012971843,
+        "eyeY": 7.135825
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7bb6636b5992c92314c70e95c217a0fe024c8fdcae0752cfe87418a8a2606e6e",
+          "elevation": 5.425832698702815,
+          "absoluteEye": 7.135825
+        },
+        {
+          "version": "after",
+          "sha256": "b2a2b2032bd84594bc5e1ba79219caead50536bc19681f127a9c25e4b59f1f4a",
+          "elevation": 5.425832698702815,
+          "absoluteEye": 7.135825
+        }
+      ]
+    }
+  }
+}

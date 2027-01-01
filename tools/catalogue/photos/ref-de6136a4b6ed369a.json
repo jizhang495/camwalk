@@ -1,0 +1,54 @@
+{
+  "id": "ref-de6136a4b6ed369a",
+  "url": "https://www.rightmove.co.uk/house-prices/details/772d44b4-e083-466e-8e22-742a5b0f40b3",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/b149e17cf/91395153/b149e17cfb5ac69f0ccb4decb38949ef_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4b10b7c492b001cc450a8da02879c423a9b71adbf920f29fe2bbb917db5eff19",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-cf/plex19": {
+      "name": "Lexington Close, recessed entrance and hedge",
+      "targets": [
+        "w430114043"
+      ],
+      "context": [
+        "w4076112",
+        "w162923933",
+        "w430114045",
+        "w89902880"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "The dark recess to the left of the tall front window lies between two piers. The hedge and tree are seasonal. A different angle appears in the view of No. 20. Source credit Rightmove, 19 Lexington Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-458.2805,-2142.1427],
+        "view": [-469.1166860832811,-2144.034014666708],
+        "heading": 279.9005,
+        "pitch": 0.08701,
+        "vfov": 45.4194,
+        "zoom": 1.8334822619863889,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.7871440683066808,
+        "eyeY": 10.4345
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "40ab4fcb01bd495a0598181b1a53717fa50cc5e9cf9afa979f429aaea515b6fb",
+          "elevation": 8.647355931693319,
+          "absoluteEye": 10.4345
+        },
+        {
+          "version": "after",
+          "sha256": "eef20d176038dfc95190084a3c1b664c66e6cb246c152d4681f95d53c2ca01ef",
+          "elevation": 8.647355931693319,
+          "absoluteEye": 10.4345
+        }
+      ]
+    }
+  }
+}

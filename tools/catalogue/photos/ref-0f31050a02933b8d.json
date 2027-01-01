@@ -1,0 +1,49 @@
+{
+  "id": "ref-0f31050a02933b8d",
+  "url": "https://www.rightmove.co.uk/house-prices/details/3567665d-2959-488c-80c2-6bb2141404f5",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/939aa3579/122306633/939aa3579b42a7214127b22e980c8d14.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "077c13182e787c4fbe3006885cd16c64f56fee48f4a9afbe126f082d2a1b2e49",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-cf/ofr34": {
+      "name": "Ring Fort Road · orange bridge and court gate",
+      "targets": [
+        "w868757889",
+        "w868757890"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. The twin parking gates under the orange return, the gable at No. 34 and the adjacent bay at No. 32 locate the west pavement. Marked roof glare masks the surface of the main slope. Source credit 34 Ring Fort Road, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-65.003921,-3303.001287],
+        "view": [-54.003988968740714,-3303.039956208369],
+        "heading": 89.798583,
+        "pitch": 0.144471,
+        "vfov": 41.477959,
+        "zoom": 2.0265013758102404,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.5499962874576152,
+        "eyeY": 8.856242
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d9169a0f400446bb47d5f4354b18c3c3ce6fe953512ca820636d6d3d47fe3b5e",
+          "elevation": 7.306245712542385,
+          "absoluteEye": 8.856242
+        },
+        {
+          "version": "after",
+          "sha256": "9d60c9f2cfbe2586613b5bbbfbe7f06078d961186853e395c1661b0b20de30b6",
+          "elevation": 7.306245712542385,
+          "absoluteEye": 8.856242
+        }
+      ]
+    }
+  }
+}

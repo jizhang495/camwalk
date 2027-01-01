@@ -1,0 +1,88 @@
+{
+  "id": "ref-7928fb6b9a2b5ee7",
+  "url": "https://phoenixstoragelive.blob.core.windows.net/sectionimages/1e14f8cd-2e41-e041-8104-bcbd768c1295",
+  "aliases": [
+    "https://www.accessable.co.uk/university-of-cambridge/west-cambridge-site/access-guides/civil-engineering-building"
+  ],
+  "photographer": "AccessAble",
+  "date": "2024-08-20",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "08a1005563c60eb1de2d7624ff8e629e581f7f367776bdc4cdd07cffd5efce27",
+  "width": 1200,
+  "height": 900,
+  "views": {
+    "streets-cf/civilwest": {
+      "name": "Civil Engineering Building from the west walk",
+      "targets": [
+        "r9133710"
+      ],
+      "cameraBlock": "B449",
+      "fit": "estimated",
+      "note": "AccessAble survey. Photographer and licence unstated. Pixel 7 EXIF 14:06:56, 24 mm equivalent. Fit the fixed lights, door jambs, threshold and transom. The revolving entrance with two flanking doors, stainless pedestals and freestanding sign stand beneath clear fins. Position along the wall kept from the previous model. Source credit AccessAble · survey photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1602.65229063,-749.99512851],
+        "view": [-1591.9085026419443,-747.6348277521066],
+        "heading": 102.39046541,
+        "pitch": -0.02410814,
+        "rollDeg": -0.03481057,
+        "vfov": 53.11740739,
+        "zoom": 1.5350791096917655,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.3435669169595599,
+        "eyeY": 12.11417929
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2a71558335f73c6b0ddab460d518e5a26a28891bfbbbb93b7236522bab7f4cea",
+          "elevation": 10.77061237304044,
+          "absoluteEye": 12.11417929
+        },
+        {
+          "version": "after",
+          "sha256": "35c4e702e7d35ca9226387bc3f38003533616d5ded36f0ac9d775b6c857a54b4",
+          "elevation": 10.77061237304044,
+          "absoluteEye": 12.11417929
+        }
+      ]
+    },
+    "streets-cf/civilwest-4x": {
+      "name": "Civil Engineering revolving door at 4×",
+      "targets": [
+        "r9133710"
+      ],
+      "role": "support",
+      "cameraBlock": "B449",
+      "status": "Zoom control",
+      "note": "AccessAble survey. Photographer and licence unstated. Pixel 7 EXIF 14:06:56, 24 mm equivalent. Fit the fixed lights, door jambs, threshold and transom. The revolving entrance with two flanking doors, stainless pedestals and freestanding sign stand beneath clear fins. Position along the wall kept from the previous model. Central 4× crop. Source credit AccessAble · survey photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1602.65229063,-749.99512851],
+        "view": [-1591.9085026419443,-747.6348277521066],
+        "heading": 102.39046541,
+        "pitch": -0.02410814,
+        "rollDeg": -0.03481057,
+        "vfov": 14.24612675,
+        "zoom": 6.140316440808558,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.3435669169595599,
+        "eyeY": 12.11417929
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "692697e318b1f3fa7b326d9614b5ab0e07eeaaf8850cac49583c949a73395a79",
+          "elevation": 10.77061237304044,
+          "absoluteEye": 12.11417929
+        },
+        {
+          "version": "after",
+          "sha256": "974158e2c570e3b7d3028733b1e88f42852983d665fb0e78a40316daa5ade73a",
+          "elevation": 10.77061237304044,
+          "absoluteEye": 12.11417929
+        }
+      ]
+    }
+  }
+}

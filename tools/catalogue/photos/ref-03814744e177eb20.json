@@ -1,0 +1,92 @@
+{
+  "id": "ref-03814744e177eb20",
+  "url": "https://www.sdc.co.uk/wp-content/uploads/2026/07/SDC_334335-Building_F-12-scaled.jpg",
+  "aliases": [
+    "https://www.sdc.co.uk/projects/building-334-335/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0760719c1b6f652c2a0f8330ea9b8e89814eba1af05f6a5470ddeb461597f2de",
+  "width": 2560,
+  "height": 1707,
+  "views": {
+    "streets-cg/cy-334-door": {
+      "name": "334 Cambridge Science Park, the entrance court",
+      "targets": [
+        "w32554635"
+      ],
+      "context": [
+        "w4013837"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "SDC completion gallery, published July 2026 after the May refurbishment. The barrel roof, brick cheeks, central doors and upper fins set the angle. The height, perspective correction and canopy depth are estimates.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1735.652,-3262.97],
+        "view": [1741.680014049021,-3272.171252448705],
+        "heading": 33.23,
+        "pitch": 0.146593,
+        "rollDeg": 0.0205,
+        "vfov": 40.315984,
+        "zoom": 2.0902615745829265,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.7360285790562644,
+        "eyeY": 7.6035
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7abcd30107563d6ec232402a5d6bafda130a216375b13bd56581fd9e66ebde19",
+          "elevation": 5.867471420943736,
+          "absoluteEye": 7.6035
+        },
+        {
+          "version": "after",
+          "sha256": "2aee47590a65a6b625c454678f453734a5d66933c1a7dd5cdc66fb8cbf356b25",
+          "elevation": 5.867471420943736,
+          "absoluteEye": 7.6035
+        }
+      ]
+    },
+    "streets-cg/cy-334-door-4x": {
+      "name": "334 Cambridge Science Park, the entrance court detail",
+      "targets": [
+        "w32554635"
+      ],
+      "role": "support",
+      "context": [
+        "w4013837"
+      ],
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "SDC completion gallery, published July 2026 after the May refurbishment. The barrel roof, brick cheeks, central doors and upper fins set the angle. The height, perspective correction and canopy depth are estimates.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1735.652,-3262.97],
+        "view": [1741.680014049021,-3272.171252448705],
+        "heading": 33.23,
+        "pitch": 0.146593,
+        "rollDeg": 0.0205,
+        "vfov": 10.487153436851584,
+        "zoom": 8.361046298331706,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.7360285790562644,
+        "eyeY": 7.6035
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "70846938958e845a81dad8b59b455618efabf290325d14845a9a8e169fed8ffb",
+          "elevation": 5.867471420943736,
+          "absoluteEye": 7.6035
+        },
+        {
+          "version": "after",
+          "sha256": "7765fa4fcb117252d6734cbe8729b9077cec4e7f4f5dcead4332d3c85ad01750",
+          "elevation": 5.867471420943736,
+          "absoluteEye": 7.6035
+        }
+      ]
+    }
+  }
+}

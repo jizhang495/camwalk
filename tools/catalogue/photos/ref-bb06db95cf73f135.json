@@ -1,0 +1,53 @@
+{
+  "id": "ref-bb06db95cf73f135",
+  "url": "https://www.rightmove.co.uk/house-prices/details/5b8d1d8c-048a-48b9-a05e-16d11d612e3c",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/5be4c68e9/59614838/5be4c68e9016044eb4bfcb29caab494a_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "742a78f35b51f4fe7b6c161fcb7ffc4014d6af03a2ec5d07952b41c42b77aa15",
+  "width": 656,
+  "height": 437,
+  "views": {
+    "streets-cf/plex9": {
+      "name": "Lexington Close, brick door surround and rooflights",
+      "targets": [
+        "w906588808"
+      ],
+      "context": [
+        "w4076112",
+        "w906588807",
+        "w906588809"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "The door surround holds two tall panes. The covered room with a roof light on either side fits the lower front return in EA TL4060. Actual return depth is uncertain. Source credit Rightmove, 9 Lexington Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-451.7171,-2118.2546],
+        "view": [-442.0959016313615,-2112.922382642155],
+        "heading": 118.9959,
+        "pitch": 0.07899,
+        "vfov": 49.8869,
+        "zoom": 1.649787305470751,
+        "viewSize": [1152,767],
+        "eyeHeight": 1.5922236145973194,
+        "eyeY": 10.4299
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ac00272a6d40ad3d5653d5d114ca8fe71e18e65b5793daf9891ef51119b8c2ab",
+          "elevation": 8.83767638540268,
+          "absoluteEye": 10.4299
+        },
+        {
+          "version": "after",
+          "sha256": "fb0b5fdd20f1d5f100e8060a477aecf4e35e1686fd23b7121ddb551ec9969a2f",
+          "elevation": 8.83767638540268,
+          "absoluteEye": 10.4299
+        }
+      ]
+    }
+  }
+}

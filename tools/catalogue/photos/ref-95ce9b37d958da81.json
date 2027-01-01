@@ -1,0 +1,50 @@
+{
+  "id": "ref-95ce9b37d958da81",
+  "url": "https://www.rightmove.co.uk/house-prices/details/c78e06c8-e1d8-45a9-af40-99acf5e73e85",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/82bce69dd/81700627/82bce69ddb0270e8229d7b6e76fa5f8a.jpg"
+  ],
+  "date": "2019-07-03",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "06a74d22dc30a923810de45f6b95c0381a5717345a976403d17356fe18ae7650",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-cf/off21": {
+      "name": "Foxglove Way · paired bays on the north return",
+      "targets": [
+        "w262294710",
+        "w262206611"
+      ],
+      "cameraBlock": "B018",
+      "fit": "estimated",
+      "note": "Link only. The gated drive, dark paired bay panels and the garage connection fix the location. The hedge largely hides the front door and the upper gable is cropped. The bars remain closed. The rear annex is independently described in the letting particulars. Photograph dated by EXIF. Source credit Visum, 21 Foxglove Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-10.328171,-3348.845865],
+        "view": [-18.473591864285765,-3341.4531578541933],
+        "heading": 227.773412,
+        "pitch": 0.120863,
+        "vfov": 46.387842,
+        "zoom": 1.7908327244830684,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.6099980513828367,
+        "eyeY": 8.744264
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "816a72aa064053870b0bf23719403dcbfe3f74a66a7b03a2e25ce83372d0402d",
+          "elevation": 7.134265948617163,
+          "absoluteEye": 8.744264
+        },
+        {
+          "version": "after",
+          "sha256": "5a6974d6bd0c6e1a4505aada718717175c4f804fc3d3152b84c231b1d0373925",
+          "elevation": 7.134265948617163,
+          "absoluteEye": 8.744264
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "commons-199924975",
+  "url": "https://commons.wikimedia.org/wiki/File:1126161_II_31,_MAGDALENE_STREET_Cambridge_20260523_0002.jpg",
+  "page": 199924975,
+  "photographer": "Tilman2007",
+  "date": "2026-05-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "98724f50797ebacc577de825a54a786916f2c07beda24025043596863f02a875",
+  "download": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/1126161_II_31%2C_MAGDALENE_STREET_Cambridge_20260523_0002.jpg/1920px-1126161_II_31%2C_MAGDALENE_STREET_Cambridge_20260523_0002.jpg",
+  "width": 1920,
+  "height": 2880,
+  "views": {
+    "streets-cg/ms-oriel": {
+      "name": "No. 31 · oriel and pink river return",
+      "targets": [
+        "w137992362",
+        "w137992306"
+      ],
+      "cameraBlock": "B504-10",
+      "fit": "estimated",
+      "note": "The tall stack of sashes, projecting flue and low window align the river view. The modelled return is narrower than the photograph suggests. The water-level viewpoint, rear wall and foreshortening are estimates. Source credit Tilman2007 · No. 31 Magdalene Street · CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-85.443,-623.894],
+        "view": [-82.69774272902849,-634.5459276432099],
+        "heading": 14.452,
+        "pitch": 0.16656,
+        "vfov": 37.378,
+        "zoom": 2.2684038841020118,
+        "viewSize": [720,1080],
+        "eyeHeight": 0.5861414291896074,
+        "eyeY": 1.568
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f4a571b78c77471342b3bee23cc3600a773d203d737e40b2dabf3f55da3d91dd",
+          "elevation": 0.9818585708103926,
+          "absoluteEye": 1.568
+        },
+        {
+          "version": "after",
+          "sha256": "6b809503e6d0bea63c4f3bdb33ea7d721c9c50a7f14ed1100565bf0fb8bc8235",
+          "elevation": 0.9818585708103926,
+          "absoluteEye": 1.568
+        }
+      ]
+    }
+  }
+}

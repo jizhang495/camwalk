@@ -32,5 +32,9 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-a037d9edc4453209#streets-cf/highfieldgravel",
+    "ref-a037d9edc4453209#streets-cf/highfieldgravel-4x"
+  ]
 }

@@ -1,0 +1,50 @@
+{
+  "id": "ref-0fc3b6be3f5a473c",
+  "url": "https://fenditton-pc.gov.uk/wp-content/uploads/2022/10/The-Pavilion5.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "8e7b4039c0f2360cd5068505085358c4c7cc40bc2e0a9c28722975d152e1b39e",
+  "width": 640,
+  "height": 478,
+  "views": {
+    "streets-cf/fdcourt": {
+      "name": "Along the covered walk to the basketball court",
+      "targets": [
+        "w94342171"
+      ],
+      "context": [
+        "w94342170",
+        "w305516903",
+        "w367700625"
+      ],
+      "cameraBlock": "B202",
+      "fit": "estimated",
+      "note": "Fifth photo on the same page. Match the sequence of posts, timber handrail across the path, paving and the blue goal. The camera is just ahead of the eastern end. Source credit Fen Ditton Parish Council · The Pavilion.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3563.6878,-2177.4892],
+        "view": [3553.644383238213,-2181.9758223096055],
+        "heading": 294.0714,
+        "pitch": -0.09059,
+        "vfov": 46.18467,
+        "zoom": 1.7996400419982002,
+        "viewSize": [1024,765],
+        "eyeHeight": 1.4415478632926977,
+        "eyeY": 8.7793
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8be94c6d098e15f7402fe85e0948861a153e25d9097e4456b9490f409a7760e3",
+          "elevation": 7.3377521367073015,
+          "absoluteEye": 8.7793
+        },
+        {
+          "version": "after",
+          "sha256": "0a3ab79d2a7c0950666136a7cd34468051da84f06c61c558e0a1cbdc8af70076",
+          "elevation": 7.3377521367073015,
+          "absoluteEye": 8.7793
+        }
+      ]
+    }
+  }
+}

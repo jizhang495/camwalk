@@ -1,0 +1,49 @@
+{
+  "id": "ref-0c9ab593f18bac1f",
+  "url": "https://cambridgesciencepark.co.uk/wp-content/uploads/2025/11/Innovation-Centre-Unit-321-323-1024x642.webp",
+  "aliases": [
+    "https://cambridgesciencepark.co.uk/property/innovation-centre-unit-321-323/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "bf672f6bd2484517e92db45ca753af8f4c4fc26f689ddbfc884560ac8a327870",
+  "width": 1024,
+  "height": 642,
+  "views": {
+    "streets-cf/cy-320-lounge": {
+      "name": "320–329 Cambridge Science Park, ground floor of the Innovation Centre",
+      "targets": [
+        "w36539900"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Science Park letting gallery for units 321 to 323, uploaded November 2025. Glass partitions, suspended ceiling, seating and meeting pod guide the fit. The lateral position, orientation within the wing and floor plan are inferred. The offices remain closed. Source credit Cambridge Science Park.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1526.603,-3386.503],
+        "view": [1526.7997753768154,-3375.5047601657775],
+        "heading": 178.975,
+        "pitch": -0.03411,
+        "rollDeg": 0.1007,
+        "vfov": 53.527767,
+        "zoom": 1.5214315017303657,
+        "viewSize": [1024,642],
+        "eyeHeight": 1.3405002670288075,
+        "eyeY": 7.7405
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "90958f2400d4cbf5c21fe088547cba907781b284eeba79dd641800cf04b05e56",
+          "elevation": 6.399999732971192,
+          "absoluteEye": 7.7405
+        },
+        {
+          "version": "after",
+          "sha256": "6ec6cda464b7b914e88c0a97093f65ebca8a62996d19212e82bfb7f186d5d60f",
+          "elevation": 6.399999732971192,
+          "absoluteEye": 7.7405
+        }
+      ]
+    }
+  }
+}

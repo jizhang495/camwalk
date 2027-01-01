@@ -1,0 +1,92 @@
+{
+  "id": "ref-a4d033f6f9897749",
+  "url": "https://www.rightmove.co.uk/house-prices/details/2554b09d-1943-4d81-9450-9c518353c592",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/ba3fe026e/140579192/ba3fe026e7096c358da7e4f9ba012e82.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a4d033f6f9897749cd55e600cd5f8636b8b9e8d5d3ea591335e3d30638f24ffb",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-cf/highfieldpassage": {
+      "name": "20 Highfield Avenue, first floor over the drive",
+      "targets": [
+        "w170756153"
+      ],
+      "context": [
+        "w4075971"
+      ],
+      "cameraBlock": "B232",
+      "fit": "estimated",
+      "note": "The mapped side room and the opening beneath it are visible from the pavement. The oblique fit uses the drive piers, porch, two bays and roof ridges. The 2025 scheme is unconfirmed on site. The archive dates the listing only. Source credit Rightmove, 20 Highfield Avenue, September 2023 to February 2024 sales archive, cover photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [678.15,-2083.69],
+        "view": [688.3165636831334,-2079.4898829924878],
+        "heading": 112.44701,
+        "pitch": 0.039109,
+        "rollDeg": -0.198011,
+        "vfov": 54.054194,
+        "zoom": 1.504204939726209,
+        "viewSize": [1024,683],
+        "eyeHeight": 2.551783336178726,
+        "eyeY": 10.2697
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "855676a77a182650a98e906d1167e63a802cecccd94de0a6d15ad7c176084dc2",
+          "elevation": 7.717916663821274,
+          "absoluteEye": 10.2697
+        },
+        {
+          "version": "after",
+          "sha256": "6ab998dab7544c34a1784851f7baf62b7e7e172b9486f41a8882031fcf1ab563",
+          "elevation": 7.717916663821274,
+          "absoluteEye": 10.2697
+        }
+      ]
+    },
+    "streets-cf/highfieldpassage-4x": {
+      "name": "Brick arch and open drive below the side room",
+      "targets": [
+        "w170756153"
+      ],
+      "role": "support",
+      "context": [
+        "w4075971"
+      ],
+      "cameraBlock": "B232",
+      "status": "Zoom control",
+      "note": "Fourfold centre crop from the same camera. Photograph date unknown. Source credit Rightmove, 20 Highfield Avenue, September 2023 to February 2024 sales archive, cover photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [678.15,-2083.69],
+        "view": [688.3165636831334,-2079.4898829924878],
+        "heading": 112.44701,
+        "pitch": 0.039109,
+        "rollDeg": -0.198011,
+        "vfov": 14.535436,
+        "zoom": 6.016819945363257,
+        "viewSize": [1024,683],
+        "eyeHeight": 2.551783336178726,
+        "eyeY": 10.2697
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2204c807b85e7ef8799f129268f7fb4d583c056fba0ebdae4019a3aa34da2f49",
+          "elevation": 7.717916663821274,
+          "absoluteEye": 10.2697
+        },
+        {
+          "version": "after",
+          "sha256": "185aa6c92643b0a38443ea52a7e85f508bdde42c7736498ebcdc8ed2023ec8d9",
+          "elevation": 7.717916663821274,
+          "absoluteEye": 10.2697
+        }
+      ]
+    }
+  }
+}

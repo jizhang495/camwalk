@@ -1,0 +1,51 @@
+{
+  "id": "ref-68e4d669303af2c2",
+  "url": "https://www.rightmove.co.uk/house-prices/details/348c9308-8ff1-4c60-b980-f1e2fafaeef8",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/d5d2860dd/148291415/d5d2860dd90e9cb2750c7407b6f4c730.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "661c33bce0dff67ea712700eab8066dd250834b89e971fc8efb4831fbe5cbc05",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-cg/oex14": {
+      "name": "Foxglove Way · angled pair by the court",
+      "targets": [
+        "w262206615",
+        "w262289381",
+        "w262206614",
+        "w262289382"
+      ],
+      "cameraBlock": "B027",
+      "fit": "estimated",
+      "note": "Link only. The outer gable, ironwork and paired timber bays identify the angled corner. Nos. 10 and 8 appear in the distance at right. The car hides most of the threshold. The position clears the opposite house, with a wider field to account for the restricted space. Source credit 14 Foxglove Way, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-17.837177,-3342.671379],
+        "view": [-6.97592118166825,-3340.929792927262],
+        "heading": 99.109745,
+        "pitch": 0.116056,
+        "vfov": 72.54831,
+        "zoom": 1.0455772984181653,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.7250010683609833,
+        "eyeY": 8.930741
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7114f12226cf2254ca588ea0e8b4549a72b8cdd99f6a891175bb2fab051820f2",
+          "elevation": 7.205739931639016,
+          "absoluteEye": 8.930741
+        },
+        {
+          "version": "after",
+          "sha256": "f4f47a3309e2ab1681cc7fb310862b35c9e32ff8f988620b48f84ed63a07b0df",
+          "elevation": 7.205739931639016,
+          "absoluteEye": 8.930741
+        }
+      ]
+    }
+  }
+}

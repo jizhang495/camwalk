@@ -1,0 +1,49 @@
+{
+  "id": "ref-0b0b6590d92937d6",
+  "url": "https://docs.planning.org.uk/20251223/179/T7D3SRDXHPE00/7emcs5cirku49rrm.pdf",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0b0b6590d92937d6b410814e7f1ccc6358e9e762b7d989123b745e0862281aac",
+  "width": 495,
+  "height": 437,
+  "views": {
+    "streets-cf/ger-franks-7": {
+      "name": "The boarded garage and the corner bay",
+      "targets": [
+        "w130127360"
+      ],
+      "context": [
+        "w4008206",
+        "w430102473",
+        "w430102653"
+      ],
+      "cameraBlock": "B262",
+      "fit": "estimated",
+      "note": "Right photograph on page 2. The boarded garage, green door and hedge agree with the archived photograph at No. 7. The specification includes next door at No. 9. Neither photograph establishes the outcome of the proposal. Window and bay centres guide this fit. The roof is less certain. Source credit PPG, Frank’s Lane project specification of 12 December 2025, page 2.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2158.6746,-2030.2714],
+        "view": [2167.3965873977186,-2036.9741558387602],
+        "heading": 52.4581,
+        "pitch": 0.18878,
+        "vfov": 37.5766,
+        "zoom": 2.2555178675680128,
+        "viewSize": [1200,1059],
+        "eyeHeight": 1.62,
+        "eyeY": 4.158600920692462
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6d37a684bd9ea00e5ac47e5ac6ca274ebbae4e22bcafe5d1dcc475b67dafcd18",
+          "elevation": 2.5386009206924616
+        },
+        {
+          "version": "after",
+          "sha256": "b5e7b413ebfcb71eda7df5482db164e1d58257c875bdfd80ef2d7fe9365f287d",
+          "elevation": 2.5386009206924616,
+          "absoluteEye": 4.158600920692462
+        }
+      ]
+    }
+  }
+}

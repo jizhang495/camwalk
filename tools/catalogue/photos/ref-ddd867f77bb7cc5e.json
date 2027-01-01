@@ -1,0 +1,95 @@
+{
+  "id": "ref-ddd867f77bb7cc5e",
+  "url": "https://www.rightmove.co.uk/house-prices/details/73b8fa65-df8b-4582-8dde-ace50f6996a7",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/df1a0bbf2/152599790/df1a0bbf21b6c3efc0c64c2bcd461b76_max_296x197.jpeg"
+  ],
+  "date": "2021-04-27",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "73296582ca04a9861406a5a8143f336eda4fbed1a4051aee61aa237d56602831",
+  "width": 295,
+  "height": 197,
+  "views": {
+    "streets-ch/ospreybalconies": {
+      "name": "Balcony towers on the bend of Osprey Drive",
+      "targets": [
+        "w502718611",
+        "w833358848"
+      ],
+      "context": [
+        "w502718607",
+        "w531236361"
+      ],
+      "cameraBlock": "B834",
+      "fit": "estimated",
+      "note": "Rightmove house history at No. 93, EXIF capture 27 April 2021. Match the splayed corner, upper windows, ground doors, kerb line and railings. The corrected verticals are approximate. Check planting against the June 2026 aerial. Source credit Rightmove · 93 Osprey Drive, Trumpington, CB2 9FU.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-964.61908,3891.97613],
+        "view": [-959.4642574526131,3901.6935270025388],
+        "heading": 152.05523,
+        "pitch": 0.23107,
+        "rollDeg": 0,
+        "vfov": 50.89276,
+        "zoom": 1.6126166056078397,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.6407925641715515,
+        "eyeY": 12.12033
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a8d9d73a841b63dab0fb10d8acf3415c6bd1840ef1768d0af78eb0f5592357ce",
+          "elevation": 10.479537435828448,
+          "absoluteEye": 12.12033
+        },
+        {
+          "version": "after",
+          "sha256": "74e0e5d3452d9c3b00c212e8019f55fe176b727ff6a0989781e81050d020d5b4",
+          "elevation": 10.479537435828448,
+          "absoluteEye": 12.12033
+        }
+      ]
+    },
+    "streets-ch/ospreybalconies-4x": {
+      "name": "Balcony pier and opening detail at Osprey Drive",
+      "targets": [
+        "w502718611"
+      ],
+      "role": "support",
+      "context": [
+        "w833358848"
+      ],
+      "cameraBlock": "B834",
+      "status": "Zoom control",
+      "note": "Fourfold focal length from the same station on the balcony screen and opening proportions. The source thumbnail limits the available detail. Source credit Rightmove · 93 Osprey Drive, Trumpington, CB2 9FU.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-964.61908,3891.97613],
+        "view": [-958.9232332248523,3901.386620397107],
+        "heading": 148.81492,
+        "pitch": 0.17918,
+        "rollDeg": 0,
+        "vfov": 13.56769,
+        "zoom": 6.450466372032038,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.6407925641715515,
+        "eyeY": 12.12033
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bd0f9bdf7095213af69c51e8159929d0bc2b84f5c292c115864388530a39a671",
+          "elevation": 10.479537435828448,
+          "absoluteEye": 12.12033
+        },
+        {
+          "version": "after",
+          "sha256": "e242244bace6037b762e074bd201cf1deb9bac23ebd38a9ac3a22ed74d23cdc2",
+          "elevation": 10.479537435828448,
+          "absoluteEye": 12.12033
+        }
+      ]
+    }
+  }
+}

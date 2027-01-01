@@ -1,0 +1,93 @@
+{
+  "id": "ref-9283f419c4834e42",
+  "url": "https://www.rightmove.co.uk/house-prices/details/163200c1-e997-4cf2-bed0-d38a902cf1d0",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/7a00ba256/19112472/7a00ba2561c348877f92347b425a7da4.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9283f419c4834e42023b5f873c66fa7d5e8ebc0754eab4c5c218533353551a01",
+  "width": 694,
+  "height": 462,
+  "views": {
+    "streets-cf/highfieldlamp": {
+      "name": "19 Highfield Avenue, recessed door and street lamp",
+      "targets": [
+        "w170739063",
+        "w170739084"
+      ],
+      "context": [
+        "w4075971"
+      ],
+      "cameraBlock": "B232",
+      "fit": "estimated",
+      "note": "The 2011 angle shows the door at No. 19 and the older left end of the neighbouring roof. The later photograph at No. 21 takes priority. Camera fitted to the porch roof, stepped bay and party chimney. The archive dates the listing only. Source credit Rightmove, 19 Highfield Avenue, June to October 2011 sales archive, cover photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [682.16,-2086.39],
+        "view": [679.8748005170006,-2097.150012236187],
+        "heading": 348.00974,
+        "pitch": 0.087083,
+        "rollDeg": 0.377724,
+        "vfov": 43.841993,
+        "zoom": 1.9067664521586432,
+        "viewSize": [694,462],
+        "eyeHeight": 1.646690006792543,
+        "eyeY": 9.3615
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3996fba9f38e029814c5c206ab4b44875ed613f04165b4a303d1d120c0707f1c",
+          "elevation": 7.7148099932074565,
+          "absoluteEye": 9.3615
+        },
+        {
+          "version": "after",
+          "sha256": "176311f4054a0d14e0d1f4482dffd38ab0128443bfec9d4ab7a224f3363481ce",
+          "elevation": 7.7148099932074565,
+          "absoluteEye": 9.3615
+        }
+      ]
+    },
+    "streets-cf/highfieldlamp-4x": {
+      "name": "Door arch and glazed lower bay",
+      "targets": [
+        "w170739063"
+      ],
+      "role": "support",
+      "context": [
+        "w4075971"
+      ],
+      "cameraBlock": "B232",
+      "status": "Zoom control",
+      "note": "Fourfold centre crop from the same camera. Photograph date unknown. Source credit Rightmove, 19 Highfield Avenue, June to October 2011 sales archive, cover photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [682.16,-2086.39],
+        "view": [679.8748005170006,-2097.150012236187],
+        "heading": 348.00974,
+        "pitch": 0.087083,
+        "rollDeg": 0.377724,
+        "vfov": 11.489913,
+        "zoom": 7.627066047163819,
+        "viewSize": [694,462],
+        "eyeHeight": 1.646690006792543,
+        "eyeY": 9.3615
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "24e9ca9bc9d5d45b17b066cdd68d4e819c2dcf7a8c4815bdeeada47e0a6ac83b",
+          "elevation": 7.7148099932074565,
+          "absoluteEye": 9.3615
+        },
+        {
+          "version": "after",
+          "sha256": "b6b850d5e4c533a795fe839c3138fc57deec642ed269e6a4ef63af28fb9009ce",
+          "elevation": 7.7148099932074565,
+          "absoluteEye": 9.3615
+        }
+      ]
+    }
+  }
+}
