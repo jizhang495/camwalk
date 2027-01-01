@@ -1,0 +1,49 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "1 Jupiter Way",
+      "address": "1 Jupiter Way, Trumpington, Cambridge",
+      "source": "https://www.rightmove.co.uk/house-prices/details/dd965a72-d14e-4649-9643-ba67fc812fab",
+      "windows": "Narrow red gable. Two storeys of paired upright casements with pale spandrels, over a dark canopy covering the door and low sill."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/dd965a72-d14e-4649-9643-ba67fc812fab",
+      "description": "haart Cambridge via Rightmove, 1 Jupiter Way. The red brick gable, dark hood and the walls either side of the entrance also show the pale flat-roofed return beyond."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Jupiter_Way_-_edge_of_Cambridge_-_geograph.org.uk_-_7675790.jpg",
+      "date": "2023-10-07",
+      "description": "Mr Ignavy, Geograph 7675790, CC BY-SA 2.0. Door at No. 8, deep casements, low planting, gate and meter doors with a dark lamp beside the grey blocks. Building work still underway along the field boundary."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Edge_of_Cambridge_-_Jupiter_Way_-_geograph.org.uk_-_8385441.jpg",
+      "date": "2026-08-15",
+      "description": "Mr Ignavy, Geograph 8385441, CC BY-SA 2.0. From the field after harvest. The end windows, stepped flat parapets, visible garages and hedge confirm the length of the row."
+    },
+    {
+      "url": "https://www.doogal.co.uk/ShowMap?postcode=CB2+9GP",
+      "description": "Addresses of the houses listed for Jupiter Way. The postcode includes 1, 2, 4, 6, 8 and 10. This differs from the mapped numbering around the eastern bend."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s38187/Phases%2010%2011%20S-2646-16-RM%2016-1769-REM.pdf#page=14",
+      "date": "2017-03-15",
+      "description": "Joint Development Control Committee, phases 10 and 11, sections 8.22–8.27. Three-storey houses and apartment blocks of three and four storeys. The tallest blocks mark the Southern Gateway and Shepherd’s Way. The report predates completion."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4050. Last returns in this part of the estate predate the completed buildings and cannot supply their heights."
+    }
+  ],
+  "issues": [
+    "The original two-storey building faced the correct road. The low parapet, wide paired openings, white joinery and left-hand door disagree with the close photograph.",
+    "The gable spring, ground-floor light, entrance on the right and planted strip follow the near view. The gap to the walls enclosing the side drives sets the width. The roof pitch, rear openings and height of the board gate are estimates. Keep the doors and side entrances closed."
+  ]
+}

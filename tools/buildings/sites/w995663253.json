@@ -1,0 +1,51 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "10 Jupiter Way",
+      "address": "10 Jupiter Way, Trumpington, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Edge_of_Cambridge_-_Jupiter_Way_-_geograph.org.uk_-_8385441.jpg",
+      "windows": "Three levels of tall divided lights and pale heads. Two thin lights on the long elevation and a hood on the return."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Edge_of_Cambridge_-_Jupiter_Way_-_geograph.org.uk_-_8385441.jpg",
+      "date": "2026-08-15",
+      "description": "Mr Ignavy, Geograph 8385441, CC BY-SA 2.0. From the field after harvest. The end windows, stepped flat parapets, visible garages and hedge confirm the length of the row."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Jupiter_Way_-_edge_of_Cambridge_-_geograph.org.uk_-_7675790.jpg",
+      "date": "2023-10-07",
+      "description": "Mr Ignavy, Geograph 7675790, CC BY-SA 2.0. Door at No. 8, deep casements, low planting, gate and meter doors with a dark lamp beside the grey blocks. Building work still underway along the field boundary."
+    },
+    {
+      "url": "https://www.doogal.co.uk/ShowMap?postcode=CB2+9GP",
+      "description": "Addresses of the houses listed for Jupiter Way. The postcode includes 1, 2, 4, 6, 8 and 10. This differs from the mapped numbering around the eastern bend."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s38187/Phases%2010%2011%20S-2646-16-RM%2016-1769-REM.pdf#page=14",
+      "date": "2017-03-15",
+      "description": "Joint Development Control Committee, phases 10 and 11, sections 8.22–8.27. Three-storey houses and apartment blocks of three and four storeys. The tallest blocks mark the Southern Gateway and Shepherd’s Way. The report predates completion."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, TL4050. Last returns in this part of the estate predate the completed buildings and cannot supply their heights."
+    },
+    {
+      "url": "https://osdatahub.os.uk/downloads/open/OpenMapLocal",
+      "description": "OS OpenMap Local, October 2026. Generalised street and building outlines, used for independent checks. Contains OS data © Crown copyright and database rights 2026."
+    }
+  ],
+  "issues": [
+    "The low hipped building and short green entrance in the original view lost the upper storeys, mixed window widths and spaces between the private drives. The service road and approach along w1165510858 are retained.",
+    "The 2026 photograph shows the two end bays, small central lights and both ground-floor windows on the short front. The door on the return is an estimate. The side casements put the rear about 9.68 m behind the front, 2.78 m from the service lane centre. The high hedge and two taller crowns run beside w996450134.",
+    "The front centre moves 0.94 m from the mapped position. The wall ring is 5.055 m wide and 9.675 m deep, estimated from the two views and checked against the kerbs. Garden gates, rear openings and planting are approximate. Keep all doors closed.",
+    "Only No. 8 is legible in the photographs. The remaining even numbers follow the mapped and recorded sequence."
+  ]
+}
