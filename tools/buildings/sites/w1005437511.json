@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "EA TL4060 composite, 2022, eastern pair",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The ridge reaches about 7.3 metres, with the same stepped alignment as the neighbouring block and a much narrower open lawn in front."
+    },
+    {
+      "name": "Rightmove, 21 Carisbrooke Road sale archive, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/af3f84fb-10e4-457f-b7a9-d24257a51639",
+      "windows": "The two halves of the block face an open lawn. Narrow and wide casements repeat above one another on the lower and upper floors, with light panels between the larger windows. The entrance paths are on the ends."
+    },
+    {
+      "name": "Cambridge Property Lettings via Street, Garages on Carisbrooke Road, photograph undated",
+      "source": "https://street.co.uk/platform/properties/2bbb249f-b2e7-4939-8641-8eaedf6a91c3",
+      "windows": "The white rear elevations beyond the lock-ups belong to the matching blocks on Chatsworth Avenue. Use that finish as an estimate here."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Both photographs show the matching range across the side path. The front and rear openings, colours and roof fittings are estimated from that group. Two private entrances face the mapped paths."
+  ]
+}

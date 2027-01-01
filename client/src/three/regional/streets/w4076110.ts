@@ -1,5 +1,5 @@
 import { carisbrooke } from '../carisbrookeRoad'
-import { bayedMaisonettes } from '../chatsworthFlats'
+import { bayedMaisonettes, panelled } from '../chatsworthFlats'
 import { carisbrookeOdd } from '../farringfordClose'
 import type { Wing } from '../homeTypes'
 import type { StreetStudy } from '../streetStudies'
@@ -53,6 +53,14 @@ function entranceSlope(door: 'left' | 'right'): Wing {
     },
   }
 }
+
+// Both pairs face the broad lawn. There is no front entrance between
+// the casements. The two paths to each gable (w1005437469–76) already
+// reach the individual doors at 5.3 and 7.9 metres behind this wall.
+// https://www.rightmove.co.uk/house-prices/details/af3f84fb-10e4-457f-b7a9-d24257a51639
+// https://www.rightmove.co.uk/house-prices/details/94ebcf16-4219-4afd-aa14-574c62c427a7
+const leftBlock = { ...panelled('left', 2), ridge: 7.28 }
+const rightBlock = { ...panelled('right', 2), ridge: 7.28 }
 
 export default {
   tarmac: true,
@@ -216,6 +224,31 @@ export default {
     },
   ],
   blocks: [
+    ['w1005437510', 'councilFlats', { ...rightBlock, wall: 'brick:#a47350' }],
+    ['w1005437511', 'councilFlats', { ...leftBlock, wall: 'brick:#a67352' }],
+    [
+      'w1005437512',
+      'councilFlats',
+      {
+        ...rightBlock,
+        door: '#57463d',
+        wall: 'brick:#915844',
+        clad: { ...rightBlock.clad, 3: ['.ppp..', '..pp..'] },
+        sizes: { ...rightBlock.sizes, W: [2.34, 1.31, 3], w: [1.24, 1.28, 2] },
+      },
+    ],
+    [
+      'w1005437513',
+      'councilFlats',
+      {
+        ...leftBlock,
+        door: '#e0ded4',
+        wall: 'brick:#985d49',
+        finishes: { ...leftBlock.finishes, t: 'render:#c9b9a0' },
+        clad: { ...leftBlock.clad, 2: ['...t.'] },
+        sizes: { ...leftBlock.sizes, W: [2.36, 1.32, 3], w: [1.26, 1.3, 2] },
+      },
+    ],
     ['w1005437559', 'councilFlats', { ...bayedMaisonettes('left', 6, 6.8, warm, red), wall: 'brick:#9f674d' }],
     ['w1005437560', 'councilFlats', { ...bayedMaisonettes('right', 6, 6.8, dark, red), door: '#deded2' }],
     ['w1005437561', 'councilFlats', { ...bayedMaisonettes('left', 6, 6.86, dark, buff), door: '#e9e6df' }],

@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "Cambridge Property Lettings via Street, Garages on Carisbrooke Road, photograph undated",
+      "source": "https://street.co.uk/platform/properties/2bbb249f-b2e7-4939-8641-8eaedf6a91c3",
+      "windows": "The row to the right has weathered blue and white up-and-over doors. The lowest strip is dark, as are the locks at the centres. Concrete paving fills the court."
+    },
+    {
+      "name": "Cambridge Property Lettings via Rightmove, 22 October 2026",
+      "source": "https://www.rightmove.co.uk/properties/94620786",
+      "windows": "The letting describes a single up-and-over leaf in a garage block off Carisbrooke Road and warns that the photographs may predate the listing."
+    },
+    {
+      "name": "EA TL4060 composite, 2022, garage roofs",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The roof section rises from about 2.2 m over the door to 2.5 m at the rear. The 24.3 m mapped run fits about 10 doors at the local spacing."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The photographed row faces the shared service court. Door count follows the visible pier spacing. The exact paint sequence and current condition are uncertain. No access through the doors."
+  ]
+}
