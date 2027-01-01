@@ -12,6 +12,15 @@ export type KerbFit = {
   bends?: Record<number, [metres: number, ...offsets: Offsets][]>
 }
 
+// Carriageway fits where a place draws its own flush footways. These
+// have no raised pavement profile or walking lift.
+export const flushKerbs: Record<string, KerbFit | undefined> = {
+  // Huntingdon Road, the south-west kerb beyond Eddington Avenue. The
+  // 11 December 2019 survey (EA TL4060) puts it 7.2 m off the axis at
+  // the end of w1032682140, returning to 4 m in the next 21 m.
+  w1032682138: { kerbs: [[0, 3.2]], fade: 21 },
+}
+
 export const residentialKerbs: Record<string, KerbFit | undefined> = {
   // At Benson Place the mapped centre line passes 2.28 m from the
   // corner of w166456176. The footway follows the flats round the
@@ -29,7 +38,9 @@ export const residentialKerbs: Record<string, KerbFit | undefined> = {
   // from it. Retain the footway visible in Geograph 836621. Continue
   // past the fronts of w166456169 and w161768100 (2.65 and 2.50 m).
   // The next pinch is between w161764281 and w161768124 (2.25 and
-  // 3.57 m). Keep a metre each side before widening to meet Westfield Road.
+  // 3.57 m). Keep a metre each side. Carry the last offset round the
+  // 2.38 m turn at St Stephen's Place to keep the inside paving
+  // from folding across itself. Widen on the final approach.
   w108508527: {
     kerbs: [
       [1.94, 0.04],
@@ -38,7 +49,8 @@ export const residentialKerbs: Record<string, KerbFit | undefined> = {
       [0.56, 0],
       [1.12, -0.46],
       [0.64, 0],
-      [0, 0],
+      [1.16, 0],
+      [1.16, 0],
     ],
     bends: {
       0: [
@@ -541,11 +553,6 @@ export const residentialKerbs: Record<string, KerbFit | undefined> = {
       ],
     },
   },
-
-  // Huntingdon Road, the south-west kerb beyond Eddington Avenue. The
-  // 11 December 2019 survey (EA TL4060) puts it 7.2 m off the axis at
-  // the end of w1032682140, returning to 4 m in the next 21 m.
-  w1032682138: { kerbs: [[0, 3.2]], fade: 21 },
 
   // Clifton Road. The west wall of the Clifton Court workshop w135859537
   // is 3.76–3.79 m from the centre. Fit the east kerb past the wall while

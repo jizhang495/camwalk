@@ -42,9 +42,11 @@ const paving = 'asphalt:#a29f97'
 const eastbound = yaw - Math.PI / 2,
   westbound = yaw + Math.PI / 2
 
-// The two returns around Whitehouse Lane and the cycle crossing.
+// Start on the ends of huntingdonJunction's two kerbs. The southwest
+// edge of w1032682138 eases from 7.2 m out to 4 m over the first 21 m.
+// Beyond that, open the lanes again towards the Whitehouse crossing.
 const field = [
-  ...line(-172, -7.08, -158, -5.1, -143, -3.79, -128, -2.91),
+  ...line(-172, -7.08, -151.01, -6.03, -143, -4.84, -128, -2.91),
   ...turn(-119, -2.06, 0, -111.1, -1.23, 4.1, -111.69, 4.6, 0),
 ]
 const court = [
@@ -59,7 +61,22 @@ const west = [
 ]
 const east = [...line(5.5, 66.39, 8.13, 52, 8.6, 36), ...turn(8.98, 24.29, 0, 9.46, 9.55, 6.51, 35, 6.13, 0)]
 const institute = line(35, 6.13, 54, 4.97, 71, 3.12, 85.74, -0.68, 97.68, -3.25)
-const south = line(-171.55, -15.09, -145, -13.21, -128, -12.48, -98, -12.17, -83, -10.2, -67, -9.34, -44, -8.2)
+const south = line(
+  -171.37,
+  -18.27,
+  -150.61,
+  -14.02,
+  -128,
+  -12.48,
+  -98,
+  -12.17,
+  -83,
+  -10.2,
+  -67,
+  -9.34,
+  -44,
+  -8.2
+)
 // Widen the south side to include the loop w434898540. The narrow
 // separator runs to rounded ends clear of both entrances.
 const loop = turn(
@@ -160,7 +177,7 @@ function* markings(k: Kit) {
       strip(k, centre, -0.8, 0.8, patch - 0.002, patch - 0.002, redLane)
       stripe(k, centre, side * 0.8, 0.1, white)
     }
-    lane(line(-160, -6.45, -142, -4.74, -119, -3.12, -111.81, -2.36), 1)
+    lane(line(-160, -7.54, -151, -7.09, -143, -5.9, -119, -3.12, -111.81, -2.36), 1)
     strip(k, line(-111.81, -2.36, -104.87, -1.61), -0.8, 0.8, patch - 0.002, patch - 0.002, redLane)
     lane(line(-104.87, -1.61, -97.4, 1.42, -91, 3.62, -69, 6.32, -44, 8.98, -20.46, 9.33), 1)
     lane(line(28.35, -6.97, 53, -8.8, 78, -10.62, 93, -10.34), -1)
@@ -179,17 +196,17 @@ function* markings(k: Kit) {
         -11.12,
         -128,
         -11.42,
-        -145,
-        -12.15,
+        -150.61,
+        -12.96,
         -160,
-        -13.11
+        -14.87
       ),
       1
     )
     stripe(k, line(-111.36, -2.9, -104.85, -2.45), 0, 0.1, white, 1, 0.8)
     stripe(k, line(-111.72, -1.35, -104.92, -0.88), 0, 0.1, white, 1, 0.8)
     stripe(k, turn(-110.18, 14.3, 0, -108.48, 0.26, 3.9, -106.4, -0.64, 0), 0, 0.11, white, 2.3, 2.2)
-    stripe(k, line(-166, -10.51, -141, -8.72, -132, -7.81), 0, 0.1, white, 4, 2)
+    stripe(k, line(-166, -11.95, -151, -10.03, -141, -9.02, -132, -7.81), 0, 0.1, white, 4, 2)
     stripe(
       k,
       line(-124, -7.39, -108, -6.32, -89, -3.6, -66, -1.65, -46, -0.63, -24.28, -0.49),
