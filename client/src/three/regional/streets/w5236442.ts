@@ -11,8 +11,8 @@ import type { StreetStudy } from '../streetStudies'
 // https://www.cambridge2000.com/cambridge2000/html/2005/P41917314.html
 // OSM supplies steps, entrances to the court and the plan of the two earlier
 // ranges by Huntingdon Road. EA roof ranges where available. Window counts,
-// frame colours, Dean House heights and the roofs over recesses are estimates.
-// Boulton House and the two cycle sheds are in the wychfieldNorth place.
+// frame colours and the roofs over recesses are estimates. Boulton House
+// and the two cycle sheds are in wychfieldNorth, Lodge Cottage in wychfieldLodge.
 const twins: BlockOptions = {
   wall: 'brick:#9e5846',
   panel: 'render:#d8c9ac',
@@ -91,15 +91,22 @@ export default {
       },
     ],
 
-    // Dean House. A projecting centre stair faces the path and cycle shelter.
+    // Dean House. The EA 1 m last returns in TL4055 put the ridge behind
+    // Lodge Cottage near 6.2 m, rising to 7.1 m past the centre stair.
+    // Allow for the missed peaks between samples and estimate two floors.
+    // The old 10.15 m gable rose above the cottage in the view from the
+    // opposite pavement. N Chadwick, 3 June 2016:
+    // https://www.geograph.org.uk/photo/5151181
+    // Trinity Hall still lists the ten rooms for 2026–27:
+    // https://www.trinhall.cam.ac.uk/study-with-us/life-trinity-hall/accommodation/
     [
       'w4939535',
       'councilFlats',
       {
         front: 8,
-        floors: 3,
-        eaves: 8.1,
-        ridge: 10.15,
+        floors: 2,
+        eaves: 5.05,
+        ridge: 7.25,
         wall: 'gault:#b19270',
         cover: 'concrete:#685349',
         gutter: '#484341',
@@ -116,32 +123,9 @@ export default {
           11: ['ww'],
         },
         bars: [
-          { at: [-0.1, 35.3, -0.05, 6.83], roof: 'gable' },
-          { at: [13, 20.6, 4.1, 13.45], roof: 'hip', ridge: 9.4 },
-        ],
-      },
-    ],
-    // The low L at the Huntingdon Road entrance.
-    [
-      'w103374553',
-      'councilFlats',
-      {
-        mitrePaths: true,
-        front: 3,
-        floors: 2,
-        eaves: 5.5,
-        ridge: 7.4,
-        wall: 'brick:#995e49',
-        cover: 'plain:#765041',
-        trim: '#e3d8c3',
-        gutter: '#403c39',
-        frame: '#eae5d8',
-        glazing: 'bars',
-        canopy: 'none',
-        walls: { 3: ['nwwwwn'], 1: ['wWw', 'wDw'], 5: ['ww'], 2: ['sn'] },
-        bars: [
-          { at: [-0.06, 14.95, -0.08, 3.15], ridge: 6.7 },
-          { at: [-0.06, 9, -0.08, 6.2], ridge: 7.4 },
+          { at: [13.1, 35.3, -0.05, 6.83], roof: 'hip', gableEnd: 'right' },
+          { at: [-0.1, 19.8, -0.05, 6.83], roof: 'hip', ridge: 6.4 },
+          { at: [13, 20.6, 4.1, 13.45], roof: 'hip', ridge: 6.65 },
         ],
       },
     ],
