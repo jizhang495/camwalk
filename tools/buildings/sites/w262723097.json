@@ -1,0 +1,30 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/22d3804f-a973-49ef-82d1-4aba90ed6377",
+      "description": "13c Chieftain Way, Cambridge via Rightmove. Photograph undated. View from the junction past the brick kiosk."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/999fb41e-b636-4e06-a5a4-efd82b5f34ba",
+      "description": "13a Chieftain Way, Cambridge via Rightmove. Photograph undated. Boarded porches off Chieftain Way."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262723097",
+      "description": "Mapped footprint of w262723097. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/263432463",
+      "description": "Paved approach beside the hut."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. Brick equipment hut off Cornell Court. The small hut beside the paved approach has a short slate ridge, a buff-brick gable and double metal doors. Dark vents on both leaves show clearly in the view from the road.",
+    "The map name Charlie does not identify a public venue. Contents and present operator are unconfirmed. The doors stay closed."
+  ]
+}

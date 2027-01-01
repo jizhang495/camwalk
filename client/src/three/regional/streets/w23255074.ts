@@ -50,6 +50,9 @@ const wide = {
 } satisfies HomeChange
 
 export default {
+  // Block paving at Stanley Avenue, photographed on 6 June 2025.
+  // https://www.rightmove.co.uk/house-prices/details/4a4673f1-7a49-42d3-bf6d-27c68bdb1405
+  surface: 'herringbone:#b49e82',
   homes: [
     {
       type: 'flushRow',

@@ -1,0 +1,50 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e1233cb7-67f7-4419-a5b8-c4847f42ddb9",
+      "description": "7 Chieftain Way, Cambridge via Rightmove. Photograph undated. Tall render and recessed glass corner."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/ca80e74b-1d6f-4003-8bb5-0b2bdcdd9081",
+      "description": "Purplebricks, 11 Chieftain Way, Cambridge via Rightmove. Photograph undated. Curved corner into Cornell Court."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/22d3804f-a973-49ef-82d1-4aba90ed6377",
+      "description": "13c Chieftain Way, Cambridge via Rightmove. Photograph undated. View from the junction past the brick kiosk."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/999fb41e-b636-4e06-a5a4-efd82b5f34ba",
+      "description": "13a Chieftain Way, Cambridge via Rightmove. Photograph undated. Boarded porches off Chieftain Way."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/a03d8058-3ea9-4f74-85ad-a9d838e6f3af",
+      "description": "22 Chieftain Way via Rightmove. Undated oblique view from the busway. The upper windows and three narrow guard rails are visible at the left edge."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/870571523",
+      "description": "Mapped footprint of w870571523. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/263432463",
+      "description": "The paved approach remains open past the equipment hut."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/929923075",
+      "description": "Existing paved footway at the south end."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/23255068",
+      "description": "Cornell Court follows the stepped north-west frontage."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. Chieftain Way flats at Cornell Court. The taller buff and white corner has an inset fourth-floor glass rail. Lower rails follow the roof at the bend. Two dark boarded upper rooms project over the court, one above a recessed entrance and the other on thin metal posts. The rear undercroft is split into two open parking bays with solid back walls. The street plate sits on a short metal rail before the crossing.",
+    "The measured height changes and four street views constrain the shape. The parking depth, soffit height, tree sizes and inward-facing windows are approximate. Access ends at the closed residential doors."
+  ]
+}

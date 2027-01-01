@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/4a4673f1-7a49-42d3-bf6d-27c68bdb1405",
+      "description": "19c Chieftain Way, Cambridge via Rightmove. 2025-06-06. Paired top lights at the Stanley Avenue turn."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/42dc6ede-bdc9-4f0b-a831-c56952d9ec50",
+      "description": "19 Chieftain Way, Cambridge via Rightmove. 2024-12-12. Balcony and dormers along the curved terrace."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262725344",
+      "description": "Mapped footprint of w262725344. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 17A Chieftain Way. The upper window projects from a low dormer above the projecting panels just beyond the end balcony. The roof drops to a lower eaves line at this joint.",
+    "The windows below the tree and the position of the door are inferred from the other houses in the row."
+  ]
+}

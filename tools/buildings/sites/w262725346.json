@@ -1,0 +1,34 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/01387991-9d18-460b-8766-a30486b3697e",
+      "description": "54 Stanley Avenue, Cambridge via Rightmove. Photograph undated. Close look through the brick arch."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/03ccbeb8-050b-48b9-8b74-f14cf4eaf505",
+      "description": "52 Stanley Avenue, Cambridge via Rightmove. Photograph undated. Trees and open coach arch."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/4a4673f1-7a49-42d3-bf6d-27c68bdb1405",
+      "description": "19c Chieftain Way, Cambridge via Rightmove. 2025-06-06. Paired top lights at the Stanley Avenue turn."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/42dc6ede-bdc9-4f0b-a831-c56952d9ec50",
+      "description": "19 Chieftain Way, Cambridge via Rightmove. 2024-12-12. Balcony and dormers along the curved terrace."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262725346",
+      "description": "Mapped footprint of w262725346. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 54 Stanley Avenue. The pale door, glazed canopy, double windows on concrete sills and boarded garage belong on the short return. The return ridge joins the taller cream bays at the angle of the path. The arch next door carries a separate window.",
+    "The archive associates the adjacent view with no. 52. The present model follows the mapped walls. The layout facing the rear garden is estimated."
+  ]
+}

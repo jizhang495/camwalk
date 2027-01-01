@@ -1,0 +1,22 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/03ccbeb8-050b-48b9-8b74-f14cf4eaf505",
+      "description": "52 Stanley Avenue, Cambridge via Rightmove. Photograph undated. Trees and open coach arch."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/262725348",
+      "description": "Mapped footprint of w262725348. Height estimates use Environment Agency one-metre LiDAR composite tiles TL4060 and TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B038. 44 Stanley Avenue. The end of the pair adjoins the low garage roof and third drive. The eaves and bay depths follow the related houses nearer Chieftain Way.",
+    "Only the heights and mapped footprint locate this end. Front fittings and window proportions use no. 50 as a guide."
+  ]
+}
