@@ -1,6 +1,34 @@
 {
-  "photoViews": [
-    "commons-164670326#finishes/fm-milne-b",
-    "commons-164670326#streets-k/fm-milne-b"
+  "photoViews": ["commons-164670326#finishes/fm-milne-b", "commons-164670326#streets-k/fm-milne-b"],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Milne Avenue, north corner of Stickfast Place",
+      "windows": "The black Juliet rail and narrow lower window face Milne Avenue. The high side wall steps down along Stickfast Place, with small single windows above the wider rear panes.",
+      "source": "https://www.geograph.org.uk/photo/8247206"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/8247206",
+      "description": "John Sutton, 4 February 2026, Eddington, Stickfast Place, Geograph 8247206 (CC BY-SA 2.0). The street plate and villa align this northeast view from Milne Avenue. The original grid reference is approximate."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7642592",
+      "description": "Hugh Venables, 2 June 2023, Geograph 7642592. Further along the Milne Avenue frontage, used for the folded roof and alignment of the approaches."
+    },
+    {
+      "url": "https://alisonbrooksarchitects.com/project/knights-park-cambridge/",
+      "description": "Alison Brooks Architects, Knight’s Park. Notes on the use of upper dormers, ground-floor studies, roof terraces and dark metal-clad projections in the completed neighbourhood."
+    }
+  ],
+  "issues": [
+    "The staggered side lights and Juliet rail were already present. In the February 2026 view the solid zinc slope reaches the corner, with the dormer farther along the front. The fold now turns in that direction, leaving the entrance and low deck in place.",
+    "The angle between the two end walls is wider in the model. The frames, roof tip and planting are estimated from an oblique winter photograph."
   ]
 }

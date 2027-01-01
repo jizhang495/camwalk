@@ -65,7 +65,13 @@ export default {
     verge(k, 64.55, 87.9)
     yield
     for (const id of row) {
-      for (const home of homePlans.get(id) ?? []) detail(k, home)
+      for (const home of homePlans.get(id) ?? []) {
+        // The 2026 view down Stickfast shows the sloping half at the
+        // street corner, with the upright dormer towards the deck.
+        // https://www.geograph.org.uk/photo/8247206
+        if (id === 'w993665359') detail(k, { ...home, side: -1 }, { zinc: '#b4a794', drip: '#897c6f' })
+        else detail(k, home)
+      }
       yield
     }
   },

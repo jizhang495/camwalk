@@ -66,11 +66,15 @@ export default {
       juliet: 'bars',
       flatBacks: true,
       walls: { rear: back },
+      // John Sutton's view along Stickfast Place, 4 February 2026.
+      // Dark service doors alternate with pale piers. Retain the paired
+      // approaches on the opposite side of the six plots.
+      // https://www.geograph.org.uk/photo/8247206
       rear: {
         eaves: 3.05,
-        wall: 'brick:#a6927d',
-        cover: 'felt:#777469',
-        paint: '#6d6257',
+        wall: 'brick:#af9d91',
+        cover: 'felt:#686260',
+        paint: '#433e3a',
         walls: {
           rear: {
             lower: [
@@ -88,7 +92,30 @@ export default {
           'RLRLRL',
           {
             each: {
-              0: { walls: { rear: back, left: end } },
+              0: {
+                walls: { rear: back, left: end },
+                // A broad upper light looks down the service lane over
+                // the first garage. Its depth is hidden by the corner.
+                rear: {
+                  eaves: 6.42,
+                  roof: 'flat',
+                  wall: 'brick:#a8968b',
+                  cover: 'felt:#655d58',
+                  trim: '#464242',
+                  paint: '#403b39',
+                  walls: {
+                    rear: {
+                      lower: [
+                        [0.308, 3.24, 0],
+                        [0.831, 1.12, 0],
+                      ],
+                      upper: [[0.56, 2.76, 2, 5.84, 1.75]],
+                    },
+                    left: { lower: [[0.6, 1.18, 1, 2.47, 1.51]], upper: [[0.459, 3.25, 2, 5.81, 1.31]] },
+                    right: {},
+                  },
+                },
+              },
               2: { paint: '#564637' },
               3: { paint: '#564637' },
               5: { walls: { rear: back, right: end } },

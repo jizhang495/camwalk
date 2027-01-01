@@ -3,5 +3,36 @@
     "commons-158280294#streets-k/kx12",
     "commons-158280294#streets-k/kx12-4x",
     "commons-158280294#streets-k/kx12-turn"
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Milne Avenue, south corner of Stickfast Place",
+      "windows": "Two paired windows with dark guards, one above the other. Three heights of narrow lights are visible in the return, beside a single dark bay.",
+      "source": "https://www.geograph.org.uk/photo/8247206"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/8247206",
+      "description": "John Sutton, 4 February 2026, Eddington, Stickfast Place, Geograph 8247206 (CC BY-SA 2.0). The street plate and villa align this northeast view from Milne Avenue. The original grid reference is approximate."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7246484",
+      "description": "John Sutton, 5 August 2022, Geograph 7246484. Earlier view from the Walton Way crossing, used to check the repetition of folded roof fronts."
+    },
+    {
+      "url": "https://alisonbrooksarchitects.com/project/knights-park-cambridge/",
+      "description": "Alison Brooks Architects, Knight’s Park. Notes on the use of upper dormers, ground-floor studies, roof terraces and dark metal-clad projections in the completed neighbourhood."
+    }
+  ],
+  "issues": [
+    "The existing dark frames and folded crown match the previous Milne Avenue study. A low projecting bay appears below the wide light at the rear corner. The added lamp and name plate sit on the verge before the cycle path.",
+    "The depth of the dark bay, its upper rim and the widths of its side lights are estimated. Its collision outline stays inside the planted margin. The side path and crossing remain open."
   ]
 }

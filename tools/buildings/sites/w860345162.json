@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Stickfast Place, rear of the north Florey Terrace row",
+      "windows": "Dark bays and openings alternate with pale piers in the long side of the lane. The upper strip steps behind the lower wall.",
+      "source": "https://www.geograph.org.uk/photo/8247206"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.geograph.org.uk/photo/8247206",
+      "description": "John Sutton, 4 February 2026, Eddington, Stickfast Place, Geograph 8247206 (CC BY-SA 2.0). The street plate and villa align this northeast view from Milne Avenue. The original grid reference is approximate."
+    },
+    {
+      "url": "https://www.thinkhouse.org.uk/site/assets/files/3030/cqp0824.pdf#page=55",
+      "description": "Stephen Platt, Cambridgeshire Quality Panel evaluation, 1 June 2024, page 55. The front entrances of the Florey Terrace houses face the planted walk."
+    },
+    {
+      "url": "https://www.knightspark-eddington.co.uk/wp-content/uploads/2023/06/32501_HILL_Knights_Park_host_brochure_Update_v9_LR.pdf#page=6",
+      "description": "Hill, Knights Park, principal plan, June 2023, printed pages 10–11. The rendering places the lane and rear access between Huxley Row and Florey Terrace."
+    }
+  ],
+  "issues": [
+    "The garage side meets Stickfast Place. The existing six doorways, walk, planted beds and crossings on the opposite side face Florey Terrace and retain their earlier treatment.",
+    "The regular line of low garage doors remains, with one higher room above the nearest return. Its upper light is visible past the dark bay. The first return and the division into six plots within one outline are estimates."
+  ]
+}
