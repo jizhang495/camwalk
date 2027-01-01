@@ -1,0 +1,30 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Huntingdon Road courtyard opposite Girton College",
+      "source": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ESVOL2_LVIA_SEPTEMBER-2025_part_4.pdf#page=24",
+      "windows": "Three roof lights sit above a tall, divided stair window. The small upstairs casement to the left is shorter than its neighbour. A lower tiled hip steps back on the right."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ESVOL2_LVIA_SEPTEMBER-2025_part_4.pdf#page=24",
+      "description": "Eddington Landscape and Visual Impact Assessment, part 4, viewpoint 33a, 1 April 2025, PDF p.24. The preceding sheet gives the measured camera location, height and exposure time. Reference only."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite. The house stands about 1.6 m below the far pavement. The smaller side wing reaches above 7 m."
+    }
+  ],
+  "issues": [
+    "The earlier study had a low side wing, a projecting ground-floor bay and evenly spaced upper windows. The courtyard view instead shows a tall central light, an asymmetrical pair of windows and an almost level line of eaves across the two ranges.",
+    "Backlighting and trees conceal the door, the right side of the ground floor and most finishes. Brick colour, wall coping, the porch, side and rear openings are estimates. The house stays private.",
+    "The wall piers, gravel opening and nearby trunks are aligned to the measured tripod. Individual stem depths, heights where the winter survey misses a tree and species are estimates."
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Side court at the farm",
+      "address": "307 Huntingdon Road, Girton",
+      "source": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=112&viewrect=901,411,197,148",
+      "windows": "Short high windows in a pale brick plinth, weathered upright boards above and bright corner flashings. Two metal roof outlets and a timber yard screen stand out against the dark gables."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=112&viewrect=901,411,197,148",
+      "description": "MD Ecology, Eddington Environmental Statement, September 2025, volume 3 part 3, PDF p.112, sheet 22. The two stepped gables, boarded walls and service screen are visible. The report dates the survey to 2024. No individual exposure date is given. Reference only."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite. The two ridges and recessed yard align with the photograph. Several older map outlines extend into the present apron."
+    },
+    {
+      "url": "https://www.admin.cam.ac.uk/reporter/2013-14/weekly/6353/section4.shtml",
+      "description": "Cambridge University Reporter, 25 June 2014, report seeking clearance of six older buildings at 307 Huntingdon Road. Historical context only. The present model uses the later height survey."
+    },
+    {
+      "url": "https://www.em.admin.cam.ac.uk/news/university-cambridge-welcomes-approval-3800-new-homes-eddington",
+      "description": "University of Cambridge Estates Division, 2026. Outline approval for future phases of Eddington. The present model retains the last documented buildings."
+    }
+  ],
+  "issues": [
+    "The old footprint puts an unbroken multistorey block through the court. The shorter near gable and the wider recessed end match the two roof positions on the 1 m height grid. The collision follows the same stepped range.",
+    "Wall colours, the low link, screen length, door positions and unseen elevations are estimates. The court is a survey view. The model has no public pin or indoor access."
+  ]
+}

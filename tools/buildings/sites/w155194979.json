@@ -1,0 +1,30 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite. The two ridges and recessed yard align with the photograph. Several older map outlines extend into the present apron."
+    },
+    {
+      "url": "https://www.admin.cam.ac.uk/reporter/2013-14/weekly/6353/section4.shtml",
+      "description": "Cambridge University Reporter, 25 June 2014, report seeking clearance of six older buildings at 307 Huntingdon Road. Historical context only. The present model uses the later height survey."
+    },
+    {
+      "url": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=112&viewrect=670,252,202,151",
+      "description": "MD Ecology, Eddington Environmental Statement, September 2025, volume 3 part 3, PDF p.112, top left photograph on sheet 22. The 2024 survey groups these buildings as modern offices and stables. No individual exposure date is given. Reference only."
+    },
+    {
+      "url": "https://www.em.admin.cam.ac.uk/news/university-cambridge-welcomes-approval-3800-new-homes-eddington",
+      "description": "University of Cambridge Estates Division, 2026. Outline approval for future phases of Eddington. The present model retains the last documented buildings."
+    }
+  ],
+  "issues": [
+    "The old three-storey block appeared above the curved store. The later height grid shows open ground there and one lower roof farther back. The measured return stops short of the separate neighbouring footprint.",
+    "The view across the service lane establishes the lower skyline. The face of this building is not resolved, so cladding, door positions and glazing are inferred from the same site. The interior stays closed."
+  ]
+}
