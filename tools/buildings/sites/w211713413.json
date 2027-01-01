@@ -1,0 +1,65 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "lastVerified": "2027-01-01",
+  "frontages": [
+    {
+      "name": "Old Post Office",
+      "address": "15 High Street, Fen Ditton, Cambridge CB5 8ST",
+      "source": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=9",
+      "windows": "A framed shop window and separate dark door below sash windows. A Grade II kiosk on the pavement houses a defibrillator."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=9",
+      "description": "The council appraisal, paragraphs 7.12 to 7.14 and the photograph on the right, places a gault shopfront and a red K6 beside the smaller mansard. The account records the post office as closed."
+    },
+    {
+      "url": "https://www.gbps.org.uk/tools/ukpo/pdfs/england/Cambridgeshire.pdf",
+      "description": "The Great Britain Philatelic Society directory dates closure of the Fen Ditton branch to 13 June 2005."
+    },
+    {
+      "url": "https://www.scambs.gov.uk/media/ka5cazr0/fen-ditton.pdf#page=3",
+      "description": "South Cambridgeshire District Council’s services study records no village post office. A public pillar box still serves the street."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb5/high-street.html",
+      "description": "Recorded house sales include No. 15 as a semi-detached property and No. 17 as a detached home. No. 15 has a residential record from after the post office closed."
+    },
+    {
+      "url": "https://historicengland.org.uk/listing/the-list/list-entry/1223654",
+      "description": "Historic England 1223654 records the Grade II K6 on High Street, with a square cast-iron frame, shallow dome and crowns."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7350786",
+      "photographer": "Geographer",
+      "date": "2022-08-25",
+      "description": "The two glazed faces, crown, yellow cabinet and green label are visible against the yellow and pink brick walls. The title says Church Street but the caption, position and listing agree on High Street. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.openstreetmap.org/node/8920619731",
+      "description": "OpenStreetMap records a publicly accessible defibrillator in the former telephone kiosk. The phone use is marked as disused."
+    },
+    {
+      "url": "https://osm.mathmos.net/defib/progress/CB/",
+      "description": "The comparison of registered defibrillator locations and OpenStreetMap associates the parish council unit beside No. 15 with n8920619731."
+    },
+    {
+      "url": "https://www.openstreetmap.org/node/383712916",
+      "description": "Royal Mail pillar box CB5 50D with an Elizabeth II cypher. The marker is east of the kiosk, whereas the older council photograph appears to show a box on the west. The map position is used here."
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Fen_Ditton",
+      "description": "A secondary village history describes later use of the former shop as an artist’s studio. The current use of that room and public access could not be verified."
+    }
+  ],
+  "issues": [
+    "The first views showed dark brick beneath a shallow hip, four equal windows above the door and an uninterrupted grass verge. Neither the shop window nor the kiosk could be seen. The newer photograph shows the red K6 on the public approach beside a timber gate.",
+    "The pavement beside the kiosk and the approach to its door stay clear. The cabinet is visible through the glass. The old shop and house remain private. The easel, supplies and framed study are illustrative, as a current business or public gallery at this address could not be confirmed.",
+    "The fitting of the kiosk uses the two photos. Its centre is about 1.5 m from the map marker. The newer photo does not confirm the full width of the earlier shop window or the old fascia."
+  ]
+}
