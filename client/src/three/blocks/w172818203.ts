@@ -1,6 +1,7 @@
+import { rng } from '../../art/pixel'
 import type { BuildingDetail } from './types'
-import { foliage, leafyShrub } from '../plants'
-import { terrain, type Kit } from '../kit'
+import { foliage, leafSprays } from '../plants'
+import { rigid, terrain, type Kit } from '../kit'
 import { keelson } from '../regional/hillsPavilions'
 import { pave, gravelUV, sheet, shrub } from '../regional/placeParts'
 import { quad, hole, pierced, glass } from '../regional/wychfieldParts'
@@ -243,26 +244,33 @@ function entryGarden(k: Kit) {
         Math.atan2(b - d, c - a)
       )
     })
-    for (let i = 0; i < 12; i++) {
-      const u = -6.621 + 0.153 * i
-      k.cyl(u, 0.172, -7.042, 0.103, 0.134, 0.236, 'foliage:#657535', 5)
-      k.cyl(
-        u,
-        0.309 + (i % 3) * 0.026,
-        -7.033,
-        0.076,
-        0.041,
-        0.086,
-        ['#af4d61', '#8e3450', '#d791ae', '#964747'][i % 4],
-        5
-      )
-    }
+  })
+  // Low flowers around the three exposed sides of the bed in P8292254.
+  const random = rng(2254)
+  for (let i = 0; i < 24; i++) {
+    const u = i < 9 ? -6.58 + i * 0.218 : (i % 2 ? -6.7 : -4.87) - i * 0.004
+    const v = i < 9 ? -7.11 : -7.3 - (i - 9) * 0.13
+    rigid(k, k.ground(u, v), () => {
+      leafSprays(k, [u, 0.212, v], 0.203, foliage('#688237'), random, 11)
+      const bloom = ['#bc4462', '#9a253d', '#ed8eae', '#eee2d4'][i % 4]
+      for (let j = 0; j < 3; j++) {
+        const x = u + random(0.18) - 0.09,
+          y = 0.295 + random(0.086),
+          z = v - random(0.11)
+        k.tri([x, y - 0.058, z], [x - 0.043, y, z + 0.02], [x + 0.036, y, z + 0.012], bloom)
+        k.tri([x, y - 0.058, z], [x + 0.009, y, z - 0.031], [x, y + 0.015, z + 0.04], bloom)
+      }
+    })
+  }
+  rigid(k, k.ground(x, z), () => {
     k.cyl(x, 1.192, z, 0.053, 0.095, 2.657, 'weatheredOak:#67573d', 8)
     for (let i = 0; i < 5; i++) {
       const a = i * 2.51
-      k.rod(x, 1.741, z, x + 1.129 * Math.cos(a), 3.538 + (i % 3), z + 1.129 * Math.sin(a), 0.034, '#574831', 5)
+      const tip: [number, number, number] = [x + 1.129 * Math.cos(a), 3.15 + (i % 3), z + 1.129 * Math.sin(a)]
+      k.rod(x, 1.741, z, ...tip, 0.034, '#574831', 5)
+      leafSprays(k, tip, 1.27, foliage(i % 2 ? '#71873c' : '#82923d'), random, 86)
     }
-    leafyShrub(k, [x, 1.892, z], 4.453, 6.048, foliage('#738042'), { seed: 2 })
+    leafSprays(k, [x, 5.84, z], 1.96, foliage('#738042'), random, 128)
   })
   shrub(k, -5.903, -8.163, 1.456, '#57723c')
 }
