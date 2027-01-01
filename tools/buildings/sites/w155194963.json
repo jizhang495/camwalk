@@ -1,0 +1,38 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "South-east row of concrete pens",
+      "address": "307 Huntingdon Road, Girton",
+      "windows": "Openings in a low concrete wall alternate with solid panels beneath a corrugated roof. Short pen divisions cross the foreground.",
+      "source": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=116&viewrect=671,213,350,262"
+    }
+  ],
+  "references": [
+    {
+      "url": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=116&viewrect=671,213,350,262",
+      "description": "MD Ecology, Eddington Environmental Statement, September 2025, volume 3 part 3, PDF p.116, sheet 30, the low concrete pens and open-fronted shelters. The two cylindrical outlets in the distance help identify the direction of the view. Figure 3 groups both low ranges as a disused pigsty. The survey report gives no exposure date."
+    },
+    {
+      "url": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=106",
+      "description": "MD Ecology, Figure 3. This plan distinguishes the farm buildings from the two houses at 301 and 303 Huntingdon Road."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite. The visible roof edge stands about 1.8 m above grade. The long structure is lower than either barn."
+    },
+    {
+      "url": "https://eddington-cambridge.co.uk/news-and-updates/university-of-cambridge-welcomes-approval-for-up-to-3800-new-homes-at-eddington",
+      "description": "University of Cambridge, 16 September 2026. The committee approved an outline scheme for future phases of Eddington, subject to agreement. The survey remains the most recent direct evidence here."
+    }
+  ],
+  "issues": [
+    "The choice of row and spacing of the bays are estimates from the plan, distant outlets and camera height. Preserve the dark recesses and lichen-stained partition tops.",
+    "No access through the shelter is established. Model just the shallow visible depth behind each bay and maintain the closed perimeter."
+  ]
+}
