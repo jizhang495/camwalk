@@ -1,0 +1,31 @@
+{
+  "references": [
+    {
+      "url": "https://eprints.glos.ac.uk/3270/1/Glenn%20Strachan_PhD%20Thesis_Catalysing%20Change%20for%20Sustainability%20in%20Education_Final%20July%202015_Redacted%20signature%20only.pdf#page=156",
+      "description": "Glenn Strachan, University of Gloucestershire, July 2015 thesis, Figs. 7.3.1 and 7.3.2. The views show the eight timber bays, blue eaves, lower service wing, corrugated panels, overhang and high steel brackets. The photographs are undated."
+    },
+    {
+      "url": "https://thinkwood-wordpress.s3.amazonaws.com/wp-content/uploads/2020/09/22162254/Solid_Timber_Construction_Report_August_2015.pdf#page=73",
+      "description": "Solid Timber Construction, August 2015, p. 65. The case study identifies Annand and Mustoe as architects and shows the pale construction hall, blue band and exposed timber teaching rooms."
+    },
+    {
+      "url": "https://rpaltd.co.uk/wp-content/uploads/2023/03/j706-employmentcompetitionresourceefficiency-finalreport-pbld.pdf#page=105",
+      "description": "Risk and Policy Analysts, resource efficiency case study C5.3. The original training centre used prefabricated timber walls and composite roof panels."
+    },
+    {
+      "url": "https://www.camre.ac.uk/about/our-locations/cambridge-campus-location/",
+      "description": "Cambridge Regional College directs visitors to the main reception and designated parking."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Environment Agency TL4560 surface samples show the classroom roofs rising from about 6 to 8.5 m and the training hall rising to about 14 m at opposite corners. A curved saddle is fitted to the hall samples. The rear windows, supports and roof edges are inferred. The service wing depth, opening under the membrane and exposed steelwork follow the earlier photographs.",
+    "The historical photographs show the original SmartLIFE teaching centre, distinct from the former Low Carbon Centre by Allia. Current graphics and room allocations are unconfirmed. Signs and temporary road cones are omitted.",
+    "Classrooms behind the glass and their furniture are estimates. The doors stay closed. The planting and short post follow the earlier photographs, with the two eastern sapling heights estimated from the surface data."
+  ]
+}
