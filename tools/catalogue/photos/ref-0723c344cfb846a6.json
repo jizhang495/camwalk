@@ -1,0 +1,49 @@
+{
+  "id": "ref-0723c344cfb846a6",
+  "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=12&zoom=215,292,331",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "10928a9bf5b1b9b2c7c5b76cc4c9c3a3f2bb7b3382098dcc2e8ec65c82505bff",
+  "width": 232,
+  "height": 196,
+  "views": {
+    "streets-ce/fdstable": {
+      "name": "The former Rectory stables behind the gate",
+      "targets": [
+        "w211713420"
+      ],
+      "context": [
+        "w211713403",
+        "w51044676"
+      ],
+      "cameraBlock": "B276",
+      "fit": "estimated",
+      "note": "PDF page 12, Im2 (64 0 R). Look for the white gable and three broad dormers behind the brick wall. The gate position and the extent of present foliage are estimates. Source credit South Cambridgeshire District Council · Fen Ditton Conservation Area Appraisal, p. 10.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3474.0522,-1943.0544],
+        "view": [3473.4510835617125,-1954.03796312986],
+        "heading": 356.8674,
+        "pitch": 0.04769,
+        "vfov": 39.74278,
+        "zoom": 2.1230290828336114,
+        "viewSize": [1160,980],
+        "eyeHeight": 1.503219094917176,
+        "eyeY": 4.9932
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "947b1e650f7420ad516626c3bc98fa6e48f816ba0e4da550126c31521ddab287",
+          "elevation": 3.489980905082824,
+          "absoluteEye": 4.9932
+        },
+        {
+          "version": "after",
+          "sha256": "de6f8de35384a8c896df3fae76c39aaaac3ac88313dd36e080cae0582dc01c01",
+          "elevation": 3.489980905082824,
+          "absoluteEye": 4.9932
+        }
+      ]
+    }
+  }
+}

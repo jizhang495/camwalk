@@ -1,0 +1,100 @@
+{
+  "id": "geograph-2211155",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Academy_of_Ancient_Music_-_geograph.org.uk_-_2211155.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/2211155"
+  ],
+  "photographer": "Alan Murray-Rust",
+  "date": "2010-12-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "6b25a1825da8397f3d6ef8a727f3f344f821a09f26bc3694e97d6d1908651a6c",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/e0/The_Academy_of_Ancient_Music_-_geograph.org.uk_-_2211155.jpg",
+  "width": 854,
+  "height": 1280,
+  "views": {
+    "streets-cd/newnham-academy": {
+      "name": "32 Newnham Road · the former Academy of Ancient Music",
+      "targets": [
+        "w1023982431"
+      ],
+      "context": [
+        "w1023982430",
+        "w1023982437",
+        "w3812661"
+      ],
+      "cameraBlock": "B620",
+      "fit": "estimated",
+      "note": "Match the central dormer, two upper sashes, numbered fascia and pavement. The former office has gone. Later frontage photographs show a pale green door, a single window and yellow brick in the old frame.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-273.356982,554.106701],
+        "view": [-281.95583628524946,547.2466933483245],
+        "heading": 308.582221,
+        "pitch": 0.18019,
+        "rollDeg": 0.060019,
+        "vfov": 52.672518,
+        "zoom": 1.550097759161954,
+        "viewSize": [768,1151],
+        "eyeHeight": 1.5925146888428032,
+        "eyeY": 3.850937
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5d3b980e28966f81df64695ee0d6f4538fc64b5ee74ae6982ba20aef26510782",
+          "elevation": 2.258422311157197,
+          "absoluteEye": 3.850937
+        },
+        {
+          "version": "after",
+          "sha256": "d97142b8408464267012fa0a89ad293192e9f15f1de5408c172afc476868d288",
+          "elevation": 2.258422311157197,
+          "absoluteEye": 3.850937
+        }
+      ]
+    },
+    "streets-cd/newnham-academy-4x": {
+      "name": "32 Newnham Road · the former Academy of Ancient Music · 4×",
+      "targets": [
+        "w1023982431"
+      ],
+      "role": "support",
+      "context": [
+        "w1023982430",
+        "w1023982437",
+        "w3812661"
+      ],
+      "cameraBlock": "B620",
+      "status": "Zoom control",
+      "note": "Match the central dormer, two upper sashes, numbered fascia and pavement. The former office has gone. Later frontage photographs show a pale green door, a single window and yellow brick in the old frame.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-273.356982,554.106701],
+        "view": [-281.95583628524946,547.2466933483245],
+        "heading": 308.582221,
+        "pitch": 0.18019,
+        "rollDeg": 0.060019,
+        "vfov": 14.109496,
+        "zoom": 6.20039096810588,
+        "viewSize": [768,1151],
+        "eyeHeight": 1.5925146888428032,
+        "eyeY": 3.850937
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "244117369efb2ba7aa1abb940e34c3d7b2decb4b5d1b1fc3cd890b9606f5eb81",
+          "elevation": 2.258422311157197,
+          "absoluteEye": 3.850937
+        },
+        {
+          "version": "after",
+          "sha256": "3408e0e553176b7d39416021aea7fd3ace86159575754b0fda0c1249029b8a7c",
+          "elevation": 2.258422311157197,
+          "absoluteEye": 3.850937
+        }
+      ]
+    }
+  }
+}

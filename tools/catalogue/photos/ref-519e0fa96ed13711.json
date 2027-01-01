@@ -1,0 +1,54 @@
+{
+  "id": "ref-519e0fa96ed13711",
+  "url": "https://www.onthemarket.com/details/18630241/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/18630241/1656685237/image-0-1024x1024.webp"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f55d6d5f98fb148351a5f94f2c414e38ba4b8699bb4fe7a96df1cc9c39d121ad",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-cd/meadowdoors": {
+      "name": "The entrance and the break between the apartment wings",
+      "targets": [
+        "w1087794829",
+        "w1087794828"
+      ],
+      "context": [
+        "w650349227",
+        "w1165498599"
+      ],
+      "cameraBlock": "B858",
+      "fit": "estimated",
+      "note": "The positions of the slim window over the entrance, the small door plaque and brick connection are consistent with the views at 306 and 310. The number is indistinct. Check the stair recess, screen, entrance paving and second balcony return. Source credit Bidwells via OnTheMarket · Osprey Drive, Trumpington.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-821.412,4308.144],
+        "view": [-831.9092288172764,4311.431580745434],
+        "heading": 252.610196,
+        "pitch": 0.128299,
+        "rollDeg": 0,
+        "vfov": 49.19963029585806,
+        "zoom": 1.6760017874974058,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.7866512819328229,
+        "eyeY": 14.324054
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1aeededf3154f76a417c01c3d6a53e25f8ccb2c5d9e2481b55ee0b07c2ff6fa3",
+          "elevation": 12.537402718067177,
+          "absoluteEye": 14.324054
+        },
+        {
+          "version": "after",
+          "sha256": "37401be15a2a0819652b65c13c7d1bc43bb2bc73615c6d19f9f211afdc03bd43",
+          "elevation": 12.537402718067177,
+          "absoluteEye": 14.324054
+        }
+      ]
+    }
+  }
+}

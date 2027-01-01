@@ -1,0 +1,89 @@
+{
+  "id": "commons-139616820",
+  "url": "https://www.geograph.org.uk/photo/5621146",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Quayside_-_geograph.org.uk_-_5621146.jpg"
+  ],
+  "page": 139616820,
+  "photographer": "N Chadwick",
+  "date": "2017-06-30",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "6b182aa13a7477878185a6a46428024fcae9c6496986cdfa8180f3c658d436a4",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/1/1c/Quayside_-_geograph.org.uk_-_5621146.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-cb/quay-plaza": {
+      "name": "Quayside · east gateway",
+      "targets": [
+        "w500913666"
+      ],
+      "cameraBlock": "B436",
+      "fit": "estimated",
+      "note": "The seven bays of planting, leaded lanterns and crest control the position. The 2017 tenants have changed. Preserve the through route and use the most recent operator evidence for the windows. Source credit N Chadwick · Geograph 5621146 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-23.774,-677.911],
+        "view": [-13.251845123347133,-674.7040923381346],
+        "heading": 106.95,
+        "pitch": 0.24617,
+        "vfov": 39.501,
+        "zoom": 2.1371240393027224,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.9075771170034979,
+        "eyeY": 3.156
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9e69794fde752286b20736763eb507ebf5c41f714cd25a7f2eb08a990035e9f9",
+          "elevation": 1.2484228829965023,
+          "absoluteEye": 3.156
+        },
+        {
+          "version": "after",
+          "sha256": "dc90194e908045e88e1e25d3589f02fdfd830194c0b99f3e3a9abc4c088e7d8f",
+          "elevation": 1.2484228829965023,
+          "absoluteEye": 3.156
+        }
+      ]
+    },
+    "streets-cb/quay-plaza-4x": {
+      "name": "Quayside · east gateway · detail",
+      "targets": [
+        "w500913666"
+      ],
+      "role": "support",
+      "cameraBlock": "B436",
+      "status": "Zoom control",
+      "note": "A fourfold crop of the Magdalene shield and the through passage. The restaurant names have changed. Source credit N Chadwick · Geograph 5621146 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-23.774,-677.911],
+        "view": [-13.247656306945704,-674.7178685502008],
+        "heading": 106.875,
+        "pitch": 0.1172,
+        "vfov": 10.258,
+        "zoom": 8.548859218808397,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.9075771170034979,
+        "eyeY": 3.156
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8140836480514d096a2d185b5e70c88bd07a932e7f1ed930cf7a8aeb36a8c132",
+          "elevation": 1.2484228829965023,
+          "absoluteEye": 3.156
+        },
+        {
+          "version": "after",
+          "sha256": "cf7845b7a1c25e2ab9d954d8d9ef1714269cc86d50010b8ca002c13e730433e6",
+          "elevation": 1.2484228829965023,
+          "absoluteEye": 3.156
+        }
+      ]
+    }
+  }
+}

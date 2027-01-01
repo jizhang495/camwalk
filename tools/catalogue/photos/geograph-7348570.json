@@ -1,0 +1,55 @@
+{
+  "id": "geograph-7348570",
+  "url": "https://www.geograph.org.uk/photo/7348570",
+  "photographer": "Geographer",
+  "date": "2022-08-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "4edc02556f7b8b2279157e72a04dd560b0c824e5eefb45445e0d3b47601d9b09",
+  "download": "https://s0.geograph.org.uk/geophotos/07/34/85/7348570_e5cc947d.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-cc/fdmarker": {
+      "name": "Village sign and Horningsea Road",
+      "targets": [
+        "n13812536211",
+        "w834244571"
+      ],
+      "context": [
+        "w98957831",
+        "w1113762793",
+        "w211733114"
+      ],
+      "cameraBlock": "B237",
+      "fit": "estimated",
+      "note": "The post, square brick base and two curving iron braces beside the path. The former Blue Lion site beyond contains modern houses.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3812.8812,-1830.8952],
+        "view": [3823.8424316523683,-1829.9724862507196],
+        "heading": 94.8118,
+        "pitch": 0.00143,
+        "vfov": 45.21912,
+        "zoom": 1.8425181067952014,
+        "viewSize": [1240,827],
+        "eyeHeight": 1.6902927036643067,
+        "eyeY": 9.4168
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "eb58a13d7fd87cf92f5ddcf4f13bfbd5345eb48dad6b8716de17d415f9c2c330",
+          "elevation": 7.7265072963356936,
+          "absoluteEye": 9.4168
+        },
+        {
+          "version": "after",
+          "sha256": "b116abd617093b40d06cf7b82eed58ea560815bf4465d494717b77a892ee9c8a",
+          "elevation": 7.7265072963356936,
+          "absoluteEye": 9.4168
+        }
+      ]
+    }
+  }
+}

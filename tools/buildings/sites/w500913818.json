@@ -45,5 +45,11 @@
     "materials": "customised",
     "priority": "destination"
   },
-  "lastVerified": "2027-01-01"
+  "lastVerified": "2027-01-01",
+  "photoViews": [
+    "commons-143119747#streets-cc/quay-bank-walk",
+    "ref-0cbb979732de2676#streets-cb/quay-stripes",
+    "ref-cbe9fc9e24502c4d#streets-cb/quay-prezzo-4x",
+    "ref-cbe9fc9e24502c4d#streets-cd/quay-threshold"
+  ]
 }

@@ -1,0 +1,93 @@
+{
+  "id": "ref-4d4200544aa2e252",
+  "url": "https://www.rightmove.co.uk/house-prices/details/2297c954-9b8f-40e7-bbc9-9158ba619f09",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/4672ec7ac/50061412/4672ec7ac2da07ac536561c221e430dc.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4d4200544aa2e252702f66a1d71d77e6d64be3146e61bc4e7c38e6ff0bc09496",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-ce/highfieldseven": {
+      "name": "5 and 7 Highfield Avenue, paired bays and brick porch",
+      "targets": [
+        "w430531639",
+        "w170739020"
+      ],
+      "context": [
+        "w4075971"
+      ],
+      "cameraBlock": "B232",
+      "fit": "estimated",
+      "note": "The older camera records the paired front bays, arched doors and dark gable timbers. The 2026 sale next door takes priority for the garage and rear dormer. Photograph date unknown. Source credit Rightmove, 7 Highfield Avenue, May to November 2015 sales archive, cover photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [721.63,-2123.1],
+        "view": [719.6335099613763,-2133.9173022295613],
+        "heading": 349.54291,
+        "pitch": 0.047804,
+        "rollDeg": 0.149931,
+        "vfov": 43.372,
+        "zoom": 1.929579856847866,
+        "viewSize": [1024,684],
+        "eyeHeight": 2.0303998855590812,
+        "eyeY": 9.5304
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4b4f8e0bca80089389d53be45e3ee54c2a2c39419cb4e412389661acaf4c1a0f",
+          "elevation": 7.500000114440919,
+          "absoluteEye": 9.5304
+        },
+        {
+          "version": "after",
+          "sha256": "3f048a9219c281f0f48ad3bc65b35c7b01545a1bfbd7fed6df9c0a071ed43f98",
+          "elevation": 7.500000114440919,
+          "absoluteEye": 9.5304
+        }
+      ]
+    },
+    "streets-ce/highfieldseven-4x": {
+      "name": "No. 7 upper bay and porch brickwork",
+      "targets": [
+        "w430531639"
+      ],
+      "role": "support",
+      "context": [
+        "w4075971"
+      ],
+      "cameraBlock": "B232",
+      "status": "Zoom control",
+      "note": "Fourfold centre crop from the same position. Photograph date unknown. Source credit Rightmove, 7 Highfield Avenue, May to November 2015 sales archive, cover photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [721.63,-2123.1],
+        "view": [719.6335099613763,-2133.9173022295613],
+        "heading": 349.54291,
+        "pitch": 0.047804,
+        "rollDeg": 0.149931,
+        "vfov": 11.354961,
+        "zoom": 7.718319404469495,
+        "viewSize": [1024,684],
+        "eyeHeight": 2.0303998855590812,
+        "eyeY": 9.5304
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4277d71cc015d3dbfe80084ea8e11229215a22700fb6506126fa22035799d201",
+          "elevation": 7.500000114440919,
+          "absoluteEye": 9.5304
+        },
+        {
+          "version": "after",
+          "sha256": "541eeb5bb5b1aa960f756596510e4b5e020ea57b50b68083f2d1cdee97951100",
+          "elevation": 7.500000114440919,
+          "absoluteEye": 9.5304
+        }
+      ]
+    }
+  }
+}

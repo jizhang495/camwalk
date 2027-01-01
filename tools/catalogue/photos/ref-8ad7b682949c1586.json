@@ -1,0 +1,84 @@
+{
+  "id": "ref-8ad7b682949c1586",
+  "url": "https://www.cambridgewine.com/wp-content/uploads/2022/04/Bridge-Sun-e1650620823603-500x400.webp",
+  "aliases": [
+    "https://www.cambridgewine.com/our-stores/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b055ed6bb524f770075715d50a996b9b6500c38afa6efbd47d470849000b13d2",
+  "width": 500,
+  "height": 400,
+  "views": {
+    "streets-cb/quay-merchant": {
+      "name": "Cambridge Wine Merchants · corner shop",
+      "targets": [
+        "w191541524"
+      ],
+      "cameraBlock": "B436",
+      "fit": "estimated",
+      "note": "Undated operator image in an April 2022 upload folder. Match the intersection, shop board and window rhythm. Use recent sources for the two neighbouring premises and footway. The seating and the camera height are approximate. Source credit Cambridge Wine Merchants · Bridge Street shop.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-49.904,-632.366],
+        "view": [-39.133874680038474,-630.128948236557],
+        "heading": 101.734,
+        "pitch": 0.10692,
+        "vfov": 31.843,
+        "zoom": 2.6898909621819005,
+        "viewSize": [1000,800],
+        "eyeHeight": 1.2935578398406506,
+        "eyeY": 3.378
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "99d55a8f962bd3f61a87aecdfbebd80810c0ea0cab687db6b087b274a10fdd71",
+          "elevation": 2.0844421601593495,
+          "absoluteEye": 3.378
+        },
+        {
+          "version": "after",
+          "sha256": "51a8849551bb2b61db647dd472168fe4f11e6d422db0fee81901ef5d809776db",
+          "elevation": 2.0844421601593495,
+          "absoluteEye": 3.378
+        }
+      ]
+    },
+    "streets-cb/quay-merchant-4x": {
+      "name": "Cambridge Wine Merchants · Bridge Street fascia",
+      "targets": [
+        "w191541524"
+      ],
+      "role": "support",
+      "cameraBlock": "B436",
+      "status": "Zoom control",
+      "note": "Fourfold crop of the fascia and shop lights along Bridge Street. The small original limits the detail on notices and reflections. Source credit Cambridge Wine Merchants · Bridge Street shop.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-49.904,-632.366],
+        "view": [-39.6121489723523,-628.4829853947342],
+        "heading": 110.671,
+        "pitch": 0.11405,
+        "vfov": 8.158,
+        "zoom": 10.760063147935284,
+        "viewSize": [1000,800],
+        "eyeHeight": 1.2935578398406506,
+        "eyeY": 3.378
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "aac4c65c14bef1a4921fae01c2e2664c5eaa885ec3cb8b76f2e000846711ad63",
+          "elevation": 2.0844421601593495,
+          "absoluteEye": 3.378
+        },
+        {
+          "version": "after",
+          "sha256": "e20686c79c6bb29081d2b1d34451c706e8fda78ff0c02daf123777b7409e7e84",
+          "elevation": 2.0844421601593495,
+          "absoluteEye": 3.378
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "ref-47ce246e40501504",
+  "url": "https://cambridgesciencepark.co.uk/wp-content/uploads/2026/01/Unit-300.jpg",
+  "aliases": [
+    "https://cambridgesciencepark.co.uk/property/unit-300/"
+  ],
+  "photographer": "Thierry Cardineau",
+  "date": "2025-04-30",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0f7092abb07ee98fc82c3b868a611bba5e7d7cda5762000f3a7d919bf194325b",
+  "width": 1200,
+  "height": 800,
+  "views": {
+    "streets-ce/cy-300-office": {
+      "name": "300 Cambridge Science Park, west office",
+      "targets": [
+        "w33831192"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Cambridge Science Park letting gallery. Dated by original EXIF. The west wing is inferred from the angle between the two window walls, the long view behind the core and the published first floor plan. The camera height, exact bay and internal doors are estimates. This private comparison camera does not open the building. Source credit Thierry Cardineau / Cambridge Science Park.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1650.708,-3158.732],
+        "view": [1661.5447830175617,-3160.619891371421],
+        "heading": 80.1176,
+        "pitch": 0.008776,
+        "rollDeg": -0.0285,
+        "vfov": 75.91968,
+        "zoom": 0.9835539834146035,
+        "viewSize": [1200,800],
+        "eyeHeight": 5.094653780221932,
+        "eyeY": 10.6785
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "64ad57f803457c2ae70c8cc210b7709cf92765bca38ef55198977d2fddb8cc44",
+          "elevation": 5.583846219778068,
+          "absoluteEye": 10.6785
+        },
+        {
+          "version": "after",
+          "sha256": "47ebcc18175411daf4dd5ae02e8bad7e593c162956a44bf9d063fc6954e8bc66",
+          "elevation": 5.583846219778068,
+          "absoluteEye": 10.6785
+        }
+      ]
+    }
+  }
+}

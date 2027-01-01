@@ -1,0 +1,50 @@
+{
+  "id": "ref-df9dd0888555a0a3",
+  "url": "https://www.rightmove.co.uk/house-prices/details/7d5694e4-4458-4aba-9b86-2e981d5d42b8",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/458492d7c/78670418/458492d7c114ac94416cff89a77a2966.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "eee36bdd912c7c0c21e66f6181e6387ffd918b522fc7794060fbfb28db82dd2b",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-cd/occ87": {
+      "name": "Cranesbill Close · last pair and recessed side path",
+      "targets": [
+        "w721087498",
+        "w721087497",
+        "w552133305"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. The two white doors, dark window band and detached cream return at far right align the end wall. The path to the service court appears narrow from this angle. The square edge of the flats is cropped. Source credit 87 Cranesbill Close, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-313.752096,-3243.864971],
+        "view": [-302.7840375402363,-3243.027299451476],
+        "heading": 94.367414,
+        "pitch": 0.170225,
+        "vfov": 47.82655,
+        "zoom": 1.7304892086555648,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.32001756583964,
+        "eyeY": 9.346938
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3b1ed7149b432914d9b8db4673f4aff5a81c1c6642af159e230cfb5d27b05a6d",
+          "elevation": 8.02692043416036,
+          "absoluteEye": 9.346938
+        },
+        {
+          "version": "after",
+          "sha256": "0c4a325beac9a8fc41f19bd203a20a7059502839056295a2cbef1c4a8e4750ae",
+          "elevation": 8.02692043416036,
+          "absoluteEye": 9.346938
+        }
+      ]
+    }
+  }
+}

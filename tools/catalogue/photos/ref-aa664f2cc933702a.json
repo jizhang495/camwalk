@@ -1,0 +1,48 @@
+{
+  "id": "ref-aa664f2cc933702a",
+  "url": "https://www.rightmove.co.uk/house-prices/details/64333fe9-db6a-4a14-a9b6-d0178f145142",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/089f76838/67000738/089f7683832d0f51fab6ccaf2e5d7b47.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "56215042943cd35b19eeff8e95b7ae810dd5620521fc130b059cd880acb53c79",
+  "width": 900,
+  "height": 600,
+  "views": {
+    "streets-ce/occ18": {
+      "name": "Cranesbill Close · detached house at the footpath end",
+      "targets": [
+        "w552133313"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. The gable, black shutter, red door and cream side bay align the front of No. 18. The school sports hall is visible in the distance. Vertical perspective appears corrected and the camera stays at the opposing verge. Source credit 18 Cranesbill Close, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-119.420976,-3199.389027],
+        "view": [-120.73747280445559,-3210.3099626817016],
+        "heading": 353.126277,
+        "pitch": 0.086615,
+        "vfov": 45.981658,
+        "zoom": 1.808513889511002,
+        "viewSize": [900,600],
+        "eyeHeight": 1.891790514217341,
+        "eyeY": 9.351553
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "53706975711a507987a78b31da5ba060dd411fab5c0563670c618558e3943fd1",
+          "elevation": 7.459762485782658,
+          "absoluteEye": 9.351553
+        },
+        {
+          "version": "after",
+          "sha256": "787d1c91c58fbb4040dbf455769dc8ef205fbac38be3b17ff8c9409e52af2c33",
+          "elevation": 7.459762485782658,
+          "absoluteEye": 9.351553
+        }
+      ]
+    }
+  }
+}

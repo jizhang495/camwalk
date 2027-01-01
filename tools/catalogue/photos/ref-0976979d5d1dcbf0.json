@@ -1,0 +1,55 @@
+{
+  "id": "ref-0976979d5d1dcbf0",
+  "url": "https://www.rightmove.co.uk/house-prices/details/0f6f3fea-05a3-4a23-96fc-81dcccd48164",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/0c4edc20a/31080318/0c4edc20ab40ef8572e8cd063e5e4595_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ad87cd14a371cc07839c95e0da710b6891527d1714c5d7a5cdf90e8ee02f9ef9",
+  "width": 656,
+  "height": 434,
+  "views": {
+    "streets-cb/rawlyn-11a": {
+      "name": "Rawlyn Road · Twin gables on the western green",
+      "targets": [
+        "w430080032",
+        "w169584637",
+        "w3752196"
+      ],
+      "context": [
+        "w169584672",
+        "w718122889"
+      ],
+      "cameraBlock": "B445",
+      "fit": "estimated",
+      "note": "The return at the end, white rail, four paired casements and distant matching gable establish the oblique view. The June 2014 listing identifies 11a. The entrances serve private flats. Exposure date unknown. Estimated lens height 1.76 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2948.412621183337,-618.3100077297398],
+        "view": [2940.196197626811,-610.9962956804608],
+        "heading": 228.32665653040613,
+        "pitch": 0.07874334713047194,
+        "rollDeg": 0.30175461199102827,
+        "vfov": 65.47063643140626,
+        "zoom": 1.1936155481971724,
+        "viewSize": [1200,794],
+        "eyeHeight": 1.756713060318062,
+        "eyeY": 6.188280550166349
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7aa533f25e8c1ff62ed5feeb2ee16b229ee919f768ddd2ba7d74be97ffb69b17",
+          "elevation": 4.431567489848287,
+          "absoluteEye": 6.188280550166349
+        },
+        {
+          "version": "after",
+          "sha256": "5866493186cbfc6a2312f4cf6080e020ab5ae20d65eaf0e11cc6eaed0d27a6ad",
+          "elevation": 4.431567489848287,
+          "absoluteEye": 6.188280550166349
+        }
+      ]
+    }
+  }
+}

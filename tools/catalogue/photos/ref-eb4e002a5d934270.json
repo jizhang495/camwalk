@@ -1,0 +1,54 @@
+{
+  "id": "ref-eb4e002a5d934270",
+  "url": "https://www.rightmove.co.uk/house-prices/details/5393da83-b2a1-4239-88dd-7e0c38e4e904",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/0796fb0f1/71939378/0796fb0f146d8f929b56c41696faed6b_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7b98ac4be40fa7c3e7731dcb99e70228c83dd9eff35074a2d1406bf8512bd4a9",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-cb/rawlyn-27": {
+      "name": "Rawlyn Road · Brick pair beside the corner garden",
+      "targets": [
+        "w430080246",
+        "w169584640",
+        "w54202525"
+      ],
+      "context": [
+        "w169584657"
+      ],
+      "cameraBlock": "B423",
+      "fit": "estimated",
+      "note": "The March 2018 advert shows the return of both doorways, stepped boundary, three upper lights and the low side connection. The later development application at 25 concerns land beyond the left of this view. Exposure date unknown. Estimated lens height 1.98 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2959.746992386174,-753.0817992329239],
+        "view": [2950.136002419914,-747.7312037643385],
+        "heading": 240.89459734310236,
+        "pitch": 0.12258948727672937,
+        "rollDeg": 0.4232167642096261,
+        "vfov": 72.907913028542,
+        "zoom": 1.038727617155277,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.9810384564263535,
+        "eyeY": 6.6437638237609065
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ec51bc6eabcc86e49236c3d2bc4f5794d0c50675e16ccade27b611daa7ee79bc",
+          "elevation": 4.662725367334553,
+          "absoluteEye": 6.6437638237609065
+        },
+        {
+          "version": "after",
+          "sha256": "68d335a69e5ff4b314ae4885b8adc5c0cd226e7cee9a9234f91a8d8624ca11e5",
+          "elevation": 4.662725367334553,
+          "absoluteEye": 6.6437638237609065
+        }
+      ]
+    }
+  }
+}

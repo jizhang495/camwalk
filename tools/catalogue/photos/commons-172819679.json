@@ -1,0 +1,104 @@
+{
+  "id": "commons-172819679",
+  "url": "https://commons.wikimedia.org/wiki/File:Houses_on_the_Chesterton_side_of_the_Cam_-_geograph.org.uk_-_8070418.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8070418"
+  ],
+  "page": 172819679,
+  "photographer": "John Sutton",
+  "date": "2025-06-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "8accdd06299d664f9a91d6a7ed84e760c755d0bd060693342f436ba066ca8779",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/e8/Houses_on_the_Chesterton_side_of_the_Cam_-_geograph.org.uk_-_8070418.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-ce/haylingriver": {
+      "name": "Hayling House flats from Chisholm Trail on Ditton Meadows",
+      "targets": [
+        "w1054354750",
+        "w1015911338"
+      ],
+      "context": [
+        "w508703890",
+        "w1013560456",
+        "n9351136113",
+        "n9351136114",
+        "w131037271",
+        "w131037289"
+      ],
+      "cameraBlock": "G003",
+      "fit": "estimated",
+      "note": "The 11.362 mm EXIF, camera grid reference and the gate on the shared path establish a common view of both pairs. Match the four roof ends, the west solar array, flank openings, brick blades and dark louvres. The cattle-grid and pedestrian gate in the foreground are separate from the gate below the river bridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2663.7572,-1722.2389],
+        "view": [2669.454317972055,-1731.648620867937],
+        "heading": 31.19282,
+        "pitch": 0.043694,
+        "rollDeg": -0.25494,
+        "vfov": 22.901359,
+        "zoom": 3.7882210975339796,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.664280442238597,
+        "eyeY": 2.2798
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "04e0f8e09c2b8dc1fed080d15621d9d0ab9c9d2f390aef6a353e407a38d7258d",
+          "elevation": 0.6155195577614028,
+          "absoluteEye": 2.2798
+        },
+        {
+          "version": "after",
+          "sha256": "4414390f4e68cdef3bad062f7ec1eee144efb7dd7d410ea847162520542f6016",
+          "elevation": 0.6155195577614028,
+          "absoluteEye": 2.2798
+        }
+      ]
+    },
+    "streets-ce/haylingriver-4x": {
+      "name": "Hayling House, western pair above Ditton Meadows",
+      "targets": [
+        "w1054354750"
+      ],
+      "role": "support",
+      "context": [
+        "w1015911338",
+        "w508703890"
+      ],
+      "cameraBlock": "G003",
+      "status": "Zoom control",
+      "note": "From the same station as haylingriver. Check the panel array, dark cladding behind the upper glass rails, projecting gables, high flank windows and the brick divisions between the paired openings.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2663.7572,-1722.2389],
+        "view": [2667.9333864919754,-1732.4153171683479],
+        "heading": 22.31221,
+        "pitch": 0.027181,
+        "rollDeg": -0.25494,
+        "vfov": 5.79785,
+        "zoom": 15.152884614255516,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.664280442238597,
+        "eyeY": 2.2798
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4e96a78d2fa44092ee032be10604129fc500fb3bdcca1182feb28092539213c0",
+          "elevation": 0.6155195577614028,
+          "absoluteEye": 2.2798
+        },
+        {
+          "version": "after",
+          "sha256": "a7b5a5efec74a0aec43426a03efebed5b831dab90e97f232b01c505e033c799a",
+          "elevation": 0.6155195577614028,
+          "absoluteEye": 2.2798
+        }
+      ]
+    }
+  }
+}

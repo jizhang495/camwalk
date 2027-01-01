@@ -1,0 +1,89 @@
+{
+  "id": "ref-fed80302296bad35",
+  "url": "https://www.onthemarket.com/details/17149609/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/17149609/1565985278/image-24-1024x1024.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "fed80302296bad359aa7d301b47cf66d1ba5b17499f18862ad8f99945515d056",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-cd/highfieldverge": {
+      "name": "Highfield Avenue corner from above the bend",
+      "targets": [
+        "w170739142",
+        "w170739114",
+        "w170739093"
+      ],
+      "context": [
+        "w4075971",
+        "w4075970"
+      ],
+      "cameraBlock": "B232",
+      "fit": "estimated",
+      "note": "Aerial comparison from the bend. Fitted to the roofs and both brick corners with the green garage to the left and the white house to the right. The hawthorn in front of No. 45 remains in the street view. Source credit Redmayne Arnold & Harris via OnTheMarket, No. 45 Highfield Avenue, 2025 marketing, drone view 2.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [585.93,-1997.65],
+        "view": [581.7204283229136,-2007.812652522618],
+        "heading": 337.499696,
+        "pitch": -0.3822,
+        "rollDeg": 0.331499,
+        "vfov": 54.046282,
+        "zoom": 1.5044615497659337,
+        "viewSize": [1024,768],
+        "eyeY": 19.0889
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a5b8aec09303dae77f56c8b95c824547e51b813c920b489c33eb363b4ddc2635",
+          "absoluteEye": 19.0889
+        },
+        {
+          "version": "after",
+          "sha256": "8e40642cd4e24be2f27066c910e177977136dd026e0f15ca0684fd88d5f0b843",
+          "absoluteEye": 19.0889
+        }
+      ]
+    },
+    "streets-cd/highfieldverge-4x": {
+      "name": "No. 45, left bay and stone door",
+      "targets": [
+        "w170739142"
+      ],
+      "role": "support",
+      "context": [
+        "w4075971"
+      ],
+      "cameraBlock": "B232",
+      "status": "Zoom control",
+      "note": "Fourfold centre crop of the same aerial view. Photograph date unknown. Source credit Redmayne Arnold & Harris via OnTheMarket, No. 45 Highfield Avenue, 2025 marketing, drone view 2.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [585.93,-1997.65],
+        "view": [581.7204283229136,-2007.812652522618],
+        "heading": 337.499696,
+        "pitch": -0.3822,
+        "rollDeg": 0.331499,
+        "vfov": 14.532984,
+        "zoom": 6.017846071628003,
+        "viewSize": [1024,768],
+        "eyeY": 19.0889
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2dcbbf6978fbabaf14c1aa2ac7f07788a22d21b4b88236156dfa461a30e6b50f",
+          "absoluteEye": 19.0889
+        },
+        {
+          "version": "after",
+          "sha256": "4b58e20fb79022a1dc8614e795a529d75b73ec3cb17c29ef0aa45a6d9be368c7",
+          "absoluteEye": 19.0889
+        }
+      ]
+    }
+  }
+}

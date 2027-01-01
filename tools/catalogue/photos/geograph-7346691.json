@@ -1,0 +1,55 @@
+{
+  "id": "geograph-7346691",
+  "url": "https://www.geograph.org.uk/photo/7346691",
+  "photographer": "Geographer",
+  "date": "2022-08-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "a0c4acfca5f19d9af76040d6d87c5b1090f91760808696b3683d05522fd52196",
+  "download": "https://s0.geograph.org.uk/geophotos/07/34/66/7346691_c79f2027.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-cb/fdyewlane": {
+      "name": "The approach to the clipped garden boundary",
+      "targets": [
+        "w677150655",
+        "w677150654"
+      ],
+      "context": [
+        "w211713399",
+        "w3702267",
+        "w211713411"
+      ],
+      "cameraBlock": "B237",
+      "fit": "estimated",
+      "note": "Sight the eastern gable and the post of Ancient Shepherds to locate the garden hedge and the roofline beyond it. Temporary signs and cars have changed since the photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3786.5515,-1829.1385],
+        "view": [3775.8042605012083,-1826.7939652581767],
+        "heading": 257.6936,
+        "pitch": 0.10658,
+        "vfov": 46.1731,
+        "zoom": 1.8001437951122425,
+        "viewSize": [1240,827],
+        "eyeHeight": 1.5408220809847109,
+        "eyeY": 8.957
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f79d6f1860d13dc2eb5d3360d6ac0721bbf6a3fcfc0103a6942aa08507b17a5c",
+          "elevation": 7.41617791901529,
+          "absoluteEye": 8.957
+        },
+        {
+          "version": "after",
+          "sha256": "5c378db0a2352da86ccf98726f065b948c9a1c68ae7f03c06cc6bd8a894659a4",
+          "elevation": 7.41617791901529,
+          "absoluteEye": 8.957
+        }
+      ]
+    }
+  }
+}

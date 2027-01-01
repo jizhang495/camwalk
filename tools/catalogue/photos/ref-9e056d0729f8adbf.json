@@ -1,0 +1,55 @@
+{
+  "id": "ref-9e056d0729f8adbf",
+  "url": "https://www.rightmove.co.uk/house-prices/details/26c83e80-b2de-46aa-8709-71ef91c0138e",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/c2f1af95e/64078436/c2f1af95e33ce244f9576f53f6e2f5ee_max_656x437.jpg"
+  ],
+  "date": "2016-12-12",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9a90b28052ab05ddf0ff4e6d858b8810a2f84d0408d39237aa3473a6fa0425aa",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-cd/pbad26": {
+      "name": "Badminton Close, towering conifers and white door",
+      "targets": [
+        "w163129688",
+        "w190432048"
+      ],
+      "context": [
+        "w4076120",
+        "w190432067",
+        "w932155224"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "EXIF dates the view to December 2016. The two-storey addition to No. 25 was approved under 25/01219/HFUL in 2025. We found no evidence of completion. Source credit Rightmove, 26 Badminton Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-408.0214,-2214.1801],
+        "view": [-398.2769524414751,-2209.076597106971],
+        "heading": 117.6426,
+        "pitch": 0.05648,
+        "vfov": 49.4813,
+        "zoom": 1.6651755686404177,
+        "viewSize": [1152,769],
+        "eyeHeight": 1.597764805781841,
+        "eyeY": 10.4227
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "daf4eefb8bfe219a661d5fa9c3489da69ca4771885acdc88fd65bdeef33e11cb",
+          "elevation": 8.82493519421816,
+          "absoluteEye": 10.4227
+        },
+        {
+          "version": "after",
+          "sha256": "417d9d83be4d40c8a8ba12f72c8f6c52df765d2630ba77b025cd0173394abc3a",
+          "elevation": 8.82493519421816,
+          "absoluteEye": 10.4227
+        }
+      ]
+    }
+  }
+}

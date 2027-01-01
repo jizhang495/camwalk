@@ -1,0 +1,52 @@
+{
+  "id": "ref-df71e374bc1b06c1",
+  "url": "https://fenditton-pc.gov.uk/wp-content/uploads/simple-file-list/Other-Documents/Exception-Site/Exception_Site_visit_Finding-140321_RevA.pdf#page=4",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "73733306afd719edf287b6461bae8ab6ee1b785656d4551890ab453ae7fe263e",
+  "width": 976,
+  "height": 732,
+  "views": {
+    "streets-cc/fdturn": {
+      "name": "Stanbury Close turning head",
+      "targets": [
+        "w211724300",
+        "w211724212"
+      ],
+      "context": [
+        "w211724255",
+        "w211724273",
+        "w3702257",
+        "w211724214"
+      ],
+      "cameraBlock": "B237",
+      "fit": "estimated",
+      "note": "PDF page 4, photograph in object 36 0 R. The edge of No. 27 and the terrace opposite bracket a short paved turning head. The current planting and the positions of the bins are uncertain. Source credit Infinity Architects · Fen Ditton Site Finding Report, site 1.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3619.7904,-2075.0911],
+        "view": [3630.0078385584643,-2071.0163056120577],
+        "heading": 111.7425,
+        "pitch": -0.04491,
+        "vfov": 46.54241,
+        "zoom": 1.7841810139969385,
+        "viewSize": [1240,930],
+        "eyeHeight": 1.454016992837193,
+        "eyeY": 9.6509
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "af70e119c38b6ed20b97f98b367d3e2f053c1c0399009553e6cfe33a585ba6bb",
+          "elevation": 8.196883007162807,
+          "absoluteEye": 9.6509
+        },
+        {
+          "version": "after",
+          "sha256": "cb7458f4ee72f67bf4017939a29645341e42c38e2e7c51685ca665bc12033f68",
+          "elevation": 8.196883007162807,
+          "absoluteEye": 9.6509
+        }
+      ]
+    }
+  }
+}

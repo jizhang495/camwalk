@@ -1,0 +1,89 @@
+{
+  "id": "commons-155195389",
+  "url": "https://www.geograph.org.uk/photo/6958084",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Magdalene_Bridge_-_geograph.org.uk_-_6958084.jpg"
+  ],
+  "page": 155195389,
+  "photographer": "N Chadwick",
+  "date": "2020-10-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "67ee54c456199d3c94651bd06a064863190d2613b90cb936e29be2b3cacd318d",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/25/Magdalene_Bridge_-_geograph.org.uk_-_6958084.jpg",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-ce/granby-line": {
+      "name": "Bridge Street from Magdalene Bridge",
+      "targets": [
+        "w158913937"
+      ],
+      "cameraBlock": "B411-01",
+      "fit": "estimated",
+      "note": "Align the far end of the bridge, the four-bay parapet and both arched entrances. Compare the frontages in October 2020. Recent operator images take priority for shop details. Source credit N Chadwick · Geograph 6958084 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-72.828,-660.565],
+        "view": [-66.06662179442091,-651.8883782633378],
+        "heading": 142.072,
+        "pitch": 0.00703,
+        "vfov": 21.88,
+        "zoom": 3.969745152204834,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.4657071498158118,
+        "eyeY": 3.691
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "996a63e77315158fea89e28f54c2a9d794510a38d5068f59dd44d7ea50a4bc5c",
+          "elevation": 2.225292850184188,
+          "absoluteEye": 3.691
+        },
+        {
+          "version": "after",
+          "sha256": "d2a11f218210b10e03ae10faaedf2bd5e7bfff5c7cb9f7280b9e7b5b25c314a6",
+          "elevation": 2.225292850184188,
+          "absoluteEye": 3.691
+        }
+      ]
+    },
+    "streets-ce/granby-line-4x": {
+      "name": "Oxfam · oblique street view",
+      "targets": [
+        "w158913937"
+      ],
+      "role": "support",
+      "cameraBlock": "B411-01",
+      "status": "Zoom control",
+      "note": "Fourfold detail looking along the upper bays, shop signs and gate from the same position on the bridge. The railing conceals part of the ground floor. Source credit N Chadwick · Geograph 6958084 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-72.828,-660.565],
+        "view": [-67.48300851624015,-650.9508923430964],
+        "heading": 150.928,
+        "pitch": 0.03892,
+        "vfov": 5.533,
+        "zoom": 15.879423931796271,
+        "viewSize": [1024,684],
+        "eyeHeight": 1.4657071498158118,
+        "eyeY": 3.691
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bd6420ac9c8b42c19726e2bbd71c490bd13f6e8ffa2aec7328c6c5583a8f231c",
+          "elevation": 2.225292850184188,
+          "absoluteEye": 3.691
+        },
+        {
+          "version": "after",
+          "sha256": "da2cdffcd3d3bc51761c2fcea02c985943f12dc3f45554b9f129274e9b8d6e3b",
+          "elevation": 2.225292850184188,
+          "absoluteEye": 3.691
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "ref-07a0e17111152190",
+  "url": "https://www.rightmove.co.uk/house-prices/details/89a2c959-7017-49b4-9faf-ba36f566cc82",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/68ad9fd95/84432271/68ad9fd95219e2db609c676d18dcb40f_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9537109aa1a89c47300b7b542d27abee6e58dbb4af0fd01bb7e867ff6f9f4623",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-ce/pbel26": {
+      "name": "Belmore Close, brick screen and paired chimneys",
+      "targets": [
+        "w430114071",
+        "w430114074",
+        "w430114069"
+      ],
+      "context": [
+        "w4076109",
+        "w162923890",
+        "w4076155"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "The paired upper lights, perforated porch screen and outer gable align this view of the two western houses. Garden growth and bins are estimates. Source credit Rightmove, 26 Belmore Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-426.2551,-2041.9933],
+        "view": [-431.3620040359107,-2032.2506344936821],
+        "heading": 207.6626,
+        "pitch": 0.02666,
+        "vfov": 43.8511,
+        "zoom": 1.9063289936886394,
+        "viewSize": [1152,769],
+        "eyeHeight": 1.781275603383781,
+        "eyeY": 11.5798
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f9fb065813634dcd656b89ec827fcd721986573a6e33eb9bfcd0615127999e69",
+          "elevation": 9.79852439661622,
+          "absoluteEye": 11.5798
+        },
+        {
+          "version": "after",
+          "sha256": "e5eb9ffdc98b1b23a56152b8bf43c834b3a4398d341c2e21341faa1c29597651",
+          "elevation": 9.79852439661622,
+          "absoluteEye": 11.5798
+        }
+      ]
+    }
+  }
+}

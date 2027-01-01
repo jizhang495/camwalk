@@ -1,0 +1,48 @@
+{
+  "id": "ref-9fef84c5d17c610f",
+  "url": "https://media.onthemarket.com/properties/9997945/1337734220/document-0.pdf",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "8f06d7cf432bff6b57744737a8df0b78ec4a56f5a50b7fd745728787ab5b1751",
+  "width": 1999,
+  "height": 1499,
+  "views": {
+    "streets-cc/ger-205": {
+      "name": "The white end house at 205 Green End Road",
+      "targets": [
+        "w135932552"
+      ],
+      "context": [
+        "w1302276753",
+        "w3905963"
+      ],
+      "cameraBlock": "B291",
+      "fit": "estimated",
+      "note": "The original photograph on the brochure cover predates the detached infill to the left. The later photograph of the infill still shows the narrow end stack, upper panes and projecting bay. The near gate, hedge and lens are estimates. Source credit Pocock & Shaw via OnTheMarket.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2005.3744,-1759.6604],
+        "view": [1995.2765161140194,-1755.297747019845],
+        "heading": 246.6339,
+        "pitch": 0.00182,
+        "vfov": 71.883,
+        "zoom": 1.0584058370018048,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.62,
+        "eyeY": 3.997065890463891
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "58601f53715344b1310e16ddc604311d20095011ce464b17af5ede933716d729",
+          "elevation": 2.377065890463891
+        },
+        {
+          "version": "after",
+          "sha256": "dbde7c571bf2cc1d6cfb535e41c4e44862c7c226a7d3646f5c3e75cb4537da82",
+          "elevation": 2.377065890463891,
+          "absoluteEye": 3.997065890463891
+        }
+      ]
+    }
+  }
+}

@@ -24,5 +24,11 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-65fb07c4bd21b423#streets-ce/highfieldten",
+    "ref-65fb07c4bd21b423#streets-ce/highfieldten-4x",
+    "ref-e1958b4045d9ee51#streets-ce/highfieldorchard",
+    "ref-e1958b4045d9ee51#streets-ce/highfieldorchard-4x"
+  ]
 }

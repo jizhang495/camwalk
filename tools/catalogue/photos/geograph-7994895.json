@@ -1,0 +1,97 @@
+{
+  "id": "geograph-7994895",
+  "url": "https://commons.wikimedia.org/wiki/File:Newnham,_green_grow_the_willows_-_geograph.org.uk_-_7994895.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7994895"
+  ],
+  "photographer": "John Sutton",
+  "date": "2025-03-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "853cb1d32fd77beb668e0524df16bb48f7e7ccdf8e793b872320fc831fe8a39e",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Newnham%2C_green_grow_the_willows_-_geograph.org.uk_-_7994895.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-cd/newnham-pond-spring": {
+      "name": "Sheep’s Green in early spring",
+      "targets": [
+        "w3998380"
+      ],
+      "context": [
+        "r1943297",
+        "w334904524"
+      ],
+      "cameraBlock": "B620",
+      "fit": "estimated",
+      "note": "The near edge of the water and the path to the right locate the trunks. The open canopy reveals the forks before the leaves return. The June 2026 photograph takes precedence for summer height, especially on the left.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-237.761197,528.750225],
+        "view": [-228.5197356408322,522.7840376121443],
+        "heading": 57.154151,
+        "pitch": 0.034304,
+        "rollDeg": 0.865833,
+        "vfov": 34.566036,
+        "zoom": 2.4661775802437025,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.674941210542837,
+        "eyeY": 2.659956
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2d9427d2d9d19e2fa878349e1b91a8491c77c1d86e2981318d8b5d9fca4363e2",
+          "elevation": 0.9850147894571633,
+          "absoluteEye": 2.659956
+        },
+        {
+          "version": "after",
+          "sha256": "b4473ca9323a267376126b4b5f886f36a7983c173d59febd1789d8e330ad0e62",
+          "elevation": 0.9850147894571633,
+          "absoluteEye": 2.659956
+        }
+      ]
+    },
+    "streets-cd/newnham-pond-spring-4x": {
+      "name": "Sheep’s Green in early spring · 4×",
+      "targets": [
+        "w3998380"
+      ],
+      "role": "support",
+      "context": [
+        "r1943297"
+      ],
+      "cameraBlock": "B620",
+      "status": "Zoom control",
+      "note": "The near edge of the water and the path to the right locate the trunks. The open canopy reveals the forks before the leaves return. The June 2026 photograph takes precedence for summer height, especially on the left.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-237.761197,528.750225],
+        "view": [-228.5197356408322,522.7840376121443],
+        "heading": 57.154151,
+        "pitch": 0.034304,
+        "rollDeg": 0.865833,
+        "vfov": 8.895598,
+        "zoom": 9.864710379052902,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.674941210542837,
+        "eyeY": 2.659956
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c1a9f7ccc82dac3dd584c38a61e0580a6422b4dac9a7cc5814b1aa492fc078e7",
+          "elevation": 0.9850147894571633,
+          "absoluteEye": 2.659956
+        },
+        {
+          "version": "after",
+          "sha256": "365443c282f3751e24ab0ada03050cdf556a3102eae48f30e7e6fe84e168ce77",
+          "elevation": 0.9850147894571633,
+          "absoluteEye": 2.659956
+        }
+      ]
+    }
+  }
+}

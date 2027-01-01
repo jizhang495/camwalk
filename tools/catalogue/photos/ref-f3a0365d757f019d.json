@@ -1,0 +1,49 @@
+{
+  "id": "ref-f3a0365d757f019d",
+  "url": "https://thinkwood-wordpress.s3.amazonaws.com/wp-content/uploads/2020/09/22162254/Solid_Timber_Construction_Report_August_2015.pdf#page=73",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1f953274a2dd812a4de2d4ab338f5fd4568b9d35eecd15a1a585663dc642f3d3",
+  "width": 846,
+  "height": 560,
+  "views": {
+    "streets-cd/cy-smart-hall": {
+      "name": "SmartLIFE Block H, construction hall",
+      "targets": [
+        "w44107179"
+      ],
+      "context": [
+        "w42112517"
+      ],
+      "cameraBlock": "B006",
+      "fit": "estimated",
+      "note": "Solid Timber Construction, August 2015 report p. 65 (PDF p. 73). Historical photograph of the construction hall with its saddle roof and broad blue band. Capture date unknown. Camera tilt and the shape of the end supports are estimated. Source credit Eurban / Solid Timber Construction.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1214.428,-3628.725],
+        "view": [1220.1213533507182,-3619.3130008699604],
+        "heading": 148.8301,
+        "pitch": 0.45066,
+        "rollDeg": -13.2261,
+        "vfov": 62.5118,
+        "zoom": 1.2642221912648282,
+        "viewSize": [846,560],
+        "eyeHeight": 1.5936485828399611,
+        "eyeY": 8.9194
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c8745d554f8f305943277a940472f56939bc590d7afa289028eee960a91ff5ed",
+          "elevation": 7.325751417160038,
+          "absoluteEye": 8.9194
+        },
+        {
+          "version": "after",
+          "sha256": "c941710cdfcb63f20ee9e88faf92182df6b8713624e940bce307cb1317520cdc",
+          "elevation": 7.325751417160038,
+          "absoluteEye": 8.9194
+        }
+      ]
+    }
+  }
+}

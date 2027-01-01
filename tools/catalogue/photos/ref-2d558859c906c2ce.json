@@ -1,0 +1,49 @@
+{
+  "id": "ref-2d558859c906c2ce",
+  "url": "https://assets.reapit.net/bid/live/pdf.php?p=CAL060027&t=L#page=1",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "66af9d213a43473c9ffe80c359ac14b8a3a41b33ff07e27cde0e9ce82ccb1dc8",
+  "width": 2100,
+  "height": 1356,
+  "views": {
+    "streets-ce/ctnoak": {
+      "name": "Oak Cottage, Burnt Close",
+      "targets": [
+        "w179424810"
+      ],
+      "context": [
+        "w4159719"
+      ],
+      "cameraBlock": "B803",
+      "fit": "estimated",
+      "note": "Bidwells dates the photographs in its 7 May 2025 particulars to August 2022, day unspecified. The cover shows Oak Cottage as No. 10, while the mapped site gives No. 9. The projecting hall, ridge, garage and rear sunroom identify the plot. This view from Burnt Close uses an estimated lens about 2.05 m above the road to match the corrected verticals. The gate posts and front gable constrain the sightline. Source credit Bidwells, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1727.48691,2655.11148],
+        "view": [-1738.4865557963537,2655.199754315408],
+        "heading": 269.5402,
+        "pitch": -0.012752,
+        "rollDeg": -0.19774,
+        "vfov": 44.1425,
+        "zoom": 1.8924220680856283,
+        "viewSize": [1225,791],
+        "eyeHeight": 2.0506525315785424,
+        "eyeY": 15.1951
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3d2f4e08c4f76abd618aea1e227dbac9bc32571deb4a71ef1375a9378bae176f",
+          "elevation": 13.144447468421458,
+          "absoluteEye": 15.1951
+        },
+        {
+          "version": "after",
+          "sha256": "214af218188f050db4d81d8254710b60186f8fd76375af9e12295e35d65d003c",
+          "elevation": 13.144447468421458,
+          "absoluteEye": 15.1951
+        }
+      ]
+    }
+  }
+}

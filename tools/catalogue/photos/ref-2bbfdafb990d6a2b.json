@@ -1,0 +1,52 @@
+{
+  "id": "ref-2bbfdafb990d6a2b",
+  "url": "https://www.rightmove.co.uk/house-prices/details/b78d08e7-8955-4420-9bf2-ced3ab60118b",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/63b3d08ea/66253953/63b3d08eadb6d7705a99bfd5b0ecbb13.jpg"
+  ],
+  "date": "2019-11-06",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1b50158c3723608b9c2aa549c6a0a2918b1cb6811daa320c69b5e45fca8fe66e",
+  "width": 1024,
+  "height": 681,
+  "views": {
+    "streets-cd/occ61": {
+      "name": "Cranesbill Close · corner window at the north turn",
+      "targets": [
+        "w721089011",
+        "w721089012",
+        "w721089013",
+        "w552133307"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. The side bay, upper landing window and cream projection locate No. 61 from the opposite corner. The paired drives and No. 59 at left recede sharply, with a parked car hiding the central threshold. Vertical correction and the wide lens make the far roofline approximate. Photograph dated by EXIF. Source credit 61 Cranesbill Close, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-225.09756,-3288.250787],
+        "view": [-235.31501157311197,-3284.1760252460917],
+        "heading": 248.257683,
+        "pitch": 0.248998,
+        "vfov": 57.227884,
+        "zoom": 1.4065627792440674,
+        "viewSize": [1024,681],
+        "eyeHeight": 1.3910069100714022,
+        "eyeY": 9.121781
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5ca7b5f0c07f987701fe6d92e8db8c1d910636846e48d327d64b1559399c1a05",
+          "elevation": 7.730774089928598,
+          "absoluteEye": 9.121781
+        },
+        {
+          "version": "after",
+          "sha256": "16c67a6dccd44c65c34940f1e38b07c8fef67b490def9f2c08aa2ea4b8115d06",
+          "elevation": 7.730774089928598,
+          "absoluteEye": 9.121781
+        }
+      ]
+    }
+  }
+}

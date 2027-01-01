@@ -1,0 +1,90 @@
+{
+  "id": "commons-13992472",
+  "url": "https://www.geograph.org.uk/photo/1262535",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:The_River_Cam,_Cambridge_-_geograph.org.uk_-_1262535.jpg"
+  ],
+  "page": 13992472,
+  "photographer": "Richard Rogerson",
+  "date": "2009-04-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "0a6bd3044bc6425e5a8ca89adab7a1318822f8548574276505631293669a87c8",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/5/53/The_River_Cam%2C_Cambridge_-_geograph.org.uk_-_1262535.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-cd/quay-river": {
+      "name": "Quayside · boardwalk and river block",
+      "targets": [
+        "w698217901",
+        "w1019985983"
+      ],
+      "cameraBlock": "B436",
+      "fit": "estimated",
+      "note": "Align the planted windows and hips, sandstone gables and outer ends of both terraces. Approximate position above the river near the bridge. The 2009 image records the architecture. Use the 2022 views for the repaint and newer tables, and the 2026 lettings for current tenants. Source credit Richard Rogerson · Geograph 1262535 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-64.021,-661.862],
+        "view": [-54.387737257814486,-667.1723906579479],
+        "heading": 61.134,
+        "pitch": -0.15717,
+        "vfov": 46.153,
+        "zoom": 1.801019508628492,
+        "viewSize": [1024,768],
+        "eyeHeight": 2.159416361629956,
+        "eyeY": 3.709
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "35cd3454ed862f7000aab9aef4ce800b1105baa28863f3f3bb2fca99e80a074e",
+          "elevation": 1.549583638370044,
+          "absoluteEye": 3.709
+        },
+        {
+          "version": "after",
+          "sha256": "0732188f2ea75a92e764c05cbdb3bb3f0715acb32b8c3c59cc2f1b8521597eda",
+          "elevation": 1.549583638370044,
+          "absoluteEye": 3.709
+        }
+      ]
+    },
+    "streets-cd/quay-river-4x": {
+      "name": "Quayside · boardwalk and river block · detail",
+      "targets": [
+        "w1019985983"
+      ],
+      "role": "support",
+      "cameraBlock": "B436",
+      "status": "Zoom control",
+      "note": "Fourfold view from the same position across the river. Check the planted sills and arched heads below the narrow lights, then the low link to the sandstone. Source credit Richard Rogerson · Geograph 1262535 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-64.021,-661.862],
+        "view": [-55.742033730601165,-669.1048390504108],
+        "heading": 48.819,
+        "pitch": 0.03189,
+        "vfov": 12.16,
+        "zoom": 7.203857101904483,
+        "viewSize": [1024,768],
+        "eyeHeight": 2.159416361629956,
+        "eyeY": 3.709
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "297227f87a257717b746f20ede30aa18d0ae65a5353b47fc5e0938e5e8adb226",
+          "elevation": 1.549583638370044,
+          "absoluteEye": 3.709
+        },
+        {
+          "version": "after",
+          "sha256": "f0f935845fd2cec8a5264f018c60b68bda122bd955a5b5677df162b3173bc025",
+          "elevation": 1.549583638370044,
+          "absoluteEye": 3.709
+        }
+      ]
+    }
+  }
+}

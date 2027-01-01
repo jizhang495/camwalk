@@ -1,0 +1,53 @@
+{
+  "id": "ref-9eeec73d4b93b8d9",
+  "url": "https://www.openhousecambridgeshire.co.uk/wp-content/uploads/2024/02/Front_IMG_1073.jpg",
+  "aliases": [
+    "https://www.openhousecambridgeshire.co.uk/properties/2-bedroom-semi-detached-house-for-rent-in-burnt-close-grantchester-cambridge/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "8d32c1315fd0d98e02e69ec755e1034d50acd9a944568f63cd3137a564998c3c",
+  "width": 1500,
+  "height": 1000,
+  "views": {
+    "streets-ce/ctnburntfront": {
+      "name": "3 and 4 Burnt Close",
+      "targets": [
+        "w179424785",
+        "w201415366"
+      ],
+      "context": [
+        "w4159719"
+      ],
+      "cameraBlock": "B799",
+      "fit": "estimated",
+      "note": "The listing offered this house for November 2024. The exposure is undated. The five pots, left rooflight, central rain pipe and corner of the eaves locate the camera about 1.42 m above the opposite side of Burnt Close. The garden view with marked bins and the measured stack disambiguate the pair from the next along the lane. Source credit Open House Cambridgeshire.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1728.43823,2629.46734],
+        "view": [-1718.9296942367876,2623.9367208990575],
+        "heading": 59.81567,
+        "pitch": 0.131323,
+        "rollDeg": -1.05246,
+        "vfov": 46.41665,
+        "zoom": 1.7895898224402775,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.4224751317471238,
+        "eyeY": 14.40391
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fd6ae523a8700ee8f74eba083f10ccd6c397b8e1f59d61d6251ccc864b73db72",
+          "elevation": 12.981434868252876,
+          "absoluteEye": 14.40391
+        },
+        {
+          "version": "after",
+          "sha256": "0e20d21d5678afeb6126b38a90b6fc97c66c77ea56023afb5835923f5e19492d",
+          "elevation": 12.981434868252876,
+          "absoluteEye": 14.40391
+        }
+      ]
+    }
+  }
+}

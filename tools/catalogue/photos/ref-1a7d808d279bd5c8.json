@@ -1,0 +1,93 @@
+{
+  "id": "ref-1a7d808d279bd5c8",
+  "url": "https://www.lapizzicacambridge.com/",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "af8cfb8786a706bcbafc27bb21b51db47f02445f7e0b63770ecc503e6e176648",
+  "width": 1200,
+  "height": 800,
+  "views": {
+    "streets-cb/peds-pizzica": {
+      "name": "Eddington Square, La Pizzica and the neighbouring shops",
+      "targets": [
+        "w1265651365"
+      ],
+      "context": [
+        "w501347103",
+        "w501347108",
+        "w501347148",
+        "w1153597157"
+      ],
+      "cameraBlock": "B299",
+      "fit": "estimated",
+      "note": "Link only. The restaurant, Green Nest and Outspoken occupy the three eastern shop bays. Align the La Pizzica piers and canopy front, terrace rail and pavement. A near-frontal photograph leaves a range of possible camera distances and focal lengths. The pergola depth and the position of the loose planters are estimated. This photograph supersedes the earlier lettering, blinds and vinyls. The 2024 openings are documented by Eddington Cambridge. Source credit La Pizzica Cambridge, current Market Square exterior on operator home page.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2068.93397,-1590.73059],
+        "view": [-2069.4213018449186,-1601.719789592005],
+        "heading": 357.4608,
+        "pitch": 0,
+        "vfov": 28.467988032843184,
+        "zoom": 3.0248989024865596,
+        "viewSize": [1200,800],
+        "eyeHeight": 2.1162953806561227,
+        "eyeY": 17.8294
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "60e047b7cc68baaf6329333cd31664c27bf7be6225a5286c82ade3584d2e8ca8",
+          "elevation": 15.713104619343877,
+          "absoluteEye": 17.8294
+        },
+        {
+          "version": "after",
+          "sha256": "acb4a56d0fdf364c279e1bdfd14aac25b3f45de5dc241e41375f08a4b6daae5c",
+          "elevation": 15.713104619343877,
+          "absoluteEye": 17.8294
+        }
+      ]
+    },
+    "streets-cb/peds-pizzica-4x": {
+      "name": "La Pizzica pergola, screens and dining through the front, 4×",
+      "targets": [
+        "w1265651365"
+      ],
+      "role": "support",
+      "context": [
+        "w501347103",
+        "w501347108",
+        "w501347148",
+        "w1153597157"
+      ],
+      "cameraBlock": "B299",
+      "status": "Zoom control",
+      "note": "Link only. Same position and centre at 4×, through the glazed terrace into the dining area. Compare the metal supports, furniture, hanging lamps and visible planting. The exact furniture layout inside is estimated. Source credit La Pizzica Cambridge, current Market Square exterior on operator home page.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2068.93397,-1590.73059],
+        "view": [-2069.4213018449186,-1601.719789592005],
+        "heading": 357.4608,
+        "pitch": 0,
+        "vfov": 7.257399730856019,
+        "zoom": 12.099595609946238,
+        "viewSize": [1200,800],
+        "eyeHeight": 2.1162953806561227,
+        "eyeY": 17.8294
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d68516c0c56a84ffe4f4993c87ab32a93544edfce615e52375275d50e4e63fef",
+          "elevation": 15.713104619343877,
+          "absoluteEye": 17.8294
+        },
+        {
+          "version": "after",
+          "sha256": "b6c53c78af5991d1c45dc719648a16cb1c9d9894614999aa240e2e20bbcdda24",
+          "elevation": 15.713104619343877,
+          "absoluteEye": 17.8294
+        }
+      ]
+    }
+  }
+}

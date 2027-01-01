@@ -1,0 +1,49 @@
+{
+  "id": "ref-ffbd1da434565f8d",
+  "url": "https://fs-05.apex27.co.uk/data_03e5/listing_830509_0043_30b1f5c7.pdf#page=1",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ffbd1da434565f8d5b4825305cfb2c472ae318c23cf9c9cf9015b18425f30680",
+  "width": 1920,
+  "height": 1285,
+  "views": {
+    "streets-cb/ctn-lane-ivy": {
+      "name": "Ivy at the east gable of Symonds Lane",
+      "targets": [
+        "w179316408"
+      ],
+      "context": [
+        "w4159762"
+      ],
+      "cameraBlock": "B786",
+      "fit": "estimated",
+      "note": "The sale particulars created on 11 June 2026 give the latest view of the middle entrance and the ivy around the three lower casements. Shutter date unknown. Fitted to the brick wings, window heads, ledges and gable from about 2.00 m above the sloping lawn. Hedge, branches and exact ground levels are estimated. A private garden viewpoint. Source credit Pocock & Shaw, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1850.12854,2487.42904],
+        "view": [-1846.7957155522654,2476.9460880683832],
+        "heading": 17.63692,
+        "pitch": 0.037825,
+        "rollDeg": -0.04936,
+        "vfov": 45.8452,
+        "zoom": 1.8145203588055145,
+        "viewSize": [1152,771],
+        "eyeHeight": 2.0034965849566486,
+        "eyeY": 13.98417
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0c13cd04d9011fbdc841eadb3a4224f6a061aa589b1ca344fe3f97deaf76ded1",
+          "elevation": 11.980673415043352,
+          "absoluteEye": 13.98417
+        },
+        {
+          "version": "after",
+          "sha256": "ecd2f6d11879e6715f70e8022acb47ed3fa71741f219b61b8c9986cb7a54f496",
+          "elevation": 11.980673415043352,
+          "absoluteEye": 13.98417
+        }
+      ]
+    }
+  }
+}

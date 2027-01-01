@@ -1,0 +1,89 @@
+{
+  "id": "ref-55f17eb1198fb926",
+  "url": "https://alto-live.s3.amazonaws.com/y8NNX3Sxxyr-jDfHgAdfX2ng9KQ/IPFz5lqyQdSHuClSFK3aOEcTHio/Brochure/%5B0%5D/Bge9WT04-UagtS-pngcK-A.pdf#page=7",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "031689a327c32d5b9444e04aed29e7468d23b934e7a63b822e09c25a3db6127f",
+  "width": 1432,
+  "height": 885,
+  "views": {
+    "streets-ce/psp-terrace": {
+      "name": "Spens Avenue, middle house facing the playing field",
+      "targets": [
+        "w432922452"
+      ],
+      "context": [
+        "w432922453",
+        "w432922455"
+      ],
+      "cameraBlock": "B617-07",
+      "fit": "estimated",
+      "note": "Third house from the west. A right-hand drive connects to one of the two linked garages. An existing house of this type to either side excludes both end plots. Fit to the stepped planes, doors, upper windows, balcony and dormer. Approximate eye height 1.69 m, with some residual vertical perspective compared with the corrected photograph. Camera above a private lawn for comparison only. Source credit Cheffins Cambridge, Spens Avenue, four-bedroom house, garden elevation.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1227.68,438.206],
+        "view": [-1227.408449644853,449.20264768939245],
+        "heading": 178.58543,
+        "pitch": 0.105916,
+        "vfov": 35.480024,
+        "zoom": 2.3985688206855005,
+        "viewSize": [1424,880],
+        "eyeHeight": 1.6900059300189012,
+        "eyeY": 7.128788
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "834376e3fdca3bcbc18287aca32560181ecc5c52a355b899e1d9025e6c4966d7",
+          "elevation": 5.438782069981099,
+          "absoluteEye": 7.128788
+        },
+        {
+          "version": "after",
+          "sha256": "54c009e5d4b5f784c60c66ab257ee09c45aa956e757aabc8f39f8e79bd540fce",
+          "elevation": 5.438782069981099,
+          "absoluteEye": 7.128788
+        }
+      ]
+    },
+    "streets-ce/psp-terrace-4x": {
+      "name": "Spens Avenue, middle house facing the playing field at 4×",
+      "targets": [
+        "w432922452"
+      ],
+      "role": "support",
+      "context": [
+        "w432922453",
+        "w432922455"
+      ],
+      "cameraBlock": "B617-07",
+      "status": "Zoom control",
+      "note": "Same viewpoint, 4×. Check the rails and mullions of the first floor and lower garden doors. Source credit Cheffins Cambridge, Spens Avenue, four-bedroom house, garden elevation.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1227.68,438.206],
+        "view": [-1227.408449644853,449.20264768939245],
+        "heading": 178.58543,
+        "pitch": 0.105916,
+        "vfov": 9.145291,
+        "zoom": 9.594274787005071,
+        "viewSize": [1424,880],
+        "eyeHeight": 1.6900059300189012,
+        "eyeY": 7.128788
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bdac5b6d0e0da7dd4cc2d0e05e761a320ed8f1f87a46178c9af870beb4bf23d2",
+          "elevation": 5.438782069981099,
+          "absoluteEye": 7.128788
+        },
+        {
+          "version": "after",
+          "sha256": "be121b677fef49f44e053231560d1f44d86220b1250903a96dc172e4ff4e6790",
+          "elevation": 5.438782069981099,
+          "absoluteEye": 7.128788
+        }
+      ]
+    }
+  }
+}

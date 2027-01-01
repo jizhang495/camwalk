@@ -1,0 +1,50 @@
+{
+  "id": "ref-d9db6aafa498be4e",
+  "url": "https://www.rightmove.co.uk/house-prices/details/57bb3d9b-c655-43e7-8956-c869113753f4",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/e0547b71f/146477843/e0547b71f4cd7c51bf5bdf973798dd82.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3a6a66484be62240b765784acacb7adc816d345e4572a68a7ffbb9980465c0e4",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-ce/occ20": {
+      "name": "Cranesbill Close · timber house on the corner",
+      "targets": [
+        "w689324136",
+        "w552133308",
+        "w552133313"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. Fitted to the timber corner, three ranks of windows, blue door and glazed return. No. 22 at left and No. 18 behind the corner frame the approach. The low roof and outer verge are approximate. Source credit 20 Cranesbill Close, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-140.53508,-3189.659045],
+        "view": [-136.75295179838906,-3199.9883966866537],
+        "heading": 20.110381,
+        "pitch": 0.039816,
+        "vfov": 48.821788,
+        "zoom": 1.690708394115209,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.9359055255907212,
+        "eyeY": 9.278294
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "674d12ba9a9b2ff307486c01ef6b172bf84204a435c4dcb91bb561d61967110b",
+          "elevation": 7.3423884744092796,
+          "absoluteEye": 9.278294
+        },
+        {
+          "version": "after",
+          "sha256": "7d59b58d8441921b1af919d8941181d9ac360ed0817a2bf5053b5f60b4aa7d8d",
+          "elevation": 7.3423884744092796,
+          "absoluteEye": 9.278294
+        }
+      ]
+    }
+  }
+}

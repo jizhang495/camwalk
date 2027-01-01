@@ -822,7 +822,7 @@
     "type": "Feature",
     "id": "B818",
     "properties": {
-      "photoViews": ["geograph-5405106#streets-ca/pav2","geograph-7561372#streets-ca/pav1","geograph-7561372#streets-ca/pav4","ref-9329311c396178b1#streets-ca/pav3"],
+      "photoViews": ["geograph-5405106#streets-ca/pav2","geograph-6089417#streets-cd/pax3","geograph-7561372#streets-ca/pav1","geograph-7561372#streets-ca/pav4","geograph-7562206#streets-cb/pav7","geograph-7562211#streets-cd/pax2","geograph-7562211#streets-cd/pax4","geograph-7562213#streets-cd/pax1","ref-34d48fff3e65681e#streets-ce/pae8","ref-3dd2ed64b2f4c8e3#streets-ce/pae6","ref-70c9e3fdd52a1a27#streets-ce/pae4","ref-7f48e0d15a5e122e#streets-ce/pae9","ref-903c86c638ee8e33#streets-ce/pae2","ref-9329311c396178b1#streets-ca/pav3","ref-95993971e9024735#streets-cb/pav6","ref-a053f5d72ae191c8#streets-cb/pav5","ref-f7ef2dd275e59c95#streets-ce/pae1","ref-ff7ce12c6a30ffeb#streets-ce/pae3"],
       "name": "One Tree Road & Avalon Way",
       "category": "residential",
       "description": "This group includes 53 residential footprints around One Tree Road. Median residential footprints range from 58 to 82 m² across the original blocks.",
@@ -942,7 +942,7 @@
     "type": "Feature",
     "id": "B819",
     "properties": {
-      "photoViews": ["geograph-5405106#streets-ca/pav2"],
+      "photoViews": ["geograph-5405106#streets-ca/pav2","ref-9cfb88e1d2f76275#streets-cd/pax7","ref-a053f5d72ae191c8#streets-cb/pav5"],
       "name": "One Tree Road",
       "category": "residential",
       "description": "This group includes 22 residential footprints around One Tree Road. Median residential footprints range from 92 to 101 m² across the original blocks.",
@@ -1003,7 +1003,7 @@
     "type": "Feature",
     "id": "B822",
     "properties": {
-      "photoViews": ["geograph-4469066#streets-t/waitrose-east","geograph-4469066#streets-t/waitrose-east-4x","geograph-6526407#streets-ae/grant2","geograph-6526407#streets-ae/grant2-4x","geograph-6807782#streets-aw/ansteyclock","geograph-767547#streets-t/waitrose","geograph-767547#streets-t/waitrose-4x","geograph-7679981#streets-s/trumpchurch","geograph-7679981#streets-s/trumpchurch-4x","geograph-7736067#streets-u/waitrose-charge","geograph-7736067#streets-u/waitrose-charge-4x","geograph-8270657#streets-s/trumpchurch-east","geograph-8382853#streets-w/waitrose-drive","geograph-8382853#streets-w/waitrose-drive-4x","ref-04ad9e47cd4ce7ea#streets-at/timbergable","ref-04ad9e47cd4ce7ea#streets-at/timbergable-4x","ref-0d9c06825437465b#streets-t/marishouse","ref-0d9c06825437465b#streets-t/marishouse-4x","ref-1570107e774f3b42#streets-ah/ansteyfarm","ref-1570107e774f3b42#streets-ah/ansteyfarm-4x","ref-187eb101461b42c3#streets-av/ansteylodge","ref-187eb101461b42c3#streets-av/ansteylodge-4x","ref-1e9a83371b65e4a7#streets-z/trumpbake-road","ref-23e8d001480981c6#streets-ca/pat3","ref-24aff547e12f7896#streets-ca/pat2","ref-337ce5d5bf971f43#streets-ah/ansteybarn","ref-337ce5d5bf971f43#streets-ah/ansteybarn-4x","ref-366997b1633db87f#streets-ae/grant18","ref-366997b1633db87f#streets-ae/grant18-4x","ref-39cab1994ab9b7b0#streets-ah/ansteycourt","ref-39cab1994ab9b7b0#streets-ah/ansteycourt-4x","ref-4963840654928730#streets-z/trumpbake-parish","ref-4963840654928730#streets-z/trumpbake-parish-4x","ref-4a095fd174bc2cf1#streets-at/timberlane","ref-4a095fd174bc2cf1#streets-at/timberlane-4x","ref-569cb97b3cb01f3c#streets-ae/grant6","ref-569cb97b3cb01f3c#streets-ae/grant6-4x","ref-664ba80ffd7586d4#streets-ae/grant20","ref-664ba80ffd7586d4#streets-ae/grant20-4x","ref-6c50544fe6f719a5#streets-ae/grant10","ref-6c50544fe6f719a5#streets-ae/grant10-4x","ref-6f680f66a106d75c#streets-aw/ansteygarden","ref-703e8c45cb7a2c35#streets-ah/ansteydove","ref-703e8c45cb7a2c35#streets-ah/ansteydove-4x","ref-7f1f68987bc96719#streets-aa/trumpvicarage-east","ref-7f1f68987bc96719#streets-aa/trumpvicarage-east-4x","ref-919fedc38b7fefdc#streets-au/farmreturn","ref-9618cd3e0873a3f2#streets-ba/schoolmaris","ref-984b1039a747ad68#streets-aa/trumpvicarage","ref-984b1039a747ad68#streets-aa/trumpvicarage-4x","ref-a4751e08ecf082f5#streets-at/timbercourt","ref-a4751e08ecf082f5#streets-at/timbercourt-4x","ref-ab8da0ba6430b859#streets-ca/pat1","ref-ac812e0e5da5c88b#streets-au/farmgable","ref-b6ab59616950ae7c#streets-aq/granaryeast","ref-b6ab59616950ae7c#streets-aq/granaryeast-4x","ref-b970c50ee1c09773#streets-aq/stablecourt","ref-b970c50ee1c09773#streets-aq/stablecourt-4x","ref-d85cacb0786902d0#streets-ba/oldschool","ref-d92ae39da8b9f03f#streets-z/trumpbake","ref-d92ae39da8b9f03f#streets-z/trumpbake-4x","ref-eda665d3321e9729#streets-aw/ansteyeastwing","ref-f13d8009b049b34e#streets-av/ansteyentry","ref-f13d8009b049b34e#streets-av/ansteyentry-4x","ref-f9458a0990ecf2ec#streets-av/ansteyhall","ref-f9458a0990ecf2ec#streets-av/ansteyhall-4x"],
+      "photoViews": ["geograph-4469066#streets-t/waitrose-east","geograph-4469066#streets-t/waitrose-east-4x","geograph-6089417#streets-cd/pax3","geograph-6526407#streets-ae/grant2","geograph-6526407#streets-ae/grant2-4x","geograph-6807782#streets-aw/ansteyclock","geograph-767547#streets-t/waitrose","geograph-767547#streets-t/waitrose-4x","geograph-7679981#streets-s/trumpchurch","geograph-7679981#streets-s/trumpchurch-4x","geograph-7736067#streets-u/waitrose-charge","geograph-7736067#streets-u/waitrose-charge-4x","geograph-8270657#streets-s/trumpchurch-east","geograph-8382853#streets-w/waitrose-drive","geograph-8382853#streets-w/waitrose-drive-4x","ref-04ad9e47cd4ce7ea#streets-at/timbergable","ref-04ad9e47cd4ce7ea#streets-at/timbergable-4x","ref-0d9c06825437465b#streets-t/marishouse","ref-0d9c06825437465b#streets-t/marishouse-4x","ref-1570107e774f3b42#streets-ah/ansteyfarm","ref-1570107e774f3b42#streets-ah/ansteyfarm-4x","ref-187eb101461b42c3#streets-av/ansteylodge","ref-187eb101461b42c3#streets-av/ansteylodge-4x","ref-1e9a83371b65e4a7#streets-z/trumpbake-road","ref-23e8d001480981c6#streets-ca/pat3","ref-24aff547e12f7896#streets-ca/pat2","ref-337ce5d5bf971f43#streets-ah/ansteybarn","ref-337ce5d5bf971f43#streets-ah/ansteybarn-4x","ref-366997b1633db87f#streets-ae/grant18","ref-366997b1633db87f#streets-ae/grant18-4x","ref-39cab1994ab9b7b0#streets-ah/ansteycourt","ref-39cab1994ab9b7b0#streets-ah/ansteycourt-4x","ref-4963840654928730#streets-z/trumpbake-parish","ref-4963840654928730#streets-z/trumpbake-parish-4x","ref-4a095fd174bc2cf1#streets-at/timberlane","ref-4a095fd174bc2cf1#streets-at/timberlane-4x","ref-569cb97b3cb01f3c#streets-ae/grant6","ref-569cb97b3cb01f3c#streets-ae/grant6-4x","ref-664ba80ffd7586d4#streets-ae/grant20","ref-664ba80ffd7586d4#streets-ae/grant20-4x","ref-6c50544fe6f719a5#streets-ae/grant10","ref-6c50544fe6f719a5#streets-ae/grant10-4x","ref-6f680f66a106d75c#streets-aw/ansteygarden","ref-703e8c45cb7a2c35#streets-ah/ansteydove","ref-703e8c45cb7a2c35#streets-ah/ansteydove-4x","ref-7f1f68987bc96719#streets-aa/trumpvicarage-east","ref-7f1f68987bc96719#streets-aa/trumpvicarage-east-4x","ref-919fedc38b7fefdc#streets-au/farmreturn","ref-9618cd3e0873a3f2#streets-ba/schoolmaris","ref-984b1039a747ad68#streets-aa/trumpvicarage","ref-984b1039a747ad68#streets-aa/trumpvicarage-4x","ref-9cfb88e1d2f76275#streets-cd/pax7","ref-a4751e08ecf082f5#streets-at/timbercourt","ref-a4751e08ecf082f5#streets-at/timbercourt-4x","ref-ab8da0ba6430b859#streets-ca/pat1","ref-ac812e0e5da5c88b#streets-au/farmgable","ref-b6ab59616950ae7c#streets-aq/granaryeast","ref-b6ab59616950ae7c#streets-aq/granaryeast-4x","ref-b970c50ee1c09773#streets-aq/stablecourt","ref-b970c50ee1c09773#streets-aq/stablecourt-4x","ref-d85cacb0786902d0#streets-ba/oldschool","ref-d92ae39da8b9f03f#streets-z/trumpbake","ref-d92ae39da8b9f03f#streets-z/trumpbake-4x","ref-eda665d3321e9729#streets-aw/ansteyeastwing","ref-f13d8009b049b34e#streets-av/ansteyentry","ref-f13d8009b049b34e#streets-av/ansteyentry-4x","ref-f9458a0990ecf2ec#streets-av/ansteyhall","ref-f9458a0990ecf2ec#streets-av/ansteyhall-4x"],
       "name": "Old Mills Road · Consort Avenue",
       "category": "residential",
       "buildings": {
@@ -1190,6 +1190,7 @@
     "type": "Feature",
     "id": "B825",
     "properties": {
+      "photoViews": ["geograph-7562213#streets-cd/pax1","ref-08bea8423535bc00#streets-cd/pax5","ref-5cf5370a673135e4#streets-ce/pae7","ref-f45c6194fb6fc615#streets-cd/pax6","ref-f7ef2dd275e59c95#streets-ce/pae1","ref-ff7ce12c6a30ffeb#streets-ce/pae3"],
       "name": "Hereward Road · Otter Close",
       "category": "residential",
       "buildings": {
@@ -1218,7 +1219,7 @@
     "type": "Feature",
     "id": "B829",
     "properties": {
-      "photoViews": ["ref-c82dbd0752cf9727#streets-bo/chargerstair"],
+      "photoViews": ["ref-34d48fff3e65681e#streets-ce/pae8","ref-3dd2ed64b2f4c8e3#streets-ce/pae6","ref-5cf5370a673135e4#streets-ce/pae7","ref-70c9e3fdd52a1a27#streets-ce/pae4","ref-7f48e0d15a5e122e#streets-ce/pae9","ref-903c86c638ee8e33#streets-ce/pae2","ref-c82dbd0752cf9727#streets-bo/chargerstair"],
       "name": "Carmine Road & Osprey Drive",
       "category": "residential",
       "description": "This group includes 81 residential footprints around Carmine Road. Median residential footprints range from 64 to 81 m² across the original blocks.",
@@ -1398,7 +1399,7 @@
     "type": "Feature",
     "id": "B830",
     "properties": {
-      "photoViews": ["commons-199629241#streets-r/byron-weir","commons-199629241#streets-r/byron-weir-4x","geograph-7675048#streets-bo/chargerpark","geograph-7675048#streets-bo/chargerpark-4x","ref-05844325ca5f1ad9#streets-ca/pat4","ref-23e8d001480981c6#streets-ca/pat3","ref-24aff547e12f7896#streets-ca/pat2","ref-8a2dd595919d1b75#streets-bl/rivergarden","ref-a3111c67b26a83be#streets-bo/chargermeadow","ref-a3111c67b26a83be#streets-bo/chargermeadow-4x","ref-ab8da0ba6430b859#streets-ca/pat1","ref-c0cd329cdf302982#streets-bo/chargernorth","ref-c7a0b3b880ee7814#streets-bo/renardpark"],
+      "photoViews": ["commons-199629241#streets-r/byron-weir","commons-199629241#streets-r/byron-weir-4x","geograph-7562211#streets-cd/pax2","geograph-7562211#streets-cd/pax4","geograph-7562213#streets-cd/pax1","geograph-7675048#streets-bo/chargerpark","geograph-7675048#streets-bo/chargerpark-4x","ref-05844325ca5f1ad9#streets-ca/pat4","ref-08bea8423535bc00#streets-cd/pax5","ref-23e8d001480981c6#streets-ca/pat3","ref-24aff547e12f7896#streets-ca/pat2","ref-8a2dd595919d1b75#streets-bl/rivergarden","ref-a3111c67b26a83be#streets-bo/chargermeadow","ref-a3111c67b26a83be#streets-bo/chargermeadow-4x","ref-ab8da0ba6430b859#streets-ca/pat1","ref-c0cd329cdf302982#streets-bo/chargernorth","ref-c7a0b3b880ee7814#streets-bo/renardpark","ref-f45c6194fb6fc615#streets-cd/pax6"],
       "name": "Trumpington Meadows Country Park",
       "category": "green",
       "description": "The Wildlife Trust Office is the sole footprint on 22.23 ha dominated by country park and reserve land.",
@@ -1697,7 +1698,7 @@
     "type": "Feature",
     "id": "B845",
     "properties": {
-      "photoViews": ["geograph-7675765#streets-bu/porterjunction","geograph-7675770#streets-bu/horneteast","geograph-7675770#streets-bu/horneteast-4x","ref-0027234268cb26c3#streets-ca/may233","ref-2162fb45de6b602a#streets-ca/may16","ref-2a91e6f6f9a94011#streets-by/ploughseven","ref-2d5b35db4b548ecb#streets-bz/deacon10","ref-31a3e123d7642c28#streets-by/ploughthirtytwo","ref-35996f48f8d7b11e#streets-ca/may239","ref-399a921589c8a64b#streets-bz/deacon5","ref-4be595b5c20118d2#streets-ca/may231","ref-685274e5e7528234#streets-bv/oxbowavenue","ref-7ee68c8fcc7497b8#streets-bd/kestrelhop","ref-9b3295be5f79f829#streets-by/ploughfifteen","ref-b165a07e3e62db59#streets-bu/porter2","ref-b6a802821cf38ea1#streets-bz/deacon12","ref-b828d37dc8b1865e#streets-bd/kestrelprimary","ref-b8c3895332970a89#streets-bz/deacon3","ref-c3bb12fb363fea5f#streets-ca/may14","ref-c80d3bc468e5d230#streets-ca/may245","ref-cca8ad995416ae90#streets-by/ploughtwentythree","ref-d0f7a34a2d36477f#streets-bc/kestrelshop","ref-d0f7a34a2d36477f#streets-bc/kestrelshop-4x","ref-e501567038dbf68d#streets-ca/may251","ref-e5a08901544a21de#streets-ca/may271","ref-f0e4614fb5774e19#streets-bz/deacon48","ref-f0e4614fb5774e19#streets-bz/deacon48-4x","ref-f6d07dd813747e59#streets-bz/deacon8","ref-f7c04fa90b113e9e#streets-bx/ploughsquare"],
+      "photoViews": ["geograph-7675765#streets-bu/porterjunction","geograph-7675770#streets-bu/horneteast","geograph-7675770#streets-bu/horneteast-4x","geograph-7689436#streets-cd/ospreyedge","geograph-7689436#streets-ce/gatewaymeadows-4x","ref-0027234268cb26c3#streets-ca/may233","ref-2162fb45de6b602a#streets-ca/may16","ref-29c052e2c04ad540#streets-cd/ospreycorner","ref-2a91e6f6f9a94011#streets-by/ploughseven","ref-2d5b35db4b548ecb#streets-bz/deacon10","ref-31a3e123d7642c28#streets-by/ploughthirtytwo","ref-35996f48f8d7b11e#streets-ca/may239","ref-399a921589c8a64b#streets-bz/deacon5","ref-4be595b5c20118d2#streets-ca/may231","ref-5ecfc3d24cba7626#streets-ce/gatewaycheffins","ref-5ecfc3d24cba7626#streets-ce/gatewaycheffins-4x","ref-685274e5e7528234#streets-bv/oxbowavenue","ref-756c00bcac5278b6#streets-cc/meadow240","ref-7ee68c8fcc7497b8#streets-bd/kestrelhop","ref-9b3295be5f79f829#streets-by/ploughfifteen","ref-b165a07e3e62db59#streets-bu/porter2","ref-b6a802821cf38ea1#streets-bz/deacon12","ref-b828d37dc8b1865e#streets-bd/kestrelprimary","ref-b8c3895332970a89#streets-bz/deacon3","ref-c3bb12fb363fea5f#streets-ca/may14","ref-c80d3bc468e5d230#streets-ca/may245","ref-cca8ad995416ae90#streets-by/ploughtwentythree","ref-d0f7a34a2d36477f#streets-bc/kestrelshop","ref-d0f7a34a2d36477f#streets-bc/kestrelshop-4x","ref-e501567038dbf68d#streets-ca/may251","ref-e5a08901544a21de#streets-ca/may271","ref-f0e4614fb5774e19#streets-bz/deacon48","ref-f0e4614fb5774e19#streets-bz/deacon48-4x","ref-f6d07dd813747e59#streets-bz/deacon8","ref-f7c04fa90b113e9e#streets-bx/ploughsquare"],
       "name": "Trumpington Meadows homes",
       "category": "residential",
       "description": "Homes around Kestrel Rise, Osprey Drive and Deacon Drive surround the school, Park and Ride and distribution centre. The shop with apartments on Kestrel Rise and the homes at 13–23 Dove Drive have separate blocks.",
@@ -2304,7 +2305,7 @@
     "type": "Feature",
     "id": "B855",
     "properties": {
-      "photoViews": ["geograph-7675771#streets-br-current/avocethornet","geograph-7675771#streets-br-current/avocethornet-4x","geograph-7675772#streets-br-current/foresterwest","geograph-7675774#streets-bv/oxbowbend","geograph-7675774#streets-bv/oxbowbend-4x","geograph-7675920#streets-bq-current/avocetmeadow","geograph-7675920#streets-bq-current/avocetmeadow-4x","geograph-7675920#streets-bq-current/meadowflats-4x","geograph-7675921#streets-br-current/forestermeadow","ref-09c1fcd8b0736795#streets-bv/oxbownine","ref-0e2420e1c7f6e368#streets-bq-current/britanniawest","ref-35996f48f8d7b11e#streets-ca/may239","ref-450b56f8a45a9a24#streets-bv/oxbowshepherd","ref-4be595b5c20118d2#streets-ca/may231","ref-524ba0913551c4b7#streets-bv/oxbowseven","ref-685274e5e7528234#streets-bv/oxbowavenue","ref-7f7ce39c5abfd2ff#streets-bv/oxbowgallery","ref-e16408f569eea75f#streets-bv/oxbowgreen","ref-e5a08901544a21de#streets-ca/may271","ref-fcb7957cf0eb979c#streets-ca/may281"],
+      "photoViews": ["geograph-7675771#streets-br-current/avocethornet","geograph-7675771#streets-br-current/avocethornet-4x","geograph-7675772#streets-br-current/foresterwest","geograph-7675774#streets-bv/oxbowbend","geograph-7675774#streets-bv/oxbowbend-4x","geograph-7675790#streets-cd/jupiterway","geograph-7675920#streets-bq-current/avocetmeadow","geograph-7675920#streets-bq-current/avocetmeadow-4x","geograph-7675920#streets-bq-current/meadowflats-4x","geograph-7675921#streets-br-current/forestermeadow","geograph-7689436#streets-cd/ospreyedge","geograph-8065741#streets-cd/meadowavenue","geograph-8385441#streets-cd/jupiterharvest","ref-09c1fcd8b0736795#streets-bv/oxbownine","ref-0da87181e4b509ee#streets-cc/meadow310","ref-0e2420e1c7f6e368#streets-bq-current/britanniawest","ref-29c052e2c04ad540#streets-cd/ospreycorner","ref-35996f48f8d7b11e#streets-ca/may239","ref-450b56f8a45a9a24#streets-bv/oxbowshepherd","ref-4be595b5c20118d2#streets-ca/may231","ref-519e0fa96ed13711#streets-cd/meadowdoors","ref-524ba0913551c4b7#streets-bv/oxbowseven","ref-685274e5e7528234#streets-bv/oxbowavenue","ref-70bed8e2744335c6#streets-cc/meadow312","ref-756c00bcac5278b6#streets-cc/meadow240","ref-7f7ce39c5abfd2ff#streets-bv/oxbowgallery","ref-86fa7f41907b1f8d#streets-cc/jupiterone","ref-96d0e78ca3cf8414#streets-cc/meadow306","ref-e16408f569eea75f#streets-bv/oxbowgreen","ref-e5a08901544a21de#streets-ca/may271","ref-fcb7957cf0eb979c#streets-ca/may281"],
       "name": "Harston-Trumpington cycleway · Jupiter Way",
       "category": "residential",
       "buildings": {
@@ -2462,6 +2463,7 @@
     "type": "Feature",
     "id": "B857",
     "properties": {
+      "photoViews": ["geograph-8065741#streets-cd/meadowavenue","geograph-8385441#streets-cd/jupiterharvest","ref-86fa7f41907b1f8d#streets-cc/jupiterone"],
       "name": "Jupiter Way · Osprey Drive",
       "category": "residential",
       "buildings": {
@@ -2491,7 +2493,7 @@
     "type": "Feature",
     "id": "B858",
     "properties": {
-      "photoViews": ["ref-fcb7957cf0eb979c#streets-ca/may281"],
+      "photoViews": ["ref-0da87181e4b509ee#streets-cc/meadow310","ref-519e0fa96ed13711#streets-cd/meadowdoors","ref-70bed8e2744335c6#streets-cc/meadow312","ref-fcb7957cf0eb979c#streets-ca/may281"],
       "name": "Maythorpe Road · Deacon Drive",
       "category": "residential",
       "buildings": {
@@ -2547,6 +2549,7 @@
     "type": "Feature",
     "id": "F019",
     "properties": {
+      "photoViews": ["geograph-8385441#streets-cd/jupiterharvest"],
       "name": "Trumpington Meadows fields",
       "category": "farm",
       "description": "Fields near the southern edge of Trumpington Meadows and a mapped farmyard. The school, Park and Ride and housing are separate.",

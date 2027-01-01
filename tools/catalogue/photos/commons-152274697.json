@@ -1,0 +1,89 @@
+{
+  "id": "commons-152274697",
+  "url": "https://www.geograph.org.uk/photo/6674841",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Cambridge_Wine_Merchants_-_geograph.org.uk_-_6674841.jpg"
+  ],
+  "page": 152274697,
+  "photographer": "N Chadwick",
+  "date": "2019-09-24",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "62bbd55b8b584d1b1e7c4a76f5f181da0d6ac315a7a59e192c0c376ce410c2df",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Cambridge_Wine_Merchants_-_geograph.org.uk_-_6674841.jpg",
+  "width": 1024,
+  "height": 685,
+  "views": {
+    "streets-cb/quay-wine": {
+      "name": "Cambridge Wine Merchants · September 2019",
+      "targets": [
+        "w191541524"
+      ],
+      "cameraBlock": "B436",
+      "fit": "estimated",
+      "note": "Street frontage aligned on the first-floor window frames and the gold lettering. Rectified verticals, bay spacing and the camera height are approximate. The parked car is temporary. Source credit N Chadwick · Geograph 6674841 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-42.955,-621.463],
+        "view": [-34.702889556300775,-628.7364223873627],
+        "heading": 48.607,
+        "pitch": 0.28457,
+        "vfov": 49.327,
+        "zoom": 1.6710918671097388,
+        "viewSize": [1024,685],
+        "eyeHeight": 1.4062925516813958,
+        "eyeY": 3.488
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "89ceb2af2fcbcb838eb8f339e5cf9214c27e20a06fdb3ccf9391cb886c9dd382",
+          "elevation": 2.081707448318604,
+          "absoluteEye": 3.488
+        },
+        {
+          "version": "after",
+          "sha256": "2bd3f5b477cdefd3dc4e0d3b772c8a84f2d3896ebb285b5978d1664da3176129",
+          "elevation": 2.081707448318604,
+          "absoluteEye": 3.488
+        }
+      ]
+    },
+    "streets-cb/quay-wine-4x": {
+      "name": "Cambridge Wine Merchants · September 2019 · detail",
+      "targets": [
+        "w191541524"
+      ],
+      "role": "support",
+      "cameraBlock": "B436",
+      "status": "Zoom control",
+      "note": "Fourfold view of the lettering and blind above the closed Bridge Street door, from the same position. Source credit N Chadwick · Geograph 6674841 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-42.955,-621.463],
+        "view": [-34.33962159063272,-628.3022437347566],
+        "heading": 51.556,
+        "pitch": 0.21518,
+        "vfov": 13.097,
+        "zoom": 6.684431011608028,
+        "viewSize": [1024,685],
+        "eyeHeight": 1.4062925516813958,
+        "eyeY": 3.488
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d45d518b651bae13e7609de323124ce8e9466b9c9095b5644a627a1ec054e81c",
+          "elevation": 2.081707448318604,
+          "absoluteEye": 3.488
+        },
+        {
+          "version": "after",
+          "sha256": "8c2618471514c772cccaed7637742fafc1f35a58ed3c1178357bbaea176bbe0a",
+          "elevation": 2.081707448318604,
+          "absoluteEye": 3.488
+        }
+      ]
+    }
+  }
+}

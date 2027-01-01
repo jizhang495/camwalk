@@ -1,0 +1,90 @@
+{
+  "id": "geograph-6743373",
+  "url": "https://commons.wikimedia.org/wiki/File:British_Antarctic_Survey,_Aurora_Innovation_Centre_-_geograph.org.uk_-_6743373.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6743373",
+    "https://upload.wikimedia.org/wikipedia/commons/9/97/British_Antarctic_Survey%2C_Aurora_Innovation_Centre_-_geograph.org.uk_-_6743373.jpg"
+  ],
+  "photographer": "John Sutton",
+  "date": "2021-01-31",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "112065a6f70128e1d4a90e7c6ca92a8408bbff5d0fd3c8852b29ad7c585fc42e",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-cd/aurorahq": {
+      "name": "British Antarctic Survey, Aurora Centre from High Cross",
+      "targets": [
+        "r2192010"
+      ],
+      "cameraBlock": "B416",
+      "fit": "estimated",
+      "note": "EXIF 31 January 2021 at 09:52:21, Canon PowerShot SX60 HS, 6.079 mm. Fitted jointly to the Aurora parapets, lower window strip, paired flagpoles and pylon. Current BAS directions and Aliva’s later brochure corroborate the approach and cladding. Flag designs and the red car are temporary. Source credit John Sutton · Geograph 6743373 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2499.93255639,-905.14403822],
+        "view": [-2502.9465575176246,-915.7230645080228],
+        "heading": 344.09756433,
+        "pitch": 0.06751547,
+        "rollDeg": -0.04570281,
+        "vfov": 41.57347658,
+        "zoom": 2.0214118535522676,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.5900052350985092,
+        "eyeY": 16.20395684
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a37ef2fb116e332b42b4b8cf3cc7fff909b6748ae81de2f2992f79b5222622a2",
+          "elevation": 14.61395160490149,
+          "absoluteEye": 16.20395684
+        },
+        {
+          "version": "after",
+          "sha256": "fdc5a426bed42d6997bb66d6fafc3e0cb1d2af3ea796dba683556ce3002fdb56",
+          "elevation": 14.61395160490149,
+          "absoluteEye": 16.20395684
+        }
+      ]
+    },
+    "streets-cd/aurorahq-4x": {
+      "name": "Aurora Centre, glass and signage at 4×",
+      "targets": [
+        "r2192010"
+      ],
+      "role": "support",
+      "cameraBlock": "B416",
+      "status": "Zoom control",
+      "note": "EXIF 31 January 2021 at 09:52:21, Canon PowerShot SX60 HS, 6.079 mm. Fitted jointly to the Aurora parapets, lower window strip, paired flagpoles and pylon. Current BAS directions and Aliva’s later brochure corroborate the approach and cladding. Flag designs and the red car are temporary. Fourfold detail from the same spot. Source credit John Sutton · Geograph 6743373 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2499.93255639,-905.14403822],
+        "view": [-2502.9465575176246,-915.7230645080228],
+        "heading": 344.09756433,
+        "pitch": 0.06751547,
+        "rollDeg": -0.04570281,
+        "vfov": 10.84225486,
+        "zoom": 8.08564741563989,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.5900052350985092,
+        "eyeY": 16.20395684
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "aab34af2ded045b1d7a43df4c505baaf9824a2d28f01bc6108bb437da6357dfe",
+          "elevation": 14.61395160490149,
+          "absoluteEye": 16.20395684
+        },
+        {
+          "version": "after",
+          "sha256": "ee75894e08ea54a5b5f3cbd7648f35472c299eceda8b61d2e44d731cce7afa8d",
+          "elevation": 14.61395160490149,
+          "absoluteEye": 16.20395684
+        }
+      ]
+    }
+  }
+}

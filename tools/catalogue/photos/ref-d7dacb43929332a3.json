@@ -1,0 +1,54 @@
+{
+  "id": "ref-d7dacb43929332a3",
+  "url": "https://www.rightmove.co.uk/house-prices/details/a602d7af-afe4-4e19-a2e7-e786eb197058",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/35c7fa8d3/109416503/35c7fa8d3268d0a8f7c8342df90ab771.jpg"
+  ],
+  "date": "2021-06-21",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b12357cd5c9bcff558c1e956d7a11589269a0b6253d1d09555e750368486ce3c",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-ce/occ79": {
+      "name": "Cranesbill Close · side path between the rows",
+      "targets": [
+        "w721087500",
+        "w721087501",
+        "w721087502",
+        "w552133304",
+        "w721087503",
+        "w641607144"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. The lintels, four dormers and gap beside No. 81 locate this wide photograph. The exterior now has a different door at No. 73 according to the December 2026 letting. The upper-right dormer is cropped. Photograph dated by EXIF. Source credit 79 Cranesbill Close, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-303.262538,-3264.089542],
+        "view": [-292.28223915344597,-3264.7475976514183],
+        "heading": 86.570333,
+        "pitch": -0.026216,
+        "vfov": 77.689733,
+        "zoom": 0.9528334252795458,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.3201277803378684,
+        "eyeY": 9.496988
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "215e8a56c235b28e7f54c4c64de00b1ba2204b7f171f37433f97c34c656b1340",
+          "elevation": 8.176860219662132,
+          "absoluteEye": 9.496988
+        },
+        {
+          "version": "after",
+          "sha256": "f95c468d97211ffc73571e59747ad366f09d7e98f4bd3b92f607cdaebacb1739",
+          "elevation": 8.176860219662132,
+          "absoluteEye": 9.496988
+        }
+      ]
+    }
+  }
+}

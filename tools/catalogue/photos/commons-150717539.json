@@ -1,0 +1,64 @@
+{
+  "id": "commons-150717539",
+  "url": "https://commons.wikimedia.org/wiki/File:Barnwell,_Galfrid_Road_-_geograph.org.uk_-_6518384.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6518384"
+  ],
+  "page": 150717539,
+  "photographer": "John Sutton",
+  "date": "2020-06-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "56e65c96a4c2c7dc62ae68639fd89d0fc592b4e0587fc9f3ce3c55cbc81c669b",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Barnwell%2C_Galfrid_Road_-_geograph.org.uk_-_6518384.jpg",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-cd/galfrid-school": {
+      "name": "Galfrid Road · Looking south towards the school entrance",
+      "targets": [
+        "w168714085",
+        "w430080533",
+        "w5535162",
+        "w3752194"
+      ],
+      "context": [
+        "w430080363",
+        "w168714080",
+        "w430080054",
+        "w168712160",
+        "w430080487"
+      ],
+      "cameraBlock": "B467",
+      "fit": "estimated",
+      "note": "The junction, side light and timber door beyond 4 locate the nearer pair at 6 and 8. Camera on the east footway, fitted to both eaves, the gable and the road edges. The reported position and direction are approximate. Kerb spacing, the far skyline and the position of the gable tip are less certain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2947.2543,-547.2066],
+        "view": [2943.359612161349,-536.9191607345917],
+        "heading": 200.736,
+        "pitch": 0.045395,
+        "rollDeg": -0.089,
+        "vfov": 52.589,
+        "zoom": 1.5529434622087106,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.76821285251736,
+        "eyeY": 6.59886
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "991105fe9ff5c11eeef6ae4b0ae11052dd6a7926e6c181298b46fbcb50dc18cb",
+          "elevation": 4.83064714748264,
+          "absoluteEye": 6.59886
+        },
+        {
+          "version": "after",
+          "sha256": "c6648a14e6d0f3f0657a7f07f5414abc60fcde74507dfbd5b181b57ad9874bb0",
+          "elevation": 4.892821794778618,
+          "absoluteEye": 6.59886
+        }
+      ]
+    }
+  }
+}

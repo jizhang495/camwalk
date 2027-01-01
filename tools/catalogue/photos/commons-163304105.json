@@ -1,0 +1,99 @@
+{
+  "id": "commons-163304105",
+  "url": "https://commons.wikimedia.org/wiki/File:A_lunchtime_drink_in_The_Green_Man_beer_garden_-_geograph.org.uk_-_7519014.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7519014"
+  ],
+  "page": 163304105,
+  "photographer": "John Sutton",
+  "date": "2023-06-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "8ee59ccc0c70e6c8f91670340a35a34e51712a5f906673f79f2259b4760c70c5",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/8/8f/A_lunchtime_drink_in_The_Green_Man_beer_garden_-_geograph.org.uk_-_7519014.jpg",
+  "width": 1280,
+  "height": 1024,
+  "views": {
+    "streets-ce/gc-foot-garden": {
+      "name": "Grantchester · Green Man garden from The Footpath",
+      "targets": [
+        "w337007266"
+      ],
+      "context": [
+        "w1259660901",
+        "w34617423"
+      ],
+      "cameraBlock": "B797",
+      "fit": "estimated",
+      "note": "John Sutton identifies the public path as the viewpoint. Fit to the path joints, low south paling, pole and chimney, cross-checked against the 25 March 2023 view. The June view supersedes the old north fence. The operator now shows a lattice by the path and parasols in the lawn, so sightlines and movable seats can differ.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1432.01599,2688.54286],
+        "view": [-1442.533902054847,2685.322064134611],
+        "heading": 287.02564,
+        "pitch": 0.02607,
+        "rollDeg": 0.92803,
+        "vfov": 33.51233,
+        "zoom": 2.548554739283117,
+        "viewSize": [1280,1024],
+        "eyeHeight": 1.6689025324052373,
+        "eyeY": 11.24073
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "49055408238e175430e22db377a4f790faaef4cd508fd0ca76c20f9f999d2c9e",
+          "elevation": 9.571827467594762,
+          "absoluteEye": 11.24073
+        },
+        {
+          "version": "after",
+          "sha256": "9ecc572217f381c460834420321adce1abb992d8c1a824f50246846a307d1176",
+          "elevation": 9.571827467594762,
+          "absoluteEye": 11.24073
+        }
+      ]
+    },
+    "streets-ce/gc-foot-garden-4x": {
+      "name": "Grantchester · picnic tables and garden path at 4×",
+      "targets": [
+        "w337007266"
+      ],
+      "role": "support",
+      "context": [
+        "w1259660901",
+        "w34617423"
+      ],
+      "cameraBlock": "B797",
+      "status": "Zoom control",
+      "note": "Detail from the same path camera. Check table spacing and frames, seams in the concrete and the tall north fence. Seasonal parasols appear in the operator view only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1432.01599,2688.54286],
+        "view": [-1442.3096622668083,2684.6646759837954],
+        "heading": 290.64411,
+        "pitch": -0.03393,
+        "rollDeg": 0.92803,
+        "vfov": 8.60916,
+        "zoom": 10.194223160336199,
+        "viewSize": [1280,1024],
+        "eyeHeight": 1.6689025324052373,
+        "eyeY": 11.24073
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b042eb790f841dcf833525add7126f2b13bb1e67b7a4d4669d67412c333cc9e7",
+          "elevation": 9.571827467594762,
+          "absoluteEye": 11.24073
+        },
+        {
+          "version": "after",
+          "sha256": "acc090b17fb7b43dd0a6690f969297f1b1eff7a8f096af84102ad3b7c5770267",
+          "elevation": 9.571827467594762,
+          "absoluteEye": 11.24073
+        }
+      ]
+    }
+  }
+}

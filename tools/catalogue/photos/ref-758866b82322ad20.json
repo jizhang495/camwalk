@@ -1,0 +1,91 @@
+{
+  "id": "ref-758866b82322ad20",
+  "url": "https://indiecambridge.com/wp-content/uploads/2025/07/The-Indie-16-Digital.pdf#page=17",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "71dc33303c31493c00a2e6b3574e92eb2bb39de6d8972eff082f40c31df4a1f9",
+  "width": 696,
+  "height": 366,
+  "views": {
+    "streets-cc/pem-dulcedo": {
+      "name": "Dulcedo Social from Eddington Square",
+      "targets": [
+        "w501347103"
+      ],
+      "context": [
+        "w501347148",
+        "w1153597157"
+      ],
+      "cameraBlock": "B299",
+      "fit": "estimated",
+      "note": "Link only. Original uncropped JPEG embedded on page 17. No exposure date was supplied for this Spring/Summer 2025 issue. The RIBA ground plan, bronze piers and turquoise seating constrain the crop to about 10 px RMS at this size. The exact bay and focal length are estimates. Prioritise the window frames, lettering and café interior. Source credit Indie Cambridge, The Indie issue 16, Spring/Summer 2025, Eat & Drink, page 17.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2036.87743,-1592.81306],
+        "view": [-2034.8115716323239,-1603.617329026857],
+        "heading": 10.824732,
+        "pitch": 0.0642174,
+        "rollDeg": -0.298539,
+        "vfov": 26.075074,
+        "zoom": 3.313752053202547,
+        "viewSize": [1392,732],
+        "eyeHeight": 1.8003340805923926,
+        "eyeY": 17.51051
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a4a2b2a9429e3c0da8a95b25e7d82164d206941894c3aca8a32824a837531f9f",
+          "elevation": 15.710175919407607,
+          "absoluteEye": 17.51051
+        },
+        {
+          "version": "after",
+          "sha256": "0b48abc279a007d5fd229d65b560ed99a9a01edc1b9031ce0eaed4e0aad953f2",
+          "elevation": 15.710175919407607,
+          "absoluteEye": 17.51051
+        }
+      ]
+    },
+    "streets-cc/pem-dulcedo-4x": {
+      "name": "Dulcedo Social window and café fit-out, 4×",
+      "targets": [
+        "w501347103"
+      ],
+      "role": "support",
+      "context": [
+        "w501347148",
+        "w1153597157"
+      ],
+      "cameraBlock": "B299",
+      "status": "Zoom control",
+      "note": "Link only. A same-centre inspection into the café bay, four times closer. The tables, frosted turquoise lower panels and suspended lamps are the useful controls. The exact door and loose seating positions are estimated. Source credit Indie Cambridge, The Indie issue 16, Spring/Summer 2025, Eat & Drink, page 17.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2036.87743,-1592.81306],
+        "view": [-2034.8115716323239,-1603.617329026857],
+        "heading": 10.824732,
+        "pitch": 0.0642174,
+        "rollDeg": -0.298539,
+        "vfov": 6.626263,
+        "zoom": 13.255008132490332,
+        "viewSize": [1392,732],
+        "eyeHeight": 1.8003340805923926,
+        "eyeY": 17.51051
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c6b3fd37248884ef05bb95af37651a0f7e419a0bf4c6402b9037cb78d140c195",
+          "elevation": 15.710175919407607,
+          "absoluteEye": 17.51051
+        },
+        {
+          "version": "after",
+          "sha256": "83dca82e67b1ffe911e24002700405433cb166809e765f140679e4bc8933e510",
+          "elevation": 15.710175919407607,
+          "absoluteEye": 17.51051
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "id": "ref-76a0ba81dedaf4f9",
+  "url": "https://www.rightmove.co.uk/house-prices/details/97001831-dcc8-4bb5-9bac-bb013d6cbdcc",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/e89345357/137152199/e89345357cc859cde6aa03c218f716f8.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3c7898758eb46bd4fe764c0b91e6ed221909987397acf06a38db9a70e7412fbb",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ce/occ40": {
+      "name": "Cranesbill Close · red and white doors under the solar array",
+      "targets": [
+        "w868696714",
+        "w868696715"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. The two garage lintels and the outer cream bays determine the fit. The white panelled door at left belongs to No. 40. The photograph has a Haart mark and the projection of the bright roof edge is approximate. Source credit Haart Cambridge, 40 Cranesbill Close via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-216.424864,-3231.473189],
+        "view": [-212.05416945561177,-3241.5675948368807],
+        "heading": 23.411736,
+        "pitch": 0.155057,
+        "vfov": 70.078643,
+        "zoom": 1.0942573925470664,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.3199988710879698,
+        "eyeY": 8.815698
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3d8a99907f548539335e96f3b088e1138e27fda3dc57258a6a734a66a66a26ab",
+          "elevation": 7.49569912891203,
+          "absoluteEye": 8.815698
+        },
+        {
+          "version": "after",
+          "sha256": "ada5c77258992155b63b5281e1d58c705681cedf9cec2c2a51eb0ab0d3ec94f3",
+          "elevation": 7.49569912891203,
+          "absoluteEye": 8.815698
+        }
+      ]
+    }
+  }
+}

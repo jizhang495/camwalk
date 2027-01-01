@@ -102,6 +102,63 @@
           "absoluteEye": 2.689
         }
       ]
+    },
+    "streets-cd/halinggate-4x": {
+      "name": "Cam Towpath, hedge and memorial bench",
+      "targets": [
+        "n9044405559",
+        "n9490987932",
+        "w1087774881",
+        "w148820820"
+      ],
+      "role": "support",
+      "context": [
+        "w1087774880",
+        "w1087774883",
+        "w991555428",
+        "w1349541317",
+        "w1014645461",
+        "w1054354750"
+      ],
+      "cameraBlock": "G003",
+      "status": "Zoom control",
+      "note": "Same Ditton Meadows station as the full bridge view. Look towards the black memorial bench beside the private garden gate. Check the clipped hedge, white post and low bank. Position of the sign inferred from the photograph. Preserve the closed private connection. Only the right margin of the game view extends beyond the original photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          2764.215,
+          -1795.097
+        ],
+        "view": [
+          2756.622972641658,
+          -1803.0569698862612
+        ],
+        "heading": 316.3553,
+        "pitch": -0.016709,
+        "rollDeg": -0.125,
+        "vfov": 15.9724,
+        "zoom": 5.469373310378314,
+        "viewSize": [
+          1280,
+          960
+        ],
+        "eyeHeight": 1.6298698842078418,
+        "eyeY": 2.689
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "244a7e217884e484f94c684d0f7cc3e343d764f12b620067b27889e283ec6f7f",
+          "elevation": 1.0591301157921582,
+          "absoluteEye": 2.689
+        },
+        {
+          "version": "after",
+          "sha256": "2528f41a50d8ac0928cff23b5b3168e38c9be9897dece49dd9be5d70b52ef288",
+          "elevation": 1.0591301157921582,
+          "absoluteEye": 2.689
+        }
+      ]
     }
   }
 }

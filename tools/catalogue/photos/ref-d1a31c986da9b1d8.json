@@ -1,0 +1,88 @@
+{
+  "id": "ref-d1a31c986da9b1d8",
+  "url": "https://www.nparchitects.co.uk/wp-content/uploads/2017/06/Spens-015.jpg",
+  "date": "2013-07-07",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5aed5742b4979b69220068b20c3ee3a25d8a4d83d0e3c3f31a1cddbc3468eaa9",
+  "width": 2808,
+  "height": 1872,
+  "views": {
+    "streets-ce/psp-west": {
+      "name": "Spens Avenue, the western garage and stair",
+      "targets": [
+        "w432922454"
+      ],
+      "context": [
+        "w432922455"
+      ],
+      "cameraBlock": "B617-07",
+      "fit": "estimated",
+      "note": "Fit to the western pair of roofs, the first garage, tall corner window, dividing fence and neighbouring porch. The camera metadata gives 27 mm. Residual perspective and the projected separation of the two houses are approximate. This is a record of the original joinery before the trees matured. Source credit NP Architects, Spens Avenue, photograph Spens-015.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1238.995,474.801],
+        "view": [-1244.8054793204446,465.4608538519633],
+        "heading": 328.11437,
+        "pitch": 0.040386,
+        "vfov": 47.727811,
+        "zoom": 1.734520960462673,
+        "viewSize": [1350,900],
+        "eyeHeight": 1.6199981097605232,
+        "eyeY": 7.041859
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9b9812456d51d829a2fca1d27f5272a735ddcb2692a1e7a179efdf1a30c85696",
+          "elevation": 5.4218608902394765,
+          "absoluteEye": 7.041859
+        },
+        {
+          "version": "after",
+          "sha256": "0372627a6bcd30181a1c4027075c88cd94a804410a30f61a7dfe5f8e9f049ca3",
+          "elevation": 5.4218608902394765,
+          "absoluteEye": 7.041859
+        }
+      ]
+    },
+    "streets-ce/psp-west-4x": {
+      "name": "Spens Avenue, the western garage and stair at 4×",
+      "targets": [
+        "w432922454"
+      ],
+      "role": "support",
+      "context": [
+        "w432922455"
+      ],
+      "cameraBlock": "B617-07",
+      "status": "Zoom control",
+      "note": "Same view at 4×. Check the stair corner, brick gable and window frame. Source credit NP Architects, Spens Avenue, photograph Spens-015.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1238.995,474.801],
+        "view": [-1244.8054793204446,465.4608538519633],
+        "heading": 328.11437,
+        "pitch": 0.040386,
+        "vfov": 12.622116,
+        "zoom": 6.938083944020768,
+        "viewSize": [1350,900],
+        "eyeHeight": 1.6199981097605232,
+        "eyeY": 7.041859
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c15b6ff1f9ab603c1300ddb98ed522870d53191f9d56baacd0f6731adc828680",
+          "elevation": 5.4218608902394765,
+          "absoluteEye": 7.041859
+        },
+        {
+          "version": "after",
+          "sha256": "ad55340dfe67bb1e43fc4aa25ae747ba8e3de5d88aa4beacb2ca77196cc3e7ce",
+          "elevation": 5.4218608902394765,
+          "absoluteEye": 7.041859
+        }
+      ]
+    }
+  }
+}

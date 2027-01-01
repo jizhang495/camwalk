@@ -1,0 +1,54 @@
+{
+  "id": "ref-903c86c638ee8e33",
+  "url": "https://media.onthemarket.com/properties/18559895/1613293651/image-34-1024x1024.jpg",
+  "aliases": [
+    "https://www.onthemarket.com/details/18559895/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "35ef4c88f83d78bb84add5f19711e8e8ef020d7c890007f6ad309c8261c9ca63",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-ce/pae2": {
+      "name": "Charger Road from outside Hereward Road",
+      "targets": [
+        "w389554568",
+        "w389556891"
+      ],
+      "context": [
+        "w389554555",
+        "w389554559"
+      ],
+      "cameraBlock": "B829",
+      "fit": "estimated",
+      "note": "Undated property photograph. The staggered clay roofs over the garage doors connect the two end gables. The inferred eye is about 2.4 m high. Check the second gable, the panels on each slope and the railings on the bend. Source credit Cooke Curtis & Co via OnTheMarket.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-822.015,3633.589],
+        "view": [-812.2461167669547,3628.532428001192],
+        "heading": 62.633,
+        "pitch": 0.137323,
+        "rollDeg": -1.076,
+        "vfov": 49.928,
+        "zoom": 1.6482410572494548,
+        "viewSize": [1152,770],
+        "eyeHeight": 2.3833621059656096,
+        "eyeY": 12.483
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d050a5aba16b7485da8a5c7fde3046b8c016273e46d7a004e75841310340ef4e",
+          "elevation": 10.099637894034391,
+          "absoluteEye": 12.483
+        },
+        {
+          "version": "after",
+          "sha256": "5f31dc713c6dd83a40e6a4d0b086946a31e4ddc9899501e53fd43996d59e32fb",
+          "elevation": 10.099637894034391,
+          "absoluteEye": 12.483
+        }
+      ]
+    }
+  }
+}

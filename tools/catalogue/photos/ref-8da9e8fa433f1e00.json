@@ -1,0 +1,55 @@
+{
+  "id": "ref-8da9e8fa433f1e00",
+  "url": "https://www.rightmove.co.uk/house-prices/details/af3f84fb-10e4-457f-b7a9-d24257a51639",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/25ef819da/87799113/25ef819da7c624ac9522aa70c5e4ca8f_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "dd1d056e1ce3b17af93eebc3d738c4896828f6ff4c5367d7563d1dbc41262194",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-cb/pcaris21": {
+      "name": "Carisbrooke Road, lawn at No. 21",
+      "targets": [
+        "w1005437513",
+        "w1005437512"
+      ],
+      "context": [
+        "w4076110",
+        "w1005437510",
+        "w1005437511",
+        "w366456252"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "The repeated windows, clipped shrub and adjacent garage identify the same building in the archive views of Nos. 21 and 23. The mown lawn has no central path. Check the separate panels, two casements and the offset pair behind. The listing at https://www.rightmove.co.uk/properties/87799113 was revised on 2 June 2026. That is a listing date only. Source credit Rightmove, 21 Carisbrooke Road sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-524.7089,-2243.9728],
+        "view": [-516.9506797135948,-2236.174722160711],
+        "heading": 135.1468,
+        "pitch": -0.0186,
+        "vfov": 56.3423,
+        "zoom": 1.432790652853905,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.4302871959149819,
+        "eyeY": 10.0473
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fe3557b3eef39337389f56d828ea4697b8ac2f2605ae1dccb1ca20f3909af82c",
+          "elevation": 8.617012804085018,
+          "absoluteEye": 10.0473
+        },
+        {
+          "version": "after",
+          "sha256": "cdf1bd8a4712cbbd05194c59f946e8eec853dea50e29dcf86853482858c3f353",
+          "elevation": 8.617012804085018,
+          "absoluteEye": 10.0473
+        }
+      ]
+    }
+  }
+}

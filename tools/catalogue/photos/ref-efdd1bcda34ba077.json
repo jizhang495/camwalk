@@ -1,0 +1,55 @@
+{
+  "id": "ref-efdd1bcda34ba077",
+  "url": "https://www.rightmove.co.uk/house-prices/details/94ebcf16-4219-4afd-aa14-574c62c427a7",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/c2350f02c/161218982/c2350f02c0b9ff9fc636277c41c8db9f_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "497e2e6c0aad9fca677aef389b58ca2eb44414d05c05afbbac293af9b8de7ba7",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-cb/pcaris23": {
+      "name": "Carisbrooke Road, gable entrance at No. 23",
+      "targets": [
+        "w1005437513",
+        "w1005437512"
+      ],
+      "context": [
+        "w4076110",
+        "w1005437476",
+        "w366456252",
+        "w1005437501"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "The repeated windows, clipped shrub and adjacent garage identify the same building in the archive views of Nos. 21 and 23. Fit along the gable to show the separate private entrances, lawn, hatch and adjacent garage. The current extent of the older hedge is uncertain. Source credit Rightmove, 23 Carisbrooke Road sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-529.152,-2233.2817],
+        "view": [-518.4509761204656,-2230.734527463709],
+        "heading": 103.389,
+        "pitch": 0.095,
+        "vfov": 46.8676,
+        "zoom": 1.7703220323430582,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.4813013261795032,
+        "eyeY": 10.1349
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "93a457d11332f9fbaedfd702c7f716b2ec870c2d16f72f0ea7f459f2946c4c6d",
+          "elevation": 8.653598673820497,
+          "absoluteEye": 10.1349
+        },
+        {
+          "version": "after",
+          "sha256": "b9562fff7852855de2877f8904a2bd5e4c4e081e0a862c495a072802d15badfe",
+          "elevation": 8.653598673820497,
+          "absoluteEye": 10.1349
+        }
+      ]
+    }
+  }
+}

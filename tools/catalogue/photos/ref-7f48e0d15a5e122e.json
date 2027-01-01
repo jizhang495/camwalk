@@ -1,0 +1,59 @@
+{
+  "id": "ref-7f48e0d15a5e122e",
+  "url": "https://trumpingtonresidentsassociation.org/wp-content/uploads/TM_2878_0316-396x260-1-1.jpg",
+  "aliases": [
+    "https://trumpingtonresidentsassociation.org/meadows/trumpingtonmeadows_2016/"
+  ],
+  "photographer": "Andrew Roberts",
+  "date": "2016-03-04",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5b35b66228cd2dc2f903319558717da091017dabb03a44ba9e784457217eadd0",
+  "width": 396,
+  "height": 260,
+  "views": {
+    "streets-ce/pae9": {
+      "name": "Charger Road across the green towards Osprey Drive",
+      "targets": [
+        "w389556894",
+        "w1030536970"
+      ],
+      "context": [
+        "w389556896",
+        "w389554555",
+        "w833358848",
+        "w389556893",
+        "w32863765"
+      ],
+      "cameraBlock": "B829",
+      "fit": "estimated",
+      "note": "Reverse view along the green at an inferred height of 1.70 m. The offsets between doors, narrow central lights and larger guarded lights resolve in this original. Compare the recent undated Hereward listing for later planting and street use. Source credit Andrew Roberts / Trumpington Residents Association.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-800.732,3643.098],
+        "view": [-790.4480996774719,3639.193977182917],
+        "heading": 69.212,
+        "pitch": 0.148754,
+        "rollDeg": 0.032,
+        "vfov": 43.427,
+        "zoom": 1.9268858947765544,
+        "viewSize": [990,650],
+        "eyeHeight": 1.6478026726533415,
+        "eyeY": 12.488
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bd90c3f1b20d86a6aacb1bde4265f7f1e193c02dfe8b278e092cc91ed0c630d3",
+          "elevation": 10.840197327346658,
+          "absoluteEye": 12.488
+        },
+        {
+          "version": "after",
+          "sha256": "c8dd0370b135a7146e88d99b9b4bd94165fe728009a0615d3f96edcbc332f969",
+          "elevation": 10.840197327346658,
+          "absoluteEye": 12.488
+        }
+      ]
+    }
+  }
+}

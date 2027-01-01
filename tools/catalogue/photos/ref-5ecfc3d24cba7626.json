@@ -1,0 +1,97 @@
+{
+  "id": "ref-5ecfc3d24cba7626",
+  "url": "https://www.rightmove.co.uk/properties/96625137",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/45f27b300/96625137/45f27b3002265d0857447a377d17c702.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3ce5114e6df455368115eab789f37f637be614b2759c58e133f31ea838c560cd",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ce/gatewaycheffins": {
+      "name": "Four-storey Osprey Drive flats from the cycle path",
+      "targets": [
+        "w1279993011",
+        "w1180020647"
+      ],
+      "context": [
+        "w650349227",
+        "w1292412629",
+        "w864011510"
+      ],
+      "cameraBlock": "B845",
+      "fit": "estimated",
+      "note": "Identified by the entrance path, six central openings and double window bays also visible along the Osprey Drive approach in January 2024. Cheffins view looking from the verge by the cycleway. Vertical lines appear straightened and the rear projection is approximate. No exposure date embedded. Source credit Cheffins Residential, Cambridge via Rightmove · Osprey Drive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-743.026,4356.792],
+        "view": [-748.2039465179896,4347.086904953746],
+        "heading": 331.9188,
+        "pitch": 0.09709,
+        "rollDeg": 0,
+        "vfov": 50.6843,
+        "zoom": 1.6202067873301742,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.8386553485154948,
+        "eyeY": 15.6771
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "557372347578d505c851e811b75a314b43bc6d6868a140edb6e7a118130b3d6e",
+          "elevation": 13.838444651484505,
+          "absoluteEye": 15.6771
+        },
+        {
+          "version": "after",
+          "sha256": "fc8928b4dde5d09f24b220c4a2b3b3c16ae9c946a7c6b6fb8216906b37041cc3",
+          "elevation": 13.838444651484505,
+          "absoluteEye": 15.6771
+        }
+      ]
+    },
+    "streets-ce/gatewaycheffins-4x": {
+      "name": "Side balconies and return at the eastern end",
+      "targets": [
+        "w1279993011"
+      ],
+      "role": "support",
+      "context": [
+        "w650349227",
+        "w1292412629",
+        "w864011510"
+      ],
+      "cameraBlock": "B845",
+      "status": "Zoom control",
+      "note": "Same eye as the Cheffins wide, at 4×. Compare the three upper loggias, guard and lower return facing the forecourt path. The short arm of Deacon Drive is outside the detail. Source credit Cheffins Residential, Cambridge via Rightmove · Osprey Drive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-743.026,4356.792],
+        "view": [-744.3122381902276,4345.8674592170655],
+        "heading": 353.285,
+        "pitch": 0.048477,
+        "rollDeg": 0,
+        "vfov": 13.50472,
+        "zoom": 6.480825984883829,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.8386553485154948,
+        "eyeY": 15.6771
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "17433f9c5b5916570556dbcb070082d34628c6c1476c5b8bb179b78fa42ed00d",
+          "elevation": 13.838444651484505,
+          "absoluteEye": 15.6771
+        },
+        {
+          "version": "after",
+          "sha256": "ba15e4f7edf36ddfbb86c68aee4e8de9e1136c29cbe4d9383c01808f1abd2b0b",
+          "elevation": 13.838444651484505,
+          "absoluteEye": 15.6771
+        }
+      ]
+    }
+  }
+}

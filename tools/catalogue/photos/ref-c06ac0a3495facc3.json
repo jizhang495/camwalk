@@ -1,0 +1,55 @@
+{
+  "id": "ref-c06ac0a3495facc3",
+  "url": "https://www.rightmove.co.uk/house-prices/details/86b5368a-7ced-4ebb-b8b6-1b3c8b269715",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/e9bfca415/134178128/e9bfca415671c46f19cedfacac0a24b7_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0d89de6f8b8ae7f301d69f40b96e117051503184dc59225fddee8e54d760daab",
+  "width": 656,
+  "height": 437,
+  "views": {
+    "streets-cd/pbad21": {
+      "name": "Badminton Close, porch and garage at the turning head",
+      "targets": [
+        "w190432057",
+        "w163129717"
+      ],
+      "context": [
+        "w4076120",
+        "w190432049",
+        "w932155224",
+        "w28621564"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "The south gable faces the footpath beyond the turning head. Match the light grey render, red tiles next door and continuous canopy above the side garage. The archive image is undated. Source credit Rightmove, 21 Badminton Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-400.2612,-2163.0221],
+        "view": [-391.4573083219277,-2169.616907906283],
+        "heading": 53.1639,
+        "pitch": -0.02173,
+        "vfov": 80.3952,
+        "zoom": 0.9080860240472692,
+        "viewSize": [1152,767],
+        "eyeHeight": 1.5622073980867857,
+        "eyeY": 10.4425
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bdc0baa08f6394ee1e00e72b82bdc1325b3f3850df9d9113dc4eb257bddf033c",
+          "elevation": 8.880292601913215,
+          "absoluteEye": 10.4425
+        },
+        {
+          "version": "after",
+          "sha256": "b54c4a16b7f44996f1c7a65b58443fada3548faf632bff42d9be8c89310a9174",
+          "elevation": 8.880292601913215,
+          "absoluteEye": 10.4425
+        }
+      ]
+    }
+  }
+}

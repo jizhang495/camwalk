@@ -1,0 +1,50 @@
+{
+  "id": "ref-b508f7a698bf51c0",
+  "url": "https://www.rightmove.co.uk/properties/96151092",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/08acc2627/96151092/08acc26277c141ed2e2e1e7ab682546b.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "731d2724e6082454c1ba9f461f53de2f941f7552ca41d060843173b41c2474e0",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-ce/occ73": {
+      "name": "Cranesbill Close · last lamp beside the timber panels",
+      "targets": [
+        "w552133304",
+        "w721087502",
+        "w721087501"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. The lamp, stepped dormers and two door hoods align No. 73 and No. 75. The parked silver car hides the thresholds. The letting was advertised in December 2026 and the exposure date is unknown. Source credit Lets Rent Cambridge, 73 Cranesbill Close via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-299.037394,-3279.636659],
+        "view": [-289.26008906240605,-3274.5963903407614],
+        "heading": 117.27142,
+        "pitch": 0.107465,
+        "vfov": 57.69053,
+        "zoom": 1.3931543745137387,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.9153477109924903,
+        "eyeY": 10.377954
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "904a2fa0351b4e756a4171dc1db663daa01d41dae5ff6fa7f6e5e6dab6432b67",
+          "elevation": 8.46260628900751,
+          "absoluteEye": 10.377954
+        },
+        {
+          "version": "after",
+          "sha256": "42f004adfb4f158044bf195a5019e2f3280f06d7b3ee09969f50e07abe3c3ade",
+          "elevation": 8.46260628900751,
+          "absoluteEye": 10.377954
+        }
+      ]
+    }
+  }
+}

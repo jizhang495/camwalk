@@ -1,0 +1,93 @@
+{
+  "id": "ref-dc34ffd3f0c263b6",
+  "url": "https://assets.ctfassets.net/2u48p9m6vmwh/39495424-df71-478a-99bc-602e0db5f6c4/b59a3edb982eb34c5e990b9ac99c6b03/BROCHURE_20018900.pdf#page=1",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "23a62ec3f0b5ebd53ac8f063b548125e401c38a633000b9b0f780479a920e157",
+  "width": 1440,
+  "height": 714,
+  "views": {
+    "streets-cc/cy-allia": {
+      "name": "Allia, Building 1 from Kings Hedges Road",
+      "targets": [
+        "w262729747"
+      ],
+      "context": [
+        "w690497920",
+        "w88375317",
+        "w1113762781"
+      ],
+      "cameraBlock": "B029",
+      "fit": "estimated",
+      "note": "Carter Jonas, Allia Future Business Centre office T02, PDF p. 1. File created 9 April 2026, capture date unknown. The long golden screen, western return and lower corner frame set the fit. Perspective correction, verge and street lighting positions are estimated.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [770.187,-3392.127],
+        "view": [778.2921461287907,-3399.5638411460072],
+        "heading": 47.4622,
+        "pitch": 0.086139,
+        "rollDeg": 0.5663,
+        "vfov": 21.67243,
+        "zoom": 4.008701370731055,
+        "viewSize": [1440,714],
+        "eyeHeight": 1.883034197610618,
+        "eyeY": 8.9762
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4481095b03a4c9fb1d4c8d53431fc379dd8378f8342e23967e0e17540ecc9be5",
+          "elevation": 7.093165802389382,
+          "absoluteEye": 8.9762
+        },
+        {
+          "version": "after",
+          "sha256": "226af9709617d6916a8b1f803173427e1dce3e1391e0958bd61e3f6bcd081197",
+          "elevation": 7.093165802389382,
+          "absoluteEye": 8.9762
+        }
+      ]
+    },
+    "streets-cc/cy-allia-4x": {
+      "name": "Allia, Building 1 corner window detail",
+      "targets": [
+        "w262729747"
+      ],
+      "role": "support",
+      "context": [
+        "w690497920",
+        "w88375317",
+        "w1113762781"
+      ],
+      "cameraBlock": "B029",
+      "status": "Zoom control",
+      "note": "Carter Jonas, Allia Future Business Centre office T02, PDF p. 1. File created 9 April 2026, capture date unknown. The long golden screen, western return and lower corner frame set the fit. Perspective correction, verge and street lighting positions are estimated.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [770.187,-3392.127],
+        "view": [778.2921461287907,-3399.5638411460072],
+        "heading": 47.4622,
+        "pitch": 0.086139,
+        "rollDeg": 0.5663,
+        "vfov": 5.479465841428187,
+        "zoom": 16.034805482924224,
+        "viewSize": [1440,714],
+        "eyeHeight": 1.883034197610618,
+        "eyeY": 8.9762
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "eac7f74d060fc89445bebbe63b11b70326b1ebe7c1837c21b258b0ada0088189",
+          "elevation": 7.093165802389382,
+          "absoluteEye": 8.9762
+        },
+        {
+          "version": "after",
+          "sha256": "4f3f11843c01e93d257ba6b5fdcc251c2eac57e4469fae31390ad1ea580b51c8",
+          "elevation": 7.093165802389382,
+          "absoluteEye": 8.9762
+        }
+      ]
+    }
+  }
+}

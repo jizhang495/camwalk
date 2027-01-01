@@ -1,0 +1,50 @@
+{
+  "id": "ref-0b845e67adc9902b",
+  "url": "https://www.rightmove.co.uk/house-prices/details/ff3e3691-2252-4044-bc78-c431b0c24c05",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/1b583843a/72942541/1b583843a531ab246a9ef22447976789.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d116fa9dba8092c33c63e32096416d6b023dd229c2151621152eca9a51951215",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-cd/orc49": {
+      "name": "Cranesbill Close · dormer beside the drive",
+      "targets": [
+        "w868696705",
+        "w868696706",
+        "w552133305"
+      ],
+      "cameraBlock": "B046",
+      "fit": "estimated",
+      "note": "Link only. Small gable, low front walls and open covered bay locate this view across the bend. The five-storey stair is visible at rear left. The bin positions vary. Source credit 49 Cranesbill Close, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-249.327477,-3218.258911],
+        "view": [-259.58226207771077,-3222.2387832353816],
+        "heading": 291.211185,
+        "pitch": 0.012781,
+        "vfov": 60.38307,
+        "zoom": 1.3188479185595734,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.5840004577836417,
+        "eyeY": 8.963148
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5362731431e194cfe1a1bee3d51fc512af2bda4fac94efe468e5b19c2812c2aa",
+          "elevation": 7.379147542216359,
+          "absoluteEye": 8.963148
+        },
+        {
+          "version": "after",
+          "sha256": "8c27cd6bf74d3acfb374a2433e03b738f09e2ba6b7a6726526e17f7f80639615",
+          "elevation": 7.379147542216359,
+          "absoluteEye": 8.963148
+        }
+      ]
+    }
+  }
+}

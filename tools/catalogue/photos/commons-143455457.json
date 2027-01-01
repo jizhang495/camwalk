@@ -1,0 +1,65 @@
+{
+  "id": "commons-143455457",
+  "url": "https://commons.wikimedia.org/wiki/File:Barnwell,_winter_trees,_Rayson_Way_-_geograph.org.uk_-_6054211.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6054211"
+  ],
+  "page": 143455457,
+  "photographer": "John Sutton",
+  "date": "2019-02-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "84dc79fb9cf627c430b5e8acfe2c6e07114130f51c1b7e99882828506b90e905",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/3/30/Barnwell%2C_winter_trees%2C_Rayson_Way_-_geograph.org.uk_-_6054211.jpg",
+  "width": 1024,
+  "height": 1024,
+  "views": {
+    "streets-ce/rayson-island": {
+      "name": "Rayson Way · Western end of the island",
+      "targets": [
+        "w718122890",
+        "w3752181",
+        "w3752183",
+        "w430080136",
+        "w169573076"
+      ],
+      "context": [
+        "w430080060",
+        "w169573078",
+        "w430080543",
+        "w169573074",
+        "w51946810"
+      ],
+      "cameraBlock": "B445",
+      "fit": "estimated",
+      "note": "The near gable, long grass island, shared trees and two carriageways constrain this winter view from Rawlyn Road. The camera crop and kerb radii are estimates. The game shows summer foliage.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2974.9141,-640.4411],
+        "view": [2984.3600753962946,-646.0779030666854],
+        "heading": 59.17373,
+        "pitch": 0.191866,
+        "rollDeg": -0.6419,
+        "vfov": 63.3236,
+        "zoom": 1.2442630491435664,
+        "viewSize": [1024,1024],
+        "eyeHeight": 1.6888075955075026,
+        "eyeY": 6.17862
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d82df812ca00e6b85a61f6626248d818ca0c7b828cc0d6086e9305083ba81824",
+          "elevation": 4.489812404492497,
+          "absoluteEye": 6.17862
+        },
+        {
+          "version": "after",
+          "sha256": "7e872306858a1da3c2e877ba1b5526228905e388247a8b3061424de360fe5762",
+          "elevation": 4.489812404492497,
+          "absoluteEye": 6.17862
+        }
+      ]
+    }
+  }
+}

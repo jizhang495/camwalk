@@ -1,0 +1,50 @@
+{
+  "id": "ref-86152826c4bce76b",
+  "url": "https://atlive-wp.s3.eu-west-2.amazonaws.com/wp-content/uploads/Maccreanor-Lavington-Ryle-Yard-ph-David-Grandorge-06.jpg",
+  "photographer": "David Grandorge",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "828fc949ac824d6367c68d49b9f0d0474014696adcef670366170243a148e6a1",
+  "width": 1200,
+  "height": 815,
+  "views": {
+    "streets-ce/pry-galleries": {
+      "name": "The galleries looking across Ryle Yard",
+      "targets": [
+        "w583164335",
+        "w583164336"
+      ],
+      "context": [
+        "w1153597165"
+      ],
+      "cameraBlock": "B277",
+      "fit": "estimated",
+      "note": "Link only. Published in Architecture Today, 6 March 2018. No exposure date. The calibrated camera approximates straightened verticals at a standing eye height, with about 30 px RMS at source width. Compare the brick piers and galleries, the lower four-storey return and the dark guards. The exact position of the camera and the step back from the eaves are estimated. Source credit David Grandorge for Architecture Today, Ryle Yard, 6 March 2018.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2094.7509,-1737.16711],
+        "view": [-2104.6845110113004,-1741.8918716105127],
+        "heading": 295.437342,
+        "pitch": 0.2518751,
+        "vfov": 47.639779,
+        "zoom": 1.7381287859239993,
+        "viewSize": [1200,815],
+        "eyeHeight": 1.5922798348998946,
+        "eyeY": 18.516
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a14a1f0b0945a771fd86e96d9d8ca0a800c340a6f7fbe7c4a43cf4b24feba5e1",
+          "elevation": 16.923720165100104,
+          "absoluteEye": 18.516
+        },
+        {
+          "version": "after",
+          "sha256": "91d0c2d6080a86f2d210d4a28409c5daad4eaf6f38aa14407c8410161a0ac50f",
+          "elevation": 16.923720165100104,
+          "absoluteEye": 18.516
+        }
+      ]
+    }
+  }
+}

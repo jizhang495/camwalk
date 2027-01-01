@@ -1,0 +1,51 @@
+{
+  "id": "ref-8e94617d1fa97202",
+  "url": "https://www.rightmove.co.uk/house-prices/details/92dd29e9-cb02-4d54-a325-143e33b6e631",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/b781caf72/147864968/b781caf725727344c4166ed2f308db83.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6116461d160946679f189518da055093ef71e894936a06b8e183e20609504ba6",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-cd/orc5": {
+      "name": "Cranesbill Close · terrace from the green",
+      "targets": [
+        "w868696703",
+        "w868696704",
+        "w868696702",
+        "w552133306"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. Hockeys. The low return walls and four dormers identify the group. The green door at No. 5 is the centre anchor. No. 1 is clipped at far left. The more recent marketing record shows a purple door at No. 7. Source credit Hockeys via Rightmove, 5 Cranesbill Close, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-215.640865,-3232.178316],
+        "view": [-215.60784418809104,-3221.1783655625673],
+        "heading": 179.828004,
+        "pitch": 0.129054,
+        "vfov": 38.221933,
+        "zoom": 2.2145372107663532,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.5849992091559173,
+        "eyeY": 9.087802
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "85ddc0b6ad3d71476660e6ccc74e720e8f6e64734af98022824daf786e64d37e",
+          "elevation": 7.502802790844083,
+          "absoluteEye": 9.087802
+        },
+        {
+          "version": "after",
+          "sha256": "c4ad9f2d4fce8618b32c4774f4a94bc24f5fbdc74b4db22b69dd5c0f6e9cb56a",
+          "elevation": 7.502802790844083,
+          "absoluteEye": 9.087802
+        }
+      ]
+    }
+  }
+}

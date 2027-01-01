@@ -1,0 +1,48 @@
+{
+  "id": "ref-0cbb979732de2676",
+  "url": "https://www.prezzo.co.uk/media/un5dwd11/cambridge-interior-1.jpg?width=667&height=340&v=1dc48e94ed1e2b0",
+  "aliases": [
+    "https://www.prezzo.co.uk/restaurants/cambridge"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "31d02ec999b521dc8e665873d8b2931409cb9d805e58fab1b451235534260444",
+  "width": 1008,
+  "height": 574,
+  "views": {
+    "streets-cb/quay-stripes": {
+      "name": "Prezzo Italian · striped corner seats",
+      "targets": [
+        "w500913818"
+      ],
+      "cameraBlock": "B436",
+      "fit": "estimated",
+      "note": "Non-playable comparison inside the restaurant. Align the two walls of windows, blue partitions and banquette. Distances and the camera angle from the dining area are estimates. The public approach ends at the doors. Source credit Prezzo Italian · Cambridge restaurant gallery.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-37.812,-646.847],
+        "view": [-48.72065458195178,-648.2616572771036],
+        "heading": 277.389,
+        "pitch": -0.06497,
+        "vfov": 48.53,
+        "zoom": 1.7022125831959716,
+        "viewSize": [1008,574],
+        "eyeHeight": 1.7103550942838126,
+        "eyeY": 3.023
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bfc2c061a4374cde24227eee8c6a5df3b468086e4473fc003c3b8d77e2b56e56",
+          "elevation": 1.3126449057161875,
+          "absoluteEye": 3.023
+        },
+        {
+          "version": "after",
+          "sha256": "38ee85085baa3176a15cffbf680e82b78428276ed86432e4405d2b12e433d3e7",
+          "elevation": 1.3126449057161875,
+          "absoluteEye": 3.023
+        }
+      ]
+    }
+  }
+}

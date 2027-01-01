@@ -1,0 +1,57 @@
+{
+  "id": "geograph-6438338",
+  "url": "https://commons.wikimedia.org/wiki/File:Newnham_Road,_building_work_at_The_Granta_-_geograph.org.uk_-_6438338.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6438338"
+  ],
+  "photographer": "John Sutton",
+  "date": "2020-04-10",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "b8ae9a0cbd82e95673748ca065e98964e611c5ae5ead900f0816a97f372a47f6",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Newnham_Road%2C_building_work_at_The_Granta_-_geograph.org.uk_-_6438338.jpg",
+  "width": 1024,
+  "height": 819,
+  "views": {
+    "streets-ce/newnham-passage-roof": {
+      "name": "Newnham Terrace · house above the passage",
+      "targets": [
+        "w143469257",
+        "w138164882"
+      ],
+      "context": [
+        "w143469264"
+      ],
+      "cameraBlock": "B615",
+      "fit": "estimated",
+      "note": "Check the pale ground floor, the four upper sashes, the open route beneath and the higher three-storey and four-storey houses behind it. Ignore the scaffolding on The Granta.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-265.8,498.56166],
+        "view": [-263.4980404794196,487.8052208882117],
+        "heading": 12.07952,
+        "pitch": 0.184234,
+        "rollDeg": -0.191736,
+        "vfov": 55.724114,
+        "zoom": 1.4515521469395793,
+        "viewSize": [1152,921],
+        "eyeHeight": 1.6504643790534033,
+        "eyeY": 3.35
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e6ff6d41cccc3b8157f8fb7b0647a8d75d15dba309bf067251532514f9d98dbd",
+          "elevation": 1.6995356209465968,
+          "absoluteEye": 3.35
+        },
+        {
+          "version": "after",
+          "sha256": "0e27ef48b343af3800b8cdbfc0783142121761a2de1684b22305db3beccf35de",
+          "elevation": 1.6995356209465968,
+          "absoluteEye": 3.35
+        }
+      ]
+    }
+  }
+}

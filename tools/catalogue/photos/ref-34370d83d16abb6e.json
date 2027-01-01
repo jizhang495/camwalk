@@ -1,0 +1,52 @@
+{
+  "id": "ref-34370d83d16abb6e",
+  "url": "https://homes.bidwells.co.uk/globalassets/kato/cb3/final-unit-remainingunit-6-7_341190/image-4.jpeg?height=900&width=1600",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "bb4ec9c3bc62e58dfe0bdcae0b947e1c156f6cd5a052a61ee8e66e3ac932a1f4",
+  "width": 1600,
+  "height": 900,
+  "views": {
+    "streets-cb/peds-west": {
+      "name": "Eddington Square retail plinth from the west",
+      "targets": [
+        "w1265651365"
+      ],
+      "context": [
+        "w501347103",
+        "w501347108",
+        "w501347148",
+        "w1153597157"
+      ],
+      "cameraBlock": "B299",
+      "fit": "estimated",
+      "note": "Link only. The photograph predates the current tenants. Use the steel bay divisions, entrance reveals, wall and terrace above, preserving the later shops. Six piers fit within about 5 px RMS at 1600 px width. The two western vinyl displays remain estimated. No current operator for Nos. 6–7 was established. The December 2024 University update confirms Outspoken, Green Nest and La Pizzica. Source credit Bidwells, Eddington Square units 6–7, listing 341190, Image 4.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2099.60024,-1598.58631],
+        "view": [-2091.7106555653127,-1606.251455624705],
+        "heading": 45.826662,
+        "pitch": 0.0204144,
+        "rollDeg": 0.06255,
+        "vfov": 40.48304,
+        "zoom": 2.0808791921235956,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.7607814763319531,
+        "eyeY": 17.55195
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3032229e2ccd99e73a9e76a869ea28bbfbca0c75eba9be7487b0cef8a42a5f39",
+          "elevation": 15.791168523668048,
+          "absoluteEye": 17.55195
+        },
+        {
+          "version": "after",
+          "sha256": "2e1e000d7d5c0e82e6e953789c183b3c3c298f754b721a236de4d69023b785e9",
+          "elevation": 15.791168523668048,
+          "absoluteEye": 17.55195
+        }
+      ]
+    }
+  }
+}

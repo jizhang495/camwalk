@@ -32,5 +32,9 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-db630c51dba711fe#streets-cc/hurst68",
+    "ref-db630c51dba711fe#streets-cc/hurst68-4x"
+  ]
 }

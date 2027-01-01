@@ -1,0 +1,49 @@
+{
+  "id": "ref-1f56e50347d7c9a2",
+  "url": "https://www.rightmove.co.uk/house-prices/details/39118162-51b7-4252-9d0b-19c87138e87d",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/1ce46ec2c/88542771/1ce46ec2c91c3119cdedcb64b6d1672e.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "77f99f20360d3e3a6a7c3f634ad157a172f760c85a6dacdba2d46e71e41c5eab",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-cd/orf29": {
+      "name": "Ring Fort Road · timber house and Cranesbill marker",
+      "targets": [
+        "w868696693",
+        "w868696692"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. Fit from the corner pavement to the hip and two ranks of three slit windows. Hedge depth is estimated. The cream return appears only beyond the timber wall. Source credit 29 Ring Fort Road, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-209.253714,-3165.283971],
+        "view": [-199.7383531802019,-3170.802839404759],
+        "heading": 59.886451,
+        "pitch": 0.139152,
+        "vfov": 58.40018,
+        "zoom": 1.3729649195920777,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.8719994867284893,
+        "eyeY": 8.984405
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a796b2216a951f4ba78528ba56773c947831eb552aa1d00e9d1661923b694ac1",
+          "elevation": 7.112405513271511,
+          "absoluteEye": 8.984405
+        },
+        {
+          "version": "after",
+          "sha256": "9d3f4a80262b7ac6c0e030018642d7ce75a1526c1329f56b7974ae5567fe620f",
+          "elevation": 7.112405513271511,
+          "absoluteEye": 8.984405
+        }
+      ]
+    }
+  }
+}

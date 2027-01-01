@@ -1,0 +1,52 @@
+{
+  "id": "ref-59fb7ccfa9010636",
+  "url": "https://www.rightmove.co.uk/house-prices/details/04903432-23d2-4843-a814-0f9ba16ab0b1",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/293dfd430/159022928/293dfd430925b5412739a40fe86e1a8c.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d07a853e4d32055830ab699cc1ad5790ff45c4e8ba2a511f079909aed2b20e67",
+  "width": 1024,
+  "height": 717,
+  "views": {
+    "streets-ce/occ77": {
+      "name": "Cranesbill Close · late light along the dormer row",
+      "targets": [
+        "w721087501",
+        "w721087500",
+        "w721087502",
+        "w552133304",
+        "w641607144"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. The fit follows four doors, their shared wall and the cropped gable at right. Low light affects the colour of the blue doors. The solar array at the corner belongs to No. 71. Source credit 77 Cranesbill Close, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-303.250792,-3260.341013],
+        "view": [-293.6143308209144,-3265.645597427076],
+        "heading": 61.168528,
+        "pitch": 0.242277,
+        "vfov": 53.52081,
+        "zoom": 1.5216612592182617,
+        "viewSize": [1024,717],
+        "eyeHeight": 1.329017273296829,
+        "eyeY": 9.405291
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "30eb7c8dc1352f387e966ec715926924ef90a44a70257d0c7175f50e472ca68f",
+          "elevation": 8.076273726703171,
+          "absoluteEye": 9.405291
+        },
+        {
+          "version": "after",
+          "sha256": "a9497bd296ff331264ad18b9d2ef3187823584b122c2a8c2ab598b1fa06d45a9",
+          "elevation": 8.076273726703171,
+          "absoluteEye": 9.405291
+        }
+      ]
+    }
+  }
+}

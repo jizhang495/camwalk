@@ -1,0 +1,48 @@
+{
+  "id": "ref-2771f63dbe49564f",
+  "url": "https://www.rightmove.co.uk/house-prices/details/bb76b57d-715e-48c6-82fb-c8b621466f75",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/3baba3652/69167650/3baba3652d900f921b5a972af26c1460.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3358faa59b356c7dca16f18094d00c555410aef8c58729f06cd2f3f018bc0b6d",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-cd/orc29": {
+      "name": "Cranesbill Close · west stair and red paving",
+      "targets": [
+        "w552133305"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. Oblique view from across the bend. Original white side margins retained. Fit based on the projecting cream bay, bowed stair, corbel heights and long lower wing. Foreground kerbs are estimated. Source credit 29 Cranesbill Close, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-324.199043,-3240.706743],
+        "view": [-317.1159450326651,-3232.290703362193],
+        "heading": 139.915401,
+        "pitch": 0.232969,
+        "vfov": 44.856879,
+        "zoom": 1.8590551460993872,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.5870251157064068,
+        "eyeY": 9.862133
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0ea9ef49f226f8a50e3212191fe3b10805ad1aecf4506d99c69e19cd56148b84",
+          "elevation": 8.275107884293593,
+          "absoluteEye": 9.862133
+        },
+        {
+          "version": "after",
+          "sha256": "bc58e83e36ff0b4e54032ad13410daabaa195c8d0d6c7da3a3f3861cb5950060",
+          "elevation": 8.275107884293593,
+          "absoluteEye": 9.862133
+        }
+      ]
+    }
+  }
+}

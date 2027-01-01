@@ -1,0 +1,54 @@
+{
+  "id": "ref-97c7499776f6ca33",
+  "url": "https://www.rightmove.co.uk/house-prices/details/ab295a76-6558-410a-a418-97cd81a8bf51",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/8d90a0b72/55724141/8d90a0b7258d8d71778b7d0ae832efe8_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "bd2591128e8d1c74082796b48c33d2dee0d0f4e056cb5042fac1ec203c8422f1",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-cd/pbad28": {
+      "name": "Badminton Close, low hipped room facing the road",
+      "targets": [
+        "w163129719",
+        "w190432067"
+      ],
+      "context": [
+        "w4076120",
+        "w190432056",
+        "w932155224"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "The conversion projects towards the pavement, unlike neighbouring garages. Its hipped roof agrees with the 2022 height profile. Source credit Rightmove, 28 Badminton Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-412.5883,-2230.6506],
+        "view": [-402.020309817956,-2227.5981282946072],
+        "heading": 106.1109,
+        "pitch": 0.04568,
+        "vfov": 39.3927,
+        "zoom": 2.1434914173606696,
+        "viewSize": [1152,864],
+        "eyeHeight": 2.09173689956069,
+        "eyeY": 10.9024
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "767a2ac6064f008a3cc1aa4acc80a0f52deac579fdd07f6f846ab38bb7a995b8",
+          "elevation": 8.81066310043931,
+          "absoluteEye": 10.9024
+        },
+        {
+          "version": "after",
+          "sha256": "e2c1ae2b563963fce6cd769fd6691fdba90b549fa780dbed0d573b19af6a3868",
+          "elevation": 8.81066310043931,
+          "absoluteEye": 10.9024
+        }
+      ]
+    }
+  }
+}

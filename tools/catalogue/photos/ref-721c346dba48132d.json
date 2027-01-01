@@ -1,0 +1,55 @@
+{
+  "id": "ref-721c346dba48132d",
+  "url": "https://www.rightmove.co.uk/house-prices/details/5fa94e72-1930-4238-9ac0-dd0d3160ccc4",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/9ca86a5c3/37480428/9ca86a5c392f359478bb229b306b3466_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "903f7d3d04534aad78da8332b6f481fb126672c8fe547f47f3f49308bcf5dfdc",
+  "width": 656,
+  "height": 436,
+  "views": {
+    "streets-cd/pbad32": {
+      "name": "Badminton Close, garage and adjoining porch",
+      "targets": [
+        "w163129706",
+        "w190432066"
+      ],
+      "context": [
+        "w4076120",
+        "w163129728",
+        "w163129718",
+        "w932155224"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "The short garage beside the gable has timber doors and the neighbouring drive has an enclosed porch. The photograph is from the older sale archive. The 2022 height survey indicates a later raised rear roof. Source credit Rightmove, 32 Badminton Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-412.4125,-2263.2293],
+        "view": [-402.4329636632209,-2258.6023296626295],
+        "heading": 114.8746,
+        "pitch": 0.01911,
+        "vfov": 55.5033,
+        "zoom": 1.458346792403789,
+        "viewSize": [1152,766],
+        "eyeHeight": 2.0767819887518897,
+        "eyeY": 10.6752
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "683d49352d113eb10787f60a21b4ab245edb3ebeca5b0adfb8825eb1f79ec8df",
+          "elevation": 8.59841801124811,
+          "absoluteEye": 10.6752
+        },
+        {
+          "version": "after",
+          "sha256": "081a28e635733a6d080c58fed9dc28f8413ec4020c6eede139cb8c717b80e0d5",
+          "elevation": 8.59841801124811,
+          "absoluteEye": 10.6752
+        }
+      ]
+    }
+  }
+}

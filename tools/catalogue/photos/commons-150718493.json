@@ -1,0 +1,62 @@
+{
+  "id": "commons-150718493",
+  "url": "https://commons.wikimedia.org/wiki/File:Barnwell,_Rayson_Way_and_a_stench_pipe_-_geograph.org.uk_-_6518559.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6518559"
+  ],
+  "page": 150718493,
+  "photographer": "John Sutton",
+  "date": "2020-06-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "ad4051715755d9cfb8e1e832dc34a0c9f36a32dc1d23fb721023faad3fb516a6",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Barnwell%2C_Rayson_Way_and_a_stench_pipe_-_geograph.org.uk_-_6518559.jpg",
+  "width": 1024,
+  "height": 819,
+  "views": {
+    "streets-ce/rayson-pipe": {
+      "name": "Rayson Way · Beech and vent pipe",
+      "targets": [
+        "w718122890",
+        "w3752181",
+        "w430080060",
+        "w169573078"
+      ],
+      "context": [
+        "w169573076",
+        "w430080136",
+        "w3752183"
+      ],
+      "cameraBlock": "B451",
+      "fit": "estimated",
+      "note": "The summer view looks northwest through the beeches. The gable, white slab hood, lamp and right-hand return fix the middle pair. The tree spacing is also checked in the reverse winter view. Height, trunk offsets and framing are estimated.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3058.9132,-649.8003],
+        "view": [3049.3501273222664,-655.2360741822471],
+        "heading": 299.61446,
+        "pitch": 0.061526,
+        "rollDeg": 0.7675,
+        "vfov": 51.86677,
+        "zoom": 1.577907002593321,
+        "viewSize": [1024,819],
+        "eyeHeight": 1.595641842795609,
+        "eyeY": 6.63322
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5c391ce0111c32dc8b76c4b13cbe28a7b5ba12f26911c997e6c7024c73d05286",
+          "elevation": 5.037578157204391,
+          "absoluteEye": 6.63322
+        },
+        {
+          "version": "after",
+          "sha256": "6e0c0db2a135811120ee21473d5b7f04b8a7b7339b76d4923c096eac43865434",
+          "elevation": 5.037578157204391,
+          "absoluteEye": 6.63322
+        }
+      ]
+    }
+  }
+}

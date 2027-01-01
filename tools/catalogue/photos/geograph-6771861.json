@@ -1,0 +1,61 @@
+{
+  "id": "geograph-6771861",
+  "url": "https://commons.wikimedia.org/wiki/File:On_Newnham_Road_-_geograph.org.uk_-_6771861.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6771861"
+  ],
+  "photographer": "John Sutton",
+  "date": "2021-03-07",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "d7a418ada347a1641651d0578197d075f8a2d9e8f1d56c7a1d171b055685f2bc",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/d8/On_Newnham_Road_-_geograph.org.uk_-_6771861.jpg",
+  "width": 1024,
+  "height": 819,
+  "views": {
+    "streets-cb/newnham-clare-bend": {
+      "name": "Newnham Road · looking north between Clare Court and the clinic",
+      "targets": [
+        "w1023982437",
+        "w143469327"
+      ],
+      "context": [
+        "w192978598",
+        "w143469325",
+        "w143469319",
+        "w143469318",
+        "w3812661"
+      ],
+      "cameraBlock": "B630-03",
+      "fit": "estimated",
+      "note": "On the left the old shopfronts and mansard are intact. Opposite, a dark practice board hangs above the sashes. The scaffolding marked the site of the present coffee shop.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-307.247461,585.985018],
+        "view": [-299.6860798370859,577.9959307612017],
+        "heading": 43.424512,
+        "pitch": 0.042451,
+        "rollDeg": -0.780292,
+        "vfov": 18.279828,
+        "zoom": 4.769305194646236,
+        "viewSize": [1152,921],
+        "eyeHeight": 1.8267056232486656,
+        "eyeY": 4.55
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cfdf9a30c1b0b43910c02e8d1a426ded845483222fbea18e59b578040f8d7005",
+          "elevation": 2.7232943767513342,
+          "absoluteEye": 4.55
+        },
+        {
+          "version": "after",
+          "sha256": "f4f5f19594578739bda25f5aa69d98620e60dee097022351f965b720bf3988fe",
+          "elevation": 2.7232943767513342,
+          "absoluteEye": 4.55
+        }
+      ]
+    }
+  }
+}

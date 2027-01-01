@@ -655,6 +655,7 @@
     "type": "Feature",
     "id": "B270-C1",
     "properties": {
+      "photoViews": ["ref-f0cdff7d99d6bc92#streets-cd/plk-join","ref-f0cdff7d99d6bc92#streets-cd/plk-join-4x"],
       "name": "Storey’s Field Centre and Eddington Nursery",
       "category": "civic",
       "description": "The community centre and nursery sit at the southern end of the school grounds.",
@@ -692,7 +693,7 @@
     "type": "Feature",
     "id": "B277",
     "properties": {
-      "photoViews": ["geograph-6317755#streets-bz/pvo-turing","geograph-6317755#streets-bz/pvo-turing-4x","ref-72a2fb78f8e964b4#streets-ca/pvo-beech","ref-72a2fb78f8e964b4#streets-ca/pvo-beech-4x"],
+      "photoViews": ["geograph-6317755#streets-bz/pvo-turing","geograph-6317755#streets-bz/pvo-turing-4x","ref-16afb3ba6498bfb5#streets-ce/pry-recess","ref-72a2fb78f8e964b4#streets-ca/pvo-beech","ref-72a2fb78f8e964b4#streets-ca/pvo-beech-4x","ref-86152826c4bce76b#streets-ce/pry-galleries","ref-8bff8c4850b5fb68#streets-ce/pry-ridgeway","ref-a92e5b31ba055157#streets-ce/pry-approach","ref-b6de7ac6d5373ae2#streets-cd/plk-hyatt","ref-b6de7ac6d5373ae2#streets-cd/plk-hyatt-4x","ref-ba908a20614edad2#streets-cd/plk-entry","ref-ba908a20614edad2#streets-cd/plk-entry-4x","ref-e40663dcbc814263#streets-ce/pry-oak","ref-e40663dcbc814263#streets-ce/pry-oak-4x","ref-f0cdff7d99d6bc92#streets-cd/plk-join","ref-f0cdff7d99d6bc92#streets-cd/plk-join-4x"],
       "name": "Turing Way · Eddington Avenue",
       "category": "residential",
       "buildings": {
@@ -732,7 +733,7 @@
     "type": "Feature",
     "id": "B299",
     "properties": {
-      "photoViews": ["commons-138836883#finishes/ni-eddington","commons-138836883#finishes/ni-link","commons-138836883#finishes/ni-seat","commons-138836883#finishes/ni-seat-4x","commons-138836883#finishes/ni-slot-end","commons-138836883#finishes/ni-slots","commons-138836883#photo-first/p086","commons-166072494#photo-first/p095","commons-166072494#regional-second/p095","commons-166072494#regional-second/p095-1x","commons-166072494#regional-second/p095-4x","commons-166072494#regional-second/p095-pass","commons-166072494#regional-second/p095-reverse","commons-172624057#courts/ct08-paving"],
+      "photoViews": ["commons-138836883#finishes/ni-eddington","commons-138836883#finishes/ni-link","commons-138836883#finishes/ni-seat","commons-138836883#finishes/ni-seat-4x","commons-138836883#finishes/ni-slot-end","commons-138836883#finishes/ni-slots","commons-138836883#photo-first/p086","commons-166072494#photo-first/p095","commons-166072494#regional-second/p095","commons-166072494#regional-second/p095-1x","commons-166072494#regional-second/p095-4x","commons-166072494#regional-second/p095-pass","commons-166072494#regional-second/p095-reverse","commons-172624057#courts/ct08-paving","ref-045ec94a20661998#streets-cb/peds-cycles","ref-16afb3ba6498bfb5#streets-ce/pry-recess","ref-1a7d808d279bd5c8#streets-cb/peds-pizzica","ref-1a7d808d279bd5c8#streets-cb/peds-pizzica-4x","ref-34370d83d16abb6e#streets-cb/peds-west","ref-758866b82322ad20#streets-cc/pem-dulcedo","ref-758866b82322ad20#streets-cc/pem-dulcedo-4x","ref-8bff8c4850b5fb68#streets-ce/pry-ridgeway","ref-960125804d8962c3#streets-cb/peds-east","ref-a92e5b31ba055157#streets-ce/pry-approach","ref-d612de954d2aea14#streets-cc/pem-wileman","ref-d612de954d2aea14#streets-cc/pem-wileman-4x","ref-e40663dcbc814263#streets-ce/pry-oak","ref-e40663dcbc814263#streets-ce/pry-oak-4x","ref-f48e171579c705bb#streets-cb/peds-produce"],
       "name": "Eddington Avenue flats",
       "category": "residential",
       "description": "Apartment blocks around Eddington Avenue and Burkitt Lane, with their service buildings.",
@@ -781,7 +782,7 @@
     "type": "Feature",
     "id": "B299-U2",
     "properties": {
-      "photoViews": ["commons-138836883#finishes/ni-seat","commons-138836883#finishes/ni-seat-4x"],
+      "photoViews": ["commons-138836883#finishes/ni-seat","commons-138836883#finishes/ni-seat-4x","ref-d612de954d2aea14#streets-cc/pem-wileman","ref-d612de954d2aea14#streets-cc/pem-wileman-4x"],
       "name": "Eddington supermarket and Burkitt Lane frontage",
       "category": "retail",
       "description": "The supermarket and the adjoining Burkitt Lane flats are distinct buildings. Their outlines overlap slightly, so they share a boundary review group. No shared internal use is assumed.",

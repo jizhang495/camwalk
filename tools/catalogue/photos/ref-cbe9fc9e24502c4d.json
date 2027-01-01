@@ -1,0 +1,93 @@
+{
+  "id": "ref-cbe9fc9e24502c4d",
+  "url": "https://www.prezzo.co.uk/media/zz1djmyz/cambridge-exterior-1.jpg?width=667&height=340&v=1dc48e94eec6f90",
+  "aliases": [
+    "https://www.prezzo.co.uk/restaurants/cambridge"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5641e1d248718023a86721dadaaea7646f33aa984e4426884e28769424210b1a",
+  "width": 1008,
+  "height": 574,
+  "views": {
+    "streets-cb/quay-prezzo-4x": {
+      "name": "Prezzo Italian · street entrance",
+      "targets": [
+        "w500913818"
+      ],
+      "role": "support",
+      "cameraBlock": "B504-10",
+      "status": "Zoom control",
+      "note": "Fourfold detail of the upper fascia, window heads and lamps. The railing blocks the lower frontage in the original bridge view. This detail uses that same station, independently of the later wide fit. Source credit Prezzo Italian · Cambridge restaurant gallery.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-61.334,-644.176],
+        "view": [-50.350075868329924,-643.581516468087],
+        "heading": 93.098,
+        "pitch": 0.06933,
+        "vfov": 6.767,
+        "zoom": 12.978714460977152,
+        "viewSize": [1008,574],
+        "eyeHeight": 0.802505575399751,
+        "eyeY": 3.385
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ddc1d3f8948d560adf9e7e15ab37771286a0becbbbbb8c54fbbbeafc7d01fdd8",
+          "elevation": 2.582494424600249,
+          "absoluteEye": 3.385
+        },
+        {
+          "version": "after",
+          "sha256": "0c8bdcdf13aedaf93f852d2444da36c066199e053580ee100830778a27d3b163",
+          "elevation": 2.582494424600249,
+          "absoluteEye": 3.385
+        }
+      ]
+    },
+    "streets-cd/quay-threshold": {
+      "name": "Prezzo Italian · both frontages",
+      "targets": [
+        "w500913818"
+      ],
+      "cameraBlock": "B436",
+      "fit": "estimated",
+      "note": "View on the quay beyond the railings. Fit the blue fascia, cream bay windows and corner to the operator photograph. Moving closer to keep the approach clear changes the perspective of the left return. Camera height and awning projection estimated. Source credit Prezzo Italian · Cambridge restaurant gallery.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          -51.607,
+          -646.397
+        ],
+        "view": [
+          -40.670101329409164,
+          -647.5735404664645
+        ],
+        "heading": 83.86,
+        "pitch": 0.09366,
+        "vfov": 45.268,
+        "zoom": 1.8403058466983602,
+        "viewSize": [
+          1008,
+          574
+        ],
+        "eyeHeight": 1.4694559440240225,
+        "eyeY": 3.32
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "451e8d8f4e98b720fa1f4637db80c0e795980ee6218803de064697df7c109403",
+          "elevation": 1.8505440559759774,
+          "absoluteEye": 3.32
+        },
+        {
+          "version": "after",
+          "sha256": "5e234da313e3919c18d6a01390f0929ada4f62b810cff00db8cb0fbf4a6dea76",
+          "elevation": 1.8505440559759774,
+          "absoluteEye": 3.32
+        }
+      ]
+    }
+  }
+}

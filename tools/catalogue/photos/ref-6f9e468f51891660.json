@@ -1,0 +1,51 @@
+{
+  "id": "ref-6f9e468f51891660",
+  "url": "https://media.onthemarket.com/properties/9407326/1325728452/document-0.pdf#page=1",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "02c845b884b078122bb96ff4f4eb951e89b13876c4d8a8324fe94a17c5ad2547",
+  "width": 4764,
+  "height": 3372,
+  "views": {
+    "streets-cb/ctnmeadow": {
+      "name": "Meadow Cottage, 45 Broadway",
+      "targets": [
+        "w201115609"
+      ],
+      "context": [
+        "w201115592",
+        "w4159702",
+        "w201115595"
+      ],
+      "cameraBlock": "B788",
+      "fit": "estimated",
+      "note": "Cover of the October 2020 particulars. Exposure undated. The hip, balcony, porch and upper stair light locate the camera about 1.57 m above the far verge. The sloping kerb is a secondary control. Corrected verticals and the exact edge of the drive remain approximate. Source credit Redmayne Arnold & Harris, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1590.89127,2323.66964],
+        "view": [-1600.7829043095965,2318.8576164458996],
+        "heading": 295.94172,
+        "pitch": 0.046976,
+        "rollDeg": 0.17135,
+        "vfov": 35.65444,
+        "zoom": 2.386048566576143,
+        "viewSize": [1191,843],
+        "eyeHeight": 1.5145720829829443,
+        "eyeY": 10.42999
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ffea437c3f653a6d89a98997067e4726bb86c5c583d3b22d41c24402264253ea",
+          "elevation": 8.915417917017056,
+          "absoluteEye": 10.42999
+        },
+        {
+          "version": "after",
+          "sha256": "c4f2cebbe603a4a5da8ac35bf86d8f773d748cdd814edc93d390e99e26dd7c98",
+          "elevation": 8.915417917017056,
+          "absoluteEye": 10.42999
+        }
+      ]
+    }
+  }
+}

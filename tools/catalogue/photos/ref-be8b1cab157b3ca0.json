@@ -1,0 +1,54 @@
+{
+  "id": "ref-be8b1cab157b3ca0",
+  "url": "https://www.rightmove.co.uk/house-prices/details/d1cbd82c-da93-456f-a74a-ce9a0f59116a",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/18d1bda00/32163510/18d1bda002de096ac5258295cc587ac8_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "64e32e386abcbc02bc105e1fac33fa6ece147d01206e14004b4a4ecdbac315f9",
+  "width": 620,
+  "height": 411,
+  "views": {
+    "streets-cd/pbad14": {
+      "name": "Badminton Close, garage pair and white boarding",
+      "targets": [
+        "w190432053",
+        "w163129708"
+      ],
+      "context": [
+        "w4076120",
+        "w163129687",
+        "w190432051"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "The hedged side of the lawn faces No. 13. The neighbouring garages have differently coloured doors and paired wheel strips. No capture date. Source credit Rightmove, 14 Badminton Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-403.9074,-2183.3592],
+        "view": [-413.80138640469903,-2188.166385561597],
+        "heading": 295.9137,
+        "pitch": 0.04144,
+        "vfov": 41.0457,
+        "zoom": 2.04981678181869,
+        "viewSize": [1152,764],
+        "eyeHeight": 1.6347067762127985,
+        "eyeY": 10.4804
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "66d639e959f4b4eca6750fad4d21360e87ce497f2b410418c16228c686bb2b99",
+          "elevation": 8.845693223787201,
+          "absoluteEye": 10.4804
+        },
+        {
+          "version": "after",
+          "sha256": "d8d25c4dc35cc7ad607cac573f42741858e349ebaf583d457f37026c227816de",
+          "elevation": 8.845693223787201,
+          "absoluteEye": 10.4804
+        }
+      ]
+    }
+  }
+}

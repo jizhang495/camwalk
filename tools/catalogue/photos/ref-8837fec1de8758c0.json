@@ -1,0 +1,54 @@
+{
+  "id": "ref-8837fec1de8758c0",
+  "url": "https://www.rightmove.co.uk/house-prices/details/c8bce67a-d333-4eb7-bddb-58204f3ce302",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/10dd75b6f/142760288/10dd75b6f9caa25e9d34f923d5b18fbc_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "46a683e2a160ba00bf4c89cb724d71fb35d45d10423628fe36138be5171c428e",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-ce/rayson-15a": {
+      "name": "Rayson Way · 15a and Rawlyn Road",
+      "targets": [
+        "w169573081",
+        "w3752183"
+      ],
+      "context": [
+        "w51946810",
+        "w169584673"
+      ],
+      "cameraBlock": "B445",
+      "fit": "estimated",
+      "note": "The December 2023 advert gives the south-side corner looking southeast from the west of the junction. The near gable, shared chimney and return of Rawlyn Road place the longer lens. Estimated lens height 1.63 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2971.09408,-647.12088],
+        "view": [2980.027586925626,-640.7027452234637],
+        "heading": 125.69475,
+        "pitch": 0.0951,
+        "rollDeg": -0.26151,
+        "vfov": 28.25968,
+        "zoom": 3.0481370998625414,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.6305487443208708,
+        "eyeY": 6.07763
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c32b536ec5ebe08bbf1b35f542944223575847a1b5904bd35a7d4edecad117d4",
+          "elevation": 4.447081255679129,
+          "absoluteEye": 6.07763
+        },
+        {
+          "version": "after",
+          "sha256": "886681d3d24f1154a05ed09fc17a18bffb3bfff427f5dc41b78811bffdf489dd",
+          "elevation": 4.447081255679129,
+          "absoluteEye": 6.07763
+        }
+      ]
+    }
+  }
+}

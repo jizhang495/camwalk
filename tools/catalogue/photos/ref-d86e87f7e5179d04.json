@@ -1,0 +1,54 @@
+{
+  "id": "ref-d86e87f7e5179d04",
+  "url": "https://www.rightmove.co.uk/house-prices/details/17205ba4-7e7d-46dc-b275-40b43afe2d97",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/24d2209c6/12854705/24d2209c613558a01bead869ad0702cd_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7c2420cd3b6064024e046bd313a52df2c932cd24261c04c2480e3b501b1d74b5",
+  "width": 310,
+  "height": 233,
+  "views": {
+    "streets-cd/pbad13": {
+      "name": "Badminton Close, porch under the two-storey side return",
+      "targets": [
+        "w163129708",
+        "w190432053"
+      ],
+      "context": [
+        "w4076120",
+        "w190432054",
+        "w163129721"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "A low resolution archive view. The broad white panel, two roofs, open parking bay and its neighbour’s green garage door give the most useful controls. Source credit Rightmove, 13 Badminton Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-405.2877,-2205.7299],
+        "view": [-415.3813761255406,-2201.357520525081],
+        "heading": 246.5787,
+        "pitch": 0.10518,
+        "vfov": 35.1961,
+        "zoom": 2.419206818996282,
+        "viewSize": [1152,866],
+        "eyeHeight": 1.4963153349995597,
+        "eyeY": 10.3227
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "10d437d17a6f09de8a14a0e4f6fef73adb030e9bfa347335c0d7ce51cb1873df",
+          "elevation": 8.82638466500044,
+          "absoluteEye": 10.3227
+        },
+        {
+          "version": "after",
+          "sha256": "45ee160cc2535177de0cb34c76d2bd94852f0e5cfff47f2fea4ad669b49b6afb",
+          "elevation": 8.82638466500044,
+          "absoluteEye": 10.3227
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "id": "ref-bc56f55be8ffd88b",
+  "url": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/0e37ad266834be488fba9a5fa0dc49c5-300-brochure-070525-rhe.pdf#page=1",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0a3087d63cf7fa2ff4461481ff5995c85792ab0fcd66d3a48143deb0ee45141e",
+  "width": 1368,
+  "height": 622,
+  "views": {
+    "streets-ce/cy-300-front": {
+      "name": "300 Cambridge Science Park, entrance court",
+      "targets": [
+        "w33831192"
+      ],
+      "context": [
+        "w32491185",
+        "w53011168"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Bidwells 2025 letting brochure p. 1. This crop omits the overlaid brochure title. The gabled entrance, stepped left jamb and first brick corner set the fit. Photograph date, lens correction and camera elevation are estimates.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1667.803,-3127.096],
+        "view": [1668.9846560526705,-3138.0323471494457],
+        "heading": 6.1668,
+        "pitch": 0.151754,
+        "rollDeg": 0.8398,
+        "vfov": 30.51838,
+        "zoom": 2.812744920232033,
+        "viewSize": [1368,622],
+        "eyeHeight": 1.9543160135865216,
+        "eyeY": 7.6662
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "db7c88d03895015a0a67e5a15793329a98dfbe4a304134322b585cd37f921834",
+          "elevation": 5.711883986413478,
+          "absoluteEye": 7.6662
+        },
+        {
+          "version": "after",
+          "sha256": "373bd5b2730dc55734ed66542aeaa56a294bae888275d699a00f80dbeb7f464b",
+          "elevation": 5.711883986413478,
+          "absoluteEye": 7.6662
+        }
+      ]
+    },
+    "streets-ce/cy-300-front-4x": {
+      "name": "300 Cambridge Science Park, bracket and spandrel detail",
+      "targets": [
+        "w33831192"
+      ],
+      "role": "support",
+      "context": [
+        "w32491185",
+        "w53011168"
+      ],
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "Bidwells 2025 letting brochure p. 1. This crop omits the overlaid brochure title. The gabled entrance, stepped left jamb and first brick corner set the fit. Photograph date, lens correction and camera elevation are estimates.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1667.803,-3127.096],
+        "view": [1668.9846560526705,-3138.0323471494457],
+        "heading": 6.1668,
+        "pitch": 0.151754,
+        "rollDeg": 0.8398,
+        "vfov": 7.8031644644031015,
+        "zoom": 11.250979680928133,
+        "viewSize": [1368,622],
+        "eyeHeight": 1.9543160135865216,
+        "eyeY": 7.6662
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "df40148879fa0a49661a74d92199a0beb495109309b860a0a1b9fdf81fa67868",
+          "elevation": 5.711883986413478,
+          "absoluteEye": 7.6662
+        },
+        {
+          "version": "after",
+          "sha256": "ca2f9c96d1e4761744b4d8caf156bce8f17e2152dbf8f13e6848c7e1ddb2b574",
+          "elevation": 5.711883986413478,
+          "absoluteEye": 7.6662
+        }
+      ]
+    }
+  }
+}

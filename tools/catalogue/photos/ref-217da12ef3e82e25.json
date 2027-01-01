@@ -1,0 +1,46 @@
+{
+  "id": "ref-217da12ef3e82e25",
+  "url": "https://media.onthemarket.com/properties/7234890/1032357467/document-0.pdf#page=4",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ee850dcf135ca52191084f8e2b433ecf85acaecf65127c301622ce3f342ac1c6",
+  "width": 1084,
+  "height": 742,
+  "views": {
+    "streets-cd/ctnjubileerear": {
+      "name": "Jubilee House from the back garden",
+      "targets": [
+        "w179316412"
+      ],
+      "cameraBlock": "B786",
+      "fit": "estimated",
+      "note": "Lower left of page 4 of the July 2019 particulars, exposure undated. The mono-pitch, landing window, stack and rear patio doors constrain this angle from about 3 m above the back garden. Ground levels and tree cover are estimated. This is a private garden view. Source credit Redmayne Arnold & Harris, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1650.35435,2367.67848],
+        "view": [-1655.993187349943,2377.1232411584883],
+        "heading": 210.83861,
+        "pitch": 0.004229,
+        "rollDeg": 0.36757,
+        "vfov": 71.9797,
+        "zoom": 1.0565285365530221,
+        "viewSize": [1084,742],
+        "eyeHeight": 2.9984845645266684,
+        "eyeY": 12.30918
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "806877fedd6e394b1e4746852334cf02cfa0ce820cc74402e2435e1659594659",
+          "elevation": 9.310695435473331,
+          "absoluteEye": 12.30918
+        },
+        {
+          "version": "after",
+          "sha256": "50456c8ee0caa55474d2b407951572b6182ab31df24e4da8b9a2382b9cbe8875",
+          "elevation": 9.310695435473331,
+          "absoluteEye": 12.30918
+        }
+      ]
+    }
+  }
+}

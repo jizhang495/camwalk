@@ -1,0 +1,93 @@
+{
+  "id": "geograph-4264014",
+  "url": "https://www.geograph.org.uk/photo/4264014",
+  "photographer": "N Chadwick",
+  "date": "2014-10-05",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "f661618e832a7f4a7d92c2e9ea1d94008787ed8fd7149a65e897bd7792cac68b",
+  "download": "https://s0.geograph.org.uk/geophotos/04/26/40/4264014_7340e667.jpg",
+  "width": 640,
+  "height": 430,
+  "views": {
+    "streets-cc/ctnterracenorth": {
+      "name": "The front gardens on Broadway",
+      "targets": [
+        "w179316407"
+      ],
+      "context": [
+        "w4159702"
+      ],
+      "cameraBlock": "B786",
+      "fit": "estimated",
+      "note": "Looking north from the pavement. The first sill, door, downpipe and six upper lights locate the camera at about 1.25 m above the path. The first fully visible bay appears to be No. 65. Planting, the spacing of entrances and camera roll are estimated.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1593.51115,2287.27546],
+        "view": [-1595.5971625235466,2276.47506409283],
+        "heading": 349.06837,
+        "pitch": 0.07434,
+        "rollDeg": 2.84583,
+        "vfov": 47.71202,
+        "zoom": 1.7351672021580202,
+        "viewSize": [1280,860],
+        "eyeHeight": 1.1802506200124796,
+        "eyeY": 9.19698
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d8687fe982b5cb7e066ed318b72ae8d6ffe016578a3a5c5b3acf8ac5d3322feb",
+          "elevation": 8.01672937998752,
+          "absoluteEye": 9.19698
+        },
+        {
+          "version": "after",
+          "sha256": "a76934c07b5db094539301f6cc615b39139af085915c7ff99504b0d246b6e4e2",
+          "elevation": 8.01672937998752,
+          "absoluteEye": 9.19698
+        }
+      ]
+    },
+    "streets-cc/ctnterraceflowers": {
+      "name": "Window boxes on Broadway",
+      "targets": [
+        "w179316407"
+      ],
+      "role": "support",
+      "context": [
+        "w4159702"
+      ],
+      "cameraBlock": "B786",
+      "status": "Zoom control",
+      "note": "A 4× detail control from the north-facing view, framed on the flower box, brick reveal, painted lintel and the edge of the entrance.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1593.51115,2287.27546],
+        "view": [-1598.1297164593973,2277.2920315377864],
+        "heading": 335.17364,
+        "pitch": -0.051108,
+        "rollDeg": 2.84583,
+        "vfov": 12.61745,
+        "zoom": 6.940670551518212,
+        "viewSize": [1280,860],
+        "eyeHeight": 1.1802506200124796,
+        "eyeY": 9.19698
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c1bbf2b641574f06ae3e7f94905bb7673709834d8f1e580179ec6813025e9fa9",
+          "elevation": 8.01672937998752,
+          "absoluteEye": 9.19698
+        },
+        {
+          "version": "after",
+          "sha256": "de1d1369ecc3fbc4511d46c5702ff17e5e97ca7fe212e013678f7cd287e92313",
+          "elevation": 8.01672937998752,
+          "absoluteEye": 9.19698
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "ref-602b2ba2007513d5",
+  "url": "https://www.rightmove.co.uk/house-prices/details/c3353461-71c4-4b41-a9f1-858cddce5c77",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/db0e774d4/134509445/db0e774d4c3e668ac989d7593b44db72.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7a5de666a9a9569a8dc0c1ac155390c43d04c3db329f6e3126472ecc52c56f90",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-cd/orce14": {
+      "name": "Cranesbill Close · solar roof and paired carports",
+      "targets": [
+        "w868696695",
+        "w552133315",
+        "w552133316"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. Fit to the shared pier, projecting render, cedar panel and verge. The return to No. 12 is cropped. An occupied carport masks the rear gate. Source credit 14 Cranesbill Close, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-157.343183,-3169.473603],
+        "view": [-166.05812647538752,-3176.1855148156305],
+        "heading": 307.602071,
+        "pitch": 0.121362,
+        "vfov": 35.044729,
+        "zoom": 2.430342053465959,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.5280001856115462,
+        "eyeY": 8.769697
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ccc9afeb873844b254c51b71842514524017eed1b02f81be2af32a5b5c4c68eb",
+          "elevation": 7.241696814388455,
+          "absoluteEye": 8.769697
+        },
+        {
+          "version": "after",
+          "sha256": "486dedc078d8a7bb7851442b641d2f0c568565b5a0c9ebe791a986c8d2d10185",
+          "elevation": 7.241696814388455,
+          "absoluteEye": 8.769697
+        }
+      ]
+    }
+  }
+}

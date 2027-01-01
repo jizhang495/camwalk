@@ -1,0 +1,56 @@
+{
+  "id": "ref-b2f2dcdb1d15044b",
+  "url": "https://www.rightmove.co.uk/house-prices/details/2d83abf4-44ff-46b4-b4aa-63f444ff9ba0",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/9a8625ba4/172594724/9a8625ba449bd1f86167a35c16319c75_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "fb8e53f23743d82c504aa3eb58e3b762a760cbe8157c13b71f9af9e128e338f9",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-ce/pbel15": {
+      "name": "Belmore Close, stepped terraces on the green",
+      "targets": [
+        "w430114037",
+        "w430114035",
+        "w163129715"
+      ],
+      "context": [
+        "w4076109",
+        "w430114032",
+        "w430114040",
+        "w28621564"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "Undated public preview also associated with the May 2026 listing 172594724. The next terrace has horizontal white boarding. Path width, planting and parked bicycle may have changed. Source credit Rightmove, 15 Belmore Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-412.7933,-2056.3423],
+        "view": [-402.18736393627506,-2059.2601965389777],
+        "heading": 74.6174,
+        "pitch": 0.07957,
+        "vfov": 37.3139,
+        "zoom": 2.2725911956673457,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.6124336892664388,
+        "eyeY": 11.3921
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f73d7d8dcea7c2a04400c6a2628056b65c22f97dd55c263348b1004681c46386",
+          "elevation": 9.77966631073356,
+          "absoluteEye": 11.3921
+        },
+        {
+          "version": "after",
+          "sha256": "88f439791a5222fd016bc22c32c16a4623351b7d343590de1ccca207cb7abbe5",
+          "elevation": 9.77966631073356,
+          "absoluteEye": 11.3921
+        }
+      ]
+    }
+  }
+}

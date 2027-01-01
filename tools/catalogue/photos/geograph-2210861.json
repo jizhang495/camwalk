@@ -1,0 +1,53 @@
+{
+  "id": "geograph-2210861",
+  "url": "https://commons.wikimedia.org/wiki/File:Newnham_Terrace_-_geograph.org.uk_-_2210861.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/2210861"
+  ],
+  "photographer": "Alan Murray-Rust",
+  "date": "2010-12-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "78b74abaecba696a613fa3615fbf9369acef528179c35c4c4a485d42d7d33b7c",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Newnham_Terrace_-_geograph.org.uk_-_2210861.jpg",
+  "width": 1224,
+  "height": 854,
+  "views": {
+    "streets-ce/newnham-terrace-course": {
+      "name": "Newnham Terrace · alignment along the street",
+      "targets": [
+        "w138164882"
+      ],
+      "cameraBlock": "B615",
+      "fit": "estimated",
+      "note": "Use the upper cornices, the chimneys and the paired sashes for the full four houses. The planting and paintwork have changed since then.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-302.2,406.2074],
+        "view": [-291.87183668334086,409.99277217515225],
+        "heading": 110.128376,
+        "pitch": 0.178182,
+        "rollDeg": -1.476073,
+        "vfov": 41.226954,
+        "zoom": 2.039983282784622,
+        "viewSize": [1152,804],
+        "eyeHeight": 1.64481038146549,
+        "eyeY": 3.49
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3c5b560a42b8a54c77d73d60c191dc4d95bf2034fc42e5efb963f2dd6acfb8ff",
+          "elevation": 1.8451896185345102,
+          "absoluteEye": 3.49
+        },
+        {
+          "version": "after",
+          "sha256": "b8ce76fa7ee4e0bbdf7836391cad728c322217e36adcb171a41622097c23bb5f",
+          "elevation": 1.8451896185345102,
+          "absoluteEye": 3.49
+        }
+      ]
+    }
+  }
+}

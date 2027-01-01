@@ -6,7 +6,7 @@
     "type": "Feature",
     "id": "B415",
     "properties": {
-      "photoViews": ["ref-4e160d35d5c0787a#streets-bj/chartwell","ref-4e160d35d5c0787a#streets-bj/chartwell-4x"],
+      "photoViews": ["ref-4e160d35d5c0787a#streets-bj/chartwell","ref-4e160d35d5c0787a#streets-bj/chartwell-4x","ref-c49487918a29472e#streets-cb/rawlyn-43"],
       "name": "Rawlyn Close · Newmarket Road",
       "category": "residential",
       "buildings": {
@@ -51,7 +51,7 @@
     "type": "Feature",
     "id": "B423",
     "properties": {
-      "photoViews": ["commons-163870854#streets-bq-current/whitehill-junction","ref-19a9a05d72d326c1#streets-bv/holyoake-steps","ref-1a7b3f1f76527b81#streets-bp-current/whitehill-35a","ref-1ae19cc92e2d7b7d#streets-bu/stanesfield-11","ref-27f15a52538be156#streets-bs-current/whitehill-end","ref-29b82f3a67e2d5a6#streets-bp-current/whitehill-33","ref-2da76a98aca3acc0#streets-bu/stanesfield-47","ref-2eccccc6db2615b5#streets-bl/rawlyn","ref-2eccccc6db2615b5#streets-bl/rawlyn-4x","ref-46c6d883c00f7922#streets-bu/elfleda-35","ref-47dfe9b5d6e2d8a7#streets-bu/stanesfield-37","ref-540f74ccf4df35b1#streets-bp-current/whitehill-21a","ref-56342c090344e9b3#streets-bu/elfleda-44","ref-8f267f0cf6f6da20#streets-bp-current/whitehill-5","ref-ba3d1b18bc771155#streets-bu/stanesfield-29","ref-c688fd2575e7c715#streets-bu/elfleda-54","ref-c80c7dd8ba335d98#streets-bu/stanesfield-21","ref-cd2e2ce079bd20a0#streets-bu/elfleda-57","ref-d11d40e60c6ef928#streets-bl/kensington","ref-d11d40e60c6ef928#streets-bl/kensington-4x","ref-d4595977f0e34c88#streets-bv/holyoake-corner","ref-ddf97305613186b7#streets-bu/elfleda-61","ref-e63c2c05f1c0e928#streets-bu/stanesfield-39"],
+      "photoViews": ["commons-127917022#streets-ce/norton-grove","commons-163870854#streets-bq-current/whitehill-junction","ref-1403d701bf27996b#streets-cb/rawlyn-32","ref-19a9a05d72d326c1#streets-bv/holyoake-steps","ref-1a7b3f1f76527b81#streets-bp-current/whitehill-35a","ref-1ae19cc92e2d7b7d#streets-bu/stanesfield-11","ref-27f15a52538be156#streets-bs-current/whitehill-end","ref-29b82f3a67e2d5a6#streets-bp-current/whitehill-33","ref-2da76a98aca3acc0#streets-bu/stanesfield-47","ref-2eccccc6db2615b5#streets-bl/rawlyn","ref-2eccccc6db2615b5#streets-bl/rawlyn-4x","ref-46c6d883c00f7922#streets-bu/elfleda-35","ref-47dfe9b5d6e2d8a7#streets-bu/stanesfield-37","ref-540f74ccf4df35b1#streets-bp-current/whitehill-21a","ref-56342c090344e9b3#streets-bu/elfleda-44","ref-6bc8d9c9e2f32930#streets-ce/norton-21","ref-8f267f0cf6f6da20#streets-bp-current/whitehill-5","ref-93aafb7e40e86d2e#streets-cb/rawlyn-35","ref-b1f7400c8072ebbf#streets-cb/rawlyn-41","ref-ba3d1b18bc771155#streets-bu/stanesfield-29","ref-c49487918a29472e#streets-cb/rawlyn-43","ref-c688fd2575e7c715#streets-bu/elfleda-54","ref-c80c7dd8ba335d98#streets-bu/stanesfield-21","ref-cd2e2ce079bd20a0#streets-bu/elfleda-57","ref-d11d40e60c6ef928#streets-bl/kensington","ref-d11d40e60c6ef928#streets-bl/kensington-4x","ref-d4595977f0e34c88#streets-bv/holyoake-corner","ref-ddf97305613186b7#streets-bu/elfleda-61","ref-e63c2c05f1c0e928#streets-bu/stanesfield-39","ref-eb4e002a5d934270#streets-cb/rawlyn-27","ref-f64e08c3a2d7a2a4#streets-ce/norton-3"],
       "name": "Rawlyn Road",
       "category": "residential",
       "description": "Pairs of houses are common around Rawlyn Road. Median house footprints range from 53 to 55 m² across the original blocks.",
@@ -571,6 +571,7 @@
     "type": "Feature",
     "id": "B437",
     "properties": {
+      "photoViews": ["commons-127917022#streets-ce/norton-grove","commons-143455457#streets-ce/rayson-island","commons-150718493#streets-ce/rayson-pipe","ref-2cbb4a5c4706fc0d#streets-ce/norton-4","ref-3795b6c9a67b3c65#streets-cb/rawlyn-26","ref-978cc7b5be5e3555#streets-ce/rayson-8a","ref-bccf62521c85ed88#streets-ce/rayson-16a","ref-bd37756888c405d8#streets-cb/rawlyn-24a"],
       "name": "Rayson Way · Norton Close",
       "category": "residential",
       "buildings": {
@@ -690,7 +691,7 @@
     "type": "Feature",
     "id": "B445",
     "properties": {
-      "photoViews": ["ref-132acbdbe2ef0253#streets-bz/thorleye-39","ref-13f8ece2d8e5778d#streets-bz/whitehill-close-12a","ref-1d936e6368a886c0#streets-bz/thorleye-12","ref-224e34241f781eb2#streets-bp-current/whitehill-45","ref-23306ba75ac5114e#streets-bz/thorleye-25","ref-2b675cc4490f84d1#streets-bz/thorleye-24","ref-3a38f473546d266f#streets-bu/stanesfield-44","ref-3f2845c6180361c7#streets-bv/barnwell-scout","ref-415d15f6ef461086#streets-bz/gerard-close-7","ref-47dfe9b5d6e2d8a7#streets-bu/stanesfield-37","ref-4ca5c3e4462dc9ac#streets-bz/thorleye-40","ref-5ca0b840907beb35#streets-bz/thorleye-30","ref-5f66ca5781c261dd#streets-bz/gerard-road-14","ref-6588f4f79c5b0f55#streets-bu/stanesfield-8","ref-6c33661d65f6568c#streets-bz/gerard-close-3","ref-6d518a1ed36d9fad#streets-bz/whitehill-close-10a","ref-73020cb217220814#streets-bz/thorleye-35","ref-73de0b544c03e16a#streets-bz/whitehill-close-6a","ref-80a71de2c26bfbc6#streets-bz/thorleye-36","ref-8a56b0df90f7b5d3#streets-bz/whitehill-close-12","ref-8ab32a4be6e4863b#streets-bz/gerard-road-1","ref-9b28ed8ece21bf7b#streets-bz/thorleye-3","ref-ad5dc20d5cc2a68d#streets-bz/thorleye-15","ref-b1dc91fb3e86d022#streets-bz/thorleye-6","ref-b74b64a2c62431f9#streets-bz/whitehill-close-4","ref-b8c93e842feaa6ee#streets-bu/stanesfield-34","ref-d1690d4dcb778f0a#streets-bu/stanesfield-28","ref-e4fc5c2c478ac74d#streets-bp-current/whitehill-54","ref-ea449557c878889a#streets-bz/gerard-road-8","ref-ec512012a495ae40#streets-bv/barnwell-veranda","ref-f9b830d21e87caec#streets-bu/stanesfield-18"],
+      "photoViews": ["commons-143455457#streets-ce/rayson-island","commons-150717539#streets-cd/galfrid-school","ref-0976979d5d1dcbf0#streets-cb/rawlyn-11a","ref-132acbdbe2ef0253#streets-bz/thorleye-39","ref-13f8ece2d8e5778d#streets-bz/whitehill-close-12a","ref-1d936e6368a886c0#streets-bz/thorleye-12","ref-224e34241f781eb2#streets-bp-current/whitehill-45","ref-23306ba75ac5114e#streets-bz/thorleye-25","ref-2b675cc4490f84d1#streets-bz/thorleye-24","ref-3a38f473546d266f#streets-bu/stanesfield-44","ref-3f2845c6180361c7#streets-bv/barnwell-scout","ref-415d15f6ef461086#streets-bz/gerard-close-7","ref-47dfe9b5d6e2d8a7#streets-bu/stanesfield-37","ref-4ca5c3e4462dc9ac#streets-bz/thorleye-40","ref-5ca0b840907beb35#streets-bz/thorleye-30","ref-5f66ca5781c261dd#streets-bz/gerard-road-14","ref-6588f4f79c5b0f55#streets-bu/stanesfield-8","ref-6c33661d65f6568c#streets-bz/gerard-close-3","ref-6d518a1ed36d9fad#streets-bz/whitehill-close-10a","ref-73020cb217220814#streets-bz/thorleye-35","ref-73de0b544c03e16a#streets-bz/whitehill-close-6a","ref-80a71de2c26bfbc6#streets-bz/thorleye-36","ref-86de8e44434d3f96#streets-cb/galfrid-4","ref-8837fec1de8758c0#streets-ce/rayson-15a","ref-8a56b0df90f7b5d3#streets-bz/whitehill-close-12","ref-8ab32a4be6e4863b#streets-bz/gerard-road-1","ref-9b28ed8ece21bf7b#streets-bz/thorleye-3","ref-aab8f61fd5b3d972#streets-cb/galfrid-16","ref-ad5dc20d5cc2a68d#streets-bz/thorleye-15","ref-b1dc91fb3e86d022#streets-bz/thorleye-6","ref-b74b64a2c62431f9#streets-bz/whitehill-close-4","ref-b8c93e842feaa6ee#streets-bu/stanesfield-34","ref-bd37756888c405d8#streets-cb/rawlyn-24a","ref-d1690d4dcb778f0a#streets-bu/stanesfield-28","ref-e4fc5c2c478ac74d#streets-bp-current/whitehill-54","ref-ea449557c878889a#streets-bz/gerard-road-8","ref-ec512012a495ae40#streets-bv/barnwell-veranda","ref-f9b830d21e87caec#streets-bu/stanesfield-18"],
       "name": "Thorleye Road & Gerard Road",
       "category": "residential",
       "description": "Pairs of houses and terraced rows are common around Thorleye Road. Median house footprints range from 54 to 56 m² across the original blocks.",
@@ -972,6 +973,7 @@
     "type": "Feature",
     "id": "B451",
     "properties": {
+      "photoViews": ["commons-150718493#streets-ce/rayson-pipe","ref-8837fec1de8758c0#streets-ce/rayson-15a","ref-b4b2117b47758bfe#streets-ce/rayson-garden"],
       "name": "Rayson Way · Rawlyn Road",
       "category": "residential",
       "buildings": {
@@ -1044,6 +1046,7 @@
     "type": "Feature",
     "id": "B467",
     "properties": {
+      "photoViews": ["commons-150717539#streets-cd/galfrid-school"],
       "name": "Galfrid Road and Galfrid Close",
       "category": "residential",
       "description": "Houses on Galfrid Road and Galfrid Close occupy the frontage next to the school site.",

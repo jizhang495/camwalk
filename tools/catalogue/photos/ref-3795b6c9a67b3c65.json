@@ -1,0 +1,54 @@
+{
+  "id": "ref-3795b6c9a67b3c65",
+  "url": "https://www.rightmove.co.uk/house-prices/details/8b1e0fa9-8682-491b-9a90-3d70dd1adfb1",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/6e71add84/114654446/6e71add840bc3922aebbd412ad736b34_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "74d8ac3b41b957adc0a808d69bb1a67fc2d2f7cbf9e9808ccd80b6c8675362f3",
+  "width": 656,
+  "height": 436,
+  "views": {
+    "streets-cb/rawlyn-26": {
+      "name": "Rawlyn Road · Picket fence and glazed side panel",
+      "targets": [
+        "w430080234",
+        "w169584647",
+        "w52015559"
+      ],
+      "context": [
+        "w718122889"
+      ],
+      "cameraBlock": "B437",
+      "fit": "estimated",
+      "note": "The October 2021 listing identifies 26. The low garage, head of the roof, narrow upper openings and right side light distinguish the white door. The foreground hedge partly hides the neighbouring lower windows. Exposure date unknown. Estimated lens height 1.80 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2975.248379455358,-701.2309064635061],
+        "view": [2986.1916168449607,-702.3469510122629],
+        "heading": 84.17683093016501,
+        "pitch": 0.1373027211865102,
+        "rollDeg": 0.37865869428032034,
+        "vfov": 68.65788182396477,
+        "zoom": 1.1236396894513,
+        "viewSize": [1200,798],
+        "eyeHeight": 1.7296887894722213,
+        "eyeY": 6.158258820608538
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e1e5532182c0242cf84283286348160156a503ccd8bde65063c5c493a3cf58ed",
+          "elevation": 4.428570031136316,
+          "absoluteEye": 6.158258820608538
+        },
+        {
+          "version": "after",
+          "sha256": "ac350cb958636dd5dd6f5d1bed81cb8ced817f3cda6070393a6ddc1c01d5fd08",
+          "elevation": 4.428570031136316,
+          "absoluteEye": 6.158258820608538
+        }
+      ]
+    }
+  }
+}

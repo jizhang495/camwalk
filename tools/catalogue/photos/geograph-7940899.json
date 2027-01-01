@@ -1,0 +1,97 @@
+{
+  "id": "geograph-7940899",
+  "url": "https://commons.wikimedia.org/wiki/File:Newnham,_across_the_millpond_-_geograph.org.uk_-_7940899.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7940899"
+  ],
+  "photographer": "John Sutton",
+  "date": "2024-12-15",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "cf76284867d883b25ae0cadccf3ee45f1cd175d97e9eb1f8ef862ed71f2b7415",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Newnham%2C_across_the_millpond_-_geograph.org.uk_-_7940899.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-cd/newnham-granta-moorings": {
+      "name": "The Granta from across Newnham Mill Pond",
+      "targets": [
+        "w143469264"
+      ],
+      "context": [
+        "r1943297",
+        "w3998380"
+      ],
+      "cameraBlock": "B620",
+      "fit": "estimated",
+      "note": "Check the five bays, lower hatches and pontoon against the terrace wall. This winter view shows the structure behind the leaves. The game keeps summer planting, and the number and positions of boats can vary.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-237.8,528.22],
+        "view": [-237.95670709681443,517.2211162891043],
+        "heading": 359.183731,
+        "pitch": 0.081005,
+        "rollDeg": 1.05,
+        "vfov": 61.111991,
+        "zoom": 1.2997563412376356,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.7581586123704662,
+        "eyeY": 2.712
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c09854a210c56a0158344ee4282a620e8d8683d0f1153b45262a755638e0d884",
+          "elevation": 0.953841387629534,
+          "absoluteEye": 2.712
+        },
+        {
+          "version": "after",
+          "sha256": "3c1ccdd379401a8dce37c7b968d43ddf939ac56d439818aae83985bb53a800f6",
+          "elevation": 0.953841387629534,
+          "absoluteEye": 2.712
+        }
+      ]
+    },
+    "streets-cd/newnham-granta-moorings-4x": {
+      "name": "The Granta from across Newnham Mill Pond · 4×",
+      "targets": [
+        "w143469264"
+      ],
+      "role": "support",
+      "context": [
+        "r1943297"
+      ],
+      "cameraBlock": "B620",
+      "status": "Zoom control",
+      "note": "Check the five bays, lower hatches and pontoon against the terrace wall. This winter view shows the structure behind the leaves. The game keeps summer planting, and the number and positions of boats can vary.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-237.8,528.22],
+        "view": [-237.95670709681443,517.2211162891043],
+        "heading": 359.183731,
+        "pitch": 0.081005,
+        "rollDeg": 1.05,
+        "vfov": 16.791409,
+        "zoom": 5.199025263258664,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.7581586123704662,
+        "eyeY": 2.712
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "aeea1fd918bb493be9f391f06634375a6699c5738064250f0ea92eb795146c6c",
+          "elevation": 0.953841387629534,
+          "absoluteEye": 2.712
+        },
+        {
+          "version": "after",
+          "sha256": "1d19309dd6ccb13bc101b2332f7e1b81e06a48ab449730f306ab7e59e78ac6ea",
+          "elevation": 0.953841387629534,
+          "absoluteEye": 2.712
+        }
+      ]
+    }
+  }
+}

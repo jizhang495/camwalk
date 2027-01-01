@@ -28,5 +28,9 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-6ebc81779e409989#streets-ce/highfieldgarden",
+    "ref-c7e629fd54e32ee2#streets-ce/highfieldnine"
+  ]
 }

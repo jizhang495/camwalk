@@ -1,0 +1,93 @@
+{
+  "id": "ref-f0cdff7d99d6bc92",
+  "url": "https://drmmstudio.com/project/turing-locke-hotel/",
+  "photographer": "Sarah Blee",
+  "date": "2022-07-11",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "cc0291f4f4a898c39f6576eccecc45364b00134e84a4217b92272bea59d1e9e4",
+  "width": 540,
+  "height": 360,
+  "views": {
+    "streets-cd/plk-join": {
+      "name": "The change in brickwork on Eddington Avenue",
+      "targets": [
+        "w914709258",
+        "w1064072659"
+      ],
+      "context": [
+        "w501373743"
+      ],
+      "cameraBlock": "B270-C1",
+      "fit": "estimated",
+      "note": "Link only. EXIF dates the photograph to 11 July 2022. Compare the transition from the splayed stone openings to the red piers and the common parapet. This nearly frontal view has corrected verticals. The game keeps an estimated standing eye line opposite the buildings, about 6 px RMS at source width. The precise distance is uncertain. Source credit Sarah Blee for dRMM Architects, Locke Turing and Hyatt Centric, Eddington.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2002,-1736.475623],
+        "view": [-2012.9995988621718,-1736.5695637861777],
+        "heading": 270.489316,
+        "pitch": 0.1575599,
+        "rollDeg": 0,
+        "vfov": 47.669784,
+        "zoom": 1.7368976781340344,
+        "viewSize": [1296,864],
+        "eyeHeight": 1.3755257201684685,
+        "eyeY": 19.18
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5d11ec565ea196f29cb8bba70aeac9a45e8f8981f1676a34102f54c74d75e220",
+          "elevation": 17.80447427983153,
+          "absoluteEye": 19.18
+        },
+        {
+          "version": "after",
+          "sha256": "3420f832b47ba9ead4f69a2bfe582d0f7c3547f52fac8428ef8d20bcb058f82e",
+          "elevation": 17.80447427983153,
+          "absoluteEye": 19.18
+        }
+      ]
+    },
+    "streets-cd/plk-join-4x": {
+      "name": "The change in brickwork on Eddington Avenue, 4×",
+      "targets": [
+        "w914709258",
+        "w1064072659"
+      ],
+      "role": "support",
+      "context": [
+        "w501373743"
+      ],
+      "cameraBlock": "B270-C1",
+      "status": "Zoom control",
+      "note": "Link only. Same-centre inspection at 4×. Check the gallery beneath the last staggered windows and the sill heights on each side of the join. Source credit Sarah Blee for dRMM Architects, Locke Turing and Hyatt Centric, Eddington.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2002,-1736.475623],
+        "view": [-2012.9995988621718,-1736.5695637861777],
+        "heading": 270.489316,
+        "pitch": 0.1575599,
+        "rollDeg": 0,
+        "vfov": 12.604984,
+        "zoom": 6.947590460840362,
+        "viewSize": [1296,864],
+        "eyeHeight": 1.3755257201684685,
+        "eyeY": 19.18
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3643e2b5c64ae1489270394047037c1c3b89947fcde969b8121ef7c6eb97a82f",
+          "elevation": 17.80447427983153,
+          "absoluteEye": 19.18
+        },
+        {
+          "version": "after",
+          "sha256": "1134a1cf9a5fe8fef1e20b44ac2adab20eb6af66bcfb6befbb8b68e4e18f7542",
+          "elevation": 17.80447427983153,
+          "absoluteEye": 19.18
+        }
+      ]
+    }
+  }
+}

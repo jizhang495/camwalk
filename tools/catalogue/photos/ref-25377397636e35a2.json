@@ -1,0 +1,56 @@
+{
+  "id": "ref-25377397636e35a2",
+  "url": "https://www.rightmove.co.uk/house-prices/details/99380637-a66e-4ecc-8e2c-ff51cafc0b98",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/f9e2b6d3e/38952168/f9e2b6d3e4153250e536e30239ee685f_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f9a550daa9d2808ca19f752f038840269aeb53a2024d0147e31a56343e6feff3",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-ce/pbel24": {
+      "name": "Belmore Close, return across the open lawn",
+      "targets": [
+        "w162923890",
+        "w430114069",
+        "w430114071",
+        "w430114074"
+      ],
+      "context": [
+        "w4076109",
+        "w906588788",
+        "w4076155"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "The end pier, service passage, paired chimneys and four fronts establish the orientation towards the green. Slight lens distortion and the height above the lawn are uncertain. Preserve the adjacent Warwick Road models. Source credit Rightmove, 24 Belmore Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-415.9204,-2043.7101],
+        "view": [-422.253466012674,-2034.7160867200946],
+        "heading": 215.151,
+        "pitch": -0.02384,
+        "vfov": 56.0597,
+        "zoom": 1.441320173377643,
+        "viewSize": [1152,769],
+        "eyeHeight": 2.4860861152589315,
+        "eyeY": 12.4268
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a1b206cc307d6f87bd9e7369deb3912210f5f39ff47a060a82535812b5d6312e",
+          "elevation": 9.940713884741069,
+          "absoluteEye": 12.4268
+        },
+        {
+          "version": "after",
+          "sha256": "acbab08aaddb9744627a9cdca422347be9cf7483d6bb9c433945dae7a6c7c38d",
+          "elevation": 9.940713884741069,
+          "absoluteEye": 12.4268
+        }
+      ]
+    }
+  }
+}

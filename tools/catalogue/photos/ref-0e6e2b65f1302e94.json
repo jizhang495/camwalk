@@ -1,0 +1,48 @@
+{
+  "id": "ref-0e6e2b65f1302e94",
+  "url": "https://www.rightmove.co.uk/house-prices/details/62ce3b84-9c2d-49a2-b62c-0cc1407e287d",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/b852339d5/94407372/b852339d51fc8853868cb7f5f4d006bd.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "dbea54418e2fcdbe2f79718e93f99038506036194c1f2f7f65bd22a134ea94d5",
+  "width": 1024,
+  "height": 685,
+  "views": {
+    "streets-cd/orc39": {
+      "name": "Cranesbill Close · entrance and parking bays",
+      "targets": [
+        "w552133305"
+      ],
+      "cameraBlock": "B046",
+      "fit": "estimated",
+      "note": "Link only. Wider fit using the two lower wings, landing lights and entrance hood. Bearing by the curved parking court is approximate. Parked vehicles and the sale boards seen in other photographs are transient. Source credit 39 Cranesbill Close, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-268.625033,-3214.257205],
+        "view": [-279.5427486459615,-3215.6001439688016],
+        "heading": 277.01247,
+        "pitch": 0.164825,
+        "vfov": 71.089827,
+        "zoom": 1.0739709999015368,
+        "viewSize": [1024,685],
+        "eyeHeight": 1.6789979075405004,
+        "eyeY": 9.174245
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f7f2b3f0f61054555a74a3661d36d2132a1f7c2dba10eda23024badeb7ba2a32",
+          "elevation": 7.4952470924595005,
+          "absoluteEye": 9.174245
+        },
+        {
+          "version": "after",
+          "sha256": "bb35ab63eacf18fdb65cef34b78ceb9cd50501a8e6ac1e8bbc73e143e1d94bab",
+          "elevation": 7.4952470924595005,
+          "absoluteEye": 9.174245
+        }
+      ]
+    }
+  }
+}

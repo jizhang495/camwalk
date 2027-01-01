@@ -1,0 +1,55 @@
+{
+  "id": "ref-bccf62521c85ed88",
+  "url": "https://www.rightmove.co.uk/house-prices/details/1e8634e6-a6e1-48a4-8f35-f9dd05dd881f",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/56951d1ad/79067171/56951d1ad0d3f1a217aadddeae252bb3_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "09b1fe381c816d98062bd345ac1b347dc3d52c60e0118ff78babdda021d6efb0",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-ce/rayson-16a": {
+      "name": "Rayson Way · 16a from the junction",
+      "targets": [
+        "w430080136",
+        "w169573076",
+        "w3752181"
+      ],
+      "context": [
+        "w52015559",
+        "w169584647"
+      ],
+      "cameraBlock": "B437",
+      "fit": "estimated",
+      "note": "The February 2019 advert shows the short windows and door on the side wall behind low timber palings. The paired gables of 16a and 24 Rawlyn Road establish the junction and lens. Estimated lens height 1.63 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2983.54892,-657.70334],
+        "view": [2989.5778076431484,-666.9040200719454],
+        "heading": 33.23544,
+        "pitch": 0.03293,
+        "rollDeg": 0.15735,
+        "vfov": 52.78963,
+        "zoom": 1.5461214937543524,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.627441111665366,
+        "eyeY": 6.14288
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d70802c485f950c26712f03788b3f7ec03ae26e85c1c7a150a4b95796b9a8a77",
+          "elevation": 4.515438888334634,
+          "absoluteEye": 6.14288
+        },
+        {
+          "version": "after",
+          "sha256": "05dc21147f0b3ef3d1e1ec662aaeba4488aab92a0f379da131752f571e1502ac",
+          "elevation": 4.515438888334634,
+          "absoluteEye": 6.14288
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "id": "ref-b7a7d8e469be6561",
+  "url": "https://media.onthemarket.com/properties/7234890/1032357467/document-0.pdf#page=1",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f070ec5fa1edbb77ba8a4bbb81949165bc62d81d2012de62be564b7524e50a18",
+  "width": 1838,
+  "height": 1301,
+  "views": {
+    "streets-cd/ctnjubilee": {
+      "name": "Jubilee House, 23 Broadway",
+      "targets": [
+        "w179316412"
+      ],
+      "cameraBlock": "B786",
+      "fit": "estimated",
+      "note": "Cover of the July 2019 particulars, exposure undated. The tall mono-pitch, pergola, front door and recessed bathroom windows constrain this elevated camera about 4.84 m above the private garden. Lens correction and exact heights are estimated. A high hedge hides the entrance from the lane. Later consent for changes to the garage and boundary does not establish whether those works went ahead. Source credit Redmayne Arnold & Harris, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1653.87287,2398.33149],
+        "view": [-1653.785795560338,2387.3318346398555],
+        "heading": 0.45355,
+        "pitch": -0.07624,
+        "rollDeg": 0.98807,
+        "vfov": 69.54292,
+        "zoom": 1.1052131681418207,
+        "viewSize": [1200,849],
+        "eyeHeight": 4.840867152627698,
+        "eyeY": 14.57778
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "90a863605c6e110b32a60d86ecf4bb15e71c6744e6bd129c4a196b4f50ddf70d",
+          "elevation": 9.736912847372302,
+          "absoluteEye": 14.57778
+        },
+        {
+          "version": "after",
+          "sha256": "e15659a159f0d30ac6956de0789e4841b984e7be70bf5bc9d21cb9b6adcec25d",
+          "elevation": 9.736912847372302,
+          "absoluteEye": 14.57778
+        }
+      ]
+    },
+    "streets-cd/ctnjubileewindow": {
+      "name": "The tall sitting room window at Jubilee House",
+      "targets": [
+        "w179316412"
+      ],
+      "role": "support",
+      "cameraBlock": "B786",
+      "status": "Zoom control",
+      "note": "A 4× detail control from the front garden, centred on the split upper light, tile hanging and room behind. Source credit Redmayne Arnold & Harris, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1653.87287,2398.33149],
+        "view": [-1657.698799205776,2388.018281686755],
+        "heading": 339.64647,
+        "pitch": -0.06992,
+        "rollDeg": 0.98807,
+        "vfov": 19.69345,
+        "zoom": 4.420851645875346,
+        "viewSize": [1200,849],
+        "eyeHeight": 4.840867152627698,
+        "eyeY": 14.57778
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f1a56b2759a30857c8651a4db99c77f93d1926c15fd407e925078d091d9e4702",
+          "elevation": 9.736912847372302,
+          "absoluteEye": 14.57778
+        },
+        {
+          "version": "after",
+          "sha256": "d6a8faaab0bc3f574ee768d5404b2d0f1baec91dce3b17f8504fa4ba5243edcd",
+          "elevation": 9.736912847372302,
+          "absoluteEye": 14.57778
+        }
+      ]
+    }
+  }
+}

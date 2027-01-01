@@ -1,0 +1,55 @@
+{
+  "id": "ref-86de8e44434d3f96",
+  "url": "https://www.rightmove.co.uk/house-prices/details/053d6015-59bb-43cd-bd7d-8de5d6795e43",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/f1df5e1bc/168517553/f1df5e1bcfc64a2d97cab4f3d2d85dea_max_656x437.jpeg"
+  ],
+  "date": "2023-06-15",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3c289ca8d7e1b9dab9f265ae8d1bd47d7491af5a3b1fb7851d8de1d05434eab4",
+  "width": 656,
+  "height": 434,
+  "views": {
+    "streets-cb/galfrid-4": {
+      "name": "Galfrid Road · Blue entrance and climbing arch",
+      "targets": [
+        "w430080363",
+        "w168714069",
+        "w5535162"
+      ],
+      "context": [
+        "w168714085"
+      ],
+      "cameraBlock": "B445",
+      "fit": "estimated",
+      "note": "The garage and left break in the eaves locate 4 next to a rendered neighbour. The upper lights, garden and tiled porch are clearest. EXIF DateTimeOriginal and the embedded creation record agree on 15 June 2023 at 10:27:14. The file was edited on 5 August 2023. The October 2025 advert supplies the wider crop of an earlier rental photograph. Estimated lens height 2.00 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2938.1783416714316,-538.6173265677133],
+        "view": [2927.2052323189405,-537.8486451393729],
+        "heading": 265.99289769549114,
+        "pitch": 0.07005703830073987,
+        "rollDeg": -0.2814904889013251,
+        "vfov": 47.1187793539491,
+        "zoom": 1.7597408527699145,
+        "viewSize": [1200,794],
+        "eyeHeight": 1.9989705249236742,
+        "eyeY": 6.8521843091553665
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a9ee4540e12a7db5368bb26e407c5de678e4e2e15546fcba500f92f3ce2f52f6",
+          "elevation": 4.853213784231692,
+          "absoluteEye": 6.8521843091553665
+        },
+        {
+          "version": "after",
+          "sha256": "24ad43a13c3187f6c9433033e095ae23ed772098cb55b8e663e82164ba8a79ad",
+          "elevation": 4.895238715433819,
+          "absoluteEye": 6.8521843091553665
+        }
+      ]
+    }
+  }
+}

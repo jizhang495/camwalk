@@ -25,5 +25,9 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-62e1f5ba223bdbd4#streets-cc/ger-207",
+    "ref-9fef84c5d17c610f#streets-cc/ger-205"
+  ]
 }

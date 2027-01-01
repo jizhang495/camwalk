@@ -35,5 +35,9 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-2dc7687e3f032f8a#streets-ce/ger-lisa",
+    "ref-c4d348b4dc1bd6dd#streets-ce/ger-lisa-gable"
+  ]
 }

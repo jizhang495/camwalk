@@ -1,0 +1,53 @@
+{
+  "id": "geograph-6438086",
+  "url": "https://commons.wikimedia.org/wiki/File:British_Antarctic_Survey_-_geograph.org.uk_-_6438086.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6438086",
+    "https://upload.wikimedia.org/wikipedia/commons/9/9a/British_Antarctic_Survey_-_geograph.org.uk_-_6438086.jpg"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2018-10-26",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "feeb49f4913205042e05993d68e0e40e35b2d2cb4fdf210dffebdbb9047b118a",
+  "width": 1024,
+  "height": 681,
+  "views": {
+    "streets-cd/aurorapole": {
+      "name": "British Antarctic Survey, High Cross entrance through the flagpoles",
+      "targets": [
+        "r2192010"
+      ],
+      "cameraBlock": "B427-U1",
+      "fit": "estimated",
+      "note": "Date from Geograph via Commons. No separate EXIF date. A longer shot along High Cross resolves the stepped edge and splayed corner. Lens, camera point and low effective eye height estimated on the changing grade. The foreground corner and parked vehicles are less certain. Source credit N Chadwick · Geograph 6438086 · CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2512.87975496,-876.37516785],
+        "view": [-2512.065128626277,-887.3449620110773],
+        "heading": 4.24703822,
+        "pitch": 0.06513032,
+        "rollDeg": 0.15225379,
+        "vfov": 13.39342494,
+        "zoom": 6.5351793852369475,
+        "viewSize": [1024,681],
+        "eyeHeight": 0.7460310125633303,
+        "eyeY": 15.50849743
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6f3a9f98b0356b88d0963e1fed9590caafe367b9b7ace58dc68d1f78cd4bd10c",
+          "elevation": 14.76246641743667,
+          "absoluteEye": 15.50849743
+        },
+        {
+          "version": "after",
+          "sha256": "ad296dff959dcb5f8736f73e744aa91ecca9e28bdba238da62a09473712b9b97",
+          "elevation": 14.76246641743667,
+          "absoluteEye": 15.50849743
+        }
+      ]
+    }
+  }
+}

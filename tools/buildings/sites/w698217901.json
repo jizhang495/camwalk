@@ -42,5 +42,11 @@
     "materials": "customised",
     "priority": "destination"
   },
-  "lastVerified": "2027-01-01"
+  "lastVerified": "2027-01-01",
+  "photoViews": [
+    "commons-127653612#streets-cd/quay-iguana",
+    "commons-127653614#streets-cd/quay-landing",
+    "commons-127653614#streets-cd/quay-landing-4x",
+    "commons-13992472#streets-cd/quay-river"
+  ]
 }

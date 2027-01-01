@@ -1,0 +1,97 @@
+{
+  "id": "geograph-8337682",
+  "url": "https://commons.wikimedia.org/wiki/File:Newnham_millpond,_weeping_willows_-_geograph.org.uk_-_8337682.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8337682"
+  ],
+  "photographer": "John Sutton",
+  "date": "2026-06-09",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "15e9dd002089835334e27a94d28303842da2788289a9fe2e648a91a907e25b42",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Newnham_millpond%2C_weeping_willows_-_geograph.org.uk_-_8337682.jpg",
+  "width": 1280,
+  "height": 1024,
+  "views": {
+    "streets-cd/newnham-pond-willows": {
+      "name": "Sheep’s Green from the lane at Newnham Mill",
+      "targets": [
+        "w3998380"
+      ],
+      "context": [
+        "r1943297",
+        "w334904524"
+      ],
+      "cameraBlock": "B620",
+      "fit": "estimated",
+      "note": "Match the three stems, the lower cut-back crown on the left, the grass between the willows and path, and the lily beds in the near water. This is the main reference for the summer colour and canopy outlines.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-241.196084,526.688615],
+        "view": [-231.12290800777208,522.2692117111382],
+        "heading": 66.311503,
+        "pitch": 0.027206,
+        "rollDeg": 1.027844,
+        "vfov": 44.873845,
+        "zoom": 1.8582749641455036,
+        "viewSize": [1150,920],
+        "eyeHeight": 1.658320274449153,
+        "eyeY": 2.741236
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fd6be75ad3accbd7c386d0e410b8dd340b16ec23fcf18e9a415f59009e6a43e0",
+          "elevation": 1.0829157255508468,
+          "absoluteEye": 2.741236
+        },
+        {
+          "version": "after",
+          "sha256": "fcbc0762c166e01d5fcf5126ed2a7c37b2eb1b146dba435f053c629b283d9bdc",
+          "elevation": 1.0829157255508468,
+          "absoluteEye": 2.741236
+        }
+      ]
+    },
+    "streets-cd/newnham-pond-willows-4x": {
+      "name": "Sheep’s Green from the lane at Newnham Mill · 4×",
+      "targets": [
+        "w3998380"
+      ],
+      "role": "support",
+      "context": [
+        "r1943297"
+      ],
+      "cameraBlock": "B620",
+      "status": "Zoom control",
+      "note": "Match the three stems, the lower cut-back crown on the left, the grass between the willows and path, and the lily beds in the near water. This is the main reference for the summer colour and canopy outlines.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-241.196084,526.688615],
+        "view": [-231.12290800777208,522.2692117111382],
+        "heading": 66.311503,
+        "pitch": 0.027206,
+        "rollDeg": 1.027844,
+        "vfov": 11.787657,
+        "zoom": 7.433100074351665,
+        "viewSize": [1150,920],
+        "eyeHeight": 1.658320274449153,
+        "eyeY": 2.741236
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "52ba08e46e56316859102e6f46966cc2e5fd81ddf1a137a9ac5b692e9f431b35",
+          "elevation": 1.0829157255508468,
+          "absoluteEye": 2.741236
+        },
+        {
+          "version": "after",
+          "sha256": "2faa857a2c3f4094dcdf0113f98826fe5bc62d6f5f4d0d5817f68c55d597d498",
+          "elevation": 1.0829157255508468,
+          "absoluteEye": 2.741236
+        }
+      ]
+    }
+  }
+}

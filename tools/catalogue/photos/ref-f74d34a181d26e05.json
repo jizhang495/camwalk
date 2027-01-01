@@ -1,0 +1,52 @@
+{
+  "id": "ref-f74d34a181d26e05",
+  "url": "https://www.rightmove.co.uk/house-prices/details/2d73208c-b022-4fe8-872d-e7cbf794c782",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/a4b6d2b6e/82184771/a4b6d2b6ebb345bec343436cd6030337.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c7222e15c4f8de755688e6c83f2a4e8ef0aabd9ddf0279dd877184b440b9dc24",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-cd/orc7": {
+      "name": "Cranesbill Close · first terrace and through path",
+      "targets": [
+        "w868696702",
+        "w868696703",
+        "w868696704",
+        "w552133306",
+        "w868696701"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. The right end wall and narrow path fix the terrace. The daylight and vegetation are incompatible with its January 2015 03:08 EXIF time, so date unknown. No. 7 had a green door in this exposure. The No. 5 view takes precedence on colour. Source credit 7 Cranesbill Close, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-220.78674,-3222.544147],
+        "view": [-217.2786685176963,-3212.11853265479],
+        "heading": 161.402643,
+        "pitch": 0.212853,
+        "vfov": 81.1888,
+        "zoom": 0.8954328648210498,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.5239993535690601,
+        "eyeY": 8.964533
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e5e5f48d67a219fbeccb4f1429954bb63ba3c9087365ea9be3e648bf3e783a48",
+          "elevation": 7.440533646430939,
+          "absoluteEye": 8.964533
+        },
+        {
+          "version": "after",
+          "sha256": "cb85412cfd5c7c9d7bdbaf0cab37680c88753bf82b51450c49e8c9d588a57d43",
+          "elevation": 7.440533646430939,
+          "absoluteEye": 8.964533
+        }
+      ]
+    }
+  }
+}

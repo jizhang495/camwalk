@@ -1,0 +1,53 @@
+{
+  "id": "ref-96d0e78ca3cf8414",
+  "url": "https://www.rightmove.co.uk/house-prices/details/9a13bdfb-7290-4da8-9672-251508de7db1",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/e3352da3c/145713965/e3352da3c1b69c2697c0468c5177d760_max_296x197.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "78e1a1d2557a4fcfff882d6d1d8361635aa3978f1b94dfde2a458f6a51eb0f36",
+  "width": 296,
+  "height": 197,
+  "views": {
+    "streets-cc/meadow306": {
+      "name": "The southern apartment frontage",
+      "targets": [
+        "w1087794829",
+        "w1087794828"
+      ],
+      "context": [
+        "w650349227"
+      ],
+      "cameraBlock": "B855",
+      "fit": "estimated",
+      "note": "Oblique elevated view along the Osprey Drive frontage. Check the projecting stack, middle threshold and low connecting store. This archive image predates completion of the turf. The June 2025 view shows the planted verge. Source credit Rightmove · 306 Osprey Drive, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-847.668,4298.985],
+        "view": [-846.5600098563448,4309.929055822297],
+        "heading": 174.219,
+        "pitch": 0.08844,
+        "rollDeg": 0,
+        "vfov": 52.872,
+        "zoom": 1.5433346081425248,
+        "viewSize": [1184,788],
+        "eyeHeight": 2.641045142829409,
+        "eyeY": 15.047
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e81014c8776acf80cace1eb68ae411f1c67327969e765f2d2ad4a9eeb30c4147",
+          "elevation": 12.405954857170592,
+          "absoluteEye": 15.047
+        },
+        {
+          "version": "after",
+          "sha256": "3d2a80f94c217e1fc73d33b82f6b810e9de192d82f034da54aa5719a948f76ac",
+          "elevation": 12.405954857170592,
+          "absoluteEye": 15.047
+        }
+      ]
+    }
+  }
+}

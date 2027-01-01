@@ -1,0 +1,90 @@
+{
+  "id": "ref-ba908a20614edad2",
+  "url": "https://www.breaksandbites.co.uk/2024/04/25/take-a-look-at-this-aparthotel-in-cambridge/",
+  "date": "2024-03-22",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3c349ad0ae514a4a04128dbead9ddf1cff94efc1ab45386981348b68f15a8762",
+  "width": 450,
+  "height": 600,
+  "views": {
+    "streets-cd/plk-entry": {
+      "name": "Turing Locke, the oak entrance on Eddington Avenue",
+      "targets": [
+        "w1064072659"
+      ],
+      "context": [
+        "w501373743"
+      ],
+      "cameraBlock": "B277",
+      "fit": "estimated",
+      "note": "Link only. EXIF capture 22 March 2024. Estimate the entrance position from the wider dRMM photograph, then use the door joins, metal casing, oak opening and guest-window corners. About 8 px RMS at source width. The jamb depth and lettering heights remain estimates. Source credit Breaks and Bites, Take a look at this aparthotel in Cambridge, published 25 April 2024.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2025.316804,-1754.555107],
+        "view": [-2033.1352853136907,-1746.8174490890121],
+        "heading": 225.297683,
+        "pitch": 0.1396968,
+        "rollDeg": -0.41822,
+        "vfov": 61.453636,
+        "zoom": 1.2909491137150237,
+        "viewSize": [720,960],
+        "eyeHeight": 1.289255054627894,
+        "eyeY": 18.851436
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "08c774ed70b2cb76d83953005358944b8516f365bd94cf4b484702a8c6ffc426",
+          "elevation": 17.562180945372106,
+          "absoluteEye": 18.851436
+        },
+        {
+          "version": "after",
+          "sha256": "4d229c3d45541df7b81ccbe3a51834e2952703fc9bf72bffb96d610eb313922e",
+          "elevation": 17.562180945372106,
+          "absoluteEye": 18.851436
+        }
+      ]
+    },
+    "streets-cd/plk-entry-4x": {
+      "name": "Turing Locke, the oak entrance on Eddington Avenue, 4×",
+      "targets": [
+        "w1064072659"
+      ],
+      "role": "support",
+      "context": [
+        "w501373743"
+      ],
+      "cameraBlock": "B277",
+      "status": "Zoom control",
+      "note": "Link only. Same-centre inspection at 4×. Read the line of light and timber soffit beneath the dark trim. Source credit Breaks and Bites, Take a look at this aparthotel in Cambridge, published 25 April 2024.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2025.316804,-1754.555107],
+        "view": [-2033.1352853136907,-1746.8174490890121],
+        "heading": 225.297683,
+        "pitch": 0.1396968,
+        "rollDeg": -0.41822,
+        "vfov": 16.904315,
+        "zoom": 5.16379653787523,
+        "viewSize": [720,960],
+        "eyeHeight": 1.289255054627894,
+        "eyeY": 18.851436
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f635a5446013b89276c6453a8c8cf93a2994e57cd5759f2c026db26858c922ce",
+          "elevation": 17.562180945372106,
+          "absoluteEye": 18.851436
+        },
+        {
+          "version": "after",
+          "sha256": "9966ce93917372999755d74e053135b38a2767335e190f710f805452ccec5d39",
+          "elevation": 17.562180945372106,
+          "absoluteEye": 18.851436
+        }
+      ]
+    }
+  }
+}

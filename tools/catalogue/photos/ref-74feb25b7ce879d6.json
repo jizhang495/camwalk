@@ -1,0 +1,46 @@
+{
+  "id": "ref-74feb25b7ce879d6",
+  "url": "https://media.onthemarket.com/properties/9407326/1325728452/document-0.pdf#page=4",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "bf82359fd54bf6d3665ccc901c61325803e63b8e7c0c342adf578c2f6fc19e4b",
+  "width": 1084,
+  "height": 737,
+  "views": {
+    "streets-cb/ctnmeadowrear": {
+      "name": "Garden room at Meadow Cottage",
+      "targets": [
+        "w201115609"
+      ],
+      "cameraBlock": "B786",
+      "fit": "estimated",
+      "note": "Rear elevation and conservatory on page 4 of the October 2020 brochure, exposure undated. The gable, upper sashes and glazed addition locate the camera about 1.64 m above the rear lawn. This private viewpoint leaves all entrances closed. Source credit Redmayne Arnold & Harris, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1625.31079,2313.18182],
+        "view": [-1615.0708202878045,2317.199657763439],
+        "heading": 111.42346,
+        "pitch": -0.047517,
+        "rollDeg": 0.86595,
+        "vfov": 69.61906,
+        "zoom": 1.1036470958771443,
+        "viewSize": [1084,737],
+        "eyeHeight": 1.640522247118355,
+        "eyeY": 10.29178
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "706710fa29631eb894dcb1b450c0caef256b0d4833adc7f770f65a3924e46100",
+          "elevation": 8.651257752881644,
+          "absoluteEye": 10.29178
+        },
+        {
+          "version": "after",
+          "sha256": "5a3d38d84ad65cdbab3d525b3f4c9ea2ea2fa348815c8365685c2b51d84ae048",
+          "elevation": 8.651257752881644,
+          "absoluteEye": 10.29178
+        }
+      ]
+    }
+  }
+}

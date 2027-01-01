@@ -1,0 +1,91 @@
+{
+  "id": "ref-3ef644197014790b",
+  "url": "https://www.rightmove.co.uk/house-prices/details/ef290e67-cbe8-492c-b59d-06456c9816b1",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6e01a509d04ebf6d30bb9af36e84bcca5e66547dcffb8ebc1fafc47b808a38dd",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-cb/kendal-173": {
+      "name": "The trellis and exposed end of 173 Kendal Way",
+      "targets": [
+        "w131105995",
+        "w430102159"
+      ],
+      "context": [
+        "w4008212"
+      ],
+      "cameraBlock": "B206",
+      "fit": "estimated",
+      "note": "The archive labels this address 173A, also recorded as Flat A at No. 173, advertised from April 2010. Fit the eaves and corners of the exposed side, and check the paired red bay hood, high landing window and evergreen planting against the independent 22 April 2019 photograph by John Sutton, Geograph 6128683. Exact exposure date unknown. Source credit Rightmove, property archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1933.9879359285019,-2121.7546165292556],
+        "view": [1943.5289851363843,-2127.228954846602],
+        "heading": 60.15422246614344,
+        "pitch": 0.17242662760415042,
+        "rollDeg": 0.10546645912174032,
+        "vfov": 51.89622845668317,
+        "zoom": 1.5768761466240544,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.6347452645647689,
+        "eyeY": 4.734098267288214
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d40d89e069b9769d32a3098aff32cf46b1afb4c2ac0202b0f2ba8d4840431a5d",
+          "elevation": 3.0993530027234453,
+          "absoluteEye": 4.734098267288214
+        },
+        {
+          "version": "after",
+          "sha256": "eb51a7ec2c0aeea44866c46dca7c3a9283d71e67ab3973b77a9bc8927a6d64c7",
+          "elevation": 3.0993530027234453,
+          "absoluteEye": 4.734098267288214
+        }
+      ]
+    },
+    "streets-cb/kendal-173-4x": {
+      "name": "The trellis and exposed end of 173 Kendal Way · 4× detail",
+      "targets": [
+        "w131105995",
+        "w430102159"
+      ],
+      "role": "support",
+      "context": [
+        "w4008212"
+      ],
+      "cameraBlock": "B206",
+      "status": "Zoom control",
+      "note": "The archive labels this address 173A, also recorded as Flat A at No. 173, advertised from April 2010. Fit the eaves and corners of the exposed side, and check the paired red bay hood, high landing window and evergreen planting against the independent 22 April 2019 photograph by John Sutton, Geograph 6128683. Exact exposure date unknown. Detail from the same station. Source credit Rightmove, property archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1933.9879359285019,-2121.7546165292556],
+        "view": [1943.639697192466,-2127.0313109967647],
+        "heading": 61.33422246614344,
+        "pitch": 0.114,
+        "rollDeg": 0.10546645912174032,
+        "vfov": 13.872243447280058,
+        "zoom": 6.307504586496218,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.6347452645647689,
+        "eyeY": 4.734098267288214
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "39b3614b8c87bffde2e9092c4b28e5c39ba77c9314498ba17324645687b667bc",
+          "elevation": 3.0993530027234453,
+          "absoluteEye": 4.734098267288214
+        },
+        {
+          "version": "after",
+          "sha256": "4e135633ef3b1e10bede3ac8bdbe1ab56a04025924b00809f46907de822d580e",
+          "elevation": 3.0993530027234453,
+          "absoluteEye": 4.734098267288214
+        }
+      ]
+    }
+  }
+}

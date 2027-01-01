@@ -1,0 +1,49 @@
+{
+  "id": "ref-7d98b6e24fee6013",
+  "url": "https://www.rightmove.co.uk/house-prices/details/35fbf25b-ec2a-4896-a591-fcf9d81c222e",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/6bb6a1264/137730053/6bb6a12643adf9ad8a41dbfd01d5b831.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ae734ba7dc79a1c7183dcad968b1ec8b4a60ba37f0a418d768828e5790236fc6",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-ce/occ22": {
+      "name": "Cranesbill Close · red door and open covered bay",
+      "targets": [
+        "w552133308",
+        "w868696722"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. The end projection and brick garden wall mark the turn. No. 22 has an open covered bay, No. 24 a white shutter. The foreground grass and brick apron are partly cropped. Source credit 22 Cranesbill Close, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-146.459486,-3208.476492],
+        "view": [-143.9091084506457,-3219.176752480743],
+        "heading": 13.406161,
+        "pitch": 0.05554,
+        "vfov": 70.305743,
+        "zoom": 1.0896570881740808,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.3650076083363896,
+        "eyeY": 8.917525
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3954be1479f352ed904198ebf61f3bfa9560f1ecf3ac7bc3104465310b4012ae",
+          "elevation": 7.55251739166361,
+          "absoluteEye": 8.917525
+        },
+        {
+          "version": "after",
+          "sha256": "c983502c80beeda9ee46ef7a9633005650a2f2caa52690828056cb310fd629a6",
+          "elevation": 7.55251739166361,
+          "absoluteEye": 8.917525
+        }
+      ]
+    }
+  }
+}

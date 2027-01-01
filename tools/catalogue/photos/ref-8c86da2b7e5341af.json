@@ -1,0 +1,53 @@
+{
+  "id": "ref-8c86da2b7e5341af",
+  "url": "https://www.rightmove.co.uk/house-prices/details/c5097fe4-7aa4-4e5e-a3a4-8cf3713b8ecf",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/28e48a542/164702183/28e48a5428ab633f1d36002f7b8999da.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5d8d24908b76fb1846f3358bbd378b475bcce0315325c7ff98b5364ec7bac573",
+  "width": 656,
+  "height": 437,
+  "views": {
+    "streets-cd/orf31": {
+      "name": "Ring Fort Road · white gable at the turn",
+      "targets": [
+        "w868696692",
+        "w868696693",
+        "w552133315",
+        "w868696695",
+        "w552133316",
+        "w868696694"
+      ],
+      "cameraBlock": "B046",
+      "fit": "estimated",
+      "note": "Link only. Low-resolution oblique view. The tall timber portion, narrow step and white gable locate the corner. The two pairs at Nos. 16 to 10 recede on the right. The mature planting in the No. 29 record takes precedence over the bare lawn here. Source credit 31 Ring Fort Road, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-198.467697,-3154.759781],
+        "view": [-192.89521512704846,-3164.2438437252054],
+        "heading": 30.436908,
+        "pitch": 0.115198,
+        "vfov": 40.765316,
+        "zoom": 2.065193138537926,
+        "viewSize": [656,437],
+        "eyeHeight": 1.6729956957170735,
+        "eyeY": 8.837587
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3b6a937fc37367a0e81b298b34e56640db762542d2a4bfc9a99e6589a8bc5bb4",
+          "elevation": 7.164591304282926,
+          "absoluteEye": 8.837587
+        },
+        {
+          "version": "after",
+          "sha256": "29fde78e2d8798db0394b907c4cc52e66b44582e1a79360a229c2dc5b75e43b6",
+          "elevation": 7.164591304282926,
+          "absoluteEye": 8.837587
+        }
+      ]
+    }
+  }
+}

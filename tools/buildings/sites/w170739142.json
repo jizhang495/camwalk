@@ -28,5 +28,15 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-aef0c25791e245c0#streets-cd/highfielddormer",
+    "ref-aef0c25791e245c0#streets-cd/highfielddormer-4x",
+    "ref-afa914153f0d5276#streets-cd/highfieldfronts",
+    "ref-afa914153f0d5276#streets-cd/highfieldfronts-4x",
+    "ref-e1e02e53b40e9e73#streets-cd/highfieldloft",
+    "ref-e1e02e53b40e9e73#streets-cd/highfieldloft-4x",
+    "ref-fed80302296bad35#streets-cd/highfieldverge",
+    "ref-fed80302296bad35#streets-cd/highfieldverge-4x"
+  ]
 }

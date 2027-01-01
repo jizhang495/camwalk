@@ -1,0 +1,101 @@
+{
+  "id": "geograph-5396670",
+  "url": "https://commons.wikimedia.org/wiki/File:Newnham_Rd_-_geograph.org.uk_-_5396670.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5396670"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2017-02-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "4b9be00a4f0d37b4999df81a0a83d85720f4f9df623f6355b9d0b1e5064915b9",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Newnham_Rd_-_geograph.org.uk_-_5396670.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-cb/newnham-clare-court": {
+      "name": "Clare Court · mansard towards Malting Lane",
+      "targets": [
+        "w1023982437",
+        "w192978598"
+      ],
+      "context": [
+        "w1023982431",
+        "w1023982430",
+        "w3812661"
+      ],
+      "cameraBlock": "B620",
+      "fit": "estimated",
+      "note": "Align the fascia over the two curtained windows, the painted gable beside the college gate and the change from white to bare brick. Six attic lights rise in the steep tiled pitch. The former shops are now private.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-296.248947,584.351305],
+        "view": [-295.4596724189185,573.3796576471337],
+        "heading": 4.114636,
+        "pitch": 0.057503,
+        "rollDeg": 0.981377,
+        "vfov": 33.629496,
+        "zoom": 2.539147329247267,
+        "viewSize": [1152,767],
+        "eyeHeight": 1.6238650686520328,
+        "eyeY": 4.251845
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9ca3caca9e475383a02347d96eecac490fcb3e13fbfd38577ef035c610f9afaf",
+          "elevation": 2.6279799313479675,
+          "absoluteEye": 4.251845
+        },
+        {
+          "version": "after",
+          "sha256": "9960ebf862fcfbfda008bd0b594852232cdcb4d47c636e829c0c88a9131fc5e1",
+          "elevation": 2.6279799313479675,
+          "absoluteEye": 4.251845
+        }
+      ]
+    },
+    "streets-cb/newnham-clare-court-4x": {
+      "name": "Clare Court · mansard towards Malting Lane · 4×",
+      "targets": [
+        "w1023982437"
+      ],
+      "role": "support",
+      "context": [
+        "w1023982431",
+        "w1023982430",
+        "w3812661"
+      ],
+      "cameraBlock": "B620",
+      "status": "Zoom control",
+      "note": "4× detail of the mansard and former shopfront at Clare Court. Only the main frontage is in this detail. Use the wider photograph for the neighbouring gable.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-296.248947,584.351305],
+        "view": [-295.4596724189185,573.3796576471337],
+        "heading": 4.114636,
+        "pitch": 0.057503,
+        "rollDeg": 0.981377,
+        "vfov": 8.640939,
+        "zoom": 10.156589896191836,
+        "viewSize": [1152,767],
+        "eyeHeight": 1.6238650686520328,
+        "eyeY": 4.251845
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f354382ae4a79c86f5d82a7708c6304f231000a321a075e40a09cfb49deeb515",
+          "elevation": 2.6279799313479675,
+          "absoluteEye": 4.251845
+        },
+        {
+          "version": "after",
+          "sha256": "f0e728c34aadbe5c35d8e173df5587f764875a76490099638d6ad8b3e557c8fc",
+          "elevation": 2.6279799313479675,
+          "absoluteEye": 4.251845
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "ref-13d0c94f480495ca",
+  "url": "https://www.rightmove.co.uk/house-prices/details/c63b2974-4a67-44ed-8328-7ef77110907e",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/c630f3247/147042191/c630f324721479234e2b96de52924b1c_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "53018d25730fd19f57f646125dd676e5f5a0859458f4ecd97fde26703c5f68b3",
+  "width": 653,
+  "height": 437,
+  "views": {
+    "streets-cd/pbad19": {
+      "name": "Badminton Close, detached gables south of the turning head",
+      "targets": [
+        "w163129716",
+        "w163129723"
+      ],
+      "context": [
+        "w4076120",
+        "w163129713",
+        "w163129700",
+        "w28621564"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "The garden door and enclosed porch share one low canopy against the front gable. The next gable has the reverse handing. The adjoining roof heights are confirmed in the 2022 survey. The garage edge at right is the third detached house. Source credit Rightmove, 19 Badminton Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-391.9929,-2158.3409],
+        "view": [-385.9132387450816,-2149.1736910994982],
+        "heading": 146.4478,
+        "pitch": -0.05562,
+        "vfov": 80.5536,
+        "zoom": 0.9055439925388291,
+        "viewSize": [1152,771],
+        "eyeHeight": 1.6754870018243793,
+        "eyeY": 10.6359
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d330e8eb09d9794604da08f6b7f60f8929501c108ac594297f3f0c82f8d1c14e",
+          "elevation": 8.96041299817562,
+          "absoluteEye": 10.6359
+        },
+        {
+          "version": "after",
+          "sha256": "343892cabf31929b13b02e8191ff36ffcbabd3238d10a7f7a9fe10d326e8a5f1",
+          "elevation": 8.96041299817562,
+          "absoluteEye": 10.6359
+        }
+      ]
+    }
+  }
+}

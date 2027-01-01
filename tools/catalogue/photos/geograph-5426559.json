@@ -1,0 +1,57 @@
+{
+  "id": "geograph-5426559",
+  "url": "https://commons.wikimedia.org/wiki/File:The_Granta_public_house,_Cambridge_-_geograph.org.uk_-_5426559.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/5426559"
+  ],
+  "photographer": "JThomas",
+  "date": "2017-06-10",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "18aff3f03d55d4d6410f31aefbc3dd142ca212a34419b10629c32c96063f29d9",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/d/d6/The_Granta_public_house%2C_Cambridge_-_geograph.org.uk_-_5426559.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-ce/newnham-granta-passage": {
+      "name": "Newnham Road · The Granta and passage",
+      "targets": [
+        "w143469257",
+        "w143469264"
+      ],
+      "context": [
+        "w138164882"
+      ],
+      "cameraBlock": "B615",
+      "fit": "estimated",
+      "note": "Check the carriage entrance and the four sashes under the slate roof. The Granta gable and the upper storeys of Newnham Terrace give the scale.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-264.918539,493.918055],
+        "view": [-260.97239187838,483.6502449659893],
+        "heading": 21.022875,
+        "pitch": 0.201926,
+        "rollDeg": 1.54257,
+        "vfov": 46.426393,
+        "zoom": 1.7891697969298865,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.7303841839345298,
+        "eyeY": 3.345306
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "96f88f71231d9fddd9a687da705c7d8dff3f87db7888e2af8283629eb0df63fe",
+          "elevation": 1.6149218160654701,
+          "absoluteEye": 3.345306
+        },
+        {
+          "version": "after",
+          "sha256": "e451b057346795a616e2d1921d5e98fbd5557d882a16133d6be4c68621d8a0ea",
+          "elevation": 1.6149218160654701,
+          "absoluteEye": 3.345306
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "ref-6b76c45705c0fd7f",
+  "url": "https://www.rightmove.co.uk/house-prices/details/35688c94-b245-4f6d-aec9-277b23b2ba0e",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/13ad41eee/90150939/13ad41eee87daabfec872003620fcc31.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "049be070325b840005bb08e720283addcbb0507bb30a753ab6e8ad7f1ea39ccd",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ce/occ30": {
+      "name": "Cranesbill Close · heights changing above the garages",
+      "targets": [
+        "w868696719",
+        "w868696718",
+        "w868696720"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. A lower eaves line and cream projection stand in front of No. 32’s curved dormers. The narrow gap and lamp lead to the next cream bay on the right. The side return is partly hidden by a shrub. Source credit 30 Cranesbill Close, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-176.052539,-3218.510492],
+        "view": [-176.35532809860388,-3229.5063238812977],
+        "heading": 358.422661,
+        "pitch": 0.069786,
+        "vfov": 64.334201,
+        "zoom": 1.2200476469585522,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.857099010893581,
+        "eyeY": 9.599255
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "64a3bc133101bdeeab8edf7ab90dfd221930634a1a140e13c4b6a77b08471a30",
+          "elevation": 7.7421559891064184,
+          "absoluteEye": 9.599255
+        },
+        {
+          "version": "after",
+          "sha256": "53f7faa0028b6884d6c2ad8458083ef8f0f9a1cd8cef16dbbc578e4d50adbcf1",
+          "elevation": 7.7421559891064184,
+          "absoluteEye": 9.599255
+        }
+      ]
+    }
+  }
+}

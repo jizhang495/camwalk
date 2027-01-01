@@ -1,0 +1,49 @@
+{
+  "id": "ref-aca49c5f012f3960",
+  "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/08pFyQmv5W0sTstY57RUE4EITb0/Brochure/%5B0%5D/LBzEplwZeUWXVkYkQQS2Jw.pdf#page=1",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6be47f0d64ff8bcdcb3a84754aa0c07ad09c83c890315ec82c37fb52ac22609f",
+  "width": 4509,
+  "height": 3191,
+  "views": {
+    "streets-cc/ctnterraceend": {
+      "name": "Charterhouse Terrace, Nos. 79 and 81 Broadway",
+      "targets": [
+        "w179316407"
+      ],
+      "context": [
+        "w4159702"
+      ],
+      "cameraBlock": "B786",
+      "fit": "estimated",
+      "note": "The plaque between the first-floor windows reads Charterhouse Terrace 1878. The two doors, lintels, plaque and end chimney constrain the camera near the kerb at an estimated 1.77 m above the road. Plant growth and lens correction are estimated. The April 2021 particulars reuse a photograph from the August 2019 particulars. Exposure undated. Source credit Redmayne Arnold & Harris, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1585.29123,2257.79008],
+        "view": [-1593.787277754439,2250.8031513074848],
+        "heading": 309.43299,
+        "pitch": 0.188669,
+        "rollDeg": 0.07888,
+        "vfov": 40.37276,
+        "zoom": 2.0870645123098224,
+        "viewSize": [1194,845],
+        "eyeHeight": 1.7681092954254023,
+        "eyeY": 8.93642
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "dfd0e3e284e6fc986e7422907323b9c8acc3d2b7f3479656344b0f517262670b",
+          "elevation": 7.168310704574598,
+          "absoluteEye": 8.93642
+        },
+        {
+          "version": "after",
+          "sha256": "46daeaf0b32c794cb2fbec3e73e7efd97b3e2f67b482b3c0102fe52e579b95de",
+          "elevation": 7.168310704574598,
+          "absoluteEye": 8.93642
+        }
+      ]
+    }
+  }
+}

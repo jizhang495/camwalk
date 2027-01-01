@@ -1,0 +1,54 @@
+{
+  "id": "ref-879bd0cd00460794",
+  "url": "https://www.rightmove.co.uk/house-prices/details/b5267cca-5608-49e3-9c07-6093fb314977",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/3df82b744/55932679/3df82b7444c9ccc22e533b6e4ad8b854_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "289a325c30986620aa78479fa8ad3ba1d4f7c08aa5712754a2d94ae0edbf424b",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-cd/pbad9": {
+      "name": "Badminton Close, full height front glazing and side garage",
+      "targets": [
+        "w163129720",
+        "w190432059"
+      ],
+      "context": [
+        "w4076120",
+        "w163129721",
+        "w4076157"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "A bright tiled pair faces the road. The large lower casement reaches the skirting and there is no entrance on this face. No date for the image. Source credit Rightmove, 9 Badminton Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-406.7607,-2239.765],
+        "view": [-415.6420346779362,-2233.2748617627594],
+        "heading": 233.8421,
+        "pitch": 0.09775,
+        "vfov": 36.5094,
+        "zoom": 2.3263506523309436,
+        "viewSize": [1152,769],
+        "eyeHeight": 1.5205477155363791,
+        "eyeY": 10.327
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3a858d4b04e4b86ae71feaf58a0e516f35cb3b7424bbed3e597679408c80c923",
+          "elevation": 8.80645228446362,
+          "absoluteEye": 10.327
+        },
+        {
+          "version": "after",
+          "sha256": "8099870fe6c000c915f57a4392932cd8c572b0581c3d6a33be73b76313304754",
+          "elevation": 8.80645228446362,
+          "absoluteEye": 10.327
+        }
+      ]
+    }
+  }
+}

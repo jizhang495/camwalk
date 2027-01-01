@@ -1,0 +1,54 @@
+{
+  "id": "ref-978cc7b5be5e3555",
+  "url": "https://www.rightmove.co.uk/house-prices/details/e0558681-6121-4a3c-82f8-d1f77d8b4cef",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/196e80a5a/152637809/196e80a5a74b773be83042f18494a7af_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4436bcac3dbadf71df49575e93b67fd6d9203cf6abbb500cf2634a1a6ec9c17b",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-ce/rayson-8a": {
+      "name": "Rayson Way · 8a and side path",
+      "targets": [
+        "w430080543",
+        "w3752181"
+      ],
+      "context": [
+        "w169573074",
+        "w169573078"
+      ],
+      "cameraBlock": "B437",
+      "fit": "estimated",
+      "note": "The advert from September 2024 shows the north-side pair, short white hood, tall shrubs and access lane beside number 10. The lane and visible bin number set the likely pair. Lens height is unusually high, consistent with the view down onto the parked car. Estimated lens height 3.25 m above game terrain. No private access implied. Source credit Original marketing photograph via Rightmove · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3044.64277,-664.84566],
+        "view": [3049.4008115645383,-674.763373469854],
+        "heading": 25.62945,
+        "pitch": -0.05613,
+        "rollDeg": 1.49176,
+        "vfov": 55.76478,
+        "zoom": 1.450306216842329,
+        "viewSize": [1200,899],
+        "eyeHeight": 3.186571290696902,
+        "eyeY": 8.15122
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4b9d66339ba4d2f648115adcb3fc709a63e870d70c067f708346a710a887d865",
+          "elevation": 4.964648709303098,
+          "absoluteEye": 8.15122
+        },
+        {
+          "version": "after",
+          "sha256": "9516683fdd02dac452f80e2183807c20ed84dea7f82c4dba6027b137dc181561",
+          "elevation": 4.964648709303098,
+          "absoluteEye": 8.15122
+        }
+      ]
+    }
+  }
+}

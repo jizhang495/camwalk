@@ -1,0 +1,63 @@
+{
+  "id": "geograph-7097621",
+  "url": "https://commons.wikimedia.org/wiki/File:Newnham_Road,_new_roof_-_geograph.org.uk_-_7097621.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7097621"
+  ],
+  "photographer": "John Sutton",
+  "date": "2022-02-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "d086ef0932c2c00bd08f8afef1f159709bf96878783301353cef0cce245cd68b",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Newnham_Road%2C_new_roof_-_geograph.org.uk_-_7097621.jpg",
+  "width": 1280,
+  "height": 1280,
+  "views": {
+    "streets-cd/newnham-academy-bend": {
+      "name": "Newnham Road · north past 32 towards the traffic lights",
+      "targets": [
+        "w1023982431",
+        "w1023982430",
+        "w143469318"
+      ],
+      "context": [
+        "w1023982432",
+        "w1023982436",
+        "w143469319",
+        "w143469302",
+        "w143469303",
+        "w3812661"
+      ],
+      "cameraBlock": "B630-03",
+      "fit": "estimated",
+      "note": "Match the timber-framed gable on the right, white former office and bare and painted brick pair on the left, then the crossing. The scaffolding and the restaurant names predate the present occupants.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-287.218423,556.922733],
+        "view": [-278.9784190422139,549.6355981188776],
+        "heading": 48.511722,
+        "pitch": 0.065021,
+        "rollDeg": -2.427163,
+        "vfov": 35.290127,
+        "zoom": 2.412336536856512,
+        "viewSize": [1152,1152],
+        "eyeHeight": 1.7569955629277407,
+        "eyeY": 4.159281
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "84955c723be4ae37a33a817edf61d4a3549675cb0c7e7dc03ec0a9fbb7564be6",
+          "elevation": 2.4022854370722593,
+          "absoluteEye": 4.159281
+        },
+        {
+          "version": "after",
+          "sha256": "8f4bd8b3ca7d41cf16694a9e4437b49e3c968898d3a6908c1e0c2ee70f6d5f11",
+          "elevation": 2.4022854370722593,
+          "absoluteEye": 4.159281
+        }
+      ]
+    }
+  }
+}

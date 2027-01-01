@@ -1,0 +1,48 @@
+{
+  "id": "ref-65b76b49360faf24",
+  "url": "https://talkingts.co.uk/wp-content/uploads/2025/10/shop-photo-cropped-1.jpg",
+  "aliases": [
+    "https://talkingts.co.uk/bridge-street-shop/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2a8d225565e4fabe4a2ca70d6572f026e7fc9887d2aea09f97cd2bf83ff4bb1d",
+  "width": 10835,
+  "height": 7631,
+  "views": {
+    "streets-ce/granby-37": {
+      "name": "Talking T’s · twin display windows",
+      "targets": [
+        "w158913937"
+      ],
+      "cameraBlock": "B436",
+      "fit": "estimated",
+      "note": "The operator’s shop photograph uploaded in October 2025 shows two displays and a central entrance. The tightness of the crop, dimensions of the low range and viewpoint distance are estimated. Source credit Talking T’s · Bridge Street shop.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-36.984,-618.378],
+        "view": [-44.15781017153897,-610.0391483031101],
+        "heading": 220.705,
+        "pitch": 0.08396,
+        "vfov": 35.4,
+        "zoom": 2.4043532066831275,
+        "viewSize": [1024,722],
+        "eyeHeight": 1.6317308769524113,
+        "eyeY": 3.752
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "12dc9702ca400b900040b9896d6743b74477af975e3c143eb5b8e55c9afedfdf",
+          "elevation": 2.1202691230475885,
+          "absoluteEye": 3.752
+        },
+        {
+          "version": "after",
+          "sha256": "73f42f79b1a2c14006f91c07bb98798d9122f9512675b1cbe53f2743ec85c898",
+          "elevation": 2.1202691230475885,
+          "absoluteEye": 3.752
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "ref-65dafa21202fda54",
+  "url": "https://www.rightmove.co.uk/house-prices/details/e83c2f7e-9d55-4d96-b7a5-f83fc6b4ce0a",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/c2048289b/166275203/c2048289b977e192e045d6fe4347a6f3.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2f5d9c6c2d7f7356400a132fcb80dd66384ee12dd1884a05a80046f0a9ef7573",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-cd/occ8": {
+      "name": "Cranesbill Close · cream house at the inner bend",
+      "targets": [
+        "w552133318"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. The front door, low right window, blank gable and separate store locate this view from the opposite verge. The oblique rear wing is partly concealed and distant houses are context only. The estimated setback and corrected uprights affect the roof alignment. Source credit 8 Cranesbill Close, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-164.300763,-3218.635204],
+        "view": [-163.08681204467564,-3207.7023945221913],
+        "heading": 173.663979,
+        "pitch": 0.072015,
+        "vfov": 64.007238,
+        "zoom": 1.2278072968497598,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.9087393119667588,
+        "eyeY": 9.677765
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "118425d26471239904caafcaa51d4be6aaf5cb2645f61cd3563960b030f1a646",
+          "elevation": 7.769025688033242,
+          "absoluteEye": 9.677765
+        },
+        {
+          "version": "after",
+          "sha256": "e5b208c1711931a10849fa9ee53df69eadc054509221215c2a282dd9a55d63cc",
+          "elevation": 7.769025688033242,
+          "absoluteEye": 9.677765
+        }
+      ]
+    }
+  }
+}

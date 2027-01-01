@@ -1,0 +1,59 @@
+{
+  "id": "geograph-6089417",
+  "url": "https://commons.wikimedia.org/wiki/File:Trumpington,_Avalon_Way_and_the_country_park_-_geograph.org.uk_-_6089417.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/6089417"
+  ],
+  "photographer": "John Sutton",
+  "date": "2019-03-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "cf734c67fcc64ffee4f51c5cf5ce25f4933b904ca4a7e34c24417e65d454db02",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-cd/pax3": {
+      "name": "Avalon Way from the north",
+      "targets": [
+        "w389550489"
+      ],
+      "context": [
+        "w389552511",
+        "w389552514",
+        "w389552517",
+        "w389548168",
+        "w449183914"
+      ],
+      "cameraBlock": "B822",
+      "fit": "estimated",
+      "note": "March 2019 north end. The blind gables and single dormer beside the main roof corroborate the July 2023 view. The nearer crest, eaves, pavement end and two pale gables farther south set the fit. Use the later field views for planting. Source credit John Sutton / Geograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-779.247,3430.892],
+        "view": [-786.024721230778,3439.5558614322863],
+        "heading": 218.036,
+        "pitch": 0.034383,
+        "rollDeg": 0.662,
+        "vfov": 47.461,
+        "zoom": 1.7454944908851964,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.6768547151088722,
+        "eyeY": 13.562
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5c63b5593f284e8afcfe2cc11ce4447994f24bd0f724236e9b1cee33b31d870f",
+          "elevation": 11.885145284891127,
+          "absoluteEye": 13.562
+        },
+        {
+          "version": "after",
+          "sha256": "e87c1add928339f87b8f853ba7e4f81ae59e936f56d5750c58d21aa4bac0f49a",
+          "elevation": 11.885145284891127,
+          "absoluteEye": 13.562
+        }
+      ]
+    }
+  }
+}

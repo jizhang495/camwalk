@@ -1,0 +1,51 @@
+{
+  "id": "ref-16afb3ba6498bfb5",
+  "url": "https://atlive-wp.s3.eu-west-2.amazonaws.com/wp-content/uploads/Witherford-Watson-Mann-Ryle-Yard-ph-David-Grandorge-01.jpg",
+  "photographer": "David Grandorge",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c8bb953e33c644386bc1ac1e11c13440260815ecc31e967c476795b412ccc600",
+  "width": 1200,
+  "height": 1094,
+  "views": {
+    "streets-ce/pry-recess": {
+      "name": "Glazed brickwork and the timber seat on Ridgeway Corner",
+      "targets": [
+        "w501347120",
+        "w501347122"
+      ],
+      "context": [
+        "w501350501",
+        "w1153597160"
+      ],
+      "cameraBlock": "B299",
+      "fit": "estimated",
+      "note": "Link only. Published in Architecture Today, 6 March 2018. No exposure date. The calibrated camera approximates straightened verticals at a standing eye height, with about 28 px RMS at source width. The frontal composition includes the short upper return over the lower terrace. The horizontal station and focal length are coupled, so use the door and corner positions ahead of a pixel match to the roof. The paving behind the opening has changed since the hotel opened. Source credit David Grandorge for Architecture Today, Ryle Yard, 6 March 2018.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2136.61707,-1650.40621],
+        "view": [-2126.7086733418882,-1655.1836230725241],
+        "heading": 64.258586,
+        "pitch": 0.2340835,
+        "vfov": 54.626996,
+        "zoom": 1.4858098554297439,
+        "viewSize": [1200,1094],
+        "eyeHeight": 1.686242819536922,
+        "eyeY": 17.42
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c937d7c3c8acdc6b2154034caa30447161110cbe723a1e56b37552240b6361fc",
+          "elevation": 15.73375718046308,
+          "absoluteEye": 17.42
+        },
+        {
+          "version": "after",
+          "sha256": "0de92a7ed58706f4ab77b29c04d778ceab1470a200c70b4fe341e7b10531feb3",
+          "elevation": 15.73375718046308,
+          "absoluteEye": 17.42
+        }
+      ]
+    }
+  }
+}

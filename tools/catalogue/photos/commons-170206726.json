@@ -54,6 +54,108 @@
           "absoluteEye": 3.31
         }
       ]
+    },
+    "streets-cd/haylingfen-4x": {
+      "name": "Fen Road flats, road gables from the level crossing approach",
+      "targets": [
+        "w1087774879"
+      ],
+      "role": "support",
+      "context": [
+        "w58739416",
+        "w1328231244",
+        "w1328231245",
+        "w1328231246",
+        "n21137493"
+      ],
+      "cameraBlock": "B216",
+      "status": "Zoom control",
+      "note": "Retain the November 2024 fenroadsign station and inspect the two visible gable peaks, pale verges and deep openings on the left of the photograph. The nearest yard is screened by a timber fence and shed. The road is open in the game during the train-free interval. The left margin of the game view extends beyond the photograph. Compare the gables within the photographed area.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          2741.82,
+          -1915.78
+        ],
+        "view": [
+          2734.4306383217113,
+          -1907.6315440734188
+        ],
+        "heading": 222.20306,
+        "pitch": 0.137883,
+        "vfov": 11.53825,
+        "zoom": 7.594898484618187,
+        "viewSize": [
+          1280,
+          1280
+        ],
+        "eyeHeight": 1.612196823518699,
+        "eyeY": 3.31
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4dfaed1a37b4732c24b77134bbcc5af6bb19f26ccae89b617628859732b0292a",
+          "elevation": 1.697803176481301,
+          "absoluteEye": 3.31
+        },
+        {
+          "version": "after",
+          "sha256": "4d27d45092389c5b8df0344179676c40c98bb8a427d7d88716fae5cfa2450fb7",
+          "elevation": 1.697803176481301,
+          "absoluteEye": 3.31
+        }
+      ]
+    },
+    "streets-ce/fenroadgarage-4x": {
+      "name": "Fen Road, garage beside the crossing",
+      "targets": [
+        "w58739416"
+      ],
+      "role": "support",
+      "context": [
+        "w131037280",
+        "n21137493",
+        "n2187493137"
+      ],
+      "cameraBlock": "B216",
+      "status": "Zoom control",
+      "note": "The Fen Road approach at 4×. The surveyed garage has no independent mapped outline, so the view is linked to Fen Road. Compare the garage roof, circular detail and pale recessed door behind the hedge. Dimensions are estimated from the photograph and Environment Agency data for TL4560. The rightmost edge extends slightly beyond the photographed area.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          2741.82,
+          -1915.78
+        ],
+        "view": [
+          2731.0740814585456,
+          -1913.429418220861
+        ],
+        "heading": 257.66136,
+        "pitch": 0.048203,
+        "vfov": 11.53825,
+        "zoom": 7.594898484618187,
+        "viewSize": [
+          1280,
+          1280
+        ],
+        "eyeHeight": 1.612196823518699,
+        "eyeY": 3.31
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "94da84c62d6c38ec1ea12542bc057113f0c5d4ee2c58bc1ce13987cba9917abf",
+          "elevation": 1.697803176481301,
+          "absoluteEye": 3.31
+        },
+        {
+          "version": "after",
+          "sha256": "735ac3f42e012d77b572f5cef36be6cc58d840439dc36bd4e8b227feaa8af71e",
+          "elevation": 1.697803176481301,
+          "absoluteEye": 3.31
+        }
+      ]
     }
   }
 }

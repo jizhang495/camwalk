@@ -1,0 +1,59 @@
+{
+  "id": "ref-34d48fff3e65681e",
+  "url": "https://trumpingtonresidentsassociation.org/wp-content/uploads/TM_2881_0316-1-1.jpg",
+  "aliases": [
+    "https://trumpingtonresidentsassociation.org/meadows/trumpingtonmeadows_2016/"
+  ],
+  "photographer": "Andrew Roberts",
+  "date": "2016-03-04",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "78c05f3c3009c63ef01d4f61501c884d1e872e78f041d2c3c77586788c00174c",
+  "width": 461,
+  "height": 307,
+  "views": {
+    "streets-ce/pae8": {
+      "name": "Five gables at Charger Road and Osprey Drive",
+      "targets": [
+        "w389556894",
+        "w1030536970"
+      ],
+      "context": [
+        "w389556896",
+        "w389554555",
+        "w833358848",
+        "w389556893",
+        "w32863765"
+      ],
+      "cameraBlock": "B829",
+      "fit": "estimated",
+      "note": "Standing eye around 1.75 m, fitted to the gable peaks, flank wall and street corner. The lamp, rails and side door help locate the end gable. Newly completed in 2016, with the same silhouette in the later Hereward Road aerial. The angle of the junction and planting positions are approximate. Source credit Andrew Roberts / Trumpington Residents Association.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-770.917,3662.51],
+        "view": [-770.4839909998005,3651.5185258856814],
+        "heading": 2.256,
+        "pitch": 0.053075,
+        "rollDeg": 0.081,
+        "vfov": 46.041,
+        "zoom": 1.8059123411860531,
+        "viewSize": [922,614],
+        "eyeHeight": 1.748343615412713,
+        "eyeY": 13.121
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4ad42a598cd21c2f0039b6659bf7837c1103a2c2a152c43daa2be2dcacff86d0",
+          "elevation": 11.372656384587287,
+          "absoluteEye": 13.121
+        },
+        {
+          "version": "after",
+          "sha256": "6d334ddad609ef419f50c360e581632696357eba0ccb11ad7ea2879a7cfbb641",
+          "elevation": 11.372656384587287,
+          "absoluteEye": 13.121
+        }
+      ]
+    }
+  }
+}

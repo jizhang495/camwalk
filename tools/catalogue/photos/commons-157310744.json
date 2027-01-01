@@ -1,0 +1,112 @@
+{
+  "id": "commons-157310744",
+  "url": "https://commons.wikimedia.org/wiki/File:On_the_Chisholm_Trail_at_Ditton_Meadows_-_geograph.org.uk_-_7152526.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/7152526"
+  ],
+  "page": 157310744,
+  "photographer": "John Sutton",
+  "date": "2022-04-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "675f763b56e72b3a96d8e836b454a210a73dbdd1b423d0af8f6663472cd76826",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/9/91/On_the_Chisholm_Trail_at_Ditton_Meadows_-_geograph.org.uk_-_7152526.jpg",
+  "width": 1280,
+  "height": 960,
+  "views": {
+    "streets-ce/dittonbrook": {
+      "name": "Chisholm Trail past the Ditton Meadows cattle grid",
+      "targets": [
+        "n9351136113",
+        "n9351136114",
+        "w508703890",
+        "w1013560456",
+        "w962762159",
+        "w1009144100"
+      ],
+      "context": [
+        "w1013754908",
+        "w1013754912",
+        "w1013754914",
+        "w1015911338",
+        "w1054354750",
+        "n9261956234",
+        "n9261956236"
+      ],
+      "cameraBlock": "G003",
+      "fit": "estimated",
+      "note": "West edge of the shared path. Fit the two openings, the bridge, the east gables, the stair rails and the river crossing. The view predates completion of the west apartments and the 2025 repairs. June 2025 still shows distinct gates and much thicker summer planting. The path width, gate angle, marker position and eye height are estimated.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2678.691434,-1748.810984],
+        "view": [2682.938881537067,-1758.9578647729204],
+        "heading": 22.714009,
+        "pitch": 0.026751,
+        "rollDeg": -0.017801,
+        "vfov": 31.722108,
+        "zoom": 2.7006883689200736,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.7707474399250986,
+        "eyeY": 2.581539
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ab70803baccff4e8c7f661470bb32b7605c25db62c473b1f04ff9a9591cf9b45",
+          "elevation": 0.8107915600749012,
+          "absoluteEye": 2.581539
+        },
+        {
+          "version": "after",
+          "sha256": "13c5747fc6718e4028e3b53f9abfb8e6789d23a16000450aa6d19bd34bea3d5e",
+          "elevation": 0.8107915600749012,
+          "absoluteEye": 2.581539
+        }
+      ]
+    },
+    "streets-ce/dittonbrook-4x": {
+      "name": "Chisholm Trail pedestrian gate and cycle grid",
+      "targets": [
+        "n9351136113",
+        "n9351136114",
+        "w508703890",
+        "w1013560456"
+      ],
+      "role": "support",
+      "context": [
+        "w962762159",
+        "w147135383"
+      ],
+      "cameraBlock": "G003",
+      "status": "Zoom control",
+      "note": "Detail from the same camera. Check positions, contrasting path surface, black posts, warning bands and the grid insert. The gate must remain passable. Its resting angle and the post colours following the 2025 work are uncertain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2678.691434,-1748.810984],
+        "view": [2684.883710025743,-1757.9025029941508],
+        "heading": 34.25896,
+        "pitch": -0.076709,
+        "rollDeg": -0.017801,
+        "vfov": 8.12587,
+        "zoom": 10.802752660933905,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.7707474399250986,
+        "eyeY": 2.581539
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5aace44153931ceedf90651c3219b09a4a57ced2cad8351b2faaa3efd33ec268",
+          "elevation": 0.8107915600749012,
+          "absoluteEye": 2.581539
+        },
+        {
+          "version": "after",
+          "sha256": "c2a5dc4ba748351b7c75db60a4ba5a587978c826c16bcd42827ec60195b66d54",
+          "elevation": 0.8107915600749012,
+          "absoluteEye": 2.581539
+        }
+      ]
+    }
+  }
+}

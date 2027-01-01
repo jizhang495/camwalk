@@ -1,0 +1,46 @@
+{
+  "id": "ref-807ea16eec28545b",
+  "url": "https://assets.reapit.net/bid/live/pdf.php?p=CAL060027&t=L#page=2",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "56ff93c816c9b44ef1a58ae7332c28a54a29efb66964c32c0b701f325df4eb96",
+  "width": 555,
+  "height": 369,
+  "views": {
+    "streets-ce/ctnoakrear": {
+      "name": "Oak Cottage from its rear garden",
+      "targets": [
+        "w179424810"
+      ],
+      "cameraBlock": "B799",
+      "fit": "estimated",
+      "note": "The garden photo at the foot of page 2 of the 7 May 2025 particulars. Bidwells dates the photographs to August 2022, day unspecified. The sunroom corner, kitchen window and rear eaves locate the camera about 1.68 m above the private garden. The lens and summer foliage are estimates. Source credit Bidwells, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1770.38453,2652.33954],
+        "view": [-1759.7040108803485,2649.707713384366],
+        "heading": 76.15731,
+        "pitch": -0.035398,
+        "rollDeg": 0.50633,
+        "vfov": 81.34467,
+        "zoom": 0.8929717027453447,
+        "viewSize": [1110,738],
+        "eyeHeight": 1.6769978810828903,
+        "eyeY": 14.73311
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "39dd3fc0da480ea5a6e971171950727a72ef5326b31fc44413946602f3deecca",
+          "elevation": 13.05611211891711,
+          "absoluteEye": 14.73311
+        },
+        {
+          "version": "after",
+          "sha256": "95ad3ae1d64918a36626a25beebd86590b3dad2aa70a4eb4c99d9ad6af706ec8",
+          "elevation": 13.05611211891711,
+          "absoluteEye": 14.73311
+        }
+      ]
+    }
+  }
+}

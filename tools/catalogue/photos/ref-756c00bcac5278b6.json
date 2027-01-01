@@ -1,0 +1,56 @@
+{
+  "id": "ref-756c00bcac5278b6",
+  "url": "https://www.rightmove.co.uk/house-prices/details/e86dd716-d20d-4298-ac03-fd69a3cba3c8",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/33db62da8/169997708/33db62da8ff1ecd2435d062771f3610c_max_296x197.jpeg"
+  ],
+  "date": "2025-11-28",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0135e61fb3674c2f225511f059de8b0e32ff8746ca0d43a0f93da27f4e44e9a2",
+  "width": 295,
+  "height": 197,
+  "views": {
+    "streets-cc/meadow240": {
+      "name": "The entrance to 240 Osprey Drive",
+      "targets": [
+        "w995663258",
+        "w995663256",
+        "w1201814949"
+      ],
+      "context": [
+        "w1021983267",
+        "w995663244"
+      ],
+      "cameraBlock": "B845",
+      "fit": "estimated",
+      "note": "28 November 2025 from EXIF. Across the avenue from the junction. The parapet, low garden wall and two upper bays define the detached frontage. The gap on its right differs from the mapped outline. Source credit Rightmove · 240 Osprey Drive, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-922.991,4233.133],
+        "view": [-933.2956709800133,4236.981864247238],
+        "heading": 249.519,
+        "pitch": 0.11855,
+        "rollDeg": 0,
+        "vfov": 41.126,
+        "zoom": 2.0454500680966996,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.963936238620823,
+        "eyeY": 13.97
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b71c3df3a199d03b05485ffb394eeb47f135f1747f0ceb2fff136bfe642faf73",
+          "elevation": 12.006063761379178,
+          "absoluteEye": 13.97
+        },
+        {
+          "version": "after",
+          "sha256": "e0d69a2fa819d55817d4c85ce574bdc375ad1c5e38304d32ea5b1bbf3f426986",
+          "elevation": 12.006063761379178,
+          "absoluteEye": 13.97
+        }
+      ]
+    }
+  }
+}

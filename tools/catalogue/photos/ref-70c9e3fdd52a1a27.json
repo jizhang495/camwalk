@@ -1,0 +1,54 @@
+{
+  "id": "ref-70c9e3fdd52a1a27",
+  "url": "https://media.onthemarket.com/properties/18559895/1613293651/image-26-1024x1024.jpg",
+  "aliases": [
+    "https://www.onthemarket.com/details/18559895/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "96001b932d2de39ddf8168ae86e4958b5fe2f12396d09b835634e7c83b85d6c0",
+  "width": 1024,
+  "height": 684,
+  "views": {
+    "streets-ce/pae4": {
+      "name": "Charger Road gable and drive",
+      "targets": [
+        "w389554568",
+        "w389556891"
+      ],
+      "context": [
+        "w389554555",
+        "w389554559"
+      ],
+      "cameraBlock": "B829",
+      "fit": "estimated",
+      "note": "Undated property photograph. A straight view across the flush block lane, fitted to the end gable, step in the eaves and private garage. Perspective correction gives an effective height of about 3.4 m. Check the street plate and the full-height window behind it. Source credit Cooke Curtis & Co via OnTheMarket.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-808.872,3637.199],
+        "view": [-808.0525945856425,3626.229561784352],
+        "heading": 4.272,
+        "pitch": 0.037629,
+        "rollDeg": 0.215,
+        "vfov": 64.496,
+        "zoom": 1.2162337426520795,
+        "viewSize": [1152,770],
+        "eyeHeight": 3.430923883616922,
+        "eyeY": 13.932
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "01465b821e91ed9303843db22ef895b69af7389b8c865fd2f639953cd573e9e6",
+          "elevation": 10.501076116383079,
+          "absoluteEye": 13.932
+        },
+        {
+          "version": "after",
+          "sha256": "99aaf956863c8ba2c85e5dcb831898cd836e8d6922e37082865c407bc86d3251",
+          "elevation": 10.501076116383079,
+          "absoluteEye": 13.932
+        }
+      ]
+    }
+  }
+}

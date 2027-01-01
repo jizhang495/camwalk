@@ -1,0 +1,51 @@
+{
+  "id": "ref-c65314cea1e98544",
+  "url": "https://www.onthemarket.com/details/18404184/",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "add6cb9ae7a6c01fe2dfdc52215ca60f8ba4d1a73aec4ef496aba9cfb4015da8",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-ce/fdberry": {
+      "name": "Three rendered gables at the turn",
+      "targets": [
+        "w211724212",
+        "w211724255",
+        "w211724273"
+      ],
+      "context": [
+        "w211724214",
+        "w211724300"
+      ],
+      "cameraBlock": "B237",
+      "fit": "estimated",
+      "note": "First published photograph, image 0. Compare the pale door, the brown porch of No. 31 and the small gables under the branches. The earlier Pocock & Shaw listing shows a darker door on the left. Source credit OnTheMarket · Stanbury Close, letting particulars.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3633.5939,-2069.3279],
+        "view": [3626.3869199879364,-2061.0176990935406],
+        "heading": 220.9333,
+        "pitch": 0.12233,
+        "vfov": 72.69975,
+        "zoom": 1.042685565317362,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.6130440234720709,
+        "eyeY": 10.0397
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "902f1679b64199620bfdc57e4445c128bdecd6e3e7e77d9a7462892125999dfa",
+          "elevation": 8.426655976527929,
+          "absoluteEye": 10.0397
+        },
+        {
+          "version": "after",
+          "sha256": "b1f9a1fc31b767594db7932bf1377905365c368c8fd7af2dc34ffddd509d4b30",
+          "elevation": 8.426655976527929,
+          "absoluteEye": 10.0397
+        }
+      ]
+    }
+  }
+}

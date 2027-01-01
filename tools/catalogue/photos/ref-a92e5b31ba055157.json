@@ -1,0 +1,52 @@
+{
+  "id": "ref-a92e5b31ba055157",
+  "url": "https://atlive-wp.s3.eu-west-2.amazonaws.com/wp-content/uploads/Witherford-Watson-Mann-Ryle-Yard-ph-David-Grandorge-02.jpg",
+  "photographer": "David Grandorge",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c8a340f2ada434d3937ce05d599da71ae834c8f76ba03cf0e334c95b7778ea5d",
+  "width": 1200,
+  "height": 824,
+  "views": {
+    "streets-ce/pry-approach": {
+      "name": "Ryle Yard framed by the two brick ranges at Ridgeway Corner",
+      "targets": [
+        "w501347120",
+        "w501347122"
+      ],
+      "context": [
+        "w501350501",
+        "w501347107",
+        "w1265651365"
+      ],
+      "cameraBlock": "B299",
+      "fit": "estimated",
+      "note": "Link only. Published in Architecture Today, 6 March 2018. No exposure date. The calibrated camera approximates straightened verticals at a standing eye height, with about 16 px RMS at source width. Check the rhythm of the openings, the red cutback by the corner and the three-storey line along Ridgeway. The taller trees may obscure part of the view through the later square. Source credit David Grandorge for Architecture Today, Ryle Yard, 6 March 2018.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2098.36292,-1605.01504],
+        "view": [-2101.3223148360266,-1615.6094716602872],
+        "heading": 344.393095,
+        "pitch": 0.1677414,
+        "vfov": 36.041741,
+        "zoom": 2.3586658942738326,
+        "viewSize": [1200,824],
+        "eyeHeight": 1.703411880323884,
+        "eyeY": 17.52
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "63a00d285444492679aa859c3da692fea2aecc3ff2c5bdca67b0d8d06a818649",
+          "elevation": 15.816588119676116,
+          "absoluteEye": 17.52
+        },
+        {
+          "version": "after",
+          "sha256": "43966d816302b32b8b72f6d2277d257887700841549792a71785f302504b014c",
+          "elevation": 15.816588119676116,
+          "absoluteEye": 17.52
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "id": "ref-e936c892acde88b8",
+  "url": "https://www.rightmove.co.uk/house-prices/details/6d65c080-f9bb-44a3-a937-6da86e39c9e3",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/b30ba4518/128208008/b30ba4518869ffbe12f7ff65b48cb6cf.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "067dfd19bc6be4f35200a8c34c3a9559f361b3b1806f77c2955762595bdf3c63",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-cd/orf25": {
+      "name": "Ring Fort Road · cream return pair",
+      "targets": [
+        "w721248106",
+        "w721248107",
+        "w721248105"
+      ],
+      "cameraBlock": "B046",
+      "fit": "estimated",
+      "note": "Link only. Pavement view across the white garage pair. Fit to the projecting bay, two pitched eaves and foreground street light. The nearest end of No. 23 is cropped at left. Source credit 25 Ring Fort Road, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-234.970721,-3168.383598],
+        "view": [-228.06751889399453,-3176.947814291269],
+        "heading": 38.870614,
+        "pitch": 0.294891,
+        "vfov": 67.965953,
+        "zoom": 1.1383384575677329,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6320031740232999,
+        "eyeY": 8.886049
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "83a46a27d353ae9ddbb0701ea8388f611953c0ec5394de740eda8437c965dda8",
+          "elevation": 7.2540458259767,
+          "absoluteEye": 8.886049
+        },
+        {
+          "version": "after",
+          "sha256": "b3340c1f1e45b099b9f4b7c9e3e07efa87da48a93f82f65b0a9b7246d8174775",
+          "elevation": 7.2540458259767,
+          "absoluteEye": 8.886049
+        }
+      ]
+    }
+  }
+}

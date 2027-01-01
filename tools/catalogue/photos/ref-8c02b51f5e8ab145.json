@@ -1,0 +1,85 @@
+{
+  "id": "ref-8c02b51f5e8ab145",
+  "url": "https://coulson.co.uk/wp-content/uploads/2026/07/Ext-35-scaled.jpg",
+  "aliases": [
+    "https://coulson.co.uk/project/granby-court-st-johns-college/"
+  ],
+  "date": "2026-06-23",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "af81eb9ff435f5f0ce1e52e0c71932de0d14c2fe8f7cf4bc238bdfea619ba7fc",
+  "width": 2560,
+  "height": 1707,
+  "views": {
+    "streets-ce/granby-warehouse": {
+      "name": "The Warehouse · St John’s College",
+      "targets": [
+        "w158913939"
+      ],
+      "cameraBlock": "B457-02",
+      "fit": "estimated",
+      "note": "Coulson photograph dated by EXIF, 23 June 2026. Align the south-west elevation, dark sashes and solar panels from across the Cam. The camera position, vegetation and level at the water’s edge are approximate. Source credit Coulson Building Group · Granby Court project gallery.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-109.677,-579.911],
+        "view": [-103.08328310831565,-588.7157088283665],
+        "heading": 36.829,
+        "pitch": 0.00459,
+        "vfov": 36.776,
+        "zoom": 2.308284025640529,
+        "viewSize": [1152,768],
+        "eyeHeight": 2.457005776267508,
+        "eyeY": 3.074
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8d711c47d4f360b8fc0c71511ef37b9f7561886fc1d1f6826641909f806849e8",
+          "elevation": 0.6169942237324917,
+          "absoluteEye": 3.074
+        },
+        {
+          "version": "after",
+          "sha256": "e2045d98c1e1806ea86317986d990c842fcc3da7f08ebe408a688a1f79cf52c2",
+          "elevation": 0.6169942237324917,
+          "absoluteEye": 3.074
+        }
+      ]
+    },
+    "streets-ce/granby-warehouse-4x": {
+      "name": "The Warehouse · heads and slate bays",
+      "targets": [
+        "w158913939"
+      ],
+      "role": "support",
+      "cameraBlock": "B457-02",
+      "status": "Zoom control",
+      "note": "Fourfold detail from the same angle, checking the sashes, arched brick heads, flashing and roof modules. Foliage may obscure parts of the west end. Source credit Coulson Building Group · Granby Court project gallery.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-109.677,-579.911],
+        "view": [-102.77643105118099,-588.4773380847707],
+        "heading": 38.853,
+        "pitch": 0.15339,
+        "vfov": 9.501,
+        "zoom": 9.233514079815807,
+        "viewSize": [1152,768],
+        "eyeHeight": 2.457005776267508,
+        "eyeY": 3.074
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "648d6ccd9d78440adf94f2b687c0029aaa1a4ba86a9ca7118f283075ff5b7487",
+          "elevation": 0.6169942237324917,
+          "absoluteEye": 3.074
+        },
+        {
+          "version": "after",
+          "sha256": "e04a9ce8ad52ccd847f03d15006134a6afaec7f747c0c01cc50d540886c21c1a",
+          "elevation": 0.6169942237324917,
+          "absoluteEye": 3.074
+        }
+      ]
+    }
+  }
+}

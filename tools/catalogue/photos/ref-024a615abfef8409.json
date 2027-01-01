@@ -1,0 +1,87 @@
+{
+  "id": "ref-024a615abfef8409",
+  "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/FAn1mkNhII8ntQx_mkIGzzOI-Ik/Brochure/%5B0%5D/wOnoZxzLEE23okXtnChHbw.pdf#page=1",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9182e4185b95d434adf718c0e6244b710eff250f69217ef28aa471f14e01ce5c",
+  "width": 2048,
+  "height": 1879,
+  "views": {
+    "streets-cd/plc-north": {
+      "name": "Larchfield, white ground floor and birches",
+      "targets": [
+        "w176193793"
+      ],
+      "context": [
+        "w192966813"
+      ],
+      "cameraBlock": "B617-04",
+      "fit": "estimated",
+      "note": "The brochure for No. 8 uses a photograph looking along the communal lawn towards Spens Avenue. Fit to the north corner, white screen, groups of white casements, low white brickwork and birch. The photograph is undated. The unit numbers do not establish which upper flat appears in the photograph. Single large embedded photo panel. A narrow continuation lies beyond the selected crop. Fit uses the aperture positions on the floor plan and the visible trees. Source credit Redmayne Arnold & Harris, 8 Larchfield, front cover.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1300.296,493.079],
+        "view": [-1289.6894225137744,490.1634358987172],
+        "heading": 74.63,
+        "pitch": -0.006,
+        "vfov": 85.5,
+        "zoom": 0.8300896589735577,
+        "viewSize": [1046,960],
+        "eyeHeight": 1.6199885292413265,
+        "eyeY": 7.324894
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "de53afed087af2d64cbfedfdb714a2f05d0ed578ce060b68a691eb772b7d853f",
+          "elevation": 5.704905470758673,
+          "absoluteEye": 7.324894
+        },
+        {
+          "version": "after",
+          "sha256": "11217f74ae1f35f466154aaf62584f6218f3996ae8cc596cd55d9929c27db53a",
+          "elevation": 5.704905470758673,
+          "absoluteEye": 7.324894
+        }
+      ]
+    },
+    "streets-cd/plc-north-4x": {
+      "name": "Larchfield, white ground floor and birches at 4×",
+      "targets": [
+        "w176193793"
+      ],
+      "role": "support",
+      "context": [
+        "w192966813"
+      ],
+      "cameraBlock": "B617-04",
+      "status": "Zoom control",
+      "note": "Same viewpoint at 4×. Check the white screen, first glazed opening and garden planting. Source credit Redmayne Arnold & Harris, 8 Larchfield, front cover.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1300.296,493.079],
+        "view": [-1289.6894225137744,490.1634358987172],
+        "heading": 74.63,
+        "pitch": -0.006,
+        "vfov": 26.024959,
+        "zoom": 3.320358674287895,
+        "viewSize": [1046,960],
+        "eyeHeight": 1.6199885292413265,
+        "eyeY": 7.324894
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "aa2984091712eb039a0c366cfe031136b756c57d93d1c459dff6ce34076169c6",
+          "elevation": 5.704905470758673,
+          "absoluteEye": 7.324894
+        },
+        {
+          "version": "after",
+          "sha256": "2327e0712967d5231d04aa70c9d4ea960b718e8cb5a242d205ea599f9aa9cf47",
+          "elevation": 5.704905470758673,
+          "absoluteEye": 7.324894
+        }
+      ]
+    }
+  }
+}

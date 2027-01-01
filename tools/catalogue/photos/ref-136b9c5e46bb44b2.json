@@ -1,0 +1,51 @@
+{
+  "id": "ref-136b9c5e46bb44b2",
+  "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=9&zoom=215,70,288",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "8f0469b01653fd6740f43107e0514af432fdc3cfdfd9f5ab7108ef74e5a94280",
+  "width": 230,
+  "height": 173,
+  "views": {
+    "streets-cb/fdcart": {
+      "name": "Cart shed and horse chestnut on High Street",
+      "targets": [
+        "w677150651",
+        "w677150650"
+      ],
+      "context": [
+        "w211713407",
+        "w677150652",
+        "w3702267"
+      ],
+      "cameraBlock": "B237",
+      "fit": "estimated",
+      "note": "Image Im1 (36 0 R), PDF page 9 of the 2006 appraisal. Compare the dark boarded wall and pantiles with the ridge of No. 27A and the tree on the verge. The notices and low barrier in the photograph may have changed. Source credit South Cambridgeshire District Council · Fen Ditton Conservation Area Appraisal, p. 7.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3633.6288,-1891.2774],
+        "view": [3627.8822652495005,-1881.8977764275264],
+        "heading": 211.4942,
+        "pitch": 0.16283,
+        "vfov": 52.44803,
+        "zoom": 1.5577658161255583,
+        "viewSize": [1105,831],
+        "eyeHeight": 1.5667953854441574,
+        "eyeY": 8.1383
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b66754e5c137c3e589187947ffcbd1e31caf0dfded5b282ff812e4f2e1848185",
+          "elevation": 6.571504614555842,
+          "absoluteEye": 8.1383
+        },
+        {
+          "version": "after",
+          "sha256": "761ff0e8a2dc4135497f5cc4bc87f956e6c45a4285bb78eb1ecbc47e72148add",
+          "elevation": 6.571504614555842,
+          "absoluteEye": 8.1383
+        }
+      ]
+    }
+  }
+}

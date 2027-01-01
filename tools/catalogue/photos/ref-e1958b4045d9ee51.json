@@ -1,0 +1,94 @@
+{
+  "id": "ref-e1958b4045d9ee51",
+  "url": "https://www.rightmove.co.uk/properties/93785538",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/adf41a07a/93785538/adf41a07a45a83ad4166af7a8c5aacbc.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e1958b4045d9ee512bc0bce8a10bdd518d9ce7b5817abd3ebfc24db85ab89b99",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-ce/highfieldorchard": {
+      "name": "No. 10 from the garden, fruit tree and white garage",
+      "targets": [
+        "w170756175",
+        "w430531393",
+        "w170756137"
+      ],
+      "context": [
+        "w4075971"
+      ],
+      "cameraBlock": "B232",
+      "fit": "estimated",
+      "note": "Private exterior view of the sliding doors, kitchen casement, garage and fruit tree. The tree and left boundary hedge naturally conceal the rest of the ground floor. The advert dates the marketing only. Source credit Strutt & Parker via Rightmove, Highfield Avenue, December 2026 letting advert, garden view 3.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [737.56,-2094.27],
+        "view": [734.4163056695264,-2104.8112136851764],
+        "heading": 343.3939,
+        "pitch": 0.071084,
+        "rollDeg": -0.198322,
+        "vfov": 50.216147,
+        "zoom": 1.6374670266444669,
+        "viewSize": [1024,682],
+        "eyeHeight": 2.1457698971509913,
+        "eyeY": 9.5963
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bc1f80942b8cbe50069102b9c93226e588b36d37d9643a80689c363a39250760",
+          "elevation": 7.450530102849008,
+          "absoluteEye": 9.5963
+        },
+        {
+          "version": "after",
+          "sha256": "83bedd2e68309745da0879d3382f17e15ce7c1899a405ca9b65443e1ff239ab1",
+          "elevation": 7.450530102849008,
+          "absoluteEye": 9.5963
+        }
+      ]
+    },
+    "streets-ce/highfieldorchard-4x": {
+      "name": "No. 10 rear casement and garden tap",
+      "targets": [
+        "w170756175"
+      ],
+      "role": "support",
+      "context": [
+        "w4075971"
+      ],
+      "cameraBlock": "B232",
+      "status": "Zoom control",
+      "note": "Fourfold centre crop from the same position. Photograph date unknown. Source credit Strutt & Parker via Rightmove, Highfield Avenue, December 2026 letting advert, garden view 3.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [737.56,-2094.27],
+        "view": [734.4163056695264,-2104.8112136851764],
+        "heading": 343.3939,
+        "pitch": 0.071084,
+        "rollDeg": -0.198322,
+        "vfov": 13.363661,
+        "zoom": 6.549867989755015,
+        "viewSize": [1024,682],
+        "eyeHeight": 2.1457698971509913,
+        "eyeY": 9.5963
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3dc1ce5a960ab5c24631350c079050ee142230f70d7a88ba66d2167fda73ea02",
+          "elevation": 7.450530102849008,
+          "absoluteEye": 9.5963
+        },
+        {
+          "version": "after",
+          "sha256": "78014774cc24b99355c2e4a046caa092a1495531e3f528247e8bf1664aebeca0",
+          "elevation": 7.450530102849008,
+          "absoluteEye": 9.5963
+        }
+      ]
+    }
+  }
+}

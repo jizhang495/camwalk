@@ -5,7 +5,9 @@
     "commons-166072494#regional-second/p095-1x",
     "commons-166072494#regional-second/p095-4x",
     "commons-166072494#regional-second/p095-pass",
-    "commons-166072494#regional-second/p095-reverse"
+    "commons-166072494#regional-second/p095-reverse",
+    "ref-d612de954d2aea14#streets-cc/pem-wileman",
+    "ref-d612de954d2aea14#streets-cc/pem-wileman-4x"
   ],
   "assessment": {
     "exterior": "detailed",

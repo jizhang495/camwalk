@@ -1,0 +1,57 @@
+{
+  "id": "ref-69efa151095c0a72",
+  "url": "https://cpsbuildingservices.co.uk/wp-content/uploads/2025/06/Projects-3-01.jpg",
+  "aliases": [
+    "https://cpsbuildingservices.co.uk/case-studies/building-300-cambridge-science-park/",
+    "https://www.bidwells.co.uk/globalassets/kato/cb4/300-cambridge-science-park-cambridge_295263/projects-3-04.jpg"
+  ],
+  "photographer": "Thierry Cardineau",
+  "date": "2025-04-30",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6a3369d3739c6f622bf96e11ffd9a3d277e18f3461b8c193feca3f513478a958",
+  "width": 1200,
+  "height": 800,
+  "views": {
+    "streets-ce/cy-300-rear": {
+      "name": "300 Cambridge Science Park, eastern stair tower",
+      "targets": [
+        "w33831192"
+      ],
+      "context": [
+        "w32491185",
+        "w48872631",
+        "w237378904"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "CPS Building Services refurbishment gallery, dated by the original EXIF exposure. The five visible rear wall ends and upper eaves anchor this view from the main loop. The stair surround, low hedges and kerb returns are estimated. Source credit Thierry Cardineau / CPS Building Services.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1682.896,-3199.892],
+        "view": [1684.724303745467,-3189.045004774855],
+        "heading": 170.4325,
+        "pitch": 0.01176,
+        "rollDeg": 0.0076,
+        "vfov": 61.61538,
+        "zoom": 1.2868102858519366,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.4312899921894102,
+        "eyeY": 7.2081
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a8c3deb952a3a1a63a3a55ed5d1449c706d47d704179b97d817d0b856648bf8b",
+          "elevation": 5.77681000781059,
+          "absoluteEye": 7.2081
+        },
+        {
+          "version": "after",
+          "sha256": "b85ead095302fa5c589518ad87747ec4e5b6e3a9fce6fdb82e631710a4d818e1",
+          "elevation": 5.77681000781059,
+          "absoluteEye": 7.2081
+        }
+      ]
+    }
+  }
+}

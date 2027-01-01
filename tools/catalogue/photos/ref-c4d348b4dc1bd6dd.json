@@ -1,0 +1,55 @@
+{
+  "id": "ref-c4d348b4dc1bd6dd",
+  "url": "https://www.cheffins.co.uk/property-auctions/lot-view%2C10-lisa-crt-cambridge_4432.htm",
+  "aliases": [
+    "https://cdn.eigpropertyauctions.co.uk/ams/images/32/auction/1045/201985_web_medium"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a471be7a9791d6c3e965cc8bc83449cfb8c1112627c9a81cd86a1f7e32e2b138",
+  "width": 800,
+  "height": 611,
+  "views": {
+    "streets-ce/ger-lisa-gable": {
+      "name": "The gabled maisonettes beside the service drive",
+      "targets": [
+        "w781135430",
+        "w130127361",
+        "w130127359"
+      ],
+      "context": [
+        "w223064635",
+        "w781135433",
+        "w781135434",
+        "w781135435"
+      ],
+      "cameraBlock": "B262",
+      "fit": "estimated",
+      "note": "Cheffins’ September 2017 auction photograph shows the centre gable with a narrow path on each side, the two-storey ranges and Juliet railings. Door and window heads and the gable peak constrain the fit. Survey heights, roof junctions and gap widths are estimates. No flat number is inferred from the image. Source credit Cheffins, property auction archive via EIG.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2139.7607,-2000.8857],
+        "view": [2142.6519687740365,-2011.4989259410738],
+        "heading": 15.2388,
+        "pitch": 0.2355,
+        "vfov": 56.7408,
+        "zoom": 1.4208956058102082,
+        "viewSize": [1200,917],
+        "eyeHeight": 1.62,
+        "eyeY": 3.9727696302711957
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b58e5effdbfcaced5ade274d52a4d4d4bf24f74724d8ebdb589e082a5b5c7bb8",
+          "elevation": 2.3527696302711956
+        },
+        {
+          "version": "after",
+          "sha256": "e41037b4be589047c440f0159092100b1c0310d816dc950cd80066dfc2c73b77",
+          "elevation": 2.3527696302711956,
+          "absoluteEye": 3.9727696302711957
+        }
+      ]
+    }
+  }
+}

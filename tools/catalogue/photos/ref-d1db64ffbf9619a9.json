@@ -1,0 +1,54 @@
+{
+  "id": "ref-d1db64ffbf9619a9",
+  "url": "https://www.rightmove.co.uk/house-prices/details/a51bda33-ea46-4c70-8213-0a1bae394c9c",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/c42f855f6/93815547/c42f855f6a032578b0effccb066bf870_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ba85474c34ba0b4ef1b048053643cf5b4f5483360140c04492a5e58330bd4bc2",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-cd/pbad30": {
+      "name": "Badminton Close, brick centre pier and drive strips",
+      "targets": [
+        "w163129718",
+        "w190432056"
+      ],
+      "context": [
+        "w4076120",
+        "w190432066",
+        "w932155224"
+      ],
+      "cameraBlock": "B214",
+      "fit": "estimated",
+      "note": "The two flush garages, grass strip and central brick pier identify this side of the road. The archive photograph shows contrasting aprons and white frames. There is no capture date. Source credit Rightmove, 30 Badminton Close sale archive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-409.9795,-2246.2742],
+        "view": [-399.47862239308074,-2242.998292570828],
+        "heading": 107.3261,
+        "pitch": 0.05143,
+        "vfov": 64.2239,
+        "zoom": 1.2226574776965558,
+        "viewSize": [1152,864],
+        "eyeHeight": 1.8130304704964146,
+        "eyeY": 10.555
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b3bf0e337d1887761aa392758b3940e17a32bcb2c27249a004440ebd6b85b178",
+          "elevation": 8.741969529503585,
+          "absoluteEye": 10.555
+        },
+        {
+          "version": "after",
+          "sha256": "179093ab793fea42b20d3195b8118310c2af3b58db26ba56343c2047620e0d52",
+          "elevation": 8.741969529503585,
+          "absoluteEye": 10.555
+        }
+      ]
+    }
+  }
+}

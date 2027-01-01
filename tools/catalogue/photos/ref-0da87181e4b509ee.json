@@ -1,0 +1,53 @@
+{
+  "id": "ref-0da87181e4b509ee",
+  "url": "https://www.rightmove.co.uk/house-prices/details/63c17016-5b09-420a-ad52-75da83435181",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/c6d10ddc9/90725715/c6d10ddc9c62bd58b653901a92cd4dc5_max_296x197.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f6523f2e7bd65cc4691ca7871bd4a68dd5a281bd960f7790050944ae6c3022ee",
+  "width": 263,
+  "height": 197,
+  "views": {
+    "streets-cc/meadow310": {
+      "name": "The loggias at 310 Osprey Drive",
+      "targets": [
+        "w1087794829",
+        "w1087794828"
+      ],
+      "context": [
+        "w650349227"
+      ],
+      "cameraBlock": "B858",
+      "fit": "estimated",
+      "note": "Across the grass strip from the opposite side. The three floors, metal guard and outside store set the fit. Observer closer to the lane to clear a parked car. Source credit Rightmove · 310 Osprey Drive, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-839.531,4301.055],
+        "view": [-844.2246452365523,4311.003351340468],
+        "heading": 205.258,
+        "pitch": 0.21003,
+        "rollDeg": 0,
+        "vfov": 57.569,
+        "zoom": 1.3966574657687425,
+        "viewSize": [1052,788],
+        "eyeHeight": 1.9922315452694814,
+        "eyeY": 14.437
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "96cd8dc3142d31363489d2a41bdf0aa71f4037611505a86239bdbbabcf6920d1",
+          "elevation": 12.444768454730518,
+          "absoluteEye": 14.437
+        },
+        {
+          "version": "after",
+          "sha256": "1e74a6156d0dab024c6265ff2bbb6857cd00b9260e35d846b413bd4249616ebb",
+          "elevation": 12.444768454730518,
+          "absoluteEye": 14.437
+        }
+      ]
+    }
+  }
+}

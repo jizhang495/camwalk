@@ -1,0 +1,53 @@
+{
+  "id": "ref-62e1f5ba223bdbd4",
+  "url": "https://www.onthemarket.com/details/15752959/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/15752959/1522774541/image-0-1024x1024.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4da062b920b35d9b64e58230be91493f9d619ae725497eafab70f293b24708f1",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-cc/ger-207": {
+      "name": "The new gable and the end of the older terrace",
+      "targets": [
+        "w1302276753",
+        "w135932552"
+      ],
+      "context": [
+        "w3905963",
+        "w135932565",
+        "w135932550"
+      ],
+      "cameraBlock": "B262",
+      "fit": "estimated",
+      "note": "The completed detached house has a narrow recessed driveway, dark vertically ribbed cladding and a black door. Its separate gable, front fence and the chimney on No. 205 guide the fit. The outline and door height are estimates. The listing does not give a photograph date. Source credit Carter Jonas, Cambridge, via OnTheMarket.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2015.8216,-1761.9869],
+        "view": [2007.7699824980216,-1754.4921381224062],
+        "heading": 227.0514,
+        "pitch": 0.08921,
+        "vfov": 34.0845,
+        "zoom": 2.503210086043986,
+        "viewSize": [1200,799],
+        "eyeHeight": 1.62,
+        "eyeY": 3.853596359118818
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e660472d95cd15f6acc27801a1ce5b2fc60dadfed2c597cda5a25511980410e2",
+          "elevation": 2.2335963591188177
+        },
+        {
+          "version": "after",
+          "sha256": "fcf01d71e743be2b58da04aef269351380ff2bd09b0605224ecd761366459a66",
+          "elevation": 2.2335963591188177,
+          "absoluteEye": 3.853596359118818
+        }
+      ]
+    }
+  }
+}

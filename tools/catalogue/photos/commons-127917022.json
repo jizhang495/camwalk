@@ -1,0 +1,63 @@
+{
+  "id": "commons-127917022",
+  "url": "https://commons.wikimedia.org/wiki/File:Barnwell,_Norton_Close_-_geograph.org.uk_-_4298617.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4298617"
+  ],
+  "page": 127917022,
+  "photographer": "John Sutton",
+  "date": "2015-01-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "f1ace417be6e4b779f7066ccd5db5dbf4b4d7e1ed7b1ae23eade5411315a0198",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Barnwell%2C_Norton_Close_-_geograph.org.uk_-_4298617.jpg",
+  "width": 1024,
+  "height": 731,
+  "views": {
+    "streets-ce/norton-grove": {
+      "name": "Norton Close · Eastern approach",
+      "targets": [
+        "w3752180",
+        "w3752185",
+        "w169584661",
+        "w430080163"
+      ],
+      "context": [
+        "w430080116",
+        "w169584623",
+        "w462654946",
+        "w168712156"
+      ],
+      "cameraBlock": "B437",
+      "fit": "estimated",
+      "note": "From the Barnwell Road verge facing the end of Norton Close. The paired bins in the council inventory, the footpath, chimney and front corner constrain the position. The 2015 scene predates recent listings. Gaps between the trees and the width of the foreground path are estimated.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3101.817,-755.9252],
+        "view": [3090.9963267177245,-757.903337942168],
+        "heading": 280.3599,
+        "pitch": -0.01784,
+        "rollDeg": 0.2254,
+        "vfov": 37.35433,
+        "zoom": 2.2699485052486756,
+        "viewSize": [1024,731],
+        "eyeHeight": 1.607441018093823,
+        "eyeY": 7.32782
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "734e8b64848a56896fee8c8ed8d8310b952de186fdd9299f98c2d5b6b3c490bf",
+          "elevation": 5.720378981906177,
+          "absoluteEye": 7.32782
+        },
+        {
+          "version": "after",
+          "sha256": "1cba4388d08428da47f30f8f0bd2cc32d447ecd38e3b37505c64df976e65d594",
+          "elevation": 5.720378981906177,
+          "absoluteEye": 7.32782
+        }
+      ]
+    }
+  }
+}

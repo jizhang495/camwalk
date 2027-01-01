@@ -29,5 +29,10 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-f7abf939d44821a2#streets-cd/hurst83",
+    "ref-f7abf939d44821a2#streets-cd/hurst83-4x",
+    "ref-fb05a3735a3e5909#streets-cd/hurst87"
+  ]
 }

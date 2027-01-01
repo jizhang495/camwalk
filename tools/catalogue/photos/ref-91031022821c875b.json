@@ -1,0 +1,90 @@
+{
+  "id": "ref-91031022821c875b",
+  "url": "https://www.rightmove.co.uk/house-prices/details/81f6ed66-2ba8-4e97-b72c-0b00c2ef6bef",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e594da3d118328d9bf0ecefdb6ed387ed996f26fea6a44b6a66dc3da7310c629",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-cc/gc-high-honeysuckle": {
+      "name": "Grantchester · Honeysuckle Cottage and terrace",
+      "targets": [
+        "w201277399",
+        "w201277398"
+      ],
+      "context": [
+        "w201277397"
+      ],
+      "cameraBlock": "B797",
+      "fit": "estimated",
+      "note": "Undated lead exterior linked to the April 2014 sale. Estimated viewpoint from opposite Nos. 38 and 36 using the cross gables, stack heads, upper and lower windows and 2022 EA surface. The tree and parked cars may have changed. No. 34 lies beyond the right edge. Source credit Rightmove · 38 High Street, Grantchester · lead listing photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1531.17904,2730.85581],
+        "view": [-1541.9615942843943,2728.679454536366],
+        "heading": 281.41129,
+        "pitch": 0.14907,
+        "rollDeg": -0.35854,
+        "vfov": 27.89588,
+        "zoom": 3.089536768160993,
+        "viewSize": [656,437],
+        "eyeHeight": 1.6338654962754244,
+        "eyeY": 13.01779
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "94c0c28e86fb3da1f11d777bc43246e57135e60c3c5586e0ac8139a77d076e40",
+          "elevation": 11.383924503724575,
+          "absoluteEye": 13.01779
+        },
+        {
+          "version": "after",
+          "sha256": "05e7c572e48cf712149124b42b2bd0ea2f19d14a046f73bbf3ab296aeedff5c2",
+          "elevation": 11.383924503724575,
+          "absoluteEye": 13.01779
+        }
+      ]
+    },
+    "streets-cc/gc-high-honeysuckle-4x": {
+      "name": "Grantchester · south cross gable and casements at 4×",
+      "targets": [
+        "w201277399"
+      ],
+      "role": "support",
+      "context": [
+        "w201277398"
+      ],
+      "cameraBlock": "B797",
+      "status": "Zoom control",
+      "note": "Optical 4× control on No. 38, keeping the same estimated position opposite the row. The undated lead photograph shows divided lights, the red gable inset and the continuous header above. Source credit Rightmove · 38 High Street, Grantchester · lead listing photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1531.17904,2730.85581],
+        "view": [-1541.5375334470339,2727.154240939756],
+        "heading": 289.66416,
+        "pitch": 0.1551,
+        "rollDeg": -0.35854,
+        "vfov": 7.10596,
+        "zoom": 12.358141562192934,
+        "viewSize": [656,437],
+        "eyeHeight": 1.6338654962754244,
+        "eyeY": 13.01779
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "aa291b3bd5fa3c63d5e3fe6822f54da98df3d7feb828082e4f1e965016d3313e",
+          "elevation": 11.383924503724575,
+          "absoluteEye": 13.01779
+        },
+        {
+          "version": "after",
+          "sha256": "5e877361b7d42bd0b46225e2be51676007c5c8f385e94c9f5244d4ac0b7ee516",
+          "elevation": 11.383924503724575,
+          "absoluteEye": 13.01779
+        }
+      ]
+    }
+  }
+}

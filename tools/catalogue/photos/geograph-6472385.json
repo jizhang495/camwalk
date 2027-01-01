@@ -1,0 +1,57 @@
+{
+  "id": "geograph-6472385",
+  "url": "https://www.geograph.org.uk/photo/6472385",
+  "photographer": "John Sutton",
+  "date": "2020-05-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "fa36a17ec7999942aed6653125221f75416a167a4e3db2b17ef542d5dfad215f",
+  "download": "https://s0.geograph.org.uk/geophotos/06/47/23/6472385_60755a44.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-cc/gc-high-north": {
+      "name": "Grantchester · High Street looking north beside No. 40",
+      "targets": [
+        "w201277398",
+        "w201277397"
+      ],
+      "role": "support",
+      "context": [
+        "w48654407",
+        "w179316487",
+        "w200837811"
+      ],
+      "cameraBlock": "B803",
+      "status": "Supplementary view",
+      "note": "The west-side trees and hedges screen the cottages. Compare the tree line and garden edges at Nos. 34 and 36. The White Cottage chimney, main stack, end light and kerb opposite guide the fit. The parked cars and temporary construction covers are incidental. Source credit John Sutton · Geograph Britain and Ireland.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1535.66673,2752.1019],
+        "view": [-1535.0964315560627,2741.1166935984415],
+        "heading": 2.97185,
+        "pitch": 0.04259,
+        "rollDeg": 0.0324,
+        "vfov": 37.62497,
+        "zoom": 2.2523992762051765,
+        "viewSize": [640,426],
+        "eyeHeight": 1.6024692858159373,
+        "eyeY": 13.13122
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "11d693c42b44d8c92d2fb542f059d1de3728cfcdbd9b393a86ff7d9cbdbac7fb",
+          "elevation": 11.528750714184063,
+          "absoluteEye": 13.13122
+        },
+        {
+          "version": "after",
+          "sha256": "655d74420a7aa89e3e8107079aa209aa1edb4dd0d094482127825e5a79f6ec8a",
+          "elevation": 11.528750714184063,
+          "absoluteEye": 13.13122
+        }
+      ]
+    }
+  }
+}

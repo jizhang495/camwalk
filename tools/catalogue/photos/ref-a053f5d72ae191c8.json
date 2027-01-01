@@ -1,0 +1,62 @@
+{
+  "id": "ref-a053f5d72ae191c8",
+  "url": "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/TM_1007_0224.jpg",
+  "aliases": [
+    "https://trumpingtonlocalhistorygroup.org/subjects/southwesttrumpington_5000years/"
+  ],
+  "photographer": "Andrew Roberts",
+  "date": "2024-02-01",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ef3352b2eec14ff09b2945d6eae22cf07a5305e64710224ab04c7b786e277db7",
+  "width": 797,
+  "height": 531,
+  "views": {
+    "streets-cb/pav5": {
+      "name": "Bead Road looking towards the Anstey Hall boundary",
+      "targets": [
+        "w389552513",
+        "w389552509",
+        "w389552512",
+        "w389552521",
+        "w389552510",
+        "w389552519",
+        "w389550487",
+        "w389550490"
+      ],
+      "context": [
+        "w375514455",
+        "w389547787"
+      ],
+      "cameraBlock": "B819",
+      "fit": "estimated",
+      "note": "Winter view from the bend near the Avalon Way junction. Fit the four grey roofs on the left, pale-brick pair, dormers and chimneys on the right and far red gable. The precise half-drop of the kerb and parked vehicle positions are estimates. Source credit Andrew Roberts / Trumpington Local History Group.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-773.6031,3534.8052],
+        "view": [-769.4200071404455,3524.6316197979104],
+        "heading": 22.3511,
+        "pitch": 0.024311,
+        "rollDeg": 1.0535,
+        "vfov": 31.9215,
+        "zoom": 2.682922440370499,
+        "viewSize": [1196,797],
+        "eyeHeight": 1.8655132557571008,
+        "eyeY": 12.803
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e0d5915903b0df1bc9907f8075f903e2aa97da2546261fe309accc6850fb2e67",
+          "elevation": 10.9374867442429,
+          "absoluteEye": 12.803
+        },
+        {
+          "version": "after",
+          "sha256": "7e6393a5dbf00976e3d44fab4497e3c2c407b4341d28a7e57731b038b5c52636",
+          "elevation": 10.9374867442429,
+          "absoluteEye": 12.803
+        }
+      ]
+    }
+  }
+}

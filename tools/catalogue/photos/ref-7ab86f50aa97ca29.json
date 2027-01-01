@@ -1,0 +1,50 @@
+{
+  "id": "ref-7ab86f50aa97ca29",
+  "url": "https://www.rightmove.co.uk/house-prices/details/c193bd85-150b-4899-9329-6fda262b41a6",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/357e36c12/65860183/357e36c1233f9a17174e094f50d41fc4.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1551ec0a45738c4cbaf13a1fe9b36553e4813e2834fa2e8ec6a332356d573806",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-cd/orc57": {
+      "name": "Cranesbill Close · deck screen and closed garage",
+      "targets": [
+        "w868696708",
+        "w868696709",
+        "w552133307"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. Fitted to the boundary between the two cream bays, upper screen, white roller face and height step to No. 59 at the far right. Exposure bleaches part of the left face. Camera kept on the approach. Source credit 57 Cranesbill Close, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-236.765895,-3245.022245],
+        "view": [-247.3887002247203,-3247.8781177488554],
+        "heading": 285.0478,
+        "pitch": 0.201554,
+        "vfov": 44.239065,
+        "zoom": 1.8878519590101268,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.6880003371158843,
+        "eyeY": 9.138801
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "16a931b43d3dfb8205af03b000901728f2bd321ead75f286f9371ea456971694",
+          "elevation": 7.450800662884117,
+          "absoluteEye": 9.138801
+        },
+        {
+          "version": "after",
+          "sha256": "bf8ef19089fc05dfafce3d5757486abeae9a506c2a504ab24b1a47da6da22c80",
+          "elevation": 7.450800662884117,
+          "absoluteEye": 9.138801
+        }
+      ]
+    }
+  }
+}

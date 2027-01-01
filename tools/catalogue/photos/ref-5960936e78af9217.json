@@ -1,0 +1,97 @@
+{
+  "id": "ref-5960936e78af9217",
+  "url": "https://commons.wikimedia.org/wiki/File:Chesterton_Primary_School,_Cambridge.jpg",
+  "photographer": "Smb1001",
+  "date": "2022-10-16",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "337a04e275060cbf47a424225b35f62a98b7c1b4c6f1a37b117211bf315858c7",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Chesterton_Primary_School%2C_Cambridge.jpg",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "streets-cc-next/kendal-school": {
+      "name": "Chesterton Primary School and nursery from Green End Road",
+      "targets": [
+        "w127812303",
+        "n1413877555"
+      ],
+      "context": [
+        "w135922247",
+        "w312096027",
+        "w49061987"
+      ],
+      "cameraBlock": "B225",
+      "fit": "estimated",
+      "note": "Fit the gate and pavement edges on the drive from Green End Road using a 26 mm equivalent lens. Mapped gate n1413877555. The buildings beyond the gate are mostly screened. The gate is closed in this frame.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2024.3623878403616,-1950.6241284756302],
+        "view": [2018.457655281667,-1959.9049761422118],
+        "heading": 327.5343508353797,
+        "pitch": -0.0562,
+        "rollDeg": 0.4,
+        "vfov": 53.056034658302636,
+        "zoom": 1.5371370434897118,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 4.0157026214509495
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "224cd01e460355f5e806896cd90f42f290211f49c2acc57b32e186b28c603d1e",
+          "elevation": 2.3957026214509494
+        },
+        {
+          "version": "after",
+          "sha256": "f89418ab2b735199c0115cc5dfcd2318153b24520c2b8c6073fd0629d313125b",
+          "elevation": 2.3957026214509494,
+          "absoluteEye": 4.0157026214509495
+        }
+      ]
+    },
+    "streets-cc-next/kendal-school-4x": {
+      "name": "School gate and right-hand foot entrance",
+      "targets": [
+        "w127812303",
+        "n1413877555"
+      ],
+      "role": "support",
+      "context": [
+        "w135922247",
+        "w312096027",
+        "w49061987"
+      ],
+      "cameraBlock": "B225",
+      "status": "Zoom control",
+      "note": "Gate leaf proportions, adjoining fence, separate pedestrian gate and intercom. The posted notices are represented with plain paper.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2024.3623878403616,-1950.6241284756302],
+        "view": [2018.457655281667,-1959.9049761422118],
+        "heading": 327.5343508353797,
+        "pitch": -0.0562,
+        "rollDeg": 0.4,
+        "vfov": 14.227249431399665,
+        "zoom": 6.148548173958847,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 4.0157026214509495
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1dee8c45427c240d472355d2410e367f4f41903501f3d4ee5a4ed944947b80d2",
+          "elevation": 2.3957026214509494
+        },
+        {
+          "version": "after",
+          "sha256": "ae4b358229b5b989a5919b79added57fc2c2595c6fc2b25a0772148475d4f175",
+          "elevation": 2.3957026214509494,
+          "absoluteEye": 4.0157026214509495
+        }
+      ]
+    }
+  }
+}
