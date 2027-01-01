@@ -2,7 +2,6 @@ import { foundationLevel } from '../foundations'
 import type { Kit } from '../kit'
 import {
   arc,
-  brick,
   clear,
   dark,
   edge,
@@ -16,7 +15,7 @@ import {
   zinc,
 } from '../regional/mathsCentreParts'
 import { sheet, type P3 } from '../regional/placeParts'
-import { faulkesGates } from './faulkesGates'
+import { faulkesGates, gatehouseBuff as brick } from './faulkesGates'
 import type { BuildingDetail } from './types'
 
 // Faulkes Gatehouse by Edward Cullinan Architects, 2001: offices and a seminar room in

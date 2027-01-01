@@ -25,14 +25,20 @@
       "name": "Open gates and ironwork",
       "source": "https://www.theedkins.co.uk/jo/walks/sculpture.htm",
       "windows": "The Isaac Newton Institute photographs show the open leaves against the brickwork and a close view of each knot. The southern leaf depicts the Conway knot and the northern one the Kinoshita–Terasaka knot. The eastern entrance has a round post and two dark panels."
+    },
+    {
+      "name": "Covered passage, west service door and lift lobby",
+      "source": "https://www.accessable.co.uk/university-of-cambridge/clarkson-road/access-guides/centre-for-mathematical-sciences-faulkes-gatehouse",
+      "windows": "AccessAble, 15 August 2024. The west end has a dark panel and a metal door behind the round post. Two dark panels face east. The south office door is opaque. Opposite, two sidelights frame a glazed door to the Seminar Room 2 lift lobby. Its clear opening is 0.83 m. The photograph shows a locked extension leaf, a reader at 1.15 m and the 0.90 m lift doors behind the glazing. A metal post marks each side of the forecourt path and a third stands beside the west drain."
     }
   ],
   "issues": [
     "Heights, roof slopes and the raised storeys are measured from the Environment Agency 1 m lidar flown on 11 December 2019.",
     "The gates in the passage are drawn shut, because no walking route is mapped through it.",
-    "The office ends, passage levels, gates and mounting positions are estimated from the plan and photographs. The woven motifs approximate the two designs. The curves and individual crossings are unverified. The lecture room, offices and lift behind closed doors are unmodelled.",
+    "The office ends, passage levels, gates and mounting positions are estimated from the plan and photographs. The woven motifs approximate the two designs. The curves and individual crossings are unverified. The static lift doors are estimated from the survey. The cab, stairs, lecture room and offices behind closed doors are unmodelled.",
     "The Faculty of Mathematics gives the passage as the main pedestrian approach in its visitor directions. The private paths w31775522 and w135774065 stop either side of the gatehouse in the game data. The building outline stays solid up to the mouths of the passage. https://www.maths.cam.ac.uk/undergrad/admissions/node/10",
-    "The open gate and metalwork photographs on Walks round Cambridge are undated. The temporary barrier in the open passage and the construction fences from June 2001 are omitted."
+    "The open gate and metalwork photographs on Walks round Cambridge are undated. The temporary barrier in the open passage and the construction fences from June 2001 are omitted.",
+    "The 2024 approach photographs show both gates folded back. Retain the closed gate shown in 2008 to match the solid game boundary. The eastern forecourt shows the map panel, trees and Sheffield stands beside w31775522. Estimate the row length, planting, light positions and surface widths. Keep the path on its mapped line and omit the west bollard which would overlap w135774065."
   ],
   "lastVerified": "2026-12-25",
   "photoViews": [
