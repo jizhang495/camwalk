@@ -1,0 +1,48 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Silver Grove",
+      "address": "Nutters Close, Grantchester",
+      "source": "https://cambridgecarbonfootprint.org/wp-content/uploads/2021/09/K.-Silver-Grove-Nutters-Close-2018.pdf#page=1",
+      "windows": "A cedar-shingled oak porch projects below short green casements and one tall stair light. Waney-edged elm boards cross the upper storey above buff brick and a vertically boarded garage door."
+    },
+    {
+      "name": "Garden elevation of Silver Grove",
+      "address": "Nutters Close, Grantchester",
+      "source": "https://cambridgecarbonfootprint.org/wp-content/uploads/2021/09/K.-Silver-Grove-Nutters-Close-2018.pdf#page=1&zoom=150,286,277",
+      "windows": "The balcony shelters the folding doors. A deep eave beyond the upper casements shades both the balcony and its tall glazed doors. The cladding continues up the east gable."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://cambridgecarbonfootprint.org/wp-content/uploads/2021/09/K.-Silver-Grove-Nutters-Close-2018.pdf#page=1",
+      "description": "Cambridge Carbon Footprint, Open Eco Homes 2018. The case study identifies the detached 2012 house, Duxford brick, shingled porch, elm boards, slate, photovoltaic and solar thermal panels. The driveway photograph on page 1 is undated."
+    },
+    {
+      "url": "https://cambridgecarbonfootprint.org/wp-content/uploads/2021/09/K.-Silver-Grove-Nutters-Close-2018.pdf#page=1&zoom=150,286,277",
+      "description": "The second photograph on page 1 shows the garden elevation, butt, balcony, chimney, overhang and east gable. The close view at the side of the house shows the lap of each board and the colour of the joinery. Exposure dates unknown."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite, TL4055. The two surveyed roof slopes give a pitch near 34° and a ridge about 8.3 m above ground. The small roof west of the house aligns with the bin bay in the drive photograph."
+    },
+    {
+      "url": "https://uprn.uk/postcode/cb39ns",
+      "description": "A single detached residential point lies under the roof beyond the eastern garage row."
+    },
+    {
+      "url": "https://cambridgecarbonfootprint.org/wp-content/uploads/2021/09/K.-Silver-Grove-Nutters-Close-2018.pdf#page=2",
+      "description": "The interior photograph shows the oak table and chairs beside the garden doors and timber units beyond. The specifications confirm the 2012 completion date and the combination of Lake District slate and Old Duxford brick."
+    }
+  ],
+  "issues": [
+    "The mapped rectangle extends north across the drive. The house and its closed boundary follow the surveyed roof and porch instead. The western wall, bin shelter, solar panel layout, furniture and planting are estimates. The small view through the closed folding doors ends at the kitchen units.",
+    "This is a private home. Both comparison views use positions on the property. Neither opens a route inside."
+  ]
+}
