@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Red brick frontage",
+      "address": "10 Bead Road, Trumpington",
+      "source": "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/TM_1007_0224.jpg",
+      "windows": "The February 2024 reverse places the higher red gable and roof panels behind the pale pair. The distant marketing view adds the dormers. Bay widths and openings have been inferred from its neighbours."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/TM_1007_0224.jpg",
+      "photographer": "Andrew Roberts",
+      "date": "2024-02-01",
+      "description": "Andrew Roberts, Trumpington Local History Group. Looking towards the junction from the bend, the red gable, panels and upper casement stand out beyond the pale Bead Road pairs."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/11065801/1371357032/image-0-1024x1024.jpg",
+      "description": "Bidwells via OnTheMarket, undated. No 16 and three neighbours on the north side have red brick, grey frames and broad timber screens. The double garage under a roof dormer provides a scale check."
+    }
+  ],
+  "issues": [
+    "The turn used a low hip and white grids. The reverse view calls for a red gable and roof panels. The house is partly hidden in the closer view from the east.",
+    "The street photograph is undated. The 2024 view confirms the change of height at the bend. The approach from the east gives the best evidence for the nearer houses.",
+    "The Environment Agency survey sets the roof heights. Planting, garden depth, the positions of rear windows and the recessed doors are approximate. Keep the residential doors and garages shut."
+  ]
+}

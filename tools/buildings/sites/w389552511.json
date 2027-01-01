@@ -1,0 +1,46 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Meadow frontage",
+      "address": "14 Avalon Way, Trumpington",
+      "source": "https://commons.wikimedia.org/wiki/File:Houses_facing_Trumpington_Meadows_Country_Park_-_geograph.org.uk_-_7562211.jpg",
+      "windows": "Two metal-faced dormers sit over a broad upper window with a Juliet rail, narrow central light and shorter outer casement. A timber screen shelters the entrance."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Houses_facing_Trumpington_Meadows_Country_Park_-_geograph.org.uk_-_7562211.jpg",
+      "photographer": "Mr Ignavy",
+      "date": "2023-07-29",
+      "description": "Mr Ignavy, Geograph 7562211. Looking down the gravel path the brick houses on Avalon Way have two dormers each. Three lower wings face the park."
+    },
+    {
+      "url": "https://trumpingtonresidentsassociation.org/wp-content/uploads/TM_2959_0316-400x263-1-1.jpg",
+      "description": "Andrew Roberts, Trumpington Residents’ Association. The near end window, three Juliet rails and low garage roofs are clear during construction. The landscaping had yet to be finished.",
+      "photographer": "Andrew Roberts",
+      "date": "2016-03-04"
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Houses_facing_Trumpington_Meadows_Country_Park_-_geograph.org.uk_-_7562213.jpg",
+      "photographer": "Mr Ignavy",
+      "date": "2023-07-29",
+      "description": "Mr Ignavy, Geograph 7562213. Across the meadow the red detached house and the lower pair lead to the pale terrace and two sets of balconies on the higher return."
+    },
+    {
+      "url": "https://acp.planninginspectorate.gov.uk/ViewDocument.aspx?fileid=54122137",
+      "date": "2023-09-22",
+      "description": "Planning Inspectorate, APP/Q0505/D/23/3319588. The decision records the group of four and its three lower dormered side wings. The appeal at No 20 was dismissed."
+    }
+  ],
+  "issues": [
+    "The earlier end house had a hip, three gridded windows and an uninterrupted grass verge. The field view shows a tall gable and a small tree beside the apron.",
+    "At the south end the smaller return overlooks the junction with Otter Close. The three lower side roofs belong farther north. The field view gives less detail here, so the position of the upper rail follows the adjoining house.",
+    "The Environment Agency one-metre surface survey constrains the ridges and eaves. Rear windows, screen depth and individual planting positions are estimates. The house and garage remain private."
+  ]
+}

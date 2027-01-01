@@ -1,0 +1,41 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Four park houses",
+      "address": "Otter Close, Trumpington",
+      "source": "https://media.onthemarket.com/properties/16972819/1554277415/image-0-1024x1024.jpg",
+      "windows": "Four grey dormers follow the small change in level. The short northern end has a side entrance. The three other doors have sheltered screens facing the hedge. Tall rear windows carry metal guards."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/16972819/1554277415/image-0-1024x1024.jpg",
+      "description": "Cooke Curtis & Co via OnTheMarket, undated. The northern end entrance faces the side path. The four dormers follow a small step in the roof line."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Houses_facing_Trumpington_Meadows_Country_Park_-_geograph.org.uk_-_7562213.jpg",
+      "photographer": "Mr Ignavy",
+      "date": "2023-07-29",
+      "description": "Mr Ignavy, Geograph 7562213. Across the meadow the red detached house and the lower pair lead to the pale terrace and two sets of balconies on the higher return."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/16972819/1554277415/image-21-1024x1024.jpg",
+      "description": "Cooke Curtis & Co via OnTheMarket, undated view towards the meadow. The panel arrays, paired roof lights and Juliet rails are visible above the rear gardens."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/properties/93962883",
+      "description": "End unit listing published 28 August 2026. The account of the 2024 internal refurbishment also mentions the hedge and railings, side windows, rear Juliet balcony and upper roof light."
+    }
+  ],
+  "issues": [
+    "The old two-storey block had eight identical sash bays under a hip. The northern gable, corner door, four dormers and clipped hedge are visible from the park path.",
+    "One mapped footprint covers the row. The survey and the aerial photographs agree on two pairs and a step in the front wall. Interior refurbishment in 2024 is reported for the end house. No external alterations are inferred from it.",
+    "The hedge breaks at the end path and the entrance remains private. Party walls, roof light positions and rear openings are approximate."
+  ]
+}

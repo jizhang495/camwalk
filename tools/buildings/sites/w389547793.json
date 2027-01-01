@@ -1,0 +1,31 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Red brick frontage",
+      "address": "16 Bead Road, Trumpington",
+      "source": "https://media.onthemarket.com/properties/11065801/1371357032/image-0-1024x1024.jpg",
+      "windows": "The closest corner has a narrow gable light above a tall opening. The double-height front window and Juliet rail sit under the left dormer. Slim dark rails edge the hedge on each side of the front path."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/11065801/1371357032/image-0-1024x1024.jpg",
+      "description": "Bidwells via OnTheMarket, undated. No 16 and three neighbours on the north side have red brick, grey frames and broad timber screens. The double garage under a roof dormer provides a scale check."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/3785556/doc_1_0.pdf#page=3",
+      "description": "Bidwells names No 16 as a 2015 Barratt house with three floors and a single garage behind. The brochure gives 2017/18 council tax figures. The capture date is unknown."
+    }
+  ],
+  "issues": [
+    "The old wall projected across the view from the east and concealed the end gable. The three-storey house needs a steep roof with paired dormers, chimney, upper rail and a narrow garden behind an open rail.",
+    "The street photograph is undated. The 2024 view confirms the change of height at the bend. The approach from the east gives the best evidence for the nearer houses.",
+    "The Environment Agency survey sets the roof heights. Planting, garden depth, the positions of rear windows and the recessed doors are approximate. Keep the residential doors and garages shut."
+  ]
+}

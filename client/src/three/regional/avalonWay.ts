@@ -20,7 +20,7 @@ const clay = 'plainClay:#a36345'
 
 // The grey frames have a dark return. On the tall bedroom lights the
 // brown board to one side sits between the brick reveal and the sash.
-function light(k: Kit, x: number, bottom: number, w: number, h: number, seed: number, tall = false) {
+export function light(k: Kit, x: number, bottom: number, w: number, h: number, seed: number, tall = false) {
   const y = bottom + h / 2
   windowGlass(k, x, y, 0.028, w, h, seed, bottom < 1, seed % 3 ? 'glass:#77858c' : 'glass:#5e6a71')
   for (const side of [-1, 1]) {

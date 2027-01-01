@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Meadow frontage",
+      "address": "20 Avalon Way, Trumpington",
+      "source": "https://commons.wikimedia.org/wiki/File:Trumpington,_Avalon_Way_and_the_country_park_-_geograph.org.uk_-_6089417.jpg",
+      "windows": "Two metal-faced dormers sit over a broad upper window with a Juliet rail, narrow central light and shorter outer casement. The end wall towards Bead Road is blind."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Trumpington,_Avalon_Way_and_the_country_park_-_geograph.org.uk_-_6089417.jpg",
+      "photographer": "John Sutton",
+      "date": "2019-03-17",
+      "description": "John Sutton, Geograph 6089417. The path at Bead Road passes a blind gable in pale brick and a lower garage roof. Young trees in supports line the edge of the park."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Houses_facing_Trumpington_Meadows_Country_Park_-_geograph.org.uk_-_7562211.jpg",
+      "photographer": "Mr Ignavy",
+      "date": "2023-07-29",
+      "description": "Mr Ignavy, Geograph 7562211. Looking down the gravel path the brick houses on Avalon Way have two dormers each. Three lower wings face the park."
+    },
+    {
+      "url": "https://acp.planninginspectorate.gov.uk/ViewDocument.aspx?fileid=54122137",
+      "date": "2023-09-22",
+      "description": "Planning Inspectorate, APP/Q0505/D/23/3319588. The decision records the group of four and its three lower dormered side wings. The appeal at No 20 was dismissed."
+    },
+    {
+      "url": "https://planning.org.uk/app/179/S9M7FYDXMGA00",
+      "description": "The later application 24/00748/CL2PD refers to a rear dormer. I could not confirm construction from the park views."
+    }
+  ],
+  "issues": [
+    "The former north wall had a red front door, grid windows and a low hipped roof. The photograph shows a blind gable, with a second smaller one in front and the entrance around the corner.",
+    "The small blind gable sits in front of the taller one. The 2023 appeal for a side extension was dismissed. A later proposal for a rear dormer does not establish a visible change, so the profile follows the dated photographs.",
+    "The Environment Agency one-metre surface survey constrains the ridges and eaves. Rear windows, screen depth and individual planting positions are estimates. The house and garage remain private."
+  ]
+}

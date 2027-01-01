@@ -1,0 +1,44 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Meadow frontage",
+      "address": "16 Avalon Way, Trumpington",
+      "source": "https://commons.wikimedia.org/wiki/File:Houses_facing_Trumpington_Meadows_Country_Park_-_geograph.org.uk_-_7562211.jpg",
+      "windows": "Two metal-faced dormers sit over a broad upper window with a Juliet rail, narrow central light and shorter outer casement. A timber screen shelters the entrance."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:Houses_facing_Trumpington_Meadows_Country_Park_-_geograph.org.uk_-_7562211.jpg",
+      "photographer": "Mr Ignavy",
+      "date": "2023-07-29",
+      "description": "Mr Ignavy, Geograph 7562211. Looking down the gravel path the brick houses on Avalon Way have two dormers each. Three lower wings face the park."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/3971355/416975469/document-0.pdf#page=2",
+      "description": "The brochure for No 16 places two rooms on the second floor and describes a double garage, Juliet balcony and block-paved driveway. The gardens remain private."
+    },
+    {
+      "url": "https://trumpingtonresidentsassociation.org/wp-content/uploads/TM_2959_0316-400x263-1-1.jpg",
+      "description": "Andrew Roberts, Trumpington Residents’ Association. The near end window, three Juliet rails and low garage roofs are clear during construction. The landscaping had yet to be finished.",
+      "photographer": "Andrew Roberts",
+      "date": "2016-03-04"
+    },
+    {
+      "url": "https://acp.planninginspectorate.gov.uk/ViewDocument.aspx?fileid=54122137",
+      "date": "2023-09-22",
+      "description": "Planning Inspectorate, APP/Q0505/D/23/3319588. The decision records the group of four and its three lower dormered side wings. The appeal at No 20 was dismissed."
+    }
+  ],
+  "issues": [
+    "The hipped roof and evenly spaced sash windows missed the change of height between this house, the garage and its neighbour.",
+    "The two grey dormers and the Juliet window sit above a timber canopy. The lower bedroom dormer belongs over the double garage. The brochure confirms the two upper bedrooms and block-paved drive.",
+    "The Environment Agency one-metre surface survey constrains the ridges and eaves. Rear windows, screen depth and individual planting positions are estimates. The house and garage remain private."
+  ]
+}

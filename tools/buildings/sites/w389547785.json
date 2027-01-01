@@ -1,0 +1,33 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Red brick frontage",
+      "address": "12 Bead Road, Trumpington",
+      "source": "https://media.onthemarket.com/properties/11065801/1371357032/image-0-1024x1024.jpg",
+      "windows": "The long end of the row shows a pale dormer above two low timber doors. The entrance screen and roof transition are visible beyond No 14, while the upper windows are partially hidden."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://media.onthemarket.com/properties/11065801/1371357032/image-0-1024x1024.jpg",
+      "description": "Bidwells via OnTheMarket, undated. No 16 and three neighbours on the north side have red brick, grey frames and broad timber screens. The double garage under a roof dormer provides a scale check."
+    },
+    {
+      "url": "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/TM_1007_0224.jpg",
+      "photographer": "Andrew Roberts",
+      "date": "2024-02-01",
+      "description": "Andrew Roberts, Trumpington Local History Group. Looking towards the junction from the bend, the red gable, panels and upper casement stand out beyond the pale Bead Road pairs."
+    }
+  ],
+  "issues": [
+    "The earlier grass gap ahead of this frontage interrupted the double garage. The partly screened distant gable remains less certain than Nos 14 and 16.",
+    "The street photograph is undated. The 2024 view confirms the change of height at the bend. The approach from the east gives the best evidence for the nearer houses.",
+    "The Environment Agency survey sets the roof heights. Planting, garden depth, the positions of rear windows and the recessed doors are approximate. Keep the residential doors and garages shut."
+  ]
+}
