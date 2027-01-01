@@ -23,6 +23,10 @@ export default {
     [5, 1, red],
     [6, -1, red],
     [6, 1, red],
+    // The completed GCP scheme continues past Alliance Court. The
+    // council's 2012 view of the buildings predates these cycle strips.
+    [7, -1, red],
+    [7, 1, red],
   ],
   // The lamp bases are behind the separate pavement. The overhead
   // wire crosses the road south of Luard Road. Offsets are estimates.

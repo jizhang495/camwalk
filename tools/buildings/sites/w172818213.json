@@ -1,0 +1,50 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Alliance Court · Hills Road gable and Hills Avenue return",
+      "source": "https://greatercambridgeplanning.org/media/3q2l5vvm/suburbs-and-approaches-hills-road.pdf#page=24",
+      "windows": "A single vertical strip of glazing sits near the corner of the otherwise plain brick gable. The return has white spandrel panels, smaller paired casements and a recessed entrance."
+    },
+    {
+      "name": "Alliance Court · communal garden",
+      "source": "https://media.onthemarket.com/properties/11225653/1398137856/document-0.pdf",
+      "windows": "The top-floor flat has bedrooms and bathroom windows facing Hills Avenue. The kitchen and living room overlook the rear."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://greatercambridgeplanning.org/media/3q2l5vvm/suburbs-and-approaches-hills-road.pdf#page=24",
+      "description": "Cambridge City Council, Cambridge Suburbs and Approaches, Hills Road, March 2012, page 20, lower photograph. The image shows the open lawn, mature trees, red street name posts and the white-framed corner glazing. Capture date and photographer unknown."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s24060/131685FUL%20-%20Report.pdf",
+      "description": "Cambridge City Council, 13/1685/FUL, sections 1.4 and 8.9. The flats south of Hills Avenue stand well back in a large plot."
+    },
+    {
+      "url": "https://www.primelocation.com/for-sale/details/74080025/",
+      "description": "Alliance Court, Hills Avenue, 2026 listing. The ground-floor flat has a shared garden with mature trees and communal parking."
+    },
+    {
+      "url": "https://www.greatercambridge.org.uk/sustainable-transport-programme/active-travel-projects/hills-road-and-cambridge-biomedical-campus",
+      "description": "Greater Cambridge Partnership, completed Hills Road cycle scheme. The 2012 photograph predates the current cycle tracks."
+    },
+    {
+      "url": "https://media.onthemarket.com/properties/11225653/1398137856/document-0.pdf",
+      "description": "Cheffins, 7 Alliance Court. Flat description and layout. The three storeys share an entrance and garden. A separate row contains the garages."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 2022 composite, local 2019 surface. Two low-pitched ridges over the main wing and the return. The northern roof is offset from the mapped footprint by several metres."
+    }
+  ],
+  "issues": [
+    "The previous three rows of windows extended across a mostly blind gable. The broad tree, open lawns, painted street plate and footpaths were absent.",
+    "The mapped walls determine the position. The survey guides the pitches, with eaves and ridges estimated from the southern block. Tree heights, covered window bays, door positions and paths behind the building are estimates. The flats remain private."
+  ]
+}
