@@ -1,0 +1,56 @@
+{
+  "references": [
+    {
+      "url": "https://www.mathworks.com/company/trust-center/taxid/united-kingdom.html",
+      "description": "MathWorks UK, registered address at 1 Cambridge Science Park."
+    },
+    {
+      "url": "https://docs.planning.org.uk/20251113/179/T593O7DXFI200/7wa125726vgc6uv5.pdf#page=21",
+      "description": "Place Marque, November 2025, p. 21. Sign X003 faces the forecourt crossing. The survey identifies the blue MathWorks panel for retention."
+    },
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/0vclwuds/overburyce-cambridge-planning-council_full-version_june-2026_small.pdf#page=28",
+      "description": "Overbury case study published in June 2026, p. 28. Reception and staff facilities in the finished office."
+    },
+    {
+      "url": "https://www.sdc.co.uk/projects/unit-1-21-cambridge-science-park/",
+      "description": "SDC, Unit 1–21 Cambridge Science Park, completed in April 2021. The two buildings are linked by a colonnade about 18 m high."
+    },
+    {
+      "url": "https://www.sdc.co.uk/wp-content/uploads/2024/10/b1876_n134.jpg",
+      "description": "SDC, undated dusk photograph from the east. The repeated vertical fins spread out towards the recessed glazed entrances."
+    },
+    {
+      "url": "https://www.sdc.co.uk/wp-content/uploads/2024/10/B1876_N169_medium.jpg",
+      "description": "Richard Franklin for SDC, 14 April 2021. View from the other end of the forecourt. The tilt-shift perspective is approximate in the game."
+    },
+    {
+      "url": "https://createinteriordesign.co.uk/project/mathworks-cambridge/",
+      "description": "Create Interior Design, MathWorks Cambridge. Photographs dated 22 June 2022 in the image metadata show the ribbed island, black pendants and window seats."
+    },
+    {
+      "url": "https://scottbrownrigg.b-cdn.net/work/projects/plot-1-21-cambridge-science-park/",
+      "description": "Scott Brownrigg, Plot 1–21. The wider intervals mark the entrances. The side façades continue the same fins with their broad faces turned against the glass."
+    },
+    {
+      "url": "https://scottbrownrigg.b-cdn.net/media/5399/ia-issue-13_final_highres.pdf#page=38",
+      "description": "Scott Brownrigg, iA issue 13, p. 38. Discussion of the electronic lighting installed on the vertical fins."
+    },
+    {
+      "url": "https://www.sdc.co.uk/wp-content/uploads/2024/10/B1876_N152_medium.jpg",
+      "description": "Richard Franklin for SDC, 16 April 2021. Full-height lobby before fit-out, with revolving door, pale desk and linear lighting."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The earlier two-storey brick shell with small windows was hidden behind mature tree canopies. The interior showed grass under an open roof seam. Retain the six mapped tree positions, with younger crowns estimated from the staked row beside the 2025 sign.",
+    "The finished elevation follows the contractor photographs. The Environment Agency TL4560 composite still shows construction stages here. Upper-floor reflections, side walls, rear service bays and the planting around the approach are estimates. The animated night lighting and rooftop plant are omitted.",
+    "The model includes only the private reception and the front of the staff café. The room positions, lighting and counters are estimated. The existing approach is exterior only.",
+    "Keep the planted strips w986750378 and w986750381 and paths beside w916823784 and w916823785. The pylon position is estimated against the crossing and tree line using the 2025 survey. The scale of individual signs, lamps and beds is approximate."
+  ]
+}
