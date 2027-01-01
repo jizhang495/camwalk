@@ -1,0 +1,54 @@
+{
+  "id": "ref-beee944b31abd780",
+  "url": "https://www.rightmove.co.uk/house-prices/details/f9f7af7c-b5fb-41b3-a43c-f4d7c73b2888",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/a830d2d4c/123667373/a830d2d4c0a100f2cab1ad502ee981fd.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "edc088f181fdea60e04622323ca4555d1b80b2c1b9c03a139470471e2fa48932",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ay/orchardhouse17": {
+      "name": "Orchard House, western roof and retail canopy",
+      "targets": [
+        "w390229763"
+      ],
+      "context": [
+        "w23255060",
+        "w490876679",
+        "w490876680"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Earlier charity tenant and restaurant sign treatments have changed. Check the western stepped mass and canopy piers here. Pose fitted to wall returns, openings and Environment Agency TL4060 profiles. Local review only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-19.429,-3423.021],
+        "view": [-15.1999790787584,-3433.1755744395177],
+        "heading": 22.61,
+        "pitch": 0.14268,
+        "rollDeg": 0,
+        "vfov": 36.18,
+        "zoom": 2.3490281392758225,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.5450831913352019,
+        "eyeY": 8.466
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fdb80dce0e3b940dadb51c3610c427b55520b911d81e02e08aa208c8219a2e10",
+          "elevation": 6.920916808664797,
+          "absoluteEye": 8.466
+        },
+        {
+          "version": "after",
+          "sha256": "90cae2f60b6172dc35ccbbaaf368e57840cf8d4d967bb0204bd7c7ebf91f9b82",
+          "elevation": 6.920916808664797,
+          "absoluteEye": 8.466
+        }
+      ]
+    }
+  }
+}

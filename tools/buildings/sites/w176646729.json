@@ -30,5 +30,9 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-6140e254e50ff94e#streets-aw-recovery/marfield",
+    "ref-6140e254e50ff94e#streets-aw-recovery/marfield-4x"
+  ]
 }

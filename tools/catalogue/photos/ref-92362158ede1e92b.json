@@ -1,0 +1,55 @@
+{
+  "id": "ref-92362158ede1e92b",
+  "url": "https://www.rightmove.co.uk/house-prices/cb4-2de.html",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/e42e0b9bf/90233869/e42e0b9bfb77f16432e815e991426c4b.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "92362158ede1e92b428c62a38b8c83966cf733536b91a640a080f37175ba893a",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-aw-recovery/carlton42court": {
+      "name": "Carlton Way, No. 42, wide canopy beside No. 40",
+      "targets": [
+        "w1350943645",
+        "w1350943644"
+      ],
+      "context": [
+        "w137012788",
+        "w1350943643",
+        "w1350943642",
+        "w1350943646"
+      ],
+      "cameraBlock": "B245",
+      "fit": "estimated",
+      "note": "The number plate identifies the entrance under the shallow continuous canopy. Match the projecting return, window rhythm and eaves towards No. 50. Public sales archive. Photograph date unknown. Viewpoint and lens estimated. Link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [215.514,-2211.334],
+        "view": [226.40883746372083,-2212.851404573311],
+        "heading": 82.071,
+        "pitch": -0.0284,
+        "rollDeg": 0,
+        "vfov": 69.2779,
+        "zoom": 1.1106876475827412,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.62,
+        "eyeY": 10.728714918971065
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ea5eae791d5ef4fb45954bd068b5b3efc2df490f52428c9b21ab66eac6e1db24",
+          "elevation": 9.108714918971064
+        },
+        {
+          "version": "after",
+          "sha256": "0ddb555ee2fa11f2b91621f37c20305107389e67b8b2e1bc7a6581bcd906cda5",
+          "elevation": 9.108714918971064,
+          "absoluteEye": 10.728714918971065
+        }
+      ]
+    }
+  }
+}

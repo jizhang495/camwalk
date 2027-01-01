@@ -1,0 +1,53 @@
+{
+  "id": "ref-0167fd1578755820",
+  "url": "https://www.rightmove.co.uk/house-prices/cb4/brimley-road.html",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/7354a0065/59039374/7354a0065d9a0eb69582f41e15b88d95.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0167fd15787558209a36f15e0d7fb497ff66dd232af12b87b7c0a45eafeae12b",
+  "width": 800,
+  "height": 531,
+  "views": {
+    "streets-ba/brimley4": {
+      "name": "Brimley Road, the porch and the Carlton Way gable",
+      "targets": [
+        "w175861609",
+        "w175859172"
+      ],
+      "context": [
+        "w175859177",
+        "w171781942"
+      ],
+      "cameraBlock": "B245",
+      "fit": "estimated",
+      "note": "The glazed porch, garage and rearward gable appear from the path across the road. Align the shared tiled ridge, two drives and short brick wall. Public sales archive. Photograph date unknown. Viewpoint and lens estimated. Link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [271.214,-2263.06],
+        "view": [263.0922859444791,-2255.6412561170805],
+        "heading": 227.59,
+        "pitch": 0.0081,
+        "rollDeg": 0,
+        "vfov": 62.756,
+        "zoom": 1.2581694868816762,
+        "viewSize": [800,531],
+        "eyeHeight": 1.62,
+        "eyeY": 9.796015440821648
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a8015826b51d4fe572e15385ed17040377a72a5ed6f5532cd18613bc788f7c62",
+          "elevation": 8.176015440821647
+        },
+        {
+          "version": "after",
+          "sha256": "785431f14fce929ffa2f15ae1f7aa53c43860616e3f030edf3f21d0d40d5333a",
+          "elevation": 8.176015440821647,
+          "absoluteEye": 9.796015440821648
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "ref-9ec4d9a3820a6a7d",
+  "url": "https://media.onthemarket.com/properties/4115591/doc_0_0.pdf#page=1",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9b0502e376481d3c04fa4dce657cf29e4c25df98cd8e0bb33b341637f347618c",
+  "width": 969,
+  "height": 612,
+  "views": {
+    "streets-aw/chief45": {
+      "name": "Chieftain Way · coach house at 45",
+      "targets": [
+        "w869928324",
+        "w869928323",
+        "w206161548"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Unaltered cover photograph in the particulars for 45 Chieftain Way. Fit to the corner of the taller neighbouring gable, render band, slate eaves and garage return opposite the footway. The photograph shows asphalt. OSM records paving stones, which may reflect a later change. Ground levels, corrected verticals and lens are estimates. Reference only, no redistribution. Only the rear wall, eaves and slate roof of the adjoining service court show at the right edge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [281.263752,-3486.567818],
+        "view": [287.16025420796734,-3477.28173907984],
+        "heading": 147.585147,
+        "pitch": 0.097544,
+        "vfov": 49.486647,
+        "zoom": 1.664971169439777,
+        "viewSize": [969,612],
+        "eyeHeight": 1.669999492421864,
+        "eyeY": 8.848949
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1458a03451f0c162fea1fc39a59b252917a4509b339533df79a8cf9f6eb4e10a",
+          "elevation": 7.178949507578135,
+          "absoluteEye": 8.848949
+        },
+        {
+          "version": "after",
+          "sha256": "f5e38e60b2f4f5c1fec7b6851a9acf42c5eb451414f020723e9e2773d19e2536",
+          "elevation": 7.178949507578135,
+          "absoluteEye": 8.848949
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "ref-069f259b3857a0c1",
+  "url": "https://docs.planning.org.uk/20251113/179/T593O7DXFI200/7wa125726vgc6uv5.pdf#page=32",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e09959bfbfa89ed96a1b090b5d1bdb2a27c58d3203091fd602d632045d06fa67",
+  "width": 431,
+  "height": 594,
+  "views": {
+    "streets-at/csp28": {
+      "name": "28 Cambridge Science Park",
+      "targets": [
+        "w33831195"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Place Marque RIBA 4 survey X010. Photograph on PDF page 32 submitted November 2025. Compare the blue window frames, corrugation and clipped planting. The sign was scheduled for replacement. Camera estimated.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1782.95,-3128.3],
+        "view": [1771.9504088543588,-3128.205159983487],
+        "heading": 269.506,
+        "pitch": -0.2731,
+        "vfov": 63.441,
+        "zoom": 1.2414145574065047,
+        "viewSize": [929,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 6.940299081206325
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1acb735cf53bf5ed39e8f9968c675001c075e92e8ea2bec4e2a7f2ef2ee4ee7d",
+          "elevation": 5.320299081206325
+        },
+        {
+          "version": "after",
+          "sha256": "4e5bf415958d509b78e11cbc11743106ce4196e1382ae3a7a4aa22a97f90b3e3",
+          "elevation": 5.320299081206325,
+          "absoluteEye": 6.940299081206325
+        }
+      ]
+    }
+  }
+}

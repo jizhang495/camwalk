@@ -1,0 +1,44 @@
+{
+  "id": "ref-f9696a96f647c6b9",
+  "url": "https://docs.planning.org.uk/20251113/179/T593O7DXFI200/7wa125726vgc6uv5.pdf#page=34",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0bdffaf2675d8b1f839f492ada7bba08501287cf184e41013f514f6a70c66380",
+  "width": 431,
+  "height": 594,
+  "views": {
+    "streets-at/csp34": {
+      "name": "31–35 Cambridge Science Park",
+      "targets": [
+        "w33831193"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Place Marque RIBA 4 survey X011. Photograph on PDF page 34 submitted November 2025. Use dark framing, low brick base, corrugated cladding and grass. Older tenant board due for replacement. Camera estimated.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1757.64,-3139],
+        "view": [1747.3457788940927,-3135.1232730528586],
+        "heading": 249.364,
+        "pitch": -0.1679,
+        "vfov": 60.174,
+        "zoom": 1.3244010017012806,
+        "viewSize": [929,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 7.064870314598083
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "45a477ab5e2d4e51ef1aca0d64f08252119f959b4b57f19caf42cea7d99ce260",
+          "elevation": 5.444870314598083
+        },
+        {
+          "version": "after",
+          "sha256": "3d089f967cbc3d173dbae87621694acb3e718ea7cebc06f814f859066851698f",
+          "elevation": 5.444870314598083,
+          "absoluteEye": 7.064870314598083
+        }
+      ]
+    }
+  }
+}

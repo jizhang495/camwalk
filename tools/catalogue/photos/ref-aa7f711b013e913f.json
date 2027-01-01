@@ -1,0 +1,57 @@
+{
+  "id": "ref-aa7f711b013e913f",
+  "url": "https://alto-live.s3.amazonaws.com/f9K3ToAXQleAQ29SV9AeSrFLnMI/iCydPbaGOnsu7zFGBgDa8wN9F88/Brochure/%5B0%5D/UaO8EtzloEGeDDIs8yWc5A.pdf#page=1",
+  "aliases": [
+    "https://alto-live.s3.amazonaws.com/f9K3ToAXQleAQ29SV9AeSrFLnMI/iCydPbaGOnsu7zFGBgDa8wN9F88/Brochure/%5B0%5D/UaO8EtzloEGeDDIs8yWc5A.pdf"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "094d646c8636ce13d5f481451c19f4f0cef4dfddb35090a5d844e2a37eae4d21",
+  "width": 1640,
+  "height": 964,
+  "views": {
+    "streets-au/chief103": {
+      "name": "Chieftain Way, stair corner from the north and Nos. 99 to 93",
+      "targets": [
+        "w262226530",
+        "w262234101",
+        "w262234100",
+        "w262234099",
+        "w262226531"
+      ],
+      "context": [
+        "w1524866761",
+        "w938235805"
+      ],
+      "cameraBlock": "B028",
+      "fit": "estimated",
+      "note": "Cover photograph above the caption on page one, rendered at width 1640 from a tiled brochure. Check the chamfer, weathered timber and changing parapet. The left edge shows both roof pitches along the terrace. Exposure date unknown. Approximate optics fitted using roof heights and frontage spacing. Local review only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [55.011,-3386.539],
+        "view": [63.58179249128011,-3379.6439643894023],
+        "heading": 128.816,
+        "pitch": 0.36067,
+        "rollDeg": 0,
+        "vfov": 65.414,
+        "zoom": 1.194913475500479,
+        "viewSize": [1640,964],
+        "eyeHeight": 1.577753094404935,
+        "eyeY": 8.751
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "939d057ea8337b5b11f747b02320fc3549921502894ef7628dabfcf6120f7059",
+          "elevation": 7.1732469055950645,
+          "absoluteEye": 8.751
+        },
+        {
+          "version": "after",
+          "sha256": "5634d6cb147328357f8bdbe4989344a6b9098963d1b281b881123fb830036614",
+          "elevation": 7.1732469055950645,
+          "absoluteEye": 8.751
+        }
+      ]
+    }
+  }
+}

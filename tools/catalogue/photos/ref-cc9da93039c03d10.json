@@ -1,0 +1,50 @@
+{
+  "id": "ref-cc9da93039c03d10",
+  "url": "https://www.rightmove.co.uk/house-prices/cb4-2bx.html",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/535132e13/174053585/535132e135aa52f4887ec90038dd9954.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "cc9da93039c03d10a2a402ca3776929a09452f89313394bdc90b8d778066c4a0",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ar/carltonnorth": {
+      "name": "Carlton Court, northern wing and entrance canopy",
+      "targets": [
+        "w121179191",
+        "w121179124"
+      ],
+      "cameraBlock": "B261",
+      "fit": "estimated",
+      "note": "Looking northeast across the lawn at the pale gable end and brown joinery. The canopy posts, the line of the shared entrance and the white stair of the larger block fix the angle. The camera height is estimated from the tall verticals, which appear corrected. Public sales archive. Capture date unknown. Link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [100.0022,-1934.7136],
+        "view": [109.51636128462135,-1940.234536066485],
+        "heading": 59.874,
+        "pitch": 0.0609,
+        "rollDeg": 0.0014,
+        "vfov": 53.4916,
+        "zoom": 1.522626534331098,
+        "viewSize": [1024,683],
+        "eyeHeight": 2.5094472954179494,
+        "eyeY": 13.486
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "aca29e942fffcee2b2520357ee9b9b882a97ef976b3ad5a31c3530aee7b411e3",
+          "elevation": 10.976552704582051,
+          "absoluteEye": 13.486
+        },
+        {
+          "version": "after",
+          "sha256": "2226b449440d98c9d5e008b804bf583df5b3742f9b28d4f47b434ede041e5887",
+          "elevation": 10.933444293594363,
+          "absoluteEye": 13.486
+        }
+      ]
+    }
+  }
+}

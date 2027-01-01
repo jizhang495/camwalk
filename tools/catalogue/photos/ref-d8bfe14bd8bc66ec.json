@@ -1,0 +1,49 @@
+{
+  "id": "ref-d8bfe14bd8bc66ec",
+  "url": "https://www.rightmove.co.uk/house-prices/details/46f6a059-42b1-4e3c-a01c-08b7702da863",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/2f7415444/49420502/2f7415444cb419f754a98cfc5f1875ea.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ae9303209f1b78c7e705d963dec1dcf5cdf699bdd394078a86461c3daf7b92da",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ax/ferryhigh": {
+      "name": "High Street houses and the takeaway by Ferry Lane",
+      "targets": [
+        "w135760619",
+        "w135760628",
+        "w135760622"
+      ],
+      "cameraBlock": "B291",
+      "fit": "estimated",
+      "note": "Listing added 21 March 2015. Camera date unknown. Fit both gault houses on the green doors, downpipes and cornice against the white corner takeaway. The business has changed since this photograph. Current branding takes precedence over the former operator shown here.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1805.954,-1584.485],
+        "view": [1814.750877048524,-1577.8808381157673],
+        "heading": 126.897,
+        "pitch": 0.06613,
+        "vfov": 46.451,
+        "zoom": 1.788109718160172,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.62,
+        "eyeY": 4.1327877214551
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5b41992c1353fe0378266316311f54a9f4e6f692b5b3e0e433025af03c59c718",
+          "elevation": 2.5127877214550995
+        },
+        {
+          "version": "after",
+          "sha256": "ca64b6ff8b9740616926388a4b9d7e78504924024b55325e9419b9cacabced90",
+          "elevation": 2.5127877214550995,
+          "absoluteEye": 4.1327877214551
+        }
+      ]
+    }
+  }
+}

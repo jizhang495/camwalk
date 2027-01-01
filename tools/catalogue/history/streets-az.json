@@ -1,0 +1,20 @@
+{
+  "batch": "streets-az",
+  "note": "Fitted daylight views. Photo dates describe the reference scenes. See site records for later changes. Zoom and walking controls are not independent matches.",
+  "versions": {
+    "before": {
+      "status": "local",
+      "comparisonRevision": "33ac47f44874084e0c27ce4ec89a5a3ddd417252",
+      "snapshotHead": "33ac47f44874084e0c27ce4ec89a5a3ddd417252",
+      "note": "Local working copy. The linked comparison revision is a fallback and can produce different pixels. The scene includes the 13-district opening.",
+      "timestamp": "2026-12-31T20:18:19.107Z",
+      "round": "c8953ff59f43bbe0f4ad0f89fe32fd76f0262c43380bd38d2d0dcefe5a25e385"
+    },
+    "after": {
+      "status": "exact",
+      "revision": "d12db521a0b6639b2f205d7e6a893fd629c5894a",
+      "timestamp": "2027-01-01T01:43:21.896Z",
+      "round": "1a70947fdde29200870d92090c6ae498080d6725f7a33af61fd2aa20ab7c6f61"
+    }
+  }
+}

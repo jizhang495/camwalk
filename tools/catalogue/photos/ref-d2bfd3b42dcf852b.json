@@ -1,0 +1,56 @@
+{
+  "id": "ref-d2bfd3b42dcf852b",
+  "url": "https://www.rightmove.co.uk/house-prices/details/e009a099-f3cf-4f90-be5f-b3c128b26abd",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/4e567f6f8/46467066/4e567f6f8173d0a36f46b795b5f3c005.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3f1ffe60dc586eab739a6e2de6fc166e411c6701b5ac0b6002deff7573fef50d",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ax/unwin15": {
+      "name": "Unwin Square, opposite side of the paired west entrances",
+      "targets": [
+        "w721265459",
+        "w721265460",
+        "w721265461",
+        "w721265462",
+        "w721265463"
+      ],
+      "context": [
+        "w23255060"
+      ],
+      "cameraBlock": "B018",
+      "fit": "estimated",
+      "note": "The central render and lamp column overlap the first three dormers from this side. The archive for No. 17 helps estimate their spacing. Photograph undated. Pose fitted to street corners, openings and the Environment Agency TL4060 roof sections. Local review only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [22.825,-3425.494],
+        "view": [14.025357378444099,-3418.893523522283],
+        "heading": 233.127,
+        "pitch": 0.17857,
+        "rollDeg": 0,
+        "vfov": 46.777,
+        "zoom": 1.7741649528729886,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.54267619588971,
+        "eyeY": 8.44
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "590e773791f698386ae82a4272d87402e958a0648c813b3d42f15bdd957b1225",
+          "elevation": 6.89732380411029,
+          "absoluteEye": 8.44
+        },
+        {
+          "version": "after",
+          "sha256": "e6f9bfe7c3beb18c683d187d4fcc45e5078e55905643e2a75c5c5293894c7f40",
+          "elevation": 6.89732380411029,
+          "absoluteEye": 8.44
+        }
+      ]
+    }
+  }
+}

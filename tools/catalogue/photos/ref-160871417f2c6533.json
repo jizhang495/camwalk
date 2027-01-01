@@ -1,0 +1,53 @@
+{
+  "id": "ref-160871417f2c6533",
+  "url": "https://fs-03.apex27.co.uk/data_a29e/listing_810079_0022_706951b7.pdf#page=1",
+  "aliases": [
+    "https://fs-03.apex27.co.uk/data_a29e/listing_810079_0022_706951b7.pdf"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e310db22771030a74fb8e9f43b6a6ce272e42bc186f1034f9a16ddb6076724a8",
+  "width": 2000,
+  "height": 1342,
+  "views": {
+    "streets-ay/chesterton213": {
+      "name": "Chesterton High Street, No. 213 beside the footpath",
+      "targets": [
+        "w135752224",
+        "w135752226"
+      ],
+      "context": [
+        "w135752230",
+        "w4678994"
+      ],
+      "cameraBlock": "B291",
+      "fit": "estimated",
+      "note": "Page 1 embedded JPEG. The double black door, cap wall, casements, shed porch and cut of the dormer behind recover the near oblique angle. The fitted effective eye is low, about 1.24 m above the street. Private comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1841.950436,-1610.699744],
+        "view": [1837.3382828351553,-1620.6861369015442],
+        "heading": 335.210441,
+        "pitch": 0.123482,
+        "vfov": 60.99906,
+        "zoom": 1.3026871636111783,
+        "viewSize": [1000,671],
+        "eyeHeight": 1.2229997901916505,
+        "eyeY": 3.623
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2e10d089622b707a438bbe3fad771bc850d25fbd834a3fa6ff282d28d354c656",
+          "elevation": 2.4000002098083497,
+          "absoluteEye": 3.623
+        },
+        {
+          "version": "after",
+          "sha256": "1fbdbd42630a7c8da56908460f8c73b48608001e2c07f52acfabc60d53d8c0ad",
+          "elevation": 2.4000002098083497,
+          "absoluteEye": 3.623
+        }
+      ]
+    }
+  }
+}

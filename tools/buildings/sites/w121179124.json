@@ -43,5 +43,9 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-a820a33c62241058#streets-ar/carltonstair",
+    "ref-cc9da93039c03d10#streets-ar/carltonnorth"
+  ]
 }

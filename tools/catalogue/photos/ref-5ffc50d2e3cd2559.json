@@ -1,0 +1,56 @@
+{
+  "id": "ref-5ffc50d2e3cd2559",
+  "url": "https://www.rightmove.co.uk/house-prices/details/0d6beaf3-718f-4114-834c-58d79bf29993",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/25656e171/137300597/25656e17159d07250745da14a67f3cdb_max_296x197.jpg"
+  ],
+  "date": "2023-07-12",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "8d6d97f5d54d29b144cd1e60ec6e535a03c143eded7cd1d4f950230c1153f9ac",
+  "width": 295,
+  "height": 197,
+  "views": {
+    "streets-aw/union-58": {
+      "name": "54–62 Union Lane, Chesterton",
+      "targets": [
+        "w879060038",
+        "w879060039",
+        "w135703664",
+        "w879060037",
+        "w879060036"
+      ],
+      "context": [
+        "w879060035",
+        "w3708566"
+      ],
+      "cameraBlock": "B287",
+      "fit": "estimated",
+      "note": "Link only. The tall evergreen masks one pair of windows. Use the right end wall and the row of upper sashes. Separate photographs of Nos. 54 and 56 constrain the partly hidden doors. EXIF 2023-07-12.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1297.8207,-1684.6933],
+        "view": [1306.89758838162,-1690.9070023832503],
+        "heading": 55.6059,
+        "pitch": 0.08826,
+        "vfov": 61.091,
+        "zoom": 1.3003003657985643,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.62,
+        "eyeY": 5.017873650425272
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4b14702b5c9e4d8d99a4c60620916ceed5242f22cd8220fc45e53bf4944d9518",
+          "elevation": 3.3978736504252716
+        },
+        {
+          "version": "after",
+          "sha256": "074e59fe3c182f3a95e6c6bb2e3e1015493c979de58379b7d7d4cb5ca9903325",
+          "elevation": 3.3978736504252716,
+          "absoluteEye": 5.017873650425272
+        }
+      ]
+    }
+  }
+}

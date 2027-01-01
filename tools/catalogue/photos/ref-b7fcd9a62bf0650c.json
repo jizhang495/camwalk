@@ -1,0 +1,85 @@
+{
+  "id": "ref-b7fcd9a62bf0650c",
+  "url": "https://www.greatercambridge.org.uk/news/milton-road-update-march-2024",
+  "aliases": [
+    "https://www.greatercambridge.org.uk/image-library/Sustainable-Transport/Transport-Connectivity-Schemes/Milton-Road/Birch-Close-March-24.x90c1412b.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5cc6b925bab487bf1ddeaadb4326b4f4c35c3d3f82cf6dc45b40ca50e05d0e85",
+  "width": 820,
+  "height": 615,
+  "views": {
+    "streets-aw/berrylands": {
+      "name": "Berrylands and Birch Close from Milton Road",
+      "targets": [
+        "w176640986",
+        "w877217175"
+      ],
+      "cameraBlock": "B239",
+      "fit": "estimated",
+      "note": "The March 2024 Greater Cambridge Partnership update shows Berrylands and the linked garages during roadworks. Exposure date unknown. Check permanent details against the window lines, privet and sign. The temporary roadworks are excluded.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1251.8693444419853,-1996.9560272858578],
+        "view": [1241.7103109131053,-2001.174325255311],
+        "heading": 292.54951051676414,
+        "pitch": -0.08137793685910123,
+        "rollDeg": -1.1322303002169354,
+        "vfov": 41.99088650777857,
+        "zoom": 1.9994304197357262,
+        "viewSize": [820,615],
+        "eyeHeight": 1.62,
+        "eyeY": 7.378429984728346
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f2ab3bf993365b4bc0652962ff731948cf72a7966dec70ce9a77ccf808a95275",
+          "elevation": 5.7584299847283456
+        },
+        {
+          "version": "after",
+          "sha256": "af95f8b3ca6c917aa8516eb1aa918cc093ed3896aa7d9a1102fbd3705b500292",
+          "elevation": 5.7584299847283456,
+          "absoluteEye": 7.378429984728346
+        }
+      ]
+    },
+    "streets-aw/berrylands-4x": {
+      "name": "Berrylands and Birch Close from Milton Road · 4x",
+      "targets": [
+        "w176640986",
+        "w877217175"
+      ],
+      "cameraBlock": "B239",
+      "status": "Zoom control",
+      "note": "The March 2024 Greater Cambridge Partnership update shows Berrylands and the linked garages during roadworks. Exposure date unknown. Check permanent details against the window lines, privet and sign. The temporary roadworks are excluded.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1251.8693444419853,-1996.9560272858578],
+        "view": [1241.1632911521128,-1999.4819771971606],
+        "heading": 283.2753958461955,
+        "pitch": 0.11235013641837835,
+        "rollDeg": -1.1322303002169354,
+        "vfov": 10.96073116989215,
+        "zoom": 7.997721678942902,
+        "viewSize": [820,615],
+        "eyeHeight": 1.62,
+        "eyeY": 7.378429984728346
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "17f8b02dde5d75f938f1b9d78bc12f851623b0a4af9c5e012654f0fe68d1be39",
+          "elevation": 5.7584299847283456
+        },
+        {
+          "version": "after",
+          "sha256": "6a94d3f667322250b6bfe5154945e5877e38a71f999f0c192a14210a2231bf5c",
+          "elevation": 5.7584299847283456,
+          "absoluteEye": 7.378429984728346
+        }
+      ]
+    }
+  }
+}

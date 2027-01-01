@@ -1,0 +1,52 @@
+{
+  "id": "ref-a820a33c62241058",
+  "url": "https://www.rightmove.co.uk/house-prices/cb4-2bx.html",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/89ffbd51d/165645578/89ffbd51d2d0bf19110d79d1b2431ecc.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a820a33c6224105894cfb4312d75c9cfd653811fc7b4d2e075f4e80b22b64ac6",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-ar/carltonstair": {
+      "name": "Carlton Court, common stairs and south balconies",
+      "targets": [
+        "w121179124"
+      ],
+      "context": [
+        "w121179191"
+      ],
+      "cameraBlock": "B261",
+      "fit": "estimated",
+      "note": "Looking southeast at the long wing. Align the two stair doors to the paths and fit the white frames, paired balcony slabs and eaves. The photograph appears corrected for perspective. The April 2026 transaction date does not date the photograph. Public sales archive. Capture date unknown. Link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [102.596,-1942.3875],
+        "view": [109.98751459149227,-1934.2409969438565],
+        "heading": 137.7818,
+        "pitch": 0.1664,
+        "rollDeg": 0.0367,
+        "vfov": 67.1332,
+        "zoom": 1.156381871329191,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.5932282186151117,
+        "eyeY": 12.551
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4334c3fb160972b652f2f11b854ae4fe6c57c9efc8af109e19b686af6da773ce",
+          "elevation": 10.957771781384888,
+          "absoluteEye": 12.551
+        },
+        {
+          "version": "after",
+          "sha256": "ce3e9c268bd9a9999991a3f62c38a924571fbdc39c167b5599494eb8d604a1eb",
+          "elevation": 10.916896005481483,
+          "absoluteEye": 12.551
+        }
+      ]
+    }
+  }
+}

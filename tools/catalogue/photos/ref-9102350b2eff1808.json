@@ -1,0 +1,83 @@
+{
+  "id": "ref-9102350b2eff1808",
+  "url": "https://cambridgevictoriahomes.chessck.co.uk/api/blobs/site17087?path=Backgrounds%2FPicture1.jpg",
+  "aliases": [
+    "https://cambridgevictoriahomes.chessck.co.uk/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "42a9a83dfa3e8ab5bf36b01e63efa77733749b0d2bc5c491e079c45fdd4da16e",
+  "width": 950,
+  "height": 251,
+  "views": {
+    "streets-az/victoria-homes-lawn": {
+      "name": "Victoria Homes · central lawn",
+      "targets": [
+        "w162250132",
+        "w162273304",
+        "w162273305"
+      ],
+      "cameraBlock": "B322",
+      "fit": "estimated",
+      "note": "From the pavilion apron looking across the lawn to the parking area. Match the three red-row porch gables at left and the end of the pale row on the right against the bend in the near path. The parked cars and blossom are temporary spring details.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [356.756,-1286.804],
+        "view": [355.3746678590891,-1275.8910754828742],
+        "heading": 187.214,
+        "pitch": -0.0484,
+        "vfov": 40.887,
+        "zoom": 2.0584951534583373,
+        "viewSize": [1514,400],
+        "eyeHeight": 1.62,
+        "eyeY": 7.996763703465463
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "22b6e1080fce68f1d53c7292251875222da50b492ba2c0f4c75a88eb97ca0eca",
+          "elevation": 6.376763703465463
+        },
+        {
+          "version": "after",
+          "sha256": "6c75c0d89f811a64206bd26a91c16f6559570e46f30c13df5ac6bbe3620d8943",
+          "elevation": 6.376763703465463,
+          "absoluteEye": 7.996763703465463
+        }
+      ]
+    },
+    "streets-az/victoria-homes-lawn-4x": {
+      "name": "Victoria Homes · central lawn · 4×",
+      "targets": [
+        "w162273305"
+      ],
+      "cameraBlock": "B322",
+      "status": "Zoom control",
+      "note": "Same position looking along the red row. Centre on the middle of the three white gables in view. Check the posts, windows, brick piers and path into the first entrance. The nearer end bay is outside the photo.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [356.756,-1286.804],
+        "view": [361.71325370109565,-1276.9843444183123],
+        "heading": 153.214,
+        "pitch": -0.004,
+        "vfov": 10.648,
+        "zoom": 8.234032576068392,
+        "viewSize": [1514,400],
+        "eyeHeight": 1.62,
+        "eyeY": 7.996763703465463
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "edbfeaa476d0ca512c21c47fd7f9a6d306965f44f069bed57f6d968618b2665c",
+          "elevation": 6.376763703465463
+        },
+        {
+          "version": "after",
+          "sha256": "7550c5e392052d44338af43b0198e661ade32af4146dff87ba1e648aa7a9f2e1",
+          "elevation": 6.376763703465463,
+          "absoluteEye": 7.996763703465463
+        }
+      ]
+    }
+  }
+}

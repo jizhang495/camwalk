@@ -27,5 +27,10 @@
   ],
   "issues": [
     "Both former views had regular grid sashes on an uninterrupted block with no front doors, no dormers and no street garden. The lane passage is recessed but stays closed. Roof heights follow aligned Environment Agency lidar. Opposite windows, the central dormer spacing and the west break in the ridge remain estimates. Private access remains unchanged."
+  ],
+  "photoViews": [
+    "ref-2a71064a2f3d874e#streets-ay/peterhouse-entry",
+    "ref-d16579b64ff115c1#streets-ay/peterhouse-return",
+    "ref-f6190c349c34cb66#streets-az/peterhouse-seven"
   ]
 }

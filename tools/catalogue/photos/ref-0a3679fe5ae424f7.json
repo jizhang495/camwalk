@@ -1,0 +1,52 @@
+{
+  "id": "ref-0a3679fe5ae424f7",
+  "url": "https://www.rightmove.co.uk/house-prices/details/20503d98-512e-48be-9805-4527a6d07cfa",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/d6e66eae9/159093602/d6e66eae9b4366b05041d13e09ae2ecb_max_296x197.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "abd732139177bdfecf2df973805e4e59e5351408fc769348562082c43340ae9f",
+  "width": 295,
+  "height": 197,
+  "views": {
+    "streets-au/union-83": {
+      "name": "83 Union Lane, Chesterton",
+      "targets": [
+        "w430319568"
+      ],
+      "context": [
+        "w430319564",
+        "w430319570",
+        "w3708566"
+      ],
+      "cameraBlock": "B288",
+      "fit": "estimated",
+      "note": "Link only. Sold July 2025, capture date unknown. Align the two tall windows, projecting gable porch and the gravel between the hedges.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1267.9751,-1730.7739],
+        "view": [1259.231096493586,-1724.0998905094602],
+        "heading": 232.6467,
+        "pitch": 0.0004,
+        "vfov": 44.9831,
+        "zoom": 1.8532642396568142,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.62,
+        "eyeY": 5.1373422181159265
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ee435f663abc5e8d188077cf16bd651d4187b149070b8d9c6b88b342c84ca12e",
+          "elevation": 3.5173422181159264
+        },
+        {
+          "version": "after",
+          "sha256": "351d591d56358072eac48fa9b853daf0827b7eec82b4e300ac6a78d1be9ab622",
+          "elevation": 3.5173422181159264,
+          "absoluteEye": 5.1373422181159265
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "ref-8b2fad5a51a40871",
+  "url": "https://media.onthemarket.com/properties/7337777/1062891830/document-0.pdf#page=1",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a1deedc0ccff4cb06992d0a12b33deb12f7d57228476221b0d626a96f3d0fb59",
+  "width": 1680,
+  "height": 960,
+  "views": {
+    "streets-av/bridle-rose": {
+      "name": "3 Bridle Way, Grantchester",
+      "targets": [
+        "w179425597"
+      ],
+      "cameraBlock": "B789",
+      "fit": "estimated",
+      "note": "Front cover photograph of No. 3, PDF dated 26 July 2019. Estimated eye opposite the hedge, aligned on the chimney, dormers, eaves and trellis opening. Camera and architecture reference only. The capture date is not recorded. Check heights against the 2022 EA composite.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1979.07924,2497.46632],
+        "view": [-1980.9993331084124,2508.2974437854173],
+        "heading": 190.0527,
+        "pitch": 0.11104,
+        "rollDeg": 1.20152,
+        "vfov": 33.16532,
+        "zoom": 2.576795354856743,
+        "viewSize": [840,480],
+        "eyeHeight": 2.1314905553746293,
+        "eyeY": 14.06906
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "efde5a510abec1b81428ef7484d9b0b17cad60f801f1a897abfa1e4ff98dc0ed",
+          "elevation": 11.937569444625371,
+          "absoluteEye": 14.06906
+        },
+        {
+          "version": "after",
+          "sha256": "5353c5597f31984c284e0ead66003d6271c4b8f3e2b136e81e6837ac42932138",
+          "elevation": 11.937569444625371,
+          "absoluteEye": 14.06906
+        }
+      ]
+    }
+  }
+}

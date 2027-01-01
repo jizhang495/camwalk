@@ -1,0 +1,45 @@
+{
+  "id": "ref-13af3978e7a3d375",
+  "url": "https://www.rightmove.co.uk/house-prices/cb1-7us.html",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "13af3978e7a3d375e4f5963c5cea370d9c148482f90909f52122073fa3465703",
+  "width": 295,
+  "height": 197,
+  "views": {
+    "streets-au/cavendish-4": {
+      "name": "Cavendish Avenue · No. 4, brick villas beyond Lady Jane Court",
+      "targets": [
+        "w177325028",
+        "w177325029"
+      ],
+      "cameraBlock": "B780",
+      "fit": "estimated",
+      "note": "Restricted link-only. Aligned on the flat outer wing, near corner of the stepped frontage, parapet and projecting central bay. The photo shows the eastern end of the pair. Roof edges and wing heights are estimates. Public thumbnail https://media.rightmove.co.uk/dir/property-photo/c299a1cb2/161581583/c299a1cb2fff2fc2bbe42f6f127ab38d_max_296x197.jpeg Exposure date unreported. Listed against the 31 October 2025 sale.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1577.001,2156.833],
+        "view": [1574.0785870782377,2167.4376924856274],
+        "heading": 195.407,
+        "pitch": 0.07209,
+        "vfov": 37.09,
+        "zoom": 2.287326912015673,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.62,
+        "eyeY": 10.379360180854796
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c99c82ee44841d647647e4a03fecd8312c4946592244b81ca9d5ce4c528d0080",
+          "elevation": 8.759360180854795
+        },
+        {
+          "version": "after",
+          "sha256": "3de47cbc0d9f136c4dc53aef1e254e4c2ff4ac16ff1cbe14b4d68a23cf931532",
+          "elevation": 8.759360180854795,
+          "absoluteEye": 10.379360180854796
+        }
+      ]
+    }
+  }
+}

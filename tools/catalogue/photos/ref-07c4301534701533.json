@@ -1,0 +1,51 @@
+{
+  "id": "ref-07c4301534701533",
+  "url": "https://www.rightmove.co.uk/house-prices/details/dc2cd05c-4fa0-4527-b441-65585ee4109e",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/dce197515/156614078/dce19751593b617be608ac28c22b87c2.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ba90f719a3d92c03c7820cea48c4f4fec80cf3834e87d02f04ba4f616e6d6771",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ay/chief89": {
+      "name": "Chieftain Way · white dormers at 87–89A",
+      "targets": [
+        "w869928407",
+        "w869928406",
+        "w869928405",
+        "w206161543"
+      ],
+      "cameraBlock": "B014",
+      "fit": "estimated",
+      "note": "Unaltered property photograph from the public sales archive. EXIF gives capture 24 July 2023 and modification 3 January 2025. The bare trees and low sun make the capture date uncertain. Fit to the door of 87, the cream band above 89 and the rainwater pipes. The end of 91 is only partly visible behind the small shed. No redistribution.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [131.234116,-3394.876516],
+        "view": [127.79591658971354,-3384.427650759453],
+        "heading": 198.213792,
+        "pitch": 0.151771,
+        "vfov": 70.138961,
+        "zoom": 1.0930330142159905,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6135896830570964,
+        "eyeY": 8.458191
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d8988e4dbd56a80d43d647a14aa15ab40409e0139b73c24ffa98406f451f85bf",
+          "elevation": 6.844601316942903,
+          "absoluteEye": 8.458191
+        },
+        {
+          "version": "after",
+          "sha256": "a560d6f060145ddfb0e8dc53e8be9b2d860a4514db24d7ae97b4e68522a066c4",
+          "elevation": 6.844601316942903,
+          "absoluteEye": 8.458191
+        }
+      ]
+    }
+  }
+}

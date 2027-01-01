@@ -1,0 +1,48 @@
+{
+  "id": "ref-07b5c047151afca0",
+  "url": "https://www.rightmove.co.uk/house-prices/details/139c7545-1c99-4164-ad16-1a37e8ce1059",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/fb8133d28/160022540/fb8133d286de750e424b4a87e282b0a4.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3cdd0700f115a5e2192b7a9d004140e2a2c0cc0d08a449d396d9f8631d84e246",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-at/courtshop": {
+      "name": "High Street cottages and shop towards Thrifts Walk",
+      "targets": [
+        "w135762183",
+        "w135762179"
+      ],
+      "cameraBlock": "B338",
+      "fit": "estimated",
+      "note": "Listing added 31 March 2025. Camera date unknown. Match the two central doors, plaster boundaries and the corner shop. Archived sales attribution is ambiguous. The photograph shows the terrace, not necessarily the indexed property. The fascia and current business are uncertain. The operator's recent frontage replaces the clothing sign.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1769.311,-1559.692],
+        "view": [1768.237779172757,-1548.7444798672955],
+        "heading": 185.599,
+        "pitch": 0.01347,
+        "vfov": 59.097,
+        "zoom": 1.3535711740981557,
+        "viewSize": [655,437],
+        "eyeHeight": 1.62,
+        "eyeY": 4.211806495770814
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "50f1017c7336d72e4b4c4b9868021a97775533f48697321d6d914419da90e000",
+          "elevation": 2.591806495770814
+        },
+        {
+          "version": "after",
+          "sha256": "d71707fc307e0249fc37c4a66a85aa4e62f7f605e983920d6a9bc9fd29ff4d42",
+          "elevation": 2.591806495770814,
+          "absoluteEye": 4.211806495770814
+        }
+      ]
+    }
+  }
+}

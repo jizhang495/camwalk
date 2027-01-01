@@ -1,0 +1,48 @@
+{
+  "id": "ref-16fee6e2f8c8fa5a",
+  "url": "https://www.rightmove.co.uk/house-prices/details/299d5f3f-0650-48de-9a0f-56a480bdcd5a",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/1cc24e4d7/79924916/1cc24e4d76b865347e4195f267462585.jpg"
+  ],
+  "date": "2019-04-29",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2ee33f4eeb4bfd0aac90ec362a4ce88e5a6876dd6af494f6a0b970fc8d9d6ab8",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-au/highworth-57": {
+      "name": "57 Highworth Avenue",
+      "targets": [
+        "w166367526"
+      ],
+      "cameraBlock": "B264",
+      "fit": "estimated",
+      "note": "10 weighted constraints on roof and wall corners, openings or adjoining buildings. Camera, scale and roof heights estimated. Exposure date from EXIF.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [785.9418,-1894.5817],
+        "view": [774.9420212512916,-1894.5119326762454],
+        "heading": 269.6366,
+        "pitch": 0.1033,
+        "vfov": 45.11,
+        "zoom": 1.8474731589735203,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 9.211565224829315
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "21ec19aef836b05e651776c27b0e352d9600e62b66a7ed03afa4474e640ed6e3",
+          "elevation": 7.591565224829314
+        },
+        {
+          "version": "after",
+          "sha256": "87fc467f07f9bd37b4a683a760a9c299b2d4eeb6157e27b1a935490f2e98f918",
+          "elevation": 7.5915652248293135,
+          "absoluteEye": 9.211565224829315
+        }
+      ]
+    }
+  }
+}

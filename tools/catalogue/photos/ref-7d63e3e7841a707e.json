@@ -1,0 +1,82 @@
+{
+  "id": "ref-7d63e3e7841a707e",
+  "url": "https://www.scottbrownrigg.com/media/4026/_a7r5366-hdr_hundven-clements_photography.jpg?format=webp&height=900&quality=100&v=1db2c6332ae4db0&width=1600",
+  "aliases": [
+    "https://www.scottbrownrigg.com/work/projects/cambridge-science-park-bio-hub-plots-22-25/"
+  ],
+  "photographer": "Hundven-Clements Photography",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3ee7db21556b6bf91b0c93d13b65694e5c549bef956f85db47dbf141382f1f8a",
+  "width": 1600,
+  "height": 900,
+  "views": {
+    "streets-aw/csp22": {
+      "name": "22 Cambridge Science Park · main approach",
+      "targets": [
+        "w688989549"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Undated architect portfolio. Fit the raised terrace, ends of the glazed upper floors and adjacent curved road. The photograph has corrected verticals. The eye and field of view are estimates. Plot 25 recedes at right.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2050.23,-3035.67],
+        "view": [2041.3816398913082,-3029.1349771701307],
+        "heading": 233.552,
+        "pitch": 0.1768,
+        "vfov": 29.497,
+        "zoom": 2.9148219898005228,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.519596668779854
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f6d8fcc31cfd11201641611ec1627e7b0e74fe80b62c1600dc4e672a2a5e3a0f",
+          "elevation": 3.8995966687798536
+        },
+        {
+          "version": "after",
+          "sha256": "ff8ac3c58e123fe228ae1469778871357259ccb2463fdc469b740b46af742e71",
+          "elevation": 3.8995966687798536,
+          "absoluteEye": 5.519596668779854
+        }
+      ]
+    },
+    "streets-aw/csp22-4x": {
+      "name": "22 Cambridge Science Park · entrance at 4×",
+      "targets": [
+        "w688989549"
+      ],
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "Same camera position, aimed at the stair, entrance and recessed ground floor.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2050.23,-3035.67],
+        "view": [2041.0308522856747,-3029.638774475281],
+        "heading": 236.75,
+        "pitch": 0.033,
+        "vfov": 7.530697946280517,
+        "zoom": 11.659287959202091,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 5.519596668779854
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2779bb82d57e412a80a4c730c6f6f8683f5a4e1e31cbd780e7c88e96065650b4",
+          "elevation": 3.8995966687798536
+        },
+        {
+          "version": "after",
+          "sha256": "c0a1a76eda5b085c828de9ec3e0d8837917635e8054a5b7346b4e3fd9d1e296c",
+          "elevation": 3.8995966687798536,
+          "absoluteEye": 5.519596668779854
+        }
+      ]
+    }
+  }
+}

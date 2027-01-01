@@ -1,0 +1,50 @@
+{
+  "id": "ref-6c2accd9ea2179ac",
+  "url": "https://media.rightmove.co.uk/dir/property-photo/45a09be2b/172085243/45a09be2b470fcadab46638dfc658afd_max_656x437.jpeg",
+  "aliases": [
+    "https://www.rightmove.co.uk/house-prices/details/7bef0c20-92d6-4eb6-b7a8-0d7548828745"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "cf2a40182dbcbad96cc062efc3727124c3d493f106b457e47d8858eccf23049c",
+  "width": 656,
+  "height": 436,
+  "views": {
+    "streets-aw/chesterton189": {
+      "name": "Chesterton High Street, No. 189, roughcast bays near the club",
+      "targets": [
+        "w135746506"
+      ],
+      "context": [
+        "w135746513"
+      ],
+      "cameraBlock": "B291",
+      "fit": "estimated",
+      "note": "The blue door, corner of the canted bay, party drains and ridge stacks locate the oblique view. The photograph includes a temporary agency board. Private comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1769.241212,-1565.112309],
+        "view": [1769.8585647096645,-1576.094971501956],
+        "heading": 3.2173,
+        "pitch": 0.130001,
+        "vfov": 56.432459,
+        "zoom": 1.4300859554846916,
+        "viewSize": [656,436],
+        "eyeHeight": 1.62,
+        "eyeY": 4.269940837066028
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3bec5df150a351743b207114b3fc19117f5d3f97dbf68a5273e0644cea15ddb7",
+          "elevation": 2.649940837066028
+        },
+        {
+          "version": "after",
+          "sha256": "7b4d57b0034efb467aced537a696860e5ea73842ea6fe660bfb62e45072210c8",
+          "elevation": 2.649940837066028,
+          "absoluteEye": 4.269940837066028
+        }
+      ]
+    }
+  }
+}

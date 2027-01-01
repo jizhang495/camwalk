@@ -1,0 +1,53 @@
+{
+  "id": "ref-6a30559ab03abbc5",
+  "url": "https://www.rightmove.co.uk/house-prices/cb4-2de.html",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/daf58a15a/23330478/daf58a15ad523e1eb85a8ae15ce5d362.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6a30559ab03abbc5789bba114ec12ddb56159f601eb0b931036af47658c14edc",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-aw-recovery/carlton50gable": {
+      "name": "Carlton Way, No. 50, projecting gable and long row",
+      "targets": [
+        "w1350943646"
+      ],
+      "context": [
+        "w1350943642",
+        "w1350943643",
+        "w1350943644"
+      ],
+      "cameraBlock": "B245",
+      "fit": "estimated",
+      "note": "The gable steps forward beyond the adjoining eaves. Match the apex, ridge, white openings and lower entrance beside the marked gate. Public sales archive. Photograph date unknown. Viewpoint and lens estimated. Link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [225.381,-2246.143],
+        "view": [233.84623433471813,-2239.118769959753],
+        "heading": 129.685,
+        "pitch": 0.0543,
+        "rollDeg": 0,
+        "vfov": 44.483,
+        "zoom": 1.8763912484790346,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.62,
+        "eyeY": 10.537853987634186
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3b4efbfe205fe7cc8d34480fa64a4f1445f5f1cd9d0d1dc6807f2e31ed04a962",
+          "elevation": 8.917853987634185
+        },
+        {
+          "version": "after",
+          "sha256": "9fd9eb9158781f629658ffe8726ae7ec6cb3263433691f6cc011bc9338e798e7",
+          "elevation": 8.917853987634185,
+          "absoluteEye": 10.537853987634186
+        }
+      ]
+    }
+  }
+}

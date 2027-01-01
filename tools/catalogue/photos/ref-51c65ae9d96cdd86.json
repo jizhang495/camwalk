@@ -1,0 +1,51 @@
+{
+  "id": "ref-51c65ae9d96cdd86",
+  "url": "https://www.rightmove.co.uk/house-prices/cb4/brimley-road.html",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/f31626f19/34248228/f31626f1987cf2da69316a2b05864097.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "51c65ae9d96cdd862b34958991a48854f0266ba9291a3a76f447646bb393083a",
+  "width": 1024,
+  "height": 681,
+  "views": {
+    "streets-ba/brimley3": {
+      "name": "Brimley Road, the four houses by Wavell Way",
+      "targets": [
+        "w1350943639",
+        "w1350943640",
+        "w1350943641",
+        "w171781925"
+      ],
+      "cameraBlock": "B193",
+      "fit": "estimated",
+      "note": "The first open gable, two visible driveway piers, four chimney heads and white canopies establish the foreshortened row. Public sales archive. Photograph date unknown. Viewpoint and lens estimated. Link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [274.976,-2267.856],
+        "view": [284.12333884686774,-2273.965516512834],
+        "heading": 56.261,
+        "pitch": 0.256,
+        "rollDeg": 0,
+        "vfov": 66.7022,
+        "zoom": 1.1658763993360841,
+        "viewSize": [1024,681],
+        "eyeHeight": 1.62,
+        "eyeY": 9.838613314982346
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8ddec9c3edcd5c44d69d1a4866e47d0c22777a17dbfb4c0dea17559a03fc8579",
+          "elevation": 8.218613314982345
+        },
+        {
+          "version": "after",
+          "sha256": "f77bc9f842449ca34cdf293a15558bbe412e9f4fc2df0b9a80206baa0a2f0c83",
+          "elevation": 8.218613314982345,
+          "absoluteEye": 9.838613314982346
+        }
+      ]
+    }
+  }
+}

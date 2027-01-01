@@ -1,0 +1,44 @@
+{
+  "id": "ref-fc27f786c43f1c71",
+  "url": "https://www.cheffins.co.uk/residential/property/5-bed-barton-road-cambridge-cb3-34934890",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "fc27f786c43f1c7118f4bc3faa0347a7e18430f54d98da06d9a8d6c615cb3c1a",
+  "width": 1432,
+  "height": 885,
+  "views": {
+    "streets-au/barton-97-front": {
+      "name": "97 Barton Road, entrance beside the garage",
+      "targets": [
+        "w175888407"
+      ],
+      "cameraBlock": "B628-R1",
+      "fit": "estimated",
+      "note": "No. 97. The lower roof over the garage and the angle of the return identify the front in the Cheffins brochure. The camera is fitted to the mapped outline. The house stands behind its neighbours’ building line. Listed in 2026. Exposure date unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1380.015,645.174],
+        "view": [-1375.1927448299853,655.0606503465666],
+        "heading": 153.999,
+        "pitch": 0.05408,
+        "vfov": 25.557,
+        "zoom": 3.3832782814649773,
+        "viewSize": [900,556],
+        "eyeHeight": 1.62,
+        "eyeY": 6.7648890602588665
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "35ac8a56c6435c63e1cf1e5d4abf2b1ccba4bd3df330819e7fcf74a5bbe2e78a",
+          "elevation": 5.144889060258866
+        },
+        {
+          "version": "after",
+          "sha256": "f897cb983d0b7d94ee98a0cde3dde926e3970dabea3be5f18ce5635daf78cd99",
+          "elevation": 5.144889060258866,
+          "absoluteEye": 6.7648890602588665
+        }
+      ]
+    }
+  }
+}

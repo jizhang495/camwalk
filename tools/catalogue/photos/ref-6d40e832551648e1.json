@@ -1,0 +1,82 @@
+{
+  "id": "ref-6d40e832551648e1",
+  "url": "https://www.klook.com/en-US/hotels/detail/323556-north-cambridge-guesthouse/",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f77a0b8ea831bca54925f14acd809ea9ca1d5c5857b06ac22c54f2b70e3bdf39",
+  "width": 1000,
+  "height": 750,
+  "views": {
+    "streets-ar/arbury82-porch": {
+      "name": "82 Arbury Road, entrance from the driveway",
+      "targets": [
+        "w162274054"
+      ],
+      "cameraBlock": "B184",
+      "fit": "estimated",
+      "note": "The wide lens gives an approximate view of the porch. Image date and lens unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [944.9417550632919,-2163.9006644530114],
+        "view": [948.0710994365081,-2174.4461470779943],
+        "heading": 16.528117954067056,
+        "pitch": 0.1918577566587001,
+        "rollDeg": 1.8740227143468509,
+        "vfov": 91.54555854307263,
+        "zoom": 0.7469025144258229,
+        "viewSize": [1000,750],
+        "eyeHeight": 1.725199661471768,
+        "eyeY": 9.784447309019109
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "99b50e6eefa4974d1f991e3065510147a6ef2ddff2addd7d3b2f4e5d792858f8",
+          "elevation": 8.059247647547341,
+          "absoluteEye": 9.784447309019109
+        },
+        {
+          "version": "after",
+          "sha256": "9b4a56a6b8dc260a625b5cb99ea5eb44918ec0873405be83e47322798521ebf3",
+          "elevation": 8.059247647547341,
+          "absoluteEye": 9.784447309019109
+        }
+      ]
+    },
+    "streets-ar/arbury82-porch-4x": {
+      "name": "82 Arbury Road, entrance from the driveway · 4x",
+      "targets": [
+        "w162274054"
+      ],
+      "cameraBlock": "B184",
+      "status": "Zoom control",
+      "note": "The wide lens gives an approximate view of the porch. Image date and lens unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [944.9417550632919,-2163.9006644530114],
+        "view": [941.9456327840486,-2174.4847681603555],
+        "heading": 344.1943725347699,
+        "pitch": 0.0027200249741748178,
+        "rollDeg": 1.8740227143468509,
+        "vfov": 51.70937516496942,
+        "zoom": 1.5834333305827444,
+        "viewSize": [1000,750],
+        "eyeHeight": 1.725199661471768,
+        "eyeY": 9.784447309019109
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "41952086d14b8d0ca08ef7c3cee87c03a35e8d63507a945a09ea8803b771d6ea",
+          "elevation": 8.059247647547341,
+          "absoluteEye": 9.784447309019109
+        },
+        {
+          "version": "after",
+          "sha256": "05d7eb0095ba01420519058ef55dc249d77ea169919ab36e118ceb0cb1846323",
+          "elevation": 8.059247647547341,
+          "absoluteEye": 9.784447309019109
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "id": "ref-6140e254e50ff94e",
+  "url": "https://www.radcliffeandrust.co.uk/property/flat-purpose-built-7-marfield-court-arbury-road-cambridge/",
+  "aliases": [
+    "https://alto-live.s3.amazonaws.com/f9K3ToAXQleAQ29SV9AeSrFLnMI/iCydPbaGOnsu7zFGBgDa8wN9F88/Photo/%5B3%5D/1CnS8BLL60yTFp24cH6jyg.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9f60926b3098f9673a205ceaf16362733682bb173dc327ca132bcf0d7f5fdd74",
+  "width": 1624,
+  "height": 1080,
+  "views": {
+    "streets-aw-recovery/marfield": {
+      "name": "Marfield Court hedge and Arbury Road entrance",
+      "targets": [
+        "w176646729"
+      ],
+      "cameraBlock": "B184",
+      "fit": "estimated",
+      "note": "The public Radcliffe & Rust photograph of Marfield Court shows the entrance, front gable and east flank. Exposure date unknown. The fitted camera uses a walking eye height and the photograph may have been corrected for perspective.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1036.557272265937,-2026.7748588290672],
+        "view": [1039.8579342174864,-2037.2679818475776],
+        "heading": 17.461217553257484,
+        "pitch": -0.018787775170383294,
+        "rollDeg": -0.030577604915407102,
+        "vfov": 69.44014068651617,
+        "zoom": 1.1073319270419515,
+        "viewSize": [1083,720],
+        "eyeHeight": 1.62,
+        "eyeY": 8.641517261467843
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4485135fa90fd2210c8ed3ca714a4529a45789cd985e85ce674e7088cfcdd1a1",
+          "elevation": 7.021517261467843
+        },
+        {
+          "version": "after",
+          "sha256": "43b8ecdf64e1187b9d4d4fc6692654fc9ad370e5ff3d76f311054f936fdf393f",
+          "elevation": 7.021517261467844,
+          "absoluteEye": 8.641517261467843
+        }
+      ]
+    },
+    "streets-aw-recovery/marfield-4x": {
+      "name": "Marfield Court hedge and Arbury Road entrance · 4x",
+      "targets": [
+        "w176646729"
+      ],
+      "cameraBlock": "B184",
+      "status": "Zoom control",
+      "note": "The public Radcliffe & Rust photograph of Marfield Court shows the entrance, front gable and east flank. Exposure date unknown. The fitted camera uses a walking eye height and the photograph may have been corrected for perspective.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1036.557272265937,-2026.7748588290672],
+        "view": [1038.0900942781736,-2037.6675378695422],
+        "heading": 8.010088088559144,
+        "pitch": 0.13699475993693258,
+        "rollDeg": -0.030577604915407102,
+        "vfov": 19.656499764834102,
+        "zoom": 4.429327708167806,
+        "viewSize": [1083,720],
+        "eyeHeight": 1.62,
+        "eyeY": 8.641517261467843
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "595aee661bc1464e224f91a7d32932d45ee075953bcda322f5b6eb73ecc128cf",
+          "elevation": 7.021517261467843
+        },
+        {
+          "version": "after",
+          "sha256": "3d5097dd24d6ec2c55ca2bdae8b0bb69c0ded6c155ada46938ef14ce12c319b3",
+          "elevation": 7.021517261467844,
+          "absoluteEye": 8.641517261467843
+        }
+      ]
+    }
+  }
+}

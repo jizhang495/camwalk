@@ -1,0 +1,52 @@
+{
+  "id": "ref-c5b7e1090089d47c",
+  "url": "https://media.rightmove.co.uk/dir/property-photo/20e62264d/123073967/20e62264d7b776149fc59082aeb109c2_max_656x437.jpg",
+  "aliases": [
+    "https://www.rightmove.co.uk/house-prices/details/40b4e751-e6e9-4e94-9368-b53dad4c0d8b"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0f10d72392ca08b4e3120b49fa6554884d71a6b63c37fd0bcc76d16c80b070e4",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-aw/chesterton205": {
+      "name": "Chesterton High Street, No. 205, end of the terrace beside Midhurst Close",
+      "targets": [
+        "w135746507"
+      ],
+      "context": [
+        "w135752234",
+        "w430102373",
+        "w135752235"
+      ],
+      "cameraBlock": "B291",
+      "fit": "estimated",
+      "note": "Roof edge, rainwater pipe, paired utility boxes and recessed doorway position the end plot. The photo from the 2022 sale history also gives an oblique control on the side street. Private comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1812.600666,-1588.069816],
+        "view": [1805.7565412569595,-1596.6813174080994],
+        "heading": 321.523532,
+        "pitch": 0.070652,
+        "vfov": 47.393333,
+        "zoom": 1.7482960305176765,
+        "viewSize": [655,437],
+        "eyeHeight": 1.62,
+        "eyeY": 4.158414163113121
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "89cb624317168048c2b483fb87fa9ca861ebe1cb73dbbde197d6f542eebf085a",
+          "elevation": 2.5384141631131207
+        },
+        {
+          "version": "after",
+          "sha256": "4d850456d9b358699bab73d84cd25e86d7ba25c95962c8de3744a1a1e7944ab3",
+          "elevation": 2.5384141631131207,
+          "absoluteEye": 4.158414163113121
+        }
+      ]
+    }
+  }
+}

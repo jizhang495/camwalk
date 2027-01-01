@@ -1,0 +1,20 @@
+{
+  "batch": "streets-ba",
+  "note": "Fitted daylight views. Photo dates describe the reference scenes. See site records for later changes. Zoom and walking controls are not independent matches.",
+  "versions": {
+    "before": {
+      "status": "local",
+      "comparisonRevision": "e25f56fa72a46c057b20cbf5a473e13d764b4edc",
+      "snapshotHead": "e25f56fa72a46c057b20cbf5a473e13d764b4edc",
+      "note": "Local working copy. The linked comparison revision is a fallback and can produce different pixels. The scene includes the 13-district opening.",
+      "timestamp": "2026-12-31T20:40:08.405Z",
+      "round": "26c34010f69154e824de660f0e581f9b92702bb45265752d2a3b7c6a8b112eea"
+    },
+    "after": {
+      "status": "exact",
+      "revision": "d12db521a0b6639b2f205d7e6a893fd629c5894a",
+      "timestamp": "2027-01-01T01:43:21.896Z",
+      "round": "1a70947fdde29200870d92090c6ae498080d6725f7a33af61fd2aa20ab7c6f61"
+    }
+  }
+}

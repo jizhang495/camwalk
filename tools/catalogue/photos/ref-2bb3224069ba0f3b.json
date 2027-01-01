@@ -1,0 +1,49 @@
+{
+  "id": "ref-2bb3224069ba0f3b",
+  "url": "https://www.rightmove.co.uk/house-prices/details/124af98a-c55a-4f87-a7bd-c61f6734e2b9",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/f38c16001/136546250/f38c16001cb4e99a503569af855770ea_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2bb3224069ba0f3b2b4310efafdfb36729bbfa6d9c8bd3cd2a809b7e1559ad11",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-ay/coton-47-garden": {
+      "name": "Coton Road · garden gable at No. 47",
+      "targets": [
+        "w179316469"
+      ],
+      "cameraBlock": "B789",
+      "fit": "estimated",
+      "note": "Property history for the September 2023 sale. The date of photography is not given. The brick gable, stack, roofline and garden extension are matched to the 1 m Environment Agency survey. The private garden camera is only for comparison.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1987.90455,2500.14223],
+        "view": [-1977.8987157277566,2495.572407189825],
+        "heading": 65.45307,
+        "pitch": 0.06797,
+        "rollDeg": 0.18588,
+        "vfov": 51.3205,
+        "zoom": 1.597222528954577,
+        "viewSize": [583,437],
+        "eyeHeight": 1.5733915553617521,
+        "eyeY": 13.52638
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9c76033b10764eccb1ac586f6c2a28584e07ce530037aa27c5f9ba878279004e",
+          "elevation": 11.952988444638248,
+          "absoluteEye": 13.52638
+        },
+        {
+          "version": "after",
+          "sha256": "f9400b47126804979693c5209ffaff495bacb9851683e206c47d535049dcb90b",
+          "elevation": 11.952988444638248,
+          "absoluteEye": 13.52638
+        }
+      ]
+    }
+  }
+}

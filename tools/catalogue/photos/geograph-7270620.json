@@ -1,0 +1,99 @@
+{
+  "id": "geograph-7270620",
+  "url": "https://www.geograph.org.uk/photo/7270620",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Grantchester,_houses_on_Broadway_-_geograph.org.uk_-_7270620.jpg"
+  ],
+  "photographer": "John Sutton",
+  "date": "2022-09-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "9e7e62b7091c3bdfdd66e42f20f48d6c0d964b9d9a0f1d063e81a7433056dd12",
+  "download": "https://s0.geograph.org.uk/geophotos/07/27/06/7270620_6a5d3f68.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-au/grantchapel": {
+      "name": "Chapel House, Broadway",
+      "targets": [
+        "w201115566",
+        "w179316400"
+      ],
+      "context": [
+        "w4159702",
+        "w201115595"
+      ],
+      "cameraBlock": "B788",
+      "fit": "estimated",
+      "note": "The date tablet, gable, eaves, door and corner onto the drive constrain an oblique view from Broadway. The 2005 planning report describes the former chapel and adjoining wing as a single dwelling. The road-facing wing has a different street number in the map index.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1594.69,2322.711],
+        "view": [-1604.8938340192262,2326.8197432760007],
+        "heading": 248.067,
+        "pitch": 0.019146,
+        "rollDeg": -0.7193,
+        "vfov": 54.1671,
+        "zoom": 1.5005506101146653,
+        "viewSize": [640,480],
+        "eyeHeight": 1.8664682141542528,
+        "eyeY": 10.625
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7472b129e6f230878b7c3a1d4a3c96eb3e5a9119e6c3cf1e152a83ee7f3c1c65",
+          "elevation": 8.758531785845747,
+          "absoluteEye": 10.625
+        },
+        {
+          "version": "after",
+          "sha256": "435714f170c719568ba0e1cd508e55491943c2014236ea2701fbe10cb4c9bf01",
+          "elevation": 8.758531785845747,
+          "absoluteEye": 10.625
+        }
+      ]
+    },
+    "streets-au/grantchapel-4x": {
+      "name": "Chapel House, Broadway · 4×",
+      "targets": [
+        "w201115566",
+        "w179316400"
+      ],
+      "context": [
+        "w4159702",
+        "w201115595"
+      ],
+      "cameraBlock": "B788",
+      "status": "Zoom control",
+      "note": "Detail control at the same position. No additional photographic match.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1594.69,2322.711],
+        "view": [-1603.406474450369,2329.420923483622],
+        "heading": 232.411,
+        "pitch": 0.126863,
+        "rollDeg": -0.7193,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [640,480],
+        "eyeHeight": 1.8664682141542528,
+        "eyeY": 10.625
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a25e789e77f8462b718fc67b31e82e81cb44b2f679cef35157600adf45cfc4d2",
+          "elevation": 8.758531785845747,
+          "absoluteEye": 10.625
+        },
+        {
+          "version": "after",
+          "sha256": "0822f915f2cb0792f14bbe6039d967963e1d7ef15e21d90cb6bdba7f3b730c60",
+          "elevation": 8.758531785845747,
+          "absoluteEye": 10.625
+        }
+      ]
+    }
+  }
+}

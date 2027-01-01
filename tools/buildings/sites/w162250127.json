@@ -20,5 +20,9 @@
     "interior": "partial",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-5cc3f1a19b29e32a#streets-az/victoria-pavilion",
+    "ref-5cc3f1a19b29e32a#streets-az/victoria-pavilion-4x"
+  ]
 }

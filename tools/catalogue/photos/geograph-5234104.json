@@ -1,0 +1,97 @@
+{
+  "id": "geograph-5234104",
+  "url": "https://www.geograph.org.uk/photo/5234104",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Grantchester,_Merton_House_-_geograph.org.uk_-_5234104.jpg"
+  ],
+  "photographer": "John Sutton",
+  "date": "2016-12-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "03730acc7b795dbda8caf1bbcbcce431f126dc00891b1be9d6cb856ee0fec222",
+  "download": "https://s0.geograph.org.uk/geophotos/05/23/41/5234104_df893010.jpg",
+  "width": 640,
+  "height": 458,
+  "views": {
+    "streets-au/grantmerton": {
+      "name": "Merton House from the meadow path",
+      "targets": [
+        "w179316443"
+      ],
+      "context": [
+        "w34617592",
+        "w4159702"
+      ],
+      "cameraBlock": "G006",
+      "fit": "estimated",
+      "note": "The position follows the meadow path and is constrained by the three dormers, the porch, the near oak and the right-hand wing. The camera lies farther along the footpath than the approximate geotag.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1603.822,2485.706],
+        "view": [-1612.612995081544,2479.094010475185],
+        "heading": 306.948,
+        "pitch": 0.072903,
+        "rollDeg": -1.2468,
+        "vfov": 41.3957,
+        "zoom": 2.0309024251159373,
+        "viewSize": [640,458],
+        "eyeHeight": 1.6462849775552755,
+        "eyeY": 12.788
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d9c21f218e8e199c41bad3c4cc673044c09847c686cff7b7ebd177e2deba8bc4",
+          "elevation": 11.141715022444725,
+          "absoluteEye": 12.788
+        },
+        {
+          "version": "after",
+          "sha256": "fba3bf16eb635daf2ec5687ae74c7088675527d855fa2c6e84ea1bfb87e19f88",
+          "elevation": 11.141715022444725,
+          "absoluteEye": 12.788
+        }
+      ]
+    },
+    "streets-au/grantmerton-4x": {
+      "name": "Merton House from the meadow path · 4×",
+      "targets": [
+        "w179316443"
+      ],
+      "context": [
+        "w34617592",
+        "w4159702"
+      ],
+      "cameraBlock": "G006",
+      "status": "Zoom control",
+      "note": "Detail control at the same position. No additional photographic match.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1603.822,2485.706],
+        "view": [-1613.8412643582135,2481.165698058473],
+        "heading": 294.378,
+        "pitch": 0.088217,
+        "rollDeg": -1.2468,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [640,458],
+        "eyeHeight": 1.6462849775552755,
+        "eyeY": 12.788
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4665eefb8c3d2878c55cdb05b22aa41ee552ec57c52fe232aa3eb37ad9f5f4d4",
+          "elevation": 11.141715022444725,
+          "absoluteEye": 12.788
+        },
+        {
+          "version": "after",
+          "sha256": "94fb2ab78242bb732be38769777ee50b4a9f535ab14a9682a9b19634f5c6bbb1",
+          "elevation": 11.141715022444725,
+          "absoluteEye": 12.788
+        }
+      ]
+    }
+  }
+}

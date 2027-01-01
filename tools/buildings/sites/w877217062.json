@@ -25,5 +25,9 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-0d6581fbf1172268#streets-ax/birch15",
+    "ref-0d6581fbf1172268#streets-ax/birch15-4x"
+  ]
 }

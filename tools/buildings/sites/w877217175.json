@@ -16,5 +16,9 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-b7fcd9a62bf0650c#streets-aw/berrylands",
+    "ref-b7fcd9a62bf0650c#streets-aw/berrylands-4x"
+  ]
 }

@@ -1,0 +1,86 @@
+{
+  "id": "geograph-8306526",
+  "url": "https://www.geograph.org.uk/photo/8306526",
+  "photographer": "John Sutton",
+  "date": "2026-04-28",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "479d786d67bb30ddf2ae63bc07e4ca3cc87c4b423ced1c3c434b1bfdb8c9edfc",
+  "download": "https://s0.geograph.org.uk/geophotos/08/30/65/8306526_27b7d870.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-as/lacies-boards": {
+      "name": "Listed barn from the Bridle Way junction",
+      "targets": [
+        "w179316456"
+      ],
+      "cameraBlock": "B789",
+      "fit": "estimated",
+      "note": "April 2026. Fitted to the listed barn’s unequal slopes, both sides of the road frontage and the open yard beyond. The road bends away from the southwest corner.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1969.70883,2487.15045],
+        "view": [-1959.5687482870671,2482.886796302167],
+        "heading": 67.19445,
+        "pitch": 0.08862,
+        "rollDeg": -0.03194,
+        "vfov": 45.15691,
+        "zoom": 1.8453402322588484,
+        "viewSize": [640,427],
+        "eyeHeight": 2.0018297389358253,
+        "eyeY": 13.52532
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0b1103202a24ce65af76b0d2a903f71ed0ec7dab6135ddb71c5d681f66b1a617",
+          "elevation": 11.523490261064175,
+          "absoluteEye": 13.52532
+        },
+        {
+          "version": "after",
+          "sha256": "5629dad54cf3764bff0f48677f21b0170ca304415086801d110a97162264d3ea",
+          "elevation": 11.523490261064175,
+          "absoluteEye": 13.52532
+        }
+      ]
+    },
+    "streets-as/lacies-boards-4x": {
+      "name": "Listed barn from the Bridle Way junction · 4×",
+      "targets": [
+        "w179316456"
+      ],
+      "cameraBlock": "B789",
+      "status": "Zoom control",
+      "note": "The gate, boarded opening and lapped facing at the near end of the barn, from the same eye.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1969.70883,2487.15045],
+        "view": [-1959.8428044650595,2482.2861370840888],
+        "heading": 63.75501,
+        "pitch": -0.009783,
+        "rollDeg": -0.03194,
+        "vfov": 11.86969,
+        "zoom": 7.381363475464156,
+        "viewSize": [640,427],
+        "eyeHeight": 2.0018297389358253,
+        "eyeY": 13.52532
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d820cd91602c1f7697d0611b838757d5e8be23965858673eeafb68ba0826e2ec",
+          "elevation": 11.523490261064175,
+          "absoluteEye": 13.52532
+        },
+        {
+          "version": "after",
+          "sha256": "325d1eea236872c2b839a40e354496e4e91ac0dff6b027a7c52f3a6556d8933a",
+          "elevation": 11.523490261064175,
+          "absoluteEye": 13.52532
+        }
+      ]
+    }
+  }
+}

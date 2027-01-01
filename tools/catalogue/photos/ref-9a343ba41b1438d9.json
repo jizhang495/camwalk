@@ -1,0 +1,53 @@
+{
+  "id": "ref-9a343ba41b1438d9",
+  "url": "https://www.rightmove.co.uk/house-prices/cb4-3pb.html",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/47f214131/70972021/47f21413194f8d1c41752c51c8254a5b.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9a343ba41b1438d9b3e29cc66a54ce001484f1c4a7a373f9534f36a4e4d1ee37",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-ar/gilbert134front": {
+      "name": "Gilbert Road, hipped bay and side room at 134",
+      "targets": [
+        "w165622093"
+      ],
+      "context": [
+        "w165622092",
+        "w165622094"
+      ],
+      "cameraBlock": "B233",
+      "fit": "estimated",
+      "note": "Looking across the paved forecourt. Fit the two-storey canted bay, stepped hips, dark door and much lower east room. The flowering climber is seasonal. Public sales archive. Capture date unknown. Link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [38.8311,-1912.4546],
+        "view": [42.06198350995049,-1922.9694177228675],
+        "heading": 17.0806,
+        "pitch": 0.0117,
+        "rollDeg": 0.1283,
+        "vfov": 51.2816,
+        "zoom": 1.5986126120901392,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.4349678521811953,
+        "eyeY": 13.276
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "90707f6817d212cca70077b53c80ad908f293ba36b8874dc741e0b3eab4d4277",
+          "elevation": 11.841032147818805,
+          "absoluteEye": 13.276
+        },
+        {
+          "version": "after",
+          "sha256": "b178dc58af6b134661dcf14f09a349683aa3ef3e0c28a116e933b95ff3770928",
+          "elevation": 11.841032147818805,
+          "absoluteEye": 13.276
+        }
+      ]
+    }
+  }
+}

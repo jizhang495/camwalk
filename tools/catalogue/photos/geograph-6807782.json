@@ -1,0 +1,55 @@
+{
+  "id": "geograph-6807782",
+  "url": "https://www.geograph.org.uk/photo/6807782",
+  "aliases": [
+    "https://s2.geograph.org.uk/geophotos/06/80/77/6807782_bcf4e63a_800x800.jpg"
+  ],
+  "photographer": "John Sutton",
+  "date": "2021-04-15",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "9bdce4d732623d9873db87d28b706ef46bd04d6e834f1548fb338be929c61bd9",
+  "width": 800,
+  "height": 533,
+  "views": {
+    "streets-aw/ansteyclock": {
+      "name": "Anstey Hall eastern gate and arch",
+      "targets": [
+        "w179268382",
+        "w179268376",
+        "w179268419",
+        "w179268426"
+      ],
+      "cameraBlock": "B822",
+      "fit": "estimated",
+      "note": "Geograph 6807782. Date matches EXIF. The public view through the iron gates establishes the open passage in the stable. The brick lean-to and tower stand to its left. The gault wing forms the right-hand wall. Camera estimated from this scene and the measured roof edges.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-418.768,3469.702],
+        "view": [-429.4320401211402,3467.00417711947],
+        "heading": 284.197,
+        "pitch": 0.03606,
+        "rollDeg": 0.514,
+        "vfov": 34.837,
+        "zoom": 2.4457756805426722,
+        "viewSize": [800,533],
+        "eyeHeight": 1.8153651167154283,
+        "eyeY": 13.251
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "70a49a9b4299df698b2e01bc313c294a5cd44fa4081f4af9d8d8b27bd4438bc3",
+          "elevation": 11.435634883284571,
+          "absoluteEye": 13.251
+        },
+        {
+          "version": "after",
+          "sha256": "3e1a5ea9392758300b6cf93e26bc648e66d13b212bf93f7b89cd8356a577a3ff",
+          "elevation": 11.435634883284571,
+          "absoluteEye": 13.251
+        }
+      ]
+    }
+  }
+}

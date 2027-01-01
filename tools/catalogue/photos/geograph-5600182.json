@@ -1,0 +1,50 @@
+{
+  "id": "geograph-5600182",
+  "url": "https://www.geograph.org.uk/photo/5600182",
+  "photographer": "N Chadwick",
+  "date": "2017-06-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "304c8f3b6a31e03b1c57fdc65bd2d84c79cb152aad1468a997f49b698cbd512e",
+  "download": "https://s0.geograph.org.uk/geophotos/05/60/01/5600182_b52dfc10.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-au/ou04-pizzahut-return": {
+      "name": "Pizza Hut entrance from the corner path",
+      "targets": [
+        "w1304923093"
+      ],
+      "cameraBlock": "B444",
+      "fit": "estimated",
+      "note": "N Chadwick, Geograph 5600182. Look along the return towards the service side. Entrance and seating beneath the canopy. Camera estimated from the overhang and red blind. Use for the long elevation, window bays and door position. Later alterations to the path and planting are possible.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1861.841,-642.933],
+        "view": [1864.76655926868,-632.3291750785181],
+        "heading": 164.576,
+        "pitch": 0.00912,
+        "rollDeg": 0.31,
+        "vfov": 41.496,
+        "zoom": 2.0255383705041945,
+        "viewSize": [1200,799],
+        "eyeHeight": 1.780591625511649,
+        "eyeY": 8.435
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f92c4e50096e2d2d060f2d483a2362f2cd24ed53ffcf38cdc6ad5467a5a10f86",
+          "elevation": 6.6544083744883515,
+          "absoluteEye": 8.435
+        },
+        {
+          "version": "after",
+          "sha256": "43ada436c9a5827aa378ed6516868482956ec1813f02aee4dd6b7a38d97f9d2d",
+          "elevation": 6.6544083744883515,
+          "absoluteEye": 8.435
+        }
+      ]
+    }
+  }
+}

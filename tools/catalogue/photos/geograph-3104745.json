@@ -1,0 +1,82 @@
+{
+  "id": "geograph-3104745",
+  "url": "https://www.geograph.org.uk/photo/3104745",
+  "photographer": "Hugh Venables",
+  "date": "2011-03-13",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "6189940c80d768095c0f9d2d289b94bee19ff8561abec78d891b76f269cd5775",
+  "download": "https://s0.geograph.org.uk/geophotos/03/10/47/3104745_5096b15d.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-au/cambridge-manor": {
+      "name": "Cambridge Manor Care Home, 33 Milton Road",
+      "targets": [
+        "w96443924"
+      ],
+      "cameraBlock": "B349",
+      "fit": "estimated",
+      "note": "Across Milton Road near TL 4534 5969. The view direction recorded on Geograph points towards the nearest corner. Align the middle of the frame further left using both ends of the timber face, parapet and entrance soffit. For later finishes see the TLC Care entrance photograph.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [598.509,-1362.049],
+        "view": [587.6825084989367,-1360.1029574060665],
+        "heading": 259.81,
+        "pitch": 0.065,
+        "vfov": 48.219,
+        "zoom": 1.7146181905327758,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 6.57526384550333
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3ea37f1a217a77258a3fdbe9e6b43c6bc383a53da38366165fc318d89e54aaa0",
+          "elevation": 4.95526384550333
+        },
+        {
+          "version": "after",
+          "sha256": "1f68679b4346d6b1142bbfb5274d072e0f899c7673f6a2f0c5c6f4159952455a",
+          "elevation": 4.95526384550333,
+          "absoluteEye": 6.57526384550333
+        }
+      ]
+    },
+    "streets-au/cambridge-manor-4x": {
+      "name": "Cambridge Manor Care Home · 4×",
+      "targets": [
+        "w96443924"
+      ],
+      "cameraBlock": "B349",
+      "status": "Zoom control",
+      "note": "Same station re-aimed at the entrance.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [598.509,-1362.049],
+        "view": [587.5290626622688,-1361.3849397169722],
+        "heading": 266.539,
+        "pitch": 0.041,
+        "vfov": 12.767,
+        "zoom": 6.858704183095275,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 6.57526384550333
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0d40b15808f55a86ea6f019ddcdb6fa8df30d2152312c4178c2d0ea38cf09fbd",
+          "elevation": 4.95526384550333
+        },
+        {
+          "version": "after",
+          "sha256": "d3f6b91613a27f827124920b5ec424e50266d478fef9c0218764821b79448c5a",
+          "elevation": 4.95526384550333,
+          "absoluteEye": 6.57526384550333
+        }
+      ]
+    }
+  }
+}

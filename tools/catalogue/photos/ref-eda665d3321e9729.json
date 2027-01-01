@@ -1,0 +1,49 @@
+{
+  "id": "ref-eda665d3321e9729",
+  "url": "https://s3.britishlistedbuildings.co.uk/lbimg/101/331/876/101331876-8956-800.jpg",
+  "aliases": [
+    "https://britishlistedbuildings.co.uk/101331876-anstey-hall-cambridge-trumpington-ward"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4bcaf6f47795fabf29153f5b3400fce641b981f228d7217f8f3c4616b05c233c",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-aw/ansteyeastwing": {
+      "name": "Anstey Hall east extension",
+      "targets": [
+        "w32861787"
+      ],
+      "cameraBlock": "B822",
+      "fit": "estimated",
+      "note": "Four later bays of the north front, three dormers, downpipe and low return. Exact date and photographer unavailable. The same extension survives in the October 2025 council appraisal. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-488.472,3440.587],
+        "view": [-494.3103893926391,3449.909725422317],
+        "heading": 212.057,
+        "pitch": 0.19303,
+        "rollDeg": -0.811,
+        "vfov": 29.609,
+        "zoom": 2.9032927813709244,
+        "viewSize": [640,480],
+        "eyeHeight": 2.3141952309012463,
+        "eyeY": 13.548
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5d4a449a0af1bce7beb75e0d61ae65e90b842f87bf4ca0f7f62035d55eb3f761",
+          "elevation": 11.233804769098754,
+          "absoluteEye": 13.548
+        },
+        {
+          "version": "after",
+          "sha256": "5d8997825f0c3823f9fff62ef5dd23331681f52b11aae0960a02dabf40149ba6",
+          "elevation": 11.233804769098754,
+          "absoluteEye": 13.548
+        }
+      ]
+    }
+  }
+}

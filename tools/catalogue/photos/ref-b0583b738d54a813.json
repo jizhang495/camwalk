@@ -1,0 +1,50 @@
+{
+  "id": "ref-b0583b738d54a813",
+  "url": "https://www.cheffins.co.uk/residential/property/5-bed-barton-road-cambridge-cb3-34934890",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b0583b738d54a813c356839a1acc9cd6d34d89d0202e0f75eccf163554c2dde2",
+  "width": 1432,
+  "height": 885,
+  "views": {
+    "streets-au/barton-three": {
+      "name": "Barton Road, Nos. 99, 97 and 95 from the south",
+      "targets": [
+        "w175888407",
+        "w175888402",
+        "w694784476"
+      ],
+      "context": [
+        "w175888443"
+      ],
+      "cameraBlock": "B692",
+      "fit": "estimated",
+      "note": "Cheffins aerial, page 7. The houses share the orchard view. Position and eye height estimated from the three roof ridges and rear projections. Listed in 2026. Exposure date unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1388.017,743.809],
+        "view": [-1384.5727451208302,733.3621292566953],
+        "heading": 18.247,
+        "pitch": -0.20755,
+        "vfov": 41.116,
+        "zoom": 2.0459929784634285,
+        "viewSize": [900,556],
+        "eyeHeight": 17.00862654989958,
+        "eyeY": 21.611
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5370c8146f102801d92e17263273194322a403cd3f6521cf37641224be7696b5",
+          "elevation": 4.60237345010042,
+          "absoluteEye": 21.611
+        },
+        {
+          "version": "after",
+          "sha256": "95d568de97f0cf5d95e6b55e5a5e6ea2cb4f28fd5cdc831e1601e5a92465f25f",
+          "elevation": 4.60237345010042,
+          "absoluteEye": 21.611
+        }
+      ]
+    }
+  }
+}

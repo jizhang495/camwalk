@@ -1,0 +1,52 @@
+{
+  "id": "ref-5ba89b1f8fa1eaf9",
+  "url": "https://media.onthemarket.com/properties/16549097/1554704210/image-0-1024x1024.jpg",
+  "aliases": [
+    "https://www.onthemarket.com/details/16549097/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b87894362e2b5dccf15cacfcaead6ad02ad022ef7f440018efe66c1414343063",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-ay/chesterton231": {
+      "name": "Chesterton High Street, No. 231, banded brick and garden railings",
+      "targets": [
+        "w135756164",
+        "w135756151"
+      ],
+      "context": [
+        "w135756163"
+      ],
+      "cameraBlock": "B291",
+      "fit": "estimated",
+      "note": "The white end house, lintels, drainpipes and three stacks establish the oblique view. The listing fits a wide lens and an elevated effective eye 2.84 m above ground. The tree is bare in the photograph. Private comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1880.995915,-1642.02748],
+        "view": [1879.092029761553,-1652.8614645393477],
+        "heading": 350.033027,
+        "pitch": -0.022311,
+        "vfov": 77.511638,
+        "zoom": 0.9558707242172928,
+        "viewSize": [1024,682],
+        "eyeHeight": 2.8894502270583047,
+        "eyeY": 5.23
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5bee80fe626b27ab51ee233dcb918b58928f0607391f0c795cdeff842318c4c7",
+          "elevation": 2.3405497729416957,
+          "absoluteEye": 5.23
+        },
+        {
+          "version": "after",
+          "sha256": "a2353feb399fd8fe51419317cd8766c4df72c351b8d0ec0fffc6be945fe744f2",
+          "elevation": 2.3405497729416957,
+          "absoluteEye": 5.23
+        }
+      ]
+    }
+  }
+}

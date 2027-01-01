@@ -1,0 +1,54 @@
+{
+  "id": "ref-0e51fc482793743f",
+  "url": "https://www.rightmove.co.uk/house-prices/cb4/brimley-road.html",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/9ed438ea1/152352926/9ed438ea18839bf2fc5c21fe225181c3.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0e51fc482793743f02f548c10eb53ed7575887237a1fd27c727c823cb5da9f93",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-ba/brimley1": {
+      "name": "Brimley Road, the white gable at No. 1",
+      "targets": [
+        "w175859173",
+        "w1350707120",
+        "w1424656136"
+      ],
+      "context": [
+        "w1350943639"
+      ],
+      "cameraBlock": "B193",
+      "fit": "estimated",
+      "note": "The numbered gable, white returns, side gate and much lower neighbours identify the entrance at the Carlton Way corner. Elevated view estimated from converging tile courses with the foreground hedge below the camera. Public sales archive. Photograph date unknown. Viewpoint and lens estimated. Link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [254.183,-2279.345],
+        "view": [262.87893952963367,-2286.0815151003285],
+        "heading": 52.236,
+        "pitch": -0.0876,
+        "rollDeg": 0,
+        "vfov": 71.4388,
+        "zoom": 1.06708587247918,
+        "viewSize": [1024,768],
+        "eyeHeight": 3.0399947956347457,
+        "eyeY": 11.57589
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "71d8a4576e8fba807da97df140bb23375a6ad2156957e9b5ae4aab2f1f38839b",
+          "elevation": 8.535895204365254,
+          "absoluteEye": 11.57589
+        },
+        {
+          "version": "after",
+          "sha256": "48445b4f1437e7c4918ed7c206547f2a0df1f13deda30dd9932e28d3c780dbe4",
+          "elevation": 8.535895204365254,
+          "absoluteEye": 11.57589
+        }
+      ]
+    }
+  }
+}

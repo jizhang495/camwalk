@@ -1,0 +1,48 @@
+{
+  "id": "ref-7df17c7fd663aa40",
+  "url": "https://media.onthemarket.com/properties/4532981/529405443/document-0.pdf#page=1",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a57d5e4ff029edb94c936667dfc856f00de39db2cce84af6d62e749054d6d5dd",
+  "width": 1920,
+  "height": 1280,
+  "views": {
+    "streets-ar/rose7": {
+      "name": "Rosehip Road · passage beside no. 7",
+      "targets": [
+        "w206134439",
+        "w206134441",
+        "w869928368",
+        "w869928369"
+      ],
+      "cameraBlock": "B014",
+      "fit": "estimated",
+      "note": "Original cover photograph in the sales particulars for 7 Rosehip Road, circa 2018. The number, garage passage, adjacent brick side and boarded end return identify the location. Fit from the visible eave, door, wall corners and timber passage head. Lens correction is approximate. Reference only, no redistribution.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [119.435051,-3331.201964],
+        "view": [126.56479667442647,-3339.5785221606047],
+        "heading": 40.402919,
+        "pitch": 0.168888,
+        "vfov": 57.938838,
+        "zoom": 1.3860386868652332,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.5913007820614897,
+        "eyeY": 8.651023
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f6c5e408eadd4637ed1384c428e0d12732e6adeae338ad73115b484bad5a06fb",
+          "elevation": 7.059722217938511,
+          "absoluteEye": 8.651023
+        },
+        {
+          "version": "after",
+          "sha256": "8b8219a3a0da8bbaeb78055e81f46bfa3d037ec23a3bbed6cc7748fa520005d7",
+          "elevation": 7.059722217938511,
+          "absoluteEye": 8.651023
+        }
+      ]
+    }
+  }
+}

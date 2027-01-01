@@ -1,0 +1,60 @@
+{
+  "id": "ref-77335499d16ce17f",
+  "url": "https://www.rightmove.co.uk/house-prices/details/82077bf0-c194-475d-8e39-438187914781",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/d6e54b2e2/159813542/d6e54b2e2aa5df373286b43eb37b588c.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "67c21b21101b045aeaaa4458589d8e2e41d57214b59dbb1193231237c5172871",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-au/circus10": {
+      "name": "Circus Drive, central pair of stepped gabled terraces",
+      "targets": [
+        "w868757865",
+        "w868757864",
+        "w868757863",
+        "w868757862",
+        "w262206612",
+        "w868757861",
+        "w868757860",
+        "w868757859",
+        "w868757858"
+      ],
+      "context": [
+        "w8066474"
+      ],
+      "cameraBlock": "B028",
+      "fit": "estimated",
+      "note": "Archive at No. 10. Two metre gap at Nos. 10–12, deep overhanging front gables, low gates and buff brick piers. Painted doors and square top lights. Preserve the public paving and access. Exposure date unknown. Approximate optics fitted using roof heights and frontage spacing. Local review only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [58.974,-3343.221],
+        "view": [49.477133291239284,-3337.6703673589373],
+        "heading": 239.695,
+        "pitch": 0.20906,
+        "rollDeg": 0,
+        "vfov": 42.655,
+        "zoom": 1.9653042778335021,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.5674114734530438,
+        "eyeY": 8.486
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "572f30ac27722ab66e9ee4d18ec4d3a203369148f2133ebca726ad592752823e",
+          "elevation": 6.918588526546957,
+          "absoluteEye": 8.486
+        },
+        {
+          "version": "after",
+          "sha256": "c27d01204476a8e63b1565c58d924f80a4201c35b713b6aefcb852ab7f5f24d0",
+          "elevation": 6.918588526546957,
+          "absoluteEye": 8.486
+        }
+      ]
+    }
+  }
+}

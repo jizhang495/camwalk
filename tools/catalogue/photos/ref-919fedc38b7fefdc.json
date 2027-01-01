@@ -1,0 +1,53 @@
+{
+  "id": "ref-919fedc38b7fefdc",
+  "url": "https://images.squarespace-cdn.com/content/v1/56673d86a976aff9578ae437/1541075379144-TARZM5QX7B6LRH1AXBT7/CGA_Anstey+Hall+Barns_IMG_5343-Pano.jpg?format=1000w",
+  "aliases": [
+    "https://www.cowpergriffith.co.uk/anstey"
+  ],
+  "photographer": "Matthew Smith",
+  "date": "2018-10-31",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7fa3176cfb0896bfdd72762e54b9ff8eb66380f8e6eb82bc2226d3bea31b8521",
+  "width": 1000,
+  "height": 1372,
+  "views": {
+    "streets-au/farmreturn": {
+      "name": "Toward the dovecote from the eastern court",
+      "targets": [
+        "w179316413",
+        "w179316454",
+        "w179316448"
+      ],
+      "cameraBlock": "B822",
+      "fit": "estimated",
+      "note": "Private diagnostic of the east elevation, looking north past the new vertical oak cladding and the earlier tile roof. The architect’s source is a stitched panorama. Camera estimated from posts and gables. Completion reported May 2017. XMP CreateDate and DateCreated 31 October 2018. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-726.707,3414.504],
+        "view": [-728.2152768042022,3403.6078951417535],
+        "heading": 352.119,
+        "pitch": 0.23255,
+        "rollDeg": 0.91,
+        "vfov": 62.728,
+        "zoom": 1.2588613418043952,
+        "viewSize": [700,960],
+        "eyeHeight": 1.519070711672308,
+        "eyeY": 13.351
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f8882534b0b9242c0723789eaac84a911e28ced937fb517323c8d395522bc0eb",
+          "elevation": 11.831929288327693,
+          "absoluteEye": 13.351
+        },
+        {
+          "version": "after",
+          "sha256": "e9acfb3c97d21b709cf63fa775c6fba93b7a38461b1d10781381193b4b3a6a3b",
+          "elevation": 11.831929288327693,
+          "absoluteEye": 13.351
+        }
+      ]
+    }
+  }
+}

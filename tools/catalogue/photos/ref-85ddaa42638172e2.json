@@ -1,0 +1,57 @@
+{
+  "id": "ref-85ddaa42638172e2",
+  "url": "https://www.rightmove.co.uk/house-prices/details/7c4f5902-a19c-47a5-92fc-fbdc804d6fc1",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/ab3a60d18/60928626/ab3a60d182f1d13c506139dbfcb04125.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "85ddaa42638172e2e9fecf7621b0b8d4d11609d51518ba70235f027a46b713d3",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-at/chief125": {
+      "name": "Chieftain Way, the stair gable and both approaches",
+      "targets": [
+        "w262206617",
+        "w262294711",
+        "w262206613",
+        "w868757865",
+        "w868757864"
+      ],
+      "context": [
+        "w53247270",
+        "w8066474"
+      ],
+      "cameraBlock": "B018",
+      "fit": "estimated",
+      "note": "Archive for 125. Check projecting triangular soffit, stair and twin doors, the rhythm of warm rendered bands and Juliet balconies on the adjoining terrace. Exposure date unknown. Fitted from EA roof heights and plotted street corners. Architectural perspective correction may affect the fit. Local review only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [41.465,-3385.657],
+        "view": [36.83883088606862,-3375.677092218397],
+        "heading": 204.87,
+        "pitch": 0.14974,
+        "rollDeg": 0,
+        "vfov": 70.197,
+        "zoom": 1.0918566287675395,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.5900695997476575,
+        "eyeY": 8.73
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "79b17aba738ab2d7b8ce5a6c8f8f0091e2329b718a49af67c951391794d58f8f",
+          "elevation": 7.139930400252343,
+          "absoluteEye": 8.73
+        },
+        {
+          "version": "after",
+          "sha256": "3139df90c561e85662f82121b9a767299e20a20fd5dd713617b6ad445e9a973f",
+          "elevation": 7.139930400252343,
+          "absoluteEye": 8.73
+        }
+      ]
+    }
+  }
+}

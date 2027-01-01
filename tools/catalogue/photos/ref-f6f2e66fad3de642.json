@@ -1,0 +1,97 @@
+{
+  "id": "ref-f6f2e66fad3de642",
+  "url": "https://www.rightmove.co.uk/house-prices/details/61f6369b-cd35-4ba8-a5f6-cf731c101fb4",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/30ccdba1c/89244444/30ccdba1c376063d61abbb3978d71531.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f6f2e66fad3de64246140a50f296a1ec27c745bb8a2c5004d3e0d191c0275da3",
+  "width": 1024,
+  "height": 678,
+  "views": {
+    "streets-at/chief121": {
+      "name": "Chieftain Way, diagonal stair and doors",
+      "targets": [
+        "w262206617",
+        "w262294711",
+        "w868757878",
+        "w868757879",
+        "w262206618"
+      ],
+      "context": [
+        "w53247270",
+        "w8066474"
+      ],
+      "cameraBlock": "B018",
+      "fit": "estimated",
+      "note": "Archive for 121. More mature trees. Central stair windows, metal balcony screens, cream brick flank and yellow piers leading away to the right. Exposure date unknown. Fitted from EA roof heights and plotted street corners. Architectural perspective correction may affect the fit. Local review only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [47.757,-3386.565],
+        "view": [40.47163104919861,-3378.3234346601694],
+        "heading": 221.476,
+        "pitch": 0.2624,
+        "rollDeg": 0,
+        "vfov": 51.52,
+        "zoom": 1.5901241935646917,
+        "viewSize": [1024,678],
+        "eyeHeight": 1.5737319792509084,
+        "eyeY": 8.739
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e0a578588c622ba7ed1e57eaacffe0b95e0528c3f429dee8607bb750a1c0c272",
+          "elevation": 7.165268020749092,
+          "absoluteEye": 8.739
+        },
+        {
+          "version": "after",
+          "sha256": "7eca986ff75ce73138b83b9189e6a8ae6bcc3fc080da2e3527bd3e95ffa9b01d",
+          "elevation": 7.165268020749092,
+          "absoluteEye": 8.739
+        }
+      ]
+    },
+    "streets-at/chief121-4x": {
+      "name": "Chieftain Way, diagonal stair and doors · 4×",
+      "targets": [
+        "w262206617"
+      ],
+      "context": [
+        "w53247270",
+        "w8066474"
+      ],
+      "cameraBlock": "B018",
+      "status": "Detail control",
+      "note": "Twin door recesses and timber stair screen. Recentered close inspection. Exposure date unknown. Local review only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [47.757,-3386.565],
+        "view": [40.279483906202834,-3378.497363848871],
+        "heading": 222.826,
+        "pitch": 0.1218,
+        "rollDeg": 0,
+        "vfov": 20.473,
+        "zoom": 4.24909116447589,
+        "viewSize": [1024,678],
+        "eyeHeight": 1.5737319792509084,
+        "eyeY": 8.739
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9f9faf05a43f18403bbd3c13dae65a3a937b3ca12335786ab1442659af803bcd",
+          "elevation": 7.165268020749092,
+          "absoluteEye": 8.739
+        },
+        {
+          "version": "after",
+          "sha256": "45532dc4c2e007ff07fcc5cb8b7a9eaf4518569868e07009c13de59a52af80d4",
+          "elevation": 7.165268020749092,
+          "absoluteEye": 8.739
+        }
+      ]
+    }
+  }
+}

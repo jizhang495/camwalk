@@ -1,0 +1,52 @@
+{
+  "id": "ref-1c4c0edd9c4534ad",
+  "url": "https://www.rightmove.co.uk/house-prices/cb4-3pb.html",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/9aa6586f1/81563704/9aa6586f11422e640bd7ec89fd960900.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "74954c642f1c9bcacd3c05d1b386bcca402ded55bd9ccce5ee24c836c39785a0",
+  "width": 1024,
+  "height": 687,
+  "views": {
+    "streets-ar/gilbert136": {
+      "name": "Gilbert Road, bow and recessed entrance at 136",
+      "targets": [
+        "w165622092"
+      ],
+      "context": [
+        "w165622093",
+        "w165622098"
+      ],
+      "cameraBlock": "B233",
+      "fit": "estimated",
+      "note": "Facing the front of 136. Matched using the upper and lower bow, the right edge of the recessed arch, the principal eaves and side gate. House number legible beside the door. The archived sale was in October 2020. Capture date unknown. Perspective and levels estimated. Link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [29.723,-1917.475],
+        "view": [32.069335426166724,-1928.2218465173703],
+        "heading": 12.316,
+        "pitch": 0.1364,
+        "rollDeg": 0,
+        "vfov": 47.15,
+        "zoom": 1.7584330826411174,
+        "viewSize": [1024,687],
+        "eyeHeight": 1.62,
+        "eyeY": 13.576341168940068
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "04da220658cf975ae3ff105571df640d86482f4c6e97d6bd5b7df7036eade916",
+          "elevation": 11.956341168940067
+        },
+        {
+          "version": "after",
+          "sha256": "3d7405874ad2f7497c95623116957d084a47fc311bfd6d88cbee151c7b35835e",
+          "elevation": 11.956341168940067,
+          "absoluteEye": 13.576341168940068
+        }
+      ]
+    }
+  }
+}

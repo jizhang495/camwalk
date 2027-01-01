@@ -1,0 +1,54 @@
+{
+  "id": "ref-3d6f0066ef3ee35d",
+  "url": "https://www.rightmove.co.uk/house-prices/details/bc82ca19-50a0-41d3-ad2c-a3104d45da8a",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/f885b1174/97231391/f885b1174a8ee69d575c78f33e039adb_max_296x197.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "20870fc1f7b8b3d17901a9c3d0c12668eadd035e804c9f8577e188b88f22e017",
+  "width": 296,
+  "height": 196,
+  "views": {
+    "streets-aw/union-88": {
+      "name": "86–90 Union Lane, Chesterton",
+      "targets": [
+        "w430319577",
+        "w430319588",
+        "w430319573"
+      ],
+      "context": [
+        "w879060021",
+        "w135703674",
+        "w3708566"
+      ],
+      "cameraBlock": "B287",
+      "fit": "estimated",
+      "note": "Link only. Date unknown. Sight the two doors and the topiary arch. The adjacent No. 90 sale photograph confirms the hedge, gate and rooflights. The two vehicles in the foreground are transient.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1255.4125,-1737.9215],
+        "view": [1263.0917697904633,-1745.7973374466005],
+        "heading": 44.276,
+        "pitch": 0.08387,
+        "vfov": 58.0151,
+        "zoom": 1.3838644404582714,
+        "viewSize": [1184,784],
+        "eyeHeight": 1.62,
+        "eyeY": 5.260901427490411
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2ec2faa606690ee677b510fad21c5a0272f816ac928be25553f69e582b1c7b50",
+          "elevation": 3.6409014274904106
+        },
+        {
+          "version": "after",
+          "sha256": "61b7719384b715c02d504090555fc9442c0fce3a23fa5ce02b43be8e197e343a",
+          "elevation": 3.6409014274904106,
+          "absoluteEye": 5.260901427490411
+        }
+      ]
+    }
+  }
+}

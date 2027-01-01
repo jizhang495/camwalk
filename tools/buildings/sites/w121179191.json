@@ -39,5 +39,8 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-cc9da93039c03d10#streets-ar/carltonnorth"
+  ]
 }

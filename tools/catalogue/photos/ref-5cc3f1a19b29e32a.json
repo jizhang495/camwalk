@@ -1,0 +1,81 @@
+{
+  "id": "ref-5cc3f1a19b29e32a",
+  "url": "https://cambridgevictoriahomes.chessck.co.uk/api/blobs/site17087?path=Pavilion+view.jpg",
+  "aliases": [
+    "https://cambridgevictoriahomes.chessck.co.uk/Pavilion"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "44a467c3c02c6d55e01b09c44f77b4aa9c374f378653efbda832a4614f8802de",
+  "width": 1721,
+  "height": 1066,
+  "views": {
+    "streets-az/victoria-pavilion": {
+      "name": "Cambridge Victoria Homes · pavilion from lawn",
+      "targets": [
+        "w162250127"
+      ],
+      "cameraBlock": "B322",
+      "fit": "estimated",
+      "note": "Approach from beside the red bungalows across the lawn. Align the two front corners, eaves, stepped entrance and sun-room. Compare the benches, window divisions and apron. The photographed winter trees beyond the pavilion will be in leaf in the game.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [366.563,-1266.373],
+        "view": [361.5303129572996,-1276.1542095944335],
+        "heading": 332.773,
+        "pitch": 0.0852,
+        "vfov": 35.949,
+        "zoom": 2.365170838771406,
+        "viewSize": [1280,792],
+        "eyeHeight": 1.62,
+        "eyeY": 8.065716422617434
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c7eaa62cfb2226490cf769154d4de5034385790b7c33a64ba0ca144df996db53",
+          "elevation": 6.445716422617434
+        },
+        {
+          "version": "after",
+          "sha256": "2f1ded03febc35e60ac0770cf7c5dfaea09b774fdc4defaaab7c9dcb9ec654db",
+          "elevation": 6.4457164226174335,
+          "absoluteEye": 8.065716422617434
+        }
+      ]
+    },
+    "streets-az/victoria-pavilion-4x": {
+      "name": "Cambridge Victoria Homes · pavilion from lawn · 4×",
+      "targets": [
+        "w162250127"
+      ],
+      "cameraBlock": "B322",
+      "status": "Zoom control",
+      "note": "Same position, turned towards the centre of the white doors and entrance canopy. Check the benches, the reflection and the stacked red event chairs behind the glass.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [366.563,-1266.373],
+        "view": [363.1324229895684,-1276.824370310897],
+        "heading": 341.828,
+        "pitch": -0.017,
+        "vfov": 9.274,
+        "zoom": 9.4605497824279,
+        "viewSize": [1280,792],
+        "eyeHeight": 1.62,
+        "eyeY": 8.065716422617434
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d5c96a840fedb82f7d90e465e17b23124da9de0b13c29cf8f35f165683a58d27",
+          "elevation": 6.445716422617434
+        },
+        {
+          "version": "after",
+          "sha256": "6b73dbd0cbc2846b60dea38160f7e5f59c6f497942e4d173dee4ef76336b8e67",
+          "elevation": 6.4457164226174335,
+          "absoluteEye": 8.065716422617434
+        }
+      ]
+    }
+  }
+}

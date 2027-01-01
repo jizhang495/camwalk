@@ -1,0 +1,49 @@
+{
+  "id": "ref-3c5c00ab2f3eba88",
+  "url": "https://www.onthemarket.com/details/19367904/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/19367904/1627991079/image-32-1024x1024.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3c5c00ab2f3eba889045f1f907bb2dddfc187799354e6be18237eb5f9072d679",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ax/salt-drive": {
+      "name": "Salt Hill · approach from Bridle Way",
+      "targets": [
+        "w179425621"
+      ],
+      "cameraBlock": "B800",
+      "fit": "estimated",
+      "note": "Looking along the straight part between the paddocks. Fit the turn to the end of the mapped grass boundaries. The pole and post heights are estimates. Camera estimate from the estate photograph, registered to the corners and heights of the 2022 EA composite. The capture date is not stated. Reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2167.38065,2549.61815],
+        "view": [-2171.984017065954,2559.6085960188766],
+        "heading": 204.73916,
+        "pitch": 0.02611,
+        "rollDeg": 1.55523,
+        "vfov": 36.83298,
+        "zoom": 2.3044554317483543,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.7394821318292593,
+        "eyeY": 14.51134
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "364ef600bb249e38703579fcba6f509867bfa7c722477f22bca9cac5d1b37160",
+          "elevation": 12.771857868170741,
+          "absoluteEye": 14.51134
+        },
+        {
+          "version": "after",
+          "sha256": "5a9d3efbdc5e80b758cb6ef9b69c1f083a36f3d491ce4e3ce9f3b97648a5edf5",
+          "elevation": 12.771857868170741,
+          "absoluteEye": 14.51134
+        }
+      ]
+    }
+  }
+}

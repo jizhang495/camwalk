@@ -1,0 +1,51 @@
+{
+  "id": "ref-02a600911408e56a",
+  "url": "https://media.onthemarket.com/properties/19397920/1611953617/image-0-1024x1024.jpg",
+  "aliases": [
+    "https://www.onthemarket.com/details/19397920/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "49fb44e037a97325a5f035dcb62464a6d3b0049590b8fc1c48477b93ec2b3a4e",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-aw/chesterton215": {
+      "name": "Chesterton High Street, No. 215, small dormer and the paired porches",
+      "targets": [
+        "w135752224",
+        "w135752226"
+      ],
+      "context": [
+        "w4678994"
+      ],
+      "cameraBlock": "B298",
+      "fit": "estimated",
+      "note": "The number on the black porch, the timber dormer, long timber porch and solar panels identify this row. Depth of the 215 recess is estimated between survey and mapped outlines. Private comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1848.677658,-1608.598225],
+        "view": [1842.7698891197408,-1617.8771401767563],
+        "heading": 327.515604,
+        "pitch": 0.10588,
+        "vfov": 36.24605,
+        "zoom": 2.344449015260332,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.62,
+        "eyeY": 4.062116363102715
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d5a439da8b5e960d2a37349616810393c926a2477238009e37b959fcab7abdfe",
+          "elevation": 2.4421163631027145
+        },
+        {
+          "version": "after",
+          "sha256": "e4fb14dcac01aa9295624f7947a330e65b384bc7143b2bb5f531bf690d5e1e01",
+          "elevation": 2.4421163631027145,
+          "absoluteEye": 4.062116363102715
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "ref-09441493140e7706",
+  "url": "https://www.rightmove.co.uk/house-prices/details/b801fc89-c572-47c8-a2b0-08bf60eda242",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/336737c66/161001911/336737c66449360e2172ccdef8d9b33b.jpeg"
+  ],
+  "date": "2022-08-08",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "07e5844f6308134d57c91e624b19779ea1b9cadbd6b2248e1f95f40e6a23e4be",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-ax/unwin2": {
+      "name": "Unwin Square, eastern corner and low return from Chieftain Way",
+      "targets": [
+        "w721265469",
+        "w870583537"
+      ],
+      "context": [
+        "w23255060",
+        "w1524866761"
+      ],
+      "cameraBlock": "B028",
+      "fit": "estimated",
+      "note": "The August 2022 view shows the timber penthouse, stepped cream bay, glass balconies and lower store. The one-way exit agrees with the mapped road. Ignore road users and distant shop names. Date from EXIF DateTimeOriginal. Pose fitted to street corners, openings and the Environment Agency TL4060 roof sections. Local review only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [60.596,-3382.021],
+        "view": [65.2226916543392,-3392.000665542275],
+        "heading": 24.873,
+        "pitch": 0.13076,
+        "rollDeg": 0,
+        "vfov": 47.735,
+        "zoom": 1.7342268862548613,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.6005393151640899,
+        "eyeY": 8.753
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "640ef4901618ceeb54a372c0172e30121e2c40340c5ae9cc999bd6c2e545e4de",
+          "elevation": 7.15246068483591,
+          "absoluteEye": 8.753
+        },
+        {
+          "version": "after",
+          "sha256": "90257a8a539cb4288b08a609c3bcce7938dc0b5f44ab30f67fbcfd85d26cb2e4",
+          "elevation": 7.15246068483591,
+          "absoluteEye": 8.753
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "id": "ref-f108a8d198c696b9",
+  "url": "https://www.tripadvisor.co.id/Hotel_Review-g186225-d2225636-Reviews-The_Cambridge_Guest_House_by_Tas-Cambridge_Cambridgeshire_England.html",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "037c619d4c0b3f6a6cdc09101dca6608bfe0fbf1ba18eadaca0c257d33391940",
+  "width": 1200,
+  "height": 720,
+  "views": {
+    "streets-ar/milton201-grey": {
+      "name": "201A Milton Road, grey render and paved arrival",
+      "targets": [
+        "w176781676",
+        "w176781671"
+      ],
+      "cameraBlock": "B184",
+      "fit": "estimated",
+      "note": "The agency image shows grey render and a changed door. The earlier photograph shows exposed brick. Image date and lens unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1278.4629629727306,-2035.9256589134006],
+        "view": [1269.938476785973,-2042.877862538999],
+        "heading": 309.1992021500933,
+        "pitch": 0.04591389824008496,
+        "rollDeg": 0.7224746627414318,
+        "vfov": 38.799225746682716,
+        "zoom": 2.178990075825891,
+        "viewSize": [1200,720],
+        "eyeHeight": 1.8134176138118239,
+        "eyeY": 7.570884226679416
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "891db9d9327275c2f733f38ca5215f73b7b83b555cb428fd8c52fc23f4197e5f",
+          "elevation": 5.757466612867592,
+          "absoluteEye": 7.570884226679416
+        },
+        {
+          "version": "after",
+          "sha256": "88c37e7921aea4bb522a654de156901743b07f59f94c4b3ad4916ca3e6ddecf5",
+          "elevation": 5.757466612867592,
+          "absoluteEye": 7.570884226679416
+        }
+      ]
+    },
+    "streets-ar/milton201-grey-4x": {
+      "name": "201A Milton Road, grey render and paved arrival · 4x",
+      "targets": [
+        "w176781676",
+        "w176781671"
+      ],
+      "cameraBlock": "B184",
+      "status": "Zoom control",
+      "note": "The agency image shows grey render and a changed door. The earlier photograph shows exposed brick. Image date and lens unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1278.4629629727306,-2035.9256589134006],
+        "view": [1269.3781081856152,-2042.1277080503414],
+        "heading": 304.3205738265113,
+        "pitch": 0.013876297407576616,
+        "rollDeg": 0.7224746627414318,
+        "vfov": 18.862299803357377,
+        "zoom": 4.619458960750889,
+        "viewSize": [1200,720],
+        "eyeHeight": 1.8134176138118239,
+        "eyeY": 7.570884226679416
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "165829baa7656a2febbb2d5271c79431f6604b7465249e9da6af35b83df34de0",
+          "elevation": 5.757466612867592,
+          "absoluteEye": 7.570884226679416
+        },
+        {
+          "version": "after",
+          "sha256": "52511bb3f309bb955464be3ef9d242c24df21ec7a681e08ad80434c5973d6029",
+          "elevation": 5.757466612867592,
+          "absoluteEye": 7.570884226679416
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "ref-438970f720b0b240",
+  "url": "https://www.rightmove.co.uk/house-prices/details/0af3dda5-f9f4-4b9c-ba2e-43d8b2b4f9d9",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/243a19dcc/80012032/243a19dcc80cf542e7cbadb746feed56.jpg"
+  ],
+  "date": "2020-05-22",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a96851223fdee0d28ba0478c884cf68cf21b8fa242bd00a7270815edd0955ca5",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ax/unwin10": {
+      "name": "Unwin Square, east stair, hoods and the first red door",
+      "targets": [
+        "w721265469",
+        "w721265467",
+        "w721265468"
+      ],
+      "context": [
+        "w23255060"
+      ],
+      "cameraBlock": "B018",
+      "fit": "estimated",
+      "note": "The May 2020 view looks along the eaves to the apartment entrance. The archive for No. 12 confirms the dormer and the three lights in the door. Date from EXIF DateTimeOriginal. Pose fitted to street corners, openings and the Environment Agency TL4060 roof sections. Local review only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [56.609,-3412.528],
+        "view": [66.5609528674319,-3407.841995932096],
+        "heading": 115.214,
+        "pitch": 0.14193,
+        "rollDeg": 0,
+        "vfov": 64.574,
+        "zoom": 1.2144012299446427,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6712515574395646,
+        "eyeY": 8.675
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6c57a1cfaf50ac57f37daee811073a39cd880d177b794a255b2448cba579ccb5",
+          "elevation": 7.003748442560436,
+          "absoluteEye": 8.675
+        },
+        {
+          "version": "after",
+          "sha256": "840371d5c00fb2446ee0196358e575cb33381af844e6b29a7450cbdf7868b80d",
+          "elevation": 7.003748442560436,
+          "absoluteEye": 8.675
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "ref-48c119b8eba2a113",
+  "url": "https://www.rightmove.co.uk/house-prices/details/e6ac5dee-2f08-4ec9-a129-149db647bf81",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/ac23a58c1/88715540/ac23a58c15bb7ffcf0c8d6c48a5a4252.jpg"
+  ],
+  "date": "2020-01-21",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "70c79c43b6d1112f8d00149fe36f67a211f843ecfee5c1788ea9b724f9b8c91f",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-au/leys-2a": {
+      "name": "2a Leys Road",
+      "targets": [
+        "w166367543"
+      ],
+      "cameraBlock": "B264",
+      "fit": "estimated",
+      "note": "12 weighted constraints on roof and wall corners, openings or adjoining buildings. Camera, scale and roof heights estimated. Exposure date from EXIF.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [845.5366,-1939.658],
+        "view": [845.9525733246973,-1928.6658679869124],
+        "heading": 177.8328,
+        "pitch": 0.0755,
+        "vfov": 37.918,
+        "zoom": 2.2336705095539173,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 9.392866645753383
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a68edfe5932b7e0da0e498285c7d0ba6c5fb25a67c6f78db4d108a9475952c82",
+          "elevation": 7.772866645753383
+        },
+        {
+          "version": "after",
+          "sha256": "10c7c872add5242d152540d64d8210fcb8524fce23579a619c3f69514acdb3c2",
+          "elevation": 7.772866645753382,
+          "absoluteEye": 9.392866645753383
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "ref-795d7b0868dc356a",
+  "url": "https://www.rightmove.co.uk/properties/92202786",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/984470997/92202786/98447099742fd4386f96793df43db34e_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4780ef67cb29a151c11b31127f65d97656ea8713df78b9648e33811a7a324b32",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-as/chesterton-123": {
+      "name": "123 High Street, Chesterton",
+      "targets": [
+        "w130141755"
+      ],
+      "context": [
+        "w4008079",
+        "w430102102"
+      ],
+      "cameraBlock": "B291",
+      "fit": "estimated",
+      "note": "Link only. Listing dated 20 August 2026, photograph date unknown. Align on the sage door, stepped quoins, upper eaves and the garden path towards Martin’s Stile Lane.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1662.0387,-1595.5608],
+        "view": [1671.328764997924,-1601.4510200582276],
+        "heading": 57.6239,
+        "pitch": 0.0231,
+        "vfov": 52.0801,
+        "zoom": 1.570466358463848,
+        "viewSize": [1310,874],
+        "eyeHeight": 1.62,
+        "eyeY": 4.506130041074753
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "783301a417997168442e35fc42c2fea705a14fa27d76a0f25431b04941ee697a",
+          "elevation": 2.886130041074753
+        },
+        {
+          "version": "after",
+          "sha256": "624f42abfb4ea41dca9e11950c141cb7493b6c23a90e146c519cea4c2da850c2",
+          "elevation": 2.886130041074753,
+          "absoluteEye": 4.506130041074753
+        }
+      ]
+    }
+  }
+}

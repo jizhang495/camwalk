@@ -1,0 +1,55 @@
+{
+  "id": "geograph-6323408",
+  "url": "https://www.geograph.org.uk/photo/6323408",
+  "aliases": [],
+  "photographer": "John Sutton",
+  "date": "2019-11-18",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "ec6644ede98aed7476c7ba2b6e7186c91ed6f3d7b455644a8fcd3d3af8500604",
+  "download": "https://s0.geograph.org.uk/geophotos/06/32/34/6323408_def4e598.jpg",
+  "width": 640,
+  "height": 427,
+  "views": {
+    "streets-aw/grantnorthend": {
+      "name": "North End House and the bend in Broadway",
+      "targets": [
+        "w179316422"
+      ],
+      "context": [
+        "w4159702",
+        "w860980159"
+      ],
+      "cameraBlock": "B786",
+      "fit": "estimated",
+      "note": "The west verge on the approach to the village. The two eaves, north hip and dark garden wall are the main points of alignment. The road curves more sharply on the map.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1562.255,2188.824],
+        "view": [-1567.781580911048,2198.334883420253],
+        "heading": 210.16,
+        "pitch": 0.057087,
+        "rollDeg": -0.5166,
+        "vfov": 41.9968,
+        "zoom": 1.9991220049888154,
+        "viewSize": [640,427],
+        "eyeHeight": 1.7271742323834172,
+        "eyeY": 8.15
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a0dc22958b335d77a27f9d3b14a9523a4b586481b887cfccd39bd1e5c1f32280",
+          "elevation": 6.422825767616583,
+          "absoluteEye": 8.15
+        },
+        {
+          "version": "after",
+          "sha256": "d3f439427c0edfa8e0b49d1fac0122e0209bc126a4fd4ec35ae0d6ea67d35d80",
+          "elevation": 6.422825767616583,
+          "absoluteEye": 8.15
+        }
+      ]
+    }
+  }
+}

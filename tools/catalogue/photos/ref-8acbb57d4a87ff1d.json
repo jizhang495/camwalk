@@ -1,0 +1,57 @@
+{
+  "id": "ref-8acbb57d4a87ff1d",
+  "url": "https://www.rightmove.co.uk/house-prices/details/d97d55a0-60d7-488c-b8a3-0b48d331f1ee",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/0e720d582/92841453/0e720d582f2b7ad76247de9a244352fb.jpeg"
+  ],
+  "date": "2020-02-28",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4f922adb29d94f5ab913743e7847442d3f1be8ca44d3f67e30f43337b26fef53",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ax/unwin17": {
+      "name": "Unwin Square, west projecting pair, timber aprons and dormers",
+      "targets": [
+        "w721265461",
+        "w721265462",
+        "w721265463",
+        "w721265464",
+        "w721265465"
+      ],
+      "context": [
+        "w23255060"
+      ],
+      "cameraBlock": "B018",
+      "fit": "estimated",
+      "note": "The February 2020 view centres the paired entrance hoods around the rendered projection. The archives for Nos. 15 and 23 show the same roof line. Date from EXIF DateTimeOriginal. Pose fitted to street corners, openings and the Environment Agency TL4060 roof sections. Local review only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [22.145,-3435.052],
+        "view": [13.483741664454778,-3428.2709525849655],
+        "heading": 231.942,
+        "pitch": 0.09779,
+        "rollDeg": 0,
+        "vfov": 50.481,
+        "zoom": 1.6276654632452285,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.642535590529441,
+        "eyeY": 8.558
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d15701c5ad8740d861acda584e193b993194f1bddba99b5a5d3edfefc2361165",
+          "elevation": 6.915464409470559,
+          "absoluteEye": 8.558
+        },
+        {
+          "version": "after",
+          "sha256": "d40ae6eac046e7ea8db25709e9faff35f8db602ab99ca086bbf580f59ba25709",
+          "elevation": 6.915464409470559,
+          "absoluteEye": 8.558
+        }
+      ]
+    }
+  }
+}

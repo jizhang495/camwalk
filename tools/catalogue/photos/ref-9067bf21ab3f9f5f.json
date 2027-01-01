@@ -1,0 +1,85 @@
+{
+  "id": "ref-9067bf21ab3f9f5f",
+  "url": "https://www.onthemarket.com/details/19367904/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/19367904/1627991079/image-1-1024x1024.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9067bf21ab3f9f5fee7d73d06f21b74e4c0443afa2d1c3889c6b0fb80d4bd96b",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ax/salt-lawn": {
+      "name": "Salt Hill · garden and dining terrace",
+      "targets": [
+        "w179425609"
+      ],
+      "cameraBlock": "B800",
+      "fit": "estimated",
+      "note": "South elevation with the large living room opening, solar panels and the projecting bedroom wing. Camera estimate from the estate photograph, registered to the corners and heights of the 2022 EA composite. The capture date is not stated. Reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2152.80934,2629.99215],
+        "view": [-2156.550751121359,2619.647980491481],
+        "heading": 340.11531,
+        "pitch": 0.11264,
+        "rollDeg": 0.4696,
+        "vfov": 44.10857,
+        "zoom": 1.8940323781156156,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.797247556256652,
+        "eyeY": 14.5935
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "541aaea264128e477c7282507880c697f6f96c1000ea1b5c76daa9321e5b7006",
+          "elevation": 12.796252443743349,
+          "absoluteEye": 14.5935
+        },
+        {
+          "version": "after",
+          "sha256": "056c9b9056b3b21018a30884b19f3cb0a28fa69ce701ae9ac5b5edbe5a520c2f",
+          "elevation": 12.796252443743349,
+          "absoluteEye": 14.5935
+        }
+      ]
+    },
+    "streets-ax/salt-lawn-4x": {
+      "name": "Salt Hill · garden and dining terrace · 4×",
+      "targets": [
+        "w179425609"
+      ],
+      "cameraBlock": "B800",
+      "status": "Zoom control",
+      "note": "Fourfold detail of the stepped dining terrace, broad timber glazing, solar panels and timber fascia. South elevation with the large living room opening, solar panels and the projecting bedroom wing. Camera estimate from the estate photograph, registered to the corners and heights of the 2022 EA composite. The capture date is not stated. Reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2152.80934,2629.99215],
+        "view": [-2155.901674522765,2619.435755388234],
+        "heading": 343.67286,
+        "pitch": 0.041416,
+        "rollDeg": 0.4696,
+        "vfov": 11.566641,
+        "zoom": 7.576129602719445,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.797247556256652,
+        "eyeY": 14.5935
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6f0053b398665156acd385cbb80530d56007c2e9a5a0bd654cc5f8493d9d46ed",
+          "elevation": 12.796252443743349,
+          "absoluteEye": 14.5935
+        },
+        {
+          "version": "after",
+          "sha256": "f901ebdadb8027fa81da20c50017a2f2fd16ceb0778a967bca03bb86f342295b",
+          "elevation": 12.796252443743349,
+          "absoluteEye": 14.5935
+        }
+      ]
+    }
+  }
+}

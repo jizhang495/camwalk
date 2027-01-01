@@ -1,0 +1,52 @@
+{
+  "id": "ref-2a71064a2f3d874e",
+  "url": "https://media.onthemarket.com/properties/16307755/1525377830/image-0-1024x1024.jpg",
+  "aliases": [
+    "https://www.onthemarket.com/details/16307755/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "acac8c5ebd7f46a569989c5576faaab620b6b05e16505324183e7f6524e227ec",
+  "width": 1024,
+  "height": 698,
+  "views": {
+    "streets-ay/peterhouse-entry": {
+      "name": "Peterhouse Mews from Chesterton High Street",
+      "targets": [
+        "w135756171"
+      ],
+      "context": [
+        "w4008102",
+        "w42222556",
+        "w135756151"
+      ],
+      "cameraBlock": "B298",
+      "fit": "estimated",
+      "note": "The eastern gable, box dormers, corner return, capped red and buff wall, and entry to the mews set this oblique view. Allow for perspective correction of the sales photograph. Private comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1933.08936,-1671.196186],
+        "view": [1923.1926163012151,-1675.9976924469977],
+        "heading": 295.880817,
+        "pitch": 0.048345,
+        "vfov": 65.835456,
+        "zoom": 1.1853026100023378,
+        "viewSize": [1024,698],
+        "eyeHeight": 1.62,
+        "eyeY": 3.892490916058273
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ede512985935b261b48117ad83ba1725b9606f1bf5bc1282937c02ee4641131d",
+          "elevation": 2.2724909160582727
+        },
+        {
+          "version": "after",
+          "sha256": "c3d0dd155ec9428c5c13f543b525bcc709b86d06310cbebabed466767f35a2f0",
+          "elevation": 2.2724909160582727,
+          "absoluteEye": 3.892490916058273
+        }
+      ]
+    }
+  }
+}

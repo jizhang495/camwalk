@@ -1,0 +1,88 @@
+{
+  "id": "ref-a4751e08ecf082f5",
+  "url": "https://i0.wp.com/david-miller.co.uk/wp-content/uploads/2024/07/Anstey-hall-barns-Barn-New-Builds_02.jpg?fit=768%2C512&ssl=1",
+  "aliases": [
+    "https://david-miller.co.uk/projects/anstey-hall-barns/"
+  ],
+  "photographer": "Agnese Sanvito",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "11f17d55bda21a41091ac35f55aef989fa8bbbb3f3fb0b33327d88a270fff35c",
+  "width": 768,
+  "height": 512,
+  "views": {
+    "streets-at/timbercourt": {
+      "name": "Timber houses on the paved courtyard",
+      "targets": [
+        "w694358217",
+        "w694358216"
+      ],
+      "cameraBlock": "B822",
+      "fit": "estimated",
+      "note": "The two new pairs meet across a planting bed. The full-height stair light, planters and pale stone walk face the court. Estimated viewpoint in the private development. Completion reported May 2017. Exact capture date unavailable. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-676.838,3423.12],
+        "view": [-667.8130352785433,3429.4088800097047],
+        "heading": 124.87,
+        "pitch": 0.01962,
+        "rollDeg": -0.015,
+        "vfov": 33.418,
+        "zoom": 2.5561751717840697,
+        "viewSize": [768,512],
+        "eyeHeight": 1.7184872678518293,
+        "eyeY": 13.58
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e760541a37fd9088adcba2fb62734aa4f2a9a3bab0e9301d0c715ef917a3f62b",
+          "elevation": 11.86151273214817,
+          "absoluteEye": 13.58
+        },
+        {
+          "version": "after",
+          "sha256": "27577916af0fcbf73db9075b42931ea08ded42b0f8304d0a16d8063975601249",
+          "elevation": 11.86151273214817,
+          "absoluteEye": 13.58
+        }
+      ]
+    },
+    "streets-at/timbercourt-4x": {
+      "name": "Timber houses on the paved courtyard · 4×",
+      "targets": [
+        "w694358217",
+        "w694358216"
+      ],
+      "cameraBlock": "B822",
+      "status": "Zoom control",
+      "note": "The two new pairs meet across a planting bed. The full-height stair light, planters and pale stone walk face the court. Estimated viewpoint in the private development. Completion reported May 2017. Exact capture date unavailable. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-676.838,3423.12],
+        "view": [-668.9902268544175,3430.8279476292637],
+        "heading": 134.485,
+        "pitch": 0.06262,
+        "rollDeg": -0.015,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [768,512],
+        "eyeHeight": 1.7184872678518293,
+        "eyeY": 13.58
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "426560e6ae74882cb3a34a1bbd9c57eb342461d05f2221c9ed15408fb30b14af",
+          "elevation": 11.86151273214817,
+          "absoluteEye": 13.58
+        },
+        {
+          "version": "after",
+          "sha256": "cb703e94aa47586a90156b9d00e193937d078a9a6a33380119234448aa54038a",
+          "elevation": 11.86151273214817,
+          "absoluteEye": 13.58
+        }
+      ]
+    }
+  }
+}

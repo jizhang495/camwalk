@@ -1,0 +1,181 @@
+{
+  "id": "geograph-4475240",
+  "url": "https://www.geograph.org.uk/photo/4475240",
+  "photographer": "Hugh Venables",
+  "date": "2015-03-15",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "fbd604db1c2a817811d449ca0f685d989b9590ff28f8af25c64509720307f327",
+  "download": "https://s0.geograph.org.uk/geophotos/04/47/52/4475240_e6b09316.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-ar/house-of-beauty": {
+      "name": "House of Beauty, 52 Victoria Road",
+      "targets": [
+        "w166456165"
+      ],
+      "cameraBlock": "B379",
+      "fit": "estimated",
+      "note": "North-east from TL 4503 5950. Match to the two shopfront corners, eaves, fascia ends and near gable. The business still operates at this address. The exact colour of the current trim is unverified.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [267.59,-1193.53],
+        "view": [277.3989040639643,-1198.508493854967],
+        "heading": 63.09,
+        "pitch": 0.0095,
+        "vfov": 52.32,
+        "zoom": 1.562166432872914,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 8.91977864086628
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "31742120e9222418564ab399fcf47138d60a868739024f460d20ca0a0f0aa9b2",
+          "elevation": 7.29977864086628
+        },
+        {
+          "version": "after",
+          "sha256": "5345e078e236a2ce33d83411e47e317fd0625affe6004bcfe23ecbe92568e5f4",
+          "elevation": 7.299778640866279,
+          "absoluteEye": 8.91977864086628
+        }
+      ]
+    },
+    "streets-ar/house-of-beauty-4x": {
+      "name": "House of Beauty, 52 Victoria Road · 4×",
+      "targets": [
+        "w166456165"
+      ],
+      "cameraBlock": "B379",
+      "status": "Zoom control",
+      "note": "Same station re-aimed at the red door, paired windows and fascia.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [267.59,-1193.53],
+        "view": [276.2840580006967,-1200.2689432020547],
+        "heading": 52.22,
+        "pitch": 0.006,
+        "vfov": 14.01,
+        "zoom": 6.244871444827455,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.62,
+        "eyeY": 8.91977864086628
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1d21c5ff653213adfaa61e08bd7f8e0ca6ffda2ef281a0fae2b02dd40f407471",
+          "elevation": 7.29977864086628
+        },
+        {
+          "version": "after",
+          "sha256": "57f10f5c238c9013bb7bdc7a9492fc394b8e930edfff0be2316ce745b959be3b",
+          "elevation": 7.299778640866279,
+          "absoluteEye": 8.91977864086628
+        }
+      ]
+    },
+    "streets-aw/victoria-homes-west": {
+      "name": "Cambridge Victoria Homes · west approach",
+      "targets": [
+        "w176495676",
+        "w176495677",
+        "w162250155",
+        "w162250148"
+      ],
+      "context": [
+        "w176495678",
+        "w176495679"
+      ],
+      "cameraBlock": "B379",
+      "fit": "historical",
+      "note": "Same west approach reference as House of Beauty, fitted separately using the long run east of the shop. Align the near shop corner with the gable end and twin stacks of Nos. 1 and 3, the two white half-timbered wings of Nos. 5 and 6 and the red wall. Nos. 2 and 4 are too far away to assess individually.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          266.953,
+          -1195.335
+        ],
+        "view": [
+          277.26904541510487,
+          -1199.153272776203
+        ],
+        "heading": 69.689,
+        "pitch": 0.0016,
+        "vfov": 49.703,
+        "zoom": 1.6567352342330144,
+        "viewSize": [
+          1280,
+          960
+        ],
+        "eyeHeight": 1.62,
+        "eyeY": 8.907170121848583
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fcbafa85ddefd6c3419e02093d1ee4c137d264b2ae78f75d50a9ac1416188488",
+          "elevation": 7.287170121848583
+        },
+        {
+          "version": "after",
+          "sha256": "ea593d80e634a3624eceb7cd9a00f4e599fb5ee5196048d4d3a8553d7c01b44a",
+          "elevation": 7.2871701218485825,
+          "absoluteEye": 8.907170121848583
+        }
+      ]
+    },
+    "streets-aw/victoria-homes-west-4x": {
+      "name": "Cambridge Victoria Homes · west approach · 4×",
+      "targets": [
+        "w176495676",
+        "w176495677",
+        "w162250155"
+      ],
+      "context": [
+        "w176495678",
+        "w176495679"
+      ],
+      "cameraBlock": "B379",
+      "status": "Zoom control",
+      "note": "Same station, re-aimed between the shared arched entrance of Nos. 1 and 3 and the first timbered gable. Check the wall and garden in front of those cottages.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          266.953,
+          -1195.335
+        ],
+        "view": [
+          277.7867177033147,
+          -1197.2404030347634
+        ],
+        "heading": 80.025,
+        "pitch": -0.0184,
+        "vfov": 13.21,
+        "zoom": 6.626748375810516,
+        "viewSize": [
+          1280,
+          960
+        ],
+        "eyeHeight": 1.62,
+        "eyeY": 8.907170121848583
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a5d61be00b4f89d1efbcf2f27a74c9050547adb5b2f0a33bd1e95727a20c2d2d",
+          "elevation": 7.287170121848583
+        },
+        {
+          "version": "after",
+          "sha256": "e7f5d2709ff1e6afa260f236455c579cb885f2ca825559d63d1d1630d7334bba",
+          "elevation": 7.2871701218485825,
+          "absoluteEye": 8.907170121848583
+        }
+      ]
+    }
+  }
+}

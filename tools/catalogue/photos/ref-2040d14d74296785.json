@@ -1,0 +1,55 @@
+{
+  "id": "ref-2040d14d74296785",
+  "url": "https://www.rightmove.co.uk/house-prices/details/365c5a16-290a-4e52-95dd-a7cb4aa4e3e4",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/bb2f53df3/95287484/bb2f53df30394d6a073154c85405c34c.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1c304f10f0a7fb4fc204802ede9bbdca12cbb3c98cb2a28a2f931e21697d3849",
+  "width": 900,
+  "height": 624,
+  "views": {
+    "streets-ax/unwin18": {
+      "name": "Unwin Square, paired render bay from the north",
+      "targets": [
+        "w721265470",
+        "w721265471",
+        "w721265472",
+        "w721265473"
+      ],
+      "context": [
+        "w23255060"
+      ],
+      "cameraBlock": "B018",
+      "fit": "estimated",
+      "note": "The two white doors flank one projecting bay. The paving and drain line turn across the one-way street and the paths to both entrances stay open. Photograph undated. Pose fitted to street corners, openings and the Environment Agency TL4060 roof sections. Local review only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [53.137,-3433.928],
+        "view": [63.1167462917577,-3429.301482524387],
+        "heading": 114.872,
+        "pitch": 0.10174,
+        "rollDeg": 0,
+        "vfov": 61.652,
+        "zoom": 1.285875944983527,
+        "viewSize": [900,624],
+        "eyeHeight": 1.5780227530002584,
+        "eyeY": 8.497
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "17f85aa621334b59f8b640d1562fb01bc8183163c719a7c366ad375f6dff1868",
+          "elevation": 6.9189772469997415,
+          "absoluteEye": 8.497
+        },
+        {
+          "version": "after",
+          "sha256": "816321740ca46a7b469e4b791f99e31263d0fc9ca2e93ae7c8acd677d527a5dd",
+          "elevation": 6.9189772469997415,
+          "absoluteEye": 8.497
+        }
+      ]
+    }
+  }
+}

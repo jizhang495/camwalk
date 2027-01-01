@@ -1,0 +1,50 @@
+{
+  "id": "ref-cd5cd44d80d273a2",
+  "url": "https://media.rightmove.co.uk/dir/property-photo/edb9836f5/132282854/edb9836f541fceae3f5b779ba82c04cb_max_656x437.jpeg",
+  "aliases": [
+    "https://www.rightmove.co.uk/house-prices/details/c6220d32-8c6f-4af8-8c3b-df23722a82e5"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "935eb555e6f8d7977da80c99295544c627bf821f1b68b4cbdbf352d52b6cd151",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-aw/chesterton197": {
+      "name": "Chesterton High Street, Nos. 195 and 197, external stair",
+      "targets": [
+        "w135746513"
+      ],
+      "context": [
+        "w135746506"
+      ],
+      "cameraBlock": "B291",
+      "fit": "estimated",
+      "note": "Match the gable, landing rail, stair turn and dark casements. The 2023 sale record shows two private entrances. Neither opens onto a public walking route. Private comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1790.256987,-1576.494518],
+        "view": [1783.6955758685147,-1585.3233278837624],
+        "heading": 323.380939,
+        "pitch": 0.057646,
+        "vfov": 56.7508,
+        "zoom": 1.420599081580575,
+        "viewSize": [655,437],
+        "eyeHeight": 1.62,
+        "eyeY": 4.178544175014616
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "32cb47a79a179e8935da68906b4ce3079815d5473ad839ecdc2e8e2d5daa8eb8",
+          "elevation": 2.5585441750146156
+        },
+        {
+          "version": "after",
+          "sha256": "371a1860639a5d92d17c1581787b8f8e11372d9b2c6b52c51cffa1da81236a98",
+          "elevation": 2.5585441750146156,
+          "absoluteEye": 4.178544175014616
+        }
+      ]
+    }
+  }
+}

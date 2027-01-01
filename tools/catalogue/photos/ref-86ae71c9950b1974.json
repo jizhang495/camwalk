@@ -1,0 +1,52 @@
+{
+  "id": "ref-86ae71c9950b1974",
+  "url": "https://assets.savills.com/properties/GB254CPA23343/Henley%20Way%2C%20Cambridge.pdf#page=3",
+  "aliases": [
+    "https://assets.savills.com/properties/GB254CPA23343/Henley%20Way%2C%20Cambridge.pdf"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "86ae71c9950b19741c937684f520fa9e099963e62eac177bfd9b6d388baf54a6",
+  "width": 693,
+  "height": 520,
+  "views": {
+    "streets-az/ou04-henley-yard": {
+      "name": "Loading yard and rear warehouse",
+      "targets": [
+        "w171931881"
+      ],
+      "context": [
+        "w171931869"
+      ],
+      "cameraBlock": "B444",
+      "fit": "historical",
+      "note": "Savills January 2019 warehouse particulars, p. 3. Embedded JPEG 37, rear loading elevation. Historical geometry only. Occupation and vehicle positions may differ today. Estimated lens, eye and camera position. Local review only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1826.592,-544.596],
+        "view": [1831.3257158543445,-554.525347119037],
+        "heading": 25.489,
+        "pitch": -0.03316,
+        "rollDeg": 0.29,
+        "vfov": 44.028,
+        "zoom": 1.8978656598045374,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.4866327708959668,
+        "eyeY": 7.098
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d011eab01fef1fef199a5a497c675f3fde1a26b23b2bbfd1503c8d21cc3fcb3d",
+          "elevation": 5.611367229104033,
+          "absoluteEye": 7.098
+        },
+        {
+          "version": "after",
+          "sha256": "2436f66dc721d895b38c7b23d49c4625a98f002bccf10945712c944bc8f47897",
+          "elevation": 5.611367229104033,
+          "absoluteEye": 7.098
+        }
+      ]
+    }
+  }
+}

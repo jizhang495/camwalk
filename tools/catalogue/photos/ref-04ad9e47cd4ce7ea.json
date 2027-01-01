@@ -1,0 +1,89 @@
+{
+  "id": "ref-04ad9e47cd4ce7ea",
+  "url": "https://images.squarespace-cdn.com/content/v1/56673d86a976aff9578ae437/1541075458063-A2OUSBVP7ECKN4LLV7PM/CGA_Anstey+Hall+Barns_IMG_5337.jpg?format=1000w",
+  "aliases": [
+    "https://www.cowpergriffith.co.uk/anstey"
+  ],
+  "photographer": "Matthew Smith",
+  "date": "2018-10-31",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2530bbed591686953a2abe1a4516700ab929a6258262efb4f3dbceb0b3c95fe6",
+  "width": 1000,
+  "height": 667,
+  "views": {
+    "streets-at/timbergable": {
+      "name": "Timber gable and the tall barn",
+      "targets": [
+        "w694358217",
+        "w179316459"
+      ],
+      "cameraBlock": "B822",
+      "fit": "estimated",
+      "note": "West end of the new timber pair beyond the slatted fence. The older orange roof, two rows of rooflights and narrow west gable windows are at left. Surveyed roof crests and the church tower guide the view. Completion reported May 2017. XMP CreateDate and DateCreated 31 October 2018. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-698.727,3450.6],
+        "view": [-690.3866460067236,3443.4279364708027],
+        "heading": 49.307,
+        "pitch": 0.234,
+        "rollDeg": -0.279,
+        "vfov": 52.321,
+        "zoom": 1.5621319835546166,
+        "viewSize": [1000,667],
+        "eyeHeight": 1.5855213639140135,
+        "eyeY": 13.752
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "91c3a823a546ab1c33492b5ada484b6bf79428393f4944f1c43c1abb9e548364",
+          "elevation": 12.166478636085987,
+          "absoluteEye": 13.752
+        },
+        {
+          "version": "after",
+          "sha256": "5a86c380f79a22b31c8ee1f21e3577931295762f49ee24b5cf7cd22c70676bf1",
+          "elevation": 12.166478636085987,
+          "absoluteEye": 13.752
+        }
+      ]
+    },
+    "streets-at/timbergable-4x": {
+      "name": "Timber gable and the tall barn · 4×",
+      "targets": [
+        "w694358217",
+        "w179316459"
+      ],
+      "cameraBlock": "B822",
+      "status": "Zoom control",
+      "note": "West end of the new timber pair beyond the slatted fence. The older orange roof, two rows of rooflights and narrow west gable windows are at left. Surveyed roof crests and the church tower guide the view. Completion reported May 2017. XMP CreateDate and DateCreated 31 October 2018. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-698.727,3450.6],
+        "view": [-693.3130145907984,3441.024575101388],
+        "heading": 29.484,
+        "pitch": 0.1267,
+        "rollDeg": -0.279,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1000,667],
+        "eyeHeight": 1.5855213639140135,
+        "eyeY": 13.752
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6746b07ce5d49812b91cfe096513f37afe0e72cb2421de62b39a879d99ed5638",
+          "elevation": 12.166478636085987,
+          "absoluteEye": 13.752
+        },
+        {
+          "version": "after",
+          "sha256": "ec4035d24c5a6813ab55adb8a071b295a1d87b8a642c8e196038a615293bd164",
+          "elevation": 12.166478636085987,
+          "absoluteEye": 13.752
+        }
+      ]
+    }
+  }
+}

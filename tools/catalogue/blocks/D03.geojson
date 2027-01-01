@@ -1289,7 +1289,7 @@
     "type": "Feature",
     "id": "B617-01",
     "properties": {
-      "photoViews": ["commons-176437345#streets-l/lu10","commons-176437345#streets-l/lu10-4x","ref-0f65aef736c6c8a1#streets-ap/barton-89","ref-a23f62a8dff1ff17#streets-ap/barton-89-front","ref-a23f62a8dff1ff17#streets-ap/barton-89-front-4x"],
+      "photoViews": ["commons-176437345#streets-l/lu10","commons-176437345#streets-l/lu10-4x","ref-0f65aef736c6c8a1#streets-ap/barton-89","ref-8599e53466af3c6d#streets-ay/barton-williams","ref-8599e53466af3c6d#streets-ay/barton-williams-4x","ref-a23f62a8dff1ff17#streets-ap/barton-89-front","ref-a23f62a8dff1ff17#streets-ap/barton-89-front-4x"],
       "name": "Wolfson College",
       "category": "college",
       "description": "Wolfson’s courts, family flats, Lee Seng Tee Library and hall.",
@@ -1695,7 +1695,7 @@
     "type": "Feature",
     "id": "B628-R1",
     "properties": {
-      "photoViews": ["commons-156832189#heldout-100/r-w01-support-2","commons-156832219#heldout-100/r-w01-support-1","ref-f3bda9df835d50a9#streets-ap/barton-95","ref-f3bda9df835d50a9#streets-ap/barton-95-4x","ref-f72ba956ee1ef445#heldout-100/r-w01"],
+      "photoViews": ["commons-156832189#heldout-100/r-w01-support-2","commons-156832219#heldout-100/r-w01-support-1","ref-f3bda9df835d50a9#streets-ap/barton-95","ref-f3bda9df835d50a9#streets-ap/barton-95-4x","ref-f72ba956ee1ef445#heldout-100/r-w01","ref-fc27f786c43f1c71#streets-au/barton-97-front"],
       "name": "Barton Road, Gough Way and Stukeley Close",
       "category": "residential",
       "description": "The houses on Barton Road, Gough Way and Stukeley Close sit east of the farmyard. Their block includes two garages and a service building.",

@@ -1,0 +1,86 @@
+{
+  "id": "geograph-5019015",
+  "url": "https://www.geograph.org.uk/photo/5019015",
+  "photographer": "N Chadwick",
+  "date": "2016-03-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "a59c2c9852541db669052bbae6dc99422244303ad52c7be0eb0ef42349d03f2c",
+  "download": "https://s0.geograph.org.uk/geophotos/05/01/90/5019015_d020ba6a.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-as/lacies-house": {
+      "name": "Lacies Farmhouse from the Coton Road drive",
+      "targets": [
+        "w179316450"
+      ],
+      "cameraBlock": "B786",
+      "fit": "estimated",
+      "note": "The 2016 gate view gives the brick front, kitchen wing, chimneys and attached stable. The coarse camera grid falls behind the barn. The fixed eye by the public road is estimated from the visible kitchen gable and window line.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1925.24603,2493.86711],
+        "view": [-1917.7937830188398,2485.7761264422497],
+        "heading": 42.6468,
+        "pitch": 0.12006,
+        "rollDeg": -1.03044,
+        "vfov": 47.72221,
+        "zoom": 1.7347501335393938,
+        "viewSize": [640,426],
+        "eyeHeight": 1.8037587718337722,
+        "eyeY": 13.66099
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "017e8a679d1b30aa9157f7bc8127c7784a82b0c5f6cb22b22c59c68f8be0d9a9",
+          "elevation": 11.857231228166228,
+          "absoluteEye": 13.66099
+        },
+        {
+          "version": "after",
+          "sha256": "9144e0f4f98e23667748b3721a75dd194455239c1d64bbda9f34e8b425083451",
+          "elevation": 11.857231228166228,
+          "absoluteEye": 13.66099
+        }
+      ]
+    },
+    "streets-as/lacies-house-4x": {
+      "name": "Lacies Farmhouse from the Coton Road drive · 4×",
+      "targets": [
+        "w179316450"
+      ],
+      "cameraBlock": "B786",
+      "status": "Zoom control",
+      "note": "White upper casements, the roof of the side wing and the chimney, from the same eye on Coton Road.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1925.24603,2493.86711],
+        "view": [-1917.906640597009,2485.6736148244804],
+        "heading": 41.85265,
+        "pitch": 0.042281,
+        "rollDeg": -1.03044,
+        "vfov": 12.62046,
+        "zoom": 6.93900173325055,
+        "viewSize": [640,426],
+        "eyeHeight": 1.8037587718337722,
+        "eyeY": 13.66099
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1df9df08b3c074370486395056df6e16db4bfec6aac8b112e420ef0c9a2d30df",
+          "elevation": 11.857231228166228,
+          "absoluteEye": 13.66099
+        },
+        {
+          "version": "after",
+          "sha256": "63265e0b9b776436abca347196ec6920ca396adbca33ae0053d12de0dfcc4aa5",
+          "elevation": 11.857231228166228,
+          "absoluteEye": 13.66099
+        }
+      ]
+    }
+  }
+}

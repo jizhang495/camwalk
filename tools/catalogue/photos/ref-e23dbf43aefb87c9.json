@@ -1,0 +1,49 @@
+{
+  "id": "ref-e23dbf43aefb87c9",
+  "url": "https://www.onthemarket.com/details/19367904/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/19367904/1627991079/image-28-1024x1024.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e23dbf43aefb87c9efbe998b65d2ba029dbd5c802783e5953d5528832e8c8277",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ax/salt-carport": {
+      "name": "Salt Hill · open carport",
+      "targets": [
+        "w179425609"
+      ],
+      "cameraBlock": "B800",
+      "fit": "estimated",
+      "note": "View from the entrance walk looking west over the gravel. The carport is a separate open structure in the survey and sales plan. It stands opposite the nearest corner of the house. Camera estimate from the estate photograph, registered to the corners and heights of the 2022 EA composite. The capture date is not stated. Reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2163.21212,2599.04258],
+        "view": [-2173.118307154784,2594.260587104314],
+        "heading": 295.7679,
+        "pitch": 0.09321,
+        "rollDeg": 0.14196,
+        "vfov": 36.127,
+        "zoom": 2.3527142335270184,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6050558422315184,
+        "eyeY": 14.78323
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8f9585a68054ad5bfcac3dc7791beb48751c749e5ea719a7ab722bcfa2564b36",
+          "elevation": 13.178174157768481,
+          "absoluteEye": 14.78323
+        },
+        {
+          "version": "after",
+          "sha256": "204c6c9a630073202cfbccb8a4c6bd5b0c827570c802cada7dd12a84b5bc96c7",
+          "elevation": 13.178174157768481,
+          "absoluteEye": 14.78323
+        }
+      ]
+    }
+  }
+}

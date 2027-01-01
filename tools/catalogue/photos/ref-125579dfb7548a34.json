@@ -1,0 +1,50 @@
+{
+  "id": "ref-125579dfb7548a34",
+  "url": "https://propertyauctions.io/listings/413cf4eca36ff5ba5d21a70dcffd7157",
+  "aliases": [
+    "https://cloudfront.iamsold.co.uk/property-images/9a54be1a391d4a7cabf36696e0030922/images/15001cbd1c9d4886a1919599e6bda7d4"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f19e3ca2a3b31ded08e7a1324dd46fb74e95504c8e0f1563b5aa7727f4b725eb",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-av/vales4": {
+      "name": "Vales Place · weatherboarded bays and through drive",
+      "targets": [
+        "w869928319",
+        "w869928316",
+        "w869928321"
+      ],
+      "cameraBlock": "B014",
+      "fit": "estimated",
+      "note": "Cover for the 12 July 2025 auction, photograph undated. Identification inferred from w869928315 under the lower end house and the oblique gable of 25 Chieftain Way. Camera estimated from those elevations, the corner of no. 4 and the driveway lintel. Perspective correction is approximate. Reference only, no redistribution.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [287.199712,-3400.095432],
+        "view": [290.0655084904031,-3410.715564319119],
+        "heading": 15.101332,
+        "pitch": 0.187583,
+        "vfov": 59.929471,
+        "zoom": 1.3309404481296105,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6433523009686475,
+        "eyeY": 8.671149
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a83d97f60dee5d34e9a9ef4c443c160a07160c10de5089082989aceb0afd06ab",
+          "elevation": 7.027796699031352,
+          "absoluteEye": 8.671149
+        },
+        {
+          "version": "after",
+          "sha256": "1c2bffec0ab7639ad0b5feb821eec269dd7cb477fbd3998eaf5c950028324e85",
+          "elevation": 7.027796699031352,
+          "absoluteEye": 8.671149
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "ref-2278574f7f419d6f",
+  "url": "https://www.rightmove.co.uk/house-prices/cb1-7us.html",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2278574f7f419d6f1e4292700db8fac739a58ff8b252856b09f6c2f890fd0bcb",
+  "width": 262,
+  "height": 197,
+  "views": {
+    "streets-au/cavendish-6": {
+      "name": "Cavendish Avenue · No. 6, arched windows and entrance porch",
+      "targets": [
+        "w172294600"
+      ],
+      "cameraBlock": "B771",
+      "fit": "estimated",
+      "note": "Restricted link-only. Aligned on the half-round window at the entrance, the deep forward bay and the hip on the recessed half. The photograph predates the laser survey. Public thumbnail https://media.rightmove.co.uk/dir/property-photo/1a6bcb164/13516811/1a6bcb16490a2f1ca5599ab8c89e851e_max_296x197.jpg Exposure date unreported. Listed against the 5 February 2007 sale.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1598.227,2141.122],
+        "view": [1600.1439360794084,2151.953682974841],
+        "heading": 169.964,
+        "pitch": 0.07487,
+        "vfov": 27.196,
+        "zoom": 3.172234111704941,
+        "viewSize": [1048,788],
+        "eyeHeight": 1.62,
+        "eyeY": 10.120244934515565
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "40d10ffddfea51c7b7981994bef25ae27efbc370a1198fc8027b96d190418e13",
+          "elevation": 8.500244934515564
+        },
+        {
+          "version": "after",
+          "sha256": "612f248d7f1fd99656c99d36ca02cdf931c6cfd6ebb8517e9f3240c65e5fad06",
+          "elevation": 8.500244934515564,
+          "absoluteEye": 10.120244934515565
+        }
+      ]
+    }
+  }
+}

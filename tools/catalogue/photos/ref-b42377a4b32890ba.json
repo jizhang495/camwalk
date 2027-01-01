@@ -1,0 +1,52 @@
+{
+  "id": "ref-b42377a4b32890ba",
+  "url": "https://www.rightmove.co.uk/house-prices/cb4-2df.html",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/dbf5d3926/89781595/dbf5d3926367986c5485b06608c3ec65.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b42377a4b32890ba391e361490ac00768f31e6c610dfc56aed2ceae6b51683f0",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-aw-recovery/carlton69pair": {
+      "name": "Carlton Way, No. 69, cream lower walls and garage",
+      "targets": [
+        "w137017622"
+      ],
+      "context": [
+        "w137017656",
+        "w137017636"
+      ],
+      "cameraBlock": "B222",
+      "fit": "estimated",
+      "note": "The dark garage, open drive and adjacent red garage link this pair to the next. Camera aligned to the two ridge stacks and exposed north gable. Public sales archive. Photograph date unknown. Viewpoint and lens estimated. Link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [174.017,-2129.042],
+        "view": [163.0402140376524,-2129.756261812509],
+        "heading": 273.723,
+        "pitch": -0.0102,
+        "rollDeg": 0,
+        "vfov": 53.7182,
+        "zoom": 1.5151637854657918,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.62,
+        "eyeY": 11.34446730601788
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a99688e7199b486972e212cf4e8feec149ac20ba66614e311a8535cd59861a53",
+          "elevation": 9.724467306017878
+        },
+        {
+          "version": "after",
+          "sha256": "7539ccc6c7cb592919e6dc4a8594f5860bdc252ba7c5b78000a0b9684d50fb8d",
+          "elevation": 9.724467306017878,
+          "absoluteEye": 11.34446730601788
+        }
+      ]
+    }
+  }
+}

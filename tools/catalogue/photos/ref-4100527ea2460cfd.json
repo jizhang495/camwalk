@@ -1,0 +1,47 @@
+{
+  "id": "ref-4100527ea2460cfd",
+  "url": "https://www.rightmove.co.uk/house-prices/details/81fdd9ac-07be-49f7-87a4-f42528ed5788",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/5083a7e72/172939931/5083a7e72cb6cabdbd52eb13a6627a82_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e428d35764eb5094cd3c423ff434e5a750eaf11b78deb0d2d07ff32a3bb64126",
+  "width": 655,
+  "height": 437,
+  "views": {
+    "streets-aw/highworth-65": {
+      "name": "65 Highworth Avenue, western gable at the Leys Road corner",
+      "targets": [
+        "w166367524"
+      ],
+      "cameraBlock": "B264",
+      "fit": "estimated",
+      "note": "The archive index is 63 Highworth Avenue. Photo 17 clearly shows 65 on the brickwork. The gable, side door and dormers in photos 15 and 16 correspond with The Chantries application 16/1970/FUL at 1 Leys Road and the four flats at 65. Camera estimated against 13 points using the approved 8.4 m ridge. Original OSM footprint predates redevelopment. Listing dates are not exposure dates.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [816.9094,-1899.6232],
+        "view": [811.7180092207204,-1909.3211101757445],
+        "heading": 331.8394,
+        "pitch": 0.132,
+        "vfov": 30.0735,
+        "zoom": 2.856373635121982,
+        "viewSize": [960,640],
+        "eyeHeight": 1.62,
+        "eyeY": 9.342649312853816
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "53aa979641ab32798094f39ab5ce220784865b61e39cc8806782ed4f5ffffabc",
+          "elevation": 7.722649312853815
+        },
+        {
+          "version": "after",
+          "sha256": "21b565b687d59d64731d70388128ed7d5e964708d90678eeaba4c8f34182ea2a",
+          "elevation": 7.7226493128538145,
+          "absoluteEye": 9.342649312853816
+        }
+      ]
+    }
+  }
+}

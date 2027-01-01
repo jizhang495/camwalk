@@ -1,0 +1,52 @@
+{
+  "id": "ref-a7b6a33cea97ec88",
+  "url": "https://www.rightmove.co.uk/properties/168733397",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/33288edce/168733397/33288edce507db8c20954ad7924f8af2.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "df647b457238485b1f5eb1046baa646a4ec71759f0e8e53b42991ea48cd8d69e",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-aw/union-77": {
+      "name": "75–77 Union Lane, Chesterton",
+      "targets": [
+        "w430319552",
+        "w26987079"
+      ],
+      "context": [
+        "w430319555",
+        "w3708566"
+      ],
+      "cameraBlock": "B287",
+      "fit": "estimated",
+      "note": "Link only. Cheffins sales listing posted on 29 October 2025. Capture date unknown. Align on the blue entrance, black downpipe, hip and white-framed kitchen lights.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1272.5054,-1712.195],
+        "view": [1269.4154496714089,-1701.6379072672994],
+        "heading": 196.3142,
+        "pitch": -0.05032,
+        "vfov": 73.7801,
+        "zoom": 1.022353313042259,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.62,
+        "eyeY": 5.04780367271602
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f52b06717aaa30c365dd5c8b343acbec40325d5d1301b625ee5e844a606620b1",
+          "elevation": 3.4278036727160197
+        },
+        {
+          "version": "after",
+          "sha256": "0946d57d91038a9b4844a738747d5a2b08638b40955c8b12fb525dd2bc2a906d",
+          "elevation": 3.4278036727160197,
+          "absoluteEye": 5.04780367271602
+        }
+      ]
+    }
+  }
+}

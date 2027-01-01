@@ -1,0 +1,49 @@
+{
+  "id": "ref-0061d563f9a0adf4",
+  "url": "https://www.rightmove.co.uk/house-prices/details/6edd2b77-516d-4c76-a38f-f9487e4a291c",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/13da2a5ee/69085819/13da2a5ee548c6939161d78d43251b4a.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "227f0997da998b8e8563ee631316343e849fc39b6dc811529a81c7ff5bf2fa54",
+  "width": 1024,
+  "height": 745,
+  "views": {
+    "streets-ax/ferrypair": {
+      "name": "Red brick dressings beside the Chesterton club",
+      "targets": [
+        "w135760619",
+        "w135760628",
+        "w135762171"
+      ],
+      "cameraBlock": "B291",
+      "fit": "estimated",
+      "note": "Listing reduced 15 January 2019. Camera date unknown. Fit the shared flue, white cornice, contrasting red window surrounds and mint door alongside the drive. The club at the right has since been repainted. The three closed arches on the east wall of the club remain visible above the drive.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1805.484,-1584.31],
+        "view": [1810.7827856914396,-1574.6703490625337],
+        "heading": 151.203,
+        "pitch": 0.10841,
+        "vfov": 47.992,
+        "zoom": 1.7237684941202926,
+        "viewSize": [1024,745],
+        "eyeHeight": 1.62,
+        "eyeY": 4.135725218653676
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d4735e2c275c0cb7a5a6200dcc0ae76ef05252624fff1ce6b917ee0a897caa9e",
+          "elevation": 2.5157252186536763
+        },
+        {
+          "version": "after",
+          "sha256": "b315357001fdf80adc9bc341a5fdadd40663d2a55ca2af790b300bc4bf5bd84a",
+          "elevation": 2.5157252186536763,
+          "absoluteEye": 4.135725218653676
+        }
+      ]
+    }
+  }
+}

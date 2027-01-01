@@ -1,0 +1,45 @@
+{
+  "id": "ref-0535a651b05adc8e",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2002/P9268783.html",
+  "date": "2002-09-26",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "81681e42d6e69251b92704847d80b8b9fc0c29b2462fe4ff1e52cf84b865a733",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-ay/furness-glass": {
+      "name": "Hills Avenue · 8B · Syd Furness house and veranda",
+      "targets": [
+        "w213570710"
+      ],
+      "cameraBlock": "B785",
+      "fit": "estimated",
+      "note": "Restricted link-only. West and south glass walls and the porthole door from the grounds. Cross-checked against The Modern House archive and the photograph of the living space associated with the 2021 sale. Timber depth and cladding colour today are estimates. Original view https://www.cambridge2000.com/cambridge2000/images/2002/P9268783.jpg",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1660.57,2345.001],
+        "view": [1669.0784714489084,2338.0292058547957],
+        "heading": 50.669,
+        "pitch": -0.02923,
+        "vfov": 37.579,
+        "zoom": 2.2553629483174182,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.62,
+        "eyeY": 8.716908547639854
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "411c5b05a1e01bd108d131287b17d481dec4287d5986a4dad6e5d0420458b6d8",
+          "elevation": 7.0969085476398535
+        },
+        {
+          "version": "after",
+          "sha256": "8e738d597e114a4fc90a90a14bd7b2a16000af6b4a57942166e66ae1607d64c9",
+          "elevation": 7.096908547639853,
+          "absoluteEye": 8.716908547639854
+        }
+      ]
+    }
+  }
+}

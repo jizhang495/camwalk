@@ -1,0 +1,52 @@
+{
+  "id": "ref-91fa1f2a4b39035a",
+  "url": "https://alto-live.s3.amazonaws.com/f9K3ToAXQleAQ29SV9AeSrFLnMI/iCydPbaGOnsu7zFGBgDa8wN9F88/Photo/%5B3%5D/Ce0gh4CuiUaE52QFH05KLg.jpg",
+  "aliases": [
+    "https://www.radcliffeandrust.co.uk/property/house-semi-detached-12-midhurst-close-cambridge-2/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f05e64401177218c9629646154a39c0ee4823f85f4259c373ae58219a777cea2",
+  "width": 1620,
+  "height": 1080,
+  "views": {
+    "streets-ay/midhurst12": {
+      "name": "Midhurst Close, Nos. 12 and 10",
+      "targets": [
+        "w135752232"
+      ],
+      "context": [
+        "w135752228",
+        "w4008136"
+      ],
+      "cameraBlock": "B291",
+      "fit": "estimated",
+      "note": "The adjoining rows of solar modules, paired roof, outer gable, slab porch and garage conversion set the angle. The corrected effective eye is about 2 m above the doorway. Private comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1767.296722,-1624.765663],
+        "view": [1758.0338219817622,-1630.6985108197346],
+        "heading": 302.63938800000005,
+        "pitch": 0.005461,
+        "vfov": 60.947645,
+        "zoom": 1.3040247535686333,
+        "viewSize": [960,640],
+        "eyeHeight": 2.0186043545672296,
+        "eyeY": 4.723
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e0db0cae4b0ddcb9b8b50931bfb0cd9bb2d17331338d7ae57b7ff7118a9b02b7",
+          "elevation": 2.7043956454327702,
+          "absoluteEye": 4.723
+        },
+        {
+          "version": "after",
+          "sha256": "102e649ff6117fae5fda4da36a94768c825d3998d39ce8065d30e28fa2aeda0e",
+          "elevation": 2.7043956454327702,
+          "absoluteEye": 4.723
+        }
+      ]
+    }
+  }
+}

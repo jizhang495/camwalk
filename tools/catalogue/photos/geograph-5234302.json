@@ -1,0 +1,56 @@
+{
+  "id": "geograph-5234302",
+  "url": "https://www.geograph.org.uk/photo/5234302",
+  "aliases": [],
+  "photographer": "John Sutton",
+  "date": "2016-12-25",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "b92d83ae8fd78877ff8fae31a181a2db6300f494f80accf7c7ea27735f5c3742",
+  "download": "https://s0.geograph.org.uk/geophotos/05/23/43/5234302_2170e01c.jpg",
+  "width": 640,
+  "height": 458,
+  "views": {
+    "streets-aw/grantmanorfarm": {
+      "name": "Manor Farm from Mill Way",
+      "targets": [
+        "w179426361"
+      ],
+      "context": [
+        "w34616777",
+        "w47439904",
+        "w108883402"
+      ],
+      "cameraBlock": "B810",
+      "fit": "estimated",
+      "note": "A long view from Mill Way over the field, aligned on the gables and red stacks of the farmhouse. The tree canopy obscures the northern bays. The camera and meadow fence are approximate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1452.484,2863.28],
+        "view": [-1463.1657897858863,2860.653335390627],
+        "heading": 283.815,
+        "pitch": 0.04556,
+        "rollDeg": -0.0837,
+        "vfov": 17.8154,
+        "zoom": 4.89574302848947,
+        "viewSize": [640,458],
+        "eyeHeight": 1.693866792202014,
+        "eyeY": 9.519
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7fb347cb4cdedc900f59f349a24a26904f484a8b72fdbd3a95a94eed5e019691",
+          "elevation": 7.825133207797986,
+          "absoluteEye": 9.519
+        },
+        {
+          "version": "after",
+          "sha256": "130c840a6fa14a24c55cb2f7dc35521d47b4fa87cd82f1f31c8bd29dac2a1f2a",
+          "elevation": 7.825133207797986,
+          "absoluteEye": 9.519
+        }
+      ]
+    }
+  }
+}

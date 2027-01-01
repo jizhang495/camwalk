@@ -1,0 +1,81 @@
+{
+  "id": "ref-db7dbedd990ae3c9",
+  "url": "https://media.rightmove.co.uk/property-photo/a0bef748d/151735940/a0bef748d345cf179d2500c3b02cd5c5.jpeg",
+  "aliases": [
+    "https://www.rightmove.co.uk/house-prices/cb4-3bw.html"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ef869f1274ea2c66ec3c8aced183db5d69be1106470628a06ccaba39e05f371b",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ay/victoria-15": {
+      "name": "Victoria Road · Nos. 11 to 17",
+      "targets": [
+        "w176494086"
+      ],
+      "cameraBlock": "B322",
+      "fit": "estimated",
+      "note": "From the opposite pavement, facing the change in building line at No. 15. Check its round door, paired upper sashes and roof lights, the return at No. 13 and the lower white frontage at No. 17. The estate camera has strong perspective correction. Match at eye level without retreating behind the garden wall.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [318.193,-1191.744],
+        "view": [316.8991353556031,-1180.820359842892],
+        "heading": 186.755,
+        "pitch": 0.2564,
+        "vfov": 75.615,
+        "zoom": 0.988964656671529,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.62,
+        "eyeY": 8.139992484813437
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2a2c52838b6469d1f8189fcd4df5a868c62abb037bdf43be8c407ccef26e2d7d",
+          "elevation": 6.519992484813437
+        },
+        {
+          "version": "after",
+          "sha256": "07be5ea937189c7fae15974475b178d027c571bfa055fc9e9e15d146bf88381a",
+          "elevation": 6.519992484813438,
+          "absoluteEye": 8.139992484813437
+        }
+      ]
+    },
+    "streets-ay/victoria-15-4x": {
+      "name": "Victoria Road · No. 15 · 4×",
+      "targets": [
+        "w176494086"
+      ],
+      "cameraBlock": "B322",
+      "status": "Zoom control",
+      "note": "Same station facing the first flush entrance at No. 15. Check its paler door, fanlight, ground floor sash and their relationship to the pavement.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [318.193,-1191.744],
+        "view": [316.7762484376468,-1180.835617213786],
+        "heading": 187.4,
+        "pitch": 0.0846,
+        "vfov": 21.955,
+        "zoom": 3.9558483151956376,
+        "viewSize": [1280,854],
+        "eyeHeight": 1.62,
+        "eyeY": 8.139992484813437
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d2709b51d71e310a4e92108f6843b61b72f333c37dba531e86901ddff9bad58d",
+          "elevation": 6.519992484813437
+        },
+        {
+          "version": "after",
+          "sha256": "206d24b631dd4b4120e9128708f72349fe820ac03aa2cea1474ca6ac33809605",
+          "elevation": 6.519992484813438,
+          "absoluteEye": 8.139992484813437
+        }
+      ]
+    }
+  }
+}

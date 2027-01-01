@@ -1,0 +1,82 @@
+{
+  "id": "ref-f9458a0990ecf2ec",
+  "url": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=15",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "27e4c7771973a05782c690859fbed7144c7e9f98a4efbd6a09e94eb8183d06d6",
+  "width": 999,
+  "height": 748,
+  "views": {
+    "streets-av/ansteyhall": {
+      "name": "Anstey Hall across the lawn",
+      "targets": [
+        "w32861787"
+      ],
+      "cameraBlock": "B822",
+      "fit": "estimated",
+      "note": "October 2025 Trumpington draft conservation appraisal p. 15. Its caption says south. The central door, Ionic columns, nine-bay front and adjoining four bays match the north entrance described by Historic England and photographed in May 2025. Exact date unavailable. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-503.971,3410.524],
+        "view": [-506.81003458392746,3421.151317753378],
+        "heading": 194.957,
+        "pitch": 0.11249,
+        "rollDeg": -0.795,
+        "vfov": 36.572,
+        "zoom": 2.322085600036256,
+        "viewSize": [999,748],
+        "eyeHeight": 2.4342273287773146,
+        "eyeY": 13.45
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6d5d2eff4a36f8e7280809874518f7ed140a260173fd301da737fc18972d99c9",
+          "elevation": 11.015772671222685,
+          "absoluteEye": 13.45
+        },
+        {
+          "version": "after",
+          "sha256": "20328fbf90e82739103acba0e8cb5a40c270e2b9117e4023c07965680ff86740",
+          "elevation": 11.015772671222685,
+          "absoluteEye": 13.45
+        }
+      ]
+    },
+    "streets-av/ansteyhall-4x": {
+      "name": "Anstey Hall across the lawn · 4×",
+      "targets": [
+        "w32861787"
+      ],
+      "cameraBlock": "B822",
+      "status": "Zoom control",
+      "note": "October 2025 Trumpington draft conservation appraisal p. 15. Its caption says south. The central door, Ionic columns, nine-bay front and adjoining four bays match the north entrance described by Historic England and photographed in May 2025. Exact date unavailable. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-503.971,3410.524],
+        "view": [-507.6644034432002,3420.8854077714254],
+        "heading": 199.619,
+        "pitch": 0.14449,
+        "rollDeg": -0.795,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [999,748],
+        "eyeHeight": 2.4342273287773146,
+        "eyeY": 13.45
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0b4d3b07f9d1bc8fe279fedc8dff70c329d7953169ccfb89c0d16f76a7593e7e",
+          "elevation": 11.015772671222685,
+          "absoluteEye": 13.45
+        },
+        {
+          "version": "after",
+          "sha256": "1ddd782f71492f5e1593bdc2d090641c1f9772545ce3c4723a3b0c5f314f2c28",
+          "elevation": 11.015772671222685,
+          "absoluteEye": 13.45
+        }
+      ]
+    }
+  }
+}

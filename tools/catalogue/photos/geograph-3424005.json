@@ -1,0 +1,51 @@
+{
+  "id": "geograph-3424005",
+  "url": "https://www.geograph.org.uk/photo/3424005",
+  "photographer": "David P Howard",
+  "date": "2013-04-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0/",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "e3dda3624823d10f4986f94e78457fc03c1655f5300387ef00017dee5ff8b1c8",
+  "download": "https://s0.geograph.org.uk/geophotos/03/42/40/3424005_1cedb1c3.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-at/bridle-way": {
+      "name": "Bridle Way from Coton Road",
+      "targets": [
+        "w4159734"
+      ],
+      "context": [
+        "w4159701"
+      ],
+      "cameraBlock": "B800",
+      "fit": "estimated",
+      "note": "Looking southwest between the two street name plates. Fit the eye to their unequal distances and to the first bend of the lane. The older view documents the paired signs. A westward view in 2021 confirms the grassy opening and a light sign back. The April 2026 farm view still shows the soft verge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1951.8097,2489.4808],
+        "view": [-1960.477818289674,2496.253076228582],
+        "heading": 232,
+        "pitch": -0.086,
+        "vfov": 48.4,
+        "zoom": 1.7073799802330336,
+        "viewSize": [640,480],
+        "eyeHeight": 1.62,
+        "eyeY": 13.158811777836071
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "961780a5a3f75468e1bc489bc5ec9e6b98590b2c9039642a091307e9b2232835",
+          "elevation": 11.53881177783607
+        },
+        {
+          "version": "after",
+          "sha256": "154d5afa5594f4cbe164ee229bc14286d02779af814f3a3c5c86dcd86bf803a1",
+          "elevation": 11.53881177783607,
+          "absoluteEye": 13.158811777836071
+        }
+      ]
+    }
+  }
+}

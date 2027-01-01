@@ -5955,7 +5955,7 @@
     "type": "Feature",
     "id": "B771",
     "properties": {
-      "photoViews": ["commons-13172415#heldout-100/r-s07-support-1","commons-153096240#heldout-100/r-s07","commons-164780932#highstreets/hu04","commons-164780932#highstreets/hu04-4x","commons-170873012#entrances/en-allan-4x","commons-170873012#entrances/en09","commons-183939236#courts/ct15","commons-183939236#courts/ct15-4x"],
+      "photoViews": ["commons-13172415#heldout-100/r-s07-support-1","commons-153096240#heldout-100/r-s07","commons-164780932#highstreets/hu04","commons-164780932#highstreets/hu04-4x","commons-170873012#entrances/en-allan-4x","commons-170873012#entrances/en09","commons-183939236#courts/ct15","commons-183939236#courts/ct15-4x","ref-2278574f7f419d6f#streets-au/cavendish-6"],
       "name": "Cavendish Avenue · Lady Jane Court",
       "category": "residential",
       "description": "The homes around Cavendish Avenue and Lady Jane Court are grouped separately from Morley Memorial Primary School.",
@@ -6276,7 +6276,7 @@
     "type": "Feature",
     "id": "B780",
     "properties": {
-      "photoViews": ["ref-2afc0f78bd955a1e#streets-aj/cavendish-villas","ref-2afc0f78bd955a1e#streets-aj/cavendish-villas-4x","ref-8babe3b859d70f86#streets-an/cavendish-mole","ref-8babe3b859d70f86#streets-an/cavendish-mole-4x"],
+      "photoViews": ["ref-13af3978e7a3d375#streets-au/cavendish-4","ref-2278574f7f419d6f#streets-au/cavendish-6","ref-2afc0f78bd955a1e#streets-aj/cavendish-villas","ref-2afc0f78bd955a1e#streets-aj/cavendish-villas-4x","ref-8babe3b859d70f86#streets-an/cavendish-mole","ref-8babe3b859d70f86#streets-an/cavendish-mole-4x","ref-ea4cd5735791b9b1#streets-aw-recovery/cavendish-2a"],
       "name": "Hills Avenue · Cavendish Avenue",
       "category": "residential",
       "buildings": {
@@ -6904,6 +6904,7 @@
     "type": "Feature",
     "id": "B785",
     "properties": {
+      "photoViews": ["ref-0535a651b05adc8e#streets-ay/furness-glass","ref-2a05f81980ac2158#streets-ay/keelson-court","ref-6906f0e2bee689ec#streets-ay/keelson-entrance"],
       "name": "Glebe Road · Hills Avenue",
       "category": "residential",
       "buildings": {

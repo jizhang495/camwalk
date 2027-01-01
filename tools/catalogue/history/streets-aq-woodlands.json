@@ -1,0 +1,20 @@
+{
+  "batch": "streets-aq-woodlands",
+  "note": "Fitted daylight views. Photo dates describe the reference scenes. See site records for later changes. Zoom and walking controls are not independent matches.",
+  "versions": {
+    "before": {
+      "status": "local",
+      "comparisonRevision": "473db8cd41a08dbfb951936ab87249cb87e01825",
+      "snapshotHead": "473db8cd41a08dbfb951936ab87249cb87e01825",
+      "note": "Local working copy. The linked comparison revision is a fallback and can produce different pixels. The scene includes the 13-district opening.",
+      "timestamp": "2026-12-31T18:25:10.747Z",
+      "round": "358c71f21a199d188233440e30bcbc3c81b6ecd293f4917c66dd460bd3a0c9b5"
+    },
+    "after": {
+      "status": "exact",
+      "revision": "d12db521a0b6639b2f205d7e6a893fd629c5894a",
+      "timestamp": "2027-01-01T01:37:12.662Z",
+      "round": "75d19721a0cbf50ef0e74f060f0f13455d02d421465afd6cc3327505fb052afb"
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "id": "geograph-5214534",
+  "url": "https://www.geograph.org.uk/photo/5214534",
+  "photographer": "JThomas",
+  "date": "2016-05-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "79fe7b2d496e93e22de4f6bf10f1f710740c6709fa8226dfc2ca73801362b99e",
+  "download": "https://s0.geograph.org.uk/geophotos/05/21/45/5214534_cb24469d.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-ay/east-bridle-tree": {
+      "name": "Coton Road · over the flowering hedge at Bridle Way",
+      "targets": [
+        "w179316469"
+      ],
+      "cameraBlock": "B800",
+      "fit": "estimated",
+      "note": "Fit from the near barn corner and the gabled farm store beyond. The pale upper wall of the house at Bridle Way is visible through spring blossom. This is a partial check on roof height and trim. The right-hand barn and the photographs from 2021 and 2026 are better evidence for the farm gate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1938.46575,2491.67189],
+        "view": [-1949.3804349086254,2490.3045373222226],
+        "heading": 277.14061,
+        "pitch": -0.06315,
+        "rollDeg": 0.31407,
+        "vfov": 74.20421,
+        "zoom": 1.014510671945561,
+        "viewSize": [640,480],
+        "eyeHeight": 1.6396434083289027,
+        "eyeY": 13.35251
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f4b50173e5df67d2dba89baab33f3325ffd7fec79b02b79966757d32c4ef003d",
+          "elevation": 11.712866591671098,
+          "absoluteEye": 13.35251
+        },
+        {
+          "version": "after",
+          "sha256": "814f2b3177f41342fe14de2297b50c5218cf09304069c0cd6bf9738eb9f40cfd",
+          "elevation": 11.712866591671098,
+          "absoluteEye": 13.35251
+        }
+      ]
+    },
+    "streets-ay/east-bridle-tree-4x": {
+      "name": "Coton Road · eastern roof at Bridle Way · 4×",
+      "targets": [
+        "w179316469"
+      ],
+      "cameraBlock": "B800",
+      "status": "Zoom control",
+      "note": "Fit from the near barn corner and the gabled farm store beyond. The pale upper wall of the house at Bridle Way is visible through spring blossom. This is a partial check on roof height and trim. The right-hand barn and the photographs from 2021 and 2026 are better evidence for the farm gate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1938.46575,2491.67189],
+        "view": [-1949.4652120857943,2491.780673377296],
+        "heading": 269.43337,
+        "pitch": 0.08242,
+        "rollDeg": 0.31407,
+        "vfov": 21.41505,
+        "zoom": 4.058041908138813,
+        "viewSize": [640,480],
+        "eyeHeight": 1.6396434083289027,
+        "eyeY": 13.35251
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7d4f9d0733f75168296942cc37c52b83cd5ecf6cc83f3dd7820cb6cb2c712c63",
+          "elevation": 11.712866591671098,
+          "absoluteEye": 13.35251
+        },
+        {
+          "version": "after",
+          "sha256": "98950dac2701fc49394e237fb6d7d246e60569041c706a862649acf2e18271e9",
+          "elevation": 11.712866591671098,
+          "absoluteEye": 13.35251
+        }
+      ]
+    }
+  }
+}

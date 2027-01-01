@@ -1,0 +1,51 @@
+{
+  "id": "ref-4f8f76f4572ba0bd",
+  "url": "https://www.rightmove.co.uk/house-prices/cb4-2de.html",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/0ceba06b8/171230621/0ceba06b83c582c7b0a8c3d11096b1fd.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4f8f76f4572ba0bd037f7d079ecf1179afd8495fc97eba6972802a223dd293b7",
+  "width": 1024,
+  "height": 669,
+  "views": {
+    "streets-aw-recovery/carlton34drive": {
+      "name": "Carlton Way, No. 34, garage and pale apron",
+      "targets": [
+        "w137012806"
+      ],
+      "context": [
+        "w137012796"
+      ],
+      "cameraBlock": "B245",
+      "fit": "estimated",
+      "note": "Looking across the drive. The green garage door, white entrance, projecting brick corners and broad apron locate the view within the last pair. Public sales archive. Photograph date unknown. Viewpoint and lens estimated. Link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [176.545,-2094.79],
+        "view": [187.31928423609608,-2092.573065359599],
+        "heading": 101.627,
+        "pitch": 0.1244,
+        "rollDeg": 0,
+        "vfov": 59.3679,
+        "zoom": 1.3461434730470374,
+        "viewSize": [1024,669],
+        "eyeHeight": 1.62,
+        "eyeY": 11.31318528443575
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d212de601dcb8919458907fb223263669c0a55b72a761db712762c2faff07474",
+          "elevation": 9.69318528443575
+        },
+        {
+          "version": "after",
+          "sha256": "173d764ab304a19697f92107306e76277e18763399b88920a32dd41feb950ecf",
+          "elevation": 9.69318528443575,
+          "absoluteEye": 11.31318528443575
+        }
+      ]
+    }
+  }
+}

@@ -23,5 +23,8 @@
   ],
   "issues": [
     "The control at 231 sees only the offset end wall. The narrower mapped terrace and its eastern roof are treated separately. The westmost bay is seen at an acute angle. Unseen openings and paint colours are inferred. Private access remains unchanged."
+  ],
+  "photoViews": [
+    "ref-5ba89b1f8fa1eaf9#streets-ay/chesterton231"
   ]
 }

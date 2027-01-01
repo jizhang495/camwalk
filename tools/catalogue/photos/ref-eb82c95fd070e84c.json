@@ -1,0 +1,46 @@
+{
+  "id": "ref-eb82c95fd070e84c",
+  "url": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=25",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c1f30e3c5554a7e51fbf16a2a48c61b34854299e14e95a69210b927adb64ad53",
+  "width": 572,
+  "height": 875,
+  "views": {
+    "streets-ba/schoolsouth": {
+      "name": "The School House from the garden path",
+      "targets": [
+        "w150907261"
+      ],
+      "cameraBlock": "B808-U4",
+      "fit": "estimated",
+      "note": "The council's October 2025 draft appraisal, p. 25. The south bay on No. 21 has four cusped lights, diagonal braces and a small hipped roof above the flint boundary. No date or photographer is credited. Estimated camera. Private reference only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-508.877,3336.963],
+        "view": [-503.92214584136525,3327.1421334258807],
+        "heading": 26.772,
+        "pitch": 0.07643,
+        "rollDeg": 0.098,
+        "vfov": 68.561,
+        "zoom": 1.1256820737219826,
+        "viewSize": [572,875],
+        "eyeHeight": 1.535865608077696,
+        "eyeY": 12.171
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2d0d890219007f559bf89093ea72d1722a505f6c0f30f810e02243997d3049b4",
+          "elevation": 10.635134391922303,
+          "absoluteEye": 12.171
+        },
+        {
+          "version": "after",
+          "sha256": "311b1725deed8deafba4cd6c0c4a0a3adc8c302094583f88dfd767505bd90d79",
+          "elevation": 10.635134391922303,
+          "absoluteEye": 12.171
+        }
+      ]
+    }
+  }
+}

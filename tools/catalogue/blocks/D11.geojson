@@ -160,7 +160,7 @@
     "type": "Feature",
     "id": "B013",
     "properties": {
-      "photoViews": ["geograph-5377176#streets-ad-details/orchardtravelodge-west","geograph-6659019#streets-ad-details/orchardtravelodge","geograph-6659019#streets-ad-details/orchardtravelodge-4x","ref-06fb2c26c8b6d36e#streets-y/opmuga","ref-1f61bcc9068ea644#streets-u/opastro","ref-44545e33ba26165a#streets-ab/opplay","ref-a5452aa323ac0391#streets-y/opskate","ref-bad21e8d2606693c#streets-ae/opschool","ref-c947c6f6724a5ea6#streets-u/opadel","ref-e008a6b647e69147#streets-ae/opbank","ref-f34345db48e0be17#streets-ag/mlcorner"],
+      "photoViews": ["geograph-5377176#streets-ad-details/orchardtravelodge-west","geograph-6515631#streets-az/orchardgreen","geograph-6659019#streets-ad-details/orchardtravelodge","geograph-6659019#streets-ad-details/orchardtravelodge-4x","ref-06fb2c26c8b6d36e#streets-y/opmuga","ref-1f61bcc9068ea644#streets-u/opastro","ref-330b8b523c9ee047#streets-ax/unwin23","ref-44545e33ba26165a#streets-ab/opplay","ref-848ed1ac20198f1f#streets-ay/orchardhouse27","ref-8531d89a78450210#streets-ay/orchardhouse8","ref-88fd5c5d71065b10#streets-ba/chief51b","ref-9ec4d9a3820a6a7d#streets-aw/chief45","ref-a5452aa323ac0391#streets-y/opskate","ref-b9cd18ba343a3a4b#streets-az/chief87","ref-bad21e8d2606693c#streets-ae/opschool","ref-beee944b31abd780#streets-ay/orchardhouse17","ref-c947c6f6724a5ea6#streets-u/opadel","ref-d5fe503f3ef2ee9d#streets-ax/unwin28","ref-e008a6b647e69147#streets-ae/opbank","ref-ea015076b0090d4b#streets-az/orchardhouse14","ref-f34345db48e0be17#streets-ag/mlcorner","ref-f98ef29cf8c899aa#streets-az/orchardhouse25"],
       "name": "Cranesbill Close · Ring Fort Road",
       "category": "residential",
       "description": "The homes around Cranesbill Close and Ring Fort Road are grouped separately from Orchard Park Community Primary School.",
@@ -369,6 +369,7 @@
     "type": "Feature",
     "id": "B014",
     "properties": {
+      "photoViews": ["geograph-7579630#streets-as/central42","ref-07c4301534701533#streets-ay/chief89","ref-125579dfb7548a34#streets-av/vales4","ref-2864180747a3bb38#streets-aw/stan24","ref-7df17c7fd663aa40#streets-ar/rose7","ref-88fd5c5d71065b10#streets-ba/chief51b","ref-9ec4d9a3820a6a7d#streets-aw/chief45","ref-b9cd18ba343a3a4b#streets-az/chief87"],
       "name": "Central Avenue & Stanley Avenue",
       "category": "residential",
       "description": "Terraced rows are common around Central Avenue. Median house footprints range from 48 to 67 m² across the original blocks.",
@@ -776,6 +777,7 @@
     "type": "Feature",
     "id": "B018",
     "properties": {
+      "photoViews": ["geograph-6515631#streets-az/orchardgreen","ref-09441493140e7706#streets-ax/unwin2","ref-2040d14d74296785#streets-ax/unwin18","ref-2db9ef59bf91de3c#streets-ax/unwin4","ref-330b8b523c9ee047#streets-ax/unwin23","ref-438970f720b0b240#streets-ax/unwin10","ref-77335499d16ce17f#streets-au/circus10","ref-848ed1ac20198f1f#streets-ay/orchardhouse27","ref-8531d89a78450210#streets-ay/orchardhouse8","ref-85ddaa42638172e2#streets-at/chief125","ref-8acbb57d4a87ff1d#streets-ax/unwin17","ref-8e7c41eed19ccfa8#streets-ax/unwin12","ref-d2bfd3b42dcf852b#streets-ax/unwin15","ref-df04a779fc8259a5#streets-ax/unwin9","ref-f403bf4c121306a0#streets-ax/unwin7","ref-f6f2e66fad3de642#streets-at/chief121","ref-f6f2e66fad3de642#streets-at/chief121-4x"],
       "name": "Chieftain Way",
       "category": "residential",
       "description": "Terraced rows are common around Chieftain Way. Median house footprints range from 45 to 49 m² across the original blocks.",
@@ -1186,6 +1188,7 @@
     "type": "Feature",
     "id": "B028",
     "properties": {
+      "photoViews": ["ref-09441493140e7706#streets-ax/unwin2","ref-2db9ef59bf91de3c#streets-ax/unwin4","ref-77335499d16ce17f#streets-au/circus10","ref-9e149a9f066d5cb8#streets-at/chiefcorner","ref-9e149a9f066d5cb8#streets-at/chiefcorner-4x","ref-aa7f711b013e913f#streets-au/chief103","ref-c67723dfbd275b63#streets-au/circus1"],
       "name": "Circus Drive · Rosehip Road",
       "category": "residential",
       "buildings": {
@@ -1847,7 +1850,7 @@
     "type": "Feature",
     "id": "B038",
     "properties": {
-      "photoViews": ["geograph-7578171#streets-y/orchardhall","geograph-7578171#streets-y/orchardhall-4x"],
+      "photoViews": ["geograph-7578171#streets-y/orchardhall","geograph-7578171#streets-y/orchardhall-4x","geograph-7579630#streets-as/central42","ref-2864180747a3bb38#streets-aw/stan24"],
       "name": "Sweetpea Way · Aster Way",
       "category": "residential",
       "buildings": {
@@ -6294,7 +6297,7 @@
     "type": "Feature",
     "id": "B184",
     "properties": {
-      "photoViews": ["ref-37ef112dee232d66#streets-ae/arbury-baptist","ref-37ef112dee232d66#streets-ae/arbury-baptist-4x","ref-74d31a3635970bfd#streets-aq/milton201-front","ref-74d31a3635970bfd#streets-aq/milton201-front-4x","ref-a92dbf52731c752e#streets-aq/arbury32","ref-a92dbf52731c752e#streets-aq/arbury32-4x","ref-b4f5591ea92d9831#streets-aq/milton201","ref-b4f5591ea92d9831#streets-aq/milton201-4x","ref-b8e834ae3f0884b2#streets-ad/hickorys-front","ref-c7bf63450a3abd8f#streets-ad/hickorys","ref-c7bf63450a3abd8f#streets-ad/hickorys-4x"],
+      "photoViews": ["ref-0d6581fbf1172268#streets-ax/birch15","ref-0d6581fbf1172268#streets-ax/birch15-4x","ref-37ef112dee232d66#streets-ae/arbury-baptist","ref-37ef112dee232d66#streets-ae/arbury-baptist-4x","ref-6140e254e50ff94e#streets-aw-recovery/marfield","ref-6140e254e50ff94e#streets-aw-recovery/marfield-4x","ref-6d40e832551648e1#streets-ar/arbury82-porch","ref-6d40e832551648e1#streets-ar/arbury82-porch-4x","ref-74d31a3635970bfd#streets-aq/milton201-front","ref-74d31a3635970bfd#streets-aq/milton201-front-4x","ref-8f9d114fd9ad951c#streets-aq-woodlands/woodlands","ref-8f9d114fd9ad951c#streets-aq-woodlands/woodlands-4x","ref-a92dbf52731c752e#streets-aq/arbury32","ref-a92dbf52731c752e#streets-aq/arbury32-4x","ref-b4f5591ea92d9831#streets-aq/milton201","ref-b4f5591ea92d9831#streets-aq/milton201-4x","ref-b8e834ae3f0884b2#streets-ad/hickorys-front","ref-c7bf63450a3abd8f#streets-ad/hickorys","ref-c7bf63450a3abd8f#streets-ad/hickorys-4x","ref-cd8235ce9092d75e#streets-ar/arbury82","ref-cd8235ce9092d75e#streets-ar/arbury82-4x","ref-f108a8d198c696b9#streets-ar/milton201-grey","ref-f108a8d198c696b9#streets-ar/milton201-grey-4x"],
       "name": "Woodhead Drive and Arbury Road",
       "category": "residential",
       "description": "Houses around Woodhead Drive, College Fields and Hawkins Road extend towards Arbury Road and its local services.",
@@ -7432,7 +7435,7 @@
     "type": "Feature",
     "id": "B246",
     "properties": {
-      "photoViews": ["geograph-4834532#streets-ai/arb-alnoor","geograph-4834532#streets-ai/arb-alnoor-4x"],
+      "photoViews": ["geograph-4834532#streets-ai/arb-alnoor","geograph-4834532#streets-ai/arb-alnoor-4x","ref-b7fcd9a62bf0650c#streets-aw/berrylands","ref-b7fcd9a62bf0650c#streets-aw/berrylands-4x"],
       "name": "Berrylands · Birch Close",
       "category": "residential",
       "buildings": {

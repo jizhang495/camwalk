@@ -1,0 +1,82 @@
+{
+  "id": "ref-cd8235ce9092d75e",
+  "url": "https://www.expedia.co.uk/Cambridge-Hotels-Arbury-Manor.h48518327.Hotel-Information",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7245f3322803a7705023f12cc33fb78889a5097a14a012f718af2629c0a1471a",
+  "width": 863,
+  "height": 575,
+  "views": {
+    "streets-ar/arbury82": {
+      "name": "82 Arbury Road, glazed entrance and drive",
+      "targets": [
+        "w162274054"
+      ],
+      "cameraBlock": "B218",
+      "fit": "estimated",
+      "note": "Check the bay and eaves against the second view from the porch. Image date and lens unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [933.768999013611,-2156.4108622319673],
+        "view": [942.6758265276065,-2162.865970568466],
+        "heading": 54.06776275853554,
+        "pitch": 0.07838844292073242,
+        "rollDeg": -0.2519249036928009,
+        "vfov": 55.15726445519155,
+        "zoom": 1.4690953200637427,
+        "viewSize": [863,575],
+        "eyeHeight": 1.856095309086097,
+        "eyeY": 9.930874663454993
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a04f9b616b7b235c460a1994df108363cb1f39eae693406bf2b0720208521c9e",
+          "elevation": 8.074779354368896,
+          "absoluteEye": 9.930874663454993
+        },
+        {
+          "version": "after",
+          "sha256": "d82f2ba70a7f00ff3a4ca1c7b7a41f56b5cd54ef9fea8fc1a428db2e53df589f",
+          "elevation": 8.074779354368896,
+          "absoluteEye": 9.930874663454993
+        }
+      ]
+    },
+    "streets-ar/arbury82-4x": {
+      "name": "82 Arbury Road, glazed entrance and drive · 4x",
+      "targets": [
+        "w162274054"
+      ],
+      "cameraBlock": "B218",
+      "status": "Zoom control",
+      "note": "Check the bay and eaves against the second view from the porch. Image date and lens unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [933.768999013611,-2156.4108622319673],
+        "view": [941.4368221828715,-2164.297844407993],
+        "heading": 44.192786084593024,
+        "pitch": 0.044252986767384324,
+        "rollDeg": -0.2519249036928009,
+        "vfov": 27.681072679827132,
+        "zoom": 3.1144820785351346,
+        "viewSize": [863,575],
+        "eyeHeight": 1.856095309086097,
+        "eyeY": 9.930874663454993
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "49ff9c3457cc875cd3fe76b46dd836fdfab1a0335399deac53b8c2975279ee9c",
+          "elevation": 8.074779354368896,
+          "absoluteEye": 9.930874663454993
+        },
+        {
+          "version": "after",
+          "sha256": "8b33de61cd66dfadc0e06129194cdc676196cc99d307f0dec8dcf440cb3879af",
+          "elevation": 8.074779354368896,
+          "absoluteEye": 9.930874663454993
+        }
+      ]
+    }
+  }
+}

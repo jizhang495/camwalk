@@ -1,0 +1,50 @@
+{
+  "id": "ref-aaa532459a4539f5",
+  "url": "https://lottie.org/care-home/england/1-16124582904/langdon-house/",
+  "aliases": [
+    "https://api.prd.lottie.org/images/2025_03_26_Athena_9686_906c9372fc.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "285ef8026a01e08e866eb6ce4e05fbbfe6a617f6283ee9b66989db04b39c4e0d",
+  "width": 1500,
+  "height": 1000,
+  "views": {
+    "streets-ay/langdon-court": {
+      "name": "Langdon House entrance from the court",
+      "targets": [
+        "w60544154"
+      ],
+      "context": [
+        "w4008119"
+      ],
+      "cameraBlock": "B288",
+      "fit": "estimated",
+      "note": "Link only. The asset name contains 26 March 2025. Match the current purple sign, the unbroken brown fascia and the white four-light entrance. The flowering cherry position is estimated. Capture date unconfirmed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1433.7739,-1635.2927],
+        "view": [1425.4538327321554,-1642.4882875825774],
+        "heading": 310.8548,
+        "pitch": 0.00403,
+        "vfov": 27.8297,
+        "zoom": 3.0971819333881836,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 4.738328311672807
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "10c385a05a1ffc320593870b47278736da098bf01bc3e7138b01601e7c71151d",
+          "elevation": 3.1183283116728067
+        },
+        {
+          "version": "after",
+          "sha256": "24b7a9ecad61b69d1f5e1cc23482d8c140682a3fb983903131bc9068c6f14f63",
+          "elevation": 3.1183283116728067,
+          "absoluteEye": 4.738328311672807
+        }
+      ]
+    }
+  }
+}

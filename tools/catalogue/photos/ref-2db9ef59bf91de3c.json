@@ -1,0 +1,56 @@
+{
+  "id": "ref-2db9ef59bf91de3c",
+  "url": "https://www.rightmove.co.uk/house-prices/details/0b30996d-2594-4a48-b083-9a5d730ddfc3",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/24ceb4d02/145678334/24ceb4d025497a396f13e930e9bbb092.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0c5e9b1c4600a936b7db1eca740fc8b15823fd18a520e1a84aac746bb94169cd",
+  "width": 1024,
+  "height": 742,
+  "views": {
+    "streets-ax/unwin4": {
+      "name": "Unwin Square, east balconies across the mouth of the square",
+      "targets": [
+        "w721265469",
+        "w721265467",
+        "w721265468",
+        "w721265470"
+      ],
+      "context": [
+        "w23255060",
+        "w1524866761"
+      ],
+      "cameraBlock": "B028",
+      "fit": "estimated",
+      "note": "The front and side views show a setback in the fourth floor. The canopy, hedge and main corner are visible. Compare the laterally displaced angle for No. 2. Photograph undated. Pose fitted to street corners, openings and the Environment Agency TL4060 roof sections. Local review only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [46.2,-3380.353],
+        "view": [54.18149646998822,-3387.9223932451396],
+        "heading": 46.518,
+        "pitch": 0.13163,
+        "rollDeg": 0,
+        "vfov": 36.583,
+        "zoom": 2.3213376062867326,
+        "viewSize": [1024,742],
+        "eyeHeight": 1.55548582607374,
+        "eyeY": 8.68
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7d89aa81a60558f6b119ebf0e8595767b1d8b4f750d1642bb7e10c5c89148181",
+          "elevation": 7.12451417392626,
+          "absoluteEye": 8.68
+        },
+        {
+          "version": "after",
+          "sha256": "5bc45b23ebf21bc305808a509c69ada5dee32cc39be6bd3cf02f3657e3896d06",
+          "elevation": 7.12451417392626,
+          "absoluteEye": 8.68
+        }
+      ]
+    }
+  }
+}

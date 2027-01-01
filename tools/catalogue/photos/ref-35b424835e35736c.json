@@ -1,0 +1,54 @@
+{
+  "id": "ref-35b424835e35736c",
+  "url": "https://www.rightmove.co.uk/house-prices/details/866ea73a-8e92-4fa9-b89f-ac5b615ddae4",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/b6fe074b6/164603351/b6fe074b6e2101e6de1efbca35dbbfac_max_296x197.jpeg",
+    "https://www.rightmove.co.uk/properties/164603351"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "98a666d46e64d9765b4d2965d042c8077ee4da34780c49557fa41aff2c78745d",
+  "width": 263,
+  "height": 197,
+  "views": {
+    "streets-ax/union-74": {
+      "name": "72–76 Union Lane, Chesterton",
+      "targets": [
+        "w135703656",
+        "w135703660",
+        "w135703672"
+      ],
+      "context": [
+        "w879060042",
+        "w3708566"
+      ],
+      "cameraBlock": "B288",
+      "fit": "estimated",
+      "note": "Link only. Leaders Sales listing reduced on 10 November 2025, capture date unknown. Match the narrow side passages, dark door and dipped brick wall. The temporary sales sign is not retained.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1281.7983,-1715.655],
+        "view": [1286.7009770969723,-1725.5020176847015],
+        "heading": 26.468,
+        "pitch": 0.10488,
+        "vfov": 64.3532,
+        "zoom": 1.2195989182550897,
+        "viewSize": [1052,788],
+        "eyeHeight": 1.62,
+        "eyeY": 5.0887481642525385
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ce009d776c075fa64a507d61aa922a38ba646cd85cb6b77dd30b9ea8be77dce9",
+          "elevation": 3.4687481642525384
+        },
+        {
+          "version": "after",
+          "sha256": "c363436e3138ca0dc7b940b99da5d4b5e10025a1460fa2c8adad0823222adc24",
+          "elevation": 3.4687481642525384,
+          "absoluteEye": 5.0887481642525385
+        }
+      ]
+    }
+  }
+}

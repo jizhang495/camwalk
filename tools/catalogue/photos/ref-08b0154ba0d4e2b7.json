@@ -1,0 +1,54 @@
+{
+  "id": "ref-08b0154ba0d4e2b7",
+  "url": "https://rah.co.uk/property/union-lane-cambridge/",
+  "aliases": [
+    "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/xfnrP-ePUKEGHkydjjNIuLF7Xu4/Photo/%5B3%5D/hhy5nTl5Ykmc-w0RLw6DCA.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1b47827f9f9c7cc665e41f0a7c0bb3da175dad79d0517241070bcb2d44c64a67",
+  "width": 1620,
+  "height": 1080,
+  "views": {
+    "streets-au/union-78": {
+      "name": "76–80 Union Lane, Chesterton",
+      "targets": [
+        "w879060042",
+        "w135703672",
+        "w879060041",
+        "w135703656",
+        "w879060040"
+      ],
+      "context": [
+        "w3708566"
+      ],
+      "cameraBlock": "B288",
+      "fit": "estimated",
+      "note": "Link only. Align Nos. 76, 78 and 80, with the side passage to No. 74 and a narrow slice of No. 82. The parapet steps down above the passage. Date unknown.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1272.817,-1722.7579],
+        "view": [1281.006683200008,-1730.101542766605],
+        "heading": 48.1176,
+        "pitch": 0.08998,
+        "vfov": 59.7787,
+        "zoom": 1.3349966986768649,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 5.103620951749385
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e3f467418dc5f993f39a2a3a2372adc0e8a64992c456face7185fb27ef0dd4e1",
+          "elevation": 3.4836209517493852
+        },
+        {
+          "version": "after",
+          "sha256": "e33fd83f952f8fdbd752d7f738f7cf96c1a49e8d6c10b708acff289198ce6bfa",
+          "elevation": 3.4836209517493852,
+          "absoluteEye": 5.103620951749385
+        }
+      ]
+    }
+  }
+}

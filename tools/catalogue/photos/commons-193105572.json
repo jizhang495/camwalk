@@ -95,6 +95,58 @@
           "absoluteEye": 13.243193938732134
         }
       ]
+    },
+    "streets-at/lacies-houses-4x": {
+      "name": "Coton Road beyond the cart shed · 4×",
+      "targets": [
+        "w179425620",
+        "w201593315",
+        "w179425611",
+        "w201593332"
+      ],
+      "context": [
+        "w4159701",
+        "w179316419",
+        "w179316480"
+      ],
+      "cameraBlock": "B800",
+      "status": "Zoom control",
+      "note": "Left edge of the late April view from Bridle Way. Check the gables behind the garden hedges. The first pair is partly obscured. Same eye as the calibrated Lacies Farm view.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          -1951.9,
+          2492.89
+        ],
+        "view": [
+          -1961.5085864364307,
+          2487.5350894784656
+        ],
+        "heading": 299.13113,
+        "pitch": 0.016141,
+        "vfov": 9.75125,
+        "zoom": 8.995447079811738,
+        "viewSize": [
+          1280,
+          853
+        ],
+        "eyeHeight": 1.620000000000001,
+        "eyeY": 13.243193938732134
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "df077fe3cf0270fd36536d867eae6849833f2246fe6eca73fe7ba16fca926a34",
+          "elevation": 11.623193938732133,
+          "absoluteEye": 13.243193938732134
+        },
+        {
+          "version": "after",
+          "sha256": "25d3400971f72a05826112bed876991caf414716e216733d2eeca61d33535b52",
+          "elevation": 11.623193938732133,
+          "absoluteEye": 13.243193938732134
+        }
+      ]
     }
   }
 }

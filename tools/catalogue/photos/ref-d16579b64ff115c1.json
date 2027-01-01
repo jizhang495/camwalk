@@ -1,0 +1,52 @@
+{
+  "id": "ref-d16579b64ff115c1",
+  "url": "https://media.rightmove.co.uk/dir/property-photo/c96b7af57/92511975/c96b7af57065abbf198f12c7099586e8_max_656x437.jpeg",
+  "aliases": [
+    "https://www.rightmove.co.uk/properties/92511975"
+  ],
+  "date": "2026-08-25",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9a2da055a0237ea793fb434122b07054a22328b8c91c89237bfeed53d4596c89",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-ay/peterhouse-return": {
+      "name": "Peterhouse Mews, terrace along the private gardens",
+      "targets": [
+        "w135756171"
+      ],
+      "context": [
+        "w4008102"
+      ],
+      "cameraBlock": "B291",
+      "fit": "estimated",
+      "note": "The recovered 4.14 m effective camera matches the stepped paired canopies, shared dormer, four casements and outlets. The exact centered flat and camera height are inferred from the August photograph. Private comparison only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1914.193568,-1703.326374],
+        "view": [1904.699742903813,-1697.7705405753002],
+        "heading": 239.66361800000004,
+        "pitch": 0.02439,
+        "vfov": 78.5,
+        "zoom": 0.9391613256153162,
+        "viewSize": [583,437],
+        "eyeHeight": 4.042350034619659,
+        "eyeY": 6.42
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9658beb8201170bb1c45834605d993eaa326f962930b4f7dca787d62885171bf",
+          "elevation": 2.3776499653803413,
+          "absoluteEye": 6.42
+        },
+        {
+          "version": "after",
+          "sha256": "1903de04e4da87b70e3ee430a257a3b19e1ba878a46bc5f6c50556aa7540692e",
+          "elevation": 2.3776499653803413,
+          "absoluteEye": 6.42
+        }
+      ]
+    }
+  }
+}

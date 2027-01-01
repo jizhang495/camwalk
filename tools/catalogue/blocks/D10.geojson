@@ -2888,7 +2888,7 @@
     "type": "Feature",
     "id": "B239",
     "properties": {
-      "photoViews": ["geograph-4946813#streets-ao/chesterton-george","geograph-4946813#streets-ao/chesterton-george-4x"],
+      "photoViews": ["geograph-4946813#streets-ao/chesterton-george","geograph-4946813#streets-ao/chesterton-george-4x","ref-b7fcd9a62bf0650c#streets-aw/berrylands","ref-b7fcd9a62bf0650c#streets-aw/berrylands-4x"],
       "name": "Pakenham Close Site",
       "category": "residential",
       "buildings": {
@@ -4592,6 +4592,7 @@
     "type": "Feature",
     "id": "B287",
     "properties": {
+      "photoViews": ["ref-0a3679fe5ae424f7#streets-au/union-83","ref-3d6f0066ef3ee35d#streets-aw/union-88","ref-5ffc50d2e3cd2559#streets-aw/union-58","ref-61621e29be686aba#streets-aw/union-92","ref-a7b6a33cea97ec88#streets-aw/union-77","ref-f111322357ae8b93#streets-ax/union-66"],
       "name": "Pearl Close · Union Lane",
       "category": "residential",
       "buildings": {
@@ -4624,7 +4625,7 @@
     "type": "Feature",
     "id": "B288",
     "properties": {
-      "photoViews": ["ref-061aed866f17c3a9#streets-ao/scotland-19","ref-0a12cff17c026bf4#streets-aq/scotland-9","ref-42d22c4bd65618e5#streets-am/scotland-51","ref-42d22c4bd65618e5#streets-am/scotland-51-4x","ref-5a5bb43b67605e9d#streets-an/wesley-court","ref-5a5bb43b67605e9d#streets-an/wesley-court-4x","ref-c68c4b3cd85f0c40#streets-an/scotland-11","ref-d2d842d90deed344#streets-aq/scotland-3","ref-d5b8d893d88102bf#streets-aq/scotland-5","ref-e97fb44160555b02#streets-aq/scotland-7","ref-eae0ebde96e07d3f#streets-ao/scotland-23"],
+      "photoViews": ["ref-061aed866f17c3a9#streets-ao/scotland-19","ref-08b0154ba0d4e2b7#streets-au/union-78","ref-0a12cff17c026bf4#streets-aq/scotland-9","ref-0a3679fe5ae424f7#streets-au/union-83","ref-1a3a08fbf7138916#streets-ar/union-14","ref-1d8193b3495de3dc#streets-aw/union-84","ref-35b424835e35736c#streets-ax/union-74","ref-3d6f0066ef3ee35d#streets-aw/union-88","ref-42d22c4bd65618e5#streets-am/scotland-51","ref-42d22c4bd65618e5#streets-am/scotland-51-4x","ref-5a5bb43b67605e9d#streets-an/wesley-court","ref-5a5bb43b67605e9d#streets-an/wesley-court-4x","ref-5ffc50d2e3cd2559#streets-aw/union-58","ref-61621e29be686aba#streets-aw/union-92","ref-68ab2718f318a305#streets-aw/union-52","ref-9ad3fe6b5092baab#streets-ar/union-12","ref-aaa532459a4539f5#streets-ay/langdon-court","ref-c68c4b3cd85f0c40#streets-an/scotland-11","ref-d2d842d90deed344#streets-aq/scotland-3","ref-d5b8d893d88102bf#streets-aq/scotland-5","ref-e97fb44160555b02#streets-aq/scotland-7","ref-eae0ebde96e07d3f#streets-ao/scotland-23","ref-ec75711d4e04b2a2#streets-ar/union-8","ref-f111322357ae8b93#streets-ax/union-66","ref-f88c21005ba81fd9#streets-ay/langdon-entry"],
       "name": "Union Lane · Scotland Road",
       "category": "residential",
       "buildings": {
@@ -4767,7 +4768,7 @@
     "type": "Feature",
     "id": "B291",
     "properties": {
-      "photoViews": ["geograph-5257393#streets-ak/swallow-high-street","geograph-5257393#streets-ak/swallow-high-street-4x","geograph-7201330#streets-aj/swallow-gardens","geograph-7201330#streets-aj/swallow-gardens-4x","ref-0a12cff17c026bf4#streets-aq/scotland-9","ref-173846a138a134e6#streets-al/scotland-36","ref-35887f72efdf4563#streets-am/chesterton-fry","ref-3b54ef33605bf63b#streets-al/scotland-24","ref-42d22c4bd65618e5#streets-am/scotland-51","ref-42d22c4bd65618e5#streets-am/scotland-51-4x","ref-522d042f730c793b#streets-ap/chestertonwmc","ref-522d042f730c793b#streets-ap/chestertonwmc-4x","ref-5a5bb43b67605e9d#streets-an/wesley-court","ref-5a5bb43b67605e9d#streets-an/wesley-court-4x","ref-5e7c222dc6b0fc61#streets-an/chesterton161","ref-736bfa107253e7fd#streets-ak/chesterton-bays","ref-736bfa107253e7fd#streets-ak/chesterton-bays-4x","ref-7b55bfd1fd80748d#streets-al/chesterton177","ref-a120b0e9bc69a588#streets-an/chesterton155","ref-ba922f13cac51612#streets-al/scotland-18","ref-bd134e525011bd8c#streets-al/chesterton-119","ref-d32b4a155c54634c#streets-ak/hill-house","ref-d32b4a155c54634c#streets-ak/hill-house-4x","ref-e97fb44160555b02#streets-aq/scotland-7","ref-f8db16397e83f52b#streets-al/scotland-28"],
+      "photoViews": ["geograph-5257393#streets-ak/swallow-high-street","geograph-5257393#streets-ak/swallow-high-street-4x","geograph-7201330#streets-aj/swallow-gardens","geograph-7201330#streets-aj/swallow-gardens-4x","ref-0061d563f9a0adf4#streets-ax/ferrypair","ref-02a600911408e56a#streets-aw/chesterton215","ref-0a12cff17c026bf4#streets-aq/scotland-9","ref-160871417f2c6533#streets-ay/chesterton213","ref-173846a138a134e6#streets-al/scotland-36","ref-1bcb6c84206fa5f6#streets-as/clubcourt","ref-1bcb6c84206fa5f6#streets-as/clubcourt-4x","ref-2a71064a2f3d874e#streets-ay/peterhouse-entry","ref-35887f72efdf4563#streets-am/chesterton-fry","ref-3b54ef33605bf63b#streets-al/scotland-24","ref-42d22c4bd65618e5#streets-am/scotland-51","ref-42d22c4bd65618e5#streets-am/scotland-51-4x","ref-522d042f730c793b#streets-ap/chestertonwmc","ref-522d042f730c793b#streets-ap/chestertonwmc-4x","ref-52cff3e9a6e21fe1#streets-ay/midhurst4","ref-5a5bb43b67605e9d#streets-an/wesley-court","ref-5a5bb43b67605e9d#streets-an/wesley-court-4x","ref-5ba89b1f8fa1eaf9#streets-ay/chesterton231","ref-5e7c222dc6b0fc61#streets-an/chesterton161","ref-6038e57c50b5957d#streets-aw/chesterton201","ref-6c2accd9ea2179ac#streets-aw/chesterton189","ref-736bfa107253e7fd#streets-ak/chesterton-bays","ref-736bfa107253e7fd#streets-ak/chesterton-bays-4x","ref-795d7b0868dc356a#streets-as/chesterton-123","ref-7b55bfd1fd80748d#streets-al/chesterton177","ref-91fa1f2a4b39035a#streets-ay/midhurst12","ref-9ff77f2f56516762#streets-ay/chesterton211","ref-a120b0e9bc69a588#streets-an/chesterton155","ref-ba922f13cac51612#streets-al/scotland-18","ref-bd134e525011bd8c#streets-al/chesterton-119","ref-c5b7e1090089d47c#streets-aw/chesterton205","ref-cd5cd44d80d273a2#streets-aw/chesterton197","ref-ce5b93c6e38b6520#streets-ar/chesterton117","ref-d16579b64ff115c1#streets-ay/peterhouse-return","ref-d32b4a155c54634c#streets-ak/hill-house","ref-d32b4a155c54634c#streets-ak/hill-house-4x","ref-d8bfe14bd8bc66ec#streets-ax/ferryhigh","ref-e2fedc26a4ff13d4#streets-ay/chesterton223","ref-e97fb44160555b02#streets-aq/scotland-7","ref-f6190c349c34cb66#streets-az/peterhouse-seven","ref-f8db16397e83f52b#streets-al/scotland-28"],
       "name": "High Street · Scotland Road",
       "category": "residential",
       "buildings": {
@@ -5018,7 +5019,7 @@
     "type": "Feature",
     "id": "B298",
     "properties": {
-      "photoViews": ["geograph-7658882#streets-ae/waterstreet","geograph-7658882#streets-ae/waterstreet-4x","geograph-7658883#streets-u/greendragon-water","geograph-7853272#streets-u/greendragon","geograph-7853272#streets-u/greendragon-4x","ref-fa61737994b7f00d#streets-ae/waterstreet-porch","ref-fa61737994b7f00d#streets-ae/waterstreet-porch-4x"],
+      "photoViews": ["geograph-7658882#streets-ae/waterstreet","geograph-7658882#streets-ae/waterstreet-4x","geograph-7658883#streets-u/greendragon-water","geograph-7853272#streets-u/greendragon","geograph-7853272#streets-u/greendragon-4x","ref-02a600911408e56a#streets-aw/chesterton215","ref-2a71064a2f3d874e#streets-ay/peterhouse-entry","ref-31e6c95a908f8ef4#streets-ay/ferrygable","ref-511f1a28bb525007#streets-ax/ferrylane","ref-511f1a28bb525007#streets-ax/ferrylane-4x","ref-9ff77f2f56516762#streets-ay/chesterton211","ref-e6cd506107eda5f0#streets-ay/ferrycottages","ref-fa61737994b7f00d#streets-ae/waterstreet-porch","ref-fa61737994b7f00d#streets-ae/waterstreet-porch-4x"],
       "name": "Water Street · High Street",
       "category": "residential",
       "buildings": {
@@ -5211,7 +5212,7 @@
     "type": "Feature",
     "id": "B314",
     "properties": {
-      "photoViews": ["geograph-7391804#streets-aj/graylingclose","geograph-7391804#streets-aj/graylingclose-4x","ref-564936a759163c5c#streets-al/churchcottages","ref-564936a759163c5c#streets-al/churchcottages-4x","ref-5e7c222dc6b0fc61#streets-an/chesterton161","ref-736bfa107253e7fd#streets-ak/chesterton-bays","ref-736bfa107253e7fd#streets-ak/chesterton-bays-4x","ref-adf8e2a98b7bcffa#streets-al/grayling-corner","ref-bfb0edddffad6cd9#streets-ao/chesterton110","ref-d32b4a155c54634c#streets-ak/hill-house","ref-d32b4a155c54634c#streets-ak/hill-house-4x","ref-f895ac6ad8bde050#streets-ak/camside"],
+      "photoViews": ["geograph-7391804#streets-aj/graylingclose","geograph-7391804#streets-aj/graylingclose-4x","ref-564936a759163c5c#streets-al/churchcottages","ref-564936a759163c5c#streets-al/churchcottages-4x","ref-5e7c222dc6b0fc61#streets-an/chesterton161","ref-736bfa107253e7fd#streets-ak/chesterton-bays","ref-736bfa107253e7fd#streets-ak/chesterton-bays-4x","ref-adf8e2a98b7bcffa#streets-al/grayling-corner","ref-bfb0edddffad6cd9#streets-ao/chesterton110","ref-ce5b93c6e38b6520#streets-ar/chesterton117","ref-d32b4a155c54634c#streets-ak/hill-house","ref-d32b4a155c54634c#streets-ak/hill-house-4x","ref-f895ac6ad8bde050#streets-ak/camside"],
       "name": "Church Street",
       "category": "residential",
       "description": "Terraced rows are common around Church Street. Median house footprints range from 42 to 55 m² across the original blocks.",
@@ -5593,7 +5594,7 @@
     "type": "Feature",
     "id": "B338",
     "properties": {
-      "photoViews": ["geograph-2800056#streets-aa/dragonboathouse","geograph-2800056#streets-aa/dragonboathouse-4x","geograph-5257393#streets-ak/swallow-high-street","geograph-5257393#streets-ak/swallow-high-street-4x","geograph-6071595#streets-aa/dragoncommon","geograph-6754243#streets-aa/dragonbridge","geograph-6754243#streets-aa/dragonbridge-4x","geograph-7391804#streets-aj/graylingclose","geograph-7391804#streets-aj/graylingclose-4x","geograph-7391804#streets-aj/graylingclosegarages-4x","geograph-7853272#streets-u/greendragon","geograph-7853272#streets-u/greendragon-4x","ref-522d042f730c793b#streets-ap/chestertonwmc","ref-522d042f730c793b#streets-ap/chestertonwmc-4x","ref-7b55bfd1fd80748d#streets-al/chesterton177","ref-e5d9774a21545561#streets-ao/camside-east","ref-f895ac6ad8bde050#streets-ak/camside"],
+      "photoViews": ["geograph-2800056#streets-aa/dragonboathouse","geograph-2800056#streets-aa/dragonboathouse-4x","geograph-5257393#streets-ak/swallow-high-street","geograph-5257393#streets-ak/swallow-high-street-4x","geograph-6071595#streets-aa/dragoncommon","geograph-6754243#streets-aa/dragonbridge","geograph-6754243#streets-aa/dragonbridge-4x","geograph-7391804#streets-aj/graylingclose","geograph-7391804#streets-aj/graylingclose-4x","geograph-7391804#streets-aj/graylingclosegarages-4x","geograph-7853272#streets-u/greendragon","geograph-7853272#streets-u/greendragon-4x","ref-0061d563f9a0adf4#streets-ax/ferrypair","ref-07b5c047151afca0#streets-at/courtshop","ref-1bcb6c84206fa5f6#streets-as/clubcourt","ref-1bcb6c84206fa5f6#streets-as/clubcourt-4x","ref-31e6c95a908f8ef4#streets-ay/ferrygable","ref-511f1a28bb525007#streets-ax/ferrylane","ref-511f1a28bb525007#streets-ax/ferrylane-4x","ref-522d042f730c793b#streets-ap/chestertonwmc","ref-522d042f730c793b#streets-ap/chestertonwmc-4x","ref-52e8d4c5aee65d49#streets-at/courtterrace","ref-6cd7aa6807eacbc9#streets-aw/court-rear","ref-6cd7aa6807eacbc9#streets-aw/court-rear-4x","ref-7b55bfd1fd80748d#streets-al/chesterton177","ref-d8bfe14bd8bc66ec#streets-ax/ferryhigh","ref-ddd44323bd3c004a#streets-at/antalya","ref-e5d9774a21545561#streets-ao/camside-east","ref-e6cd506107eda5f0#streets-ay/ferrycottages","ref-f895ac6ad8bde050#streets-ak/camside"],
       "name": "Lynfield Lane · Scholars Walk",
       "category": "residential",
       "buildings": {
@@ -5794,7 +5795,7 @@
     "type": "Feature",
     "id": "B349",
     "properties": {
-      "photoViews": ["ref-c9ad948288e7e5b1#streets-ap/fellows-house","ref-c9ad948288e7e5b1#streets-ap/fellows-house-4x"],
+      "photoViews": ["geograph-3104745#streets-au/cambridge-manor","geograph-3104745#streets-au/cambridge-manor-4x","ref-c9ad948288e7e5b1#streets-ap/fellows-house","ref-c9ad948288e7e5b1#streets-ap/fellows-house-4x"],
       "name": "Milton Road · Springfield Road",
       "category": "residential",
       "buildings": {

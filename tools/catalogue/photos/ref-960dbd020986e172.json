@@ -1,0 +1,52 @@
+{
+  "id": "ref-960dbd020986e172",
+  "url": "https://www.rightmove.co.uk/house-prices/cb4/alex-wood-road.html",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/b710f43f8/79210565/b710f43f8f9ef53fbc4491fffd2679e1.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "960dbd020986e17212c376ff866762168b5a192d14a146ca777d6f60672494d1",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-ba/alexwood153": {
+      "name": "Alex Wood Road, No. 153 by the step in the roofline",
+      "targets": [
+        "w1350943632"
+      ],
+      "context": [
+        "w136399576",
+        "w136399577"
+      ],
+      "cameraBlock": "B155",
+      "fit": "estimated",
+      "note": "The paired paneled entrance and white upper render, end corner and red timber neighbouring porch constrain the near-perpendicular view. The corner partly hides the next pair. Public sales archive. Photograph date unknown. Viewpoint and lens estimated. Link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [323.708,-2379.201],
+        "view": [320.3289041857913,-2368.7328716344136],
+        "heading": 197.89,
+        "pitch": 0.0886,
+        "rollDeg": 0,
+        "vfov": 30.9336,
+        "zoom": 2.77313061276603,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.62,
+        "eyeY": 9.66683201122284
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3e8592b132c379563b7091ca01a87cb7bc51703a04319493e47987b2e344f051",
+          "elevation": 8.04683201122284
+        },
+        {
+          "version": "after",
+          "sha256": "8ecaa91231a3ac77ed994ada4527a60faa73cba98c85bc7f973d7412a13f6f37",
+          "elevation": 8.04683201122284,
+          "absoluteEye": 9.66683201122284
+        }
+      ]
+    }
+  }
+}
