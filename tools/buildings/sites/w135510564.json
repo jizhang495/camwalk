@@ -1,0 +1,47 @@
+{
+  "frontages": [
+    {
+      "name": "St Faith’s School, Southfield",
+      "source": "https://www.stfaiths.co.uk/wp-content/uploads/2025/06/Activities-Booklet-2024-2025-Summer-Update.pdf#page=8",
+      "windows": "Sashes in the two projecting gables flank a dormer with three white lights. A small arched window sits over the red door. Both floors of the southern gable have canted bays."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St_Faith%27s_School_-_Southfield_-_geograph.org.uk_-_7725407.jpg",
+      "date": "2023-11-18",
+      "photographer": "Mr Ignavy",
+      "description": "CC BY-SA 2.0. Southfield through Gate 4 in November 2023. Pale brick, tall pointed gables, a cream stone surround and the red door identify the house."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St_Faith%27s_School_-_geograph.org.uk_-_7856818.jpg",
+      "date": "2023-07-28",
+      "photographer": "N Chadwick",
+      "description": "CC BY-SA 2.0. The red doorway, pale boarding, school sign and signal identify the same entrance as the November view despite the position tag further north."
+    },
+    {
+      "url": "https://commons.wikimedia.org/wiki/File:St_Faith%27s_School_-_geograph.org.uk_-_7856823.jpg",
+      "date": "2023-07-28",
+      "photographer": "N Chadwick",
+      "description": "CC BY-SA 2.0. Gate 2 carries the headmaster’s house sign on a grey timber screen. The label and school plan take precedence over the position tag."
+    },
+    {
+      "url": "https://www.stfaiths.co.uk/wp-content/uploads/2025/06/Activities-Booklet-2024-2025-Summer-Update.pdf#page=8",
+      "description": "The 2025 school plan identifies the four drives, placing Firwood at Gate 3 and Southfield at Gate 4."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "Environment Agency 1 m composite, TL4555. Last returns suggest eaves near 8 m and ridges near 11.3 m at Southfield, with a lower rear wing."
+    }
+  ],
+  "issues": [
+    "The former red brick model omitted the gables, canted bay, arched entrance and much of the approach. Window sizes, secondary elevations, planting and the continuation of the fence between entrances are estimates.",
+    "The iron leaves at Gates 2 to 4 are shown folded inside to keep the mapped drives w151769619, w151769621 and w151769618 clear. Firwood and its gate are only partly visible from the road. School interiors remain closed."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "materials": "customised",
+    "interior": "none",
+    "priority": "ordinary"
+  }
+}
