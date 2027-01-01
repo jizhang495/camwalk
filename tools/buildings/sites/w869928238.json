@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/5810d1c2-049a-4749-9e1f-f732c1abbde3",
+      "description": "2 Chadwick Court via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/404c7b12-a782-495f-bf20-ca9bdd9804aa",
+      "description": "4 Chadwick Court via Rightmove. Opposite view of the paired red elevations and gable. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928238",
+      "description": "Mapped footprint of w869928238. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 2 Chadwick Court. The long russet brick elevation behind the slender birch has three distinct upper openings. At the north end the white door and square light sit under a shallow box hood. The entrance paving and low shrubs separate the approach from the corner wall.",
+    "Both photographs confirm the change to a projecting gable next door. Estimate the planting from the closer view and the first-return canopy. Retain the wall on the north boundary and the open service drive."
+  ]
+}

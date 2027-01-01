@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/e6e88532-bdb0-4526-b83d-fd2710a99041",
+      "description": "haart Cambridge via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c69b2289-fec0-49ee-8315-fa4bc3191264",
+      "description": "10 Chambers Drive via Rightmove. View along the brick row towards the busway bend, showing red doors and mature hedges. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928236",
+      "description": "Mapped footprint of w869928236. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 8 Chambers Drive. The pale rendered corner changes direction twice at the junction with the stock terrace. Two paired windows with brick spandrels, a hood on stays and square upper lights face the lawn. The return toward no. 10 appears behind the planting in the separate view along the footpath.",
+    "The gable junction, the back and the height of the foreground shrubs are estimates. Keep the paved walk continuous with the public path and stop access at the private entrance."
+  ]
+}

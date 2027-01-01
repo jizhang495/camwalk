@@ -1,0 +1,27 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/f891472e-9d2b-465b-a1b2-91cf80e0bff3",
+      "description": "Tucker Gardner via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/456bc6fd-f0cc-467c-9919-413d13b28d36",
+      "description": "7 Chambers Drive via Rightmove. Open bays, one closed garage, green door and blue neighbour. EXIF capture date.",
+      "date": "2021-05-06"
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928262",
+      "description": "Mapped footprint of w869928262. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 9 Chambers Drive. Three white ribbed doors sit below the upper windows on Chambers Drive. The small steel Juliet balcony belongs above the middle garage. The dark house door sits slightly left of the centre and the lamp marks the join with the flats.",
+    "The separate 2021 photograph of no. 7 includes the adjoining edge of no. 9. Retain all three doors closed here. The rear elevation and exact roof pitch are estimates."
+  ]
+}

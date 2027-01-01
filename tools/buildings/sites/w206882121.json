@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/cb413937-bb55-43cd-88ea-eac58ce27c9e",
+      "description": "4 Chambers Drive via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/725a708a-7d15-4428-85c4-e5f52167b180",
+      "description": "47 Graham Road via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/206882121",
+      "description": "Mapped footprint of w206882121. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 3 Chambers Drive. At roughly 10.5 by 8.7 m, the second of the two broad houses faces the bend behind the garage line. The survey shows a high roof crest around 9.6 m and a lower eave at the court.",
+    "Colours, windows and dormer layout are inferred from the nearby service-court houses and 47 Graham Road. No complete view of this elevation. Keep the dwelling closed."
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/62daacfa-83fb-4a53-8757-66d8e28f6679",
+      "description": "17 Chambers Drive via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/17b8db74-28f4-4a29-8e2b-df5d5429e175",
+      "description": "19 Chambers Drive via Rightmove. Autumn view of the corner, brick end, hedge and path. Sold in August 2026, photograph undated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/f891472e-9d2b-465b-a1b2-91cf80e0bff3",
+      "description": "Tucker Gardner via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928261",
+      "description": "Mapped footprint of w869928261. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/206413823",
+      "description": "Footpath turning past the corner and service drive."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 11–21 Chambers Drive. On the path from Topper Street the two blue faces of the corner rise through the eaves, with three pairs of French windows behind cross-braced black steel guards. The second projection marks the entrance. A pale hedge turns along the red footway.",
+    "The autumn view confirms the mature planting. The hip and courtyard openings are estimates from the L-shaped plan and crest. Keep the walk to the communal door open and the residential stairs closed."
+  ]
+}

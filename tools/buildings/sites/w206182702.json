@@ -1,0 +1,26 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/cb413937-bb55-43cd-88ea-eac58ce27c9e",
+      "description": "4 Chambers Drive via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/206182702",
+      "description": "Mapped footprint of w206182702. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/8066465",
+      "description": "Service turn beyond the dormer pair."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. Garage at the east end of Chambers Drive. A low six-metre service building turns across the eastern end of the mapped access. The measured roof profile rises to about 4.3 m.",
+    "No. 4 gives context for a low service range beyond the end house. The exact opening arrangement and gable orientation are estimates. Both bays remain closed."
+  ]
+}

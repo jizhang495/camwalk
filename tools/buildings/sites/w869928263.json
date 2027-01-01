@@ -1,0 +1,31 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/456bc6fd-f0cc-467c-9919-413d13b28d36",
+      "description": "7 Chambers Drive via Rightmove. Open bays, one closed garage, green door and blue neighbour. EXIF capture date.",
+      "date": "2021-05-06"
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/f891472e-9d2b-465b-a1b2-91cf80e0bff3",
+      "description": "Tucker Gardner via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928263",
+      "description": "Mapped footprint of w869928263. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/8066466",
+      "description": "Chambers Drive service approach to both open bays."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 7 Chambers Drive. The May 2021 photograph shows two open parking recesses on opposite sides of the closed garage and green entrance. A shallow white hood, upper iron guard and four-light central window distinguish the house from the otherwise similar neighbour.",
+    "Keep the two bays walkable up to the block walls. The soffit height of about 2.3 m and depth of about 5.3 m are estimates from the returns. The central garage and private entrance stay closed."
+  ]
+}

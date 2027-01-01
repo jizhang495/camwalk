@@ -1,0 +1,34 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/34da56f1-351c-46af-abc4-b08ddf46318d",
+      "description": "13 Graham Road, Cambridge via Rightmove. Photograph undated."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c69b2289-fec0-49ee-8315-fa4bc3191264",
+      "description": "10 Chambers Drive via Rightmove. View along the brick row towards the busway bend, showing red doors and mature hedges. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928226",
+      "description": "Mapped footprint of w869928226. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/206882130",
+      "description": "Footway along the guided busway. Its centreline is about a metre from the row."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928194",
+      "description": "Side footway close to the eastern corner."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 5 Chadwick Court. The narrower row ends beside the footway return. Its 6.5 m depth and surveyed roof continue the form at no. 7.",
+    "The households on Graham Road and Chambers Drive supply the nearest photographed finishes. Estimated openings only. No solid planting on the exposed corner."
+  ]
+}

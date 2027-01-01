@@ -1,0 +1,23 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/456bc6fd-f0cc-467c-9919-413d13b28d36",
+      "description": "7 Chambers Drive via Rightmove. Open bays, one closed garage, green door and blue neighbour. EXIF capture date.",
+      "date": "2021-05-06"
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/206182696",
+      "description": "Mapped footprint of w206182696. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 5 Chambers Drive. On the left of the 2021 photograph of no. 7 the taller neighbour has a blue lower wall, pale surround to a brick panel and a yellow gable. The survey gives a ridge near 9.5 m above grade.",
+    "The remaining bays and entrance are estimates. The low link between the two houses closes the side gap. Keep the private rooms shut."
+  ]
+}

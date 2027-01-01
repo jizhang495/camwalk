@@ -1,0 +1,31 @@
+{
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/48b3ff03-ff0e-42bf-8115-8b22f7c92d21",
+      "description": "14 Chambers Drive via Rightmove. Archival cover picture. White casements, pale spandrels and red doors. Photograph undated."
+    },
+    {
+      "url": "https://www.krispyhouse.com/adverts/room-in-shared-accommodation-room-2-chambers-drive-cambridge-aHAwajttoWLnwGFY",
+      "date": "2015-01-22",
+      "description": "Chambers Drive, exterior via Krispyhouse. Capture date from EXIF. The widths and paired openings fit nos. 10–14. Later growth hides the sapling guards."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/c69b2289-fec0-49ee-8315-fa4bc3191264",
+      "description": "10 Chambers Drive via Rightmove. View along the brick row towards the busway bend, showing red doors and mature hedges. Photograph undated."
+    },
+    {
+      "url": "https://www.openstreetmap.org/way/869928235",
+      "description": "Mapped footprint of w869928235. Height estimates use Environment Agency one-metre LiDAR composite tile TL4560."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "D11 B017. 14 Chambers Drive. The right-hand end of the stock trio has a pale panel between the two larger front casements and an entrance at the outer end. The 2015 streetside photograph shows a dark door here and the house viewed from no. 10 is partly hidden by vegetation.",
+    "The undated thumbnail shows a red door in the group. Use the dated street photograph for the outer door and retain the narrow path. The gable junction and private rear are inferred."
+  ]
+}
