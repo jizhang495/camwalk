@@ -22,6 +22,7 @@ import {
   clubCourtShop,
   clubCourtTerrace,
 } from './places/plans/chestertonClubCourt'
+import { cromeWalls } from './places/plans/cromeDitch'
 import { groveWall } from './places/plans/driftwayGrove'
 import { ferryWalls } from './places/plans/ferryLane'
 import { groomWalls } from './places/plans/gentleGroom'
@@ -32,21 +33,29 @@ import { hardwickTerraceWalls } from './places/plans/hardwickTerrace'
 import { hardwickWestWalls } from './places/plans/hardwickWest'
 import { berwickPassage, dovePassage } from './places/plans/kestrelRise'
 import { lammasEndWall } from './places/plans/lammasEnd'
+import { croftersWall, lammasToiletsWall } from './places/plans/lammasPool'
 import { marmaladePassage } from './places/plans/marmaladeLane'
 import { mertonNorthWalls } from './places/plans/mertonNorth'
 import { daisyWalls } from './places/plans/mertonSouth'
 import { coopWalls } from './places/plans/newnhamCoop'
+import { orchardAsterPassages } from './places/plans/orchardAsterWay'
 import { chambersRecesses } from './places/plans/orchardChambers'
+import { orchardCornellPassage } from './places/plans/orchardCornell'
 import { grahamRecesses } from './places/plans/orchardEast'
 import { orchardPassage } from './places/plans/orchardGate'
+import { orchardStanleyPassages } from './places/plans/orchardStanley'
+import { orchardSweetpeaPassages } from './places/plans/orchardSweetpeaBridge'
 import { orchardRoom } from './places/plans/orchardTeaGarden'
 import { pearlPassage } from './places/plans/pearlClose'
+import { kinsmanPassage } from './places/plans/railwayGreen'
 import { rosehipPassage } from './places/plans/rosehipRoad'
+import { tabrumWalls } from './places/plans/tabrumClose'
 import { valesPassage } from './places/plans/valesPlace'
 import { waitroseWalls } from './places/plans/waitrose'
 import { bankCornerWalls, bankGableWalls } from './places/plans/waterStreetBank'
 import { redLionWalls } from './redLionPlan'
 import { rupertBrookeWalls } from './rupertBrookePlan'
+import { wolfsonHallWalls } from './wolfsonHallPlan'
 
 /** Lists of numbers are X and Z in metres, by turns. */
 type Walls = {
@@ -73,10 +82,12 @@ const southPorch = [
   3530.795, -1950.053, 3529.845, -1949.839, 3529.97, -1949.269,
 ]
 const walls: Record<string, Walls> = {
+  w620818160: kinsmanPassage,
   ...hardwickWalls,
   ...broadwayWalls,
   ...chambersRecesses,
   ...chedworthWallRings,
+  ...cromeWalls,
   ...ferryWalls,
   ...grantchesterBaysWalls,
   ...grantchesterWestWalls,
@@ -84,8 +95,16 @@ const walls: Record<string, Walls> = {
   ...grahamRecesses,
   ...groomWalls,
   ...hardwickWestWalls,
+  ...orchardAsterPassages,
+  ...orchardStanleyPassages,
+  ...orchardSweetpeaPassages,
+  ...tabrumWalls,
+  ...wolfsonHallWalls,
   w262729090: orchardPassage,
+  w870571523: orchardCornellPassage,
   w209774044: groveWall,
+  w210068662: croftersWall,
+  w210068676: lammasToiletsWall,
   w174759673: hardwickTerraceWalls,
   w174759668: mertonNorthWalls,
   w175664018: daisyWalls,

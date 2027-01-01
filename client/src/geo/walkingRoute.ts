@@ -985,6 +985,8 @@ const gardenWalks = new Set([
   'w206882126',
   // The 1.23 m alley between the houses on Graham Road.
   'w869928194',
+  // Footpath through the gap beside Harvest House, Fen Ditton.
+  'w607106571',
 ])
 function grid() {
   const graph = navigationGrid()

@@ -24,9 +24,13 @@ import { churchLanePairsGround } from './places/plans/churchLanePairs'
 import { bidwellsResidentialGround } from './places/plans/bidwellsResidential'
 import { ashGround } from './places/plans/girtonCourts'
 import { huntingdonCottagesGround } from './places/plans/huntingdonCottages'
+import { huntingdonStablesGround } from './places/plans/huntingdonStables'
 import { huntingdonYardGround } from './places/plans/huntingdonYard'
 import { oldHouseGround } from './places/plans/oldHouse'
+import { shellTrumpingtonGround } from './places/plans/shellTrumpington'
 import { sloaneCourtGround } from './places/plans/sloaneCourt'
+import { stoneCrossGround } from './places/plans/stoneCross'
+import { trumpingtonMewsGround } from './places/plans/trumpingtonMews'
 import { whitlocksGround } from './places/plans/whitlocks'
 import { cottageGround } from './places/plans/trumpingtonCottages'
 import { stairGround } from './goldingPlan'
@@ -52,6 +56,7 @@ import { laneOpen } from './quaysideLanePlan'
 import { raisedOpen } from './sidgwickRaisedPlan'
 import { gwydirOpen } from './gwydirPlan'
 import { courtFloor, courtId } from './victoriaPlan'
+import { passageId, passageFloor } from './wolfsonPassagePlan'
 import { youngCampusOpen } from './youngCampusPlan'
 
 // Plan of one block of flats on the Lichfield Road estate. Every outline has
@@ -321,6 +326,7 @@ for (const site of region.buildings)
   else if (chapelCourtOpen.has(site)) flats.set(site, chapelCourtOpen.get(site)!)
   else if (site.id in thirdCourtOpen) flats.set(site, thirdCourtOpen[site.id])
   else if (site.id in annsOpen) flats.set(site, annsOpen[site.id])
+  else if (site.id === passageId && site.points.length === 8) flats.set(site, passageFloor(site))
   else if (site.id === libraryId) flats.set(site, libraryOpen)
   else if (site.id in raisedOpen) flats.set(site, raisedOpen[site.id])
   else if (site.id === fisherId) flats.set(site, fisherGround)
@@ -361,9 +367,13 @@ for (const site of region.buildings)
   else if (churchLanePairsGround.has(site.id)) flats.set(site, churchLanePairsGround.get(site.id)!)
   else if (bidwellsResidentialGround.has(site.id)) flats.set(site, bidwellsResidentialGround.get(site.id)!)
   else if (huntingdonCottagesGround.has(site.id)) flats.set(site, huntingdonCottagesGround.get(site.id)!)
+  else if (huntingdonStablesGround.has(site.id)) flats.set(site, huntingdonStablesGround.get(site.id)!)
   else if (huntingdonYardGround.has(site.id)) flats.set(site, huntingdonYardGround.get(site.id)!)
   else if (oldHouseGround.has(site.id)) flats.set(site, oldHouseGround.get(site.id)!)
+  else if (shellTrumpingtonGround.has(site.id)) flats.set(site, shellTrumpingtonGround.get(site.id)!)
   else if (sloaneCourtGround.has(site.id)) flats.set(site, sloaneCourtGround.get(site.id)!)
+  else if (stoneCrossGround.has(site.id)) flats.set(site, stoneCrossGround.get(site.id)!)
+  else if (trumpingtonMewsGround.has(site.id)) flats.set(site, trumpingtonMewsGround.get(site.id)!)
   else if (whitlocksGround.has(site.id)) flats.set(site, whitlocksGround.get(site.id)!)
   else if (site.points.length === 4 && cottageGround.has(site.id)) flats.set(site, cottageGround.get(site.id)!)
   else if (drawnFloors.has(site)) flats.set(site, drawnFloors.get(site)!)
