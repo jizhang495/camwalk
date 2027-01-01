@@ -22,14 +22,16 @@ function position(face: typeof timber, s: number, d: number) {
   return { at: face.at(s, d), yaw: face.yaw(0) }
 }
 
+// Align both pairs on the pavement, leaving the recessed strip beneath
+// the timber jetty open all the way to the mouth of Jordan’s Yard.
 export const tables = [
-  position(timber, 6.964, 0.107),
-  position(timber, 8.483, 0.107),
+  position(timber, 6.964, 0.703),
+  position(timber, 8.483, 0.703),
   position(cream, 2.446, 0.703),
   position(cream, 4.159, 0.703),
 ]
-export const screens = [position(timber, 7.446, 0.738), position(cream, 3.329, 1.36)]
-export const boards = [position(timber, 3.911, 0.23), position(grey, 1.375, 0.77)]
+export const screens = [position(timber, 7.446, 1.36), position(cream, 3.329, 1.36)]
+export const boards = [position(timber, 3.911, 0.692), position(grey, 1.375, 0.77)]
 type Solid = NonNullable<PlacePlan['solids']>[number]
 export default {
   bounds: [49, -530, 59, -517],
