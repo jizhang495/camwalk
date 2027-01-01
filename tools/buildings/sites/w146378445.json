@@ -1,0 +1,51 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Detached house at the St Albans Road corner",
+      "address": "291 Arbury Road, Cambridge CB4 2JL",
+      "source": "https://acp.planninginspectorate.gov.uk/ViewDocument.aspx?fileid=61836061",
+      "windows": "The appeal inspector described a two-storey brick house with a pitched roof and its gable facing Arbury Road, a side garden on St Albans Road and a boundary fence. The April 2025 decision dismissed the proposal for a two-storey side addition."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://docs.planning.org.uk/20240619/179/SF7R0TDXK7Q00/aae45kw4qndgavkx.pdf#page=2",
+      "description": "Sections 2.2 and 3.1 of the 2024 planning statement locate the entrance and drive on Arbury Road and describe the garden around the corner."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5527971",
+      "photographer": "Malcolm Neal",
+      "date": "2017-09-05",
+      "description": "A narrow view of the gable, buff walls, pale bargeboards, brown tiled roof and hedge above the junction. It predates the cycle scheme."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5108055",
+      "photographer": "N Chadwick",
+      "date": "2016-04-09",
+      "description": "The St Albans Road view shows the tall timber boundary and mature tree on the corner side of the street."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s49174/Objection%20to%20TPO%2040_2019%20-%20291%20Arbury%20Road.pdf",
+      "description": "The council report records the large copper beech in the rear garden. Later crown work is mentioned in the 2024 planning statement."
+    },
+    {
+      "url": "https://planningtrack.co.uk/authorities/cambridge-city-council/applications/25-03969-hful",
+      "description": "The later application for a two-storey rear extension, single-storey side extension and three rooflights has a separate decision notice dated 22 December 2025."
+    },
+    {
+      "url": "https://planning-records.uk/cambridge/2025/",
+      "description": "The planning index lists the revised application 25/03969/HFUL as granted."
+    }
+  ],
+  "issues": [
+    "No construction photograph confirming the revised design was found. The model retains the existing mapped footprint and measured ridge. The rear conservatory is omitted.",
+    "Window divisions, door finish, drive opening, fence ends and current tree spread are estimates. The garden and building remain private. The neighbouring pairs have similar roof heights in the Environment Agency 1 m composite, but individual garden layouts and window patterns are uncertain."
+  ],
+  "lastVerified": "2027-01-01"
+}
