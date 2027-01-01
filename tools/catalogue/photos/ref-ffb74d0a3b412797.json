@@ -1,0 +1,54 @@
+{
+  "id": "ref-ffb74d0a3b412797",
+  "url": "https://www.rightmove.co.uk/house-prices/details/02e56fc9-9cbd-4498-8111-84c43300efce",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/0f6ec7b40/87601431/0f6ec7b404e1ac0ff2d0e54bebadaf7c.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "07b1e11d207b0861a70e68ed0608dcd5200f5666b74558fac0bb44670f624d07",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-be/ot60": {
+      "name": "Topper Street · coach house at the Graham Road turn",
+      "targets": [
+        "w869928212",
+        "w869928211",
+        "w869928213"
+      ],
+      "context": [
+        "w8066462",
+        "w206413823"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. Fit to the over-garage windows, green entrance, change of roof height and first dormer next door. The hedge screens most ground-floor openings. Source credit 60 Topper Street via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [596.96465,-3507.42257],
+        "view": [592.9406862150797,-3497.1850060584343],
+        "heading": 201.457741,
+        "pitch": 0.111399,
+        "vfov": 42.28892,
+        "zoom": 1.983989176873538,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.6650061775011409,
+        "eyeY": 8.762601
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "35589f635c08d32790239b32b9aa11abdb94c0e78bd912cc1020d77c373ba16d",
+          "elevation": 7.097594822498859,
+          "absoluteEye": 8.762601
+        },
+        {
+          "version": "after",
+          "sha256": "948d84300651d0d7b5af021af0a521fec067623cd93ccc4fb0ceb51d5b863504",
+          "elevation": 7.14529446016674,
+          "absoluteEye": 8.762601
+        }
+      ]
+    }
+  }
+}

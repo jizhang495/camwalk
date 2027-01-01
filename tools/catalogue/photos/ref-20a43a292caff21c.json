@@ -1,0 +1,54 @@
+{
+  "id": "ref-20a43a292caff21c",
+  "url": "https://www.rightmove.co.uk/house-prices/details/725a708a-7d15-4428-85c4-e5f52167b180",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/4165d48af/72386276/4165d48afc6cbeb5e72fa1e3ec8b40a1.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ea589552e83984c567913c307692662b2014aab3dde9bfd8c3ed25aa13db1eca",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-be/og47": {
+      "name": "Graham Road · slate gable at the service entrance",
+      "targets": [
+        "w869928207",
+        "w869928208",
+        "w206839957"
+      ],
+      "context": [
+        "w8066463",
+        "w8066464"
+      ],
+      "cameraBlock": "B012",
+      "fit": "estimated",
+      "note": "Link only. Fit to the gable corner, three lights across the centre, dormers and hedge. No. 49 appears only at the edge. The single-storey service range is partly hidden by the boundary wall. Source credit 47 Graham Road via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [626.457647,-3438.120263],
+        "view": [616.6806407352868,-3443.1611109941136],
+        "heading": 297.274815,
+        "pitch": 0.118023,
+        "vfov": 32.906666,
+        "zoom": 2.59822176469611,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.6650027446375208,
+        "eyeY": 8.395571
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2d77640509d91b9b945c92a53819623089138534db56a0e196954c7a9e986697",
+          "elevation": 6.7305682553624795,
+          "absoluteEye": 8.395571
+        },
+        {
+          "version": "after",
+          "sha256": "3cd4e214c7781da5156f06a3f54013e6993141d352c13140d11d46ff57f01eb9",
+          "elevation": 6.7305682553624795,
+          "absoluteEye": 8.395571
+        }
+      ]
+    }
+  }
+}

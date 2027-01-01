@@ -1,0 +1,81 @@
+{
+  "id": "ref-be604dad510b3dc8",
+  "url": "https://www.cambridge-colleges.co.uk/wp-content/uploads/2020/12/IMG_3839-1024x683.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7cbd1b4595689f793ca866d615d0df72e4957e43d2d8f4ae985bc87ef8941e2e",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bk/wbp-bredon-yard": {
+      "name": "Bredon House, Wolfson College, northern yard",
+      "targets": [
+        "w137260094"
+      ],
+      "cameraBlock": "B617-01",
+      "fit": "estimated",
+      "note": "Image linked by https://www.cambridge-colleges.co.uk/wolfson-college/ in the December 2020 upload directory. No date of exposure recorded. Approximate oblique view from the east of the yard. Use the tall stair light and the two gables to read the spacing. Source credit Cambridge Colleges, Wolfson College gallery.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1076.801,574.197],
+        "view": [-1086.2688300019904,579.7970174154559],
+        "heading": 239.3966,
+        "pitch": 0.08308,
+        "vfov": 48.2449,
+        "zoom": 1.713579316498952,
+        "viewSize": [1188,792],
+        "eyeHeight": 1.6199934497711652,
+        "eyeY": 7.258731
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "26af8bc9fb16e1ae275558d8e22b799e1094d3ed38eea1910b4299ced11b0c66",
+          "elevation": 5.638737550228835,
+          "absoluteEye": 7.258731
+        },
+        {
+          "version": "after",
+          "sha256": "3fbb939ca9df9407e531fa179b2f0e68ebfdb51479aac2f82737e6135b9f511b",
+          "elevation": 5.638737550228835,
+          "absoluteEye": 7.258731
+        }
+      ]
+    },
+    "streets-bk/wbp-bredon-yard-4x": {
+      "name": "Bredon House, Wolfson College, northern yard at 4×",
+      "targets": [
+        "w137260094"
+      ],
+      "role": "support",
+      "cameraBlock": "B617-01",
+      "status": "Zoom control",
+      "note": "Image linked by https://www.cambridge-colleges.co.uk/wolfson-college/ in the December 2020 upload directory. No date of exposure recorded. Approximate oblique view from the east of the yard. Use the tall stair light and the two gables to read the spacing. Same lens centre as the full view. Source credit Cambridge Colleges, Wolfson College gallery.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1076.801,574.197],
+        "view": [-1086.2688300019904,579.7970174154559],
+        "heading": 239.3966,
+        "pitch": 0.08308,
+        "vfov": 12.7751,
+        "zoom": 6.854319241768863,
+        "viewSize": [1188,792],
+        "eyeHeight": 1.6199934497711652,
+        "eyeY": 7.258731
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "87ffb339cd8cf4c2bd7be3e9129294b4db2ff2876b00fc7f031e84d3b262e908",
+          "elevation": 5.638737550228835,
+          "absoluteEye": 7.258731
+        },
+        {
+          "version": "after",
+          "sha256": "75e1d30e48a8508895717e6d737f0db5cb0c2b651f4113ff8fa48b4f0605db34",
+          "elevation": 5.638737550228835,
+          "absoluteEye": 7.258731
+        }
+      ]
+    }
+  }
+}

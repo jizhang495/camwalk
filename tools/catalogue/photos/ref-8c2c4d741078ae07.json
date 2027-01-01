@@ -1,0 +1,50 @@
+{
+  "id": "ref-8c2c4d741078ae07",
+  "url": "https://www.rightmove.co.uk/house-prices/details/7006687d-efe8-4dc1-b214-5480d6fdf282",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/3f858db02/161548352/3f858db022bc99d7501396961cf52643_max_656x437.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ae2015e233ce861117e16f67334d4ce696ab388f260dedf3a679dfaf89743ac4",
+  "width": 656,
+  "height": 437,
+  "views": {
+    "streets-bm-current/ger-11": {
+      "name": "Green End Road at No. 11",
+      "targets": [
+        "w131201727"
+      ],
+      "context": [
+        "w53019315"
+      ],
+      "cameraBlock": "B185",
+      "fit": "estimated",
+      "note": "The green and white door pair, two sash groups and end hip align this view of the Milton Road end of the terrace. Listed May to June 2025. The image has no reliable date. House widths are inferred from three views. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1987.336,-2497.9319],
+        "view": [1977.2627779598354,-2493.51260167],
+        "heading": 246.3121,
+        "pitch": 0.09488,
+        "vfov": 49.0802,
+        "zoom": 1.6806273617663106,
+        "viewSize": [1200,799],
+        "eyeHeight": 1.62,
+        "eyeY": 6.092499742162229
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f0acd77124383bcf5ecf4f63f6000044c53daf16b0762fb8205793c79703294d",
+          "elevation": 4.472499742162229
+        },
+        {
+          "version": "after",
+          "sha256": "abf5a56c710cf53a56d3a9740d6bc783813052c3201653a5b14c2cd5ce490c21",
+          "elevation": 4.472499742162229,
+          "absoluteEye": 6.092499742162229
+        }
+      ]
+    }
+  }
+}

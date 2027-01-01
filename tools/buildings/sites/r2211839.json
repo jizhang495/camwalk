@@ -37,5 +37,10 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-dfaf738e06749bb5#streets-bh/mrpswing",
+    "ref-dfaf738e06749bb5#streets-bh/mrpswing-4x",
+    "ref-e479743bbedd649b#streets-bh/mrpsgate"
+  ]
 }

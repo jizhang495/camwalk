@@ -1,0 +1,48 @@
+{
+  "id": "ref-4404d87764912944",
+  "url": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=112&viewrect=901,252,201,151",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ebfc7a12e35a37c75af3ef6480e961ff92813b98d52d1b8d874418aae8af9bd3",
+  "width": 588,
+  "height": 440,
+  "views": {
+    "streets-bm-current/pyf-return": {
+      "name": "Huntingdon Road farm, garage return",
+      "targets": [
+        "w155194977"
+      ],
+      "context": [
+        "w1035483125"
+      ],
+      "cameraBlock": "B227",
+      "fit": "estimated",
+      "note": "Reference only. The survey dates from 2024. The exact exposure date is unknown. The flat-roofed return is missing in the mapped ground outline. The 1 m EA composite resolves the roof beside w155194977. Its position, dimensions, twin shutter spacing and raised parapet are estimates. Source credit MD Ecology, Eddington Environmental Statement, September 2025, volume 3 part 3, PDF p.112, upper right photograph on sheet 22.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2713.5294,-2915.6839],
+        "view": [-2712.37089783872,-2904.745075897643],
+        "heading": 173.95449,
+        "pitch": 0.039638,
+        "vfov": 54.5242,
+        "zoom": 1.4890847771309081,
+        "viewSize": [1176,880],
+        "eyeHeight": 1.5111053033471098,
+        "eyeY": 12.092
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7f319f55148ab9822e00e6a03121fe2b6e43691fc4024b1fd1e05c855067019a",
+          "elevation": 10.58089469665289,
+          "absoluteEye": 12.092
+        },
+        {
+          "version": "after",
+          "sha256": "d16acabbb040ab2e0db4f6a037f05d204bb7a1b1d6ce2f0b6d52561476e5b74c",
+          "elevation": 10.58089469665289,
+          "absoluteEye": 12.092
+        }
+      ]
+    }
+  }
+}

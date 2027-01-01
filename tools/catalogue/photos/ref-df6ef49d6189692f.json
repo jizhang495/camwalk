@@ -1,0 +1,52 @@
+{
+  "id": "ref-df6ef49d6189692f",
+  "url": "https://media.onthemarket.com/properties/11402079/1389267944/image-0-1024x1024.jpg",
+  "aliases": [
+    "https://www.onthemarket.com/details/11402079/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "1c73cecbbacdaf39ffec609364314be79aab77dcf463335a2d6d583df18d57b7",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-be/paw5": {
+      "name": "Whitlocks canopy and private lobby from High Street",
+      "targets": [
+        "w150899274"
+      ],
+      "context": [
+        "w45132758"
+      ],
+      "cameraBlock": "B812",
+      "fit": "estimated",
+      "note": "Undated letting photograph. Wide-angle fit from entrance glazing, sills, dormers, canopy and low ramp walls. December 2025 agent photograph confirms the entrance, sign and mailboxes but no temporary scaffolding sign. Link only. Source credit Listing 11402079 via OnTheMarket.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-330.616,3317.457],
+        "view": [-341.61541877512917,3317.570077890568],
+        "heading": 269.411,
+        "pitch": 0.11097,
+        "rollDeg": 0.136,
+        "vfov": 88.55,
+        "zoom": 0.7869958751589499,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.7857489565014841,
+        "eyeY": 14.286
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "08ea8ff5ec2a339ed8267250d0687b8238b4565985671b52f4bcb529f9ac2e35",
+          "elevation": 12.500251043498515,
+          "absoluteEye": 14.286
+        },
+        {
+          "version": "after",
+          "sha256": "33a61ddb01dc4cb08acadae90feadedd11fc8f6bb4a0920499e506724a331224",
+          "elevation": 12.500251043498515,
+          "absoluteEye": 14.286
+        }
+      ]
+    }
+  }
+}

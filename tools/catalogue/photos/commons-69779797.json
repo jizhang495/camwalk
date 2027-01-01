@@ -1,0 +1,55 @@
+{
+  "id": "commons-69779797",
+  "url": "https://commons.wikimedia.org/wiki/File:Eliza_Baker_Court_Girton_College.jpg",
+  "page": 69779797,
+  "photographer": "Quintus Lollius Urbicus",
+  "date": "2018-06-07",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "282bbac46bab8ec5840836fc5d1bc0810125f5885d26278b297c59816c6dcf3d",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Eliza_Baker_Court_Girton_College.jpg",
+  "width": 3120,
+  "height": 4160,
+  "views": {
+    "streets-bd/girtonbaker": {
+      "name": "Girton College, Eliza Baker Court",
+      "targets": [
+        "w155223757",
+        "w155223718",
+        "w155223719"
+      ],
+      "context": [
+        "w155223730",
+        "w155223732"
+      ],
+      "cameraBlock": "B084",
+      "fit": "estimated",
+      "note": "Quintus Lollius Urbicus, 7 June 2018. Approximate station at the corner of the court. Match the tall hall window and its arcaded base to the tower in the distance. The courtyard planting and pool are secondary.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2244.716,-2742.567],
+        "view": [-2255.715909044562,-2742.522267334565],
+        "heading": 269.767,
+        "pitch": -0.033,
+        "vfov": 94.881,
+        "zoom": 0.7045929659030041,
+        "viewSize": [960,1280],
+        "eyeHeight": 1.62,
+        "eyeY": 20.11420372819901
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ce1f23d106a2f2a9b0df77d28902bc9e029b1067250424fd80af5eade35d4ffa",
+          "elevation": 18.494203728199007
+        },
+        {
+          "version": "after",
+          "sha256": "97a6bc4fdadfb7a59647085fb44da6e418b52e995014000f35bd96723877b715",
+          "elevation": 18.494203728199007,
+          "absoluteEye": 20.11420372819901
+        }
+      ]
+    }
+  }
+}

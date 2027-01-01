@@ -1,0 +1,52 @@
+{
+  "id": "ref-9a3d3374dd7375a4",
+  "url": "https://www.rightmove.co.uk/house-prices/details/27fe3234-4aac-4f7f-abf3-8fb345ac3a6b",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/887bf8113/137050130/887bf8113652549fc957a79811a8f118.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "af373bf52b73582f2b15617cc0d4b09846e0cecca17860bd47ff000d5d12951a",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-be/og41": {
+      "name": "Graham Road · three blue garage doors on the service court",
+      "targets": [
+        "w206839967"
+      ],
+      "context": [
+        "w23255071",
+        "w207099947"
+      ],
+      "cameraBlock": "B017",
+      "fit": "estimated",
+      "note": "Link only. Match to the narrow windows and blue garage doors opposite the service lane. The lamp, blue terrace and garage court help distinguish this rear elevation from the entrance on the pedestrian side. Source credit 41 Graham Road via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [571.848894,-3468.881126],
+        "view": [565.0914892650085,-3460.2014093429016],
+        "heading": 217.901766,
+        "pitch": 0.065333,
+        "vfov": 72.736784,
+        "zoom": 1.0419799846140085,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6650003275256768,
+        "eyeY": 8.602028
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f6bc110c921b7b8df56da95ef76855889950e2842dbb080a024a3f9f09f8a1ba",
+          "elevation": 6.937027672474324,
+          "absoluteEye": 8.602028
+        },
+        {
+          "version": "after",
+          "sha256": "31ac56bb256caf093b58839831d5bec6f25d94e6bb27874b2f3747ab574d8421",
+          "elevation": 6.937027672474324,
+          "absoluteEye": 8.602028
+        }
+      ]
+    }
+  }
+}

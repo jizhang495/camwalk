@@ -1,0 +1,97 @@
+{
+  "id": "commons-200104689",
+  "url": "https://commons.wikimedia.org/wiki/File:Abbey_Pool_-_geograph.org.uk_-_8390484.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/8390484"
+  ],
+  "page": 200104689,
+  "photographer": "Malcolm Neal",
+  "date": "2026-08-22",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "d0bbe60a17f91db1d5c2a20769cecf65803334be7a674a47476dd44146dfaad0",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/7/7d/Abbey_Pool_-_geograph.org.uk_-_8390484.jpg",
+  "width": 3000,
+  "height": 2000,
+  "views": {
+    "streets-bc/abbeypool-summer": {
+      "name": "Abbey Leisure Complex · Oblique approach from Pool Way",
+      "targets": [
+        "w3752659"
+      ],
+      "context": [
+        "w963958486",
+        "w3752157"
+      ],
+      "cameraBlock": "B452",
+      "fit": "estimated",
+      "note": "The August 2026 view shows the red brick wing, two-tier cycle shelter, exposed stair against a recessed glass bay, high white steelwork, main entrance and the island lamp. The camera fit uses the front corners and truss ends. Roof and paving heights remain approximate.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2566.9462,-542.1137],
+        "view": [2563.028198686589,-552.392282864778],
+        "heading": 339.1341,
+        "pitch": 0.020648,
+        "rollDeg": 0.7676,
+        "vfov": 53.7834,
+        "zoom": 1.5130273034831219,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 3.0877436037175436
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "842b0c5e02c42d158882abe55b8d9d2a86e2eaa8517a31ed25ebc2f1fa4e070d",
+          "elevation": 1.4677436037175435
+        },
+        {
+          "version": "after",
+          "sha256": "441e1a4e028004d9fb7e280e1cfc85080e7356e7e70af92aa613a79423f5cf0a",
+          "elevation": 1.4677436037175435,
+          "absoluteEye": 3.0877436037175436
+        }
+      ]
+    },
+    "streets-bc/abbeypool-summer-4x": {
+      "name": "Abbey Leisure Complex · Oblique approach from Pool Way · 4×",
+      "targets": [
+        "w3752659"
+      ],
+      "role": "support",
+      "context": [
+        "w963958486",
+        "w3752157"
+      ],
+      "cameraBlock": "B452",
+      "status": "Zoom control",
+      "note": "The glazed stair bay and the left wing from the drop-off lane.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2566.9462,-542.1137],
+        "view": [2560.550842415815,-551.0635268905276],
+        "heading": 324.4512,
+        "pitch": 0.071648,
+        "rollDeg": 0,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 3.0877436037175436
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a1e47e19eef4e29a90b8ef358cc389f2cccff54681651ae9be688432d440b0dd",
+          "elevation": 1.4677436037175435
+        },
+        {
+          "version": "after",
+          "sha256": "2ce278621f5dd1eff00b73377a29e1006181767691d74443f3071f89d762e714",
+          "elevation": 1.4677436037175435,
+          "absoluteEye": 3.0877436037175436
+        }
+      ]
+    }
+  }
+}

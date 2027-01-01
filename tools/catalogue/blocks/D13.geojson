@@ -651,7 +651,7 @@
     "type": "Feature",
     "id": "B084",
     "properties": {
-      "photoViews": ["commons-155223083#collegelanes/ix07","commons-155223083#collegelanes/ix07-4x","ref-479ddb2fc0ac4d59#streets-ag/girton-mcmorran","ref-bb9378655f4916d9#streets-ag/girton-duke","ref-bb9378655f4916d9#streets-ag/girton-duke-4x","ref-f4606f5f731b3405#streets-ag/girton-campbell","ref-f4606f5f731b3405#streets-ag/girton-campbell-4x"],
+      "photoViews": ["commons-153215908#streets-bc/girtontower","commons-155223083#collegelanes/ix07","commons-155223083#collegelanes/ix07-4x","commons-34746537#streets-bd/girtonspire","commons-69779797#streets-bd/girtonbaker","commons-70294774#streets-bc/girtonoriel","commons-70294774#streets-bc/girtonoriel-4x","ref-0024549f74229423#streets-bk/girtonnew","ref-0024549f74229423#streets-bk/girtonnew-4x","ref-241ea6ca0ef3f03c#streets-bg/girtonwood","ref-472925bf6f0ca965#streets-bl/girtonash","ref-472925bf6f0ca965#streets-bl/girtonash-4x","ref-479ddb2fc0ac4d59#streets-ag/girton-mcmorran","ref-7a8f507d1c733933#streets-bd/girtonchapel","ref-7bb3de04cce96d26#streets-bk/girtonwest","ref-86b48160e004be58#streets-bm-current/girtonashgarden-b","ref-8d20f100883a775d#streets-bg/girtonflat","ref-9be4c85886765460#streets-bd/girtonhall","ref-bb9378655f4916d9#streets-ag/girton-duke","ref-bb9378655f4916d9#streets-ag/girton-duke-4x","ref-c1ca18b059376117#streets-bd/girtonearly","ref-f4606f5f731b3405#streets-ag/girton-campbell","ref-f4606f5f731b3405#streets-ag/girton-campbell-4x"],
       "name": "Girton College",
       "category": "college",
       "description": "The main college buildings, library, chapel, Ash Court and the adjoining sports ground now form one development block. It also includes a few homes facing Girton Road.",
@@ -2147,7 +2147,7 @@
     "type": "Feature",
     "id": "B215",
     "properties": {
-      "photoViews": ["commons-157502033#photo-first/p015"],
+      "photoViews": ["commons-157502033#photo-first/p015","ref-2001ef5dafc68d33#streets-bh/pgr-road"],
       "name": "Yeoman Drive",
       "category": "residential",
       "description": "Terraced rows and flats are common around Yeoman Drive. Median house footprints range from 54 to 61 m² across the original blocks.",

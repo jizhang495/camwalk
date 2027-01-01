@@ -1,0 +1,85 @@
+{
+  "id": "ref-511b7b451c8439c4",
+  "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=8&search=Norton",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2e832d51ceeccff2c7bae13768feb6e7935d54065ad17e5eed2c32bd63b463a8",
+  "width": 354,
+  "height": 266,
+  "views": {
+    "streets-bc/wbp-norton": {
+      "name": "Norton House, from the garden",
+      "targets": [
+        "w117302487"
+      ],
+      "context": [
+        "w137260113"
+      ],
+      "cameraBlock": "B617-01",
+      "fit": "estimated",
+      "note": "November 2026 edition of the college guide, right-hand photograph in the second row on p. 8. No exposure date. The end gable of the longer range stands a little forward to the left of this west-facing garden elevation. The apex, white eaves and two levels of casements are visible. Planting hides the lower corners. The path bends towards the neighbouring Barton House. Source credit Wolfson College, Cambridge, Accommodation Guide 2026–27.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1062.639,643.509],
+        "view": [-1051.940917351609,646.0684975382283],
+        "heading": 103.455,
+        "pitch": 0.08604,
+        "vfov": 36,
+        "zoom": 2.36158963853312,
+        "viewSize": [1188,893],
+        "eyeHeight": 1.62,
+        "eyeY": 7.044408822834491
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8b6bcddfe4f68b4dd1b6d4ce125123373ad5cf9405e18358bab0a414770554a2",
+          "elevation": 5.424408822834491
+        },
+        {
+          "version": "after",
+          "sha256": "222df5c5e9021d974ca6134b0c45d7cdc4c6eca9041b4d1a65fc1031aa794f65",
+          "elevation": 5.424408822834491,
+          "absoluteEye": 7.044408822834491
+        }
+      ]
+    },
+    "streets-bc/wbp-norton-4x": {
+      "name": "Norton House, from the garden at 4×",
+      "targets": [
+        "w117302487"
+      ],
+      "role": "support",
+      "context": [
+        "w137260113"
+      ],
+      "cameraBlock": "B617-01",
+      "status": "Zoom control",
+      "note": "November 2026 edition of the college guide, right-hand photograph in the second row on p. 8. No exposure date. The end gable of the longer range stands a little forward to the left of this west-facing garden elevation. The apex, white eaves and two levels of casements are visible. Planting hides the lower corners. The path bends towards the neighbouring Barton House. Same camera position and direction as the full frame. Source credit Wolfson College, Cambridge, Accommodation Guide 2026–27.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1062.639,643.509],
+        "view": [-1051.940917351609,646.0684975382283],
+        "heading": 103.455,
+        "pitch": 0.08604,
+        "vfov": 9.2879,
+        "zoom": 9.44632934058257,
+        "viewSize": [1188,893],
+        "eyeHeight": 1.62,
+        "eyeY": 7.044408822834491
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "56f08fb7c329a730e49b7ba3b84a672e006f48915126960a64119fb92b5723ce",
+          "elevation": 5.424408822834491
+        },
+        {
+          "version": "after",
+          "sha256": "07649e81407e40e27f06fbb054c486df36210671117284b95b157918f52a6c7f",
+          "elevation": 5.424408822834491,
+          "absoluteEye": 7.044408822834491
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "id": "ref-1b319888c9d8a2c4",
+  "url": "https://woodvineblog.wordpress.com/locations/",
+  "aliases": [
+    "https://woodvineblog.wordpress.com/wp-content/uploads/2016/05/wp_20160514_004.jpg"
+  ],
+  "date": "2016-05-14",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "158df29d5960dc6760c3e0fb915a931629680a7a38a09399141e3430fc960734",
+  "width": 1456,
+  "height": 2592,
+  "views": {
+    "streets-bf/anu-willis": {
+      "name": "Sinclair Building from the Willis Road approach",
+      "targets": [
+        "w134557064"
+      ],
+      "cameraBlock": "B567",
+      "fit": "estimated",
+      "note": "The caller’s approach along the timber fence to the former mineral water works. Fit uses the return corner, two gable windows and the curved atrium. Date from the original photograph’s camera metadata. Courtyard planting and fence alignment may have changed. Source credit Mr Woodvine’s Old Computer Page · photographer unconfirmed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1119.619,153.505],
+        "view": [1112.1616425488226,145.41872645495027],
+        "heading": 317.317,
+        "pitch": 0.03282,
+        "rollDeg": 0.382,
+        "vfov": 62.384,
+        "zoom": 1.267406792629826,
+        "viewSize": [960,1709],
+        "eyeHeight": 1.7537845153212555,
+        "eyeY": 10.812
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "365b9babe880fdc15ce049d6a989683b8372bc8ade004986f1eac3aa32ed38cb",
+          "elevation": 9.058215484678744,
+          "absoluteEye": 10.812
+        },
+        {
+          "version": "after",
+          "sha256": "56a1046537213f1fa0f58c7f40fc4b15ff867dad241e0f18e139e0de8098b0e6",
+          "elevation": 9.058215484678744,
+          "absoluteEye": 10.812
+        }
+      ]
+    },
+    "streets-bf/anu-willis-4x": {
+      "name": "Sinclair Building from the Willis Road approach (4×)",
+      "targets": [
+        "w134557064"
+      ],
+      "role": "support",
+      "cameraBlock": "B567",
+      "status": "Zoom control",
+      "note": "The caller’s approach along the timber fence to the former mineral water works. Fit uses the return corner, two gable windows and the curved atrium. Date from the original photograph’s camera metadata. Courtyard planting and fence alignment may have changed. Detail crop from the same eye. Source credit Mr Woodvine’s Old Computer Page · photographer unconfirmed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1119.619,153.505],
+        "view": [1112.314950299309,145.2799858377121],
+        "heading": 318.394,
+        "pitch": 0.17033,
+        "rollDeg": 0.382,
+        "vfov": 17.214,
+        "zoom": 5.069524196949394,
+        "viewSize": [960,1709],
+        "eyeHeight": 1.7537845153212555,
+        "eyeY": 10.812
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fd09dbac2d74a02da1f6d04e70b9f22d9beaf9ab58ed9f42a9d7a4d8dc17bb2e",
+          "elevation": 9.058215484678744,
+          "absoluteEye": 10.812
+        },
+        {
+          "version": "after",
+          "sha256": "719ceaf427f2332119fcb3eeb49470e1af6860e77f36b55c5e210b4da5b23c52",
+          "elevation": 9.058215484678744,
+          "absoluteEye": 10.812
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "id": "geograph-5005671",
+  "url": "https://www.geograph.org.uk/photo/5005671",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Stulp_Field_Rd_-_geograph.org.uk_-_5005671.jpg"
+  ],
+  "photographer": "N Chadwick",
+  "date": "2016-03-12",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "484a95224d4bcd48e0b45e7422768f23a9b0d67ceb14ad393a389f8e8b7f85cf",
+  "download": "https://s0.geograph.org.uk/geophotos/05/00/56/5005671_eca24613.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-bg/ctnstulp": {
+      "name": "Stulpfield Road corner and the pale brick pair",
+      "targets": [
+        "w201593325",
+        "w201593318",
+        "w4159703",
+        "w201593310",
+        "w179425599"
+      ],
+      "context": [
+        "w4159701",
+        "w179316452"
+      ],
+      "cameraBlock": "B786",
+      "fit": "estimated",
+      "note": "A view from the Coton Road footway, registered from both sets of chimneys, the gables and four upper lights. Camera and property setbacks are estimated from the roof survey and the curved kerb.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1821.55,2529.516],
+        "view": [-1832.2824310037572,2531.9274155074545],
+        "heading": 257.3368,
+        "pitch": -0.045502,
+        "rollDeg": 0.5918,
+        "vfov": 24.5607,
+        "zoom": 3.5250872670255515,
+        "viewSize": [640,426],
+        "eyeHeight": 1.6762887634428907,
+        "eyeY": 13.605
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "75427d300b925e183ad9ffd6b98155b1f36d8db589525204ccbe7d899d9b50b7",
+          "elevation": 11.92871123655711,
+          "absoluteEye": 13.605
+        },
+        {
+          "version": "after",
+          "sha256": "1fc85ffff97ea1dbb8d4e523fb6bc07a216783d69615ddf2b25cfc6c47dd4632",
+          "elevation": 11.92871123655711,
+          "absoluteEye": 13.605
+        }
+      ]
+    },
+    "streets-bg/ctnstulp-4x": {
+      "name": "Stulpfield Road corner and the pale brick pair · 4×",
+      "targets": [
+        "w201593325",
+        "w201593318",
+        "w4159703",
+        "w201593310",
+        "w179425599"
+      ],
+      "role": "support",
+      "context": [
+        "w4159701",
+        "w179316452"
+      ],
+      "cameraBlock": "B786",
+      "status": "Zoom control",
+      "note": "Closer inspection from the same camera position. No additional photographic match.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1821.55,2529.516],
+        "view": [-1831.847188430355,2533.3848383824816],
+        "heading": 249.4079,
+        "pitch": 0.044376,
+        "rollDeg": 0.5918,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [640,426],
+        "eyeHeight": 1.6762887634428907,
+        "eyeY": 13.605
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bffc3dba4281fca9deb79fcb6a47f3fee4f123417e38d50f558d79a64908386b",
+          "elevation": 11.92871123655711,
+          "absoluteEye": 13.605
+        },
+        {
+          "version": "after",
+          "sha256": "83a235bbd82cc84b9f308cda7e1c214673e89e89b8d24342b4a7bccf8ef9b7f3",
+          "elevation": 11.92871123655711,
+          "absoluteEye": 13.605
+        }
+      ]
+    }
+  }
+}

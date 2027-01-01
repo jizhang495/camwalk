@@ -1,0 +1,53 @@
+{
+  "id": "ref-7bb3de04cce96d26",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/0006/P6041096.html",
+  "aliases": [
+    "https://www.cambridge2000.com/cambridge2000/images/0006/P6041096.jpg"
+  ],
+  "date": "2000-06-04",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ad5147576493676b779b9e84c29c59953c3db18a315592844b175dab7b1ff342",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-bk/girtonwest": {
+      "name": "Girton College, west range of Cloister Court",
+      "targets": [
+        "w155223721"
+      ],
+      "context": [
+        "w155223719",
+        "w155223823",
+        "w155223798"
+      ],
+      "cameraBlock": "B084",
+      "fit": "estimated",
+      "note": "Cambridge 2000, 4 June 2000. The front gables with the tapering chimneys remain. Site uses after the Social Hub opening and terrace restoration follow Girton College in 2019 and 2026. The pictured car park is historical. Source credit Cambridge 2000 · © cambridge2000.com.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2303.035,-2734.562],
+        "view": [-2311.34473548267,-2741.7695166463945],
+        "heading": 310.937,
+        "pitch": 0.12762,
+        "vfov": 42.2639,
+        "zoom": 1.9852774810080875,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.62,
+        "eyeY": 20.323018840551377
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "97da0a9dba6aa5f5c80fb1621f50e434862e77f6614502b56c8c101225904ea5",
+          "elevation": 18.703018840551376
+        },
+        {
+          "version": "after",
+          "sha256": "35c8a000df0be7b06e56bd849c373f1ae73042a004fd5c501a6155a16cd6d167",
+          "elevation": 18.703018840551376,
+          "absoluteEye": 20.323018840551377
+        }
+      ]
+    }
+  }
+}

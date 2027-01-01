@@ -31,5 +31,9 @@
     "interior": "partial",
     "materials": "customised",
     "priority": "destination"
-  }
+  },
+  "photoViews": [
+    "ref-f30a8c0f1b6c58a8#streets-bc/cccreception",
+    "ref-f30a8c0f1b6c58a8#streets-bc/cccreception-4x"
+  ]
 }

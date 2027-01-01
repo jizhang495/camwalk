@@ -1,0 +1,55 @@
+{
+  "id": "ref-809bc45212ad7136",
+  "url": "https://www.rightmove.co.uk/house-prices/details/52a0fc91-db3e-4e61-bfdc-6f5f608a30f2",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/507fb995c/103873352/507fb995c431fdc0dc562679e5f37be8.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "919f9a87c80f2ccee9acc2953f7fe05afcf9503d8b7e8ccd06cf080d507b5433",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bc/ot24": {
+      "name": "Topper Street · buff row and porches on the bend towards Chadwick Court",
+      "targets": [
+        "w869928239",
+        "w869928242",
+        "w869928241",
+        "w869928240"
+      ],
+      "context": [
+        "w1562801860",
+        "w206413823"
+      ],
+      "cameraBlock": "B017",
+      "fit": "estimated",
+      "note": "Link only. Oblique view of numbers 28–22. Use no. 26 bin, wall change, two close canopies, gate positions and bedroom windows. Compare the earlier no. 26 photograph. Reddish surfacing and hedge colour vary with weather. The sales record includes March 2022. Photograph undated. Source credit 24 Topper Street, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [476.055937,-3447.429086],
+        "view": [482.3114723757522,-3438.3809769620457],
+        "heading": 145.34142,
+        "pitch": -0.010876,
+        "vfov": 49.975205,
+        "zoom": 1.6464680661368218,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6649975313686145,
+        "eyeY": 8.441784
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e286f17250573936499765d9e544e73f8ab68bc773f6b8112e8454846ad17f43",
+          "elevation": 6.776786468631386,
+          "absoluteEye": 8.441784
+        },
+        {
+          "version": "after",
+          "sha256": "9dbddd9a178ee13ca541c60a54bb69aa68e9c9994d108d0f57e7c64cdc1e6de1",
+          "elevation": 6.776786468631386,
+          "absoluteEye": 8.441784
+        }
+      ]
+    }
+  }
+}

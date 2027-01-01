@@ -1,0 +1,53 @@
+{
+  "id": "ref-8a2dd595919d1b75",
+  "url": "https://www.rightmove.co.uk/house-prices/details/0cd0c0c0-6e11-4365-914a-a2160ff4e3b9",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/432df03db/141103886/432df03dbd71f4b7849dc603494e9e30_max_296x197.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a0d5cffd7490f7cf3b21ac00383ff8fd5f014ae1b0a0077b96d9f880fa3e6ebf",
+  "width": 263,
+  "height": 197,
+  "views": {
+    "streets-bl/rivergarden": {
+      "name": "Renard Way, park side of 88–138",
+      "targets": [
+        "w694358321",
+        "w694358320"
+      ],
+      "context": [
+        "w921305032"
+      ],
+      "cameraBlock": "B830",
+      "fit": "estimated",
+      "note": "Public CB2 9FZ index thumbnail for No. 90. Exposure date unknown. Low resolution. Fitted to the corner of the three-storey garden elevation, upper brick return and neighbouring balconies. Sloping terrain and rail positions are approximate. Source credit Rightmove · 90 Renard Way.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1085.137,3802.969],
+        "view": [-1074.7727589538877,3806.6544453649567],
+        "heading": 109.575,
+        "pitch": 0.07434,
+        "rollDeg": 0,
+        "vfov": 58.367,
+        "zoom": 1.3738988984434135,
+        "viewSize": [1052,788],
+        "eyeHeight": 1.8543793062269671,
+        "eyeY": 9.488
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c91a2e9992390db9765979938089123bbe01772d4964aa4173305d29da6adfbf",
+          "elevation": 7.633620693773032,
+          "absoluteEye": 9.488
+        },
+        {
+          "version": "after",
+          "sha256": "f6ee80f583d2e4ae8403f06508751ba99295170abb0609c5d65651d0535838e2",
+          "elevation": 7.633620693773032,
+          "absoluteEye": 9.488
+        }
+      ]
+    }
+  }
+}

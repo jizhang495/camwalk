@@ -1,0 +1,52 @@
+{
+  "id": "ref-ba2265239d826a06",
+  "url": "https://www.rightmove.co.uk/house-prices/details/503ffdc3-c9be-4e29-9871-ba4d6c44331b",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/72fe70a4d/157019501/72fe70a4dc4c01eeab67e82e72d3e934.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e99567a2abd2803ccbac7846366f0f605a8d9eb727d512c2c85b1bd317246062",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bc/ot52": {
+      "name": "Topper Street · end of the apartment range facing the community garden",
+      "targets": [
+        "w869928217"
+      ],
+      "context": [
+        "w8066462",
+        "w206413823"
+      ],
+      "cameraBlock": "B013",
+      "fit": "estimated",
+      "note": "Link only. The street rounds the north end of 42–52. Align the end of the wall, glass guards, three square lights, blue tower and projecting entrance. Cross-check the mirrored detailing of the Graham Road stair. The foreground trees and the camera distance across the corner are uncertain. No exposure date. Source credit 52 Topper Street, Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [521.755612,-3479.852175],
+        "view": [532.5569591727723,-3481.9332562702166],
+        "heading": 79.094529,
+        "pitch": 0.160576,
+        "vfov": 46.677915,
+        "zoom": 1.778383893975435,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6650061769635975,
+        "eyeY": 8.508128
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cc4dcc965a9a25e687fa6e24b996182247723a40fb0450fc29abdcd14fe97497",
+          "elevation": 6.843121823036402,
+          "absoluteEye": 8.508128
+        },
+        {
+          "version": "after",
+          "sha256": "e2b4d43d22dc5c426e6546b6d0a017289711e7e462a75c813b3afe19a2f888cf",
+          "elevation": 6.843121823036402,
+          "absoluteEye": 8.508128
+        }
+      ]
+    }
+  }
+}

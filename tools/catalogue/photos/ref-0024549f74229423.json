@@ -1,0 +1,91 @@
+{
+  "id": "ref-0024549f74229423",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/0007/P7281925.html",
+  "aliases": [
+    "https://www.cambridge2000.com/cambridge2000/images/0007/P7281925.jpg"
+  ],
+  "date": "2000-07-28",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6fb39ab2a88ffc1774e9933ec0c1a2c775b7177bfc52ce0412e5257effe9bb6a",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-bk/girtonnew": {
+      "name": "Girton College, New Wing from the outer lawn",
+      "targets": [
+        "w155223737"
+      ],
+      "context": [
+        "w155223753",
+        "w155223735"
+      ],
+      "cameraBlock": "B084",
+      "fit": "estimated",
+      "note": "Cambridge 2000, 28 July 2000. The short return and two main projecting bays identify the southeast garden elevation. The third bay is partly hidden by a tree. Match grouped stone casements, repeated paired lights, shallow head arches, broad dark roof and shafted chimneys. Source credit Cambridge 2000 · © cambridge2000.com.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2194.962,-2594.885],
+        "view": [-2196.375705312021,-2605.793777992551],
+        "heading": 352.616,
+        "pitch": 0.11054,
+        "vfov": 42.7038,
+        "zoom": 1.9628365824476637,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.62,
+        "eyeY": 20.22385745489598
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ba2518d78d62692696fc47d94e0ddc5ed52b1a9d80963454cb3a0762e94ca6a5",
+          "elevation": 18.60385745489598
+        },
+        {
+          "version": "after",
+          "sha256": "4b9364395c48700c797d929018739311934cc972457d14458a6fdf867c48e2bd",
+          "elevation": 18.60385745489598,
+          "absoluteEye": 20.22385745489598
+        }
+      ]
+    },
+    "streets-bk/girtonnew-4x": {
+      "name": "Girton College, projecting stone casements of New Wing",
+      "targets": [
+        "w155223737"
+      ],
+      "role": "support",
+      "context": [
+        "w155223753",
+        "w155223735"
+      ],
+      "cameraBlock": "B084",
+      "status": "Zoom control",
+      "note": "Detail control from the same station towards the lower gable lights. Check their stone divisions and repeating paired windows on either side of the projection. Source credit Cambridge 2000 · © cambridge2000.com.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2194.962,-2594.885],
+        "view": [-2198.578082620887,-2605.273645074259],
+        "heading": 340.808,
+        "pitch": 0.0857,
+        "vfov": 13.65,
+        "zoom": 6.411202798748783,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.62,
+        "eyeY": 20.22385745489598
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c440389f2efbd882b9300efd5b22e09a5117581f196fc5e0d7c5609957ffb7b9",
+          "elevation": 18.60385745489598
+        },
+        {
+          "version": "after",
+          "sha256": "0858fec6b9f81ad4503cb28ea6c0b34488c2de1aa1a27e10972f738a54ffb1be",
+          "elevation": 18.60385745489598,
+          "absoluteEye": 20.22385745489598
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "id": "ref-bae73aba3b1415c1",
+  "url": "https://www.rightmove.co.uk/house-prices/details/51bf8ac6-21b9-44d3-abab-73274cd78f23",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/9402c4835/6382209/9402c48355952a64fd2d81a948c77b6a_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "aa4b1dcceb70efff342e817ff946431c1810306272d21c3e7c2cd70542912d09",
+  "width": 310,
+  "height": 232,
+  "views": {
+    "streets-bh/ger-55": {
+      "name": "Green End Road at No. 55",
+      "targets": [
+        "w876585779",
+        "w131201737"
+      ],
+      "context": [
+        "w53019315"
+      ],
+      "cameraBlock": "B185",
+      "fit": "estimated",
+      "note": "Small historic view from a 2007 listing. Fit to the paired bungalows, red hips, projecting right-hand window and shared approach. The heights use the Environment Agency survey. The present paint, windows and planting are uncertain. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2068.9524,-2374.7179],
+        "view": [2059.665893704976,-2368.8220708952445],
+        "heading": 237.5893,
+        "pitch": -0.00225,
+        "vfov": 28.8812,
+        "zoom": 2.979773904884001,
+        "viewSize": [930,696],
+        "eyeHeight": 1.62,
+        "eyeY": 5.2619893383219845
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0423cd7442a8fb6605da63c91daf3920d1594accfdf61df1cadb324d88a9f6e9",
+          "elevation": 3.6419893383219843
+        },
+        {
+          "version": "after",
+          "sha256": "ba979d36e81e7459b8736640a1d17ab3bca1bcb6b30bd59621ac323f5409d8ad",
+          "elevation": 3.6419893383219843,
+          "absoluteEye": 5.2619893383219845
+        }
+      ]
+    }
+  }
+}

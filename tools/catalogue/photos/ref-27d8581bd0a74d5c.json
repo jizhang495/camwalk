@@ -1,0 +1,52 @@
+{
+  "id": "ref-27d8581bd0a74d5c",
+  "url": "https://www.rightmove.co.uk/house-prices/details/a325874b-61d5-4156-98ac-82e6097eb951",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/cd12d8a77/82400582/cd12d8a77b785043ffa6a29215709ac6_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3a879fbc02b956e783e7ef0b6411c0ffef76d15114272f145c600fa60bb2bc2b",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-bh/ger-46": {
+      "name": "Green End Road at No. 46",
+      "targets": [
+        "w876585934",
+        "w876585933",
+        "w131219899"
+      ],
+      "context": [
+        "w53019315"
+      ],
+      "cameraBlock": "B154",
+      "fit": "estimated",
+      "note": "Listing from 2019. Fit to the hip, arch, red brick, hedge and two-storey bay at No. 46. The return and door of No. 44 are also visible. Date taken unknown. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2070.8334,-2396.6481],
+        "view": [2077.129271802243,-2405.668188594339],
+        "heading": 34.9144,
+        "pitch": 0.02429,
+        "vfov": 36.0971,
+        "zoom": 2.354798363338219,
+        "viewSize": [1166,874],
+        "eyeHeight": 1.62,
+        "eyeY": 5.48338192192488
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2a8c6898f43c62b82c4b37840325965b830c1481318d4be70910a78e6bf4fbad",
+          "elevation": 3.86338192192488
+        },
+        {
+          "version": "after",
+          "sha256": "81c90b3091a9037d200bed61fcc2333889bab99c3e328d0f50b23b2e1bb1aca6",
+          "elevation": 3.86338192192488,
+          "absoluteEye": 5.48338192192488
+        }
+      ]
+    }
+  }
+}

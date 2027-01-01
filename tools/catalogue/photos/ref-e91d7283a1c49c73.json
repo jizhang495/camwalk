@@ -1,0 +1,91 @@
+{
+  "id": "ref-e91d7283a1c49c73",
+  "url": "https://www.greatercambridgeplanning.org/media/5hpl4d2j/newnham-croft-conservation-area-appraisal.pdf#page=10",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7d3183f2dde3422c5eaffa34ecf2dc4f5e4c15e4b35f3a72a858974ede40b74b",
+  "width": 303,
+  "height": 288,
+  "views": {
+    "streets-bb/lammas-path": {
+      "name": "Lammas Field terrace from the west",
+      "targets": [
+        "w174752232",
+        "w209786206"
+      ],
+      "context": [
+        "w193302383",
+        "w193301856"
+      ],
+      "cameraBlock": "B696",
+      "fit": "estimated",
+      "note": "Published in the 2013 appraisal. The continuous row, low eaves, entrance canopies and the pedestrian lane identify the north side of the terrace. Repeating porches leave the exact station along the path uncertain. Capture date unknown. Source credit Cambridge City Council · Newnham Croft Conservation Area Appraisal, 2013, p. 10.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-464.523931,904.450049],
+        "view": [-454.3820254162205,908.7093624575542],
+        "heading": 112.781028,
+        "pitch": 0.048936,
+        "vfov": 41.370766,
+        "zoom": 2.032239757090469,
+        "viewSize": [909,864],
+        "eyeHeight": 1.3103315784593068,
+        "eyeY": 4.863603
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c9ae80b4f6bbb7b2a1cf4d7891cead60fea635c534d466e9039c60f33f616335",
+          "elevation": 3.5532714215406935,
+          "absoluteEye": 4.863603
+        },
+        {
+          "version": "after",
+          "sha256": "8aea2b84af59119b3ea79b3b6378dd73bfdfcb231e19f5d34bd20b32f99b753b",
+          "elevation": 3.5532714215406935,
+          "absoluteEye": 4.863603
+        }
+      ]
+    },
+    "streets-bb/lammas-path-4x": {
+      "name": "Lammas Field terrace from the west · 4×",
+      "targets": [
+        "w174752232",
+        "w209786206"
+      ],
+      "role": "support",
+      "context": [
+        "w193302383",
+        "w193301856"
+      ],
+      "cameraBlock": "B696",
+      "status": "Zoom control",
+      "note": "Published in the 2013 appraisal. The continuous row, low eaves, entrance canopies and the pedestrian lane identify the north side of the terrace. Repeating porches leave the exact station along the path uncertain. Capture date unknown. Source credit Cambridge City Council · Newnham Croft Conservation Area Appraisal, 2013, p. 10.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-464.523931,904.450049],
+        "view": [-453.94482919296416,907.4637850462342],
+        "heading": 105.901,
+        "pitch": 0.046,
+        "vfov": 10.784828,
+        "zoom": 8.128959075891004,
+        "viewSize": [909,864],
+        "eyeHeight": 1.3103315784593068,
+        "eyeY": 4.863603
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c64bff3623c23bbff0b4fa06ee1e039142da29c277a37698f79eb33187491b82",
+          "elevation": 3.5532714215406935,
+          "absoluteEye": 4.863603
+        },
+        {
+          "version": "after",
+          "sha256": "588558749e8ba6e1624cc7d022272f4f51e08f548655b1ee2be5856a33880248",
+          "elevation": 3.5532714215406935,
+          "absoluteEye": 4.863603
+        }
+      ]
+    }
+  }
+}

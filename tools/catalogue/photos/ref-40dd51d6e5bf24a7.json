@@ -1,0 +1,48 @@
+{
+  "id": "ref-40dd51d6e5bf24a7",
+  "url": "https://www.linkedin.com/posts/the-perse-school-cambridge_perse-earns-regional-school-honour-the-activity-7007052406609891328-4GEi",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "11b5711c0ec09ebc511731f9d6866d80ea1f31c36e38f538469df06d71598873",
+  "width": 800,
+  "height": 533,
+  "views": {
+    "streets-bj/perse-garden": {
+      "name": "The Perse · sheltered rear walk and lawn",
+      "targets": [
+        "w1513761944"
+      ],
+      "context": [
+        "w1513929120"
+      ],
+      "cameraBlock": "B784-01",
+      "fit": "estimated",
+      "note": "The official autumn photograph looks across the private courtyard towards the hall. The estimate uses the spire, main ridge, left gable edge, sheltered walk and white piers. The left corner and trunk locations are less certain. The posting does not date the exposure. Source credit The Perse School, Cambridge · Parent Power, school courtyard.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1424.921,2547.188],
+        "view": [1435.836527876929,2545.827393088367],
+        "heading": 82.8948,
+        "pitch": 0.225552,
+        "rollDeg": -1.5305,
+        "vfov": 42.2279,
+        "zoom": 1.9871337119722965,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 12.521512986063954
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8d472021a2c7ac0ef7871ace96e2e3a7781ec30ccb0e078f88ba5f5cfafc4942",
+          "elevation": 10.901512986063953
+        },
+        {
+          "version": "after",
+          "sha256": "761dd5b6b00f9c6de72c9e6a02bbe6594647dfec925da6db27d0fc039d7728df",
+          "elevation": 10.901512986063953,
+          "absoluteEye": 12.521512986063954
+        }
+      ]
+    }
+  }
+}

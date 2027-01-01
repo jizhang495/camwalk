@@ -1,0 +1,53 @@
+{
+  "id": "ref-7ee68c8fcc7497b8",
+  "url": "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/TM_1961_0520.jpg",
+  "photographer": "Andrew Roberts",
+  "date": "2020-05-22",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ed570549a12d8f3009162c803f370a571403c02a013e43971e84d4c156ca73f3",
+  "width": 472,
+  "height": 354,
+  "views": {
+    "streets-bd/kestrelhop": {
+      "name": "Hopscotch and the entrance to Trumpington Meadows Primary",
+      "targets": [
+        "w532900372",
+        "w653651366",
+        "w921305036"
+      ],
+      "context": [
+        "w1250772823"
+      ],
+      "cameraBlock": "B845",
+      "fit": "estimated",
+      "note": "Trumpington Local History Group, South West Trumpington. Capture date from caption and EXIF. A 26 mm equivalent lens faces the glazed school tower, framed by the block sculpture and the deep passage canopy on the right. Position and sculpture height constrained by the 2023 Piper Green view. The passage is approximate. Local comparison only. Source credit Andrew Roberts · Trumpington Local History Group.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-877.91,3845.15],
+        "view": [-872.0055345776615,3854.431017620736],
+        "heading": 147.536,
+        "pitch": 0.11163,
+        "rollDeg": 0,
+        "vfov": 53.458,
+        "zoom": 1.523738089982158,
+        "viewSize": [944,708],
+        "eyeHeight": 1.622309293031691,
+        "eyeY": 13.308
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9da849e92f93c82c94a387ac8397ff106b0966cd1cf9d7d96c22e95a1e2b5c2c",
+          "elevation": 11.685690706968309,
+          "absoluteEye": 13.308
+        },
+        {
+          "version": "after",
+          "sha256": "dcecbafbacd5423f6c4d08bb8db0cc9f0829904750073928d086d0e445b535a1",
+          "elevation": 11.685690706968309,
+          "absoluteEye": 13.308
+        }
+      ]
+    }
+  }
+}

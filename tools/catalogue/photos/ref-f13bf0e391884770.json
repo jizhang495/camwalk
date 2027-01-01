@@ -1,0 +1,93 @@
+{
+  "id": "ref-f13bf0e391884770",
+  "url": "https://teulo-media.s3.amazonaws.com/images/MillworksLtd_BidwellsHQ_Cambridge_TimberCladR.width-1200.jpg",
+  "aliases": [
+    "https://teulo.co/partners/millworks/"
+  ],
+  "date": "2021-01-21",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "8789c3c444c99aa0efbfa6837b8c60e24f7138e16bed11b7cc416614a5a32825",
+  "width": 1200,
+  "height": 675,
+  "views": {
+    "streets-bl/pab1": {
+      "name": "Bidwells Residential, 54 High Street from the east",
+      "targets": [
+        "w779731104"
+      ],
+      "context": [
+        "w4079897",
+        "w45132758"
+      ],
+      "fit": "estimated",
+      "note": "Millworks supplier photograph, original camera date. The agency’s current branch page confirms the address and sign. The height survey predates the roof. Joint fit of the glass seams, folded canopy, corner posts and ridges to three photographs. Across the road beyond the play boundary. Link only. Source credit Millworks via Teulo.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-327.384,3389.871],
+        "view": [-338.2757698943134,3388.331731157553],
+        "heading": 278.044,
+        "pitch": 0.19106,
+        "rollDeg": 0.375,
+        "vfov": 35.82,
+        "zoom": 2.37427318288292,
+        "viewSize": [1200,675],
+        "eyeHeight": 1.5566435715556164,
+        "eyeY": 14.121
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cddf355fcbb769b6608fdf421edc8e82f2289aa9a82f6cab542db6fa7f67cc79",
+          "elevation": 12.564356428444384,
+          "absoluteEye": 14.121
+        },
+        {
+          "version": "after",
+          "sha256": "63fab1eac02fed1e97ed16089f3e17880886d29be1d4dd79d8b1fb68bfc8c3ba",
+          "elevation": 12.564356428444384,
+          "absoluteEye": 14.121
+        }
+      ]
+    },
+    "streets-bl/pab1-4x": {
+      "name": "Bidwells Residential, 54 High Street from the east · 4×",
+      "targets": [
+        "w779731104"
+      ],
+      "role": "support",
+      "context": [
+        "w4079897",
+        "w45132758"
+      ],
+      "status": "Zoom control",
+      "note": "Millworks supplier photograph, original camera date. The agency’s current branch page confirms the address and sign. The height survey predates the roof. Joint fit of the glass seams, folded canopy, corner posts and ridges to three photographs. Across the road beyond the play boundary. Link only. Same position, 4× diagnostic. Source credit Millworks via Teulo.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-327.384,3389.871],
+        "view": [-338.2757698943134,3388.331731157553],
+        "heading": 278.044,
+        "pitch": 0.19106,
+        "rollDeg": 0.375,
+        "vfov": 9.2385,
+        "zoom": 9.497061953555246,
+        "viewSize": [1200,675],
+        "eyeHeight": 1.5566435715556164,
+        "eyeY": 14.121
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "30aa8a999a9db2976abe9e228e062aa857e34cec3916b5d33e3c3529d4390ed1",
+          "elevation": 12.564356428444384,
+          "absoluteEye": 14.121
+        },
+        {
+          "version": "after",
+          "sha256": "8743d0f475b967546e0face71110d940666e9e41f152faf03992345c23162429",
+          "elevation": 12.564356428444384,
+          "absoluteEye": 14.121
+        }
+      ]
+    }
+  }
+}

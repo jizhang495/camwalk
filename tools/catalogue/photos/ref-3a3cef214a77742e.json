@@ -1,0 +1,52 @@
+{
+  "id": "ref-3a3cef214a77742e",
+  "url": "https://www.rightmove.co.uk/house-prices/details/51ca65a4-d30a-4e6c-905c-8103ebf545cf",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/16af2b7ad/46574637/16af2b7addd5d3f634f05abcfce45e8c_max_656x437.jpg"
+  ],
+  "date": "2017-02-10",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "07f094347413c6b03706468b0b2cf3bff3bfdb05b93049371fa9e5e2a04de1bf",
+  "width": 583,
+  "height": 437,
+  "views": {
+    "streets-bm-current/ger-19": {
+      "name": "Green End Road at No. 19",
+      "targets": [
+        "w131201727",
+        "w875921337"
+      ],
+      "context": [
+        "w53019315"
+      ],
+      "cameraBlock": "B185",
+      "fit": "estimated",
+      "note": "The canopy over paired sashes, block paving and timber divider at No. 19 frame the end of this six-house terrace. No. 21 is visible across the gap. Date from original EXIF. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1998.4617,-2484.7103],
+        "view": [1990.3609554202721,-2477.268664611592],
+        "heading": 227.4283,
+        "pitch": 0.01761,
+        "vfov": 50.9865,
+        "zoom": 1.6092223506544665,
+        "viewSize": [1200,899],
+        "eyeHeight": 1.62,
+        "eyeY": 6.04463211247623
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e6dc83a5b39dfd1aaf35abd3a136875e9166e111ec7c16251ebb286a12c25135",
+          "elevation": 4.42463211247623
+        },
+        {
+          "version": "after",
+          "sha256": "2865134547a963e24040dc5a5446fd1e076553d208591885074af6aa764af288",
+          "elevation": 4.42463211247623,
+          "absoluteEye": 6.04463211247623
+        }
+      ]
+    }
+  }
+}

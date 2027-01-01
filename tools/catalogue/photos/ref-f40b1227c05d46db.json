@@ -1,0 +1,50 @@
+{
+  "id": "ref-f40b1227c05d46db",
+  "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=21",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "061ec44b317c1159c019638c218453035ad42540ca0704d7342b1e1672f3c181",
+  "width": 228,
+  "height": 153,
+  "views": {
+    "streets-bm-current/fdnineteen": {
+      "name": "Nos. 19 and 21 Green End by the river track",
+      "targets": [
+        "w211724259",
+        "w211724219"
+      ],
+      "context": [
+        "w3702216",
+        "w1349236519"
+      ],
+      "cameraBlock": "B183",
+      "fit": "estimated",
+      "note": "Image Im1 (146 0 R) in the 2006 appraisal on PDF page 21. Small undated image of the light walls and shallow roof at No. 19, a red garage door and contrasting mass at No. 21. Check the roles and roof positions against the 2022 surface, with the modern road still clear. Source credit South Cambridgeshire District Council · Fen Ditton Conservation Area Appraisal, p. 19.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3490.00183,-2294.3172],
+        "view": [3486.1721444597715,-2304.6290140335714],
+        "heading": 339.6256,
+        "pitch": 0.03088,
+        "vfov": 28.80527,
+        "zoom": 2.9879708185661795,
+        "viewSize": [1120,752],
+        "eyeHeight": 1.6961788129287871,
+        "eyeY": 5.16527
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f14be9da966af7c057fe6e61bf529c36652f9e5266ec0c94bce158b70883d433",
+          "elevation": 3.4690911870712124,
+          "absoluteEye": 5.16527
+        },
+        {
+          "version": "after",
+          "sha256": "64d6de9f70e2c87e2cf50839bb188029226a0f59bbd0bb867470a750ef3ee5c8",
+          "elevation": 3.4690911870712124,
+          "absoluteEye": 5.16527
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "ref-d436e477d3669b5a",
+  "url": "https://www.sehfrench.co.uk/projects/chesterton-sports-facilities/",
+  "aliases": [
+    "https://www.sehfrench.co.uk/wp-content/uploads/2021/09/Chesterton-sports-centre-1-scaled.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "562958093cb234f0bb132894b7924ce4673fe9b31f5ad5977f61964360d1f6ad",
+  "width": 2560,
+  "height": 1920,
+  "views": {
+    "streets-bi/cspcourt": {
+      "name": "Chesterton Sports Pavilion from the car park",
+      "targets": [
+        "w825874081"
+      ],
+      "cameraBlock": "B245-S1",
+      "fit": "estimated",
+      "note": "Restricted link only. The contractor’s photograph shows the timber pavilion across the marked car park. The corner frame and opposite roof ends register with the EA 1 m samples. Planting and parking allocation are approximate. Source credit SEH French, Chesterton Sports Facilities.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [472.32,-1835.21],
+        "view": [475.22260354961907,-1845.8201316030359],
+        "heading": 15.3,
+        "pitch": 0.078323,
+        "vfov": 44.401,
+        "zoom": 1.880230483335187,
+        "viewSize": [1080,810],
+        "eyeHeight": 1.62,
+        "eyeY": 8.425933512747289
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cb42e02ac315a6c0ee6367ba390be1728d82d0a07141f640676aa1ace9125c62",
+          "elevation": 6.805933512747289
+        },
+        {
+          "version": "after",
+          "sha256": "29d198522547c7cdcf87f57223de40f181d09cb4fd9ee7a92ceb405b3c154cb4",
+          "elevation": 6.805933512747288,
+          "absoluteEye": 8.425933512747289
+        }
+      ]
+    }
+  }
+}

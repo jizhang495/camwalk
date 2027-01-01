@@ -1,0 +1,48 @@
+{
+  "id": "ref-eb18c8912e5942c4",
+  "url": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/c1c904d3fe253c1710ec84dbdb0ac5e9-cambridge-161-cambridge-science-park-bidwells-march-2026-final.pdf#page=8",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "61f40d6ce115a7c65f2dc12a3de003845a2087798c1a0f10a4895817cf39cc23",
+  "width": 1152,
+  "height": 729,
+  "views": {
+    "streets-bd/cy-161": {
+      "name": "161 Cambridge Science Park · red entrance court",
+      "targets": [
+        "w28875314"
+      ],
+      "context": [
+        "w4013853"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Lower-right photograph on page 8 of the March 2026 Bidwells brochure. Measured roof height and recess, two wing corners and doors. Recess is under the line of the mapped envelope. Perspective correction and tree crown approximate. Source credit Bidwells, 161 Cambridge Science Park, March 2026, PDF p.8.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2155.9,-3296.96],
+        "view": [2152.5938841508455,-3307.4514059111243],
+        "heading": 342.509,
+        "pitch": 0.151,
+        "vfov": 64.698,
+        "zoom": 1.2114961174913779,
+        "viewSize": [1152,729],
+        "eyeHeight": 1.3571850354671469,
+        "eyeY": 5.567
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "faf131be14cec3ee67d6a8f7458dfb83b8c9004e6a9a79aff2b120fc746aa3ff",
+          "elevation": 4.209814964532853,
+          "absoluteEye": 5.567
+        },
+        {
+          "version": "after",
+          "sha256": "40c95f84e94b1f2714bc486cc377b0edaf54aad877d543c8ce6f8c761998e3f5",
+          "elevation": 4.209814964532853,
+          "absoluteEye": 5.567
+        }
+      ]
+    }
+  }
+}

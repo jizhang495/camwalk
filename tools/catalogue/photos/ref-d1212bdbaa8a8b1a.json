@@ -1,0 +1,52 @@
+{
+  "id": "ref-d1212bdbaa8a8b1a",
+  "url": "https://www.howard-ventures.com/projects/our-projects/mount-pleasant-halls/",
+  "aliases": [
+    "https://www.howard-ventures.com/media/1638/mph-600x300.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d254f482cb86070392a45d7b9d63db6092b1022675e0f578b1984456b5690840",
+  "width": 600,
+  "height": 300,
+  "views": {
+    "streets-bd/pmp-mews": {
+      "name": "Mount Pleasant Halls, the seating court in front of Block G",
+      "targets": [
+        "w695857780",
+        "w695857781",
+        "w695857783"
+      ],
+      "context": [
+        "w860503966"
+      ],
+      "cameraBlock": "B395-03",
+      "fit": "estimated",
+      "note": "Link only. Fit the red brick overhang and dark plinth, concrete benches and steps up to Block B. The project banner includes two logos, so use only the visible corners. Exposure date unstated. Source credit Howard Group and Osborne, Mount Pleasant Halls.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-488.3039,-1031.4064],
+        "view": [-490.62537455675937,-1042.1586442253847],
+        "heading": 347.81651,
+        "pitch": 0.28121,
+        "vfov": 70.1748,
+        "zoom": 1.092306397536338,
+        "viewSize": [1100,550],
+        "eyeHeight": 1.62,
+        "eyeY": 15.49568295934797
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "45432b4ffac1f69492c0fd425471dd416de9347dab85b046316e5199e550d7a3",
+          "elevation": 13.87568295934797
+        },
+        {
+          "version": "after",
+          "sha256": "d52efb958a60c3f55ba1dd6333e7c8ee1803a7449499d1bf27cc0743062fc1c6",
+          "elevation": 13.87568295934797,
+          "absoluteEye": 15.49568295934797
+        }
+      ]
+    }
+  }
+}

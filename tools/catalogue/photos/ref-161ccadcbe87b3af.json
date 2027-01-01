@@ -1,0 +1,81 @@
+{
+  "id": "ref-161ccadcbe87b3af",
+  "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=11",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d43511946aab7dc73c50612715155135d3164d69c5695a38d590fa6c9ec90d2c",
+  "width": 354,
+  "height": 266,
+  "views": {
+    "streets-bk/wbp-east-b": {
+      "name": "Wolfson College, staircases O, N and M across Lee Court",
+      "targets": [
+        "w137260101"
+      ],
+      "cameraBlock": "B617-01",
+      "fit": "estimated",
+      "note": "Wolfson College, November 2026 guide p. 11. The exposure is undated. Facing north-west across Lee Court. The porch spacing and right-hand return fix the view of the three staircases on the east façade. Use the eaves and rectangular upper windows for height. Source credit Wolfson College, Cambridge, Accommodation Guide 2026–27.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1065.133,631.558],
+        "view": [-1073.3476928577375,624.2423440996013],
+        "heading": 311.6869,
+        "pitch": 0.02462,
+        "vfov": 43.3931,
+        "zoom": 1.928545586610342,
+        "viewSize": [1188,893],
+        "eyeHeight": 1.620001580098628,
+        "eyeY": 7.117841
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "54d877a9a7b0e2dbd8e044c5f25de1fbb3708923808883211ce3bbbdb561718c",
+          "elevation": 5.497839419901372,
+          "absoluteEye": 7.117841
+        },
+        {
+          "version": "after",
+          "sha256": "a73ba9d70f0fb9ac882199ce27d42892b635b32d4e6634100dadfe731c3fdbf3",
+          "elevation": 5.497839419901372,
+          "absoluteEye": 7.117841
+        }
+      ]
+    },
+    "streets-bk/wbp-east-b-4x": {
+      "name": "Wolfson College, staircases O, N and M across Lee Court at 4×",
+      "targets": [
+        "w137260101"
+      ],
+      "role": "support",
+      "cameraBlock": "B617-01",
+      "status": "Zoom control",
+      "note": "Wolfson College, November 2026 guide p. 11. The exposure is undated. Facing north-west across Lee Court. The porch spacing and right-hand return fix the view of the three staircases on the east façade. Use the eaves and rectangular upper windows for height. Same position and heading, central 4× crop. Source credit Wolfson College, Cambridge, Accommodation Guide 2026–27.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1065.133,631.558],
+        "view": [-1073.3476928577375,624.2423440996013],
+        "heading": 311.6869,
+        "pitch": 0.02462,
+        "vfov": 11.361,
+        "zoom": 7.714189703668033,
+        "viewSize": [1188,893],
+        "eyeHeight": 1.620001580098628,
+        "eyeY": 7.117841
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bcf3efb2aa63bdae79aab0a10aef477e5d7a9a4df82b885f1c1eaa7fc44b26a8",
+          "elevation": 5.497839419901372,
+          "absoluteEye": 7.117841
+        },
+        {
+          "version": "after",
+          "sha256": "93653e5539b9288f6d43c91f7c1e53b4eada31db25611bf47c033f6a81871c68",
+          "elevation": 5.497839419901372,
+          "absoluteEye": 7.117841
+        }
+      ]
+    }
+  }
+}

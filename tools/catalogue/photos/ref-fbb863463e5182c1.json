@@ -1,0 +1,133 @@
+{
+  "id": "ref-fbb863463e5182c1",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2017/P62019564.html",
+  "aliases": [
+    "https://www.cambridge2000.com/cambridge2000/images/2017/P62019564.jpg"
+  ],
+  "date": "2017-06-20",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "76118c30c8a4fd08857b70694773058bbfd1c9e4d5e2efb426243af825aca67f",
+  "width": 500,
+  "height": 375,
+  "views": {
+    "streets-bh/jwc-rank": {
+      "name": "Rank Building · the nine bays on Jesus Lane",
+      "targets": [
+        "w329732237"
+      ],
+      "cameraBlock": "B470",
+      "fit": "estimated",
+      "note": "Match the stone plinth, two rows of balconies, east brick return and Gutteridge gate across the street. The building had just been refaced. The position of shutters can change. The traffic lights and pedestrian refuge are context only. Source credit Cambridge 2000 · Jesus College and Wesley House on Jesus Lane.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [309.858,-504.226],
+        "view": [302.50013181739,-512.4029050261903],
+        "heading": 318.018,
+        "pitch": 0.18955,
+        "vfov": 46.653,
+        "zoom": 1.7794474116217616,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.5899998855590818,
+        "eyeY": 4.84
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "719ee7d4373bcc4630ea150f627c8300753d60655dfc5b2e1a9f8286f315624a",
+          "elevation": 3.250000114440918,
+          "absoluteEye": 4.84
+        },
+        {
+          "version": "after",
+          "sha256": "66b4290d652177f14d537a802eac357d1814d5032dcbe7fa5ab6cfd6a96d6a90",
+          "elevation": 3.250000114440918,
+          "absoluteEye": 4.84
+        }
+      ]
+    },
+    "streets-bh/jwc-rank-4x": {
+      "name": "Rank Building · Jesus Lane fins and shutters · 4×",
+      "targets": [
+        "w329732237"
+      ],
+      "role": "support",
+      "cameraBlock": "B470",
+      "status": "Zoom control",
+      "note": "Same eye, centred on the last two street bays. Check the channels, slit windows, divided oak screens and timber sills. Source credit Cambridge 2000 · Jesus College and Wesley House on Jesus Lane.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [309.858,-504.226],
+        "view": [302.4038891878289,-512.3152664685912],
+        "heading": 317.34,
+        "pitch": 0.09936,
+        "vfov": 12.306,
+        "zoom": 7.117740712824421,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.5899998855590818,
+        "eyeY": 4.84
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4bce1c1a0b83c7a466b4bd0facee83731d9da1115b768eeeaf02a8ed082a0a8a",
+          "elevation": 3.250000114440918,
+          "absoluteEye": 4.84
+        },
+        {
+          "version": "after",
+          "sha256": "9cdb5cca4905dde30940f24bcbdcdf25c809b37d3caaa8616ed6eaf0e47b97ae",
+          "elevation": 3.250000114440918,
+          "absoluteEye": 4.84
+        }
+      ]
+    },
+    "streets-bl/jwc-gutteridge-4x": {
+      "name": "Gutteridge Building · gate and recessed library · 4×",
+      "targets": [
+        "w408942229"
+      ],
+      "role": "support",
+      "context": [
+        "w329732237"
+      ],
+      "cameraBlock": "B470",
+      "status": "Zoom control",
+      "note": "Same dated photograph and viewpoint as jwc-rank. Inspect the right edge containing the two-lettered gate leaves and raised bronze window. Sign and leaf opening belong to 2017. Source credit Cambridge 2000 · Jesus College and Wesley House on Jesus Lane.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          309.858,
+          -504.226
+        ],
+        "view": [
+          305.50523624761655,
+          -514.328150648052
+        ],
+        "heading": 336.69,
+        "pitch": 0.15984,
+        "vfov": 12.306,
+        "zoom": 7.117740712824421,
+        "viewSize": [
+          1200,
+          900
+        ],
+        "eyeHeight": 1.5899998855590818,
+        "eyeY": 4.84
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "112c81d7997e4466dc49a31de33c343279318414772b14c98839f07f7de22221",
+          "elevation": 3.250000114440918,
+          "absoluteEye": 4.84
+        },
+        {
+          "version": "after",
+          "sha256": "a6b9433b83db26c9913ae5616152ac26a171e22c5f15170056eb1ed4c3cbc08f",
+          "elevation": 3.250000114440918,
+          "absoluteEye": 4.84
+        }
+      ]
+    }
+  }
+}

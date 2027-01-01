@@ -1,0 +1,83 @@
+{
+  "id": "ref-9ef6cda5828e9017",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2005/P31217278.html",
+  "aliases": [
+    "https://www.cambridge2000.com/cambridge2000/images/2005/P31217278.jpg"
+  ],
+  "date": "2005-03-12",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "66322f904aa8d7acf29c07150a4278eab6cd16ff16a7a31baeea9c323fe65d9a",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-bc/cccsports": {
+      "name": "Chesterton Sports Centre from the car park",
+      "targets": [
+        "w148825581"
+      ],
+      "cameraBlock": "B322-S1",
+      "fit": "estimated",
+      "note": "Restricted link only. Fitted to the white corner window, portholes, gold brick, plate metal brow and tall curved sports hall. This is an early exterior view. Temporary fencing, vehicles and the old identity do not establish today's use or lettering. The current operator names it ELA Active Chesterton. Source credit © cambridge2000.com, Cambridge 2000 project, P31217278.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [336.75,-1530.56],
+        "view": [326.53487443895153,-1526.4794106097263],
+        "heading": 248.225,
+        "pitch": 0.0138,
+        "vfov": 34,
+        "zoom": 2.5098134878645313,
+        "viewSize": [1080,810],
+        "eyeHeight": 1.62,
+        "eyeY": 8.385015635490419
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "698fe07b96177b839aecda44c2c900aaa104bb603d5a589eb762c91ff3cfb271",
+          "elevation": 6.7650156354904185
+        },
+        {
+          "version": "after",
+          "sha256": "862eee35cbf1e648051479408dfdd4d30e71e70e815344136f66797ed2ff4177",
+          "elevation": 6.765015635490418,
+          "absoluteEye": 8.385015635490419
+        }
+      ]
+    },
+    "streets-bc/cccsports-4x": {
+      "name": "Chesterton Sports Centre from the car park detail",
+      "targets": [
+        "w148825581"
+      ],
+      "role": "support",
+      "cameraBlock": "B322-S1",
+      "status": "Zoom control",
+      "note": "Restricted link only. Inspect the high central frame and junctions of the shallow curved bays at four times the original magnification. The 2005 branding is historical. Source credit © cambridge2000.com, Cambridge 2000 project, P31217278.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [336.75,-1530.56],
+        "view": [326.1283021179316,-1527.7000115206415],
+        "heading": 254.93,
+        "pitch": 0.08618,
+        "vfov": 8.742,
+        "zoom": 10.038726788075897,
+        "viewSize": [1080,810],
+        "eyeHeight": 1.62,
+        "eyeY": 8.385015635490419
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e9f21194a75172e6a3b0049666261b70d976800c0d761b10de11b4065d5704f2",
+          "elevation": 6.7650156354904185
+        },
+        {
+          "version": "after",
+          "sha256": "6fe86f6b1ee6fd4f95b988da64b18028d7fb38127073d9c835f97869bfd3750c",
+          "elevation": 6.765015635490418,
+          "absoluteEye": 8.385015635490419
+        }
+      ]
+    }
+  }
+}

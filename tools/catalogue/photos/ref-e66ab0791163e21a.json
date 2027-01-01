@@ -1,0 +1,81 @@
+{
+  "id": "ref-e66ab0791163e21a",
+  "url": "https://www.rcc-cambridge.co.uk/wp-content/uploads/2017/03/1098_024-2.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b15524c2c28be33349b437025c4d9f1298b800fb6136b429597411f1f6dadd7e",
+  "width": 1200,
+  "height": 800,
+  "views": {
+    "streets-bh/cy-191-pond": {
+      "name": "191 Cambridge Science Park from the reflecting pool",
+      "targets": [
+        "w28875259"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "South-east façade with receding concrete ribs beside the pool. Fitted to the water corners and first frames. RCC Cambridge records the roof work in 2015 and 2016, but the exposure date is uncertain. Source credit RCC Cambridge, Bard Pharmaceuticals, Cambridge Science Park.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2160.84,-3444.68],
+        "view": [2157.740322266558,-3455.234240756625],
+        "heading": 343.633,
+        "pitch": 0.1213,
+        "vfov": 43.06,
+        "zoom": 1.9449859322256522,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.4949975748062094,
+        "eyeY": 5.947
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bd28d49e9ba38d341a215180306eff6c024c9d65e3e4248f9b1966fc527171a0",
+          "elevation": 4.452002425193791,
+          "absoluteEye": 5.947
+        },
+        {
+          "version": "after",
+          "sha256": "9663af183ac60eea22971afe415f592b6b413c576677fa0cd762f6fa1ac693d0",
+          "elevation": 4.452002425193791,
+          "absoluteEye": 5.947
+        }
+      ]
+    },
+    "streets-bh/cy-191-pond-4x": {
+      "name": "191 Cambridge Science Park, upper ribs",
+      "targets": [
+        "w28875259"
+      ],
+      "role": "support",
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "Fourfold control of the first frame and shaded floor edges at the same position and aim. Source credit RCC Cambridge, Bard Pharmaceuticals, Cambridge Science Park.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2160.84,-3444.68],
+        "view": [2157.740322266558,-3455.234240756625],
+        "heading": 343.633,
+        "pitch": 0.1213,
+        "vfov": 11.2656,
+        "zoom": 7.779943684906972,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.4949975748062094,
+        "eyeY": 5.947
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b6bda445d05ab742c4857d8784796cc55695fadbb607420ffcafb5b656bf21d2",
+          "elevation": 4.452002425193791,
+          "absoluteEye": 5.947
+        },
+        {
+          "version": "after",
+          "sha256": "41b6c12ac7db51b87bd68d16742e085cef987139e508cf449fc39333bcb9e57a",
+          "elevation": 4.452002425193791,
+          "absoluteEye": 5.947
+        }
+      ]
+    }
+  }
+}

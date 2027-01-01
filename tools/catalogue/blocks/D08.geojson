@@ -194,7 +194,7 @@
     "type": "Feature",
     "id": "B175",
     "properties": {
-      "photoViews": ["geograph-2533157#streets-ah/ditton-mary-north","geograph-2533157#streets-ah/ditton-mary-north-4x","geograph-6590356#streets-z/ditton-village-hall","geograph-6590356#streets-z/ditton-village-hall-4x","geograph-7106564#streets-ag/ditton-mary-south","geograph-7106564#streets-ag/ditton-mary-south-4x","geograph-7350777#streets-af/ditton-corner","geograph-7350777#streets-af/ditton-corner-4x","geograph-7692046#streets-ag/ditton-mary","geograph-7692046#streets-ag/ditton-mary-4x"],
+      "photoViews": ["geograph-2460635#streets-bm-current/fdgrasseyroad","geograph-2533157#streets-ah/ditton-mary-north","geograph-2533157#streets-ah/ditton-mary-north-4x","geograph-4293917#streets-be/fdgate","geograph-4298472#streets-bd/fdrectory","geograph-4298472#streets-bd/fdrectory-4x","geograph-5044965#streets-bd/fdpassage","geograph-6169491#streets-bm-current/fdgrassey","geograph-6590356#streets-z/ditton-village-hall","geograph-6590356#streets-z/ditton-village-hall-4x","geograph-7106414#streets-bk/fdgreen","geograph-7106564#streets-ag/ditton-mary-south","geograph-7106564#streets-ag/ditton-mary-south-4x","geograph-7344497#streets-bd/fdplough","geograph-7344497#streets-bd/fdplough-4x","geograph-7350777#streets-af/ditton-corner","geograph-7350777#streets-af/ditton-corner-4x","geograph-7692046#streets-ag/ditton-mary","geograph-7692046#streets-ag/ditton-mary-4x","geograph-8115880#streets-bk/fdriverside","geograph-8115880#streets-bk/fdriverside-4x","ref-0fbd20b9449f1a88#streets-bd/fdbar","ref-2f3c0b9d4f4a706c#streets-be/fdcorner","ref-9abba8c94f190aaf#streets-bd/fdterrace","ref-d80fe1adbce6bc91#streets-bd/fddining","ref-f40b1227c05d46db#streets-bm-current/fdnineteen"],
       "name": "River Cam · Green End",
       "category": "residential",
       "buildings": {
@@ -852,6 +852,7 @@
     "type": "Feature",
     "id": "B183",
     "properties": {
+      "photoViews": ["geograph-2460635#streets-bm-current/fdgrasseyroad","geograph-6169491#streets-bm-current/fdgrassey","ref-f40b1227c05d46db#streets-bm-current/fdnineteen"],
       "name": "Green End",
       "category": "residential",
       "buildings": {
@@ -887,7 +888,7 @@
     "type": "Feature",
     "id": "B216",
     "properties": {
-      "photoViews": ["geograph-8052233#streets-ai/fen-view-court","geograph-8052233#streets-ai/fen-view-court-4x","geograph-8052233#streets-ai/fen-view-house","geograph-8210210#streets-ai/fen-view-white"],
+      "photoViews": ["geograph-7344497#streets-bd/fdplough","geograph-7344497#streets-bd/fdplough-4x","geograph-8052233#streets-ai/fen-view-court","geograph-8052233#streets-ai/fen-view-court-4x","geograph-8052233#streets-ai/fen-view-house","geograph-8115880#streets-bk/fdriverside","geograph-8115880#streets-bk/fdriverside-4x","geograph-8210210#streets-ai/fen-view-white"],
       "name": "River Cam · Fen Line",
       "category": "residential",
       "buildings": {
@@ -3419,7 +3420,7 @@
     "type": "Feature",
     "id": "B397",
     "properties": {
-      "photoViews": ["geograph-7607471#streets-ab/ditton-fields","geograph-7607471#streets-ab/ditton-fields-4x","geograph-7607477#streets-ad-details/ditton-bungalows","geograph-7607477#streets-ad-details/ditton-bungalows-4x"],
+      "photoViews": ["geograph-7607471#streets-ab/ditton-fields","geograph-7607471#streets-ab/ditton-fields-4x","geograph-7607477#streets-ad-details/ditton-bungalows","geograph-7607477#streets-ad-details/ditton-bungalows-4x","ref-4e160d35d5c0787a#streets-bj/chartwell","ref-4e160d35d5c0787a#streets-bj/chartwell-4x"],
       "name": "Newmarket Road · Ditton Fields",
       "category": "residential",
       "buildings": {

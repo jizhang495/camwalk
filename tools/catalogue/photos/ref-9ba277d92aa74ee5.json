@@ -1,0 +1,82 @@
+{
+  "id": "ref-9ba277d92aa74ee5",
+  "url": "https://www.justgiving.com/fundraising/Chesterton-Sports-Centre-24hr-swim",
+  "aliases": [
+    "https://images.jg-cdn.com/image/c572c601-c3e5-4463-818e-6190557f3502.jpg?template=size1200x630face"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3531104da32fb88557a4c529874c096ae0aa73bd629b42ae030bd9621afd29a1",
+  "width": 840,
+  "height": 630,
+  "views": {
+    "streets-bc/ccclobby": {
+      "name": "Chesterton Sports Centre entrance and right return",
+      "targets": [
+        "w148825581"
+      ],
+      "cameraBlock": "B322-S1",
+      "fit": "estimated",
+      "note": "Link only. Photograph on the centre’s 20 July 2012 swim campaign. Date of capture unknown. Match on the projecting window, curved brow, porthole and the right return to the deeply set entrance. The current operator is ELA Active Chesterton. Source credit Chesterton Sports Centre via JustGiving.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [302.38,-1547.12],
+        "view": [299.7934367558715,-1536.4284289936359],
+        "heading": 193.6,
+        "pitch": 0.039,
+        "vfov": 36.46,
+        "zoom": 2.329726350709675,
+        "viewSize": [1080,810],
+        "eyeHeight": 1.62,
+        "eyeY": 8.674259169101717
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "96006f5db45cb1699b2917e63fe28971dafeb50164bad9f2338f52bc9c1ac07e",
+          "elevation": 7.054259169101717
+        },
+        {
+          "version": "after",
+          "sha256": "a2d55fb53ca7b8a132a5685f4ae4263f53d7399ad52f35366b08c896e137c94f",
+          "elevation": 7.054259169101716,
+          "absoluteEye": 8.674259169101717
+        }
+      ]
+    },
+    "streets-bc/ccclobby-4x": {
+      "name": "Chesterton Sports Centre closed lobby detail",
+      "targets": [
+        "w148825581"
+      ],
+      "role": "support",
+      "cameraBlock": "B322-S1",
+      "status": "Zoom control",
+      "note": "Link only. Same spot at four times magnification, panned to the glazed entrance at the right edge. Door furnishings and depth behind the glass are estimates. Source credit Chesterton Sports Centre via JustGiving.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [302.38,-1547.12],
+        "view": [296.12645139973006,-1538.0705176996657],
+        "heading": 214.646,
+        "pitch": -0.0083,
+        "vfov": 9.414,
+        "zoom": 9.31923663764874,
+        "viewSize": [1080,810],
+        "eyeHeight": 1.62,
+        "eyeY": 8.674259169101717
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9c73189d23940e74ed993b2ee52e43a8c629f48e51e4d7ba0b41aeb1edb088d9",
+          "elevation": 7.054259169101717
+        },
+        {
+          "version": "after",
+          "sha256": "aa5a1284dfac316b1f526e20e243b77739b676b55b850ca52050b85441fa3c9a",
+          "elevation": 7.054259169101716,
+          "absoluteEye": 8.674259169101717
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "ref-9be4c85886765460",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/0006/P6081163.html",
+  "aliases": [
+    "https://www.cambridge2000.com/cambridge2000/images/0006/P6081163.jpg"
+  ],
+  "date": "2000-06-08",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "34a4367458f321ba4d7de29801055b6a90657dc3ed765a060d72e1351561c6d5",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-bd/girtonhall": {
+      "name": "Girton College Dining Hall and cloister",
+      "targets": [
+        "w155223757",
+        "w155223718"
+      ],
+      "context": [
+        "w155223732",
+        "w155223721"
+      ],
+      "cameraBlock": "B084",
+      "fit": "estimated",
+      "note": "Cambridge 2000, June 2000. Estimated viewpoint in the west of Cloister Court. Compare the cloister glazing and roofline, chimney at the dining hall gable and buttressed upper windows. Source credit Cambridge 2000 · © cambridge2000.com.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2324.025,-2760.322],
+        "view": [-2313.0304822455123,-2760.6692453689466],
+        "heading": 88.191,
+        "pitch": 0.2128,
+        "vfov": 42.001,
+        "zoom": 1.9989030067944484,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.62,
+        "eyeY": 20.283430430293087
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e5bf70c15673367e1d2cdf1f325d2ad9b8c6c384e93d9a40566829266d6c9ad8",
+          "elevation": 18.663430430293086
+        },
+        {
+          "version": "after",
+          "sha256": "7c4b8a6e207ce4eda8c70083da2636cfade245897b23a07b0b89da8f5fae0eac",
+          "elevation": 18.663430430293086,
+          "absoluteEye": 20.283430430293087
+        }
+      ]
+    }
+  }
+}

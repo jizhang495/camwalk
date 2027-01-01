@@ -1,0 +1,95 @@
+{
+  "id": "geograph-8115880",
+  "url": "https://www.geograph.org.uk/photo/8115880",
+  "photographer": "John Sutton",
+  "date": "2025-08-06",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "b5b3c87184ae135ce2be75dad57d3c53b5e4851c20e1cc219034f210f5c1105e",
+  "download": "https://s0.geograph.org.uk/geophotos/08/11/58/8115880_9e983de3.jpg",
+  "width": 640,
+  "height": 480,
+  "views": {
+    "streets-bk/fdriverside": {
+      "name": "Riverside Cottage from the Cam Towpath",
+      "targets": [
+        "w211724220"
+      ],
+      "context": [
+        "w586715860",
+        "w304067408",
+        "w304067417"
+      ],
+      "cameraBlock": "B216",
+      "fit": "estimated",
+      "note": "Summer view from the west bank. Align the stacks and thatch, the low tiled return, trees, southern lawn and bend in the Cam. No access implied across the river.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3391.872,-2114.165],
+        "view": [3398.891308905347,-2122.6343153496205],
+        "heading": 39.6517,
+        "pitch": 0.01326,
+        "vfov": 38.26995,
+        "zoom": 2.2115411959899958,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.7150589557565672,
+        "eyeY": 2.4599
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b3ddedbe7df1ecdde97a03b78ae5a86c1a3ea0ac9170d18d53220dd3421a8eb5",
+          "elevation": 0.744841044243433,
+          "absoluteEye": 2.4599
+        },
+        {
+          "version": "after",
+          "sha256": "81ee899a23ccbdb02edbadb520ae6726ed0611e4398d280330faf55f7c846f4b",
+          "elevation": 0.744841044243433,
+          "absoluteEye": 2.4599
+        }
+      ]
+    },
+    "streets-bk/fdriverside-4x": {
+      "name": "Riverside Cottage, thatch and river frontage · 4×",
+      "targets": [
+        "w211724220"
+      ],
+      "role": "support",
+      "context": [
+        "w586715860",
+        "w304067408",
+        "w304067417"
+      ],
+      "cameraBlock": "B216",
+      "status": "Zoom control",
+      "note": "Check the roof plane, end and ridge chimneys and the glazed return from the same bank.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3391.872,-2114.165],
+        "view": [3398.891308905347,-2122.6343153496205],
+        "heading": 39.6517,
+        "pitch": 0.02381,
+        "vfov": 21.7185,
+        "zoom": 3.9999915497230534,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.7150589557565672,
+        "eyeY": 2.4599
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9102cb86da97b7f64a53744028dc380cdce181a3b6895dcd496055cfd6b21fe1",
+          "elevation": 0.744841044243433,
+          "absoluteEye": 2.4599
+        },
+        {
+          "version": "after",
+          "sha256": "ea949f4b19711eebea2379e4ec303a015d4a0f2a63e7183c4a4ff5369dd5d0ac",
+          "elevation": 0.744841044243433,
+          "absoluteEye": 2.4599
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "id": "ref-607df73394994313",
+  "url": "https://docs.planning.org.uk/20250925/179/T2ZGHBDXKSC00/4ztb57lf82xkq7zw.pdf#page=8&view=FitR,63,410,277,572",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "75edd20a9bb9cc70cd1fc7cf4b4856fb87facd364872c3cc9484836f5818381d",
+  "width": 447,
+  "height": 336,
+  "views": {
+    "streets-bm-current/oarear": {
+      "name": "Former Roger Ascham School, rear service wing",
+      "targets": [
+        "w1305770551",
+        "w166075628"
+      ],
+      "cameraBlock": "B245-S4",
+      "fit": "estimated",
+      "note": "Restricted link only. Viewed beside the gym and fitted to the projecting service wing, hall gable and far parapet. The exact date and tree spread are unknown. Source credit Cambridge Planning Register 21/02408/LBC, via Thalo Concept, Heritage Statement p. 8.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [721.51,-1726.33],
+        "view": [714.7393880554614,-1717.6605816863832],
+        "heading": 217.989,
+        "pitch": 0.01739,
+        "vfov": 53.5846,
+        "zoom": 1.5195566404500997,
+        "viewSize": [1080,810],
+        "eyeHeight": 1.62,
+        "eyeY": 9.36478349030018
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5cc60e6f7453d7c919e1d6c25a9d16a1e025b092750176f5ca5db527a9cfc831",
+          "elevation": 7.74478349030018
+        },
+        {
+          "version": "after",
+          "sha256": "cd293e2ad47b3299355a82065656959e77777146a4f802e4c7af8c44a19f779d",
+          "elevation": 7.744783490300179,
+          "absoluteEye": 9.36478349030018
+        }
+      ]
+    }
+  }
+}

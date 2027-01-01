@@ -1,0 +1,55 @@
+{
+  "id": "ref-91fa6195a5b4b292",
+  "url": "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/SchoolHouse_0219_0111.jpg",
+  "aliases": [
+    "https://trumpingtonlocalhistorygroup.org/subjects/subjects_schoolhouse_taylor/"
+  ],
+  "photographer": "Andrew Roberts",
+  "date": "2011-01-28",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d1e89a1b0b27bb0a158ae9eb4ffbfcd0c1608db83a73d627be8219ce1428473b",
+  "width": 461,
+  "height": 307,
+  "views": {
+    "streets-bb/pao3": {
+      "name": "School House from the pavement by The Old House",
+      "targets": [
+        "w150907261"
+      ],
+      "context": [
+        "w150907272",
+        "w4079967"
+      ],
+      "cameraBlock": "B812",
+      "fit": "estimated",
+      "note": "Refit of the previous Church Lane approach. Eye moved to the pavement outside No. 20. Check the flint wall, gateway, porch, rooftops, chimneys and church tower. EXIF gives 28 January 2011, gallery caption gives 29 January. Link only. Source credit © Andrew Roberts / Trumpington Local History Group.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-474.893,3321.645],
+        "view": [-485.7212194192496,3323.581404970192],
+        "heading": 259.861,
+        "pitch": 0.08526,
+        "rollDeg": -0.334,
+        "vfov": 50.602,
+        "zoom": 1.6232194670408748,
+        "viewSize": [922,614],
+        "eyeHeight": 1.6976395068500292,
+        "eyeY": 12.234
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b16f53d285391fa5011b6a2da94bd6541693afa307c12a0a11b366c3da96051e",
+          "elevation": 10.53636049314997,
+          "absoluteEye": 12.234
+        },
+        {
+          "version": "after",
+          "sha256": "e5e7b52a51867e30eb17b50a945b807be9fda0c715103b798b865befb63cd992",
+          "elevation": 10.53636049314997,
+          "absoluteEye": 12.234
+        }
+      ]
+    }
+  }
+}

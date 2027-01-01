@@ -1,0 +1,79 @@
+{
+  "id": "ref-8a1183722cf9be98",
+  "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=8&search=Wei%20Wang",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "bbfe2964ccbab22fa0b231fb6094a75d8577862a2bbfeb5d431dbedaa6f6ee67",
+  "width": 396,
+  "height": 278,
+  "views": {
+    "streets-bb/wbp-wei": {
+      "name": "Wei Wang House, Barton Road side",
+      "targets": [
+        "w192972948"
+      ],
+      "cameraBlock": "B617-06",
+      "fit": "estimated",
+      "note": "The right-hand photograph in the first row on page 8 of the college guide issued in November 2026. No exposure date. The white garage at left, twin circular lights and swept copper porch identify this front. Use the eaves, side wall, door and garage opening to estimate the lens. Paving levels and the exact camera height are uncertain. Source credit Wolfson College, Cambridge, Accommodation Guide 2026–27.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1079.146,749.027],
+        "view": [-1071.918460883416,740.734673527999],
+        "heading": 41.0752,
+        "pitch": 0.11434,
+        "vfov": 33.078,
+        "zoom": 2.5839923559402136,
+        "viewSize": [1188,834],
+        "eyeHeight": 1.62,
+        "eyeY": 7.073559506416322
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c35a350c808198dd19af2fd79e011befdc15ba700408b706233e0b4744a77230",
+          "elevation": 5.453559506416322
+        },
+        {
+          "version": "after",
+          "sha256": "b227cc85391cbaf5c38856d44b7e855f5fc345a9f2635c0ed6c9374b21183340",
+          "elevation": 5.453559506416322,
+          "absoluteEye": 7.073559506416322
+        }
+      ]
+    },
+    "streets-bb/wbp-wei-4x": {
+      "name": "Wei Wang House, Barton Road side at 4×",
+      "targets": [
+        "w192972948"
+      ],
+      "role": "support",
+      "cameraBlock": "B617-06",
+      "status": "Zoom control",
+      "note": "The right-hand photograph in the first row on page 8 of the college guide issued in November 2026. No exposure date. The white garage at left, twin circular lights and swept copper porch identify this front. Use the eaves, side wall, door and garage opening to estimate the lens. Paving levels and the exact camera height are uncertain. Same eye and heading, central 4× crop. Source credit Wolfson College, Cambridge, Accommodation Guide 2026–27.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1079.146,749.027],
+        "view": [-1071.918460883416,740.734673527999],
+        "heading": 41.0752,
+        "pitch": 0.11434,
+        "vfov": 8.4915,
+        "zoom": 10.336005729732227,
+        "viewSize": [1188,834],
+        "eyeHeight": 1.62,
+        "eyeY": 7.073559506416322
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "43ff16ece1fb4dea85dfe06c6e1be543f5b471e05050401aadddcd6212535395",
+          "elevation": 5.453559506416322
+        },
+        {
+          "version": "after",
+          "sha256": "d1ab25c5baa3c05f85e511b66df57453ea5340f673db653152b6be9428ca3932",
+          "elevation": 5.453559506416322,
+          "absoluteEye": 7.073559506416322
+        }
+      ]
+    }
+  }
+}

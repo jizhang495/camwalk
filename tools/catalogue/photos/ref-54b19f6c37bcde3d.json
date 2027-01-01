@@ -1,0 +1,85 @@
+{
+  "id": "ref-54b19f6c37bcde3d",
+  "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=8&search=Barton",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "8758817cf0a78e1bb777197788d94c9053965a2b195f10944813a320354bd837",
+  "width": 354,
+  "height": 266,
+  "views": {
+    "streets-bc/wbp-barton": {
+      "name": "Barton House, from the garden",
+      "targets": [
+        "w137260113"
+      ],
+      "context": [
+        "w117302487"
+      ],
+      "cameraBlock": "B617-01",
+      "fit": "estimated",
+      "note": "November 2026 edition of the college guide, centre photograph in the second row on p. 8. No exposure date. The brown hip, three paired bands of windows facing the lawn and adjoining Norton House fix the west-facing garden elevation. The far eaves sit behind foliage. Lens and distance estimated from the roof corners. Source credit Wolfson College, Cambridge, Accommodation Guide 2026–27.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1072.254,665.65],
+        "view": [-1061.286347593531,664.8070286535851],
+        "heading": 85.6049,
+        "pitch": 0.06494,
+        "vfov": 36.0126,
+        "zoom": 2.360706382282449,
+        "viewSize": [1188,893],
+        "eyeHeight": 1.62,
+        "eyeY": 6.810473795592787
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ac9f49474ddf0a9d95cf529ca5e6b5632359486e98306e3d911862ab972de310",
+          "elevation": 5.190473795592787
+        },
+        {
+          "version": "after",
+          "sha256": "c9f015e920c9817687c099c13e425399a425f940ab3ab60835678ef2611456d4",
+          "elevation": 5.190473795592787,
+          "absoluteEye": 6.810473795592787
+        }
+      ]
+    },
+    "streets-bc/wbp-barton-4x": {
+      "name": "Barton House, from the garden at 4×",
+      "targets": [
+        "w137260113"
+      ],
+      "role": "support",
+      "context": [
+        "w117302487"
+      ],
+      "cameraBlock": "B617-01",
+      "status": "Zoom control",
+      "note": "November 2026 edition of the college guide, centre photograph in the second row on p. 8. No exposure date. The brown hip, three paired bands of windows facing the lawn and adjoining Norton House fix the west-facing garden elevation. The far eaves sit behind foliage. Lens and distance estimated from the roof corners. Same camera position and direction as the full frame. Source credit Wolfson College, Cambridge, Accommodation Guide 2026–27.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1072.254,665.65],
+        "view": [-1061.286347593531,664.8070286535851],
+        "heading": 85.6049,
+        "pitch": 0.06494,
+        "vfov": 9.2913,
+        "zoom": 9.442857421552723,
+        "viewSize": [1188,893],
+        "eyeHeight": 1.62,
+        "eyeY": 6.810473795592787
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3c51aeab77dc03ca34649f7420f6e8aeebd8a4a5ae12d673657c8155cfaf3d00",
+          "elevation": 5.190473795592787
+        },
+        {
+          "version": "after",
+          "sha256": "47406434fcab21729d3361c2698ba85dc8f85c45f953cf4e3b8d8f4c5e9a2a3c",
+          "elevation": 5.190473795592787,
+          "absoluteEye": 6.810473795592787
+        }
+      ]
+    }
+  }
+}

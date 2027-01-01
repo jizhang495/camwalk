@@ -1,0 +1,48 @@
+{
+  "id": "ref-2f3c0b9d4f4a706c",
+  "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=18",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3ae9e984d204ad0de22eb2d08027f07f78b77904b081c09b1089d2a99c6268c8",
+  "width": 230,
+  "height": 172,
+  "views": {
+    "streets-be/fdcorner": {
+      "name": "Ditton Corner, No. 5 Church Street",
+      "targets": [
+        "w211724305"
+      ],
+      "context": [
+        "w3702285"
+      ],
+      "cameraBlock": "B175",
+      "fit": "estimated",
+      "note": "Small photograph in the 2006 appraisal, PDF page 18, image Im0 (121 0 R). Capture date unknown. Check the stepped slate roof, painted brick, porch glazing, two bays and low side garage against the 1 m survey. Screening has probably changed. Source credit South Cambridgeshire District Council · Fen Ditton Conservation Area Appraisal, p. 16.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3538.478,-2076.522],
+        "view": [3528.140396578291,-2080.2815153272027],
+        "heading": 289.985,
+        "pitch": 0.03537,
+        "vfov": 22.849,
+        "zoom": 3.7971371473195283,
+        "viewSize": [1100,823],
+        "eyeHeight": 1.5315101054906854,
+        "eyeY": 8.733
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "fdc153712b1e8c16fc399be3258e324abbfcc53d8e76059b97b2cf7d2328c058",
+          "elevation": 7.201489894509315,
+          "absoluteEye": 8.733
+        },
+        {
+          "version": "after",
+          "sha256": "5c54dc18f028b640087fc4c56c5cf590a16102d1875012b3cad7e9f7b0e58d23",
+          "elevation": 7.201489894509315,
+          "absoluteEye": 8.733
+        }
+      ]
+    }
+  }
+}

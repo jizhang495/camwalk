@@ -6,6 +6,7 @@
     "type": "Feature",
     "id": "B661",
     "properties": {
+      "photoViews": ["ref-f83755165e820af5#streets-bf/driftway-grove","ref-f83755165e820af5#streets-bf/driftway-grove-4x"],
       "name": "Lammas Land",
       "category": "green",
       "buildings": {
@@ -43,6 +44,7 @@
     "type": "Feature",
     "id": "B667",
     "properties": {
+      "photoViews": ["geograph-6829486#streets-bg/wbp-corner","geograph-6829486#streets-bg/wbp-corner-4x"],
       "name": "Barton Road · Selwyn Road",
       "category": "residential",
       "buildings": {
@@ -343,7 +345,7 @@
     "type": "Feature",
     "id": "B696",
     "properties": {
-      "photoViews": ["commons-140152701#streets-p/newnham-butcher","commons-140152701#streets-p/newnham-butcher-4x","geograph-5054749#streets-ao/newnham-grantchester-gables","geograph-5054749#streets-ao/newnham-grantchester-gables-4x","geograph-6458193#streets-ao/newnham-grantchester-east","geograph-7191671#streets-as/newnham-coop","geograph-7191671#streets-as/newnham-coop-4x","geograph-7191671#streets-as/newnham-coop-gable-4x","geograph-7353944#streets-ao/newnham-grantchester-cottages","geograph-7353944#streets-ao/newnham-grantchester-cottages-4x"],
+      "photoViews": ["commons-140152701#streets-p/newnham-butcher","commons-140152701#streets-p/newnham-butcher-4x","geograph-5054749#streets-ao/newnham-grantchester-gables","geograph-5054749#streets-ao/newnham-grantchester-gables-4x","geograph-6458193#streets-ao/newnham-grantchester-east","geograph-7191671#streets-as/newnham-coop","geograph-7191671#streets-as/newnham-coop-4x","geograph-7191671#streets-as/newnham-coop-gable-4x","geograph-7353944#streets-ao/newnham-grantchester-cottages","geograph-7353944#streets-ao/newnham-grantchester-cottages-4x","ref-12bce81ca2bac4b7#streets-bj/lammas-cycle","ref-12bce81ca2bac4b7#streets-bj/lammas-cycle-4x","ref-1724d0f818d40a94#streets-bf/driftway-approach","ref-1724d0f818d40a94#streets-bf/driftway-approach-4x","ref-46b0756f16ca2e1b#streets-bb/lammas-roofs","ref-46b0756f16ca2e1b#streets-bb/lammas-roofs-4x","ref-46b0756f16ca2e1b#streets-bf/driftway-garden-4x","ref-e91d7283a1c49c73#streets-bb/lammas-path","ref-e91d7283a1c49c73#streets-bb/lammas-path-4x","ref-f83755165e820af5#streets-bf/driftway-grove","ref-f83755165e820af5#streets-bf/driftway-grove-4x"],
       "name": "Newnham Croft and Owlstone Road",
       "category": "residential",
       "description": "Terraced homes, Lammas Court and Queens’ College accommodation at Owlstone Croft share this area.",
@@ -717,7 +719,7 @@
     "type": "Feature",
     "id": "B786",
     "properties": {
-      "photoViews": ["commons-152861078#streets-p/blueball","commons-152861078#streets-p/blueball-4x","commons-193105572#streets-ab/lacies-bend","commons-193105572#streets-ab/lacies-bend-4x","commons-194053646#streets-ab/broadway-verge","commons-194053646#streets-ab/broadway-verge-4x","geograph-5019015#streets-as/lacies-house","geograph-5019015#streets-as/lacies-house-4x","geograph-5234104#streets-au/grantmerton","geograph-5234104#streets-au/grantmerton-4x","geograph-5716435#grantchester-and-streets/rupert-west","geograph-6323408#streets-aw/grantnorthend","geograph-6413541#streets-ap/grantcobblers","geograph-6413541#streets-ap/grantcobblers-4x","geograph-6413637#streets-av/grantlodgecourt","geograph-6413637#streets-av/grantlodgecourt-4x","geograph-6441748#streets-aq/grantgrape","geograph-6441748#streets-aq/grantgrape-4x","geograph-6442061#streets-t/grantcottages","geograph-6442061#streets-t/grantcottages-4x","geograph-6975700#grantchester-and-streets/rupert","geograph-6975700#grantchester-and-streets/rupert-4x","geograph-6982577#streets-as/lacies-return","geograph-6982577#streets-as/lacies-return-4x","geograph-7270620#streets-au/grantchapel","geograph-7270620#streets-au/grantchapel-4x","geograph-8306526#streets-as/lacies-boards","geograph-8306526#streets-as/lacies-boards-4x"],
+      "photoViews": ["commons-152861078#streets-p/blueball","commons-152861078#streets-p/blueball-4x","commons-193105572#streets-ab/lacies-bend","commons-193105572#streets-ab/lacies-bend-4x","commons-194053646#streets-ab/broadway-verge","commons-194053646#streets-ab/broadway-verge-4x","geograph-5005671#streets-bg/ctnstulp","geograph-5005671#streets-bg/ctnstulp-4x","geograph-5019015#streets-as/lacies-house","geograph-5019015#streets-as/lacies-house-4x","geograph-5234104#streets-au/grantmerton","geograph-5234104#streets-au/grantmerton-4x","geograph-5571211#streets-bc/ctnwest","geograph-5571211#streets-bc/ctnwest-4x","geograph-5716435#grantchester-and-streets/rupert-west","geograph-6323408#streets-aw/grantnorthend","geograph-6413541#streets-ap/grantcobblers","geograph-6413541#streets-ap/grantcobblers-4x","geograph-6413637#streets-av/grantlodgecourt","geograph-6413637#streets-av/grantlodgecourt-4x","geograph-6441748#streets-aq/grantgrape","geograph-6441748#streets-aq/grantgrape-4x","geograph-6442061#streets-t/grantcottages","geograph-6442061#streets-t/grantcottages-4x","geograph-6835262#streets-bc/ctnpair","geograph-6835262#streets-bc/ctnpair-4x","geograph-6835263#streets-be/ctnburnt","geograph-6975700#grantchester-and-streets/rupert","geograph-6975700#grantchester-and-streets/rupert-4x","geograph-6982577#streets-as/lacies-return","geograph-6982577#streets-as/lacies-return-4x","geograph-7270620#streets-au/grantchapel","geograph-7270620#streets-au/grantchapel-4x","geograph-8306526#streets-as/lacies-boards","geograph-8306526#streets-as/lacies-boards-4x"],
       "name": "Lacies Farm",
       "category": "residential",
       "buildings": {
@@ -933,6 +935,7 @@
     "type": "Feature",
     "id": "B798",
     "properties": {
+      "photoViews": ["geograph-5005672#streets-bg/ctnstulpsouth","geograph-5005672#streets-bg/ctnstulpsouth-4x","ref-6195055bc4323f28#streets-bm-current/ctnbend","ref-96d96faf98637686#streets-bk/ctnnutters"],
       "name": "Tabrum Close · Widnall Close",
       "category": "residential",
       "buildings": {
@@ -954,7 +957,7 @@
     "type": "Feature",
     "id": "B799",
     "properties": {
-      "photoViews": ["geograph-6441748#streets-aq/grantgrape","geograph-6441748#streets-aq/grantgrape-4x"],
+      "photoViews": ["geograph-5005672#streets-bg/ctnstulpsouth","geograph-5005672#streets-bg/ctnstulpsouth-4x","geograph-5571211#streets-bc/ctnwest","geograph-5571211#streets-bc/ctnwest-4x","geograph-6441748#streets-aq/grantgrape","geograph-6441748#streets-aq/grantgrape-4x","geograph-6835262#streets-bc/ctnpair","geograph-6835262#streets-bc/ctnpair-4x","ref-4d5a0c693ff53539#streets-bd/ctn35","ref-6195055bc4323f28#streets-bm-current/ctnbend","ref-96d96faf98637686#streets-bk/ctnnutters","ref-b1a31511f224252b#streets-bk/ctnpet","ref-b1a31511f224252b#streets-bk/ctnpet-4x","ref-b6a2bbdfb389c3b9#streets-bd/ctn27","ref-ece8028eedfa8568#streets-bm-current/ctnstulp13"],
       "name": "Stulpfield Road · Crome Ditch Close",
       "category": "residential",
       "buildings": {
@@ -1058,7 +1061,7 @@
     "type": "Feature",
     "id": "B800",
     "properties": {
-      "photoViews": ["commons-193105572#streets-ab/lacies-bend","commons-193105572#streets-ab/lacies-bend-4x","commons-193105572#streets-at/lacies-houses-4x","geograph-3424005#streets-at/bridle-way","geograph-5214534#streets-ay/east-bridle-tree","geograph-5214534#streets-ay/east-bridle-tree-4x","geograph-6982577#streets-as/lacies-return","geograph-6982577#streets-as/lacies-return-4x","geograph-6982577#streets-ay/east-bridle-return","ref-28cddfa5aa21b34e#streets-ax/salt-aerial","ref-3c5c00ab2f3eba88#streets-ax/salt-drive","ref-8b2fad5a51a40871#streets-av/bridle-rose","ref-9067bf21ab3f9f5f#streets-ax/salt-lawn","ref-9067bf21ab3f9f5f#streets-ax/salt-lawn-4x","ref-e23dbf43aefb87c9#streets-ax/salt-carport"],
+      "photoViews": ["commons-193105572#streets-ab/lacies-bend","commons-193105572#streets-ab/lacies-bend-4x","commons-193105572#streets-at/lacies-houses-4x","geograph-3424005#streets-at/bridle-way","geograph-5005671#streets-bg/ctnstulp","geograph-5005671#streets-bg/ctnstulp-4x","geograph-5005672#streets-bg/ctnstulpsouth","geograph-5005672#streets-bg/ctnstulpsouth-4x","geograph-5214534#streets-ay/east-bridle-tree","geograph-5214534#streets-ay/east-bridle-tree-4x","geograph-6982577#streets-as/lacies-return","geograph-6982577#streets-as/lacies-return-4x","geograph-6982577#streets-ay/east-bridle-return","ref-28cddfa5aa21b34e#streets-ax/salt-aerial","ref-3c5c00ab2f3eba88#streets-ax/salt-drive","ref-47c60fd9a876f7bc#streets-bg/ctnstulp2","ref-8b2fad5a51a40871#streets-av/bridle-rose","ref-9067bf21ab3f9f5f#streets-ax/salt-lawn","ref-9067bf21ab3f9f5f#streets-ax/salt-lawn-4x","ref-b1a31511f224252b#streets-bk/ctnpet","ref-b1a31511f224252b#streets-bk/ctnpet-4x","ref-e23dbf43aefb87c9#streets-ax/salt-carport"],
       "name": "Bridle Way · Sladwell Close",
       "category": "residential",
       "buildings": {
@@ -1112,6 +1115,7 @@
     "type": "Feature",
     "id": "B802",
     "properties": {
+      "photoViews": ["ref-ece8028eedfa8568#streets-bm-current/ctnstulp13"],
       "name": "Stulpfield Road · Sladwell Close",
       "category": "residential",
       "description": "Mapped housing covers 92% of the block between Stulpfield Road and Sladwell Close, though neither building has a specific use tag.",

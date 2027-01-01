@@ -1,0 +1,55 @@
+{
+  "id": "ref-59bfa90153b2e1cb",
+  "url": "https://www.rightmove.co.uk/house-prices/details/13b1d3a0-ce52-4594-b890-6f8976d92cfc",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/9a766ac24/146801015/9a766ac2470e437acc7d26b21ff6ea36_max_296x197.jpg"
+  ],
+  "date": "2024-04-13",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d5b6fb77e57eb19d3972feca5e6b69747af7c358eb2d2b7a5ebd4c9eb7e36d49",
+  "width": 263,
+  "height": 197,
+  "views": {
+    "streets-bl/riverreturn": {
+      "name": "Renard Way, entrance from the path",
+      "targets": [
+        "w694358322",
+        "w694358316",
+        "w694358317"
+      ],
+      "context": [
+        "w500805696"
+      ],
+      "cameraBlock": "B838",
+      "fit": "estimated",
+      "note": "Public CB2 9EW index thumbnail for No. 60. EXIF date taken, iPhone 11, 26 mm equivalent. The steel balcony structure and top right projecting window are visible beside the stair block. Estimated angle and kerb. Source credit Rightmove · 60 Renard Way.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-970.062,3788.266],
+        "view": [-981.001841147517,3787.1171415809185],
+        "heading": 275.995,
+        "pitch": 0.11686,
+        "rollDeg": 0,
+        "vfov": 51.409,
+        "zoom": 1.5940673069704874,
+        "viewSize": [1052,788],
+        "eyeHeight": 1.542106313705446,
+        "eyeY": 10.887
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5a6458ed74a83680c05c16bf3697fb58f494d430b59150619f41fc2b311c2c4e",
+          "elevation": 9.344893686294554,
+          "absoluteEye": 10.887
+        },
+        {
+          "version": "after",
+          "sha256": "f435abc2a878441794c9b6639f00687e4f88788f6f6fe11fc27e6a226cbb64d0",
+          "elevation": 9.344893686294554,
+          "absoluteEye": 10.887
+        }
+      ]
+    }
+  }
+}

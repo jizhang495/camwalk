@@ -1,0 +1,131 @@
+{
+  "id": "ref-9eab987512220852",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/2018/P60314529m.html",
+  "aliases": [
+    "https://www.cambridge2000.com/cambridge2000/images/2018/P60314529m.jpg",
+    "https://cambridge2000.com/cambridge2000/html/2018/P60314529m.html"
+  ],
+  "date": "2018-06-03",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e0bd1978d1b7070a6322a9d331deef627b4d5cbc0767007963fb4f572cb751f5",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-bb/jwc-roost": {
+      "name": "West Court · Roost from the Orchard",
+      "targets": [
+        "w1211030517"
+      ],
+      "cameraBlock": "B448",
+      "fit": "estimated",
+      "note": "Match both flights, the eight basement lights and posts under the pergola. Retain the street model’s terrain difference at the near flight, and the 2018 outdoor furniture as context. The eye is set relative to the surveyed deck because of the steeper lawn in the photo. Source credit Cambridge 2000 · Jesus College West Court, bar.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [305.333,-601.123],
+        "view": [300.8121170424756,-591.0949584522019],
+        "heading": 204.267,
+        "pitch": -0.00576,
+        "vfov": 37.877,
+        "zoom": 2.236274189874625,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.1206574059575782,
+        "eyeY": 3.17
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "87090ee2e081e296d1ce2cfba2a68f9f854758f96c8801ecf8d37c3649658c7c",
+          "elevation": 2.0493425940424217,
+          "absoluteEye": 3.17
+        },
+        {
+          "version": "after",
+          "sha256": "dd3b66ecc2785d0970e191f41c180d376e5f5e6be9b6ed4c10ed9481aa7917b2",
+          "elevation": 2.0493425940424217,
+          "absoluteEye": 3.17
+        }
+      ]
+    },
+    "streets-bb/jwc-roost-4x": {
+      "name": "West Court · Roost from the Orchard · 4×",
+      "targets": [
+        "w1211030517"
+      ],
+      "role": "support",
+      "cameraBlock": "B448",
+      "status": "Zoom control",
+      "note": "Turn slightly west towards the café glazing from the same position. Check the timber beams, screens and visible interior behind the outdoor tables. Source credit Cambridge 2000 · Jesus College West Court, bar.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [305.333,-601.123],
+        "view": [301.48413575276123,-590.8183290199868],
+        "heading": 200.481,
+        "pitch": 0.03898,
+        "vfov": 9.806,
+        "zoom": 8.944978687614078,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.1206574059575782,
+        "eyeY": 3.17
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5fd6bbc1138512a3a583eba889f517702b5ca67cb7bacd0132bfff0ae6b2cde8",
+          "elevation": 2.0493425940424217,
+          "absoluteEye": 3.17
+        },
+        {
+          "version": "after",
+          "sha256": "33585f634135f11f08e15eff77e915d364dabb1e2aca1194cddf54c2ad915ec8",
+          "elevation": 2.0493425940424217,
+          "absoluteEye": 3.17
+        }
+      ]
+    },
+    "streets-be/jwc-roost-lights": {
+      "name": "West Court · Brewery Room lights · 4×",
+      "targets": [
+        "w1211030517"
+      ],
+      "role": "support",
+      "cameraBlock": "B448",
+      "status": "Zoom control",
+      "note": "Turn downwards to the central group of eight low lights behind the terrace face. The daytime view shows green panes. The arches can be seen clearly at dusk in Nick Kane’s frontal photograph and in the college’s Roost guest photograph. Source credit Cambridge 2000 · Jesus College West Court, bar.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          305.333,
+          -601.123
+        ],
+        "view": [
+          299.6058274321683,
+          -591.7315414136954
+        ],
+        "heading": 211.376,
+        "pitch": -0.04831,
+        "vfov": 9.806,
+        "zoom": 8.944978687614078,
+        "viewSize": [
+          1200,
+          900
+        ],
+        "eyeHeight": 1.1206574059575782,
+        "eyeY": 3.17
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b7fc087de9413e123f2717aa5dd2dcc5e9af9bbdc0a5cfa2224d55186ee270fe",
+          "elevation": 2.0493425940424217,
+          "absoluteEye": 3.17
+        },
+        {
+          "version": "after",
+          "sha256": "96958a0039ab81dfb234325330ff182a2948d7e4b42a3b92b50bab0af32d97a9",
+          "elevation": 2.0493425940424217,
+          "absoluteEye": 3.17
+        }
+      ]
+    }
+  }
+}

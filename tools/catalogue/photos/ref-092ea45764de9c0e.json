@@ -1,0 +1,89 @@
+{
+  "id": "ref-092ea45764de9c0e",
+  "url": "https://oc2.greatercambridgeplanning.org/docfiles/1329/Trumpington_Draft%20%20Conservation%20Area%20Appraisal%20Oct%202025%201.pdf#page=1",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2367cf56b69b7d8e410b14b0e2933830040f6b236268f62ef228f8a312b3dc9d",
+  "width": 1320,
+  "height": 990,
+  "views": {
+    "streets-bb/pao1": {
+      "name": "The Old House from the western bend of Church Lane",
+      "targets": [
+        "w150907272"
+      ],
+      "context": [
+        "w4079967"
+      ],
+      "cameraBlock": "B808-U4",
+      "fit": "estimated",
+      "note": "October 2025 draft Trumpington appraisal, front cover. Photograph date not specified. Estimate from both stepped gables, the 1924 mansard, casements and brick bands. Compare the kerb, flint wall and distant cottages. Link only. Source credit © Greater Cambridge Shared Planning.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-497.577,3332.766],
+        "view": [-486.84709165231936,3330.343384295772],
+        "heading": 77.277,
+        "pitch": 0.19729,
+        "rollDeg": 1.118,
+        "vfov": 50.293,
+        "zoom": 1.634612946003864,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.7236474901282506,
+        "eyeY": 12.282
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9b6ab01c4592ba81137186374ec800f35935a4716c8e76ce5e65fbb82adf618a",
+          "elevation": 10.55835250987175,
+          "absoluteEye": 12.282
+        },
+        {
+          "version": "after",
+          "sha256": "17c6a119febe7db54dfac098c80a184d2fcae23a8189a434e6b503a433a42150",
+          "elevation": 10.55835250987175,
+          "absoluteEye": 12.282
+        }
+      ]
+    },
+    "streets-bb/pao1-4x": {
+      "name": "The Old House from the western bend of Church Lane · 4×",
+      "targets": [
+        "w150907272"
+      ],
+      "role": "support",
+      "context": [
+        "w4079967"
+      ],
+      "cameraBlock": "B808-U4",
+      "status": "Zoom control",
+      "note": "October 2025 draft Trumpington appraisal, front cover. Photograph date not specified. Estimate from both stepped gables, the 1924 mansard, casements and brick bands. Compare the kerb, flint wall and distant cottages. Link only. Same position, 4× diagnostic. Source credit © Greater Cambridge Shared Planning.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-497.577,3332.766],
+        "view": [-486.84709165231936,3330.343384295772],
+        "heading": 77.277,
+        "pitch": 0.19729,
+        "rollDeg": 1.118,
+        "vfov": 13.3868,
+        "zoom": 6.538443189923739,
+        "viewSize": [1280,960],
+        "eyeHeight": 1.7236474901282506,
+        "eyeY": 12.282
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2e6132a0a4d07b0a6ac725bf713232204dbd415b83c5909846c594f773e86520",
+          "elevation": 10.55835250987175,
+          "absoluteEye": 12.282
+        },
+        {
+          "version": "after",
+          "sha256": "7f1617b25ee36dfc2106d8c2e0d151dd6603b7059a421239f96ce8ef3fd9fd0c",
+          "elevation": 10.55835250987175,
+          "absoluteEye": 12.282
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "id": "ref-964b236e3b3c008b",
+  "url": "https://rhpartnership.co.uk/Content/Images/Project%20images/Napp%20Pharmaceutical%20Entrance%20%26%20Restaurant/rhp_Napp_Copyright_Chris-Chudleigh%284%29_750x510.jpg",
+  "photographer": "Chris Chudleigh",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "303f827ebbff9ccbe73aef14dab3aecf7dccf6f7b896cd1c14d74f9e6a30c8b5",
+  "width": 750,
+  "height": 510,
+  "views": {
+    "streets-bh/cy-191-dining": {
+      "name": "191 Cambridge Science Park, staff dining terrace",
+      "targets": [
+        "w28875259"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "A closer architectural view of the retractable sunshade and restaurant corner. The glass, leg and shade geometry are fitted estimates. This is an observation camera in the grounds, with no public access implied. Source credit Chris Chudleigh / R H Partnership.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2158.06,-3468.46],
+        "view": [2157.939243094675,-3479.4593371513843],
+        "heading": 359.371,
+        "pitch": 0.239,
+        "vfov": 48.208,
+        "zoom": 1.7150597287069544,
+        "viewSize": [750,510],
+        "eyeHeight": 1.5258075811862923,
+        "eyeY": 5.754
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f756dc16e9928508387d48b26c85f98b06471aa90d859530c95f8734099f33ed",
+          "elevation": 4.228192418813707,
+          "absoluteEye": 5.754
+        },
+        {
+          "version": "after",
+          "sha256": "49465da9a406df5915bdcc342aa646598e13ac9fece296923c3aeb1133322523",
+          "elevation": 4.228192418813707,
+          "absoluteEye": 5.754
+        }
+      ]
+    }
+  }
+}

@@ -31,5 +31,8 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-b1d484d377765486#streets-bm-current/oagym"
+  ]
 }

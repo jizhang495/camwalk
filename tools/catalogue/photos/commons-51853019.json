@@ -1,0 +1,94 @@
+{
+  "id": "commons-51853019",
+  "url": "https://commons.wikimedia.org/wiki/File:52_High_Street,_Trumpington.jpg",
+  "page": 51853019,
+  "photographer": "Whn64",
+  "date": "2016-09-18",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "e7866f8c81e262bb41ea8d6740bf1570da7af89f69e48d4a1c322311d009d52c",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/2/24/52_High_Street%2C_Trumpington.jpg",
+  "width": 1200,
+  "height": 800,
+  "views": {
+    "streets-bd/paw4": {
+      "name": "52 High Street, south gable and thatched dormers",
+      "targets": [
+        "w150899994"
+      ],
+      "context": [
+        "w45132758"
+      ],
+      "cameraBlock": "B812",
+      "fit": "estimated",
+      "note": "South gable, two diamond-paned dormers and the stepped base to the porch. Fitted from the near pavement on High Street. The 2019 photograph in the same series gives a later check of the ridge, stack and street windows. Source credit Whn64 / Wikimedia Commons, CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-331.552,3389.955],
+        "view": [-336.1284701459476,3379.9522043406228],
+        "heading": 335.415,
+        "pitch": 0.11399,
+        "rollDeg": -0.595,
+        "vfov": 31.037,
+        "zoom": 2.7634265455012486,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.7150056652426748,
+        "eyeY": 14.227
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "152c0a37eb3c7c1631824dbce6c602333581b90a5ae1f5f0752f5b8428297b91",
+          "elevation": 12.511994334757325,
+          "absoluteEye": 14.227
+        },
+        {
+          "version": "after",
+          "sha256": "67a983a71d4f0501cb3716eb448b0a2c5c83660ef8b64d0a966ad60cef3bf86f",
+          "elevation": 12.511994334757325,
+          "absoluteEye": 14.227
+        }
+      ]
+    },
+    "streets-bd/paw4-4x": {
+      "name": "52 High Street, south gable and thatched dormers · 4×",
+      "targets": [
+        "w150899994"
+      ],
+      "role": "support",
+      "context": [
+        "w45132758"
+      ],
+      "cameraBlock": "B812",
+      "status": "Zoom control",
+      "note": "South gable, two diamond-paned dormers and the stepped base to the porch. Fitted from the near pavement on High Street. The 2019 photograph in the same series gives a later check of the ridge, stack and street windows. Same position, 4× diagnostic. Source credit Whn64 / Wikimedia Commons, CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-331.552,3389.955],
+        "view": [-336.1284701459476,3379.9522043406228],
+        "heading": 335.415,
+        "pitch": 0.11399,
+        "rollDeg": -0.595,
+        "vfov": 7.942,
+        "zoom": 11.053684525024453,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.7150056652426748,
+        "eyeY": 14.227
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3c0a761139bee651526fb86cb6a813bc5e389a02ffb651f5e3828f14d008fc63",
+          "elevation": 12.511994334757325,
+          "absoluteEye": 14.227
+        },
+        {
+          "version": "after",
+          "sha256": "a05ebb8bf39340322e70cb482fc46912479a6d28dd21c6a54456324049e2f952",
+          "elevation": 12.511994334757325,
+          "absoluteEye": 14.227
+        }
+      ]
+    }
+  }
+}

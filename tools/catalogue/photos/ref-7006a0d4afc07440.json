@@ -1,0 +1,87 @@
+{
+  "id": "ref-7006a0d4afc07440",
+  "url": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=112&viewrect=670,252,202,151",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ae7b765a8d668eb2895057054ac532814d593963292ceedb54229646705b5a12",
+  "width": 590,
+  "height": 440,
+  "views": {
+    "streets-bm-current/pyf-store": {
+      "name": "Huntingdon Road farm, curved-roof store",
+      "targets": [
+        "w155194974"
+      ],
+      "context": [
+        "w1035483125"
+      ],
+      "cameraBlock": "B227",
+      "fit": "estimated",
+      "note": "Reference only. The survey dates from 2024. The exact exposure date is unknown. The 1 m EA composite shows a broad rounded roof, a step down at the rear and a low return under a metal canopy. Height and width of the shutters, the gate and camera height are estimated. Source credit MD Ecology, Eddington Environmental Statement, September 2025, volume 3 part 3, PDF p.112, top left photograph on sheet 22.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2716.1339,-2922.4723],
+        "view": [-2726.990273397665,-2924.2440665338486],
+        "heading": 279.26899,
+        "pitch": 0.013296,
+        "vfov": 49.8687,
+        "zoom": 1.6504727808621107,
+        "viewSize": [1180,880],
+        "eyeHeight": 1.4596594957411249,
+        "eyeY": 12.008
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c320bf7956fdfc78e30ac0a65a3219348140a8732d9de5bba68a4106f558128e",
+          "elevation": 10.548340504258874,
+          "absoluteEye": 12.008
+        },
+        {
+          "version": "after",
+          "sha256": "96897c23d8265846b1cbf4e60fa25ef3b91fef407cee1d2681dcd72edb3244f5",
+          "elevation": 10.548340504258874,
+          "absoluteEye": 12.008
+        }
+      ]
+    },
+    "streets-bm-current/pyf-store-4x": {
+      "name": "Huntingdon Road farm, curved-roof store at 4×",
+      "targets": [
+        "w155194974"
+      ],
+      "role": "support",
+      "context": [
+        "w1035483125"
+      ],
+      "cameraBlock": "B227",
+      "status": "Zoom control",
+      "note": "Reference only. The survey dates from 2024. The exact exposure date is unknown. The 1 m EA composite shows a broad rounded roof, a step down at the rear and a low return under a metal canopy. Height and width of the shutters, the gate and camera height are estimated. Source credit MD Ecology, Eddington Environmental Statement, September 2025, volume 3 part 3, PDF p.112, top left photograph on sheet 22.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2716.1339,-2922.4723],
+        "view": [-2726.990273397665,-2924.2440665338486],
+        "heading": 279.26899,
+        "pitch": 0.013296,
+        "vfov": 13.25929,
+        "zoom": 6.601894124483114,
+        "viewSize": [1180,880],
+        "eyeHeight": 1.4596594957411249,
+        "eyeY": 12.008
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8d4a1416352e6b7206162b090ea2c96aa9a50f048266ab1032126274927dcced",
+          "elevation": 10.548340504258874,
+          "absoluteEye": 12.008
+        },
+        {
+          "version": "after",
+          "sha256": "f60c4a5ad564895837b2e712298d0c989d63a2c3d1593d4012b6d040cc7b9a81",
+          "elevation": 10.548340504258874,
+          "absoluteEye": 12.008
+        }
+      ]
+    }
+  }
+}

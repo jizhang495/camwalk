@@ -1,0 +1,53 @@
+{
+  "id": "ref-9bd31ad90e14defa",
+  "url": "https://www.rightmove.co.uk/house-prices/details/5a68e8e9-977d-456e-9db0-1332a45ff2fe",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/9d4b1aed9/158213660/9d4b1aed9a5c01dbd85ceab9b86d5e1c.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5861cab15b0ffbd31eb49535568963e9704c070b7ee193cc4e8d16296092bace",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bc/og23": {
+      "name": "Graham Road · blue stair at the south corner",
+      "targets": [
+        "w869928197",
+        "w869928196"
+      ],
+      "context": [
+        "w8066463",
+        "w207099944"
+      ],
+      "cameraBlock": "B017",
+      "fit": "estimated",
+      "note": "Link only. The corner block of 17–27 turns from the busway back to Graham Road. Fit to the entry, centre blue band and paired tall lights on the splayed face. The archive lists no. 23 sold in September 2025. No exposure date. The flanking trunks and the narrow right return towards 29 are approximate. Source credit haart Cambridge via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [623.950422,-3413.570677],
+        "view": [612.9521673126471,-3413.766620441129],
+        "heading": 271.020666,
+        "pitch": 0.205611,
+        "vfov": 45.71931,
+        "zoom": 1.8200917341718896,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6650055705171507,
+        "eyeY": 8.200127
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "dbb3356abf6bb71dde2557e2d076a789f1ee5aaf67fa226593ff6050f728d34c",
+          "elevation": 6.5351214294828495,
+          "absoluteEye": 8.200127
+        },
+        {
+          "version": "after",
+          "sha256": "5e3bdb94e165296075b7ba3b7b9979fd97b908be4b6220d2e291112592a763af",
+          "elevation": 6.5351214294828495,
+          "absoluteEye": 8.200127
+        }
+      ]
+    }
+  }
+}

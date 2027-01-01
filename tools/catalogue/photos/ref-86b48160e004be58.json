@@ -1,0 +1,54 @@
+{
+  "id": "ref-86b48160e004be58",
+  "url": "https://www.alliesandmorrison.com/projects/ash-court",
+  "aliases": [
+    "https://alliesandmorrison.imgix.net/projects/CS_675_AshCourt_Concept_Slider_03.jpg?crop=focalpoint&domain=allies-and-morrison.imgix.net&fit=clip&fm=pjpg&fp-x=0.5&fp-y=0.5&h=666.61341853035&ixlib=php-2.1.1&q=82&w=500"
+  ],
+  "photographer": "Nick Guttridge",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d1703b19d21b05cb53daea3815e9c2822216c42eeda8f0fbf8481e7033f7fbaa",
+  "width": 500,
+  "height": 667,
+  "views": {
+    "streets-bm-current/girtonashgarden-b": {
+      "name": "Girton College, Ash Court above the pool on Orchard Drive",
+      "targets": [
+        "w273081498",
+        "w155223725"
+      ],
+      "context": [
+        "w61568107",
+        "w155223728",
+        "w155223763"
+      ],
+      "cameraBlock": "B084",
+      "fit": "estimated",
+      "note": "The architect’s photograph of the garden side of Ash Court looks along Orchard Drive towards the pool gable. The photograph uses upright correction. Match the stack line, pool edge and sequence of oriels on a standard perspective camera. Exact station uncertain. Shift the station just over 3 m from the first diagnostic to expose the pool ridge beyond the corner of Pear Trees. Source credit Nick Guttridge · Allies and Morrison.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2263.309,-2793.549],
+        "view": [-2274.1376652475633,-2795.482910276156],
+        "heading": 280.1258,
+        "pitch": 0.401,
+        "vfov": 53.1142,
+        "zoom": 1.5351865497953603,
+        "viewSize": [750,1001],
+        "eyeHeight": 1.62,
+        "eyeY": 20.037481340527535
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b5db12d7e02798d92f736954019add908afdd718cb6dbc5e27ec437089e490e8",
+          "elevation": 18.417481340527534
+        },
+        {
+          "version": "after",
+          "sha256": "8d3f86fc08c4bfec7e68f5cd8b5bd405406d916039aebd581eff3bae8169e06d",
+          "elevation": 18.417481340527534,
+          "absoluteEye": 20.037481340527535
+        }
+      ]
+    }
+  }
+}

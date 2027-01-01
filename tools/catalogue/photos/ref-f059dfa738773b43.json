@@ -1,0 +1,52 @@
+{
+  "id": "ref-f059dfa738773b43",
+  "url": "https://www.rightmove.co.uk/house-prices/details/f891472e-9d2b-465b-a1b2-91cf80e0bff3",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/764d6452f/170292692/764d6452f77a99919b59cb4b0b9ac993.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ca003cb77e726dbc8eb5c0e4937875277e2b7d25d66bb8e17ca96dd0591b1a7d",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-be/oc9": {
+      "name": "Chambers Drive · three garages and white door hood",
+      "targets": [
+        "w869928262",
+        "w869928261"
+      ],
+      "context": [
+        "w8066466"
+      ],
+      "cameraBlock": "B017",
+      "fit": "estimated",
+      "note": "Link only. Fit to the garage centres, the brown ground-floor door and the break in the eaves. Only part of the adjoining flats on the right is visible. Source credit Tucker Gardner via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [408.332296,-3417.509092],
+        "view": [402.3205849125144,-3408.2971796143656],
+        "heading": 213.128541,
+        "pitch": 0.226468,
+        "vfov": 54.287241,
+        "zoom": 1.4966775445461469,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.6649925704669926,
+        "eyeY": 8.568021
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ba66292b4dd3329a0d0a453c213ace50c38b76bed3b37267e268a50fe014a2c7",
+          "elevation": 6.903028429533007,
+          "absoluteEye": 8.568021
+        },
+        {
+          "version": "after",
+          "sha256": "1dc4a458a4d2e3d9357d75cb01da65c97dad86b605168f1b5ae37e5ecef1ae45",
+          "elevation": 6.903028429533007,
+          "absoluteEye": 8.568021
+        }
+      ]
+    }
+  }
+}

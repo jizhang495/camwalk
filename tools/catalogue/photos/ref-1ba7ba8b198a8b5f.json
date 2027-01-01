@@ -1,0 +1,53 @@
+{
+  "id": "ref-1ba7ba8b198a8b5f",
+  "url": "https://commons.wikimedia.org/wiki/File:Thomas_Graham_House_-_Entrance_-_Andy_Mabbett_-_03.JPG",
+  "aliases": [
+    "https://upload.wikimedia.org/wikipedia/commons/9/9a/Thomas_Graham_House_-_Entrance_-_Andy_Mabbett_-_03.JPG"
+  ],
+  "photographer": "Andy Mabbett",
+  "date": "2014-10-02",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7aed4ec03fe1624d4914ddcc99db132eecb4debd65010406647d0a8d56d047ab",
+  "width": 3008,
+  "height": 2000,
+  "views": {
+    "streets-bd/cy-tgh-door": {
+      "name": "Thomas Graham House under the canopy",
+      "targets": [
+        "r19644599"
+      ],
+      "context": [
+        "w1432565686"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Door frame, round pulls, glazed gable and heraldic relief. EXIF 18 mm lens and orientation 8, displayed upright at 2000 × 3008. Estimated spacing from door width and the mapped approach. Source credit Andy Mabbett / Wikimedia Commons.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1598.42,-3548.45],
+        "view": [1592.7707167575302,-3539.0114832284753],
+        "heading": 210.902,
+        "pitch": 0.0802,
+        "vfov": 66.713,
+        "zoom": 1.1656371611724512,
+        "viewSize": [850,1278],
+        "eyeHeight": 1.6289314318299262,
+        "eyeY": 8.261
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "01c9eefeedfdac8ce7d42dabe0a730dc1e0223ff8f61286b6818fba282bc738b",
+          "elevation": 6.632068568170073,
+          "absoluteEye": 8.261
+        },
+        {
+          "version": "after",
+          "sha256": "02369198f64226219443dc0669d14c03fa8e45df91b599d06970b932df72c034",
+          "elevation": 6.632068568170073,
+          "absoluteEye": 8.261
+        }
+      ]
+    }
+  }
+}

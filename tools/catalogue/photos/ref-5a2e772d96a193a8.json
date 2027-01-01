@@ -1,0 +1,83 @@
+{
+  "id": "ref-5a2e772d96a193a8",
+  "url": "https://www.bidwells.co.uk/globalassets/kato/cb4/163-cambridge-science-park-milton_347219/img_9338.jpg?width=1600&height=900",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "6c3b08ca32edd48c7f6047e975a43f8dde4f6deb5c8c3e3b44d6a51469ebb925",
+  "width": 1600,
+  "height": 900,
+  "views": {
+    "streets-bk/cy-163-west": {
+      "name": "163 Cambridge Science Park, parking aisle",
+      "targets": [
+        "w28875307"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Bidwells letting photograph. The inset glazed entrance lies between two hipped ranges. Fit to the eaves, gable and striped speed hump. Publication and exposure dates unavailable. Source credit Bidwells, 163 Cambridge Science Park, gallery 347219.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2204.14,-3326.83],
+        "view": [2214.3132954444222,-3322.6462146564986],
+        "heading": 112.355,
+        "pitch": 0.0635,
+        "rollDeg": -0.934,
+        "vfov": 76.02,
+        "zoom": 0.9817805117221998,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.9688731105923614,
+        "eyeY": 5.793
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "10fc5ff886745bc9a9ddfd93b4b27346481b5dcb69cba5b1a47c8d990a8c328e",
+          "elevation": 3.824126889407639,
+          "absoluteEye": 5.793
+        },
+        {
+          "version": "after",
+          "sha256": "a6046168e53288a689152f3e82dec4fc7ae1f7c69170dd565164f81159f26837",
+          "elevation": 3.824126889407639,
+          "absoluteEye": 5.793
+        }
+      ]
+    },
+    "streets-bk/cy-163-west-4x": {
+      "name": "163, blind and mullions",
+      "targets": [
+        "w28875307"
+      ],
+      "role": "support",
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "Fourfold control on the west office windows and overhanging eaves. Source credit Bidwells, 163 Cambridge Science Park, gallery 347219.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2204.14,-3326.83],
+        "view": [2214.3132954444222,-3322.6462146564986],
+        "heading": 112.355,
+        "pitch": 0.0635,
+        "rollDeg": -0.934,
+        "vfov": 22.111654,
+        "zoom": 3.9271220949886745,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.9688731105923614,
+        "eyeY": 5.793
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "dca513a6c20e5cae6f83d57e818ca6730fb1179f6fe8a5beb3aef619ea9fa845",
+          "elevation": 3.824126889407639,
+          "absoluteEye": 5.793
+        },
+        {
+          "version": "after",
+          "sha256": "d95ab29d98099321e86510a7e229da4622984ecfc6220ae33e260bc770d914e9",
+          "elevation": 3.824126889407639,
+          "absoluteEye": 5.793
+        }
+      ]
+    }
+  }
+}

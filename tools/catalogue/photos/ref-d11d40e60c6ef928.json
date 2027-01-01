@@ -1,0 +1,91 @@
+{
+  "id": "ref-d11d40e60c6ef928",
+  "url": "https://www.onthemarket.com/details/11569813/",
+  "aliases": [
+    "https://media.onthemarket.com/properties/11569813/1661202605/image-0-1024x1024.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d9819c0898b0d1f0c662f65550186da57c5515de68792d7f2b19e58174c8214e",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bl/kensington": {
+      "name": "Kensington Court · Quainton Close approach",
+      "targets": [
+        "w169995325"
+      ],
+      "context": [
+        "w3752190"
+      ],
+      "cameraBlock": "B423",
+      "fit": "estimated",
+      "note": "The undated listing image shows the western slab, high white fascia and hedge. Fitted on the two corners and the outer window stacks. The lens is approximately 1.99 m above game ground. The letting date does not date the photograph. Source credit Carter Jonas via OnTheMarket · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2867.38204,-864.96103],
+        "view": [2874.259613326859,-873.5458413044887],
+        "heading": 38.69936,
+        "pitch": -0.01269512,
+        "rollDeg": 0.19405,
+        "vfov": 68.46539,
+        "zoom": 1.1277026194953772,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.9875393729108541,
+        "eyeY": 8.78728
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "14040402cf8a90d599c772f9465b5276a7a4ced0ed9eb78406112f98fb8a6bb5",
+          "elevation": 6.799740627089147,
+          "absoluteEye": 8.78728
+        },
+        {
+          "version": "after",
+          "sha256": "d842033d320a902e8c06c0cb091e25b546795bc6660cee4bb91165b41d000b5d",
+          "elevation": 6.799740627089147,
+          "absoluteEye": 8.78728
+        }
+      ]
+    },
+    "streets-bl/kensington-4x": {
+      "name": "Kensington Court · Windows and planted verge · 4×",
+      "targets": [
+        "w169995325"
+      ],
+      "role": "support",
+      "context": [
+        "w3752190"
+      ],
+      "cameraBlock": "B423",
+      "status": "Zoom control",
+      "note": "Turned towards the nearer outer bay to check the private windows, low verge and screen planting from the same camera position. Source credit Carter Jonas via OnTheMarket · link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2867.38204,-864.96103],
+        "view": [2875.551896211294,-872.3267240940264],
+        "heading": 47.96314,
+        "pitch": 0.055,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.9875393729108541,
+        "eyeY": 8.78728
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7e382d657fcc3ae79a8cd4195bfcb0f5e646584e43babf9cb2e3ed992e451fb0",
+          "elevation": 6.799740627089147,
+          "absoluteEye": 8.78728
+        },
+        {
+          "version": "after",
+          "sha256": "bd90b0415f231f322f426f20d419dd33d33e533f550ccad4e945339c9a8e6aeb",
+          "elevation": 6.799740627089147,
+          "absoluteEye": 8.78728
+        }
+      ]
+    }
+  }
+}

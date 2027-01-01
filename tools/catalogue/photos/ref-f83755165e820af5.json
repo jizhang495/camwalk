@@ -1,0 +1,83 @@
+{
+  "id": "ref-f83755165e820af5",
+  "url": "https://www.greatercambridgeplanning.org/media/5hpl4d2j/newnham-croft-conservation-area-appraisal.pdf#page=55",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e803b5273a9f28811e0f38dffd2aa5ee6e08ccfa3c94bc549241e7708bd9c7ba",
+  "width": 298,
+  "height": 225,
+  "views": {
+    "streets-bf/driftway-grove": {
+      "name": "The Grove from the Driftway",
+      "targets": [
+        "w209774044",
+        "w44960948"
+      ],
+      "cameraBlock": "B661",
+      "fit": "estimated",
+      "note": "Published in 2013, original date unknown. The end bay, the projecting eaves, the high wall and the nearest windows fix this view along the lane. The detached wall returns and sill levels are estimates. Source credit Cambridge City Council · Newnham Croft Conservation Area Appraisal, 2013, p. 55.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-358.696973,865.978522],
+        "view": [-351.3902822901544,874.2011901114256],
+        "heading": 138.3756,
+        "pitch": 0.137617,
+        "vfov": 46.310912,
+        "zoom": 1.794158977731452,
+        "viewSize": [1192,900],
+        "eyeHeight": 1.6227489705999307,
+        "eyeY": 5.325014
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "918f9c7701410eef83edaec5703b0a0aa0a29233af39c5e60eda8894b6f0a599",
+          "elevation": 3.7022650294000696,
+          "absoluteEye": 5.325014
+        },
+        {
+          "version": "after",
+          "sha256": "1af64c451e6e3191925a55fef6be7ecbe2060ce2ba38b98ad355c6971785e115",
+          "elevation": 3.7022650294000696,
+          "absoluteEye": 5.325014
+        }
+      ]
+    },
+    "streets-bf/driftway-grove-4x": {
+      "name": "The Grove from the Driftway · 4×",
+      "targets": [
+        "w209774044",
+        "w44960948"
+      ],
+      "role": "support",
+      "cameraBlock": "B661",
+      "status": "Zoom control",
+      "note": "Published in 2013, original date unknown. The end bay, the projecting eaves, the high wall and the nearest windows fix this view along the lane. The detached wall returns and sill levels are estimates. Source credit Cambridge City Council · Newnham Croft Conservation Area Appraisal, 2013, p. 55.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-358.696973,865.978522],
+        "view": [-351.0131738220599,873.8499405629458],
+        "heading": 135.69104,
+        "pitch": 0.159046,
+        "vfov": 12.205776,
+        "zoom": 7.176635801704553,
+        "viewSize": [1192,900],
+        "eyeHeight": 1.6227489705999307,
+        "eyeY": 5.325014
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8cda8468cfcc993518db800cc1d349d12759e529ec51a5ed4c183ec7f7493add",
+          "elevation": 3.7022650294000696,
+          "absoluteEye": 5.325014
+        },
+        {
+          "version": "after",
+          "sha256": "4009b8f2a07f699b6639e2a0d4960ae608cecdb08ca6168721dd781c33a3f7f4",
+          "elevation": 3.7022650294000696,
+          "absoluteEye": 5.325014
+        }
+      ]
+    }
+  }
+}

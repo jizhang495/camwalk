@@ -1,0 +1,55 @@
+{
+  "id": "ref-9620f744d5b5afe8",
+  "url": "https://images.squarespace-cdn.com/content/v1/56673d86a976aff9578ae437/1507728728421-Y927Z6ZEIZMLG82U3U5Z/CGA-WH-0021.jpg",
+  "aliases": [
+    "https://www.cowpergriffith.co.uk/wesley-college/",
+    "https://images.squarespace-cdn.com/content/v1/56673d86a976aff9578ae437/1507728728421-Y927Z6ZEIZMLG82U3U5Z/CGA-WH-0021.jpg?format=750w"
+  ],
+  "photographer": "Peter Cook",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "01d19ab2a76a07bc161d1e18cfaf7115e5c9bdf6ffaf1c36c5639a6af9773690",
+  "width": 750,
+  "height": 508,
+  "views": {
+    "streets-bl/jwc-wesley-chapel": {
+      "name": "Former Wesley House Chapel · canted window from the upper loggia",
+      "targets": [
+        "w408945080"
+      ],
+      "role": "support",
+      "context": [
+        "w408942229",
+        "w408942231"
+      ],
+      "cameraBlock": "B448",
+      "status": "Detail control",
+      "note": "Elevated non-playable photograph from the Gutteridge loggia, with restricted access in the game. The trefoils, glazing pattern, pierced cresting and the paired turrets are the fixed features. The college announced future archive storage in July 2026. Source credit Peter Cook for Cowper Griffith Architects · Wesley College.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [302.1,-531.006],
+        "view": [312.33297406999213,-535.0416215980774],
+        "heading": 68.477,
+        "pitch": -0.07619,
+        "vfov": 53.522,
+        "zoom": 1.5216219551078065,
+        "viewSize": [1200,813],
+        "eyeHeight": 9.127572438806293,
+        "eyeY": 12.14
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "086505b36234945ffcab6d7b6d4d4b9a4e9e97fec49fb6bd52b24fecaf8cf0ba",
+          "elevation": 3.0124275611937064,
+          "absoluteEye": 12.14
+        },
+        {
+          "version": "after",
+          "sha256": "d2b7aecb95eae22dc5c059101966de985743ef8075202c9aac89cdcfa4b58c14",
+          "elevation": 3.0124275611937064,
+          "absoluteEye": 12.14
+        }
+      ]
+    }
+  }
+}

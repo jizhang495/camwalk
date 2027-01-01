@@ -1,0 +1,82 @@
+{
+  "id": "ref-a2706ffad2a18143",
+  "url": "https://nickkane.co.uk/wp-content/uploads/2019/06/jes37.jpg",
+  "photographer": "Nick Kane",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "073bb50047c7d48da7263ce51833b4a64cd66f1c43612e12e351cce0d9c74f69",
+  "width": 1200,
+  "height": 795,
+  "views": {
+    "streets-bh/jwc-rank-court": {
+      "name": "Rank Building · six oak frames and stair tower",
+      "targets": [
+        "w329732237"
+      ],
+      "cameraBlock": "B448",
+      "fit": "estimated",
+      "note": "Photographed from the north side of West Court. Use the sill bands, six framed bays and tower lantern. The source has parallel verticals. The walking camera tilts up and is constrained by the Webb Building behind it. Upload month does not establish a capture date. Source credit Nick Kane · West Court, Jesus College, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [288.419,-558.5],
+        "view": [286.92004221859406,-547.602609231125],
+        "heading": 187.832,
+        "pitch": 0.28093,
+        "vfov": 47.61,
+        "zoom": 1.7393520656949595,
+        "viewSize": [1200,795],
+        "eyeHeight": 1.6278381764888765,
+        "eyeY": 4.07
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4c70447f35f882579433cc7b8503cdc2dc78b6df910f60df85f26ff7d57dc36f",
+          "elevation": 2.4421618235111238,
+          "absoluteEye": 4.07
+        },
+        {
+          "version": "after",
+          "sha256": "cdaa6c9560f240c4caac21022a70286a522801750d56bd7ae802b9f8861ce53f",
+          "elevation": 2.4421618235111238,
+          "absoluteEye": 4.07
+        }
+      ]
+    },
+    "streets-bh/jwc-rank-court-4x": {
+      "name": "Rank Building · lower court bays · 4×",
+      "targets": [
+        "w329732237"
+      ],
+      "role": "support",
+      "cameraBlock": "B448",
+      "status": "Zoom control",
+      "note": "Same eye, looking at the first two lower bays to the right of the stair tower. Compare the closed curtains, light fittings and shadow lines. Source credit Nick Kane · West Court, Jesus College, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [288.419,-558.5],
+        "view": [289.81214025062974,-547.588576617046],
+        "heading": 172.724,
+        "pitch": 0.07947,
+        "vfov": 12.587,
+        "zoom": 6.957597479284213,
+        "viewSize": [1200,795],
+        "eyeHeight": 1.6278381764888765,
+        "eyeY": 4.07
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "aa5d3c4b39af4463594dafb80c6e08dc2ab0f7acb3f7762c2dab39ad2ebc00e2",
+          "elevation": 2.4421618235111238,
+          "absoluteEye": 4.07
+        },
+        {
+          "version": "after",
+          "sha256": "4963484a3a523b164daf4e998bbda0cb2296bce7afcc1c5a1905ca5dd700d06f",
+          "elevation": 2.4421618235111238,
+          "absoluteEye": 4.07
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "id": "commons-21696287",
+  "url": "https://commons.wikimedia.org/wiki/File:Lord_Ashcroft_Building,_Anglia_Ruskin,_Cambridge,_27_Sep,_2012.jpg",
+  "page": 21696287,
+  "photographer": "Mohammed Tawsif Salam",
+  "date": "2012-09-27",
+  "licence": "https://creativecommons.org/licenses/by-sa/3.0",
+  "licenceName": "CC BY-SA 3.0",
+  "sha256": "803ce8ea942640bb4821064d0d3821ad7114451e2777020544b1b1b29b1544bd",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/4/40/Lord_Ashcroft_Building%2C_Anglia_Ruskin%2C_Cambridge%2C_27_Sep%2C_2012.jpg",
+  "width": 2400,
+  "height": 1800,
+  "views": {
+    "streets-bc/anu-court": {
+      "name": "Ashcroft courtyard, timber lecture rooms",
+      "targets": [
+        "w135077616",
+        "w1211304442"
+      ],
+      "cameraBlock": "B567",
+      "fit": "estimated",
+      "note": "Frontal view of the two timber pods under the glazed upper floors. Fit uses the central tree and the setback of the roof. The 2022 photograph supports the retained eastern corner. Paving, gate positions and furniture are estimates.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1129.164,40.716],
+        "view": [1134.2546409585234,30.964827012538244],
+        "heading": 27.567,
+        "pitch": 0.14414,
+        "rollDeg": -1.926,
+        "vfov": 54.227,
+        "zoom": 1.498617591229628,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.6560000762939442,
+        "eyeY": 8.606
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "472278d5b729dd4a22f19fcd135e6b17eb567dcacd189af3d9842c07158adc98",
+          "elevation": 6.949999923706056,
+          "absoluteEye": 8.606
+        },
+        {
+          "version": "after",
+          "sha256": "2f4de9452d99d5f044b97d9fb9e7c8767ec55cfcaa369db7b3a03aa655f31779",
+          "elevation": 6.949999923706056,
+          "absoluteEye": 8.606
+        }
+      ]
+    },
+    "streets-bc/anu-court-4x": {
+      "name": "Ashcroft courtyard, timber lecture rooms (4×)",
+      "targets": [
+        "w135077616",
+        "w1211304442"
+      ],
+      "role": "support",
+      "cameraBlock": "B567",
+      "status": "Zoom control",
+      "note": "Frontal view of the two timber pods under the glazed upper floors. Fit uses the central tree and the setback of the roof. The 2022 photograph supports the retained eastern corner. Paving, gate positions and furniture are estimates. Detail crop from the same eye.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1129.164,40.716],
+        "view": [1135.3477110731856,31.618653278930104],
+        "heading": 34.205,
+        "pitch": 0.06819,
+        "rollDeg": -1.926,
+        "vfov": 14.589,
+        "zoom": 5.994489797614188,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.6560000762939442,
+        "eyeY": 8.606
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7a7ecbc96ba44f99d1ec8f59a5cfdad08f592d62c1ace189102d8647147ccad9",
+          "elevation": 6.949999923706056,
+          "absoluteEye": 8.606
+        },
+        {
+          "version": "after",
+          "sha256": "5610ee1f41ccc2c192593d647e4898bf0b27cd9a2c0579cbeccf7263fcced1bd",
+          "elevation": 6.949999923706056,
+          "absoluteEye": 8.606
+        }
+      ]
+    }
+  }
+}

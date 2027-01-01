@@ -1,0 +1,49 @@
+{
+  "id": "ref-db4761f10efce2c1",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/0004/P4070576.html",
+  "aliases": [
+    "https://www.cambridge2000.com/cambridge2000/images/0004/P4070576.jpg"
+  ],
+  "date": "2000-04-07",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e03752aed1f063a8003610f0ce35491362ad352e866c2f77802118dcd0018f0c",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-bi/perse-hall": {
+      "name": "The Perse · main hall and reception",
+      "targets": [
+        "w1513761944"
+      ],
+      "cameraBlock": "B784-01",
+      "fit": "estimated",
+      "note": "The 2000 frontage is a reference for the retained silhouette and window spacing only. School aerial imagery and EA surface data support its continued presence. The school records a later mezzanine conversion. The camera estimates use the three gable apexes, reception canopy and lower eaves. Source credit © cambridge2000.com · Perse School, Hills Road, Hall · P4070576.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1523.295,2515.894],
+        "view": [1513.2211610075767,2520.311891799799],
+        "heading": 246.3201,
+        "pitch": 0.104766,
+        "rollDeg": -0.2555,
+        "vfov": 35.31332,
+        "zoom": 2.41064733788319,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.62,
+        "eyeY": 11.647924080491066
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b7916b57f8bb7d7f51ebf75fadd35dd19c05288355a6655c0cf6a06843aba942",
+          "elevation": 10.027924080491065
+        },
+        {
+          "version": "after",
+          "sha256": "0497628ed8609d4abb3b238679fd03b1204c656337b7a2e560b0dbdb6d0b7459",
+          "elevation": 10.027924080491065,
+          "absoluteEye": 11.647924080491066
+        }
+      ]
+    }
+  }
+}

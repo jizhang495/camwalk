@@ -1,0 +1,51 @@
+{
+  "id": "ref-5396b949326403cc",
+  "url": "https://assets.ctfassets.net/2u48p9m6vmwh/18169e7b-2e40-488a-a20e-19945a570c28/60cfa98cbb0645c36e3978d35887fddf/BROCHURE_20018878.pdf#page=2",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "71397c82e4096ec3ce41eebad6ccdeb33bfd08fc7c55509852aebb281a45030d",
+  "width": 1364,
+  "height": 480,
+  "views": {
+    "streets-be/cy-290-road": {
+      "name": "290 Cambridge Science Park from the ring road",
+      "targets": [
+        "r19644599"
+      ],
+      "context": [
+        "w898112258",
+        "w691067458",
+        "w4013845",
+        "w42045366"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "March 2026 brochure, p.2 lower photograph. Fit to the road corner, both doors, eaves, gable and freestanding sign. Approximate eye height and focal length. The page design overlaps the left edge. Source credit Carter Jonas, 290 Cambridge Science Park, March 2026, PDF p.2.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1649.52,-3530.33],
+        "view": [1638.7427077096995,-3528.12773505467],
+        "heading": 258.451,
+        "pitch": 0.0742,
+        "vfov": 24.996,
+        "zoom": 3.461760220551552,
+        "viewSize": [1364,480],
+        "eyeHeight": 1.6151602043509534,
+        "eyeY": 8.043
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9c73ab08db6cee0baf5bdce78d3f371f7688d4e90df3c6634c21f8413086f7bf",
+          "elevation": 6.427839795649046,
+          "absoluteEye": 8.043
+        },
+        {
+          "version": "after",
+          "sha256": "9cf54689d457f764dc1d4eca7581be3fc2494a2e293f0365ccd4654a7efa4f75",
+          "elevation": 6.427839795649046,
+          "absoluteEye": 8.043
+        }
+      ]
+    }
+  }
+}

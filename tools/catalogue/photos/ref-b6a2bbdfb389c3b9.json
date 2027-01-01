@@ -1,0 +1,54 @@
+{
+  "id": "ref-b6a2bbdfb389c3b9",
+  "url": "https://media.rightmove.co.uk/dir/property-photo/50f09093e/28500124/50f09093e2f65f5e161cae28e80206ce_max_296x197.jpg",
+  "aliases": [
+    "https://www.rightmove.co.uk/house-prices/details/28a19906-0211-42f3-be1d-ebc7d8aa9fdd"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "668e98191744f86af243be07082a573a99578d33365f0ccff0af0589688dfa56",
+  "width": 296,
+  "height": 197,
+  "views": {
+    "streets-bd/ctn27": {
+      "name": "Coton Road, the painted gable at No. 27",
+      "targets": [
+        "w179316402",
+        "w201415381"
+      ],
+      "context": [
+        "w179316460",
+        "w4159701"
+      ],
+      "cameraBlock": "B799",
+      "fit": "estimated",
+      "note": "Rightmove sale-history image. The record includes a March 2011 sale, but the image date is unknown. Position estimated from the projecting white gable, porch and ridge stack. The reference is small. Source credit Rightmove sale history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1781.4,2546.786],
+        "view": [-1785.0342449513155,2557.168305314035],
+        "heading": 199.2922,
+        "pitch": 0.040595,
+        "rollDeg": 0.2699,
+        "vfov": 42.7302,
+        "zoom": 1.96150383944896,
+        "viewSize": [888,591],
+        "eyeHeight": 1.5887065033912648,
+        "eyeY": 13.73
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8d014f939975559239fa99874a4d9fa990e41b3249783841f21959a0782c8a03",
+          "elevation": 12.141293496608736,
+          "absoluteEye": 13.73
+        },
+        {
+          "version": "after",
+          "sha256": "a253bc5238d655f12dd86af3ec43576cda59d017582e156ec69c304db681be8d",
+          "elevation": 12.141293496608736,
+          "absoluteEye": 13.73
+        }
+      ]
+    }
+  }
+}

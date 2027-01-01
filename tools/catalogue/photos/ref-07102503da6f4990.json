@@ -1,0 +1,90 @@
+{
+  "id": "ref-07102503da6f4990",
+  "url": "https://www.hopkins.co.uk/assets/uploads/scr-dg-n5.jpg",
+  "aliases": [
+    "https://www.hopkins.co.uk/projects/workplace/schlumberger-cambridge-research-centre/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0a12ef1b9a5606723731dcc80e53a240d49a29cf99f1c35698ae1f864d8932ad",
+  "width": 2560,
+  "height": 1963,
+  "views": {
+    "streets-bc/slbentry": {
+      "name": "Schlumberger reception from the south",
+      "targets": [
+        "w164348234"
+      ],
+      "context": [
+        "w164348238"
+      ],
+      "cameraBlock": "B416",
+      "fit": "estimated",
+      "note": "Hopkins Architects project photograph, individual photographer and date unstated. Reference only, no reuse licence identified. Match the 7 m gap between the square glazed pavilions, the revolving door and the white roof over the atrium. The architectural photograph has near-parallel verticals. A perspective camera approximates the rise. The 1992 completion date is independent of the photograph date. No change to site access. Source credit Hopkins Architects · Schlumberger Cambridge Research Centre.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2460.29682,-782.518515],
+        "view": [-2458.741605935304,-793.4080195439622],
+        "heading": 8.127888,
+        "pitch": 0.218,
+        "vfov": 45.154858,
+        "zoom": 1.845433445749019,
+        "viewSize": [1248,957],
+        "eyeHeight": 1.6923993437666276,
+        "eyeY": 17.097031
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "04521e9eddf0eabb54d2579d5c4c4f4881ad5bbcd60731017ce43d93f93af359",
+          "elevation": 15.404631656233374,
+          "absoluteEye": 17.097031
+        },
+        {
+          "version": "after",
+          "sha256": "7a067eb33b0e0aef8c017611d9cc65f53879ecb7190a3cb714102cc817bcad17",
+          "elevation": 15.404631656233374,
+          "absoluteEye": 17.097031
+        }
+      ]
+    },
+    "streets-bc/slbentry-4x": {
+      "name": "Schlumberger reception, entrance glazing · 4×",
+      "targets": [
+        "w164348234"
+      ],
+      "role": "support",
+      "context": [
+        "w164348238"
+      ],
+      "cameraBlock": "B416",
+      "status": "Zoom control",
+      "note": "Hopkins Architects project photograph, individual photographer and date unstated. Reference only, no reuse licence identified. Same camera position looking along the boardwalk towards the glazed winter garden beyond. Source credit Hopkins Architects · Schlumberger Cambridge Research Centre.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2460.29682,-782.518515],
+        "view": [-2458.741605935304,-793.4080195439622],
+        "heading": 8.127888,
+        "pitch": 0.041,
+        "vfov": 21.718455,
+        "zoom": 4.000000039440954,
+        "viewSize": [1248,957],
+        "eyeHeight": 1.6923993437666276,
+        "eyeY": 17.097031
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "39ed1161d77be8f23ea9d46bbd9a19ebbbdc7a350eaebd3df4652dae5550b34e",
+          "elevation": 15.404631656233374,
+          "absoluteEye": 17.097031
+        },
+        {
+          "version": "after",
+          "sha256": "94f6c0d92b3a76a24d6073d505f9cfaa284799f201d7285a8f79a803c67fe68c",
+          "elevation": 15.404631656233374,
+          "absoluteEye": 17.097031
+        }
+      ]
+    }
+  }
+}

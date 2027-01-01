@@ -1,0 +1,91 @@
+{
+  "id": "geograph-5151238",
+  "url": "https://commons.wikimedia.org/wiki/File:Travellers_Rest_-_geograph.org.uk_-_5151238.jpg",
+  "photographer": "N Chadwick",
+  "date": "2016-06-03",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "f0c4bf1fb5da644297b2807957c7d38cb03593a2d8aae14477cc798066878fd4",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Travellers_Rest_-_geograph.org.uk_-_5151238.jpg",
+  "width": 640,
+  "height": 426,
+  "views": {
+    "streets-bh/pgr-front": {
+      "name": "Former Travellers Rest from Huntingdon Road",
+      "targets": [
+        "w151609776"
+      ],
+      "context": [
+        "w1032682146",
+        "w141699667"
+      ],
+      "cameraBlock": "B254",
+      "fit": "estimated",
+      "note": "Walking height fitted to the principal three lights, chimneyed corners, eaves and lower arches. The June 2016 frontage predates the July 2024 closure. The obsolete pub name and advertisements are excluded. The 2022 Environment Agency heights support the roof and lower wings. Source credit N Chadwick, Geograph via Wikimedia Commons, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1608.8102,-2054.284],
+        "view": [-1615.7994757616425,-2045.789882957734],
+        "heading": 219.44882,
+        "pitch": 0.099389,
+        "vfov": 34.5311,
+        "zoom": 2.4688306290346675,
+        "viewSize": [1152,767],
+        "eyeHeight": 1.62,
+        "eyeY": 20.4886141320467
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "34aeb35863490018bcff1428315c00b0c2aea3ff5e11fe28d2de9c310487d878",
+          "elevation": 18.868614132046698
+        },
+        {
+          "version": "after",
+          "sha256": "fe9e2ba70bc7948861e87c28fa81eaa20d75e750e76d3d5874b40007a333bfce",
+          "elevation": 18.868614132046698,
+          "absoluteEye": 20.4886141320467
+        }
+      ]
+    },
+    "streets-bh/pgr-front-4x": {
+      "name": "Former Travellers Rest, centre sash and canopy at 4×",
+      "targets": [
+        "w151609776"
+      ],
+      "role": "support",
+      "context": [
+        "w1032682146",
+        "w141699667"
+      ],
+      "cameraBlock": "B254",
+      "status": "Zoom control",
+      "note": "Fourfold optical detail at the same 2016 camera centre. The pub closed in July 2024. The fascia text is obsolete. Source credit N Chadwick, Geograph via Wikimedia Commons, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1608.8102,-2054.284],
+        "view": [-1615.7994757616425,-2045.789882957734],
+        "heading": 219.44882,
+        "pitch": 0.099389,
+        "vfov": 8.88608,
+        "zoom": 9.875319149707932,
+        "viewSize": [1152,767],
+        "eyeHeight": 1.62,
+        "eyeY": 20.4886141320467
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "05f282b8014d114864b999cfbc3cd6e9c9936d1f5704f80b3d4b537415d53821",
+          "elevation": 18.868614132046698
+        },
+        {
+          "version": "after",
+          "sha256": "3650f5ebcec5dea3c466027d84f7b916926739a348510b1a4482fe4cf5c8dbaf",
+          "elevation": 18.868614132046698,
+          "absoluteEye": 20.4886141320467
+        }
+      ]
+    }
+  }
+}

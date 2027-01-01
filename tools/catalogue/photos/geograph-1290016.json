@@ -1,0 +1,97 @@
+{
+  "id": "geograph-1290016",
+  "url": "https://www.geograph.org.uk/photo/1290016",
+  "aliases": [
+    "https://s0.geograph.org.uk/geophotos/01/29/00/1290016_8b8b3c67.jpg"
+  ],
+  "photographer": "Mr Ignavy",
+  "date": "2009-02-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "67d0e8455a1994e902735b11eff5714b66099460b6ff00d8cba5deb882c6dc44",
+  "width": 640,
+  "height": 474,
+  "views": {
+    "streets-bh/vetdrum": {
+      "name": "Small Animal Hospital, east lawn and reception rotunda",
+      "targets": [
+        "w129857426"
+      ],
+      "context": [
+        "w164348380",
+        "w129857444"
+      ],
+      "cameraBlock": "B420",
+      "fit": "estimated",
+      "note": "Mr Ignavy, 21 February 2009. Centre the lantern and the glazed chord above the path across the lawn. The crescent spans and parking alignment are approximate. Check the entrance against the more recent access guide. Preserve the private approach.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1947.900236,-769.2125305],
+        "view": [-1958.631747761846,-771.6280336164041],
+        "heading": 282.6850229,
+        "pitch": 0.0097699,
+        "rollDeg": 0.2619619,
+        "vfov": 32.6456674,
+        "zoom": 2.620176968022906,
+        "viewSize": [1280,948],
+        "eyeHeight": 1.6885696789648517,
+        "eyeY": 15.8616795
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7e8deb16161310a65f5e3aabb2c01bd3c90613a8c7fd62ecfc72df48d32ec43b",
+          "elevation": 14.173109821035148,
+          "absoluteEye": 15.8616795
+        },
+        {
+          "version": "after",
+          "sha256": "44e308615d298b8a500e9bd4bff41f5259b600f8f1382936c6e85d5a10a25461",
+          "elevation": 14.173109821035148,
+          "absoluteEye": 15.8616795
+        }
+      ]
+    },
+    "streets-bh/vetdrum-4x": {
+      "name": "Small Animal Hospital, east lawn and reception rotunda · 4×",
+      "targets": [
+        "w129857426"
+      ],
+      "role": "support",
+      "context": [
+        "w164348380",
+        "w129857444"
+      ],
+      "cameraBlock": "B420",
+      "status": "Zoom control",
+      "note": "Mr Ignavy, 21 February 2009. Centre the lantern and the glazed chord above the path across the lawn. The crescent spans and parking alignment are approximate. Check the entrance against the more recent access guide. Preserve the private approach. Centre the diagonal bars and entrance.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1947.900236,-769.2125305],
+        "view": [-1958.57811729736,-771.8550389672498],
+        "heading": 283.9,
+        "pitch": 0.025,
+        "rollDeg": 0.2619619,
+        "vfov": 21.7184552,
+        "zoom": 4.000000001708796,
+        "viewSize": [1280,948],
+        "eyeHeight": 1.6885696789648517,
+        "eyeY": 15.8616795
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "7bbd74944416a8d11197894996b419689b89c6ade5f997a006fde06b6621b1a2",
+          "elevation": 14.173109821035148,
+          "absoluteEye": 15.8616795
+        },
+        {
+          "version": "after",
+          "sha256": "828d3266ec118bfe3eb9ee57bcff0b24b6e743e4a33ef5c50fd861804eab3395",
+          "elevation": 14.173109821035148,
+          "absoluteEye": 15.8616795
+        }
+      ]
+    }
+  }
+}

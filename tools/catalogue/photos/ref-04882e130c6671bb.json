@@ -1,0 +1,55 @@
+{
+  "id": "ref-04882e130c6671bb",
+  "url": "https://www.bio.cam.ac.uk/sites/default/files/styles/full_width_lg/public/vet_med_885x432.png?itok=0npcXggI",
+  "aliases": [
+    "https://www.bio.cam.ac.uk/departments/veterinary-medicine"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "9cd28d91fc303df1f5b9fca6f413969c77e27765223e741b1e8f3261ea4aa5bd",
+  "width": 880,
+  "height": 430,
+  "views": {
+    "streets-bh/vetnorth": {
+      "name": "Veterinary Medicine, north wing and entrance from across the lawn",
+      "targets": [
+        "w28103209"
+      ],
+      "context": [
+        "w129857426",
+        "w164365665",
+        "w164365671",
+        "w776772048"
+      ],
+      "cameraBlock": "B420",
+      "fit": "estimated",
+      "note": "The university publishes this undated photograph without a named photographer or a reuse licence. Reference only. The oblique view fits the three arched north wing lights, the near gabled staircase and the entrance portico. The low wing and portico are the most reliable scale references. The published crop is narrower than the standard 4× lens. Source credit School of the Biological Sciences, University of Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1938.9032184,-902.7764295],
+        "view": [-1944.618769581,-893.3778937258821],
+        "heading": 211.3051265,
+        "pitch": 0.1178847,
+        "rollDeg": 0.2453413,
+        "vfov": 19.5836616,
+        "zoom": 4.446128896450811,
+        "viewSize": [1320,645],
+        "eyeHeight": 1.635165330814722,
+        "eyeY": 15.4867396
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "33976e4843f9282c7bfb8051a60a1044f0cef6abcdefd24238ed9a945e9b1851",
+          "elevation": 13.851574269185278,
+          "absoluteEye": 15.4867396
+        },
+        {
+          "version": "after",
+          "sha256": "bbf42e847fead222b725db940a3cb1643a15aa5f77518bd5fce9930537fcedf4",
+          "elevation": 13.851574269185278,
+          "absoluteEye": 15.4867396
+        }
+      ]
+    }
+  }
+}

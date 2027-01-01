@@ -1,0 +1,87 @@
+{
+  "id": "ref-41d8bf178432688e",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/0005/P5160924.html",
+  "aliases": [
+    "https://www.cambridge2000.com/cambridge2000/images/0005/P5160924.jpg"
+  ],
+  "date": "2000-05-16",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "4654ab6a34bc3f4ac38d909e492ab53e1a7d696c630c001383c9b1dfe408da84",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-bl/anu-arch": {
+      "name": "Ruskin entrance off Collier Road",
+      "targets": [
+        "w135077622"
+      ],
+      "cameraBlock": "B567",
+      "fit": "estimated",
+      "note": "Cambridge 2000, 16 May 2000. The old round-headed doorway faces the service drive behind Collier Road. Matched the brick springing, balcony, parapet and studio windows. The 2022 surface survey still shows the low front range. The 2024 application retains the portal in its south elevation. No assumption that the plaque, gate or operation of these doors is unchanged. The height of the roof lantern in the 2022 survey also constrains the depth. Source credit Cambridge 2000 Project · © cambridge2000.com.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1190.557,164.219],
+        "view": [1195.5787581893144,154.4321749434224],
+        "heading": 27.163,
+        "pitch": 0.17254,
+        "rollDeg": -1.17,
+        "vfov": 46.383,
+        "zoom": 1.791041772540891,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.700449889063833,
+        "eyeY": 11.04
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8c47cc79d2c2a67b64a0cbda559ffd14ccf575101a42b44fd408605ac3fa8ca1",
+          "elevation": 9.339550110936166,
+          "absoluteEye": 11.04
+        },
+        {
+          "version": "after",
+          "sha256": "086fabccf2807c00e1bd8b4ef2a4b156431c49243f6570cd157d60b933530201",
+          "elevation": 9.339550110936166,
+          "absoluteEye": 11.04
+        }
+      ]
+    },
+    "streets-bl/anu-arch-4x": {
+      "name": "Ruskin entrance off Collier Road (4×)",
+      "targets": [
+        "w135077622"
+      ],
+      "role": "support",
+      "cameraBlock": "B567",
+      "status": "Zoom control",
+      "note": "Cambridge 2000, 16 May 2000. The old round-headed doorway faces the service drive behind Collier Road. Matched the brick springing, balcony, parapet and studio windows. The 2022 surface survey still shows the low front range. The 2024 application retains the portal in its south elevation. No assumption that the plaque, gate or operation of these doors is unchanged. The height of the roof lantern in the 2022 survey also constrains the depth. Detail crop from the same eye. Source credit Cambridge 2000 Project · © cambridge2000.com.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1190.557,164.219],
+        "view": [1195.7745057135285,154.53511471932373],
+        "heading": 28.315,
+        "pitch": 0.04568,
+        "rollDeg": -1.17,
+        "vfov": 12.227,
+        "zoom": 7.164083570018607,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.700449889063833,
+        "eyeY": 11.04
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9b8ce98fbf77f253bde26833c4a4c4ae0638a0ed3b3e1af61393d1871865afde",
+          "elevation": 9.339550110936166,
+          "absoluteEye": 11.04
+        },
+        {
+          "version": "after",
+          "sha256": "5f51606328d68359f0abfe1d5d446c1e3db54e03ff073103c6048efcc2a36124",
+          "elevation": 9.339550110936166,
+          "absoluteEye": 11.04
+        }
+      ]
+    }
+  }
+}

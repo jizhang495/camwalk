@@ -1,0 +1,94 @@
+{
+  "id": "ref-d0f7a34a2d36477f",
+  "url": "https://trumpingtonlocalhistorygroup.org/subjects/southwesttrumpington_5000years/",
+  "aliases": [
+    "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/TM_0562_0219.jpg"
+  ],
+  "photographer": "Andrew Roberts",
+  "date": "2019-02-24",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "aec9759e3e174db9038c6d7f75619ec84de98ea550ddab75db18453b1a8eadca",
+  "width": 531,
+  "height": 354,
+  "views": {
+    "streets-bc/kestrelshop": {
+      "name": "Trumpington Meadows, store glazing and cash machine",
+      "targets": [
+        "w620818159"
+      ],
+      "context": [
+        "w921305036"
+      ],
+      "cameraBlock": "B845",
+      "fit": "estimated",
+      "note": "Photo date in caption and EXIF. Use the wide brick pier between the cash machine and entrance to register the older street-level view. Check the shelf ends, pale counters, security gates, window vinyl and paving. The operator still lists this Local. Independent business listings mention a free cash machine and bakery. Exact graphics and stock change over time. Approximate eye and pier stations. Local comparison only. Source credit Andrew Roberts · Trumpington Local History Group.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-884.857,3843.626],
+        "view": [-894.1580590412481,3849.498844345904],
+        "heading": 237.731,
+        "pitch": -0.02962,
+        "rollDeg": 0,
+        "vfov": 46.292,
+        "zoom": 1.794978283077239,
+        "viewSize": [1062,708],
+        "eyeHeight": 1.5848471056222895,
+        "eyeY": 13.231
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "19a6266e46c59351fb31d7febe010e7d398f424d5ffa12c0d119d2ed5a438613",
+          "elevation": 11.64615289437771,
+          "absoluteEye": 13.231
+        },
+        {
+          "version": "after",
+          "sha256": "45f93765c5b4f592b7cace317d321329ee448020f2218b8e11825e48a4384188",
+          "elevation": 11.64615289437771,
+          "absoluteEye": 13.231
+        }
+      ]
+    },
+    "streets-bc/kestrelshop-4x": {
+      "name": "Trumpington Meadows, store glazing and cash machine (4×)",
+      "targets": [
+        "w620818159"
+      ],
+      "role": "support",
+      "context": [
+        "w921305036"
+      ],
+      "cameraBlock": "B845",
+      "status": "Zoom control",
+      "note": "Recentered 4× control from the same station. Look through the closed shop glazing beside the projecting sign. Source centre 384,178. Limited source resolution. Source credit Andrew Roberts · Trumpington Local History Group.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-884.857,3843.626],
+        "view": [-895.4153807365797,3846.7115463408327],
+        "heading": 253.7097,
+        "pitch": -0.0308,
+        "rollDeg": 0,
+        "vfov": 12.2002,
+        "zoom": 7.179940758815005,
+        "viewSize": [1062,708],
+        "eyeHeight": 1.5848471056222895,
+        "eyeY": 13.231
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8973d83da43cd901064477232b69344862919cd2325dd2694d14fcb2f7378b99",
+          "elevation": 11.64615289437771,
+          "absoluteEye": 13.231
+        },
+        {
+          "version": "after",
+          "sha256": "14a9366ca3a9d29d33b528471f58964c8fc1a6e9ce57ed1f464dc220ccb10f1b",
+          "elevation": 11.64615289437771,
+          "absoluteEye": 13.231
+        }
+      ]
+    }
+  }
+}

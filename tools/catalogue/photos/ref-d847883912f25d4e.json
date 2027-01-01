@@ -1,0 +1,89 @@
+{
+  "id": "ref-d847883912f25d4e",
+  "url": "https://omedhealth.com/wp-content/uploads/2025/07/OHII-entrance.png",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a6accd1fa95717cb60755ea0f6c5aa952cb3959e678102ea0e70d387962dceb8",
+  "width": 1200,
+  "height": 800,
+  "views": {
+    "streets-bd/cy-162": {
+      "name": "162 Cambridge Science Park · visitor entrance",
+      "targets": [
+        "w28875318"
+      ],
+      "context": [
+        "w53024413",
+        "w53024406"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "OMED directions photograph, in a July 2025 media directory. Door, canopy upright, lights and brickwork fit a position by the flat plant well on the parking court. Exact position along the wing estimated. Pink circle is a directions overlay. Source credit OMED Health, Cambridge Clinic.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2167.87,-3250.72],
+        "view": [2158.0230678846556,-3245.8171510408943],
+        "heading": 243.531,
+        "pitch": -0.0675,
+        "vfov": 49.757,
+        "zoom": 1.6546900726642175,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.6481864545643328,
+        "eyeY": 5.549
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9bb923e9f18c20c35f3390f2912bd5bd8c8f8a84ba9089933b206c22328905dd",
+          "elevation": 3.9008135454356676,
+          "absoluteEye": 5.549
+        },
+        {
+          "version": "after",
+          "sha256": "ff032edd5887e1a7e309def2c72c0d083f09fdcca1d6b6e04d6a5ebab1f66338",
+          "elevation": 3.9008135454356676,
+          "absoluteEye": 5.549
+        }
+      ]
+    },
+    "streets-bd/cy-162-4x": {
+      "name": "162 Cambridge Science Park · bell and entry notices",
+      "targets": [
+        "w28875318"
+      ],
+      "role": "support",
+      "context": [
+        "w53024413",
+        "w53024406"
+      ],
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "Fourfold detail of the same fitted visitor entrance, centred on the door bell. Source credit OMED Health, Cambridge Clinic.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2167.87,-3250.72],
+        "view": [2158.0230678846556,-3245.8171510408943],
+        "heading": 243.531,
+        "pitch": -0.0675,
+        "vfov": 13.225802,
+        "zoom": 6.618760205855638,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.6481864545643328,
+        "eyeY": 5.549
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4496a5677dc216f8304079d9fc8de152aaafb116c061d231947e0705b8aac1eb",
+          "elevation": 3.9008135454356676,
+          "absoluteEye": 5.549
+        },
+        {
+          "version": "after",
+          "sha256": "0db19c0b9d96cbf76d239e871469ab8640a54e147be63b82a83b4e6a2f5a4934",
+          "elevation": 3.9008135454356676,
+          "absoluteEye": 5.549
+        }
+      ]
+    }
+  }
+}

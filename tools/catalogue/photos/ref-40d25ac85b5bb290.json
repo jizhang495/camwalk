@@ -1,0 +1,54 @@
+{
+  "id": "ref-40d25ac85b5bb290",
+  "url": "https://www.bidwells.co.uk/contentassets/dc2ffbbd055e4d7ab7af64cc1de8ee9c/bidwells-residential-office-10.jpg",
+  "aliases": [
+    "https://www.bidwells.co.uk/news/prestigious-national-residential-agency-award-names-bidwells-as-finalist/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "875e303f2cd13ee04a2796585b524e31d3bebf6214f47814f9e0be5909c6a2af",
+  "width": 2000,
+  "height": 1333,
+  "views": {
+    "streets-bl/pab2": {
+      "name": "Bidwells Residential, Trumpington from the south-east",
+      "targets": [
+        "w779731104"
+      ],
+      "context": [
+        "w4079897",
+        "w45132758",
+        "w150899994"
+      ],
+      "cameraBlock": "B812-U1",
+      "fit": "estimated",
+      "note": "Bidwells twilight view showing the office and its furnishings behind the glass, with No. 52 on the right. Original undated. The fitted eye is elevated to compensate for perspective correction. Daylight in the game and an estimated digital listing. Link only.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-337.405,3403.454],
+        "view": [-344.56045474701176,3395.099392447071],
+        "heading": 319.421,
+        "pitch": 0.06142,
+        "rollDeg": -0.342,
+        "vfov": 54.429,
+        "zoom": 1.4921278879314492,
+        "viewSize": [1260,840],
+        "eyeHeight": 2.5988990545272745,
+        "eyeY": 15.005
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c3d9f74c09570dedec7603d5e0d2e4e785ea19544151e71d1fac5aa62653aac2",
+          "elevation": 12.406100945472726,
+          "absoluteEye": 15.005
+        },
+        {
+          "version": "after",
+          "sha256": "0bd767c2a704629c9c9a7287f331526604adc88c3873aa3806beba78a07137b9",
+          "elevation": 12.406100945472726,
+          "absoluteEye": 15.005
+        }
+      ]
+    }
+  }
+}

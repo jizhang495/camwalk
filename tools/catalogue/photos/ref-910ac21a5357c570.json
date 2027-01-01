@@ -1,0 +1,46 @@
+{
+  "id": "ref-910ac21a5357c570",
+  "url": "https://www.hopkins.co.uk/assets/uploads/scr-db-n7.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ea4b1eb96e5ce14e1ed41ebd14aa86e49c435f02af757e49b2dd64df722013a3",
+  "width": 1830,
+  "height": 2662,
+  "views": {
+    "streets-bc/slbdesk": {
+      "name": "Schlumberger east office, external view of a single bay",
+      "targets": [
+        "w164348238"
+      ],
+      "role": "support",
+      "cameraBlock": "B416",
+      "status": "Detail control",
+      "note": "Hopkins Architects project photograph, individual photographer and date unstated. Reference only, no reuse licence identified. Close diagnostic for a typical square steel bay. Match the 3.6 m paired lights and crossed ties to the undated twilight photo in the Hopkins gallery. The bay identity is an estimate. No temporary furniture or occupant identification is inferred. https://www.hopkins.co.uk/projects/workplace/schlumberger-cambridge-research-centre/ Source credit Hopkins Architects · Schlumberger Cambridge Research Centre.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2413.658914,-862.613174],
+        "view": [-2424.5301682267614,-864.291217961619],
+        "heading": 278.7747,
+        "pitch": 0.047,
+        "vfov": 58.131639,
+        "zoom": 1.3805519506889523,
+        "viewSize": [768,1117],
+        "eyeHeight": 1.2705455871579652,
+        "eyeY": 17.029219
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a17ed9eb4694324595855ef65703de8cd7df1b3a98aa84242bb838bef3d033f5",
+          "elevation": 15.758673412842036,
+          "absoluteEye": 17.029219
+        },
+        {
+          "version": "after",
+          "sha256": "ece1c0562bef2c6b6281d4a9803ca86474b3e3e22accddd8878106091643d50c",
+          "elevation": 15.758673412842036,
+          "absoluteEye": 17.029219
+        }
+      ]
+    }
+  }
+}

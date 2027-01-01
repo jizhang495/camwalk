@@ -1,0 +1,53 @@
+{
+  "id": "geograph-2460635",
+  "url": "https://www.geograph.org.uk/photo/2460635",
+  "photographer": "John Sutton",
+  "date": "2011-06-14",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "2d84efb13cd7116205290c2ffcb0d826fa9f39e36fbb2a9cf99aec8bd03f3385",
+  "download": "https://s0.geograph.org.uk/geophotos/02/46/06/2460635_82e514b3.jpg",
+  "width": 640,
+  "height": 468,
+  "views": {
+    "streets-bm-current/fdgrasseyroad": {
+      "name": "Looking north to Grassey Cottage from The Plough",
+      "targets": [
+        "w211724219"
+      ],
+      "context": [
+        "w3702216",
+        "w211724259"
+      ],
+      "cameraBlock": "B183",
+      "fit": "estimated",
+      "note": "Earlier view from the footway by the pub. Compare the gable, tree cover, low outbuilding and hedge beside No. 19. Bins and vegetation can change.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3487.64454,-2288.79328],
+        "view": [3486.674355843175,-2299.750412047294],
+        "heading": 354.94002,
+        "pitch": 0.02605,
+        "vfov": 23.48473,
+        "zoom": 3.691533993147635,
+        "viewSize": [1100,804],
+        "eyeHeight": 1.3723996145540722,
+        "eyeY": 4.84305
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "367630e0ba08fa0ae16caa139a0a1f8807732078253d3ee0723332fd466d6b50",
+          "elevation": 3.4706503854459276,
+          "absoluteEye": 4.84305
+        },
+        {
+          "version": "after",
+          "sha256": "f79a4fe9b50c9656c79c3129c42ad1ec07d96c759d3290d21dad38c337e31cbe",
+          "elevation": 3.4706503854459276,
+          "absoluteEye": 4.84305
+        }
+      ]
+    }
+  }
+}

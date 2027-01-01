@@ -1,0 +1,91 @@
+{
+  "id": "geograph-6829486",
+  "url": "https://www.geograph.org.uk/photo/6829486",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Barton_Close_at_the_junction_of_Barton_Road_-_geograph.org.uk_-_6829486.jpg"
+  ],
+  "photographer": "David Howard",
+  "date": "2021-05-02",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "e8da9e5c52eb5d8bdb687330cdc49d03fe46b1517d788381d964d98d44b8f5e9",
+  "width": 1920,
+  "height": 1280,
+  "views": {
+    "streets-bg/wbp-corner": {
+      "name": "38 Barton Road across the mouth of Barton Close",
+      "targets": [
+        "w175664023"
+      ],
+      "context": [
+        "w192972948"
+      ],
+      "cameraBlock": "B667",
+      "fit": "estimated",
+      "note": "38 Barton Road stands on the west corner. Cambridge planning appeal APP/Q0505/A/11/2144941, paragraph 10. The college house at 1 Barton Close lies further north. Use the two sides of the eaves, upper windows and dark fence to estimate the seat of the camera. Vertical field of view estimated from EXIF at 21 mm. The hedge hides much of the ground floor. Source credit David Howard, Barton Close at the junction of Barton Road, Geograph, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1018.645,775.776],
+        "view": [-1023.4599375352163,765.8857837975115],
+        "heading": 334.0414,
+        "pitch": 0.04574,
+        "vfov": 39.5262,
+        "zoom": 2.1356472382063467,
+        "viewSize": [1248,832],
+        "eyeHeight": 1.62,
+        "eyeY": 7.229169353038073
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "16809d8eb3ab6c24cfb6c9dea6df15fc967d6ba5b76af1ada28d538db36c6794",
+          "elevation": 5.609169353038073
+        },
+        {
+          "version": "after",
+          "sha256": "80b27d59626b4014199b9e25c18b972e01ed2ad508ad6ef2df1ca0b4ba251a77",
+          "elevation": 5.609169353038073,
+          "absoluteEye": 7.229169353038073
+        }
+      ]
+    },
+    "streets-bg/wbp-corner-4x": {
+      "name": "38 Barton Road across the mouth of Barton Close at 4×",
+      "targets": [
+        "w175664023"
+      ],
+      "role": "support",
+      "context": [
+        "w192972948"
+      ],
+      "cameraBlock": "B667",
+      "status": "Zoom control",
+      "note": "38 Barton Road stands on the west corner. Cambridge planning appeal APP/Q0505/A/11/2144941, paragraph 10. The college house at 1 Barton Close lies further north. Use the two sides of the eaves, upper windows and dark fence to estimate the seat of the camera. Vertical field of view estimated from EXIF at 21 mm. The hedge hides much of the ground floor. Same eye and heading, central 4× crop. Source credit David Howard, Barton Close at the junction of Barton Road, Geograph, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1018.645,775.776],
+        "view": [-1023.4599375352163,765.8857837975115],
+        "heading": 334.0414,
+        "pitch": 0.04574,
+        "vfov": 10.2655,
+        "zoom": 8.542579896308245,
+        "viewSize": [1248,832],
+        "eyeHeight": 1.62,
+        "eyeY": 7.229169353038073
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cbde648b92dbd1cdd4b78fb095cb05649155ee9eb880a46df14a7aea8d3f52c1",
+          "elevation": 5.609169353038073
+        },
+        {
+          "version": "after",
+          "sha256": "9808045580189770a02d30770a67cca160d8ed7226d7ea7c42b353678b68a05c",
+          "elevation": 5.609169353038073,
+          "absoluteEye": 7.229169353038073
+        }
+      ]
+    }
+  }
+}

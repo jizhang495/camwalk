@@ -1,0 +1,97 @@
+{
+  "id": "commons-13147683",
+  "url": "https://commons.wikimedia.org/wiki/File:Schlumberger_building_-_geograph.org.uk_-_600911.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/600911"
+  ],
+  "page": 13147683,
+  "photographer": "Hugh Venables",
+  "date": "2007-09-23",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "909d5040e46a0c20e3093137947bb278377c59f219476d502dfca806cee74df0",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Schlumberger_building_-_geograph.org.uk_-_600911.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "width": 640,
+  "height": 431,
+  "views": {
+    "streets-bc/slbwing": {
+      "name": "Schlumberger east offices and laboratory from the north-east",
+      "targets": [
+        "w164348238"
+      ],
+      "context": [
+        "w511023103"
+      ],
+      "cameraBlock": "B416",
+      "fit": "estimated",
+      "note": "Look south-west from the paddock boundary. The eight eastern mast heads, nearer gable and eastern office corner locate the camera. The 2007 photograph reveals the alternating external screens and dark glass beneath the steel lattice. Compare these surviving features with the 2022 view. The distant services are uncertain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2295.2990029,-970.9943773],
+        "view": [-2305.0285586741493,-965.8625409388411],
+        "heading": 242.1906765,
+        "pitch": 0.0202132,
+        "rollDeg": 1.713278,
+        "vfov": 24.4228892,
+        "zoom": 3.5455989658059184,
+        "viewSize": [1088,733],
+        "eyeHeight": 1.5921907150731194,
+        "eyeY": 16.1747748
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bd5ed39f2b61400e5440d37ce706920b36c1ed05fb2a4517bc045022bf951ed4",
+          "elevation": 14.582584084926882,
+          "absoluteEye": 16.1747748
+        },
+        {
+          "version": "after",
+          "sha256": "ff19b594435734e1e67951d7d3bbc2f1562179bcdff66e21c1552804ce3a7cc5",
+          "elevation": 14.582584084926882,
+          "absoluteEye": 16.1747748
+        }
+      ]
+    },
+    "streets-bc/slbwing-4x": {
+      "name": "Schlumberger east offices and laboratory from the north-east · 4×",
+      "targets": [
+        "w164348238"
+      ],
+      "role": "support",
+      "context": [
+        "w511023103"
+      ],
+      "cameraBlock": "B416",
+      "status": "Zoom control",
+      "note": "Same position and roll, centred slightly to the north on the four visible end spans and roof truss.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2295.2990029,-970.9943773],
+        "view": [-2305.3823403312913,-966.598207802959],
+        "heading": 246.4435891,
+        "pitch": 0.0426873,
+        "rollDeg": 1.713278,
+        "vfov": 21.7184552,
+        "zoom": 4.000000001708796,
+        "viewSize": [1088,733],
+        "eyeHeight": 1.5921907150731194,
+        "eyeY": 16.1747748
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "018042dc90f926fa2f88630bc25f1644d86d9cc1a2651eadc3d7e3b6d335b608",
+          "elevation": 14.582584084926882,
+          "absoluteEye": 16.1747748
+        },
+        {
+          "version": "after",
+          "sha256": "7b59716628cfdbad702fbcff2e36228f7d5252c6ef9617d027604aec3ecbca50",
+          "elevation": 14.582584084926882,
+          "absoluteEye": 16.1747748
+        }
+      ]
+    }
+  }
+}

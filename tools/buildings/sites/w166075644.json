@@ -32,5 +32,10 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-72b3aa2e4103badc#streets-bh/castlewing",
+    "ref-d4a59d00c77a9352#streets-bh/castlecourt",
+    "ref-d4a59d00c77a9352#streets-bh/castlecourt-4x"
+  ]
 }

@@ -1,0 +1,49 @@
+{
+  "id": "ref-7184eab6690de10c",
+  "url": "https://www.cambridge-colleges.co.uk/wp-content/uploads/2020/12/IMG_3771-1024x683.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5acd138f0aa8e95df762369139fda8988af6b699adffd01e76e12fb9cd0c92ed",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bm-current/wbp-ksj": {
+      "name": "East Court, the Hall and Karen Spärck Jones Room",
+      "targets": [
+        "w137260112"
+      ],
+      "context": [
+        "w24620505",
+        "w137260094"
+      ],
+      "cameraBlock": "B617-01",
+      "fit": "estimated",
+      "note": "Cambridge Colleges gallery, https://www.cambridge-colleges.co.uk/wolfson-college/ in the December 2020 upload directory, exposure undated. Aiming past the east arcade of the Hall. The three bays on the right are the common room. Use their doors and lead coping to check the scale. Source credit Cambridge Colleges, Wolfson College gallery.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1117.406,619.751],
+        "view": [-1119.77453843473,609.0090250566664],
+        "heading": 347.5656,
+        "pitch": 0.12128,
+        "vfov": 44.2073,
+        "zoom": 1.8893532004228575,
+        "viewSize": [1188,792],
+        "eyeHeight": 1.6200140364677926,
+        "eyeY": 7.143622
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "31187797df050cd39c1be91d1ad4ae7fe8ca7768698c8b59337aaa28c8e20cb5",
+          "elevation": 5.523607963532207,
+          "absoluteEye": 7.143622
+        },
+        {
+          "version": "after",
+          "sha256": "6da1e34d0829ce504951dbf902f04e3a22324a1f1a98bebcd7ccaa6b77615212",
+          "elevation": 5.523607963532207,
+          "absoluteEye": 7.143622
+        }
+      ]
+    }
+  }
+}

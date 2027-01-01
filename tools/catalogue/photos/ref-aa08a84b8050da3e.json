@@ -1,0 +1,51 @@
+{
+  "id": "ref-aa08a84b8050da3e",
+  "url": "https://www.rightmove.co.uk/house-prices/details/cb0df95f-4077-4905-a384-42e3d2b56625",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/3663f852a/63836011/3663f852aba78f06cedf09ed55d9c219_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "24bbf78843849c9c0a14e2befa2b5ac7d244dc113399f7b9bddc916bf72d2596",
+  "width": 656,
+  "height": 436,
+  "views": {
+    "streets-bk/ger-62": {
+      "name": "Green End Road at No. 62",
+      "targets": [
+        "w131219840",
+        "w616592049"
+      ],
+      "context": [
+        "w53019315"
+      ],
+      "cameraBlock": "B185",
+      "fit": "estimated",
+      "note": "A cross-road estimate from the paired brick arches, four stacked windows and shared chimney. The wing at far right recurs at No. 64. The 2018 letting photo is undated. Road width and the forecourt wall are less certain. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2098.0928,-2330.1837],
+        "view": [2106.215925256971,-2337.600898666583],
+        "heading": 47.6009,
+        "pitch": 0.07403,
+        "vfov": 51.1523,
+        "zoom": 1.6032472843428913,
+        "viewSize": [1200,798],
+        "eyeHeight": 1.62,
+        "eyeY": 5.030094928672273
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "86bab4550327b47b040d8c6548c3c32a0863abb407340221a5cd8ba6765a5815",
+          "elevation": 3.4100949286722733
+        },
+        {
+          "version": "after",
+          "sha256": "e651df62f0545edd87c91a127b5a7c129435c5b66b0e1409ced76a369003d029",
+          "elevation": 3.4100949286722733,
+          "absoluteEye": 5.030094928672273
+        }
+      ]
+    }
+  }
+}

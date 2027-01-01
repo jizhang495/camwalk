@@ -1,0 +1,87 @@
+{
+  "id": "ref-510489fb041f8ad7",
+  "url": "https://eddington-cambridge.co.uk/wp-content/uploads/NWC.08_ENVIRONMENTAL-STATEMENT_VOLUME-3_SEPTEMBER-2025_part_3.pdf#page=112&viewrect=670,540,176,132",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "af937d2b655c2ea3cb8fa87ba270bc124fea3c3238dc4b2fbcbaf54f58ec862c",
+  "width": 515,
+  "height": 386,
+  "views": {
+    "streets-bm-current/pyf-gable": {
+      "name": "Huntingdon Road farm, gabled block and ramp",
+      "targets": [
+        "w155194977"
+      ],
+      "context": [
+        "w1035483125"
+      ],
+      "cameraBlock": "B227",
+      "fit": "estimated",
+      "note": "Reference only. The survey dates from 2024. The exact exposure date is unknown. The low rail on the ramp, brick plinth, eaves and broad stepped gable are fitted to the photograph. The 1 m EA composite places the higher pitched end near the centre of the yard. Source credit MD Ecology, Eddington Environmental Statement, September 2025, volume 3 part 3, PDF p.112, lower left photograph on sheet 22.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2726.9178,-2918.4396],
+        "view": [-2726.8023108926864,-2907.44020627734],
+        "heading": 179.39844,
+        "pitch": 0.092451,
+        "vfov": 51.0578,
+        "zoom": 1.6066484192821273,
+        "viewSize": [1030,772],
+        "eyeHeight": 1.739969220113755,
+        "eyeY": 12.155
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "83438ec7d3f6ba5fcc3d55e8da7b333781a52d34ee6ef28febcff7767de3849c",
+          "elevation": 10.415030779886244,
+          "absoluteEye": 12.155
+        },
+        {
+          "version": "after",
+          "sha256": "fa9baeb101a0fe8815e39386679327334d8f46b952f66701c0372c50d7f5fcd9",
+          "elevation": 10.415030779886244,
+          "absoluteEye": 12.155
+        }
+      ]
+    },
+    "streets-bm-current/pyf-gable-4x": {
+      "name": "Huntingdon Road farm, gabled block and ramp at 4×",
+      "targets": [
+        "w155194977"
+      ],
+      "role": "support",
+      "context": [
+        "w1035483125"
+      ],
+      "cameraBlock": "B227",
+      "status": "Zoom control",
+      "note": "Reference only. The survey dates from 2024. The exact exposure date is unknown. The low rail on the ramp, brick plinth, eaves and broad stepped gable are fitted to the photograph. The 1 m EA composite places the higher pitched end near the centre of the yard. Source credit MD Ecology, Eddington Environmental Statement, September 2025, volume 3 part 3, PDF p.112, lower left photograph on sheet 22.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2726.9178,-2918.4396],
+        "view": [-2726.8023108926864,-2907.44020627734],
+        "heading": 179.39844,
+        "pitch": 0.092451,
+        "vfov": 13.61762,
+        "zoom": 6.426592361671643,
+        "viewSize": [1030,772],
+        "eyeHeight": 1.739969220113755,
+        "eyeY": 12.155
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c8cf405a993a284de2febdae7de317e9ff5facc83c7230d1c7e2ddd1247ee00f",
+          "elevation": 10.415030779886244,
+          "absoluteEye": 12.155
+        },
+        {
+          "version": "after",
+          "sha256": "55baa6dcab39368678be4ea5694287351e81e8efb61ac220dc82778942c9802c",
+          "elevation": 10.415030779886244,
+          "absoluteEye": 12.155
+        }
+      ]
+    }
+  }
+}

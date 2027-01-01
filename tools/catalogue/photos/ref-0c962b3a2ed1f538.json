@@ -1,0 +1,79 @@
+{
+  "id": "ref-0c962b3a2ed1f538",
+  "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=8&search=1%20Barton%20Close",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7ead2ca8ec9d0700c4d00af9e409452b7a2e167cb5bf9ca6af3a9ad01dfc6272",
+  "width": 364,
+  "height": 267,
+  "views": {
+    "streets-bg/wbp-close": {
+      "name": "Wolfson College, 1 Barton Close",
+      "targets": [
+        "w175664020"
+      ],
+      "cameraBlock": "B617-06",
+      "fit": "estimated",
+      "note": "November 2026 edition, page 8, second row left. Exposure unknown. This is the buff house immediately south of Barton House on the campus plan. The east front and arched passage sit by the loop. Use the visible right corner, eaves, door and casements to place the lens. The tree hides much of the left side. Source credit Wolfson College, Cambridge, Accommodation Guide 2026–27.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1022.699,692.554],
+        "view": [-1033.3650289479751,689.8640508404513],
+        "heading": 284.1547,
+        "pitch": 0.14776,
+        "vfov": 31.8036,
+        "zoom": 2.693401168413259,
+        "viewSize": [1200,880],
+        "eyeHeight": 1.62,
+        "eyeY": 6.574067113935947
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bca8205208ad8870fb19984fb10e5e0fb8fe136ae5fa3e9e9ff01dfc62a21555",
+          "elevation": 4.954067113935947
+        },
+        {
+          "version": "after",
+          "sha256": "ddf33b95e264c74c21281473dd6729814c95f61b10bf2cb499f4659bfe8b59d0",
+          "elevation": 4.954067113935947,
+          "absoluteEye": 6.574067113935947
+        }
+      ]
+    },
+    "streets-bg/wbp-close-4x": {
+      "name": "Wolfson College, 1 Barton Close at 4×",
+      "targets": [
+        "w175664020"
+      ],
+      "role": "support",
+      "cameraBlock": "B617-06",
+      "status": "Zoom control",
+      "note": "November 2026 edition, page 8, second row left. Exposure unknown. This is the buff house immediately south of Barton House on the campus plan. The east front and arched passage sit by the loop. Use the visible right corner, eaves, door and casements to place the lens. The tree hides much of the left side. Same eye and heading, central 4× crop. Source credit Wolfson College, Cambridge, Accommodation Guide 2026–27.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1022.699,692.554],
+        "view": [-1033.3650289479751,689.8640508404513],
+        "heading": 284.1547,
+        "pitch": 0.14776,
+        "vfov": 8.1478,
+        "zoom": 10.773578959542341,
+        "viewSize": [1200,880],
+        "eyeHeight": 1.62,
+        "eyeY": 6.574067113935947
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4e8bc304f6e842c932998cfc7dabb4788454fbf633071cc7c1c820090fe9243e",
+          "elevation": 4.954067113935947
+        },
+        {
+          "version": "after",
+          "sha256": "fc204da0121e3f796af57f4828bcfab5d1cbee643f995a77fb666f4828dc01a5",
+          "elevation": 4.954067113935947,
+          "absoluteEye": 6.574067113935947
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "ref-e853e3d890e175fe",
+  "url": "https://nickkane.co.uk/wp-content/uploads/2019/06/jes43.jpg",
+  "photographer": "Nick Kane",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "aa3e40271cb2e9170af0c2965dc019c0e887e86a2cfe0b7f8a58958a0098504b",
+  "width": 650,
+  "height": 975,
+  "views": {
+    "streets-bk/jwc-lantern": {
+      "name": "West Court · through the lantern",
+      "targets": [
+        "w329732237",
+        "w103654296"
+      ],
+      "cameraBlock": "B448",
+      "fit": "estimated",
+      "note": "Near-vertical view from the centre of the entrance. The photograph looks up past the open first-floor rail, over the eight unequal pendants, to the timber ceiling grid. Inferred orientation, eye level and shaft dimensions. Source credit Nick Kane · West Court, Jesus College, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [255.74,-530.26],
+        "view": [254.85781183238257,-519.2954323369813],
+        "heading": 184.6,
+        "pitch": 1.561,
+        "vfov": 64.63,
+        "zoom": 1.213088012874356,
+        "viewSize": [800,1200],
+        "eyeHeight": 1.6373736926913303,
+        "eyeY": 4.57
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "89730e11ca1146e5bead84911aefbdc7b87b55ca5125d9dadd0f25aa57b9a484",
+          "elevation": 2.93262630730867,
+          "absoluteEye": 4.57
+        },
+        {
+          "version": "after",
+          "sha256": "0150f70b7b9ce8b911159773c08903cd40f4ffc5c253c599f63b41308a67b622",
+          "elevation": 2.93262630730867,
+          "absoluteEye": 4.57
+        }
+      ]
+    }
+  }
+}

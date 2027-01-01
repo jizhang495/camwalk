@@ -1,0 +1,20 @@
+{
+  "batch": "streets-bl",
+  "note": "Fitted daylight comparisons at the same world eye and lens. Dates refer to the photographs. Zoom and walking controls are supplementary. See site notes for newer changes.",
+  "versions": {
+    "before": {
+      "status": "local",
+      "comparisonRevision": "55efa2d69fef79c3bce1923e12760aeda0bf4d74",
+      "snapshotHead": "55efa2d69fef79c3bce1923e12760aeda0bf4d74",
+      "note": "Local working copy. The comparison revision is a fallback and can produce different pixels.",
+      "timestamp": "2027-01-01T04:39:05.296Z",
+      "round": "a480e71af2578331fea3840cbb9b1dd681c6fbbac58e8d048666d3d511ccc8f6"
+    },
+    "after": {
+      "status": "exact",
+      "revision": "3d58f4d394e19a5b00a2d09e5c91b37508a21c70",
+      "timestamp": "2027-01-01T05:19:52.181Z",
+      "round": "e5b3ab8a8b1926753673a1e671ea6d8308ef0c089ea19756fdb1444fab2643c7"
+    }
+  }
+}

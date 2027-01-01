@@ -1,0 +1,52 @@
+{
+  "id": "ref-96d96faf98637686",
+  "url": "https://images.squarespace-cdn.com/content/v1/67c7620c2ba7e3286aa30c79/1776008380331-7GTNHSJUW50PJ415EIID/IMG_9938.jpeg",
+  "photographer": "Colin Bass",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "eb7554d085b30cc83f675320e41b246ff548b4cde0ac5fb9d93afb9bb38030ff",
+  "width": 1000,
+  "height": 663,
+  "views": {
+    "streets-bk/ctnnutters": {
+      "name": "Nutters Close from Stulpfield Road",
+      "targets": [
+        "w4159715",
+        "w179424788"
+      ],
+      "context": [
+        "w4159703",
+        "w179424816"
+      ],
+      "cameraBlock": "B798",
+      "fit": "estimated",
+      "note": "Aligned to the white hoods, eaves, verge and road name. The east side of the junction and the nearest stack are less certain. The distant houses and vegetation have changed. Credit supplied by the Michelle Bullivant Archives, Bass Collection. The page includes images from several periods and does not date this exposure. Source credit Colin Bass / Michelle Bullivant Archives, Bass Collection.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1868.59075,2623.0918],
+        "view": [-1857.9581218160888,2620.2727189613106],
+        "heading": 75.15055,
+        "pitch": 0.07527,
+        "rollDeg": 1.84284,
+        "vfov": 36.74591,
+        "zoom": 2.3103104544392057,
+        "viewSize": [1000,663],
+        "eyeHeight": 1.5942781256413454,
+        "eyeY": 14.97511
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3206927a6885ea5803be959e243b57e1a5aeb965b8c2e1cc8a80a6e365cec41f",
+          "elevation": 13.380831874358655,
+          "absoluteEye": 14.97511
+        },
+        {
+          "version": "after",
+          "sha256": "cab6cb8fc0c0ed93e13d060b13032ab4fbe969639bd4e8a8fa773a3c286f553a",
+          "elevation": 13.380831874358655,
+          "absoluteEye": 14.97511
+        }
+      ]
+    }
+  }
+}

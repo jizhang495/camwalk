@@ -23,5 +23,9 @@
     "interior": "partial",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-a9d2bb1758218095#streets-be/ger-field",
+    "ref-beef315e35daafbd#streets-be/ger-field-lawn"
+  ]
 }

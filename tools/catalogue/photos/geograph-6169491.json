@@ -1,0 +1,54 @@
+{
+  "id": "geograph-6169491",
+  "url": "https://www.geograph.org.uk/photo/6169491",
+  "photographer": "John Sutton",
+  "date": "2019-06-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "3bd6e29dbf41dc3f9b5c104c2760c8b345e7173e43514510392f576884dc0d19",
+  "download": "https://s0.geograph.org.uk/geophotos/06/16/94/6169491_84bd5a80.jpg",
+  "width": 640,
+  "height": 640,
+  "views": {
+    "streets-bm-current/fdgrassey": {
+      "name": "Grassey Cottage, No. 21 Green End",
+      "targets": [
+        "w211724219"
+      ],
+      "context": [
+        "w211724259",
+        "w3702216",
+        "w259888873"
+      ],
+      "cameraBlock": "B183",
+      "fit": "estimated",
+      "note": "Look north towards the weatherboarded end of No. 21. Align the corner at the road edge, short hipped roof ends, exposed gault wall, stack and sheltered entrance. The more recent photograph supersedes the old iron roof description.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3489.11426,-2323.53395],
+        "view": [3486.253522578007,-2334.1554461941532],
+        "heading": 344.92596,
+        "pitch": 0.11582,
+        "vfov": 53.25897,
+        "zoom": 1.530349044668931,
+        "viewSize": [1080,1080],
+        "eyeHeight": 1.465554335004974,
+        "eyeY": 4.35557
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9e5e8217f708fbf3d9e157e6dd5db80024ae9ac33d6211182cb2f1ebc66262aa",
+          "elevation": 2.890015664995026,
+          "absoluteEye": 4.35557
+        },
+        {
+          "version": "after",
+          "sha256": "e1b0381f1bc7d2169cdbf5e2b036ffdb83f8b78a4731079e24334a69dd791f96",
+          "elevation": 2.890015664995026,
+          "absoluteEye": 4.35557
+        }
+      ]
+    }
+  }
+}

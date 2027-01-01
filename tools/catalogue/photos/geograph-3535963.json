@@ -1,0 +1,51 @@
+{
+  "id": "geograph-3535963",
+  "url": "https://commons.wikimedia.org/wiki/File:Beefeater_Restaurant_entrance_-_geograph.org.uk_-_3535963.jpg",
+  "photographer": "Stanley Howe",
+  "date": "2013-06-29",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "c052a1b96d23bbc5bdfe64c028cfa45ede959a4b6202e921109858408ee7f633",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/3/36/Beefeater_Restaurant_entrance_-_geograph.org.uk_-_3535963.jpg",
+  "width": 1663,
+  "height": 1169,
+  "views": {
+    "streets-bh/pgr-door": {
+      "name": "Former Travellers Rest entrance from the hotel car park",
+      "targets": [
+        "w151609776"
+      ],
+      "context": [
+        "w119245523"
+      ],
+      "cameraBlock": "B254",
+      "fit": "estimated",
+      "note": "Walking height fitted to the side porch, black lantern and timber entrance turret. The 2013 photograph predates later changes to the restaurant. The lower wing and higher roof are supported by the Environment Agency composite and tourist board photo. The Beefeater fascia and historic advertisements are excluded. Source credit Stanley Howe, Geograph via Wikimedia Commons, CC BY-SA 2.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1609.9274,-2010.944],
+        "view": [-1612.8962969761476,-2021.5357727857531],
+        "heading": 344.3417,
+        "pitch": 0.059863,
+        "vfov": 21.9494,
+        "zoom": 3.9568827049992032,
+        "viewSize": [1200,844],
+        "eyeHeight": 1.62,
+        "eyeY": 20.4821475012064
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a47cb496a131a42767e72f27e76bcfa507b3136b48abc804167bee250e7ddcd8",
+          "elevation": 18.862147501206397
+        },
+        {
+          "version": "after",
+          "sha256": "267153f7140ac1dde6bc96a6202c3ba121ef182d2056c86cb058a339651acc2b",
+          "elevation": 18.862147501206397,
+          "absoluteEye": 20.4821475012064
+        }
+      ]
+    }
+  }
+}

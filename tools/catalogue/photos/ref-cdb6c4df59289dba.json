@@ -1,0 +1,87 @@
+{
+  "id": "ref-cdb6c4df59289dba",
+  "url": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=13",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "52209de6d216cc33f063e40b9b94a6213354dfa797f979d18f7b91a9233f2e6d",
+  "width": 354,
+  "height": 266,
+  "views": {
+    "streets-bc/wbp-toda": {
+      "name": "Toda House, entrance court",
+      "targets": [
+        "w24620676"
+      ],
+      "context": [
+        "w24620642",
+        "w137260087"
+      ],
+      "cameraBlock": "B617-01",
+      "fit": "estimated",
+      "note": "November 2026 edition of the college guide, p. 13 photograph. No exposure date. Two flanking buildings, the recessed pediment and the two-storey corner of the projecting wing establish the courtyard. The right edge grazes the Lee Library. The opening width, paving level and lens are estimated. Source credit Wolfson College, Cambridge, Accommodation Guide 2026–27.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1061.127,603.416],
+        "view": [-1052.3083514585549,596.8409381826124],
+        "heading": 53.2923,
+        "pitch": 0.11631,
+        "vfov": 45.6546,
+        "zoom": 1.8229668464536246,
+        "viewSize": [1188,893],
+        "eyeHeight": 1.62,
+        "eyeY": 7.200341659516096
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bc972b2863e3918fcf51c87b232b4725dffb1e5988695b7b6e26fe2e1b93678e",
+          "elevation": 5.580341659516096
+        },
+        {
+          "version": "after",
+          "sha256": "f855f9c196229a3e4662cb7b37cf1d11ada8b8ab35b10376439ae42d57dd9ab3",
+          "elevation": 5.580341659516096,
+          "absoluteEye": 7.200341659516096
+        }
+      ]
+    },
+    "streets-bc/wbp-toda-4x": {
+      "name": "Toda House, entrance court at 4×",
+      "targets": [
+        "w24620676"
+      ],
+      "role": "support",
+      "context": [
+        "w24620642",
+        "w137260087"
+      ],
+      "cameraBlock": "B617-01",
+      "status": "Zoom control",
+      "note": "November 2026 edition of the college guide, p. 13 photograph. No exposure date. Two flanking buildings, the recessed pediment and the two-storey corner of the projecting wing establish the courtyard. The right edge grazes the Lee Library. The opening width, paving level and lens are estimated. Same camera position and direction as the full frame. Source credit Wolfson College, Cambridge, Accommodation Guide 2026–27.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1061.127,603.416],
+        "view": [-1052.3083514585549,596.8409381826124],
+        "heading": 53.2923,
+        "pitch": 0.11631,
+        "vfov": 12.0143,
+        "zoom": 7.291875165907064,
+        "viewSize": [1188,893],
+        "eyeHeight": 1.62,
+        "eyeY": 7.200341659516096
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0399d871279b10a20b15339c16faa38a8da2459e9e469a09097c37a843428420",
+          "elevation": 5.580341659516096
+        },
+        {
+          "version": "after",
+          "sha256": "ea25b0adc4b05d4b96c009a212f128d70109605b2c854acedee7320d30294ccd",
+          "elevation": 5.580341659516096,
+          "absoluteEye": 7.200341659516096
+        }
+      ]
+    }
+  }
+}

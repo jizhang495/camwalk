@@ -1,0 +1,49 @@
+{
+  "id": "ref-556384c806250bc5",
+  "url": "https://nickkane.co.uk/wp-content/uploads/2019/06/jes77.jpg",
+  "aliases": [
+    "https://nickkane.co.uk/portfolio_page/west-court-jesus-college-cambridge/"
+  ],
+  "photographer": "Nick Kane",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "bd077e9542fd02b3f62d554abd3b2c187ddc9d65f7cd5780a7b58d267d8ce03e",
+  "width": 1200,
+  "height": 866,
+  "views": {
+    "streets-bc/jwc-roost-side": {
+      "name": "Roost Café Bar · east screen toward the lamps",
+      "targets": [
+        "w1211030517"
+      ],
+      "cameraBlock": "B448",
+      "fit": "estimated",
+      "note": "View west through the east end from the planted strip. Deck plus 1.6 m. The published photo uses shifted verticals and evening light. Compare joint positions, oak grid, furniture, glass manifestations and visible depth under daylight. The study retains an extra outer post at midspan. Source credit Nick Kane · West Court, Jesus College, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [308.013,-573.905],
+        "view": [297.0267971824961,-574.4557700542613],
+        "heading": 272.87,
+        "pitch": 0.24451,
+        "vfov": 72.722,
+        "zoom": 1.0422615786610168,
+        "viewSize": [1200,866],
+        "eyeHeight": 2.137661225229501,
+        "eyeY": 4.32
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "abd1402bd19d244117f7e5155263517ccc82fc1992ae70134868c3f0be8990a6",
+          "elevation": 2.1823387747704994,
+          "absoluteEye": 4.32
+        },
+        {
+          "version": "after",
+          "sha256": "66ad94f7bcce9ba6b2246db9424a06b0a7bd0cc500483d10824b3a1e31390462",
+          "elevation": 2.1823387747704994,
+          "absoluteEye": 4.32
+        }
+      ]
+    }
+  }
+}

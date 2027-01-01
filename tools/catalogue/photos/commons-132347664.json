@@ -1,0 +1,95 @@
+{
+  "id": "commons-132347664",
+  "url": "https://commons.wikimedia.org/wiki/File:RSPCA_clinic_-_geograph.org.uk_-_4829837.jpg",
+  "aliases": [
+    "https://www.geograph.org.uk/photo/4829837"
+  ],
+  "page": 132347664,
+  "photographer": "Hugh Venables",
+  "date": "2015-11-01",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "d19a53659e4b789efb97be9d01f985d77032c09032c67f9c0c8dd23c3a1f6c15",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/4/4b/RSPCA_clinic_-_geograph.org.uk_-_4829837.jpg",
+  "width": 1600,
+  "height": 1200,
+  "views": {
+    "streets-bf/poolway-clinic": {
+      "name": "RSPCA Clinic · Staff parking on Pool Way",
+      "targets": [
+        "w720861783"
+      ],
+      "context": [
+        "w3752155"
+      ],
+      "cameraBlock": "B429",
+      "fit": "estimated",
+      "note": "The car park view resolves the clinic wall, steel posts, closed roller shutters, gate and rooflights. Fit from the wall corners and clipped hips. The branch still uses 1 Pool Way. The old hours and numbers are not current. Later parking changes to the west remain uncertain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2618.6181,-609.054],
+        "view": [2615.2066818759267,-619.5116396181329],
+        "heading": 341.933,
+        "pitch": 0.036578,
+        "rollDeg": 0.1911,
+        "vfov": 55.3108,
+        "zoom": 1.464310923868423,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.62,
+        "eyeY": 4.242953418718277
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "49fd32862eaa70623fb24be41e2c2f60c00f5369cb0a002e485c7e8589296116",
+          "elevation": 2.622953418718277
+        },
+        {
+          "version": "after",
+          "sha256": "45bbab7c152b8a8d80768951ee0809494a5359b3efd3e6f962066752502769f2",
+          "elevation": 2.622953418718277,
+          "absoluteEye": 4.242953418718277
+        }
+      ]
+    },
+    "streets-bf/poolway-clinic-4x": {
+      "name": "RSPCA Clinic · Roller shutters and gate · 4×",
+      "targets": [
+        "w720861783"
+      ],
+      "role": "support",
+      "context": [
+        "w3752155"
+      ],
+      "cameraBlock": "B429",
+      "status": "Zoom control",
+      "note": "Closer check of the shutters, cream blockwork, dark fascia and security gate. The current clinic name is retained without the dated contact details.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2618.6181,-609.054],
+        "view": [2618.080062208064,-620.0408337265314],
+        "heading": 357.1964,
+        "pitch": 0.019728,
+        "rollDeg": 0,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.62,
+        "eyeY": 4.242953418718277
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cbb48e499146dda780d8aaa31feeb3c6394b76d0f6130ef934384f1f90cf89a8",
+          "elevation": 2.622953418718277
+        },
+        {
+          "version": "after",
+          "sha256": "cd773f844de809f842028577532f2016563dfa8ad6025a7c8eedd82c565d575f",
+          "elevation": 2.622953418718277,
+          "absoluteEye": 4.242953418718277
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "id": "ref-46b0756f16ca2e1b",
+  "url": "https://alto2-live.s3.amazonaws.com/LIBBrc2QFTr1GA5MGOIsOxYcJeg/xfnrP-ePUKEGHkydjjNIuLF7Xu4/Brochure/%5B0%5D/px1CxTd-wkCtwiIV4sCKrw.pdf#page=1",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e1743baab513afc4810e1248d65a26c15a16892fffa209afed24bfcd5d5b22fb",
+  "width": 981,
+  "height": 693,
+  "views": {
+    "streets-bb/lammas-roofs": {
+      "name": "Lammas Field from above the terrace",
+      "targets": [
+        "w193306278",
+        "w193306280",
+        "w193301854",
+        "w193305514",
+        "w193305513",
+        "w193302388"
+      ],
+      "role": "support",
+      "context": [
+        "w174752232",
+        "w209786206",
+        "w209786211"
+      ],
+      "cameraBlock": "B696",
+      "status": "Detail control",
+      "note": "Undated aerial from the brochure cover. The locally rendered PDF page includes a caption and logo. The shared ridge and wing roof peaks locate the eastern six-house group. This is a roof check from an estimated 16.26 m above ground. No public access implied. Source credit Redmayne Arnold & Harris · 18 Lammas Field, p. 1.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-431.067796,914.896104],
+        "view": [-423.1357347477682,907.2749227076515],
+        "heading": 46.145082,
+        "pitch": -0.303191,
+        "vfov": 44.611648,
+        "zoom": 1.8703949573866323,
+        "viewSize": [1308,924],
+        "eyeHeight": 16.26457288555908,
+        "eyeY": 19.764573
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4ad92cf010efb01d8d821f70ac14dabf11fd1d2d1b2994dc05a564d1aa2b634c",
+          "elevation": 3.500000114440918,
+          "absoluteEye": 19.764573
+        },
+        {
+          "version": "after",
+          "sha256": "b907602733a1428fcf791924d78a0d9ea67f280ec8ee096729c16850450ee729",
+          "elevation": 3.500000114440918,
+          "absoluteEye": 19.764573
+        }
+      ]
+    },
+    "streets-bb/lammas-roofs-4x": {
+      "name": "Lammas Field from above the terrace · 4×",
+      "targets": [
+        "w193306278",
+        "w193306280",
+        "w193301854",
+        "w193305514",
+        "w193305513",
+        "w193302388"
+      ],
+      "role": "support",
+      "context": [
+        "w174752232",
+        "w209786206",
+        "w209786211"
+      ],
+      "cameraBlock": "B696",
+      "status": "Zoom control",
+      "note": "Undated aerial from the brochure cover. The locally rendered PDF page includes a caption and logo. The shared ridge and wing roof peaks locate the eastern six-house group. This is a roof check from an estimated 16.26 m above ground. No public access implied. Source credit Redmayne Arnold & Harris · 18 Lammas Field, p. 1.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-431.067796,914.896104],
+        "view": [-423.2936951156705,907.1138578306561],
+        "heading": 44.97,
+        "pitch": -0.489,
+        "vfov": 11.711807,
+        "zoom": 7.481579760983414,
+        "viewSize": [1308,924],
+        "eyeHeight": 16.26457288555908,
+        "eyeY": 19.764573
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bd1f0bd54aa7e564de5e6853217d214e8de8d64032283ccdd71ed00c99fe6c82",
+          "elevation": 3.500000114440918,
+          "absoluteEye": 19.764573
+        },
+        {
+          "version": "after",
+          "sha256": "ad6ca5e6c4e099164da742f659d16476bd0f136d3d10a77d00e3c9d32282a59f",
+          "elevation": 3.500000114440918,
+          "absoluteEye": 19.764573
+        }
+      ]
+    },
+    "streets-bf/driftway-garden-4x": {
+      "name": "The Grove beyond Lammas Field · 4×",
+      "targets": [
+        "w209774044"
+      ],
+      "role": "support",
+      "context": [
+        "w193306278",
+        "w193306280",
+        "w193301854",
+        "w193305514",
+        "w193305513",
+        "w193302388"
+      ],
+      "cameraBlock": "B696",
+      "status": "Zoom control",
+      "note": "Secondary control from the same estimated drone position as lammas-roofs. The larger middle bay and both narrower hips face the private western garden. No public access implied. Source credit Redmayne Arnold & Harris · 18 Lammas Field, p. 1.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [
+          -431.067796,
+          914.896104
+        ],
+        "view": [
+          -420.7947797135001,
+          910.9635302400678
+        ],
+        "heading": 69.052847,
+        "pitch": -0.1416,
+        "vfov": 11.711807,
+        "zoom": 7.481579760983414,
+        "viewSize": [
+          1308,
+          924
+        ],
+        "eyeHeight": 16.26457288555908,
+        "eyeY": 19.764573
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "6fadb011a425681133b15e5f348d0b1525f978d8ea203a6e339ba636b56de124",
+          "elevation": 3.500000114440918,
+          "absoluteEye": 19.764573
+        },
+        {
+          "version": "after",
+          "sha256": "8c329e2b9d7ca7ee52674fd8a1bd69aa1c29adafc0f5d84e5a614b3d14916ed3",
+          "elevation": 3.500000114440918,
+          "absoluteEye": 19.764573
+        }
+      ]
+    }
+  }
+}

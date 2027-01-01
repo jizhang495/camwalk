@@ -1,0 +1,92 @@
+{
+  "id": "ref-b1a31511f224252b",
+  "url": "https://images.squarespace-cdn.com/content/v1/67c7620c2ba7e3286aa30c79/1776008378669-BRA5KRQA1KEVX53YTUQO/IMG_9937.jpeg",
+  "photographer": "Colin Bass",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c23113d48154ba7a3a62e85eb533c4fff3bac11639736628bd236bc2cb981220",
+  "width": 1000,
+  "height": 675,
+  "views": {
+    "streets-bk/ctnpet": {
+      "name": "Former Grantchester post office, Stulpfield Road",
+      "targets": [
+        "w179424809"
+      ],
+      "context": [
+        "w4159703",
+        "w179424802"
+      ],
+      "cameraBlock": "B800",
+      "fit": "estimated",
+      "note": "The altered upper storey and original shop brickwork set the viewpoint on the opposite footway. The red post box and white pipe locate the glazed portion. The image postdates the post office era. Credit supplied by the Michelle Bullivant Archives, Bass Collection. The page includes images from several periods and does not date this exposure. Source credit Colin Bass / Michelle Bullivant Archives, Bass Collection.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1862.21161,2578.36249],
+        "view": [-1851.4530781250608,2576.0703312149426],
+        "heading": 77.97268,
+        "pitch": 0.06825,
+        "rollDeg": 0.49512,
+        "vfov": 33.87981,
+        "zoom": 2.5192610147177783,
+        "viewSize": [1000,675],
+        "eyeHeight": 1.5124314649589632,
+        "eyeY": 14.22379
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d1a25fdd03a7df9545e7ff815ef57c9db89de9d149c632ff8fbeb12ae9f82868",
+          "elevation": 12.711358535041036,
+          "absoluteEye": 14.22379
+        },
+        {
+          "version": "after",
+          "sha256": "ea7cf1909d614dc2b8bdaf9958db9e6e8ef9874eff88d5a3090031336b2d00e2",
+          "elevation": 12.711358535041036,
+          "absoluteEye": 14.22379
+        }
+      ]
+    },
+    "streets-bk/ctnpet-4x": {
+      "name": "Gentle Groom, the closed glazed frontage and letter box",
+      "targets": [
+        "w179424809"
+      ],
+      "role": "support",
+      "context": [
+        "w4159703",
+        "w179424802"
+      ],
+      "cameraBlock": "B800",
+      "status": "Zoom control",
+      "note": "Close inspection of the oval window sign and former post office fittings. Same viewpoint, narrower field. Credit supplied by the Michelle Bullivant Archives, Bass Collection. The page includes images from several periods and does not date this exposure. Source credit Colin Bass / Michelle Bullivant Archives, Bass Collection.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1862.21161,2578.36249],
+        "view": [-1851.780202097964,2574.8716836201875],
+        "heading": 71.4975,
+        "pitch": 0.0051,
+        "rollDeg": 0.49512,
+        "vfov": 21.72,
+        "zoom": 3.9997085790146225,
+        "viewSize": [1000,675],
+        "eyeHeight": 1.5124314649589632,
+        "eyeY": 14.22379
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "4325e3b1655768b13b2cc231951a740b82aebdf684957f922f8675bf717d90c7",
+          "elevation": 12.711358535041036,
+          "absoluteEye": 14.22379
+        },
+        {
+          "version": "after",
+          "sha256": "f308e9b251bb19fc57914ffb76ccca58068d612c0e7b5f2192bcb0c67074e3ed",
+          "elevation": 12.711358535041036,
+          "absoluteEye": 14.22379
+        }
+      ]
+    }
+  }
+}

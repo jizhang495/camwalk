@@ -1,0 +1,94 @@
+{
+  "id": "commons-82682519",
+  "url": "https://commons.wikimedia.org/wiki/File:Mount_Pleasant_Halls.jpg",
+  "page": 82682519,
+  "photographer": "DroitetLiberté",
+  "date": "2019-09-17",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "1d0f2ef8e642f5d519ee13d3297f91d807196b10343eccf12fef14a30ff736ef",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Mount_Pleasant_Halls.jpg",
+  "width": 3893,
+  "height": 3013,
+  "views": {
+    "streets-bc/pmp-approach": {
+      "name": "Mount Pleasant Halls from the service road",
+      "targets": [
+        "w695857783",
+        "w695857780"
+      ],
+      "context": [
+        "w860503966",
+        "w1587144778"
+      ],
+      "cameraBlock": "B395-03",
+      "fit": "estimated",
+      "note": "Fitted to the mottled brick tower, cream stair bay and low red Block G corner. The 2019 image shows a bare verge and temporary marker posts at opening. The distant parapet and the slope of the main arm are approximate. Source credit DroitetLiberté, Wikimedia Commons, CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-478.3594,-1018.8397],
+        "view": [-479.11520669572036,-1029.8137036558544],
+        "heading": 356.06012,
+        "pitch": 0.216338,
+        "vfov": 54.5896,
+        "zoom": 1.4869999164769327,
+        "viewSize": [1280,991],
+        "eyeHeight": 1.62,
+        "eyeY": 16.002790422028312
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ac2d6f9a697c469f152078bac9b013513ab60a2d4d6d1d0105080776c08cd697",
+          "elevation": 14.382790422028311
+        },
+        {
+          "version": "after",
+          "sha256": "d44e1283d2d33ee2c5f662bf4733d848ccb2331c61ee68b1d422187e8d4dcbdf",
+          "elevation": 14.382790422028311,
+          "absoluteEye": 16.002790422028312
+        }
+      ]
+    },
+    "streets-bc/pmp-approach-4x": {
+      "name": "Mount Pleasant Halls from the service road · 4×",
+      "targets": [
+        "w695857783",
+        "w695857780"
+      ],
+      "role": "support",
+      "context": [
+        "w860503966",
+        "w1587144778"
+      ],
+      "cameraBlock": "B395-03",
+      "status": "Zoom control",
+      "note": "Detail from the same position. Compare the pale brickwork, deep cream fins, black grille and reveal depth. Source credit DroitetLiberté, Wikimedia Commons, CC BY-SA 4.0.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-478.3594,-1018.8397],
+        "view": [-480.0171958930491,-1029.7140603387504],
+        "heading": 351.332,
+        "pitch": 0.203,
+        "vfov": 14.7018,
+        "zoom": 5.9479941785800845,
+        "viewSize": [1280,991],
+        "eyeHeight": 1.62,
+        "eyeY": 16.002790422028312
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f40880b937cba2000c28598982b0c42f0e3ad62b07fdc654369dceae062fb58d",
+          "elevation": 14.382790422028311
+        },
+        {
+          "version": "after",
+          "sha256": "05422de46bba5c2b1495bd97df20da9e68970e426928ebb36a582df41823cd37",
+          "elevation": 14.382790422028311,
+          "absoluteEye": 16.002790422028312
+        }
+      ]
+    }
+  }
+}

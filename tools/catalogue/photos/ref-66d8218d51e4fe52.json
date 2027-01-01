@@ -1,0 +1,54 @@
+{
+  "id": "ref-66d8218d51e4fe52",
+  "url": "https://images.squarespace-cdn.com/content/v1/56673d86a976aff9578ae437/1506692789277-Z0HOWELKGLDZWTC736GZ/CGA-WH-0054.jpg",
+  "aliases": [
+    "https://www.cowpergriffith.co.uk/wesley-college/",
+    "https://images.squarespace-cdn.com/content/v1/56673d86a976aff9578ae437/1506692789277-Z0HOWELKGLDZWTC736GZ/CGA-WH-0054.jpg?format=750w"
+  ],
+  "photographer": "Peter Cook",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "cc8ec514b6385da35952ac1562c7f272ef754d9751e69f3d8be618b06242bc4e",
+  "width": 750,
+  "height": 500,
+  "views": {
+    "streets-bl/jwc-gutteridge-court": {
+      "name": "Gutteridge Building · paired oriels and the tower on the court",
+      "targets": [
+        "w408942229"
+      ],
+      "context": [
+        "w408945080",
+        "w329732237"
+      ],
+      "cameraBlock": "B448",
+      "fit": "estimated",
+      "note": "The return is visible across the grass. The stair lantern, gate and chapel flank locate the frame. The original photograph has parallel verticals and little ground. The garden wall and planting are separate from the closed gate. Source credit Peter Cook for Cowper Griffith Architects · Wesley College.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [303.4,-556.1],
+        "view": [303.0874884927049,-545.104440143503],
+        "heading": 181.628,
+        "pitch": 0.25676,
+        "vfov": 37.166,
+        "zoom": 2.282305860644898,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.9025148406624766,
+        "eyeY": 4.52
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bd3e6cfb7d7b1ba8234c32a053a728b7f748d5737d993274a8b5c19d1081ee0c",
+          "elevation": 2.617485159337523,
+          "absoluteEye": 4.52
+        },
+        {
+          "version": "after",
+          "sha256": "fe66cf92a4b6c65cb40c4e86357be6588b01c3b5171c27dd7ea98adb01737e2f",
+          "elevation": 2.617485159337523,
+          "absoluteEye": 4.52
+        }
+      ]
+    }
+  }
+}

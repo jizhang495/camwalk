@@ -1,0 +1,44 @@
+{
+  "id": "ref-755fd7b17d2e4923",
+  "url": "https://docs.planning.org.uk/20250925/179/T2ZGHBDXKSC00/4ztb57lf82xkq7zw.pdf#page=8&view=FitR,311,585,417,665",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "bce3281ef660e54a02b780c63b5185f5bc3a86ba3284ccca66c4a881dc2f84c9",
+  "width": 221,
+  "height": 166,
+  "views": {
+    "streets-bm-current/oapavilion1": {
+      "name": "Former Roger Ascham School, first open-air classroom",
+      "targets": [
+        "w166075632"
+      ],
+      "cameraBlock": "B245-S4",
+      "fit": "estimated",
+      "note": "Restricted link only. The first pavilion from the south, looking past the pier to the recessed doorway. Perspective from the low-resolution 2021 planning record is approximate. Source credit Cambridge Planning Register 21/02408/LBC, via Thalo Concept, Heritage Statement p. 8.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [684.1,-1712.22],
+        "view": [682.1783378899343,-1723.0508455226145],
+        "heading": 349.939,
+        "pitch": 0.06609,
+        "vfov": 42.2357,
+        "zoom": 1.986731272343517,
+        "viewSize": [1080,810],
+        "eyeHeight": 1.62,
+        "eyeY": 9.347004666328434
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "201ce07a69e01033944707ecd8fa51833f50b72f974378b66489ac2e31af8782",
+          "elevation": 7.727004666328434
+        },
+        {
+          "version": "after",
+          "sha256": "c70d88e241008a49a5c49c530ca36d6d0073f75893c9575e673aa9b9ba30573a",
+          "elevation": 7.727004666328433,
+          "absoluteEye": 9.347004666328434
+        }
+      ]
+    }
+  }
+}

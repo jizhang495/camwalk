@@ -1,0 +1,51 @@
+{
+  "id": "ref-beef315e35daafbd",
+  "url": "https://www.cambridge.gov.uk/browns-field-community-centre",
+  "aliases": [
+    "https://www.cambridge.gov.uk/media/siihwhqs/browns-field-community-centre-01-400x600.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "ac625d9b5a0e20a8ce740ea60621681bf07f0447fb4861a15e53d3445eb5942f",
+  "width": 600,
+  "height": 400,
+  "views": {
+    "streets-be/ger-field-lawn": {
+      "name": "Brown’s Field from the lawn",
+      "targets": [
+        "w286147466"
+      ],
+      "context": [
+        "w223420888",
+        "w223420890"
+      ],
+      "cameraBlock": "B185",
+      "fit": "estimated",
+      "note": "The current council venue page shows the long roof, benches, hedge and cycle stands across the open grass. The date, lens and exact grass slope are unknown. Source credit Cambridge City Council.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1942.8974,-2387.5705],
+        "view": [1936.8426888764384,-2396.7542069427445],
+        "heading": 326.6036,
+        "pitch": 0.02358,
+        "vfov": 37.9173,
+        "zoom": 2.2337149171213193,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 5.503811209179464
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "08650234e10a22b3a2fafe714fd48e81e82cec1ecf6d8470f1821eb2e1050ea6",
+          "elevation": 3.8838112091794637
+        },
+        {
+          "version": "after",
+          "sha256": "4379252caf47bfcee32707c044369839e38f803fccf1dc77a79d638d9a3a57ce",
+          "elevation": 3.8838112091794637,
+          "absoluteEye": 5.503811209179464
+        }
+      ]
+    }
+  }
+}

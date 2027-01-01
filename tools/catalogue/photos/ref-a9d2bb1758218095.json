@@ -1,0 +1,49 @@
+{
+  "id": "ref-a9d2bb1758218095",
+  "url": "https://www.cambridge.gov.uk/media/1j1jlwzh/browns-field-youth-and-community-centre-03-720.jpg",
+  "date": "2023-03-23",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c0ec2a5395993e6c460493993a6b396ab6b47d76b543d6d2eef1f982ff6b6480",
+  "width": 720,
+  "height": 480,
+  "views": {
+    "streets-be/ger-field": {
+      "name": "Brown’s Field Community Centre, signs and entrance",
+      "targets": [
+        "w286147466"
+      ],
+      "context": [
+        "w223420888",
+        "w223420890"
+      ],
+      "cameraBlock": "B185",
+      "fit": "estimated",
+      "note": "DateTimeOriginal 23 March 2023. Fit uses the angled cladding, entrance, swept roof and east end wall. The left end is foreshortened in the wide-angle original. The council’s current room guide confirms cycle racks and parking. Cambridge City Council polling stations gallery (https://www.cambridge.gov.uk/polling-stations).",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1937.3825,-2403.9189],
+        "view": [1931.1955978564547,-2413.01407684634],
+        "heading": 325.7749,
+        "pitch": 0.02988,
+        "vfov": 43.6123,
+        "zoom": 1.9178572860395682,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.62,
+        "eyeY": 5.42401869523376
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "740ad65ab19608377093f02ac57e6c6217872bf85d28043fd5e3585d0ca39e78",
+          "elevation": 3.8040186952337596
+        },
+        {
+          "version": "after",
+          "sha256": "b9aff8e742c8e278af9ee1a7ff4d9255267078c4905a596094773f01ecb73879",
+          "elevation": 3.8040186952337596,
+          "absoluteEye": 5.42401869523376
+        }
+      ]
+    }
+  }
+}

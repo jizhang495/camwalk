@@ -1,0 +1,100 @@
+{
+  "id": "geograph-4337850",
+  "url": "https://www.geograph.org.uk/photo/4337850",
+  "aliases": [
+    "https://commons.wikimedia.org/wiki/File:Houses_on_Kendal_Way_-_geograph.org.uk_-_4337850.jpg"
+  ],
+  "photographer": "Hugh Venables",
+  "date": "2014-08-20",
+  "licence": "https://creativecommons.org/licenses/by-sa/2.0",
+  "licenceName": "CC BY-SA 2.0",
+  "sha256": "90bd9f32e4f39573b5306bd3be0e270f3179c236ae145673b36f64c7c2c172d2",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/3/38/Houses_on_Kendal_Way_-_geograph.org.uk_-_4337850.jpg",
+  "width": 1600,
+  "height": 1139,
+  "views": {
+    "streets-be/kwrough": {
+      "name": "Kendal Way · hipped pair at 95 and 97",
+      "targets": [
+        "w430102660",
+        "w131105998"
+      ],
+      "context": [
+        "w4008210",
+        "w4008212"
+      ],
+      "cameraBlock": "B225",
+      "fit": "estimated",
+      "note": "Historic street evidence only. Fit from both corners, shared downpipe and exposed side return. The photo shows work in progress in August 2014. The skip and temporary fencing are excluded. Check later plans for the plot beside 97.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1991.289,-2111.305],
+        "view": [2000.8561835956389,-2116.733535534316],
+        "heading": 60.4289,
+        "pitch": 0.005848,
+        "rollDeg": -0.0194,
+        "vfov": 47.61718,
+        "zoom": 1.7390569894867076,
+        "viewSize": [1280,911],
+        "eyeHeight": 1.7025468576908107,
+        "eyeY": 4.5276
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "bf0f432a7f75d54187a987d952dd8d4e8e4c53355a6bd1583f4d4807f4048b2b",
+          "elevation": 2.825053142309189,
+          "absoluteEye": 4.5276
+        },
+        {
+          "version": "after",
+          "sha256": "534b9d4013689614faa2daf5a1de34b921baa6565974665b79f0777879b9a79a",
+          "elevation": 2.825053142309189,
+          "absoluteEye": 4.5276
+        }
+      ]
+    },
+    "streets-be/kwrough-4x": {
+      "name": "Kendal Way · hipped pair at 95 and 97 · 4× detail",
+      "targets": [
+        "w430102660",
+        "w131105998"
+      ],
+      "role": "support",
+      "context": [
+        "w4008210",
+        "w4008212"
+      ],
+      "cameraBlock": "B225",
+      "status": "Zoom control",
+      "note": "Historic street evidence only. Fit from both corners, shared downpipe and exposed side return. The photo shows work in progress in August 2014. The skip and temporary fencing are excluded. Check later plans for the plot beside 97. Recentered close inspection from the same station.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1991.289,-2111.305],
+        "view": [2000.1232991986788,-2117.859018436671],
+        "heading": 53.4289,
+        "pitch": 0.044,
+        "rollDeg": -0.0194,
+        "vfov": 12.58946,
+        "zoom": 6.956226955571868,
+        "viewSize": [1280,911],
+        "eyeHeight": 1.7025468576908107,
+        "eyeY": 4.5276
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f345e96bd917b1878ac7fc723fc03f47db8b31733286c8202d1229b0ccb7ea38",
+          "elevation": 2.825053142309189,
+          "absoluteEye": 4.5276
+        },
+        {
+          "version": "after",
+          "sha256": "5c575b798e662f224f7689fbae0ae7fe10e83222949633d7a08674f3119bb29a",
+          "elevation": 2.825053142309189,
+          "absoluteEye": 4.5276
+        }
+      ]
+    }
+  }
+}

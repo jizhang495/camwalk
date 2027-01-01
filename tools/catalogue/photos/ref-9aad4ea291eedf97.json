@@ -1,0 +1,96 @@
+{
+  "id": "ref-9aad4ea291eedf97",
+  "url": "https://commons.wikimedia.org/wiki/File:Thomas_Graham_House_-_2014-10-02_-_Andy_Mabbett_-_01.JPG",
+  "aliases": [
+    "https://upload.wikimedia.org/wikipedia/commons/e/ed/Thomas_Graham_House_-_2014-10-02_-_Andy_Mabbett_-_01.JPG"
+  ],
+  "photographer": "Andy Mabbett",
+  "date": "2014-10-02",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "be9891be0d580c940dca7aeffcdde12452b9786c0d6b1fd8a6d9a5437b8602bb",
+  "width": 3008,
+  "height": 2000,
+  "views": {
+    "streets-bd/cy-tgh": {
+      "name": "Thomas Graham House from the car park",
+      "targets": [
+        "r19644599"
+      ],
+      "context": [
+        "w1432565686",
+        "w4013845",
+        "w53017271"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "Historic view of the twin parapets and glazed entrance canopy, fitted to the measured roofline, drop at the door and 24 mm EXIF lens. Ground, gable parapets and eye height approximate. RSC announced a move to 334 for late 2026. Source credit Andy Mabbett / Wikimedia Commons.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1608.45,-3574.95],
+        "view": [1604.6319072733368,-3564.6338879450345],
+        "heading": 200.31,
+        "pitch": 0.0964,
+        "vfov": 35.889,
+        "zoom": 2.3693966154276382,
+        "viewSize": [1280,851],
+        "eyeHeight": 1.6694057222008691,
+        "eyeY": 8.243
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "93713fcc6ebbfe194037200321d3b6a1e05d6a7b120d15b8d337bdbf57b1d195",
+          "elevation": 6.573594277799131,
+          "absoluteEye": 8.243
+        },
+        {
+          "version": "after",
+          "sha256": "eaedafcd312f0ce6c91e751ac3a562c7909610fbfc1daa64833ba830ba97458b",
+          "elevation": 6.573594277799131,
+          "absoluteEye": 8.243
+        }
+      ]
+    },
+    "streets-bd/cy-tgh-4x": {
+      "name": "Thomas Graham House · canopy detail",
+      "targets": [
+        "r19644599"
+      ],
+      "role": "support",
+      "context": [
+        "w1432565686",
+        "w4013845",
+        "w53017271"
+      ],
+      "cameraBlock": "B005",
+      "status": "Zoom control",
+      "note": "Fourfold detail of the fitted approach, keeping its aim on the glazed canopy apex. Source credit Andy Mabbett / Wikimedia Commons.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1608.45,-3574.95],
+        "view": [1604.6319072733368,-3564.6338879450345],
+        "heading": 200.31,
+        "pitch": 0.0964,
+        "vfov": 9.257402,
+        "zoom": 9.477586241674654,
+        "viewSize": [1280,851],
+        "eyeHeight": 1.6694057222008691,
+        "eyeY": 8.243
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "724aaca7a4f381176acf540252668106e9c640dfa16aa548535bc090cfa0643f",
+          "elevation": 6.573594277799131,
+          "absoluteEye": 8.243
+        },
+        {
+          "version": "after",
+          "sha256": "2ccfa05d93b1254fd43d3829a23336f729b1300ff28daca8eab15353364687a3",
+          "elevation": 6.573594277799131,
+          "absoluteEye": 8.243
+        }
+      ]
+    }
+  }
+}

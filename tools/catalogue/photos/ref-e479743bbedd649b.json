@@ -1,0 +1,50 @@
+{
+  "id": "ref-e479743bbedd649b",
+  "url": "https://commons.wikimedia.org/wiki/File:Milton_Road_Primary_School,_Cambridge.jpg",
+  "aliases": [
+    "https://upload.wikimedia.org/wikipedia/commons/3/33/Milton_Road_Primary_School,_Cambridge.jpg"
+  ],
+  "photographer": "Smb1001",
+  "date": "2021-10-31",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "d6114773e5c2fa73166b34674a89098f6f014eb06ede81c47b218758b9569ba1",
+  "width": 4032,
+  "height": 3024,
+  "views": {
+    "streets-bh/mrpsgate": {
+      "name": "Milton Road Primary School, Ascham Road approach",
+      "targets": [
+        "r2211839"
+      ],
+      "cameraBlock": "B245-S3",
+      "fit": "estimated",
+      "note": "The left gatepost, sign and rail pin the fit. The phone location is approximate and the image shows a closed moment. Retain the mapped approach with leaves open, with no public access implied inside the school. Mature trees partly hide the wing behind.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [663.99,-1693.81],
+        "view": [654.4388605187848,-1699.2667146352335],
+        "heading": 299.74,
+        "pitch": 0.00448,
+        "vfov": 33.28,
+        "zoom": 2.5673990797405515,
+        "viewSize": [1080,810],
+        "eyeHeight": 1.62,
+        "eyeY": 9.076655723154541
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "10f56cf636b98133d6c754326685301702c15cab9a97489d5a64357482a01e61",
+          "elevation": 7.456655723154541
+        },
+        {
+          "version": "after",
+          "sha256": "7121d3e0247bb9c61529d77d876513b0a3d929db11436c6fa125a0ac73943f80",
+          "elevation": 7.45665572315454,
+          "absoluteEye": 9.076655723154541
+        }
+      ]
+    }
+  }
+}

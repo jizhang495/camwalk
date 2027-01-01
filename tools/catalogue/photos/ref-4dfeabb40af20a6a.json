@@ -1,0 +1,44 @@
+{
+  "id": "ref-4dfeabb40af20a6a",
+  "url": "https://www.sehfrench.co.uk/wp-content/uploads/2021/09/Cheterton-Sports-Centre-3-1024x768.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a2f372c7ed90b938699614ae0c6d8111592071bf64ef4b8c9a64e0a6f3424583",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-bi/cspfield": {
+      "name": "Chesterton Sports Pavilion from the playing field",
+      "targets": [
+        "w825874081"
+      ],
+      "cameraBlock": "B245-S1",
+      "fit": "estimated",
+      "note": "Restricted link only. The contractor’s photograph of the northeast end shows a pale metal roof, the corner light and a covered path facing the field. Fitted to the two end corners and first setback. Exact camera position and weathering are estimates. Source credit SEH French, Chesterton Sports Facilities.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [501,-1904.43],
+        "view": [496.3120853806777,-1894.478946964168],
+        "heading": 205.225,
+        "pitch": 0.051414,
+        "vfov": 37.574,
+        "zoom": 2.2556857182829697,
+        "viewSize": [1080,810],
+        "eyeHeight": 1.62,
+        "eyeY": 8.63427951157093
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "d7277d7bf99e9f2f2e4b2a374a1202212e8d827ef118e3bb180746cb5ad86824",
+          "elevation": 7.014279511570931
+        },
+        {
+          "version": "after",
+          "sha256": "af688aba2e9531983599ef54c1c9c201dd85077d39203aae9df2ed8e1b5a312e",
+          "elevation": 7.01427951157093,
+          "absoluteEye": 8.63427951157093
+        }
+      ]
+    }
+  }
+}

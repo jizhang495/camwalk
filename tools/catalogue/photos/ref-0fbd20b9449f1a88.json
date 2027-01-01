@@ -1,0 +1,45 @@
+{
+  "id": "ref-0fbd20b9449f1a88",
+  "url": "https://www.theploughfenditton.co.uk/content/dam/pcdg/pub-images/theploughfenditton/pcp-2026-outlet-theploughfenditton-about-gallery1.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "53104a029f0cb2a497bbe48981d3f230f6c1bfc283c7572a2ed60718b3ecd20f",
+  "width": 1000,
+  "height": 667,
+  "views": {
+    "streets-bd/fdbar": {
+      "name": "The Plough, angled bar and bay window",
+      "targets": [
+        "w211724267"
+      ],
+      "cameraBlock": "B175",
+      "fit": "estimated",
+      "note": "Public operator gallery at https://www.theploughfenditton.co.uk/aboutus, image 1. The 2026 series follows the refurbishment. Exact photo date unknown. Low eye by the end of the bar. Fit the angled panel corner, pendant row and canted bay. Internal room depth, floor levels and position are inferred from the exterior bay and 1 m surface. Source credit The Plough, Fen Ditton · Premium Country Pubs.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [3463.7012,-2223.1221],
+        "view": [3455.197037673802,-2216.145050256042],
+        "heading": 230.6336,
+        "pitch": 0,
+        "vfov": 62.4622,
+        "zoom": 1.2654567644184112,
+        "viewSize": [1200,800],
+        "eyeHeight": 0.8813939955875711,
+        "eyeY": 3.632
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cebffc75e0bd6f2eaca1cdd83e0ad4b348a5416608c8bcf75bd28ac79de2a887",
+          "elevation": 2.750606004412429,
+          "absoluteEye": 3.632
+        },
+        {
+          "version": "after",
+          "sha256": "348d93e4428befff44969a054f2d044efb2c653efd54af7479a9401c78e8c415",
+          "elevation": 2.750606004412429,
+          "absoluteEye": 3.632
+        }
+      ]
+    }
+  }
+}

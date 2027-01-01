@@ -1,0 +1,52 @@
+{
+  "id": "ref-71a942a3f5dde166",
+  "url": "https://www.rightmove.co.uk/house-prices/details/62daacfa-83fb-4a53-8757-66d8e28f6679",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/53c80f2d2/164013821/53c80f2d292a9e4ce297cae49dc18fce.jpeg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "8f124ef8a277769130a0a56e75267bf46458be739c446740e3f3485bf910ae0a",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-be/oc17": {
+      "name": "Chambers Drive · blue corner tower from Topper Street",
+      "targets": [
+        "w869928261"
+      ],
+      "context": [
+        "w1562801859",
+        "w8066466"
+      ],
+      "cameraBlock": "B017",
+      "fit": "estimated",
+      "note": "Link only. Matched to the two faces of the three-storey corner, paired railings and stepped front door. The same form appears in a second brochure. The sales record is from 2025, photograph undated. Source credit 17 Chambers Drive via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [369.33577,-3408.547673],
+        "view": [379.7295611203822,-3412.1489375203964],
+        "heading": 70.889705,
+        "pitch": 0.334027,
+        "vfov": 67.094403,
+        "zoom": 1.1572321184808552,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.665000543031601,
+        "eyeY": 8.579234
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5f0cbecb89d56c02582e089807db90bfd020095d6b7cddca0a5b28f32bbfbda2",
+          "elevation": 6.9142334569683985,
+          "absoluteEye": 8.579234
+        },
+        {
+          "version": "after",
+          "sha256": "2958b05a9fc32d019ba0c6cfda53ab6829636fc0fa5536ed859eb07330f254fa",
+          "elevation": 6.9142334569683985,
+          "absoluteEye": 8.579234
+        }
+      ]
+    }
+  }
+}

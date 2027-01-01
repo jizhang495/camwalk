@@ -1,0 +1,52 @@
+{
+  "id": "ref-527265e1cc65ffb1",
+  "url": "https://www.rightmove.co.uk/house-prices/details/ecb48f3c-b8ab-4374-818e-2092e45c2ab1",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/3a48a86de/63817551/3a48a86de51b2b4f6f52a7edb3b8b2b6.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2878ef2a4edcdb7cf59de0e9ca5aa4e5efe727f09ebcb0fa7df082f333dbdb53",
+  "width": 1024,
+  "height": 682,
+  "views": {
+    "streets-be/og27": {
+      "name": "Graham Road · deeper blue stair on the angled return",
+      "targets": [
+        "w869928197"
+      ],
+      "context": [
+        "w8066463",
+        "w207099944"
+      ],
+      "cameraBlock": "B017",
+      "fit": "estimated",
+      "note": "Link only. Opposite angle to no. 23 showing the depth of the blue strip, two rows of square lights, the top sill wrapping the corner and the corner railing. Close upward view beside the pavement. Source credit 27 Graham Road via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [619.67432,-3416.196509],
+        "view": [608.8178332911654,-3417.967581088001],
+        "heading": 279.265325,
+        "pitch": 0.352182,
+        "vfov": 70.135527,
+        "zoom": 1.0931026707297575,
+        "viewSize": [1024,682],
+        "eyeHeight": 1.6017055327133178,
+        "eyeY": 8.243264
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f8a2de9175a6395956ddf206ca4fda7576f3a850fc64127bf8bc0ef7bf9d4b0e",
+          "elevation": 6.641558467286682,
+          "absoluteEye": 8.243264
+        },
+        {
+          "version": "after",
+          "sha256": "75b844b86bd66bb2e71ce62740fb6b09870a712f10ab06b4a697b4be02788477",
+          "elevation": 6.630240678137518,
+          "absoluteEye": 8.243264
+        }
+      ]
+    }
+  }
+}

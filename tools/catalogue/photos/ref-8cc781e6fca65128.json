@@ -1,0 +1,54 @@
+{
+  "id": "ref-8cc781e6fca65128",
+  "url": "https://www.bidwells.co.uk/globalassets/offices/resi-office/bidwells-resi-office-1-1.jpg",
+  "aliases": [
+    "https://www.bidwells.co.uk/offices/cambridge-residential/"
+  ],
+  "photographer": "Leo Hillier",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b0dc29581ed2836e6318035bc63bb4da214e5622a4dc28500a7bf1ba9c5a57c9",
+  "width": 665,
+  "height": 665,
+  "views": {
+    "streets-bl/pab3": {
+      "name": "Bidwells Residential, corner and entrance from the north-east",
+      "targets": [
+        "w779731104"
+      ],
+      "context": [
+        "w4079897",
+        "w45132758"
+      ],
+      "cameraBlock": "B812-U1",
+      "fit": "estimated",
+      "note": "Current Bidwells branch page, undated image credited to Leo Hillier in file metadata. Close low camera at the sign to check the overhang, gold panels and return. Link only. Source credit Leo Hillier / Bidwells.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-339.142,3379.779],
+        "view": [-349.0896139416684,3384.4742078620147],
+        "heading": 244.733,
+        "pitch": 0.34203,
+        "rollDeg": -2.452,
+        "vfov": 65.767,
+        "zoom": 1.1868562357685555,
+        "viewSize": [890,890],
+        "eyeHeight": 0.29171540576219357,
+        "eyeY": 12.721
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1ebd7996ccf0303d396b85469ba670d9c751cf0071cdf24ff2498a8ba228adfd",
+          "elevation": 12.429284594237807,
+          "absoluteEye": 12.721
+        },
+        {
+          "version": "after",
+          "sha256": "f6ce6f9702a013bb3ed974b59895943ce4212a81f7a49b997196861dc3606d8c",
+          "elevation": 12.429284594237807,
+          "absoluteEye": 12.721
+        }
+      ]
+    }
+  }
+}

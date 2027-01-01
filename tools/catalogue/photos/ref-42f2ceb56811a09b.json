@@ -1,0 +1,46 @@
+{
+  "id": "ref-42f2ceb56811a09b",
+  "url": "https://www.st-edmunds.cam.ac.uk/wp-content/uploads/2025/03/DSC_2668small-1.jpg",
+  "date": "2024-03-07",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f55ec94e2e010f75e0d99cd2a12e8fee85282045355111baf2dbd28537a0136e",
+  "width": 1504,
+  "height": 1004,
+  "views": {
+    "streets-bc/pmp-court": {
+      "name": "Mount Pleasant Halls from the lawn behind Block G",
+      "targets": [
+        "w695857780",
+        "w695857783"
+      ],
+      "cameraBlock": "B395-03",
+      "fit": "estimated",
+      "note": "Link only. Exposure 7 March 2024 at 13:41 in the college’s EXIF. Six bays over clipped hedges on Block G face five storeys and the timber penthouse on the pale arm. The verticals of the college photo are corrected. Fitted to the visible roof corner at the rear of Block G and main openings from inside the mapped court. Source credit St Edmund’s College, Cambridge, Accommodation, DSC_2668small-1.jpg.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-493.1384,-1067.2775],
+        "view": [-488.4712605902307,-1057.3166862917842],
+        "heading": 154.89456,
+        "pitch": 0.268536,
+        "vfov": 62.8749,
+        "zoom": 1.2552377383128948,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.62,
+        "eyeY": 14.93260972280503
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "dee89f7245952193a963c2aa94ddb08fa8bd645d2971a5c3a2be9295355355f1",
+          "elevation": 13.312609722805028
+        },
+        {
+          "version": "after",
+          "sha256": "d2c16c4713b2af912ac4383cb8e1c47ce67ba3fc6fb811a8af023a8514376d88",
+          "elevation": 13.312609722805028,
+          "absoluteEye": 14.93260972280503
+        }
+      ]
+    }
+  }
+}

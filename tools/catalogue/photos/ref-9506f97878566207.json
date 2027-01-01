@@ -1,0 +1,94 @@
+{
+  "id": "ref-9506f97878566207",
+  "url": "https://trumpingtonlocalhistorygroup.org/wp-content/uploads/42-46HighStreet_2018.jpg",
+  "aliases": [
+    "https://trumpingtonlocalhistorygroup.org/streets/streets_highstreet_slatter/"
+  ],
+  "photographer": "Howard Slatter",
+  "date": "2009-03-12",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "c18e78494c8b081fba2c6e7fa837390d60342b440eac75dfb0d4d2742eb17c2e",
+  "width": 472,
+  "height": 354,
+  "views": {
+    "streets-bj/pah1": {
+      "name": "42–46 High Street, Trumpington, looking south-west",
+      "targets": [
+        "w150899278"
+      ],
+      "context": [
+        "w150898909",
+        "w45132758"
+      ],
+      "fit": "estimated",
+      "note": "Original EXIF 12 March 2009 conflicts with the gallery caption 2018. The blue shop finish also predates Cooke Curtis. The later letting photograph of No. 40 supports the adjacent cottage windows and stacks. Fitted to the separate casements, party stacks and hipped end from across the road beyond the present play boundary. Link only. Source credit © Howard Slatter / Trumpington Local History Group.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-319.386,3266.12],
+        "view": [-327.48020844263215,3273.5687441684636],
+        "heading": 227.378,
+        "pitch": 0.03639,
+        "rollDeg": 0.128,
+        "vfov": 24.018,
+        "zoom": 3.6072033910294565,
+        "viewSize": [944,708],
+        "eyeHeight": 1.5798404868841178,
+        "eyeY": 14.226
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "9a7e59ab3a13e31312e439b704623bc385cef8d72fa05fc14bca5fff1176b466",
+          "elevation": 12.646159513115883,
+          "absoluteEye": 14.226
+        },
+        {
+          "version": "after",
+          "sha256": "2555c79a8519d2f052a3928c6964bdd94d13e9a17d3fc62801b4cd35baee5d77",
+          "elevation": 12.646159513115883,
+          "absoluteEye": 14.226
+        }
+      ]
+    },
+    "streets-bj/pah1-4x": {
+      "name": "42–46 High Street, Trumpington, looking south-west · 4×",
+      "targets": [
+        "w150899278"
+      ],
+      "role": "support",
+      "context": [
+        "w150898909",
+        "w45132758"
+      ],
+      "status": "Zoom control",
+      "note": "Original EXIF 12 March 2009 conflicts with the gallery caption 2018. The blue shop finish also predates Cooke Curtis. The later letting photograph of No. 40 supports the adjacent cottage windows and stacks. Fitted to the separate casements, party stacks and hipped end from across the road beyond the present play boundary. Link only. Same position, 4× diagnostic. Source credit © Howard Slatter / Trumpington Local History Group.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-319.386,3266.12],
+        "view": [-327.48020844263215,3273.5687441684636],
+        "heading": 227.378,
+        "pitch": 0.03639,
+        "rollDeg": 0.128,
+        "vfov": 6.0883,
+        "zoom": 14.42873108565764,
+        "viewSize": [944,708],
+        "eyeHeight": 1.5798404868841178,
+        "eyeY": 14.226
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "5934bcf1fd9a6ab5a34ad32d73b8a72df9b98406b6c2047dd00ed65d65f6d342",
+          "elevation": 12.646159513115883,
+          "absoluteEye": 14.226
+        },
+        {
+          "version": "after",
+          "sha256": "e52ab050ceecb123751b499c4a18a7fa5d7dd73d15b70e47ecc78e3cfbf0e7b5",
+          "elevation": 12.646159513115883,
+          "absoluteEye": 14.226
+        }
+      ]
+    }
+  }
+}

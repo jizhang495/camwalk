@@ -1,0 +1,53 @@
+{
+  "id": "ref-7a8f507d1c733933",
+  "url": "https://www.cambridge2000.com/cambridge2000/html/0007/P7281926.html",
+  "aliases": [
+    "https://www.cambridge2000.com/cambridge2000/images/0007/P7281926.jpg"
+  ],
+  "date": "2000-07-28",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "2f6c2997656b4906454c535e9561dfc944f4f32ba84fcd110608e4249e2fc85b",
+  "width": 800,
+  "height": 600,
+  "views": {
+    "streets-bd/girtonchapel": {
+      "name": "Girton College Chapel from the lawn",
+      "targets": [
+        "w155223752"
+      ],
+      "context": [
+        "w155223719",
+        "w155223732",
+        "w155223738"
+      ],
+      "cameraBlock": "B084",
+      "fit": "estimated",
+      "note": "Cambridge 2000, July 2000. The camera is shifted west to clear the Duke Building in current mapping. Match the chancel, stepped roof, east windows and side buttresses. Estimated height and station. The 2018 interior photograph separately records the tracery. Source credit Cambridge 2000 · © cambridge2000.com.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2274.854,-2654.229],
+        "view": [-2272.920051924683,-2665.0576584968762],
+        "heading": 10.126,
+        "pitch": 0.2855,
+        "vfov": 53.371,
+        "zoom": 1.5266222497057675,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.62,
+        "eyeY": 20.475534905672077
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a7141b184e780ecc7dcdc3bc4a6e6c7f27ce2cc264c94204e5671854fc5cbe64",
+          "elevation": 18.855534905672076
+        },
+        {
+          "version": "after",
+          "sha256": "5b513910b13970e5cb479fe9a458dc310bfa8b0ca45b6f90c9ad9c7963dd1084",
+          "elevation": 18.855534905672076,
+          "absoluteEye": 20.475534905672077
+        }
+      ]
+    }
+  }
+}

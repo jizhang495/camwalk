@@ -1,0 +1,49 @@
+{
+  "id": "ref-f2e081ec2ba1b8fb",
+  "url": "https://nickkane.co.uk/wp-content/uploads/2019/06/jes70.jpg",
+  "photographer": "Nick Kane",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e3315fa47c26cd7a8ea091d3ef1c8d17db71e8392ac1a1d33513da4e0189ce62",
+  "width": 1200,
+  "height": 801,
+  "views": {
+    "streets-be/jwc-webb": {
+      "name": "Webb Building · garden front behind the Roost",
+      "targets": [
+        "w329732238"
+      ],
+      "context": [
+        "w1211030517"
+      ],
+      "cameraBlock": "B448",
+      "fit": "estimated",
+      "note": "Daylight view from the east end of the orchard. Match the stepped profile of the Webb gables, first-floor windows, oculi and the foreground pavilion. The game lawn stands higher than the photographed lawn and the eye is at walking height. The left and right edges differ slightly with the perspective correction and the outline of the terrace. Source credit Nick Kane · West Court, Jesus College, Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [319.165,-591.451],
+        "view": [309.9106638922269,-585.5048026265212],
+        "heading": 237.278,
+        "pitch": 0.21511,
+        "vfov": 45.001,
+        "zoom": 1.8524454976634508,
+        "viewSize": [1200,801],
+        "eyeHeight": 1.5996186132729058,
+        "eyeY": 3.84
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "e868ffdc7c01fa7acd696308a009167b8b10342c1838dc75715e0f445eeab84d",
+          "elevation": 2.240381386727094,
+          "absoluteEye": 3.84
+        },
+        {
+          "version": "after",
+          "sha256": "5d08d2612760832a7ceef6361637cfe21d8730224a1881d7435f5c95f31a7f12",
+          "elevation": 2.240381386727094,
+          "absoluteEye": 3.84
+        }
+      ]
+    }
+  }
+}

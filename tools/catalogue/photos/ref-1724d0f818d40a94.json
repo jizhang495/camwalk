@@ -1,0 +1,83 @@
+{
+  "id": "ref-1724d0f818d40a94",
+  "url": "https://www.greatercambridgeplanning.org/media/5hpl4d2j/newnham-croft-conservation-area-appraisal.pdf#page=9",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "616a6e1d07f70e8620d5238a1ccbfd03be0980b252b19bb65515dd2b066017bf",
+  "width": 298,
+  "height": 300,
+  "views": {
+    "streets-bf/driftway-approach": {
+      "name": "The Driftway towards The Grove",
+      "targets": [
+        "w209774044",
+        "w44960948"
+      ],
+      "cameraBlock": "B696",
+      "fit": "estimated",
+      "note": "Published in 2013, original date unknown. The nearest hip, upper sash and roadway locate this longer approach. The hedge and camera height are estimates. Source credit Cambridge City Council · Newnham Croft Conservation Area Appraisal, 2013, p. 9.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-373.201809,863.214405],
+        "view": [-362.376788232898,865.1686121005423],
+        "heading": 100.233211,
+        "pitch": 0.009624,
+        "vfov": 48.850554,
+        "zoom": 1.6895812394872844,
+        "viewSize": [1192,1200],
+        "eyeHeight": 1.5660766141286082,
+        "eyeY": 5.372523
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f961a670935dc4088edfcccbe500959f1d488e8ba836ae74097be4ec2030a201",
+          "elevation": 3.806446385871392,
+          "absoluteEye": 5.372523
+        },
+        {
+          "version": "after",
+          "sha256": "70759f360f26edbda121bba948b7959cb4a16103c78e6024a62f2cb795313e30",
+          "elevation": 3.806446385871392,
+          "absoluteEye": 5.372523
+        }
+      ]
+    },
+    "streets-bf/driftway-approach-4x": {
+      "name": "The Driftway towards The Grove · 4×",
+      "targets": [
+        "w209774044",
+        "w44960948"
+      ],
+      "role": "support",
+      "cameraBlock": "B696",
+      "status": "Zoom control",
+      "note": "Published in 2013, original date unknown. The nearest hip, upper sash and roadway locate this longer approach. The hedge and camera height are estimates. Source credit Cambridge City Council · Newnham Croft Conservation Area Appraisal, 2013, p. 9.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-373.201809,863.214405],
+        "view": [-363.1743446399026,867.7365680340995],
+        "heading": 114.274314,
+        "pitch": 0.090581,
+        "vfov": 12.955024,
+        "zoom": 6.758325039192759,
+        "viewSize": [1192,1200],
+        "eyeHeight": 1.5660766141286082,
+        "eyeY": 5.372523
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2fe9d9c75ff798f55f2ba7fbd79933fad8d5a6d0f07e8cf05111eecbaa164b8c",
+          "elevation": 3.806446385871392,
+          "absoluteEye": 5.372523
+        },
+        {
+          "version": "after",
+          "sha256": "96a0d6fae7c0fe2eb256c05a1f88a923793202d2a3645177da858a46f8a09fbc",
+          "elevation": 3.806446385871392,
+          "absoluteEye": 5.372523
+        }
+      ]
+    }
+  }
+}

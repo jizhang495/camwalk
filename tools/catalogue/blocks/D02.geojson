@@ -175,6 +175,7 @@
     "type": "Feature",
     "id": "B227",
     "properties": {
+      "photoViews": ["ref-4404d87764912944#streets-bm-current/pyf-return","ref-510489fb041f8ad7#streets-bm-current/pyf-gable","ref-510489fb041f8ad7#streets-bm-current/pyf-gable-4x","ref-7006a0d4afc07440#streets-bm-current/pyf-store","ref-7006a0d4afc07440#streets-bm-current/pyf-store-4x"],
       "name": "North West Cambridge research station",
       "category": "university",
       "description": "Research buildings, stables, animal pens and stores near Huntingdon Road.",
@@ -309,6 +310,7 @@
     "type": "Feature",
     "id": "B227-U6",
     "properties": {
+      "photoViews": ["ref-bbdbfdd4a8190edd#streets-bk/phr-pair","ref-bbdbfdd4a8190edd#streets-bk/phr-pair-4x"],
       "name": "Huntingdon Road and Ridgeway homes · 3",
       "category": "residential",
       "group": "Huntingdon Road and Ridgeway homes",
@@ -535,7 +537,7 @@
     "type": "Feature",
     "id": "B254",
     "properties": {
-      "photoViews": ["commons-116662619#heldout-100/r-n09","commons-118107809#photo-first/p018","commons-139467956#heldout-100/r-n09-support-1","ref-2cae3e5b9f94857b#heldout-100/r-n09-support-3","ref-b87a7497b15b85f6#heldout-100/r-n09-support-2"],
+      "photoViews": ["commons-116662619#heldout-100/r-n09","commons-118107809#photo-first/p018","commons-139467956#heldout-100/r-n09-support-1","geograph-3535963#streets-bh/pgr-door","geograph-5151238#streets-bh/pgr-front","geograph-5151238#streets-bh/pgr-front-4x","ref-2001ef5dafc68d33#streets-bh/pgr-road","ref-2cae3e5b9f94857b#heldout-100/r-n09-support-3","ref-7d6d7af26937ed1d#streets-bi/pgr-ramp","ref-b87a7497b15b85f6#heldout-100/r-n09-support-2","ref-ea91e96bd4268837#streets-bh/pgr-stair","ref-eaf96a166aac9910#streets-bh/pgr-hotel"],
       "name": "Five Acres · Huntingdon Road",
       "category": "residential",
       "buildings": {
@@ -1371,6 +1373,7 @@
     "type": "Feature",
     "id": "B395-03",
     "properties": {
+      "photoViews": ["commons-82682519#streets-bc/pmp-approach","commons-82682519#streets-bc/pmp-approach-4x","commons-82682664#streets-bc/pmp-benet","commons-82682664#streets-bc/pmp-benet-4x","ref-42f2ceb56811a09b#streets-bc/pmp-court","ref-d1212bdbaa8a8b1a#streets-bd/pmp-mews"],
       "name": "St Edmund's College",
       "category": "college",
       "description": "The St Edmund’s site includes the White Cottage, Benet House and maisonettes.",
@@ -1471,7 +1474,7 @@
     "type": "Feature",
     "id": "B395-06",
     "properties": {
-      "photoViews": ["commons-155491551#heldout-100/r-n18","commons-176437078#frontages/fr-knott-4x","commons-176437078#frontages/fr-knott-rear","commons-176437078#frontages/fr13"],
+      "photoViews": ["commons-155491551#heldout-100/r-n18","commons-176437078#frontages/fr-knott-4x","commons-176437078#frontages/fr-knott-rear","commons-176437078#frontages/fr13","commons-82682664#streets-bc/pmp-benet","commons-82682664#streets-bc/pmp-benet-4x"],
       "name": "The Knott (St John’s College)",
       "category": "college",
       "group": "St John's College",

@@ -1,0 +1,54 @@
+{
+  "id": "ref-00e529c09362dfd9",
+  "url": "https://www.rightmove.co.uk/house-prices/details/18a285d2-c6af-44b5-9e11-38b7c6f52f9d",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/406441b1d/150883523/406441b1d7d4212d2f3453a0999917e8_max_296x197.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "8887c92143f9df57012635f711792515b2dedb0a01af4a8db872fa346edfe161",
+  "width": 296,
+  "height": 197,
+  "views": {
+    "streets-bl/rivercourt": {
+      "name": "Renard Way, west forecourt and balconies",
+      "targets": [
+        "w694358321",
+        "w694358320"
+      ],
+      "context": [
+        "w694358317",
+        "w694358316"
+      ],
+      "cameraBlock": "B844",
+      "fit": "estimated",
+      "note": "Public CB2 9FZ index thumbnail for No. 98. Exposure date unknown. Low resolution. Fitted to the parapet, projecting stair and gap between the two larger blocks. Paving, parked cars and planted edges vary. Source credit Rightmove · 98 Renard Way.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1031.124,3856.907],
+        "view": [-1032.7360411552208,3846.0257627857],
+        "heading": 351.573,
+        "pitch": -0.02745,
+        "rollDeg": 0,
+        "vfov": 68.599,
+        "zoom": 1.1248803850363065,
+        "viewSize": [1184,788],
+        "eyeHeight": 1.6515435675978622,
+        "eyeY": 10.221
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "c966afee2e7df3655b1dd8c0776cd30aaa70d7eb563cd834d8a74fafc376d6c6",
+          "elevation": 8.569456432402138,
+          "absoluteEye": 10.221
+        },
+        {
+          "version": "after",
+          "sha256": "ce4993b631007215fe1d129b040d525a03441c1e8b84a48a30f392e8a3400dd0",
+          "elevation": 8.569456432402138,
+          "absoluteEye": 10.221
+        }
+      ]
+    }
+  }
+}

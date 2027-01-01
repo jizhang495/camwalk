@@ -289,6 +289,7 @@
     "type": "Feature",
     "id": "B148",
     "properties": {
+      "photoViews": ["ref-111483b71259a09f#streets-bm-current/ger-12"],
       "name": "Green Park · Gainsborough Close",
       "category": "residential",
       "buildings": {
@@ -472,6 +473,7 @@
     "type": "Feature",
     "id": "B154",
     "properties": {
+      "photoViews": ["ref-27d8581bd0a74d5c#streets-bh/ger-46","ref-37939ffb519e1112#streets-bk/ger-64","ref-43945a7bcd7024fc#streets-bh/ger-36","ref-5c96664d17efcd2b#streets-bk/ger-50","ref-7b52595628f24a88#streets-bk/ger-56","ref-aa08a84b8050da3e#streets-bk/ger-62","ref-aba4dc9a86ce258f#streets-bk/ger-54","ref-d90d284aad538d84#streets-be/ger-studio","ref-ee951775aa008a22#streets-bh/ger-28"],
       "name": "Mortlock Avenue",
       "category": "residential",
       "description": "Pairs of houses and terraced rows are common around Mortlock Avenue. Median house footprints range from 53 to 55 m² across the original blocks.",
@@ -941,6 +943,7 @@
     "type": "Feature",
     "id": "B185",
     "properties": {
+      "photoViews": ["geograph-4337850#streets-be/kwrough","geograph-4337850#streets-be/kwrough-4x","ref-02c2373e4c690e7e#streets-bk/ger-63","ref-0babb9d120e9aebf#streets-bh/ger-33","ref-0d6e33439f46d5aa#streets-bh/ger-59","ref-1253a36537ad9ab3#streets-bc/ger-coop","ref-16695b93b7db1432#streets-bd/ger-lodge","ref-16695b93b7db1432#streets-bd/ger-lodge-4x","ref-3a3cef214a77742e#streets-bm-current/ger-19","ref-3a476d9a8778f8da#streets-bh/ger-37","ref-8c2c4d741078ae07#streets-bm-current/ger-11","ref-a9d2bb1758218095#streets-be/ger-field","ref-aa08a84b8050da3e#streets-bk/ger-62","ref-afb71416a4ccf28c#streets-bm-current/ger-17","ref-bae73aba3b1415c1#streets-bh/ger-55","ref-beef315e35daafbd#streets-be/ger-field-lawn"],
       "name": "Green End Road · Kendal Way",
       "category": "residential",
       "description": "The 122 house footprints plus detached and semi-detached homes define this area around Green End Park despite a shop and community centre.",
@@ -1485,6 +1488,7 @@
     "type": "Feature",
     "id": "B206",
     "properties": {
+      "photoViews": ["geograph-6128683#streets-be/kwbend","geograph-6128683#streets-be/kwbend-4x"],
       "name": "Kendal Way",
       "category": "residential",
       "buildings": {
@@ -2100,7 +2104,7 @@
     "type": "Feature",
     "id": "B225",
     "properties": {
-      "photoViews": ["geograph-4946813#streets-ao/chesterton-george","geograph-4946813#streets-ao/chesterton-george-4x","geograph-4958059#streets-ap/chesterton-methodist-east","geograph-4958059#streets-ap/chesterton-methodist-east-4x","ref-200f789bb4c1a3a3#streets-ao/chesterton-hall","ref-904ea168d38d65a8#streets-ao/chesterton-drive","ref-92500ccabccdffb7#streets-ao/chesterton-methodist-west"],
+      "photoViews": ["geograph-4337850#streets-be/kwrough","geograph-4337850#streets-be/kwrough-4x","geograph-4946813#streets-ao/chesterton-george","geograph-4946813#streets-ao/chesterton-george-4x","geograph-4958059#streets-ap/chesterton-methodist-east","geograph-4958059#streets-ap/chesterton-methodist-east-4x","geograph-6128683#streets-be/kwbend","geograph-6128683#streets-be/kwbend-4x","ref-200f789bb4c1a3a3#streets-ao/chesterton-hall","ref-904ea168d38d65a8#streets-ao/chesterton-drive","ref-92500ccabccdffb7#streets-ao/chesterton-methodist-west"],
       "name": "Kendal Way · Green End Road",
       "category": "residential",
       "description": "The homes around Kendal Way and Green End Road are grouped separately from Chesterton Primary School.",

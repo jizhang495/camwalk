@@ -1,0 +1,57 @@
+{
+  "id": "ref-46c156b04a151811",
+  "url": "https://www.rightmove.co.uk/house-prices/details/c963f606-c524-461c-b632-b053d5f4671c",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/3a855b572/173741432/3a855b57269642ea160ebd67a6405156_max_296x197.jpeg"
+  ],
+  "date": "2026-03-25",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "f13e991ce64e561bca59585074bfba2e98534369fb745039c16b32a7b3d05338",
+  "width": 295,
+  "height": 197,
+  "views": {
+    "streets-bn-current/riverseason": {
+      "name": "Renard Way, the path beside 88–112",
+      "targets": [
+        "w694358321",
+        "w694358320"
+      ],
+      "role": "support",
+      "context": [
+        "w694358317",
+        "w921305031",
+        "w918251006"
+      ],
+      "cameraBlock": "B838",
+      "status": "Detail control",
+      "note": "Supplemental current check after the first model. Rightmove index photograph of No. 94. Sony ILCE-7M4 EXIF date, 18 mm equivalent. Fitted to the nearest two parapets and sill line. Perspective correction changes verticals. The western neighbour, balcony supports and courtyard screen give a second check. Vehicles and planting vary. Source credit Rightmove · 94 Renard Way.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1007.494,3825.381],
+        "view": [-1018.4112572537786,3824.0343396661297],
+        "heading": 277.032,
+        "pitch": 0.29509,
+        "rollDeg": 0,
+        "vfov": 64.384,
+        "zoom": 1.218871969365136,
+        "viewSize": [1180,788],
+        "eyeHeight": 1.4846687815127328,
+        "eyeY": 10.35
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "f05665906da86d85d7a16f930cb13129681d9f7207139b1d7543a304e9937d2b",
+          "elevation": 8.865331218487267,
+          "absoluteEye": 10.35
+        },
+        {
+          "version": "after",
+          "sha256": "5105bff0a7299418673f0091e4ed2074fa7c8340378e4069edb749782cb06b45",
+          "elevation": 8.865331218487267,
+          "absoluteEye": 10.35
+        }
+      ]
+    }
+  }
+}

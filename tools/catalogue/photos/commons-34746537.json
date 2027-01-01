@@ -1,0 +1,53 @@
+{
+  "id": "commons-34746537",
+  "url": "https://commons.wikimedia.org/wiki/File:Girton_College,_Cambridge_university_002.jpg",
+  "page": 34746537,
+  "photographer": "Vysotsky",
+  "date": "2014-07-21",
+  "licence": "https://creativecommons.org/licenses/by-sa/4.0",
+  "licenceName": "CC BY-SA 4.0",
+  "sha256": "dfe8ab3876b072b328cd0ad862a68e00c20bdaa0b6ec34c6ee36751e3eaf791c",
+  "download": "https://upload.wikimedia.org/wikipedia/commons/8/83/Girton_College%2C_Cambridge_university_002.jpg",
+  "width": 2816,
+  "height": 2112,
+  "views": {
+    "streets-bd/girtonspire": {
+      "name": "Girton College Dining Hall, east gable and gate",
+      "targets": [
+        "w155223757",
+        "w155223718"
+      ],
+      "context": [
+        "w155223732"
+      ],
+      "cameraBlock": "B084",
+      "fit": "estimated",
+      "note": "Vysotsky, 21 July 2014. Fit to the gable width and roof finial in the context of the adjoining cloister. Planting, roof height and station uncertain.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-2279.007,-2706.797],
+        "view": [-2274.1856076213485,-2716.684071130071],
+        "heading": 25.996,
+        "pitch": 0.1227,
+        "vfov": 40.558,
+        "zoom": 2.076693278289305,
+        "viewSize": [1120,840],
+        "eyeHeight": 1.62,
+        "eyeY": 20.300633428454404
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "a3f2f0bd0d0a4c4a29a8a01895bc4e29eca9fc17d95092ac17dddfcdb47518a5",
+          "elevation": 18.680633428454403
+        },
+        {
+          "version": "after",
+          "sha256": "421dcb026767949c13a6c62a472a8179e18c3b47fcf7b075d85853e2b666e44b",
+          "elevation": 18.680633428454403,
+          "absoluteEye": 20.300633428454404
+        }
+      ]
+    }
+  }
+}

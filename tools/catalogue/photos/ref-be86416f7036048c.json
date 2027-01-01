@@ -1,0 +1,52 @@
+{
+  "id": "ref-be86416f7036048c",
+  "url": "https://peterdann.com/portfolio/aru-science-centre/",
+  "aliases": [
+    "https://peterdann.com/wp-content/uploads/2022/05/Photo-18-04-2018-15-26-00-scaled.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "3f35c12eb3eb96edc7f2db4aacc4fdeb48c94ad700f53c3c653ae5a449060828",
+  "width": 2560,
+  "height": 1920,
+  "views": {
+    "streets-bf/anu-fins": {
+      "name": "Science Centre, southern louvres and corner screen",
+      "targets": [
+        "w135077615"
+      ],
+      "context": [
+        "w1211304443"
+      ],
+      "cameraBlock": "B567",
+      "fit": "estimated",
+      "note": "Engineer’s photograph. The filename suggests 18 April 2018, but no camera date is available. Camera just inside the passage by Mumford, looking up at the canopy and corner. Light and foliage affect the reflection in the anodised metal. Source credit Peter Dann · photographer unconfirmed.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1191.808,67.149],
+        "view": [1201.3035101498567,61.59604700236286],
+        "heading": 59.681,
+        "pitch": 0.43996,
+        "rollDeg": -0.971,
+        "vfov": 45.863,
+        "zoom": 1.813734939080199,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.6390317002832742,
+        "eyeY": 8.8
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "24c83abb43288c55a34e8bfcea0c3111422d4999285d99e54da25b45bb22be7e",
+          "elevation": 7.1609682997167265,
+          "absoluteEye": 8.8
+        },
+        {
+          "version": "after",
+          "sha256": "0b9aa953d27e314bb1d2b81344825f8bacc40d38b6dfebc2e01b3b5a32696408",
+          "elevation": 7.1609682997167265,
+          "absoluteEye": 8.8
+        }
+      ]
+    }
+  }
+}

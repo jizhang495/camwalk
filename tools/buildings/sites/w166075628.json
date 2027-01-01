@@ -35,5 +35,10 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-607df73394994313#streets-bm-current/oarear",
+    "ref-771af25750ca65d5#streets-bm-current/oafront",
+    "ref-771af25750ca65d5#streets-bm-current/oafront-4x"
+  ]
 }

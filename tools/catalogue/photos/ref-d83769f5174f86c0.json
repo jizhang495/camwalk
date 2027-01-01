@@ -1,0 +1,52 @@
+{
+  "id": "ref-d83769f5174f86c0",
+  "url": "https://www.rightmove.co.uk/house-prices/details/a03d8058-3ea9-4f74-85ad-a9d838e6f3af",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/f45f5e858/58133539/f45f5e858f6f125405868c10a72e7d7d.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "d414d77908ad4b0d4a502f589cc4e15ea9f8bae5454abf306dc107a4454a6ae6",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-be/ow22": {
+      "name": "Chieftain Way · four-storey elevation beside the guided busway",
+      "targets": [
+        "w262729090"
+      ],
+      "context": [
+        "w42582139",
+        "w71556441"
+      ],
+      "cameraBlock": "B017",
+      "fit": "estimated",
+      "note": "Link only. Matched to the tall stair glazing, recessed balconies, weathered timber and two-storey end. Oblique photograph across the busway with limited distance controls. This viewpoint does not imply pedestrian access. Source credit 22 Chieftain Way via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [462.8326,-3340.435124],
+        "view": [452.9475341575662,-3345.2606263873945],
+        "heading": 296.01982,
+        "pitch": 0.186205,
+        "vfov": 60.861774,
+        "zoom": 1.3062632900906548,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6650033905800594,
+        "eyeY": 8.503664
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3385353596b51955cac17118be6c9d55815ca832bf7c5a3e611630970817bf86",
+          "elevation": 6.838660609419941,
+          "absoluteEye": 8.503664
+        },
+        {
+          "version": "after",
+          "sha256": "ea3187de59211a5914a0694d3eceb0bb2aae6d7b4e0f43e4feaf2deeeb57387e",
+          "elevation": 6.838660609419941,
+          "absoluteEye": 8.503664
+        }
+      ]
+    }
+  }
+}

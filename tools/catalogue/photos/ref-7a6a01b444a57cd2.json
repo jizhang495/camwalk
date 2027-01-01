@@ -1,0 +1,56 @@
+{
+  "id": "ref-7a6a01b444a57cd2",
+  "url": "https://www.rightmove.co.uk/house-prices/details/f9f6e606-ac42-4ff1-a0de-90b7e3691a93",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/1f7351fb6/57718408/1f7351fb62871228991ca43eb4ed14c7.jpg"
+  ],
+  "date": "2017-05-18",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e9f675b7e283712c6580e2f0b9b8497a815f800f4d09850b32973ff646278a89",
+  "width": 1024,
+  "height": 681,
+  "views": {
+    "streets-be/ot18": {
+      "name": "Topper Street · adjacent blue houses from the east",
+      "targets": [
+        "w869928244",
+        "w869928243",
+        "w869928245",
+        "w869928258"
+      ],
+      "context": [
+        "w1562801860",
+        "w8066465"
+      ],
+      "cameraBlock": "B017",
+      "fit": "estimated",
+      "note": "Link only. Capture date from the original EXIF. Fit to both shades of render, the projecting porch and change of eaves. Parked vehicles screen the thresholds. No. 14 appears as a distant gable only. Source credit 18 Topper Street via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [473.110761,-3453.775114],
+        "view": [467.61327262304565,-3444.2473849135254],
+        "heading": 209.984895,
+        "pitch": 0.103374,
+        "vfov": 38.308427,
+        "zoom": 2.2091456460704375,
+        "viewSize": [1024,681],
+        "eyeHeight": 1.664998182937742,
+        "eyeY": 8.421953
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "1ca95ce3472cbcd7c8f853b00dfb84b2a87a256097aab6a01e7def3f60cb707c",
+          "elevation": 6.756954817062258,
+          "absoluteEye": 8.421953
+        },
+        {
+          "version": "after",
+          "sha256": "8305b4059393d6e1a7cc45fa66b7723e6d29c77701a8916aade7365e4e3f0be6",
+          "elevation": 6.756954817062258,
+          "absoluteEye": 8.421953
+        }
+      ]
+    }
+  }
+}

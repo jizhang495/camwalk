@@ -1,0 +1,88 @@
+{
+  "id": "ref-703e23a154bffabf",
+  "url": "https://www.pricemyers.com/projects/peter-hall-performing-arts-centre-45",
+  "aliases": [
+    "https://www.pricemyers.com/img/project_header/45/1_2560x1440.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "e34547cbdb5bb49cca72158cddf3fa08e77da13f208ae57fd0aad7f249bc6429",
+  "width": 2560,
+  "height": 1440,
+  "views": {
+    "streets-bc/phac-grid": {
+      "name": "The Perse · Peter Hall from the quadrangle",
+      "targets": [
+        "w648181527"
+      ],
+      "context": [
+        "w648181531"
+      ],
+      "cameraBlock": "B784-01",
+      "fit": "estimated",
+      "note": "Match to the Price & Myers project header. Camera fitted to roof edges, glazed grid, foyer doors and both ventilators using the 2022 Environment Agency surface. Source verticals are corrected. Dusk photograph, daylight game capture. The page credits two photographers without a by-image attribution. No reuse or redistribution. Source credit Price & Myers · Peter Hall Performing Arts Centre. Project photography by Philip Vile and Fred Howarth.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1452.908,2623.065],
+        "view": [1457.0539367725244,2633.2537785469226],
+        "heading": 157.858,
+        "pitch": 0.19708,
+        "vfov": 35.2185,
+        "zoom": 2.417566892406834,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 12.36707834750414
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "b13fbe35e527d2465e065d261beac29103da62fd2590ae0ab1662fc5da3538df",
+          "elevation": 10.74707834750414
+        },
+        {
+          "version": "after",
+          "sha256": "2907d85e66a29802d81d56ab487ab5c2072c638db0bb01ef5982ac42c56cbc85",
+          "elevation": 10.74707834750414,
+          "absoluteEye": 12.36707834750414
+        }
+      ]
+    },
+    "streets-bc/phac-stair": {
+      "name": "The Perse · gallery and stair behind the glass",
+      "targets": [
+        "w648181527"
+      ],
+      "role": "support",
+      "context": [
+        "w648181531"
+      ],
+      "cameraBlock": "B784-01",
+      "status": "Zoom control",
+      "note": "4× vertical zoom from the same eye, aimed down at the stair through both tiers of glazing. Detail only. Source has vertical correction. Source credit Price & Myers · Peter Hall Performing Arts Centre. Project photography by Philip Vile and Fred Howarth.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [1452.908,2623.065],
+        "view": [1457.0539367725244,2633.2537785469226],
+        "heading": 157.858,
+        "pitch": 0.074,
+        "vfov": 9.0737,
+        "zoom": 9.670294216517286,
+        "viewSize": [1280,720],
+        "eyeHeight": 1.62,
+        "eyeY": 12.36707834750414
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "ba5d4d04727f03ce11e4919219dffa23b840370b9b90b54d3cbd4678d6c69480",
+          "elevation": 10.74707834750414
+        },
+        {
+          "version": "after",
+          "sha256": "125258d0357cddb4bcde3be158251af1c90aab2e864f0e759bd73b853ad6217a",
+          "elevation": 10.74707834750414,
+          "absoluteEye": 12.36707834750414
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "id": "ref-24a03cfbb3f866c0",
+  "url": "https://www.vet.cam.ac.uk/sites/default/files/styles/full_width_lg/public/media/newsletter_banner_2_plain_0.png?itok=L25I2GIs",
+  "aliases": [
+    "https://www.vet.cam.ac.uk/about"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "0e3c40bce79a71c84bae85f9857f19c038df683fad5deb034396dbe542a06df1",
+  "width": 880,
+  "height": 360,
+  "views": {
+    "streets-bh/vetport": {
+      "name": "Veterinary Medicine, south approach to the teaching block",
+      "targets": [
+        "w28103209"
+      ],
+      "context": [
+        "w129857426",
+        "w164365665",
+        "w164365671",
+        "w776772048"
+      ],
+      "cameraBlock": "B420",
+      "fit": "estimated",
+      "note": "The university publishes this undated photograph without a named photographer or a reuse licence. Reference only. Look north-west from the approach, fitting the side and front of the stone portico to the drive and north stair projection. Keep the foreground trees and the private approach. The original has a wide horizontal crop. Source credit Department of Veterinary Medicine, University of Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1946.7401495,-816.4793517],
+        "view": [-1953.3477487929179,-825.2736471001007],
+        "heading": 323.0806082,
+        "pitch": 0.1344329,
+        "rollDeg": 0.5487364,
+        "vfov": 29.0498062,
+        "zoom": 2.961722233998028,
+        "viewSize": [1320,540],
+        "eyeHeight": 1.6097512695343,
+        "eyeY": 15.8700784
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "cf818fb7a1b6ef1360fbc68e684221ac306395d982705341ea4dc1aa3f2761d0",
+          "elevation": 14.2603271304657,
+          "absoluteEye": 15.8700784
+        },
+        {
+          "version": "after",
+          "sha256": "23f11572c81b0bd38e8b024c2b0c76b01426b7b63755b561605b2bfd57118826",
+          "elevation": 14.2603271304657,
+          "absoluteEye": 15.8700784
+        }
+      ]
+    },
+    "streets-bh/vetport-4x": {
+      "name": "Veterinary Medicine, south approach to the teaching block · 4×",
+      "targets": [
+        "w28103209"
+      ],
+      "role": "support",
+      "context": [
+        "w129857426",
+        "w164365665",
+        "w164365671",
+        "w776772048"
+      ],
+      "cameraBlock": "B420",
+      "status": "Zoom control",
+      "note": "The university publishes this undated photograph without a named photographer or a reuse licence. Reference only. Look north-west from the approach, fitting the side and front of the stone portico to the drive and north stair projection. Keep the foreground trees and the private approach. The original has a wide horizontal crop. Centre the main steps and three round-headed windows. Source credit Department of Veterinary Medicine, University of Cambridge.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1946.7401495,-816.4793517],
+        "view": [-1951.8873774568663,-826.2007736309757],
+        "heading": 332.1,
+        "pitch": 0.06,
+        "rollDeg": 0.5487364,
+        "vfov": 21.7184552,
+        "zoom": 4.000000001708796,
+        "viewSize": [1320,540],
+        "eyeHeight": 1.6097512695343,
+        "eyeY": 15.8700784
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "52ffecfda827f88ed3b813392fc1bd14ba608050d438932d698565c9164ab9e5",
+          "elevation": 14.2603271304657,
+          "absoluteEye": 15.8700784
+        },
+        {
+          "version": "after",
+          "sha256": "6d69d74bd271019f6cdc8692af6ae78222f520338bc93b8bda1e439131d6a495",
+          "elevation": 14.2603271304657,
+          "absoluteEye": 15.8700784
+        }
+      ]
+    }
+  }
+}

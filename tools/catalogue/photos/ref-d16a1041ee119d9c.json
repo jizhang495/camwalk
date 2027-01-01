@@ -1,0 +1,96 @@
+{
+  "id": "ref-d16a1041ee119d9c",
+  "url": "https://lid.zoocdn.com/1024/768/846332a260bd3666af3ca396f69825ba9019af90.jpg",
+  "aliases": [
+    "https://www.zoopla.co.uk/to-rent/details/50586116/"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "facca87d1bb055d708cdc373899fdcdbfba0f78e2336dbfa402be921f0140c96",
+  "width": 1024,
+  "height": 768,
+  "views": {
+    "streets-bj/pak1": {
+      "name": "Cooke Curtis and the mews arch, 40–40a High Street",
+      "targets": [
+        "w150898909",
+        "w150898910"
+      ],
+      "context": [
+        "w4079992",
+        "w45132758",
+        "w150899278"
+      ],
+      "fit": "estimated",
+      "note": "Undated property image showing both frontages. Original listing has expired. The agent's current website confirms this address and the displays. Fit to the shared gable, window groups, doorway, side wall and high stacks at the mapped entrance of Trumpington Mews. Opposite pavement beyond the current boundary. Link only. Source credit Zoopla, listing 50586116.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-322.791,3258.2],
+        "view": [-331.45911828967394,3264.972276228582],
+        "heading": 232,
+        "pitch": 0.16745,
+        "rollDeg": -1.107,
+        "vfov": 37.227,
+        "zoom": 2.2782901146707397,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.8661260633468633,
+        "eyeY": 14.498
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "0f09f2cc4bb805776d3ff4cec1e471a968fae584d0f3731dd954bcffa340174e",
+          "elevation": 12.631873936653136,
+          "absoluteEye": 14.498
+        },
+        {
+          "version": "after",
+          "sha256": "527cf901904d8cca48708a396d604ada193093c4af8a051030f6895c4193240a",
+          "elevation": 12.631873936653136,
+          "absoluteEye": 14.498
+        }
+      ]
+    },
+    "streets-bj/pak1-4x": {
+      "name": "Cooke Curtis and the mews arch, 40–40a High Street · 4×",
+      "targets": [
+        "w150898909",
+        "w150898910"
+      ],
+      "role": "support",
+      "context": [
+        "w4079992",
+        "w45132758",
+        "w150899278"
+      ],
+      "status": "Zoom control",
+      "note": "Undated property image showing both frontages. Original listing has expired. The agent's current website confirms this address and the displays. Fit to the shared gable, window groups, doorway, side wall and high stacks at the mapped entrance of Trumpington Mews. Opposite pavement beyond the current boundary. Link only. Same position, 4× diagnostic. Source credit Zoopla, listing 50586116.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-322.791,3258.2],
+        "view": [-331.45911828967394,3264.972276228582],
+        "heading": 232,
+        "pitch": 0.16745,
+        "rollDeg": -1.107,
+        "vfov": 9.6259,
+        "zoom": 9.113150980896584,
+        "viewSize": [1024,768],
+        "eyeHeight": 1.8661260633468633,
+        "eyeY": 14.498
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "944120f01602d2c2cafe17c55a704dda27b77a5c0904e7ceb0a14cd79a83cb1f",
+          "elevation": 12.631873936653136,
+          "absoluteEye": 14.498
+        },
+        {
+          "version": "after",
+          "sha256": "165b90cd2bf69423a04d0d0e679b6210cbf9c14e571e0ef684da431479e6ad6e",
+          "elevation": 12.631873936653136,
+          "absoluteEye": 14.498
+        }
+      ]
+    }
+  }
+}

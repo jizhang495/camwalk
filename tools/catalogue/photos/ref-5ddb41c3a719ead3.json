@@ -1,0 +1,52 @@
+{
+  "id": "ref-5ddb41c3a719ead3",
+  "url": "https://www.rightmove.co.uk/house-prices/details/5810d1c2-049a-4749-9e1f-f732c1abbde3",
+  "aliases": [
+    "https://media.rightmove.co.uk/property-photo/11fd7164e/53447650/11fd7164e14b865e75fdf72c75636dfc.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "a4580dad122591d2bca54464e63b3f134a3c18fb5b69779e22b94d06deb5179d",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-be/od2": {
+      "name": "Chadwick Court · gable and square door hood",
+      "targets": [
+        "w869928238",
+        "w869928237"
+      ],
+      "context": [
+        "w23255069"
+      ],
+      "cameraBlock": "B017",
+      "fit": "estimated",
+      "note": "Link only. Fit to the eaves steps, corner of the projecting garage range, house door and gable. The close wide-angle projection and birch obscure some junctions. Source credit 2 Chadwick Court via Rightmove.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [501.3523,-3426.112759],
+        "view": [492.96513474112663,-3418.9954941517353],
+        "heading": 229.682396,
+        "pitch": -0.039337,
+        "vfov": 78.392733,
+        "zoom": 0.9409576674398807,
+        "viewSize": [1024,683],
+        "eyeHeight": 1.6650014839580365,
+        "eyeY": 8.304876
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "44b3ed3e25e370bac3337b26400b29db37790c4ec5ea0daab93a211b7fa7c542",
+          "elevation": 6.639874516041964,
+          "absoluteEye": 8.304876
+        },
+        {
+          "version": "after",
+          "sha256": "add20fe20e0258a3e644befea0c625c8737d8f4fa6cfe913dfb6c20a695a8472",
+          "elevation": 6.639874516041964,
+          "absoluteEye": 8.304876
+        }
+      ]
+    }
+  }
+}

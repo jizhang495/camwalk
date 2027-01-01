@@ -3499,7 +3499,7 @@
     "type": "Feature",
     "id": "B245",
     "properties": {
-      "photoViews": ["commons-112212349#streets-q/miltonlibrary","commons-112212349#streets-q/miltonlibrary-4x","commons-144759588#streets-q/miltongables","commons-144759588#streets-q/miltongables-4x","commons-200837846#streets-q/miltondoor","commons-200837846#streets-q/miltondoor-4x","geograph-52415#streets-s/carltonterrace","geograph-52415#streets-s/carltonterrace-4x","geograph-6544242#streets-aa/arburygurdwara","geograph-6544242#streets-aa/arburygurdwara-4x","geograph-8179852#streets-aa/arburycourt-east","geograph-8179852#streets-aa/arburycourt-east-4x","ref-0167fd1578755820#streets-ba/brimley4","ref-2aa553a6ab9404c8#streets-ab/goodshepherd","ref-2aa553a6ab9404c8#streets-ab/goodshepherd-4x","ref-2cdddb777aaca289#streets-ag/arbury-surgery","ref-2cdddb777aaca289#streets-ag/arbury-surgery-4x","ref-32adfe4f584fa3f1#streets-aw-recovery/carlton28green","ref-32f2362dbaedc3dd#streets-aw-recovery/carlton85verge","ref-437738171bda29e6#streets-ab/goodshepherd-door","ref-4f8f76f4572ba0bd#streets-aw-recovery/carlton34drive","ref-6959818aaa6cab58#streets-z/arburywest","ref-6959818aaa6cab58#streets-z/arburywest-4x","ref-6a30559ab03abbc5#streets-aw-recovery/carlton50gable","ref-77e3f8e747d39cd9#streets-v/stlaurence-close","ref-77e3f8e747d39cd9#streets-v/stlaurence-close-4x","ref-87571b7ded5b99e6#streets-ab/goodshepherd-hall","ref-87571b7ded5b99e6#streets-ab/goodshepherd-hall-4x","ref-92362158ede1e92b#streets-aw-recovery/carlton42court","ref-b557cae9089696c3#streets-ab/goodshepherd-court","ref-bed291a6380255ad#streets-af/mansel-court","ref-bed291a6380255ad#streets-af/mansel-court-4x","ref-ea31876cee92a3f8#streets-v/stlaurence","ref-ea31876cee92a3f8#streets-v/stlaurence-4x"],
+      "photoViews": ["commons-112212349#streets-q/miltonlibrary","commons-112212349#streets-q/miltonlibrary-4x","commons-144759588#streets-q/miltongables","commons-144759588#streets-q/miltongables-4x","commons-200837846#streets-q/miltondoor","commons-200837846#streets-q/miltondoor-4x","geograph-52415#streets-s/carltonterrace","geograph-52415#streets-s/carltonterrace-4x","geograph-6544242#streets-aa/arburygurdwara","geograph-6544242#streets-aa/arburygurdwara-4x","geograph-8179852#streets-aa/arburycourt-east","geograph-8179852#streets-aa/arburycourt-east-4x","ref-0167fd1578755820#streets-ba/brimley4","ref-2aa553a6ab9404c8#streets-ab/goodshepherd","ref-2aa553a6ab9404c8#streets-ab/goodshepherd-4x","ref-2cdddb777aaca289#streets-ag/arbury-surgery","ref-2cdddb777aaca289#streets-ag/arbury-surgery-4x","ref-32adfe4f584fa3f1#streets-aw-recovery/carlton28green","ref-32f2362dbaedc3dd#streets-aw-recovery/carlton85verge","ref-437738171bda29e6#streets-ab/goodshepherd-door","ref-4f8f76f4572ba0bd#streets-aw-recovery/carlton34drive","ref-6959818aaa6cab58#streets-z/arburywest","ref-6959818aaa6cab58#streets-z/arburywest-4x","ref-6a30559ab03abbc5#streets-aw-recovery/carlton50gable","ref-77e3f8e747d39cd9#streets-v/stlaurence-close","ref-77e3f8e747d39cd9#streets-v/stlaurence-close-4x","ref-87571b7ded5b99e6#streets-ab/goodshepherd-hall","ref-87571b7ded5b99e6#streets-ab/goodshepherd-hall-4x","ref-92362158ede1e92b#streets-aw-recovery/carlton42court","ref-b557cae9089696c3#streets-ab/goodshepherd-court","ref-bed291a6380255ad#streets-af/mansel-court","ref-bed291a6380255ad#streets-af/mansel-court-4x","ref-d4a59d00c77a9352#streets-bh/castlecourt","ref-d4a59d00c77a9352#streets-bh/castlecourt-4x","ref-ea31876cee92a3f8#streets-v/stlaurence","ref-ea31876cee92a3f8#streets-v/stlaurence-4x"],
       "name": "Redfern Close and Hurst Park Avenue",
       "category": "residential",
       "description": "Homes around Redfern Close, Alex Wood Road and Metcalfe Road surround four separately mapped schools and the Arbury Court shops.",
@@ -4042,6 +4042,7 @@
     "type": "Feature",
     "id": "B245-S1",
     "properties": {
+      "photoViews": ["ref-4dfeabb40af20a6a#streets-bi/cspfield","ref-72b3aa2e4103badc#streets-bh/castlewing","ref-d436e477d3669b5a#streets-bi/cspcourt","ref-d4a59d00c77a9352#streets-bh/castlecourt","ref-d4a59d00c77a9352#streets-bh/castlecourt-4x"],
       "name": "Castle School",
       "category": "school",
       "description": "Castle School and its grounds on Courtney Way form a separate school site.",
@@ -4069,6 +4070,7 @@
     "type": "Feature",
     "id": "B245-S3",
     "properties": {
+      "photoViews": ["ref-dfaf738e06749bb5#streets-bh/mrpswing","ref-dfaf738e06749bb5#streets-bh/mrpswing-4x","ref-e479743bbedd649b#streets-bh/mrpsgate"],
       "name": "Milton Road Primary School",
       "category": "school",
       "description": "Milton Road Primary School and its grounds on Ascham Road form a separate school site.",
@@ -4082,6 +4084,7 @@
     "type": "Feature",
     "id": "B245-S4",
     "properties": {
+      "photoViews": ["ref-607df73394994313#streets-bm-current/oarear","ref-755fd7b17d2e4923#streets-bm-current/oapavilion1","ref-771af25750ca65d5#streets-bm-current/oafront","ref-771af25750ca65d5#streets-bm-current/oafront-4x","ref-b1d484d377765486#streets-bm-current/oagym","ref-b6016d87aee476cf#streets-bm-current/oapavilion3"],
       "name": "Olive Academies Cambridge",
       "category": "school",
       "description": "School buildings and pavilions on Ascham Road form a separate site beside Milton Road Primary School.",
@@ -5507,6 +5510,7 @@
     "type": "Feature",
     "id": "B322-S1",
     "properties": {
+      "photoViews": ["ref-9ba277d92aa74ee5#streets-bc/ccclobby","ref-9ba277d92aa74ee5#streets-bc/ccclobby-4x","ref-9ef6cda5828e9017#streets-bc/cccsports","ref-9ef6cda5828e9017#streets-bc/cccsports-4x","ref-f30a8c0f1b6c58a8#streets-bc/cccreception","ref-f30a8c0f1b6c58a8#streets-bc/cccreception-4x"],
       "name": "Chesterton Community College",
       "category": "school",
       "description": "The school, sixth form, auditorium, swimming pool and sports centre form a single campus.",

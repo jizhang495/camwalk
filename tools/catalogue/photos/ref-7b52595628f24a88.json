@@ -1,0 +1,50 @@
+{
+  "id": "ref-7b52595628f24a88",
+  "url": "https://www.rightmove.co.uk/house-prices/details/6e78be45-b2b2-42ce-90c7-b8449e1ea87e",
+  "aliases": [
+    "https://media.rightmove.co.uk/dir/property-photo/9b26d02bc/15276768/9b26d02bcde451ce79227a80c659c48f_max_656x437.jpg"
+  ],
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "b111e8510a44b7f6c76b75166c22baf6707173b3328feb59958aa7249b84f2b3",
+  "width": 300,
+  "height": 225,
+  "views": {
+    "streets-bk/ger-56": {
+      "name": "Green End Road at No. 56",
+      "targets": [
+        "w131219858"
+      ],
+      "context": [
+        "w53019315"
+      ],
+      "cameraBlock": "B154",
+      "fit": "estimated",
+      "note": "The two projecting front gables, their inner brick frames and the recessed entrance fix this angle. The 2010 archive is small and undated. Spacing and setback are approximate. Source credit Rightmove property history.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2096.4233,-2359.0052],
+        "view": [2105.087835662654,-2365.7820592836647],
+        "heading": 51.9697,
+        "pitch": 0.06367,
+        "vfov": 40.3631,
+        "zoom": 2.0876078593755865,
+        "viewSize": [1200,900],
+        "eyeHeight": 1.62,
+        "eyeY": 5.137924214842912
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "2929d5a1da194a3646511a9a4bc70ccdb8572d3eef32c3a4fd67092b1010622f",
+          "elevation": 3.517924214842912
+        },
+        {
+          "version": "after",
+          "sha256": "96f357576a4e87a347997d6e9b06ad519ba23d2e6c74bd497c117fc41a196b82",
+          "elevation": 3.517924214842912,
+          "absoluteEye": 5.137924214842912
+        }
+      ]
+    }
+  }
+}

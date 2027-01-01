@@ -1,0 +1,51 @@
+{
+  "id": "ref-da60eb33acbbe42f",
+  "url": "https://omedhealth.com/wp-content/uploads/2025/07/Untitled-design-23.png",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "7d4a530158a30fd8c02b6528ed9a9cb71c76ca4134f0ed71cb726d7153ac8e04",
+  "width": 1200,
+  "height": 800,
+  "views": {
+    "streets-bd/cy-east": {
+      "name": "Cambridge Science Park · turn for units 161 and 162",
+      "targets": [
+        "w28875314",
+        "w28875318"
+      ],
+      "context": [
+        "w4013853",
+        "w42045366",
+        "w898112258"
+      ],
+      "cameraBlock": "B005",
+      "fit": "estimated",
+      "note": "OMED directions photograph, in a July 2025 media directory. Sightline across the give-way markings following the drive, road-side sign on left and blue eaves on right. Estimated lens, kerb radii and planting. Pink arrow is a directions overlay. Source credit OMED Health, Cambridge Clinic.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [2118.74,-3287.19],
+        "view": [2129.728589009646,-3286.689089252375],
+        "heading": 92.61,
+        "pitch": -0.1167,
+        "vfov": 66.821,
+        "zoom": 1.1632485411579592,
+        "viewSize": [1200,800],
+        "eyeHeight": 1.4415889228582364,
+        "eyeY": 5.677
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "3f78c438070225881ea3235ddbc777799d564b660d12a92ccc975a7c15d23b0f",
+          "elevation": 4.235411077141763,
+          "absoluteEye": 5.677
+        },
+        {
+          "version": "after",
+          "sha256": "e30d5421169f9cd1db193ec5209946af232a0d6524fc028e135bfae650b6ee2f",
+          "elevation": 4.235411077141763,
+          "absoluteEye": 5.677
+        }
+      ]
+    }
+  }
+}

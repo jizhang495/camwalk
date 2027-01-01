@@ -32,5 +32,11 @@
     "interior": "partial",
     "materials": "customised",
     "priority": "destination"
-  }
+  },
+  "photoViews": [
+    "ref-9ba277d92aa74ee5#streets-bc/ccclobby",
+    "ref-9ba277d92aa74ee5#streets-bc/ccclobby-4x",
+    "ref-9ef6cda5828e9017#streets-bc/cccsports",
+    "ref-9ef6cda5828e9017#streets-bc/cccsports-4x"
+  ]
 }

@@ -29,5 +29,9 @@
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
-  }
+  },
+  "photoViews": [
+    "ref-4dfeabb40af20a6a#streets-bi/cspfield",
+    "ref-d436e477d3669b5a#streets-bi/cspcourt"
+  ]
 }

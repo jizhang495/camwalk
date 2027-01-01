@@ -1,0 +1,89 @@
+{
+  "id": "ref-04cb4a01b22de03f",
+  "url": "https://www.cambridge-colleges.co.uk/wp-content/uploads/2020/12/IMG_3774-1024x683.jpg",
+  "licenceName": "Link only. No reuse licence recorded.",
+  "sha256": "5db063e2973b6295d93b79624235c09e162c3cf0c652361a8e7ab2d4939eff1a",
+  "width": 1024,
+  "height": 683,
+  "views": {
+    "streets-bk/wbp-bredon-garden": {
+      "name": "Bredon House, Wolfson College, East Court garden front",
+      "targets": [
+        "w137260094"
+      ],
+      "context": [
+        "w137260101",
+        "w137260112"
+      ],
+      "cameraBlock": "B617-01",
+      "fit": "estimated",
+      "note": "Image linked by https://www.cambridge-colleges.co.uk/wolfson-college/ in the December 2020 upload directory. No date of exposure recorded. Approximate garden view. The two gables and the central oriel fix the aim. Staircase M appears at right. Source credit Cambridge Colleges, Wolfson College gallery.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1101.544,616.417],
+        "view": [-1099.5090438470145,605.6068680185937],
+        "heading": 10.6609,
+        "pitch": 0.11599,
+        "vfov": 52.3074,
+        "zoom": 1.5626005991866587,
+        "viewSize": [1188,792],
+        "eyeHeight": 1.6200058074357537,
+        "eyeY": 7.067394
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "8abaa975094129f8cb08fbac76035c7e21e0f2cd050eec05de2a33869df1d051",
+          "elevation": 5.4473881925642464,
+          "absoluteEye": 7.067394
+        },
+        {
+          "version": "after",
+          "sha256": "7a39ba489689a4eaf6349552fd9d900bb227f1d6243eec87f25cdf620ff7f8b5",
+          "elevation": 5.4473881925642464,
+          "absoluteEye": 7.067394
+        }
+      ]
+    },
+    "streets-bk/wbp-bredon-garden-4x": {
+      "name": "Bredon House, Wolfson College, East Court garden front at 4×",
+      "targets": [
+        "w137260094"
+      ],
+      "role": "support",
+      "context": [
+        "w137260101",
+        "w137260112"
+      ],
+      "cameraBlock": "B617-01",
+      "status": "Zoom control",
+      "note": "Image linked by https://www.cambridge-colleges.co.uk/wolfson-college/ in the December 2020 upload directory. No date of exposure recorded. Approximate garden view. The two gables and the central oriel fix the aim. Staircase M appears at right. Same lens centre as the full view. Source credit Cambridge Colleges, Wolfson College gallery.",
+      "optics": "Optics",
+      "camera": {
+        "pos": [-1101.544,616.417],
+        "view": [-1099.5090438470145,605.6068680185937],
+        "heading": 10.6609,
+        "pitch": 0.11599,
+        "vfov": 13.9977,
+        "zoom": 6.250413954478433,
+        "viewSize": [1188,792],
+        "eyeHeight": 1.6200058074357537,
+        "eyeY": 7.067394
+      },
+      "captures": [
+        {
+          "version": "before",
+          "sha256": "46af32ab63af0346c79441b794409021ff20eed514f0b2a566282aef25f079b6",
+          "elevation": 5.4473881925642464,
+          "absoluteEye": 7.067394
+        },
+        {
+          "version": "after",
+          "sha256": "83c28449bbfd71cd00381c8ac6ff45d688cee8be2d1b95943b804307a68dfadb",
+          "elevation": 5.4473881925642464,
+          "absoluteEye": 7.067394
+        }
+      ]
+    }
+  }
+}
