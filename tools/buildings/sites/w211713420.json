@@ -1,0 +1,30 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Former Old Rectory stables",
+      "address": "54 High Street, Fen Ditton, Cambridge CB5 8ST",
+      "source": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=12&zoom=215,292,331",
+      "windows": "The blank white gable behind the wall turns to a long court with three gabled dormers over tall modern lights. A lower garage adjoins the other side."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.greatercambridgeplanning.org/media/iuth4qze/fen-ditton-conservation-area-appraisal-2006.pdf#page=12&zoom=215,292,331",
+      "description": "Section 7.28 and its photograph on page 10 show the conversion of the Old Rectory stables into one house. White painted brick faces the road below a slate gable. The photograph shows three wide dormers above the court and a closed iron gate in the brick boundary."
+    },
+    {
+      "url": "https://environment.data.gov.uk/survey",
+      "description": "The Environment Agency 1 m terrain model and two surface returns distinguish the roof heights and the larger tree crowns. Rounded survey cells do not resolve the joinery."
+    }
+  ],
+  "issues": [
+    "Two plain rows of windows repeated below a hipped roof behind an open lawn. Three dormers now rise above the enclosed court.",
+    "The openings to the west and rear, modern door, small plaque, gate position and extent of planting are estimates. The car stands inside the private court.",
+    "The house remains private."
+  ]
+}
