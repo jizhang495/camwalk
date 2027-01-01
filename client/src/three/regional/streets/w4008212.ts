@@ -144,13 +144,44 @@ export default {
       depth: 8.36,
       edge: 3,
       levels: [8.79, 10.87],
-      gutter: '#34312c',
-      pipe: '#34312c',
+      wall: 'gault:#c4ab7d:#a79171:0.34',
+      upper: 'gault:#c4ab7d:#a79171:0.34',
+      gutter: '#c8c2b0',
+      pipe: '#c8c2b0',
       bay: { ...stock.bay, wide: 2.44, out: 0.76, at: 0.72, hipRise: 0.72 },
-      garden: 'privet',
-      leaves: '#75954b',
+      garden: 'hedge',
+      leaves: '#556e31',
       homes: [
-        ['w131105995', 'L', { paint: '#59554f' }],
+        // The archive close-up shows two high openings and a soil pipe on
+        // the exposed side. The evergreen screen survives in the 2019 view.
+        // https://www.rightmove.co.uk/house-prices/details/ef290e67-cbe8-492c-b59d-06456c9816b1
+        [
+          'w131105995',
+          'L',
+          {
+            paint: '#59554f',
+            bins: false,
+            drive: 'none',
+            // Allow for the inside of the bend at the left end of the privet.
+            footway: 4.94,
+            crossing: 4.68,
+            glazing: 'mixed',
+            upperWindows: [
+              [0.21, 1.23, 2],
+              [0.71, 1.47, 2],
+            ],
+            walls: {
+              left: {
+                lower: [],
+                upper: [
+                  [0.18, 0.64, 1, 5.2, 0.8],
+                  [0.4, 0.63, 1, 5.2, 1.54],
+                ],
+              },
+            },
+            bay: { ...stock.bay, at: 0.72, wide: 2.44, out: 0.76, hipRise: 0.72, lights: 1 },
+          },
+        ],
         [
           'w430102159',
           'R',
@@ -206,12 +237,47 @@ export default {
       pipe: '#48453f',
       cover: 'agedClay:#635549',
       homes: [
-        ['w430102167', 'L', { paint: '#494845', garden: 'picket', doorStyle: 'tall', screen: true }],
-        // Keep the short hedge behind the turning footway.
+        [
+          'w430102167',
+          'L',
+          {
+            paint: '#494845',
+            garden: 'picket',
+            doorStyle: 'tall',
+            screen: true,
+            wall: 'gault:#b8a27b:#907d6a:0.32',
+            upper: 'gault:#b8a27b:#907d6a:0.32',
+          },
+        ],
+        // The render and gravel run up to the shared downpipe and tall
+        // clipped boundary. The open drive itself has no hedge at the road.
+        // https://www.onthemarket.com/details/14565097/
         [
           'w131054965',
           'R',
-          { paint: '#30454c', garden: 'hedge', footway: 4.94, leaves: '#717e45', paving: 'block' },
+          {
+            wall: 'render:#dbcdaf',
+            upper: 'render:#dbcdaf',
+            door: 1.52,
+            paint: '#83917c',
+            doorStyle: 'sunburst',
+            stepColour: '#999991',
+            porch: 'recess',
+            porchSize: [1.04, 0.31],
+            glazing: 'mixed',
+            upperWindows: [
+              [0.28, 1.3, 2],
+              [0.69, 1.32, 2],
+            ],
+            bay: { ...stock.bay, at: 0.69, wide: 2.16, lights: 1, hipRise: 0.64 },
+            heads: [2.47, 5.23],
+            tall: [1.54, 1.37],
+            garden: 'open',
+            footway: 4.94,
+            drive: 'full',
+            paving: 'shingle',
+            bins: false,
+          },
         ],
       ],
     },

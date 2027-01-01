@@ -10,7 +10,7 @@
       "name": "House",
       "address": "180 Kendal Way",
       "source": "https://www.openstreetmap.org/way/430102167",
-      "windows": "The end facing the road junction shares its roof with No. 178. Timber pales and the tall half-glazed door are estimates."
+      "windows": "Buff brick and pale paired frames reach the dividing rainwater pipe. The hedge conceals most of this half in the view from No. 178. The lower bay, timber pales and door are estimates."
     }
   ],
   "references": [
@@ -19,9 +19,13 @@
       "date": "2019-04-22",
       "photographer": "John Sutton",
       "description": "Chesterton, Kendal Way, Geograph 6128683, CC BY-SA 2.0. Street reference for the light brick, tiled bays and upper casements at the bend. The photograph does not resolve this particular frontage."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/14565097/",
+      "description": "Radcliffe & Rust. Front approach to 178 Kendal Way in the spring 2024 listing. The exposure date is unknown. The hedge hides the ground floor of No. 180."
     }
   ],
   "issues": [
-    "The Environment Agency 1 m surface model shows one hip over Nos. 178 and 180. The individual finishes, garden furniture and rear elevation are estimates. Private house, no public interior."
+    "The Environment Agency surface grid and the adjoining house photograph both support the continuous tiled hip. Keep this house private. The rear and the part of the frontage hidden by the hedge are estimated."
   ]
 }

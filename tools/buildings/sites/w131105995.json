@@ -1,6 +1,6 @@
 {
   "assessment": {
-    "exterior": "basic",
+    "exterior": "detailed",
     "interior": "none",
     "materials": "customised",
     "priority": "ordinary"
@@ -10,7 +10,7 @@
       "name": "House",
       "address": "173 Kendal Way",
       "source": "https://www.openstreetmap.org/way/131105995",
-      "windows": "The bay, pale courses and upper lights continue behind the taller hedge. The joinery is lighter than the red-brown paint of No. 175."
+      "windows": "A timber screen shelters the door next to the projecting bay. Two high side windows and an exposed pipe face the bend. The joinery is lighter than the red-brown paint of No. 175."
     }
   ],
   "references": [
@@ -19,10 +19,14 @@
       "date": "2019-04-22",
       "photographer": "John Sutton",
       "description": "Chesterton, Kendal Way, Geograph 6128683, CC BY-SA 2.0. April 2019 view towards the turning between Nos. 170–172 and 173–175. The pole, kerb and shared roof ends constrain the camera."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/ef290e67-cbe8-492c-b59d-06456c9816b1",
+      "description": "Rightmove archive for 173 Kendal Way. April 2010 listing, photograph undated. The angled view includes the flank, high landing windows, entry trellis and the joinery of No. 175. Compare with Geograph 6128683 for the hedge on the bend."
     }
   ],
   "issues": [
-    "The adjoining halves had unrelated roof colours and ridges. The Environment Agency surface model and the photograph support one hip. The angle hides much of the door and front garden, so their finishes and the rear are estimates.",
+    "The archive view places the evergreen crowns, trellis and windows. The later street view shows the clipped hedge surviving around the bend. Individual leaves, planting heights, fence ends and the position of the screen are approximate.",
     "Heights follow the Environment Agency surface grid across both halves of the pair. The rear glazing is estimated. This remains a private home."
   ],
   "photoViews": [
