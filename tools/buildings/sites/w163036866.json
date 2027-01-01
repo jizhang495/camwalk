@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Tavistock Road, outer end of the Holyrood pair",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite, TL4060 (2022). The approximately 9 m deep roof reaches 4.6 m at its shared crest, with no high patch characteristic of the later dormer pairs."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "A painted wall and exposed brick side are inferred from other homes at this end of the bend. The position of the entrance has not been photographed."
+  ]
+}

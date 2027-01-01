@@ -1,0 +1,33 @@
+{
+  "frontages": [
+    {
+      "name": "Tavistock Road, paired brick bungalows near Holyrood Close",
+      "source": "https://www.rightmove.co.uk/house-prices/details/703df43f-7cc5-4bf1-b031-f14cb1743e91",
+      "windows": "The left half has a high wooden side gate, yellow-brown brickwork and a top-hung pair of windows. The second light ends in dark boards below the sill. The original tall block placed a door there."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The roughly 6.1 m frontage falls back to a shared crest around 4.8 m."
+    },
+    {
+      "name": "15 Tavistock Road, public property index",
+      "source": "https://www.propertypassport.uk/property/200004192674",
+      "windows": "The address record identifies UPRN 200004192674."
+    },
+    {
+      "name": "OS Open UPRN 200004192674",
+      "source": "https://uprns.io/uprns/200004192674",
+      "windows": "The address point falls at the shared rear corner with w190440701, within the rounding of the survey. Contains OS data © Crown copyright and database right 2026."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The undated No. 15 photograph supports this bungalow pair. The precise half is uncertain given the shared corner and unclear number plate. The fence length and return behind the gate are estimates."
+  ]
+}

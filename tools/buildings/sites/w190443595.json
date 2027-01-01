@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "16 Tavistock Road",
+      "source": "https://www.grayandtoynbee.com/property/34856494/cb4/cambridge/tavistock-road/semi-detached-bungal/2-bedrooms",
+      "windows": "The 2026 sale listing shows a number beside a white door with a sidelight, rendered lower wall, tripartite front window and a brick gable with a dark pipe. A paved drive runs beside the bungalow along a rail fence toward a flat-roofed garage.",
+      "address": "16 Tavistock Road, Cambridge"
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The crest shared with the extended neighbour is about 4.6 m. There is no full first floor."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The photograph is undated. The wall number and sale brochure identify the house. Plot placement follows the house sequence, shared stack and longer left neighbour. The garage depth and timber fence divisions are estimated."
+  ]
+}

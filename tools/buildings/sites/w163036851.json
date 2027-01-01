@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Tavistock Road, narrow red bungalow",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite, TL4060 (2022). Roughly 6.3 m of the low roof serves this half. Its highest regular returns reach 4.7 m. The generic block had no measured height."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The concrete driveway, screen across the side passage and front glazing are inferred from neighbouring pairs."
+  ]
+}

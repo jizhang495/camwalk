@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Fontwell Avenue, shared projection at the corner",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite, TL4060 (2022). The right half of the paired outline has a front about 6.9 m across and a short projection facing Fontwell Avenue. The crest is continuous with w163036885."
+    },
+    {
+      "name": "Fontwell Avenue, nearby estate brochure",
+      "source": "https://media.onthemarket.com/properties/8815148/1303775480/document-0.pdf",
+      "windows": "A local precedent for the house type. The brochure does not establish the exact corner elevation."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The corner orientation follows the roof and paired footprint. The dark dormer, cladding and paved approach are estimates based on the nearby pairs."
+  ]
+}

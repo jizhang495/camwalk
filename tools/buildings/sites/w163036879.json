@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Tavistock Road, projecting brick gable near Holyrood Close",
+      "source": "https://www.rightmove.co.uk/house-prices/details/4853a6ef-477f-46d2-adfc-2ecfe4fd4d76",
+      "windows": "The left end of the photograph of No. 4 includes a red brick front wing. Its short slope cuts the tiled roof below the shared chimney. A white-framed light faces the lawn."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The paired main roofs lie about 4.6 m above terrain. This half has a deeper plan to the rear than w190443603."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Only the gable and roof are visible clearly in the undated No. 4 view. The rest of the frontage and the extent of the rear extension are inferred."
+  ]
+}

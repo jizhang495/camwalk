@@ -1,0 +1,28 @@
+{
+  "frontages": [
+    {
+      "name": "Tavistock Road, glazed porch by the first shared stack",
+      "source": "https://www.rightmove.co.uk/house-prices/details/c971627a-4cf5-42aa-8d98-4163550ccae5",
+      "windows": "The left bungalow behind the trees shares the red-brown roof and stack. A glazed entrance projects onto the left path. The two-storey baseline put the front door next to the party wall."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The left half reaches about 4.8 m and shares the ridge of w190440683."
+    },
+    {
+      "name": "Cambridge City Council planning meeting, 2 April 2025",
+      "source": "https://democracy.cambridge.gov.uk/documents/g4509/Public%20reports%20pack%2002nd-Apr-2025%2010.00%20Planning.pdf?T=10#page=127",
+      "windows": "Section 8.63 identifies the row along Aingers Lane with close-boarded rear gardens. The front is only partly visible from No. 3."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Only part of this home is visible beyond the small trees in the undated view of No. 3. The porch size and far return are inferred."
+  ]
+}

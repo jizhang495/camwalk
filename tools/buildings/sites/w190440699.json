@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Tavistock Road, shared dormer on the west bend",
+      "source": "https://www.rightmove.co.uk/house-prices/details/c9bc2a22-2799-4ff6-b89d-671d9ba9164c",
+      "windows": "A dark joint separates the two white window groups in the long front dormer. The ground-floor openings of the right half are largely hidden by a screen and red foliage."
+    },
+    {
+      "name": "Environment Agency TL4060, 2022 composite, 1 m last returns",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Regular returns near the shared crest reach about 7.1 m over a 7.3 m frontage. The main roof continues onto w162797872."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "This is the probable neighbour in the undated No. 61 photograph. The entrance finish, width of the projection and rear treatment are inferred."
+  ]
+}

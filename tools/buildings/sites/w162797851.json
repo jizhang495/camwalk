@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Tavistock Road, extended bungalow on the north-west run",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite, TL4060 (2022). The footprint continues about 3.1 m behind the 9.5 m main depth. Returns across the shared ridge reach about 4.6 m."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The rear wing height and finish of the rendered front are estimates. The side entrance uses the nearby bungalow proportions."
+  ]
+}

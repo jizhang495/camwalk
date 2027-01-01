@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Tavistock Road, broad front near the turn",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite, TL4060 (2022). An 11.1 m wide outline includes a roughly 3.4 m end wing. The main roof reaches 7.2 m and the rear steps out about 3.4 m."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The lower garage is flush with this front. Its covering, the profile at the rear and the inset of the two-storey bay are estimated."
+  ]
+}

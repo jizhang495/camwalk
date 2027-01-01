@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Tavistock Road, last detached house before the low pairs",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite, TL4060 (2022). A 7.7 by 7 m rectangle still reaches about 7.2 m in the survey. No integral side wing appears on the outline."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The broad window frame follows the other detached houses. No garage opening is placed on the exposed side without evidence of an addition."
+  ]
+}

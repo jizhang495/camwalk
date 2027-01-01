@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Tavistock Road, beginning of the dormer houses",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Environment Agency 1 m composite, TL4060 (2022). Here the regular crest rises from 4.7 m at the previous bungalow pair to 7.1 m. The main front is about 6.7 m wide."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The dark porch boarding and red door are estimates based on the better documented chalets further round the bend."
+  ]
+}
