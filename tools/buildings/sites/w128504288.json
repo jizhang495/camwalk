@@ -1,0 +1,38 @@
+{
+  "frontages": [
+    {
+      "name": "Citygate",
+      "address": "Citygate, Woodhead Drive, Cambridge",
+      "source": "https://commons.wikimedia.org/wiki/File:Citygate,_Woodhead_Drive_-_geograph.org.uk_-_823260.jpg",
+      "windows": "Keith Edkins, 30 May 2008, CC BY-SA 2.0. Deep green glazed stair turning the recessed corner. Four-light projecting windows with a slate apron on Milton Road and guards on the Woodhead side. Short runs of dark dormers and paired roof lights punctuate the grey hip."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "EA TL4560. The Milton Road hip reaches roughly 8.7 m. The steeper wing on Woodhead Drive reaches 11.1 m."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/17729647/",
+      "description": "The flat description confirms a first-floor Juliet balcony and secure parking."
+    },
+    {
+      "url": "https://www.citystayliving.com/apartments/citygate",
+      "description": "The operator describes landscaped gardens and secure access. The residential court stays private."
+    },
+    {
+      "url": "https://www.greatercambridge.org.uk/news/milton-road-update-september-2024",
+      "description": "Greater Cambridge Partnership records the continuous crossing and two rain gardens at the Woodhead junction. The mapped walking and cycling routes pass between the planted areas."
+    }
+  ],
+  "issues": [
+    "The previous generic flats followed the footprint but lost the deep hips, indented green stair, oriels, dormers and landscaped edge. The older corner view informs the architectural treatment and shrub colours. The former road island and rail layout have been omitted following the 2024 works.",
+    "Dimensions of the planting pockets, tree sizes, window depths, private entrances and courtyard elevations are estimates. The garden and stair glazing give no access to flats."
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}
