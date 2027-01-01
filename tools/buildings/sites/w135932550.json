@@ -1,0 +1,42 @@
+{
+  "frontages": [
+    {
+      "name": "Dino’s Barbers",
+      "address": "209 Green End Road, Cambridge CB4 1RJ",
+      "source": "https://www.dinos-barbers.com/",
+      "windows": "The shop steps out beside the takeaway, with a narrow chamfer facing the forecourt. Its two-storey front has a flat parapet and a blue return."
+    }
+  ],
+  "issues": [
+    "The 2024 view of the Mermaid shows only the adjoining blue edge. The clipped corner and height follow the mapped footprint, dated council drawings and roof survey. The exact window divisions, lettering, entrance position and rear outbuilding are estimates.",
+    "The shop is closed to walking. The mirrors, barber stations and waiting furniture illustrate the current use. The operator’s close photograph does not establish the room layout. The flat above remains private."
+  ],
+  "references": [
+    {
+      "url": "https://www.fresha.com/a/dinos-barbers-cambridge-209-green-end-road-izy031ic",
+      "description": "The booking page places Dino’s Barbers at No. 209."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/Data/North%20Area%20Committee/20080110/Agenda/Agenda.pdf#page=81",
+      "description": "The council describes a two-storey, flat-roofed hairdresser’s with painted render, stepped forward of the takeaway."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s36990/Agenda%20Drawing%20Pack%2030%20Nov%202016.pdf#page=36",
+      "description": "The existing outline of No. 209 on pages 36 and 37 gives the projection and the angle across the corner. The proposed replacement of No. 207 is absent from the later photograph."
+    },
+    {
+      "url": "https://restaurantguru.com/The-Mermaid-Cambridge-England",
+      "description": "The Google user photograph dated June 2024 in the gallery shows the edge of the projecting front just to the left of the takeaway sign."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The survey distinguishes the low rear roof from the taller parapet."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}

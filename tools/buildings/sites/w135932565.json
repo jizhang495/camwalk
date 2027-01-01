@@ -1,0 +1,42 @@
+{
+  "frontages": [
+    {
+      "name": "The Mermaid",
+      "address": "207B Green End Road, Cambridge CB4 1RJ",
+      "source": "https://ratings.food.gov.uk/business/1472714",
+      "windows": "A dark shop frame under the yellow takeaway sign steps up to one glazed entrance. Three groups of louvres continue over the wide window below the blue sign. The drinks cabinet, menu panels and lit counter can be seen through the glass. Four narrower upper windows include one in the return."
+    }
+  ],
+  "issues": [
+    "The photographed entrance was open in August 2023. It remains closed in play. Reflections obscure the lower counter, so display depth and stock are estimates. The small fascia emblem and paper menus are simplified. The positions of the two parked bicycles and the litter bin follow this closer view.",
+    "The 2017 plans proposed demolition. The later photographs show the original shopfront and a lower house behind it. The link, service door and roof junctions are estimated from the survey and side view. The upstairs rooms and rear house remain private."
+  ],
+  "references": [
+    {
+      "url": "https://restaurantguru.com/The-Mermaid-Cambridge-England",
+      "description": "The gallery exterior dated 15 June 2024 in its image metadata shows both signs, the service entrance and the stepped flat roof."
+    },
+    {
+      "url": "https://img05.restaurantguru.com/r49b-The-Mermaid-Takeaway-facade-2025-06.jpg",
+      "description": "The close view dated 25 August 2023 in its image metadata shows the shared entrance, step, metal vents, customer counter and two signs."
+    },
+    {
+      "url": "https://www.onthemarket.com/details/15752959/",
+      "description": "The neighbouring house photograph shows the narrow side light, lower gable and white ground-floor window."
+    },
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s39633/171023FUL%20-%20Report.pdf",
+      "description": "The 2017 council report describes the existing takeaway and rear dwelling as well as the proposed redevelopment."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The surface survey distinguishes the parapet along the road from the lower return behind it."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}
