@@ -1,0 +1,55 @@
+{
+  "frontages": [
+    {
+      "name": "Bard Pharmaceuticals",
+      "address": "191 Cambridge Science Park, Milton Road, Cambridge",
+      "source": "https://cambridgesciencepark.co.uk/?p=10129",
+      "windows": "Blue-green glazing under raking white ribs. The staff restaurant projects beyond the first range with a steel sunshade and a stepped terrace."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://democracy.cambridge.gov.uk/documents/s69453/191%20CSP%20June-Ctte-report-.pdf#page=4",
+      "description": "Greater Cambridge Shared Planning, 25/00113/FUL, June 2025. Sections 2.1 and 2.2 identify 191 as the Napp Research Centre, with Arthur Erickson’s original building and a 1991 addition. The approved packing hall is a separate project."
+    },
+    {
+      "url": "https://cambridgesciencepark.co.uk/?p=10129",
+      "description": "The park operator identifies the site as Mundipharma’s headquarters and names its associated companies Bard and Napp. The article also describes the proposed expansion."
+    },
+    {
+      "url": "https://www.rcc-cambridge.co.uk/portfolio-item/napp-pharmaceuticals/",
+      "description": "Roof contractor RCC Cambridge. The 2015–16 project is recorded under both Bard Pharmaceuticals and Napp Pharmaceuticals."
+    },
+    {
+      "url": "https://www.rcc-cambridge.co.uk/wp-content/uploads/2017/03/IMG_4226mod.jpg",
+      "description": "RCC Cambridge, taken 5 November 2016 according to EXIF. The aerial view shows two staggered white ribbed ranges separated by a narrow service well, the roof membranes and the platforms at the south-east end."
+    },
+    {
+      "url": "https://www.rcc-cambridge.co.uk/wp-content/uploads/2017/03/1098_024-2.jpg",
+      "description": "RCC Cambridge. The view down the reflecting pool shows the concrete ribs, blue-green glass, south terrace and steps. The gallery identifies the roofing years. The picture date is uncertain."
+    },
+    {
+      "url": "https://rhpartnership.co.uk/projects/napp-pharmaceutical",
+      "description": "R H Partnership’s account of the entrance and restaurant changes identifies a projecting metal sunshade over the south terrace."
+    },
+    {
+      "url": "https://rhpartnership.co.uk/Content/Images/Project%20images/Napp%20Pharmaceutical%20Entrance%20%26%20Restaurant/rhp_Napp_Copyright_Chris-Chudleigh%284%29_750x510.jpg",
+      "description": "Chris Chudleigh for R H Partnership. The close view shows the projecting steel frame, retractable shades, magenta benches, café tables and clear restaurant glazing."
+    },
+    {
+      "url": "https://s3-eu-west-1.amazonaws.com/agents-society-assets-files/c1c904d3fe253c1710ec84dbdb0ac5e9-cambridge-161-cambridge-science-park-bidwells-march-2026-final.pdf#page=6",
+      "description": "Bidwells, March 2026. The view north from 161 shows the long ribbed ranges, pale warehouse and south lawn in relation to the service drives. Exact image date unknown."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "issues": [
+    "The earlier model spread a brick office and folded roof across the full outline. The 2022 Environment Agency TL4560 surface resolves two staggered ranges with roofs about 11.3 m above the building datum, a break around the west entrance, a 1.1 m plinth and a lower service well. The roof runs, blind positions, plant and connections to the warehouse are estimates.",
+    "The architect shows the red sunshades extended. They are withdrawn in the contractor’s pool view. The café seating and shades are illustrative. The restaurant, offices and research areas remain private. No construction is assumed from the 2025 planning approval.",
+    "The existing water w53024418 and bridge w53042882 remain. The steps begin beyond the bridge, and paths w53024416 and w302139802 are unchanged. The forecourt edges near w53024426 and w53024427, the trees, paving, coping and bollards are estimates from the aerial photograph. Parking and service routes remain clear."
+  ]
+}
