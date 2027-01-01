@@ -1,0 +1,43 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Hills Road · porch and blue plaque",
+      "source": "https://www.rightmove.co.uk/house-prices/cb2-8qe.html",
+      "windows": "A small blue disc is on the brickwork between the entrance and the two-storey canted bay. White render continues from the first floor into the attic gable."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb2-8qe.html",
+      "description": "Rightmove, CB2 8QE. The sale of No. 252 is dated 7 Jun 2021. The exposure date of the linked photograph is unknown."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/dir/property-photo/332b7e153/89343619/332b7e153b58448b899ceb4d14a5ef00_max_296x197.jpg",
+      "description": "Rightmove lead image at 252 Hills Road. Street front, wall plaque, pale double bay and separate low garage at the northern side."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/dir/property-photo/d2fee3369/58872070/d2fee33690051bdc53836cc3339e4922_max_296x197.jpg",
+      "description": "Rightmove lead image at 254 Hills Road. The two gabled fronts, each with a smaller pointed dormer beside it."
+    },
+    {
+      "url": "https://mrclmb.ac.uk/news-events/articles/blue-plaque-honour-for-fred-sanger/",
+      "description": "MRC Laboratory of Molecular Biology, 9 March 2015. The Society of Biology unveiled the plaque for Fred Sanger at 252 Hills Road on 7 March 2015."
+    },
+    {
+      "url": "https://houselocator.co.uk/planning-applications/cb2-8qe",
+      "description": "Application 22/03174/HFUL for the rear, side and garage. Permission in November 2022 does not confirm construction."
+    }
+  ],
+  "issues": [
+    "Keep the entrance beside the neighbouring door. The earlier low hip broke the shared roofline, and the plain facade lacked the white gable, two tiers of bay windows and plaque.",
+    "The plaque size and height are estimated. Its short lines suggest lettering without reconstructing the inscription.",
+    "The side garage follows the earlier photograph in simplified form. Changes after approval, the rear elevation and the depth of the bay need newer evidence.",
+    "Private dwelling. Keep doors closed and omit a visitor destination."
+  ]
+}

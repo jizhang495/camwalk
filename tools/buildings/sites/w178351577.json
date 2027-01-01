@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Hills Road · timber garage and peaked dormer",
+      "source": "https://www.rightmove.co.uk/house-prices/cb2-8qe.html",
+      "windows": "The upper storey is pale render above red brick. A canted bay rises through both storeys beneath an attic window in the white gable."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb2-8qe.html",
+      "description": "Rightmove, CB2 8QE. The sale of No. 254 is dated 3 Aug 2017. The exposure date of the linked photograph is unknown."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/dir/property-photo/d2fee3369/58872070/d2fee33690051bdc53836cc3339e4922_max_296x197.jpg",
+      "description": "Rightmove lead image at 254 Hills Road. Oblique raised view over the drive. Low garage with timber doors, projecting end gable, deep shared porch roof and two narrow dormers."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/dir/property-photo/332b7e153/89343619/332b7e153b58448b899ceb4d14a5ef00_max_296x197.jpg",
+      "description": "Rightmove lead image at 252 Hills Road. Opposite oblique confirms the two gables and the relative positions of the two entrance doors."
+    }
+  ],
+  "issues": [
+    "The original high hip and chimney read well from the south. The two houses had unequal eaves and plain sash fronts. The paired gables, dormers and canopy now follow both views.",
+    "The driveway, garage pitch, porch span and depths of the bays are estimates. The stepped rear follows the surveyed outline, with openings estimated away from Hills Road.",
+    "Private dwelling. Keep doors closed and omit a visitor destination."
+  ]
+}

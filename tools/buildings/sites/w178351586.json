@@ -1,0 +1,35 @@
+{
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Hills Road · northern half of the pair",
+      "source": "https://www.rightmove.co.uk/house-prices/cb2-8qe.html",
+      "windows": "A green door and part of the broad dormer are visible from the neighbouring drive. The outer gable is reconstructed from the matching bay at No. 250."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb2-8qe.html",
+      "description": "Rightmove, CB2 8QE. The sale of No. 248 is dated 26 Sep 2019. The exposure date of the linked photograph is unknown."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/dir/property-photo/29ab63796/83018834/29ab637961e15c489bff642a7e44bcdc_max_296x197.jpg",
+      "description": "Rightmove lead image at 248 Hills Road. Garden elevation with low glazed projection, dormers and shared stack."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/dir/property-photo/d085586bc/129439652/d085586bc9d55e1165698277843c626b_max_296x197.jpg",
+      "description": "Rightmove lead image at 250 Hills Road. Partial view across the party line toward the northern porch. The full street elevation of No. 248 is out of frame."
+    }
+  ],
+  "issues": [
+    "Keep the dark green door and left-hand entrance position. The previous roof stopped below its neighbour and missed the wide central dormer seen over the shared entrance.",
+    "The complete front is an estimate. Retain this lower confidence until a more useful current street photograph is available.",
+    "The rear projection follows the surveyed footprint. Sill heights, glass divisions, roof angles and distance from the dormer to the eaves are estimated.",
+    "Private dwelling. Keep doors closed and omit a visitor destination."
+  ]
+}

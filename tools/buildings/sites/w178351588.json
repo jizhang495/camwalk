@@ -1,0 +1,34 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "frontages": [
+    {
+      "name": "Hills Road · orange door and broad dormer",
+      "source": "https://www.rightmove.co.uk/house-prices/cb2-8qe.html",
+      "windows": "Two pale garage doors sit south of the two-storey white gable. The orange entrance door and broad dormer are on the opposite side next to the adjoining house."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/cb2-8qe.html",
+      "description": "Rightmove, CB2 8QE. The sale of No. 250 is dated 26 Apr 2023. The exposure date of the linked photograph is unknown."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/dir/property-photo/d085586bc/129439652/d085586bc9d55e1165698277843c626b_max_296x197.jpg",
+      "description": "Rightmove lead image at 250 Hills Road. Front, low garage wing, dark dormer across the pair, entrance canopy, hedge and small tree."
+    },
+    {
+      "url": "https://media.rightmove.co.uk/dir/property-photo/29ab63796/83018834/29ab637961e15c489bff642a7e44bcdc_max_296x197.jpg",
+      "description": "Rightmove lead image at 248 Hills Road. Roof, shared stack and lower rear openings of the two neighbouring homes."
+    }
+  ],
+  "issues": [
+    "The previous door occupied the garage wing. Move it beside the party wall and retain the shared stack, with a stepped roof over the lower garage.",
+    "The garage occupies the southern part of the footprint. The upper floor line, rear extension roof, dormer projection and planting distances are estimated.",
+    "Private dwelling. Keep doors closed and omit a visitor destination."
+  ]
+}
