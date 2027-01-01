@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 19 Badminton Close, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/c63b2974-4a67-44ed-8328-7ef77110907e",
+      "windows": "The next gable to the left has the opposite handing. Its dark infill and larger casement face the drive, with a much smaller opening to the left."
+    },
+    {
+      "name": "EA TL4060, 2022 composite, Badminton Close",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The low projection beside the gable occupies the longer arm of the outline. A second higher section at the rear turns across the main roof."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The outer portion of the frontage is partly screened. The lower projecting roof and rear wing follow the survey section. The domestic entrances remain closed."
+  ]
+}

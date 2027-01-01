@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Cambridge Property Lettings via Street, Garages on Carisbrooke Road, photograph undated",
+      "source": "https://street.co.uk/platform/properties/2bbb249f-b2e7-4939-8641-8eaedf6a91c3",
+      "windows": "The long rows off Carisbrooke Road provide a local comparison for the narrow masonry piers, horizontal door ribs and low dark coping. The exact sequence of colours here is unknown."
+    },
+    {
+      "name": "EA TL4060, 2022 composite, service court on the north side of the lane",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The mapped frontage is about 10.1 m long. Roof height above the drive rises from about 2.2 m at the door line to 2.4 m at the rear. The section is consistent with four narrow garage bays."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Entry faces the concrete lane w929225841. The four doors and their colours are estimates from the neighbouring court. All remain closed."
+  ]
+}

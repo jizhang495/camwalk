@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 3 Badminton Close, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/91424be4-68b1-439d-bfb2-958f12f8ae02",
+      "windows": "The pale brick room projecting from the left end of the terrace covers the old entrance. It has a small window towards the lawn, light bargeboards and a red lean-to."
+    },
+    {
+      "name": "EA TL4060, 2022 composite, Badminton Close",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The higher return at the back follows the extra depth in the outline. The narrow front projection is lower than the main eaves."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The front room is visible only from the lawn. Its end door and the windows at the rear are estimates."
+  ]
+}

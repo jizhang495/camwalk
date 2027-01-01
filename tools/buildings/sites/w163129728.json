@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 31 Badminton Close, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/e7befd84-5f14-458e-897e-07d85b7a9bd3",
+      "windows": "At the far end of the view, a gable faces the road beside the flat garage. The larger upper window is in a dark panel and a narrow opening is set in the pale brickwork to its right."
+    },
+    {
+      "name": "EA TL4060, 2022 composite, Badminton Close",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The section across the street front rises to a central peak around 6.7 m. This change of ridge direction is visible at the end of the row."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "This is the distant end house in the photograph. The roof direction and projecting garage follow the site outline and survey. Window dimensions are estimates."
+  ]
+}

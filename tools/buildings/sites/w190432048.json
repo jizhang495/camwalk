@@ -1,0 +1,34 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 25 Badminton Close, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/83c8d087-ae9b-483a-90a9-5167a252ac71",
+      "windows": "A shallow glazed entrance projects beneath a flat fascia. There is pale boarding above the broad front window and a red brick pier at the joint. A bright low shrub and bins stand to the left.",
+      "address": "25 Badminton Close, Cambridge"
+    },
+    {
+      "name": "EA TL4060, 2022 composite, Badminton Close",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The survey predates the application. There is a low side return beside the main roof and no confirmed two-storey side addition."
+    },
+    {
+      "name": "Cambridge City Council, 25/01219/HFUL via PlanningTrack",
+      "source": "https://planningtrack.co.uk/authorities/cambridge-city-council/applications/25-01219-hful",
+      "windows": "The June 2025 decision concerns alterations to the windows, access and side and rear additions to No. 25. No recent photograph confirms what has been built."
+    },
+    {
+      "name": "Rightmove, 26 Badminton Close, 12 December 2016, EXIF",
+      "source": "https://www.rightmove.co.uk/house-prices/details/26c83e80-b2de-46aa-8709-71ef91c0138e",
+      "windows": "The neighbouring image records the white boarding and brickwork of the two houses before the planning application."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The archive view has no capture date. The model follows the photographed elevation and 2022 height profile pending confirmation of the 2025 scheme. No interior access."
+  ]
+}

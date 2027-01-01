@@ -1,0 +1,39 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 32 Badminton Close, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/5fa94e72-1930-4238-9ac0-dd0d3160ccc4",
+      "windows": "The straight garage lintel, timber door and two first-floor casements show the arrangement at the end of the pair before the front addition.",
+      "address": "32 Badminton Close, Cambridge"
+    },
+    {
+      "name": "EA TL4060, 2022 composite, Badminton Close",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The back slope is interrupted by a raised, almost level section reaching about 7.4 m. A low projection appears below the main front eaves."
+    },
+    {
+      "name": "Badminton Close, address list in CB4 3NW",
+      "source": "https://www.propertypassport.uk/postcode/cb4-3nw",
+      "windows": "Compare public property numbers with the OS Open UPRN points to check which end of each pair faces the drive."
+    },
+    {
+      "name": "OS Open UPRN, 32 Badminton Close",
+      "source": "https://uprns.io/uprns/200004192877",
+      "windows": "The address point supports the position in the street sequence. Horizontal offsets from the mapped fronts vary. Contains OS data © Crown copyright and database right 2026."
+    },
+    {
+      "name": "Rightmove, 31 Badminton Close, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/e7befd84-5f14-458e-897e-07d85b7a9bd3",
+      "windows": "This view of the pair from the east shows two roof lights, a pale boarded first floor and a low lean-to above the living room entrance. The back roof is raised in the survey."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The neighbouring view shows a longer sloping canopy, upper boarding and two roof lights. The height profile supports a low projection. Neither photograph has a firm date. No interior access."
+  ]
+}
