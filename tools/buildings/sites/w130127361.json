@@ -1,0 +1,39 @@
+{
+  "frontages": [
+    {
+      "name": "Lisa Court by the service drive",
+      "address": "Lisa Court, Frank’s Lane, Cambridge CB4 1SW",
+      "source": "https://www.onthemarket.com/details/19008960/",
+      "windows": "Two dark doors turn into a recess. Three upper casements fit beneath the deep hip and a thin television aerial crosses the eaves. The corner that faces the parking has paired glazed doors and a Juliet railing."
+    }
+  ],
+  "issues": [
+    "The letting photograph shows the pier, fence, bicycle and shared lawn. The panel lengths and the extent of the grass are estimated to keep the paths open. The planting is shown in leaf.",
+    "The mapped edges beside the rear path appear to include the roof projection. The walls sit back from those edges to preserve the route in the older photograph. The less visible windows are estimates. The individual entrances are private and unnumbered.",
+    "The earlier model had a third floor above the frontage. The two floors and buff finish follow the photograph."
+  ],
+  "references": [
+    {
+      "url": "https://alto4-alto-media.s3.amazonaws.com/6nu55V19mzWTS3fL2Q8jP2MOYvk/f3rr6k2UzQR6aFdaG321mQTsHqo/Brochure/%5B0%5D/S8CoKVko30SNlVK1ivFewQ.pdf",
+      "description": "The agency's 2026 letting brochure shows the yellow-brick walls, dark tiled roof, parking area, concrete fence and planted edge of the development."
+    },
+    {
+      "url": "https://www.cheffins.co.uk/property-auctions/lot-view%2C10-lisa-crt-cambridge_4432.htm",
+      "description": "Cheffins’ September 2017 auction photograph shows the narrow passages on either side of the middle gable, the low-level ground floor glazing and metal railings across the upper doors."
+    },
+    {
+      "url": "https://www.rightmove.co.uk/house-prices/details/09494c83-4ad2-44f0-b6e2-0c18d3ada87f",
+      "description": "The photograph of 130 Green End Road shows the same yellow brick and hipped roof across the side garden."
+    },
+    {
+      "url": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "description": "The surface and terrain models distinguish the short offset ridges from the two broad roofs."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  }
+}
