@@ -1,0 +1,33 @@
+{
+  "frontages": [
+    {
+      "name": "No. 22, 7 April 2021",
+      "source": "https://www.rightmove.co.uk/house-prices/details/5e9e357e-c4d8-46be-854d-39f86971bdc7",
+      "windows": "The left edge of this photograph shows part of the adjacent white ground floor and casement under a continuous tiled apron."
+    },
+    {
+      "name": "Carisbrooke Road, left side of the long boarded pair (EA TL4060, 2022 composite)",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The 7 m roof joins the neighbouring house. The lower rear returns finish closer to the frontage than on the right of the pair."
+    },
+    {
+      "name": "24 Carisbrooke Road, public property index",
+      "source": "https://www.propertypassport.uk/postcode/cb4-3lr",
+      "windows": "The address index records UPRN 200004192528."
+    },
+    {
+      "name": "OS Open UPRN 200004192528",
+      "source": "https://uprns.io/uprns/200004192528",
+      "windows": "The point falls close to the junction of the pair. Contains OS data © Crown copyright and database right 2026."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The photograph from the adjoining house covers only part of the frontage. The entrance, paint and rear wall are estimates."
+  ]
+}

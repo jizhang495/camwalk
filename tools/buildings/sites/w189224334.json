@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 26 Carisbrooke Road sale archive, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/c86d94a6-df21-4b46-9be8-9f7a983df35b",
+      "windows": "Brick gable, recessed timber door, small high window and a rooflight beside a flat dormer. Concrete strips lead back to the white garage shutter.",
+      "address": "26 Carisbrooke Road, Cambridge"
+    },
+    {
+      "name": "No. 28, 5 September 2023",
+      "source": "https://www.rightmove.co.uk/house-prices/details/611dd8de-4f9c-4c52-9f46-b69db22d23df",
+      "windows": "The adjoining front still has a narrow rooflight beside the dormer and a single tiled slope running above the front door."
+    },
+    {
+      "name": "Carisbrooke Road, no. 26, rooflight and side drive (EA TL4060, 2022 composite)",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The main ridge reaches about 7 m and a separate low roof begins about 11 m back from the front. The side route between them stays open."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The early photograph is undated. The rooflight is still visible in the 2023 adjoining view. The driveway widths and current garden planting are uncertain."
+  ]
+}

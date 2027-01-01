@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 8 Farringford Close, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/281b0e25-a06e-4700-b1fe-591bbdbfec47",
+      "windows": "Beyond the left bay, the right-hand half of the pair has red tile panels above a clipped green hedge. The street lamp stands beyond it near the drive.",
+      "address": "8 Farringford Close, Cambridge"
+    },
+    {
+      "name": "EA TL4060, 2022 composite, east pair",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The shared crest reaches about 7.4 m. A lower return lies beside the path on the garage side."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The hedge, lamp and paving positions are estimates. The rear follows the repeated western pair. The two mapped footways still meet separate private entrances."
+  ]
+}

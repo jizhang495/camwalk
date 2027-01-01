@@ -1,0 +1,23 @@
+{
+  "frontages": [
+    {
+      "name": "Cambridge City Council, C/02/1115, January 2003",
+      "source": "https://democracy.cambridge.gov.uk/Data/Planning/20030122/Agenda/C021115FP%209%20Holyrood%20Close.pdf#page=1",
+      "windows": "The officer report describes an access shared with the proposed infill beside No. 9."
+    },
+    {
+      "name": "Holyrood Close, west corner, original pair (EA TL4060, 2022 composite)",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The low pitched roof and the roughly 9.5 m deep wall join the next bungalow. The wide gap to the detached infill allows a shared vehicle approach."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The porch, rear openings and paving are estimated. The 2003 report describes the original plot, before the detached bungalow was built."
+  ]
+}

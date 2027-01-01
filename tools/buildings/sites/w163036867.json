@@ -1,0 +1,29 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 28 Carisbrooke Road sale archive, 2023-09-05",
+      "source": "https://www.rightmove.co.uk/house-prices/details/611dd8de-4f9c-4c52-9f46-b69db22d23df",
+      "windows": "The brick pier frames a dark timber entrance and high side light. A broad white casement projects beyond the door under a second tiled slope. A brown panel separates the two halves of the dormer.",
+      "address": "28 Carisbrooke Road, Cambridge"
+    },
+    {
+      "name": "Cambridge application 24/00573/HFUL, 2024",
+      "source": "https://planning-records.uk/cambridge/2024/",
+      "windows": "Consent covers a dormer extension, a single-storey addition at the back and conversion of the garage."
+    },
+    {
+      "name": "Carisbrooke Road, no. 28, brick pier and brown entrance (EA TL4060, 2022 composite)",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The principal crest is close to 7 m high. A lower pitched roof joins the left gable over the garage. The projecting room shares a shallow front slope with the next house."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "Application 24/00573/HFUL permits alterations. No completion photograph was located. The 2023 entrance is retained and rear openings are estimated."
+  ]
+}

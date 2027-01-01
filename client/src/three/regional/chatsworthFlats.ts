@@ -31,15 +31,17 @@ function tiledBay(middle: number, tile: Finish, rear = false): Projection {
 
 export function bayedMaisonettes(
   side: 'left' | 'right',
-  front: 6 | 7,
+  front: 3 | 5 | 6 | 7,
   width: number,
   board: Finish,
   tile: Finish
 ): BlockOptions {
   const left = side === 'left'
-  const back = left ? front - 6 : front - 2
-  const wing = left ? front - 3 : front - 5
-  const near = left ? front - 1 : (front + 1) % 8
+  // The eight-edge outline starts on the entrance wing in Farringford
+  // Close. Count round from its street front in the same direction.
+  const back = (front + (left ? 2 : 6)) % 8
+  const wing = (front + (left ? 5 : 3)) % 8
+  const near = (front + (left ? 7 : 1)) % 8
   const bayAt = left ? width - 2.13 : 2.13
   return {
     front,
@@ -68,8 +70,8 @@ export function bayedMaisonettes(
       [front]: [left ? 'w.' : '.w'],
       [back]: [left ? '.w' : 'w.'],
       [near]: left ? ['ss.', 's..'] : ['.ss', '..s'],
-      [wing - 1]: ['.', 'd'],
-      [wing + 1]: ['.', 'd'],
+      [(wing + 7) % 8]: ['.', 'd'],
+      [(wing + 1) % 8]: ['.', 'd'],
     },
     clad: { [front]: ['bb', '..'], [back]: ['bb', '..'] },
     add: [tiledBay(bayAt, tile), tiledBay(bayAt, tile, true)],

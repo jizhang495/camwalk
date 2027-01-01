@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 14 Carisbrooke Road sale archive, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/a2d79e47-7cc7-4a1a-a2de-7f64cbaddb0f",
+      "windows": "A flat dormer breaks the tiled slope over a wide sitting room. The white doorway is set back and a shallow canopy reaches over the right-hand drive to the garage.",
+      "address": "14 Carisbrooke Road, Cambridge"
+    },
+    {
+      "name": "Carisbrooke Road, no. 14, canopy in front of the garage (EA TL4060, 2022 composite)",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The broad outline contains two distinct roof heights. The lower slope over the side drive sits several metres below the principal ridge."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The archive view has low resolution and no photograph date. The canopy profile, paving and current hedge height are uncertain."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "frontages": [
+    {
+      "name": "Cambridge City Council, C/02/1115, January 2003",
+      "source": "https://democracy.cambridge.gov.uk/Data/Planning/20030122/Agenda/C021115FP%209%20Holyrood%20Close.pdf#page=1",
+      "windows": "The former garden had mature cherry trees along the rear boundary near Tavistock Road. The 2014 report describes the subsequent single detached building."
+    },
+    {
+      "name": "Cambridge City Council, 13/1799/FUL, March 2014",
+      "source": "https://democracy.cambridge.gov.uk/documents/g2396/Public%20reports%20pack%2006th-Mar-2014%2019.00%20West%20Central%20Area%20Committee.pdf?T=10#page=31",
+      "windows": "Section 8 identifies a single detached bungalow in the former garden at No. 9."
+    },
+    {
+      "name": "Cambridge tree works 25/0515/TTPO, 2025",
+      "source": "https://planning-records.uk/cambridge/2025/",
+      "windows": "The consent concerns two mature cherries on the plot at No. 9A."
+    },
+    {
+      "name": "Holyrood Close, infill bungalow by the cherry trees (EA TL4060, 2022 composite)",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "A broad, lower roof with sloping ends covers this detached building. At the back, a short extra roof follows the return in the mapped footprint."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The reports establish the plot and mature cherries. Trunk positions, heights after pruning, door and window layout, and driveway finish are estimates."
+  ]
+}

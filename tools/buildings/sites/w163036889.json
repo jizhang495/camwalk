@@ -1,0 +1,18 @@
+{
+  "frontages": [
+    {
+      "name": "Carisbrooke Road, first detached house beyond the garage canopy (EA TL4060, 2022 composite)",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The two-storey ridge is about 7 m high. A narrow low wing starts 5.7 m behind the front wall and extends nearly 3 m beyond the main roof."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The garage, dormer and door use the nearby photographed detached pair as a guide. The openings and colours are estimates."
+  ]
+}

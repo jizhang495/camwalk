@@ -1,0 +1,35 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 2 Farringford Close, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/a7b0d8d0-dde5-4acc-b91b-f7f4bf829bc2",
+      "windows": "White-framed windows and horizontal boarding above a pale tile panel. A weathered timber fence and climber separate the garden from the short verge. A path runs beside it.",
+      "address": "2 Farringford Close, Cambridge"
+    },
+    {
+      "name": "Rightmove, 4 Farringford Close, 21 March 2023",
+      "source": "https://www.rightmove.co.uk/house-prices/details/baec0404-f301-4d5a-9fbe-bdd3f956ccf3",
+      "windows": "The opposite side shows a matching square bay, dark weatherboard and red brick base.",
+      "address": "4 Farringford Close, Cambridge"
+    },
+    {
+      "name": "Lettingsupermarket.com via OnTheMarket, Farringford Close, photograph undated",
+      "source": "https://www.onthemarket.com/details/9644644/",
+      "windows": "The two-storey bays have light hanging tiles between white casements. The close garden view shows weathered horizontal boards above the red brickwork, a door and sidelight under the low tiled slope, with paving beside a small clipped tree."
+    },
+    {
+      "name": "EA TL4060, 2022 composite, western pair",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The shared ridge stands about 7.5 m high above a symmetrical pair. Both entrance returns have much lower roofs."
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The street fence follows the undated archive. The March 2023 view gives a better record of the garden. Preserve both private entrances and their separate path branches."
+  ]
+}

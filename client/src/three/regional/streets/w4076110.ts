@@ -1,4 +1,6 @@
+import { carisbrooke } from '../carisbrookeRoad'
 import { bayedMaisonettes } from '../chatsworthFlats'
+import { carisbrookeOdd } from '../farringfordClose'
 import type { Wing } from '../homeTypes'
 import type { StreetStudy } from '../streetStudies'
 
@@ -61,6 +63,8 @@ export default {
   // https://www.rightmove.co.uk/house-prices/details/5b614009-0f48-42f6-a0df-6e7d47d22642
   // https://www.rightmove.co.uk/house-prices/details/1af5de76-0eba-4bfb-a81d-0f88d5db27a7
   homes: [
+    ...carisbrooke,
+    ...carisbrookeOdd,
     // The number on the front pier in Cheffins' letting brochure
     // identifies No. 32. Both halves have a full-width boarded storey
     // above the lower tiled slope. No. 30 has an array on the top slope.

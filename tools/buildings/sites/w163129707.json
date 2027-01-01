@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "EA TL4060, 2022 composite, Badminton corner",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "Two distinct roof sections meet at the corner, near 7.3 m and 6.9 m above ground. The secondary crest sits over the long stepped return."
+    },
+    {
+      "name": "Rightmove, 3 Carisbrooke Road, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/2ab5e83e-4c0e-4472-8ef9-8d47cf9437ea",
+      "windows": "The photograph of the next house records the line of tall clipped evergreens beside the corner plot.",
+      "address": "3 Carisbrooke Road, Cambridge"
+    }
+  ],
+  "assessment": {
+    "exterior": "basic",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The roof and secondary wing use relative survey sections. Local outlines differ horizontally from the returns by several metres. The front, entrances, side windows and paving are estimates. Private house."
+  ]
+}

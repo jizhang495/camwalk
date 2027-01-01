@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 8 Farringford Close, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/281b0e25-a06e-4700-b1fe-591bbdbfec47",
+      "windows": "Dark boarding and red hanging tiles above red brick. A narrow window sits beside the two-storey bay. A low planted bed with a concrete edge turns into the hedge beside the side path.",
+      "address": "8 Farringford Close, Cambridge"
+    },
+    {
+      "name": "EA TL4060, 2022 composite, east entrance",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The gable runs above the short entrance wing, with the low return on the side towards the Badminton walk."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The sale archive does not establish when the photograph was taken. The corner beds and garden openings are estimates. The public walk remains clear beside the closed flats."
+  ]
+}

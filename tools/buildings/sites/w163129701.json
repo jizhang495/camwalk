@@ -1,0 +1,24 @@
+{
+  "frontages": [
+    {
+      "name": "Rightmove, 9 Carisbrooke Road, photograph undated",
+      "source": "https://www.rightmove.co.uk/house-prices/details/61839fd8-c2c6-489f-8f10-23f9e36317c6",
+      "windows": "The garden view shows a brown boarded conservatory, three groups of casements and glazed double doors. A dark panel sits below the wider bedroom window on the right. The patio and planted lawn edges are estimated from this view. The plan puts the garage on the right of the street front and the small service window to the right of the entrance.",
+      "address": "9 Carisbrooke Road, Cambridge"
+    },
+    {
+      "name": "EA TL4060, 2022 composite, Farringford corner",
+      "source": "https://environment.data.gov.uk/dataset/9ba4d5ac-d596-445a-9056-dae3ddec0178",
+      "windows": "The steep roof crests at about 7.3 m. The roof of the side return peaks near 4.4 m and runs on beyond the back of the main house."
+    }
+  ],
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "none",
+    "materials": "customised",
+    "priority": "ordinary"
+  },
+  "issues": [
+    "The rear and entrance plan follow the archive. The 2012 sale does not date the photograph. The street dormer and drive are estimated from the adjacent houses. No interior access."
+  ]
+}
