@@ -1,0 +1,29 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "partial",
+    "materials": "customised"
+  },
+  "frontages": [
+    {
+      "name": "Family Flats, Wolfson College",
+      "source": "https://www.wolfson.cam.ac.uk/sites/default/files/2026-11/accommodation_guide_2026-2027_new_version_0.pdf#page=18",
+      "windows": "White sash windows with dark sills face south over the shared garden. The eaves turn the corner over a strip of pale brickwork. The recessed wing has a small gable."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.wolfson.cam.ac.uk/support-services/students-with-families",
+      "description": "The college confirms five self-contained, two-bedroom flats and use of the gardens."
+    },
+    {
+      "url": "https://www.wolfson.cam.ac.uk/news/my-four-year-old-still-talks-about-muntjac-postgrads-view-studying-family",
+      "description": "An account of the shared garden and activities for families at Wolfson."
+    }
+  ],
+  "issues": [
+    "The 2026–27 guide includes a photograph and plan on page 18. The exposure is undated. The roofs follow the 2019 survey with adjustments to cover the rear projections. The screen and side shelter are partly obscured.",
+    "The timber table, narrow borders and footpath follow the garden view. The kitchen and living room details behind the windows are estimates. The homes and the existing north-west entrance stay private."
+  ],
+  "lastVerified": "2027-01-01"
+}
