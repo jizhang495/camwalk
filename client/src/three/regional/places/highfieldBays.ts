@@ -38,18 +38,14 @@ function conversion(k: Kit) {
   })
 }
 
-// No. 9 has two sets of French windows under one lintel, spanning
-// several very short segments in the footprint. Set the garden
-// casements once in the house frame and keep the doors closed.
+// The two short edges on the lean-to already carry French windows.
+// Run one lintel across them and add the upper and end casements.
 function gardenWindows(k: Kit) {
   const white = '#e6e2d8'
   k.at(0, 0, 0, Math.PI, () => {
     casement(k, -5.412, 3.788, 1.265, 1.434, 7.698, 2, 'top', white)
     casement(k, -1.943, 3.786, 1.854, 1.425, 7.721, 3, 'top', white)
     casement(k, -7.54, 1.223, 1.164, 1.044, 18.553, 2, 'top', white)
-    for (const x of [-1.177, -3.576]) {
-      casement(k, x, 0.104, 1.844, 2.11, 12.416, 2, 'plain', white)
-    }
     k.box(-2.374, 2.274, 12.419, 4.566, 0.104, 0.11, coat('gault:#c8af89').tint)
   })
   k.at(7.314, 0, -5.52, Math.PI / 2, () => casement(k, 0, 3.749, 0.731, 1.298, 0.016, 1, 'top', white))
