@@ -1,0 +1,71 @@
+{
+  "assessment": {
+    "exterior": "detailed",
+    "interior": "accessible",
+    "materials": "customised",
+    "priority": "destination"
+  },
+  "lastVerified": "2027-01-01",
+  "frontages": [
+    {
+      "name": "The Plough",
+      "address": "Green End, Fen Ditton, Cambridge CB5 8SX",
+      "source": "https://www.theploughfenditton.co.uk/",
+      "windows": "The red-brick river end has a two-storey canted bay with dark glazing bars. A low white porch separates it from a flat-roofed glass room opening towards the garden. The operator lists daily opening times, the riverside garden and on-site parking. Food Standards Agency record https://ratings.food.gov.uk/business/1432852/the-plough-inn-fen-ditton names The Plough Inn at this address on 17 February 2026 and matches the venue tag on w305516915."
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.theploughfenditton.co.uk/aboutus",
+      "description": "The operator identifies the pub, restaurant, terrace and two-acre beer garden. Its current images carry 2026 filenames. Exact photograph dates are unknown."
+    },
+    {
+      "url": "https://www.theploughfenditton.co.uk/content/dam/pcdg/pub-images/theploughfenditton/pcp-2026-outlet-theploughfenditton-about-gallery5.jpg",
+      "description": "Premium Country Pubs, gallery 5. Use the recent black-framed glass room, clay-faced bay spandrel, roped deck, outer post positions and two large terracotta pots in preference to the older arrangement."
+    },
+    {
+      "url": "https://www.theploughfenditton.co.uk/content/dam/pcdg/pub-images/theploughfenditton/pcp-2026-outlet-theploughfenditton-about-gallery1.jpg",
+      "description": "Premium Country Pubs, gallery 1. Two runs of light stone counter, decorated panels framed in timber, lit bottle displays, pendant row, till, bay windows and pale flagstones."
+    },
+    {
+      "url": "https://www.theploughfenditton.co.uk/content/dam/pcdg/pub-images/theploughfenditton/pcp-2026-outlet-theploughfenditton-about-gallery3.jpg",
+      "description": "Premium Country Pubs, gallery 3. The banquette and gridded window face the car park. The dining room has a glazed partition, hanging shades and a tiled pier carrying a flower picture."
+    },
+    {
+      "url": "https://www.theploughfenditton.co.uk/content/dam/pcdg/pub-images/theploughfenditton/pcp-2026-outlet-theploughfenditton-about-gallery4.jpg",
+      "description": "Premium Country Pubs, gallery 4. Looking out towards the garden from the glazed dining room. Dark metal uprights, a pleated retractable canopy and pale stone-topped tables."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7813066",
+      "photographer": "John Sutton",
+      "date": "2024-07-04",
+      "description": "The garden in summer use, across the river from the towpath. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/7344497",
+      "photographer": "John Sutton",
+      "date": "2022-11-18",
+      "description": "View from the opposite towpath. Riverfront, two tall pines, willow, lifebuoy, shelter, hedge and picnic benches before the refit. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/5044965",
+      "photographer": "N Chadwick",
+      "date": "2016-04-08",
+      "description": "Looking north from the entrance court. A long slate roof spans two one-way passages with yellow overhead warnings. Two pale service doors flank the left opening, one the right. CC BY-SA 2.0."
+    },
+    {
+      "url": "https://www.geograph.org.uk/photo/4037223",
+      "date": "2014-05-25",
+      "photographer": "Bill Boaden",
+      "description": "The earlier open terrace and separate low building near the Cam predate the glazed addition. Use this view for the hedge and seating layout only. CC BY-SA 2.0."
+    }
+  ],
+  "issues": [
+    "The baseline was a generic closed shell, with empty ground visible from the two indoor cameras. The operator now advertises dining and a public garden following the closure reported on 11 March 2026 at https://cambridgetribune.co.uk/local/fen-ditton/plough-pub-in-fen-ditton-closes-for-refurbishment/. No exact reopening date is assumed.",
+    "The west elevation and stepped roofs follow the matched views and 2022 Environment Agency 1 m surface returns. The glazed addition extends beyond the old footprint. The east entrance position, signs, side windows and service range remain estimates.",
+    "The in-game public route connects the approach from Green End to the bar, dining room and glass room, then garden path w226555770. Furniture has solid footprints. The staff side of the counter, kitchen, service rooms and upper floor remain closed. The arrangement between photographs, heights, decoration and furnishings are inferred.",
+    "Ground falls about 1.6 m across the pub. Game floors and the terrace follow that slope. Pale edge strips stand in for the deck steps so the walking surface follows the terrain. Planting, movable tables and parked vehicles are approximate.",
+    "Parking area w211724316 and covered passage w211724247 share this approach. The through routes under the slate roof follow w1471739699 and w1471739700. Clearance and doors are estimated. The signs keep the mapped directions without reproducing the old numeric height limit.",
+    "The first indoor comparison showed bare return shelving, pendant shades well below the photographed positions and a gap before the first dining table. The revised views retain the angled counter and add bottle rows, closer tables, lights and a screen. The landscape and botanical panels are original simplified designs. The interior is darker than the operator photographs."
+  ]
+}
