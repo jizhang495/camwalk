@@ -4,7 +4,14 @@ import { region } from '../../client/src/geo/region'
 import type { Kit } from '../../client/src/three/kit'
 import { coat, type Point } from '../../client/src/three/regional/homeFinish'
 import { paintBay, paintWindow, type Hole } from '../../client/src/three/regional/homeFronts'
-import { endBays, frontBays, homeSolids, planHomes, toWorld } from '../../client/src/three/regional/homePlan'
+import {
+  endBays,
+  frontBays,
+  homePlans,
+  homeSolids,
+  planHomes,
+  toWorld,
+} from '../../client/src/three/regional/homePlan'
 import { homeTypes, type HomeChange } from '../../client/src/three/regional/homeTypes'
 import { overhangs, paintRoof } from '../../client/src/three/regional/homeRoof'
 import { bayHeads, openings } from '../../client/src/three/regional/suburbanHome'
@@ -161,6 +168,15 @@ test('A squared outline with a rear wing and an added part is guarded once a pie
     ['main-1', 2.7],
     ['wing-0', 2.4],
   ])
+})
+
+test('The two porches on Midhurst Close leave both integral garage doors visible', () => {
+  for (const id of ['w430102373', 'w135752235']) {
+    const [house] = homePlans.get(id)!
+    const front = house.main.edges.find((edge) => edge.face === 'front')!
+    const doors = openings(house, house.main, front).filter((hole) => hole.style === 'garage')
+    assert.equal(doors.length, 1, id)
+  }
 })
 
 test('A free-standing wall has a coping of its own', () => {
